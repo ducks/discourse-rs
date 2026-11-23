@@ -151,8 +151,9 @@ left 150 write cases not_yet across 21 causes, too many to review in one
 round. `scripts/bump-discourse <agent>` does the mechanical part in one
 command: after checking the reference agent runs the commit to vendor, it
 vendors it, re-snapshots both seeds, runs every recorder, re-records the
-write cases one area per run (a case that raises on Rails is dropped, its
-area retried and the case listed) and the goldens, and prints what failed
+write cases in parallel on WORKERS clones of the agent (default 3, from
+`scripts/reference-workers`; a case that raises on Rails is left out and
+listed) and the goldens, and prints what failed
 and what changed. Each step logs to `tmp/bump-discourse/<commit>/`;
 `--resume` skips what a run already finished and `--dry-run` prints the
 steps. Creating the new reference agent stays by hand (`--help` lists the
@@ -174,7 +175,9 @@ the cases on the reference inside a rolled-back transaction and records
 responses, row changes and enqueued jobs into `<name>.json` beside each,
 stamped with the case, the seed and the Discourse commit it was recorded
 from; it records only the new or stale ones unless given a regex over
-`area/name` or `--all`. `tests/writes.rs` makes every case a test,
+`area/name` or `--all`. It runs them in chunks of 300, one Rails boot each,
+and takes several agents (`<agent>,<agent>-w1,...`) to split the chunks
+between. `tests/writes.rs` makes every case a test,
 `<area>::<name>`, replayed on its own copy of the seed: run one area with
 `cargo nextest run --profile parity -E 'test(/^drafts::/)'`. A case the port
 does not match yet carries `"not_yet": "<why>"`; it passes while it differs

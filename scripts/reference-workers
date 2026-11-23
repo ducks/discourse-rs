@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Clones of the reference agent for scripts/record-writes to record on in
+# parallel: `docker commit` of the agent (its Discourse checkout, gems,
+# parity/reference.env and database), then N containers from it named
+# <agent>-w1..<agent>-wN, each reset to the seed (scripts/reset-reference).
+# They keep the agent's environment (DISCOURSE_PORT=3042 as recorded) and
+# publish no port: recordings run in `rails runner`, never through the
+# agent's server.
+#
+# Prints the agents to record on, the reference first, comma-separated.
+# Clones and the image from an earlier run are replaced.
+#
+# Usage: scripts/reference-workers <agent> <n>      # make n clones
+#        scripts/reference-workers --remove <agent> # remove them and the image
+set -euo pipefail
+
+usage() {
+  echo "usage: $0 <agent> <n> | --remove <agent>" >&2
+  exit 64
+}
+root="$(cd "$(dirname "$0")/.." && pwd)"
+
+remove() {
+  local agent="$1" ids
+  ids="$(docker ps -aq --filter "label=com.discourse-rs.worker-of=$agent")"
+  [ -n "$ids" ] && docker rm -f $ids > /dev/null
+  docker image rm -f "discourse-rs-worker:$agent" > /dev/null 2>&1 || true
+}
+
+if [ "${1:-}" = "--remove" ]; then
+  [ $# -eq 2 ] || usage
+  remove "$2"
+  exit 0
+fi
+[ $# -eq 2 ] && [[ "$2" =~ ^[0-9]+$ ]] || usage
+agent="$1"
+n="$2"
+
+remove "$agent"
+agents="$agent"
+[ "$n" -eq 0 ] && { echo "$agents"; exit 0; }
+
+image="discourse-rs-worker:$agent"
+docker commit "$agent" "$image" > /dev/null
+for k in $(seq 1 "$n"); do
+  name="$agent-w$k"
+  docker run -d --name "$name" \
+    --label com.dv.image-name=discourse --label com.dv.image-tag=ai_agent --label com.dv.owner=dv \
+    --label "com.discourse-rs.worker-of=$agent" \
+    "$image" > /dev/null
+  agents="$agents,$name"
+done
+for k in $(seq 1 "$n"); do
+  name="$agent-w$k"
+  for _ in $(seq 1 60); do
+    docker exec "$name" pg_isready -q 2> /dev/null && break
+    sleep 2
+  done
+  docker exec "$name" pg_isready -q || { echo "$name: PostgreSQL did not start" >&2; exit 1; }
+  "$root/scripts/reset-reference" "$name" >&2
+done
+echo "$agents"

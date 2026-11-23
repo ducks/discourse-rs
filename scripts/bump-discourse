@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # The weekly vendor/discourse bump, the mechanical part: vendor a Discourse
 # commit, re-snapshot the seeds from the reference agent at that commit,
-# re-run every recorder, re-record every write case (one area per run) and
-# the goldens, then report what failed and what changed. Porting what the
+# re-run every recorder, re-record every write case (in parallel on clones
+# of the agent) and the goldens, then report what failed and what changed. Porting what the
 # new commit changed, and marking cases not_yet, stays by hand.
 #
 # Usage: scripts/bump-discourse [options] <agent-name>
@@ -19,8 +19,9 @@
 #   --delay-ms N        pause between golden requests (default 1500; 600
 #                       trips Rails' search and login rate limits)
 #   --log-dir DIR       default tmp/bump-discourse/<commit>
-#   --resume            skip the steps and write areas a previous run with
-#                       the same log dir finished
+#   --resume            skip the steps a previous run with the same log dir
+#                       finished; write cases with a current recording are
+#                       skipped either way
 #   --dry-run           print the steps, run nothing (no fetch, no agent)
 #
 # Steps, each logged to <log-dir>/<step>.log with a .ok or .failed marker:
@@ -36,13 +37,13 @@
 #      after records against that seed.
 #   4. Every recorder (RECORDERS below; a scripts/record-* missing from it
 #      is reported). A failure is logged and the run goes on.
-#   5. scripts/record-writes once per parity/writes area, so a case that
-#      raises on Rails loses only its area's run. The raising case is the
-#      first one the run selected and did not print; the area is retried
-#      without it, and the dropped cases are listed in the summary.
+#   5. scripts/reference-workers clones the agent WORKERS times (default 3;
+#      0 records on the agent alone), scripts/record-writes records every
+#      stale case on them all at once, and the clones are removed. A case
+#      that raises on Rails is left out and listed in the summary.
 #   6. scripts/reset-reference, then `parity record` for the goldens.
-#   7. Summary (also <log-dir>/summary.txt): steps failed, areas failed,
-#      cases that raised, files changed.
+#   7. Summary (also <log-dir>/summary.txt): steps failed, cases that
+#      raised, files changed.
 #
 # Before running it, the reference agent (by hand; the last one was
 # rs-parity-20261115, see parity/environment):
@@ -110,7 +111,7 @@ resume=0
 dry=0
 agent=""
 min_free_gb="${MIN_FREE_GB:-10}"
-max_retries="${MAX_AREA_RETRIES:-20}"
+workers="${WORKERS:-3}"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -285,76 +286,26 @@ for r in "${RECORDERS[@]}"; do
   step "$r" "scripts/$r" "$agent"
 done
 
-# 5. The write cases, an area per run.
+# 5. The write cases: one scripts/record-writes run over every stale case,
+# on the agent and WORKERS clones of it (scripts/reference-workers) at
+# once, the clones removed after. A case that raises on Rails is left out
+# and listed. A rerun records only what has no current recording.
 echo
-[ "$dry" -eq 1 ] && echo "write cases, one scripts/record-writes run per area:"
-
-# Lines of the log printing `<area>/<name>: asked` (selected) give the
-# order; record_writes.rb prints `<name>: <statuses>...` after each case.
-first_unprinted() {
-  local area="$1" logf="$2" name
-  while IFS= read -r name; do
-    if ! awk -v p="$name: " 'index($0, p) == 1 { found = 1; exit } END { exit !found }' "$logf"; then
-      echo "$name"
-      return 0
-    fi
-  done < <(sed -n "s|^$area/\(.*\): asked$|\1|p" "$logf")
-  return 1
-}
-
-record_area() {
-  local area="$1" regex="^$1/" attempt=1 logf bad names
-  local raised="$log/writes/$area.raised"
-  if [ "$resume" -eq 1 ] && [ -f "$log/writes/$area.ok" ]; then
-    return 0
-  fi
-  check_disk
-  rm -f "$log/writes/$area.ok" "$log/writes/$area.failed" "$raised"
-  while :; do
-    logf="$log/writes/$area.$attempt.log"
-    if scripts/record-writes "$agent" "$regex" > "$logf" 2>&1; then
-      touch "$log/writes/$area.ok"
-      if [ -f "$raised" ]; then
-        say "writes $area: ok without $(paste -sd' ' "$raised"): $(tail -1 "$logf")"
-      else
-        say "writes $area: ok $(tail -1 "$logf")"
-      fi
-      return 0
-    fi
-    # Only an exception out of the recorder (its backtrace names it) is a
-    # raising case; anything else (dv, the copy back) fails the area.
-    if [ "$attempt" -ge "$max_retries" ] || ! grep -q 'record_writes\.rb:[0-9]' "$logf" \
-      || ! bad="$(first_unprinted "$area" "$logf")"; then
-      break
-    fi
-    echo "$area/$bad" >> "$raised"
-    say "writes $area: $bad raised on Rails, retrying the area without it"
-    # The rest of what this run selected; names are [a-z0-9_].
-    names="$(sed -n "s|^$area/\(.*\): asked$|\1|p" "$logf" | grep -vxF -- "$bad" | paste -sd'|')"
-    [ -n "$names" ] || break
-    regex="^$area/($names)\$"
-    attempt=$((attempt + 1))
-  done
-  touch "$log/writes/$area.failed"
-  say "writes $area: FAILED, see $logf"
-  return 1
-}
-
-areas=()
-for dir in parity/writes/*/; do
-  area="$(basename "$dir")"
-  compgen -G "$dir*.case.json" > /dev/null && areas+=("$area")
-done
+[ "$dry" -eq 1 ] && echo "write cases:"
 if [ "$dry" -eq 1 ]; then
-  for area in "${areas[@]}"; do
-    n="$(compgen -G "parity/writes/$area/*.case.json" | wc -l)"
-    printf '  %-28s scripts/record-writes %q %q   (%s cases)\n' "writes/$area" "$agent" "^$area/" "$n"
-  done
-  echo "  (${#areas[@]} areas; a case that raises on Rails is dropped and its area retried)"
+  [ "$workers" -gt 0 ] && step write-workers scripts/reference-workers "$agent" "$workers"
+  step writes scripts/record-writes "$agent,<clones>"
+elif [ "$resume" -eq 1 ] && [ -f "$log/writes.ok" ]; then
+  say "writes: done before, skipped"
 else
-  for area in "${areas[@]}"; do
-    record_area "$area"
-  done
+  writers="$agent"
+  rm -f "$log/write-workers.ok"
+  if [ "$workers" -gt 0 ] && step write-workers scripts/reference-workers "$agent" "$workers"; then
+    writers="$(tail -1 "$log/write-workers.log")"
+  fi
+  step writes scripts/record-writes "$writers"
+  sed -n 's/^raised on Rails: //p' "$log/writes.log" > "$log/writes.raised"
+  [ "$workers" -gt 0 ] && scripts/reference-workers --remove "$agent"
 fi
 
 # 6. The goldens.
@@ -372,10 +323,6 @@ failed_steps=()
 for f in "$log"/*.failed; do
   [ -e "$f" ] && failed_steps+=("$(basename "$f" .failed)")
 done
-failed_areas=()
-for f in "$log"/writes/*.failed; do
-  [ -e "$f" ] && failed_areas+=("$(basename "$f" .failed)")
-done
 {
   echo
   echo "== bump-discourse: Discourse ${current:0:12} -> $short, agent $agent =="
@@ -384,13 +331,9 @@ done
   for s in "${failed_steps[@]}"; do
     echo "  $s: $log/$s.log"
   done
-  echo "write areas failed: ${failed_areas[*]:-none}"
-  for a in "${failed_areas[@]}"; do
-    echo "  $a: $(find "$log/writes" -name "$a.*.log" | sort -V | tail -1)"
-  done
-  if compgen -G "$log/writes/*.raised" > /dev/null; then
+  if [ -s "$log/writes.raised" ]; then
     echo "cases that raised on Rails (not recorded; fix the case or mark it not_yet):"
-    cat "$log"/writes/*.raised | sed 's/^/  /'
+    sed 's/^/  /' "$log/writes.raised"
   fi
   missing=()
   for f in scripts/record-*; do
@@ -417,4 +360,4 @@ done
   echo "logs: $log"
 } | tee "$log/summary.txt"
 
-[ ${#failed_steps[@]} -eq 0 ] && [ ${#failed_areas[@]} -eq 0 ]
+[ ${#failed_steps[@]} -eq 0 ]
