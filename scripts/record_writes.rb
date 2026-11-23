@@ -516,6 +516,9 @@ end
 OAuth::Consumer.prepend(RecordRemoteOAuthHosts)
 
 cases.each do |c|
+  # Where its recording goes under `out`: `<area>/<name>`.
+  id = [c["area"], c["name"]].compact.join("/")
+  FileUtils.mkdir_p(File.dirname("#{out}/#{id}"))
   ENQUEUED.clear
   REMOTE_HOSTS.replace(c["remote_hosts"] || {})
   backups_before = backup_files
@@ -720,8 +723,13 @@ cases.each do |c|
     end
     record[:emails] = emails if emails.any?
     record[:request_emails] = request_emails if request_emails.any?
-    File.write("#{out}/#{c["name"]}.json", JSON.pretty_generate(record) + "\n")
-    puts "#{c["name"]}: #{responses.map { |r| r[:status] }.join(",")}, #{record[:changes].size} tables, #{from_requests.size} jobs"
+    File.write("#{out}/#{id}.json", JSON.pretty_generate(record) + "\n")
+    puts "#{id}: #{responses.map { |r| r[:status] }.join(",")}, #{record[:changes].size} tables, #{from_requests.size} jobs"
+  rescue StandardError, ScriptError => e
+    # A case that raises on Rails is left out (`<id>.raised` says why) and
+    # the run goes on: the rollback below undoes it as any other case.
+    File.write("#{out}/#{id}.raised", "#{e.class}: #{e.message}\n#{Array(e.backtrace).first(20).join("\n")}\n")
+    puts "#{id}: raised #{e.class}: #{e.message.to_s.lines.first&.chomp}"
   ensure
     # Stored files are not rolled back: the case's files go, and their
     # tombstone copies.

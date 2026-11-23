@@ -9,23 +9,34 @@
 # replay reads), the seed and the Discourse commit. Only cases without a
 # recording, or whose stamp no longer matches, are recorded unless asked.
 #
-# Usage: scripts/record-writes <agent-name>            # new or stale cases
-#        scripts/record-writes <agent-name> <regex>    # cases whose area/name matches
-#        scripts/record-writes <agent-name> --all      # every case
+# The cases run in chunks (CHUNK, default 300), each in one `rails runner`
+# on one agent. Given several agents (clones of the reference from
+# scripts/reference-workers, each reset to the seed), they take chunks from
+# one queue in parallel. A chunk's recordings are copied back and stamped
+# when it ends, so a run cut short keeps what it finished and a rerun
+# (without a regex) picks up the rest.
+#
+# A case that raises on Rails is left out and named on a `raised on Rails:
+# <area>/<name>` line; the run goes on and still succeeds. A runner or copy
+# that fails, or a case left with neither, fails the run once every chunk
+# has been tried.
+#
+# Usage: scripts/record-writes <agent>[,<agent>...]            # new or stale cases
+#        scripts/record-writes <agent>[,<agent>...] <regex>    # cases whose area/name matches
+#        scripts/record-writes <agent>[,<agent>...] --all      # every case
 set -euo pipefail
 
 if [ $# -lt 1 ] || [ $# -gt 2 ]; then
-  echo "usage: $0 <agent-name> [<regex> | --all]" >&2
+  echo "usage: $0 <agent>[,<agent>...] [<regex> | --all]" >&2
   exit 64
 fi
-
-agent="$1"
+IFS=, read -r -a agents <<< "$1"
 only="${2:-}"
+chunk_size="${CHUNK:-300}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 dest="$root/parity/writes"
 seed=$(sha256sum "$root/seed/fresh_install.sql" | cut -d' ' -f1)
 commit=$(sed -n 's/^commit=//p' "$root/vendor/discourse/DISCOURSE_REF")
-
 case_hash() {
   jq -cS 'del(.not_yet, .ignore, .unordered, .unordered_responses)' "$1" | sha256sum | cut -d' ' -f1
 }
@@ -59,35 +70,96 @@ if [ ${#selected[@]} -eq 0 ]; then
   exit 0
 fi
 
-cases="$(mktemp)"
-trap 'rm -f "$cases"' EXIT
-for entry in "${selected[@]}"; do
-  jq --arg name "${entry#*/}" '{name: $name} + del(.not_yet, .ignore, .unordered, .unordered_responses)' "$dest/$entry.case.json"
-done | jq -s . > "$cases"
+work="$(mktemp -d)"
+cleanup() {
+  if [ -f "$work/s3" ]; then
+    for agent in "${agents[@]}"; do "$root/scripts/s3-test-server" stop "$agent" || true; done
+  fi
+  rm -rf "$work"
+}
+trap cleanup EXIT
 
-# Cases with `s3` run on the S3 test server, started in the agent for the
-# recording and stopped after.
-if jq -e 'any(.[]; .s3 != null)' "$cases" > /dev/null; then
-  "$root/scripts/s3-test-server" start "$agent"
-  trap 'rm -f "$cases"; "$root/scripts/s3-test-server" stop "$agent"' EXIT
-fi
-dv copy "$root/scripts/record_writes.rb" "$agent:/tmp/record_writes.rb" > /dev/null
-dv copy "$cases" "$agent:/tmp/write_cases.json" > /dev/null
-# The files cases upload (parity/writes/files).
-dv run --name "$agent" -- rm -rf /tmp/write-files
-dv run --name "$agent" -- mkdir -p /tmp/write-files
-for f in "$dest"/files/*; do
-  [ -f "$f" ] && dv copy "$f" "$agent:/tmp/write-files/$(basename "$f")" > /dev/null
-done
-dv run --name "$agent" -- rm -rf /tmp/write-record
-dv run --name "$agent" -- bin/rails runner /tmp/record_writes.rb /tmp/write_cases.json /tmp/write-record /tmp/write-files
+# Every selected case, as record_writes.rb reads them.
 for entry in "${selected[@]}"; do
-  area="${entry%%/*}"
-  name="${entry#*/}"
-  recorded="$(mktemp)"
-  dv copy "$agent:/tmp/write-record/$name.json" "$recorded" > /dev/null
-  jq --arg c "$(case_hash "$dest/$entry.case.json")" --arg s "$seed" --arg d "$commit" \
-    '. + {recorded_from: {case: $c, seed: $s, discourse: $d}}' "$recorded" > "$dest/$entry.json"
-  rm -f "$recorded"
+  jq --arg area "${entry%%/*}" --arg name "${entry#*/}" \
+    '{area: $area, name: $name} + del(.not_yet, .ignore, .unordered, .unordered_responses)' \
+    "$dest/$entry.case.json"
+done | jq -s . > "$work/cases.json"
+total=${#selected[@]}
+chunks=$(((total + chunk_size - 1) / chunk_size))
+
+# Each agent: the recorder, the files cases upload (parity/writes/files),
+# and the S3 test server when a case needs it.
+if jq -e 'any(.[]; .s3 != null)' "$work/cases.json" > /dev/null; then
+  touch "$work/s3"
+fi
+for agent in "${agents[@]}"; do
+  dv copy "$root/scripts/record_writes.rb" "$agent:/tmp/record_writes.rb" > /dev/null
+  dv run --name "$agent" --root -- rm -rf /tmp/write-files
+  docker cp "$dest/files" "$agent:/tmp/write-files" > /dev/null
+  dv run --name "$agent" --root -- chown -R discourse: /tmp/write-files
+  if [ -f "$work/s3" ]; then
+    "$root/scripts/s3-test-server" start "$agent"
+  fi
 done
-echo "recorded ${#selected[@]} case(s) under $dest"
+
+# The queue: the index of the next chunk to take.
+echo 0 > "$work/next"
+take() {
+  flock "$work/next" bash -c 'n=$(cat "$1"); [ "$n" -lt "$2" ] || exit 1; echo $((n + 1)) > "$1"; echo "$n"' \
+    _ "$work/next" "$chunks"
+}
+
+# One chunk on one agent: run it, copy its recordings back, stamp them.
+# Failures are noted, not raised, so the agent's worker goes on.
+run_chunk() {
+  local agent="$1" i="$2" from=$(($2 * chunk_size)) out="$work/out.$2" id status=0
+  jq ".[$from:$((from + chunk_size))]" "$work/cases.json" > "$work/chunk.$i.json" || status=$?
+  dv copy "$work/chunk.$i.json" "$agent:/tmp/write_cases.json" > /dev/null || status=$?
+  dv run --name "$agent" -- rm -rf /tmp/write-record || status=$?
+  if [ "$status" -eq 0 ]; then
+    dv run --name "$agent" -- bin/rails runner /tmp/record_writes.rb \
+      /tmp/write_cases.json /tmp/write-record /tmp/write-files || status=$?
+    mkdir -p "$out"
+    docker cp "$agent:/tmp/write-record/." "$out" > /dev/null || status=$?
+  fi
+  while IFS= read -r id; do
+    if [ -f "$out/$id.json" ]; then
+      jq --arg c "$(case_hash "$dest/$id.case.json")" --arg s "$seed" --arg d "$commit" \
+        '. + {recorded_from: {case: $c, seed: $s, discourse: $d}}' "$out/$id.json" > "$dest/$id.json" \
+        && echo "$id" >> "$work/recorded.$i"
+    elif [ -f "$out/$id.raised" ]; then
+      echo "$id" >> "$work/raised.$i"
+      sed 's/^/  /' "$out/$id.raised" | head -5
+    fi
+  done < <(jq -r '.[] | "\(.area)/\(.name)"' "$work/chunk.$i.json" 2> /dev/null)
+  rm -rf "$out"
+  if [ "$status" -ne 0 ]; then
+    echo "chunk $((i + 1))/$chunks on $agent: FAILED (exit $status)" >&2
+  else
+    echo "chunk $((i + 1))/$chunks on $agent: ok"
+  fi
+}
+
+worker() {
+  local i
+  while i=$(take); do
+    run_chunk "$1" "$i"
+  done
+}
+
+echo "${total} case(s) in ${chunks} chunk(s) of ${chunk_size} on ${#agents[@]} agent(s): ${agents[*]}"
+for agent in "${agents[@]}"; do
+  worker "$agent" &
+done
+wait
+
+recorded=$(cat "$work"/recorded.* 2> /dev/null | wc -l)
+raised=$(cat "$work"/raised.* 2> /dev/null | wc -l)
+cat "$work"/raised.* 2> /dev/null | sort | sed 's/^/raised on Rails: /'
+# Every case is recorded or raised, or the run failed somewhere.
+if [ $((recorded + raised)) -ne "$total" ]; then
+  echo "recorded ${recorded} and ${raised} raised of ${total} case(s); $((total - recorded - raised)) have neither" >&2
+  exit 1
+fi
+echo "recorded ${recorded} case(s) under $dest"
