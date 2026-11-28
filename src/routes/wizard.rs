@@ -266,6 +266,7 @@ pub async fn update_step(
     };
     let outcome = crate::wizard::update_step(&mut tx, &state.bus, &cx, actor, id, &fields).await?;
     tx.commit().await?;
+    crate::site_setting_update::after_change(&state, &settings).await?;
     Ok(match outcome {
         crate::wizard::StepOutcome::Done => Json(json!({"success": "OK"})).into_response(),
         crate::wizard::StepOutcome::Invalid(errors) => {

@@ -53,7 +53,7 @@ pub(crate) async fn update_settings(
         }
     }
     tx.commit().await?;
-    super::site_settings::after_update(state, &settings).await?;
+    site_setting_update::after_change(state, &settings).await?;
     Ok(Ok(()))
 }
 
