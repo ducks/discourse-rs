@@ -246,19 +246,63 @@ async fn the_range_comes_from_the_query() {
 }
 
 #[tokio::test]
-async fn moderators_get_the_dashboard_under_a_403() {
+async fn moderators_get_the_dashboard_page_but_not_its_json() {
     let db = TestDb::new().await;
     sqlx::query("UPDATE users SET moderator = true WHERE username = 'user1'")
         .execute(&db.pool)
         .await
         .unwrap();
     let st = admin_state(&db).await;
-    // AdminController is admin only: the request is rescued as
-    // InvalidAccess, the dashboard drawn under it. The panel's moderator
-    // links and filter are covered by admin_view's unit tests.
-    let (status, html) = Client::logged_in(st, "user1").await.page("/admin").await;
-    assert_eq!(status, StatusCode::FORBIDDEN);
+    // AdminController is admin only, but check_xhr answers the page load
+    // with the app before ensure_admin runs. The panel's moderator links
+    // and filter are covered by admin_view's unit tests.
+    let mut moderator = Client::logged_in(st, "user1").await;
+    let (status, html) = moderator.page("/admin").await;
+    assert_eq!(status, StatusCode::OK);
     assert!(html.contains("dashboard general dashboard-next"));
+    let (status, body) = moderator.send(Method::GET, "/admin", "", true).await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    assert!(body.contains("\"error_type\":\"invalid_access\""), "{body}");
+}
+
+#[tokio::test]
+async fn moderators_get_the_app_for_admin_only_pages() {
+    let db = TestDb::new().await;
+    sqlx::query("UPDATE users SET moderator = true WHERE username = 'user1'")
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    let st = admin_state(&db).await;
+    let mut moderator = Client::logged_in(st.clone(), "user1").await;
+    // StaffConstraint, then Admin::AdminController's ensure_admin: the page
+    // load is check_xhr's app, whose client shows the forbidden exception.
+    for path in [
+        "/admin/config/site-admin",
+        "/admin/config/login-and-authentication/discourseconnect",
+    ] {
+        let (status, html) = moderator.page(path).await;
+        assert_eq!(status, StatusCode::OK, "{path}");
+        assert!(
+            html.contains("<div class=\"error-page\">"),
+            "{path}: {html}"
+        );
+        assert!(!html.contains("admin-site-settings"), "{path}");
+    }
+    // Its JSON keeps the InvalidAccess.
+    let (status, body) = moderator
+        .send(Method::GET, "/admin/config/site-admin.json", "", true)
+        .await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    assert!(body.contains("\"error_type\":\"invalid_access\""), "{body}");
+    // AdminConstraint: no route for a moderator, page or not.
+    let (status, _) = moderator.page("/admin/site_settings").await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    // StaffConstraint: no route for anyone else.
+    let mut member = Client::logged_in(st.clone(), "user2").await;
+    let (status, _) = member.page("/admin/config/site-admin").await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, _) = Client::anonymous(st).page("/admin/config/site-admin").await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
 }
 
 #[tokio::test]

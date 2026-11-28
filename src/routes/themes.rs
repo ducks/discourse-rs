@@ -356,7 +356,8 @@ pub async fn config_colors(
     headers: HeaderMap,
     uri: Uri,
 ) -> Result<Response, AppError> {
-    if let Some(r) = refuse_non_admin(&state, &guardian) {
+    // color_palettes#index: StaffConstraint, then Admin::AdminController.
+    if let Some(r) = crate::admin::routes::config_branding::admin_only(&state, &guardian) {
         return Ok(r);
     }
     let page = !json_request(&headers, &uri);
