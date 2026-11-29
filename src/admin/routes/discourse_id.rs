@@ -180,7 +180,7 @@ pub async fn update_settings(
             return Ok(crate::routes::search::invalid_parameters(&state, &message));
         }
         tx.commit().await?;
-        super::site_settings::after_update(&state, &settings).await?;
+        site_setting_update::after_change(&state, &settings).await?;
     }
     Ok(Json(json!({ "success": "OK" })).into_response())
 }
@@ -225,7 +225,7 @@ pub async fn regenerate(
     let error = match crate::discourse_id::regenerate(&mut tx, &cx, actor).await? {
         crate::discourse_id::Outcome::Done => {
             tx.commit().await?;
-            super::site_settings::after_update(&state, &settings).await?;
+            site_setting_update::after_change(&state, &settings).await?;
             return Ok(Json(json!({ "success": "OK" })).into_response());
         }
         crate::discourse_id::Outcome::PolicyFailed => state

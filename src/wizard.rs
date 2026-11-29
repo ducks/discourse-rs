@@ -339,14 +339,19 @@ pub async fn update_step(
         errors.push(("title".into(), String::new()));
     }
     if errors.is_empty() {
-        // apply_settings(:title)
-        let value = crate::ruby::strip(title.as_deref().unwrap_or("")).to_string();
-        if *cx.settings.get("title")? != crate::site_settings::Value::Str(value.clone()) {
-            return Err(Unsupported(
-                "a wizard step changing the title (its change handler rewrites the welcome topic)",
-            )
-            .into());
-        }
+        // apply_settings(:title); its change handlers past the transaction
+        // (crate::site_setting_update::after_change).
+        let title = title.ok_or(Unsupported("a wizard step without a title field"))?;
+        let value = crate::ruby::strip(&title).to_string();
+        set_and_log(
+            conn,
+            bus,
+            cx,
+            "title",
+            crate::site_settings::Value::Str(value),
+            actor,
+        )
+        .await?;
     }
     // apply_setting(:default_locale)
     let locale = crate::ruby::strip(field("default_locale").as_deref().unwrap_or("")).to_string();

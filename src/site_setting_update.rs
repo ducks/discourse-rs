@@ -22,8 +22,9 @@
 //! validation, the category and tag defaults (their backfill), client strings
 //! with markup (sanitize_field), settings shadowed by a global setting,
 //! an archived site, and the settings whose change handlers
-//! write (the welcome topic for title and site_description, approving
-//! users, emoji links, slugs, review priorities, site icons...).
+//! write (approving users, emoji links, slugs, review priorities...).
+//! The handlers past the transaction (the welcome topic, Discourse ID
+//! metadata) are after_change, which every path that saves settings runs.
 
 use serde_yaml_ng::Value as Yaml;
 use sqlx::PgConnection;
@@ -1182,6 +1183,69 @@ fn string_validator(
         }));
     }
     Ok(None)
+}
+
+/// The `site_setting_changed` handlers (config/initializers
+/// /014-track-setting-changes.rb) that run past the write's transaction,
+/// for every path that saves settings (`set_and_log` or `SiteSetting::Update`:
+/// the admin settings, About, logo and fonts pages, the setup wizard,
+/// Discourse ID), given the settings as they were before it: a changed
+/// title or site description rewrites the welcome topic
+/// (crate::seed_topics), with the settings as they now are, and a
+/// registered site's new name, logos or description go to Discourse ID.
+pub(crate) async fn after_change(
+    state: &crate::AppState,
+    before: &SiteSettings,
+) -> Result<(), AppError> {
+    let mut conn = state.pool.acquire().await?;
+    let now =
+        SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
+    drop(conn);
+    // Each changed setting's handler in the order the settings are saved
+    // (as declared), with the site as it is at that point.
+    let host = crate::pretty_text::Host::from_state(state);
+    let mut step = before.clone();
+    for name in ["title", "site_description"] {
+        let value = now.get(name)?.clone();
+        if *before.get(name)? == value {
+            continue;
+        }
+        step = step.with(name, value);
+        let ctx = crate::posting::Ctx {
+            host: &host,
+            settings: &step,
+            config: &state.config,
+            i18n: &state.i18n,
+            bus: &state.bus,
+        };
+        crate::seed_topics::update_welcome_topic(&state.pool, &ctx).await?;
+    }
+    // 014-track-setting-changes: a registered site sends Discourse ID its
+    // new name, logos or description, after the response
+    // (Scheduler::Defer, its failure logged).
+    let mut metadata_changed = false;
+    for name in ["title", "logo", "logo_small", "site_description"] {
+        metadata_changed |= *before.get(name)? != *now.get(name)?;
+    }
+    if metadata_changed && discourse_id_configured(&now)? {
+        let state = state.clone();
+        crate::request_tracking::later("Update Discourse ID metadata", async move {
+            let mut conn = state.pool.acquire().await?;
+            let settings =
+                SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals)
+                    .await?;
+            let cx = crate::discourse_id::Cx {
+                config: &state.config,
+                bus: &state.bus,
+                defs: &state.site_setting_defs,
+                i18n: &state.i18n,
+                settings: &settings,
+            };
+            crate::discourse_id::register(&mut conn, &cx, false, true, None).await?;
+            Ok(())
+        });
+    }
+    Ok(())
 }
 
 /// `Auth::DiscourseIdAuthenticator#configured?` (and the Discourse ID

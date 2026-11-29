@@ -981,6 +981,101 @@ async fn a_registered_site_sends_discourse_id_its_new_name() {
     assert_eq!(secret, "sec-0");
 }
 
+/// The site_setting_changed handlers fire for the About page and the
+/// setup wizard as for the settings page: a registered site's rename goes
+/// to Discourse ID and rewrites the welcome topic.
+#[tokio::test]
+async fn the_about_page_and_the_wizard_run_the_change_handlers() {
+    use std::sync::{Arc, Mutex};
+    let _ = tracing_subscriber::fmt()
+        .with_max_level(tracing::Level::ERROR)
+        .with_test_writer()
+        .try_init();
+    let db = TestDb::new().await;
+    let sent: Arc<Mutex<Vec<(String, serde_json::Value)>>> = Arc::default();
+    let kept = sent.clone();
+    let app = axum::Router::new().fallback(
+        move |uri: axum::http::Uri, axum::Json(body): axum::Json<serde_json::Value>| {
+            let kept = kept.clone();
+            async move {
+                kept.lock()
+                    .unwrap()
+                    .push((uri.path().to_string(), body.clone()));
+                match uri.path() {
+                    "/challenge" => axum::Json(serde_json::json!({
+                        "token": "tok-md", "domain": body["domain"]
+                    })),
+                    _ => axum::Json(
+                        serde_json::json!({ "client_id": "cid", "client_secret": "sec" }),
+                    ),
+                }
+            }
+        },
+    );
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let provider = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    common::set_setting(&db.pool, "discourse_id_provider_url", 1, &provider).await;
+    common::set_setting(&db.pool, "discourse_id_client_id", 1, "cid-0").await;
+    common::set_setting(&db.pool, "discourse_id_client_secret", 1, "sec-0").await;
+
+    let st = admin_state(&db).await;
+    let mut admin = Client::logged_in(st.clone(), "admin").await;
+    let welcome_title = || async {
+        sqlx::query_scalar::<_, String>(
+            "SELECT t.title FROM topics t JOIN site_settings s ON s.name = 'welcome_topic_id' \
+             AND t.id::text = s.value",
+        )
+        .fetch_one(&db.pool)
+        .await
+        .unwrap()
+    };
+    let wizard = |title: &str| {
+        format!(
+            "fields[title]={title}&fields[default_locale]=en&fields[login_required]=public\
+             &fields[invite_only]=sign_up&fields[must_approve_users]=no"
+        )
+    };
+    for (path, body, name) in [
+        (
+            "/admin/config/about.json",
+            "general_settings[name]=About+Forum&general_settings[summary]=Quack".to_string(),
+            "About Forum",
+        ),
+        (
+            "/wizard/steps/setup.json",
+            wizard("+Wizard+Forum+"),
+            "Wizard Forum",
+        ),
+    ] {
+        sent.lock().unwrap().clear();
+        let (status, reply) = admin.send(Method::PUT, path, &body, true).await;
+        assert_eq!(status, StatusCode::OK, "{path}: {reply}");
+        discourse_rs::request_tracking::drain().await;
+        let sent = sent.lock().unwrap().clone();
+        assert_eq!(sent.len(), 2, "{path}: {sent:?}");
+        assert_eq!(sent[0].0, "/challenge");
+        assert_eq!(sent[1].0, "/register");
+        assert_eq!(sent[1].1["update"], true);
+        assert_eq!(sent[1].1["client_name"], name, "{path}");
+        let title = welcome_title().await;
+        assert!(title.contains(name), "{path}: {title}");
+    }
+    // The wizard with the title as it is changes nothing: nothing is sent.
+    sent.lock().unwrap().clear();
+    let (status, _) = admin
+        .send(
+            Method::PUT,
+            "/wizard/steps/setup.json",
+            &wizard("Wizard+Forum"),
+            true,
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    discourse_rs::request_tracking::drain().await;
+    assert!(sent.lock().unwrap().is_empty());
+}
+
 #[tokio::test]
 async fn a_topic_gets_its_generated_og_card() {
     let _ = tracing_subscriber::fmt()

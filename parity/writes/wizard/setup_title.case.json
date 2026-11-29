@@ -1,0 +1,10 @@
+{
+  "user": "admin",
+  "requests": [
+    {"method": "PUT", "path": "/wizard/steps/setup.json", "params": {"fields": {"title": " Duck Pond ", "default_locale": "en", "login_required": "public", "invite_only": "sign_up", "must_approve_users": "no"}}},
+    {"method": "GET", "path": "/t/5.json"}
+  ],
+  "ignore": [
+    "/responses/1/body/message_bus_last_id"
+  ]
+}

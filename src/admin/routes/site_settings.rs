@@ -106,64 +106,8 @@ pub async fn update(
         }
     }
     tx.commit().await?;
-    after_update(&state, &settings).await?;
+    site_setting_update::after_change(&state, &settings).await?;
     Ok(StatusCode::NO_CONTENT.into_response())
-}
-
-/// What the settings' change handlers do past the update's transaction:
-/// a changed title or site description rewrites the welcome topic
-/// (crate::seed_topics), with the settings as they now are, and a
-/// registered site's new name, logos or description go to Discourse ID.
-pub(crate) async fn after_update(state: &AppState, before: &SiteSettings) -> Result<(), AppError> {
-    let mut conn = state.pool.acquire().await?;
-    let now =
-        SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
-    drop(conn);
-    // Each changed setting's handler in the order the settings are saved
-    // (as declared), with the site as it is at that point.
-    let host = crate::pretty_text::Host::from_state(state);
-    let mut step = before.clone();
-    for name in ["title", "site_description"] {
-        let value = now.get(name)?.clone();
-        if *before.get(name)? == value {
-            continue;
-        }
-        step = step.with(name, value);
-        let ctx = crate::posting::Ctx {
-            host: &host,
-            settings: &step,
-            config: &state.config,
-            i18n: &state.i18n,
-            bus: &state.bus,
-        };
-        crate::seed_topics::update_welcome_topic(&state.pool, &ctx).await?;
-    }
-    // 014-track-setting-changes: a registered site sends Discourse ID its
-    // new name, logos or description, after the response
-    // (Scheduler::Defer, its failure logged).
-    let mut metadata_changed = false;
-    for name in ["title", "logo", "logo_small", "site_description"] {
-        metadata_changed |= *before.get(name)? != *now.get(name)?;
-    }
-    if metadata_changed && crate::site_setting_update::discourse_id_configured(&now)? {
-        let state = state.clone();
-        crate::request_tracking::later("Update Discourse ID metadata", async move {
-            let mut conn = state.pool.acquire().await?;
-            let settings =
-                SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals)
-                    .await?;
-            let cx = crate::discourse_id::Cx {
-                config: &state.config,
-                bus: &state.bus,
-                defs: &state.site_setting_defs,
-                i18n: &state.i18n,
-                settings: &settings,
-            };
-            crate::discourse_id::register(&mut conn, &cx, false, true, None).await?;
-            Ok(())
-        });
-    }
-    Ok(())
 }
 
 /// PUT /admin/site_settings/:id/user_count: how many users a backfill of
