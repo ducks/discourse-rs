@@ -3,8 +3,7 @@
 //! (or 403's) `extras.html`.
 //!
 //! The `onpopstate-handler` script carries no CSP nonce: the port sets no
-//! content security policy. Not ported: custom message params, the group
-//! membership buttons (detailed_404), plugin outlets, and
+//! content security policy. Not ported: plugin outlets and
 //! bootstrap_error_pages.
 
 use sqlx::PgConnection;
@@ -29,6 +28,19 @@ pub struct NotFound<'a> {
     pub slug: &'a str,
     /// The current user, if any (`current_user rescue nil`).
     pub guardian: &'a Guardian,
+    /// detailed_404's not_in_group: its title and membership button.
+    pub group: Option<&'a NotInGroup>,
+}
+
+/// The group a topic's category is open to (`access_topic_via_group`)
+/// for a viewer outside it: `not_in_group.title_topic` with its name as
+/// the title, and a button to request membership or join.
+#[derive(Clone)]
+pub struct NotInGroup {
+    pub title: String,
+    pub name: String,
+    pub allow_membership_requests: bool,
+    pub public_admission: bool,
 }
 
 /// The `/t/` paths topics#show serves: `/t/:id`, `/t/:slug/:id`,
@@ -65,10 +77,11 @@ pub async fn build(
     } else {
         String::new()
     };
-    let title = match page.custom_message {
-        Some(key) => t(key),
-        None if page.forbidden => t("page_forbidden.title"),
-        None => t("page_not_found.title"),
+    let title = match (page.group, page.custom_message) {
+        (Some(group), _) => group.title.clone(),
+        (None, Some(key)) => t(key),
+        (None, None) if page.forbidden => t("page_forbidden.title"),
+        (None, None) => t("page_not_found.title"),
     };
     let hide_search = login_required || !page.guardian.can_search(settings)?;
     let slug = page.slug.replace('-', " ");
@@ -80,7 +93,7 @@ pub async fn build(
     out.push_str("</div>\n\n<div class=\"title_wrapper\">\n");
     out.push_str(&format!(
         "  <h1 class=\"title\">{}</h1>\n",
-        html_escape(&title)
+        text_escape(&title)
     ));
     out.push_str(&format!(
         "  <a class=\"btn btn-primary btn-large --home\" href=\"{}\"> {} {}\n  </a>\n  </div>\n</div>\n",
@@ -101,6 +114,23 @@ pub async fn build(
         out.push_str(&format!(
             "  <script defer src=\"{base_path}/assets/js/onpopstate-handler.js\" data-discourse-entrypoint=\"js/onpopstate-handler\"></script>\n\n"
         ));
+    }
+    if let Some(group) = page.group {
+        let label = if group.allow_membership_requests {
+            Some("not_in_group.request_membership")
+        } else if group.public_admission {
+            Some("not_in_group.join_group")
+        } else {
+            None
+        };
+        if let Some(label) = label {
+            out.push_str(&format!(
+                "\n    <a href=\"{base_path}/groups/{}\" class='btn btn-primary'>{} {}</a>",
+                group.name,
+                crate::svg_sprite::raw_svg("user-plus")?,
+                t(label)
+            ));
+        }
     }
     out.push_str("\n</div>\n\n\n\n");
     out.push_str(&topics);
@@ -199,6 +229,14 @@ async fn topics_partial(
     }
     out.push_str("</div>\n");
     Ok(out)
+}
+
+/// `sanitize(@title, tags: %w[a])` on a plain-text title: the text's `&`,
+/// `<` and `>` escaped, quotes kept.
+fn text_escape(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
 }
 
 #[cfg(test)]

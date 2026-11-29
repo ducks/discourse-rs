@@ -1051,6 +1051,7 @@ pub(super) async fn ember_not_found(
         custom_message: None,
         slug: "",
         guardian,
+        group: None,
     };
     let html =
         crate::not_found_page::build(&mut *conn, settings, &state.i18n, &urls, &not_found).await?;

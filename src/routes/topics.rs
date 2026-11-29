@@ -232,6 +232,7 @@ pub(crate) async fn not_found_extras(
     slug: &str,
     forbidden: bool,
     custom_message: Option<&str>,
+    group: Option<&crate::not_found_page::NotInGroup>,
 ) -> Result<serde_json::Value, AppError> {
     let mut conn = state.pool.acquire().await?;
     let settings =
@@ -245,6 +246,7 @@ pub(crate) async fn not_found_extras(
         custom_message,
         slug,
         guardian,
+        group,
     };
     let html =
         crate::not_found_page::build(&mut conn, &settings, &state.i18n, &urls, &page).await?;
@@ -265,7 +267,7 @@ pub(crate) async fn topic_not_found(
         .i18n
         .t("not_found")
         .unwrap_or("The requested URL or resource could not be found.");
-    let extras = not_found_extras(state, guardian, slug, false, None).await?;
+    let extras = not_found_extras(state, guardian, slug, false, None, None).await?;
     Ok((
         StatusCode::NOT_FOUND,
         Json(json!({"errors": [text], "error_type": "not_found", "extras": extras})),
@@ -325,7 +327,8 @@ async fn detailed_invalid_access(
     let can_see = guardian.can_see_topic(&settings, &topic, true, &secure)?;
     let via_group = access_topic_via_group(&mut conn, &topic).await?;
     let deleted = guardian.can_see_topic(&settings, &topic, false, &secure)?
-        || (!can_see && via_group && topic.deleted_at.is_some());
+        || (!can_see && via_group.is_some() && topic.deleted_at.is_some());
+    let mut not_in_group = None;
     let (status, error_type, message, custom_message) = if deleted {
         let stored: Option<String> = sqlx::query_scalar("SELECT slug FROM topics WHERE id = $1")
             .bind(topic_id)
@@ -348,11 +351,34 @@ async fn detailed_invalid_access(
             state
                 .i18n
                 .t("deleted_topic")
-                .unwrap_or("Oops! This topic has been deleted and is no longer available."),
+                .unwrap_or("Oops! This topic has been deleted and is no longer available.")
+                .to_string(),
             Some("deleted_topic"),
         )
-    } else if !can_see && via_group {
-        return Err(crate::Unsupported("detailed_404 for a topic a group gives access to").into());
+    } else if let Some(group) = via_group.filter(|_| !can_see) {
+        // InvalidAccess "not in group": not_in_group.title_topic, the group
+        // through BasicGroupSerializer in the extras.
+        drop(conn);
+        let title = state
+            .i18n
+            .t_with("not_in_group.title_topic", &[("group", &group.name)])
+            .unwrap_or_default();
+        let json = group.json(&state.i18n, guardian, &settings, None)?;
+        not_in_group = Some((
+            crate::not_found_page::NotInGroup {
+                title: title.clone(),
+                name: group.name.clone(),
+                allow_membership_requests: group.allow_membership_requests,
+                public_admission: group.public_admission,
+            },
+            json,
+        ));
+        (
+            StatusCode::FORBIDDEN,
+            "invalid_access",
+            title,
+            Some("not_in_group.title_topic"),
+        )
     } else {
         drop(conn);
         (
@@ -361,12 +387,18 @@ async fn detailed_invalid_access(
             state
                 .i18n
                 .t("invalid_access")
-                .unwrap_or("You are not permitted to view the requested resource."),
+                .unwrap_or("You are not permitted to view the requested resource.")
+                .to_string(),
             None,
         )
     };
     let forbidden = status == StatusCode::FORBIDDEN;
-    let extras = not_found_extras(state, guardian, page_slug, forbidden, custom_message).await?;
+    let group = not_in_group.as_ref().map(|(g, _)| g);
+    let mut extras =
+        not_found_extras(state, guardian, page_slug, forbidden, custom_message, group).await?;
+    if let Some((_, json)) = &not_in_group {
+        extras["group"] = json.clone();
+    }
     let mut response = (
         status,
         Json(json!({"errors": [message], "error_type": error_type, "extras": extras})),
@@ -379,6 +411,9 @@ async fn detailed_invalid_access(
             forbidden,
             custom_message,
         });
+    if let Some((group, _)) = not_in_group {
+        response.extensions_mut().insert(group);
+    }
     Ok(response)
 }
 
@@ -393,7 +428,7 @@ async fn invalid_access(
         .i18n
         .t("invalid_access")
         .unwrap_or("You are not permitted to view the requested resource.");
-    let extras = not_found_extras(state, guardian, page_slug, true, None).await?;
+    let extras = not_found_extras(state, guardian, page_slug, true, None, None).await?;
     let mut response = (
         StatusCode::FORBIDDEN,
         Json(json!({"errors": [message], "error_type": "invalid_access", "extras": extras})),
@@ -458,7 +493,8 @@ async fn permalink_path(
     }
     // `deleted` decides, the topic's own URL is looked up.
     let deleted = guardian.can_see_topic(&settings, &topic, false, &secure)?
-        || (topic.deleted_at.is_some() && access_topic_via_group(&mut conn, &topic).await?);
+        || (topic.deleted_at.is_some()
+            && access_topic_via_group(&mut conn, &topic).await?.is_some());
     if !deleted {
         return Ok(None);
     }
@@ -474,17 +510,20 @@ async fn permalink_path(
 }
 
 /// `Topic#access_topic_via_group`: a group of the topic's category that
-/// takes members by admission or request.
+/// takes members by admission or request (`order(:allow_membership_requests)`).
 async fn access_topic_via_group(
     conn: &mut sqlx::PgConnection,
     topic: &crate::topic_guardian::TopicCtx,
-) -> Result<bool, sqlx::Error> {
-    sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM groups g JOIN category_groups cg ON cg.group_id = g.id \
-         WHERE cg.category_id = $1 AND (g.public_admission OR g.allow_membership_requests))",
-    )
+) -> Result<Option<crate::groups::BasicGroup>, sqlx::Error> {
+    sqlx::query_as(&format!(
+        "SELECT {} FROM groups g LEFT JOIN uploads u ON u.id = g.flair_upload_id \
+         JOIN category_groups cg ON cg.group_id = g.id \
+         WHERE cg.category_id = $1 AND (g.public_admission OR g.allow_membership_requests) \
+         ORDER BY g.allow_membership_requests LIMIT 1",
+        crate::groups::BASIC_GROUP_COLUMNS
+    ))
     .bind(topic.category_id)
-    .fetch_one(conn)
+    .fetch_optional(conn)
     .await
 }
 
@@ -558,6 +597,29 @@ async fn show(
             .bind(id)
             .fetch_optional(&mut *conn)
             .await?;
+            // redirect_to_correct_topic's ensure_can_see!: InvalidAccess
+            // with detailed_404 (raised inside the NotFound rescue, so
+            // show's own InvalidAccess rescue doesn't see it), else NotFound.
+            if let Some((found_id, _)) = &found {
+                let topic = crate::topic_guardian::TopicCtx::load(
+                    &mut conn, &settings, guardian, *found_id,
+                )
+                .await?;
+                let secure = guardian.secure_category_ids(&mut conn, &settings).await?;
+                let can_see = match &topic {
+                    Some(t) => guardian.can_see_topic(&settings, t, true, &secure)?,
+                    None => false,
+                };
+                if !can_see {
+                    let detailed = settings.get("detailed_404")?.truthy();
+                    drop(conn);
+                    return if detailed {
+                        invalid_access(state, guardian, &page_slug).await
+                    } else {
+                        topic_not_found(state, guardian, &page_slug).await
+                    };
+                }
+            }
             drop(conn);
             return Ok(match found {
                 Some((id, slug)) => redirect(
@@ -659,7 +721,7 @@ async fn show(
             // not-found page as extras (a page request gets the 404).
             drop(view);
             drop(conn);
-            let extras = not_found_extras(state, guardian, &page_slug, true, None).await?;
+            let extras = not_found_extras(state, guardian, &page_slug, true, None, None).await?;
             let mut response = super::login_required::not_logged_in(state);
             let body = json!({
                 "errors": [state.i18n.t("not_logged_in").unwrap_or("You need to be logged in to do that.")],
@@ -823,6 +885,7 @@ async fn show(
             );
         }
     }
+    let page_num = page;
     let mut page = crate::html::topic_page(
         &mut conn,
         &state.i18n,
@@ -835,11 +898,24 @@ async fn show(
         &pending_cooked,
     )
     .await?;
+    let title = page_title(
+        &mut conn,
+        state,
+        &settings,
+        guardian,
+        &rendered.json,
+        post_number,
+        page_num,
+    )
+    .await?;
+    page.title = settings.emojis().gsub_to_unicode(&title);
     page.crawler = topic_crawler(
         &mut conn,
         state,
         &settings,
         uri,
+        guardian,
+        post_number,
         &page.canonical_url,
         &rendered.json,
         rendered.page_image.map_err(crate::Unsupported)?,
@@ -854,14 +930,95 @@ async fn show(
     )?)
 }
 
+/// `TopicView#page_title`: the title, then the requested post (`#n by
+/// user` when the viewer sees it) or the page, then the category's name
+/// (or the topic's most used visible tag) when
+/// topic_page_title_includes_category is on.
+async fn page_title(
+    conn: &mut sqlx::PgConnection,
+    state: &AppState,
+    settings: &SiteSettings,
+    guardian: &Guardian,
+    view: &serde_json::Value,
+    post_number: Option<i64>,
+    page: i64,
+) -> Result<String, AppError> {
+    let i18n = &state.i18n;
+    let mut title = view["title"].as_str().unwrap_or("").to_string();
+    let post_number = post_number.unwrap_or(0).max(1);
+    if post_number > 1 {
+        let n = post_number.to_string();
+        // The post is in the view when the viewer can see it.
+        let author = view["post_stream"]["posts"]
+            .as_array()
+            .and_then(|p| {
+                p.iter()
+                    .find(|p| p["post_number"].as_i64() == Some(post_number))
+            })
+            .and_then(|p| p["username"].as_str());
+        let part = match author {
+            Some(username) => i18n.t_with(
+                "inline_oneboxer.topic_page_title_post_number_by_user",
+                &[("post_number", &n), ("username", username)],
+            ),
+            None => i18n.t_with(
+                "inline_oneboxer.topic_page_title_post_number",
+                &[("post_number", &n)],
+            ),
+        };
+        title.push_str(&format!(" - {}", part.unwrap_or_default()));
+    } else if page > 1 {
+        let part = i18n.t_with("page_num", &[("num", &page.to_string())]);
+        title.push_str(&format!(" - {}", part.unwrap_or_default()));
+    }
+    if settings.get("topic_page_title_includes_category")?.truthy() {
+        let uncategorized = settings.get("uncategorized_category_id")?.to_i();
+        let category: Option<String> = match view["category_id"].as_i64() {
+            Some(id) if id != uncategorized => {
+                sqlx::query_scalar("SELECT name FROM categories WHERE id = $1")
+                    .bind(id as i32)
+                    .fetch_optional(&mut *conn)
+                    .await?
+            }
+            _ => None,
+        };
+        let tags: Vec<String> = view["tags"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|t| t["name"].as_str().or(t.as_str()).map(str::to_string))
+            .collect();
+        if let Some(name) = category {
+            title.push_str(&format!(" - {name}"));
+        } else if !tags.is_empty() {
+            // visible_tags.order("tags.#{Tag.topic_count_column(guardian)} DESC").first
+            let column = guardian.tag_count_column(settings)?;
+            let top: Option<String> = sqlx::query_scalar(&format!(
+                "SELECT name FROM tags WHERE name = ANY($1) ORDER BY {column} DESC LIMIT 1"
+            ))
+            .bind(&tags)
+            .fetch_optional(&mut *conn)
+            .await?;
+            if let Some(name) = top {
+                title.push_str(&format!(" - {name}"));
+            }
+        }
+    }
+    Ok(title)
+}
+
 /// The crawler block of topics/show: canonical_url from the topic view,
-/// the description from the topic's stored excerpt else the first shown
-/// post's summary, TopicView#image_url else the site's image.
+/// the description from the topic's stored excerpt (first_post_excerpt)
+/// else the requested post's summary, TopicView#image_url else the site's
+/// image. Neither comes from a hidden post the viewer can't see.
+#[allow(clippy::too_many_arguments)]
 pub(super) async fn topic_crawler(
     conn: &mut sqlx::PgConnection,
     state: &AppState,
     settings: &SiteSettings,
     uri: &axum::http::Uri,
+    guardian: &crate::guardian::Guardian,
+    post_number: Option<i64>,
     canonical_path: &str,
     view: &serde_json::Value,
     page_image: crate::topic_view::PageImage,
@@ -872,34 +1029,59 @@ pub(super) async fn topic_crawler(
     };
     let canonical = format!("{}{canonical_path}", urls.base_url_no_prefix()?);
     let title = view["title"].as_str().unwrap_or("").to_string();
-    // TopicView#summary: 500 characters of the first post, links stripped,
-    // entities as text, newlines as spaces.
-    let first_cooked = view["post_stream"]["posts"][0]["cooked"]
-        .as_str()
-        .unwrap_or("");
-    let summary = crate::excerpt::excerpt(
-        first_cooked,
-        500,
-        &crate::excerpt::Options {
-            strip_links: true,
-            text_entities: true,
-            image_mode: crate::excerpt::ImageMode::Strip,
-            ..Default::default()
-        },
-        crate::excerpt::Plugins::from_settings(settings)?,
-    )
-    .replace('\n', " ")
-    .trim()
-    .to_string();
+    // TopicView#summary: 500 characters of desired_post (the requested
+    // post, else the first shown), links stripped, entities as text,
+    // newlines as spaces; nothing from a hidden post the viewer can't see.
+    let wanted = post_number.unwrap_or(1).max(1);
+    let posts = view["post_stream"]["posts"].as_array();
+    let desired = posts
+        .and_then(|p| p.iter().find(|p| p["post_number"].as_i64() == Some(wanted)))
+        .or_else(|| posts.and_then(|p| p.first()));
+    let summary = match desired {
+        Some(p) if p["hidden"] == true && p["can_see_hidden_post"] != true => String::new(),
+        Some(p) => crate::excerpt::excerpt(
+            p["cooked"].as_str().unwrap_or(""),
+            500,
+            &crate::excerpt::Options {
+                strip_links: true,
+                text_entities: true,
+                image_mode: crate::excerpt::ImageMode::Strip,
+                ..Default::default()
+            },
+            crate::excerpt::Plugins::from_settings(settings)?,
+        )
+        .replace('\n', " ")
+        .trim()
+        .to_string(),
+        None => String::new(),
+    };
     let topic_id = view["id"].as_i64().unwrap_or(0) as i32;
     let stored: Option<Option<String>> =
         sqlx::query_scalar("SELECT excerpt FROM topics WHERE id = $1")
             .bind(topic_id)
             .fetch_optional(&mut *conn)
             .await?;
+    // first_post_excerpt: nil when the first post is hidden from the viewer.
+    let first_post: Option<(bool, Option<i32>)> = sqlx::query_as(
+        "SELECT hidden, user_id FROM posts \
+         WHERE topic_id = $1 AND post_number = 1 AND deleted_at IS NULL",
+    )
+    .bind(topic_id)
+    .fetch_optional(&mut *conn)
+    .await?;
+    let first_hidden = match first_post {
+        Some((true, user_id)) => {
+            !(guardian.can_see_all_hidden_posts(settings)?
+                || (guardian.is_authenticated()
+                    && user_id.is_some()
+                    && guardian.user_id() == user_id))
+        }
+        _ => false,
+    };
     // plain_text_excerpt: the stored excerpt without tags, entities decoded.
     let plain = stored
         .flatten()
+        .filter(|_| !first_hidden)
         .map(|e| html_escape::decode_html_entities(&strip_tags(&e)).into_owned())
         .filter(|e| !e.is_empty());
     let description = plain.unwrap_or_else(|| summary.clone());

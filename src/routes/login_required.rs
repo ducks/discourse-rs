@@ -176,7 +176,8 @@ pub async fn gate(
         {
             let anonymous = crate::guardian::Guardian::anonymous();
             let extras =
-                super::topics::not_found_extras(&state, &anonymous, &slug, true, None).await?;
+                super::topics::not_found_extras(&state, &anonymous, &slug, true, None, None)
+                    .await?;
             let mut response = not_logged_in(&state);
             let body = serde_json::json!({
                 "errors": [state.i18n.t("not_logged_in").unwrap_or("You need to be logged in to do that.")],

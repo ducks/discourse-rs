@@ -1209,6 +1209,7 @@ async fn messages_page(
                 custom_message: None,
                 slug: "",
                 guardian: &guardian,
+                group: None,
             };
             let html =
                 crate::not_found_page::build(&mut conn, &settings, &state.i18n, &urls, &page)
@@ -1228,6 +1229,7 @@ async fn messages_page(
                     custom_message: None,
                     slug: "",
                     guardian: &guardian,
+                    group: None,
                 };
                 let html =
                     crate::not_found_page::build(&mut conn, &settings, &state.i18n, &urls, &page)
