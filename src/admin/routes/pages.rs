@@ -181,9 +181,9 @@ pub struct DashboardParams {
 
 /// GET /admin (admin#index as HTML): the dashboard, from the document
 /// /admin/dashboard.json serves for the controller's range. AdminController
-/// is admin only; a moderator's request is rescued as InvalidAccess with
-/// the Ember layout (403), whose client then routes to the dashboard all
-/// the same.
+/// is admin only, but check_xhr answers a moderator's page request with
+/// the app (a 200) before ensure_admin runs, and the client routes to the
+/// dashboard all the same.
 pub async fn dashboard(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
@@ -199,6 +199,9 @@ pub async fn dashboard(
             .get("x-requested-with")
             .is_some_and(|v| v == "XMLHttpRequest")
     {
+        if !guardian.is_admin() {
+            return Ok(crate::routes::search::invalid_access(&state));
+        }
         // `render body: nil`
         return Ok(StatusCode::OK.into_response());
     }
@@ -247,12 +250,14 @@ pub async fn dashboard(
     );
     let main = crate::admin::view::contents("dashboard general dashboard-next", &content);
     let title = crate::admin::view::t(&state.i18n, "admin.config.dashboard.title");
-    let status = if guardian.is_admin() {
-        StatusCode::OK
-    } else {
-        StatusCode::FORBIDDEN
-    };
-    shell.render(&state, &uri, &title, main, "admin-dashboard.js", status)
+    shell.render(
+        &state,
+        &uri,
+        &title,
+        main,
+        "admin-dashboard.js",
+        StatusCode::OK,
+    )
 }
 
 /// GET /admin/users/:id/:username: the user's admin page (adminUser

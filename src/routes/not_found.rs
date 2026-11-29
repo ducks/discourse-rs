@@ -98,25 +98,24 @@ pub async fn html_errors(
         .map(|i| i.guardian.clone())
         .unwrap_or_else(crate::guardian::Guardian::anonymous);
     let response = next.run(request).await;
-    let json_not_found = response.status() == StatusCode::NOT_FOUND
-        && response
-            .headers()
-            .get(header::CONTENT_TYPE)
-            .is_some_and(|v| v.as_bytes().starts_with(b"application/json"));
+    let json_not_found = response.status() == StatusCode::NOT_FOUND && is_json(&response);
     // NotLoggedIn on a page request is rescued as not found.
     let not_logged_in = response
         .extensions()
         .get::<super::login_required::NotLoggedIn>()
         .is_some();
     let error_page = response.extensions().get::<ErrorPage>().copied();
-    if !json_not_found && !not_logged_in && error_page.is_none() {
-        return Ok(response);
-    }
     let base_path = state.config.globals.relative_url_root().to_string();
     let path = uri
         .path()
         .strip_prefix(base_path.as_str())
         .unwrap_or(uri.path());
+    if is_json(&response) && response.status() == StatusCode::FORBIDDEN && under_admin(path) {
+        return admin_check_xhr(&state, &guardian, &headers, &uri).await;
+    }
+    if !json_not_found && !not_logged_in && error_page.is_none() {
+        return Ok(response);
+    }
     let slug = match response.extensions().get::<NotFoundSlug>() {
         Some(NotFoundSlug(slug)) => slug.clone(),
         None => crate::not_found_page::topic_show_slug(path).unwrap_or_default(),
@@ -183,9 +182,77 @@ pub async fn html_errors(
     Ok(crate::html::with_viewer_headers(response, &vs))
 }
 
+fn is_json(response: &Response) -> bool {
+    response
+        .headers()
+        .get(header::CONTENT_TYPE)
+        .is_some_and(|v| v.as_bytes().starts_with(b"application/json"))
+}
+
+fn under_admin(path: &str) -> bool {
+    path == "/admin" || path.starts_with("/admin/")
+}
+
+/// An admin page load refused with InvalidAccess (Admin::AdminController's
+/// ensure_admin for a moderator, behind StaffConstraint). check_xhr runs
+/// before any controller's own before_action, so Rails answers the page
+/// request with the app (RenderEmpty, a 200) and only the JSON the client
+/// then asks for with the 403. The client's model hook fails on it and the
+/// application route's error action shows the exception page, forbidden,
+/// outside the admin route. AdminConstraint routes never get here: their
+/// handlers answer the routing 404.
+async fn admin_check_xhr(
+    state: &AppState,
+    guardian: &crate::guardian::Guardian,
+    headers: &HeaderMap,
+    uri: &axum::http::Uri,
+) -> Result<Response, AppError> {
+    let mut conn = state.pool.acquire().await?;
+    let settings =
+        SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
+    let bus_position = crate::bus::page_position(&state.bus).await?;
+    let base_path = state.config.globals.relative_url_root();
+    let categories = std::collections::HashMap::new();
+    let cx = crate::topic_list_view::ListContext {
+        i18n: &state.i18n,
+        base_path,
+        now: crate::clock::now(),
+        categories: &categories,
+        expand_all_pinned: false,
+        hide_category: false,
+        member_trust_level: None,
+        settings: crate::topic_list_view::ListSettings::load(&settings)?,
+    };
+    // The exception page links the URL the failed request asked for, which
+    // is each route's own model request; the page's URL stands in for it.
+    let request_url = uri
+        .path_and_query()
+        .map_or_else(|| uri.path().to_string(), |p| p.as_str().to_string());
+    let main = crate::messages_view::exception(&cx, 403, &request_url);
+    super::user_preferences::app_page(
+        state,
+        &mut conn,
+        &settings,
+        guardian,
+        headers,
+        bus_position,
+        String::new(),
+        main,
+    )
+    .await
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn admin_paths() {
+        assert!(under_admin("/admin"));
+        assert!(under_admin("/admin/config/site-admin"));
+        assert!(!under_admin("/administrator"));
+        assert!(!under_admin("/t/admin/1"));
+    }
 
     #[test]
     fn json_errors_for_json_and_xhr() {
