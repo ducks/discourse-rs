@@ -3475,8 +3475,23 @@ pub fn router(state: &AppState) -> Router<AppState> {
                 )),
         );
     }
+    // The `*url` route again, under the same filters, for a path routed
+    // for other methods than the request's.
+    let catch_all = filtered(
+        Router::new().route(
+            permalinks::CATCH_ALL,
+            get(permalinks::show).fallback(permalinks::no_route),
+        ),
+        state,
+    )
+    .with_state(state.clone());
+    filtered(router.nest_service("/images", images), state)
+        .method_not_allowed_fallback(move |request| wrong_method(catch_all.clone(), request))
+}
+
+/// core's filters around every route (axum leaves fallbacks out).
+fn filtered(router: Router<AppState>, state: &AppState) -> Router<AppState> {
     router
-        .nest_service("/images", images)
         // redirect_to_profile_if_required, after the login checks.
         .route_layer(axum::middleware::from_fn_with_state(
             state.clone(),
@@ -3494,18 +3509,38 @@ pub fn router(state: &AppState) -> Router<AppState> {
             state.clone(),
             crate::readonly::gate,
         ))
-        .route_layer(axum::middleware::from_fn_with_state(
-            state.clone(),
-            not_found::html_errors,
-        ))
         // PermalinkConstraint: the `*url` route without a permalink is no
         // route at all, before any filter.
         .route_layer(axum::middleware::from_fn_with_state(
             state.clone(),
             permalinks::constraint,
         ))
+        // Outside the constraint: Rails renders the routing error as it
+        // does NotFound (rescue_discourse_actions), a page for a browser.
+        .route_layer(axum::middleware::from_fn_with_state(
+            state.clone(),
+            not_found::html_errors,
+        ))
 }
 
+/// A path routed for other methods than the request's. Rails has no 405:
+/// the request goes on down the route table, where only `get "*url"` can
+/// still match (PermalinkConstraint), so it is that route's, which answers
+/// any other method with no route.
+async fn wrong_method(
+    catch_all: Router,
+    mut request: axum::extract::Request,
+) -> axum::response::Response {
+    use tower::ServiceExt;
+    // The catch-all router sets its own; nested, it would append to this.
+    request
+        .extensions_mut()
+        .remove::<axum::extract::MatchedPath>();
+    match catch_all.oneshot(request).await {
+        Ok(response) => response,
+        Err(never) => match never {},
+    }
+}
 /// `requires_plugin`: an installed plugin's routes answer 404 while it is
 /// disabled.
 async fn plugin_gate(
