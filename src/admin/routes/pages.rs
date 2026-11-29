@@ -266,10 +266,13 @@ pub async fn dashboard(
 pub async fn user_show(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
-    axum::extract::Path((id, _username)): axum::extract::Path<(String, String)>,
+    axum::extract::Path((id, username)): axum::extract::Path<(String, String)>,
     headers: HeaderMap,
     uri: Uri,
 ) -> Result<Response, AppError> {
+    if wants_json(&uri, &headers) {
+        return user_json(state, guardian, id, &username, &uri).await;
+    }
     let (mut conn, shell, user, id) = match admin_user(&state, &guardian, &headers, &id).await? {
         Ok(loaded) => loaded,
         Err(r) => return Ok(r),
@@ -333,6 +336,58 @@ pub async fn user_show(
         1,
     );
     shell.render(&state, &uri, &title, main, "admin-user.js", StatusCode::OK)
+}
+
+/// GET /admin/users/:id/:username as JSON, by the route Rails matches
+/// first. The member routes badges, leader_requirements and
+/// tl3_requirements are empty actions without a template, so 204.
+/// users/bots/username_suggestion is bot_username_suggestion behind
+/// AdminConstraint; for anyone else it falls to users/:id/:username,
+/// users#show, whose id finds nobody. The rest are users#show.
+async fn user_json(
+    state: AppState,
+    guardian: crate::guardian::Guardian,
+    id: String,
+    username: &str,
+    uri: &Uri,
+) -> Result<Response, AppError> {
+    if let Some(r) = refuse_non_staff(&state, &guardian) {
+        return Ok(r);
+    }
+    let action = username.strip_suffix(".json").unwrap_or(username);
+    if matches!(
+        action,
+        "badges" | "leader_requirements" | "tl3_requirements"
+    ) {
+        return Ok(StatusCode::NO_CONTENT.into_response());
+    }
+    if id == "bots" && action == "username_suggestion" && guardian.is_admin() {
+        // params.require(:name)
+        let query = crate::params::parse_query(uri.query().unwrap_or(""));
+        let Some(name) = crate::params::string(&query, "name").filter(|n| !n.is_empty()) else {
+            return Ok(crate::routes::accounts::param_missing("name"));
+        };
+        let mut conn = state.pool.acquire().await?;
+        let settings =
+            SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
+        let username = crate::user_name_suggester::suggest(
+            &mut conn,
+            &settings,
+            &state.i18n,
+            &[Some(name.as_str())],
+            None,
+            true,
+            false,
+        )
+        .await?;
+        return Ok(axum::Json(serde_json::json!({ "username": username })).into_response());
+    }
+    super::users::show(
+        State(state),
+        AuthGuardian(guardian),
+        axum::extract::Path(id),
+    )
+    .await
 }
 
 /// GET /admin/users/settings: the users pages' settings tab, an
@@ -462,6 +517,15 @@ pub async fn user_tl3_requirements(
     headers: HeaderMap,
     uri: Uri,
 ) -> Result<Response, AppError> {
+    if wants_json(&uri, &headers) {
+        // users/:id/:username/... => users#show
+        return super::users::show(
+            State(state),
+            AuthGuardian(guardian),
+            axum::extract::Path(id),
+        )
+        .await;
+    }
     let (_conn, shell, user, _) = match admin_user(&state, &guardian, &headers, &id).await? {
         Ok(loaded) => loaded,
         Err(r) => return Ok(r),
@@ -495,6 +559,15 @@ pub async fn user_badges(
     headers: HeaderMap,
     uri: Uri,
 ) -> Result<Response, AppError> {
+    if wants_json(&uri, &headers) {
+        // users/:id/:username/... => users#show
+        return super::users::show(
+            State(state),
+            AuthGuardian(guardian),
+            axum::extract::Path(id),
+        )
+        .await;
+    }
     let (mut conn, shell, user, id) = match admin_user(&state, &guardian, &headers, &id).await? {
         Ok(loaded) => loaded,
         Err(r) => return Ok(r),
@@ -1211,8 +1284,9 @@ pub(crate) fn wants_json(uri: &Uri, headers: &HeaderMap) -> bool {
 }
 
 /// GET /admin/users and /admin/users/list: the index's JSON, else for a
-/// page the active users' list, where the client's adminUsers and
-/// adminUsersList index routes send it.
+/// page 200 with the active users' list drawn, where the client's
+/// adminUsers and adminUsersList index routes transitionTo; admin-users.js
+/// moves the address to /admin/users/list/active.
 pub async fn users_root(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
@@ -1222,8 +1296,14 @@ pub async fn users_root(
     if wants_json(&uri, &headers) || !guardian.is_staff() {
         return super::users::index(State(state), AuthGuardian(guardian), None, uri).await;
     }
-    let base = state.config.globals.relative_url_root();
-    Ok(axum::response::Redirect::to(&format!("{base}/admin/users/list/active")).into_response())
+    users_list(
+        State(state),
+        AuthGuardian(guardian),
+        axum::extract::Path("active".to_string()),
+        headers,
+        uri,
+    )
+    .await
 }
 
 /// The users list's query params.
