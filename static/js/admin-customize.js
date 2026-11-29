@@ -3668,6 +3668,17 @@
     }
     showWords = false;
     regexpErrors();
+    // adminWatchedWords.index's replaceWith to the first action: the server
+    // drew that action at the index URL, the address follows here.
+    var words = wordsPage();
+    var index = ui().base() + "/admin/customize/watched_words";
+    if (words && location.pathname.replace(/\/$/, "") === index) {
+      history.replaceState(
+        history.state,
+        "",
+        index + "/action/" + encodeURIComponent(words.dataset.action) + location.search + location.hash
+      );
+    }
   });
 
   // --- a theme's page ---------------------------------------------------------

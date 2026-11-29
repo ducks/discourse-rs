@@ -1071,8 +1071,9 @@ pub(crate) async fn embedding_page(
 }
 
 /// GET /admin/customize/watched_words and .../action/:id as the page
-/// (adminWatchedWords). The index goes on to the first action, as its
-/// route's replaceWith does; `filter` is the route's query param, and
+/// (adminWatchedWords). The index answers 200 with the first action drawn,
+/// what its route's replaceWith lands on; admin-customize.js moves the
+/// address to that action's URL. `filter` is the route's query param, and
 /// `show_words` stands for the controller's checkbox when admin-customize.js
 /// asks for the list again.
 pub(crate) async fn watched_words_page(
@@ -1088,17 +1089,9 @@ pub(crate) async fn watched_words_page(
     let words = crate::watched_words::all(&mut conn, tagging).await?;
     let list = crate::watched_words::list_json(&mut conn, &shell.settings, &words).await?;
     let query = crate::params::parse_query(uri.query().unwrap_or(""));
-    let Some(action) = action else {
-        let first = list["actions"][0].as_str().unwrap_or("block");
-        let mut to = format!(
-            "{}/admin/customize/watched_words/action/{first}",
-            shell.site.base_path
-        );
-        if let Some(q) = uri.query() {
-            to.push('?');
-            to.push_str(q);
-        }
-        return Ok(axum::response::Redirect::to(&to).into_response());
+    let action = match action {
+        Some(a) => a,
+        None => list["actions"][0].as_str().unwrap_or("block"),
     };
     let filter = crate::params::string(&query, "filter").unwrap_or_default();
     let show_words = crate::params::string(&query, "show_words").is_some_and(|v| v == "1");

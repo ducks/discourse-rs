@@ -117,10 +117,12 @@ async fn the_watched_words_pages() {
     let db = TestDb::new().await;
     let st = admin_state(&db).await;
     let mut admin = Client::logged_in(st.clone(), "admin").await;
-    // The index goes on to the first action.
-    let (status, location) = admin.page("/admin/customize/watched_words").await;
-    assert_eq!(status, StatusCode::SEE_OTHER, "{location}");
-    assert_eq!(location, "/admin/customize/watched_words/action/block");
+    // The index answers 200 with the first action drawn (the route's
+    // replaceWith); the page's JS moves the address.
+    let (status, html) = admin.page("/admin/customize/watched_words").await;
+    assert_eq!(status, StatusCode::OK, "{html}");
+    assert!(html.contains("<div class=\"admin-contents admin-customize admin-watched-words action\" data-action=\"block\">"), "{html}");
+    assert!(html.contains("<li class=\"block\"><a class=\"active\" href=\"/admin/customize/watched_words/action/block\">Block</a></li>"), "{html}");
     sqlx::query(
         "INSERT INTO watched_words (word, action, replacement, case_sensitive, created_at, updated_at) \
          VALUES ('bad', 1, NULL, false, now(), now()), ('cat', 5, 'dog', true, now(), now())",
@@ -161,8 +163,26 @@ async fn the_watched_words_pages() {
         .await;
     assert_eq!(status, StatusCode::OK);
     assert!(body.starts_with("{\"actions\":"), "{body}");
+    // A filter on the index applies to the drawn action.
+    let (status, html) = admin.page("/admin/customize/watched_words?filter=ca").await;
+    assert_eq!(status, StatusCode::OK, "{html}");
+    assert!(html.contains("data-action=\"block\""), "{html}");
+    assert!(html.contains(
+        "<li class=\"block\"><a class=\"active\" href=\"/admin/customize/watched_words/action/block\">Block</a></li>"
+    ), "{html}");
     // Moderators see it too; anyone else gets not found.
+    sqlx::query("UPDATE users SET moderator = true WHERE username = 'user2'")
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    let mut moderator = Client::logged_in(st.clone(), "user2").await;
+    let (status, html) = moderator.page("/admin/customize/watched_words").await;
+    assert_eq!(status, StatusCode::OK, "{html}");
+    assert!(html.contains("data-action=\"block\""), "{html}");
+    assert!(html.contains("<span class=\"count\">(1)</span>"), "{html}");
     let mut user = Client::logged_in(st.clone(), "user1").await;
+    let (status, _) = user.page("/admin/customize/watched_words").await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
     let (status, _) = user
         .page("/admin/customize/watched_words/action/block")
         .await;
