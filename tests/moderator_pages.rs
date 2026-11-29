@@ -352,10 +352,10 @@ async fn the_moderator_acts_on_what_they_may_review() {
 async fn the_moderator_sees_the_admin_pages_rails_shows_them() {
     let (_db, st) = setup().await;
     let mut moderator = Client::logged_in(st, "user3").await;
-    // admin#index is admin only: the dashboard comes with the 403 the
-    // request is rescued with.
+    // admin#index is admin only, but check_xhr answers the page load with
+    // the app before ensure_admin runs.
     let (status, html) = moderator.page("/admin").await;
-    assert_eq!(status, StatusCode::FORBIDDEN);
+    assert_eq!(status, StatusCode::OK);
     assert!(html.contains("dashboard general dashboard-next"));
     for path in [
         "/admin/users/list/active",
