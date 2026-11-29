@@ -1536,8 +1536,11 @@ async fn admins_create_update_show_and_destroy_leaderboards() {
     assert_eq!(lb["period_filter_disabled"], true);
     assert_eq!(lb["from_date"], "2026-01-02");
 
-    // index
-    let (status, doc) = admin.get("/admin/plugins/gamification.json").await;
+    // index (the leaderboards route's; /admin/plugins/gamification is core's
+    // plugins#show)
+    let (status, doc) = admin
+        .get("/admin/plugins/discourse-gamification/leaderboards.json")
+        .await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(doc["gamification_recalculate_scores_remaining"], 5);
     assert_eq!(doc["gamification_leaderboards"][0]["id"], id);
@@ -1571,21 +1574,18 @@ async fn admin_endpoints_refuse_moderators_members_and_a_disabled_plugin() {
     let (db, st) = setup().await;
     exec(&db, "UPDATE users SET moderator = TRUE WHERE id = 4").await;
     let mut user1 = Client::logged_in(st.clone(), "user1").await;
-    assert_eq!(
-        user1.get("/admin/plugins/gamification.json").await.0,
-        StatusCode::NOT_FOUND
-    );
+    let index = "/admin/plugins/discourse-gamification/leaderboards.json";
+    assert_eq!(user1.get(index).await.0, StatusCode::NOT_FOUND);
     let mut moddy = Client::logged_in(st.clone(), "user2").await;
-    assert_eq!(
-        moddy.get("/admin/plugins/gamification.json").await.0,
-        StatusCode::FORBIDDEN
-    );
+    assert_eq!(moddy.get(index).await.0, StatusCode::FORBIDDEN);
+    // Core's plugins/:plugin_id answers /admin/plugins/gamification first:
+    // plugins#show, for staff.
+    let (status, doc) = moddy.get("/admin/plugins/gamification.json").await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(doc["id"], "discourse-gamification");
     let mut admin = Client::logged_in(st.clone(), "admin").await;
     set_setting(&db.pool, "discourse_gamification_enabled", 5, "f").await;
-    assert_eq!(
-        admin.get("/admin/plugins/gamification.json").await.0,
-        StatusCode::NOT_FOUND
-    );
+    assert_eq!(admin.get(index).await.0, StatusCode::NOT_FOUND);
 }
 
 #[tokio::test]

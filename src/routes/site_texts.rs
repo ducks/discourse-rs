@@ -959,8 +959,14 @@ pub async fn reseed_options(
 }
 
 /// POST /admin/customize/reseed: SeedData rewrites the seeded categories
-/// and topics.
-pub async fn reseed() -> Result<Response, AppError> {
+/// and topics. AdminConstraint: no route for anyone else.
+pub async fn reseed(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+) -> Result<Response, AppError> {
+    if let Some(r) = refuse_non_admin(&state, &guardian) {
+        return Ok(r);
+    }
     Err(Unsupported("reseeding categories and topics").into())
 }
 

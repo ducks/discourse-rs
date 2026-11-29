@@ -624,6 +624,10 @@ pub async fn toggle(
     if !guardian.is_staff() {
         return Ok(crate::routes::topics::not_found_response(&state));
     }
+    // Admin::AdminController's ensure_admin, before the service.
+    if !guardian.is_admin() {
+        return Ok(crate::routes::search::invalid_access(&state));
+    }
     let unavailable = crate::routes::topics::not_found_response(&state);
     toggle_change(&state, &guardian, &p, unavailable).await
 }
@@ -803,6 +807,10 @@ pub async fn groups(
     };
     if !guardian.is_staff() {
         return Ok(crate::routes::topics::not_found_response(&state));
+    }
+    // Admin::AdminController's ensure_admin, before the service.
+    if !guardian.is_admin() {
+        return Ok(crate::routes::search::invalid_access(&state));
     }
     let setting = params::string(&p, "setting").unwrap_or_default();
     if let Some(def) =

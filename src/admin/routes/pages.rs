@@ -343,8 +343,10 @@ pub async fn users_settings(
     headers: HeaderMap,
     uri: Uri,
 ) -> Result<Response, AppError> {
-    if let Some(r) = refuse_non_staff(&state, &guardian) {
-        return Ok(r);
+    // Admin::SiteSettingsController#index: StaffConstraint, then
+    // ensure_admin.
+    if let Some(refused) = super::config_branding::admin_only(&state, &guardian) {
+        return Ok(refused);
     }
     let filters = settings_filters(&uri);
     let mut conn = state.pool.acquire().await?;
@@ -784,7 +786,11 @@ pub async fn groups_settings(
     uri: Uri,
     body: axum::body::Bytes,
 ) -> Result<Response, AppError> {
-    if wants_json(&uri, &headers) || !guardian.is_admin() {
+    // No AdminConstraint here: StaffConstraint, then ensure_admin.
+    if let Some(refused) = super::config_branding::admin_only(&state, &guardian) {
+        return Ok(refused);
+    }
+    if wants_json(&uri, &headers) {
         return super::site_settings::index(
             State(state),
             AuthGuardian(guardian),

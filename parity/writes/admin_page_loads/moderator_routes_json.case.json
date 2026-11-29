@@ -1,0 +1,788 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE users SET moderator = true WHERE username = 'user1'"
+  ],
+  "ignore": [
+    "/responses/*/body",
+    "/jobs"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/search"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/search/all"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/groups/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/site_settings"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/analytics-and-seo"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/content"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/content/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/content/sharing"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/content/posts-and-topics"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/content/stats-and-thresholds"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/developer"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/mcp"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/mcp/clients"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/files"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/interface"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/legal"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/localization"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/login-and-authentication"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/login-and-authentication/authenticators"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/login-and-authentication/discourseconnect"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/login-and-authentication/discourse-id"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/gifs"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/navigation"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/notifications"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/rate-limits"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/onebox"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/search"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/security"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/site-admin"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/spam"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/user-defaults"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/experimental"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/trust-levels"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/group-permissions"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/logo"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/logo/og-image-preview"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/fonts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/welcome-banner"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/welcome-banner/themes-with-setting"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/design-wizard"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/colors"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/colors/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/upcoming-changes"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/category-management"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/category-management/categories"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/category-management/all"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/flags"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/flags/new"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/flags/3"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/user-fields"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/user-fields/new"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/user-fields/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/user-fields/1/edit"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/user_fields/new"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/user_fields/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/user_fields/1/edit"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/emoji/new"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/emoji/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/emoji/import"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/permalinks/new"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/permalinks/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/problem-checks"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/chat/hooks"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/chat/hooks/new"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/chat/hooks/1/edit"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-gamification/leaderboards"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-gamification/leaderboards/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/gamification"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/gamification/score_events"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/site_settings"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/site_settings/category/all_results"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/impersonate"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email/server-settings"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email/preview-digest"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email/smtp_should_reject"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email/advanced-test"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email/templates"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email/templates/user_notifications.signup"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email-logs"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email-logs/sent"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email-logs/skipped"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email-logs/bounced"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email-logs/received"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email-logs/rejected"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email-logs/incoming/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/email-logs/incoming_from_bounced/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/themes"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/components"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/theme-components"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/colors"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/colors/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/permalinks"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/embedding"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/embedding/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/themes"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/themes/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/themes/1/preview"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/themes/1/translations/en"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/themes/1/objects_setting_metadata/x"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/form-templates"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/form-templates/new"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/form-templates/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/form-templates/1/edit"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/form-templates/preview"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/themes/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/components/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/themes/1/common/scss/edit"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/themes/1/export"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/themes/1/schema/x"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/site_texts"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/site_texts/js.topic.create"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/reseed"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/robots"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/email_style"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/email_style/html"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/color_schemes"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/permalinks"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/permalinks/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard/site-traffic-explorer"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard/reports/available"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/api"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/api/keys"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/api/keys/new"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/api/keys/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/api/keys/scopes"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/api/web_hooks"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/api/web_hooks/new"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/api/web_hooks/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/api/web_hooks/1/edit"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/api/web_hook_events/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/api/web_hooks/1/events/bulk"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/backups"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/backups/logs"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/backups/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/backups/status"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/backups/upload"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/badges"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/badges/new"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/badges/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/badges/award/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/badges/types"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/about"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/about/localizations"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/customize"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/customize/themes"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/customize/components"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/customize/popular-themes"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/customize/theme-site-settings"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/user_fields"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/emoji"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/section/root"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/problem_checks"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/mcp/overview"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/mcp/access"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/mcp/capabilities"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/mcp/clients"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/mcp/clients/1"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/mcp/authorizations"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/mcp/activity"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-captcha/test"
+    },
+    {
+      "method": "GET",
+      "path": "/associated_groups"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/1/permanently_delete_check"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/poll"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/poll/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/reports"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/reports/signups"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/list"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/list/active"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/2/similar-users.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/2.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/2/user0"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/2/user0/badges"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/2/user0/tl3_requirements"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/logs"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/logs/staff_action_logs"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/logs/screened_urls"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/logs/search_logs"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/logs/search_logs/term?term=x"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/watched_words"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customize/watched_words/action/block"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dashboard/whats-new"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/whats-new"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/groups"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/solved/dashboard-support"
+    },
+    {
+      "method": "GET",
+      "path": "/tag_groups"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/logs/screened_emails"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/logs/screened_ip_addresses"
+    }
+  ]
+}

@@ -59,8 +59,10 @@ pub async fn page(
     uri: axum::http::Uri,
     headers: HeaderMap,
 ) -> Result<Response, AppError> {
-    if !guardian.is_admin() {
-        return Ok(crate::routes::topics::not_found_response(&state));
+    // No AdminConstraint on these, unlike the index: StaffConstraint, then
+    // ensure_admin.
+    if let Some(refused) = super::config_branding::admin_only(&state, &guardian) {
+        return Ok(refused);
     }
     if super::pages::wants_json(&uri, &headers) {
         return index(State(state), AuthGuardian(guardian), uri, headers).await;

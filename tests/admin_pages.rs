@@ -305,6 +305,126 @@ async fn moderators_get_the_app_for_admin_only_pages() {
     assert_eq!(status, StatusCode::NOT_FOUND);
 }
 
+/// How Rails routes a moderator to an admin route: AdminConstraint never
+/// matches (404, page or not); StaffConstraint, then an admin-only
+/// controller's ensure_admin, answers the page load with the app and the
+/// JSON with InvalidAccess.
+#[derive(Clone, Copy, Debug)]
+enum Moderator {
+    NoRoute,
+    InvalidAccess,
+}
+
+#[tokio::test]
+async fn moderators_meet_admin_routes_as_rails_routes_them() {
+    use Moderator::*;
+    let db = TestDb::new().await;
+    sqlx::query("UPDATE users SET moderator = true WHERE username = 'user1'")
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    let st = admin_state(&db).await;
+    let mut moderator = Client::logged_in(st.clone(), "user1").await;
+    let routes = [
+        // No AdminConstraint, unlike the emoji index.
+        (Method::GET, "/admin/config/emoji/new", InvalidAccess),
+        (Method::GET, "/admin/config/emoji/settings", InvalidAccess),
+        (Method::GET, "/admin/config/emoji/import", InvalidAccess),
+        // Admin::SiteSettingsController behind StaffConstraint.
+        (Method::GET, "/admin/groups/settings", InvalidAccess),
+        (Method::GET, "/admin/users/settings", InvalidAccess),
+        // chat's webhooks: StaffConstraint, Admin::AdminController.
+        (Method::GET, "/admin/plugins/chat/hooks", InvalidAccess),
+        (Method::GET, "/admin/plugins/chat/hooks/new", InvalidAccess),
+        (
+            Method::GET,
+            "/admin/plugins/chat/hooks/1/edit",
+            InvalidAccess,
+        ),
+        (Method::POST, "/admin/plugins/chat/hooks", InvalidAccess),
+        (Method::PUT, "/admin/plugins/chat/hooks/1", InvalidAccess),
+        (Method::DELETE, "/admin/plugins/chat/hooks/1", InvalidAccess),
+        (Method::POST, "/chat/admin/export/messages", InvalidAccess),
+        // gamification's leaderboard behind StaffConstraint: ensure_admin,
+        // then requires_plugin (the plugin is off here).
+        (
+            Method::GET,
+            "/admin/plugins/discourse-gamification/leaderboards/1",
+            InvalidAccess,
+        ),
+        // Admin::AdminController's ensure_admin before the service's
+        // contract.
+        (
+            Method::PUT,
+            "/admin/config/upcoming-changes/groups",
+            InvalidAccess,
+        ),
+        (
+            Method::PUT,
+            "/admin/config/upcoming-changes/toggle",
+            InvalidAccess,
+        ),
+        (Method::POST, "/admin/customize/reseed", NoRoute),
+    ];
+    for (method, path, outcome) in routes {
+        if method == Method::GET {
+            let (status, html) = moderator.page(path).await;
+            match outcome {
+                NoRoute => assert_eq!(status, StatusCode::NOT_FOUND, "{path}"),
+                InvalidAccess => {
+                    assert_eq!(status, StatusCode::OK, "{path}");
+                    assert!(
+                        html.contains("<div class=\"error-page\">"),
+                        "{path}: {html}"
+                    );
+                }
+            }
+        }
+        let (status, body) = moderator.send(method.clone(), path, "", true).await;
+        match outcome {
+            NoRoute => assert_eq!(status, StatusCode::NOT_FOUND, "{method} {path}: {body}"),
+            InvalidAccess => {
+                assert_eq!(status, StatusCode::FORBIDDEN, "{method} {path}: {body}");
+                assert!(
+                    body.contains("\"error_type\":\"invalid_access\""),
+                    "{method} {path}: {body}"
+                );
+            }
+        }
+    }
+    // check_xhr boots the app before requires_plugin, and the leaderboards
+    // route's model is empty for a moderator: their page, plugin off or on.
+    let (status, html) = moderator
+        .page("/admin/plugins/discourse-gamification/leaderboards")
+        .await;
+    assert_eq!(status, StatusCode::OK, "{html}");
+    // Core's plugins/:plugin_id answers /admin/plugins/gamification first.
+    let (status, body) = moderator
+        .send(Method::GET, "/admin/plugins/gamification.json", "", true)
+        .await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert!(body.contains("\"id\":\"discourse-gamification\""), "{body}");
+    // Rails names the export's StaffConstraint inside its defaults, so no
+    // constraint applies: ensure_admin refuses a member too, and
+    // requires_login anyone else.
+    let mut member = Client::logged_in(st.clone(), "user2").await;
+    let (status, body) = member
+        .send(Method::POST, "/chat/admin/export/messages", "", true)
+        .await;
+    assert_eq!(status, StatusCode::FORBIDDEN, "{body}");
+    assert!(body.contains("\"error_type\":\"invalid_access\""), "{body}");
+    let (status, body) = Client::anonymous(st)
+        .send(Method::POST, "/chat/admin/export/messages", "", true)
+        .await;
+    assert_eq!(status, StatusCode::FORBIDDEN, "{body}");
+    assert!(body.contains("\"error_type\":\"not_logged_in\""), "{body}");
+    // The webhooks stay not found for anyone off staff.
+    let (status, _) = member
+        .send(Method::GET, "/admin/plugins/chat/hooks", "", true)
+        .await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+}
+
 #[tokio::test]
 async fn the_mobile_view_puts_the_panel_in_the_header_menu() {
     let db = TestDb::new().await;

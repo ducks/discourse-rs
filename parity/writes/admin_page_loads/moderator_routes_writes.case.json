@@ -1,0 +1,525 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE users SET moderator = true WHERE username = 'user1'"
+  ],
+  "ignore": [
+    "/responses/*/body",
+    "/jobs",
+    "/changes"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/title"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/title/user_count"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/groups/41"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/2/penalty_history"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/2/revoke_admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/2/grant_admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/2/revoke_moderation"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/2/grant_moderation"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/2/log_out"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/2/groups"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/2/groups/41"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/sync_sso"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/impersonate"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/email/test"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/email/send-digest"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/email/handle_mail"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/email/advanced-test"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/email/templates/user_notifications.signup"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/email/templates/user_notifications.signup"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/customize/embedding"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/themes"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/themes/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/themes/1"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/themes/import"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/themes/upload_asset"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/themes/generate_key_pair"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/themes/bulk_destroy"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/themes/1/setting"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/themes/1/site-setting"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/themes/1/source"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/customize/form-templates"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/customize/form-templates/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/customize/form-templates/1"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/customize/site_texts/js.topic.create"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/customize/site_texts/js.topic.create"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/customize/site_texts/js.topic.create/dismiss_outdated"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/customize/reseed"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/customize/robots.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/customize/robots.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/customize/email_style"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/embeddable_hosts"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/embeddable_hosts/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/embeddable_hosts/1"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/color_schemes"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/color_schemes/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/color_schemes/1"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/permalinks"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/permalinks/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/permalinks/1"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/dashboard/configuration"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/dashboard/sections/x/settings/y"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/dashboard/reports/layout"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/dashboard/reports/mount"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/dashboard/reports/mount"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/api/keys"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/api/keys/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/api/keys/1"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/api/keys/1/revoke"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/api/keys/1/undo-revoke"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/api/web_hooks"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/api/web_hooks/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/api/web_hooks/1"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/api/web_hooks/1/events/1/redeliver"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/api/web_hooks/1/events/failed_redeliver"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/api/web_hooks/1/ping"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/backups"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/backups/cancel"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/backups/rollback"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/backups/readonly"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/backups/upload"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/backups/create-multipart"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/backups/complete-multipart"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/backups/abort-multipart"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/backups/batch-presign-multipart-parts"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/badges"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/badges/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/badges/1"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/badges/award/1"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/badges/badge_groupings"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/badges/preview"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/config/about"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/config/about/localizations"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/config/user_fields"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/config/user_fields/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/config/user_fields/1"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/config/emoji"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/config/emoji/x"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/config/emoji/import_preview"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/config/emoji/import_confirm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/admin_notices/1"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/problem_checks/x/ignore"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/problem_checks/x/watch"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/mcp/access/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/mcp/access/1"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/mcp/capabilities"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/mcp/capabilities/emergency-block"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/mcp/clients/1/block"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients/1/refresh"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/mcp/authorizations/1"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/groups/41/members"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/groups/41/members"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-captcha/test"
+    },
+    {
+      "method": "PUT",
+      "path": "/chat/admin/bots/2/discoverability"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/config/login-and-authentication/discourse-id/settings"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/config/login-and-authentication/discourse-id/regenerate"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/config/logo"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/config/fonts"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/config/design-wizard"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/config/upcoming-changes/groups"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/config/upcoming-changes/toggle"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/config/flags"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/config/flags/3"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/config/flags/3"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/config/flags/3/toggle"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/config/flags/3/reorder/up"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/config/permalinks"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/config/permalinks/1"
+    },
+    {
+      "method": "POST",
+      "path": "/chat/admin/export/messages"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/chat/hooks"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/chat/hooks/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/chat/hooks/1"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/gamification/leaderboard"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/gamification/leaderboard/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/gamification/leaderboard/1"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/gamification/recalculate-scores"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/gamification/score_events"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/gamification/score_events"
+    }
+  ]
+}

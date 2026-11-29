@@ -235,14 +235,40 @@ async fn incoming(
     })
 }
 
-/// AdminConstraint and requires_plugin: a 404 for anyone but admins, or
-/// with chat off.
+/// The webhooks routes' StaffConstraint (not found), Admin::AdminController's
+/// ensure_admin (invalid access), then requires_plugin (not found).
 async fn admin_gate(
     state: &AppState,
     guardian: &Guardian,
     settings: &SiteSettings,
 ) -> Result<Option<Response>, AppError> {
-    if !guardian.is_admin() || !crate::plugins::chat::enabled(settings)? {
+    if !guardian.is_staff() {
+        return Ok(Some(super::topics::not_found_response(state)));
+    }
+    if !guardian.is_admin() {
+        return Ok(Some(super::search::invalid_access(state)));
+    }
+    if !crate::plugins::chat::enabled(settings)? {
+        return Ok(Some(super::topics::not_found_response(state)));
+    }
+    Ok(None)
+}
+
+/// POST /chat/admin/export/messages has no constraint (Rails names the
+/// StaffConstraint inside the namespace's defaults): requires_login,
+/// ensure_admin, then requires_plugin.
+async fn export_gate(
+    state: &AppState,
+    guardian: &Guardian,
+    settings: &SiteSettings,
+) -> Result<Option<Response>, AppError> {
+    if guardian.user_id().is_none() {
+        return Ok(Some(super::login_required::not_logged_in(state)));
+    }
+    if !guardian.is_admin() {
+        return Ok(Some(super::search::invalid_access(state)));
+    }
+    if !crate::plugins::chat::enabled(settings)? {
         return Ok(Some(super::topics::not_found_response(state)));
     }
     Ok(None)
@@ -441,6 +467,7 @@ async fn begin_write(
     headers: &HeaderMap,
     uri: &Uri,
     body: &Bytes,
+    export: bool,
 ) -> Result<Result<(SiteSettings, Map<String, Value>), Response>, AppError> {
     let p = params::parse(uri.query(), headers, body);
     let pairs: Vec<(String, String)> = p
@@ -449,7 +476,12 @@ async fn begin_write(
         .collect();
     let mut conn = state.pool.acquire().await?;
     let settings = load_settings(state, &mut conn).await?;
-    if let Some(r) = admin_gate(state, guardian, &settings).await? {
+    let refused = if export {
+        export_gate(state, guardian, &settings).await?
+    } else {
+        admin_gate(state, guardian, &settings).await?
+    };
+    if let Some(r) = refused {
         return Ok(Err(r));
     }
     if !csrf_ok(state, headers, &pairs, uri.path(), method.as_str()) {
@@ -489,11 +521,11 @@ pub async fn create(
     uri: Uri,
     body: Bytes,
 ) -> Result<Response, AppError> {
-    let (settings, p) = match begin_write(&state, &guardian, &method, &headers, &uri, &body).await?
-    {
-        Ok(begun) => begun,
-        Err(r) => return Ok(r),
-    };
+    let (settings, p) =
+        match begin_write(&state, &guardian, &method, &headers, &uri, &body, false).await? {
+            Ok(begun) => begun,
+            Err(r) => return Ok(r),
+        };
     let Some(name) = require(&p, "name") else {
         return Ok(super::accounts::param_missing("name"));
     };
@@ -547,7 +579,8 @@ pub async fn update(
     uri: Uri,
     body: Bytes,
 ) -> Result<Response, AppError> {
-    let (_, p) = match begin_write(&state, &guardian, &method, &headers, &uri, &body).await? {
+    let (_, p) = match begin_write(&state, &guardian, &method, &headers, &uri, &body, false).await?
+    {
         Ok(begun) => begun,
         Err(r) => return Ok(r),
     };
@@ -610,7 +643,7 @@ pub async fn destroy(
     uri: Uri,
     body: Bytes,
 ) -> Result<Response, AppError> {
-    if let Err(r) = begin_write(&state, &guardian, &method, &headers, &uri, &body).await? {
+    if let Err(r) = begin_write(&state, &guardian, &method, &headers, &uri, &body, false).await? {
         return Ok(r);
     }
     let id = crate::ruby::to_i(strip_format(&id));
@@ -635,7 +668,7 @@ pub async fn export_messages(
     uri: Uri,
     body: Bytes,
 ) -> Result<Response, AppError> {
-    if let Err(r) = begin_write(&state, &guardian, &method, &headers, &uri, &body).await? {
+    if let Err(r) = begin_write(&state, &guardian, &method, &headers, &uri, &body, true).await? {
         return Ok(r);
     }
     let user_id = guardian.user_id().unwrap_or(0);
