@@ -427,7 +427,7 @@ async fn the_emoji_pages() {
         .send(Method::GET, "/admin/config/emoji/new", "", true)
         .await;
     assert_eq!((status, body.as_str()), (StatusCode::OK, "[]"));
-    // AdminConstraint: not found for anyone else.
+    // StaffConstraint: not found for anyone off staff.
     let mut user = Client::logged_in(st, "user1").await;
     let (status, _) = user.page("/admin/config/emoji/settings").await;
     assert_eq!(status, StatusCode::NOT_FOUND);

@@ -338,31 +338,24 @@ async fn index_json(
     }))
 }
 
-/// GET /admin/plugins/gamification(.json): the index document; the page
-/// is the plugin's admin page.
+/// GET /admin/plugins/gamification(.json): core's `plugins/:plugin_id` matches
+/// it ahead of the plugin's route (Rails answers it with plugins#show, whose
+/// escape hatch finds discourse-gamification), page or JSON, so the
+/// plugin's index action is unreachable.
 pub async fn admin_index(
     State(state): State<AppState>,
     auth: AuthGuardian,
     headers: HeaderMap,
     uri: Uri,
 ) -> Result<Response, AppError> {
-    if crate::admin::routes::email::html_request(&uri, &headers) {
-        return crate::admin::routes::plugins::show(
-            State(state),
-            auth,
-            Path(vec![("plugin_id".into(), "gamification".into())]),
-            headers,
-            uri,
-        )
-        .await;
-    }
-    let guardian = auth.0;
-    let mut conn = state.pool.acquire().await?;
-    let settings = load_settings(&state, &mut conn).await?;
-    if let Some(r) = admin_gate(&state, &guardian, &settings).await? {
-        return Ok(r);
-    }
-    Ok(Json(index_json(&state, &mut conn, &guardian, &settings).await?).into_response())
+    crate::admin::routes::plugins::show(
+        State(state),
+        auth,
+        Path(vec![("plugin_id".into(), "gamification".into())]),
+        headers,
+        uri,
+    )
+    .await
 }
 
 /// GET /admin/plugins/discourse-gamification/leaderboards(.json): the index
@@ -383,7 +376,9 @@ pub async fn admin_leaderboards(
             Json(index_json(&state, &mut conn, &guardian, &settings).await?).into_response(),
         );
     }
-    if !guardian.is_staff() || !plugin::enabled(&settings)? {
+    // check_xhr boots the app for staff before requires_plugin, and the
+    // route's model is empty for a moderator whatever the plugin's state.
+    if !guardian.is_staff() || (guardian.is_admin() && !plugin::enabled(&settings)?) {
         return Ok(super::topics::not_found_response(&state));
     }
     let leaderboards = if guardian.is_admin() {
@@ -417,7 +412,15 @@ pub async fn admin_leaderboard(
     let settings = load_settings(&state, &mut conn).await?;
     let html = crate::admin::routes::email::html_request(&uri, &headers);
     if html {
-        if !guardian.is_staff() || !plugin::enabled(&settings)? {
+        if !guardian.is_staff() {
+            return Ok(super::topics::not_found_response(&state));
+        }
+        // The edit route reads the leaderboards route's model, which is
+        // empty for a moderator: the app with the route's error.
+        if !guardian.is_admin() {
+            return Ok(super::search::invalid_access(&state));
+        }
+        if !plugin::enabled(&settings)? {
             return Ok(super::topics::not_found_response(&state));
         }
     } else if let Some(r) = admin_gate(&state, &guardian, &settings).await? {
