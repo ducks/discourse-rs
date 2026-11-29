@@ -12,7 +12,7 @@ are in the script's header.
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
 - **Refusals: 1800 distinct `Unsupported` messages** at 2113 sites
   (plus 33 sites with a computed message)
-- Write cases: 3699, 9 not_yet, 276 with ignored fields
+- Write cases: 3700, 9 not_yet, 277 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 671 covered, 587 recordable,
   263 needs-harness, 350 unported (1871 in 91 sections)
@@ -232,6 +232,7 @@ Messages are distinct within an area; the total counts each text once.
 | readonly | 15 | 0 | 0 | 0 |
 | review | 115 | 0 | 1 | 0 |
 | robots | 3 | 0 | 0 | 0 |
+| routing | 1 | 0 | 1 | 0 |
 | s3_backups | 4 | 0 | 2 | 0 |
 | s3_direct_uploads | 6 | 0 | 2 | 0 |
 | s3_uploads | 7 | 0 | 0 | 0 |
@@ -267,7 +268,7 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 0 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3699** | **9** | **276** | **129** |
+| **All** | **3700** | **9** | **277** | **129** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 
