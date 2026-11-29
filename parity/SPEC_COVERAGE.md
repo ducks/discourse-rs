@@ -50,7 +50,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | TopicsController#status | 14 | 4 | 0 | 11 |
 | TopicsController#destroy | 5 | 1 | 0 | 6 |
 | TopicsController#timings | 5 | 1 | 1 | 0 |
-| TopicsController#show | 107 | 45 | 40 | 22 |
+| TopicsController#show | 153 | 0 | 40 | 21 |
 | ListController#private_messages* | 5 | 13 | 0 | 6 |
 | PostActionsController#destroy | 5 | 2 | 0 | 0 |
 | PostActionsController#create | 9 | 11 | 0 | 0 |
@@ -133,7 +133,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | PresenceController#get | 2 | 0 | 1 | 0 |
 | Quotes (QuotedPost, PostAlerter, CookedPostProcessor) | 12 | 21 | 1 | 0 |
 | PostAlerter (links, mentions, the job's options) | 36 | 12 | 2 | 13 |
-| **All (92 sections)** | **671** | **587** | **263** | **350** |
+| **All (92 sections)** | **717** | **542** | **263** | **349** |
 
 ## Cases added from this inventory
 
@@ -172,6 +172,15 @@ show_deleted_topic_detailed_404.
 
 The 26 that differed when they were added have since been fixed, each on
 its own branch (`git log --merges --grep fix/`), so all 100 match.
+
+The TopicsController#show batch added 13 more. 6 matched as added:
+show_link_counts_unlisted_source, show_link_counts_hidden_post,
+show_linkbacks_hidden_whisper_sources_staff, show_mentioned_user_status,
+show_hidden_first_post_meta_admin, show_hidden_reply_crawler_meta. The 7
+that differed (show_detailed_404_anonymous, show_detailed_404_allowed,
+show_detailed_404_moderator, show_detailed_404_admin,
+show_linkbacks_hidden_whisper_sources, show_hidden_first_post_crawler_meta,
+show_hidden_first_post_reply_meta) were fixed on the same branch.
 
 ## PostsController#create
 
@@ -415,16 +424,16 @@ its own branch (`git log --merges --grep fix/`), so all 100 match.
 | Line | Scenario | Class | Case / note |
 |---|---|---|---|
 | 3433 | topic not allowed (detailed_404 on) -> 403 | covered | show_deleted_topic_detailed_404 (new, matches: the staff category's topic as user1) |
-| 3456 | allowed to a group > descriptive error with group name | unported | Unsupported("detailed_404 for a topic a group gives access to"): not_in_group with the serialized group |
+| 3456 | allowed to a group > descriptive error with group name | covered | show_detailed_404_anonymous (new, differed: the not_in_group 403 was refused, fixed) |
 | 3466 | renders canonicals (HTML, Cache-Control) | needs-harness | header/HTML-structure assertions |
 | 3474 | 301 even if slug param does not match (/t/:id.json?slug=x, /t/:slug.json) | covered | show_slug_param_mismatch (GET; port ignores ?slug=) |
 | 3494 | shows a topic correctly | covered | golden: GET /t/parity-fixture-replies-and-posters/35.json |
 | 3499 | PM tag descriptions hidden from viewer who can't see PM tags | covered | show_pm_tags_hidden (settings tagging/pm_tags_allowed_for_groups, setup topic_tags on 42, user0) |
 | 3515 | tags restricted to inaccessible categories hidden | covered | show_restricted_tags (setup category_tags tag->cat 3 on topic 38) |
 | 3548 | links from hidden posts not exposed | unported | Unsupported("topic links with clicks"), hidden posts |
-| 3589 | link_counts from unlisted topics hidden | recordable | no case yet: the topic view computes link_counts now (src/topics/view/mod.rs) (was: post link counts (README Unsupported)) |
-| 3632 | linkbacks from hidden or whisper source posts not exposed to non-staff | recordable | show_linkbacks_hidden_whisper_sources (settings whispers_allowed_groups, setup topic_links reflection rows from a hidden post and a whisper post to post on 35, GET 35.json anon); port link_counts query (src/topics/view/mod.rs:3560) does not filter by source post hidden/post_type, would diverge |
-| 3684 | hidden post link counts hidden | recordable | no case yet: the topic view computes link_counts now (src/topics/view/mod.rs) (was: hidden posts, link counts) |
+| 3589 | link_counts from unlisted topics hidden | covered | show_link_counts_unlisted_source (new, matches) |
+| 3632 | linkbacks from hidden or whisper source posts not exposed to non-staff | covered | show_linkbacks_hidden_whisper_sources (new, differed: link_counts lacked the target post type and hidden filters, fixed), show_linkbacks_hidden_whisper_sources_staff (new, matches) |
+| 3684 | hidden post link counts hidden | covered | show_link_counts_hidden_post (new, matches) |
 | 3743 | blank-slug topic | unported | Unsupported("topics without a stored slug (Slug.for)") |
 | 3752 | over-range page redirects to last page | covered | show_page_over_range (GET 35.json?page=2) |
 | 3757 | over-range page to last multi-page page | needs-harness | 25 fabricated posts |
@@ -466,7 +475,10 @@ its own branch (`git log --merges --grep fix/`), so all 100 match.
 | 4208-4264 | detailed_404 off > moderator (x9) | covered | show_deleted_moderator (new, matches: setup makes user3 a moderator; deleted topic 200, staff category 200) |
 | 4208-4264 | detailed_404 off > admin (x9) | covered | show_deleted_topic_staff (new, matches), show_deleted_reply_staff (new, matches) |
 | 4208-4264 | detailed_404 on > normal user (x9) | covered | show_deleted_topic_detailed_404 (new, matches: deleted topic 410, staff category 403, the page too) |
-| 4208-4264 | detailed_404 on > anonymous/allowed/moderator/admin (x36) | recordable | show_detailed_404_anonymous and the like (settings detailed_404; anonymous: deleted 410, secure 403, message 403 not_logged_in) |
+| 4208-4264 | detailed_404 on > anonymous json (x9) | covered | show_detailed_404_anonymous (new, differed: the group-access topic was refused and a slug-only URL redirected to a topic the viewer can't see, fixed) |
+| 4208-4264 | detailed_404 on > allowed user (x9) | covered | show_detailed_404_allowed (new, differed: the page title lacked the category, the group-access topic was refused, fixed) |
+| 4208-4264 | detailed_404 on > moderator (x9) | covered | show_detailed_404_moderator (new, differed: page title, group-access topic, slug-only redirect, fixed) |
+| 4208-4264 | detailed_404 on > admin (x9) | covered | show_detailed_404_admin (new, differed: the page title lacked the category, fixed) |
 | 4208-4264 | detailed_404 on > anonymous login required (x9, 302) | covered | show_login_required (login check precedes detailed_404) |
 | 4493 | does not record a topic view | needs-harness | Rails view tracking is deferred (Scheduler::Defer) |
 | 4497 | records incoming link for invalid post_number | needs-harness | deferred IncomingLink |
@@ -502,7 +514,7 @@ its own branch (`git log --merges --grep fix/`), so all 100 match.
 | 4985 | no incoming link without referer | needs-harness | deferred IncomingLink |
 | 4990 | very long referer | needs-harness | deferred IncomingLink |
 | 5009 | enable_user_status off > no mentions | covered | golden: GET /t/.../35.json (no mentioned_users key) |
-| 5021 | enable_user_status > mentions with status | recordable | no case yet: ported in 4936de58 (was: Unsupported("user status on BasicUserSerializer")) |
+| 5021 | enable_user_status > mentions with status | covered | show_mentioned_user_status (new, matches) |
 | 5042 | enable_user_status > empty mentioned_users without mentions | covered | show_user_status_no_mentions (setting only; port omits mentioned_users) |
 | 5053 | enable_user_status > unknown user mentioned -> empty | covered | show_user_status_no_mentions |
 | 5067 | escaped fragment off > app layout | needs-harness | HTML layout assertions |
@@ -512,10 +524,10 @@ its own branch (`git log --merges --grep fix/`), so all 100 match.
 | 5129 | clear_notifications via header | covered | show_clear_notifications_header (Discourse-Clear-Notifications header, marks a seeded notification read) |
 | 5145 | no read only header by default | needs-harness | response headers not compared |
 | 5151 | readonly header when site read only | needs-harness | readonly mode + headers |
-| 5181, 5188 | hidden first post > not leaked in crawler meta description (topic page, visible reply /2) (x2) | recordable | show_hidden_first_post_crawler_meta (setup UPDATE posts SET hidden=true on post 1 of 35, topics.excerpt kept; HTML GET /t/.../35 and /35/2 with User-Agent Googlebot, extract meta description); port uses topics.excerpt for description (src/routes/topics.rs:822), likely leaks |
-| 5196 | hidden first post > not leaked in regular HTML description for a visible reply | recordable | fold into show_hidden_first_post_crawler_meta (same setup, HTML GET /35/2 without bot UA) |
-| 5203 | hidden first post > excerpt included for a viewer who can see hidden posts | recordable | show_hidden_first_post_meta_admin (same setup, user admin, HTML GET, extract meta description) |
-| 5236 | hidden reply > crawler metadata keeps first post excerpt, not hidden reply | recordable | show_hidden_reply_crawler_meta (setup hide post 2 of 35, HTML GET /35/2 with Googlebot UA, extract meta description and body text) |
+| 5181, 5188 | hidden first post > not leaked in crawler meta description (topic page, visible reply /2) (x2) | covered | show_hidden_first_post_crawler_meta (new, differed: the description came from the stored excerpt and the first shown post, fixed) |
+| 5196 | hidden first post > not leaked in regular HTML description for a visible reply | covered | show_hidden_first_post_reply_meta (new, differed as above, fixed; compares the meta tags and any first post text, not the reply's occurrences: the port renders the posts server side where Rails preloads JSON) |
+| 5203 | hidden first post > excerpt included for a viewer who can see hidden posts | covered | show_hidden_first_post_meta_admin (new, matches) |
+| 5236 | hidden reply > crawler metadata keeps first post excerpt, not hidden reply | covered | show_hidden_reply_crawler_meta (new, matches) |
 | 5247 | image-only topic meta description | needs-harness | HTML meta assertion, upload fixture |
 | 5267 | image cdn url for schema markup | needs-harness | CDN config |
 | 5279 | suggested topics only on last chunk | needs-harness | stub_const CHUNK_SIZE |

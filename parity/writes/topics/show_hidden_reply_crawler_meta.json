@@ -1,0 +1,39 @@
+{
+  "name": "show_hidden_reply_crawler_meta",
+  "user": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-replies-and-posters/35/2",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": "",
+        "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:21:27.494801",
+  "transaction_started_at": "2026-11-29T20:21:26.803181",
+  "responses": [
+    {
+      "status": 200,
+      "body": "description|First post of a topic with several repliers, long enough to be a real post body for the excerpt.\nFirst post of a topic with several repliers\nFirst post of a topic with several repliers"
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE posts SET hidden = TRUE, hidden_at = '2026-10-01 11:00:00', hidden_reason_id = 1 WHERE id = 36"
+  ],
+  "extract": [
+    "<meta (?:name|property)=\"((?:og:|twitter:)?description)\" content=\"([^\"]*)\"",
+    "(First post of a topic with several repliers)",
+    "(Reply one from user1, also long enough)"
+  ],
+  "recorded_from": {
+    "case": "cc5c6dc6bea5d3a0852369b02adde51a502a1c12646f5a2cd9fbae7f975cef7c",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

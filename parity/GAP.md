@@ -7,21 +7,21 @@ are in the script's header.
 
 ## Headline
 
-- **Rails request-spec scenarios covered by a parity case: 623 of ~11123 (5.6%)**
+- **Rails request-spec scenarios covered by a parity case: 669 of ~11123 (6.0%)**
   (474 request-spec files in core and bundled plugins; 1773 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1800 distinct `Unsupported` messages** at 2113 sites
+- **Refusals: 1799 distinct `Unsupported` messages** at 2112 sites
   (plus 33 sites with a computed message)
-- Write cases: 3699, 9 not_yet, 276 with ignored fields
+- Write cases: 3712, 9 not_yet, 277 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
-- Inventoried request-spec scenarios: 671 covered, 587 recordable,
-  263 needs-harness, 350 unported (1871 in 91 sections)
+- Inventoried request-spec scenarios: 717 covered, 542 recordable,
+  263 needs-harness, 349 unported (1871 in 91 sections)
 
 ## Refusals by area
 
 | Area | Sites | Messages |
 |---|---|---|
-| src/routes | 477 | 404 |
+| src/routes | 476 | 403 |
 | src/admin | 151 | 134 |
 | src/email | 120 | 110 |
 | src/users | 102 | 96 |
@@ -132,7 +132,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2113** | **1800** |
+| **All** | **2112** | **1799** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -255,7 +255,7 @@ Messages are distinct within an area; the total counts each text once.
 | topic_links | 2 | 0 | 0 | 0 |
 | topic_og_image | 4 | 0 | 1 | 0 |
 | topic_print | 5 | 0 | 0 | 0 |
-| topics | 226 | 0 | 15 | 16 |
+| topics | 239 | 0 | 16 | 17 |
 | topic_timers | 95 | 0 | 11 | 0 |
 | topic_voting | 63 | 0 | 2 | 4 |
 | uploads | 18 | 0 | 0 | 0 |
@@ -267,16 +267,16 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 0 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3699** | **9** | **276** | **129** |
+| **All** | **3712** | **9** | **277** | **130** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 
 | Class | Scenarios |
 |---|---|
-| covered | 671 |
-| recordable | 587 |
+| covered | 717 |
+| recordable | 542 |
 | needs-harness | 263 |
-| unported | 350 |
+| unported | 349 |
 | **All** | **1871** |
 
 ## Request specs by inventory
@@ -324,7 +324,7 @@ inventory's scenarios; the inventory covers chosen actions, not whole files):
 | spec/requests/static_controller_spec.rb | 77 | 21 | 0 |
 | spec/requests/stylesheets_controller_spec.rb | 14 | 14 | 0 |
 | spec/requests/tags_controller_spec.rb | 226 | 62 | 42 |
-| spec/requests/topics_controller_spec.rb | 374 | 262 | 131 |
+| spec/requests/topics_controller_spec.rb | 374 | 262 | 177 |
 | spec/requests/uploads_controller_spec.rb | 152 | 84 | 29 |
 | spec/requests/user_actions_controller_spec.rb | 31 | 20 | 4 |
 | spec/requests/user_avatars_controller_spec.rb | 21 | 2 | 0 |

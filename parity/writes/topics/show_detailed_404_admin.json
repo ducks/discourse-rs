@@ -1,0 +1,506 @@
+{
+  "name": "show_detailed_404_admin",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-replies-and-posters/35",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/a-topic-in-the-secure-category/9801",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-pm-user1-to-user0/42",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-deleted-topic/40",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/a-deleted-topic-in-the-secure-category/9802",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/a-deleted-message-from-user1-to-user2/9803",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/garbage-slug/99999",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/a-topic-in-the-accessible-category/9804",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/a-topic-in-the-secure-category",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:21:05.155669",
+  "transaction_started_at": "2026-11-29T20:21:02.309423",
+  "responses": [
+    {
+      "status": 200,
+      "body": "Parity fixture: replies and posters - General - Discourse"
+    },
+    {
+      "status": 200,
+      "body": "A topic in the secure category - Secure - Discourse"
+    },
+    {
+      "status": 200,
+      "body": "Parity fixture: PM user1 to user0 - Discourse"
+    },
+    {
+      "status": 200,
+      "body": "Parity fixture: deleted topic - General - Discourse"
+    },
+    {
+      "status": 200,
+      "body": "A deleted topic in the secure category - Secure - Discourse"
+    },
+    {
+      "status": 200,
+      "body": "A deleted message from user1 to user2 - Discourse"
+    },
+    {
+      "status": 404,
+      "body": "Page Not Found - Discourse\nOops! That page doesn’t exist or is private."
+    },
+    {
+      "status": 200,
+      "body": "A topic in the accessible category - Accessible - Discourse"
+    },
+    {
+      "status": 301,
+      "body": ""
+    }
+  ],
+  "changes": {
+    "topic_users": {
+      "inserted": [
+        {
+          "id": 55,
+          "liked": false,
+          "posted": false,
+          "user_id": 1,
+          "topic_id": 9801,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-11-29T20:21:08.370744",
+          "first_visited_at": "2026-11-29T20:21:08.370744",
+          "cleared_pinned_at": null,
+          "notification_level": 1,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": null,
+          "notifications_reason_id": null,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": null
+        },
+        {
+          "id": 56,
+          "liked": false,
+          "posted": false,
+          "user_id": 1,
+          "topic_id": 42,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-11-29T20:21:08.740484",
+          "first_visited_at": "2026-11-29T20:21:08.740484",
+          "cleared_pinned_at": null,
+          "notification_level": 1,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": null,
+          "notifications_reason_id": null,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": null
+        },
+        {
+          "id": 57,
+          "liked": false,
+          "posted": false,
+          "user_id": 1,
+          "topic_id": 40,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-11-29T20:21:09.101734",
+          "first_visited_at": "2026-11-29T20:21:09.101734",
+          "cleared_pinned_at": null,
+          "notification_level": 1,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": null,
+          "notifications_reason_id": null,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": null
+        },
+        {
+          "id": 58,
+          "liked": false,
+          "posted": false,
+          "user_id": 1,
+          "topic_id": 9802,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-11-29T20:21:09.461512",
+          "first_visited_at": "2026-11-29T20:21:09.461512",
+          "cleared_pinned_at": null,
+          "notification_level": 1,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": null,
+          "notifications_reason_id": null,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": null
+        },
+        {
+          "id": 59,
+          "liked": false,
+          "posted": false,
+          "user_id": 1,
+          "topic_id": 9803,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-11-29T20:21:09.797178",
+          "first_visited_at": "2026-11-29T20:21:09.797178",
+          "cleared_pinned_at": null,
+          "notification_level": 1,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": null,
+          "notifications_reason_id": null,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": null
+        },
+        {
+          "id": 60,
+          "liked": false,
+          "posted": false,
+          "user_id": 1,
+          "topic_id": 9804,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-11-29T20:21:10.337492",
+          "first_visited_at": "2026-11-29T20:21:10.337492",
+          "cleared_pinned_at": null,
+          "notification_level": 1,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": null,
+          "notifications_reason_id": null,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": null
+        }
+      ],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 37,
+            "liked": false,
+            "posted": true,
+            "user_id": 1,
+            "topic_id": 35,
+            "bookmarked": false,
+            "last_posted_at": "2026-11-23T20:53:08.833506",
+            "last_visited_at": "2026-11-23T20:53:08.83627",
+            "first_visited_at": "2026-11-23T20:53:08.83627",
+            "cleared_pinned_at": null,
+            "notification_level": 2,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 4,
+            "notifications_reason_id": 4,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-11-23T20:53:08.872702"
+          },
+          "after": {
+            "id": 37,
+            "liked": false,
+            "posted": true,
+            "user_id": 1,
+            "topic_id": 35,
+            "bookmarked": false,
+            "last_posted_at": "2026-11-23T20:53:08.833506",
+            "last_visited_at": "2026-11-29T20:21:07.930089",
+            "first_visited_at": "2026-11-23T20:53:08.83627",
+            "cleared_pinned_at": null,
+            "notification_level": 2,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 4,
+            "notifications_reason_id": 4,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-11-23T20:53:08.872702"
+          }
+        }
+      ]
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "ezACHBZpCbDGBIDiXynI1ODUf1Y=",
+            "created_at": "2026-11-29T20:21:03.625433",
+            "rotated_at": "2026-11-29T20:21:03.618554",
+            "updated_at": "2026-11-29T20:21:03.625433",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "ezACHBZpCbDGBIDiXynI1ODUf1Y=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-11-29T20:21:05.197129",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "ezACHBZpCbDGBIDiXynI1ODUf1Y=",
+            "created_at": "2026-11-29T20:21:03.625433",
+            "rotated_at": "2026-11-29T20:21:03.618554",
+            "updated_at": "2026-11-29T20:21:03.625433",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "ezACHBZpCbDGBIDiXynI1ODUf1Y=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_stats": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "user_id": 1,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:07:59.663488",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 1,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:07:59.53259",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 6,
+            "first_unread_pm_at": "2026-11-03T05:07:59.53259",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": "2026-11-23T20:53:08.716971",
+            "reset_bounce_score_after": null
+          },
+          "after": {
+            "user_id": 1,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:07:59.663488",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 2,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:07:59.53259",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 6,
+            "first_unread_pm_at": "2026-11-03T05:07:59.53259",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": "2026-11-23T20:53:08.716971",
+            "reset_bounce_score_after": null
+          }
+        }
+      ]
+    },
+    "user_visits": {
+      "inserted": [
+        {
+          "id": 4,
+          "mobile": false,
+          "user_id": 1,
+          "time_read": 0,
+          "posts_read": 0,
+          "visited_at": "2026-11-29"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "users": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 1,
+            "name": "Admin",
+            "admin": true,
+            "title": null,
+            "views": 0,
+            "active": true,
+            "locale": null,
+            "staged": false,
+            "approved": true,
+            "username": "admin",
+            "moderator": false,
+            "created_at": "2026-11-03T05:07:59.531425",
+            "flag_level": 0,
+            "ip_address": "127.0.0.1",
+            "updated_at": "2026-11-23T20:53:11.158567",
+            "approved_at": "2026-11-03T05:07:59.903079",
+            "trust_level": 4,
+            "last_seen_at": "2026-11-23T20:53:28.16989",
+            "suspended_at": null,
+            "date_of_birth": null,
+            "first_seen_at": "2026-11-23T20:53:28.16989",
+            "silenced_till": null,
+            "approved_by_id": -1,
+            "flair_group_id": null,
+            "last_posted_at": "2026-11-23T20:53:11.044536",
+            "suspended_till": null,
+            "username_lower": "admin",
+            "last_emailed_at": null,
+            "primary_group_id": null,
+            "previous_visit_at": null,
+            "secure_identifier": null,
+            "uploaded_avatar_id": null,
+            "seen_notification_id": 0,
+            "last_seen_reviewable_id": null,
+            "registration_ip_address": null,
+            "required_fields_version": null,
+            "group_locked_trust_level": null,
+            "manual_locked_trust_level": null
+          },
+          "after": {
+            "id": 1,
+            "name": "Admin",
+            "admin": true,
+            "title": null,
+            "views": 0,
+            "active": true,
+            "locale": null,
+            "staged": false,
+            "approved": true,
+            "username": "admin",
+            "moderator": false,
+            "created_at": "2026-11-03T05:07:59.531425",
+            "flag_level": 0,
+            "ip_address": "127.0.0.1",
+            "updated_at": "2026-11-23T20:53:11.158567",
+            "approved_at": "2026-11-03T05:07:59.903079",
+            "trust_level": 4,
+            "last_seen_at": "2026-11-29T20:21:07.910003",
+            "suspended_at": null,
+            "date_of_birth": null,
+            "first_seen_at": "2026-11-23T20:53:28.16989",
+            "silenced_till": null,
+            "approved_by_id": -1,
+            "flair_group_id": null,
+            "last_posted_at": "2026-11-23T20:53:11.044536",
+            "suspended_till": null,
+            "username_lower": "admin",
+            "last_emailed_at": null,
+            "primary_group_id": null,
+            "previous_visit_at": "2026-11-23T20:53:28.16989",
+            "secure_identifier": null,
+            "uploaded_avatar_id": null,
+            "seen_notification_id": 0,
+            "last_seen_reviewable_id": null,
+            "registration_ip_address": null,
+            "required_fields_version": null,
+            "group_locked_trust_level": null,
+            "manual_locked_trust_level": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    [
+      "refresh_latest_new_feature",
+      {}
+    ]
+  ],
+  "next_ids": {
+    "topic_users": 55,
+    "user_visits": 4
+  },
+  "settings": {
+    "detailed_404": true
+  },
+  "setup": [
+    "INSERT INTO groups (id, name, user_count, public_admission, created_at, updated_at) VALUES (9801, 'allowed_group', 1, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9802, 'accessible_group', 0, TRUE, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at, notification_level) VALUES (9801, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00', 2)",
+    "INSERT INTO categories (id, name, name_lower, slug, color, text_color, user_id, read_restricted, created_at, updated_at) VALUES (9801, 'Secure', 'secure', 'secure', '0088CC', 'FFFFFF', 1, TRUE, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9802, 'Accessible', 'accessible', 'accessible', '0088CC', 'FFFFFF', 1, TRUE, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO category_groups (id, category_id, group_id, permission_type, created_at, updated_at) VALUES (9801, 9801, 9801, 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9802, 9802, 9802, 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO topics (id, title, fancy_title, slug, user_id, last_post_user_id, archetype, category_id, created_at, updated_at, bumped_at, last_posted_at, posts_count, highest_post_number, visible, deleted_at, deleted_by_id) VALUES (9801, 'A topic in the secure category', 'A topic in the secure category', 'a-topic-in-the-secure-category', 2, 2, 'regular', 9801, '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, 1, TRUE, NULL, NULL), (9802, 'A deleted topic in the secure category', 'A deleted topic in the secure category', 'a-deleted-topic-in-the-secure-category', 2, 2, 'regular', 9801, '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, 1, TRUE, '2026-10-02 10:00:00', 1), (9803, 'A deleted message from user1 to user2', 'A deleted message from user1 to user2', 'a-deleted-message-from-user1-to-user2', 3, 3, 'private_message', NULL, '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, 1, TRUE, '2026-10-02 10:00:00', 1), (9804, 'A topic in the accessible category', 'A topic in the accessible category', 'a-topic-in-the-accessible-category', 2, 2, 'regular', 9802, '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, 1, TRUE, NULL, NULL)",
+    "INSERT INTO posts (id, user_id, topic_id, post_number, raw, cooked, created_at, updated_at, sort_order, last_version_at) VALUES (9801, 2, 9801, 1, 'The first post of the secure topic, long enough.', '<p>The first post of the secure topic, long enough.</p>', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, '2026-10-01 10:00:00'), (9802, 2, 9802, 1, 'The first post of the deleted secure topic.', '<p>The first post of the deleted secure topic.</p>', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, '2026-10-01 10:00:00'), (9803, 3, 9803, 1, 'The first post of the deleted message.', '<p>The first post of the deleted message.</p>', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, '2026-10-01 10:00:00'), (9804, 2, 9804, 1, 'The first post of the accessible topic.', '<p>The first post of the accessible topic.</p>', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, '2026-10-01 10:00:00')",
+    "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (3, 9803, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (4, 9803, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+  ],
+  "extract": [
+    "<title>([^<]*)</title>",
+    "<h1 class=\"title\">([^<]*)</h1>"
+  ],
+  "recorded_from": {
+    "case": "0c5b012ffe6f40d0424fb65825027ab692fe4fd4c996ffeb17a6d3a651543664",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

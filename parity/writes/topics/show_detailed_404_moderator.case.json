@@ -1,0 +1,95 @@
+{
+  "user": "user3",
+  "settings": {
+    "detailed_404": true
+  },
+  "setup": [
+    "UPDATE users SET moderator = true WHERE id = 5",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at, notification_level) VALUES (2, 5, '2026-10-01 10:00:00', '2026-10-01 10:00:00', 2), (3, 5, '2026-10-01 10:00:00', '2026-10-01 10:00:00', 2)",
+    "INSERT INTO groups (id, name, user_count, public_admission, created_at, updated_at) VALUES (9801, 'allowed_group', 1, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9802, 'accessible_group', 0, TRUE, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at, notification_level) VALUES (9801, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00', 2)",
+    "INSERT INTO categories (id, name, name_lower, slug, color, text_color, user_id, read_restricted, created_at, updated_at) VALUES (9801, 'Secure', 'secure', 'secure', '0088CC', 'FFFFFF', 1, TRUE, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9802, 'Accessible', 'accessible', 'accessible', '0088CC', 'FFFFFF', 1, TRUE, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO category_groups (id, category_id, group_id, permission_type, created_at, updated_at) VALUES (9801, 9801, 9801, 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9802, 9802, 9802, 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO topics (id, title, fancy_title, slug, user_id, last_post_user_id, archetype, category_id, created_at, updated_at, bumped_at, last_posted_at, posts_count, highest_post_number, visible, deleted_at, deleted_by_id) VALUES (9801, 'A topic in the secure category', 'A topic in the secure category', 'a-topic-in-the-secure-category', 2, 2, 'regular', 9801, '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, 1, TRUE, NULL, NULL), (9802, 'A deleted topic in the secure category', 'A deleted topic in the secure category', 'a-deleted-topic-in-the-secure-category', 2, 2, 'regular', 9801, '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, 1, TRUE, '2026-10-02 10:00:00', 1), (9803, 'A deleted message from user1 to user2', 'A deleted message from user1 to user2', 'a-deleted-message-from-user1-to-user2', 3, 3, 'private_message', NULL, '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, 1, TRUE, '2026-10-02 10:00:00', 1), (9804, 'A topic in the accessible category', 'A topic in the accessible category', 'a-topic-in-the-accessible-category', 2, 2, 'regular', 9802, '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, 1, TRUE, NULL, NULL)",
+    "INSERT INTO posts (id, user_id, topic_id, post_number, raw, cooked, created_at, updated_at, sort_order, last_version_at) VALUES (9801, 2, 9801, 1, 'The first post of the secure topic, long enough.', '<p>The first post of the secure topic, long enough.</p>', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, '2026-10-01 10:00:00'), (9802, 2, 9802, 1, 'The first post of the deleted secure topic.', '<p>The first post of the deleted secure topic.</p>', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, '2026-10-01 10:00:00'), (9803, 3, 9803, 1, 'The first post of the deleted message.', '<p>The first post of the deleted message.</p>', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, '2026-10-01 10:00:00'), (9804, 2, 9804, 1, 'The first post of the accessible topic.', '<p>The first post of the accessible topic.</p>', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 1, '2026-10-01 10:00:00')",
+    "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (3, 9803, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (4, 9803, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-replies-and-posters/35",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/a-topic-in-the-secure-category/9801",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-pm-user1-to-user0/42",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-deleted-topic/40",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/a-deleted-topic-in-the-secure-category/9802",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/a-deleted-message-from-user1-to-user2/9803",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/garbage-slug/99999",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/a-topic-in-the-accessible-category/9804",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/a-topic-in-the-secure-category",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    }
+  ],
+  "extract": [
+    "<title>([^<]*)</title>",
+    "<h1 class=\"title\">([^<]*)</h1>"
+  ]
+}

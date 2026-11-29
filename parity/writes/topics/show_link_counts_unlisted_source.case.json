@@ -1,0 +1,12 @@
+{
+  "user": null,
+  "setup": [
+    "INSERT INTO topic_links (id, topic_id, post_id, user_id, url, domain, internal, link_topic_id, link_post_id, reflection, clicks, quote, created_at, updated_at) VALUES (9801, 35, 35, 1, 'http://localhost:3000/t/parity-fixture-pinned-and-closed/37', 'localhost', TRUE, 37, 40, TRUE, 0, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9802, 35, 35, 1, 'http://localhost:3000/t/parity-fixture-unlisted-topic/39', 'localhost', TRUE, 39, 43, TRUE, 0, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-replies-and-posters/35.json"
+    }
+  ]
+}

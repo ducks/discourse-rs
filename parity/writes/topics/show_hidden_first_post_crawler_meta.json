@@ -1,0 +1,53 @@
+{
+  "name": "show_hidden_first_post_crawler_meta",
+  "user": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-replies-and-posters/35",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": "",
+        "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-replies-and-posters/35/2",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": "",
+        "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+      }
+    }
+  ],
+  "started_at": "2026-11-29T21:41:44.036437",
+  "transaction_started_at": "2026-11-29T21:41:43.033515",
+  "responses": [
+    {
+      "status": 200,
+      "body": "description|\nReply one from user1, also long enough"
+    },
+    {
+      "status": 200,
+      "body": "description|Reply one from user1, also long enough to pass the minimum length check.\nog:description|Reply one from user1, also long enough to pass the minimum length check.\ntwitter:description|Reply one from user1, also long enough to pass the minimum length check.\nReply one from user1, also long enough\nReply one from user1, also long enough\nReply one from user1, also long enough\nReply one from user1, also long enough"
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE posts SET hidden = TRUE, hidden_at = '2026-10-01 11:00:00', hidden_reason_id = 1 WHERE id = 35",
+    "UPDATE topics SET visible = FALSE, visibility_reason_id = 0 WHERE id = 35"
+  ],
+  "extract": [
+    "<meta (?:name|property)=\"((?:og:|twitter:)?description)\" content=\"([^\"]*)\"",
+    "(First post of a topic with several repliers)",
+    "(Reply one from user1, also long enough)"
+  ],
+  "recorded_from": {
+    "case": "306e48ad329aea82d0382fd9ff06a88a2f8495a2942ec1c0115f8f50846f5652",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

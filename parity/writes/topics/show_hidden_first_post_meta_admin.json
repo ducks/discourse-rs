@@ -1,0 +1,293 @@
+{
+  "name": "show_hidden_first_post_meta_admin",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-replies-and-posters/35",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:21:24.939241",
+  "transaction_started_at": "2026-11-29T20:21:23.9796",
+  "responses": [
+    {
+      "status": 200,
+      "body": "description|First post of a topic with several repliers, long enough to be a real post body for the excerpt.\nog:description|First post of a topic with several repliers, long enough to be a real post body for the excerpt.\ntwitter:description|First post of a topic with several repliers, long enough to be a real post body for the excerpt.\nFirst post of a topic with several repliers\nFirst post of a topic with several repliers\nFirst post of a topic with several repliers\nFirst post of a topic with several repliers\nReply one from user1, also long enough"
+    }
+  ],
+  "changes": {
+    "topic_users": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 37,
+            "liked": false,
+            "posted": true,
+            "user_id": 1,
+            "topic_id": 35,
+            "bookmarked": false,
+            "last_posted_at": "2026-11-23T20:53:08.833506",
+            "last_visited_at": "2026-11-23T20:53:08.83627",
+            "first_visited_at": "2026-11-23T20:53:08.83627",
+            "cleared_pinned_at": null,
+            "notification_level": 2,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 4,
+            "notifications_reason_id": 4,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-11-23T20:53:08.872702"
+          },
+          "after": {
+            "id": 37,
+            "liked": false,
+            "posted": true,
+            "user_id": 1,
+            "topic_id": 35,
+            "bookmarked": false,
+            "last_posted_at": "2026-11-23T20:53:08.833506",
+            "last_visited_at": "2026-11-29T20:21:26.486798",
+            "first_visited_at": "2026-11-23T20:53:08.83627",
+            "cleared_pinned_at": null,
+            "notification_level": 2,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 4,
+            "notifications_reason_id": 4,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-11-23T20:53:08.872702"
+          }
+        }
+      ]
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "WLBT/PvTHxE7MQ9ot4SyGwS01Uo=",
+            "created_at": "2026-11-29T20:21:24.348336",
+            "rotated_at": "2026-11-29T20:21:24.347052",
+            "updated_at": "2026-11-29T20:21:24.348336",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "WLBT/PvTHxE7MQ9ot4SyGwS01Uo=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-11-29T20:21:24.948017",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "WLBT/PvTHxE7MQ9ot4SyGwS01Uo=",
+            "created_at": "2026-11-29T20:21:24.348336",
+            "rotated_at": "2026-11-29T20:21:24.347052",
+            "updated_at": "2026-11-29T20:21:24.348336",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "WLBT/PvTHxE7MQ9ot4SyGwS01Uo=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_stats": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "user_id": 1,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:07:59.663488",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 1,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:07:59.53259",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 6,
+            "first_unread_pm_at": "2026-11-03T05:07:59.53259",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": "2026-11-23T20:53:08.716971",
+            "reset_bounce_score_after": null
+          },
+          "after": {
+            "user_id": 1,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:07:59.663488",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 2,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:07:59.53259",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 6,
+            "first_unread_pm_at": "2026-11-03T05:07:59.53259",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": "2026-11-23T20:53:08.716971",
+            "reset_bounce_score_after": null
+          }
+        }
+      ]
+    },
+    "user_visits": {
+      "inserted": [
+        {
+          "id": 4,
+          "mobile": false,
+          "user_id": 1,
+          "time_read": 0,
+          "posts_read": 0,
+          "visited_at": "2026-11-29"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "users": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 1,
+            "name": "Admin",
+            "admin": true,
+            "title": null,
+            "views": 0,
+            "active": true,
+            "locale": null,
+            "staged": false,
+            "approved": true,
+            "username": "admin",
+            "moderator": false,
+            "created_at": "2026-11-03T05:07:59.531425",
+            "flag_level": 0,
+            "ip_address": "127.0.0.1",
+            "updated_at": "2026-11-23T20:53:11.158567",
+            "approved_at": "2026-11-03T05:07:59.903079",
+            "trust_level": 4,
+            "last_seen_at": "2026-11-23T20:53:28.16989",
+            "suspended_at": null,
+            "date_of_birth": null,
+            "first_seen_at": "2026-11-23T20:53:28.16989",
+            "silenced_till": null,
+            "approved_by_id": -1,
+            "flair_group_id": null,
+            "last_posted_at": "2026-11-23T20:53:11.044536",
+            "suspended_till": null,
+            "username_lower": "admin",
+            "last_emailed_at": null,
+            "primary_group_id": null,
+            "previous_visit_at": null,
+            "secure_identifier": null,
+            "uploaded_avatar_id": null,
+            "seen_notification_id": 0,
+            "last_seen_reviewable_id": null,
+            "registration_ip_address": null,
+            "required_fields_version": null,
+            "group_locked_trust_level": null,
+            "manual_locked_trust_level": null
+          },
+          "after": {
+            "id": 1,
+            "name": "Admin",
+            "admin": true,
+            "title": null,
+            "views": 0,
+            "active": true,
+            "locale": null,
+            "staged": false,
+            "approved": true,
+            "username": "admin",
+            "moderator": false,
+            "created_at": "2026-11-03T05:07:59.531425",
+            "flag_level": 0,
+            "ip_address": "127.0.0.1",
+            "updated_at": "2026-11-23T20:53:11.158567",
+            "approved_at": "2026-11-03T05:07:59.903079",
+            "trust_level": 4,
+            "last_seen_at": "2026-11-29T20:21:26.474526",
+            "suspended_at": null,
+            "date_of_birth": null,
+            "first_seen_at": "2026-11-23T20:53:28.16989",
+            "silenced_till": null,
+            "approved_by_id": -1,
+            "flair_group_id": null,
+            "last_posted_at": "2026-11-23T20:53:11.044536",
+            "suspended_till": null,
+            "username_lower": "admin",
+            "last_emailed_at": null,
+            "primary_group_id": null,
+            "previous_visit_at": "2026-11-23T20:53:28.16989",
+            "secure_identifier": null,
+            "uploaded_avatar_id": null,
+            "seen_notification_id": 0,
+            "last_seen_reviewable_id": null,
+            "registration_ip_address": null,
+            "required_fields_version": null,
+            "group_locked_trust_level": null,
+            "manual_locked_trust_level": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    [
+      "refresh_latest_new_feature",
+      {}
+    ]
+  ],
+  "next_ids": {
+    "user_visits": 4
+  },
+  "setup": [
+    "UPDATE posts SET hidden = TRUE, hidden_at = '2026-10-01 11:00:00', hidden_reason_id = 1 WHERE id = 35",
+    "UPDATE topics SET visible = FALSE, visibility_reason_id = 0 WHERE id = 35"
+  ],
+  "extract": [
+    "<meta (?:name|property)=\"((?:og:|twitter:)?description)\" content=\"([^\"]*)\"",
+    "(First post of a topic with several repliers)",
+    "(Reply one from user1, also long enough)"
+  ],
+  "recorded_from": {
+    "case": "d7f61680328e00895eaa807bf9306b6e737abc998597e2c2a93d676c90db6d15",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

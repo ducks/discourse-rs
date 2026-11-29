@@ -1,0 +1,20 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE posts SET hidden = TRUE, hidden_at = '2026-10-01 11:00:00', hidden_reason_id = 1 WHERE id = 37",
+    "INSERT INTO topic_links (id, topic_id, post_id, user_id, url, domain, internal, reflection, clicks, quote, title, created_at, updated_at) VALUES (9805, 35, 36, 3, 'https://visible-link-count.example.com', 'visible-link-count.example.com', FALSE, FALSE, 0, FALSE, 'Visible link count title', '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9806, 35, 37, 4, 'https://hidden-link-count.example.com', 'hidden-link-count.example.com', FALSE, FALSE, 0, FALSE, 'Hidden link count title', '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-replies-and-posters/35.json"
+    },
+    {
+      "method": "GET",
+      "path": "/t/35/posts.json?post_ids[]=37&post_ids[]=36"
+    }
+  ],
+  "unordered_responses": [
+    "/responses/0/body/bookmarks"
+  ]
+}
