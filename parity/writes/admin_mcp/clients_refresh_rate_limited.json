@@ -1,0 +1,213 @@
+{
+  "name": "clients_refresh_rate_limited",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients/502/refresh.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients/502/refresh.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients/502/refresh.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients/502/refresh.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients/502/refresh.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients/502/refresh.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients/502/refresh.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients/502/refresh.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients/502/refresh.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients/502/refresh.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/mcp/clients/502/refresh.json"
+    }
+  ],
+  "started_at": "2026-11-30T08:14:47.738238",
+  "transaction_started_at": "2026-11-30T08:14:45.14873",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 429,
+      "body": {
+        "errors": [
+          "You’ve performed this action too many times. Please wait 59 seconds before trying again."
+        ],
+        "error_type": "rate_limit",
+        "extras": {
+          "wait_seconds": 59,
+          "time_left": "59 seconds"
+        }
+      },
+      "headers": {
+        "Retry-After": "59"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "h1n+/Np5W4MHsSFU7drNRG0PYi8=",
+            "created_at": "2026-11-30T08:14:46.356732",
+            "rotated_at": "2026-11-30T08:14:46.351724",
+            "updated_at": "2026-11-30T08:14:46.356732",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "h1n+/Np5W4MHsSFU7drNRG0PYi8=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-11-30T08:14:47.747317",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "h1n+/Np5W4MHsSFU7drNRG0PYi8=",
+            "created_at": "2026-11-30T08:14:46.356732",
+            "rotated_at": "2026-11-30T08:14:46.351724",
+            "updated_at": "2026-11-30T08:14:46.356732",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "h1n+/Np5W4MHsSFU7drNRG0PYi8=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO mcp_oauth_clients (id, client_id, name, registration_type, trust_state, metadata_uri, redirect_uris, created_at, updated_at) VALUES (502, 'https://cimd.invalid/client.json', 'Metadata client', 'cimd', 'approved', 'https://cimd.invalid/client.json', '{https://cimd.invalid/callback}', now(), now())"
+  ],
+  "rate_limits": true,
+  "recorded_from": {
+    "case": "7b104409d1c5979d8e44ae1a6d6702c1c752cd1f234b5d299f51572d024b6c87",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}
