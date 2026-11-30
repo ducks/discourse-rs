@@ -1,0 +1,23 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "no_bump": true,
+        "raw": "A reply that skips the topic bump, from the admin with a boolean."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 38,
+        "no_bump": "true",
+        "raw": "A reply that skips the topic bump, from the admin with a string."
+      }
+    }
+  ]
+}

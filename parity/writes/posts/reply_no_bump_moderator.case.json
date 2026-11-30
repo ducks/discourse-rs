@@ -1,0 +1,27 @@
+{
+  "user": "user2",
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 4",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (2, 4, now(), now()), (3, 4, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "no_bump": true,
+        "raw": "A reply that skips the topic bump, from the moderator with a boolean."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 38,
+        "no_bump": "true",
+        "raw": "A reply that skips the topic bump, from the moderator with a string."
+      }
+    }
+  ]
+}

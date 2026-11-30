@@ -1,0 +1,19 @@
+{
+  "user": "user1",
+  "setup": [
+    "INSERT INTO categories (id, name, name_lower, slug, color, text_color, user_id, position, created_at, updated_at) VALUES (9401, 'Uncategorized', 'uncategorized', 'uncategorized', '0088CC', 'FFFFFF', -1, 0, now(), now())",
+    "UPDATE site_settings SET value = '9401' WHERE name = 'uncategorized_category_id'",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('allow_uncategorized_topics', 5, 't', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "this is the test title for the topic",
+        "category": "",
+        "raw": "The first post of an uncategorized topic, its category sent blank."
+      }
+    }
+  ]
+}

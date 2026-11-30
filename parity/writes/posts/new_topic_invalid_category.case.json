@@ -1,0 +1,21 @@
+{
+  "user": null,
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode) VALUES (9101, NULL, 1, now(), now(), 'integration', encode(sha256(convert_to('api-key-9101', 'UTF8')), 'hex'), 'apik', 0)"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A topic from the api in a category that is not there",
+        "category": "invalid",
+        "raw": "The first post of a topic created through the api in a category named invalid."
+      },
+      "headers": {
+        "Api-Key": "api-key-9101",
+        "Api-Username": "admin"
+      }
+    }
+  ]
+}

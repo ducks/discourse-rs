@@ -1,0 +1,18 @@
+{
+  "user": "user1",
+  "setup": [
+    "DELETE FROM topic_allowed_users WHERE topic_id = 42 AND user_id = 3"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/48.json",
+      "params": {
+        "post": {
+          "raw": "The author editing a private message they were removed from.",
+          "edit_reason": "typo"
+        }
+      }
+    }
+  ]
+}

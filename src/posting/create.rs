@@ -82,8 +82,13 @@ pub struct NewPost {
     pub skip_bot: bool,
     /// `import_mode:` a post a background process writes (chat's channel
     /// archive): no topic tracking, author counts, auto close, publish,
-    /// events, alerts or badges; of the jobs only the post processing.
+    /// events, alerts or badges, and no jobs (PostCreator skips
+    /// enqueue_jobs in import mode).
     pub import_mode: bool,
+    /// With import_mode: the caller runs PostCreator#enqueue_jobs after the
+    /// create (chat's channel archive), which in import mode is only the
+    /// post processing.
+    pub import_mode_jobs: bool,
     /// `post_type: whisper` (the composer's whisper toggle).
     pub whisper: bool,
     /// `no_bump`: the reply leaves the topic's bumped_at alone.
@@ -897,6 +902,24 @@ pub async fn create_with(
                             ctx.t(&format!("{base}.cant_send_pm")),
                         ]));
                     }
+                    // check_comm_screener_permission!: an email recipient's
+                    // ignores, mutes and allowed-PM list, as usernames get.
+                    if !args.skip_validations {
+                        let screener = crate::user_comm_screener::UserCommScreener::new(
+                            &mut conn,
+                            crate::user_comm_screener::Actor {
+                                id: user.id,
+                                staff: guardian.is_staff(),
+                            },
+                            &[t.id],
+                        )
+                        .await?;
+                        if !screener.preventing_actor_communication().is_empty() {
+                            return Ok(Outcome::Invalid(vec![
+                                ctx.t(&format!("{base}.cant_send_pm")),
+                            ]));
+                        }
+                    }
                     if !recipient_ids.contains(&t.id) {
                         recipient_ids.push(t.id);
                     }
@@ -1494,8 +1517,9 @@ pub async fn create_with(
     if args.email.is_none() && !args.import_mode {
         after_events(&mut tx, ctx, new_topic, topic_id, post_id).await?;
     }
-    // PostJobsEnqueuer#enqueue_jobs, committed with the post (in import
-    // mode only trigger_post_post_process).
+    // PostJobsEnqueuer#enqueue_jobs, committed with the post (none in
+    // import mode, unless the caller enqueues them: then only
+    // trigger_post_post_process).
     if !args.import_mode {
         crate::jobs::enqueue(
             &mut tx,
@@ -1510,12 +1534,14 @@ pub async fn create_with(
         )
         .await?;
     }
-    crate::jobs::enqueue(
+    if !args.import_mode || args.import_mode_jobs {
+        crate::jobs::enqueue(
         &mut tx,
         "process_post",
         json!({"bypass_bump": false, "cooking_options": null, "new_post": true, "post_id": post_id, "skip_pull_hotlinked_images": false}),
     )
     .await?;
+    }
     if !args.import_mode {
         crate::jobs::enqueue(
             &mut tx,

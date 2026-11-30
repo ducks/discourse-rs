@@ -1,0 +1,34 @@
+{
+  "user": "user1",
+  "settings": {
+    "whispers_allowed_groups": "3"
+  },
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode) VALUES (9101, NULL, 1, now(), now(), 'integration', encode(sha256(convert_to('api-key-9101', 'UTF8')), 'hex'), 'apik', 0)"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "reply_to_post_number": 1,
+        "whisper": true,
+        "raw": "A staff only whisper on the replies and posters topic, from the admin."
+      },
+      "headers": {
+        "Api-Key": "api-key-9101",
+        "Api-Username": "admin"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "reply_to_post_number": "{{responses.0.body.post_number}}",
+        "raw": "A member replying to a whisper they cannot see, over http."
+      }
+    }
+  ]
+}

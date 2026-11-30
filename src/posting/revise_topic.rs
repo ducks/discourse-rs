@@ -1377,7 +1377,7 @@ pub(crate) async fn can_move_topic_to_category(
     guardian: &Guardian,
     category_id: i32,
 ) -> Result<bool, AppError> {
-    if guardian.is_staff() {
+    if guardian.is_admin() {
         return Ok(true);
     }
     let category_id = if category_id == 0 {
@@ -1385,6 +1385,18 @@ pub(crate) async fn can_move_topic_to_category(
     } else {
         category_id
     };
+    // can_see_category?: a moderator may not move a topic where they
+    // cannot read.
+    if !guardian
+        .allowed_category_ids(&mut *conn, s)
+        .await?
+        .contains(&category_id)
+    {
+        return Ok(false);
+    }
+    if guardian.is_staff() {
+        return Ok(true);
+    }
     Ok(
         can_create_topic_on_category(&mut *conn, s, guardian, category_id).await?
             && !validate::posting_review_required(

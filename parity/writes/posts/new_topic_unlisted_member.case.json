@@ -1,0 +1,15 @@
+{
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "An unlisted topic a member asks for",
+        "category": 4,
+        "unlist_topic": true,
+        "raw": "The first post of a topic a member tries to create unlisted from the composer."
+      }
+    }
+  ]
+}

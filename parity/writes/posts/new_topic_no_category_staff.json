@@ -1,0 +1,76 @@
+{
+  "name": "new_topic_no_category_staff",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A new post with no category from staff",
+        "raw": "A new post with no category, sent by the admin on a site that needs one."
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:22:45.220514",
+  "transaction_started_at": "2026-11-29T20:22:44.19298",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "Category can't be blank"
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "nhmEiN5A12NFBCvPRnQz1IObod0=",
+            "created_at": "2026-11-29T20:22:44.573121",
+            "rotated_at": "2026-11-29T20:22:44.572103",
+            "updated_at": "2026-11-29T20:22:44.573121",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "nhmEiN5A12NFBCvPRnQz1IObod0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-11-29T20:22:45.227736",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "nhmEiN5A12NFBCvPRnQz1IObod0=",
+            "created_at": "2026-11-29T20:22:44.573121",
+            "rotated_at": "2026-11-29T20:22:44.572103",
+            "updated_at": "2026-11-29T20:22:44.573121",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "nhmEiN5A12NFBCvPRnQz1IObod0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "631c5d630898cbfd46baca23eb8c9980ca953c7f030ee839a176b1d309e7cfd2",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

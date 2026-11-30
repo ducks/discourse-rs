@@ -952,6 +952,43 @@ pub async fn revise_with(
     // What Rails sends from after_commit goes out before what revise!
     // does after its transaction.
     deferred.enqueue(&mut tx, ctx).await?;
+    // QuotedPost and TopicLink.extract_from, which Rails runs after its
+    // transaction but before post_process_post: their jobs (a new link's
+    // crawl) go first.
+    let urls = Urls {
+        config: ctx.config,
+        settings: s,
+    };
+    let hostname = urls.current_hostname()?;
+    // QuotedPost.extract_from, then TopicLink.extract_from.
+    super::rebake::extract_quoted_posts(
+        &mut tx,
+        post.id,
+        post.topic_id,
+        post.post_number,
+        new_reply_to,
+        post.reply_quoted,
+        &cooked,
+    )
+    .await?;
+    if let Some(user_id) = post.user_id {
+        links::extract_from(
+            &mut tx,
+            &links::Site {
+                hostname: &hostname,
+                base_path: &base_path,
+                base_url_no_prefix: &urls.base_url_no_prefix()?,
+                settings: s,
+            },
+            &LinkPost {
+                id: post.id,
+                user_id,
+                topic_id: post.topic_id,
+                cooked: &cooked,
+            },
+        )
+        .await?;
+    }
     // post_process_post and alert_users, committed with the edit.
     crate::jobs::enqueue(
         &mut tx,
@@ -1083,40 +1120,6 @@ pub async fn revise_with(
         .bind(post.id)
         .bind(format!("{}\n\n---\n\n{}", truncate(&post.raw), truncate(&new_raw)))
         .execute(&mut *conn)
-        .await?;
-    }
-    let urls = Urls {
-        config: ctx.config,
-        settings: s,
-    };
-    let hostname = urls.current_hostname()?;
-    // QuotedPost.extract_from, then TopicLink.extract_from.
-    super::rebake::extract_quoted_posts(
-        &mut conn,
-        post.id,
-        post.topic_id,
-        post.post_number,
-        new_reply_to,
-        post.reply_quoted,
-        &cooked,
-    )
-    .await?;
-    if let Some(user_id) = post.user_id {
-        links::extract_from(
-            &mut conn,
-            &links::Site {
-                hostname: &hostname,
-                base_path: &base_path,
-                base_url_no_prefix: &urls.base_url_no_prefix()?,
-                settings: s,
-            },
-            &LinkPost {
-                id: post.id,
-                user_id,
-                topic_id: post.topic_id,
-                cooked: &cooked,
-            },
-        )
         .await?;
     }
     // Topic.reset_highest

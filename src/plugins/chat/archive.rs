@@ -869,6 +869,7 @@ impl<'a> Service<'a> {
                 creator_guardian: Some(self.guardian.clone()),
                 skip_validations: true,
                 import_mode: true,
+                import_mode_jobs: true,
                 ..Default::default()
             },
         ))

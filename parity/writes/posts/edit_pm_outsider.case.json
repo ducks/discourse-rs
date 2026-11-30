@@ -1,0 +1,15 @@
+{
+  "user": "user2",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/48.json",
+      "params": {
+        "post": {
+          "raw": "An outsider editing a private message they cannot see.",
+          "edit_reason": "typo"
+        }
+      }
+    }
+  ]
+}

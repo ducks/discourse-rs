@@ -1,0 +1,81 @@
+{
+  "name": "edit_too_late_tl2",
+  "user": "user2",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/37.json",
+      "params": {
+        "post": {
+          "raw": "Reply two from user2, edited after the trust level two time limit.",
+          "edit_reason": "typo"
+        }
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:22:27.247605",
+  "transaction_started_at": "2026-11-29T20:22:26.247331",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "That post was created too long ago. It can no longer be edited or deleted."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 4,
+            "client_ip": "127.0.0.1",
+            "auth_token": "4du8+zjADsg+oYR1II85TdVR4EM=",
+            "created_at": "2026-11-29T20:22:26.634898",
+            "rotated_at": "2026-11-29T20:22:26.633892",
+            "updated_at": "2026-11-29T20:22:26.634898",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "4du8+zjADsg+oYR1II85TdVR4EM=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-11-29T20:22:27.254258",
+            "user_id": 4,
+            "client_ip": "127.0.0.1",
+            "auth_token": "4du8+zjADsg+oYR1II85TdVR4EM=",
+            "created_at": "2026-11-29T20:22:26.634898",
+            "rotated_at": "2026-11-29T20:22:26.633892",
+            "updated_at": "2026-11-29T20:22:26.634898",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "4du8+zjADsg+oYR1II85TdVR4EM=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "post_edit_time_limit": 12,
+    "tl2_post_edit_time_limit": 8
+  },
+  "recorded_from": {
+    "case": "d74f03d224ac57f40010c78ae8f1661928f1e535611aa34d91903a19abbcc969",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

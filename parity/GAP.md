@@ -7,14 +7,14 @@ are in the script's header.
 
 ## Headline
 
-- **Rails request-spec scenarios covered by a parity case: 623 of ~11123 (5.6%)**
+- **Rails request-spec scenarios covered by a parity case: 686 of ~11123 (6.2%)**
   (474 request-spec files in core and bundled plugins; 1773 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
 - **Refusals: 1800 distinct `Unsupported` messages** at 2113 sites
   (plus 33 sites with a computed message)
-- Write cases: 3704, 9 not_yet, 281 with ignored fields
+- Write cases: 3747, 10 not_yet, 281 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
-- Inventoried request-spec scenarios: 671 covered, 587 recordable,
+- Inventoried request-spec scenarios: 734 covered, 524 recordable,
   263 needs-harness, 350 unported (1871 in 91 sections)
 
 ## Refusals by area
@@ -223,10 +223,10 @@ Messages are distinct within an area; the total counts each text once.
 | post_actions | 43 | 0 | 1 | 0 |
 | post_admin | 38 | 0 | 0 | 1 |
 | post_replies | 4 | 0 | 0 | 0 |
-| posts | 182 | 3 | 2 | 0 |
+| posts | 220 | 4 | 2 | 0 |
 | posts_by_number | 4 | 0 | 0 | 0 |
 | presence | 50 | 0 | 0 | 0 |
-| queue | 23 | 0 | 0 | 0 |
+| queue | 28 | 0 | 0 | 0 |
 | rate_limits | 32 | 0 | 1 | 0 |
 | reactions | 56 | 0 | 10 | 7 |
 | readonly | 15 | 0 | 0 | 0 |
@@ -268,14 +268,14 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 0 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3704** | **9** | **281** | **129** |
+| **All** | **3747** | **10** | **281** | **129** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 
 | Class | Scenarios |
 |---|---|
-| covered | 671 |
-| recordable | 587 |
+| covered | 734 |
+| recordable | 524 |
 | needs-harness | 263 |
 | unported | 350 |
 | **All** | **1871** |
@@ -314,7 +314,7 @@ inventory's scenarios; the inventory covers chosen actions, not whole files):
 | spec/requests/list_controller_spec.rb | 209 | 160 | 25 |
 | spec/requests/notifications_controller_spec.rb | 53 | 41 | 26 |
 | spec/requests/post_actions_controller_spec.rb | 27 | 27 | 14 |
-| spec/requests/posts_controller_spec.rb | 365 | 190 | 25 |
+| spec/requests/posts_controller_spec.rb | 365 | 190 | 88 |
 | spec/requests/presence_controller_spec.rb | 8 | 8 | 4 |
 | spec/requests/reviewables_controller_spec.rb | 122 | 65 | 9 |
 | spec/requests/robots_txt_controller_spec.rb | 16 | 16 | 5 |

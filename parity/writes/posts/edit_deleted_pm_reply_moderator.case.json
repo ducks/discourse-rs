@@ -1,0 +1,23 @@
+{
+  "user": "user2",
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 4",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (2, 4, now(), now()), (3, 4, now(), now())",
+    "UPDATE topics SET deleted_at = now(), deleted_by_id = 1 WHERE id = 42"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/posts/49.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/posts/49.json",
+      "params": {
+        "post": {
+          "raw": "moderator overwrite of a reply in a deleted message"
+        }
+      }
+    }
+  ]
+}

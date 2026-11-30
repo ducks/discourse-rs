@@ -1,0 +1,36 @@
+{
+  "name": "edit_anonymous",
+  "user": null,
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/36.json",
+      "params": {
+        "post": {
+          "raw": "Reply one from user1, edited by someone who never logged in."
+        }
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:22:07.942801",
+  "transaction_started_at": "2026-11-29T20:22:06.776714",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You need to be logged in to do that."
+        ],
+        "error_type": "not_logged_in"
+      }
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "e49658dfaa458b0f79886772f15481bf99541926938284a8b0f25737762653ec",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

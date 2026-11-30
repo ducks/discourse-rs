@@ -96,7 +96,9 @@ async fn find(
     let can_see_topic = guardian.can_see_topic(s, &topic, true, &secure)?;
     if row.deleted_at.is_some() || topic.trashed() {
         if !with_deleted {
-            if guardian.is_staff() {
+            // A trashed topic staff cannot see either way (a message they
+            // are not in): nothing to find, whatever the deleted rules.
+            if guardian.is_staff() && can_see_topic {
                 return Err(Unsupported("deleted posts for staff").into());
             }
             return Ok(None);

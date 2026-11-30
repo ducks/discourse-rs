@@ -1,0 +1,28 @@
+{
+  "user": null,
+  "settings": {
+    "enable_staged_users": true,
+    "personal_message_enabled_groups": "14",
+    "send_email_messages_allowed_groups": "14"
+  },
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode) VALUES (9102, 5, 1, now(), now(), 'integration', encode(sha256(convert_to('api-key-9102', 'UTF8')), 'hex'), 'apik', 0)",
+    "UPDATE user_options SET allow_private_messages = FALSE WHERE user_id = 3"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A message from the api to an email address",
+        "raw": "This message from a trust level four sender goes to a member by their email address.",
+        "archetype": "private_message",
+        "target_recipients": "user1@example.com"
+      },
+      "headers": {
+        "Api-Key": "api-key-9102",
+        "Api-Username": "user3"
+      }
+    }
+  ]
+}

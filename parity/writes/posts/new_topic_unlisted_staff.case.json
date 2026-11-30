@@ -1,0 +1,15 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "An unlisted topic created by the admin",
+        "category": 4,
+        "unlist_topic": true,
+        "raw": "The first post of a topic the admin creates unlisted from the composer."
+      }
+    }
+  ]
+}

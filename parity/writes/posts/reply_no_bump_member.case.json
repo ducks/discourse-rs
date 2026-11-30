@@ -1,0 +1,14 @@
+{
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "no_bump": true,
+        "raw": "A reply from a member asking to skip the topic bump."
+      }
+    }
+  ]
+}

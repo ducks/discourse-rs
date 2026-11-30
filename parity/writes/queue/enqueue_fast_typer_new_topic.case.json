@@ -1,0 +1,24 @@
+{
+  "user": "user0",
+  "settings": {
+    "fast_typing_threshold": "standard",
+    "auto_silence_fast_typers_max_trust_level": 1
+  },
+  "setup": [
+    "UPDATE user_stats SET post_count = 0, topic_count = 0 WHERE user_id = 2"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A first topic typed far too fast by a member",
+        "category": 4,
+        "raw": "The first post of a topic pasted in far too fast to have been typed.",
+        "composer_open_duration_msecs": 204,
+        "typing_duration_msecs": 100,
+        "reply_to_post_number": 123
+      }
+    }
+  ]
+}

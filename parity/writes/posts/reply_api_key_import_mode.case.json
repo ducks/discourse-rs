@@ -1,0 +1,52 @@
+{
+  "user": null,
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode) VALUES (9101, NULL, 1, now(), now(), 'integration', encode(sha256(convert_to('api-key-9101', 'UTF8')), 'hex'), 'apik', 0)"
+  ],
+  "run_jobs": [
+    "post_alert"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "reply_to_post_number": 1,
+        "raw": "The first api reply to the topic owner, which notifies them as usual."
+      },
+      "headers": {
+        "Api-Key": "api-key-9101",
+        "Api-Username": "user1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "reply_to_post_number": 1,
+        "import_mode": true,
+        "raw": "The second api reply to the topic owner, made in import mode without notifying."
+      },
+      "headers": {
+        "Api-Key": "api-key-9101",
+        "Api-Username": "user1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "reply_to_post_number": 1,
+        "import_mode": false,
+        "raw": "The third api reply to the topic owner, import mode turned off so it notifies."
+      },
+      "headers": {
+        "Api-Key": "api-key-9101",
+        "Api-Username": "user1"
+      }
+    }
+  ]
+}

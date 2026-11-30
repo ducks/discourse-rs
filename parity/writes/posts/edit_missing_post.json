@@ -1,0 +1,79 @@
+{
+  "name": "edit_missing_post",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/36.json",
+      "params": {
+        "image_sizes": {
+          "http://image.com/image.jpg": {
+            "width": 123,
+            "height": 456
+          }
+        }
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:22:23.262789",
+  "transaction_started_at": "2026-11-29T20:22:22.268455",
+  "responses": [
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "param is missing or the value is empty or invalid: post"
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "NAnbGcGYLQg68uEUtmeCZYAbBRA=",
+            "created_at": "2026-11-29T20:22:22.671044",
+            "rotated_at": "2026-11-29T20:22:22.6697",
+            "updated_at": "2026-11-29T20:22:22.671044",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "NAnbGcGYLQg68uEUtmeCZYAbBRA=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-11-29T20:22:23.270034",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "NAnbGcGYLQg68uEUtmeCZYAbBRA=",
+            "created_at": "2026-11-29T20:22:22.671044",
+            "rotated_at": "2026-11-29T20:22:22.6697",
+            "updated_at": "2026-11-29T20:22:22.671044",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "NAnbGcGYLQg68uEUtmeCZYAbBRA=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "0ec2f34533bc4cba305c530846827f5cf94553b0f040b84a05aa195449b018f5",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

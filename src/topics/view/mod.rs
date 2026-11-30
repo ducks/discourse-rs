@@ -1180,6 +1180,12 @@ impl TopicView<'_> {
         p.shift_remove("read");
         if !with_link_counts {
             p.shift_remove("link_counts");
+        } else if let Some(Value::Array(links)) = p.get_mut("link_counts") {
+            // single_post_link_counts: TopicLink.counts_for's rows as they
+            // are, a missing title nil (the topic view's leave it out).
+            for link in links.iter_mut().filter_map(Value::as_object_mut) {
+                link.entry("title").or_insert(Value::Null);
+            }
         }
         // Without a topic view the reviewable lookup finds nothing as nil.
         if p.get("reviewable_id") == Some(&json!(0)) {
