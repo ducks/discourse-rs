@@ -18,7 +18,8 @@ use crate::{AppError, AppState, Unsupported};
 
 /// The `*url` route's PermalinkConstraint: without a permalink for the
 /// full path (query string included) there is no route, Rails' routing
-/// 404, before any filter runs.
+/// 404, before any filter runs: the not_found error (ApplicationController
+/// rescues RoutingError as NotFound), a page for a browser (html_errors).
 pub async fn constraint(
     State(state): State<AppState>,
     request: Request,
@@ -41,7 +42,7 @@ pub async fn constraint(
     }
     // `get "*url"`: other methods have no route.
     if request.method() != Method::GET && request.method() != Method::HEAD {
-        return Ok(StatusCode::NOT_FOUND.into_response());
+        return Ok(super::topics::not_found_response(&state));
     }
     let fullpath = request
         .uri()
@@ -57,7 +58,7 @@ pub async fn constraint(
             .is_some()
     };
     if !found {
-        return Ok(StatusCode::NOT_FOUND.into_response());
+        return Ok(super::topics::not_found_response(&state));
     }
     Ok(next.run(request).await)
 }

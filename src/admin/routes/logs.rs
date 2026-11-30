@@ -25,14 +25,8 @@ pub async fn staff_action_logs(
         return Ok(crate::routes::topics::not_found_response(&state));
     }
     if !super::pages::wants_json(&uri, &headers) {
-        // adminLogs.index sends /admin/logs on to the staff action logs.
-        if uri.path().trim_end_matches('/').ends_with("/admin/logs") {
-            let base = state.config.globals.relative_url_root();
-            return Ok(axum::response::Redirect::to(&format!(
-                "{base}/admin/logs/staff_action_logs"
-            ))
-            .into_response());
-        }
+        // adminLogs.index transitionTo's the staff action logs: /admin/logs
+        // draws them too, and admin-logs.js moves the address there.
         return super::pages::staff_action_logs_page(state, guardian, headers, uri).await;
     }
     // Query and body params, as Rails merges them; a repeated query

@@ -543,22 +543,102 @@ async fn the_dashboard_ignores_a_stored_opt_out() {
     assert_eq!(status, StatusCode::OK, "{html}");
 }
 
+/// adminUsers.index and adminUsersList.index transitionTo the active list:
+/// Rails answers the page load 200 with the app, so /admin/users(/list)
+/// draws the active list and admin-users.js moves the address.
 #[tokio::test]
-async fn the_users_index_goes_to_the_active_list() {
+async fn the_users_index_draws_the_active_list() {
     let db = TestDb::new().await;
+    sqlx::query("UPDATE users SET moderator = true WHERE username = 'user1'")
+        .execute(&db.pool)
+        .await
+        .unwrap();
     let st = admin_state(&db).await;
-    let mut admin = Client::logged_in(st, "admin").await;
+    let mut admin = Client::logged_in(st.clone(), "admin").await;
+    let mut moderator = Client::logged_in(st.clone(), "user1").await;
     for path in ["/admin/users", "/admin/users/list"] {
-        let (status, location) = admin.page(path).await;
-        assert_eq!(status, StatusCode::SEE_OTHER, "{path}");
-        assert_eq!(location, "/admin/users/list/active");
+        for client in [&mut admin, &mut moderator] {
+            let (status, html) = client.page(path).await;
+            assert_eq!(status, StatusCode::OK, "{path}");
+            assert!(
+                html.contains("<div class=\"admin-contents admin-users admin-users-list\">"),
+                "{path}: {html}"
+            );
+            assert!(html.contains("<li class=\"active admin-users-tabs__active\"><a class=\"active\" href=\"/admin/users/list/active\">Active</a></li>"), "{path}");
+            assert!(html.contains("admin-users.js"), "{path}");
+        }
     }
+    // StaffConstraint: no route for a member.
+    let mut member = Client::logged_in(st, "user2").await;
+    let (status, _) = member.page("/admin/users").await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
     // The JSON stays the index's.
-    let (status, body) = admin
-        .send(Method::GET, "/admin/users/list/active", "", true)
-        .await;
+    for path in ["/admin/users", "/admin/users/list/active"] {
+        let (status, body) = admin.send(Method::GET, path, "", true).await;
+        assert_eq!(status, StatusCode::OK, "{path}");
+        assert!(body.starts_with("[{\"id\":"), "{path}: {body}");
+    }
+}
+
+/// The member routes badges, leader_requirements and tl3_requirements are
+/// empty actions: 204 as JSON. users/:id/:username(.json) is users#show,
+/// and users/bots/username_suggestion is bot_username_suggestion for an
+/// admin, users#show (no such user, 404) for a moderator.
+#[tokio::test]
+async fn the_admin_user_routes_as_json() {
+    let db = TestDb::new().await;
+    sqlx::query("UPDATE users SET moderator = true WHERE username = 'user1'")
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    let st = admin_state(&db).await;
+    let mut admin = Client::logged_in(st.clone(), "admin").await;
+    let mut moderator = Client::logged_in(st.clone(), "user1").await;
+    let mut member = Client::logged_in(st, "user2").await;
+    for action in ["badges", "leader_requirements", "tl3_requirements"] {
+        for path in [
+            format!("/admin/users/2/{action}.json"),
+            format!("/admin/users/2/{action}"),
+            format!("/admin/users/999999/{action}.json"),
+        ] {
+            for client in [&mut admin, &mut moderator] {
+                let (status, body) = client.send(Method::GET, &path, "", true).await;
+                assert_eq!(status, StatusCode::NO_CONTENT, "{path}");
+                assert_eq!(body, "", "{path}");
+            }
+            let (status, _) = member.send(Method::GET, &path, "", true).await;
+            assert_eq!(status, StatusCode::NOT_FOUND, "{path}");
+        }
+        // The page load is still the app.
+        let (status, html) = moderator.page(&format!("/admin/users/2/{action}")).await;
+        assert_eq!(status, StatusCode::OK, "{action}");
+        assert!(html.contains("<html"), "{action}");
+    }
+    for path in ["/admin/users/2/user0.json", "/admin/users/2/user0"] {
+        let (status, body) = moderator.send(Method::GET, path, "", true).await;
+        assert_eq!(status, StatusCode::OK, "{path}");
+        assert!(body.starts_with("{\"id\":2,"), "{path}: {body}");
+    }
+    let path = "/admin/users/bots/username_suggestion.json?name=Helper%20Bot";
+    let (status, body) = moderator.send(Method::GET, path, "", true).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    assert!(body.contains("\"error_type\":\"not_found\""), "{body}");
+    let (status, body) = admin.send(Method::GET, path, "", true).await;
     assert_eq!(status, StatusCode::OK);
-    assert!(body.starts_with("[{\"id\":"), "{body}");
+    assert_eq!(body, "{\"username\":\"Helper_Bot\"}");
+    let (status, body) = admin
+        .send(
+            Method::GET,
+            "/admin/users/bots/username_suggestion.json",
+            "",
+            true,
+        )
+        .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(
+        body.contains("param is missing or the value is empty or invalid: name"),
+        "{body}"
+    );
 }
 
 #[tokio::test]
@@ -1233,10 +1313,15 @@ async fn the_logs_pages() {
     .unwrap();
     let st = admin_state(&db).await;
     let mut admin = Client::logged_in(st, "admin").await;
-    // /admin/logs goes on to the staff action logs.
-    let (status, location) = admin.page("/admin/logs").await;
-    assert_eq!(status, StatusCode::SEE_OTHER);
-    assert_eq!(location, "/admin/logs/staff_action_logs");
+    // adminLogs.index transitionTo's the staff action logs: /admin/logs
+    // draws them with 200 and admin-logs.js moves the address.
+    let (status, html) = admin.page("/admin/logs").await;
+    assert_eq!(status, StatusCode::OK, "{html}");
+    assert!(
+        html.contains("<div class=\"admin-contents admin-logs staff-action-logs\">"),
+        "{html}"
+    );
+    assert!(html.contains("admin-logs.js"));
     let (status, html) = admin.page("/admin/logs/staff_action_logs").await;
     assert_eq!(status, StatusCode::OK, "{html}");
     assert!(html.contains("<div class=\"admin-contents admin-logs staff-action-logs\">"));

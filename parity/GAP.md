@@ -12,7 +12,7 @@ are in the script's header.
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
 - **Refusals: 1799 distinct `Unsupported` messages** at 2112 sites
   (plus 33 sites with a computed message)
-- Write cases: 3712, 9 not_yet, 277 with ignored fields
+- Write cases: 3717, 9 not_yet, 282 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 717 covered, 542 recordable,
   263 needs-harness, 349 unported (1871 in 91 sections)
@@ -180,7 +180,7 @@ Messages are distinct within an area; the total counts each text once.
 | admin_email_logs | 2 | 0 | 0 | 0 |
 | admin_logs | 16 | 0 | 0 | 0 |
 | admin_mcp | 11 | 0 | 0 | 0 |
-| admin_page_loads | 17 | 0 | 17 | 0 |
+| admin_page_loads | 21 | 0 | 21 | 0 |
 | admin_reports | 24 | 0 | 2 | 1 |
 | admin_search | 4 | 0 | 1 | 0 |
 | admin_users | 137 | 0 | 6 | 5 |
@@ -232,6 +232,7 @@ Messages are distinct within an area; the total counts each text once.
 | readonly | 15 | 0 | 0 | 0 |
 | review | 115 | 0 | 1 | 0 |
 | robots | 3 | 0 | 0 | 0 |
+| routing | 1 | 0 | 1 | 0 |
 | s3_backups | 4 | 0 | 2 | 0 |
 | s3_direct_uploads | 6 | 0 | 2 | 0 |
 | s3_uploads | 7 | 0 | 0 | 0 |
@@ -267,7 +268,7 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 0 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3712** | **9** | **277** | **130** |
+| **All** | **3717** | **9** | **282** | **130** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 

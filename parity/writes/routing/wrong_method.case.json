@@ -1,0 +1,84 @@
+{
+  "user": "admin",
+  "ignore": [
+    "/responses/1/body",
+    "/responses/3/body",
+    "/responses/7/body"
+  ],
+  "setup": [
+    "INSERT INTO permalinks (id, url, external_url, created_at, updated_at) VALUES (9811, 'presence/update', '/latest', now(), now())"
+  ],
+  "keep_headers": [
+    "Location"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/config/emoji/export.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/config/emoji/export",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/do-not-disturb.json"
+    },
+    {
+      "method": "GET",
+      "path": "/do-not-disturb",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/presence/update.json"
+    },
+    {
+      "method": "GET",
+      "path": "/presence/update",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/permalink-check.json"
+    },
+    {
+      "method": "POST",
+      "path": "/permalink-check",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/presence/get.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/about.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/mcp/clients/501/refresh.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/no-such-route.json"
+    },
+    {
+      "method": "GET",
+      "path": "/no-such-route.json"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE users SET moderator = true WHERE username = 'user1'"
+  ],
+  "ignore": [
+    "/responses/0/body"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/users/2/user0.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/2/badges.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/2/leader_requirements.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/2/tl3_requirements.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/2/badges"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/2/tl3_requirements"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/999999/badges.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/999999/tl3_requirements.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/bots/username_suggestion.json?name=Helper%20Bot"
+    }
+  ]
+}
