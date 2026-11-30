@@ -60,6 +60,11 @@ UserAvatar
   .where(last_gravatar_download_attempt: nil)
   .where("user_id > 0")
   .find_each { |avatar| avatar.update!(last_gravatar_download_attempt: Time.zone.now) }
+# Ninth pass (2026-11-30): Jobs::CategoryStats (every 24 hours) happened to
+# run on rs-parity-20261121 while this file ran, so its seed has the
+# categories' post counts and topics/posts per day, week, month and year;
+# the agent before it, and rs-parity-20261130, snapshotted them at zero.
+Category.update_stats
 
 puts({
   user_badges: UserBadge.count,
@@ -70,4 +75,5 @@ puts({
   category_featured_topics: CategoryFeaturedTopic.count,
   sitemaps: Sitemap.count,
   gravatars_unattempted: UserAvatar.where(last_gravatar_download_attempt: nil).count,
+  categories_with_stats: Category.where("posts_year > 0").count,
 }.inspect)
