@@ -1,0 +1,20 @@
+{
+  "user": "user1",
+  "setup": [
+    "INSERT INTO user_fields (id, name, description, field_type_enum, editable, show_on_profile, show_on_user_card, show_on_signup, searchable, position, requirement, created_at, updated_at) VALUES (1, 'field_1', 'user field description', 3, true, false, false, true, false, 1, 2, now(), now()), (2, 'field_2', 'user field description', 0, true, false, false, true, false, 2, 2, now(), now()), (3, 'field_3', 'user field description', 0, true, false, false, true, false, 3, 0, now(), now())",
+    "INSERT INTO user_field_options (id, user_field_id, value, created_at, updated_at) VALUES (1, 1, 'Axe', now(), now()), (2, 1, 'Sword', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/u/user1.json",
+      "params": {
+        "user_fields": {
+          "1": [
+            "Juice"
+          ]
+        }
+      }
+    }
+  ]
+}

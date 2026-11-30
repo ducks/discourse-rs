@@ -1,0 +1,24 @@
+{
+  "user": null,
+  "setup": [
+    "UPDATE users SET staged = true WHERE id = 5",
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9604, 1, 1, now() - interval '5 days', now() - interval '5 days', NULL, 'granular', encode(sha256(convert_to('granular-9604', 'UTF8')), 'hex'), 'gran', 2, NULL, false)",
+    "INSERT INTO api_key_scopes (id, api_key_id, resource, action, allowed_parameters, created_at, updated_at) VALUES (9604, 9604, 'users', 'create', NULL, now() - interval '5 days', now() - interval '5 days')"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/u.json",
+      "headers": {
+        "Api-Key": "granular-9604"
+      },
+      "params": {
+        "username": "foobar",
+        "email": "user3@example.com",
+        "external_ids": {
+          "pluginauth": "pluginauth_uid"
+        }
+      }
+    }
+  ]
+}

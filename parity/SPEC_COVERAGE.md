@@ -95,7 +95,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | Admin::RobotsTxtController#show | 3 | 1 | 0 | 0 |
 | Admin::RobotsTxtController#update | 4 | 1 | 0 | 0 |
 | Admin::RobotsTxtController#reset | 3 | 1 | 0 | 0 |
-| UsersController#create | 12 | 23 | 18 | 39 |
+| UsersController#create | 35 | 0 | 18 | 39 |
 | UsersController#perform_account_activation | 4 | 6 | 2 | 2 |
 | UsersController#email_login | 4 | 1 | 3 | 0 |
 | UsersController#password_reset_update (PUT /u/password-reset/:token) | 5 | 0 | 5 | 12 |
@@ -134,7 +134,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | PresenceController#get | 2 | 0 | 1 | 0 |
 | Quotes (QuotedPost, PostAlerter, CookedPostProcessor) | 12 | 21 | 1 | 0 |
 | PostAlerter (links, mentions, the job's options) | 36 | 12 | 2 | 13 |
-| **All (93 sections)** | **860** | **440** | **266** | **350** |
+| **All (93 sections)** | **883** | **417** | **266** | **350** |
 
 ## Cases added from this inventory
 
@@ -195,6 +195,21 @@ staff,staff_clear}. The 3 that differed (sidebar_remove_categories,
 sidebar_remove_tags: a JSON null sidebar param was not blank;
 external_ids_granular_key: ensure_external_ids_allowed! was missing) were
 fixed on the same branch.
+
+The UsersController#create batch added 20 more, under parity/writes/users
+as users_create_*, covering its 23 recordable rows (registrations_disabled
+covers 1260 and 1658; the multiselect rows are PUT /u/user1 as the spec's
+are). 10 matched as added: logged_in_admin, missing_email,
+missing_username, timezone, discourse_connect, registrations_disabled,
+password_too_long, route_username, multiselect_values,
+multiselect_unregistered. The 10 that differed (api_key, api_key_active,
+api_key_staged, api_key_hidden_field: any authenticated signup was a 403;
+admin_api_key_hidden_field, admin_api_key_staged, admin_api_key_locale:
+an admin's API signup did not take hidden fields, active or staged, gave
+the new user a locale, and answered in English; hidden_user_field,
+hidden_required_field: fields not shown on signup were taken and
+required; external_ids_granular_key: ensure_external_ids_allowed! was
+missing) were fixed on the same branch.
 
 ## PostsController#create
 
@@ -1454,51 +1469,51 @@ meta.discourse.org/new-features.json and served by the fixtures server)
 |---|---|---|---|
 | 28 | full account registration flow > handles the honeypot and challenge fields | covered | signup |
 | 925 | rejects signup from a logged-in browser session | covered | signup_logged_in (new, matches) |
-| 933 | rejects signup from an admin browser session | recordable | signup_logged_in_admin (same as above with user admin) |
-| 941 | allows signup with an API key | recordable | signup_api_key (setup SQL api_keys row for user1, Api-Key header); port rejects every authenticated request (accounts.rs:775), Rails skips honeypot for API |
-| 952 | anonymous registration > only show_on_signup user fields kept | recordable | signup_hidden_user_field_ignored (setup SQL user_fields rows, one show_on_signup false); port's users/fields.rs signup_values takes every field, so it would save the hidden one |
-| 972 | anonymous registration > hidden on_signup-required field skipped | recordable | signup_hidden_required_field (setup SQL user_fields show_on_signup false, requirement on_signup); port's signup_values requires it and fails the signup |
-| 981 | regular user API key > only signup fields kept | recordable | signup_api_key_hidden_field (setup SQL api_keys row for user1 + user_fields); port 403s any authenticated signup (routes/accounts.rs:1077), as row 873 |
-| 997 | admin API key > hidden fields accepted | recordable | signup_admin_api_key_hidden_field (setup SQL api_keys row for admin + user_fields); same port 403 (routes/accounts.rs:1077) |
-| 1014 | email param missing > 400 | recordable | signup_missing_email |
+| 933 | rejects signup from an admin browser session | covered | users_create_logged_in_admin (new, matches) |
+| 941 | allows signup with an API key | covered | users_create_api_key (new, fixed: an API request may sign up, and skips the honeypot) |
+| 952 | anonymous registration > only show_on_signup user fields kept | covered | users_create_hidden_user_field (new, fixed: only show_on_signup fields are taken from a signup) |
+| 972 | anonymous registration > hidden on_signup-required field skipped | covered | users_create_hidden_required_field (new, fixed: a hidden required field is not required at signup) |
+| 981 | regular user API key > only signup fields kept | covered | users_create_api_key_hidden_field (new, fixed: a regular key's signup takes only show_on_signup fields) |
+| 997 | admin API key > hidden fields accepted | covered | users_create_admin_api_key_hidden_field (new, fixed: an admin's API signup takes every field) |
+| 1014 | email param missing > 400 | covered | users_create_missing_email (new, matches) |
 | 1026 | encoded email decoding to invalid email > blocked | unported | signup.rs:278 invalid email Unsupported |
 | 1039 | encoded email decoding to valid email > blocked | unported | signup.rs:278 |
 | 1052 | sets the user locale to I18n.locale | needs-harness | I18n.stubs(:locale) |
 | 1059 | requires invite code when specified | unported | signup.rs:175 invite codes |
-| 1077 | timezone guess on signup > sets the timezone | recordable | signup_timezone |
+| 1077 | timezone guess on signup > sets the timezone | covered | users_create_timezone (new, matches) |
 | 1093 | protected profile attributes ignored on unauthenticated signup | covered | signup_ignores_protected_fields (new, matches) |
-| 1117 | discourse connect enabled > blocks local registration | recordable | signup_discourse_connect (settings discourse_connect_url, discourse_connect_secret, enable_discourse_connect in that order) |
+| 1117 | discourse connect enabled > blocks local registration | covered | users_create_discourse_connect (new, matches) |
 | 1134 | local logins disabled > blocks without authenticator | unported | signup.rs:224 local logins off |
 | 1139 | local logins disabled > blocks with a regular api key | unported | signup.rs:224 |
 | 1145 | local logins disabled > works with an admin api key | unported | signup.rs:224 |
 | 1183 | external_ids > creates User record | needs-harness | plugin auth provider registration + UserAuthenticator stub |
 | 1209 | external_ids > error for unknown provider | needs-harness | plugin auth provider registration |
-| 1222 | external_ids > granular users:create API key > 403, staged user untouched | recordable | signup_external_ids_granular_key (setup SQL staged user, api_keys + api_key_scopes users:create for admin); ensure_external_ids_allowed! runs before any provider lookup so no plugin provider is needed; port's blanket 403 for authenticated signups (routes/accounts.rs:1077) likely matches |
+| 1222 | external_ids > granular users:create API key > 403, staged user untouched | covered | users_create_external_ids_granular_key (new, fixed: ensure_external_ids_allowed! ported for signup, a scoped admin key's external_ids are a 403; user3 staged by setup SQL) |
 | 1253 | non active user > 403 when local logins disabled | unported | signup.rs:224 |
-| 1260 | non active user > error when new registrations are disabled | recordable | signup_registrations_disabled (allow_new_registrations false) |
+| 1260 | non active user > error when new registrations are disabled | covered | users_create_registrations_disabled (new, matches) |
 | 1271 | non active user > creates a user correctly | covered | signup |
 | 1290 | must approve users > creates a user correctly | unported | signup.rs:215 approval at signup |
 | 1318 | normalize_emails + hide_email_address_taken > account_exists email | unported | signup.rs:299 taken email |
 | 1345 | email exists > error if hide_email_address_taken disabled | unported | signup.rs:299 |
 | 1356 | email exists > success if hide_email_address_taken enabled | unported | signup.rs:299 |
 | 1393 | creating as active > does not create the user as active | covered | signup_ignores_protected_fields (new, matches) |
-| 1402 | active > regular api key does not activate | recordable | signup_api_key_active (setup SQL api key for user1) |
+| 1402 | active > regular api key does not activate | covered | users_create_api_key_active (new, fixed: a regular key's signup ignores active) |
 | 1417 | active > admin api key creates active approved user | unported | must_approve_users at signup, signup.rs:215 |
 | 1441 | active > admin api key > reviewable for active unapproved user | unported | signup.rs:215 |
 | 1460 | active > admin api key > no reviewable for inactive user | unported | signup.rs:215 |
 | 1475 | active > admin api key > developer not active | needs-harness | UsernameCheckerService.expects |
 | 1488, 1509 | active > admin api key > developer email with different case / surrounding whitespace not activated (x2) | needs-harness | Rails.configuration.stubs(:developer_emails) |
-| 1530 | active > admin api key > does not copy admin locale | recordable | signup_api_admin_locale (setup SQL admin api key, UPDATE users SET locale='fr' WHERE id=1, allow_user_locale) |
+| 1530 | active > admin api key > does not copy admin locale | covered | users_create_admin_api_key_locale (new, fixed: an admin's API signup sets active, the new user gets no locale, the message is in the key user's locale) |
 | 1546 | active > admin api key > auto approves configured domain | unported | signup.rs:215 auto_approve_email_domains |
 | 1569 | creating as staged > does not create the user as staged | covered | signup_ignores_protected_fields (new, matches) |
-| 1579 | staged > regular api key does not stage | recordable | signup_api_key_staged (setup SQL api key) |
-| 1596 | staged > admin api key creates staged user | recordable | signup_api_admin_staged (setup SQL admin api key) |
+| 1579 | staged > regular api key does not stage | covered | users_create_api_key_staged (new, fixed: a regular key's signup ignores staged) |
+| 1596 | staged > admin api key creates staged user | covered | users_create_admin_api_key_staged (new, fixed: an admin's API signup sets staged) |
 | 1608 | staged > developer not staged | needs-harness | UsernameCheckerService.expects |
 | 1626 | active user (confirmed email) > enqueues a welcome email | needs-harness | User.any_instance.stubs(:active?) and expects(:enqueue_welcome_message) |
 | 1637 | active user > shows the 'active' message | needs-harness | same stubs |
 | 1644 | active user > logs in the new user | needs-harness | same stubs |
 | 1651 | active user > indicates active in response | needs-harness | same stubs |
-| 1658 | active user > fails when new registrations disabled | recordable | signup_registrations_disabled (fail_with runs before the stubbed part) |
+| 1658 | active user > fails when new registrations disabled | covered | users_create_registrations_disabled (new, matches) |
 | 1694 | auth records > creates Twitter user information | needs-harness | OmniAuth mock |
 | 1707 | auth records > error when email changed from validated | needs-harness | OmniAuth mock |
 | 1722 | auth records > creates user when email validation required | needs-harness | OmniAuth mock |
@@ -1509,17 +1524,17 @@ meta.discourse.org/new-features.json and served by the fixtures server)
 | 1848 | challenge answer wrong > does not create user | covered | signup_failed_challenge |
 | 1863 | invite only > honeypot-style fake success | covered | invites/signup_invite_only |
 | 1888 | password blank > failed signup (x2) | unported | signup.rs:302 password errors |
-| 1901 | password too long > failed signup (x2) | recordable | signup_password_too_long (201 chars, fail_with) |
+| 1901 | password too long > failed signup (x2) | covered | users_create_password_too_long (new, matches) |
 | 1907 | username too long (50000) > rejected without reflection | unported | signup.rs:190 overlong usernames |
 | 1920 | password missing > failed signup (x2) | unported | signup.rs:302 |
 | 1930 | reserved username > failed signup (x2) | covered | signup_reserved_username (new, matches) |
-| 1943 | username matching a user route > failed signup (x2) | recordable | signup_route_username (username account-created) |
-| 1949 | missing username > 400 | recordable | signup_missing_username |
+| 1943 | username matching a user route > failed signup (x2) | covered | users_create_route_username (new, matches) |
+| 1949 | missing username > 400 | covered | users_create_missing_username (new, matches) |
 | 1967 | Exception raised on save > failed signup (x2) | needs-harness | User.any_instance.stubs(:save).raises |
 | 1985 | unknown enum user field value > failed signup (x2) | unported | signup.rs:221 user fields |
 | 1998 | custom fields without values > failed signup (x2) | unported | signup.rs:221 |
-| 2021 | user fields > multiselect > single value or array | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: user_updater.rs REFUSED user_fields) |
-| 2031 | user fields > multiselect > rejects unregistered values | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: user_updater.rs REFUSED user_fields) |
+| 2021 | user fields > multiselect > single value or array | covered | users_create_multiselect_values (new, matches; PUT /u/user1 as the spec does) |
+| 2031 | user fields > multiselect > rejects unregistered values | covered | users_create_multiselect_unregistered (new, matches) |
 | 2037 | user fields > multiselect > filters valid values | unported | same |
 | 2043 | user fields > multiselect > allows registered values | unported | same |
 | 2049 | user fields > multiselect > required on signup | unported | signup.rs:221 |

@@ -1,0 +1,49 @@
+{
+  "name": "users_create_missing_username",
+  "user": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/session/hp.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u.json",
+      "params": {
+        "name": "New Person",
+        "email": "new.person@example.com",
+        "password": "xxxxxxxxxxxxxxxxxxxx",
+        "password_confirmation": "{{responses.0.body.value}}",
+        "challenge": "{{responses.0.body.challenge|reverse}}"
+      }
+    }
+  ],
+  "started_at": "2026-11-30T09:37:58.257998",
+  "transaction_started_at": "2026-11-30T09:37:57.62722",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "value": "d06e3ae7314e9e26ff63a6a6990e3a72",
+        "challenge": "0b9e412492e6b032bd0942b05ace2491",
+        "expires_in": 3600
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "param is missing or the value is empty or invalid: username"
+        ]
+      }
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "8894cd5a9f58d3f73c3ff4bae3490356d1c342041fb50143535a24c325be7d52",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}
