@@ -1,0 +1,39 @@
+{
+  "name": "session_login_unconfirmed_not_approved",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/session.json",
+      "params": {
+        "login": "user1@example.com",
+        "password": "password"
+      }
+    }
+  ],
+  "started_at": "2026-11-30T09:44:45.650722",
+  "transaction_started_at": "2026-11-30T09:44:44.655366",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "error": "Your account hasn't been approved yet. You will be notified by email when you are ready to log in."
+      }
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "must_approve_users": true
+  },
+  "setup": [
+    "UPDATE email_tokens SET confirmed = false WHERE user_id = 3",
+    "UPDATE users SET approved = false WHERE id = 3"
+  ],
+  "recorded_from": {
+    "case": "eb695622d688542be81b4320f33e8793949de531afebd840e529986e4611686c",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

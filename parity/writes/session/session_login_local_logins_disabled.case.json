@@ -1,0 +1,16 @@
+{
+  "user": null,
+  "settings": {
+    "enable_local_logins": false
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/session.json",
+      "params": {
+        "login": "user1",
+        "password": "password"
+      }
+    }
+  ]
+}

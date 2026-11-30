@@ -1,0 +1,38 @@
+{
+  "name": "session_login_admin_ip_elsewhere",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/session.json",
+      "params": {
+        "login": "admin",
+        "password": "password"
+      }
+    }
+  ],
+  "started_at": "2026-11-30T09:39:46.744447",
+  "transaction_started_at": "2026-11-30T09:39:40.37561",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "error": "You can't log in as admin from that IP address."
+      }
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "use_admin_ip_allowlist": true
+  },
+  "setup": [
+    "INSERT INTO screened_ip_addresses (id, ip_address, action_type, match_count, created_at, updated_at) VALUES (9401, '111.234.23.11/32', 3, 0, now() - interval '1 day', now() - interval '1 day')"
+  ],
+  "recorded_from": {
+    "case": "245212cbc5a9e39c24ed630bd2e070fa350eb4010b989419ad754d6581709fc5",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

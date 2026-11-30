@@ -1,0 +1,19 @@
+{
+  "user": null,
+  "settings": {
+    "use_admin_ip_allowlist": true
+  },
+  "setup": [
+    "INSERT INTO screened_ip_addresses (id, ip_address, action_type, match_count, created_at, updated_at) VALUES (9401, '111.234.23.11/32', 3, 0, now() - interval '1 day', now() - interval '1 day')"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/session.json",
+      "params": {
+        "login": "admin",
+        "password": "password"
+      }
+    }
+  ]
+}

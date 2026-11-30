@@ -1914,28 +1914,9 @@ async fn user_found(
         result.not_allowed_from_ip_address = true;
         return Ok(None);
     }
-    // ScreenedIpAddress.block_admin_login?: with allow_admin screenings,
-    // an admin logs in only from an address the closest of them allows.
-    if user.admin && settings.get("use_admin_ip_allowlist")?.truthy() {
-        // ScreeningModel.actions: block 1, do_nothing 2, allow_admin 3.
-        let any_allowed: bool = sqlx::query_scalar(
-            "SELECT EXISTS (SELECT 1 FROM screened_ip_addresses WHERE action_type = 3)",
-        )
-        .fetch_one(&mut *conn)
-        .await?;
-        if any_allowed {
-            let closest: Option<i32> = sqlx::query_scalar(
-                "SELECT action_type FROM screened_ip_addresses WHERE $1::inet <<= ip_address \
-                 ORDER BY masklen(ip_address) DESC LIMIT 1",
-            )
-            .bind(&ip)
-            .fetch_optional(&mut *conn)
-            .await?;
-            if closest != Some(3) {
-                result.admin_not_allowed_from_ip_address = true;
-                return Ok(None);
-            }
-        }
+    if crate::accounts::block_admin_login(&mut *conn, settings, user.admin, &ip).await? {
+        result.admin_not_allowed_from_ip_address = true;
+        return Ok(None);
     }
     if can_access && active {
         let cx = crate::discourse_connect::Ctx {

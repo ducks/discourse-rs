@@ -1,0 +1,38 @@
+{
+  "name": "session_login_unconfirmed",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/session.json",
+      "params": {
+        "login": "user1@example.com",
+        "password": "password"
+      }
+    }
+  ],
+  "started_at": "2026-11-30T09:42:09.017033",
+  "transaction_started_at": "2026-11-30T09:42:03.370054",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "error": "You can't log in yet. We sent an activation email to you. Please follow the instructions in the email to activate your account.",
+        "reason": "not_activated",
+        "sent_to_email": "user1@example.com",
+        "current_email": "user1@example.com"
+      }
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE email_tokens SET confirmed = false WHERE user_id = 3"
+  ],
+  "recorded_from": {
+    "case": "1194a26687f94eb89692c123945bc2afe4aacb85211db1969f700231dcbbff21",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}
