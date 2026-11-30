@@ -1,0 +1,10 @@
+{
+  "user": "user1",
+  "settings": {"enable_user_status": true},
+  "setup": ["INSERT INTO user_statuses (user_id, emoji, description, set_at, ends_at) VALUES (5, 'tooth', 'off to dentist', now() - interval '1 hour', NULL)"],
+  "requests": [
+    {"method": "PUT", "path": "/u/user2.json", "params": {"status": {"emoji": "tooth", "description": "off to dentist"}}},
+    {"method": "PUT", "path": "/u/user3.json", "params": {"status": {"emoji": "man_surfing", "description": "surfing"}}},
+    {"method": "PUT", "path": "/u/user3.json", "params": {"status": null}}
+  ]
+}

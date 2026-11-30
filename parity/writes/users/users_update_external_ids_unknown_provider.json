@@ -1,0 +1,89 @@
+{
+  "name": "users_update_external_ids_unknown_provider",
+  "user": null,
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/u/user1.json",
+      "headers": {
+        "Api-Key": "admin-9451"
+      },
+      "params": {
+        "external_ids": {
+          "pluginauth2": "pluginauth_uid"
+        }
+      }
+    }
+  ],
+  "started_at": "2026-11-30T05:37:40.387162",
+  "transaction_started_at": "2026-11-30T05:37:39.544442",
+  "responses": [
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: external_ids"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    }
+  ],
+  "changes": {
+    "api_keys": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9451,
+            "hidden": false,
+            "user_id": 1,
+            "key_hash": "64f7e3567f2fd951831a78443fea4a6d5723466ae75297eb74b3efd1b8bac3c2",
+            "created_at": "2026-11-25T05:37:39.544442",
+            "revoked_at": null,
+            "scope_mode": null,
+            "updated_at": "2026-11-25T05:37:39.544442",
+            "allowed_ips": null,
+            "description": "admin key",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "admi"
+          },
+          "after": {
+            "id": 9451,
+            "hidden": false,
+            "user_id": 1,
+            "key_hash": "64f7e3567f2fd951831a78443fea4a6d5723466ae75297eb74b3efd1b8bac3c2",
+            "created_at": "2026-11-25T05:37:39.544442",
+            "revoked_at": null,
+            "scope_mode": null,
+            "updated_at": "2026-11-25T05:37:39.544442",
+            "allowed_ips": null,
+            "description": "admin key",
+            "last_used_at": "2026-11-30T05:37:40.407252",
+            "created_by_id": 1,
+            "truncated_key": "admi"
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "discourse_connect_url": "http://localhost",
+    "discourse_connect_secret": "xxxxxxxxxx",
+    "github_client_id": "ghclient1",
+    "github_client_secret": "abc123",
+    "enable_github_logins": true,
+    "enable_discourse_connect": true
+  },
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9451, 1, 1, now() - interval '5 days', now() - interval '5 days', NULL, 'admin key', encode(sha256(convert_to('admin-9451', 'UTF8')), 'hex'), 'admi', NULL, NULL, false)"
+  ],
+  "recorded_from": {
+    "case": "64b2fb5c0ef4b9f18dd158bc164d35bd18f971b51375dc47bbf3b8b69440020c",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

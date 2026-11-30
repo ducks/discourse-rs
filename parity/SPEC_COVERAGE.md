@@ -98,7 +98,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | UsersController#perform_account_activation | 4 | 6 | 2 | 2 |
 | UsersController#email_login | 4 | 1 | 3 | 0 |
 | UsersController#password_reset_update (PUT /u/password-reset/:token) | 5 | 0 | 5 | 12 |
-| UsersController#update (PUT /u/:username) | 5 | 39 | 5 | 4 |
+| UsersController#update (PUT /u/:username) | 44 | 0 | 5 | 4 |
 | UsersController#show (GET /u/:username) | 3 | 4 | 13 | 9 |
 | UsersController#summary | 1 | 4 | 6 | 0 |
 | UserActionsController#index | 4 | 14 | 2 | 0 |
@@ -133,7 +133,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | PresenceController#get | 2 | 0 | 1 | 0 |
 | Quotes (QuotedPost, PostAlerter, CookedPostProcessor) | 12 | 21 | 1 | 0 |
 | PostAlerter (links, mentions, the job's options) | 36 | 12 | 2 | 13 |
-| **All (92 sections)** | **780** | **479** | **263** | **349** |
+| **All (92 sections)** | **819** | **440** | **263** | **349** |
 
 ## Cases added from this inventory
 
@@ -181,6 +181,19 @@ that differed (show_detailed_404_anonymous, show_detailed_404_allowed,
 show_detailed_404_moderator, show_detailed_404_admin,
 show_linkbacks_hidden_whisper_sources, show_hidden_first_post_crawler_meta,
 show_hidden_first_post_reply_meta) were fixed on the same branch.
+
+The UsersController#update batch added 28 more, under parity/writes/users
+as users_update_*, covering its 39 recordable rows (3652 by the existing
+notification_schedule_enable). 25 matched as added: anonymous,
+auth_overrides_name, dotted_username, staff_uneditable_field, locale,
+user_fields, uneditable_field, sidebar_restricted_category(_member),
+sidebar_tags_tagging_disabled, sidebar_browsable_tags(_admin),
+external_ids_{associated,associated_destroy,sso,sso_update,sso_delete,both,
+unknown_provider}, status_{own,own_clear,other_user,disabled_existing,
+staff,staff_clear}. The 3 that differed (sidebar_remove_categories,
+sidebar_remove_tags: a JSON null sidebar param was not blank;
+external_ids_granular_key: ensure_external_ids_allowed! was missing) were
+fixed on the same branch.
 
 ## PostsController#create
 
@@ -1538,21 +1551,21 @@ meta.discourse.org/new-features.json and served by the fixtures server)
 
 | Line | Scenario | Class | Case / note |
 |---|---|---|---|
-| 3396 | guest > 403 | recordable | users_update_anonymous (user null, PUT /u/user0.json) |
-| 3402 | auth_overrides_name > name not updated | recordable | users_update_auth_overrides_name |
-| 3418 | username with a period > updates | recordable | users_update_dotted_username (setup SQL renames user0 to user.zero after the harness login) |
-| 3430 | staff > uneditable user field and title | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: user_updater.rs REFUSED user_fields, :295 title) |
+| 3396 | guest > 403 | covered | users_update_anonymous (new, matches) |
+| 3402 | auth_overrides_name > name not updated | covered | users_update_auth_overrides_name (new, matches) |
+| 3418 | username with a period > updates | covered | users_update_dotted_username (new, matches: /u/user.zero and /u/user.zero.json both reach user.zero) |
+| 3430 | staff > uneditable user field and title | covered | users_update_staff_uneditable_field (new, matches) |
 | 3463 | allows the update (muted, tags, backgrounds, languages) | unported | tag tracking (:335), backgrounds (REFUSED), array options (:705); the muted part is covered by prefs_muted |
 | 3518 | does not update username, email, password | covered | users_update_ignores_protected_fields (new, matches) |
 | 3535 | watched tags in everyone tag group | unported | user_updater.rs:335 |
-| 3556 | locale differs > updates the locale | recordable | users_update_locale (allow_user_locale true, locale fa_IR) |
+| 3556 | locale differs > updates the locale | covered | users_update_locale (new, matches) |
 | 3562 | locale differs > updates the title | unported | user_updater.rs:295 |
-| 3582 | editable user field > updates | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED user_fields) |
-| 3595 | editable user field > cannot be blank | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED user_fields) |
-| 3608 | editable user field > trims large fields | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED user_fields) |
-| 3620 | editable user field > retains existing | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED user_fields) |
-| 3652 | notification schedule | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED user_notification_schedule) |
-| 3686 | uneditable user field not updated | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED user_fields) |
+| 3582 | editable user field > updates | covered | users_update_user_fields (new, matches; one case: set, blank 422, trimmed to max_length, both fields then one kept) |
+| 3595 | editable user field > cannot be blank | covered | users_update_user_fields (new, matches) |
+| 3608 | editable user field > trims large fields | covered | users_update_user_fields (new, matches) |
+| 3620 | editable user field > retains existing | covered | users_update_user_fields (new, matches) |
+| 3652 | notification schedule | covered | notification_schedule_enable (an existing case: the same full schedule with other times) |
+| 3686 | uneditable user field not updated | covered | users_update_uneditable_field (new, matches) |
 | 3709 | custom_field > only allowed fields | needs-harness | plugin register_editable_user_custom_field (port also refuses custom_fields) |
 | 3725 | custom_field > alongside a user field | needs-harness | plugin registration |
 | 3745 | custom_field > alongside a user field during creation (API) | needs-harness | plugin registration |
@@ -1560,21 +1573,21 @@ meta.discourse.org/new-features.json and served by the fixtures server)
 | 3794 | custom_field > staff edits staff-editable fields | needs-harness | plugin registration |
 | 3813 | returns user JSON | covered | prefs_text_size (and the other prefs_* cases) |
 | 3823 | sidebar > links kept when params absent | covered | prefs_profile (user1 has seeded sidebar links, no sidebar params) |
-| 3834 | sidebar > remove all category links | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED sidebar_category_ids) |
-| 3844 | sidebar > category links only for accessible categories | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED sidebar_category_ids) |
-| 3879 | sidebar > remove all tag links | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED sidebar_tag_names) |
-| 3891 | sidebar > tag links rejected when tagging off | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED sidebar_tag_names) |
-| 3902 | sidebar > tag links only for browsable tags | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED sidebar_tag_names) |
+| 3834 | sidebar > remove all category links | covered | users_update_sidebar_remove_categories (new, fixed: a JSON null sidebar_category_ids is blank, so it clears the links) |
+| 3844 | sidebar > category links only for accessible categories | covered | users_update_sidebar_restricted_category, users_update_sidebar_restricted_category_member (new, matches; the group membership as setup SQL, one case each side) |
+| 3879 | sidebar > remove all tag links | covered | users_update_sidebar_remove_tags (new, fixed: a JSON null sidebar_tag_names is blank, so it clears the links) |
+| 3891 | sidebar > tag links rejected when tagging off | covered | users_update_sidebar_tags_tagging_disabled (new, matches) |
+| 3902 | sidebar > tag links only for browsable tags | covered | users_update_sidebar_browsable_tags, users_update_sidebar_browsable_tags_admin (new, matches) |
 | 3939 | without permission > forbidden | covered | prefs_other_user |
-| 3980 | external_ids > create UserAssociatedAccount | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED external_ids) |
-| 3998 | external_ids > destroy UserAssociatedAccount | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED external_ids) |
-| 4014 | external_ids > create SingleSignOnRecord | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED external_ids) |
-| 4028 | external_ids > update SingleSignOnRecord | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED external_ids) |
-| 4046 | external_ids > delete SingleSignOnRecord | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED external_ids) |
-| 4064 | external_ids > both in one call | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED external_ids) |
-| 4098 | external_ids > unknown provider error | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED external_ids) |
-| 4116, 4131 | external_ids > granular users:update API key > can't bind SSO identity / associated account to another account, 403 (x2) | recordable | users_update_external_ids_granular_key (setup SQL api_keys + api_key_scopes users:update for admin; enable_discourse_connect settings for the SSO one, an enabled managed provider for the other since the 403 precedes the provider check); port applies external_ids for any admin API request (routes/user_update.rs:120), no granular-key guard |
-| 4155-4323 | user status (sets/updates/clears, other users, disabled, staff) (x14) | recordable | no case yet: the user updater only refuses custom_fields now (src/users/operations/updater.rs REFUSED) (was: REFUSED status) |
+| 3980 | external_ids > create UserAssociatedAccount | covered | users_update_external_ids_associated (new, matches; github as the managed provider in place of the spec's plugin one) |
+| 3998 | external_ids > destroy UserAssociatedAccount | covered | users_update_external_ids_associated_destroy (new, matches) |
+| 4014 | external_ids > create SingleSignOnRecord | covered | users_update_external_ids_sso (new, matches) |
+| 4028 | external_ids > update SingleSignOnRecord | covered | users_update_external_ids_sso_update (new, matches) |
+| 4046 | external_ids > delete SingleSignOnRecord | covered | users_update_external_ids_sso_delete (new, matches) |
+| 4064 | external_ids > both in one call | covered | users_update_external_ids_both (new, matches) |
+| 4098 | external_ids > unknown provider error | covered | users_update_external_ids_unknown_provider (new, matches) |
+| 4116, 4131 | external_ids > granular users:update API key > can't bind SSO identity / associated account to another account, 403 (x2) | covered | users_update_external_ids_granular_key (new, fixed: ensure_external_ids_allowed! ported, a scoped key's external_ids are a 403; is_api? no longer counts a user API key) |
+| 4155-4323 | user status (sets/updates/clears, other users, disabled, staff) (x14) | covered | users_update_status_own, users_update_status_own_clear, users_update_status_other_user, users_update_status_disabled_existing, users_update_status_staff, users_update_status_staff_clear (new, matches); disabled-and-unset is user_status/user_update_status_disabled |
 | 4341 | plugin users_controller_update_user_params modifier | needs-harness | plugin modifier |
 | - | (extra, no spec it) enable_names off > name ignored | covered | users_update_names_disabled (new, matches) |
 

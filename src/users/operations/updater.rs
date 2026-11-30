@@ -347,10 +347,12 @@ pub fn user_params(
     s: &SiteSettings,
 ) -> Result<Map<String, Value>, AppError> {
     let tagging = s.get("tagging_enabled")?.truthy();
+    // `params[key].blank?`: a JSON null as well as a blank string.
     for key in ["sidebar_category_ids", "sidebar_tag_names"] {
         if (key == "sidebar_category_ids" || tagging)
-            && p.get(key)
-                .is_some_and(|v| params::scalar(v).is_some_and(|v| crate::ruby::is_blank(&v)))
+            && p.get(key).is_some_and(|v| {
+                v.is_null() || params::scalar(v).is_some_and(|v| crate::ruby::is_blank(&v))
+            })
         {
             p.insert(key.into(), json!([]));
         }

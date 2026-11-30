@@ -1,0 +1,34 @@
+{
+  "name": "users_update_anonymous",
+  "user": null,
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/u/user0.json",
+      "params": {
+        "name": "Not Allowed"
+      }
+    }
+  ],
+  "started_at": "2026-11-30T05:35:56.140921",
+  "transaction_started_at": "2026-11-30T05:35:55.089338",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You need to be logged in to do that."
+        ],
+        "error_type": "not_logged_in"
+      }
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "325cfb6d43e081cfefe287d9ced2854216f608cf404260fe8f5dc26f23ffbb48",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "user": "user3",
+  "settings": {
+    "enable_user_status": true
+  },
+  "setup": [
+    "UPDATE users SET moderator = true WHERE id = 5",
+    "INSERT INTO user_statuses (user_id, emoji, description, set_at, ends_at) VALUES (3, 'tooth', 'off to dentist', now() - interval '1 hour', NULL)"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/u/user1.json",
+      "params": {
+        "status": null
+      }
+    }
+  ],
+  "ignore": [
+    "/responses/*/body/user/status/message_bus_last_id"
+  ]
+}

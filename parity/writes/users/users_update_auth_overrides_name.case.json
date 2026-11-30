@@ -1,0 +1,7 @@
+{
+  "user": "user1",
+  "settings": {"auth_overrides_name": true},
+  "requests": [
+    {"method": "PUT", "path": "/u/user1", "params": {"name": "test.test", "location": "Denver"}}
+  ]
+}

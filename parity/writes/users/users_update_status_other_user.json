@@ -1,0 +1,119 @@
+{
+  "name": "users_update_status_other_user",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/u/user2.json",
+      "params": {
+        "status": {
+          "emoji": "tooth",
+          "description": "off to dentist"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/u/user3.json",
+      "params": {
+        "status": {
+          "emoji": "man_surfing",
+          "description": "surfing"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/u/user3.json",
+      "params": {
+        "status": null
+      }
+    }
+  ],
+  "started_at": "2026-11-30T05:37:42.987351",
+  "transaction_started_at": "2026-11-30T05:37:42.108253",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "aJqndx+lduj1GgAGeGkQh+A6B34=",
+            "created_at": "2026-11-30T05:37:42.436864",
+            "rotated_at": "2026-11-30T05:37:42.43607",
+            "updated_at": "2026-11-30T05:37:42.436864",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "aJqndx+lduj1GgAGeGkQh+A6B34=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-11-30T05:37:43.000885",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "aJqndx+lduj1GgAGeGkQh+A6B34=",
+            "created_at": "2026-11-30T05:37:42.436864",
+            "rotated_at": "2026-11-30T05:37:42.43607",
+            "updated_at": "2026-11-30T05:37:42.436864",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "aJqndx+lduj1GgAGeGkQh+A6B34=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "enable_user_status": true
+  },
+  "setup": [
+    "INSERT INTO user_statuses (user_id, emoji, description, set_at, ends_at) VALUES (5, 'tooth', 'off to dentist', now() - interval '1 hour', NULL)"
+  ],
+  "recorded_from": {
+    "case": "30276070a9cbe65e7b5044603b4ec927a83cbecd53580d2702987f7618da739a",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

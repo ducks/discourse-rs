@@ -110,9 +110,9 @@ pub async fn update(
     let settings =
         SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals).await?;
     // An admin's API request sets external ids (the managed authenticators'
-    // and DiscourseConnect's); everyone else's is ignored.
-    let is_api = headers.contains_key(crate::session::api_key::HEADER_API_KEY)
-        || headers.contains_key(crate::session::user_api_key::HEADER_USER_API_KEY);
+    // and DiscourseConnect's); everyone else's is ignored. `is_api?` is an
+    // admin API key's request, not a user API key's.
+    let is_api = headers.contains_key(crate::session::api_key::HEADER_API_KEY);
     // `attributes[:discourse_connect]` (given: the id, blank to remove)
     // and `attributes[:user_associated_accounts]`.
     let mut discourse_connect: Option<Option<String>> = None;
@@ -121,6 +121,11 @@ pub async fn update(
         && guardian.is_admin()
         && is_api
     {
+        // ensure_external_ids_allowed!: a granular key may not rebind
+        // identities.
+        if !crate::session::api_key::full_access(&mut tx, &headers).await? {
+            return Ok(super::search::invalid_access(&state));
+        }
         for (provider, uid) in ids {
             let uid = crate::params::scalar(uid).filter(|u| !crate::ruby::is_blank(u));
             if provider == "discourse_connect" {

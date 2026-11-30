@@ -1,0 +1,25 @@
+{
+  "user": "user1",
+  "settings": {
+    "navigation_menu": "sidebar"
+  },
+  "setup": [
+    "UPDATE categories SET read_restricted = true WHERE id = 34",
+    "INSERT INTO groups (id, name, created_at, updated_at) VALUES (9001, 'testers', '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (34, 9001, 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (9001, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "UPDATE groups SET user_count = 1 WHERE id = 9001"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/u/user1.json",
+      "params": {
+        "sidebar_category_ids": [
+          4,
+          34
+        ]
+      }
+    }
+  ]
+}
