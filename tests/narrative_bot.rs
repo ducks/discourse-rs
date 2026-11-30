@@ -114,6 +114,8 @@ async fn new_user(st: &AppState, username: &str, staged: bool) -> i32 {
         &settings,
         &payloads,
         &discourse_rs::signup::NewUser {
+            id: None,
+            approved_by_id: None,
             username,
             name: None,
             email: &email,

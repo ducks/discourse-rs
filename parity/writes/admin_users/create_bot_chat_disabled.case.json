@@ -1,0 +1,18 @@
+{
+  "user": "admin",
+  "settings": {
+    "chat_enabled": false
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "disabled_bot",
+          "chat_discoverable": true
+        }
+      }
+    }
+  ]
+}

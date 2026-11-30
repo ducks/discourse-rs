@@ -36,7 +36,7 @@ mod live;
 pub(crate) mod login_required;
 mod messages;
 mod new_topic;
-mod not_found;
+pub(crate) mod not_found;
 pub(crate) use not_found::NotFoundSlug;
 mod notifications;
 mod omniauth;
@@ -1798,7 +1798,9 @@ pub fn router(state: &AppState) -> Router<AppState> {
         )
         .route(
             "/admin/users/{user_id}",
-            get(admin::users::show).delete(admin::users::destroy),
+            get(admin::users::show)
+                .delete(admin::users::destroy)
+                .post(admin::users::create_bot),
         )
         .route(
             "/admin/users/destroy-bulk",

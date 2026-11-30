@@ -1,0 +1,102 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "name": "Release helper",
+          "username": "release_helper",
+          "trust_level": 1,
+          "chat_discoverable": true
+        },
+        "key": {
+          "description": "Release key",
+          "scope_mode": "granular",
+          "scopes": [
+            {
+              "scope_id": "topics:write",
+              "topic_id": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "global_bot",
+          "chat_discoverable": false
+        },
+        "key": {
+          "scope_mode": "global"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "explode_bot"
+        },
+        "key": {
+          "scope_mode": "granular",
+          "scopes": [
+            {
+              "scope_id": "topics:explode"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "malformed_bot"
+        },
+        "key": {
+          "scope_mode": "granular",
+          "scopes": [
+            "topics:write"
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "scopeless_bot"
+        },
+        "key": {
+          "scope_mode": "granular",
+          "scopes": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "modeless_bot"
+        },
+        "key": {
+          "description": "x"
+        }
+      }
+    }
+  ],
+  "ignore": [
+    "/jobs/2",
+    "/jobs/2",
+    "/jobs/2"
+  ]
+}

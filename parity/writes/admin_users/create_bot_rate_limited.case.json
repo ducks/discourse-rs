@@ -1,0 +1,17 @@
+{
+  "user": "admin",
+  "rate_limits": true,
+  "requests": [
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "" } } },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "" } } },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "" } } },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "" } } },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "" } } },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "" } } },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "" } } },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "" } } },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "" } } },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "" } } },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "limited_bot" } } }
+  ]
+}

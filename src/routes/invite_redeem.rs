@@ -527,6 +527,8 @@ pub(crate) async fn create_staged_user(
         s,
         &payloads,
         &crate::signup::NewUser {
+            id: None,
+            approved_by_id: None,
             username: &username,
             name: Some(display_name),
             email: &email.to_lowercase(),
@@ -692,6 +694,8 @@ async fn create_user_from_invite(
         s,
         &payloads,
         &crate::signup::NewUser {
+            id: None,
+            approved_by_id: None,
             username: &available,
             name: name.as_deref(),
             email: &email,

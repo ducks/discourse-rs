@@ -502,6 +502,8 @@ pub async fn create(
         settings,
         &payloads,
         &NewUser {
+            id: None,
+            approved_by_id: None,
             username: s.username,
             name,
             email: &email,
@@ -623,6 +625,8 @@ pub async fn create(
 /// A user record to save (`User.new(...).save!` past its validations):
 /// what signup, external logins and InviteRedeemer set.
 pub struct NewUser<'a> {
+    /// An id given rather than the sequence's (a bot's, BotUser#next_id).
+    pub id: Option<i32>,
     pub username: &'a str,
     pub name: Option<&'a str>,
     /// The primary email, downcased.
@@ -632,6 +636,8 @@ pub struct NewUser<'a> {
     pub active: bool,
     /// `ReviewableUser.set_approved_fields!(user, system)`
     pub approved: bool,
+    /// `approved_by_id` when approved; the system user without one.
+    pub approved_by_id: Option<i32>,
     pub admin: bool,
     pub moderator: bool,
     pub staged: bool,
@@ -658,9 +664,9 @@ pub async fn insert_user(
     let custom_fields = u.custom_fields;
     let trust_level = u.trust_level;
     let user_id: i32 = sqlx::query_scalar(
-        "INSERT INTO users (username, username_lower, name, active, approved, approved_by_id, approved_at, \
+        "INSERT INTO users (id, username, username_lower, name, active, approved, approved_by_id, approved_at, \
                             moderator, staged, trust_level, ip_address, registration_ip_address, locale, admin, created_at, updated_at) \
-         VALUES ($1, $2, $3, $4, $5, CASE WHEN $5 THEN -1 END, CASE WHEN $5 THEN clock_timestamp() END, \
+         VALUES (COALESCE($12, nextval('users_id_seq')::int), $1, $2, $3, $4, $5, CASE WHEN $5 THEN COALESCE($13, -1) END, CASE WHEN $5 THEN clock_timestamp() END, \
                  $6, $10, $7, $8::inet, $8::inet, $9, $11, clock_timestamp(), clock_timestamp()) \
          RETURNING id",
     )
@@ -675,6 +681,8 @@ pub async fn insert_user(
     .bind(u.locale)
     .bind(u.staged)
     .bind(u.admin)
+    .bind(u.id)
+    .bind(u.approved_by_id)
     .fetch_one(&mut *conn)
     .await?;
     sqlx::query(
@@ -739,7 +747,10 @@ pub async fn insert_user(
     // Staged users get no default preferences or sidebar links.
     if !u.staged {
         default_category_and_tag_preferences(&mut *conn, settings, user_id).await?;
-        default_sidebar_links(&mut *conn, settings, user_id).await?;
+        // Nor do bots.
+        if user_id > 0 {
+            default_sidebar_links(&mut *conn, settings, user_id).await?;
+        }
     }
     // after_save: save_custom_fields (HasCustomFields, included first),
     // refresh_avatar (the avatar row and its gravatar job), then the
@@ -793,8 +804,8 @@ pub async fn insert_user(
     }
     // The group users' after_commit (GroupManager#sync_add_side_effects),
     // after the user's: the groups' counts, so user_created's payload has
-    // them as they were.
-    for group_id in joined {
+    // them as they were. The trust level groups hide bots from the count.
+    for group_id in joined.into_iter().filter(|_| user_id > 0) {
         sqlx::query("UPDATE groups SET user_count = user_count + 1 WHERE id = $1")
             .bind(group_id)
             .execute(&mut *conn)
@@ -803,7 +814,7 @@ pub async fn insert_user(
     Ok(user_id)
 }
 
-fn humanize(attr: &str) -> String {
+pub(crate) fn humanize(attr: &str) -> String {
     let mut s = attr.replace('_', " ");
     if let Some(first) = s.get(0..1) {
         s.replace_range(0..1, &first.to_uppercase());

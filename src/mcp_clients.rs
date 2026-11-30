@@ -153,19 +153,23 @@ pub struct NewClient {
     pub redirect_uris: Vec<String>,
 }
 
-/// McpOauthClient's validations, as full messages.
+/// McpOauthClient's validations, as full messages; `own` is the record's
+/// id when it is saved again (uniqueness leaves it out).
 async fn validation_errors(
     conn: &mut PgConnection,
     c: &NewClient,
+    own: Option<i64>,
 ) -> Result<Vec<String>, sqlx::Error> {
     let mut errors = Vec::new();
     if crate::ruby::is_blank(&c.client_id) {
         errors.push("Client can't be blank".to_string());
     } else {
         let taken: bool = sqlx::query_scalar(
-            "SELECT EXISTS (SELECT 1 FROM mcp_oauth_clients WHERE client_id = $1)",
+            "SELECT EXISTS (SELECT 1 FROM mcp_oauth_clients WHERE client_id = $1 \
+             AND id IS DISTINCT FROM $2)",
         )
         .bind(&c.client_id)
+        .bind(own)
         .fetch_one(&mut *conn)
         .await?;
         if taken {
@@ -196,7 +200,7 @@ pub async fn create(
     actor: i32,
     c: &NewClient,
 ) -> Result<Result<Client, Vec<String>>, AppError> {
-    let errors = validation_errors(&mut *conn, c).await?;
+    let errors = validation_errors(&mut *conn, c, None).await?;
     if !errors.is_empty() {
         return Ok(Err(errors));
     }
@@ -223,6 +227,96 @@ pub async fn create(
         .await?
         .map(Ok)
         .ok_or_else(|| std::io::Error::other("the client just created").into())
+}
+
+/// What `params.require(:client).permit(:name, redirect_uris: [])` keeps
+/// for an update: each only when given (a name may be given as nil).
+pub struct Registration {
+    pub name: Option<Option<String>>,
+    pub redirect_uris: Option<Vec<String>>,
+}
+
+/// `McpOauthClient#update_registration!` and the controller's log: under
+/// the row's lock, the given fields assigned, admin management taken over
+/// when the name or callbacks change, the validations, the save, and
+/// `mcp_client_updated` with `saved_changes` less updated_at. Err holds
+/// the validation messages (nothing saved).
+pub async fn update(
+    conn: &mut PgConnection,
+    actor: i32,
+    id: i64,
+    r: &Registration,
+) -> Result<Result<Client, Vec<String>>, AppError> {
+    // with_lock reloads the record.
+    let current: Client = sqlx::query_as(&format!(
+        "SELECT {COLUMNS} FROM mcp_oauth_clients c WHERE c.id = $1 FOR UPDATE"
+    ))
+    .bind(id)
+    .fetch_one(&mut *conn)
+    .await?;
+    let name = match &r.name {
+        Some(n) => n.clone(),
+        None => Some(current.name.clone()),
+    };
+    let uris = r
+        .redirect_uris
+        .clone()
+        .unwrap_or_else(|| current.redirect_uris.clone());
+    let name_changed = name.as_deref() != Some(current.name.as_str());
+    let uris_changed = uris != current.redirect_uris;
+    let errors = validation_errors(
+        &mut *conn,
+        &NewClient {
+            client_id: current.client_id.clone(),
+            name: name.clone().unwrap_or_default(),
+            redirect_uris: uris.clone(),
+        },
+        Some(id),
+    )
+    .await?;
+    if !errors.is_empty() {
+        return Ok(Err(errors));
+    }
+    // saved_changes, in the table's column order.
+    let mut changes = serde_json::Map::new();
+    if name_changed {
+        changes.insert("name".into(), json!([current.name, name]));
+    }
+    if uris_changed {
+        changes.insert("redirect_uris".into(), json!([current.redirect_uris, uris]));
+    }
+    if (name_changed || uris_changed) && !current.admin_managed {
+        changes.insert("admin_managed".into(), json!([false, true]));
+    }
+    if name_changed || uris_changed {
+        sqlx::query(
+            "UPDATE mcp_oauth_clients SET name = $2, redirect_uris = $3, admin_managed = TRUE, \
+             updated_at = now() WHERE id = $1",
+        )
+        .bind(id)
+        .bind(&name)
+        .bind(&uris)
+        .execute(&mut *conn)
+        .await?;
+    }
+    crate::staff_action_logs::log_custom(
+        &mut *conn,
+        actor,
+        "mcp_client_updated",
+        &[
+            ("client_id", id.to_string()),
+            (
+                "changes",
+                crate::ruby::inspect_json(&Value::Object(changes)),
+            ),
+        ],
+        None,
+        None,
+    )
+    .await?;
+    Ok(Ok(find(conn, id).await?.ok_or_else(|| {
+        std::io::Error::other("the client just updated")
+    })?))
 }
 
 /// Admin::McpClientsController#block: the trust state, the active
