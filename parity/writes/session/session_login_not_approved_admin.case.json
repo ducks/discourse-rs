@@ -1,0 +1,19 @@
+{
+  "user": null,
+  "settings": {
+    "must_approve_users": true
+  },
+  "setup": [
+    "UPDATE users SET approved = false WHERE id = 1"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/session.json",
+      "params": {
+        "login": "admin@example.com",
+        "password": "password"
+      }
+    }
+  ]
+}

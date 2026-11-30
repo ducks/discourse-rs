@@ -1,0 +1,20 @@
+{
+  "user": null,
+  "settings": {
+    "must_approve_users": true
+  },
+  "setup": [
+    "UPDATE email_tokens SET confirmed = false WHERE user_id = 3",
+    "UPDATE users SET approved = false WHERE id = 3"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/session.json",
+      "params": {
+        "login": "user1@example.com",
+        "password": "password"
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@ use axum::extract::{Path, Query, State};
 use axum::http::{HeaderMap, HeaderValue, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use serde::Deserialize;
-use serde_json::json;
+use serde_json::{Value, json};
 
 use super::search::Peer;
 use crate::guardian::Guardian;
@@ -291,8 +291,9 @@ pub async fn create(
     {
         return Ok(refused.into_response(&state.i18n));
     }
+    let params = crate::params::parse(uri.query(), &headers, &body);
     for required in ["login", "password"] {
-        if param(&form, required).is_none_or(|v| v.trim().is_empty()) {
+        if crate::params::require(&params, required).is_none() {
             return Ok((
                 StatusCode::BAD_REQUEST,
                 Json(json!({"errors": [format!("param is missing or the value is empty or invalid: {required}")]})),
@@ -300,14 +301,21 @@ pub async fn create(
                 .into_response());
         }
     }
-    let password = param(&form, "password").unwrap_or_default();
+    // A JSON password that is a number, boolean, array or hash is never
+    // compared, even when its string form is the password.
+    let Some(Value::String(password)) = params.get("password") else {
+        return Ok(invalid_credentials(&state));
+    };
     if password.chars().count() > 200 {
         return Ok(invalid_credentials(&state));
     }
 
     // normalized_login_param + User.find_by_username_or_email
-    let login = param(&form, "login").unwrap_or_default();
-    let login = login.strip_prefix('@').unwrap_or(login);
+    let login = params
+        .get("login")
+        .and_then(crate::params::scalar)
+        .unwrap_or_default();
+    let login = login.strip_prefix('@').unwrap_or(&login);
     let login: String = login.trim().to_lowercase().chars().take(101).collect();
     let user: Option<SessionUser> = if login.contains('@') {
         sqlx::query_as(&format!(
@@ -398,17 +406,30 @@ pub async fn create(
     if user.suspended() {
         return Err(Unsupported("suspended users at login (staff reason sanitizing)").into());
     }
-    let blocked: bool = sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM screened_ip_addresses WHERE action_type = 1)",
-    )
-    .fetch_one(&mut *conn)
-    .await?;
-    if blocked {
-        return Err(Unsupported("screened IP addresses").into());
+    if crate::accounts::ip_blocked(&mut conn, &ip).await? {
+        let error = state
+            .i18n
+            .t_with(
+                "login.not_allowed_from_ip_address",
+                &[("username", &user.username)],
+            )
+            .unwrap_or_else(|| {
+                format!(
+                    "You can't log in as {} from that IP address.",
+                    user.username
+                )
+            });
+        return Ok(json_response(json!({"error": error})));
+    }
+    if crate::accounts::block_admin_login(&mut conn, &settings, user.admin, &ip).await? {
+        let error = state
+            .i18n
+            .t("login.admin_not_allowed_from_ip_address")
+            .unwrap_or("You can't log in as admin from that IP address.");
+        return Ok(json_response(json!({"error": error})));
     }
     // authenticate_second_factor
     let enabled = crate::second_factor::Enabled::load(&mut conn, &settings, user.id).await?;
-    let params = crate::params::parse(uri.query(), &headers, &body);
     let rp = crate::webauthn::RelyingParty::new(&state.config, &settings)?;
     let mut session = crate::session::forum::load_forum_session(&state, &headers);
     let attempt = crate::second_factor::Attempt::new(&params, &state.config, &rp, &mut session);

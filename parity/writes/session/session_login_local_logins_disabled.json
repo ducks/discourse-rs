@@ -1,0 +1,38 @@
+{
+  "name": "session_login_local_logins_disabled",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/session.json",
+      "params": {
+        "login": "user1",
+        "password": "password"
+      }
+    }
+  ],
+  "started_at": "2026-11-30T09:41:20.267237",
+  "transaction_started_at": "2026-11-30T09:41:14.34282",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "enable_local_logins": false
+  },
+  "recorded_from": {
+    "case": "c60af05c1dd0ad0853b47affc3b21dab20fb57a0e36ecbb9aa85e91b0e5b792d",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

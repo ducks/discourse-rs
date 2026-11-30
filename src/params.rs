@@ -121,6 +121,18 @@ pub fn scalar(value: &Value) -> Option<String> {
     }
 }
 
+/// `params.require(key)`: the value when it is present or `false`; None
+/// (a ParameterMissing) for null, a blank string, an empty array or hash.
+pub fn require<'a>(params: &'a Map<String, Value>, key: &str) -> Option<&'a Value> {
+    params.get(key).filter(|v| match v {
+        Value::Null => false,
+        Value::String(s) => !crate::ruby::is_blank(s),
+        Value::Array(a) => !a.is_empty(),
+        Value::Object(o) => !o.is_empty(),
+        Value::Bool(_) | Value::Number(_) => true,
+    })
+}
+
 /// `params[key].to_i`
 pub fn integer(params: &Map<String, Value>, key: &str) -> Option<i64> {
     string(params, key).map(|s| crate::ruby::to_i(&s))

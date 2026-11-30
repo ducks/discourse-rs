@@ -103,7 +103,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | UsersController#show (GET /u/:username) | 3 | 4 | 13 | 9 |
 | UsersController#summary | 1 | 4 | 6 | 0 |
 | UserActionsController#index | 4 | 14 | 2 | 0 |
-| SessionController#create (POST /session) | 16 | 23 | 11 | 3 |
+| SessionController#create (POST /session) | 42 | 0 | 9 | 2 |
 | SessionController#destroy (DELETE /session/:username) | 1 | 8 | 3 | 0 |
 | SessionController#forgot_password | 3 | 17 | 5 | 0 |
 | SessionController#redeem_password_reset_code | 2 | 3 | 6 | 1 |
@@ -134,7 +134,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | PresenceController#get | 2 | 0 | 1 | 0 |
 | Quotes (QuotedPost, PostAlerter, CookedPostProcessor) | 12 | 21 | 1 | 0 |
 | PostAlerter (links, mentions, the job's options) | 36 | 12 | 2 | 13 |
-| **All (93 sections)** | **883** | **417** | **266** | **350** |
+| **All (93 sections)** | **909** | **394** | **264** | **349** |
 
 ## Cases added from this inventory
 
@@ -210,6 +210,19 @@ the new user a locale, and answered in English; hidden_user_field,
 hidden_required_field: fields not shown on signup were taken and
 required; external_ids_granular_key: ensure_external_ids_allowed! was
 missing) were fixed on the same branch.
+
+The SessionController#create batch added 18 more, under parity/writes/session
+as session_login_*, covering its 23 recordable rows and three more that
+setup SQL screenings make recordable (4060 blocked IP, 4175 and 4191 admin
+allowlist). 15 matched as added: json_missing_password,
+local_logins_disabled, discourse_connect, email_logins_off,
+overlong_password, expired_password, at_prefix, by_email, padded_username,
+padded_email, not_approved_admin, admin_ip_allowed,
+admin_ip_elsewhere_non_admin, unconfirmed, unconfirmed_not_approved. The 3
+that differed (json_non_string_password: a JSON hash or array password was
+a 400; blocked_ip: any block screening was Unsupported; admin_ip_elsewhere:
+block_admin_login? was missing from the password login) were fixed on the
+same branch.
 
 ## PostsController#create
 
@@ -1744,24 +1757,24 @@ meta.discourse.org/new-features.json and served by the fixtures server)
 
 | Line | Scenario | Class | Case / note |
 |---|---|---|---|
-| 3566, 3590-3595 | JSON password that isn't a string (hash, array, integer, float, true, false) > incorrect password, not logged in (x6) | recordable | session_login_json_non_string_password (JSON body); port's parse_form drops hash/array via params::scalar (routes/session.rs:91), so those answer 400 param missing where Rails answers 200 incorrect password; numbers/booleans are stringified and likely match |
-| 3581, 3597-3599 | JSON password nil, {}, [] > 400 (x3) | recordable | session_login_json_missing_password (JSON body); port's blank login/password check (routes/session.rs:291) should answer the same 400 |
+| 3566, 3590-3595 | JSON password that isn't a string (hash, array, integer, float, true, false) > incorrect password, not logged in (x6) | covered | session_login_json_non_string_password (new, fixed: the password is params.require(:password) and must be a JSON string; a hash or array was a 400, a number or boolean was stringified) |
+| 3581, 3597-3599 | JSON password nil, {}, [] > 400 (x3) | covered | session_login_json_missing_password (new, matches) |
 | 3608 | read only > regular user blocked | needs-harness | readonly mode |
 | 3613 | read only > admin blocked | needs-harness | readonly mode |
 | 3626 | staff writes only > admin allowed | needs-harness | readonly mode |
 | 3632 | staff writes only > regular blocked | needs-harness | readonly mode |
-| 3645 | local login disabled > 403 | recordable | session_login_local_logins_disabled |
-| 3657 | SSO enabled > 403 | recordable | session_login_discourse_connect |
-| 3666 | local login via email disabled > logs in | recordable | session_login_email_logins_off |
+| 3645 | local login disabled > 403 | covered | session_login_local_logins_disabled (new, matches) |
+| 3657 | SSO enabled > 403 | covered | session_login_discourse_connect (new, matches) |
+| 3666 | local login via email disabled > logs in | covered | session_login_email_logins_off (new, matches) |
 | 3676 | login missing > 400 | covered | golden: POST /session body=login=user1 (same param.require path) |
 | 3682 | invalid password | covered | golden: POST /session body=login=user1&password=wrong |
-| 3691 | overlong password | recordable | session_login_overlong_password |
+| 3691 | overlong password | covered | session_login_overlong_password (new, matches) |
 | 3707 | suspended > suspension error | unported | session.rs:283 |
 | 3725 | suspended forever | unported | session.rs:283 |
 | 3743 | deactivated > activation error | covered | session_login_inactive (new, matches) |
 | 3755 | success by username and password | covered | session_login_timezone (new) |
 | 3782 | timezone param sets user_option timezone | covered | session_login_timezone (new) |
-| 3799 | password expired > expired error | recordable | session_login_expired_password (setup SQL user_passwords.password_expired_at) |
+| 3799 | password expired > expired error | covered | session_login_expired_password (new, matches) |
 | 3832 | security key only > blank params | covered | session_login_security_key_refusals (new, matches) |
 | 3852 | security key only > invalid params | covered | session_login_security_key_refusals (new, matches) |
 | 3875 | security key only > valid > logs in | needs-harness | the challenge is random; tests/webauthn.rs signs with the reference's recorded credential |
@@ -1772,20 +1785,20 @@ meta.discourse.org/new-features.json and served by the fixtures server)
 | 3985 | TOTP > valid token logs in | covered | session_login_totp, session_login_totp_reused (new, `{{totp:SECRET}}`, match) |
 | 4006 | TOTP > valid token > second client replaying the same token rejected | covered | session_login_totp_reused (reuse simulated with last_used set ahead rather than freeze_time + reset!; same invalid_second_factor_code rejection) |
 | 4035 | TOTP > valid backup code logs in | covered | session_login_backup_code (new, matches) |
-| 4060 | blocked IP | unported | session.rs:291 screened IPs |
-| 4078 | strips leading @ | recordable | session_login_at_prefix |
-| 4093 | login by email | recordable | session_login_by_email |
-| 4105 | strips spaces from username | recordable | session_login_padded_username |
-| 4111 | strips spaces from email | recordable | session_login_padded_email |
+| 4060 | blocked IP | covered | session_login_blocked_ip (new, fixed: login_error_check ported, a block screening of the address answers not_allowed_from_ip_address and records the match; was Unsupported for any block screening) |
+| 4078 | strips leading @ | covered | session_login_at_prefix (new, matches) |
+| 4093 | login by email | covered | session_login_by_email (new, matches) |
+| 4105 | strips spaces from username | covered | session_login_padded_username (new, matches) |
+| 4111 | strips spaces from email | covered | session_login_padded_email (new, matches) |
 | 4127 | requires approval > unapproved not logged in | covered | session_login_not_approved (new, matches) |
 | 4133 | requires approval > not approved message | covered | session_login_not_approved (new, matches) |
-| 4140 | requires approval > unapproved admin logs in | recordable | session_login_not_approved_admin |
-| 4158 | admin ip allowlist > admin at allowed IP | recordable | session_login_admin_ip_allowed (use_admin_ip_allowlist; 127.0.0.0/8 allow_admin is in the seed) |
-| 4175 | admin ip allowlist > admin elsewhere blocked | needs-harness | REMOTE_ADDR |
-| 4191 | admin ip allowlist > non-admin elsewhere ok | needs-harness | REMOTE_ADDR |
-| 4214 | email not confirmed > not logged in | recordable | session_login_unconfirmed (setup SQL email_tokens confirmed=false for user1) |
-| 4221 | email not confirmed > not activated message | recordable | session_login_unconfirmed |
-| 4230 | email not confirmed + must approve > not approved message | recordable | session_login_unconfirmed_not_approved |
+| 4140 | requires approval > unapproved admin logs in | covered | session_login_not_approved_admin (new, matches) |
+| 4158 | admin ip allowlist > admin at allowed IP | covered | session_login_admin_ip_allowed (new, matches; an allow_admin screening of 127.0.0.1 as setup SQL, the seed has none) |
+| 4175 | admin ip allowlist > admin elsewhere blocked | covered | session_login_admin_ip_elsewhere (new, fixed: block_admin_login? ported to the password login; the allowlist moved to 111.234.23.11 rather than the client) |
+| 4191 | admin ip allowlist > non-admin elsewhere ok | covered | session_login_admin_ip_elsewhere_non_admin (new, matches) |
+| 4214 | email not confirmed > not logged in | covered | session_login_unconfirmed (new, matches) |
+| 4221 | email not confirmed > not activated message | covered | session_login_unconfirmed (new, matches) |
+| 4230 | email not confirmed + must approve > not approved message | covered | session_login_unconfirmed_not_approved (new, matches; approved reset after must_approve_users, which approves every user when turned on) |
 | 4241 | rate limits login | needs-harness | rate limits |
 | 4259 | rate limits 2FA by IP | needs-harness | rate limits |
 | 4285 | rate limits 2FA by login | needs-harness | rate limits |

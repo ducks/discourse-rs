@@ -1,0 +1,18 @@
+{
+  "user": null,
+  "settings": {
+    "discourse_connect_url": "https://www.example.com/sso",
+    "discourse_connect_secret": "xxxxxxxxxx",
+    "enable_discourse_connect": true
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/session.json",
+      "params": {
+        "login": "user1",
+        "password": "password"
+      }
+    }
+  ]
+}

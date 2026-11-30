@@ -150,6 +150,37 @@ pub async fn ip_blocked(conn: &mut PgConnection, ip: &str) -> Result<bool, AppEr
     }
 }
 
+/// `ScreenedIpAddress.block_admin_login?(user, ip)`: with the allowlist on
+/// and any allow_admin screening, an admin logs in only from an address
+/// whose most specific screening is allow_admin.
+pub async fn block_admin_login(
+    conn: &mut PgConnection,
+    settings: &crate::site_settings::SiteSettings,
+    admin: bool,
+    ip: &str,
+) -> Result<bool, AppError> {
+    if !admin || !settings.get("use_admin_ip_allowlist")?.truthy() {
+        return Ok(false);
+    }
+    let any_allowed: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM screened_ip_addresses WHERE action_type = $1)",
+    )
+    .bind(crate::screened::ALLOW_ADMIN)
+    .fetch_one(&mut *conn)
+    .await?;
+    if !any_allowed {
+        return Ok(false);
+    }
+    let closest: Option<i32> = sqlx::query_scalar(
+        "SELECT action_type FROM screened_ip_addresses WHERE $1::inet <<= ip_address \
+         ORDER BY masklen(ip_address) DESC LIMIT 1",
+    )
+    .bind(ip)
+    .fetch_optional(&mut *conn)
+    .await?;
+    Ok(closest != Some(crate::screened::ALLOW_ADMIN))
+}
+
 /// `EmailLoginCode.purposes`
 pub mod code_purposes {
     pub const LOGIN: i32 = 0;
