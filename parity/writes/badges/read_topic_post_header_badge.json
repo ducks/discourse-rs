@@ -7,8 +7,8 @@
       "path": "/t/41.json"
     }
   ],
-  "started_at": "2026-11-23T21:45:53.016695",
-  "transaction_started_at": "2026-11-23T21:45:52.241075",
+  "started_at": "2026-11-30T16:41:28.371438",
+  "transaction_started_at": "2026-11-30T16:41:27.573265",
   "responses": [
     {
       "status": 200,
@@ -20,12 +20,12 @@
               "name": "User0",
               "username": "user0",
               "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-              "created_at": "2026-11-23T20:53:12.606Z",
+              "created_at": "2026-11-30T15:52:44.497Z",
               "cooked": "<p>An archived topic whose first post got a like, for like_count and op_like_count.</p>",
               "post_number": 1,
               "post_type": 1,
               "posts_count": 1,
-              "updated_at": "2026-11-23T20:53:12.606Z",
+              "updated_at": "2026-11-30T15:52:44.497Z",
               "reply_count": 0,
               "reply_to_post_number": null,
               "quote_count": 0,
@@ -73,8 +73,8 @@
                     }
                   ],
                   "basic_user_badge": {
-                    "id": 17,
-                    "granted_at": "2026-11-23T20:53:12.898Z",
+                    "id": 15,
+                    "granted_at": "2026-11-30T15:52:44.560Z",
                     "grouping_position": 11,
                     "badge_id": 5
                   }
@@ -128,12 +128,12 @@
               "name": "Admin",
               "username": "admin",
               "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-              "created_at": "2026-11-23T20:53:13.224Z",
+              "created_at": "2026-11-30T15:52:44.650Z",
               "cooked": "",
               "post_number": 2,
               "post_type": 3,
               "posts_count": 1,
-              "updated_at": "2026-11-23T20:53:13.224Z",
+              "updated_at": "2026-11-30T15:52:44.650Z",
               "reply_count": 0,
               "reply_to_post_number": null,
               "quote_count": 0,
@@ -198,54 +198,6 @@
         ],
         "suggested_topics": [
           {
-            "fancy_title": "Welcome to Discourse! :wave:",
-            "id": 5,
-            "title": "Welcome to Discourse! :wave:",
-            "slug": "welcome-to-discourse",
-            "posts_count": 1,
-            "reply_count": 0,
-            "highest_post_number": 1,
-            "image_url": null,
-            "created_at": "2026-11-03T05:07:24.494Z",
-            "last_posted_at": "2026-11-03T05:07:24.525Z",
-            "bumped": true,
-            "bumped_at": "2026-11-03T05:07:24.525Z",
-            "archetype": "regular",
-            "unseen": false,
-            "pinned": true,
-            "unpinned": null,
-            "excerpt": "We are so glad you joined us. \nHere are some things you can do to get started: \n:speaking_head: Introduce yourself by adding your picture and information about yourself and your interests to your profile. What is one thi&hellip;",
-            "visible": true,
-            "closed": false,
-            "archived": false,
-            "bookmarked": null,
-            "liked": null,
-            "unicode_title": "Welcome to Discourse! 👋",
-            "tags": [],
-            "tags_descriptions": {},
-            "like_count": 0,
-            "views": 0,
-            "category_id": 4,
-            "featured_link": null,
-            "op_like_count": 0,
-            "has_accepted_answer": false,
-            "posters": [
-              {
-                "extras": "latest single",
-                "description": "Original Poster, Most Recent Poster",
-                "user": {
-                  "id": -1,
-                  "username": "system",
-                  "name": "system",
-                  "avatar_template": "/images/discourse-logo-sketch-small.png",
-                  "admin": true,
-                  "moderator": true,
-                  "trust_level": 4
-                }
-              }
-            ]
-          },
-          {
             "fancy_title": "Parity fixture: replies and posters",
             "id": 35,
             "title": "Parity fixture: replies and posters",
@@ -254,10 +206,10 @@
             "reply_count": 0,
             "highest_post_number": 5,
             "image_url": null,
-            "created_at": "2026-11-23T20:53:06.673Z",
-            "last_posted_at": "2026-11-23T20:53:20.972Z",
+            "created_at": "2026-11-30T15:52:42.866Z",
+            "last_posted_at": "2026-11-30T15:52:50.578Z",
             "bumped": true,
-            "bumped_at": "2026-11-23T20:53:20.972Z",
+            "bumped_at": "2026-11-30T15:52:50.578Z",
             "archetype": "regular",
             "unseen": false,
             "pinned": false,
@@ -330,6 +282,54 @@
             ]
           },
           {
+            "fancy_title": "Welcome to Discourse! :wave:",
+            "id": 5,
+            "title": "Welcome to Discourse! :wave:",
+            "slug": "welcome-to-discourse",
+            "posts_count": 1,
+            "reply_count": 0,
+            "highest_post_number": 1,
+            "image_url": null,
+            "created_at": "2026-11-03T05:07:24.494Z",
+            "last_posted_at": "2026-11-03T05:07:24.525Z",
+            "bumped": true,
+            "bumped_at": "2026-11-03T05:07:24.525Z",
+            "archetype": "regular",
+            "unseen": false,
+            "pinned": true,
+            "unpinned": null,
+            "excerpt": "We are so glad you joined us. \nHere are some things you can do to get started: \n:speaking_head: Introduce yourself by adding your picture and information about yourself and your interests to your profile. What is one thi&hellip;",
+            "visible": true,
+            "closed": false,
+            "archived": false,
+            "bookmarked": null,
+            "liked": null,
+            "unicode_title": "Welcome to Discourse! 👋",
+            "tags": [],
+            "tags_descriptions": {},
+            "like_count": 0,
+            "views": 0,
+            "category_id": 4,
+            "featured_link": null,
+            "op_like_count": 0,
+            "has_accepted_answer": false,
+            "posters": [
+              {
+                "extras": "latest single",
+                "description": "Original Poster, Most Recent Poster",
+                "user": {
+                  "id": -1,
+                  "username": "system",
+                  "name": "system",
+                  "avatar_template": "/images/discourse-logo-sketch-small.png",
+                  "admin": true,
+                  "moderator": true,
+                  "trust_level": 4
+                }
+              }
+            ]
+          },
+          {
             "fancy_title": "Parity fixture: tagged in a subcategory",
             "id": 38,
             "title": "Parity fixture: tagged in a subcategory",
@@ -338,10 +338,10 @@
             "reply_count": 0,
             "highest_post_number": 1,
             "image_url": null,
-            "created_at": "2026-11-23T20:53:10.444Z",
-            "last_posted_at": "2026-11-23T20:53:10.659Z",
+            "created_at": "2026-11-30T15:52:43.894Z",
+            "last_posted_at": "2026-11-30T15:52:43.932Z",
             "bumped": true,
-            "bumped_at": "2026-11-23T20:53:10.659Z",
+            "bumped_at": "2026-11-30T15:52:43.932Z",
             "archetype": "regular",
             "unseen": false,
             "pinned": false,
@@ -397,11 +397,11 @@
         "id": 41,
         "title": "Parity fixture: liked and archived",
         "posts_count": 1,
-        "created_at": "2026-11-23T20:53:12.478Z",
+        "created_at": "2026-11-30T15:52:44.463Z",
         "views": 0,
         "reply_count": 0,
         "like_count": 1,
-        "last_posted_at": "2026-11-23T20:53:12.606Z",
+        "last_posted_at": "2026-11-30T15:52:44.497Z",
         "visible": true,
         "closed": false,
         "archived": true,
@@ -524,7 +524,7 @@
   ],
   "recorded_from": {
     "case": "e5316fbaac470573fbeef74880780c24ad8d27a7568e9b3383d2c9c9897ec524",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

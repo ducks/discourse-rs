@@ -74,11 +74,14 @@ FILES=(
   public/images/default-favicon.ico
   public/images/default-apple-touch-icon.png
   # The core themes' screenshots, which SystemThemesManager.sync! stores
-  # as the seed's uploads 1 to 4 (crate::system_themes).
+  # as the seed's uploads 1 to 4 and, for Concord, 34 and 35
+  # (crate::system_themes).
   themes/foundation/screenshots/light.png
   themes/foundation/screenshots/dark.png
   themes/horizon/screenshots/light.png
   themes/horizon/screenshots/dark.png
+  themes/concord/screenshots/light.webp
+  themes/concord/screenshots/dark.webp
   # discourse-narrative-bot's certificates (crate::plugins::narrative_bot::
   # certificate), its public files (the images its messages show, the
   # certificates' font) and the French messages core's French carries.

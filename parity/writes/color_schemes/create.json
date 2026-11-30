@@ -58,8 +58,8 @@
       "path": "/admin/color_schemes.json"
     }
   ],
-  "started_at": "2026-11-23T21:50:52.942576",
-  "transaction_started_at": "2026-11-23T21:50:51.827708",
+  "started_at": "2026-11-30T17:38:56.958903",
+  "transaction_started_at": "2026-11-30T17:38:39.97076",
   "responses": [
     {
       "status": 200,
@@ -505,6 +505,91 @@
           ]
         },
         {
+          "id": -14,
+          "name": "Neutral Dark",
+          "is_base": true,
+          "base_scheme_id": -14,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": true,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "ededed",
+              "default_hex": "ededed",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "191919",
+              "default_hex": "191919",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "82afc4",
+              "default_hex": "82afc4",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "cf7f68",
+              "default_hex": "cf7f68",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "111111",
+              "default_hex": "111111",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "ededed",
+              "default_hex": "ededed",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "2e2e2e",
+              "default_hex": "2e2e2e",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "262626",
+              "default_hex": "262626",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "6e6e2e",
+              "default_hex": "6e6e2e",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "d6775f",
+              "default_hex": "d6775f",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "6fa86f",
+              "default_hex": "6fa86f",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "fa6c8d",
+              "default_hex": "fa6c8d",
+              "is_advanced": false
+            }
+          ]
+        },
+        {
           "id": -4,
           "name": "Grey Amber",
           "is_base": true,
@@ -590,6 +675,121 @@
           ]
         },
         {
+          "id": -15,
+          "name": "Grey Amber Light",
+          "is_base": true,
+          "base_scheme_id": -15,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": false,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "1c1e22",
+              "default_hex": "1c1e22",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "f3f4f6",
+              "default_hex": "f3f4f6",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "b8850f",
+              "default_hex": "b8850f",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "b8850f",
+              "default_hex": "b8850f",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "36393e",
+              "default_hex": "36393e",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "d9d9d9",
+              "default_hex": "d9d9d9",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "dde0e4",
+              "default_hex": "dde0e4",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "e8eaed",
+              "default_hex": "e8eaed",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "fdd459",
+              "default_hex": "fdd459",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "e45735",
+              "default_hex": "e45735",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "b8850f",
+              "default_hex": "b8850f",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "b8850f",
+              "default_hex": "b8850f",
+              "is_advanced": false
+            },
+            {
+              "name": "primary_very_low",
+              "hex": "e8eaed",
+              "default_hex": "e8eaed",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_low",
+              "hex": "d0d4d9",
+              "default_hex": "d0d4d9",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-50",
+              "hex": "e8eaed",
+              "default_hex": "e8eaed",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-100",
+              "hex": "dde0e4",
+              "default_hex": "dde0e4",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-200",
+              "hex": "d0d4d9",
+              "default_hex": "d0d4d9",
+              "is_advanced": true
+            }
+          ]
+        },
+        {
           "id": -5,
           "name": "Shades of Blue",
           "is_base": true,
@@ -658,6 +858,91 @@
               "name": "danger",
               "hex": "bf3c3c",
               "default_hex": "bf3c3c",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "70db82",
+              "default_hex": "70db82",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "fc94cb",
+              "default_hex": "fc94cb",
+              "is_advanced": false
+            }
+          ]
+        },
+        {
+          "id": -16,
+          "name": "Shades of Blue Dark",
+          "is_base": true,
+          "base_scheme_id": -16,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": true,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "e3eef5",
+              "default_hex": "e3eef5",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "121e29",
+              "default_hex": "121e29",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "86bddb",
+              "default_hex": "86bddb",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "5e99b9",
+              "default_hex": "5e99b9",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "203243",
+              "default_hex": "203243",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "a6d4ef",
+              "default_hex": "a6d4ef",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "1e3042",
+              "default_hex": "1e3042",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "182836",
+              "default_hex": "182836",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "416376",
+              "default_hex": "416376",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "e05a5a",
+              "default_hex": "e05a5a",
               "is_advanced": false
             },
             {
@@ -760,6 +1045,121 @@
           ]
         },
         {
+          "id": -17,
+          "name": "Latte Light",
+          "is_base": true,
+          "base_scheme_id": -17,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": false,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "302420",
+              "default_hex": "302420",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "fdfaf5",
+              "default_hex": "fdfaf5",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "8f6201",
+              "default_hex": "8f6201",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "b8975f",
+              "default_hex": "b8975f",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "ebe2cc",
+              "default_hex": "ebe2cc",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "302420",
+              "default_hex": "302420",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "e9dcc6",
+              "default_hex": "e9dcc6",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "f4ece0",
+              "default_hex": "f4ece0",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "d7c9aa",
+              "default_hex": "d7c9aa",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "c25e45",
+              "default_hex": "c25e45",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "4f8f4f",
+              "default_hex": "4f8f4f",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "8f6201",
+              "default_hex": "8f6201",
+              "is_advanced": false
+            },
+            {
+              "name": "primary_very_low",
+              "hex": "f5f0e8",
+              "default_hex": "f5f0e8",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_low",
+              "hex": "e4d9c8",
+              "default_hex": "e4d9c8",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-50",
+              "hex": "f5f0e8",
+              "default_hex": "f5f0e8",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-100",
+              "hex": "ede5d9",
+              "default_hex": "ede5d9",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-200",
+              "hex": "e4d9c8",
+              "default_hex": "e4d9c8",
+              "is_advanced": true
+            }
+          ]
+        },
+        {
           "id": -7,
           "name": "Summer",
           "is_base": true,
@@ -828,6 +1228,91 @@
               "name": "danger",
               "hex": "cfebdc",
               "default_hex": "cfebdc",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "fcb4b5",
+              "default_hex": "fcb4b5",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "f3c07f",
+              "default_hex": "f3c07f",
+              "is_advanced": false
+            }
+          ]
+        },
+        {
+          "id": -18,
+          "name": "Summer Dark",
+          "is_base": true,
+          "base_scheme_id": -18,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": true,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "efeae8",
+              "default_hex": "efeae8",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "231616",
+              "default_hex": "231616",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "fe9896",
+              "default_hex": "fe9896",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "fcc9d0",
+              "default_hex": "fcc9d0",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "25524a",
+              "default_hex": "25524a",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "efeae8",
+              "default_hex": "efeae8",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "3a2626",
+              "default_hex": "3a2626",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "2f1f1f",
+              "default_hex": "2f1f1f",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "7a5a2e",
+              "default_hex": "7a5a2e",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "9fd9c6",
+              "default_hex": "9fd9c6",
               "is_advanced": false
             },
             {
@@ -926,6 +1411,121 @@
               "hex": "d9b2bb",
               "default_hex": "d9b2bb",
               "is_advanced": false
+            }
+          ]
+        },
+        {
+          "id": -19,
+          "name": "Rose",
+          "is_base": true,
+          "base_scheme_id": -19,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": false,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "3a2a37",
+              "default_hex": "3a2a37",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "fdf8fa",
+              "default_hex": "fdf8fa",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "9c5f7f",
+              "default_hex": "9c5f7f",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "7e566a",
+              "default_hex": "7e566a",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "e9d3dd",
+              "default_hex": "e9d3dd",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "3a2a37",
+              "default_hex": "3a2a37",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "efdfe7",
+              "default_hex": "efdfe7",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "f7eef2",
+              "default_hex": "f7eef2",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "fdd459",
+              "default_hex": "fdd459",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "a3395c",
+              "default_hex": "a3395c",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "9c5f7f",
+              "default_hex": "9c5f7f",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "bd36a3",
+              "default_hex": "bd36a3",
+              "is_advanced": false
+            },
+            {
+              "name": "primary_very_low",
+              "hex": "f5ecf0",
+              "default_hex": "f5ecf0",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_low",
+              "hex": "e2cad6",
+              "default_hex": "e2cad6",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-50",
+              "hex": "f5ecf0",
+              "default_hex": "f5ecf0",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-100",
+              "hex": "ebdbe3",
+              "default_hex": "ebdbe3",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-200",
+              "hex": "e2cad6",
+              "default_hex": "e2cad6",
+              "is_advanced": true
             }
           ]
         },
@@ -1402,6 +2002,271 @@
               "name": "love_low",
               "hex": "6C4667",
               "default_hex": "6C4667",
+              "is_advanced": true
+            }
+          ]
+        },
+        {
+          "id": -20,
+          "name": "Dracula Light",
+          "is_base": true,
+          "base_scheme_id": -20,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": false,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "1f1f1f",
+              "default_hex": "1f1f1f",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "fffbeb",
+              "default_hex": "fffbeb",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "644ac9",
+              "default_hex": "644ac9",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "036a96",
+              "default_hex": "036a96",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "f3eed9",
+              "default_hex": "f3eed9",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "1f1f1f",
+              "default_hex": "1f1f1f",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "cfcfde",
+              "default_hex": "cfcfde",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "e9e8f0",
+              "default_hex": "e9e8f0",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "f1fa8c",
+              "default_hex": "f1fa8c",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "cb3a2a",
+              "default_hex": "cb3a2a",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "14710a",
+              "default_hex": "14710a",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "a3144d",
+              "default_hex": "a3144d",
+              "is_advanced": false
+            },
+            {
+              "name": "primary_very_low",
+              "hex": "f7f3e3",
+              "default_hex": "f7f3e3",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_low",
+              "hex": "e6e1cc",
+              "default_hex": "e6e1cc",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_low_mid",
+              "hex": "a39d82",
+              "default_hex": "a39d82",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_medium",
+              "hex": "6c664b",
+              "default_hex": "6c664b",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_high",
+              "hex": "474336",
+              "default_hex": "474336",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-50",
+              "hex": "f7f3e3",
+              "default_hex": "f7f3e3",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-100",
+              "hex": "efebd9",
+              "default_hex": "efebd9",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-200",
+              "hex": "e6e1cc",
+              "default_hex": "e6e1cc",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-300",
+              "hex": "c9c4ad",
+              "default_hex": "c9c4ad",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-400",
+              "hex": "a39d82",
+              "default_hex": "a39d82",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-500",
+              "hex": "6c664b",
+              "default_hex": "6c664b",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-600",
+              "hex": "5a5540",
+              "default_hex": "5a5540",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-700",
+              "hex": "474336",
+              "default_hex": "474336",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-800",
+              "hex": "33312a",
+              "default_hex": "33312a",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-900",
+              "hex": "262522",
+              "default_hex": "262522",
+              "is_advanced": true
+            },
+            {
+              "name": "secondary_low",
+              "hex": "4d4a3a",
+              "default_hex": "4d4a3a",
+              "is_advanced": true
+            },
+            {
+              "name": "secondary_medium",
+              "hex": "7d7961",
+              "default_hex": "7d7961",
+              "is_advanced": true
+            },
+            {
+              "name": "secondary_high",
+              "hex": "b0ab8d",
+              "default_hex": "b0ab8d",
+              "is_advanced": true
+            },
+            {
+              "name": "secondary_very_high",
+              "hex": "f1ecd6",
+              "default_hex": "f1ecd6",
+              "is_advanced": true
+            },
+            {
+              "name": "tertiary_low",
+              "hex": "e3ddf5",
+              "default_hex": "e3ddf5",
+              "is_advanced": true
+            },
+            {
+              "name": "tertiary_medium",
+              "hex": "a898e0",
+              "default_hex": "a898e0",
+              "is_advanced": true
+            },
+            {
+              "name": "tertiary_high",
+              "hex": "7d66d3",
+              "default_hex": "7d66d3",
+              "is_advanced": true
+            },
+            {
+              "name": "quaternary_low",
+              "hex": "a9cfe0",
+              "default_hex": "a9cfe0",
+              "is_advanced": true
+            },
+            {
+              "name": "highlight_low",
+              "hex": "f9fbdc",
+              "default_hex": "f9fbdc",
+              "is_advanced": true
+            },
+            {
+              "name": "highlight_medium",
+              "hex": "e8ef9f",
+              "default_hex": "e8ef9f",
+              "is_advanced": true
+            },
+            {
+              "name": "highlight_high",
+              "hex": "846e15",
+              "default_hex": "846e15",
+              "is_advanced": true
+            },
+            {
+              "name": "danger_low",
+              "hex": "f3cfca",
+              "default_hex": "f3cfca",
+              "is_advanced": true
+            },
+            {
+              "name": "success_low",
+              "hex": "cfe8cb",
+              "default_hex": "cfe8cb",
+              "is_advanced": true
+            },
+            {
+              "name": "success_medium",
+              "hex": "4a9a42",
+              "default_hex": "4a9a42",
+              "is_advanced": true
+            },
+            {
+              "name": "love_low",
+              "hex": "f0c9d9",
+              "default_hex": "f0c9d9",
               "is_advanced": true
             }
           ]
@@ -4300,24 +5165,24 @@
           "id": 325,
           "hex": "ff0000",
           "name": "primary",
-          "created_at": "2026-11-23T21:50:53.025846",
-          "updated_at": "2026-11-23T21:50:53.025846",
+          "created_at": "2026-11-30T17:38:57.281658",
+          "updated_at": "2026-11-30T17:38:57.281658",
           "color_scheme_id": 19
         },
         {
           "id": 326,
           "hex": "0a0",
           "name": "tertiary",
-          "created_at": "2026-11-23T21:50:53.028222",
-          "updated_at": "2026-11-23T21:50:53.028222",
+          "created_at": "2026-11-30T17:38:57.289361",
+          "updated_at": "2026-11-30T17:38:57.289361",
           "color_scheme_id": 19
         },
         {
           "id": 327,
           "hex": "fafafa",
           "name": "secondary",
-          "created_at": "2026-11-23T21:50:53.065451",
-          "updated_at": "2026-11-23T21:50:53.065451",
+          "created_at": "2026-11-30T17:38:57.420248",
+          "updated_at": "2026-11-30T17:38:57.420248",
           "color_scheme_id": 20
         }
       ],
@@ -4331,8 +5196,8 @@
           "name": "Ocean",
           "version": 1,
           "theme_id": null,
-          "created_at": "2026-11-23T21:50:53.023555",
-          "updated_at": "2026-11-23T21:50:53.023555",
+          "created_at": "2026-11-30T17:38:57.266886",
+          "updated_at": "2026-11-30T17:38:57.266886",
           "via_wizard": false,
           "remote_copy": false,
           "base_scheme_id": -2,
@@ -4343,8 +5208,8 @@
           "name": "Plain",
           "version": 1,
           "theme_id": null,
-          "created_at": "2026-11-23T21:50:53.063351",
-          "updated_at": "2026-11-23T21:50:53.063351",
+          "created_at": "2026-11-30T17:38:57.406624",
+          "updated_at": "2026-11-30T17:38:57.406624",
           "via_wizard": false,
           "remote_copy": false,
           "base_scheme_id": null,
@@ -4364,29 +5229,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Fy6MDapFlYGK5vy7c16hv/wvOpo=",
-            "created_at": "2026-11-23T21:50:52.253032",
-            "rotated_at": "2026-11-23T21:50:52.251712",
-            "updated_at": "2026-11-23T21:50:52.253032",
+            "auth_token": "1q8zt1f8zc+5TOUU6IndquHAvTE=",
+            "created_at": "2026-11-30T17:38:48.350747",
+            "rotated_at": "2026-11-30T17:38:48.327878",
+            "updated_at": "2026-11-30T17:38:48.350747",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Fy6MDapFlYGK5vy7c16hv/wvOpo=",
+            "prev_auth_token": "1q8zt1f8zc+5TOUU6IndquHAvTE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-23T21:50:53.007499",
+            "seen_at": "2026-11-30T17:38:57.196157",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Fy6MDapFlYGK5vy7c16hv/wvOpo=",
-            "created_at": "2026-11-23T21:50:52.253032",
-            "rotated_at": "2026-11-23T21:50:52.251712",
-            "updated_at": "2026-11-23T21:50:52.253032",
+            "auth_token": "1q8zt1f8zc+5TOUU6IndquHAvTE=",
+            "created_at": "2026-11-30T17:38:48.350747",
+            "rotated_at": "2026-11-30T17:38:48.327878",
+            "updated_at": "2026-11-30T17:38:48.350747",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Fy6MDapFlYGK5vy7c16hv/wvOpo=",
+            "prev_auth_token": "1q8zt1f8zc+5TOUU6IndquHAvTE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -4402,7 +5267,7 @@
   },
   "recorded_from": {
     "case": "8ad4663c85ef58ada84712197b9f142d26be2954c0b1cf20517325b9de0550fd",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

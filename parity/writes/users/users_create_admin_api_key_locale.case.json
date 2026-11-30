@@ -1,7 +1,7 @@
 {
   "user": null,
   "settings": {
-    "allow_user_locale": true
+    "allowed_user_locales": "all"
   },
   "setup": [
     "UPDATE users SET locale = 'fr' WHERE id = 1",

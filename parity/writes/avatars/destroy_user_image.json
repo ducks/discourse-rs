@@ -36,8 +36,8 @@
       }
     }
   ],
-  "started_at": "2026-11-23T21:45:06.163959",
-  "transaction_started_at": "2026-11-23T21:45:04.753957",
+  "started_at": "2026-11-30T21:01:59.030633",
+  "transaction_started_at": "2026-11-30T21:01:58.273712",
   "responses": [
     {
       "status": 200,
@@ -83,19 +83,19 @@
       "inserted": [],
       "deleted": [
         {
-          "id": 38,
+          "id": 40,
           "target_id": 3,
-          "upload_id": 34,
-          "created_at": "2026-11-23T21:45:04.753957",
-          "updated_at": "2026-11-23T21:45:04.753957",
+          "upload_id": 37,
+          "created_at": "2026-11-30T21:01:58.273712",
+          "updated_at": "2026-11-30T21:01:58.273712",
           "target_type": "UserProfile"
         },
         {
-          "id": 39,
+          "id": 41,
           "target_id": 3,
-          "upload_id": 35,
-          "created_at": "2026-11-23T21:45:04.753957",
-          "updated_at": "2026-11-23T21:45:04.753957",
+          "upload_id": 36,
+          "created_at": "2026-11-30T21:01:58.273712",
+          "updated_at": "2026-11-30T21:01:58.273712",
           "target_type": "UserProfile"
         }
       ],
@@ -107,33 +107,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "K12Rb0U74liBbPyy3h7r1tF6Ceg=",
-            "created_at": "2026-11-23T21:45:05.236233",
-            "rotated_at": "2026-11-23T21:45:05.234974",
-            "updated_at": "2026-11-23T21:45:05.236233",
+            "auth_token": "Zf9B4nIinHEOpKOajAFHJTlgfTY=",
+            "created_at": "2026-11-30T21:01:58.572494",
+            "rotated_at": "2026-11-30T21:01:58.571585",
+            "updated_at": "2026-11-30T21:01:58.572494",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "K12Rb0U74liBbPyy3h7r1tF6Ceg=",
+            "prev_auth_token": "Zf9B4nIinHEOpKOajAFHJTlgfTY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-11-23T21:45:06.175827",
+            "id": 6,
+            "seen_at": "2026-11-30T21:01:59.042246",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "K12Rb0U74liBbPyy3h7r1tF6Ceg=",
-            "created_at": "2026-11-23T21:45:05.236233",
-            "rotated_at": "2026-11-23T21:45:05.234974",
-            "updated_at": "2026-11-23T21:45:05.236233",
+            "auth_token": "Zf9B4nIinHEOpKOajAFHJTlgfTY=",
+            "created_at": "2026-11-30T21:01:58.572494",
+            "rotated_at": "2026-11-30T21:01:58.571585",
+            "updated_at": "2026-11-30T21:01:58.572494",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "K12Rb0U74liBbPyy3h7r1tF6Ceg=",
+            "prev_auth_token": "Zf9B4nIinHEOpKOajAFHJTlgfTY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -154,11 +154,11 @@
             "location": null,
             "bio_cooked": null,
             "featured_topic_id": null,
-            "bio_cooked_version": null,
+            "bio_cooked_version": 1,
             "dismissed_banner_key": null,
             "granted_title_badge_id": null,
-            "card_background_upload_id": 35,
-            "profile_background_upload_id": 34
+            "card_background_upload_id": 36,
+            "profile_background_upload_id": 37
           },
           "after": {
             "views": 0,
@@ -168,7 +168,7 @@
             "location": null,
             "bio_cooked": null,
             "featured_topic_id": null,
-            "bio_cooked_version": null,
+            "bio_cooked_version": 1,
             "dismissed_banner_key": null,
             "granted_title_badge_id": null,
             "card_background_upload_id": null,
@@ -181,12 +181,12 @@
   "jobs": [],
   "next_ids": {},
   "setup": [
-    "UPDATE user_profiles SET profile_background_upload_id = 34, card_background_upload_id = 35 WHERE user_id = 3",
-    "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (34, 'UserProfile', 3, now(), now()), (35, 'UserProfile', 3, now(), now())"
+    "UPDATE user_profiles SET profile_background_upload_id = 37, card_background_upload_id = 36 WHERE user_id = 3",
+    "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (37, 'UserProfile', 3, now(), now()), (36, 'UserProfile', 3, now(), now())"
   ],
   "recorded_from": {
-    "case": "64fd3748d538ee19ff14b30e8b2c995cc47672ba94ebf7835ee7cee90e80d402",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "case": "6e817bc0c169c65e107135e5c51136cfae949ef53eaba267325adc62e5bc6846",
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

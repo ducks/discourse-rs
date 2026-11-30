@@ -19,8 +19,8 @@
       "path": "/admin/config/colors/999.json"
     }
   ],
-  "started_at": "2026-11-23T21:49:53.795179",
-  "transaction_started_at": "2026-11-23T21:49:50.936064",
+  "started_at": "2026-11-30T17:39:16.041928",
+  "transaction_started_at": "2026-11-30T17:39:09.950316",
   "responses": [
     {
       "status": 200,
@@ -281,6 +281,91 @@
           ]
         },
         {
+          "id": -14,
+          "name": "Neutral Dark",
+          "is_base": true,
+          "base_scheme_id": -14,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": true,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "ededed",
+              "default_hex": "ededed",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "191919",
+              "default_hex": "191919",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "82afc4",
+              "default_hex": "82afc4",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "cf7f68",
+              "default_hex": "cf7f68",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "111111",
+              "default_hex": "111111",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "ededed",
+              "default_hex": "ededed",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "2e2e2e",
+              "default_hex": "2e2e2e",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "262626",
+              "default_hex": "262626",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "6e6e2e",
+              "default_hex": "6e6e2e",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "d6775f",
+              "default_hex": "d6775f",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "6fa86f",
+              "default_hex": "6fa86f",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "fa6c8d",
+              "default_hex": "fa6c8d",
+              "is_advanced": false
+            }
+          ]
+        },
+        {
           "id": -4,
           "name": "Grey Amber",
           "is_base": true,
@@ -366,6 +451,121 @@
           ]
         },
         {
+          "id": -15,
+          "name": "Grey Amber Light",
+          "is_base": true,
+          "base_scheme_id": -15,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": false,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "1c1e22",
+              "default_hex": "1c1e22",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "f3f4f6",
+              "default_hex": "f3f4f6",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "b8850f",
+              "default_hex": "b8850f",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "b8850f",
+              "default_hex": "b8850f",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "36393e",
+              "default_hex": "36393e",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "d9d9d9",
+              "default_hex": "d9d9d9",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "dde0e4",
+              "default_hex": "dde0e4",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "e8eaed",
+              "default_hex": "e8eaed",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "fdd459",
+              "default_hex": "fdd459",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "e45735",
+              "default_hex": "e45735",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "b8850f",
+              "default_hex": "b8850f",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "b8850f",
+              "default_hex": "b8850f",
+              "is_advanced": false
+            },
+            {
+              "name": "primary_very_low",
+              "hex": "e8eaed",
+              "default_hex": "e8eaed",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_low",
+              "hex": "d0d4d9",
+              "default_hex": "d0d4d9",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-50",
+              "hex": "e8eaed",
+              "default_hex": "e8eaed",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-100",
+              "hex": "dde0e4",
+              "default_hex": "dde0e4",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-200",
+              "hex": "d0d4d9",
+              "default_hex": "d0d4d9",
+              "is_advanced": true
+            }
+          ]
+        },
+        {
           "id": -5,
           "name": "Shades of Blue",
           "is_base": true,
@@ -434,6 +634,91 @@
               "name": "danger",
               "hex": "bf3c3c",
               "default_hex": "bf3c3c",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "70db82",
+              "default_hex": "70db82",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "fc94cb",
+              "default_hex": "fc94cb",
+              "is_advanced": false
+            }
+          ]
+        },
+        {
+          "id": -16,
+          "name": "Shades of Blue Dark",
+          "is_base": true,
+          "base_scheme_id": -16,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": true,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "e3eef5",
+              "default_hex": "e3eef5",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "121e29",
+              "default_hex": "121e29",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "86bddb",
+              "default_hex": "86bddb",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "5e99b9",
+              "default_hex": "5e99b9",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "203243",
+              "default_hex": "203243",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "a6d4ef",
+              "default_hex": "a6d4ef",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "1e3042",
+              "default_hex": "1e3042",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "182836",
+              "default_hex": "182836",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "416376",
+              "default_hex": "416376",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "e05a5a",
+              "default_hex": "e05a5a",
               "is_advanced": false
             },
             {
@@ -536,6 +821,121 @@
           ]
         },
         {
+          "id": -17,
+          "name": "Latte Light",
+          "is_base": true,
+          "base_scheme_id": -17,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": false,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "302420",
+              "default_hex": "302420",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "fdfaf5",
+              "default_hex": "fdfaf5",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "8f6201",
+              "default_hex": "8f6201",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "b8975f",
+              "default_hex": "b8975f",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "ebe2cc",
+              "default_hex": "ebe2cc",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "302420",
+              "default_hex": "302420",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "e9dcc6",
+              "default_hex": "e9dcc6",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "f4ece0",
+              "default_hex": "f4ece0",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "d7c9aa",
+              "default_hex": "d7c9aa",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "c25e45",
+              "default_hex": "c25e45",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "4f8f4f",
+              "default_hex": "4f8f4f",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "8f6201",
+              "default_hex": "8f6201",
+              "is_advanced": false
+            },
+            {
+              "name": "primary_very_low",
+              "hex": "f5f0e8",
+              "default_hex": "f5f0e8",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_low",
+              "hex": "e4d9c8",
+              "default_hex": "e4d9c8",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-50",
+              "hex": "f5f0e8",
+              "default_hex": "f5f0e8",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-100",
+              "hex": "ede5d9",
+              "default_hex": "ede5d9",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-200",
+              "hex": "e4d9c8",
+              "default_hex": "e4d9c8",
+              "is_advanced": true
+            }
+          ]
+        },
+        {
           "id": -7,
           "name": "Summer",
           "is_base": true,
@@ -604,6 +1004,91 @@
               "name": "danger",
               "hex": "cfebdc",
               "default_hex": "cfebdc",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "fcb4b5",
+              "default_hex": "fcb4b5",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "f3c07f",
+              "default_hex": "f3c07f",
+              "is_advanced": false
+            }
+          ]
+        },
+        {
+          "id": -18,
+          "name": "Summer Dark",
+          "is_base": true,
+          "base_scheme_id": -18,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": true,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "efeae8",
+              "default_hex": "efeae8",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "231616",
+              "default_hex": "231616",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "fe9896",
+              "default_hex": "fe9896",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "fcc9d0",
+              "default_hex": "fcc9d0",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "25524a",
+              "default_hex": "25524a",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "efeae8",
+              "default_hex": "efeae8",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "3a2626",
+              "default_hex": "3a2626",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "2f1f1f",
+              "default_hex": "2f1f1f",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "7a5a2e",
+              "default_hex": "7a5a2e",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "9fd9c6",
+              "default_hex": "9fd9c6",
               "is_advanced": false
             },
             {
@@ -702,6 +1187,121 @@
               "hex": "d9b2bb",
               "default_hex": "d9b2bb",
               "is_advanced": false
+            }
+          ]
+        },
+        {
+          "id": -19,
+          "name": "Rose",
+          "is_base": true,
+          "base_scheme_id": -19,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": false,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "3a2a37",
+              "default_hex": "3a2a37",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "fdf8fa",
+              "default_hex": "fdf8fa",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "9c5f7f",
+              "default_hex": "9c5f7f",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "7e566a",
+              "default_hex": "7e566a",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "e9d3dd",
+              "default_hex": "e9d3dd",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "3a2a37",
+              "default_hex": "3a2a37",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "efdfe7",
+              "default_hex": "efdfe7",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "f7eef2",
+              "default_hex": "f7eef2",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "fdd459",
+              "default_hex": "fdd459",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "a3395c",
+              "default_hex": "a3395c",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "9c5f7f",
+              "default_hex": "9c5f7f",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "bd36a3",
+              "default_hex": "bd36a3",
+              "is_advanced": false
+            },
+            {
+              "name": "primary_very_low",
+              "hex": "f5ecf0",
+              "default_hex": "f5ecf0",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_low",
+              "hex": "e2cad6",
+              "default_hex": "e2cad6",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-50",
+              "hex": "f5ecf0",
+              "default_hex": "f5ecf0",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-100",
+              "hex": "ebdbe3",
+              "default_hex": "ebdbe3",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-200",
+              "hex": "e2cad6",
+              "default_hex": "e2cad6",
+              "is_advanced": true
             }
           ]
         },
@@ -1178,6 +1778,271 @@
               "name": "love_low",
               "hex": "6C4667",
               "default_hex": "6C4667",
+              "is_advanced": true
+            }
+          ]
+        },
+        {
+          "id": -20,
+          "name": "Dracula Light",
+          "is_base": true,
+          "base_scheme_id": -20,
+          "theme_id": null,
+          "theme_name": null,
+          "user_selectable": false,
+          "is_builtin_default": false,
+          "is_dark": false,
+          "colors": [
+            {
+              "name": "primary",
+              "hex": "1f1f1f",
+              "default_hex": "1f1f1f",
+              "is_advanced": false
+            },
+            {
+              "name": "secondary",
+              "hex": "fffbeb",
+              "default_hex": "fffbeb",
+              "is_advanced": false
+            },
+            {
+              "name": "tertiary",
+              "hex": "644ac9",
+              "default_hex": "644ac9",
+              "is_advanced": false
+            },
+            {
+              "name": "quaternary",
+              "hex": "036a96",
+              "default_hex": "036a96",
+              "is_advanced": false
+            },
+            {
+              "name": "header_background",
+              "hex": "f3eed9",
+              "default_hex": "f3eed9",
+              "is_advanced": false
+            },
+            {
+              "name": "header_primary",
+              "hex": "1f1f1f",
+              "default_hex": "1f1f1f",
+              "is_advanced": false
+            },
+            {
+              "name": "selected",
+              "hex": "cfcfde",
+              "default_hex": "cfcfde",
+              "is_advanced": false
+            },
+            {
+              "name": "hover",
+              "hex": "e9e8f0",
+              "default_hex": "e9e8f0",
+              "is_advanced": false
+            },
+            {
+              "name": "highlight",
+              "hex": "f1fa8c",
+              "default_hex": "f1fa8c",
+              "is_advanced": false
+            },
+            {
+              "name": "danger",
+              "hex": "cb3a2a",
+              "default_hex": "cb3a2a",
+              "is_advanced": false
+            },
+            {
+              "name": "success",
+              "hex": "14710a",
+              "default_hex": "14710a",
+              "is_advanced": false
+            },
+            {
+              "name": "love",
+              "hex": "a3144d",
+              "default_hex": "a3144d",
+              "is_advanced": false
+            },
+            {
+              "name": "primary_very_low",
+              "hex": "f7f3e3",
+              "default_hex": "f7f3e3",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_low",
+              "hex": "e6e1cc",
+              "default_hex": "e6e1cc",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_low_mid",
+              "hex": "a39d82",
+              "default_hex": "a39d82",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_medium",
+              "hex": "6c664b",
+              "default_hex": "6c664b",
+              "is_advanced": true
+            },
+            {
+              "name": "primary_high",
+              "hex": "474336",
+              "default_hex": "474336",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-50",
+              "hex": "f7f3e3",
+              "default_hex": "f7f3e3",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-100",
+              "hex": "efebd9",
+              "default_hex": "efebd9",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-200",
+              "hex": "e6e1cc",
+              "default_hex": "e6e1cc",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-300",
+              "hex": "c9c4ad",
+              "default_hex": "c9c4ad",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-400",
+              "hex": "a39d82",
+              "default_hex": "a39d82",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-500",
+              "hex": "6c664b",
+              "default_hex": "6c664b",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-600",
+              "hex": "5a5540",
+              "default_hex": "5a5540",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-700",
+              "hex": "474336",
+              "default_hex": "474336",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-800",
+              "hex": "33312a",
+              "default_hex": "33312a",
+              "is_advanced": true
+            },
+            {
+              "name": "primary-900",
+              "hex": "262522",
+              "default_hex": "262522",
+              "is_advanced": true
+            },
+            {
+              "name": "secondary_low",
+              "hex": "4d4a3a",
+              "default_hex": "4d4a3a",
+              "is_advanced": true
+            },
+            {
+              "name": "secondary_medium",
+              "hex": "7d7961",
+              "default_hex": "7d7961",
+              "is_advanced": true
+            },
+            {
+              "name": "secondary_high",
+              "hex": "b0ab8d",
+              "default_hex": "b0ab8d",
+              "is_advanced": true
+            },
+            {
+              "name": "secondary_very_high",
+              "hex": "f1ecd6",
+              "default_hex": "f1ecd6",
+              "is_advanced": true
+            },
+            {
+              "name": "tertiary_low",
+              "hex": "e3ddf5",
+              "default_hex": "e3ddf5",
+              "is_advanced": true
+            },
+            {
+              "name": "tertiary_medium",
+              "hex": "a898e0",
+              "default_hex": "a898e0",
+              "is_advanced": true
+            },
+            {
+              "name": "tertiary_high",
+              "hex": "7d66d3",
+              "default_hex": "7d66d3",
+              "is_advanced": true
+            },
+            {
+              "name": "quaternary_low",
+              "hex": "a9cfe0",
+              "default_hex": "a9cfe0",
+              "is_advanced": true
+            },
+            {
+              "name": "highlight_low",
+              "hex": "f9fbdc",
+              "default_hex": "f9fbdc",
+              "is_advanced": true
+            },
+            {
+              "name": "highlight_medium",
+              "hex": "e8ef9f",
+              "default_hex": "e8ef9f",
+              "is_advanced": true
+            },
+            {
+              "name": "highlight_high",
+              "hex": "846e15",
+              "default_hex": "846e15",
+              "is_advanced": true
+            },
+            {
+              "name": "danger_low",
+              "hex": "f3cfca",
+              "default_hex": "f3cfca",
+              "is_advanced": true
+            },
+            {
+              "name": "success_low",
+              "hex": "cfe8cb",
+              "default_hex": "cfe8cb",
+              "is_advanced": true
+            },
+            {
+              "name": "success_medium",
+              "hex": "4a9a42",
+              "default_hex": "4a9a42",
+              "is_advanced": true
+            },
+            {
+              "name": "love_low",
+              "hex": "f0c9d9",
+              "default_hex": "f0c9d9",
               "is_advanced": true
             }
           ]
@@ -4082,7 +4947,7 @@
     },
     {
       "status": 404,
-      "body": "ActiveRecord::RecordNotFound in Admin::Config::ColorPalettesController#show\n\nCouldn't find ColorScheme with 'id'=\"999\" [WHERE \"color_schemes\".\"remote_copy\" = $1]\nExtracted source (around line #429):\n\n#427         id = Array.wrap(ids)[0]\n#428         error = \"Couldn't find #{name} with '#{key}'=#{id.inspect}#{conditions}\"\n*429 [\"        \", \"raise\", \" RecordNotFound.new(error, name, key, ids)\\n\"]#430       else\n#431         error = +\"Couldn't find all #{name.pluralize} with '#{key}': \"\n#432         error << \"(#{ids.map(&:inspect).join(\", \")})#{conditions} (found #{result_size} results, but was looking for #{expected_size}).\"\n\nExtracted source (around line #538):\n\n#536         record = relation.take\n#537 \n*538 [\"        \", \"raise_record_not_found_exception!\", \"(id, 0, 1) unless record\\n\"]#539 \n#540         record\n#541       end\n\nExtracted source (around line #515):\n\n#513           raise RecordNotFound.new(error_message, model_name, primary_key)\n#514         when 1\n*515 [\"          result = \", \"find_one\", \"(ids.first)\\n\"]#516           expects_array ? [ result ] : result\n#517         else\n#518           find_some(ids)\n\n\nRails.root: /var/www/discourse\n\nApplication Trace\n/var/www/discourse/app/controllers/admin/config/color_palettes_controller.rb:58:in 'Admin::Config::ColorPalettesController#show'\n/var/www/discourse/app/controllers/application_controller.rb:488:in 'block in ApplicationController#with_resolved_locale'\n/var/www/discourse/app/controllers/application_controller.rb:488:in 'ApplicationController#with_resolved_locale'\n/var/www/discourse/app/controllers/application_controller.rb:1218:in 'ApplicationController#ensure_dont_cache_page'\n/var/www/discourse/lib/middleware/omniauth_bypass_middleware.rb:35:in 'Middleware::OmniauthBypassMiddleware#call'\n/var/www/discourse/lib/middleware/crawler_hooks.rb:15:in 'Middleware::CrawlerHooks#call'\n/var/www/discourse/lib/content_security_policy/middleware.rb:12:in 'ContentSecurityPolicy::Middleware#call'\n/var/www/discourse/lib/middleware/csp_script_nonce_injector.rb:13:in 'Middleware::CspScriptNonceInjector#call'\n/var/www/discourse/lib/middleware/track_view_session_id_injector.rb:12:in 'Middleware::TrackViewSessionIdInjector#call'\n/var/www/discourse/config/initializers/008-rack-cors.rb:14:in 'Discourse::Cors#call'\n/var/www/discourse/lib/middleware/default_headers.rb:13:in 'Middleware::DefaultHeaders#call'\n/var/www/discourse/config/initializers/100-quiet_logger.rb:20:in 'DiscourseRackQuietAssetsLogger#call'\n/var/www/discourse/config/initializers/100-silence_logger.rb:29:in 'SilenceLogger#call'\n/var/www/discourse/lib/middleware/missing_avatars.rb:22:in 'Middleware::MissingAvatars#call'\n/var/www/discourse/lib/middleware/overload_protections.rb:18:in 'Middleware::OverloadProtections#call'\n/var/www/discourse/lib/middleware/processing_request.rb:14:in 'Middleware::ProcessingRequest#call'\n/var/www/discourse/lib/markdown_endpoint/vary_middleware.rb:10:in 'MarkdownEndpoint::VaryMiddleware#call'\n\nFramework Trace\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:429:in 'ActiveRecord::FinderMethods#raise_record_not_found_exception!'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:538:in 'ActiveRecord::FinderMethods#find_one'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:515:in 'ActiveRecord::FinderMethods#find_with_ids'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:100:in 'ActiveRecord::FinderMethods#find'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/querying.rb:24:in 'ActiveRecord::Querying#find'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/core.rb:272:in 'ActiveRecord::Core::ClassMethods#find'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/basic_implicit_render.rb:8:in 'ActionController::BasicImplicitRender#send_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:221:in 'AbstractController::Base#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rendering.rb:199:in 'ActionController::Rendering#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:267:in 'block in AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:121:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/i18n-1.14.8/lib/i18n.rb:354:in 'I18n::Base#with_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionview-8.1.4.1/lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler/profiling_methods.rb:116:in 'block in ActionController::Base#profile_method'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:32:in 'block in <class:Constraints>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:62:in 'ActionDispatch::Routing::Mapper::Constraints#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/tempfile_reaper.rb:15:in 'Rack::TempfileReaper#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/conditional_get.rb:27:in 'Rack::ConditionalGet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/head.rb:12:in 'Rack::Head#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:266:in 'Rack::Session::Abstract::Persisted#context'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:260:in 'Rack::Session::Abstract::Persisted#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/logster-3.0.1/lib/logster/middleware/reporter.rb:50:in 'Logster::Middleware::Reporter#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/method_override.rb:24:in 'Rack::MethodOverride#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/propshaft-1.3.2/lib/propshaft/server.rb:37:in 'Propshaft::Server#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/sendfile.rb:127:in 'Rack::Sendfile#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler.rb:342:in 'Rack::MiniProfiler#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/message_bus-5.1.0/lib/message_bus/rack/middleware.rb:60:in 'MessageBus::Rack::Middleware#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/engine.rb:534:in 'Rails::Engine#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:375:in 'Rack::Test::Session#process_request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:153:in 'Rack::Test::Session#request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:298:in 'ActionDispatch::Integration::Session#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:19:in 'ActionDispatch::Integration::RequestHelpers#get'\n/tmp/record_writes.rb:618:in 'Kernel#public_send'\n/tmp/record_writes.rb:618:in 'block (2 levels) in <main>'\n/tmp/record_writes.rb:599:in 'Array#each'\n/tmp/record_writes.rb:599:in 'block in <main>'\n/tmp/record_writes.rb:518:in 'Array#each'\n/tmp/record_writes.rb:518:in '<main>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'Kernel.load'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'block in Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/execution_wrapper.rb:91:in 'ActiveSupport::ExecutionWrapper.wrap'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:70:in 'Rails::Command::RunnerCommand#conditional_executor'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:43:in 'Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/command.rb:28:in 'Thor::Command#run'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/invocation.rb:127:in 'Thor::Invocation#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:176:in 'Rails::Command::Base#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor.rb:538:in 'Thor.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:71:in 'Rails::Command::Base.perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:65:in 'block in Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:143:in 'Rails::Command.with_argv'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:63:in 'Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands.rb:18:in '<main>'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/bootsnap-1.26.1/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'\nbin/rails:18:in '<main>'\n\nFull Trace\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:429:in 'ActiveRecord::FinderMethods#raise_record_not_found_exception!'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:538:in 'ActiveRecord::FinderMethods#find_one'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:515:in 'ActiveRecord::FinderMethods#find_with_ids'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:100:in 'ActiveRecord::FinderMethods#find'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/querying.rb:24:in 'ActiveRecord::Querying#find'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/core.rb:272:in 'ActiveRecord::Core::ClassMethods#find'\n/var/www/discourse/app/controllers/admin/config/color_palettes_controller.rb:58:in 'Admin::Config::ColorPalettesController#show'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/basic_implicit_render.rb:8:in 'ActionController::BasicImplicitRender#send_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:221:in 'AbstractController::Base#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rendering.rb:199:in 'ActionController::Rendering#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:267:in 'block in AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:121:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/var/www/discourse/app/controllers/application_controller.rb:488:in 'block in ApplicationController#with_resolved_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/i18n-1.14.8/lib/i18n.rb:354:in 'I18n::Base#with_locale'\n/var/www/discourse/app/controllers/application_controller.rb:488:in 'ApplicationController#with_resolved_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/var/www/discourse/app/controllers/application_controller.rb:1218:in 'ApplicationController#ensure_dont_cache_page'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionview-8.1.4.1/lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler/profiling_methods.rb:116:in 'block in ActionController::Base#profile_method'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:32:in 'block in <class:Constraints>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:62:in 'ActionDispatch::Routing::Mapper::Constraints#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'\n/var/www/discourse/lib/middleware/omniauth_bypass_middleware.rb:35:in 'Middleware::OmniauthBypassMiddleware#call'\n/var/www/discourse/lib/middleware/crawler_hooks.rb:15:in 'Middleware::CrawlerHooks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/tempfile_reaper.rb:15:in 'Rack::TempfileReaper#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/conditional_get.rb:27:in 'Rack::ConditionalGet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/head.rb:12:in 'Rack::Head#call'\n/var/www/discourse/lib/content_security_policy/middleware.rb:12:in 'ContentSecurityPolicy::Middleware#call'\n/var/www/discourse/lib/middleware/csp_script_nonce_injector.rb:13:in 'Middleware::CspScriptNonceInjector#call'\n/var/www/discourse/lib/middleware/track_view_session_id_injector.rb:12:in 'Middleware::TrackViewSessionIdInjector#call'\n/var/www/discourse/config/initializers/008-rack-cors.rb:14:in 'Discourse::Cors#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:266:in 'Rack::Session::Abstract::Persisted#context'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:260:in 'Rack::Session::Abstract::Persisted#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/logster-3.0.1/lib/logster/middleware/reporter.rb:50:in 'Logster::Middleware::Reporter#call'\n/var/www/discourse/lib/middleware/default_headers.rb:13:in 'Middleware::DefaultHeaders#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'\n/var/www/discourse/config/initializers/100-quiet_logger.rb:20:in 'DiscourseRackQuietAssetsLogger#call'\n/var/www/discourse/config/initializers/100-silence_logger.rb:29:in 'SilenceLogger#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/method_override.rb:24:in 'Rack::MethodOverride#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/propshaft-1.3.2/lib/propshaft/server.rb:37:in 'Propshaft::Server#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/sendfile.rb:127:in 'Rack::Sendfile#call'\n/var/www/discourse/lib/middleware/missing_avatars.rb:22:in 'Middleware::MissingAvatars#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler.rb:342:in 'Rack::MiniProfiler#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/message_bus-5.1.0/lib/message_bus/rack/middleware.rb:60:in 'MessageBus::Rack::Middleware#call'\n/var/www/discourse/lib/middleware/overload_protections.rb:18:in 'Middleware::OverloadProtections#call'\n/var/www/discourse/lib/middleware/processing_request.rb:14:in 'Middleware::ProcessingRequest#call'\n/var/www/discourse/lib/markdown_endpoint/vary_middleware.rb:10:in 'MarkdownEndpoint::VaryMiddleware#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/engine.rb:534:in 'Rails::Engine#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:375:in 'Rack::Test::Session#process_request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:153:in 'Rack::Test::Session#request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:298:in 'ActionDispatch::Integration::Session#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:19:in 'ActionDispatch::Integration::RequestHelpers#get'\n/tmp/record_writes.rb:618:in 'Kernel#public_send'\n/tmp/record_writes.rb:618:in 'block (2 levels) in <main>'\n/tmp/record_writes.rb:599:in 'Array#each'\n/tmp/record_writes.rb:599:in 'block in <main>'\n/tmp/record_writes.rb:518:in 'Array#each'\n/tmp/record_writes.rb:518:in '<main>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'Kernel.load'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'block in Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/execution_wrapper.rb:91:in 'ActiveSupport::ExecutionWrapper.wrap'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:70:in 'Rails::Command::RunnerCommand#conditional_executor'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:43:in 'Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/command.rb:28:in 'Thor::Command#run'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/invocation.rb:127:in 'Thor::Invocation#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:176:in 'Rails::Command::Base#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor.rb:538:in 'Thor.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:71:in 'Rails::Command::Base.perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:65:in 'block in Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:143:in 'Rails::Command.with_argv'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:63:in 'Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands.rb:18:in '<main>'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/bootsnap-1.26.1/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'\nbin/rails:18:in '<main>'\n\n\n\nRequest parameters\n{\"id\" => \"999\",\n \"format\" => \"json\"}\n\nSession dump\nserver_session_id: \"2f652c99d164402270c3f2a91392c6c6\"\nsession_id: \"dce76e9cbaf314c35a4e1198ed48c126\"\n\nEnv dump\nHTTP_ACCEPT: \"application/json\"\nHTTP_VERSION: \"HTTP/1.0\"\nORIGINAL_SCRIPT_NAME: \"\"\nREMOTE_ADDR: \"127.0.0.1\"\nSERVER_NAME: \"localhost\"\nSERVER_PROTOCOL: \"HTTP/1.0\"\n\nResponse headers\nNone\n\n"
+      "body": "ActiveRecord::RecordNotFound in Admin::Config::ColorPalettesController#show\n\nCouldn't find ColorScheme with 'id'=\"999\" [WHERE \"color_schemes\".\"remote_copy\" = $1]\nExtracted source (around line #429):\n\n#427         id = Array.wrap(ids)[0]\n#428         error = \"Couldn't find #{name} with '#{key}'=#{id.inspect}#{conditions}\"\n*429 [\"        \", \"raise\", \" RecordNotFound.new(error, name, key, ids)\\n\"]#430       else\n#431         error = +\"Couldn't find all #{name.pluralize} with '#{key}': \"\n#432         error << \"(#{ids.map(&:inspect).join(\", \")})#{conditions} (found #{result_size} results, but was looking for #{expected_size}).\"\n\nExtracted source (around line #538):\n\n#536         record = relation.take\n#537 \n*538 [\"        \", \"raise_record_not_found_exception!\", \"(id, 0, 1) unless record\\n\"]#539 \n#540         record\n#541       end\n\nExtracted source (around line #515):\n\n#513           raise RecordNotFound.new(error_message, model_name, primary_key)\n#514         when 1\n*515 [\"          result = \", \"find_one\", \"(ids.first)\\n\"]#516           expects_array ? [ result ] : result\n#517         else\n#518           find_some(ids)\n\n\nRails.root: /var/www/discourse\n\nApplication Trace\n/var/www/discourse/app/controllers/admin/config/color_palettes_controller.rb:58:in 'Admin::Config::ColorPalettesController#show'\n/var/www/discourse/app/controllers/application_controller.rb:488:in 'block in ApplicationController#with_resolved_locale'\n/var/www/discourse/app/controllers/application_controller.rb:488:in 'ApplicationController#with_resolved_locale'\n/var/www/discourse/app/controllers/application_controller.rb:1265:in 'ApplicationController#ensure_dont_cache_page'\n/var/www/discourse/lib/middleware/omniauth_bypass_middleware.rb:35:in 'Middleware::OmniauthBypassMiddleware#call'\n/var/www/discourse/lib/middleware/crawler_hooks.rb:15:in 'Middleware::CrawlerHooks#call'\n/var/www/discourse/lib/content_security_policy/middleware.rb:12:in 'ContentSecurityPolicy::Middleware#call'\n/var/www/discourse/lib/middleware/csp_script_nonce_injector.rb:13:in 'Middleware::CspScriptNonceInjector#call'\n/var/www/discourse/lib/middleware/track_view_session_id_injector.rb:12:in 'Middleware::TrackViewSessionIdInjector#call'\n/var/www/discourse/config/initializers/008-rack-cors.rb:14:in 'Discourse::Cors#call'\n/var/www/discourse/lib/middleware/default_headers.rb:13:in 'Middleware::DefaultHeaders#call'\n/var/www/discourse/config/initializers/100-quiet_logger.rb:20:in 'DiscourseRackQuietAssetsLogger#call'\n/var/www/discourse/config/initializers/100-silence_logger.rb:29:in 'SilenceLogger#call'\n/var/www/discourse/lib/middleware/missing_avatars.rb:22:in 'Middleware::MissingAvatars#call'\n/var/www/discourse/lib/middleware/overload_protections.rb:18:in 'Middleware::OverloadProtections#call'\n/var/www/discourse/lib/middleware/processing_request.rb:14:in 'Middleware::ProcessingRequest#call'\n/var/www/discourse/lib/markdown_endpoint/vary_middleware.rb:10:in 'MarkdownEndpoint::VaryMiddleware#call'\n\nFramework Trace\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:429:in 'ActiveRecord::FinderMethods#raise_record_not_found_exception!'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:538:in 'ActiveRecord::FinderMethods#find_one'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:515:in 'ActiveRecord::FinderMethods#find_with_ids'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:100:in 'ActiveRecord::FinderMethods#find'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/querying.rb:24:in 'ActiveRecord::Querying#find'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/core.rb:272:in 'ActiveRecord::Core::ClassMethods#find'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/basic_implicit_render.rb:8:in 'ActionController::BasicImplicitRender#send_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:221:in 'AbstractController::Base#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rendering.rb:199:in 'ActionController::Rendering#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:267:in 'block in AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:121:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/i18n-1.14.8/lib/i18n.rb:354:in 'I18n::Base#with_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionview-8.1.4.1/lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler/profiling_methods.rb:116:in 'block in ActionController::Base#profile_method'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:32:in 'block in <class:Constraints>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:62:in 'ActionDispatch::Routing::Mapper::Constraints#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/tempfile_reaper.rb:15:in 'Rack::TempfileReaper#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/conditional_get.rb:27:in 'Rack::ConditionalGet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/head.rb:12:in 'Rack::Head#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:266:in 'Rack::Session::Abstract::Persisted#context'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:260:in 'Rack::Session::Abstract::Persisted#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/logster-3.0.1/lib/logster/middleware/reporter.rb:50:in 'Logster::Middleware::Reporter#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/method_override.rb:24:in 'Rack::MethodOverride#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/propshaft-1.3.2/lib/propshaft/server.rb:37:in 'Propshaft::Server#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/sendfile.rb:127:in 'Rack::Sendfile#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler.rb:342:in 'Rack::MiniProfiler#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/message_bus-5.1.0/lib/message_bus/rack/middleware.rb:60:in 'MessageBus::Rack::Middleware#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/engine.rb:534:in 'Rails::Engine#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:375:in 'Rack::Test::Session#process_request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:153:in 'Rack::Test::Session#request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:298:in 'ActionDispatch::Integration::Session#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:19:in 'ActionDispatch::Integration::RequestHelpers#get'\n/tmp/record_writes.rb:615:in 'Kernel#public_send'\n/tmp/record_writes.rb:615:in 'block (2 levels) in <main>'\n/tmp/record_writes.rb:596:in 'Array#each'\n/tmp/record_writes.rb:596:in 'block in <main>'\n/tmp/record_writes.rb:518:in 'Array#each'\n/tmp/record_writes.rb:518:in '<main>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'Kernel.load'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'block in Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/execution_wrapper.rb:91:in 'ActiveSupport::ExecutionWrapper.wrap'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:70:in 'Rails::Command::RunnerCommand#conditional_executor'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:43:in 'Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/command.rb:28:in 'Thor::Command#run'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/invocation.rb:127:in 'Thor::Invocation#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:176:in 'Rails::Command::Base#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor.rb:538:in 'Thor.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:71:in 'Rails::Command::Base.perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:65:in 'block in Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:143:in 'Rails::Command.with_argv'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:63:in 'Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands.rb:18:in '<main>'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/bootsnap-1.26.2/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'\nbin/rails:18:in '<main>'\n\nFull Trace\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:429:in 'ActiveRecord::FinderMethods#raise_record_not_found_exception!'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:538:in 'ActiveRecord::FinderMethods#find_one'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:515:in 'ActiveRecord::FinderMethods#find_with_ids'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/relation/finder_methods.rb:100:in 'ActiveRecord::FinderMethods#find'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/querying.rb:24:in 'ActiveRecord::Querying#find'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/core.rb:272:in 'ActiveRecord::Core::ClassMethods#find'\n/var/www/discourse/app/controllers/admin/config/color_palettes_controller.rb:58:in 'Admin::Config::ColorPalettesController#show'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/basic_implicit_render.rb:8:in 'ActionController::BasicImplicitRender#send_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:221:in 'AbstractController::Base#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rendering.rb:199:in 'ActionController::Rendering#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:267:in 'block in AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:121:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/var/www/discourse/app/controllers/application_controller.rb:488:in 'block in ApplicationController#with_resolved_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/i18n-1.14.8/lib/i18n.rb:354:in 'I18n::Base#with_locale'\n/var/www/discourse/app/controllers/application_controller.rb:488:in 'ApplicationController#with_resolved_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/var/www/discourse/app/controllers/application_controller.rb:1265:in 'ApplicationController#ensure_dont_cache_page'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionview-8.1.4.1/lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler/profiling_methods.rb:116:in 'block in ActionController::Base#profile_method'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:32:in 'block in <class:Constraints>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:62:in 'ActionDispatch::Routing::Mapper::Constraints#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'\n/var/www/discourse/lib/middleware/omniauth_bypass_middleware.rb:35:in 'Middleware::OmniauthBypassMiddleware#call'\n/var/www/discourse/lib/middleware/crawler_hooks.rb:15:in 'Middleware::CrawlerHooks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/tempfile_reaper.rb:15:in 'Rack::TempfileReaper#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/conditional_get.rb:27:in 'Rack::ConditionalGet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/head.rb:12:in 'Rack::Head#call'\n/var/www/discourse/lib/content_security_policy/middleware.rb:12:in 'ContentSecurityPolicy::Middleware#call'\n/var/www/discourse/lib/middleware/csp_script_nonce_injector.rb:13:in 'Middleware::CspScriptNonceInjector#call'\n/var/www/discourse/lib/middleware/track_view_session_id_injector.rb:12:in 'Middleware::TrackViewSessionIdInjector#call'\n/var/www/discourse/config/initializers/008-rack-cors.rb:14:in 'Discourse::Cors#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:266:in 'Rack::Session::Abstract::Persisted#context'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:260:in 'Rack::Session::Abstract::Persisted#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/logster-3.0.1/lib/logster/middleware/reporter.rb:50:in 'Logster::Middleware::Reporter#call'\n/var/www/discourse/lib/middleware/default_headers.rb:13:in 'Middleware::DefaultHeaders#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'\n/var/www/discourse/config/initializers/100-quiet_logger.rb:20:in 'DiscourseRackQuietAssetsLogger#call'\n/var/www/discourse/config/initializers/100-silence_logger.rb:29:in 'SilenceLogger#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/method_override.rb:24:in 'Rack::MethodOverride#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/propshaft-1.3.2/lib/propshaft/server.rb:37:in 'Propshaft::Server#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/sendfile.rb:127:in 'Rack::Sendfile#call'\n/var/www/discourse/lib/middleware/missing_avatars.rb:22:in 'Middleware::MissingAvatars#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler.rb:342:in 'Rack::MiniProfiler#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/message_bus-5.1.0/lib/message_bus/rack/middleware.rb:60:in 'MessageBus::Rack::Middleware#call'\n/var/www/discourse/lib/middleware/overload_protections.rb:18:in 'Middleware::OverloadProtections#call'\n/var/www/discourse/lib/middleware/processing_request.rb:14:in 'Middleware::ProcessingRequest#call'\n/var/www/discourse/lib/markdown_endpoint/vary_middleware.rb:10:in 'MarkdownEndpoint::VaryMiddleware#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/engine.rb:534:in 'Rails::Engine#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:375:in 'Rack::Test::Session#process_request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:153:in 'Rack::Test::Session#request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:298:in 'ActionDispatch::Integration::Session#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:19:in 'ActionDispatch::Integration::RequestHelpers#get'\n/tmp/record_writes.rb:615:in 'Kernel#public_send'\n/tmp/record_writes.rb:615:in 'block (2 levels) in <main>'\n/tmp/record_writes.rb:596:in 'Array#each'\n/tmp/record_writes.rb:596:in 'block in <main>'\n/tmp/record_writes.rb:518:in 'Array#each'\n/tmp/record_writes.rb:518:in '<main>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'Kernel.load'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'block in Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/execution_wrapper.rb:91:in 'ActiveSupport::ExecutionWrapper.wrap'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:70:in 'Rails::Command::RunnerCommand#conditional_executor'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:43:in 'Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/command.rb:28:in 'Thor::Command#run'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/invocation.rb:127:in 'Thor::Invocation#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:176:in 'Rails::Command::Base#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor.rb:538:in 'Thor.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:71:in 'Rails::Command::Base.perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:65:in 'block in Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:143:in 'Rails::Command.with_argv'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:63:in 'Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands.rb:18:in '<main>'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/bootsnap-1.26.2/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'\nbin/rails:18:in '<main>'\n\n\n\nRequest parameters\n{\"id\" => \"999\",\n \"format\" => \"json\"}\n\nSession dump\nserver_session_id: \"6b5ed757d83ea4b45c31b95091216510\"\nsession_id: \"8ab1e66dd89f0b4dda9b96c0aafd9096\"\n\nEnv dump\nHTTP_ACCEPT: \"application/json\"\nHTTP_VERSION: \"HTTP/1.0\"\nORIGINAL_SCRIPT_NAME: \"\"\nREMOTE_ADDR: \"127.0.0.1\"\nSERVER_NAME: \"localhost\"\nSERVER_PROTOCOL: \"HTTP/1.0\"\n\nResponse headers\nNone\n\n"
     }
   ],
   "changes": {
@@ -4096,29 +4961,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "KaBX5nVfVyvlnqo0RIVwBEwozq0=",
-            "created_at": "2026-11-23T21:49:52.253664",
-            "rotated_at": "2026-11-23T21:49:52.248121",
-            "updated_at": "2026-11-23T21:49:52.253664",
+            "auth_token": "P1pIz4ogG2gx/hS3zcmBvnzN0j0=",
+            "created_at": "2026-11-30T17:39:12.453461",
+            "rotated_at": "2026-11-30T17:39:12.449453",
+            "updated_at": "2026-11-30T17:39:12.453461",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "KaBX5nVfVyvlnqo0RIVwBEwozq0=",
+            "prev_auth_token": "P1pIz4ogG2gx/hS3zcmBvnzN0j0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-23T21:49:53.809206",
+            "seen_at": "2026-11-30T17:39:16.092505",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "KaBX5nVfVyvlnqo0RIVwBEwozq0=",
-            "created_at": "2026-11-23T21:49:52.253664",
-            "rotated_at": "2026-11-23T21:49:52.248121",
-            "updated_at": "2026-11-23T21:49:52.253664",
+            "auth_token": "P1pIz4ogG2gx/hS3zcmBvnzN0j0=",
+            "created_at": "2026-11-30T17:39:12.453461",
+            "rotated_at": "2026-11-30T17:39:12.449453",
+            "updated_at": "2026-11-30T17:39:12.453461",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "KaBX5nVfVyvlnqo0RIVwBEwozq0=",
+            "prev_auth_token": "P1pIz4ogG2gx/hS3zcmBvnzN0j0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -4131,7 +4996,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "fe1e029261192045c3da1295d9782f3b47f3462b9af9b03b4eb5b1a6723caf02",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

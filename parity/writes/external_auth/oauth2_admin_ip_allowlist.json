@@ -15,14 +15,14 @@
       "path": "/session/current.json"
     }
   ],
-  "started_at": "2026-11-23T21:51:17.574349",
-  "transaction_started_at": "2026-11-23T21:51:16.470234",
+  "started_at": "2026-11-30T18:04:22.922365",
+  "transaction_started_at": "2026-11-30T18:04:21.930808",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to http://fixtures.localhost:8099/authorize?client_id=basic-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&response_type=code&scope=read&state=71861274d5f9323134d0b875fdb8277869f8512ee10abe91...",
+      "body": "Redirecting to http://fixtures.localhost:8099/authorize?client_id=basic-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&amp;response_type=code&amp;scope=read&amp;state=9815ce10d1c3533478613a7219b6e62355a3144a9f3bd737...",
       "headers": {
-        "Location": "/authorize?client_id=basic-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&response_type=code&scope=read&state=71861274d5f9323134d0b875fdb8277869f8512ee10abe91"
+        "Location": "/authorize?client_id=basic-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&response_type=code&scope=read&state=9815ce10d1c3533478613a7219b6e62355a3144a9f3bd737"
       }
     },
     {
@@ -50,9 +50,9 @@
           },
           "extra": {},
           "user_id": 1,
-          "last_used": "2026-11-23T21:51:17.670816",
-          "created_at": "2026-11-23T21:51:17.67247",
-          "updated_at": "2026-11-23T21:51:17.67247",
+          "last_used": "2026-11-30T18:04:22.998342",
+          "created_at": "2026-11-30T18:04:22.999849",
+          "updated_at": "2026-11-30T18:04:22.999849",
           "credentials": {
             "token": "access-9",
             "expires": false
@@ -64,94 +64,6 @@
       ],
       "deleted": [],
       "updated": []
-    },
-    "users": {
-      "inserted": [],
-      "deleted": [],
-      "updated": [
-        {
-          "before": {
-            "id": 1,
-            "name": "Admin",
-            "admin": true,
-            "title": null,
-            "views": 0,
-            "active": true,
-            "locale": null,
-            "staged": false,
-            "approved": true,
-            "username": "admin",
-            "moderator": false,
-            "created_at": "2026-11-03T05:07:59.531425",
-            "flag_level": 0,
-            "ip_address": "127.0.0.1",
-            "updated_at": "2026-11-23T20:53:11.158567",
-            "approved_at": "2026-11-03T05:07:59.903079",
-            "trust_level": 4,
-            "last_seen_at": "2026-11-23T20:53:28.16989",
-            "suspended_at": null,
-            "date_of_birth": null,
-            "first_seen_at": "2026-11-23T20:53:28.16989",
-            "silenced_till": null,
-            "approved_by_id": -1,
-            "flair_group_id": null,
-            "last_posted_at": "2026-11-23T20:53:11.044536",
-            "suspended_till": null,
-            "username_lower": "admin",
-            "last_emailed_at": null,
-            "primary_group_id": null,
-            "previous_visit_at": null,
-            "secure_identifier": null,
-            "uploaded_avatar_id": null,
-            "seen_notification_id": 0,
-            "last_seen_reviewable_id": null,
-            "registration_ip_address": null,
-            "required_fields_version": null,
-            "group_locked_trust_level": null,
-            "manual_locked_trust_level": null
-          },
-          "after": {
-            "id": 1,
-            "name": "Admin",
-            "admin": true,
-            "title": null,
-            "views": 0,
-            "active": true,
-            "locale": null,
-            "staged": false,
-            "approved": true,
-            "username": "admin",
-            "moderator": false,
-            "created_at": "2026-11-03T05:07:59.531425",
-            "flag_level": 0,
-            "ip_address": "127.0.0.1",
-            "updated_at": "2026-11-23T21:51:17.698839",
-            "approved_at": "2026-11-03T05:07:59.903079",
-            "trust_level": 4,
-            "last_seen_at": "2026-11-23T20:53:28.16989",
-            "suspended_at": null,
-            "date_of_birth": null,
-            "first_seen_at": "2026-11-23T20:53:28.16989",
-            "silenced_till": null,
-            "approved_by_id": -1,
-            "flair_group_id": null,
-            "last_posted_at": "2026-11-23T20:53:11.044536",
-            "suspended_till": null,
-            "username_lower": "admin",
-            "last_emailed_at": null,
-            "primary_group_id": null,
-            "previous_visit_at": null,
-            "secure_identifier": null,
-            "uploaded_avatar_id": null,
-            "seen_notification_id": 0,
-            "last_seen_reviewable_id": null,
-            "registration_ip_address": "127.0.0.1",
-            "required_fields_version": null,
-            "group_locked_trust_level": null,
-            "manual_locked_trust_level": null
-          }
-        }
-      ]
     }
   },
   "jobs": [],
@@ -199,7 +111,7 @@
   ],
   "recorded_from": {
     "case": "bdd5cd977287935171dfdcbeab59da626f07b0cdbcafffe27f00e2f385515be8",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

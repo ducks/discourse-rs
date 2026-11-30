@@ -11,8 +11,8 @@
       "path": "/review.json?type=ReviewableQueuedPost&sort_order=created_at"
     }
   ],
-  "started_at": "2026-11-24T01:06:35.753251",
-  "transaction_started_at": "2026-11-24T01:06:30.085017",
+  "started_at": "2026-11-30T18:51:39.919521",
+  "transaction_started_at": "2026-11-30T18:51:33.113616",
   "responses": [
     {
       "status": 200,
@@ -27,7 +27,7 @@
             "target_type": "Post",
             "target_id": 36,
             "target_url": "http://localhost:3042/t/parity-fixture-replies-and-posters/35/2",
-            "target_created_at": "2026-11-23T20:53:07.408Z",
+            "target_created_at": "2026-11-30T15:52:43.070Z",
             "topic_tags": [
               {
                 "id": 2,
@@ -47,7 +47,7 @@
             "cooked": "<p>Reply one from user1, also long enough to pass the minimum length check.</p>",
             "raw": "Reply one from user1, also long enough to pass the minimum length check.",
             "reply_count": 0,
-            "post_updated_at": "2026-11-23T20:53:07.408Z",
+            "post_updated_at": "2026-11-30T15:52:43.070Z",
             "post_version": 1,
             "post_id": 36,
             "target_created_by_id": 3,
@@ -518,10 +518,10 @@
             "reply_count": 0,
             "highest_post_number": 5,
             "image_url": null,
-            "created_at": "2026-11-23T20:53:06.673Z",
-            "last_posted_at": "2026-11-23T20:53:20.972Z",
+            "created_at": "2026-11-30T15:52:42.866Z",
+            "last_posted_at": "2026-11-30T15:52:50.578Z",
             "bumped": true,
-            "bumped_at": "2026-11-23T20:53:20.972Z",
+            "bumped_at": "2026-11-30T15:52:50.578Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -542,10 +542,10 @@
             "reply_count": 0,
             "highest_post_number": 1,
             "image_url": null,
-            "created_at": "2026-11-23T20:53:10.444Z",
-            "last_posted_at": "2026-11-23T20:53:10.659Z",
+            "created_at": "2026-11-30T15:52:43.894Z",
+            "last_posted_at": "2026-11-30T15:52:43.932Z",
             "bumped": true,
-            "bumped_at": "2026-11-23T20:53:10.659Z",
+            "bumped_at": "2026-11-30T15:52:43.932Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -566,10 +566,10 @@
             "reply_count": 0,
             "highest_post_number": 5,
             "image_url": null,
-            "created_at": "2026-11-23T20:53:06.673Z",
-            "last_posted_at": "2026-11-23T20:53:20.972Z",
+            "created_at": "2026-11-30T15:52:42.866Z",
+            "last_posted_at": "2026-11-30T15:52:50.578Z",
             "bumped": true,
-            "bumped_at": "2026-11-23T20:53:20.972Z",
+            "bumped_at": "2026-11-30T15:52:50.578Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -711,7 +711,7 @@
           {
             "id": "9505-reject-post",
             "icon": "xmark",
-            "label": "Yes",
+            "label": "Deny post",
             "action_ids": [
               "9505-post-reject_and_delete",
               "9505-post-reject_and_silence",
@@ -726,7 +726,7 @@
           },
           {
             "id": "9504-reject-post",
-            "label": "Yes",
+            "label": "Deny post",
             "action_ids": [
               "9504-reject_post",
               "9504-revise_and_reject_post",
@@ -744,7 +744,7 @@
           },
           {
             "id": "9503-reject-post",
-            "label": "Yes",
+            "label": "Deny topic",
             "action_ids": [
               "9503-reject_post",
               "9503-revise_and_reject_post",
@@ -762,7 +762,7 @@
           },
           {
             "id": "9502-reject-post",
-            "label": "Yes",
+            "label": "Deny post",
             "action_ids": [
               "9502-reject_post",
               "9502-revise_and_reject_post",
@@ -780,7 +780,7 @@
           },
           {
             "id": "9501-reject-post",
-            "label": "Yes",
+            "label": "Deny topic",
             "action_ids": [
               "9501-reject_post",
               "9501-revise_and_reject_post",
@@ -803,38 +803,38 @@
             "action_name": "post-reject_and_delete",
             "icon": "trash-can",
             "button_class": null,
-            "label": "Reject and Delete the post",
+            "label": "Deny and delete post",
             "server_action": "reject_and_delete",
-            "completed_message": "Post rejected and deleted."
+            "completed_message": "Post deleted."
           },
           {
             "id": "9505-post-reject_and_silence",
             "action_name": "post-reject_and_silence",
             "icon": "microphone-slash",
             "button_class": null,
-            "label": "Reject and silence user",
-            "description": "Reject the post and prevent the user from posting or sending messages",
+            "label": "Silence user",
+            "description": "Prevent the user from posting or sending messages",
             "server_action": "reject_and_silence",
             "client_action": "silence",
-            "completed_message": "Post rejected and user silenced."
+            "completed_message": "User silenced"
           },
           {
             "id": "9505-post-reject_and_suspend",
             "action_name": "post-reject_and_suspend",
             "icon": "ban",
             "button_class": null,
-            "label": "Reject and suspend user",
-            "description": "Reject the post and prevent the user from logging in until the suspension ends",
+            "label": "Suspend user",
+            "description": "Prevent the user from logging in until the suspension ends",
             "server_action": "reject_and_suspend",
             "client_action": "suspend",
-            "completed_message": "Post rejected and user suspended."
+            "completed_message": "User suspended"
           },
           {
             "id": "9505-post-approve",
             "action_name": "post-approve",
             "icon": "check",
             "button_class": null,
-            "label": "No",
+            "label": "Approve post",
             "server_action": "approve",
             "completed_message": "Post approved."
           },
@@ -843,7 +843,7 @@
             "action_name": "reject_post",
             "icon": "xmark",
             "button_class": null,
-            "label": "Reject Post",
+            "label": "Deny post",
             "server_action": "reject_post",
             "completed_message": "Post rejected."
           },
@@ -884,6 +884,7 @@
             "icon": "user-xmark",
             "button_class": null,
             "label": "Delete user",
+            "confirm_title": "Delete @user0?",
             "confirm_message": "Are you sure you want to delete @user0?",
             "confirm_destructive": true,
             "description": "Delete the user without blocking their email or IP address",
@@ -896,6 +897,7 @@
             "icon": "ban",
             "button_class": null,
             "label": "Delete and block user",
+            "confirm_title": "Delete and block @user0?",
             "confirm_message": "Are you sure you want to delete and block @user0?",
             "confirm_destructive": true,
             "description": "Delete the user and block their email and IP address",
@@ -907,7 +909,7 @@
             "action_name": "approve_post",
             "icon": "check",
             "button_class": null,
-            "label": "No",
+            "label": "Approve post",
             "server_action": "approve_post",
             "completed_message": "Post approved."
           },
@@ -916,7 +918,7 @@
             "action_name": "reject_post",
             "icon": "xmark",
             "button_class": null,
-            "label": "Reject Post",
+            "label": "Deny topic",
             "server_action": "reject_post",
             "completed_message": "Post rejected."
           },
@@ -957,6 +959,7 @@
             "icon": "user-xmark",
             "button_class": null,
             "label": "Delete user",
+            "confirm_title": "Delete @user2?",
             "confirm_message": "Are you sure you want to delete @user2?",
             "confirm_destructive": true,
             "description": "Delete the user without blocking their email or IP address",
@@ -969,6 +972,7 @@
             "icon": "ban",
             "button_class": null,
             "label": "Delete and block user",
+            "confirm_title": "Delete and block @user2?",
             "confirm_message": "Are you sure you want to delete and block @user2?",
             "confirm_destructive": true,
             "description": "Delete the user and block their email and IP address",
@@ -980,7 +984,7 @@
             "action_name": "approve_post",
             "icon": "check",
             "button_class": null,
-            "label": "No",
+            "label": "Approve topic",
             "server_action": "approve_post",
             "completed_message": "Post approved."
           },
@@ -989,7 +993,7 @@
             "action_name": "reject_post",
             "icon": "xmark",
             "button_class": null,
-            "label": "Reject Post",
+            "label": "Deny post",
             "server_action": "reject_post",
             "completed_message": "Post rejected."
           },
@@ -1030,6 +1034,7 @@
             "icon": "user-xmark",
             "button_class": null,
             "label": "Delete user",
+            "confirm_title": "Delete @user1?",
             "confirm_message": "Are you sure you want to delete @user1?",
             "confirm_destructive": true,
             "description": "Delete the user without blocking their email or IP address",
@@ -1042,6 +1047,7 @@
             "icon": "ban",
             "button_class": null,
             "label": "Delete and block user",
+            "confirm_title": "Delete and block @user1?",
             "confirm_message": "Are you sure you want to delete and block @user1?",
             "confirm_destructive": true,
             "description": "Delete the user and block their email and IP address",
@@ -1053,7 +1059,7 @@
             "action_name": "approve_post",
             "icon": "check",
             "button_class": null,
-            "label": "No",
+            "label": "Approve post",
             "server_action": "approve_post",
             "completed_message": "Post approved."
           },
@@ -1062,7 +1068,7 @@
             "action_name": "reject_post",
             "icon": "xmark",
             "button_class": null,
-            "label": "Reject Post",
+            "label": "Deny topic",
             "server_action": "reject_post",
             "completed_message": "Post rejected."
           },
@@ -1103,6 +1109,7 @@
             "icon": "user-xmark",
             "button_class": null,
             "label": "Delete user",
+            "confirm_title": "Delete @user0?",
             "confirm_message": "Are you sure you want to delete @user0?",
             "confirm_destructive": true,
             "description": "Delete the user without blocking their email or IP address",
@@ -1115,6 +1122,7 @@
             "icon": "ban",
             "button_class": null,
             "label": "Delete and block user",
+            "confirm_title": "Delete and block @user0?",
             "confirm_message": "Are you sure you want to delete and block @user0?",
             "confirm_destructive": true,
             "description": "Delete the user and block their email and IP address",
@@ -1126,7 +1134,7 @@
             "action_name": "approve_post",
             "icon": "check",
             "button_class": null,
-            "label": "No",
+            "label": "Approve topic",
             "server_action": "approve_post",
             "completed_message": "Post approved."
           }
@@ -1603,10 +1611,10 @@
             "reply_count": 0,
             "highest_post_number": 1,
             "image_url": null,
-            "created_at": "2026-11-23T20:53:10.444Z",
-            "last_posted_at": "2026-11-23T20:53:10.659Z",
+            "created_at": "2026-11-30T15:52:43.894Z",
+            "last_posted_at": "2026-11-30T15:52:43.932Z",
             "bumped": true,
-            "bumped_at": "2026-11-23T20:53:10.659Z",
+            "bumped_at": "2026-11-30T15:52:43.932Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -1627,10 +1635,10 @@
             "reply_count": 0,
             "highest_post_number": 5,
             "image_url": null,
-            "created_at": "2026-11-23T20:53:06.673Z",
-            "last_posted_at": "2026-11-23T20:53:20.972Z",
+            "created_at": "2026-11-30T15:52:42.866Z",
+            "last_posted_at": "2026-11-30T15:52:50.578Z",
             "bumped": true,
-            "bumped_at": "2026-11-23T20:53:20.972Z",
+            "bumped_at": "2026-11-30T15:52:50.578Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -1748,7 +1756,7 @@
         "bundled_actions": [
           {
             "id": "9504-reject-post",
-            "label": "Yes",
+            "label": "Deny post",
             "action_ids": [
               "9504-reject_post",
               "9504-revise_and_reject_post",
@@ -1766,7 +1774,7 @@
           },
           {
             "id": "9503-reject-post",
-            "label": "Yes",
+            "label": "Deny topic",
             "action_ids": [
               "9503-reject_post",
               "9503-revise_and_reject_post",
@@ -1784,7 +1792,7 @@
           },
           {
             "id": "9502-reject-post",
-            "label": "Yes",
+            "label": "Deny post",
             "action_ids": [
               "9502-reject_post",
               "9502-revise_and_reject_post",
@@ -1802,7 +1810,7 @@
           },
           {
             "id": "9501-reject-post",
-            "label": "Yes",
+            "label": "Deny topic",
             "action_ids": [
               "9501-reject_post",
               "9501-revise_and_reject_post",
@@ -1825,7 +1833,7 @@
             "action_name": "reject_post",
             "icon": "xmark",
             "button_class": null,
-            "label": "Reject Post",
+            "label": "Deny post",
             "server_action": "reject_post",
             "completed_message": "Post rejected."
           },
@@ -1866,6 +1874,7 @@
             "icon": "user-xmark",
             "button_class": null,
             "label": "Delete user",
+            "confirm_title": "Delete @user0?",
             "confirm_message": "Are you sure you want to delete @user0?",
             "confirm_destructive": true,
             "description": "Delete the user without blocking their email or IP address",
@@ -1878,6 +1887,7 @@
             "icon": "ban",
             "button_class": null,
             "label": "Delete and block user",
+            "confirm_title": "Delete and block @user0?",
             "confirm_message": "Are you sure you want to delete and block @user0?",
             "confirm_destructive": true,
             "description": "Delete the user and block their email and IP address",
@@ -1889,7 +1899,7 @@
             "action_name": "approve_post",
             "icon": "check",
             "button_class": null,
-            "label": "No",
+            "label": "Approve post",
             "server_action": "approve_post",
             "completed_message": "Post approved."
           },
@@ -1898,7 +1908,7 @@
             "action_name": "reject_post",
             "icon": "xmark",
             "button_class": null,
-            "label": "Reject Post",
+            "label": "Deny topic",
             "server_action": "reject_post",
             "completed_message": "Post rejected."
           },
@@ -1939,6 +1949,7 @@
             "icon": "user-xmark",
             "button_class": null,
             "label": "Delete user",
+            "confirm_title": "Delete @user2?",
             "confirm_message": "Are you sure you want to delete @user2?",
             "confirm_destructive": true,
             "description": "Delete the user without blocking their email or IP address",
@@ -1951,6 +1962,7 @@
             "icon": "ban",
             "button_class": null,
             "label": "Delete and block user",
+            "confirm_title": "Delete and block @user2?",
             "confirm_message": "Are you sure you want to delete and block @user2?",
             "confirm_destructive": true,
             "description": "Delete the user and block their email and IP address",
@@ -1962,7 +1974,7 @@
             "action_name": "approve_post",
             "icon": "check",
             "button_class": null,
-            "label": "No",
+            "label": "Approve topic",
             "server_action": "approve_post",
             "completed_message": "Post approved."
           },
@@ -1971,7 +1983,7 @@
             "action_name": "reject_post",
             "icon": "xmark",
             "button_class": null,
-            "label": "Reject Post",
+            "label": "Deny post",
             "server_action": "reject_post",
             "completed_message": "Post rejected."
           },
@@ -2012,6 +2024,7 @@
             "icon": "user-xmark",
             "button_class": null,
             "label": "Delete user",
+            "confirm_title": "Delete @user1?",
             "confirm_message": "Are you sure you want to delete @user1?",
             "confirm_destructive": true,
             "description": "Delete the user without blocking their email or IP address",
@@ -2024,6 +2037,7 @@
             "icon": "ban",
             "button_class": null,
             "label": "Delete and block user",
+            "confirm_title": "Delete and block @user1?",
             "confirm_message": "Are you sure you want to delete and block @user1?",
             "confirm_destructive": true,
             "description": "Delete the user and block their email and IP address",
@@ -2035,7 +2049,7 @@
             "action_name": "approve_post",
             "icon": "check",
             "button_class": null,
-            "label": "No",
+            "label": "Approve post",
             "server_action": "approve_post",
             "completed_message": "Post approved."
           },
@@ -2044,7 +2058,7 @@
             "action_name": "reject_post",
             "icon": "xmark",
             "button_class": null,
-            "label": "Reject Post",
+            "label": "Deny topic",
             "server_action": "reject_post",
             "completed_message": "Post rejected."
           },
@@ -2085,6 +2099,7 @@
             "icon": "user-xmark",
             "button_class": null,
             "label": "Delete user",
+            "confirm_title": "Delete @user0?",
             "confirm_message": "Are you sure you want to delete @user0?",
             "confirm_destructive": true,
             "description": "Delete the user without blocking their email or IP address",
@@ -2097,6 +2112,7 @@
             "icon": "ban",
             "button_class": null,
             "label": "Delete and block user",
+            "confirm_title": "Delete and block @user0?",
             "confirm_message": "Are you sure you want to delete and block @user0?",
             "confirm_destructive": true,
             "description": "Delete the user and block their email and IP address",
@@ -2108,7 +2124,7 @@
             "action_name": "approve_post",
             "icon": "check",
             "button_class": null,
-            "label": "No",
+            "label": "Approve topic",
             "server_action": "approve_post",
             "completed_message": "Post approved."
           }
@@ -2163,29 +2179,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "YDvpXLy0/GNECFnwKu7DOv0gd+s=",
-            "created_at": "2026-11-24T01:06:32.574575",
-            "rotated_at": "2026-11-24T01:06:32.568504",
-            "updated_at": "2026-11-24T01:06:32.574575",
+            "auth_token": "fSvayJyIKCPiFPiwESUdWFUj9IA=",
+            "created_at": "2026-11-30T18:51:35.91228",
+            "rotated_at": "2026-11-30T18:51:35.907586",
+            "updated_at": "2026-11-30T18:51:35.91228",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "YDvpXLy0/GNECFnwKu7DOv0gd+s=",
+            "prev_auth_token": "fSvayJyIKCPiFPiwESUdWFUj9IA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-24T01:06:35.795479",
+            "seen_at": "2026-11-30T18:51:39.965403",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "YDvpXLy0/GNECFnwKu7DOv0gd+s=",
-            "created_at": "2026-11-24T01:06:32.574575",
-            "rotated_at": "2026-11-24T01:06:32.568504",
-            "updated_at": "2026-11-24T01:06:32.574575",
+            "auth_token": "fSvayJyIKCPiFPiwESUdWFUj9IA=",
+            "created_at": "2026-11-30T18:51:35.91228",
+            "rotated_at": "2026-11-30T18:51:35.907586",
+            "updated_at": "2026-11-30T18:51:35.91228",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "YDvpXLy0/GNECFnwKu7DOv0gd+s=",
+            "prev_auth_token": "fSvayJyIKCPiFPiwESUdWFUj9IA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -2205,7 +2221,7 @@
   ],
   "recorded_from": {
     "case": "8038c0939b9d9d1ffb003a1d95f36e58d1c5c5883ef4945dee151439e358e757",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

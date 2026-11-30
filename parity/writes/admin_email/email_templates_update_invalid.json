@@ -57,8 +57,8 @@
       }
     }
   ],
-  "started_at": "2026-11-23T21:43:09.38458",
-  "transaction_started_at": "2026-11-23T21:43:05.889559",
+  "started_at": "2026-11-30T16:07:57.233886",
+  "transaction_started_at": "2026-11-30T16:07:56.281809",
   "responses": [
     {
       "status": 422,
@@ -2040,8 +2040,8 @@
           "value": "First",
           "locale": "en",
           "status": 0,
-          "created_at": "2026-11-23T21:43:10.979057",
-          "updated_at": "2026-11-23T21:43:10.979057",
+          "created_at": "2026-11-30T16:07:57.612352",
+          "updated_at": "2026-11-30T16:07:57.612352",
           "translation_key": "test_mailer.subject_template",
           "original_translation": "[%{email_prefix}] Email Deliverability Test"
         },
@@ -2050,8 +2050,8 @@
           "value": "First body",
           "locale": "en",
           "status": 0,
-          "created_at": "2026-11-23T21:43:11.233198",
-          "updated_at": "2026-11-23T21:43:12.140528",
+          "created_at": "2026-11-30T16:07:57.698483",
+          "updated_at": "2026-11-30T16:07:57.948634",
           "translation_key": "test_mailer.text_body_template",
           "original_translation": "This is a test email from\n\n[**%{base_url}**][0]\n\nWe hope you received this email deliverability test OK!\n\nHere is a [handy checklist for verifying email delivery configuration][1].\n\nGood luck,\n\nYour friends at [Discourse](https://www.discourse.org)\n\n[0]: %{base_url}\n[1]: https://meta.discourse.org/t/email-delivery-configuration-checklist/209839\n"
         }
@@ -2069,29 +2069,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "izfOGnB1D6TqW/8sA9b3hapmN3g=",
-            "created_at": "2026-11-23T21:43:06.929291",
-            "rotated_at": "2026-11-23T21:43:06.927575",
-            "updated_at": "2026-11-23T21:43:06.929291",
+            "auth_token": "rRFRGGV/YObG4bNzK2oByzMQZ8I=",
+            "created_at": "2026-11-30T16:07:56.642885",
+            "rotated_at": "2026-11-30T16:07:56.641861",
+            "updated_at": "2026-11-30T16:07:56.642885",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "izfOGnB1D6TqW/8sA9b3hapmN3g=",
+            "prev_auth_token": "rRFRGGV/YObG4bNzK2oByzMQZ8I=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-23T21:43:09.428839",
+            "seen_at": "2026-11-30T16:07:57.242113",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "izfOGnB1D6TqW/8sA9b3hapmN3g=",
-            "created_at": "2026-11-23T21:43:06.929291",
-            "rotated_at": "2026-11-23T21:43:06.927575",
-            "updated_at": "2026-11-23T21:43:06.929291",
+            "auth_token": "rRFRGGV/YObG4bNzK2oByzMQZ8I=",
+            "created_at": "2026-11-30T16:07:56.642885",
+            "rotated_at": "2026-11-30T16:07:56.641861",
+            "updated_at": "2026-11-30T16:07:56.642885",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "izfOGnB1D6TqW/8sA9b3hapmN3g=",
+            "prev_auth_token": "rRFRGGV/YObG4bNzK2oByzMQZ8I=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -2112,10 +2112,10 @@
           "topic_id": null,
           "new_value": "First",
           "admin_only": true,
-          "created_at": "2026-11-23T21:43:11.522636",
+          "created_at": "2026-11-30T16:07:57.769527",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-23T21:43:11.522636",
+          "updated_at": "2026-11-30T16:07:57.769527",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2134,10 +2134,10 @@
           "topic_id": null,
           "new_value": "First body",
           "admin_only": true,
-          "created_at": "2026-11-23T21:43:11.538885",
+          "created_at": "2026-11-30T16:07:57.773428",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-23T21:43:11.538885",
+          "updated_at": "2026-11-30T16:07:57.773428",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2157,7 +2157,7 @@
   },
   "recorded_from": {
     "case": "b6d4b2c31c6c037045c604c8c280142b42a0784d8c1398a086cd35317fc50a8c",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

@@ -19,14 +19,14 @@
       "path": "/auth/facebook/callback?code=good-code&state={{responses.2.headers.Location|state_param}}"
     }
   ],
-  "started_at": "2026-11-23T21:53:57.613949",
-  "transaction_started_at": "2026-11-23T21:53:54.432654",
+  "started_at": "2026-11-30T18:03:59.782454",
+  "transaction_started_at": "2026-11-30T18:03:59.000736",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to https://www.facebook.com/v19.0/dialog/oauth?client_id=123456&display=popup&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&response_type=code&scope=email&state=83ef6d17df2a7cc69370841e50498da25bade941853464a3...",
+      "body": "Redirecting to https://www.facebook.com/v24.0/dialog/oauth?client_id=123456&amp;display=popup&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&amp;response_type=code&amp;scope=email&amp;state=adeb20835a2b6a776541626f38aa60fd26bd7c0188f4b7f7...",
       "headers": {
-        "Location": "/v19.0/dialog/oauth?client_id=123456&display=popup&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&response_type=code&scope=email&state=83ef6d17df2a7cc69370841e50498da25bade941853464a3"
+        "Location": "/v24.0/dialog/oauth?client_id=123456&display=popup&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&response_type=code&scope=email&state=adeb20835a2b6a776541626f38aa60fd26bd7c0188f4b7f7"
       }
     },
     {
@@ -38,61 +38,22 @@
     },
     {
       "status": 302,
-      "body": "Redirecting to https://www.facebook.com/v19.0/dialog/oauth?client_id=123456&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&response_type=code&scope=email&state=f24deed7dc95003da2e323f2c69bd296c08ce099af059724...",
+      "body": "Redirecting to https://www.facebook.com/v24.0/dialog/oauth?client_id=123456&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&amp;response_type=code&amp;scope=email&amp;state=fcd030214de7250fa7147fdb9117b0e68d658c48d1da7342...",
       "headers": {
-        "Location": "/v19.0/dialog/oauth?client_id=123456&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&response_type=code&scope=email&state=f24deed7dc95003da2e323f2c69bd296c08ce099af059724"
+        "Location": "/v24.0/dialog/oauth?client_id=123456&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&response_type=code&scope=email&state=fcd030214de7250fa7147fdb9117b0e68d658c48d1da7342"
       }
     },
     {
       "status": 302,
-      "body": "",
+      "body": "302 Moved",
       "headers": {
-        "Location": "/"
+        "Location": "/auth/failure?message=invalid_credentials&strategy=facebook"
       }
     }
   ],
-  "changes": {
-    "user_associated_accounts": {
-      "inserted": [
-        {
-          "id": 1,
-          "info": {
-            "name": "Face Person",
-            "email": "face.person@example.com",
-            "image": "https://graph.facebook.com/v19.0/10203/picture?access_token=fb-token-1&width=480&height=480",
-            "last_name": "Person",
-            "first_name": "Face"
-          },
-          "extra": {
-            "raw_info": {
-              "id": "10203",
-              "name": "Face Person",
-              "email": "face.person@example.com",
-              "last_name": "Person",
-              "first_name": "Face"
-            }
-          },
-          "user_id": null,
-          "last_used": "2026-11-23T21:53:57.843865",
-          "created_at": "2026-11-23T21:53:57.848901",
-          "updated_at": "2026-11-23T21:53:57.848901",
-          "credentials": {
-            "token": "fb-token-1",
-            "expires": false
-          },
-          "provider_uid": "10203",
-          "provider_name": "facebook",
-          "avatar_upload_id": null
-        }
-      ],
-      "deleted": [],
-      "updated": []
-    }
-  },
+  "changes": {},
   "jobs": [],
-  "next_ids": {
-    "user_associated_accounts": 1
-  },
+  "next_ids": {},
   "settings": {
     "auth_require_interaction": false,
     "facebook_app_id": "123456",
@@ -123,7 +84,7 @@
   ],
   "recorded_from": {
     "case": "d4e7233ff4804854c2727aea7de59049eb9630054c4f204a8c84633009d331fd",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

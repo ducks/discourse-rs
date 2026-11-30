@@ -166,8 +166,8 @@
       }
     }
   ],
-  "started_at": "2026-11-23T21:37:15.362902",
-  "transaction_started_at": "2026-11-23T21:37:09.495369",
+  "started_at": "2026-11-30T20:59:15.474609",
+  "transaction_started_at": "2026-11-30T20:59:14.536702",
   "responses": [
     {
       "status": 200,
@@ -834,9 +834,9 @@
             "id": "system",
             "data": {
               "version": {
-                "installed_version": "2026.11.0-latest.2",
-                "installed_sha": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d",
-                "installed_describe": "v2026.11.0-latest +799",
+                "installed_version": "2026.12.0-latest",
+                "installed_sha": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+                "installed_describe": "v2026.12.0-latest +152",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -845,18 +845,18 @@
               "storage": {
                 "backups": {
                   "used_bytes": 0,
-                  "free_bytes": 225822449664,
+                  "free_bytes": 153948491776,
                   "count": 0,
                   "last_backup_taken_at": null,
                   "remote": false
                 },
                 "uploads": {
-                  "used_bytes": 618825,
-                  "free_bytes": 225822449664,
+                  "used_bytes": 736203,
+                  "free_bytes": 153948491776,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-11-21T00:17:23.000+00:00"
+              "discourse_updated_at": "2026-11-30T15:14:26.000+00:00"
             }
           },
           {
@@ -1007,8 +1007,8 @@
                   "percent_change": null,
                   "report_type": "signups",
                   "report_query": {
-                    "start_date": "2026-10-24",
-                    "end_date": "2026-11-23"
+                    "start_date": "2026-10-31",
+                    "end_date": "2026-11-30"
                   }
                 },
                 {
@@ -1018,8 +1018,8 @@
                   "percent_change": null,
                   "report_type": "dau_by_mau",
                   "report_query": {
-                    "start_date": "2026-10-24",
-                    "end_date": "2026-11-23"
+                    "start_date": "2026-10-31",
+                    "end_date": "2026-11-30"
                   }
                 },
                 {
@@ -1029,8 +1029,8 @@
                   "percent_change": null,
                   "report_type": "new_contributors",
                   "report_query": {
-                    "start_date": "2026-10-24",
-                    "end_date": "2026-11-23"
+                    "start_date": "2026-10-31",
+                    "end_date": "2026-11-30"
                   }
                 },
                 {
@@ -1040,8 +1040,8 @@
                   "percent_change": null,
                   "report_type": "accepted_solutions",
                   "report_query": {
-                    "start_date": "2026-10-24",
-                    "end_date": "2026-11-23"
+                    "start_date": "2026-10-31",
+                    "end_date": "2026-11-30"
                   }
                 }
               ]
@@ -1100,34 +1100,6 @@
                   "color": "#4B3CE0",
                   "data": [
                     {
-                      "x": "2026-10-25",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-26",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-27",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-28",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-29",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-30",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-31",
-                      "y": 0
-                    },
-                    {
                       "x": "2026-11-01",
                       "y": 0
                     },
@@ -1217,6 +1189,34 @@
                     },
                     {
                       "x": "2026-11-23",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-24",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-25",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-26",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-27",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-28",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-29",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-30",
                       "y": 0
                     }
                   ]
@@ -1227,34 +1227,6 @@
                   "color": "#9C8DEC",
                   "data": [
                     {
-                      "x": "2026-10-25",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-26",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-27",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-28",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-29",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-30",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-31",
-                      "y": 0
-                    },
-                    {
                       "x": "2026-11-01",
                       "y": 0
                     },
@@ -1344,6 +1316,34 @@
                     },
                     {
                       "x": "2026-11-23",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-24",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-25",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-26",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-27",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-28",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-29",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-30",
                       "y": 0
                     }
                   ]
@@ -1354,34 +1354,6 @@
                   "color": "#D5CDF7",
                   "data": [
                     {
-                      "x": "2026-10-25",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-26",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-27",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-28",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-29",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-30",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-31",
-                      "y": 0
-                    },
-                    {
                       "x": "2026-11-01",
                       "y": 0
                     },
@@ -1471,6 +1443,34 @@
                     },
                     {
                       "x": "2026-11-23",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-24",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-25",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-26",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-27",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-28",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-29",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-11-30",
                       "y": 0
                     }
                   ]
@@ -1501,8 +1501,8 @@
                   "percent_change": null,
                   "report_type": "dau_by_mau",
                   "report_query": {
-                    "start_date": "2026-10-24",
-                    "end_date": "2026-11-23"
+                    "start_date": "2026-10-31",
+                    "end_date": "2026-11-30"
                   }
                 },
                 {
@@ -1512,8 +1512,8 @@
                   "percent_change": null,
                   "report_type": "daily_engaged_users",
                   "report_query": {
-                    "start_date": "2026-10-24",
-                    "end_date": "2026-11-23"
+                    "start_date": "2026-10-31",
+                    "end_date": "2026-11-30"
                   }
                 },
                 {
@@ -1523,8 +1523,8 @@
                   "percent_change": null,
                   "report_type": "signups",
                   "report_query": {
-                    "start_date": "2026-10-24",
-                    "end_date": "2026-11-23"
+                    "start_date": "2026-10-31",
+                    "end_date": "2026-11-30"
                   }
                 }
               ],
@@ -1626,8 +1626,48 @@
                 ]
               },
               "activity_by_category": {
-                "rows": [],
-                "total": 0,
+                "rows": [
+                  {
+                    "category_id": 3,
+                    "name": "Staff",
+                    "color": "E45735",
+                    "slug": "staff",
+                    "topics": 3,
+                    "posts": 4,
+                    "page_views": 0,
+                    "share": 53.85,
+                    "share_change": 53.85,
+                    "share_formatted": "53.85%",
+                    "share_change_formatted": "+53.85%"
+                  },
+                  {
+                    "category_id": 4,
+                    "name": "General",
+                    "color": "25AAE2",
+                    "slug": "general",
+                    "topics": 2,
+                    "posts": 2,
+                    "page_views": 0,
+                    "share": 30.77,
+                    "share_change": 30.77,
+                    "share_formatted": "30.77%",
+                    "share_change_formatted": "+30.77%"
+                  },
+                  {
+                    "category_id": 2,
+                    "name": "Site Feedback",
+                    "color": "808281",
+                    "slug": "site-feedback",
+                    "topics": 1,
+                    "posts": 1,
+                    "page_views": 0,
+                    "share": 15.38,
+                    "share_change": 15.38,
+                    "share_formatted": "15.38%",
+                    "share_change_formatted": "+15.38%"
+                  }
+                ],
+                "total": 13,
                 "category_ids": null
               }
             }
@@ -1657,9 +1697,9 @@
             "id": "system",
             "data": {
               "version": {
-                "installed_version": "2026.11.0-latest.2",
-                "installed_sha": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d",
-                "installed_describe": "v2026.11.0-latest +799",
+                "installed_version": "2026.12.0-latest",
+                "installed_sha": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+                "installed_describe": "v2026.12.0-latest +152",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -1668,18 +1708,18 @@
               "storage": {
                 "backups": {
                   "used_bytes": 0,
-                  "free_bytes": 225822449664,
+                  "free_bytes": 153948491776,
                   "count": 0,
                   "last_backup_taken_at": null,
                   "remote": false
                 },
                 "uploads": {
-                  "used_bytes": 618825,
-                  "free_bytes": 225822449664,
+                  "used_bytes": 736203,
+                  "free_bytes": 153948491776,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-11-21T00:17:23.000+00:00"
+              "discourse_updated_at": "2026-11-30T15:14:26.000+00:00"
             }
           },
           {
@@ -1702,8 +1742,8 @@
                   "previous_value": 0.0,
                   "report_type": "accepted_solutions",
                   "report_query": {
-                    "start_date": "2026-10-24",
-                    "end_date": "2026-11-23"
+                    "start_date": "2026-10-31",
+                    "end_date": "2026-11-30"
                   }
                 },
                 "staff_involvement": {
@@ -1845,8 +1885,8 @@
             "previous_value": 0.0,
             "report_type": "accepted_solutions",
             "report_query": {
-              "start_date": "2026-10-24",
-              "end_date": "2026-11-23"
+              "start_date": "2026-10-31",
+              "end_date": "2026-11-30"
             }
           },
           "staff_involvement": {
@@ -2166,7 +2206,7 @@
             "previous_value": null,
             "report_type": "accepted_solutions",
             "report_query": {
-              "start_date": "2026-10-24",
+              "start_date": "2026-10-31",
               "end_date": "2026-10-20"
             }
           },
@@ -2965,9 +3005,9 @@
             "id": "system",
             "data": {
               "version": {
-                "installed_version": "2026.11.0-latest.2",
-                "installed_sha": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d",
-                "installed_describe": "v2026.11.0-latest +799",
+                "installed_version": "2026.12.0-latest",
+                "installed_sha": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+                "installed_describe": "v2026.12.0-latest +152",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -2976,18 +3016,18 @@
               "storage": {
                 "backups": {
                   "used_bytes": 0,
-                  "free_bytes": 225822449664,
+                  "free_bytes": 153948491776,
                   "count": 0,
                   "last_backup_taken_at": null,
                   "remote": false
                 },
                 "uploads": {
-                  "used_bytes": 618825,
-                  "free_bytes": 225822449664,
+                  "used_bytes": 736203,
+                  "free_bytes": 153948491776,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-11-21T00:17:23.000+00:00"
+              "discourse_updated_at": "2026-11-30T15:14:26.000+00:00"
             }
           },
           {
@@ -3842,9 +3882,9 @@
             "id": "system",
             "data": {
               "version": {
-                "installed_version": "2026.11.0-latest.2",
-                "installed_sha": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d",
-                "installed_describe": "v2026.11.0-latest +799",
+                "installed_version": "2026.12.0-latest",
+                "installed_sha": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+                "installed_describe": "v2026.12.0-latest +152",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -3853,18 +3893,18 @@
               "storage": {
                 "backups": {
                   "used_bytes": 0,
-                  "free_bytes": 225822449664,
+                  "free_bytes": 153948491776,
                   "count": 0,
                   "last_backup_taken_at": null,
                   "remote": false
                 },
                 "uploads": {
-                  "used_bytes": 618825,
-                  "free_bytes": 225822449664,
+                  "used_bytes": 736203,
+                  "free_bytes": 153948491776,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-11-21T00:17:23.000+00:00"
+              "discourse_updated_at": "2026-11-30T15:14:26.000+00:00"
             }
           },
           {
@@ -4675,9 +4715,9 @@
             "id": "system",
             "data": {
               "version": {
-                "installed_version": "2026.11.0-latest.2",
-                "installed_sha": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d",
-                "installed_describe": "v2026.11.0-latest +799",
+                "installed_version": "2026.12.0-latest",
+                "installed_sha": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+                "installed_describe": "v2026.12.0-latest +152",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -4686,18 +4726,18 @@
               "storage": {
                 "backups": {
                   "used_bytes": 0,
-                  "free_bytes": 225822449664,
+                  "free_bytes": 153948491776,
                   "count": 0,
                   "last_backup_taken_at": null,
                   "remote": false
                 },
                 "uploads": {
-                  "used_bytes": 618825,
-                  "free_bytes": 225822449664,
+                  "used_bytes": 736203,
+                  "free_bytes": 153948491776,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-11-21T00:17:23.000+00:00"
+              "discourse_updated_at": "2026-11-30T15:14:26.000+00:00"
             }
           }
         ],
@@ -4771,9 +4811,9 @@
               ]
             }
           },
-          "created_at": "2026-11-23T21:37:19.11278",
+          "created_at": "2026-11-30T20:59:15.980777",
           "section_id": "support",
-          "updated_at": "2026-11-23T21:37:19.11278"
+          "updated_at": "2026-11-30T20:59:15.980777"
         }
       ],
       "deleted": [],
@@ -4793,9 +4833,9 @@
             "visible": true,
             "position": 1,
             "settings": {},
-            "created_at": "2026-11-23T21:37:19.11278",
+            "created_at": "2026-11-30T20:59:15.980777",
             "section_id": "highlights",
-            "updated_at": "2026-11-23T21:37:19.11278"
+            "updated_at": "2026-11-30T20:59:15.980777"
           }
         },
         {
@@ -4813,9 +4853,9 @@
             "visible": true,
             "position": 2,
             "settings": {},
-            "created_at": "2026-11-23T21:37:19.11278",
+            "created_at": "2026-11-30T20:59:15.980777",
             "section_id": "reports",
-            "updated_at": "2026-11-23T21:37:19.11278"
+            "updated_at": "2026-11-30T20:59:15.980777"
           }
         },
         {
@@ -4833,9 +4873,9 @@
             "visible": true,
             "position": 3,
             "settings": {},
-            "created_at": "2026-11-23T21:37:19.11278",
+            "created_at": "2026-11-30T20:59:15.980777",
             "section_id": "traffic",
-            "updated_at": "2026-11-23T21:37:19.11278"
+            "updated_at": "2026-11-30T20:59:15.980777"
           }
         },
         {
@@ -4853,9 +4893,9 @@
             "visible": true,
             "position": 4,
             "settings": {},
-            "created_at": "2026-11-23T21:37:19.11278",
+            "created_at": "2026-11-30T20:59:15.980777",
             "section_id": "engagement",
-            "updated_at": "2026-11-23T21:37:19.11278"
+            "updated_at": "2026-11-30T20:59:15.980777"
           }
         },
         {
@@ -4873,9 +4913,9 @@
             "visible": true,
             "position": 5,
             "settings": {},
-            "created_at": "2026-11-23T21:37:19.11278",
+            "created_at": "2026-11-30T20:59:15.980777",
             "section_id": "search",
-            "updated_at": "2026-11-23T21:37:19.11278"
+            "updated_at": "2026-11-30T20:59:15.980777"
           }
         },
         {
@@ -4893,9 +4933,9 @@
             "visible": true,
             "position": 6,
             "settings": {},
-            "created_at": "2026-11-23T21:37:19.11278",
+            "created_at": "2026-11-30T20:59:15.980777",
             "section_id": "system",
-            "updated_at": "2026-11-23T21:37:19.11278"
+            "updated_at": "2026-11-30T20:59:15.980777"
           }
         }
       ]
@@ -4906,33 +4946,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "CESttvBRbmmz810KMQZLWrB3pgo=",
-            "created_at": "2026-11-23T21:37:11.612225",
-            "rotated_at": "2026-11-23T21:37:11.607455",
-            "updated_at": "2026-11-23T21:37:11.612225",
+            "auth_token": "xiskgopY21Mk8k62f5TRoqn7G6w=",
+            "created_at": "2026-11-30T20:59:14.841443",
+            "rotated_at": "2026-11-30T20:59:14.840179",
+            "updated_at": "2026-11-30T20:59:14.841443",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "CESttvBRbmmz810KMQZLWrB3pgo=",
+            "prev_auth_token": "xiskgopY21Mk8k62f5TRoqn7G6w=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-11-23T21:37:15.396461",
+            "id": 6,
+            "seen_at": "2026-11-30T20:59:15.481967",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "CESttvBRbmmz810KMQZLWrB3pgo=",
-            "created_at": "2026-11-23T21:37:11.612225",
-            "rotated_at": "2026-11-23T21:37:11.607455",
-            "updated_at": "2026-11-23T21:37:11.612225",
+            "auth_token": "xiskgopY21Mk8k62f5TRoqn7G6w=",
+            "created_at": "2026-11-30T20:59:14.841443",
+            "rotated_at": "2026-11-30T20:59:14.840179",
+            "updated_at": "2026-11-30T20:59:14.841443",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "CESttvBRbmmz810KMQZLWrB3pgo=",
+            "prev_auth_token": "xiskgopY21Mk8k62f5TRoqn7G6w=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -4953,10 +4993,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-23T21:37:19.141866",
+          "created_at": "2026-11-30T20:59:15.984495",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-23T21:37:19.141866",
+          "updated_at": "2026-11-30T20:59:15.984495",
           "category_id": null,
           "custom_type": "update_dashboard_sections",
           "reviewable_id": null,
@@ -5019,7 +5059,7 @@
   ],
   "recorded_from": {
     "case": "68dd6eae906eb5d3bee0660ab3cfec02b82d96f973b1cdc76c00cb3c87e620c6",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

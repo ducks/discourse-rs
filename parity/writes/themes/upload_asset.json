@@ -115,13 +115,13 @@
       }
     }
   ],
-  "started_at": "2026-11-24T01:18:21.277274",
-  "transaction_started_at": "2026-11-24T01:18:20.2723",
+  "started_at": "2026-11-30T20:02:10.957486",
+  "transaction_started_at": "2026-11-30T20:02:10.05786",
   "responses": [
     {
       "status": 201,
       "body": {
-        "upload_id": 36
+        "upload_id": 38
       }
     },
     {
@@ -139,8 +139,8 @@
           "id": 1,
           "name": "With assets",
           "description": null,
-          "created_at": "2026-11-24T01:18:21.377Z",
-          "updated_at": "2026-11-24T01:18:21.377Z",
+          "created_at": "2026-11-30T20:02:11.024Z",
+          "updated_at": "2026-11-30T20:02:11.024Z",
           "component": false,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -193,7 +193,7 @@
               "target": "common",
               "value": "",
               "type_id": 2,
-              "upload_id": 36,
+              "upload_id": 38,
               "url": "/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png",
               "filename": "small.png",
               "file_path": "assets/banner.png"
@@ -225,8 +225,8 @@
           "id": 1,
           "name": "With assets",
           "description": null,
-          "created_at": "2026-11-24T01:18:21.377Z",
-          "updated_at": "2026-11-24T01:18:21.377Z",
+          "created_at": "2026-11-30T20:02:11.024Z",
+          "updated_at": "2026-11-30T20:02:11.024Z",
           "component": false,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -279,7 +279,7 @@
               "target": "common",
               "value": "",
               "type_id": 2,
-              "upload_id": 36,
+              "upload_id": 38,
               "url": "/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png",
               "filename": "small.png",
               "file_path": "assets/hero.png"
@@ -319,8 +319,8 @@
           "id": 1,
           "name": "With assets",
           "description": null,
-          "created_at": "2026-11-24T01:18:21.377Z",
-          "updated_at": "2026-11-24T01:18:21.377Z",
+          "created_at": "2026-11-30T20:02:11.024Z",
+          "updated_at": "2026-11-30T20:02:11.024Z",
           "component": false,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -373,7 +373,7 @@
               "target": "common",
               "value": "",
               "type_id": 2,
-              "upload_id": 36,
+              "upload_id": 38,
               "url": "/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png",
               "filename": "small.png",
               "file_path": "assets/hero.png"
@@ -427,7 +427,7 @@
     {
       "status": 201,
       "body": {
-        "upload_id": 36
+        "upload_id": 38
       }
     }
   ],
@@ -435,7 +435,7 @@
     "theme_fields": {
       "inserted": [
         {
-          "id": 164,
+          "id": 264,
           "name": "header",
           "error": null,
           "value": "<p>assets</p>",
@@ -443,22 +443,22 @@
           "theme_id": 1,
           "target_id": 0,
           "upload_id": null,
-          "created_at": "2026-11-24T01:18:21.386677",
-          "updated_at": "2026-11-24T01:18:21.386677",
+          "created_at": "2026-11-30T20:02:11.033057",
+          "updated_at": "2026-11-30T20:02:11.033057",
           "value_baked": "<p>assets</p>",
           "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
         },
         {
-          "id": 165,
+          "id": 265,
           "name": "hero",
           "error": null,
           "value": "",
           "type_id": 2,
           "theme_id": 1,
           "target_id": 0,
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:18:21.585318",
-          "updated_at": "2026-11-24T01:18:21.585318",
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:02:11.194706",
+          "updated_at": "2026-11-30T20:02:11.194706",
           "value_baked": null,
           "compiler_version": "0"
         }
@@ -469,7 +469,7 @@
     "theme_modifier_sets": {
       "inserted": [
         {
-          "id": 3,
+          "id": 35,
           "theme_id": 1,
           "svg_icons": null,
           "csp_extensions": null,
@@ -495,8 +495,8 @@
           "enabled": true,
           "user_id": 1,
           "component": false,
-          "created_at": "2026-11-24T01:18:21.377408",
-          "updated_at": "2026-11-24T01:18:21.377408",
+          "created_at": "2026-11-30T20:02:11.024498",
+          "updated_at": "2026-11-30T20:02:11.024498",
           "auto_update": true,
           "color_scheme_id": null,
           "remote_theme_id": null,
@@ -511,11 +511,11 @@
     "upload_references": {
       "inserted": [
         {
-          "id": 39,
-          "target_id": 165,
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:18:21.586848",
-          "updated_at": "2026-11-24T01:18:21.586864",
+          "id": 41,
+          "target_id": 265,
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:02:11.196188",
+          "updated_at": "2026-11-30T20:02:11.196201",
           "target_type": "ThemeField"
         }
       ],
@@ -525,7 +525,7 @@
     "uploads": {
       "inserted": [
         {
-          "id": 36,
+          "id": 38,
           "url": "/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png",
           "etag": null,
           "sha1": "043b0aa221f492e60cda981a865188e2c0afe6e0",
@@ -537,8 +537,8 @@
           "animated": null,
           "filesize": 48867,
           "extension": "png",
-          "created_at": "2026-11-24T01:18:21.303224",
-          "updated_at": "2026-11-24T01:18:21.308151",
+          "created_at": "2026-11-30T20:02:10.979801",
+          "updated_at": "2026-11-30T20:02:10.983595",
           "retain_hours": null,
           "original_sha1": null,
           "dominant_color": null,
@@ -564,29 +564,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "3DiIjGm2+POQE4N0fszdvjNEN54=",
-            "created_at": "2026-11-24T01:18:20.678432",
-            "rotated_at": "2026-11-24T01:18:20.677045",
-            "updated_at": "2026-11-24T01:18:20.678432",
+            "auth_token": "ZtbNo6TrqEvSt8APTrl8yXAIbh4=",
+            "created_at": "2026-11-30T20:02:10.487635",
+            "rotated_at": "2026-11-30T20:02:10.486628",
+            "updated_at": "2026-11-30T20:02:10.487635",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "3DiIjGm2+POQE4N0fszdvjNEN54=",
+            "prev_auth_token": "ZtbNo6TrqEvSt8APTrl8yXAIbh4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-24T01:18:21.286794",
+            "seen_at": "2026-11-30T20:02:10.96781",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "3DiIjGm2+POQE4N0fszdvjNEN54=",
-            "created_at": "2026-11-24T01:18:20.678432",
-            "rotated_at": "2026-11-24T01:18:20.677045",
-            "updated_at": "2026-11-24T01:18:20.678432",
+            "auth_token": "ZtbNo6TrqEvSt8APTrl8yXAIbh4=",
+            "created_at": "2026-11-30T20:02:10.487635",
+            "rotated_at": "2026-11-30T20:02:10.486628",
+            "updated_at": "2026-11-30T20:02:10.487635",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "3DiIjGm2+POQE4N0fszdvjNEN54=",
+            "prev_auth_token": "ZtbNo6TrqEvSt8APTrl8yXAIbh4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -605,12 +605,12 @@
           "post_id": null,
           "subject": "With assets",
           "topic_id": null,
-          "new_value": "{\"id\":1,\"name\":\"With assets\",\"description\":null,\"created_at\":\"2026-11-24T01:18:21.377Z\",\"updated_at\":\"2026-11-24T01:18:21.377Z\",\"component\":false,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"true\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"header\",\"target\":\"common\",\"value\":\"\\u003cp\\u003eassets\\u003c/p\\u003e\",\"type_id\":0,\"file_path\":\"common/header.html\"},{\"name\":\"banner\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":36,\"url\":\"/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png\",\"filename\":\"small.png\",\"file_path\":\"assets/banner.png\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[]}",
+          "new_value": "{\"id\":1,\"name\":\"With assets\",\"description\":null,\"created_at\":\"2026-11-30T20:02:11.024Z\",\"updated_at\":\"2026-11-30T20:02:11.024Z\",\"component\":false,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"true\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"header\",\"target\":\"common\",\"value\":\"\\u003cp\\u003eassets\\u003c/p\\u003e\",\"type_id\":0,\"file_path\":\"common/header.html\"},{\"name\":\"banner\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":38,\"url\":\"/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png\",\"filename\":\"small.png\",\"file_path\":\"assets/banner.png\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[]}",
           "admin_only": true,
-          "created_at": "2026-11-24T01:18:21.469807",
+          "created_at": "2026-11-30T20:02:11.107577",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-24T01:18:21.469807",
+          "updated_at": "2026-11-30T20:02:11.107577",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -627,17 +627,17 @@
           "post_id": null,
           "subject": "With assets",
           "topic_id": null,
-          "new_value": "{\"id\":1,\"name\":\"With assets\",\"theme_fields\":[{\"name\":\"header\",\"target\":\"common\",\"value\":\"\\u003cp\\u003eassets\\u003c/p\\u003e\",\"type_id\":0,\"file_path\":\"common/header.html\"},{\"name\":\"hero\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":36,\"url\":\"/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png\",\"filename\":\"small.png\",\"file_path\":\"assets/hero.png\"}]}",
+          "new_value": "{\"id\":1,\"name\":\"With assets\",\"theme_fields\":[{\"name\":\"header\",\"target\":\"common\",\"value\":\"\\u003cp\\u003eassets\\u003c/p\\u003e\",\"type_id\":0,\"file_path\":\"common/header.html\"},{\"name\":\"hero\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":38,\"url\":\"/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png\",\"filename\":\"small.png\",\"file_path\":\"assets/hero.png\"}]}",
           "admin_only": true,
-          "created_at": "2026-11-24T01:18:21.677384",
+          "created_at": "2026-11-30T20:02:11.257724",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-24T01:18:21.677384",
+          "updated_at": "2026-11-30T20:02:11.257724",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
           "acting_user_id": 1,
-          "previous_value": "{\"id\":1,\"name\":\"With assets\",\"theme_fields\":[{\"name\":\"header\",\"target\":\"common\",\"value\":\"\\u003cp\\u003eassets\\u003c/p\\u003e\",\"type_id\":0,\"file_path\":\"common/header.html\"},{\"name\":\"banner\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":36,\"url\":\"/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png\",\"filename\":\"small.png\",\"file_path\":\"assets/banner.png\"}]}",
+          "previous_value": "{\"id\":1,\"name\":\"With assets\",\"theme_fields\":[{\"name\":\"header\",\"target\":\"common\",\"value\":\"\\u003cp\\u003eassets\\u003c/p\\u003e\",\"type_id\":0,\"file_path\":\"common/header.html\"},{\"name\":\"banner\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":38,\"url\":\"/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png\",\"filename\":\"small.png\",\"file_path\":\"assets/banner.png\"}]}",
           "target_user_id": null
         }
       ],
@@ -647,10 +647,10 @@
     "user_uploads": {
       "inserted": [
         {
-          "id": 36,
+          "id": 38,
           "user_id": 1,
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:18:21.31681"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:02:10.987886"
         }
       ],
       "deleted": [],
@@ -659,17 +659,17 @@
   },
   "jobs": [],
   "next_ids": {
-    "theme_fields": 163,
-    "theme_modifier_sets": 3,
+    "theme_fields": 263,
+    "theme_modifier_sets": 35,
     "themes": 1,
-    "upload_references": 38,
-    "uploads": 36,
+    "upload_references": 40,
+    "uploads": 38,
     "user_histories": 69,
-    "user_uploads": 36
+    "user_uploads": 38
   },
   "recorded_from": {
     "case": "8a09099c9fd84c6c6b1b763934b52406294754682af814501383a3a5387e6cf1",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

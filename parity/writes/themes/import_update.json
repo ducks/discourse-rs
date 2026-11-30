@@ -42,8 +42,8 @@
       "path": "/admin/config/colors.json"
     }
   ],
-  "started_at": "2026-11-24T01:19:14.523475",
-  "transaction_started_at": "2026-11-24T01:19:13.364691",
+  "started_at": "2026-11-30T20:00:13.521007",
+  "transaction_started_at": "2026-11-30T20:00:12.454153",
   "responses": [
     {
       "status": 201,
@@ -52,8 +52,8 @@
           "id": 1,
           "name": "Fancy Theme",
           "description": "A fancy imported theme",
-          "created_at": "2026-11-24T01:19:14.653Z",
-          "updated_at": "2026-11-24T01:19:15.122Z",
+          "created_at": "2026-11-30T20:00:13.633Z",
+          "updated_at": "2026-11-30T20:00:13.972Z",
           "component": false,
           "color_scheme_id": 19,
           "dark_color_scheme_id": null,
@@ -124,7 +124,7 @@
               "target": "common",
               "value": "",
               "type_id": 2,
-              "upload_id": 38,
+              "upload_id": 40,
               "url": "/uploads/default/original/1X/a903591298329ee322549234150f589d6173fc00.js",
               "filename": "helper.js",
               "file_path": "assets/helper.js"
@@ -134,7 +134,7 @@
               "target": "common",
               "value": "",
               "type_id": 2,
-              "upload_id": 37,
+              "upload_id": 39,
               "url": "/uploads/default/original/1X/9acef76ac8d7370e5df930e8337fcb7dcb6f01c4.svg",
               "filename": "icons.svg",
               "file_path": "assets/icons-sprite.svg"
@@ -144,7 +144,7 @@
               "target": "common",
               "value": "",
               "type_id": 2,
-              "upload_id": 36,
+              "upload_id": 38,
               "url": "/uploads/default/original/1X/f5cebe42706fcad01568026c8db70c8ec640d4a2.gif",
               "filename": "logo.gif",
               "file_path": "assets/logo.gif"
@@ -154,7 +154,7 @@
               "target": "common",
               "value": "",
               "type_id": 7,
-              "upload_id": 39,
+              "upload_id": 41,
               "url": "/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png",
               "filename": "light.png",
               "file_path": null
@@ -323,8 +323,8 @@
           "id": 1,
           "name": "Fancy Theme",
           "description": null,
-          "created_at": "2026-11-24T01:19:14.653Z",
-          "updated_at": "2026-11-24T01:19:15.122Z",
+          "created_at": "2026-11-30T20:00:13.633Z",
+          "updated_at": "2026-11-30T20:00:13.972Z",
           "component": false,
           "color_scheme_id": 19,
           "dark_color_scheme_id": null,
@@ -393,7 +393,7 @@
               "target": "common",
               "value": "",
               "type_id": 2,
-              "upload_id": 36,
+              "upload_id": 38,
               "url": "/uploads/default/original/1X/f5cebe42706fcad01568026c8db70c8ec640d4a2.gif",
               "filename": "logo.gif",
               "file_path": "assets/logo.gif"
@@ -523,8 +523,8 @@
           "id": 1,
           "name": "Fancy Theme",
           "description": null,
-          "created_at": "2026-11-24T01:19:14.653Z",
-          "updated_at": "2026-11-24T01:19:15.122Z",
+          "created_at": "2026-11-30T20:00:13.633Z",
+          "updated_at": "2026-11-30T20:00:13.972Z",
           "component": false,
           "color_scheme_id": 19,
           "dark_color_scheme_id": null,
@@ -593,7 +593,7 @@
               "target": "common",
               "value": "",
               "type_id": 2,
-              "upload_id": 36,
+              "upload_id": 38,
               "url": "/uploads/default/original/1X/f5cebe42706fcad01568026c8db70c8ec640d4a2.gif",
               "filename": "logo.gif",
               "file_path": "assets/logo.gif"
@@ -918,6 +918,91 @@
             ]
           },
           {
+            "id": -14,
+            "name": "Neutral Dark",
+            "is_base": true,
+            "base_scheme_id": -14,
+            "theme_id": null,
+            "theme_name": null,
+            "user_selectable": false,
+            "is_builtin_default": false,
+            "is_dark": true,
+            "colors": [
+              {
+                "name": "primary",
+                "hex": "ededed",
+                "default_hex": "ededed",
+                "is_advanced": false
+              },
+              {
+                "name": "secondary",
+                "hex": "191919",
+                "default_hex": "191919",
+                "is_advanced": false
+              },
+              {
+                "name": "tertiary",
+                "hex": "82afc4",
+                "default_hex": "82afc4",
+                "is_advanced": false
+              },
+              {
+                "name": "quaternary",
+                "hex": "cf7f68",
+                "default_hex": "cf7f68",
+                "is_advanced": false
+              },
+              {
+                "name": "header_background",
+                "hex": "111111",
+                "default_hex": "111111",
+                "is_advanced": false
+              },
+              {
+                "name": "header_primary",
+                "hex": "ededed",
+                "default_hex": "ededed",
+                "is_advanced": false
+              },
+              {
+                "name": "selected",
+                "hex": "2e2e2e",
+                "default_hex": "2e2e2e",
+                "is_advanced": false
+              },
+              {
+                "name": "hover",
+                "hex": "262626",
+                "default_hex": "262626",
+                "is_advanced": false
+              },
+              {
+                "name": "highlight",
+                "hex": "6e6e2e",
+                "default_hex": "6e6e2e",
+                "is_advanced": false
+              },
+              {
+                "name": "danger",
+                "hex": "d6775f",
+                "default_hex": "d6775f",
+                "is_advanced": false
+              },
+              {
+                "name": "success",
+                "hex": "6fa86f",
+                "default_hex": "6fa86f",
+                "is_advanced": false
+              },
+              {
+                "name": "love",
+                "hex": "fa6c8d",
+                "default_hex": "fa6c8d",
+                "is_advanced": false
+              }
+            ]
+          },
+          {
             "id": -4,
             "name": "Grey Amber",
             "is_base": true,
@@ -1003,6 +1088,121 @@
             ]
           },
           {
+            "id": -15,
+            "name": "Grey Amber Light",
+            "is_base": true,
+            "base_scheme_id": -15,
+            "theme_id": null,
+            "theme_name": null,
+            "user_selectable": false,
+            "is_builtin_default": false,
+            "is_dark": false,
+            "colors": [
+              {
+                "name": "primary",
+                "hex": "1c1e22",
+                "default_hex": "1c1e22",
+                "is_advanced": false
+              },
+              {
+                "name": "secondary",
+                "hex": "f3f4f6",
+                "default_hex": "f3f4f6",
+                "is_advanced": false
+              },
+              {
+                "name": "tertiary",
+                "hex": "b8850f",
+                "default_hex": "b8850f",
+                "is_advanced": false
+              },
+              {
+                "name": "quaternary",
+                "hex": "b8850f",
+                "default_hex": "b8850f",
+                "is_advanced": false
+              },
+              {
+                "name": "header_background",
+                "hex": "36393e",
+                "default_hex": "36393e",
+                "is_advanced": false
+              },
+              {
+                "name": "header_primary",
+                "hex": "d9d9d9",
+                "default_hex": "d9d9d9",
+                "is_advanced": false
+              },
+              {
+                "name": "selected",
+                "hex": "dde0e4",
+                "default_hex": "dde0e4",
+                "is_advanced": false
+              },
+              {
+                "name": "hover",
+                "hex": "e8eaed",
+                "default_hex": "e8eaed",
+                "is_advanced": false
+              },
+              {
+                "name": "highlight",
+                "hex": "fdd459",
+                "default_hex": "fdd459",
+                "is_advanced": false
+              },
+              {
+                "name": "danger",
+                "hex": "e45735",
+                "default_hex": "e45735",
+                "is_advanced": false
+              },
+              {
+                "name": "success",
+                "hex": "b8850f",
+                "default_hex": "b8850f",
+                "is_advanced": false
+              },
+              {
+                "name": "love",
+                "hex": "b8850f",
+                "default_hex": "b8850f",
+                "is_advanced": false
+              },
+              {
+                "name": "primary_very_low",
+                "hex": "e8eaed",
+                "default_hex": "e8eaed",
+                "is_advanced": true
+              },
+              {
+                "name": "primary_low",
+                "hex": "d0d4d9",
+                "default_hex": "d0d4d9",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-50",
+                "hex": "e8eaed",
+                "default_hex": "e8eaed",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-100",
+                "hex": "dde0e4",
+                "default_hex": "dde0e4",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-200",
+                "hex": "d0d4d9",
+                "default_hex": "d0d4d9",
+                "is_advanced": true
+              }
+            ]
+          },
+          {
             "id": -5,
             "name": "Shades of Blue",
             "is_base": true,
@@ -1071,6 +1271,91 @@
                 "name": "danger",
                 "hex": "bf3c3c",
                 "default_hex": "bf3c3c",
+                "is_advanced": false
+              },
+              {
+                "name": "success",
+                "hex": "70db82",
+                "default_hex": "70db82",
+                "is_advanced": false
+              },
+              {
+                "name": "love",
+                "hex": "fc94cb",
+                "default_hex": "fc94cb",
+                "is_advanced": false
+              }
+            ]
+          },
+          {
+            "id": -16,
+            "name": "Shades of Blue Dark",
+            "is_base": true,
+            "base_scheme_id": -16,
+            "theme_id": null,
+            "theme_name": null,
+            "user_selectable": false,
+            "is_builtin_default": false,
+            "is_dark": true,
+            "colors": [
+              {
+                "name": "primary",
+                "hex": "e3eef5",
+                "default_hex": "e3eef5",
+                "is_advanced": false
+              },
+              {
+                "name": "secondary",
+                "hex": "121e29",
+                "default_hex": "121e29",
+                "is_advanced": false
+              },
+              {
+                "name": "tertiary",
+                "hex": "86bddb",
+                "default_hex": "86bddb",
+                "is_advanced": false
+              },
+              {
+                "name": "quaternary",
+                "hex": "5e99b9",
+                "default_hex": "5e99b9",
+                "is_advanced": false
+              },
+              {
+                "name": "header_background",
+                "hex": "203243",
+                "default_hex": "203243",
+                "is_advanced": false
+              },
+              {
+                "name": "header_primary",
+                "hex": "a6d4ef",
+                "default_hex": "a6d4ef",
+                "is_advanced": false
+              },
+              {
+                "name": "selected",
+                "hex": "1e3042",
+                "default_hex": "1e3042",
+                "is_advanced": false
+              },
+              {
+                "name": "hover",
+                "hex": "182836",
+                "default_hex": "182836",
+                "is_advanced": false
+              },
+              {
+                "name": "highlight",
+                "hex": "416376",
+                "default_hex": "416376",
+                "is_advanced": false
+              },
+              {
+                "name": "danger",
+                "hex": "e05a5a",
+                "default_hex": "e05a5a",
                 "is_advanced": false
               },
               {
@@ -1173,6 +1458,121 @@
             ]
           },
           {
+            "id": -17,
+            "name": "Latte Light",
+            "is_base": true,
+            "base_scheme_id": -17,
+            "theme_id": null,
+            "theme_name": null,
+            "user_selectable": false,
+            "is_builtin_default": false,
+            "is_dark": false,
+            "colors": [
+              {
+                "name": "primary",
+                "hex": "302420",
+                "default_hex": "302420",
+                "is_advanced": false
+              },
+              {
+                "name": "secondary",
+                "hex": "fdfaf5",
+                "default_hex": "fdfaf5",
+                "is_advanced": false
+              },
+              {
+                "name": "tertiary",
+                "hex": "8f6201",
+                "default_hex": "8f6201",
+                "is_advanced": false
+              },
+              {
+                "name": "quaternary",
+                "hex": "b8975f",
+                "default_hex": "b8975f",
+                "is_advanced": false
+              },
+              {
+                "name": "header_background",
+                "hex": "ebe2cc",
+                "default_hex": "ebe2cc",
+                "is_advanced": false
+              },
+              {
+                "name": "header_primary",
+                "hex": "302420",
+                "default_hex": "302420",
+                "is_advanced": false
+              },
+              {
+                "name": "selected",
+                "hex": "e9dcc6",
+                "default_hex": "e9dcc6",
+                "is_advanced": false
+              },
+              {
+                "name": "hover",
+                "hex": "f4ece0",
+                "default_hex": "f4ece0",
+                "is_advanced": false
+              },
+              {
+                "name": "highlight",
+                "hex": "d7c9aa",
+                "default_hex": "d7c9aa",
+                "is_advanced": false
+              },
+              {
+                "name": "danger",
+                "hex": "c25e45",
+                "default_hex": "c25e45",
+                "is_advanced": false
+              },
+              {
+                "name": "success",
+                "hex": "4f8f4f",
+                "default_hex": "4f8f4f",
+                "is_advanced": false
+              },
+              {
+                "name": "love",
+                "hex": "8f6201",
+                "default_hex": "8f6201",
+                "is_advanced": false
+              },
+              {
+                "name": "primary_very_low",
+                "hex": "f5f0e8",
+                "default_hex": "f5f0e8",
+                "is_advanced": true
+              },
+              {
+                "name": "primary_low",
+                "hex": "e4d9c8",
+                "default_hex": "e4d9c8",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-50",
+                "hex": "f5f0e8",
+                "default_hex": "f5f0e8",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-100",
+                "hex": "ede5d9",
+                "default_hex": "ede5d9",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-200",
+                "hex": "e4d9c8",
+                "default_hex": "e4d9c8",
+                "is_advanced": true
+              }
+            ]
+          },
+          {
             "id": -7,
             "name": "Summer",
             "is_base": true,
@@ -1241,6 +1641,91 @@
                 "name": "danger",
                 "hex": "cfebdc",
                 "default_hex": "cfebdc",
+                "is_advanced": false
+              },
+              {
+                "name": "success",
+                "hex": "fcb4b5",
+                "default_hex": "fcb4b5",
+                "is_advanced": false
+              },
+              {
+                "name": "love",
+                "hex": "f3c07f",
+                "default_hex": "f3c07f",
+                "is_advanced": false
+              }
+            ]
+          },
+          {
+            "id": -18,
+            "name": "Summer Dark",
+            "is_base": true,
+            "base_scheme_id": -18,
+            "theme_id": null,
+            "theme_name": null,
+            "user_selectable": false,
+            "is_builtin_default": false,
+            "is_dark": true,
+            "colors": [
+              {
+                "name": "primary",
+                "hex": "efeae8",
+                "default_hex": "efeae8",
+                "is_advanced": false
+              },
+              {
+                "name": "secondary",
+                "hex": "231616",
+                "default_hex": "231616",
+                "is_advanced": false
+              },
+              {
+                "name": "tertiary",
+                "hex": "fe9896",
+                "default_hex": "fe9896",
+                "is_advanced": false
+              },
+              {
+                "name": "quaternary",
+                "hex": "fcc9d0",
+                "default_hex": "fcc9d0",
+                "is_advanced": false
+              },
+              {
+                "name": "header_background",
+                "hex": "25524a",
+                "default_hex": "25524a",
+                "is_advanced": false
+              },
+              {
+                "name": "header_primary",
+                "hex": "efeae8",
+                "default_hex": "efeae8",
+                "is_advanced": false
+              },
+              {
+                "name": "selected",
+                "hex": "3a2626",
+                "default_hex": "3a2626",
+                "is_advanced": false
+              },
+              {
+                "name": "hover",
+                "hex": "2f1f1f",
+                "default_hex": "2f1f1f",
+                "is_advanced": false
+              },
+              {
+                "name": "highlight",
+                "hex": "7a5a2e",
+                "default_hex": "7a5a2e",
+                "is_advanced": false
+              },
+              {
+                "name": "danger",
+                "hex": "9fd9c6",
+                "default_hex": "9fd9c6",
                 "is_advanced": false
               },
               {
@@ -1339,6 +1824,121 @@
                 "hex": "d9b2bb",
                 "default_hex": "d9b2bb",
                 "is_advanced": false
+              }
+            ]
+          },
+          {
+            "id": -19,
+            "name": "Rose",
+            "is_base": true,
+            "base_scheme_id": -19,
+            "theme_id": null,
+            "theme_name": null,
+            "user_selectable": false,
+            "is_builtin_default": false,
+            "is_dark": false,
+            "colors": [
+              {
+                "name": "primary",
+                "hex": "3a2a37",
+                "default_hex": "3a2a37",
+                "is_advanced": false
+              },
+              {
+                "name": "secondary",
+                "hex": "fdf8fa",
+                "default_hex": "fdf8fa",
+                "is_advanced": false
+              },
+              {
+                "name": "tertiary",
+                "hex": "9c5f7f",
+                "default_hex": "9c5f7f",
+                "is_advanced": false
+              },
+              {
+                "name": "quaternary",
+                "hex": "7e566a",
+                "default_hex": "7e566a",
+                "is_advanced": false
+              },
+              {
+                "name": "header_background",
+                "hex": "e9d3dd",
+                "default_hex": "e9d3dd",
+                "is_advanced": false
+              },
+              {
+                "name": "header_primary",
+                "hex": "3a2a37",
+                "default_hex": "3a2a37",
+                "is_advanced": false
+              },
+              {
+                "name": "selected",
+                "hex": "efdfe7",
+                "default_hex": "efdfe7",
+                "is_advanced": false
+              },
+              {
+                "name": "hover",
+                "hex": "f7eef2",
+                "default_hex": "f7eef2",
+                "is_advanced": false
+              },
+              {
+                "name": "highlight",
+                "hex": "fdd459",
+                "default_hex": "fdd459",
+                "is_advanced": false
+              },
+              {
+                "name": "danger",
+                "hex": "a3395c",
+                "default_hex": "a3395c",
+                "is_advanced": false
+              },
+              {
+                "name": "success",
+                "hex": "9c5f7f",
+                "default_hex": "9c5f7f",
+                "is_advanced": false
+              },
+              {
+                "name": "love",
+                "hex": "bd36a3",
+                "default_hex": "bd36a3",
+                "is_advanced": false
+              },
+              {
+                "name": "primary_very_low",
+                "hex": "f5ecf0",
+                "default_hex": "f5ecf0",
+                "is_advanced": true
+              },
+              {
+                "name": "primary_low",
+                "hex": "e2cad6",
+                "default_hex": "e2cad6",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-50",
+                "hex": "f5ecf0",
+                "default_hex": "f5ecf0",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-100",
+                "hex": "ebdbe3",
+                "default_hex": "ebdbe3",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-200",
+                "hex": "e2cad6",
+                "default_hex": "e2cad6",
+                "is_advanced": true
               }
             ]
           },
@@ -1815,6 +2415,271 @@
                 "name": "love_low",
                 "hex": "6C4667",
                 "default_hex": "6C4667",
+                "is_advanced": true
+              }
+            ]
+          },
+          {
+            "id": -20,
+            "name": "Dracula Light",
+            "is_base": true,
+            "base_scheme_id": -20,
+            "theme_id": null,
+            "theme_name": null,
+            "user_selectable": false,
+            "is_builtin_default": false,
+            "is_dark": false,
+            "colors": [
+              {
+                "name": "primary",
+                "hex": "1f1f1f",
+                "default_hex": "1f1f1f",
+                "is_advanced": false
+              },
+              {
+                "name": "secondary",
+                "hex": "fffbeb",
+                "default_hex": "fffbeb",
+                "is_advanced": false
+              },
+              {
+                "name": "tertiary",
+                "hex": "644ac9",
+                "default_hex": "644ac9",
+                "is_advanced": false
+              },
+              {
+                "name": "quaternary",
+                "hex": "036a96",
+                "default_hex": "036a96",
+                "is_advanced": false
+              },
+              {
+                "name": "header_background",
+                "hex": "f3eed9",
+                "default_hex": "f3eed9",
+                "is_advanced": false
+              },
+              {
+                "name": "header_primary",
+                "hex": "1f1f1f",
+                "default_hex": "1f1f1f",
+                "is_advanced": false
+              },
+              {
+                "name": "selected",
+                "hex": "cfcfde",
+                "default_hex": "cfcfde",
+                "is_advanced": false
+              },
+              {
+                "name": "hover",
+                "hex": "e9e8f0",
+                "default_hex": "e9e8f0",
+                "is_advanced": false
+              },
+              {
+                "name": "highlight",
+                "hex": "f1fa8c",
+                "default_hex": "f1fa8c",
+                "is_advanced": false
+              },
+              {
+                "name": "danger",
+                "hex": "cb3a2a",
+                "default_hex": "cb3a2a",
+                "is_advanced": false
+              },
+              {
+                "name": "success",
+                "hex": "14710a",
+                "default_hex": "14710a",
+                "is_advanced": false
+              },
+              {
+                "name": "love",
+                "hex": "a3144d",
+                "default_hex": "a3144d",
+                "is_advanced": false
+              },
+              {
+                "name": "primary_very_low",
+                "hex": "f7f3e3",
+                "default_hex": "f7f3e3",
+                "is_advanced": true
+              },
+              {
+                "name": "primary_low",
+                "hex": "e6e1cc",
+                "default_hex": "e6e1cc",
+                "is_advanced": true
+              },
+              {
+                "name": "primary_low_mid",
+                "hex": "a39d82",
+                "default_hex": "a39d82",
+                "is_advanced": true
+              },
+              {
+                "name": "primary_medium",
+                "hex": "6c664b",
+                "default_hex": "6c664b",
+                "is_advanced": true
+              },
+              {
+                "name": "primary_high",
+                "hex": "474336",
+                "default_hex": "474336",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-50",
+                "hex": "f7f3e3",
+                "default_hex": "f7f3e3",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-100",
+                "hex": "efebd9",
+                "default_hex": "efebd9",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-200",
+                "hex": "e6e1cc",
+                "default_hex": "e6e1cc",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-300",
+                "hex": "c9c4ad",
+                "default_hex": "c9c4ad",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-400",
+                "hex": "a39d82",
+                "default_hex": "a39d82",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-500",
+                "hex": "6c664b",
+                "default_hex": "6c664b",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-600",
+                "hex": "5a5540",
+                "default_hex": "5a5540",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-700",
+                "hex": "474336",
+                "default_hex": "474336",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-800",
+                "hex": "33312a",
+                "default_hex": "33312a",
+                "is_advanced": true
+              },
+              {
+                "name": "primary-900",
+                "hex": "262522",
+                "default_hex": "262522",
+                "is_advanced": true
+              },
+              {
+                "name": "secondary_low",
+                "hex": "4d4a3a",
+                "default_hex": "4d4a3a",
+                "is_advanced": true
+              },
+              {
+                "name": "secondary_medium",
+                "hex": "7d7961",
+                "default_hex": "7d7961",
+                "is_advanced": true
+              },
+              {
+                "name": "secondary_high",
+                "hex": "b0ab8d",
+                "default_hex": "b0ab8d",
+                "is_advanced": true
+              },
+              {
+                "name": "secondary_very_high",
+                "hex": "f1ecd6",
+                "default_hex": "f1ecd6",
+                "is_advanced": true
+              },
+              {
+                "name": "tertiary_low",
+                "hex": "e3ddf5",
+                "default_hex": "e3ddf5",
+                "is_advanced": true
+              },
+              {
+                "name": "tertiary_medium",
+                "hex": "a898e0",
+                "default_hex": "a898e0",
+                "is_advanced": true
+              },
+              {
+                "name": "tertiary_high",
+                "hex": "7d66d3",
+                "default_hex": "7d66d3",
+                "is_advanced": true
+              },
+              {
+                "name": "quaternary_low",
+                "hex": "a9cfe0",
+                "default_hex": "a9cfe0",
+                "is_advanced": true
+              },
+              {
+                "name": "highlight_low",
+                "hex": "f9fbdc",
+                "default_hex": "f9fbdc",
+                "is_advanced": true
+              },
+              {
+                "name": "highlight_medium",
+                "hex": "e8ef9f",
+                "default_hex": "e8ef9f",
+                "is_advanced": true
+              },
+              {
+                "name": "highlight_high",
+                "hex": "846e15",
+                "default_hex": "846e15",
+                "is_advanced": true
+              },
+              {
+                "name": "danger_low",
+                "hex": "f3cfca",
+                "default_hex": "f3cfca",
+                "is_advanced": true
+              },
+              {
+                "name": "success_low",
+                "hex": "cfe8cb",
+                "default_hex": "cfe8cb",
+                "is_advanced": true
+              },
+              {
+                "name": "success_medium",
+                "hex": "4a9a42",
+                "default_hex": "4a9a42",
+                "is_advanced": true
+              },
+              {
+                "name": "love_low",
+                "hex": "f0c9d9",
+                "default_hex": "f0c9d9",
                 "is_advanced": true
               }
             ]
@@ -5242,200 +6107,200 @@
           "id": 326,
           "hex": "ffffff",
           "name": "secondary",
-          "created_at": "2026-11-24T01:19:14.737929",
-          "updated_at": "2026-11-24T01:19:14.737929",
+          "created_at": "2026-11-30T20:00:13.705077",
+          "updated_at": "2026-11-30T20:00:13.705077",
           "color_scheme_id": 19
         },
         {
           "id": 327,
           "hex": "0088cc",
           "name": "tertiary",
-          "created_at": "2026-11-24T01:19:14.741523",
-          "updated_at": "2026-11-24T01:19:14.741523",
+          "created_at": "2026-11-30T20:00:13.706528",
+          "updated_at": "2026-11-30T20:00:13.706528",
           "color_scheme_id": 19
         },
         {
           "id": 328,
           "hex": "e45735",
           "name": "quaternary",
-          "created_at": "2026-11-24T01:19:14.745233",
-          "updated_at": "2026-11-24T01:19:14.745233",
+          "created_at": "2026-11-30T20:00:13.708038",
+          "updated_at": "2026-11-30T20:00:13.708038",
           "color_scheme_id": 19
         },
         {
           "id": 330,
           "hex": "333",
           "name": "header_primary",
-          "created_at": "2026-11-24T01:19:14.751694",
-          "updated_at": "2026-11-24T01:19:14.751694",
+          "created_at": "2026-11-30T20:00:13.711163",
+          "updated_at": "2026-11-30T20:00:13.711163",
           "color_scheme_id": 19
         },
         {
           "id": 331,
           "hex": "ffff4d",
           "name": "highlight",
-          "created_at": "2026-11-24T01:19:14.754731",
-          "updated_at": "2026-11-24T01:19:14.754731",
+          "created_at": "2026-11-30T20:00:13.712662",
+          "updated_at": "2026-11-30T20:00:13.712662",
           "color_scheme_id": 19
         },
         {
           "id": 332,
           "hex": "d1f0ff",
           "name": "selected",
-          "created_at": "2026-11-24T01:19:14.757718",
-          "updated_at": "2026-11-24T01:19:14.757718",
+          "created_at": "2026-11-30T20:00:13.714592",
+          "updated_at": "2026-11-30T20:00:13.714592",
           "color_scheme_id": 19
         },
         {
           "id": 333,
           "hex": "f2f2f2",
           "name": "hover",
-          "created_at": "2026-11-24T01:19:14.761274",
-          "updated_at": "2026-11-24T01:19:14.761274",
+          "created_at": "2026-11-30T20:00:13.71629",
+          "updated_at": "2026-11-30T20:00:13.71629",
           "color_scheme_id": 19
         },
         {
           "id": 334,
           "hex": "c80001",
           "name": "danger",
-          "created_at": "2026-11-24T01:19:14.763808",
-          "updated_at": "2026-11-24T01:19:14.763808",
+          "created_at": "2026-11-30T20:00:13.7182",
+          "updated_at": "2026-11-30T20:00:13.7182",
           "color_scheme_id": 19
         },
         {
           "id": 335,
           "hex": "090",
           "name": "success",
-          "created_at": "2026-11-24T01:19:14.766996",
-          "updated_at": "2026-11-24T01:19:14.766996",
+          "created_at": "2026-11-30T20:00:13.720056",
+          "updated_at": "2026-11-30T20:00:13.720056",
           "color_scheme_id": 19
         },
         {
           "id": 336,
           "hex": "fa6c8d",
           "name": "love",
-          "created_at": "2026-11-24T01:19:14.769816",
-          "updated_at": "2026-11-24T01:19:14.769816",
+          "created_at": "2026-11-30T20:00:13.721764",
+          "updated_at": "2026-11-30T20:00:13.721764",
           "color_scheme_id": 19
         },
         {
           "id": 350,
           "hex": "000000",
           "name": "primary",
-          "created_at": "2026-11-24T01:19:16.790048",
-          "updated_at": "2026-11-24T01:19:16.790048",
+          "created_at": "2026-11-30T20:00:15.214047",
+          "updated_at": "2026-11-30T20:00:15.214047",
           "color_scheme_id": 21
         },
         {
           "id": 351,
           "hex": "fff",
           "name": "secondary",
-          "created_at": "2026-11-24T01:19:16.791477",
-          "updated_at": "2026-11-24T01:19:16.791477",
+          "created_at": "2026-11-30T20:00:15.21566",
+          "updated_at": "2026-11-30T20:00:15.21566",
           "color_scheme_id": 21
         },
         {
           "id": 352,
           "hex": "08c",
           "name": "tertiary",
-          "created_at": "2026-11-24T01:19:16.792857",
-          "updated_at": "2026-11-24T01:19:16.792857",
+          "created_at": "2026-11-30T20:00:15.21716",
+          "updated_at": "2026-11-30T20:00:15.21716",
           "color_scheme_id": 21
         },
         {
           "id": 353,
           "hex": "e45735",
           "name": "quaternary",
-          "created_at": "2026-11-24T01:19:16.794504",
-          "updated_at": "2026-11-24T01:19:16.794504",
+          "created_at": "2026-11-30T20:00:15.219212",
+          "updated_at": "2026-11-30T20:00:15.219212",
           "color_scheme_id": 21
         },
         {
           "id": 354,
           "hex": "fff",
           "name": "header_background",
-          "created_at": "2026-11-24T01:19:16.795914",
-          "updated_at": "2026-11-24T01:19:16.795914",
+          "created_at": "2026-11-30T20:00:15.220826",
+          "updated_at": "2026-11-30T20:00:15.220826",
           "color_scheme_id": 21
         },
         {
           "id": 355,
           "hex": "333",
           "name": "header_primary",
-          "created_at": "2026-11-24T01:19:16.797203",
-          "updated_at": "2026-11-24T01:19:16.797203",
+          "created_at": "2026-11-30T20:00:15.222116",
+          "updated_at": "2026-11-30T20:00:15.222116",
           "color_scheme_id": 21
         },
         {
           "id": 356,
           "hex": "ffff4d",
           "name": "highlight",
-          "created_at": "2026-11-24T01:19:16.798955",
-          "updated_at": "2026-11-24T01:19:16.798955",
+          "created_at": "2026-11-30T20:00:15.223519",
+          "updated_at": "2026-11-30T20:00:15.223519",
           "color_scheme_id": 21
         },
         {
           "id": 357,
           "hex": "d1f0ff",
           "name": "selected",
-          "created_at": "2026-11-24T01:19:16.800621",
-          "updated_at": "2026-11-24T01:19:16.800621",
+          "created_at": "2026-11-30T20:00:15.225145",
+          "updated_at": "2026-11-30T20:00:15.225145",
           "color_scheme_id": 21
         },
         {
           "id": 358,
           "hex": "f2f2f2",
           "name": "hover",
-          "created_at": "2026-11-24T01:19:16.802141",
-          "updated_at": "2026-11-24T01:19:16.802141",
+          "created_at": "2026-11-30T20:00:15.226383",
+          "updated_at": "2026-11-30T20:00:15.226383",
           "color_scheme_id": 21
         },
         {
           "id": 359,
           "hex": "c80001",
           "name": "danger",
-          "created_at": "2026-11-24T01:19:16.803878",
-          "updated_at": "2026-11-24T01:19:16.803878",
+          "created_at": "2026-11-30T20:00:15.228028",
+          "updated_at": "2026-11-30T20:00:15.228028",
           "color_scheme_id": 21
         },
         {
           "id": 360,
           "hex": "090",
           "name": "success",
-          "created_at": "2026-11-24T01:19:16.805401",
-          "updated_at": "2026-11-24T01:19:16.805401",
+          "created_at": "2026-11-30T20:00:15.22934",
+          "updated_at": "2026-11-30T20:00:15.22934",
           "color_scheme_id": 21
         },
         {
           "id": 361,
           "hex": "fa6c8d",
           "name": "love",
-          "created_at": "2026-11-24T01:19:16.811723",
-          "updated_at": "2026-11-24T01:19:16.811723",
+          "created_at": "2026-11-30T20:00:15.231106",
+          "updated_at": "2026-11-30T20:00:15.231106",
           "color_scheme_id": 21
         },
         {
           "id": 362,
           "hex": "123456",
           "name": "highlight-bg",
-          "created_at": "2026-11-24T01:19:16.814673",
-          "updated_at": "2026-11-24T01:19:16.814673",
+          "created_at": "2026-11-30T20:00:15.232809",
+          "updated_at": "2026-11-30T20:00:15.232809",
           "color_scheme_id": 21
         },
         {
           "id": 325,
           "hex": "333333",
           "name": "primary",
-          "created_at": "2026-11-24T01:19:14.735759",
-          "updated_at": "2026-11-24T01:19:16.816693",
+          "created_at": "2026-11-30T20:00:13.703218",
+          "updated_at": "2026-11-30T20:00:15.234339",
           "color_scheme_id": 19
         },
         {
           "id": 329,
           "hex": "fff",
           "name": "header_background",
-          "created_at": "2026-11-24T01:19:14.748699",
-          "updated_at": "2026-11-24T01:19:16.818666",
+          "created_at": "2026-11-30T20:00:13.709733",
+          "updated_at": "2026-11-30T20:00:15.236141",
           "color_scheme_id": 19
         }
       ],
@@ -5449,8 +6314,8 @@
           "name": "Fancy Extra",
           "version": 1,
           "theme_id": 1,
-          "created_at": "2026-11-24T01:19:16.788225",
-          "updated_at": "2026-11-24T01:19:16.788225",
+          "created_at": "2026-11-30T20:00:15.212189",
+          "updated_at": "2026-11-30T20:00:15.212189",
           "via_wizard": false,
           "remote_copy": false,
           "base_scheme_id": null,
@@ -5461,8 +6326,8 @@
           "name": "Fancy Light",
           "version": 2,
           "theme_id": 1,
-          "created_at": "2026-11-24T01:19:14.732671",
-          "updated_at": "2026-11-24T01:19:16.824623",
+          "created_at": "2026-11-30T20:00:13.70154",
+          "updated_at": "2026-11-30T20:00:15.240616",
           "via_wizard": false,
           "remote_copy": false,
           "base_scheme_id": null,
@@ -5475,13 +6340,13 @@
     "remote_themes": {
       "inserted": [
         {
-          "id": 36,
+          "id": 37,
           "branch": null,
           "authors": "Jane Doe",
           "about_url": "https://example.com/fancy",
-          "created_at": "2026-11-24T01:19:14.648637",
+          "created_at": "2026-11-30T20:00:13.629934",
           "remote_url": "",
-          "updated_at": "2026-11-24T01:19:14.648637",
+          "updated_at": "2026-11-30T20:00:13.629934",
           "license_url": "https://example.com/fancy/LICENSE",
           "private_key": null,
           "local_version": null,
@@ -5496,13 +6361,13 @@
           "minimum_discourse_version": "3.0.0"
         },
         {
-          "id": 37,
+          "id": 38,
           "branch": null,
           "authors": "Jane Doe",
           "about_url": null,
-          "created_at": "2026-11-24T01:19:16.781379",
+          "created_at": "2026-11-30T20:00:15.203774",
           "remote_url": "",
-          "updated_at": "2026-11-24T01:19:16.781379",
+          "updated_at": "2026-11-30T20:00:15.203774",
           "license_url": null,
           "private_key": null,
           "local_version": null,
@@ -5523,21 +6388,21 @@
     "theme_fields": {
       "inserted": [
         {
-          "id": 163,
+          "id": 263,
           "name": "logo",
           "error": null,
           "value": "",
           "type_id": 2,
           "theme_id": 1,
           "target_id": 0,
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:19:14.659143",
-          "updated_at": "2026-11-24T01:19:14.659143",
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:00:13.639217",
+          "updated_at": "2026-11-30T20:00:13.639217",
           "value_baked": null,
           "compiler_version": "0"
         },
         {
-          "id": 167,
+          "id": 267,
           "name": "about",
           "error": null,
           "value": "{\n  \"name\": \"Fancy Theme Two\",\n  \"component\": false,\n  \"authors\": \"Jane Doe\",\n  \"theme_version\": \"1.3.0\",\n  \"assets\": {\n    \"logo\": \"assets/logo.gif\"\n  },\n  \"color_schemes\": {\n    \"Fancy Light\": {\n      \"primary\": \"333333\",\n      \"secondary\": \"FFFFFF\",\n      \"tertiary\": \"0088CC\"\n    },\n    \"Fancy Extra\": {\n      \"primary\": \"000000\",\n      \"highlight-bg\": \"123456\"\n    }\n  },\n  \"modifiers\": {\n    \"svg_icons\": [\"far-star\"],\n    \"topic_thumbnail_sizes\": [[100, 50], [200, 100]]\n  },\n  \"theme_site_settings\": {\n    \"enable_welcome_banner\": true,\n    \"search_experience\": \"search_field\"\n  }\n}\n",
@@ -5545,13 +6410,13 @@
           "theme_id": 1,
           "target_id": 9,
           "upload_id": null,
-          "created_at": "2026-11-24T01:19:14.702445",
-          "updated_at": "2026-11-24T01:19:16.826281",
+          "created_at": "2026-11-30T20:00:13.678732",
+          "updated_at": "2026-11-30T20:00:15.242328",
           "value_baked": null,
           "compiler_version": "0"
         },
         {
-          "id": 172,
+          "id": 272,
           "name": "yaml",
           "error": null,
           "value": "homepage_on: true\nbanner_text:\n  default: Hello again\n",
@@ -5559,13 +6424,13 @@
           "theme_id": 1,
           "target_id": 3,
           "upload_id": null,
-          "created_at": "2026-11-24T01:19:14.719596",
-          "updated_at": "2026-11-24T01:19:16.830384",
+          "created_at": "2026-11-30T20:00:13.691963",
+          "updated_at": "2026-11-30T20:00:15.245462",
           "value_baked": "baked",
           "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
         },
         {
-          "id": 168,
+          "id": 268,
           "name": "header",
           "error": null,
           "value": "<div class=\"fancy-header\">Fancy <i>two</i></div>\n",
@@ -5573,8 +6438,8 @@
           "theme_id": 1,
           "target_id": 0,
           "upload_id": null,
-          "created_at": "2026-11-24T01:19:14.705498",
-          "updated_at": "2026-11-24T01:19:16.828687",
+          "created_at": "2026-11-30T20:00:13.681123",
+          "updated_at": "2026-11-30T20:00:15.244103",
           "value_baked": "<div class=\"fancy-header\">Fancy <i>two</i></div>\n",
           "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
         }
@@ -5585,7 +6450,7 @@
     "theme_modifier_sets": {
       "inserted": [
         {
-          "id": 3,
+          "id": 35,
           "theme_id": 1,
           "svg_icons": [
             "far-star"
@@ -5617,9 +6482,9 @@
           "value": "Kept",
           "theme_id": 1,
           "data_type": 2,
-          "created_at": "2026-11-24T01:19:16.596549",
+          "created_at": "2026-11-30T20:00:15.037885",
           "json_value": null,
-          "updated_at": "2026-11-24T01:19:16.596549"
+          "updated_at": "2026-11-30T20:00:15.037885"
         }
       ],
       "deleted": [],
@@ -5633,8 +6498,8 @@
           "value": "f",
           "theme_id": 1,
           "data_type": 5,
-          "created_at": "2026-11-24T01:19:15.411558",
-          "updated_at": "2026-11-24T01:19:15.411558"
+          "created_at": "2026-11-30T20:00:14.170027",
+          "updated_at": "2026-11-30T20:00:14.170027"
         },
         {
           "id": 4,
@@ -5642,8 +6507,8 @@
           "value": "search_field",
           "theme_id": 1,
           "data_type": 7,
-          "created_at": "2026-11-24T01:19:17.02907",
-          "updated_at": "2026-11-24T01:19:17.02907"
+          "created_at": "2026-11-30T20:00:15.393322",
+          "updated_at": "2026-11-30T20:00:15.393322"
         }
       ],
       "deleted": [],
@@ -5658,8 +6523,8 @@
           "enabled": true,
           "user_id": 1,
           "component": false,
-          "created_at": "2026-11-24T01:19:14.65391",
-          "updated_at": "2026-11-24T01:19:15.122057",
+          "created_at": "2026-11-30T20:00:13.633373",
+          "updated_at": "2026-11-30T20:00:13.972291",
           "auto_update": false,
           "color_scheme_id": 19,
           "remote_theme_id": null,
@@ -5674,11 +6539,11 @@
     "upload_references": {
       "inserted": [
         {
-          "id": 38,
-          "target_id": 163,
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:19:14.661346",
-          "updated_at": "2026-11-24T01:19:14.661382",
+          "id": 40,
+          "target_id": 263,
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:00:13.64248",
+          "updated_at": "2026-11-30T20:00:13.642515",
           "target_type": "ThemeField"
         }
       ],
@@ -5688,7 +6553,7 @@
     "uploads": {
       "inserted": [
         {
-          "id": 36,
+          "id": 38,
           "url": "/uploads/default/original/1X/f5cebe42706fcad01568026c8db70c8ec640d4a2.gif",
           "etag": null,
           "sha1": "f5cebe42706fcad01568026c8db70c8ec640d4a2",
@@ -5700,8 +6565,8 @@
           "animated": null,
           "filesize": 44,
           "extension": "gif",
-          "created_at": "2026-11-24T01:19:14.572507",
-          "updated_at": "2026-11-24T01:19:14.575913",
+          "created_at": "2026-11-30T20:00:13.562029",
+          "updated_at": "2026-11-30T20:00:13.565199",
           "retain_hours": null,
           "original_sha1": null,
           "dominant_color": null,
@@ -5714,7 +6579,7 @@
           "security_last_changed_reason": null
         },
         {
-          "id": 37,
+          "id": 39,
           "url": "/uploads/default/original/1X/9acef76ac8d7370e5df930e8337fcb7dcb6f01c4.svg",
           "etag": null,
           "sha1": "9acef76ac8d7370e5df930e8337fcb7dcb6f01c4",
@@ -5726,8 +6591,8 @@
           "animated": null,
           "filesize": 125,
           "extension": "svg",
-          "created_at": "2026-11-24T01:19:14.59124",
-          "updated_at": "2026-11-24T01:19:14.594026",
+          "created_at": "2026-11-30T20:00:13.579272",
+          "updated_at": "2026-11-30T20:00:13.582413",
           "retain_hours": null,
           "original_sha1": null,
           "dominant_color": null,
@@ -5740,7 +6605,7 @@
           "security_last_changed_reason": null
         },
         {
-          "id": 38,
+          "id": 40,
           "url": "/uploads/default/original/1X/a903591298329ee322549234150f589d6173fc00.js",
           "etag": null,
           "sha1": "a903591298329ee322549234150f589d6173fc00",
@@ -5752,8 +6617,8 @@
           "animated": null,
           "filesize": 27,
           "extension": "js",
-          "created_at": "2026-11-24T01:19:14.609863",
-          "updated_at": "2026-11-24T01:19:14.613664",
+          "created_at": "2026-11-30T20:00:13.595805",
+          "updated_at": "2026-11-30T20:00:13.598652",
           "retain_hours": null,
           "original_sha1": null,
           "dominant_color": null,
@@ -5766,7 +6631,7 @@
           "security_last_changed_reason": null
         },
         {
-          "id": 39,
+          "id": 41,
           "url": "/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png",
           "etag": null,
           "sha1": "043b0aa221f492e60cda981a865188e2c0afe6e0",
@@ -5778,8 +6643,8 @@
           "animated": null,
           "filesize": 48867,
           "extension": "png",
-          "created_at": "2026-11-24T01:19:14.625828",
-          "updated_at": "2026-11-24T01:19:14.628679",
+          "created_at": "2026-11-30T20:00:13.611152",
+          "updated_at": "2026-11-30T20:00:13.614103",
           "retain_hours": null,
           "original_sha1": null,
           "dominant_color": null,
@@ -5805,29 +6670,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "wAj5HFJ4RNFGvq9A0Yr3CIywV9I=",
-            "created_at": "2026-11-24T01:19:13.828897",
-            "rotated_at": "2026-11-24T01:19:13.827545",
-            "updated_at": "2026-11-24T01:19:13.828897",
+            "auth_token": "GO9Uaggf5cn80kS/uFvk6Ala/WM=",
+            "created_at": "2026-11-30T20:00:12.915886",
+            "rotated_at": "2026-11-30T20:00:12.914295",
+            "updated_at": "2026-11-30T20:00:12.915886",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "wAj5HFJ4RNFGvq9A0Yr3CIywV9I=",
+            "prev_auth_token": "GO9Uaggf5cn80kS/uFvk6Ala/WM=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-24T01:19:14.538965",
+            "seen_at": "2026-11-30T20:00:13.533622",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "wAj5HFJ4RNFGvq9A0Yr3CIywV9I=",
-            "created_at": "2026-11-24T01:19:13.828897",
-            "rotated_at": "2026-11-24T01:19:13.827545",
-            "updated_at": "2026-11-24T01:19:13.828897",
+            "auth_token": "GO9Uaggf5cn80kS/uFvk6Ala/WM=",
+            "created_at": "2026-11-30T20:00:12.915886",
+            "rotated_at": "2026-11-30T20:00:12.914295",
+            "updated_at": "2026-11-30T20:00:12.915886",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "wAj5HFJ4RNFGvq9A0Yr3CIywV9I=",
+            "prev_auth_token": "GO9Uaggf5cn80kS/uFvk6Ala/WM=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -5848,10 +6713,10 @@
           "topic_id": null,
           "new_value": "f",
           "admin_only": true,
-          "created_at": "2026-11-24T01:19:15.413995",
+          "created_at": "2026-11-30T20:00:14.171693",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-24T01:19:15.413995",
+          "updated_at": "2026-11-30T20:00:14.171693",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -5868,12 +6733,12 @@
           "post_id": null,
           "subject": "Fancy Theme",
           "topic_id": null,
-          "new_value": "{\"id\":1,\"name\":\"Fancy Theme\",\"description\":\"A fancy imported theme\",\"created_at\":\"2026-11-24T01:19:14.653Z\",\"updated_at\":\"2026-11-24T01:19:15.122Z\",\"component\":false,\"color_scheme_id\":19,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":false,\"remote_theme_id\":null,\"settings\":[{\"setting\":\"homepage_on\",\"humanized_name\":\"Homepage on\",\"type\":\"bool\",\"default\":false,\"value\":false,\"description\":\"Use the custom homepage\"},{\"setting\":\"banner_text\",\"humanized_name\":\"Banner text\",\"type\":\"string\",\"default\":\"Hello fancy\",\"value\":\"Hello fancy\",\"description\":\"The banner text\",\"textarea\":false}],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"false\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"header\",\"target\":\"common\",\"value\":\"\\u003cdiv class=\\\"fancy-header\\\"\\u003eFancy \\u003cb\\u003eheader\\u003c/b\\u003e\\u003c/div\\u003e\\n\",\"type_id\":0,\"file_path\":\"common/header.html\"},{\"name\":\"helper\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":38,\"url\":\"/uploads/default/original/1X/a903591298329ee322549234150f589d6173fc00.js\",\"filename\":\"helper.js\",\"file_path\":\"assets/helper.js\"},{\"name\":\"icons-sprite\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":37,\"url\":\"/uploads/default/original/1X/9acef76ac8d7370e5df930e8337fcb7dcb6f01c4.svg\",\"filename\":\"icons.svg\",\"file_path\":\"assets/icons-sprite.svg\"},{\"name\":\"logo\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":36,\"url\":\"/uploads/default/original/1X/f5cebe42706fcad01568026c8db70c8ec640d4a2.gif\",\"filename\":\"logo.gif\",\"file_path\":\"assets/logo.gif\"},{\"name\":\"screenshot_light\",\"target\":\"common\",\"value\":\"\",\"type_id\":7,\"upload_id\":39,\"url\":\"/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png\",\"filename\":\"light.png\",\"file_path\":null},{\"name\":\"footer\",\"target\":\"desktop\",\"value\":\"\\u003cp class=\\\"fancy-footer\\\"\\u003eDesktop footer\\u003c/p\\u003e\\n\",\"type_id\":0,\"file_path\":\"desktop/footer.html\"},{\"name\":\"head_tag\",\"target\":\"mobile\",\"value\":\"\\u003cmeta name=\\\"fancy\\\" content=\\\"mobile\\\"\\u003e\\n\",\"type_id\":0,\"file_path\":\"mobile/head_tag.html\"},{\"name\":\"yaml\",\"target\":\"settings\",\"value\":\"homepage_on: false\\nbanner_text:\\n  default: Hello fancy\\n  description: The banner text\\n\",\"type_id\":5,\"file_path\":\"settings.yml\"},{\"name\":\"en\",\"target\":\"translations\",\"value\":\"en:\\n  greeting: Hello\\n  theme_metadata:\\n    description: A fancy imported theme\\n    settings:\\n      homepage_on: Use the custom homepage\\n\",\"type_id\":5,\"file_path\":\"locales/en.yml\"},{\"name\":\"about\",\"target\":\"about\",\"value\":\"{\\n  \\\"name\\\": \\\"Fancy Theme\\\",\\n  \\\"component\\\": false,\\n  \\\"about_url\\\": \\\"https://example.com/fancy\\\",\\n  \\\"license_url\\\": \\\"https://example.com/fancy/LICENSE\\\",\\n  \\\"authors\\\": \\\"Jane Doe\\\",\\n  \\\"theme_version\\\": \\\"1.2.0\\\",\\n  \\\"minimum_discourse_version\\\": \\\"3.0.0\\\",\\n  \\\"assets\\\": {\\n    \\\"logo\\\": \\\"assets/logo.gif\\\",\\n    \\\"icons-sprite\\\": \\\"assets/icons.svg\\\",\\n    \\\"helper\\\": \\\"assets/helper.js\\\",\\n    \\\"missing\\\": \\\"assets/nothing.png\\\"\\n  },\\n  \\\"screenshots\\\": [\\\"screenshots/light.png\\\"],\\n  \\\"color_schemes\\\": {\\n    \\\"Fancy Light\\\": {\\n      \\\"primary\\\": \\\"222222\\\",\\n      \\\"secondary\\\": \\\"FFFFFF\\\",\\n      \\\"tertiary\\\": \\\"0088cc\\\",\\n      \\\"header_background\\\": \\\"ABCDEF\\\",\\n      \\\"primary-low\\\": \\\"eeeeee\\\"\\n    },\\n    \\\"Fancy Dark\\\": {\\n      \\\"primary\\\": \\\"dddddd\\\",\\n      \\\"secondary\\\": \\\"111111\\\",\\n      \\\"danger\\\": \\\"nothex\\\"\\n    }\\n  },\\n  \\\"modifiers\\\": {\\n    \\\"serialize_topic_excerpts\\\": true,\\n    \\\"svg_icons\\\": [\\\"far-star\\\", \\\"fab-github\\\"],\\n    \\\"custom_homepage\\\": {\\\"type\\\": \\\"setting\\\", \\\"value\\\": \\\"homepage_on\\\"}\\n  },\\n  \\\"theme_site_settings\\\": {\\n    \\\"enable_welcome_banner\\\": false,\\n    \\\"not_a_setting\\\": true\\n  }\\n}\\n\",\"type_id\":8,\"file_path\":\"about.json\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":\"/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png\",\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":{\"id\":19,\"name\":\"Fancy Light\",\"is_base\":null,\"base_scheme_id\":null,\"theme_id\":1,\"theme_name\":\"Fancy Theme\",\"user_selectable\":false,\"is_builtin_default\":null,\"is_dark\":false,\"colors\":[{\"name\":\"primary\",\"hex\":\"222222\",\"default_hex\":\"222222\",\"is_advanced\":false},{\"name\":\"secondary\",\"hex\":\"ffffff\",\"default_hex\":\"ffffff\",\"is_advanced\":false},{\"name\":\"tertiary\",\"hex\":\"0088cc\",\"default_hex\":\"0088cc\",\"is_advanced\":false},{\"name\":\"quaternary\",\"hex\":\"e45735\",\"default_hex\":\"e45735\",\"is_advanced\":false},{\"name\":\"header_background\",\"hex\":\"abcdef\",\"default_hex\":\"abcdef\",\"is_advanced\":false},{\"name\":\"header_primary\",\"hex\":\"333\",\"default_hex\":\"333\",\"is_advanced\":false},{\"name\":\"selected\",\"hex\":\"d1f0ff\",\"default_hex\":\"d1f0ff\",\"is_advanced\":false},{\"name\":\"hover\",\"hex\":\"f2f2f2\",\"default_hex\":\"f2f2f2\",\"is_advanced\":false},{\"name\":\"highlight\",\"hex\":\"ffff4d\",\"default_hex\":\"ffff4d\",\"is_advanced\":false},{\"name\":\"danger\",\"hex\":\"c80001\",\"default_hex\":\"c80001\",\"is_advanced\":false},{\"name\":\"success\",\"hex\":\"090\",\"default_hex\":\"090\",\"is_advanced\":false},{\"name\":\"love\",\"hex\":\"fa6c8d\",\"default_hex\":\"fa6c8d\",\"is_advanced\":false},{\"name\":\"primary-low\",\"hex\":\"eeeeee\",\"default_hex\":\"eeeeee\",\"is_advanced\":true}]},\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[{\"key\":\"greeting\",\"value\":\"Hello\",\"default\":\"Hello\"}]}",
+          "new_value": "{\"id\":1,\"name\":\"Fancy Theme\",\"description\":\"A fancy imported theme\",\"created_at\":\"2026-11-30T20:00:13.633Z\",\"updated_at\":\"2026-11-30T20:00:13.972Z\",\"component\":false,\"color_scheme_id\":19,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":false,\"remote_theme_id\":null,\"settings\":[{\"setting\":\"homepage_on\",\"humanized_name\":\"Homepage on\",\"type\":\"bool\",\"default\":false,\"value\":false,\"description\":\"Use the custom homepage\"},{\"setting\":\"banner_text\",\"humanized_name\":\"Banner text\",\"type\":\"string\",\"default\":\"Hello fancy\",\"value\":\"Hello fancy\",\"description\":\"The banner text\",\"textarea\":false}],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"false\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"header\",\"target\":\"common\",\"value\":\"\\u003cdiv class=\\\"fancy-header\\\"\\u003eFancy \\u003cb\\u003eheader\\u003c/b\\u003e\\u003c/div\\u003e\\n\",\"type_id\":0,\"file_path\":\"common/header.html\"},{\"name\":\"helper\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":40,\"url\":\"/uploads/default/original/1X/a903591298329ee322549234150f589d6173fc00.js\",\"filename\":\"helper.js\",\"file_path\":\"assets/helper.js\"},{\"name\":\"icons-sprite\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":39,\"url\":\"/uploads/default/original/1X/9acef76ac8d7370e5df930e8337fcb7dcb6f01c4.svg\",\"filename\":\"icons.svg\",\"file_path\":\"assets/icons-sprite.svg\"},{\"name\":\"logo\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":38,\"url\":\"/uploads/default/original/1X/f5cebe42706fcad01568026c8db70c8ec640d4a2.gif\",\"filename\":\"logo.gif\",\"file_path\":\"assets/logo.gif\"},{\"name\":\"screenshot_light\",\"target\":\"common\",\"value\":\"\",\"type_id\":7,\"upload_id\":41,\"url\":\"/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png\",\"filename\":\"light.png\",\"file_path\":null},{\"name\":\"footer\",\"target\":\"desktop\",\"value\":\"\\u003cp class=\\\"fancy-footer\\\"\\u003eDesktop footer\\u003c/p\\u003e\\n\",\"type_id\":0,\"file_path\":\"desktop/footer.html\"},{\"name\":\"head_tag\",\"target\":\"mobile\",\"value\":\"\\u003cmeta name=\\\"fancy\\\" content=\\\"mobile\\\"\\u003e\\n\",\"type_id\":0,\"file_path\":\"mobile/head_tag.html\"},{\"name\":\"yaml\",\"target\":\"settings\",\"value\":\"homepage_on: false\\nbanner_text:\\n  default: Hello fancy\\n  description: The banner text\\n\",\"type_id\":5,\"file_path\":\"settings.yml\"},{\"name\":\"en\",\"target\":\"translations\",\"value\":\"en:\\n  greeting: Hello\\n  theme_metadata:\\n    description: A fancy imported theme\\n    settings:\\n      homepage_on: Use the custom homepage\\n\",\"type_id\":5,\"file_path\":\"locales/en.yml\"},{\"name\":\"about\",\"target\":\"about\",\"value\":\"{\\n  \\\"name\\\": \\\"Fancy Theme\\\",\\n  \\\"component\\\": false,\\n  \\\"about_url\\\": \\\"https://example.com/fancy\\\",\\n  \\\"license_url\\\": \\\"https://example.com/fancy/LICENSE\\\",\\n  \\\"authors\\\": \\\"Jane Doe\\\",\\n  \\\"theme_version\\\": \\\"1.2.0\\\",\\n  \\\"minimum_discourse_version\\\": \\\"3.0.0\\\",\\n  \\\"assets\\\": {\\n    \\\"logo\\\": \\\"assets/logo.gif\\\",\\n    \\\"icons-sprite\\\": \\\"assets/icons.svg\\\",\\n    \\\"helper\\\": \\\"assets/helper.js\\\",\\n    \\\"missing\\\": \\\"assets/nothing.png\\\"\\n  },\\n  \\\"screenshots\\\": [\\\"screenshots/light.png\\\"],\\n  \\\"color_schemes\\\": {\\n    \\\"Fancy Light\\\": {\\n      \\\"primary\\\": \\\"222222\\\",\\n      \\\"secondary\\\": \\\"FFFFFF\\\",\\n      \\\"tertiary\\\": \\\"0088cc\\\",\\n      \\\"header_background\\\": \\\"ABCDEF\\\",\\n      \\\"primary-low\\\": \\\"eeeeee\\\"\\n    },\\n    \\\"Fancy Dark\\\": {\\n      \\\"primary\\\": \\\"dddddd\\\",\\n      \\\"secondary\\\": \\\"111111\\\",\\n      \\\"danger\\\": \\\"nothex\\\"\\n    }\\n  },\\n  \\\"modifiers\\\": {\\n    \\\"serialize_topic_excerpts\\\": true,\\n    \\\"svg_icons\\\": [\\\"far-star\\\", \\\"fab-github\\\"],\\n    \\\"custom_homepage\\\": {\\\"type\\\": \\\"setting\\\", \\\"value\\\": \\\"homepage_on\\\"}\\n  },\\n  \\\"theme_site_settings\\\": {\\n    \\\"enable_welcome_banner\\\": false,\\n    \\\"not_a_setting\\\": true\\n  }\\n}\\n\",\"type_id\":8,\"file_path\":\"about.json\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":\"/uploads/default/original/1X/043b0aa221f492e60cda981a865188e2c0afe6e0.png\",\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":{\"id\":19,\"name\":\"Fancy Light\",\"is_base\":null,\"base_scheme_id\":null,\"theme_id\":1,\"theme_name\":\"Fancy Theme\",\"user_selectable\":false,\"is_builtin_default\":null,\"is_dark\":false,\"colors\":[{\"name\":\"primary\",\"hex\":\"222222\",\"default_hex\":\"222222\",\"is_advanced\":false},{\"name\":\"secondary\",\"hex\":\"ffffff\",\"default_hex\":\"ffffff\",\"is_advanced\":false},{\"name\":\"tertiary\",\"hex\":\"0088cc\",\"default_hex\":\"0088cc\",\"is_advanced\":false},{\"name\":\"quaternary\",\"hex\":\"e45735\",\"default_hex\":\"e45735\",\"is_advanced\":false},{\"name\":\"header_background\",\"hex\":\"abcdef\",\"default_hex\":\"abcdef\",\"is_advanced\":false},{\"name\":\"header_primary\",\"hex\":\"333\",\"default_hex\":\"333\",\"is_advanced\":false},{\"name\":\"selected\",\"hex\":\"d1f0ff\",\"default_hex\":\"d1f0ff\",\"is_advanced\":false},{\"name\":\"hover\",\"hex\":\"f2f2f2\",\"default_hex\":\"f2f2f2\",\"is_advanced\":false},{\"name\":\"highlight\",\"hex\":\"ffff4d\",\"default_hex\":\"ffff4d\",\"is_advanced\":false},{\"name\":\"danger\",\"hex\":\"c80001\",\"default_hex\":\"c80001\",\"is_advanced\":false},{\"name\":\"success\",\"hex\":\"090\",\"default_hex\":\"090\",\"is_advanced\":false},{\"name\":\"love\",\"hex\":\"fa6c8d\",\"default_hex\":\"fa6c8d\",\"is_advanced\":false},{\"name\":\"primary-low\",\"hex\":\"eeeeee\",\"default_hex\":\"eeeeee\",\"is_advanced\":true}]},\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[{\"key\":\"greeting\",\"value\":\"Hello\",\"default\":\"Hello\"}]}",
           "admin_only": true,
-          "created_at": "2026-11-24T01:19:16.46271",
+          "created_at": "2026-11-30T20:00:14.925402",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-24T01:19:16.46271",
+          "updated_at": "2026-11-30T20:00:14.925402",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -5892,10 +6757,10 @@
           "topic_id": null,
           "new_value": "Kept",
           "admin_only": true,
-          "created_at": "2026-11-24T01:19:16.641364",
+          "created_at": "2026-11-30T20:00:15.074606",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-24T01:19:16.641364",
+          "updated_at": "2026-11-30T20:00:15.074606",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -5914,10 +6779,10 @@
           "topic_id": null,
           "new_value": "search_field",
           "admin_only": true,
-          "created_at": "2026-11-24T01:19:17.031031",
+          "created_at": "2026-11-30T20:00:15.395281",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-24T01:19:17.031031",
+          "updated_at": "2026-11-30T20:00:15.395281",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -5934,12 +6799,12 @@
           "post_id": null,
           "subject": "Fancy Theme",
           "topic_id": null,
-          "new_value": "{\"id\":1,\"name\":\"Fancy Theme\",\"description\":null,\"created_at\":\"2026-11-24T01:19:14.653Z\",\"updated_at\":\"2026-11-24T01:19:15.122Z\",\"component\":false,\"color_scheme_id\":19,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":false,\"remote_theme_id\":null,\"settings\":[{\"setting\":\"homepage_on\",\"humanized_name\":\"Homepage on\",\"type\":\"bool\",\"default\":true,\"value\":true},{\"setting\":\"banner_text\",\"humanized_name\":\"Banner text\",\"type\":\"string\",\"default\":\"Hello again\",\"value\":\"Kept\",\"textarea\":false}],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"false\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_field\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"header\",\"target\":\"common\",\"value\":\"\\u003cdiv class=\\\"fancy-header\\\"\\u003eFancy \\u003ci\\u003etwo\\u003c/i\\u003e\\u003c/div\\u003e\\n\",\"type_id\":0,\"file_path\":\"common/header.html\"},{\"name\":\"logo\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":36,\"url\":\"/uploads/default/original/1X/f5cebe42706fcad01568026c8db70c8ec640d4a2.gif\",\"filename\":\"logo.gif\",\"file_path\":\"assets/logo.gif\"},{\"name\":\"yaml\",\"target\":\"settings\",\"value\":\"homepage_on: true\\nbanner_text:\\n  default: Hello again\\n\",\"type_id\":5,\"file_path\":\"settings.yml\"},{\"name\":\"about\",\"target\":\"about\",\"value\":\"{\\n  \\\"name\\\": \\\"Fancy Theme Two\\\",\\n  \\\"component\\\": false,\\n  \\\"authors\\\": \\\"Jane Doe\\\",\\n  \\\"theme_version\\\": \\\"1.3.0\\\",\\n  \\\"assets\\\": {\\n    \\\"logo\\\": \\\"assets/logo.gif\\\"\\n  },\\n  \\\"color_schemes\\\": {\\n    \\\"Fancy Light\\\": {\\n      \\\"primary\\\": \\\"333333\\\",\\n      \\\"secondary\\\": \\\"FFFFFF\\\",\\n      \\\"tertiary\\\": \\\"0088CC\\\"\\n    },\\n    \\\"Fancy Extra\\\": {\\n      \\\"primary\\\": \\\"000000\\\",\\n      \\\"highlight-bg\\\": \\\"123456\\\"\\n    }\\n  },\\n  \\\"modifiers\\\": {\\n    \\\"svg_icons\\\": [\\\"far-star\\\"],\\n    \\\"topic_thumbnail_sizes\\\": [[100, 50], [200, 100]]\\n  },\\n  \\\"theme_site_settings\\\": {\\n    \\\"enable_welcome_banner\\\": true,\\n    \\\"search_experience\\\": \\\"search_field\\\"\\n  }\\n}\\n\",\"type_id\":8,\"file_path\":\"about.json\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":{\"id\":19,\"name\":\"Fancy Light\",\"is_base\":null,\"base_scheme_id\":null,\"theme_id\":1,\"theme_name\":\"Fancy Theme\",\"user_selectable\":false,\"is_builtin_default\":null,\"is_dark\":false,\"colors\":[{\"name\":\"primary\",\"hex\":\"333333\",\"default_hex\":\"333333\",\"is_advanced\":false},{\"name\":\"secondary\",\"hex\":\"ffffff\",\"default_hex\":\"ffffff\",\"is_advanced\":false},{\"name\":\"tertiary\",\"hex\":\"0088cc\",\"default_hex\":\"0088cc\",\"is_advanced\":false},{\"name\":\"quaternary\",\"hex\":\"e45735\",\"default_hex\":\"e45735\",\"is_advanced\":false},{\"name\":\"header_background\",\"hex\":\"fff\",\"default_hex\":\"fff\",\"is_advanced\":false},{\"name\":\"header_primary\",\"hex\":\"333\",\"default_hex\":\"333\",\"is_advanced\":false},{\"name\":\"selected\",\"hex\":\"d1f0ff\",\"default_hex\":\"d1f0ff\",\"is_advanced\":false},{\"name\":\"hover\",\"hex\":\"f2f2f2\",\"default_hex\":\"f2f2f2\",\"is_advanced\":false},{\"name\":\"highlight\",\"hex\":\"ffff4d\",\"default_hex\":\"ffff4d\",\"is_advanced\":false},{\"name\":\"danger\",\"hex\":\"c80001\",\"default_hex\":\"c80001\",\"is_advanced\":false},{\"name\":\"success\",\"hex\":\"090\",\"default_hex\":\"090\",\"is_advanced\":false},{\"name\":\"love\",\"hex\":\"fa6c8d\",\"default_hex\":\"fa6c8d\",\"is_advanced\":false}]},\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[]}",
+          "new_value": "{\"id\":1,\"name\":\"Fancy Theme\",\"description\":null,\"created_at\":\"2026-11-30T20:00:13.633Z\",\"updated_at\":\"2026-11-30T20:00:13.972Z\",\"component\":false,\"color_scheme_id\":19,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":false,\"remote_theme_id\":null,\"settings\":[{\"setting\":\"homepage_on\",\"humanized_name\":\"Homepage on\",\"type\":\"bool\",\"default\":true,\"value\":true},{\"setting\":\"banner_text\",\"humanized_name\":\"Banner text\",\"type\":\"string\",\"default\":\"Hello again\",\"value\":\"Kept\",\"textarea\":false}],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"false\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_field\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"header\",\"target\":\"common\",\"value\":\"\\u003cdiv class=\\\"fancy-header\\\"\\u003eFancy \\u003ci\\u003etwo\\u003c/i\\u003e\\u003c/div\\u003e\\n\",\"type_id\":0,\"file_path\":\"common/header.html\"},{\"name\":\"logo\",\"target\":\"common\",\"value\":\"\",\"type_id\":2,\"upload_id\":38,\"url\":\"/uploads/default/original/1X/f5cebe42706fcad01568026c8db70c8ec640d4a2.gif\",\"filename\":\"logo.gif\",\"file_path\":\"assets/logo.gif\"},{\"name\":\"yaml\",\"target\":\"settings\",\"value\":\"homepage_on: true\\nbanner_text:\\n  default: Hello again\\n\",\"type_id\":5,\"file_path\":\"settings.yml\"},{\"name\":\"about\",\"target\":\"about\",\"value\":\"{\\n  \\\"name\\\": \\\"Fancy Theme Two\\\",\\n  \\\"component\\\": false,\\n  \\\"authors\\\": \\\"Jane Doe\\\",\\n  \\\"theme_version\\\": \\\"1.3.0\\\",\\n  \\\"assets\\\": {\\n    \\\"logo\\\": \\\"assets/logo.gif\\\"\\n  },\\n  \\\"color_schemes\\\": {\\n    \\\"Fancy Light\\\": {\\n      \\\"primary\\\": \\\"333333\\\",\\n      \\\"secondary\\\": \\\"FFFFFF\\\",\\n      \\\"tertiary\\\": \\\"0088CC\\\"\\n    },\\n    \\\"Fancy Extra\\\": {\\n      \\\"primary\\\": \\\"000000\\\",\\n      \\\"highlight-bg\\\": \\\"123456\\\"\\n    }\\n  },\\n  \\\"modifiers\\\": {\\n    \\\"svg_icons\\\": [\\\"far-star\\\"],\\n    \\\"topic_thumbnail_sizes\\\": [[100, 50], [200, 100]]\\n  },\\n  \\\"theme_site_settings\\\": {\\n    \\\"enable_welcome_banner\\\": true,\\n    \\\"search_experience\\\": \\\"search_field\\\"\\n  }\\n}\\n\",\"type_id\":8,\"file_path\":\"about.json\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":{\"id\":19,\"name\":\"Fancy Light\",\"is_base\":null,\"base_scheme_id\":null,\"theme_id\":1,\"theme_name\":\"Fancy Theme\",\"user_selectable\":false,\"is_builtin_default\":null,\"is_dark\":false,\"colors\":[{\"name\":\"primary\",\"hex\":\"333333\",\"default_hex\":\"333333\",\"is_advanced\":false},{\"name\":\"secondary\",\"hex\":\"ffffff\",\"default_hex\":\"ffffff\",\"is_advanced\":false},{\"name\":\"tertiary\",\"hex\":\"0088cc\",\"default_hex\":\"0088cc\",\"is_advanced\":false},{\"name\":\"quaternary\",\"hex\":\"e45735\",\"default_hex\":\"e45735\",\"is_advanced\":false},{\"name\":\"header_background\",\"hex\":\"fff\",\"default_hex\":\"fff\",\"is_advanced\":false},{\"name\":\"header_primary\",\"hex\":\"333\",\"default_hex\":\"333\",\"is_advanced\":false},{\"name\":\"selected\",\"hex\":\"d1f0ff\",\"default_hex\":\"d1f0ff\",\"is_advanced\":false},{\"name\":\"hover\",\"hex\":\"f2f2f2\",\"default_hex\":\"f2f2f2\",\"is_advanced\":false},{\"name\":\"highlight\",\"hex\":\"ffff4d\",\"default_hex\":\"ffff4d\",\"is_advanced\":false},{\"name\":\"danger\",\"hex\":\"c80001\",\"default_hex\":\"c80001\",\"is_advanced\":false},{\"name\":\"success\",\"hex\":\"090\",\"default_hex\":\"090\",\"is_advanced\":false},{\"name\":\"love\",\"hex\":\"fa6c8d\",\"default_hex\":\"fa6c8d\",\"is_advanced\":false}]},\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[]}",
           "admin_only": true,
-          "created_at": "2026-11-24T01:19:17.370925",
+          "created_at": "2026-11-30T20:00:15.722835",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-24T01:19:17.370925",
+          "updated_at": "2026-11-30T20:00:15.722835",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -5954,28 +6819,28 @@
     "user_uploads": {
       "inserted": [
         {
-          "id": 36,
-          "user_id": 1,
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:19:14.581009"
-        },
-        {
-          "id": 37,
-          "user_id": 1,
-          "upload_id": 37,
-          "created_at": "2026-11-24T01:19:14.598942"
-        },
-        {
           "id": 38,
           "user_id": 1,
           "upload_id": 38,
-          "created_at": "2026-11-24T01:19:14.619042"
+          "created_at": "2026-11-30T20:00:13.570022"
         },
         {
           "id": 39,
           "user_id": 1,
           "upload_id": 39,
-          "created_at": "2026-11-24T01:19:14.634056"
+          "created_at": "2026-11-30T20:00:13.587072"
+        },
+        {
+          "id": 40,
+          "user_id": 1,
+          "upload_id": 40,
+          "created_at": "2026-11-30T20:00:13.603389"
+        },
+        {
+          "id": 41,
+          "user_id": 1,
+          "upload_id": 41,
+          "created_at": "2026-11-30T20:00:13.618383"
         }
       ],
       "deleted": [],
@@ -5986,20 +6851,20 @@
   "next_ids": {
     "color_scheme_colors": 325,
     "color_schemes": 19,
-    "remote_themes": 36,
-    "theme_fields": 163,
-    "theme_modifier_sets": 3,
+    "remote_themes": 37,
+    "theme_fields": 263,
+    "theme_modifier_sets": 35,
     "theme_settings": 1,
     "theme_site_settings": 3,
     "themes": 1,
-    "upload_references": 38,
-    "uploads": 36,
+    "upload_references": 40,
+    "uploads": 38,
     "user_histories": 69,
-    "user_uploads": 36
+    "user_uploads": 38
   },
   "recorded_from": {
     "case": "3d5553b890fabf5be7d06013b0f7922f1a53c1be86effde660b90462d40f9bac",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

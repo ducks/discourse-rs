@@ -9,7 +9,7 @@
           "name": "Release helper",
           "username": "release_helper",
           "trust_level": 1,
-          "chat_discoverable": true
+          "interactive_bot": true
         },
         "key": {
           "description": "Release key",
@@ -29,7 +29,7 @@
       "params": {
         "bot": {
           "username": "global_bot",
-          "chat_discoverable": false
+          "interactive_bot": false
         },
         "key": {
           "scope_mode": "global"

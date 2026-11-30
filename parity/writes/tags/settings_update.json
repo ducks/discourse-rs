@@ -34,8 +34,8 @@
       "path": "/tag/1/settings.json"
     }
   ],
-  "started_at": "2026-11-24T01:17:26.32371",
-  "transaction_started_at": "2026-11-24T01:17:23.090913",
+  "started_at": "2026-11-30T19:57:10.656202",
+  "transaction_started_at": "2026-11-30T19:57:09.50476",
   "responses": [
     {
       "status": 200,
@@ -127,24 +127,6 @@
         {
           "before": {
             "locale": "en",
-            "post_id": 42,
-            "version": 5,
-            "raw_data": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
-            "search_data": "'carri':15 'categori':21 'fixtur':2A 'general':8B 'howto':9C 'id':22 'pariti':1A 'show':23 'sub':7B 'subcategori':6A,14 'tag':3A,17,19 'topic':11",
-            "private_message": false
-          },
-          "after": {
-            "locale": "en",
-            "post_id": 42,
-            "version": 0,
-            "raw_data": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
-            "search_data": "'carri':15 'categori':21 'fixtur':2A 'general':8B 'id':22 'pariti':1A 'show':23 'sub':7B 'subcategori':6A,14 'tag':3A,17,19 'topic':11",
-            "private_message": false
-          }
-        },
-        {
-          "before": {
-            "locale": "en",
             "post_id": 46,
             "version": 5,
             "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
@@ -157,6 +139,24 @@
             "version": 0,
             "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
             "search_data": "'archiv':5A,10 'count':20,24 'first':13 'fixtur':2A 'general':6B 'got':15 'like':3A,17,19,23 'op':22 'pariti':1A 'post':14 'topic':11 'whose':12",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 42,
+            "version": 5,
+            "raw_data": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
+            "search_data": "'carri':15 'categori':21 'fixtur':2A 'general':8B 'howto':9C 'id':22 'pariti':1A 'show':23 'sub':7B 'subcategori':6A,14 'tag':3A,17,19 'topic':11",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 42,
+            "version": 0,
+            "raw_data": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
+            "search_data": "'carri':15 'categori':21 'fixtur':2A 'general':8B 'id':22 'pariti':1A 'show':23 'sub':7B 'subcategori':6A,14 'tag':3A,17,19 'topic':11",
             "private_message": false
           }
         }
@@ -194,8 +194,8 @@
             "name": "how-to",
             "slug": "how-to",
             "locale": null,
-            "created_at": "2026-11-24T01:17:23.090913",
-            "updated_at": "2026-11-24T01:17:23.090913",
+            "created_at": "2026-11-30T19:57:09.50476",
+            "updated_at": "2026-11-30T19:57:09.50476",
             "description": null,
             "target_tag_id": 1,
             "pm_topic_count": 0,
@@ -209,8 +209,8 @@
             "name": "how-to",
             "slug": "how-to",
             "locale": null,
-            "created_at": "2026-11-24T01:17:23.090913",
-            "updated_at": "2026-11-24T01:17:23.090913",
+            "created_at": "2026-11-30T19:57:09.50476",
+            "updated_at": "2026-11-30T19:57:09.50476",
             "description": null,
             "target_tag_id": null,
             "pm_topic_count": 0,
@@ -226,8 +226,8 @@
             "name": "manual",
             "slug": "manual",
             "locale": null,
-            "created_at": "2026-11-24T01:17:23.090913",
-            "updated_at": "2026-11-24T01:17:23.090913",
+            "created_at": "2026-11-30T19:57:09.50476",
+            "updated_at": "2026-11-30T19:57:09.50476",
             "description": null,
             "target_tag_id": null,
             "pm_topic_count": 0,
@@ -241,8 +241,8 @@
             "name": "manual",
             "slug": "manual",
             "locale": null,
-            "created_at": "2026-11-24T01:17:23.090913",
-            "updated_at": "2026-11-24T01:17:23.090913",
+            "created_at": "2026-11-30T19:57:09.50476",
+            "updated_at": "2026-11-30T19:57:09.50476",
             "description": null,
             "target_tag_id": 1,
             "pm_topic_count": 0,
@@ -258,8 +258,8 @@
             "name": "howto",
             "slug": "howto",
             "locale": null,
-            "created_at": "2026-11-23T20:53:10.258391",
-            "updated_at": "2026-11-23T20:53:10.258391",
+            "created_at": "2026-11-30T15:52:43.853801",
+            "updated_at": "2026-11-30T15:52:43.853801",
             "description": null,
             "target_tag_id": null,
             "pm_topic_count": 0,
@@ -273,8 +273,8 @@
             "name": "how-to-guides",
             "slug": "custom-slug",
             "locale": null,
-            "created_at": "2026-11-23T20:53:10.258391",
-            "updated_at": "2026-11-24T01:17:27.807226",
+            "created_at": "2026-11-30T15:52:43.853801",
+            "updated_at": "2026-11-30T19:57:10.771229",
             "description": "Step by *step*, see https://example.com/howto",
             "target_tag_id": null,
             "pm_topic_count": 0,
@@ -296,29 +296,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "9qFGycrVds01E5eR9B1L0AwfqLc=",
-            "created_at": "2026-11-24T01:17:24.495011",
-            "rotated_at": "2026-11-24T01:17:24.48585",
-            "updated_at": "2026-11-24T01:17:24.495011",
+            "auth_token": "3JjyPeS3JN9YUYl6TIL2WbVmSRU=",
+            "created_at": "2026-11-30T19:57:10.066753",
+            "rotated_at": "2026-11-30T19:57:10.065756",
+            "updated_at": "2026-11-30T19:57:10.066753",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "9qFGycrVds01E5eR9B1L0AwfqLc=",
+            "prev_auth_token": "3JjyPeS3JN9YUYl6TIL2WbVmSRU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-24T01:17:26.345886",
+            "seen_at": "2026-11-30T19:57:10.664071",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "9qFGycrVds01E5eR9B1L0AwfqLc=",
-            "created_at": "2026-11-24T01:17:24.495011",
-            "rotated_at": "2026-11-24T01:17:24.48585",
-            "updated_at": "2026-11-24T01:17:24.495011",
+            "auth_token": "3JjyPeS3JN9YUYl6TIL2WbVmSRU=",
+            "created_at": "2026-11-30T19:57:10.066753",
+            "rotated_at": "2026-11-30T19:57:10.065756",
+            "updated_at": "2026-11-30T19:57:10.066753",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "9qFGycrVds01E5eR9B1L0AwfqLc=",
+            "prev_auth_token": "3JjyPeS3JN9YUYl6TIL2WbVmSRU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -339,10 +339,10 @@
           "topic_id": null,
           "new_value": "how-to-guides",
           "admin_only": true,
-          "created_at": "2026-11-24T01:17:27.714024",
+          "created_at": "2026-11-30T19:57:10.713319",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-24T01:17:27.714024",
+          "updated_at": "2026-11-30T19:57:10.713319",
           "category_id": null,
           "custom_type": "renamed_tag",
           "reviewable_id": null,
@@ -399,7 +399,7 @@
   ],
   "recorded_from": {
     "case": "61898cdfec78939f05382970b0f08a238980de4272e6d72343874809d98a5ee6",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

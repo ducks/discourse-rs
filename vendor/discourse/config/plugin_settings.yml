@@ -30,32 +30,27 @@ settings:
           - "everyone"
         requires_plugin_enabled: false
         permanent_warning: false
-    blog_url:
-      default: ""
-      regex: "^$|^https://[a-z0-9.-]+(:[0-9]+)?$"
-    blog_category:
-      type: category
-      default: ""
     blog_drafts_category:
       type: category
       default: ""
       client: true
       hidden: true
-    blog_title:
-      default: "The blog"
-    blog_description:
-      default: "Ideas, stories, and conversations."
-      textarea: true
-    blog_about:
-      default: ""
-      textarea: true
-    blog_path_format:
-      default: "/{slug}"
-      validator: "Blog::PathFormatValidator"
-    blog_posts_per_page:
+    blog_custom_domains_enabled:
+      default: true
+      client: true
+      hidden: true
+    blog_custom_themes_enabled:
+      default: true
+      client: true
+      hidden: true
+    blog_max_instances:
+      type: integer
       default: 10
       min: 1
-      max: 30
+      hidden: true
+    blog_role_groups_enabled:
+      default: true
+      hidden: true
     blog_contributor_groups:
       type: group_list
       default: "3"
@@ -1426,6 +1421,10 @@ settings:
       default: false
       client: true
       area: "ai-features/bot"
+    ai_bot_show_model_name:
+      default: true
+      client: true
+      area: "ai-features/bot"
     enable_ai_bot_starred_conversations:
       default: false
       hidden: true
@@ -1673,6 +1672,7 @@ settings:
         - 4
     ai_reviewable_action_suggestions_enabled:
       default: false
+      client: true
       area: "ai-features/review_queue"
     ai_reviewable_action_decision_model:
       area: "ai-features/review_queue"
@@ -1784,38 +1784,49 @@ settings:
   
     inferred_concepts_enabled:
       default: false
-      client: true
-      area: "ai-features/inference"
-    inferred_concepts_background_match:
-      default: false
       client: false
+      validator: "DiscourseAi::Configuration::EmbeddingsDependencyValidator"
       area: "ai-features/inference"
     inferred_concepts_daily_topics_limit:
       default: 20
+      min: 0
+      max: 500
       client: false
       area: "ai-features/inference"
     inferred_concepts_min_posts:
       default: 5
+      min: 1
+      max: 1000
       client: false
       area: "ai-features/inference"
     inferred_concepts_min_likes:
       default: 10
+      min: 0
+      max: 10000
       client: false
       area: "ai-features/inference"
     inferred_concepts_min_views:
       default: 100
+      min: 0
+      max: 1000000
       client: false
       area: "ai-features/inference"
     inferred_concepts_lookback_days:
       default: 30
+      min: 1
+      max: 3650
       client: false
       area: "ai-features/inference"
     inferred_concepts_daily_posts_limit:
-      default: 30
+      default: 0
+      min: 0
+      max: 500
       client: false
       area: "ai-features/inference"
     inferred_concepts_post_min_likes:
       default: 5
+      min: 0
+      max: 10000
       client: false
       area: "ai-features/inference"
     inferred_concepts_generate_agent:
@@ -1832,6 +1843,31 @@ settings:
       default: "-17"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
+      area: "ai-features/inference"
+    inferred_concepts_match_decision_model:
+      default: ""
+      type: enum
+      enum: "DiscourseAi::Configuration::DecisionModelEnumerator"
+      area: "ai-features/inference"
+    inferred_concepts_backfill_maximum_topics_per_hour:
+      default: 240
+      min: 0
+      max: 10000
+      area: "ai-features/inference"
+    inferred_concepts_backfill_max_age_days:
+      default: 365
+      min: 0
+      max: 36500
+      area: "ai-features/inference"
+    inferred_concepts_backfill_minimum_word_count:
+      default: 50
+      min: 0
+      max: 10000
+      area: "ai-features/inference"
+    inferred_concepts_seed_topics_limit:
+      default: 200
+      min: 10
+      max: 20000
       area: "ai-features/inference"
     ai_artifact_kv_value_max_length:
       default: 5000
@@ -2311,6 +2347,10 @@ settings:
     discourse_post_event_max_bulk_invitees:
       default: 500
       hidden: true
+    discourse_post_event_max_attendees_limit:
+      default: 1500
+      min: 1
+      hidden: true
     discourse_post_event_edit_notifications_time_extension:
       default: 0
       min: 0
@@ -2369,7 +2409,7 @@ settings:
       hidden: true
       client: true
       upcoming_change:
-        status: "alpha"
+        status: "beta"
         impact: "feature,all_members"
         learn_more_url: "https://meta.discourse.org/t/-/412427"
     livestream_allowed_hosts:
@@ -3107,6 +3147,15 @@ settings:
     discourse_rewind_enabled:
       default: false
       client: true
+      hidden: true
+      upcoming_change:
+        status: "alpha"
+        impact: "feature,all_members"
+        learn_more_url: "https://meta.discourse.org/t/-/418257"
+        allow_enabled_for:
+          - "logged_in_users"
+        requires_plugin_enabled: false
+        permanent_warning: false
   
 ---
 plugin: discourse-rss-polling

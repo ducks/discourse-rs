@@ -2,8 +2,8 @@
   "name": "run_problem_check_upcoming_change",
   "user": null,
   "requests": [],
-  "started_at": "2026-11-24T01:11:23.654678",
-  "transaction_started_at": "2026-11-24T01:11:19.462799",
+  "started_at": "2026-11-30T19:28:05.583499",
+  "transaction_started_at": "2026-11-30T19:28:00.750968",
   "responses": [],
   "changes": {
     "admin_notices": {
@@ -17,9 +17,9 @@
           },
           "subject": 0,
           "priority": 0,
-          "created_at": "2026-11-24T01:11:23.796511",
+          "created_at": "2026-11-30T19:28:05.716977",
           "identifier": "upcoming_change_stable_opted_out",
-          "updated_at": "2026-11-24T01:11:23.796511"
+          "updated_at": "2026-11-30T19:28:05.716977"
         }
       ],
       "deleted": [],
@@ -28,19 +28,19 @@
     "problem_check_trackers": {
       "inserted": [
         {
-          "id": 77,
+          "id": 78,
           "blips": 0,
           "target": "enable_unified_new",
           "details": {},
           "identifier": "upcoming_change_stable_opted_out",
           "ignored_at": null,
-          "last_run_at": "2026-11-24T01:11:23.682279",
-          "next_run_at": "2026-11-24T02:11:23.668948",
+          "last_run_at": "2026-11-30T19:28:05.608204",
+          "next_run_at": "2026-11-30T20:28:05.592249",
           "last_problem_at": null,
-          "last_success_at": "2026-11-24T01:11:23.682279"
+          "last_success_at": "2026-11-30T19:28:05.608204"
         },
         {
-          "id": 80,
+          "id": 81,
           "blips": 1,
           "target": "rename_faq_to_guidelines",
           "details": {
@@ -49,9 +49,9 @@
           },
           "identifier": "upcoming_change_stable_opted_out",
           "ignored_at": null,
-          "last_run_at": "2026-11-24T01:11:23.775239",
-          "next_run_at": "2026-11-24T02:11:23.756822",
-          "last_problem_at": "2026-11-24T01:11:23.775239",
+          "last_run_at": "2026-11-30T19:28:05.694576",
+          "next_run_at": "2026-11-30T20:28:05.674743",
+          "last_problem_at": "2026-11-30T19:28:05.694576",
           "last_success_at": null
         }
       ],
@@ -62,7 +62,7 @@
   "jobs": [],
   "next_ids": {
     "admin_notices": 4,
-    "problem_check_trackers": 77
+    "problem_check_trackers": 78
   },
   "settings": {
     "rename_faq_to_guidelines": false
@@ -120,7 +120,7 @@
   ],
   "recorded_from": {
     "case": "e08ea9fe14c7148a4f1f9b7484a50a3109b00eeee3e27adebecb2b813320d331",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

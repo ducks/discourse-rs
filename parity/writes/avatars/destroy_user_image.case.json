@@ -1,8 +1,8 @@
 {
   "user": "user1",
   "setup": [
-    "UPDATE user_profiles SET profile_background_upload_id = 34, card_background_upload_id = 35 WHERE user_id = 3",
-    "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (34, 'UserProfile', 3, now(), now()), (35, 'UserProfile', 3, now(), now())"
+    "UPDATE user_profiles SET profile_background_upload_id = 37, card_background_upload_id = 36 WHERE user_id = 3",
+    "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (37, 'UserProfile', 3, now(), now()), (36, 'UserProfile', 3, now(), now())"
   ],
   "requests": [
     {

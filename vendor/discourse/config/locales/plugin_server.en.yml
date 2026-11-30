@@ -195,42 +195,19 @@ en:
     problem:
       blog_not_ready: "The blog cannot publish articles. %{reason} <a href='%{base_path}/admin/site_settings/category/all_results?filter=%{setting}'>Review the setting</a>"
       blog_not_ready_without_setting: "The blog cannot publish articles. %{reason}"
+      blog_not_ready_for_blog: "“%{blog_name}” cannot publish articles. %{reason} <a href='%{base_path}/admin/plugins/blog/blogs/%{blog_id}/settings'>Review the blog</a>"
   site_settings:
+    blog_custom_themes_enabled: Allow the site to create, customize and import blog themes. When disabled, blogs use the built-in designs.
+    blog_max_instances: The most blogs this site can have.
+    blog_custom_domains_enabled: Allow a blog to be served from a custom domain instead of the community's address.
+    blog_role_groups_enabled: Allow the site to choose which groups hold the blog contributor, editor and publisher roles. When disabled, only staff hold them.
     blog_contributor_groups: Groups that can write and submit their own blog drafts. These groups can see the private drafts category. This does not grant forum staff privileges.
     blog_editor_groups: Groups that can edit and submit any blog draft they can see. These groups can see the private drafts category. Publication requires the publisher role.
     blog_publisher_groups: Groups that can approve, publish, withdraw, and schedule blog revisions they can see. Publishers may approve their own work. These groups can see the private drafts category and start topics in the public blog category. Administrators always retain access.
     blog_enabled: "A blog built on your community. Write and review articles with your editorial team, publish them under /blog with their own design, and let readers discuss each article in a linked topic."
-    blog_url:
-      Serve the blog from its own HTTPS origin, without a trailing slash
-      or path, instead of /blog on this site. It must differ from the discussion hostname. Configure this hostname
-      as an alias of this site at the proxy and database connection.
-    blog_category:
-      The public category that holds a discussion for each published article.
-      Leave it empty to have a category created when the first article is published.
-      Subcategories are not included. A topic is never published merely by being in this category.
     blog_drafts_category:
       The private category for editorial drafts. It is created and managed by the blog,
       and only the blog role groups can see it. Upload URLs are not private when secure uploads are disabled.
-    blog_title:
-      The blog name displayed in navigation, page titles, and
-      feeds.
-    blog_description:
-      A short description for the homepage, feed, and search
-      engines.
-    blog_about: Markdown content for the blog About page.
-    blog_path_format:
-      The address template for new articles, such as /{year}/{month}/{slug}. Use
-      {year}, {month}, {day}, {slug} and {id}, including {slug} or {id}. Until an
-      article is first published, an address the editor has not typed follows its
-      title and its UTC publication date. Published articles keep their addresses.
-    blog_posts_per_page:
-      Number of articles shown on each homepage or archive
-      page.
-    keywords:
-      blog_about: "about page"
-      blog_description: "tagline"
-      blog_path_format: "address format|custom format"
-      blog_title: "blog name"
   activerecord:
     attributes:
       blog/publication:
@@ -305,6 +282,7 @@ en:
     not_found_body: It may have moved, returned to drafts, or not been published yet.
     categories:
       public: Blog
+      public_named: "%{name} Blog"
       public_description: Discussions of published blog articles. Each article gets a topic here when it is published, and anyone can reply.
       drafts: Blog drafts
       drafts_description: Drafts of blog articles, managed by the blog. Only the blog contributor, editor and publisher groups can see this category, and other groups added to it are removed. Change those groups in the blog settings.
@@ -318,11 +296,23 @@ en:
       category_unavailable: The public blog category could not be created. Try again, or choose one in the blog settings.
       drafts_category_unavailable: The private drafts category could not be prepared. Try again.
       drafts_category_public: The blog drafts category is open to everyone, so editorial work is paused. Remove the “everyone” group in that category's security settings.
+      blog_category_is_drafts: The drafts category is private, so it cannot hold a blog's discussions. Choose another category.
       blog_fixed: An article stays on the blog it was published on.
+      blog_slug_locked: This blog has published articles, so its slug cannot change.
+      blog_category_locked: This blog has published articles, so its discussion category cannot change.
+      blog_unpublished: "“%{name}” is not published yet. Publish the blog in the admin before publishing articles to it."
+      blog_has_articles: Unpublish or remove this blog's articles before deleting it.
+      blog_limit:
+        one: "This site can have only %{count} blog."
+        other: "This site can have up to %{count} blogs."
+      default_blog_published: The main blog is always published.
+      default_blog_undeletable: The main blog cannot be deleted.
       path_format_blog_slug: "Every article address would start with “%{slug}”, which is the address of another blog. Choose a different format."
+      blog_slug_in_use: Another blog already uses that slug. Choose another one.
       blog_slug_reserved: That address is used by the blog itself. Choose another one.
       blog_slug_taken: An article on the main blog already starts with that address. Choose another one.
-      blog_url_forum_host: A blog's own domain must differ from the community's.
+      blog_url_unavailable: Custom domains are not available on this site.
+      blog_url_forum_host: A blog's custom domain must differ from the community's.
       category_name_taken: "A category named “%{name}” already exists, so the blog cannot create its own. Choose the public blog category in the blog settings."
       published_page:
         Unpublish this topic from page publishing before publishing
@@ -341,6 +331,7 @@ en:
       Custom CSS and JavaScript are disabled for this page
       view.
     themes:
+      custom_unavailable: Custom themes are not available on this site. Choose one of the built-in designs.
       sample_article: Example article (no public article selected)
       sample_body: Publish an article to see its real content in this reference.
       preview_diagnostic: "%{template}, line %{line}: %{message}"
@@ -846,6 +837,11 @@ en:
   category:
     cannot_delete:
       has_chat_channels: "Can't delete this category because it has chat channels."
+  mcp:
+    oauth:
+      scopes:
+        chat_read: "Read chat messages in channels you can see"
+        chat_write: "Send chat messages"
 
 --- # plugins/checklist/config/locales/server.en.yml
 en:
@@ -1205,6 +1201,7 @@ en:
     ai_summary_backfill_maximum_topics_per_hour: "Number of topic summaries to backfill per hour. Each localized gist counts toward this limit. Must be above 0 to turn on {{setting:ai_summaries_for_crawlers}}."
 
     ai_bot_enabled: "Enable the AI Bot module."
+    ai_bot_show_model_name: "Show the model name on AI bot posts and chat responses."
     ai_bot_enabled_llms: "LLMs available to select for AI bot conversations"
     ai_bot_enable_chat_warning: "Display a warning when PM chat is initiated. Can be overridden by editing the translation string: discourse_ai.ai_bot.pm_warning"
     ai_bot_allowed_groups: "Members of these groups can have conversations with AI bots. Agents that allow personal messages use their own allowed groups instead. Anonymous users can't use the bot; when added to this setting, they can only preview the AI bot conversations page and are prompted to log in to ask a question."
@@ -1246,9 +1243,9 @@ en:
     ai_discord_allowed_guilds: "Discord guilds (servers) where the bot is allowed to search"
 
     ai_translation_enabled: "Enable the AI translation feature"
-    ai_reviewable_action_suggestions_enabled: "Generate action suggestions for new review queue items."
-    ai_reviewable_action_decision_model: "Send new pending review items, including flagged private content, to this decision model for action suggestions. Leave blank to disable."
-    ai_reviewable_action_min_confidence: "Minimum confidence required to save a suggested review action, from 0 to 1."
+    ai_reviewable_action_suggestions_enabled: "Generate action suggestions for pending review queue items."
+    ai_reviewable_action_decision_model: "Send pending review items, including flagged private content, to this decision model for action suggestions. Leave blank to disable."
+    ai_reviewable_action_min_confidence: "Minimum confidence required to show a suggested review action, from 0 to 1."
     ai_dsa_classification_decision_model: "Choose the model used to suggest community rules and categories during DSA classification. Leave blank to disable suggestions."
     ai_translation_locale_detector_decision_model: "Decision model that detects the language of content before it is translated. Content in a language it cannot place confidently is left to the locale detector agent. Leave blank to detect every language with the agent."
     ai_translation_category_scope: "Choose which categories AI translation can use. Include and exclude options use {{setting:ai_translation_categories}}. Personal messages are controlled by {{setting:ai_translation_personal_messages}}."
@@ -1258,6 +1255,22 @@ en:
     ai_translation_backfill_start_date: "The UTC date from which historical posts and topics will be sent for translation backfilling. Leave blank to disable backfilling. New content will continue to be translated."
     ai_translation_backfill_hourly_rate: "The number of posts and topics to translate per hour during backfill operations. Set to 0 to disable automatic backfilling of translations for existing content."
     ai_translation_backfill_parallel_jobs: "The number of parallel post localization jobs to run per backfill cycle. Higher values increase throughput but consume more resources."
+    inferred_concepts_enabled: "Enable automatic discovery, curation, and matching of inferred concepts across forum discussions. Requires {{setting:ai_embeddings_enabled}}. Personal messages, unlisted topics, and deleted content are excluded."
+    inferred_concepts_daily_topics_limit: "Maximum number of popular topics analyzed each day to discover and assign concepts. Set to 0 to disable daily topic discovery."
+    inferred_concepts_min_posts: "Minimum number of posts a topic must have to qualify for daily concept discovery."
+    inferred_concepts_min_likes: "Minimum total likes a topic must have to qualify for daily concept discovery."
+    inferred_concepts_min_views: "Minimum views a topic must have to qualify for daily concept discovery."
+    inferred_concepts_lookback_days: "Number of recent days to consider when selecting popular topics and posts for daily concept discovery."
+    inferred_concepts_daily_posts_limit: "Maximum number of popular reply posts analyzed each day to discover and assign concepts. Set to 0 to disable daily post discovery."
+    inferred_concepts_post_min_likes: "Minimum likes a reply post must have to qualify for daily concept discovery."
+    inferred_concepts_generate_agent: "Agent used during initial seeding and daily discovery to classify content and propose new concepts."
+    inferred_concepts_match_agent: "Agent used to match content against existing concepts when {{setting:inferred_concepts_match_decision_model}} is blank."
+    inferred_concepts_deduplicate_agent: "Agent used during weekly curation and after seeding to merge duplicate concepts and refine descriptions."
+    inferred_concepts_match_decision_model: "Optional decision model used to match topics and posts to existing concepts during matching and historical backfill. Faster and cheaper than a language model; leave blank to use {{setting:inferred_concepts_match_agent}}."
+    inferred_concepts_backfill_maximum_topics_per_hour: "Maximum number of untagged topics to match against active concepts per hour, prioritizing newest topics first and backfilling older ones with remaining quota. Set to 0 to disable continuous matching and backfill. Uses {{setting:inferred_concepts_match_decision_model}} when configured, or falls back to {{setting:inferred_concepts_match_agent}}. Requires existing topic embeddings and at least one active concept; personal messages, unlisted topics, and deleted content are excluded."
+    inferred_concepts_backfill_max_age_days: "Only backfill topics created within this many days when {{setting:inferred_concepts_backfill_maximum_topics_per_hour}} is above 0. Set to 0 to include topics of any age."
+    inferred_concepts_backfill_minimum_word_count: "Minimum word count required for a topic to be included in historical concept backfill when {{setting:inferred_concepts_backfill_maximum_topics_per_hour}} is above 0."
+    inferred_concepts_seed_topics_limit: "Maximum number of high-engagement topics sampled across categories when seeding initial concepts from the admin Concepts page."
     ai_usage_rollup_after_days: "Number of days to keep per-request AI usage stats before rolling them into daily aggregates. Set to 0 to disable rollups."
     ai_audit_logs_detailed_retention_days: "Keep raw AI request and response payloads for this many days. Set to 0 to keep payloads until the summary log is deleted. Raw payloads can contain private or sensitive content. Cleanup continues while the AI plugin is disabled."
     ai_audit_logs_purge_after_days: "Keep AI API audit log summaries for this many days before deleting the entire log. Set to 0 to keep summaries forever. Cleanup continues while the AI plugin is disabled."
@@ -1583,8 +1596,9 @@ en:
 
     share_ai:
       read_more: "Read full transcript"
-      onebox_title: "AI Conversation with %{llm_name}"
-      formatted_excerpt: "AI Conversation with %{llm_name}:\n %{excerpt}"
+      conversation: "AI conversation"
+      conversation_with_agent: "AI conversation with %{agent_name}"
+      conversation_excerpt: "%{conversation}:\n %{excerpt}"
       title: "%{title} - AI Conversation - %{site_name}"
       errors:
         not_allowed: "You are not allowed to share this topic"
@@ -1710,20 +1724,26 @@ en:
           palettes: "Save palettes: %{name}"
           existing_palettes: "Use palettes: %{name}"
           theme: "Save theme: %{name}"
+          component: "Save styles: %{name}"
         save_appearance_details:
           palettes: "Saves these colors without changing the site, so you can preview them first."
           existing_palettes: "Saves the choice of these palettes, which the site already has, without changing the site, so you can preview them first."
           theme: "Saves a new theme based on Foundation, core's default design, without making it the default theme, so you can preview it first."
+          component: "Saves these styles as a component of the current theme, turned off, so you can preview them first. The site keeps its theme and layout."
         save_appearance_question: "Do you want to save this?"
         activate_appearance_title: "Make live: %{name}"
         activate_appearance_details: "Everyone sees this as soon as you approve it. [Preview it first](%{preview_url}). You can switch back afterwards."
         activate_appearance_question: "Do you want to make this live?"
+        activate_component_details: "Turns the component on for everyone as soon as you approve it. %{theme} keeps its layout. [Preview it first](%{preview_url}). You can switch back afterwards."
         revert_appearance_title: "Switch back from: %{name}"
         revert_appearance_details: "Restores how the site looked before %{name} went live."
         revert_appearance_question: "Do you want to switch back?"
         install_theme_title: "Install theme: %{name}"
         install_theme_details: "%{description} Installs it from %{remote_url}, which Discourse maintains, without making it the default theme, so you can preview it first. It runs its own code and brings its own layout and palettes."
         install_theme_question: "Do you want to install this theme?"
+        use_theme_title: "Use theme: %{name}"
+        use_theme_details: "%{name} is already installed on this site. Saves it as a change you can preview and then make the default theme, without changing the site now."
+        use_theme_question: "Do you want to use this theme?"
         topic_status_label: "Changing status:"
         topic_visibility_label: "Changing visibility:"
         topic_solution_label: "Changing solution:"
@@ -1781,6 +1801,19 @@ en:
         question: "Do you want to make this change?"
         category_question: "Do you want to make this change to %{category}?"
         category_change: "Changing `%{field}` from %{before} → %{after}"
+        category_group_access_label: "%{group}:"
+        category_access_levels:
+          full: "Create, reply, see"
+          create_post: "Reply, see"
+          readonly: "See"
+          none: "No access"
+        category_group_access_change: "Changing `%{group}` from %{before} → %{after}"
+        category_permissions_question: "Do you want to change who can access this category?"
+        category_make_private_question: "Do you want to make this category private?"
+        category_becomes_private: "The category becomes private. Only the listed groups and administrators will be able to see it."
+        delete_category_title: "Delete category: %{category}"
+        delete_category_details: "Permanently deletes this empty category. This can't be undone."
+        delete_category_question: "Do you want to delete this category?"
         empty_value: "Empty"
         approved: "Approved by @%{username}."
         rejected: "Rejected by @%{username}."
@@ -1837,8 +1870,8 @@ en:
         discourse_helper:
           name: "Discourse Helper"
           description: "AI Bot specialized in helping with Discourse related tasks"
-        discourse_admin_assistant:
-          name: "Discourse Admin Assistant"
+        admin_assistant:
+          name: "Admin Assistant"
           description: "AI Bot that answers Discourse questions and helps administrators manage site settings"
         web_artifact_creator:
           name: "Web Artifact Creator"
@@ -2014,6 +2047,7 @@ en:
           name: "Code execution (native)"
           help: "Lets the model write and run Python code in the provider's sandbox, when the agent is forced to a supported Gemini LLM."
       tool_summary:
+        load_admin_tools: "Load administration tools"
         theme_app_handoff: "Checking how to build themes with an AI app"
         install_popular_theme: "Install theme"
         enable_mcp_theme_access: "Let AI apps build themes"
@@ -2030,6 +2064,7 @@ en:
         github_diff: "GitHub diff"
         random_picker: "Random Picker"
         categories: "List categories"
+        find_category: "Find category"
         users: "List users"
         flag_post: "Flag post"
         close_topic: "Close topic"
@@ -2044,6 +2079,8 @@ en:
         edit_tag: "Edit tag"
         create_category: "Create category"
         edit_category: "Edit category"
+        set_category_permissions: "Set category permissions"
+        delete_category: "Delete category"
         change_topic_category: "Change topic category"
         set_topic_timer: "Set topic timer"
         set_slow_mode: "Set slow mode"
@@ -2083,6 +2120,7 @@ en:
         researcher: "Researching"
         researcher_dry_run: "Preparing research"
       tool_help:
+        load_admin_tools: "Load the administration tools needed for a request."
         theme_app_handoff: "Explain how to build themes with an AI app through the MCP server"
         install_popular_theme: "Install a ready-made theme maintained by Discourse without making it live"
         enable_mcp_theme_access: "Let AI apps build themes through the MCP server"
@@ -2099,6 +2137,7 @@ en:
         github_diff: "Retrieve a GitHub pull request or commit diff"
         random_picker: "Pick a random number or a random element of a list"
         categories: "List all publicly visible categories on the forum"
+        find_category: "Find a category by name, including private categories, with its permissions"
         users: "List users on the forum"
         flag_post: "Flag the current post for staff review"
         close_topic: "Close or open a topic"
@@ -2113,6 +2152,8 @@ en:
         edit_tag: "Rename a tag or change its description"
         create_category: "Create a new category"
         edit_category: "Edit an existing category's name, description, or colors"
+        set_category_permissions: "Change which groups can see, reply to, or create topics in a category"
+        delete_category: "Delete an empty category"
         change_topic_category: "Move a topic to a different category"
         set_topic_timer: "Set a timer on a topic to close, open, delete, or bump it"
         set_slow_mode: "Enable or disable slow mode on a topic"
@@ -2151,6 +2192,7 @@ en:
         javascript_evaluator: "Evaluate JavaScript"
         researcher: "Research forum information using the AI Bot"
       tool_description:
+        load_admin_tools: "Loading administration tools"
         load_discourse_website_page: "Loaded the %{page_name} page from the official Discourse website"
         read_artifact: "Read a web artifact using the AI Bot"
         view_image: "Inspected an image available during this task"
@@ -2178,6 +2220,8 @@ en:
         edit_tag: "Editing tag '%{name}' (%{fields})"
         create_category: "Creating category '%{name}'"
         edit_category: "Editing %{fields} for %{category_name}"
+        set_category_permissions: "Changing access to %{category_name}"
+        delete_category: "Deleting %{category_name}"
         change_topic_category: "Moving topic %{topic_id} to category %{category_id}"
         set_topic_timer: "Setting %{timer_type} timer on topic %{topic_id} (%{duration_hours}h)"
         set_slow_mode: "Setting slow mode on topic %{topic_id} (%{slow_mode_seconds}s)"
@@ -2200,6 +2244,9 @@ en:
         categories:
           one: "Found %{count} category"
           other: "Found %{count} categories"
+        find_category:
+          one: "Found %{count} category matching '%{query}'"
+          other: "Found %{count} categories matching '%{query}'"
         users:
           one: "Found %{count} user"
           other: "Found %{count} users"
@@ -2360,6 +2407,39 @@ en:
           no_reason: "A reason is required to edit a category."
         success: "Category '%{name}' updated successfully."
 
+      find_category:
+        no_results: "No category you can manage matches '%{query}'."
+        errors:
+          no_query: "A category name or slug is required."
+          not_allowed: "Category lookup is only available to people who manage categories, in private conversations."
+
+      set_category_permissions:
+        errors:
+          unavailable: "Changing category permissions is not available on this site."
+          private_conversation_required: "Category permissions can only be changed in a private conversation with the assistant."
+          not_found: "Category not found."
+          not_allowed: "You are not allowed to change this category's permissions."
+          uncategorized: "The uncategorized category's permissions cannot be changed."
+          no_reason: "A reason is required to change category permissions."
+          no_groups: "At least one group must be given access. Use `everyone` to make the category public."
+          duplicate_groups: "Each group can only have one permission level, but these were listed more than once: %{groups}."
+          unknown_groups: "These groups do not exist: %{groups}. Available groups include: %{available}."
+          unchanged: "The category already has these permissions."
+        success: "Permissions for '%{name}' updated successfully."
+
+      delete_category:
+        errors:
+          not_found: "Category not found."
+          not_allowed: "You are not allowed to delete this category."
+          private_conversation_required: "Categories can only be deleted in a private conversation with the assistant."
+          no_reason: "A reason is required to delete a category."
+          uncategorized: "The uncategorized category cannot be deleted."
+          has_subcategories: "'%{name}' has subcategories, so it cannot be deleted. Delete or move its subcategories first, then delete it from its settings: %{url}"
+          has_topics:
+            one: "'%{name}' still contains %{count} topic, so it cannot be deleted. Move or delete the topic first, then delete the category from its settings: %{url}"
+            other: "'%{name}' still contains %{count} topics, so it cannot be deleted. Move or delete the topics first, then delete the category from its settings: %{url}"
+        success: "Category '%{name}' deleted successfully."
+
       change_topic_category:
         errors:
           not_found: "Topic not found."
@@ -2488,6 +2568,11 @@ en:
       styles_failed: "I couldn't write styles that pass the theme's safety checks. Ask the administrator to describe the change differently, or offer to build it with their own AI app."
       more_styles: "More style changes"
       theme_changed: "This theme has been changed since it was saved, so I can't make it live. Make it the default in Admin > Appearance > Themes instead, or ask me for a new version."
+      component_target: "Styles added to %{theme} as a component, so its layout stays"
+      component_version_target: "A new version of %{name}, added to %{theme} as a component. The current version is kept so you can switch back."
+      component_label: "Component: %{name}"
+      component_on: "On"
+      component_off: "Off"
       new_version_target: "A new version of %{name}, saved as a draft until it's made live. The current version is kept so you can switch back."
       styles_unsupported: "These styles can't make that change: %{requests}. Offer to build it with the administrator's own AI app instead."
       name_required: "Give the palettes or theme a short name."
@@ -2513,8 +2598,9 @@ en:
       installed: "Installed without making it the default theme. Share the preview link, then ask whether to make it live."
       install_failed: "The theme couldn't be installed. Try again later, or install it from Admin > Appearance > Themes."
       not_popular: "That isn't one of the ready-made themes I can install."
-      already_installed: "%{name} is already installed. It can be made the default theme in Admin > Appearance > Themes."
-      theme_already_installed: "That theme is already installed. It can be made the default theme in Admin > Appearance > Themes."
+      saved_existing_theme: "Saved without changing the site. Share the preview link, then ask whether to make it live."
+      already_default: "%{name} is already the default theme."
+      theme_already_default: "That theme is already the default theme."
       theme_repo_not_allowed: "This site can't install that theme."
       saved: "Saved without changing the site. Share the preview link, then ask whether to make it live. Fonts change when it goes live."
       live: "%{name} is live. Tell the administrator to refresh the page to see it, since pages already open keep the old look until they reload."
@@ -2704,6 +2790,7 @@ en:
       configuration:
         disable_embeddings: "You have to disable 'ai embeddings enabled' first."
         choose_model: "Set 'ai embeddings selected model' first."
+        enable_embeddings_first: "You must enable AI embeddings and select an embedding model before enabling this feature."
         model_test_failed: "We failed to generate a test embedding with this model. Check it's correctly configured."
 
     decision_models:
@@ -2751,6 +2838,15 @@ en:
         disabled: "The AI translation feature is not fully configured."
         all_posts_translated: "All posts in this topic are already translated."
 
+    concepts:
+      errors:
+        invalid_status: "Concept status must be active, candidate, or retired."
+        invalid_parent: "Parent concept must exist and cannot be retired."
+        invalid_merge: "Select a valid non-retired target concept to merge into."
+        curation_unavailable: "Enable inferred concepts and AI embeddings before running curation."
+        seed_unavailable: "Enable inferred concepts and AI embeddings before seeding concepts."
+        seed_in_progress: "Concept seeding is already in progress."
+
     llm_credit_allocation:
       limit_exceeded_user: "This community has reached its AI credit limit for today. Please try again after %{reset_time} or contact your site administrator for more information."
       limit_exceeded_admin: "You have reached your AI credit limit. Please try again after %{reset_time}."
@@ -2781,6 +2877,7 @@ en:
       no_pending_tool_calls: There are no pending tool calls for this resume token.
       missing_tool_results: "Missing tool results for tool_call_id(s): %{ids}"
       unexpected_tool_results: "Unexpected tool results for tool_call_id(s): %{ids}"
+      duplicate_tool_results: "Duplicate tool results for tool_call_id(s): %{ids}"
       invalid_tool_result_content: "The tool result for %{id} must include content"
       tool_result_content_too_large: "Each tool result content payload must be at most %{max} bytes."
       stream_reply_max_resume_rounds_reached: Reached maximum custom tool resume rounds (%{max}).
@@ -3362,12 +3459,12 @@ en:
       error_agent_not_configured: "AI agent is not configured. Please check the AI features settings."
       error_no_sql_returned: "AI did not return a valid SQL query. Please try again or write the query manually."
     errors:
-      default_tag_reserved: "The default tag is reserved for system queries."
-      custom_tag_reserved: "The custom tag is reserved for user-created queries."
-      tag_contains_comma: "Tags cannot contain commas."
-      tag_too_long: "A tag can have at most %{max} characters."
+      tags_contain_comma: "cannot contain commas"
+      tags_exceed_count: "are limited to %{max} per query, not counting automatic tags"
+      tags_exceed_length: "are limited to %{max} characters each"
+      tags_include_custom_tag: "cannot include the custom tag, which is reserved for user-created queries"
+      tags_include_default_tag: "cannot include the default tag, which is reserved for system queries"
       tool_not_allowed: "You are not allowed to use this tool"
-      too_many_tags: "A query can have at most %{max} tags, not counting automatic tags."
     discourse_workflows:
       sql_action:
         no_query_selected: "No query selected."
@@ -3409,6 +3506,10 @@ en:
 
           Report created at %{created_at} (%{timezone})
       upload_appendix: "Appendix: [%{filename}|attachment](%{short_url})"
+  mcp:
+    oauth:
+      scopes:
+        mcp_data_explorer_read: "See and run Data Explorer queries"
 
 --- # plugins/discourse-details/config/locales/server.en.yml
 en:
@@ -3491,6 +3592,7 @@ en:
     discourse_post_event_allowed_custom_fields_invalid: "These custom field names are invalid: %{names}. Names must start and end with a letter or number and use single dots, dashes, or underscores as separators (for example: dress_code, live-stream, q.and.a)."
     discourse_post_event_allowed_custom_fields_collision: "These custom field names resolve to the same name once dots, dashes, and letter case are normalized: %{names}. Each custom field must be unique."
     discourse_post_event_allowed_custom_fields_reserved: "These custom field names are reserved by built-in event options (for example name, url, status, location): %{names}. Please choose different names."
+    discourse_post_event_max_attendees_limit: "Maximum number of going attendees an event can have. This is also the highest max attendees value an event creator can set, and applies to events that don't set one."
     discourse_post_event_edit_notifications_time_extension: "Extends (in minutes) the period after the end of an event when `going` invitees are still being notified from edit in the original post."
     holiday_calendar_topic_id: "Topic ID of staffs holiday / absence calendar."
     holiday_status_emoji: Defines the emoji used for the holiday status.
@@ -3632,6 +3734,13 @@ en:
           recurrence_until_must_be_a_valid_date: "Recurrence end date must be a valid date."
           invalid_max_attendees: "Max attendees must be a number between 1 and %{maximum}."
           invalid_reminders: "Invalid reminders: %{reminders}."
+          too_many_reminders:
+            notification:
+              one: "An event can have at most %{count} notification reminder."
+              other: "An event can have at most %{count} notification reminders."
+            bump_topic:
+              one: "An event can have at most %{count} topic bump reminder."
+              other: "An event can have at most %{count} topic bump reminders."
           invalid_recurrence: "Recurrence must be one of: %{recurrences}."
           invalid_timezone: "Timezone not recognized."
           invalid_url: "URL must be a valid web address."
@@ -3658,6 +3767,10 @@ en:
   discourse_push_notifications:
     popup:
       event_reminder: "Event Reminder"
+  mcp:
+    oauth:
+      scopes:
+        discourse_calendar_read: "See events"
 
 --- # plugins/discourse-gamification/config/locales/server.en.yml
 en:
@@ -4603,6 +4716,10 @@ en:
       description: "List most recent reactions."
       labels:
         day: "Day"
+  mcp:
+    oauth:
+      scopes:
+        discourse_reactions_write: "React to posts"
 
 --- # plugins/discourse-rewind/config/locales/server.en.yml
 en:
@@ -4733,6 +4850,10 @@ en:
       - The solution doesn't work for you
 
       If you have an unrelated issue, please [start a new topic](%{base_url}/new-topic) instead.
+  mcp:
+    oauth:
+      scopes:
+        discourse_solved_write: "Mark and unmark solutions"
 
 --- # plugins/discourse-subscriptions/config/locales/server.en.yml
 en:
@@ -4832,6 +4953,10 @@ en:
       name: "Visionary"
       description: "Receive 25 votes on your topic"
       long_description: "This badge is granted for receiving 25 votes on one of your topics. :white_check_mark: Give the people what they want! :clap:"
+  mcp:
+    oauth:
+      scopes:
+        discourse_topic_voting_write: "Vote on topics"
 
 --- # plugins/discourse-user-notes/config/locales/server.en.yml
 en:
@@ -5327,6 +5452,12 @@ en:
       cannot_kick_self: "You cannot kick yourself from the room."
       cannot_kick_creator: "You cannot kick the room creator."
       listeners_cannot_unmute: "Listeners cannot unmute in a Stage room."
+      speak_requests_disabled: "Requests to speak are currently paused in this stage room."
+      speak_request_cooldown:
+        one: "Please wait %{count} second before raising your hand again."
+        other: "Please wait %{count} seconds before raising your hand again."
+      already_speaker: "That participant can already speak in this room."
+      no_speak_invitation: "You don't have a pending invitation to speak in this room."
       video_not_allowed: "You are not allowed to share your camera in this room."
       screen_share_not_allowed: "You are not allowed to share your screen in this room."
       local_recording_not_allowed: "You are not allowed to record calls in this room."

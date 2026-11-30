@@ -2,8 +2,8 @@
   "name": "run_problem_check_twitter_login",
   "user": null,
   "requests": [],
-  "started_at": "2026-11-24T01:11:17.500933",
-  "transaction_started_at": "2026-11-24T01:11:11.343765",
+  "started_at": "2026-11-30T19:27:57.716954",
+  "transaction_started_at": "2026-11-30T19:27:52.783845",
   "responses": [],
   "changes": {
     "admin_notices": {
@@ -16,9 +16,9 @@
           },
           "subject": 0,
           "priority": 1,
-          "created_at": "2026-11-24T01:11:17.919441",
+          "created_at": "2026-11-30T19:27:57.845327",
           "identifier": "twitter_login",
-          "updated_at": "2026-11-24T01:11:17.919441"
+          "updated_at": "2026-11-30T19:27:57.845327"
         }
       ],
       "deleted": [],
@@ -27,7 +27,7 @@
     "problem_check_trackers": {
       "inserted": [
         {
-          "id": 77,
+          "id": 78,
           "blips": 1,
           "target": "__NULL__",
           "details": {
@@ -35,9 +35,9 @@
           },
           "identifier": "twitter_login",
           "ignored_at": null,
-          "last_run_at": "2026-11-24T01:11:17.889339",
-          "next_run_at": "2026-11-25T01:11:17.869589",
-          "last_problem_at": "2026-11-24T01:11:17.889339",
+          "last_run_at": "2026-11-30T19:27:57.824227",
+          "next_run_at": "2026-12-01T19:27:57.809853",
+          "last_problem_at": "2026-11-30T19:27:57.824227",
           "last_success_at": null
         }
       ],
@@ -48,7 +48,7 @@
   "jobs": [],
   "next_ids": {
     "admin_notices": 4,
-    "problem_check_trackers": 77
+    "problem_check_trackers": 78
   },
   "settings": {
     "twitter_consumer_key": "tw-key",
@@ -99,7 +99,7 @@
   ],
   "recorded_from": {
     "case": "cb21672560b0ae9d01084219b99242703de3ea0b1b43c0fb15fb4f50e7f2ad01",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

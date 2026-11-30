@@ -15,8 +15,8 @@
       "path": "/admin/config/user_fields.json"
     }
   ],
-  "started_at": "2026-11-24T01:23:25.542494",
-  "transaction_started_at": "2026-11-24T01:23:24.268085",
+  "started_at": "2026-11-30T20:35:08.756177",
+  "transaction_started_at": "2026-11-30T20:35:07.898548",
   "responses": [
     {
       "status": 200,
@@ -48,7 +48,7 @@
           "type": 1,
           "enabled": true,
           "position": 10,
-          "created_at": "2026-11-24T01:23:24.268085",
+          "created_at": "2026-11-30T20:35:07.898548",
           "user_field_id": 1,
           "automatic_position": null
         }
@@ -65,29 +65,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "32AcYyUCz5A1ooLSkRaeCjRRhsk=",
-            "created_at": "2026-11-24T01:23:24.93574",
-            "rotated_at": "2026-11-24T01:23:24.934374",
-            "updated_at": "2026-11-24T01:23:24.93574",
+            "auth_token": "7d/0AKkpL79Tv80W+wHcum/3MLA=",
+            "created_at": "2026-11-30T20:35:08.287352",
+            "rotated_at": "2026-11-30T20:35:08.286535",
+            "updated_at": "2026-11-30T20:35:08.287352",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "32AcYyUCz5A1ooLSkRaeCjRRhsk=",
+            "prev_auth_token": "7d/0AKkpL79Tv80W+wHcum/3MLA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-24T01:23:25.550089",
+            "seen_at": "2026-11-30T20:35:08.762909",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "32AcYyUCz5A1ooLSkRaeCjRRhsk=",
-            "created_at": "2026-11-24T01:23:24.93574",
-            "rotated_at": "2026-11-24T01:23:24.934374",
-            "updated_at": "2026-11-24T01:23:24.93574",
+            "auth_token": "7d/0AKkpL79Tv80W+wHcum/3MLA=",
+            "created_at": "2026-11-30T20:35:08.287352",
+            "rotated_at": "2026-11-30T20:35:08.286535",
+            "updated_at": "2026-11-30T20:35:08.287352",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "32AcYyUCz5A1ooLSkRaeCjRRhsk=",
+            "prev_auth_token": "7d/0AKkpL79Tv80W+wHcum/3MLA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -101,15 +101,15 @@
         {
           "id": 1,
           "value": "cat",
-          "created_at": "2026-11-23T01:23:24.268085",
-          "updated_at": "2026-11-23T01:23:24.268085",
+          "created_at": "2026-11-29T20:35:07.898548",
+          "updated_at": "2026-11-29T20:35:07.898548",
           "user_field_id": 1
         },
         {
           "id": 2,
           "value": "dog",
-          "created_at": "2026-11-23T01:23:24.268085",
-          "updated_at": "2026-11-23T01:23:24.268085",
+          "created_at": "2026-11-29T20:35:07.898548",
+          "updated_at": "2026-11-29T20:35:07.898548",
           "user_field_id": 1
         }
       ],
@@ -124,10 +124,10 @@
           "editable": true,
           "position": 1,
           "required": true,
-          "created_at": "2026-11-23T01:23:24.268085",
+          "created_at": "2026-11-29T20:35:07.898548",
           "field_type": null,
           "searchable": false,
-          "updated_at": "2026-11-23T01:23:24.268085",
+          "updated_at": "2026-11-29T20:35:07.898548",
           "description": "Your pet",
           "requirement": 0,
           "external_name": null,
@@ -151,7 +151,7 @@
   ],
   "recorded_from": {
     "case": "f51f8ca452821c05d5ffb31230a6e95f0220f72452d59cc678d5d33435ec7a30",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

@@ -7,8 +7,8 @@
       "path": "/admin/search/all.json"
     }
   ],
-  "started_at": "2026-11-23T21:42:24.872312",
-  "transaction_started_at": "2026-11-23T21:42:21.210206",
+  "started_at": "2026-11-30T16:30:13.849031",
+  "transaction_started_at": "2026-11-30T16:29:58.8618",
   "responses": [
     {
       "status": 200,
@@ -2289,6 +2289,14 @@
             "primary_area": "posts_and_topics"
           },
           {
+            "setting": "enable_ai_content_labelling_in_composer",
+            "humanized_name": "Enable AI content labelling in composer",
+            "description": "Allow members to label content in the composer, including quotes, details, and code blocks, as AI generated",
+            "keywords": [],
+            "category": "posting",
+            "primary_area": "posts_and_topics"
+          },
+          {
             "setting": "traditional_markdown_linebreaks",
             "humanized_name": "Traditional markdown linebreaks",
             "description": "Use traditional linebreaks in Markdown, which require two trailing spaces for a linebreak.",
@@ -2977,9 +2985,9 @@
             "primary_area": "posts_and_topics"
           },
           {
-            "setting": "allow_user_locale",
-            "humanized_name": "Allow user locale",
-            "description": "Allow users to choose their own language interface preference",
+            "setting": "allowed_user_locales",
+            "humanized_name": "Allowed user locales",
+            "description": "Interface languages users can choose. Leave empty to use the site default for everyone. The site default is always included. Saved language choices are kept and used again if the language is allowed later.",
             "keywords": [
               "let users choose their language"
             ],
@@ -4641,7 +4649,7 @@
           {
             "setting": "enforce_second_factor_on_external_auth",
             "humanized_name": "Enforce second factor on external auth",
-            "description": "Require users to use two-factor authentication (2FA) at all times. When enabled, this will prevent users logging in with external authentication methods like social logins if they have 2FA enabled. When disabled, users will only need to confirm their 2FA when logging in with a username and password. Also see the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=enforce_second_factor\" data-setting-name=\"enforce_second_factor\" data-setting-area=\"login\" data-setting-category=\"security\">Enforce second factor</a> setting.",
+            "description": "Require users to confirm two-factor authentication (2FA) when logging in with external authentication methods like social logins if they have 2FA enabled. When disabled, users will only need to confirm their 2FA when logging in with a username and password. Also see the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=enforce_second_factor\" data-setting-name=\"enforce_second_factor\" data-setting-area=\"login\" data-setting-category=\"security\">Enforce second factor</a> setting.",
             "keywords": [],
             "category": "security",
             "primary_area": "login"
@@ -4649,7 +4657,7 @@
           {
             "setting": "enforce_second_factor",
             "humanized_name": "Enforce second factor",
-            "description": "Require users to enable two-factor authentication (2FA) before they can access the Discourse UI. This setting does not affect API or 'DiscourseConnect provider' authentication. If <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=enforce_second_factor_on_external_auth\" data-setting-name=\"enforce_second_factor_on_external_auth\" data-setting-area=\"login\" data-setting-category=\"security\">Enforce second factor on external auth</a> is enabled, users will not be able to log in with external authentication providers after they set up 2FA.",
+            "description": "Require users to enable two-factor authentication (2FA) before they can access the Discourse UI. This setting does not affect API or 'DiscourseConnect provider' authentication. When <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=enforce_second_factor_on_external_auth\" data-setting-name=\"enforce_second_factor_on_external_auth\" data-setting-area=\"login\" data-setting-category=\"security\">Enforce second factor on external auth</a> is enabled, users who set up 2FA will also be prompted for it when logging in with external authentication providers.",
             "keywords": [],
             "category": "security",
             "primary_area": "login"
@@ -6761,6 +6769,14 @@
             "primary_area": "mcp"
           },
           {
+            "setting": "mcp_oauth_dynamic_client_registration",
+            "humanized_name": "Mcp OAUTH dynamic client registration",
+            "description": "Let apps register themselves through OAuth dynamic client registration when they first connect. Some AI apps need this because they can't use a Client ID Metadata Document. An app that registers this way isn't verified, so the approval page says so. Only applies when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=mcp_oauth_client_id_metadata_policy\" data-setting-name=\"mcp_oauth_client_id_metadata_policy\" data-setting-area=\"mcp\" data-setting-category=\"mcp\">Mcp OAUTH client ID metadata policy</a> allows any domain.",
+            "keywords": [],
+            "category": "mcp",
+            "primary_area": "mcp"
+          },
+          {
             "setting": "mcp_access_token_lifetime_minutes",
             "humanized_name": "Mcp access token lifetime minutes",
             "description": "How long an MCP access token remains valid, in minutes.",
@@ -7088,78 +7104,6 @@
             "category": "plugins",
             "primary_area": null,
             "plugin": "automation"
-          },
-          {
-            "setting": "blog_url",
-            "humanized_name": "Blog URL",
-            "description": "Serve the blog from its own HTTPS origin, without a trailing slash or path, instead of /blog on this site. It must differ from the discussion hostname. Configure this hostname as an alias of this site at the proxy and database connection.",
-            "keywords": [],
-            "category": "blog",
-            "primary_area": null,
-            "plugin": "blog"
-          },
-          {
-            "setting": "blog_category",
-            "humanized_name": "Blog category",
-            "description": "The public category that holds a discussion for each published article. Leave it empty to have a category created when the first article is published. Subcategories are not included. A topic is never published merely by being in this category.",
-            "keywords": [],
-            "category": "blog",
-            "primary_area": null,
-            "plugin": "blog"
-          },
-          {
-            "setting": "blog_title",
-            "humanized_name": "Blog title",
-            "description": "The blog name displayed in navigation, page titles, and feeds.",
-            "keywords": [
-              "blog name"
-            ],
-            "category": "blog",
-            "primary_area": null,
-            "plugin": "blog"
-          },
-          {
-            "setting": "blog_description",
-            "humanized_name": "Blog description",
-            "description": "A short description for the homepage, feed, and search engines.",
-            "keywords": [
-              "tagline"
-            ],
-            "category": "blog",
-            "primary_area": null,
-            "plugin": "blog"
-          },
-          {
-            "setting": "blog_about",
-            "humanized_name": "Blog about",
-            "description": "Markdown content for the blog About page.",
-            "keywords": [
-              "about page"
-            ],
-            "category": "blog",
-            "primary_area": null,
-            "plugin": "blog"
-          },
-          {
-            "setting": "blog_path_format",
-            "humanized_name": "Blog path format",
-            "description": "The address template for new articles, such as /{year}/{month}/{slug}. Use {year}, {month}, {day}, {slug} and {id}, including {slug} or {id}. Until an article is first published, an address the editor has not typed follows its title and its UTC publication date. Published articles keep their addresses.",
-            "keywords": [
-              "address format",
-              "custom format"
-            ],
-            "category": "blog",
-            "primary_area": null,
-            "plugin": "blog"
-          },
-          {
-            "setting": "blog_posts_per_page",
-            "humanized_name": "Blog posts per page",
-            "description": "Number of articles shown on each homepage or archive page.",
-            "keywords": [],
-            "category": "blog",
-            "primary_area": null,
-            "plugin": "blog"
           },
           {
             "setting": "blog_contributor_groups",
@@ -9324,6 +9268,15 @@
             "plugin": "discourse-ai"
           },
           {
+            "setting": "ai_bot_show_model_name",
+            "humanized_name": "AI bot show model name",
+            "description": "Show the model name on AI bot posts and chat responses.",
+            "keywords": [],
+            "category": "discourse_ai",
+            "primary_area": "ai-features/bot",
+            "plugin": "discourse-ai"
+          },
+          {
             "setting": "ai_bot_enabled_llms",
             "humanized_name": "AI bot enabled LLMs",
             "description": "LLMs available to select for AI bot conversations",
@@ -9679,7 +9632,7 @@
           {
             "setting": "ai_reviewable_action_suggestions_enabled",
             "humanized_name": "AI reviewable action suggestions enabled",
-            "description": "Generate action suggestions for new review queue items.",
+            "description": "Generate action suggestions for pending review queue items.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/review_queue",
@@ -9688,7 +9641,7 @@
           {
             "setting": "ai_reviewable_action_decision_model",
             "humanized_name": "AI reviewable action decision model",
-            "description": "Send new pending review items, including flagged private content, to this decision model for action suggestions. Leave blank to disable.",
+            "description": "Send pending review items, including flagged private content, to this decision model for action suggestions. Leave blank to disable.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/review_queue",
@@ -9697,7 +9650,7 @@
           {
             "setting": "ai_reviewable_action_min_confidence",
             "humanized_name": "AI reviewable action min confidence",
-            "description": "Minimum confidence required to save a suggested review action, from 0 to 1.",
+            "description": "Minimum confidence required to show a suggested review action, from 0 to 1.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/review_queue",
@@ -9850,16 +9803,7 @@
           {
             "setting": "inferred_concepts_enabled",
             "humanized_name": "Inferred concepts enabled",
-            "description": "",
-            "keywords": [],
-            "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
-            "plugin": "discourse-ai"
-          },
-          {
-            "setting": "inferred_concepts_background_match",
-            "humanized_name": "Inferred concepts background match",
-            "description": "",
+            "description": "Enable automatic discovery, curation, and matching of inferred concepts across forum discussions. Requires <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=ai_embeddings_enabled\" data-setting-name=\"ai_embeddings_enabled\" data-setting-area=\"ai-features/embeddings\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">AI embeddings enabled</a>. Personal messages, unlisted topics, and deleted content are excluded.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/inference",
@@ -9868,7 +9812,7 @@
           {
             "setting": "inferred_concepts_daily_topics_limit",
             "humanized_name": "Inferred concepts daily topics limit",
-            "description": "",
+            "description": "Maximum number of popular topics analyzed each day to discover and assign concepts. Set to 0 to disable daily topic discovery.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/inference",
@@ -9877,7 +9821,7 @@
           {
             "setting": "inferred_concepts_min_posts",
             "humanized_name": "Inferred concepts min posts",
-            "description": "",
+            "description": "Minimum number of posts a topic must have to qualify for daily concept discovery.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/inference",
@@ -9886,7 +9830,7 @@
           {
             "setting": "inferred_concepts_min_likes",
             "humanized_name": "Inferred concepts min likes",
-            "description": "",
+            "description": "Minimum total likes a topic must have to qualify for daily concept discovery.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/inference",
@@ -9895,7 +9839,7 @@
           {
             "setting": "inferred_concepts_min_views",
             "humanized_name": "Inferred concepts min views",
-            "description": "",
+            "description": "Minimum views a topic must have to qualify for daily concept discovery.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/inference",
@@ -9904,7 +9848,7 @@
           {
             "setting": "inferred_concepts_lookback_days",
             "humanized_name": "Inferred concepts lookback days",
-            "description": "",
+            "description": "Number of recent days to consider when selecting popular topics and posts for daily concept discovery.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/inference",
@@ -9913,7 +9857,7 @@
           {
             "setting": "inferred_concepts_daily_posts_limit",
             "humanized_name": "Inferred concepts daily posts limit",
-            "description": "",
+            "description": "Maximum number of popular reply posts analyzed each day to discover and assign concepts. Set to 0 to disable daily post discovery.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/inference",
@@ -9922,7 +9866,7 @@
           {
             "setting": "inferred_concepts_post_min_likes",
             "humanized_name": "Inferred concepts post min likes",
-            "description": "",
+            "description": "Minimum likes a reply post must have to qualify for daily concept discovery.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/inference",
@@ -9931,7 +9875,7 @@
           {
             "setting": "inferred_concepts_generate_agent",
             "humanized_name": "Inferred concepts generate agent",
-            "description": "",
+            "description": "Agent used during initial seeding and daily discovery to classify content and propose new concepts.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/inference",
@@ -9940,7 +9884,7 @@
           {
             "setting": "inferred_concepts_match_agent",
             "humanized_name": "Inferred concepts match agent",
-            "description": "",
+            "description": "Agent used to match content against existing concepts when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_match_decision_model\" data-setting-name=\"inferred_concepts_match_decision_model\" data-setting-area=\"ai-features/inference\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts match decision model</a> is blank.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/inference",
@@ -9949,7 +9893,52 @@
           {
             "setting": "inferred_concepts_deduplicate_agent",
             "humanized_name": "Inferred concepts deduplicate agent",
-            "description": "",
+            "description": "Agent used during weekly curation and after seeding to merge duplicate concepts and refine descriptions.",
+            "keywords": [],
+            "category": "discourse_ai",
+            "primary_area": "ai-features/inference",
+            "plugin": "discourse-ai"
+          },
+          {
+            "setting": "inferred_concepts_match_decision_model",
+            "humanized_name": "Inferred concepts match decision model",
+            "description": "Optional decision model used to match topics and posts to existing concepts during matching and historical backfill. Faster and cheaper than a language model; leave blank to use <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_match_agent\" data-setting-name=\"inferred_concepts_match_agent\" data-setting-area=\"ai-features/inference\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts match agent</a>.",
+            "keywords": [],
+            "category": "discourse_ai",
+            "primary_area": "ai-features/inference",
+            "plugin": "discourse-ai"
+          },
+          {
+            "setting": "inferred_concepts_backfill_maximum_topics_per_hour",
+            "humanized_name": "Inferred concepts backfill maximum topics per hour",
+            "description": "Maximum number of untagged topics to match against active concepts per hour, prioritizing newest topics first and backfilling older ones with remaining quota. Set to 0 to disable continuous matching and backfill. Uses <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_match_decision_model\" data-setting-name=\"inferred_concepts_match_decision_model\" data-setting-area=\"ai-features/inference\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts match decision model</a> when configured, or falls back to <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_match_agent\" data-setting-name=\"inferred_concepts_match_agent\" data-setting-area=\"ai-features/inference\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts match agent</a>. Requires existing topic embeddings and at least one active concept; personal messages, unlisted topics, and deleted content are excluded.",
+            "keywords": [],
+            "category": "discourse_ai",
+            "primary_area": "ai-features/inference",
+            "plugin": "discourse-ai"
+          },
+          {
+            "setting": "inferred_concepts_backfill_max_age_days",
+            "humanized_name": "Inferred concepts backfill max age days",
+            "description": "Only backfill topics created within this many days when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_backfill_maximum_topics_per_hour\" data-setting-name=\"inferred_concepts_backfill_maximum_topics_per_hour\" data-setting-area=\"ai-features/inference\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts backfill maximum topics per hour</a> is above 0. Set to 0 to include topics of any age.",
+            "keywords": [],
+            "category": "discourse_ai",
+            "primary_area": "ai-features/inference",
+            "plugin": "discourse-ai"
+          },
+          {
+            "setting": "inferred_concepts_backfill_minimum_word_count",
+            "humanized_name": "Inferred concepts backfill minimum word count",
+            "description": "Minimum word count required for a topic to be included in historical concept backfill when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_backfill_maximum_topics_per_hour\" data-setting-name=\"inferred_concepts_backfill_maximum_topics_per_hour\" data-setting-area=\"ai-features/inference\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts backfill maximum topics per hour</a> is above 0.",
+            "keywords": [],
+            "category": "discourse_ai",
+            "primary_area": "ai-features/inference",
+            "plugin": "discourse-ai"
+          },
+          {
+            "setting": "inferred_concepts_seed_topics_limit",
+            "humanized_name": "Inferred concepts seed topics limit",
+            "description": "Maximum number of high-engagement topics sampled across categories when seeding initial concepts from the admin Concepts page.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/inference",
@@ -12595,15 +12584,6 @@
             "plugin": "discourse-reactions"
           },
           {
-            "setting": "discourse_rewind_enabled",
-            "humanized_name": "Discourse rewind enabled",
-            "description": "Enable Discourse Rewind for a fun end-of-year summary for members' activity in the community.",
-            "keywords": [],
-            "category": "discourse_rewind",
-            "primary_area": null,
-            "plugin": "discourse-rewind"
-          },
-          {
             "setting": "rss_polling_enabled",
             "humanized_name": "RSS polling enabled",
             "description": "Enable importing embed posts from multiple RSS feeds",
@@ -13848,6 +13828,14 @@
         ],
         "themes_and_components": [
           {
+            "id": -3,
+            "name": "Concord",
+            "description": "Replaces the sidebar with a single channel list made of categories, chat channels and voice rooms.",
+            "created_at": "2026-11-30T15:48:56.565Z",
+            "updated_at": "2026-11-30T15:48:56.565Z",
+            "component": false
+          },
+          {
             "id": -1,
             "name": "Foundation",
             "description": "The classic Discourse theme that is well-suited to customization for your community’s specific needs.",
@@ -14122,7 +14110,7 @@
                 "height": 851
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:20.698Z"
+              "status_changed_at": "2026-11-30T15:52:14.688Z"
             },
             "plugin": "Boards",
             "depends_on": [],
@@ -14152,7 +14140,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-23T20:51:20.874Z"
+              "status_changed_at": "2026-11-30T15:52:14.691Z"
             },
             "plugin": "Chat",
             "depends_on": [],
@@ -14180,7 +14168,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-23T20:51:20.913Z"
+              "status_changed_at": "2026-11-30T15:52:14.692Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14188,6 +14176,35 @@
             "depends_on_met": true,
             "overriding_defaults": false,
             "groups": null
+          },
+          {
+            "setting": "discourse_rewind_enabled",
+            "humanized_name": "Discourse rewind enabled",
+            "description": "Enable Discourse Rewind for a fun end-of-year summary for members' activity in the community.",
+            "value": false,
+            "upcoming_change": {
+              "status": "alpha",
+              "learn_more_url": "https://meta.discourse.org/t/-/418257",
+              "requires_plugin_enabled": false,
+              "permanent_warning": false,
+              "group_setting": null,
+              "impact_type": "feature",
+              "impact_role": "all_members",
+              "allow_enabled_for": [
+                "logged_in_users"
+              ],
+              "body_class": null,
+              "hide_settings": null,
+              "enabled_for": "no_one",
+              "status_changed_at": "2026-11-30T15:52:14.695Z"
+            },
+            "plugin": "Rewind",
+            "depends_on": [],
+            "depends_on_humanized_names": [],
+            "dependents": [],
+            "depends_on_met": true,
+            "overriding_defaults": false,
+            "groups": "logged_in_users"
           },
           {
             "setting": "enable_category_hashtag_cards",
@@ -14205,7 +14222,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-23T20:51:21.061Z"
+              "status_changed_at": "2026-11-30T15:52:14.701Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14235,7 +14252,7 @@
                 "height": 1544
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:21.130Z"
+              "status_changed_at": "2026-11-30T15:52:14.703Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14260,7 +14277,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-23T20:51:21.199Z"
+              "status_changed_at": "2026-11-30T15:52:14.705Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14293,7 +14310,7 @@
                 "height": 687
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:21.305Z"
+              "status_changed_at": "2026-11-30T15:52:14.710Z"
             },
             "plugin": "Workflows",
             "depends_on": [],
@@ -14321,7 +14338,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:21.473Z"
+              "status_changed_at": "2026-11-30T15:52:14.712Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14351,7 +14368,7 @@
                 "height": 410
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:21.663Z"
+              "status_changed_at": "2026-11-30T15:52:14.718Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14383,7 +14400,7 @@
                 "height": 730
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:21.703Z"
+              "status_changed_at": "2026-11-30T15:52:14.719Z"
             },
             "depends_on": [
               "enable_local_logins",
@@ -14416,7 +14433,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:21.740Z"
+              "status_changed_at": "2026-11-30T15:52:14.721Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14443,7 +14460,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:21.785Z"
+              "status_changed_at": "2026-11-30T15:52:14.722Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14470,7 +14487,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:21.955Z"
+              "status_changed_at": "2026-11-30T15:52:14.725Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14495,7 +14512,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:22.171Z"
+              "status_changed_at": "2026-11-30T15:52:14.729Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14525,7 +14542,7 @@
                 "height": 436
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:22.397Z"
+              "status_changed_at": "2026-11-30T15:52:14.735Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14555,7 +14572,7 @@
                 "height": 442
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:22.478Z"
+              "status_changed_at": "2026-11-30T15:52:14.737Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14582,7 +14599,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:22.540Z"
+              "status_changed_at": "2026-11-30T15:52:14.740Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14609,7 +14626,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-23T20:51:22.567Z"
+              "status_changed_at": "2026-11-30T15:52:14.741Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14640,7 +14657,7 @@
                 "height": 407
               },
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-23T20:51:22.606Z"
+              "status_changed_at": "2026-11-30T15:52:14.743Z"
             },
             "plugin": "Live",
             "depends_on": [],
@@ -14683,7 +14700,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-23T20:51:22.644Z"
+              "status_changed_at": "2026-11-30T15:52:14.744Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14708,7 +14725,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:22.756Z"
+              "status_changed_at": "2026-11-30T15:52:14.745Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14733,7 +14750,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-23T20:51:22.820Z"
+              "status_changed_at": "2026-11-30T15:52:14.747Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14763,7 +14780,7 @@
                 "suppress_uncategorized_badge"
               ],
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:22.842Z"
+              "status_changed_at": "2026-11-30T15:52:14.748Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14788,7 +14805,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:22.925Z"
+              "status_changed_at": "2026-11-30T15:52:14.750Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14800,7 +14817,7 @@
           {
             "setting": "review_queue_consistent_answers",
             "humanized_name": "Review queue consistent answers",
-            "description": "Frame every review queue question so \"Yes\" always means there is a problem, and label reviewed items \"Problem confirmed\" or \"No problem found\" for every type.",
+            "description": "Use “Approve” and “Deny” for signups, queued posts, and reviews of published posts. Flags and review history show whether a problem was found.",
             "value": true,
             "upcoming_change": {
               "status": "beta",
@@ -14813,7 +14830,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-23T20:51:23.140Z"
+              "status_changed_at": "2026-11-30T15:52:14.753Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14838,7 +14855,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-23T20:51:23.242Z"
+              "status_changed_at": "2026-11-30T15:52:14.755Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14865,7 +14882,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-23T20:51:23.441Z"
+              "status_changed_at": "2026-11-30T15:52:14.758Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14889,29 +14906,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "myWoiGrkb/YAhUFZ3fE+PNlsEtM=",
-            "created_at": "2026-11-23T21:42:22.713082",
-            "rotated_at": "2026-11-23T21:42:22.709139",
-            "updated_at": "2026-11-23T21:42:22.713082",
+            "auth_token": "hhRMyP3Zcs3Oy03a33k+pWi3+aM=",
+            "created_at": "2026-11-30T16:30:09.677223",
+            "rotated_at": "2026-11-30T16:30:09.653774",
+            "updated_at": "2026-11-30T16:30:09.677223",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "myWoiGrkb/YAhUFZ3fE+PNlsEtM=",
+            "prev_auth_token": "hhRMyP3Zcs3Oy03a33k+pWi3+aM=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-23T21:42:24.891899",
+            "seen_at": "2026-11-30T16:30:13.888165",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "myWoiGrkb/YAhUFZ3fE+PNlsEtM=",
-            "created_at": "2026-11-23T21:42:22.713082",
-            "rotated_at": "2026-11-23T21:42:22.709139",
-            "updated_at": "2026-11-23T21:42:22.713082",
+            "auth_token": "hhRMyP3Zcs3Oy03a33k+pWi3+aM=",
+            "created_at": "2026-11-30T16:30:09.677223",
+            "rotated_at": "2026-11-30T16:30:09.653774",
+            "updated_at": "2026-11-30T16:30:09.677223",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "myWoiGrkb/YAhUFZ3fE+PNlsEtM=",
+            "prev_auth_token": "hhRMyP3Zcs3Oy03a33k+pWi3+aM=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -14924,10 +14941,10 @@
         {
           "id": 1,
           "name": "last_visited_upcoming_changes_at",
-          "value": "2026-11-23T21:42:25Z",
+          "value": "2026-11-30T16:30:14Z",
           "user_id": 1,
-          "created_at": "2026-11-23T21:42:25.745208",
-          "updated_at": "2026-11-23T21:42:25.745208"
+          "created_at": "2026-11-30T16:30:14.306955",
+          "updated_at": "2026-11-30T16:30:14.306955"
         }
       ],
       "deleted": [],
@@ -14940,7 +14957,7 @@
   },
   "recorded_from": {
     "case": "8f58648b5a130fc4b29e4081e4de27d8d6a92bdf9a0a495fec3cef7590bcb1bb",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

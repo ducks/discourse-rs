@@ -45,7 +45,7 @@
 #      cases that raised, files changed.
 #
 # Before running it, the reference agent (by hand; the last one was
-# rs-parity-20261115, see parity/environment):
+# rs-parity-20261130, see parity/environment):
 #
 #   1. Stop the previous reference agent: the recordings' DISCOURSE_PORT is
 #      host port 3042 and only one agent can hold it. Keep it until the
@@ -56,12 +56,20 @@
 #      dv's image publishing 3042, as was done for rs-parity-20261115.
 #   3. In it, check out the commit to vendor detached (Discourse.git_branch
 #      is then "unknown", as recorded), `bundle install`, `pnpm install`,
-#      `bin/rails db:migrate`.
+#      `bin/rails db:migrate`. Stop the rails service first (`sv down
+#      rails` as root): while a new gem is missing it restarts in a loop,
+#      and its finish script's `pkill -f pitchfork` kills the pitchfork
+#      gem's native build.
 #   4. Give discourse_development the en_US.UTF-8 collation (dv's
 #      PostgreSQL 18 images use the builtin C.UTF-8): pg_dump it, then
 #      `createdb --template=template0 --locale-provider=libc
 #      --locale=en_US.UTF-8 discourse_development` and restore.
-#   5. With Sidekiq running, run scripts/fixtures/topics.rb, messages.rb,
+#   5. Start rails (`sv up rails`) and let the scheduler's first pass
+#      finish before the fixtures: onceoff_logs has its rows, the
+#      Uncategorized category is gone and the badges are granted (11 on
+#      rs-parity-20261130). The fixtures' notification ids follow its badge
+#      notifications.
+#      With Sidekiq running, run scripts/fixtures/topics.rb, messages.rb,
 #      bookmarks.rb and reference_state.rb in that order (`dv copy <f>
 #      <agent>:/tmp/f.rb`, `dv run --name <agent> -- bin/rails runner
 #      /tmp/f.rb`). This script applies parity/reference.env afterwards.

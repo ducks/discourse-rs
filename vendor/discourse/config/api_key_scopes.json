@@ -1316,6 +1316,42 @@
     },
     {
       "verb": "GET",
+      "path": "/admin/plugins/blog/blogs/new(.:format)",
+      "requirements": {},
+      "action": "admin/plugins#show",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/blog/blogs/:id/about(.:format)",
+      "requirements": {},
+      "action": "admin/plugins#show",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/blog/blogs/:id/settings(.:format)",
+      "requirements": {},
+      "action": "admin/plugins#show",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/blog/blogs/:id/theme(.:format)",
+      "requirements": {},
+      "action": "admin/plugins#show",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
       "path": "/admin/plugins/blog/themes/new(.:format)",
       "requirements": {},
       "action": "admin/plugins#show",
@@ -1374,6 +1410,47 @@
       "path": "/blog-editor/publications/:topic_id/feedback(.:format)",
       "requirements": {},
       "action": "blog/reviews#topic_feedback",
+      "constraints": []
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/blog/blogs(.:format)",
+      "requirements": {},
+      "action": "blog/blogs#index",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/admin/plugins/blog/blogs(.:format)",
+      "requirements": {},
+      "action": "blog/blogs#create",
+      "constraints": []
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/blog/blogs/:id(.:format)",
+      "requirements": {
+        "id": "\\d+"
+      },
+      "action": "blog/blogs#show",
+      "constraints": []
+    },
+    {
+      "verb": "PUT",
+      "path": "/admin/plugins/blog/blogs/:id(.:format)",
+      "requirements": {
+        "id": "\\d+"
+      },
+      "action": "blog/blogs#update",
+      "constraints": []
+    },
+    {
+      "verb": "DELETE",
+      "path": "/admin/plugins/blog/blogs/:id(.:format)",
+      "requirements": {
+        "id": "\\d+"
+      },
+      "action": "blog/blogs#destroy",
       "constraints": []
     },
     {
@@ -2939,6 +3016,18 @@
       "action": "admin/users#trust_level_lock",
       "constraints": [
         "StaffConstraint"
+      ]
+    },
+    {
+      "verb": "PUT",
+      "path": "/admin/users/:user_id/interactive_bot(.:format)",
+      "requirements": {
+        "format": "json|html",
+        "user_id": "[%\\w.\\-]+?"
+      },
+      "action": "admin/users#interactive_bot",
+      "constraints": [
+        "AdminConstraint"
       ]
     },
     {
@@ -11059,6 +11148,15 @@
       "constraints": []
     },
     {
+      "verb": "POST",
+      "path": "/auth/second-factor(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "users/omniauth_callbacks#complete_second_factor",
+      "constraints": []
+    },
+    {
       "verb": "GET",
       "path": "/auth/:provider(.:format)",
       "requirements": {
@@ -14790,6 +14888,15 @@
     },
     {
       "verb": "POST",
+      "path": "/oauth2/mcp/register(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "mcp_oauth_registrations#create",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
       "path": "/oauth2/mcp/token(.:format)",
       "requirements": {
         "format": "json|html"
@@ -16898,6 +17005,20 @@
       "constraints": []
     },
     {
+      "verb": "POST",
+      "path": "/api/data-explorer/queries(.:format)",
+      "requirements": {},
+      "action": "discourse_data_explorer/queries#create",
+      "constraints": []
+    },
+    {
+      "verb": "PATCH",
+      "path": "/api/data-explorer/queries/:id(.:format)",
+      "requirements": {},
+      "action": "discourse_data_explorer/queries#update",
+      "constraints": []
+    },
+    {
       "verb": "GET",
       "path": "/api/data-explorer/queries/:id(.:format)",
       "requirements": {},
@@ -17738,6 +17859,13 @@
       "requirements": {},
       "action": "discourse_ai/mcp_oauth#client_metadata",
       "format": "json",
+      "constraints": []
+    },
+    {
+      "verb": "GET",
+      "path": "/review/bulk(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/ai_moderation/reviewable_suggestions#index",
       "constraints": []
     },
     {
@@ -18706,6 +18834,105 @@
       ]
     },
     {
+      "verb": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-concepts/:id/merge(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#merge",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-concepts/curate(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#curate",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-concepts/seed(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#seed",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-concepts(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#index",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-concepts(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#create",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-concepts/new(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#new",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-concepts/:id/edit(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#edit",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-concepts/:id(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#show",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "PATCH",
+      "path": "/admin/plugins/discourse-ai/ai-concepts/:id(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#update",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-concepts/:id(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#update",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-concepts/:id(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#destroy",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
       "verb": "GET",
       "path": "/boards/api/boards(.:format)",
       "requirements": {},
@@ -19624,16 +19851,6 @@
       "constraints": []
     },
     {
-      "verb": "PUT",
-      "path": "/chat/admin/bots/:user_id/discoverability(.:format)",
-      "requirements": {},
-      "action": "chat/admin/bot_discoverability#update",
-      "format": "json",
-      "constraints": [
-        "AdminConstraint"
-      ]
-    },
-    {
       "verb": "GET",
       "path": "/chat/direct_messages(.:format)",
       "requirements": {},
@@ -20206,6 +20423,13 @@
     },
     {
       "verb": "POST",
+      "path": "/chat-integration/mattermost/command(.:format)",
+      "requirements": {},
+      "action": "discourse_chat_integration/provider/mattermost_provider/mattermost_command#command",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
       "path": "/chat-integration/slack/command(.:format)",
       "requirements": {},
       "action": "discourse_chat_integration/provider/slack_provider/slack_command#command",
@@ -20216,13 +20440,6 @@
       "path": "/chat-integration/slack/interactive(.:format)",
       "requirements": {},
       "action": "discourse_chat_integration/provider/slack_provider/slack_command#interactive",
-      "constraints": []
-    },
-    {
-      "verb": "POST",
-      "path": "/chat-integration/mattermost/command(.:format)",
-      "requirements": {},
-      "action": "discourse_chat_integration/provider/mattermost_provider/mattermost_command#command",
       "constraints": []
     },
     {
@@ -20969,6 +21186,41 @@
       "path": "/live/rooms/:id/request_to_speak(.:format)",
       "requirements": {},
       "action": "live/rooms#withdraw_request_to_speak",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/live/rooms/:id/invite_to_speak(.:format)",
+      "requirements": {},
+      "action": "live/rooms#invite_to_speak",
+      "constraints": []
+    },
+    {
+      "verb": "DELETE",
+      "path": "/live/rooms/:id/invite_to_speak(.:format)",
+      "requirements": {},
+      "action": "live/rooms#withdraw_speak_invitation",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/live/rooms/:id/accept_speak_invitation(.:format)",
+      "requirements": {},
+      "action": "live/rooms#accept_speak_invitation",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/live/rooms/:id/step_down(.:format)",
+      "requirements": {},
+      "action": "live/rooms#step_down",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/live/rooms/:id/mute_participant(.:format)",
+      "requirements": {},
+      "action": "live/rooms#mute_participant",
       "constraints": []
     },
     {
