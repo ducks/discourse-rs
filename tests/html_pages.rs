@@ -144,7 +144,11 @@ async fn topic_page_renders_posts_and_small_actions() {
         get(&db.pool, "/t/parity-fixture-pinned-and-closed/37").await;
     assert_eq!(status, StatusCode::OK);
     assert!(content_type.starts_with("text/html"));
-    assert!(html.contains("<title>Parity fixture: pinned and closed - Discourse</title>"));
+    assert!(
+        html.contains(
+            "<title>Parity fixture: pinned and closed - Site Feedback - Discourse</title>"
+        )
+    );
     assert!(
         html.contains(r#"<link rel="canonical" href="http://test.localhost/t/parity-fixture-pinned-and-closed/37">"#)
     );
