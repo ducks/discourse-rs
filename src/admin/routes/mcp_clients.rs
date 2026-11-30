@@ -1,6 +1,7 @@
 //! Admin::McpClientsController under /admin/mcp/clients (AdminConstraint):
-//! the clients' page, a pre-registered client's creation, one client,
-//! blocking, and a metadata client's refresh (crate::mcp_clients).
+//! the clients' page, a pre-registered client's creation, one client, its
+//! registration's correction, blocking, and a metadata client's refresh
+//! (crate::mcp_clients).
 
 use axum::Json;
 use axum::body::Bytes;
@@ -15,37 +16,38 @@ use crate::session::current::AuthGuardian;
 use crate::site_settings::SiteSettings;
 use crate::{AppError, AppState, params};
 
-/// GET and POST /admin/mcp/clients
+/// GET /admin/mcp/clients
 pub async fn index(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
-    method: axum::http::Method,
     headers: HeaderMap,
     uri: Uri,
     body: Bytes,
 ) -> Result<Response, AppError> {
-    let create = method == axum::http::Method::POST;
-    let p = match request(
-        &state,
-        &guardian,
-        &headers,
-        &uri,
-        &body,
-        if create { "POST" } else { "GET" },
-    ) {
+    let p = match request(&state, &guardian, &headers, &uri, &body, "GET") {
         Ok(p) => p,
         Err(r) => return Ok(*r),
     };
-    if !create {
-        let (limit, cursor, filter) = match page_params(&state, &p) {
-            Ok(v) => v,
-            Err(r) => return Ok(*r),
-        };
-        let mut conn = state.pool.acquire().await?;
-        return Ok(
-            Json(mcp_clients::page(&mut conn, limit, cursor, &filter).await?).into_response(),
-        );
-    }
+    let (limit, cursor, filter) = match page_params(&state, &p) {
+        Ok(v) => v,
+        Err(r) => return Ok(*r),
+    };
+    let mut conn = state.pool.acquire().await?;
+    Ok(Json(mcp_clients::page(&mut conn, limit, cursor, &filter).await?).into_response())
+}
+
+/// POST /admin/mcp/clients
+pub async fn create(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    let p = match request(&state, &guardian, &headers, &uri, &body, "POST") {
+        Ok(p) => p,
+        Err(r) => return Ok(*r),
+    };
     // `params.require(:client).permit(:client_id, :name, redirect_uris: [])`
     let Some(Value::Object(client)) = p.get("client").filter(|v| match v {
         Value::Object(m) => !m.is_empty(),
@@ -73,13 +75,17 @@ pub async fn index(
             )
                 .into_response())
         }
-        // ActiveRecord::RecordInvalid
-        Err(errors) => Ok((
-            StatusCode::UNPROCESSABLE_ENTITY,
-            Json(json!({ "errors": errors, "error_type": "record_invalid" })),
-        )
-            .into_response()),
+        Err(errors) => Ok(record_invalid(errors)),
     }
+}
+
+/// ActiveRecord::RecordInvalid
+fn record_invalid(errors: Vec<String>) -> Response {
+    (
+        StatusCode::UNPROCESSABLE_ENTITY,
+        Json(json!({ "errors": errors, "error_type": "record_invalid" })),
+    )
+        .into_response()
 }
 
 /// The client the path names, or the not found response.
@@ -112,6 +118,57 @@ pub async fn show(
         Ok(c) => Json(json!({ "client": mcp_clients::serialize(&c) })).into_response(),
         Err(r) => r,
     })
+}
+
+/// PUT /admin/mcp/clients/:id: `update_registration!` with
+/// `params.require(:client).permit(:name, redirect_uris: [])`, logged in
+/// the same transaction. The client is found before the params are read.
+pub async fn update(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    Path(raw): Path<String>,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    let p = match request(&state, &guardian, &headers, &uri, &body, "PUT") {
+        Ok(p) => p,
+        Err(r) => return Ok(*r),
+    };
+    let actor = acting(&guardian)?;
+    let mut tx = state.pool.begin().await?;
+    let c = match client(&mut tx, &state, &raw).await? {
+        Ok(c) => c,
+        Err(r) => return Ok(r),
+    };
+    let Some(Value::Object(fields)) = p.get("client").filter(|v| match v {
+        Value::Object(m) => !m.is_empty(),
+        _ => false,
+    }) else {
+        return Ok(param_missing("client"));
+    };
+    let registration = mcp_clients::Registration {
+        // A permitted scalar, nil included; anything else is dropped.
+        name: match fields.get("name") {
+            Some(Value::Null) => Some(None),
+            Some(v) => params::scalar(v).map(Some),
+            None => None,
+        },
+        // `redirect_uris: []`: an array of scalars only.
+        redirect_uris: match fields.get("redirect_uris") {
+            Some(Value::Array(items)) => {
+                items.iter().map(params::scalar).collect::<Option<Vec<_>>>()
+            }
+            _ => None,
+        },
+    };
+    match mcp_clients::update(&mut tx, actor, c.id, &registration).await? {
+        Ok(updated) => {
+            tx.commit().await?;
+            Ok(Json(json!({ "client": mcp_clients::serialize(&updated) })).into_response())
+        }
+        Err(errors) => Ok(record_invalid(errors)),
+    }
 }
 
 /// PUT /admin/mcp/clients/:id/block
@@ -206,7 +263,7 @@ pub(crate) fn routes(mut router: axum::Router<AppState>) -> axum::Router<AppStat
         router = router
             .route(
                 &format!("/admin/mcp/clients{suffix}"),
-                get(index).post(index),
+                get(index).post(create),
             )
             .route(
                 &format!("/admin/mcp/clients/{{id}}/block{suffix}"),
@@ -217,5 +274,5 @@ pub(crate) fn routes(mut router: axum::Router<AppState>) -> axum::Router<AppStat
                 post(refresh),
             );
     }
-    router.route("/admin/mcp/clients/{id}", get(show))
+    router.route("/admin/mcp/clients/{id}", get(show).put(update))
 }

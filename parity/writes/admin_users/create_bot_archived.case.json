@@ -1,0 +1,7 @@
+{
+  "user": "admin",
+  "settings": { "site_archived": true },
+  "requests": [
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "archived_bot" } } }
+  ]
+}

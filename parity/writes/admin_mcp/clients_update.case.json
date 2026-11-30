@@ -1,0 +1,53 @@
+{
+  "user": "admin",
+  "setup": [
+    "INSERT INTO mcp_oauth_clients (id, client_id, name, registration_type, trust_state, metadata_uri, redirect_uris, created_at, updated_at) VALUES (501, 'example-client', 'Example client', 'pre_registered', 'blocked', NULL, '{https://client.example.com/callback}', now() - interval '2 days', now() - interval '2 days'), (502, 'https://cimd.example.org/client.json', 'Metadata client', 'cimd', 'approved', 'https://cimd.example.org/client.json', '{https://cimd.example.org/callback}', now() - interval '2 days', now() - interval '2 days')"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/mcp/clients/501.json",
+      "params": {
+        "client": {
+          "name": "Updated client",
+          "redirect_uris": ["https://client.example.com/corrected-callback"],
+          "client_id": "replacement",
+          "trust_state": "approved",
+          "registration_type": "cimd"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/mcp/clients/501.json",
+      "params": { "client": { "name": "Invalid", "redirect_uris": ["https://"] } }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/mcp/clients/501.json",
+      "params": { "client": { "name": "" } }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/mcp/clients/501.json",
+      "params": {
+        "client": {
+          "redirect_uris": ["https://client.example.com/corrected-callback", "http://localhost:3000/cb"]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/mcp/clients/501.json",
+      "params": { "client": { "name": "Updated client" } }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/mcp/clients/502.json",
+      "params": { "client": { "redirect_uris": ["https://cimd.example.org/new-callback"] } }
+    },
+    { "method": "PUT", "path": "/admin/mcp/clients/501.json", "params": { "other": "1" } },
+    { "method": "PUT", "path": "/admin/mcp/clients/999.json", "params": { "client": { "name": "Missing" } } },
+    { "method": "GET", "path": "/admin/mcp/clients/501.json" }
+  ]
+}

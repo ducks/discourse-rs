@@ -1,0 +1,184 @@
+{
+  "user": "admin",
+  "settings": {
+    "default_trust_level": 4
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "name": "Release helper",
+          "username": "release_helper",
+          "trust_level": 0,
+          "admin": true,
+          "id": -9999,
+          "email": "forged@example.com",
+          "custom_fields": {
+            "privileged": true
+          }
+        },
+        "id": -9999,
+        "username": "outside_bot",
+        "admin": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "name": "Release helper",
+          "username": "release_helper",
+          "trust_level": 0
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "defaulted_bot"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "",
+          "trust_level": 5
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "untrusted",
+          "trust_level": null
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "a"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": "release_helper"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "admin": true
+        },
+        "username": "outside_bot"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "keyed"
+        },
+        "key": "a-key"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "name": "Outside",
+          "trust_level": 0
+        },
+        "username": "outside_bot"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "rooted_bot",
+          "trust_level": 0
+        },
+        "user": {
+          "username": "outside_bot",
+          "trust_level": 4,
+          "admin": true,
+          "email": "forged@example.com"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": [
+          {
+            "username": "listed_bot"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "blank_level",
+          "trust_level": ""
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "negative_level",
+          "trust_level": -1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/bots/new.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/grant_admin.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/grant_moderation.json"
+    }
+  ],
+  "keep_headers": [
+    "Location"
+  ]
+}

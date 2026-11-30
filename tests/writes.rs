@@ -516,6 +516,13 @@ fn unrandom(s: &str) -> String {
     if HEX32.is_match(s) {
         return "<hex>".into();
     }
+    // A bot's placeholder address (User::CreateBot: SecureRandom.hex).
+    static BOT_EMAIL: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(r"^[0-9a-f]{32}@does-not-exist\.invalid$").unwrap()
+    });
+    if BOT_EMAIL.is_match(s) {
+        return "<hex>@does-not-exist.invalid".into();
+    }
     let s = if s.contains("data-discourse-entrypoint=") {
         let s = ASSET.replace_all(s, "$1.js");
         NONCE.replace_all(&s, "").into_owned()

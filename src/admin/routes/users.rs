@@ -339,6 +339,22 @@ pub async fn show(
     )
 }
 
+/// POST /admin/users/bots(.json): create_bot (crate::admin::routes::bots).
+/// No other id has a POST route.
+pub async fn create_bot(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    Path(id): Path<String>,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    if !matches!(id.as_str(), "bots" | "bots.json") {
+        return Ok(crate::routes::topics::not_found_response(&state));
+    }
+    super::bots::create_bot(state, guardian, headers, uri, body).await
+}
+
 /// DELETE /admin/users/:id(.json): Admin::UsersController#destroy, for
 /// staff. `{deleted: true}`, or a 403 with the posts' count when the user
 /// still has posts and they were not to be deleted.
