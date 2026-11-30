@@ -41,8 +41,8 @@ Scenarios per action (an `it` marked (xN) counts N).
 
 | Action | covered | recordable | needs-harness | unported |
 |---|---|---|---|---|
-| PostsController#create | 12 | 45 | 14 | 25 |
-| PostsController#update | 5 | 18 | 3 | 12 |
+| PostsController#create | 57 | 0 | 14 | 25 |
+| PostsController#update | 23 | 0 | 3 | 12 |
 | PostsController#destroy | 3 | 2 | 0 | 5 |
 | PostsController#recover | 1 | 2 | 0 | 1 |
 | PostsController#revisions (and #latest_revision) | 2 | 14 | 6 | 9 |
@@ -133,7 +133,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | PresenceController#get | 2 | 0 | 1 | 0 |
 | Quotes (QuotedPost, PostAlerter, CookedPostProcessor) | 12 | 21 | 1 | 0 |
 | PostAlerter (links, mentions, the job's options) | 36 | 12 | 2 | 13 |
-| **All (92 sections)** | **671** | **587** | **263** | **350** |
+| **All (92 sections)** | **734** | **524** | **263** | **350** |
 
 ## Cases added from this inventory
 
@@ -184,37 +184,37 @@ its own branch (`git log --merges --grep fix/`), so all 100 match.
 | 1660 | regular user publishing a global banner (archetype banner) | unported | Unsupported("archetypes other than private messages") |
 | 1691 | #create > unregistered archetype ("unknown") creates a regular topic | unported | Unsupported("archetypes other than private messages") in routes/posts.rs |
 | 1707 | with api > memoizes duplicate requests (wpid) | unported | API post memoizer not ported (README) |
-| 1742 | with api > valid JSON when enqueued | recordable | no case yet: ported in 81ec0943 (was: Unsupported("the review queue (approve_unless_allowed_groups)")) |
-| 1761 | with api > import_mode suppresses notifications | recordable | reply_api_key_import_mode (master key via setup SQL as reply_api_key, run_jobs post_alert; port ignores import_mode, expect a diff) |
+| 1742 | with api > valid JSON when enqueued | covered | new_topic_api_key_enqueued (new, matches) |
+| 1761 | with api > import_mode suppresses notifications | covered | reply_api_key_import_mode (new, fixed: import_mode now read from API requests, no jobs in import mode, the stale topic posts_count) |
 | 1813 | with api > external_id | unported | external_id in UNPORTED_CREATE_PARAMS |
-| 1833 | with api > email PM recipient with PMs disabled | recordable | no case yet: ported in 89b05bce (was: Unsupported("messages to email addresses")) |
-| 1861, 1886, 1912 | with api > email PM recipient ignoring the sender / allowlisting others / muting the sender, 422 (x3) | recordable | pm_to_email_recipient_ignoring, pm_to_email_recipient_allowlist, pm_to_email_recipient_muted (api_keys setup row for a TL4 sender, enable_staged_users, ignored_users / allowed_pm_users + user_options.enable_allowed_pm_users / muted_users rows, target_recipients = recipient email). posting/create.rs add_emails only checks allow_private_messages, suspension and silence, expect diffs |
-| 1940, 1959, 1980 | with api > whispers for regular users / staff bool / staff string (x3) | recordable | no case yet: ported in 4a27c9b4 (was: whisper in UNPORTED_CREATE_PARAMS) |
-| 2000 | with api > does not advance draft | recordable | new_topic_api_key_keeps_draft (setup: api key 9101 + drafts row for new_topic) |
-| 2018 | with api > category does not exist ("invalid") -> 400 | recordable | new_topic_invalid_category (same path via session) |
+| 1833 | with api > email PM recipient with PMs disabled | covered | pm_to_email_recipient_pms_disabled (new, matches) |
+| 1861, 1886, 1912 | with api > email PM recipient ignoring the sender / allowlisting others / muting the sender, 422 (x3) | covered | pm_to_email_recipient_ignoring, pm_to_email_recipient_allowlist, pm_to_email_recipient_muted (new, fixed: add_emails screens email recipients with UserCommScreener) |
+| 1940, 1959, 1980 | with api > whispers for regular users / staff bool / staff string (x3) | covered | reply_api_key_whisper (new, matches) |
+| 2000 | with api > does not advance draft | covered | new_topic_api_key_keeps_draft (new, matches) |
+| 2018 | with api > category does not exist ("invalid") -> 400 | covered | new_topic_invalid_category (new, matches) |
 | 2040 | with api > invalid embed_url | unported | embed_url in UNPORTED_CREATE_PARAMS |
-| 2058, 2078 | with api > unlist_topic admin / non-admin (x2) | recordable | no case yet: ported in 4a27c9b4 (was: unlist_topic in UNPORTED_CREATE_PARAMS) |
+| 2058, 2078 | with api > unlist_topic admin / non-admin (x2) | covered | new_topic_api_key_unlisted (new, matches) |
 | 2106 | logged in > scalar tags ("macos") rejected with 400 invalid_params before queuing | unported | Unsupported("tags as a single value") in tags/tagging.rs parse_param |
 | 2123 | logged in > queues a topic with blank tags, admin approves it, no tags | needs-harness | user then admin in one test; split it records: enqueue_topic_blank_tags (approve_post_count 1, tags "") and queued_approve_post_blank_tags (setup ReviewableQueuedPost payload "tags": "", admin approve_post) |
-| 2155-2264 | logged in > fast typing > queue / no silence / first topic / closed / too long (x6) | recordable | no case yet: ported in 81ec0943 (was: Unsupported("the review queue (fast typers)")) |
+| 2155-2264 | logged in > fast typing > queue / no silence / first topic / closed / too long (x6) | covered | queue/enqueue_fast_typer_new_topic, queue/enqueue_fast_typer_invalid_not_silenced, queue/enqueue_fast_typer_not_first_post, queue/enqueue_fast_typer_closed_topic, queue/enqueue_fast_typer_too_long (new, matches) |
 | 2276 | category-Y reviewers vs queued reply in X | needs-harness | no case yet: ported in 81ec0943 (was: Unsupported("category posting review modes"); also multi-user) |
 | 2304 | auto_silence_first_post_regex | unported | Unsupported("auto_silence_first_post_regex") |
 | 2325 | silence watched words | unported | Unsupported("watched words") |
-| 2348, 2383 | message to a group (x2) | recordable | no case yet: ported in 0cbb8fc4 (was: Unsupported("messages to groups")) |
+| 2348, 2383 | message to a group (x2) | covered | pm_group_name_case (new, matches: a group nobody may message, then one named with other caps) |
 | 2408 | nested_post param | unported | nested_post in UNPORTED_CREATE_PARAMS |
 | 2423 | protects against dupes | covered | reply_duplicate (new, matches) |
 | 2440 | cannot create in a disallowed category -> 403 | covered | new_topic_restricted_category (new, matches) |
-| 2454-2541 | tags restricted / disabled / no permission / by name / enabled / over limit (x6) | recordable | no case yet: ported in 569ff98c (was: tags in UNPORTED_CREATE_PARAMS) |
-| 2575, 2587 | content localization tags (x2) | recordable | no case yet: ported in 569ff98c (was: tags in UNPORTED_CREATE_PARAMS) |
-| 2600 | iframe with encoded userinfo not persisted | recordable | new_topic_iframe_not_allowlisted |
+| 2454-2541 | tags restricted / disabled / no permission / by name / enabled / over limit (x6) | covered | tags/topic_tags_category_restricted, tags/topic_tags_disabled, tags/topic_tags_not_permitted, tags/topic_tags_existing, tags/topic_tags_objects, tags/topic_tags_too_many (existing cases) |
+| 2575, 2587 | content localization tags (x2) | covered | new_topic_localized_tags (new, not_yet: the tags match; PostSerializer's content localization fields are not ported) |
+| 2600 | iframe with encoded userinfo not persisted | covered | new_topic_iframe_not_allowlisted (new, matches) |
 | 2619, 2648, 2680 | oEmbed provider HTML stripped (x3) | needs-harness | stub_request + Jobs.run_immediately (also Unsupported oneboxes) |
 | 2709 | logged in > iframe URL kept inside the link href of notification emails | needs-harness | renders UserNotifications.user_replied directly; the harness records the user_email job, not the email HTML. An address with quotes may also hit Unsupported("iframes in emails with an unusual address") (email/styles.rs) |
 | 2739 | creates topic and post with right attributes | covered | new_topic |
-| 2759 | regular users replying to whispers | recordable | no case yet: ported in 4a27c9b4 (was: whisper param; Unsupported("replies to whispers")) |
+| 2759 | regular users replying to whispers | covered | reply_to_whisper_member (new, matches: the whisper made with an admin API key) |
 | 2804 | posts_controller_create_user modifier | needs-harness | plugin modifier registration |
 | 2818 | topic_custom_fields, none permitted -> 400 | unported | topic_custom_fields in UNPORTED_CREATE_PARAMS |
 | 2844-2895 | permitted custom fields / staff-only / meta_data (x4) | needs-harness | plugin register_editable_topic_custom_field |
-| 2915 | uncategorized topic (category "") | recordable | new_topic_uncategorized (settings allow_uncategorized_topics true, uncategorized_category_id 1; seed has -1) |
+| 2915 | uncategorized topic (category "") | covered | new_topic_uncategorized (new, matches: setup SQL makes the Uncategorized category and its site_settings rows, so the validator is not in the way) |
 | 2935 | reply to a PM post with image_sizes | unported | image_sizes in UNPORTED_CREATE_PARAMS (plain PM reply is pm_reply) |
 | 2964 | creates a private post (several recipients, odd usernames) | covered | pm_new_two_recipients (Turkish-dotted username edge not covered) |
 | 2993 | target_recipients empty -> no_user_selected | covered | pm_no_recipients (new, matches) |
@@ -222,15 +222,15 @@ its own branch (`git log --merges --grep fix/`), so all 100 match.
 | 3030 | with errors > does not succeed (raw "test") | covered | reply_too_short |
 | 3036 | spam host threshold for TL0 | covered | new_user_spam_host (new, matches; a user with earlier linked posts, whose posts Rails then flags as spam, is refused: flag_linked_posts_as_spam) |
 | 3053 | allow_uncategorized_topics false > no category | covered | new_topic_no_category (new, matches) |
-| 3065 | allow_uncategorized_topics false > as staff | recordable | new_topic_no_category_staff (admin) |
+| 3065 | allow_uncategorized_topics false > as staff | covered | new_topic_no_category_staff (new, matches) |
 | 3080, 3101 | slow mode with auto_track false (x2) | unported | auto_track in UNPORTED_CREATE_PARAMS; Unsupported("slow mode") |
 | 3119 | enable_user_status off > no mentioned_users | covered | reply_with_markdown (setting defaults to false) |
-| 3135, 3159, 3166 | enable_user_status > mentioned_users with status / empty / unknown user (x3) | recordable | mention_user_status (setting + user_statuses row via setup SQL; port has no mentioned_users, expect a diff) |
-| 3179, 3197 | unlist_topic staff / non-staff (x2) | recordable | no case yet: ported in 4a27c9b4 (was: unlist_topic in UNPORTED_CREATE_PARAMS) |
+| 3135, 3159, 3166 | enable_user_status > mentioned_users with status / empty / unknown user (x3) | covered | mention_user_status (new, matches) |
+| 3179, 3197 | unlist_topic staff / non-staff (x2) | covered | new_topic_unlisted_staff, new_topic_unlisted_member (new, matches) |
 | 3214 | mentionable_groups modifier | needs-harness | plugin modifier (not a request either) |
 | 3231-3275 | shared drafts (x4) | unported | shared_draft in UNPORTED_CREATE_PARAMS |
 | 3302-3354 | is_warning staff / string / false / normal user (x4) | unported | is_warning in UNPORTED_CREATE_PARAMS |
-| 3377, 3392, 3438 | no_bump skip / string / regular user 400 (x7 across contexts) | recordable | reply_no_bump (admin, moderator or TL4 user, no_bump true and "true", topic bumped_at unchanged), reply_no_bump_member (400 invalid_parameters). Was unported: no_bump is no longer in UNPORTED_CREATE_PARAMS, routes/posts.rs checks can_skip_bump |
+| 3377, 3392, 3438 | no_bump skip / string / regular user 400 (x7 across contexts) | covered | reply_no_bump_admin, reply_no_bump_moderator, reply_no_bump_tl4, reply_no_bump_member (new, matches) |
 | 3407 | creates the post and bumps the topic (admin, mod, TL4) | covered | reply (topic bumped_at compared) |
 | 3452-3492 | featured links (x4) | unported | featured_link in UNPORTED_CREATE_PARAMS |
 | 3508 | #create > unrecognized image size suffix cooks in bounded time (< 2s) | needs-harness | Process.clock_gettime timing assertion |
@@ -241,32 +241,32 @@ its own branch (`git log --merges --grep fix/`), so all 100 match.
 
 | Line | Scenario | Class | Case / note |
 |---|---|---|---|
-| 716 | action requires login | recordable | edit_anonymous |
+| 716 | action requires login | covered | edit_anonymous (new, matches) |
 | 735 | TL1 wiki edit does not publish hidden profile onebox | needs-harness | stubs CookedPostProcessor#get_size, run_immediately, sign_out + GET (two identities) |
-| 791 | wiki editor changing another's topic title -> 403, body edit ok | recordable | no case yet: ported in 309d22ff (was: Unsupported("posts#update title, image sizes and bypass_bump"); the wiki body edit half is proposed as edit_wiki) |
-| 838 | TL1 wiki editor moving restricted topic to public category | recordable | no case yet: ported in 309d22ff (was: Unsupported("posts#update fields beyond raw and edit_reason") (category_id)) |
+| 791 | wiki editor changing another's topic title -> 403, body edit ok | covered | edit_first_post_title_wiki (existing case) |
+| 838 | TL1 wiki editor moving restricted topic to public category | covered | edit_wiki_category_restricted (new, matches; the outsider's GET is a second identity, left out) |
 | 866 | regular > TL0/TL1 after edit time limit -> 422 too_late_to_edit | covered | edit_too_late (new, matches) |
-| 880 | regular > TL2 after edit time limit | recordable | edit_too_late_tl2 (user2 post 37, tl2_post_edit_time_limit 8) |
+| 880 | regular > TL2 after edit time limit | covered | edit_too_late_tl2 (new, matches) |
 | 894 | regular > passes image sizes through | unported | image_sizes refused; also a mock expectation |
 | 899 | regular > passes edit reason through | covered | edit |
 | 907 | regular > edit conflict -> 409 | covered | edit_conflict |
-| 914 | regular > post param missing -> 400 | recordable | edit_missing_post |
-| 921 | regular > cannot see the post (PM) -> 403 | recordable | edit_pm_outsider (user2 PUT /posts/48) |
-| 927 | regular > OP removed from their PM -> 403 | recordable | edit_pm_removed_author (setup: delete topic_allowed_users row for user1 on topic 42) |
-| 934 | regular > updates raw, trailing whitespace stripped | recordable | edit_trailing_whitespace |
-| 942 | regular > extracts links from the new body | recordable | edit_with_link |
-| 952 | regular > deleted post not updatable | recordable | edit_deleted_post (user2 PUT /posts/45 -> 404) |
+| 914 | regular > post param missing -> 400 | covered | edit_missing_post (new, matches) |
+| 921 | regular > cannot see the post (PM) -> 403 | covered | edit_pm_outsider (new, matches) |
+| 927 | regular > OP removed from their PM -> 403 | covered | edit_pm_removed_author (new, matches) |
+| 934 | regular > updates raw, trailing whitespace stripped | covered | edit_trailing_whitespace (new, matches) |
+| 942 | regular > extracts links from the new body | covered | edit_with_link (new, fixed: a single post's link_counts keep a nil title, and the links are extracted before post_process_post so a new link's crawl job goes first) |
+| 952 | regular > deleted post not updatable | covered | edit_deleted_post (new, matches) |
 | 964 | staff > edit reason limit on a small action | covered | small_action_edit_reason_limit (new, matches) |
 | 997 | staff > posts in deleted topics | unported | Unsupported("editing deleted posts") |
-| 1008 | staff > unrelated moderator cannot update a reply in a trashed PM (GET 404, PUT 403, raw kept) | recordable | edit_deleted_pm_reply_moderator (setup: trash the PM topic, a moderator user, PUT the reply); the reply itself isn't deleted so routes/posts.rs skips "editing deleted posts" |
+| 1008 | staff > unrelated moderator cannot update a reply in a trashed PM (GET 404, PUT 403, raw kept) | covered | edit_deleted_pm_reply_moderator (new, fixed: a trashed topic staff cannot see is not found, not refused) |
 | 1035 | staff > invalid first-post title edit rolls back | unported | title param refused; watched words |
 | 1077 | staff > no bump for whispers | needs-harness | freeze_time |
-| 1093, 1106, 1119, 1145, 1169 | bypass_bump variants (x5) | recordable | no case yet: ported in 309d22ff (was: Unsupported("posts#update title, image sizes and bypass_bump") (nested one via "fields beyond raw")) |
-| 1134 | bumps the topic when bypass_bump not provided | recordable | edit_last_post_bumps (admin edits post 52, the last post of 35) |
+| 1093, 1106, 1119, 1145, 1169 | bypass_bump variants (x5) | covered | edit_first_post_bypass_bump_nested, edit_first_post_bypass_bump_top_false, edit_first_post_bypass_bump_tl4 (new, matches), edit_first_post_bypass_bump, edit_first_post_bypass_bump_member (existing cases) |
+| 1134 | bumps the topic when bypass_bump not provided | covered | edit_first_post_wiki_bump (new, matches; PostRevisor bumps only for a wiki first post) |
 | 1199, 1208 | group moderator editing category description (x2) | unported | Unsupported("category group moderation"), Unsupported("editing category descriptions") |
 | 1231, 1255 | category group moderator who cannot / can see (x2) | unported | Unsupported("category group moderation") |
 | 1263, 1283 | change to disallowed / approval-required category (x2) | unported | category_id refused |
-| 1303 | moderator cannot move a topic to a category they cannot see (403) | recordable | edit_first_post_category_private_moderator (moderator user, category_id of a group-restricted category); category_id is handled in routes/posts.rs, cf. edit_first_post_category_forbidden |
+| 1303 | moderator cannot move a topic to a category they cannot see (403) | covered | edit_first_post_category_private_moderator (new, fixed: can_move_topic_to_category? checks can_see_category? before staff) |
 | 1321 | links without permission | covered | edit_links_require_trust (new, matches) |
 | 1349 | plugin_permitted_update_params | needs-harness | plugin registration |
 | 1382, 1397, 1412 | reply_to_post_number reparent / clear / invalid (x3) | unported | reply_to_post_number refused ("fields beyond raw and edit_reason") |
