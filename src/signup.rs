@@ -208,11 +208,14 @@ pub enum Created {
     /// The session's activation key and the JSON body.
     Signed { user_id: i32, body: Value },
     /// A user the external login vouched for, created active: the caller
-    /// confirms their email and logs them on (LoginActivator).
-    Active { user_id: i32 },
+    /// confirms their email (when `authenticated`) and logs them on
+    /// (LoginActivator). An admin's API request may also create one active.
+    Active { user_id: i32, authenticated: bool },
     /// `render body: nil, status: :forbidden`: no login method for the
     /// signup (local logins off, no external authentication).
     Forbidden,
+    /// `Discourse::InvalidAccess` (ensure_external_ids_allowed!).
+    InvalidAccess,
 }
 
 /// The fields of a local signup.
@@ -231,6 +234,18 @@ pub struct Signup<'a> {
     pub auth: Option<(&'a crate::auth::managed::AuthResult, bool)>,
     /// `params[:invite_code]`
     pub invite_code: Option<&'a str>,
+    /// `is_api?`: an admin API key's request.
+    pub api: bool,
+    /// `current_user&.admin? && is_api?`
+    pub admin_api: bool,
+    /// `full_access_api_key?`: the key has no granular scopes.
+    pub full_access_key: bool,
+    /// `params[:external_ids]` when it is a hash.
+    pub external_ids: Option<&'a Map<String, Value>>,
+    /// The permitted `active` and `staged` (an admin's API request for a
+    /// non-developer email).
+    pub active: bool,
+    pub staged: bool,
 }
 
 fn fail_with(i18n: &I18n, key: &str) -> Created {
@@ -250,7 +265,7 @@ pub async fn create(
         i18n,
         config: &state.config,
     };
-    if settings.get("enable_discourse_connect")?.truthy() {
+    if settings.get("enable_discourse_connect")?.truthy() && !s.api {
         return Ok(fail_with(
             i18n,
             "login.new_registrations_disabled_discourse_connect",
@@ -276,6 +291,15 @@ pub async fn create(
     }
     if reserved_username(settings, s.username)? {
         return Ok(fail_with(i18n, "login.reserved_username"));
+    }
+    if s.admin_api && s.external_ids.is_some() {
+        // ensure_external_ids_allowed!
+        if !s.full_access_key {
+            return Ok(Created::InvalidAccess);
+        }
+        if s.external_ids.is_some_and(|ids| !ids.is_empty()) {
+            return Err(Unsupported("external_ids at signup").into());
+        }
     }
     let email = s.email.trim().to_lowercase();
     let staged: bool = sqlx::query_scalar(
@@ -304,13 +328,14 @@ pub async fn create(
         Some(Value::String(v)) if v.is_empty() => None,
         Some(_) => return Err(Unsupported("user_fields that isn't a hash (TypeError)").into()),
     };
-    let mut custom_fields = match crate::user_fields::signup_values(&mut *conn, given).await? {
-        Ok(values) => values,
-        Err(()) => return Ok(fail_with(i18n, "login.missing_user_field")),
-    };
+    let mut custom_fields =
+        match crate::user_fields::signup_values(&mut *conn, given, !s.admin_api).await? {
+            Ok(values) => values,
+            Err(()) => return Ok(fail_with(i18n, "login.missing_user_field")),
+        };
     // UserAuthenticator: no authenticator and no local logins, a 403.
     let auth = s.auth.map(|(a, _)| a);
-    if auth.is_none() && !settings.get("enable_local_logins")?.truthy() {
+    if auth.is_none() && !settings.get("enable_local_logins")?.truthy() && !s.admin_api {
         return Ok(Created::Forbidden);
     }
     // authentication.start: the email the provider verified, the account
@@ -477,17 +502,24 @@ pub async fn create(
         settings,
         &payloads,
         &NewUser {
+            id: None,
+            approved_by_id: None,
             username: s.username,
             name,
             email: &email,
             password: s.password,
             trust_level: settings.get("default_trust_level")?.to_i() as i32,
-            active: authenticated,
+            active: authenticated || s.active,
             approved: false,
             admin: false,
             moderator: false,
-            staged: false,
-            locale: Some(s.locale.filter(|l| !l.is_empty()).unwrap_or("en")),
+            staged: s.staged,
+            // `params[:locale] ||= I18n.locale unless current_user`
+            locale: if s.api {
+                s.locale
+            } else {
+                Some(s.locale.filter(|l| !l.is_empty()).unwrap_or("en"))
+            },
             ip: Some(s.ip),
             custom_fields: &custom_fields,
         },
@@ -560,8 +592,11 @@ pub async fn create(
         )
         .await?;
     }
-    if authenticated {
-        return Ok(Created::Active { user_id });
+    if authenticated || s.active {
+        return Ok(Created::Active {
+            user_id,
+            authenticated,
+        });
     }
 
     // activation.finish: EmailActivator.
@@ -590,6 +625,8 @@ pub async fn create(
 /// A user record to save (`User.new(...).save!` past its validations):
 /// what signup, external logins and InviteRedeemer set.
 pub struct NewUser<'a> {
+    /// An id given rather than the sequence's (a bot's, BotUser#next_id).
+    pub id: Option<i32>,
     pub username: &'a str,
     pub name: Option<&'a str>,
     /// The primary email, downcased.
@@ -599,6 +636,8 @@ pub struct NewUser<'a> {
     pub active: bool,
     /// `ReviewableUser.set_approved_fields!(user, system)`
     pub approved: bool,
+    /// `approved_by_id` when approved; the system user without one.
+    pub approved_by_id: Option<i32>,
     pub admin: bool,
     pub moderator: bool,
     pub staged: bool,
@@ -625,9 +664,9 @@ pub async fn insert_user(
     let custom_fields = u.custom_fields;
     let trust_level = u.trust_level;
     let user_id: i32 = sqlx::query_scalar(
-        "INSERT INTO users (username, username_lower, name, active, approved, approved_by_id, approved_at, \
+        "INSERT INTO users (id, username, username_lower, name, active, approved, approved_by_id, approved_at, \
                             moderator, staged, trust_level, ip_address, registration_ip_address, locale, admin, created_at, updated_at) \
-         VALUES ($1, $2, $3, $4, $5, CASE WHEN $5 THEN -1 END, CASE WHEN $5 THEN clock_timestamp() END, \
+         VALUES (COALESCE($12, nextval('users_id_seq')::int), $1, $2, $3, $4, $5, CASE WHEN $5 THEN COALESCE($13, -1) END, CASE WHEN $5 THEN clock_timestamp() END, \
                  $6, $10, $7, $8::inet, $8::inet, $9, $11, clock_timestamp(), clock_timestamp()) \
          RETURNING id",
     )
@@ -642,6 +681,8 @@ pub async fn insert_user(
     .bind(u.locale)
     .bind(u.staged)
     .bind(u.admin)
+    .bind(u.id)
+    .bind(u.approved_by_id)
     .fetch_one(&mut *conn)
     .await?;
     sqlx::query(
@@ -706,7 +747,10 @@ pub async fn insert_user(
     // Staged users get no default preferences or sidebar links.
     if !u.staged {
         default_category_and_tag_preferences(&mut *conn, settings, user_id).await?;
-        default_sidebar_links(&mut *conn, settings, user_id).await?;
+        // Nor do bots.
+        if user_id > 0 {
+            default_sidebar_links(&mut *conn, settings, user_id).await?;
+        }
     }
     // after_save: save_custom_fields (HasCustomFields, included first),
     // refresh_avatar (the avatar row and its gravatar job), then the
@@ -760,8 +804,8 @@ pub async fn insert_user(
     }
     // The group users' after_commit (GroupManager#sync_add_side_effects),
     // after the user's: the groups' counts, so user_created's payload has
-    // them as they were.
-    for group_id in joined {
+    // them as they were. The trust level groups hide bots from the count.
+    for group_id in joined.into_iter().filter(|_| user_id > 0) {
         sqlx::query("UPDATE groups SET user_count = user_count + 1 WHERE id = $1")
             .bind(group_id)
             .execute(&mut *conn)
@@ -770,7 +814,7 @@ pub async fn insert_user(
     Ok(user_id)
 }
 
-fn humanize(attr: &str) -> String {
+pub(crate) fn humanize(attr: &str) -> String {
     let mut s = attr.replace('_', " ");
     if let Some(first) = s.get(0..1) {
         s.replace_range(0..1, &first.to_uppercase());

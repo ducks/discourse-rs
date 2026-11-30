@@ -1,0 +1,28 @@
+{
+  "user": null,
+  "setup": [
+    "INSERT INTO user_fields (id, name, description, field_type_enum, editable, show_on_profile, show_on_user_card, show_on_signup, searchable, position, requirement, created_at, updated_at) VALUES (1, 'field_1', 'user field description', 0, false, false, false, true, false, 1, 2, now(), now()), (2, 'field_2', 'user field description', 0, false, false, false, false, false, 2, 2, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/session/hp.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u.json",
+      "params": {
+        "name": "New Person",
+        "email": "new.person@example.com",
+        "password": "a-long-enough-pass-phrase",
+        "username": "newperson",
+        "user_fields": {
+          "1": "visible",
+          "2": "hidden"
+        },
+        "password_confirmation": "{{responses.0.body.value}}",
+        "challenge": "{{responses.0.body.challenge|reverse}}"
+      }
+    }
+  ]
+}

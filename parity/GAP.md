@@ -7,22 +7,22 @@ are in the script's header.
 
 ## Headline
 
-- **Rails request-spec scenarios covered by a parity case: 797 of ~11123 (7.2%)**
-  (474 request-spec files in core and bundled plugins; 1773 request-spec scenarios inventoried in
+- **Rails request-spec scenarios covered by a parity case: 861 of ~11123 (7.7%)**
+  (474 request-spec files in core and bundled plugins; 1818 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1799 distinct `Unsupported` messages** at 2111 sites
+- **Refusals: 1803 distinct `Unsupported` messages** at 2115 sites
   (plus 33 sites with a computed message)
-- Write cases: 3806, 10 not_yet, 286 with ignored fields
+- Write cases: 3839, 10 not_yet, 290 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
-- Inventoried request-spec scenarios: 845 covered, 417 recordable,
-  261 needs-harness, 348 unported (1871 in 91 sections)
+- Inventoried request-spec scenarios: 909 covered, 394 recordable,
+  264 needs-harness, 349 unported (1916 in 92 sections)
 
 ## Refusals by area
 
 | Area | Sites | Messages |
 |---|---|---|
-| src/routes | 475 | 403 |
-| src/admin | 151 | 134 |
+| src/routes | 476 | 404 |
+| src/admin | 153 | 136 |
 | src/email | 120 | 110 |
 | src/users | 102 | 96 |
 | src/plugins/chat | 99 | 83 |
@@ -35,8 +35,8 @@ are in the script's header.
 | src/themes | 61 | 54 |
 | src/categories | 48 | 40 |
 | src/auth | 32 | 29 |
+| src/signup | 23 | 18 |
 | src/site_setting_update | 23 | 23 |
-| src/signup | 22 | 17 |
 | src/plugins/assign | 19 | 19 |
 | src/pretty_text | 19 | 19 |
 | src/tags | 18 | 18 |
@@ -132,7 +132,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2111** | **1799** |
+| **All** | **2115** | **1803** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -143,7 +143,7 @@ Messages are distinct within an area; the total counts each text once.
 | src/routes/invite_redeem.rs | 44 |
 | src/routes/themes.rs | 25 |
 | src/routes/list.rs | 20 |
-| src/routes/accounts.rs | 15 |
+| src/routes/accounts.rs | 16 |
 | src/routes/posts.rs | 15 |
 | src/routes/sidebar_sections.rs | 15 |
 | src/routes/tag_admin.rs | 15 |
@@ -179,11 +179,11 @@ Messages are distinct within an area; the total counts each text once.
 | admin_email | 43 | 0 | 0 | 0 |
 | admin_email_logs | 2 | 0 | 0 | 0 |
 | admin_logs | 16 | 0 | 0 | 0 |
-| admin_mcp | 11 | 0 | 0 | 0 |
+| admin_mcp | 14 | 0 | 0 | 0 |
 | admin_page_loads | 21 | 0 | 21 | 0 |
 | admin_reports | 24 | 0 | 2 | 1 |
 | admin_search | 4 | 0 | 1 | 0 |
-| admin_users | 137 | 0 | 6 | 5 |
+| admin_users | 147 | 0 | 10 | 5 |
 | api | 22 | 0 | 0 | 1 |
 | avatars | 17 | 1 | 2 | 0 |
 | badges | 71 | 0 | 3 | 2 |
@@ -262,23 +262,23 @@ Messages are distinct within an area; the total counts each text once.
 | uploads | 18 | 0 | 0 | 0 |
 | user_api_keys | 86 | 0 | 0 | 5 |
 | user_fields | 17 | 1 | 3 | 1 |
-| users | 144 | 0 | 10 | 0 |
+| users | 164 | 0 | 10 | 0 |
 | user_search | 49 | 0 | 0 | 0 |
 | user_status | 40 | 0 | 16 | 3 |
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 0 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3806** | **10** | **286** | **130** |
+| **All** | **3839** | **10** | **290** | **130** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 
 | Class | Scenarios |
 |---|---|
-| covered | 845 |
-| recordable | 417 |
-| needs-harness | 261 |
-| unported | 348 |
-| **All** | **1871** |
+| covered | 909 |
+| recordable | 394 |
+| needs-harness | 264 |
+| unported | 349 |
+| **All** | **1916** |
 
 ## Request specs by inventory
 
@@ -288,6 +288,7 @@ inventory's scenarios; the inventory covers chosen actions, not whole files):
 | Spec | Rails its | Inventoried | Covered |
 |---|---|---|---|
 | spec/requests/admin/backups_controller_spec.rb | 89 | 7 | 3 |
+| spec/requests/admin/bots_controller_spec.rb | 39 | 39 | 35 |
 | spec/requests/admin/config/about_controller_spec.rb | 11 | 11 | 10 |
 | spec/requests/admin/config/category_management_controller_spec.rb | 5 | 5 | 4 |
 | spec/requests/admin/config/fonts_controller_spec.rb | 4 | 4 | 4 |
@@ -300,7 +301,7 @@ inventory's scenarios; the inventory covers chosen actions, not whole files):
 | spec/requests/admin/email_templates_controller_spec.rb | 38 | 17 | 13 |
 | spec/requests/admin/mcp_activity_controller_spec.rb | 7 | 7 | 7 |
 | spec/requests/admin/mcp_authorizations_controller_spec.rb | 4 | 4 | 4 |
-| spec/requests/admin/mcp_clients_controller_spec.rb | 10 | 4 | 3 |
+| spec/requests/admin/mcp_clients_controller_spec.rb | 10 | 10 | 9 |
 | spec/requests/admin/mcp_controller_spec.rb | 13 | 13 | 13 |
 | spec/requests/admin/robots_txt_controller_spec.rb | 16 | 13 | 10 |
 | spec/requests/admin/search_controller_spec.rb | 2 | 2 | 2 |
@@ -329,9 +330,9 @@ inventory's scenarios; the inventory covers chosen actions, not whole files):
 | spec/requests/uploads_controller_spec.rb | 152 | 84 | 29 |
 | spec/requests/user_actions_controller_spec.rb | 31 | 20 | 4 |
 | spec/requests/user_avatars_controller_spec.rb | 21 | 2 | 0 |
-| spec/requests/users_controller_spec.rb | 684 | 298 | 124 |
+| spec/requests/users_controller_spec.rb | 684 | 298 | 147 |
 
-Not inventoried at all: 431 spec files, 7301 `it`s, by size:
+Not inventoried at all: 430 spec files, 7262 `it`s, by size:
 
 | Spec | Rails its |
 |---|---|
@@ -378,7 +379,6 @@ Not inventoried at all: 431 spec files, 7301 `it`s, by size:
 | plugins/chat/spec/requests/chat/api/messages_controller_spec.rb | 39 |
 | plugins/discourse-rss-polling/spec/requests/feed_settings_controller_spec.rb | 39 |
 | spec/requests/admin/api_controller_spec.rb | 39 |
-| spec/requests/admin/bots_controller_spec.rb | 39 |
 | plugins/chat/spec/requests/chat/api/channel_threads_controller_spec.rb | 38 |
 | plugins/discourse-ai/spec/requests/admin/ai_logs_controller_spec.rb | 37 |
 | plugins/discourse-chat-integration/spec/requests/chat_controller_spec.rb | 37 |

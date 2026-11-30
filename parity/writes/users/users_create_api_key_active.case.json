@@ -1,0 +1,22 @@
+{
+  "user": null,
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9605, 3, 1, now() - interval '5 days', now() - interval '5 days', NULL, 'regular', encode(sha256(convert_to('regular-9605', 'UTF8')), 'hex'), 'regular', NULL, NULL, false)"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/u.json",
+      "headers": {
+        "Api-Key": "regular-9605"
+      },
+      "params": {
+        "name": "New Person",
+        "email": "new.person@example.com",
+        "password": "a-long-enough-pass-phrase",
+        "username": "newperson",
+        "active": true
+      }
+    }
+  ]
+}

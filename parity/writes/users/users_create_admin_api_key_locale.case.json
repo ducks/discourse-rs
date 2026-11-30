@@ -1,0 +1,26 @@
+{
+  "user": null,
+  "settings": {
+    "allow_user_locale": true
+  },
+  "setup": [
+    "UPDATE users SET locale = 'fr' WHERE id = 1",
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9606, 1, 1, now() - interval '5 days', now() - interval '5 days', NULL, 'admin', encode(sha256(convert_to('admin-9606', 'UTF8')), 'hex'), 'admin', NULL, NULL, false)"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/u.json",
+      "headers": {
+        "Api-Key": "admin-9606"
+      },
+      "params": {
+        "name": "New Person",
+        "email": "new.person@example.com",
+        "password": "a-long-enough-pass-phrase",
+        "username": "newperson",
+        "active": true
+      }
+    }
+  ]
+}

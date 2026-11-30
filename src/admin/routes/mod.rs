@@ -4,6 +4,7 @@ pub(crate) mod advanced;
 pub(crate) mod api_keys;
 pub(crate) mod badges;
 pub(crate) mod badges_pages;
+pub(crate) mod bots;
 pub(crate) mod config;
 pub(crate) mod config_about;
 pub(crate) mod config_branding;

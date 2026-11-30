@@ -99,7 +99,7 @@ async fn basic_user(
 }
 
 #[derive(sqlx::FromRow)]
-struct KeyRow {
+pub(crate) struct KeyRow {
     id: i32,
     user_id: Option<i32>,
     created_by_id: Option<i32>,
@@ -147,7 +147,7 @@ fn scope_json(
 }
 
 /// ApiKeySerializer (`key` only when just created).
-async fn key_json(
+pub(crate) async fn key_json(
     conn: &mut PgConnection,
     urls: &Urls<'_>,
     k: &KeyRow,
@@ -541,47 +541,10 @@ pub async fn create(
     }
     let mut conn = state.pool.acquire().await?;
     let settings = settings(&state, &mut conn).await?;
-    // ApiKeyScope.build_from_params: a scope that is not a hash, or names
-    // no mapping, is InvalidParameters.new(:scopes) (612ca6d1d7e).
-    let invalid_scopes = || crate::routes::search::invalid_parameters(&state, "scopes");
-    let mut scopes: Vec<(String, String, Option<Value>)> = Vec::new();
-    for s in &scope_list {
-        if !s.is_object() {
-            return Ok(invalid_scopes());
-        }
-        let scope_id = s
-            .get("scope_id")
-            .and_then(crate::params::scalar)
-            .unwrap_or_default();
-        let mut parts = scope_id.split(':');
-        let (Some(resource), Some(action)) = (parts.next(), parts.next()) else {
-            return Ok(invalid_scopes());
-        };
-        let Some(mapping) = api_key_scopes::enabled_mapping(resource, action, &settings)? else {
-            return Ok(invalid_scopes());
-        };
-        let allowed = mapping.restrictable_parameters().map(|names| {
-            let mut out = Map::new();
-            for name in names {
-                // Blank values dropped; Ruby's split(",") drops trailing
-                // empty pieces.
-                if let Some(v) = s.get(&name).and_then(crate::params::scalar)
-                    && !v.trim().is_empty()
-                {
-                    let mut pieces: Vec<&str> = v.split(',').collect();
-                    while pieces.last().is_some_and(|x| x.is_empty()) {
-                        pieces.pop();
-                    }
-                    out.insert(
-                        name,
-                        Value::Array(pieces.into_iter().map(|x| json!(x)).collect()),
-                    );
-                }
-            }
-            Value::Object(out)
-        });
-        scopes.push((resource.to_string(), action.to_string(), allowed));
-    }
+    let scopes = match build_scopes(&settings, &scope_list)? {
+        Ok(scopes) => scopes,
+        Err(()) => return Ok(crate::routes::search::invalid_parameters(&state, "scopes")),
+    };
     let mode = match scope_mode.as_deref() {
         None | Some("") => None,
         Some("global") => Some(0),
@@ -608,9 +571,89 @@ pub async fn create(
         }
         None => None,
     };
+    let errors = validation_errors(&state, description.as_deref(), mode, &scopes);
+    if !errors.is_empty() {
+        return Ok(record_invalid(errors));
+    }
+    let mut tx = state.pool.begin().await?;
+    let (k, key) = insert(
+        &mut tx,
+        acting,
+        user_id,
+        description.as_deref(),
+        mode,
+        &scopes,
+    )
+    .await?;
+    tx.commit().await?;
+    let urls = Urls {
+        config: &state.config,
+        settings: &settings,
+    };
+    Ok(Json(json!({"key": key_json(&mut conn, &urls, &k, Some(&key)).await?})).into_response())
+}
+
+/// An ApiKeyScope to save: resource, action and allowed parameters.
+pub(crate) type Scope = (String, String, Option<Value>);
+
+/// `ApiKeyScope.build_from_params`: Err where a scope is not a hash, or
+/// names no mapping (InvalidParameters.new(:scopes), 612ca6d1d7e).
+pub(crate) fn build_scopes(
+    settings: &SiteSettings,
+    scope_list: &[Value],
+) -> Result<Result<Vec<Scope>, ()>, AppError> {
+    let mut scopes: Vec<Scope> = Vec::new();
+    for s in scope_list {
+        if !s.is_object() {
+            return Ok(Err(()));
+        }
+        let scope_id = s
+            .get("scope_id")
+            .and_then(crate::params::scalar)
+            .unwrap_or_default();
+        let mut parts = scope_id.split(':');
+        let (Some(resource), Some(action)) = (parts.next(), parts.next()) else {
+            return Ok(Err(()));
+        };
+        let Some(mapping) = api_key_scopes::enabled_mapping(resource, action, settings)? else {
+            return Ok(Err(()));
+        };
+        let allowed = mapping.restrictable_parameters().map(|names| {
+            let mut out = Map::new();
+            for name in names {
+                // Blank values dropped; Ruby's split(",") drops trailing
+                // empty pieces.
+                if let Some(v) = s.get(&name).and_then(crate::params::scalar)
+                    && !v.trim().is_empty()
+                {
+                    let mut pieces: Vec<&str> = v.split(',').collect();
+                    while pieces.last().is_some_and(|x| x.is_empty()) {
+                        pieces.pop();
+                    }
+                    out.insert(
+                        name,
+                        Value::Array(pieces.into_iter().map(|x| json!(x)).collect()),
+                    );
+                }
+            }
+            Value::Object(out)
+        });
+        scopes.push((resource.to_string(), action.to_string(), allowed));
+    }
+    Ok(Ok(scopes))
+}
+
+/// `ApiKey#valid?`: the description's length, then the scope mode's
+/// scopes, as full messages.
+pub(crate) fn validation_errors(
+    state: &AppState,
+    description: Option<&str>,
+    mode: Option<i32>,
+    scopes: &[Scope],
+) -> Vec<String> {
     // save!'s validations: the description, then the scope mode's scopes.
     let mut errors = Vec::new();
-    if let Some(e) = description_error(&state, description.as_deref()) {
+    if let Some(e) = description_error(state, description) {
         errors.push(e);
     }
     match mode {
@@ -632,9 +675,19 @@ pub async fn create(
         }
         _ => {}
     }
-    if !errors.is_empty() {
-        return Ok(record_invalid(errors));
-    }
+    errors
+}
+
+/// `ApiKey#save` (a new key, its scopes) and StaffActionLogger#log_api_key
+/// with its saved_changes. The record and its plain key.
+pub(crate) async fn insert(
+    tx: &mut PgConnection,
+    acting: i32,
+    user_id: Option<i32>,
+    description: Option<&str>,
+    mode: Option<i32>,
+    scopes: &[Scope],
+) -> Result<(KeyRow, String), AppError> {
     let key = format!(
         "{}{}",
         crate::accounts::random_hex(),
@@ -642,7 +695,6 @@ pub async fn create(
     );
     let truncated = key[..4].to_string();
     let hash = crate::session::user_api_key::hash_key(&key);
-    let mut tx = state.pool.begin().await?;
     let k: KeyRow = sqlx::query_as(&format!(
         "INSERT INTO api_keys (user_id, created_by_id, created_at, updated_at, description, key_hash, \
                                truncated_key, scope_mode) \
@@ -650,13 +702,13 @@ pub async fn create(
     ))
     .bind(user_id)
     .bind(acting)
-    .bind(&description)
+    .bind(description)
     .bind(&hash)
     .bind(&truncated)
     .bind(mode)
     .fetch_one(&mut *tx)
     .await?;
-    for (resource, action, allowed) in &scopes {
+    for (resource, action, allowed) in scopes {
         sqlx::query(
             "INSERT INTO api_key_scopes (api_key_id, resource, action, allowed_parameters, created_at, updated_at) \
              VALUES ($1, $2, $3, $4::json, now(), now())",
@@ -676,8 +728,8 @@ pub async fn create(
         ("key_hash".into(), hash.clone()),
         ("truncated_key".into(), truncated.clone()),
     ];
-    if let Some(d) = &description {
-        changes.push(("description".into(), d.clone()));
+    if let Some(d) = description {
+        changes.push(("description".into(), d.to_string()));
     }
     if let Value::String(m) = scope_mode_name(mode) {
         changes.push(("scope_mode".into(), m));
@@ -692,7 +744,7 @@ pub async fn create(
         .collect::<Vec<_>>()
         .join(", ");
     log(
-        &mut tx,
+        &mut *tx,
         acting,
         API_KEY_CREATE,
         &truncated,
@@ -701,12 +753,7 @@ pub async fn create(
         Some(&new_value),
     )
     .await?;
-    tx.commit().await?;
-    let urls = Urls {
-        config: &state.config,
-        settings: &settings,
-    };
-    Ok(Json(json!({"key": key_json(&mut conn, &urls, &k, Some(&key)).await?})).into_response())
+    Ok((k, key))
 }
 
 /// PUT /admin/api/keys/:id(.json): the description, logged (even when

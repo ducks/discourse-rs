@@ -726,14 +726,19 @@ pub async fn update_values(
     Ok(Ok(out))
 }
 
-/// UsersController#create's user fields: every field's cleaned value,
-/// the blank ones left out, or Err(()) when a required one is blank.
+/// UsersController#create's user fields (UserCreator.assign_signup_fields):
+/// each field's cleaned value, the blank ones left out, or Err(()) when a
+/// required one is blank. `signup_only` takes the show_on_signup fields.
 pub async fn signup_values(
     conn: &mut PgConnection,
     given: Option<&Map<String, Value>>,
+    signup_only: bool,
 ) -> Result<Result<Vec<(String, Value)>, ()>, AppError> {
     let mut out = Vec::new();
     for field in unordered(&mut *conn).await? {
+        if signup_only && !field.show_on_signup {
+            continue;
+        }
         let raw = given.and_then(|g| g.get(&field.id.to_string()));
         let value = clean_value(&mut *conn, &field, raw).await?;
         if blank(&value) {
