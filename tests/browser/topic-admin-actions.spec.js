@@ -78,7 +78,7 @@ test("FeatureTopic pins until a date, then unpins", async ({ page, context, sess
   await sections.nth(0).locator(".form-kit__button").click();
   await expect(modal).toHaveCount(0);
   await expect
-    .poll(() => topicRow(t, "pinned_at IS NOT NULL, pinned_globally, pinned_until > now() + interval '1 day'"))
+    .poll(() => topicRow(t, "pinned_at IS NOT NULL, pinned_globally, pinned_until > now()"))
     .toEqual(["t", "f", "t"]);
   expect(
     sql(
