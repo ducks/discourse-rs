@@ -105,6 +105,10 @@ pub async fn html_errors(
         .get::<super::login_required::NotLoggedIn>()
         .is_some();
     let error_page = response.extensions().get::<ErrorPage>().copied();
+    let not_in_group = response
+        .extensions()
+        .get::<crate::not_found_page::NotInGroup>()
+        .cloned();
     let base_path = state.config.globals.relative_url_root().to_string();
     let path = uri
         .path()
@@ -133,6 +137,7 @@ pub async fn html_errors(
         custom_message: error_page.and_then(|e| e.custom_message),
         slug: &slug,
         guardian: &guardian,
+        group: not_in_group.as_ref(),
     };
     let html =
         crate::not_found_page::build(&mut conn, &settings, &state.i18n, &urls, &page).await?;

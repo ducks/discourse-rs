@@ -794,6 +794,8 @@ pub(super) async fn render(conn: &mut PgConnection, p: Print<'_>) -> Result<Resp
         state,
         settings,
         uri,
+        guardian,
+        None,
         uri.path(),
         view,
         page_image,

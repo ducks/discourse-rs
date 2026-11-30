@@ -1,0 +1,15 @@
+{
+  "user": "user3",
+  "settings": { "whispers_allowed_groups": "3" },
+  "setup": [
+    "UPDATE users SET moderator = true WHERE id = 5",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at, notification_level) VALUES (2, 5, '2026-10-01 10:00:00', '2026-10-01 10:00:00', 2), (3, 5, '2026-10-01 10:00:00', '2026-10-01 10:00:00', 2)",
+    "INSERT INTO posts (id, user_id, topic_id, post_number, raw, cooked, created_at, updated_at, sort_order, last_version_at, hidden, hidden_at, hidden_reason_id) VALUES (9811, 1, 38, 2, 'http://localhost:3000/t/parity-fixture-replies-and-posters/35/1', '<p><a href=\"http://localhost:3000/t/parity-fixture-replies-and-posters/35/1\">http://localhost:3000/t/parity-fixture-replies-and-posters/35/1</a></p>', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 2, '2026-10-01 10:00:00', TRUE, '2026-10-01 11:00:00', 1)",
+    "INSERT INTO posts (id, user_id, topic_id, post_number, raw, cooked, created_at, updated_at, sort_order, last_version_at, post_type) VALUES (9812, 1, 41, 3, 'http://localhost:3000/t/parity-fixture-replies-and-posters/35/1', '<p><a href=\"http://localhost:3000/t/parity-fixture-replies-and-posters/35/1\">http://localhost:3000/t/parity-fixture-replies-and-posters/35/1</a></p>', '2026-10-01 10:00:00', '2026-10-01 10:00:00', 3, '2026-10-01 10:00:00', 4)",
+    "INSERT INTO topic_links (id, topic_id, post_id, user_id, url, domain, internal, link_topic_id, link_post_id, reflection, clicks, quote, created_at, updated_at) VALUES (9801, 35, 35, 1, 'http://localhost:3000/t/parity-fixture-pinned-and-closed/37', 'localhost', TRUE, 37, 40, TRUE, 0, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9803, 35, 35, 1, 'http://localhost:3000/t/parity-fixture-tagged-in-a-subcategory/38/2', 'localhost', TRUE, 38, 9811, TRUE, 0, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9804, 35, 35, 1, 'http://localhost:3000/t/parity-fixture-liked-and-archived/41/3', 'localhost', TRUE, 41, 9812, TRUE, 0, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+  ],
+  "requests": [
+    { "method": "GET", "path": "/t/parity-fixture-replies-and-posters/35.json" }
+  ],
+  "ignore": ["/responses/0/body/suggested_topics"]
+}

@@ -210,7 +210,8 @@ async fn pages_carry_canonical_and_opengraph_tags() {
     let (_, headers, _) = get(&db.pool, "/c/general/4").await;
     assert!(!noindex(&headers));
 
-    // Topics: the paged topic URL; the description from the first post.
+    // Topics: the paged topic URL; the description from the first post
+    // (first_post_excerpt), og:description from the requested one (summary).
     let (_, headers, html) = get(&db.pool, "/t/parity-fixture-replies-and-posters/35/2").await;
     assert!(html.contains(r#"<link rel="canonical" href="http://test.localhost/t/parity-fixture-replies-and-posters/35">"#));
     assert!(
@@ -224,9 +225,7 @@ async fn pages_carry_canonical_and_opengraph_tags() {
         ),
         "{html}"
     );
-    assert!(html.contains(
-        r#"<meta property="og:description" content="First post of a topic with several repliers"#
-    ));
+    assert!(html.contains(r#"<meta property="og:description" content="Reply one from user1"#));
     assert!(noindex(&headers));
 
     // Tags, users, search.

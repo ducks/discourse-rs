@@ -3613,6 +3613,9 @@ impl TopicView<'_> {
             .guardian
             .secure_category_ids(&mut *self.conn, self.settings)
             .await?;
+        // apply_link_visibility_filters: a link to a post the viewer
+        // couldn't see (its type, or hidden for non-staff) isn't counted.
+        let post_types = self.guardian.visible_post_types(self.settings)?;
         #[derive(sqlx::FromRow)]
         struct Link {
             post_id: i32,
@@ -3634,6 +3637,8 @@ impl TopicView<'_> {
                AND (t.id IS NULL OR t.visible = true) \
                AND (l.internal = false OR t.id IS NOT NULL) \
                AND (l.link_post_id IS NULL OR (target_posts.id IS NOT NULL AND target_posts.deleted_at IS NULL)) \
+               AND (l.link_post_id IS NULL OR target_posts.post_type = ANY($4)) \
+               AND ($5 OR l.link_post_id IS NULL OR target_posts.hidden = false) \
                AND COALESCE(t.archetype, 'regular') <> 'private_message' \
                AND ($3::int IS NULL OR COALESCE(tu.notification_level, 1) > 0) \
                AND (NOT COALESCE(c.read_restricted, false) OR c.id = ANY($2)) \
@@ -3642,6 +3647,8 @@ impl TopicView<'_> {
         .bind(post_ids)
         .bind(&secure)
         .bind(self.guardian.user_id())
+        .bind(&post_types)
+        .bind(self.guardian.is_staff())
         .fetch_all(&mut *self.conn)
         .await?;
         let mut out: HashMap<i32, Vec<Value>> = HashMap::new();

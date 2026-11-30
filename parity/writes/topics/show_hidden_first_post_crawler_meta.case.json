@@ -1,0 +1,32 @@
+{
+  "user": null,
+  "setup": [
+    "UPDATE posts SET hidden = TRUE, hidden_at = '2026-10-01 11:00:00', hidden_reason_id = 1 WHERE id = 35",
+    "UPDATE topics SET visible = FALSE, visibility_reason_id = 0 WHERE id = 35"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-replies-and-posters/35",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": "",
+        "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-replies-and-posters/35/2",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": "",
+        "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+      }
+    }
+  ],
+  "extract": [
+    "<meta (?:name|property)=\"((?:og:|twitter:)?description)\" content=\"([^\"]*)\"",
+    "(First post of a topic with several repliers)",
+    "(Reply one from user1, also long enough)"
+  ]
+}
