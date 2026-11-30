@@ -196,7 +196,7 @@ pub async fn refresh(
             tx.commit().await?;
             Ok(crate::routes::search::invalid_access(&state))
         }
-        Err(Refused::RateLimited(limit)) => Err(limit.into()),
+        Err(Refused::RateLimited(limit)) => Ok(limit.into_response(&state.i18n)),
     }
 }
 
