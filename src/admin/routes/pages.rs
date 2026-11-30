@@ -270,6 +270,10 @@ pub async fn user_show(
     headers: HeaderMap,
     uri: Uri,
 ) -> Result<Response, AppError> {
+    // users/bots/new, routed before users/:id/:username.
+    if id == "bots" && matches!(username.as_str(), "new" | "new.json") {
+        return super::bots::new_bot(&state, &guardian, &headers, &uri).await;
+    }
     if wants_json(&uri, &headers) {
         return user_json(state, guardian, id, &username, &uri).await;
     }

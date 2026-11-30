@@ -54,7 +54,7 @@ struct EmberNotFoundPage {
 /// 403 itself), which a page request gets as the not-found page with that
 /// status: the 403 in the application layout (include_ember).
 #[derive(Clone, Copy)]
-pub(super) struct ErrorPage {
+pub(crate) struct ErrorPage {
     pub status: StatusCode,
     pub forbidden: bool,
     pub custom_message: Option<&'static str>,
@@ -114,7 +114,11 @@ pub async fn html_errors(
         .path()
         .strip_prefix(base_path.as_str())
         .unwrap_or(uri.path());
-    if is_json(&response) && response.status() == StatusCode::FORBIDDEN && under_admin(path) {
+    if is_json(&response)
+        && response.status() == StatusCode::FORBIDDEN
+        && under_admin(path)
+        && error_page.is_none()
+    {
         return admin_check_xhr(&state, &guardian, &headers, &uri).await;
     }
     if !json_not_found && !not_logged_in && error_page.is_none() {
@@ -205,7 +209,8 @@ fn under_admin(path: &str) -> bool {
 /// then asks for with the 403. The client's model hook fails on it and the
 /// application route's error action shows the exception page, forbidden,
 /// outside the admin route. AdminConstraint routes never get here: their
-/// handlers answer the routing 404.
+/// handlers answer the routing 404. Actions that skip check_xhr (users#new_bot) mark
+/// their refusal with an ErrorPage instead.
 async fn admin_check_xhr(
     state: &AppState,
     guardian: &crate::guardian::Guardian,

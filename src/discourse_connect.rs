@@ -1268,6 +1268,8 @@ async fn match_email_or_create_user(
             s,
             payloads,
             &crate::signup::NewUser {
+                id: None,
+                approved_by_id: None,
                 username: &username,
                 name: Some(name.as_str()),
                 email: &email,

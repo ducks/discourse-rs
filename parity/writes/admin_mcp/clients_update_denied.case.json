@@ -1,0 +1,14 @@
+{
+  "user": "user2",
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 4",
+    "INSERT INTO mcp_oauth_clients (id, client_id, name, registration_type, trust_state, metadata_uri, redirect_uris, created_at, updated_at) VALUES (501, 'example-client', 'Example client', 'pre_registered', 'approved', NULL, '{https://client.example.com/callback}', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/mcp/clients/501.json",
+      "params": { "client": { "redirect_uris": ["https://client.example.com/corrected-callback"] } }
+    }
+  ]
+}
