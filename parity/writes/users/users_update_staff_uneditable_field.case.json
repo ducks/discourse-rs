@@ -1,0 +1,9 @@
+{
+  "user": "admin",
+  "setup": [
+    "INSERT INTO user_fields (id, name, description, field_type_enum, editable, show_on_profile, show_on_user_card, searchable, position, requirement, created_at, updated_at) VALUES (1, 'field_1', 'user field description', 0, false, false, false, false, 1, 2, now(), now())"
+  ],
+  "requests": [
+    {"method": "PUT", "path": "/u/user1.json", "params": {"name": "Jim Tom", "title": "foobar", "user_fields": {"1": "happy"}}}
+  ]
+}

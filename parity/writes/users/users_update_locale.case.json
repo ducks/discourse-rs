@@ -1,0 +1,7 @@
+{
+  "user": "user1",
+  "settings": {"allow_user_locale": true},
+  "requests": [
+    {"method": "PUT", "path": "/u/user1.json", "params": {"locale": "fa_IR"}}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "user": "user1",
+  "settings": {
+    "enable_user_status": true
+  },
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/u/user1.json",
+      "params": {
+        "status": {
+          "emoji": "tooth",
+          "description": "off to dentist"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/u/user1.json",
+      "params": {
+        "status": {
+          "emoji": "man_surfing",
+          "description": "surfing"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/u/user1.json",
+      "params": {
+        "bio_raw": "new bio"
+      }
+    }
+  ],
+  "ignore": [
+    "/responses/*/body/user/status/message_bus_last_id"
+  ]
+}

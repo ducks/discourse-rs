@@ -1,0 +1,111 @@
+{
+  "name": "users_update_external_ids_granular_key",
+  "user": null,
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/u/user2.json",
+      "headers": {
+        "Api-Key": "granular-9452"
+      },
+      "params": {
+        "external_ids": {
+          "discourse_connect": "attacker_controlled_uid"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/u/user2.json",
+      "headers": {
+        "Api-Key": "granular-9452"
+      },
+      "params": {
+        "external_ids": {
+          "github": "github_uid"
+        }
+      }
+    }
+  ],
+  "started_at": "2026-11-30T05:37:35.701901",
+  "transaction_started_at": "2026-11-30T05:37:35.042875",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "api_keys": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9452,
+            "hidden": false,
+            "user_id": 1,
+            "key_hash": "9218f2c169ae5b78acdf98b8ef440624b54e72fa4c88a643733c3b43ebb36240",
+            "created_at": "2026-11-25T05:37:35.042875",
+            "revoked_at": null,
+            "scope_mode": 2,
+            "updated_at": "2026-11-25T05:37:35.042875",
+            "allowed_ips": null,
+            "description": "granular",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "gran"
+          },
+          "after": {
+            "id": 9452,
+            "hidden": false,
+            "user_id": 1,
+            "key_hash": "9218f2c169ae5b78acdf98b8ef440624b54e72fa4c88a643733c3b43ebb36240",
+            "created_at": "2026-11-25T05:37:35.042875",
+            "revoked_at": null,
+            "scope_mode": 2,
+            "updated_at": "2026-11-25T05:37:35.042875",
+            "allowed_ips": null,
+            "description": "granular",
+            "last_used_at": "2026-11-30T05:37:35.980709",
+            "created_by_id": 1,
+            "truncated_key": "gran"
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "discourse_connect_url": "http://localhost",
+    "discourse_connect_secret": "xxxxxxxxxx",
+    "github_client_id": "ghclient1",
+    "github_client_secret": "abc123",
+    "enable_github_logins": true,
+    "enable_discourse_connect": true
+  },
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9452, 1, 1, now() - interval '5 days', now() - interval '5 days', NULL, 'granular', encode(sha256(convert_to('granular-9452', 'UTF8')), 'hex'), 'gran', 2, NULL, false)",
+    "INSERT INTO api_key_scopes (id, api_key_id, resource, action, allowed_parameters, created_at, updated_at) VALUES (9452, 9452, 'users', 'update', NULL, now() - interval '5 days', now() - interval '5 days')"
+  ],
+  "recorded_from": {
+    "case": "1d9b023e4b62357b7cde9fcdb011ec1670063e7169e990dc5b79e4aa8b07e1ae",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

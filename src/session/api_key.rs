@@ -73,6 +73,23 @@ fn scopes_permit(
     Ok(false)
 }
 
+/// UsersController#full_access_api_key?: the request's `Api-Key` is an
+/// active key without granular scopes.
+pub async fn full_access(conn: &mut PgConnection, headers: &HeaderMap) -> Result<bool, AppError> {
+    let Some(key) = header(headers, HEADER_API_KEY) else {
+        return Ok(false);
+    };
+    let hash = format!("{:x}", Sha256::digest(key.as_bytes()));
+    let unscoped: Option<bool> = sqlx::query_scalar(
+        "SELECT NOT EXISTS (SELECT 1 FROM api_key_scopes s WHERE s.api_key_id = k.id) \
+         FROM api_keys k WHERE k.revoked_at IS NULL AND k.key_hash = $1 ORDER BY k.id LIMIT 1",
+    )
+    .bind(&hash)
+    .fetch_optional(&mut *conn)
+    .await?;
+    Ok(unscoped == Some(true))
+}
+
 /// `lookup_api_user`, then the suspended and inactive check.
 pub async fn resolve(
     state: &crate::AppState,

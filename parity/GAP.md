@@ -7,14 +7,14 @@ are in the script's header.
 
 ## Headline
 
-- **Rails request-spec scenarios covered by a parity case: 773 of ~11123 (6.9%)**
+- **Rails request-spec scenarios covered by a parity case: 812 of ~11123 (7.3%)**
   (474 request-spec files in core and bundled plugins; 1818 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
 - **Refusals: 1801 distinct `Unsupported` messages** at 2114 sites
   (plus 33 sites with a computed message)
-- Write cases: 3772, 10 not_yet, 286 with ignored fields
+- Write cases: 3800, 10 not_yet, 290 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
-- Inventoried request-spec scenarios: 821 covered, 479 recordable,
+- Inventoried request-spec scenarios: 860 covered, 440 recordable,
   266 needs-harness, 350 unported (1916 in 92 sections)
 
 ## Refusals by area
@@ -262,20 +262,20 @@ Messages are distinct within an area; the total counts each text once.
 | uploads | 18 | 0 | 0 | 0 |
 | user_api_keys | 86 | 0 | 0 | 5 |
 | user_fields | 17 | 1 | 3 | 1 |
-| users | 116 | 0 | 6 | 0 |
+| users | 144 | 0 | 10 | 0 |
 | user_search | 49 | 0 | 0 | 0 |
 | user_status | 40 | 0 | 16 | 3 |
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 0 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3772** | **10** | **286** | **130** |
+| **All** | **3800** | **10** | **290** | **130** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 
 | Class | Scenarios |
 |---|---|
-| covered | 821 |
-| recordable | 479 |
+| covered | 860 |
+| recordable | 440 |
 | needs-harness | 266 |
 | unported | 350 |
 | **All** | **1916** |
@@ -330,7 +330,7 @@ inventory's scenarios; the inventory covers chosen actions, not whole files):
 | spec/requests/uploads_controller_spec.rb | 152 | 84 | 29 |
 | spec/requests/user_actions_controller_spec.rb | 31 | 20 | 4 |
 | spec/requests/user_avatars_controller_spec.rb | 21 | 2 | 0 |
-| spec/requests/users_controller_spec.rb | 684 | 298 | 85 |
+| spec/requests/users_controller_spec.rb | 684 | 298 | 124 |
 
 Not inventoried at all: 430 spec files, 7262 `it`s, by size:
 
