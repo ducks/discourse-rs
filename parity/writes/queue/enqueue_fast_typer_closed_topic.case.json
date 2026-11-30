@@ -1,0 +1,22 @@
+{
+  "user": "user0",
+  "settings": {
+    "fast_typing_threshold": "standard",
+    "auto_silence_fast_typers_max_trust_level": 1
+  },
+  "setup": [
+    "UPDATE user_stats SET post_count = 0, topic_count = 0 WHERE user_id = 2",
+    "UPDATE topics SET closed = TRUE WHERE id = 35"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "title": "A title sent along with a reply to a closed topic",
+        "raw": "A first reply from a new member to a topic that has been closed."
+      }
+    }
+  ]
+}

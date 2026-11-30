@@ -1,0 +1,24 @@
+{
+  "user": "user0",
+  "settings": {
+    "fast_typing_threshold": "standard",
+    "auto_silence_fast_typers_max_trust_level": 1
+  },
+  "setup": [
+    "INSERT INTO drafts (id, user_id, draft_key, data, created_at, updated_at, sequence, revisions) VALUES (9301, 2, 'should_clear', '{\"a\":\"b\"}', now(), now(), 0, 1)"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "title": "A title sent along with a fast reply",
+        "raw": "A fast reply from a member who has posted before, so it is not queued.",
+        "composer_open_duration_msecs": 204,
+        "typing_duration_msecs": 100,
+        "draft_key": "should_clear"
+      }
+    }
+  ]
+}

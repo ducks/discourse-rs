@@ -1,0 +1,25 @@
+{
+  "user": "user0",
+  "settings": {
+    "fast_typing_threshold": "standard",
+    "auto_silence_fast_typers_max_trust_level": 1,
+    "newuser_max_embedded_media": 1
+  },
+  "setup": [
+    "UPDATE user_stats SET post_count = 0, topic_count = 0 WHERE user_id = 2",
+    "UPDATE users SET trust_level = 0 WHERE id = 2",
+    "DELETE FROM group_users WHERE user_id = 2 AND group_id = 11"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "raw": "A fast reply with two images, more than a new member may embed.\n\n<img src='https://example.com/first.png'>\n\n<img src='https://example.com/second.png'>",
+        "composer_open_duration_msecs": 204,
+        "typing_duration_msecs": 100
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "user": "user1",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/36.json",
+      "params": {
+        "image_sizes": {
+          "http://image.com/image.jpg": {
+            "width": 123,
+            "height": 456
+          }
+        }
+      }
+    }
+  ]
+}

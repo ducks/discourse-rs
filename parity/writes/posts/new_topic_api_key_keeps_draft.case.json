@@ -1,0 +1,22 @@
+{
+  "user": null,
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode) VALUES (9102, 3, 1, now(), now(), 'integration', encode(sha256(convert_to('api-key-9102', 'UTF8')), 'hex'), 'apik', 0)",
+    "INSERT INTO drafts (id, user_id, draft_key, data, created_at, updated_at, sequence, revisions) VALUES (9301, 3, 'new_topic', 'test', now(), now(), 0, 1)"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A topic from the api that leaves the draft alone",
+        "category": 4,
+        "raw": "The first post of a topic created through the api, with a new topic draft kept."
+      },
+      "headers": {
+        "Api-Key": "api-key-9102",
+        "Api-Username": "user1"
+      }
+    }
+  ]
+}

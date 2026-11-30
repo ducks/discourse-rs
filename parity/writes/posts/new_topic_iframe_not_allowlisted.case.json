@@ -1,0 +1,14 @@
+{
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "Iframe allowlist bypass through userinfo",
+        "category": 4,
+        "raw": "User content <iframe src=\"https://www.instagram.com%2f@attacker.example/\"></iframe>"
+      }
+    }
+  ]
+}

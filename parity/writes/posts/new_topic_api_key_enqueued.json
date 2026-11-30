@@ -1,0 +1,240 @@
+{
+  "name": "new_topic_api_key_enqueued",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A topic from the api that waits for review first",
+        "category": 4,
+        "raw": "The first post of a topic created through the api while new topics need approval."
+      },
+      "headers": {
+        "Api-Key": "api-key-9101",
+        "Api-Username": "user1"
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:22:35.195282",
+  "transaction_started_at": "2026-11-29T20:22:34.28805",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "action": "enqueued",
+        "success": true,
+        "pending_count": 1,
+        "pending_post": {
+          "id": 1,
+          "raw": "The first post of a topic created through the api while new topics need approval.",
+          "created_at": "2026-11-29T20:22:35.320Z"
+        }
+      }
+    }
+  ],
+  "changes": {
+    "api_keys": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9101,
+            "hidden": false,
+            "user_id": null,
+            "key_hash": "b82b3ee527f0ca2ceed2dee8716787aa7df91181f5bdc3b89c3a40ff18bab33b",
+            "created_at": "2026-11-29T20:22:34.28805",
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-11-29T20:22:34.28805",
+            "allowed_ips": null,
+            "description": "integration",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "apik"
+          },
+          "after": {
+            "id": 9101,
+            "hidden": false,
+            "user_id": null,
+            "key_hash": "b82b3ee527f0ca2ceed2dee8716787aa7df91181f5bdc3b89c3a40ff18bab33b",
+            "created_at": "2026-11-29T20:22:34.28805",
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-11-29T20:22:34.28805",
+            "allowed_ips": null,
+            "description": "integration",
+            "last_used_at": "2026-11-29T20:22:35.367388",
+            "created_by_id": 1,
+            "truncated_key": "apik"
+          }
+        }
+      ]
+    },
+    "reviewable_histories": {
+      "inserted": [
+        {
+          "id": 1,
+          "edited": null,
+          "status": 0,
+          "created_at": "2026-11-29T20:22:35.328787",
+          "updated_at": "2026-11-29T20:22:35.328787",
+          "created_by_id": -1,
+          "reviewable_id": 1,
+          "reviewable_history_type": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "reviewable_scores": {
+      "inserted": [
+        {
+          "id": 1,
+          "score": 6,
+          "reason": "group",
+          "status": 0,
+          "context": null,
+          "user_id": -1,
+          "created_at": "2026-11-29T20:22:35.349002",
+          "updated_at": "2026-11-29T20:22:35.353608",
+          "reviewed_at": null,
+          "meta_topic_id": null,
+          "reviewable_id": 1,
+          "reviewed_by_id": null,
+          "take_action_bonus": 0,
+          "user_accuracy_bonus": 0,
+          "reviewable_score_type": 9
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "reviewables": {
+      "inserted": [
+        {
+          "id": 1,
+          "type": "ReviewableQueuedPost",
+          "score": 6,
+          "status": 0,
+          "payload": {
+            "raw": "The first post of a topic created through the api while new topics need approval.",
+            "tags": null,
+            "title": "A topic from the api that waits for review first",
+            "is_poll": true
+          },
+          "version": 0,
+          "topic_id": null,
+          "target_id": null,
+          "created_at": "2026-11-29T20:22:35.320765",
+          "updated_at": "2026-11-29T20:22:35.357921",
+          "category_id": 4,
+          "target_type": null,
+          "type_source": "core",
+          "force_review": true,
+          "latest_score": "2026-11-29T20:22:35.349002",
+          "created_by_id": -1,
+          "reject_reason": null,
+          "potential_spam": false,
+          "potentially_illegal": false,
+          "target_created_by_id": 3,
+          "reviewable_by_group_id": null,
+          "reviewable_by_moderator": true
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_stats": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "user_id": 3,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:08:00.524419",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 1,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 1,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 1,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:08:00.403916",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 2,
+            "first_unread_pm_at": "2026-11-03T05:08:00.403916",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 2,
+            "first_post_created_at": "2026-11-23T20:53:07.408331",
+            "reset_bounce_score_after": null
+          },
+          "after": {
+            "user_id": 3,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:08:00.524419",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 1,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 1,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 1,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:08:00.403916",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 2,
+            "first_unread_pm_at": "2026-11-03T05:08:00.403916",
+            "digest_attempted_at": null,
+            "pending_posts_count": 1,
+            "distinct_badge_count": 2,
+            "first_post_created_at": "2026-11-23T20:53:07.408331",
+            "reset_bounce_score_after": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    [
+      "notify_reviewable",
+      {
+        "reviewable_id": 1
+      }
+    ],
+    [
+      "notify_reviewable",
+      {
+        "reviewable_id": 1
+      }
+    ]
+  ],
+  "next_ids": {
+    "reviewable_histories": 1,
+    "reviewable_scores": 1,
+    "reviewables": 1
+  },
+  "settings": {
+    "approve_unless_allowed_groups": "14"
+  },
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode) VALUES (9101, NULL, 1, now(), now(), 'integration', encode(sha256(convert_to('api-key-9101', 'UTF8')), 'hex'), 'apik', 0)"
+  ],
+  "recorded_from": {
+    "case": "cfa210d832722e215d5160f398e577d0d5275d6608818b2a3b6fb6e64b84681e",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

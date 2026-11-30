@@ -1,0 +1,42 @@
+{
+  "not_yet": "PostSerializer's content localization fields (post_localizations_count, can_localize_post, locale, is_localized with ContentLocalization.show_translated_post?) not ported; the localized tag lookups match",
+  "user": "user1",
+  "settings": {
+    "content_localization_enabled": true,
+    "content_localization_supported_locales": "en|ja"
+  },
+  "setup": [
+    "UPDATE users SET locale = 'ja' WHERE id = 3",
+    "UPDATE tags SET locale = 'en' WHERE id = 1",
+    "INSERT INTO tag_localizations (id, tag_id, locale, name, created_at, updated_at) VALUES (9001, 1, 'ja', '戦略', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A topic tagged by its localized tag name",
+        "category": 4,
+        "raw": "The first post of a topic tagged with a tag object naming its Japanese name.",
+        "tags": [
+          {
+            "id": 1,
+            "name": "戦略"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A topic tagged by a tag name string in Japanese",
+        "category": 4,
+        "raw": "The first post of a topic tagged with the tag name sent as a plain string.",
+        "tags": [
+          "howto"
+        ]
+      }
+    }
+  ]
+}

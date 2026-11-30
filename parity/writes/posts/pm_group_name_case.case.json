@@ -1,0 +1,29 @@
+{
+  "user": "user1",
+  "setup": [
+    "INSERT INTO groups (id, name, messageable_level, created_at, updated_at) VALUES (9001, 'closed_group', 0, now(), now()), (9002, 'Test_group', 99, now(), now())",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (9001, 3, now(), now()), (9002, 3, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A message to a group nobody may message",
+        "raw": "Hello there, this message goes to a group whose messageable level is nobody.",
+        "archetype": "private_message",
+        "target_recipients": "closed_group"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A message to a group named with other caps",
+        "raw": "Hello there, this message names its group with different capital letters.",
+        "archetype": "private_message",
+        "target_recipients": "test_Group"
+      }
+    }
+  ]
+}

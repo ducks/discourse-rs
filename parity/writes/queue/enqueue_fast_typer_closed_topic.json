@@ -1,0 +1,85 @@
+{
+  "name": "enqueue_fast_typer_closed_topic",
+  "user": "user0",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "title": "A title sent along with a reply to a closed topic",
+        "raw": "A first reply from a new member to a topic that has been closed."
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:23:09.393919",
+  "transaction_started_at": "2026-11-29T20:23:08.380824",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "action": "created_post",
+        "errors": [
+          "Something has gone wrong. Perhaps this topic was closed or deleted while you were looking at it?"
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 2,
+            "client_ip": "127.0.0.1",
+            "auth_token": "amw0EdUhDYR4jwYH/521/Mwmkf0=",
+            "created_at": "2026-11-29T20:23:08.74647",
+            "rotated_at": "2026-11-29T20:23:08.745706",
+            "updated_at": "2026-11-29T20:23:08.74647",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "amw0EdUhDYR4jwYH/521/Mwmkf0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-11-29T20:23:09.40209",
+            "user_id": 2,
+            "client_ip": "127.0.0.1",
+            "auth_token": "amw0EdUhDYR4jwYH/521/Mwmkf0=",
+            "created_at": "2026-11-29T20:23:08.74647",
+            "rotated_at": "2026-11-29T20:23:08.745706",
+            "updated_at": "2026-11-29T20:23:08.74647",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "amw0EdUhDYR4jwYH/521/Mwmkf0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "fast_typing_threshold": "standard",
+    "auto_silence_fast_typers_max_trust_level": 1
+  },
+  "setup": [
+    "UPDATE user_stats SET post_count = 0, topic_count = 0 WHERE user_id = 2",
+    "UPDATE topics SET closed = TRUE WHERE id = 35"
+  ],
+  "recorded_from": {
+    "case": "b21511e0ffcf641ee913ed64867f46d5d5ef8a3b471d1b864f29b8bb24c84e8e",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

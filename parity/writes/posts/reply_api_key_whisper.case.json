@@ -1,0 +1,54 @@
+{
+  "user": null,
+  "settings": {
+    "whispers_allowed_groups": "3"
+  },
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode) VALUES (9102, 3, 1, now(), now(), 'integration', encode(sha256(convert_to('api-key-9102', 'UTF8')), 'hex'), 'apik', 0)",
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode) VALUES (9103, 1, 1, now(), now(), 'integration', encode(sha256(convert_to('api-key-9103', 'UTF8')), 'hex'), 'apik', 0)"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "reply_to_post_number": 1,
+        "whisper": true,
+        "raw": "A whisper a member tries to post through the api, which is refused."
+      },
+      "headers": {
+        "Api-Key": "api-key-9102",
+        "Api-Username": "user1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "reply_to_post_number": 1,
+        "whisper": true,
+        "raw": "A whisper the admin posts through the api with a boolean parameter."
+      },
+      "headers": {
+        "Api-Key": "api-key-9103",
+        "Api-Username": "admin"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "reply_to_post_number": 1,
+        "whisper": "true",
+        "raw": "A whisper the admin posts through the api with the string true as its parameter."
+      },
+      "headers": {
+        "Api-Key": "api-key-9103",
+        "Api-Username": "admin"
+      }
+    }
+  ]
+}

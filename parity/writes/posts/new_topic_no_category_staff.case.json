@@ -1,0 +1,13 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A new post with no category from staff",
+        "raw": "A new post with no category, sent by the admin on a site that needs one."
+      }
+    }
+  ]
+}

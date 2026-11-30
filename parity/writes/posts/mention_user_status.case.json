@@ -1,0 +1,35 @@
+{
+  "user": "user1",
+  "settings": {
+    "enable_user_status": true
+  },
+  "setup": [
+    "INSERT INTO user_statuses (user_id, emoji, description, set_at) VALUES (4, 'tooth', 'off to dentist', now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "raw": "I am mentioning @user2 in a reply, who is off to the dentist."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "raw": "No mentions here at all, in this second reply from user1."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "raw": "Mentioning a @stranger who has no account on this site."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "user": "user2",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/45.json",
+      "params": {
+        "post": {
+          "raw": "The first post of a deleted topic, edited by its author.",
+          "edit_reason": "typo"
+        }
+      }
+    }
+  ]
+}

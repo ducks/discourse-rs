@@ -1,0 +1,23 @@
+{
+  "user": "user0",
+  "setup": [
+    "INSERT INTO groups (id, name, created_at, updated_at) VALUES (9001, 'private_group', now(), now())",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (9001, 3, now(), now()), (9001, 2, now(), now())",
+    "INSERT INTO categories (id, name, name_lower, slug, color, text_color, user_id, read_restricted, position, created_at, updated_at) VALUES (9401, 'Private Group Only', 'private group only', 'private-group-only', '0088CC', 'FFFFFF', 1, true, 99, now(), now())",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (9401, 9001, 1, now(), now())",
+    "UPDATE topics SET category_id = 9401 WHERE id = 38",
+    "UPDATE posts SET wiki = TRUE WHERE id = 42"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/42.json",
+      "params": {
+        "post": {
+          "category_id": 4,
+          "raw": "A topic in a subcategory carrying a tag, so tags and category ids show up."
+        }
+      }
+    }
+  ]
+}

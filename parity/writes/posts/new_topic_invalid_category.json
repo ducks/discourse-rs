@@ -1,0 +1,82 @@
+{
+  "name": "new_topic_invalid_category",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A topic from the api in a category that is not there",
+        "category": "invalid",
+        "raw": "The first post of a topic created through the api in a category named invalid."
+      },
+      "headers": {
+        "Api-Key": "api-key-9101",
+        "Api-Username": "admin"
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:22:41.263264",
+  "transaction_started_at": "2026-11-29T20:22:40.490214",
+  "responses": [
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: category"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    }
+  ],
+  "changes": {
+    "api_keys": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9101,
+            "hidden": false,
+            "user_id": null,
+            "key_hash": "b82b3ee527f0ca2ceed2dee8716787aa7df91181f5bdc3b89c3a40ff18bab33b",
+            "created_at": "2026-11-29T20:22:40.490214",
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-11-29T20:22:40.490214",
+            "allowed_ips": null,
+            "description": "integration",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "apik"
+          },
+          "after": {
+            "id": 9101,
+            "hidden": false,
+            "user_id": null,
+            "key_hash": "b82b3ee527f0ca2ceed2dee8716787aa7df91181f5bdc3b89c3a40ff18bab33b",
+            "created_at": "2026-11-29T20:22:40.490214",
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-11-29T20:22:40.490214",
+            "allowed_ips": null,
+            "description": "integration",
+            "last_used_at": "2026-11-29T20:22:41.344202",
+            "created_by_id": 1,
+            "truncated_key": "apik"
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode) VALUES (9101, NULL, 1, now(), now(), 'integration', encode(sha256(convert_to('api-key-9101', 'UTF8')), 'hex'), 'apik', 0)"
+  ],
+  "recorded_from": {
+    "case": "cfa90197b054b205ebc2addcb09f58799a5be5516ead84811a7df94f28d2e058",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}

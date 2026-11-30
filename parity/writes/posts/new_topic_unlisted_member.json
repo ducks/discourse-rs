@@ -1,0 +1,78 @@
+{
+  "name": "new_topic_unlisted_member",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "An unlisted topic a member asks for",
+        "category": 4,
+        "unlist_topic": true,
+        "raw": "The first post of a topic a member tries to create unlisted from the composer."
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:22:48.313855",
+  "transaction_started_at": "2026-11-29T20:22:47.360845",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "Sorry, you cannot create an unlisted topic."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "XuNWiNcZitRsZKNnlGwTsLIypc4=",
+            "created_at": "2026-11-29T20:22:47.68746",
+            "rotated_at": "2026-11-29T20:22:47.686597",
+            "updated_at": "2026-11-29T20:22:47.68746",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "XuNWiNcZitRsZKNnlGwTsLIypc4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-11-29T20:22:48.321638",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "XuNWiNcZitRsZKNnlGwTsLIypc4=",
+            "created_at": "2026-11-29T20:22:47.68746",
+            "rotated_at": "2026-11-29T20:22:47.686597",
+            "updated_at": "2026-11-29T20:22:47.68746",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "XuNWiNcZitRsZKNnlGwTsLIypc4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "b2aec86cb193385f9b35b7498ce5efec2268546321cc4170e2e0c86a0004d7e7",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}
