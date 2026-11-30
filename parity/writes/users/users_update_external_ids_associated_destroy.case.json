@@ -1,0 +1,8 @@
+{
+  "user": null,
+  "settings": {"github_client_id": "ghclient1", "github_client_secret": "abc123", "enable_github_logins": true},
+  "setup": ["INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9451, 1, 1, now() - interval '5 days', now() - interval '5 days', NULL, 'admin key', encode(sha256(convert_to('admin-9451', 'UTF8')), 'hex'), 'admi', NULL, NULL, false)", "INSERT INTO user_associated_accounts (id, provider_name, provider_uid, user_id, info, credentials, extra, created_at, updated_at) VALUES (9451, 'github', 'github_uid', 4, '{}', '{}', '{}', now() - interval '2 days', now() - interval '2 days')"],
+  "requests": [
+    {"method": "PUT", "path": "/u/user2.json", "headers": {"Api-Key": "admin-9451"}, "params": {"external_ids": {"github": null}}}
+  ]
+}

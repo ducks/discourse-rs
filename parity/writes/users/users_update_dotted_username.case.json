@@ -1,0 +1,10 @@
+{
+  "user": "user0",
+  "setup": [
+    "UPDATE users SET username = 'user.zero', username_lower = 'user.zero' WHERE id = 2"
+  ],
+  "requests": [
+    {"method": "PUT", "path": "/u/user.zero", "params": {"name": "test.test"}},
+    {"method": "PUT", "path": "/u/user.zero.json", "params": {"name": "Zero Dot"}}
+  ]
+}

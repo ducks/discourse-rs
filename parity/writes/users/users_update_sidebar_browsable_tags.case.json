@@ -1,0 +1,15 @@
+{
+  "user": "user1",
+  "settings": {"navigation_menu": "sidebar", "tagging_enabled": true},
+  "setup": [
+    "INSERT INTO sidebar_section_links (id, user_id, linkable_id, linkable_type, created_at, updated_at, sidebar_section_id, position) VALUES (9301, 3, 1, 'Tag', now(), now(), NULL, 0)",
+    "INSERT INTO tags (id, name, slug, created_at, updated_at) VALUES (9001, 'secret', 'secret', '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO tags (id, name, slug, target_tag_id, created_at, updated_at) VALUES (9002, 'guidebook', 'guidebook', 2, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at) VALUES (9001, 'Hidden', '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9001, 9001, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9001, 3, 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+  ],
+  "requests": [
+    {"method": "PUT", "path": "/u/user1.json", "params": {"sidebar_tag_names": ["guide", "somerandomtag", "secret", "guidebook"]}}
+  ]
+}

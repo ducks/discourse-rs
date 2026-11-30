@@ -1,0 +1,7 @@
+{
+  "user": "user1",
+  "settings": {"navigation_menu": "sidebar", "tagging_enabled": false},
+  "requests": [
+    {"method": "PUT", "path": "/u/user1.json", "params": {"sidebar_tag_names": ["guide"]}}
+  ]
+}
