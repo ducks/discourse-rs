@@ -1,0 +1,95 @@
+{
+  "name": "edit_deleted_pm_reply_moderator",
+  "user": "user2",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/posts/49.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/posts/49.json",
+      "params": {
+        "post": {
+          "raw": "moderator overwrite of a reply in a deleted message"
+        }
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:22:10.544187",
+  "transaction_started_at": "2026-11-29T20:22:08.681941",
+  "responses": [
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 4,
+            "client_ip": "127.0.0.1",
+            "auth_token": "KQMyXx7ubyiKgSQSO4xXkG5H/00=",
+            "created_at": "2026-11-29T20:22:09.157622",
+            "rotated_at": "2026-11-29T20:22:09.152962",
+            "updated_at": "2026-11-29T20:22:09.157622",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "KQMyXx7ubyiKgSQSO4xXkG5H/00=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-11-29T20:22:10.554197",
+            "user_id": 4,
+            "client_ip": "127.0.0.1",
+            "auth_token": "KQMyXx7ubyiKgSQSO4xXkG5H/00=",
+            "created_at": "2026-11-29T20:22:09.157622",
+            "rotated_at": "2026-11-29T20:22:09.152962",
+            "updated_at": "2026-11-29T20:22:09.157622",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "KQMyXx7ubyiKgSQSO4xXkG5H/00=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 4",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (2, 4, now(), now()), (3, 4, now(), now())",
+    "UPDATE topics SET deleted_at = now(), deleted_by_id = 1 WHERE id = 42"
+  ],
+  "recorded_from": {
+    "case": "2bb2df98749817e45e21d53572ba440e105723b4b3de38d8cea01edb799b42ba",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}
