@@ -492,8 +492,9 @@ async fn a_signup_stores_each_fields_cleaned_value() {
                 ("user_fields[4][]", "rust"),
                 ("user_fields[5]", "Once\nupon a time"),
                 ("user_fields[6]", "2001-02-03"),
-                // Not on the form, and still taken: every field is read.
-                ("user_fields[7]", "kept"),
+                // Not on the form, so dropped: a signup reads only the
+                // show_on_signup fields.
+                ("user_fields[7]", "dropped"),
                 ("user_fields[8]", "false"),
             ],
         )
@@ -515,7 +516,6 @@ async fn a_signup_stores_each_fields_cleaned_value() {
             ("user_field_4".to_string(), s("rust")),
             ("user_field_5".to_string(), s("Once\nupon a time")),
             ("user_field_6".to_string(), s("2001-02-03")),
-            ("user_field_7".to_string(), s("kept")),
         ]
     );
     let order: Vec<Option<String>> = stored(&db.pool, "fieldsfull")
@@ -656,16 +656,16 @@ async fn a_required_field_left_blank_refuses_the_signup() {
     let reply = client.sign_up("acceptedall", &fields).await;
     assert_eq!(reply.json()["success"], true, "{}", reply.body);
 
-    // A required field the form does not show is required all the same
-    // (UserField.all).
+    // A required field the form does not show is not asked for: a signup
+    // reads only the show_on_signup fields (UserCreator.assign_signup_fields).
     sqlx::query("UPDATE user_fields SET requirement = $1 WHERE id = 7")
         .bind(FOR_ALL_USERS)
         .execute(&db.pool)
         .await
         .unwrap();
     let mut client = Client::new(&st).await;
-    missing(&client.sign_up("refusedhidden", &fields).await);
-    assert!(!exists(&db.pool, "refusedhidden").await);
+    let reply = client.sign_up("acceptedhidden", &fields).await;
+    assert_eq!(reply.json()["success"], true, "{}", reply.body);
 }
 
 /// Motto (1, text, on the profile), Story (2, textarea, on the card),
