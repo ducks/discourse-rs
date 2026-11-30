@@ -1,0 +1,56 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE users SET moderator = true WHERE username = 'user1'"
+  ],
+  "ignore": [
+    "/responses/*/body"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/users",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": "",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/list",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": "",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users?order=username",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": "",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/logs",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": "",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/logs?filters=%7B%22action_name%22%3A%22change_trust_level%22%7D",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": "",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+      }
+    }
+  ]
+}

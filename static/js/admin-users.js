@@ -163,6 +163,14 @@
     if (!root) {
       return;
     }
+    // adminUsers.index and adminUsersList.index transitionTo the active
+    // list: the server drew it at /admin/users(/list), the address follows.
+    var meta = document.querySelector("meta[name='discourse-base-uri']");
+    var users = (meta ? meta.content : "") + "/admin/users";
+    var path = location.pathname.replace(/\/$/, "");
+    if (path === users || path === users + "/list") {
+      history.replaceState(history.state, "", users + "/list/active" + location.search + location.hash);
+    }
     if (Discourse.adminUsersRefocus) {
       Discourse.adminUsersRefocus = false;
       var input = root.querySelector(".d-filter-controls__input");

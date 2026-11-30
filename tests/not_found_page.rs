@@ -98,3 +98,100 @@ async fn login_only_pages_are_not_found_for_anonymous_browsers() {
         assert_eq!(json["error_type"], "not_logged_in", "{path}");
     }
 }
+
+async fn send(
+    pool: &PgPool,
+    method: &str,
+    path: &str,
+    accept: &str,
+) -> (StatusCode, String, String) {
+    let app = discourse_rs::app(state(pool.clone(), config(RailsEnv::Test, &[])).await);
+    let request = Request::builder()
+        .method(method)
+        .uri(path)
+        .header(header::HOST, "test.localhost")
+        .header(header::ACCEPT, accept)
+        .body(Body::empty())
+        .unwrap();
+    let response = app.oneshot(request).await.unwrap();
+    let status = response.status();
+    let location = response
+        .headers()
+        .get(header::LOCATION)
+        .or_else(|| response.headers().get(header::CONTENT_TYPE))
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("")
+        .to_string();
+    let bytes = response.into_body().collect().await.unwrap().to_bytes();
+    (
+        status,
+        location,
+        String::from_utf8_lossy(&bytes).into_owned(),
+    )
+}
+
+/// Rails has no 405: a method a path has no route for goes on down the
+/// route table to `get "*url"` (a GET finds its permalink there), and with
+/// no route it is the not-found error, the page for a browser.
+#[tokio::test]
+async fn a_method_the_path_has_no_route_for_is_no_route() {
+    let db = TestDb::new().await;
+    const HTML: &str = "text/html";
+    const JSON: &str = "application/json";
+
+    // GET of a POST-only path, and an unknown path, alike.
+    for path in ["/presence/update", "/do-not-disturb", "/no-such-route"] {
+        let (status, content_type, body) = send(&db.pool, "GET", path, HTML).await;
+        assert_eq!(status, StatusCode::NOT_FOUND, "{path}");
+        assert!(
+            content_type.starts_with("text/html"),
+            "{path}: {content_type}"
+        );
+        assert!(body.contains("<title>Page Not Found - "), "{path}: {body}");
+
+        let json_path = format!("{path}.json");
+        let (status, content_type, body) = send(&db.pool, "GET", &json_path, JSON).await;
+        assert_eq!(status, StatusCode::NOT_FOUND, "{json_path}");
+        assert!(content_type.starts_with("application/json"), "{json_path}");
+        let json: serde_json::Value = serde_json::from_str(&body).unwrap();
+        assert_eq!(json["error_type"], "not_found", "{json_path}");
+    }
+
+    // Writes to GET-only paths.
+    for (method, path) in [
+        ("POST", "/about.json"),
+        ("DELETE", "/about.json"),
+        ("PUT", "/permalink-check"),
+        ("POST", "/no-such-route.json"),
+    ] {
+        let (status, content_type, body) = send(&db.pool, method, path, JSON).await;
+        assert_eq!(status, StatusCode::NOT_FOUND, "{method} {path}");
+        assert!(
+            content_type.starts_with("application/json"),
+            "{method} {path}"
+        );
+        let json: serde_json::Value = serde_json::from_str(&body).unwrap();
+        assert_eq!(json["error_type"], "not_found", "{method} {path}");
+    }
+
+    // HEAD is still GET's.
+    let (status, _, body) = send(&db.pool, "HEAD", "/about.json", JSON).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body.is_empty());
+    let (status, _, _) = send(&db.pool, "HEAD", "/presence/update", HTML).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+
+    // The catch-all's permalink, for a GET of a POST-only path.
+    sqlx::query(
+        "INSERT INTO permalinks (url, external_url, created_at, updated_at) \
+         VALUES ('presence/update', '/latest', now(), now())",
+    )
+    .execute(&db.pool)
+    .await
+    .unwrap();
+    let (status, location, _) = send(&db.pool, "GET", "/presence/update", HTML).await;
+    assert_eq!(status, StatusCode::MOVED_PERMANENTLY);
+    assert!(location.ends_with("/latest"), "{location}");
+    let (status, _, _) = send(&db.pool, "POST", "/presence/update", JSON).await;
+    assert_ne!(status, StatusCode::NOT_FOUND);
+}

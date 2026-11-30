@@ -112,6 +112,12 @@
 
   Discourse.onPage(function () {
     var root = staffPage();
+    // adminLogs.index transitionTo's the staff action logs: the server drew
+    // them at /admin/logs, the address follows.
+    var logs = base() + "/admin/logs";
+    if (root && location.pathname.replace(/\/$/, "") === logs) {
+      history.replaceState(history.state, "", logs + "/staff_action_logs" + location.search + location.hash);
+    }
     var sentinel = root && root.querySelector(".load-more-sentinel");
     if (!sentinel || !("IntersectionObserver" in window)) {
       return;
