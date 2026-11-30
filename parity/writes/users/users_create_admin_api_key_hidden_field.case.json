@@ -1,0 +1,25 @@
+{
+  "user": null,
+  "setup": [
+    "INSERT INTO user_fields (id, name, description, field_type_enum, editable, show_on_profile, show_on_user_card, show_on_signup, searchable, position, requirement, created_at, updated_at) VALUES (1, 'field_1', 'user field description', 0, false, false, false, false, false, 1, 2, now(), now())",
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9603, 1, 1, now() - interval '5 days', now() - interval '5 days', NULL, 'admin', encode(sha256(convert_to('admin-9603', 'UTF8')), 'hex'), 'admin', NULL, NULL, false)"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/u.json",
+      "headers": {
+        "Api-Key": "admin-9603"
+      },
+      "params": {
+        "name": "New Person",
+        "email": "new.person@example.com",
+        "password": "a-long-enough-pass-phrase",
+        "username": "newperson",
+        "user_fields": {
+          "1": "provisioned"
+        }
+      }
+    }
+  ]
+}

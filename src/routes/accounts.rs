@@ -1048,9 +1048,16 @@ pub async fn create_user(
     let mut session = crate::session::forum::load_forum_session(&state, &headers);
     let session_id = session.server_session_id();
     let mut tx = state.pool.begin().await?;
-    // respond_to_suspicious_request runs before the action's own checks.
-    if honeypot_or_challenge_fails(&mut tx, &session_id, &p).await?
-        || settings.get("invite_only")?.truthy()
+    // `is_api?`: an admin API key's request (not a user API key's).
+    let api = guardian.is_authenticated()
+        && headers.contains_key(crate::session::api_key::HEADER_API_KEY);
+    let admin_api = api && guardian.is_admin();
+    // respond_to_suspicious_request runs before the action's own checks;
+    // an admin's API request is never suspicious, and no API request has
+    // a honeypot to fail.
+    if !admin_api
+        && ((!api && honeypot_or_challenge_fails(&mut tx, &session_id, &p).await?)
+            || settings.get("invite_only")?.truthy())
     {
         tx.commit().await?;
         let email = params::string(&p, "email").unwrap_or_default();
@@ -1080,7 +1087,7 @@ pub async fn create_user(
             cookie,
         );
     }
-    if guardian.is_authenticated() {
+    if guardian.is_authenticated() && !api {
         return Ok(super::search::invalid_access(&state));
     }
     let Some(email) = params::string(&p, "email").filter(|e| !e.is_empty()) else {
@@ -1122,6 +1129,21 @@ pub async fn create_user(
         }
         None => false,
     };
+    // user_params: an admin's API request may set active and staged
+    // (approved is crate::signup's approval, not ported), never for a
+    // developer's email.
+    let developer = crate::roles::is_developer(&state.config.globals, &email);
+    let permitted_flag = |key: &str| {
+        admin_api
+            && !developer
+            && crate::ruby::cast_boolean(p.get(key).and_then(params::scalar).as_deref())
+                == Some(true)
+    };
+    if admin_api && !developer && p.get("approved").is_some() {
+        return Err(crate::Unsupported("approved at signup").into());
+    }
+    let full_access_key =
+        admin_api && crate::session::api_key::full_access(&mut tx, &headers).await?;
     let created = crate::signup::create(
         &mut tx,
         &settings,
@@ -1138,6 +1160,12 @@ pub async fn create_user(
             user_fields: p.get("user_fields"),
             auth: auth.as_ref().map(|a| (a, provides_groups)),
             invite_code: invite_code.as_deref(),
+            api,
+            admin_api,
+            full_access_key,
+            external_ids: p.get("external_ids").and_then(Value::as_object),
+            active: permitted_flag("active"),
+            staged: permitted_flag("staged"),
         },
     )
     .await?;
@@ -1162,11 +1190,20 @@ pub async fn create_user(
             tx.commit().await?;
             return Ok(StatusCode::FORBIDDEN.into_response());
         }
-        crate::signup::Created::Active { user_id } => {
-            crate::session::server::delete(&mut tx, &session_id, "authentication").await?;
-            finish_auth(&mut session);
-            // confirm_email: user.activate.
-            user_activate(&state, &mut tx, &settings, user_id, &email).await?;
+        crate::signup::Created::InvalidAccess => {
+            tx.commit().await?;
+            return Ok(super::search::invalid_access(&state));
+        }
+        crate::signup::Created::Active {
+            user_id,
+            authenticated,
+        } => {
+            if authenticated {
+                crate::session::server::delete(&mut tx, &session_id, "authentication").await?;
+                finish_auth(&mut session);
+                // confirm_email: user.activate.
+                user_activate(&state, &mut tx, &settings, user_id, &email).await?;
+            }
             // activation.finish: LoginActivator.
             extra_cookies.push(
                 crate::session::login::log_on_user(
@@ -1193,7 +1230,27 @@ pub async fn create_user(
                 .await?;
             crate::session::server::delete(&mut tx, &session_id, HONEYPOT_KEY).await?;
             crate::session::server::delete(&mut tx, &session_id, CHALLENGE_KEY).await?;
-            let message = state.i18n.t("login.active").unwrap_or_default().to_string();
+            // The request's I18n.locale: the acting user's own under
+            // allow_user_locale (an API request's key user).
+            let mut own_locale: Option<String> = None;
+            if let Some(acting) = guardian.user_id()
+                && settings.get("allow_user_locale")?.truthy()
+            {
+                own_locale = sqlx::query_scalar::<_, Option<String>>(
+                    "SELECT locale FROM users WHERE id = $1",
+                )
+                .bind(acting)
+                .fetch_optional(&mut *tx)
+                .await?
+                .flatten()
+                .filter(|l| !l.is_empty());
+            }
+            let message = match own_locale.as_deref() {
+                Some(l) => state.i18n.locale(l).t("login.active"),
+                None => state.i18n.t("login.active"),
+            }
+            .unwrap_or_default()
+            .to_string();
             crate::session::server::set(
                 &mut tx,
                 &session_id,

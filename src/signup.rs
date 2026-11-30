@@ -208,11 +208,14 @@ pub enum Created {
     /// The session's activation key and the JSON body.
     Signed { user_id: i32, body: Value },
     /// A user the external login vouched for, created active: the caller
-    /// confirms their email and logs them on (LoginActivator).
-    Active { user_id: i32 },
+    /// confirms their email (when `authenticated`) and logs them on
+    /// (LoginActivator). An admin's API request may also create one active.
+    Active { user_id: i32, authenticated: bool },
     /// `render body: nil, status: :forbidden`: no login method for the
     /// signup (local logins off, no external authentication).
     Forbidden,
+    /// `Discourse::InvalidAccess` (ensure_external_ids_allowed!).
+    InvalidAccess,
 }
 
 /// The fields of a local signup.
@@ -231,6 +234,18 @@ pub struct Signup<'a> {
     pub auth: Option<(&'a crate::auth::managed::AuthResult, bool)>,
     /// `params[:invite_code]`
     pub invite_code: Option<&'a str>,
+    /// `is_api?`: an admin API key's request.
+    pub api: bool,
+    /// `current_user&.admin? && is_api?`
+    pub admin_api: bool,
+    /// `full_access_api_key?`: the key has no granular scopes.
+    pub full_access_key: bool,
+    /// `params[:external_ids]` when it is a hash.
+    pub external_ids: Option<&'a Map<String, Value>>,
+    /// The permitted `active` and `staged` (an admin's API request for a
+    /// non-developer email).
+    pub active: bool,
+    pub staged: bool,
 }
 
 fn fail_with(i18n: &I18n, key: &str) -> Created {
@@ -250,7 +265,7 @@ pub async fn create(
         i18n,
         config: &state.config,
     };
-    if settings.get("enable_discourse_connect")?.truthy() {
+    if settings.get("enable_discourse_connect")?.truthy() && !s.api {
         return Ok(fail_with(
             i18n,
             "login.new_registrations_disabled_discourse_connect",
@@ -276,6 +291,15 @@ pub async fn create(
     }
     if reserved_username(settings, s.username)? {
         return Ok(fail_with(i18n, "login.reserved_username"));
+    }
+    if s.admin_api && s.external_ids.is_some() {
+        // ensure_external_ids_allowed!
+        if !s.full_access_key {
+            return Ok(Created::InvalidAccess);
+        }
+        if s.external_ids.is_some_and(|ids| !ids.is_empty()) {
+            return Err(Unsupported("external_ids at signup").into());
+        }
     }
     let email = s.email.trim().to_lowercase();
     let staged: bool = sqlx::query_scalar(
@@ -304,13 +328,14 @@ pub async fn create(
         Some(Value::String(v)) if v.is_empty() => None,
         Some(_) => return Err(Unsupported("user_fields that isn't a hash (TypeError)").into()),
     };
-    let mut custom_fields = match crate::user_fields::signup_values(&mut *conn, given).await? {
-        Ok(values) => values,
-        Err(()) => return Ok(fail_with(i18n, "login.missing_user_field")),
-    };
+    let mut custom_fields =
+        match crate::user_fields::signup_values(&mut *conn, given, !s.admin_api).await? {
+            Ok(values) => values,
+            Err(()) => return Ok(fail_with(i18n, "login.missing_user_field")),
+        };
     // UserAuthenticator: no authenticator and no local logins, a 403.
     let auth = s.auth.map(|(a, _)| a);
-    if auth.is_none() && !settings.get("enable_local_logins")?.truthy() {
+    if auth.is_none() && !settings.get("enable_local_logins")?.truthy() && !s.admin_api {
         return Ok(Created::Forbidden);
     }
     // authentication.start: the email the provider verified, the account
@@ -482,12 +507,17 @@ pub async fn create(
             email: &email,
             password: s.password,
             trust_level: settings.get("default_trust_level")?.to_i() as i32,
-            active: authenticated,
+            active: authenticated || s.active,
             approved: false,
             admin: false,
             moderator: false,
-            staged: false,
-            locale: Some(s.locale.filter(|l| !l.is_empty()).unwrap_or("en")),
+            staged: s.staged,
+            // `params[:locale] ||= I18n.locale unless current_user`
+            locale: if s.api {
+                s.locale
+            } else {
+                Some(s.locale.filter(|l| !l.is_empty()).unwrap_or("en"))
+            },
             ip: Some(s.ip),
             custom_fields: &custom_fields,
         },
@@ -560,8 +590,11 @@ pub async fn create(
         )
         .await?;
     }
-    if authenticated {
-        return Ok(Created::Active { user_id });
+    if authenticated || s.active {
+        return Ok(Created::Active {
+            user_id,
+            authenticated,
+        });
     }
 
     // activation.finish: EmailActivator.

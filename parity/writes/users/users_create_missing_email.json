@@ -1,0 +1,49 @@
+{
+  "name": "users_create_missing_email",
+  "user": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/session/hp.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u.json",
+      "params": {
+        "name": "New Person",
+        "username": "newperson",
+        "password": "a-long-enough-pass-phrase",
+        "password_confirmation": "{{responses.0.body.value}}",
+        "challenge": "{{responses.0.body.challenge|reverse}}"
+      }
+    }
+  ],
+  "started_at": "2026-11-30T09:37:57.334842",
+  "transaction_started_at": "2026-11-30T09:37:56.565422",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "value": "c0f39eb23ebaff32c0804f49a2108f51",
+        "challenge": "2f5a56b7cfdb3e1fec9df4fd49011ec4",
+        "expires_in": 3600
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "param is missing or the value is empty or invalid: email"
+        ]
+      }
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "8a3ab54a89697b973383a30825e12d2893fdb81ebf358ab289bc72df2758f385",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}
