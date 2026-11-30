@@ -1,0 +1,10 @@
+{
+  "user": "user1",
+  "settings": {"navigation_menu": "sidebar", "tagging_enabled": true},
+  "setup": [
+    "INSERT INTO sidebar_section_links (id, user_id, linkable_id, linkable_type, created_at, updated_at, sidebar_section_id, position) VALUES (9301, 3, 2, 'Tag', now(), now(), NULL, 0)"
+  ],
+  "requests": [
+    {"method": "PUT", "path": "/u/user1.json", "params": {"sidebar_tag_names": null}}
+  ]
+}
