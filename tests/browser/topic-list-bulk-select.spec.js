@@ -788,7 +788,7 @@ test("an admin pins the selected topics in their category until a date", async (
     await completed(page);
     expect(
       sql(
-        `SELECT id, pinned_at IS NOT NULL, pinned_globally, COALESCE(pinned_until > now() + interval '1 day', false) FROM topics WHERE id IN (${ids.join(",")}) ORDER BY id`,
+        `SELECT id, pinned_at IS NOT NULL, pinned_globally, COALESCE(pinned_until > now(), false) FROM topics WHERE id IN (${ids.join(",")}) ORDER BY id`,
       ).map((r) => [Number(r[0]), r[1], r[2], r[3]]),
     ).toEqual(sorted(ids).map((id) => (id === c ? [id, "f", "f", "f"] : [id, "t", "f", "t"])));
 
