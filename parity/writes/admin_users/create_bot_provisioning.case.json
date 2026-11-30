@@ -1,0 +1,15 @@
+{
+  "user": "admin",
+  "settings": {
+    "allow_new_registrations": false,
+    "enable_local_logins": false,
+    "must_approve_users": true,
+    "allowed_email_domains": "company.example",
+    "discourse_connect_url": "https://sso.example.com",
+    "discourse_connect_secret": "a-long-discourse-connect-secret",
+    "enable_discourse_connect": true
+  },
+  "requests": [
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "name": "Release helper", "username": "release_helper", "trust_level": 0 } } }
+  ]
+}

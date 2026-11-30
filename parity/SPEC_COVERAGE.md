@@ -81,7 +81,8 @@ Scenarios per action (an `it` marked (xN) counts N).
 | Admin::McpController | 13 | 0 | 0 | 0 |
 | Admin::McpAuthorizationsController | 4 | 0 | 0 | 0 |
 | Admin::McpActivityController | 7 | 0 | 0 | 0 |
-| Admin::McpClientsController | 3 | 0 | 1 | 0 |
+| Admin::McpClientsController | 9 | 0 | 1 | 0 |
+| Admin::UsersController#new_bot, #bot_username_suggestion, #create_bot | 35 | 0 | 3 | 1 |
 | Admin::Config::WelcomeBannerController#themes_with_setting | 5 | 2 | 0 | 0 |
 | Admin::Config::FontsController | 4 | 0 | 0 | 0 |
 | Admin::UsersController#suspend | 6 | 11 | 1 | 0 |
@@ -133,7 +134,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | PresenceController#get | 2 | 0 | 1 | 0 |
 | Quotes (QuotedPost, PostAlerter, CookedPostProcessor) | 12 | 21 | 1 | 0 |
 | PostAlerter (links, mentions, the job's options) | 36 | 12 | 2 | 13 |
-| **All (92 sections)** | **819** | **440** | **263** | **349** |
+| **All (93 sections)** | **860** | **440** | **266** | **350** |
 
 ## Cases added from this inventory
 
@@ -1214,8 +1215,61 @@ meta.discourse.org/new-features.json and served by the fixtures server)
 | 13 | index > paginates | covered | admin_mcp/clients (new) |
 | 31 | index > filters before the page limit | covered | admin_mcp/clients (new) |
 | 43 | create > a non-URL client ID starting with https | covered | admin_mcp/clients (new) |
+| 63 | update > corrects a registration without its identity or trust | covered | admin_mcp/clients_update (new) |
+| 92 | update > rejects invalid redirect URIs without saving | covered | admin_mcp/clients_update (new) |
+| 105 | update > saves both callbacks when adding one | covered | admin_mcp/clients_update (new) |
+| 119 | update > a metadata client becomes admin managed (redirect URIs) | covered | admin_mcp/clients_update (new) |
+| 138 | update > a metadata client becomes admin managed (name) | covered | admin_mcp/clients_update (new; renaming a client not yet admin managed) |
+| 154 | update > rejects moderators | covered | admin_mcp/clients_update_denied (new) |
 | 170 | refresh > refreshes the metadata of an approved domain | needs-harness | the document must be served over https from a public address; the harness's remote fixtures are http on loopback |
 | - | (no spec it) show, invalid creations, block and unblock with the authorizations revoked, refresh refusals (not a metadata client, policy, blocked, root path, unreachable), moderators | covered | admin_mcp/clients, clients_refresh_refused, clients_refresh_unreachable, clients_denied (new) |
+
+## Admin::UsersController#new_bot, #bot_username_suggestion, #create_bot
+
+`spec/requests/admin/bots_controller_spec.rb`
+
+| Line | Scenario | Class | Case / note |
+|---|---|---|---|
+| 9 | new_bot > the HTML form for admins | unported | `Unsupported("the new bot page (Ember's form)")`, admin/routes/bots.rs |
+| 18 | new_bot > the form defaults as JSON | covered | admin_users/create_bot (new) |
+| 29 | new_bot > name_required under required_at_signup | covered | admin_users/create_bot_name_required (new) |
+| 39 | new_bot > anonymous JSON | covered | admin_users/create_bot_anonymous (new) |
+| 46 | new_bot > members' and moderators' JSON | covered | admin_users/create_bot_as_member, create_bot_as_moderator (new) |
+| 57 | new_bot > anonymous page | covered | admin_users/create_bot_anonymous (new) |
+| 63 | new_bot > a member's page | covered | admin_users/create_bot_as_member (new) |
+| 71 | new_bot > a moderator's page (403) | covered | admin_users/create_bot_as_moderator (new) |
+| 81 | bot_username_suggestion > for admins | covered | admin_page_loads/user_routes_json_admin |
+| 91 | bot_username_suggestion > rejects moderators | covered | admin_page_loads/user_routes_json_moderator |
+| 115 | create_bot > a plugin's scalar param inside the envelope | needs-harness | plugin param registration; chat's chat_discoverable runs the same path (admin_users/create_bot_api_key) |
+| 127 | create_bot > a plugin param outside the envelope or not scalar | needs-harness | plugin param registration |
+| 145 | create_bot > anonymous | covered | admin_users/create_bot_anonymous (new) |
+| 154 | create_bot > members and moderators | covered | admin_users/create_bot_as_member, create_bot_as_moderator (new) |
+| 170 | create_bot > the admin-user JSON and Location | covered | admin_users/create_bot (new; keep_headers Location) |
+| 193 | create_bot > a JSON envelope | covered | admin_users/create_bot (new) |
+| 208 | create_bot > an archived site | covered | admin_users/create_bot_archived (new) |
+| 220 | create_bot > the contract's errors | covered | admin_users/create_bot (new) |
+| 230 | create_bot > an omitted or blank required name | covered | admin_users/create_bot_name_required (new) |
+| 247 | create_bot > no name while optional | covered | admin_users/create_bot (new) |
+| 263 | create_bot > a taken username on retry | covered | admin_users/create_bot (new) |
+| 277 | create_bot > public signup and local logins off | covered | admin_users/create_bot_provisioning (new) |
+| 292 | create_bot > DiscourseConnect enforced | covered | admin_users/create_bot_provisioning (new) |
+| 302 | create_bot > the staff log | covered | admin_users/create_bot (new) |
+| 313 | create_bot > prohibited attributes ignored | covered | admin_users/create_bot (new) |
+| 355 | create_bot > the username inside the envelope | covered | admin_users/create_bot (new) |
+| 369 | create_bot > properties outside the envelope | covered | admin_users/create_bot (new) |
+| 404 | create_bot > a root user object | covered | admin_users/create_bot (new) |
+| 435 | create_bot > an object-shaped envelope | covered | admin_users/create_bot (new) |
+| 445 | create_bot > missing and out-of-range trust levels | covered | admin_users/create_bot (new) |
+| 461 | create_bot > the CSRF token | needs-harness | the recorder turns forgery protection off |
+| 474 | create_bot > grant_admin and grant_moderation refuse the bot | covered | admin_users/create_bot (new) |
+| 497 | create_bot > with an API key, returned once | covered | admin_users/create_bot_api_key (new) |
+| 510 | create_bot > no key unless asked | covered | admin_users/create_bot (new) |
+| 517 | create_bot > an unknown scope | covered | admin_users/create_bot_api_key (new) |
+| 526 | create_bot > malformed scopes | covered | admin_users/create_bot_api_key (new) |
+| 535 | create_bot > the key's validation errors | covered | admin_users/create_bot_api_key (new) |
+| 544 | create_bot > an object-shaped key | covered | admin_users/create_bot (new) |
+| 561 | create_bot > ten attempts a minute | covered | admin_users/create_bot_rate_limited (new; the reset a minute later needs freeze_time) |
+| - | (no spec it) chat's admin_users_bots_spec: discoverable when asked, not when unchecked or chat is off | covered | admin_users/create_bot_api_key, create_bot_chat_disabled (new) |
 
 ## Admin::Config::WelcomeBannerController#themes_with_setting
 

@@ -1,0 +1,10 @@
+{
+  "user": "admin",
+  "settings": { "full_name_requirement": "required_at_signup" },
+  "requests": [
+    { "method": "GET", "path": "/admin/users/bots/new.json" },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "nameless_bot" } } },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "blank_bot", "name": " " } } },
+    { "method": "POST", "path": "/admin/users/bots.json", "params": { "bot": { "username": "named_bot", "name": "Named bot" } } }
+  ]
+}
