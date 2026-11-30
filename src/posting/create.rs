@@ -897,6 +897,24 @@ pub async fn create_with(
                             ctx.t(&format!("{base}.cant_send_pm")),
                         ]));
                     }
+                    // check_comm_screener_permission!: an email recipient's
+                    // ignores, mutes and allowed-PM list, as usernames get.
+                    if !args.skip_validations {
+                        let screener = crate::user_comm_screener::UserCommScreener::new(
+                            &mut conn,
+                            crate::user_comm_screener::Actor {
+                                id: user.id,
+                                staff: guardian.is_staff(),
+                            },
+                            &[t.id],
+                        )
+                        .await?;
+                        if !screener.preventing_actor_communication().is_empty() {
+                            return Ok(Outcome::Invalid(vec![
+                                ctx.t(&format!("{base}.cant_send_pm")),
+                            ]));
+                        }
+                    }
                     if !recipient_ids.contains(&t.id) {
                         recipient_ids.push(t.id);
                     }

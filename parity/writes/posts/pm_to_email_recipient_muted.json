@@ -1,0 +1,89 @@
+{
+  "name": "pm_to_email_recipient_muted",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A message from the api to an email address",
+        "raw": "This message from a trust level four sender goes to a member by their email address.",
+        "archetype": "private_message",
+        "target_recipients": "user1@example.com"
+      },
+      "headers": {
+        "Api-Key": "api-key-9102",
+        "Api-Username": "user3"
+      }
+    }
+  ],
+  "started_at": "2026-11-29T20:22:55.062871",
+  "transaction_started_at": "2026-11-29T20:22:54.305297",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "Sorry, you cannot send a personal message to that user."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "api_keys": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9102,
+            "hidden": false,
+            "user_id": 5,
+            "key_hash": "88dad1ef9decac049deb8c194ba91f1afbcc51511d9bdfc6ab08d8fdb8d046a4",
+            "created_at": "2026-11-29T20:22:54.305297",
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-11-29T20:22:54.305297",
+            "allowed_ips": null,
+            "description": "integration",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "apik"
+          },
+          "after": {
+            "id": 9102,
+            "hidden": false,
+            "user_id": 5,
+            "key_hash": "88dad1ef9decac049deb8c194ba91f1afbcc51511d9bdfc6ab08d8fdb8d046a4",
+            "created_at": "2026-11-29T20:22:54.305297",
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-11-29T20:22:54.305297",
+            "allowed_ips": null,
+            "description": "integration",
+            "last_used_at": "2026-11-29T20:22:55.084647",
+            "created_by_id": 1,
+            "truncated_key": "apik"
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "enable_staged_users": true,
+    "personal_message_enabled_groups": "14",
+    "send_email_messages_allowed_groups": "14"
+  },
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode) VALUES (9102, 5, 1, now(), now(), 'integration', encode(sha256(convert_to('api-key-9102', 'UTF8')), 'hex'), 'apik', 0)",
+    "INSERT INTO muted_users (user_id, muted_user_id, created_at, updated_at) VALUES (3, 5, now(), now())"
+  ],
+  "recorded_from": {
+    "case": "751623f0aa7d78397061b2faf3a72edd13198bdefcfc9d7c4b53035cd7ea4c20",
+    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
+    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+  }
+}
