@@ -153,6 +153,9 @@ pub async fn create(
             crate::tagging::parse_param(p.get("tags"))?
         },
         first_post_checks: !api,
+        // create_params permits import_mode on API requests only, "true"
+        // as true and anything else as false.
+        import_mode: api && params::string(&p, "import_mode").as_deref() == Some("true"),
         from_composer: true,
         whisper,
         no_bump,
@@ -179,10 +182,24 @@ pub async fn create(
         i18n: &state.i18n,
         bus: &state.bus,
     };
+    // In import mode PostCreator leaves the post's topic unreloaded, so
+    // the reply's serialized posts_count is the one from before it.
+    let stale_posts_count: Option<i32> = match args.topic_id.filter(|_| args.import_mode) {
+        Some(topic_id) => {
+            sqlx::query_scalar("SELECT posts_count FROM topics WHERE id = $1")
+                .bind(topic_id)
+                .fetch_optional(&state.pool)
+                .await?
+        }
+        None => None,
+    };
     match create::create(&state.pool, &ctx, &guardian, args).await? {
         Outcome::Created { post_id } => {
             let mut post =
                 serialize_post(&state, &settings, &guardian, post_id, false, true).await?;
+            if let (Some(count), Value::Object(p)) = (stale_posts_count, &mut post) {
+                p.insert("posts_count".into(), json!(count));
+            }
             // Rails serializes the post object it created, whose reads the
             // creator's post timing bumped only in the database.
             if let Value::Object(p) = &mut post {
