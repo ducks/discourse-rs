@@ -1,10 +1,10 @@
 {
   "user": "admin",
-  "not_yet": "a9f8c119c71 (Discourse): the seed no longer has the Uncategorized category, and AllowUncategorizedTopicsValidator refuses allow_uncategorized_topics while uncategorized_category_id names no category, so the settings fail on Rails before the case runs; the case needs the category created before its settings, and this recording is from bf55a44",
-  "settings": {
-    "allow_uncategorized_topics": true,
-    "uncategorized_category_id": 1
-  },
+  "setup": [
+    "INSERT INTO categories (id, name, name_lower, slug, color, text_color, user_id, created_at, updated_at) VALUES (1, 'Uncategorized', 'uncategorized', 'uncategorized', '0088CC', 'FFFFFF', -1, now(), now())",
+    "UPDATE site_settings SET value = '1' WHERE name = 'uncategorized_category_id'",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('allow_uncategorized_topics', 5, 't', now(), now())"
+  ],
   "requests": [
     {
       "method": "PUT",
