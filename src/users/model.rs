@@ -805,25 +805,39 @@ impl Users<'_> {
         {
             u.insert("profile_background_upload_url".into(), json!(url));
         }
-        // can_upload_profile_header? / can_upload_user_card_background?
-        for (key, setting) in [
-            (
-                "can_upload_profile_header",
-                "profile_background_allowed_groups",
-            ),
-            (
-                "can_upload_user_card_background",
-                "user_card_background_allowed_groups",
-            ),
-        ] {
-            u.insert(
-                key.into(),
-                json!(g.is_staff() || (me && g.in_setting_groups(s, setting)?)),
-            );
-        }
+        // STAFF_ONLY_SETTINGS (3a6ee0fe11b): what the viewed user may do
+        // themself, and what only staff may do for them.
+        let settings_view = if can_edit {
+            Some(self.staff_only(user, can_edit_username).await?)
+        } else {
+            None
+        };
+        let available = |setting: StaffOnlySetting| {
+            settings_view
+                .as_ref()
+                .is_some_and(|v| v.own[setting as usize] || v.staff_only.contains(&setting))
+        };
+        // can_upload_profile_header / can_upload_user_card_background:
+        // available_setting?
+        u.insert(
+            "can_upload_profile_header".into(),
+            json!(available(StaffOnlySetting::ProfileHeader)),
+        );
+        u.insert(
+            "can_upload_user_card_background".into(),
+            json!(available(StaffOnlySetting::CardBackground)),
+        );
         self.private().password_and_mcp(user, &mut u).await?;
         if g.is_staff() {
             self.private().staff_attributes(user, &mut u).await?;
+            let mut names: Vec<String> = settings_view
+                .as_ref()
+                .map(|v| v.staff_only.iter().map(|s| s.name().to_string()).collect())
+                .unwrap_or_default();
+            if let Some(v) = &settings_view {
+                names.extend(v.user_fields.iter().cloned());
+            }
+            u.insert("staff_only_settings".into(), json!(names));
         }
         // gravatar_avatar_* and custom_avatar_*: in the private block, and
         // only for those who may edit the user (Discourse de1522843ac).
@@ -900,6 +914,20 @@ impl Users<'_> {
             self.private()
                 .private_block(user, &system_avatar, &avatar_keys, &mut u)
                 .await?;
+            // can_mute_users, can_ignore_users and (for an editor)
+            // can_send_private_messages: available_setting?.
+            for (key, setting) in [
+                ("can_mute_users", StaffOnlySetting::MutedUsers),
+                ("can_ignore_users", StaffOnlySetting::IgnoredUsers),
+                (
+                    "can_send_private_messages",
+                    StaffOnlySetting::PrivateMessages,
+                ),
+            ] {
+                if u.contains_key(key) {
+                    u.insert(key.into(), json!(available(setting)));
+                }
+            }
         }
         u.insert(
             "featured_user_badge_ids".into(),
@@ -964,6 +992,20 @@ impl Users<'_> {
                 "vote_count".into(),
                 json!(
                     crate::plugins::post_voting::user_vote_count(&mut *self.conn, user.id).await?
+                ),
+            );
+        }
+        // chat's `can_chat` (3a6ee0fe11b): whether the viewed user can chat,
+        // for a viewer who can edit them.
+        if can_edit && crate::plugins::chat::enabled(self.settings)? {
+            let target = crate::session::current::SessionUser::load(&mut *self.conn, user.id)
+                .await?
+                .ok_or(crate::Unsupported("a user serialized without its row"))?;
+            let target = crate::guardian::Guardian::for_user(&mut *self.conn, &target).await?;
+            u.insert(
+                "can_chat".into(),
+                json!(
+                    crate::plugins::chat::can_chat(&mut *self.conn, self.settings, &target).await?
                 ),
             );
         }
@@ -1124,6 +1166,124 @@ impl Users<'_> {
             return Err(Unsupported("penalty reasons with markup (sanitize_staff_reason)").into());
         }
         Ok(json!(details.split('\n').next().unwrap_or_default()))
+    }
+
+    /// UserSerializer's `own_settings` and `staff_only_settings` (with
+    /// `staff_only_user_fields`) for an editor of the user.
+    /// `viewer_can_edit_username` is the viewer's can_edit_username?.
+    async fn staff_only(
+        &mut self,
+        user: &User,
+        viewer_can_edit_username: bool,
+    ) -> Result<StaffOnly, UsersError> {
+        let g = self.guardian;
+        let s = self.settings;
+        let me = g.is_me(user.id);
+        // own_settings: each check with the viewed user's own guardian.
+        let target_guardian;
+        let own_g = if me {
+            g
+        } else {
+            let target = crate::session::current::SessionUser::load(&mut *self.conn, user.id)
+                .await?
+                .ok_or(Unsupported("a user serialized without its row"))?;
+            target_guardian = crate::guardian::Guardian::for_user(&mut *self.conn, &target).await?;
+            &target_guardian
+        };
+        let target_staff = user.admin || user.moderator;
+        // Guardian#can_edit_username?(user) as the user.
+        let period = s.get("username_change_period")?.to_i();
+        let own_username = !s.get("auth_overrides_username")?.truthy()
+            && (target_staff
+                || (period > 0
+                    && user.created_at
+                        > crate::clock::now_naive() - chrono::Duration::days(period)));
+        let own = [
+            own_username,
+            target_staff || own_g.in_setting_groups(s, "profile_background_allowed_groups")?,
+            target_staff || own_g.in_setting_groups(s, "user_card_background_allowed_groups")?,
+            own_g.can_ignore_users(s)?,
+            own_g.can_mute_users(),
+            own_g.can_send_private_messages(s)?,
+        ];
+        if !g.is_staff() || me {
+            return Ok(StaffOnly {
+                own,
+                staff_only: Vec::new(),
+                user_fields: Vec::new(),
+            });
+        }
+        // The rules' checks as the viewer.
+        let viewer = [
+            viewer_can_edit_username,
+            true,
+            true,
+            g.can_ignore_users(s)?,
+            g.can_mute_users(),
+            g.can_send_private_messages(s)?,
+        ];
+        // restricted_to_staff?: the setting's groups are staff groups only.
+        let staff_groups_only = |name: &str| -> Result<bool, UsersError> {
+            Ok(s.group_ids(name)?
+                .iter()
+                .all(|id| STAFF_GROUP_IDS.contains(id)))
+        };
+        let (allow_pms, allowed_pm_users): (bool, bool) = sqlx::query_as(
+            "SELECT COALESCE(allow_private_messages, true), COALESCE(enable_allowed_pm_users, false) \
+             FROM users LEFT JOIN user_options ON user_options.user_id = users.id WHERE users.id = $1",
+        )
+        .bind(user.id)
+        .fetch_one(&mut *self.conn)
+        .await?;
+        let ignores: bool =
+            sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM ignored_users WHERE user_id = $1)")
+                .bind(user.id)
+                .fetch_one(&mut *self.conn)
+                .await?;
+        let mut staff_only = Vec::new();
+        for setting in StaffOnlySetting::ALL {
+            let restricted = match setting {
+                StaffOnlySetting::ProfileHeader => {
+                    staff_groups_only("profile_background_allowed_groups")?
+                        && user.profile_background_upload_id.is_none()
+                }
+                StaffOnlySetting::CardBackground => {
+                    staff_groups_only("user_card_background_allowed_groups")?
+                        && user.card_background_upload_id.is_none()
+                }
+                StaffOnlySetting::IgnoredUsers => {
+                    staff_groups_only("ignore_allowed_groups")? && !ignores
+                }
+                StaffOnlySetting::PrivateMessages => {
+                    staff_groups_only("personal_message_enabled_groups")?
+                        && allow_pms
+                        && !allowed_pm_users
+                }
+                StaffOnlySetting::Username | StaffOnlySetting::MutedUsers => false,
+            };
+            if restricted || own[setting as usize] || !viewer[setting as usize] {
+                continue;
+            }
+            staff_only.push(setting);
+        }
+        // staff_only_user_fields: the fields the user may not edit.
+        let user_fields = if target_staff {
+            Vec::new()
+        } else {
+            sqlx::query_scalar::<_, i32>(
+                "SELECT id FROM user_fields WHERE NOT editable ORDER BY id",
+            )
+            .fetch_all(&mut *self.conn)
+            .await?
+            .into_iter()
+            .map(|id| format!("user_field_{id}"))
+            .collect()
+        };
+        Ok(StaffOnly {
+            own,
+            staff_only,
+            user_fields,
+        })
     }
 
     async fn ignored_and_muted(&mut self, target_id: i32) -> Result<(bool, bool), UsersError> {
@@ -2123,6 +2283,52 @@ pub(crate) fn website_name(website: &str) -> Option<String> {
     }
     let host = host.strip_prefix("www.").unwrap_or(host);
     Some(format!("{host}{path}"))
+}
+
+/// `UserSerializer::STAFF_ONLY_SETTINGS`' keys, in their order.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum StaffOnlySetting {
+    Username,
+    ProfileHeader,
+    CardBackground,
+    IgnoredUsers,
+    MutedUsers,
+    PrivateMessages,
+}
+
+impl StaffOnlySetting {
+    const ALL: [StaffOnlySetting; 6] = [
+        StaffOnlySetting::Username,
+        StaffOnlySetting::ProfileHeader,
+        StaffOnlySetting::CardBackground,
+        StaffOnlySetting::IgnoredUsers,
+        StaffOnlySetting::MutedUsers,
+        StaffOnlySetting::PrivateMessages,
+    ];
+
+    fn name(self) -> &'static str {
+        match self {
+            StaffOnlySetting::Username => "username",
+            StaffOnlySetting::ProfileHeader => "profile_header",
+            StaffOnlySetting::CardBackground => "card_background",
+            StaffOnlySetting::IgnoredUsers => "ignored_users",
+            StaffOnlySetting::MutedUsers => "muted_users",
+            StaffOnlySetting::PrivateMessages => "private_messages",
+        }
+    }
+}
+
+/// `UserSerializer::STAFF_GROUP_IDS`: admins, moderators, staff.
+const STAFF_GROUP_IDS: [i64; 3] = [1, 2, 3];
+
+/// What UserSerializer works out once for an editor of the user.
+struct StaffOnly {
+    /// `own_settings`, by StaffOnlySetting.
+    own: [bool; 6],
+    /// `staff_only_settings` but the user fields.
+    staff_only: Vec<StaffOnlySetting>,
+    /// `staff_only_user_fields`
+    user_fields: Vec<String>,
 }
 
 #[cfg(test)]

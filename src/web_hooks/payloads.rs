@@ -51,6 +51,9 @@ const USER_LEFT_OUT: &[&str] = &[
     "sidebar_category_ids",
     "sidebar_tags",
     "can_pick_theme_with_custom_homepage",
+    "staff_only_settings",
+    // chat's, included with can_edit, which this serializer leaves out.
+    "can_chat",
 ];
 
 impl Payloads<'_> {
