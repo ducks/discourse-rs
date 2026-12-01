@@ -1,4 +1,5 @@
 {
+  "not_yet": "c6d1687f7df (Discourse): anonymous credentials expire on their own; deleting the master user no longer deletes its anonymous_users row; not ported",
   "user": "admin",
   "setup": [
     "UPDATE users SET moderator = TRUE WHERE id = 5",

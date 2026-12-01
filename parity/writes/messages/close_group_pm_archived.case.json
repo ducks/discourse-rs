@@ -1,4 +1,5 @@
 {
+  "not_yet": "e842334638b (Discourse): bulk notification follow-ups run after commit, and the group inbox summary for the archived group PM is no longer made in the request; not ported",
   "user": "admin",
   "setup": [
     "INSERT INTO topics (id, title, fancy_title, slug, user_id, last_post_user_id, archetype, subtype, created_at, updated_at, bumped_at, posts_count, highest_post_number, visible) VALUES (90, 'A group message the moderators received', 'A group message the moderators received', 'a-group-message-the-moderators-received', 3, 3, 'private_message', 'user_to_user', now() - interval '1 hour', now() - interval '1 hour', now() - interval '1 hour', 1, 1, true)",

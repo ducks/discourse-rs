@@ -1,4 +1,5 @@
 {
+  "not_yet": "544114173d9, 6856616718c (Discourse): registering a security key now needs a recent login with the second factor (factor management after external logins, factor scoping); not ported",
   "user": "user1",
   "setup": [
     "UPDATE users SET secure_identifier = '71ef7f3c7b45b36a6eda60bf79ff73f1dad4b59e' WHERE id = 3"
