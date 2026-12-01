@@ -20,7 +20,10 @@ async fn seed_screenshot_uploads_are_served() {
     cfg.public_dir = public.clone();
 
     let mut conn = db.pool.acquire().await.unwrap();
-    assert_eq!(ensure_screenshots(&mut conn, &cfg).await.unwrap(), 4);
+    assert_eq!(
+        ensure_screenshots(&mut conn, &cfg).await.unwrap(),
+        SCREENSHOTS.len()
+    );
     // Present files are left alone.
     assert_eq!(ensure_screenshots(&mut conn, &cfg).await.unwrap(), 0);
 
@@ -52,7 +55,12 @@ async fn seed_screenshot_uploads_are_served() {
             .await
             .unwrap();
         assert_eq!(response.status(), StatusCode::OK, "{url}");
-        assert_eq!(response.headers()[header::CONTENT_TYPE], "image/png");
+        let mime = if url.ends_with(".webp") {
+            "image/webp"
+        } else {
+            "image/png"
+        };
+        assert_eq!(response.headers()[header::CONTENT_TYPE], mime);
         let bytes = response.into_body().collect().await.unwrap().to_bytes();
         assert_eq!(bytes.len(), filesize as usize, "{url}");
         assert_eq!(&bytes[..], shot.bytes, "{url}");

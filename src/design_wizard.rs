@@ -14,7 +14,7 @@ use crate::themes::{self, Theme};
 use crate::{AppError, Unsupported};
 
 /// `Theme::CORE_THEMES`' ids.
-pub const CORE_THEMES: [i32; 2] = [-1, -2];
+pub const CORE_THEMES: [i32; 3] = [-1, -2, -3];
 const HORIZON: i32 = -2;
 /// `DesignWizard::PalettePairs::DARK_NAME_SUFFIX`
 const DARK_NAME_SUFFIX: &str = " Dark";

@@ -23,7 +23,7 @@ pub struct Screenshot {
 }
 
 /// The screenshots the core themes' about.json list, in their order.
-pub const SCREENSHOTS: [Screenshot; 4] = [
+pub const SCREENSHOTS: [Screenshot; 6] = [
     Screenshot {
         theme_id: -1,
         field: "screenshot_light",
@@ -43,6 +43,16 @@ pub const SCREENSHOTS: [Screenshot; 4] = [
         theme_id: -2,
         field: "screenshot_dark",
         bytes: include_bytes!("../../vendor/discourse/themes/horizon/screenshots/dark.png"),
+    },
+    Screenshot {
+        theme_id: -3,
+        field: "screenshot_light",
+        bytes: include_bytes!("../../vendor/discourse/themes/concord/screenshots/light.webp"),
+    },
+    Screenshot {
+        theme_id: -3,
+        field: "screenshot_dark",
+        bytes: include_bytes!("../../vendor/discourse/themes/concord/screenshots/dark.webp"),
     },
 ];
 

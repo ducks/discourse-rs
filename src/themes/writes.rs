@@ -931,7 +931,9 @@ fn translation_tree(name: &str, src: &str) -> Result<Map<String, Value>, AppErro
             return Err(Unsupported("theme translations that are not a hash (InvalidYaml)").into());
         }
     };
-    tree.remove("theme_metadata");
+    // shift_remove keeps the keys in the file's order, as the Hash does
+    // (remove would move the last key into theme_metadata's place).
+    tree.shift_remove("theme_metadata");
     let mut out = Map::new();
     out.insert(name.to_string(), Value::Object(tree));
     Ok(out)
@@ -2219,5 +2221,19 @@ mod tests {
     fn a_translation_field_names_its_locale_at_the_top() {
         assert!(translation_tree("en", "fr:\n  a: b\n").is_err());
         assert!(translation_tree("en", "").unwrap().is_empty());
+    }
+
+    #[test]
+    fn leaving_out_theme_metadata_first_keeps_the_keys_in_order() {
+        // Concord's files open with theme_metadata.
+        let data = translation_tree(
+            "en",
+            "en:\n  theme_metadata:\n    description: D\n  first: A\n  second: B\n  last: C\n",
+        )
+        .unwrap();
+        assert_eq!(
+            crate::web_hooks::to_json(&Value::Object(data)),
+            r#"{"en":{"first":"A","second":"B","last":"C"}}"#
+        );
     }
 }
