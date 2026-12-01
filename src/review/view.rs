@@ -1162,8 +1162,9 @@ fn context_question(cx: &ListContext, kind: &str, scores: &[Score], topic_id: &V
     )
 }
 
-/// `userReviewableContextQuestion`: for core approval-style types alone.
-/// With consistent answers, framed so "Yes" means there's a problem, and
+/// `userReviewableContextQuestion`: for approval-style types. Without
+/// consistent answers, core's question alone; with them, a heading naming
+/// what is approved (a plugin type's own `approval_heading`, if any), and
 /// none once resolved.
 fn user_context_question(
     p: &Page,
@@ -1172,10 +1173,14 @@ fn user_context_question(
     scores: &[Score],
     store: &Store,
 ) -> Option<String> {
-    if r["approval_style"] != true || r["type_source"] != "core" {
+    if r["approval_style"] != true {
         return None;
     }
     let consistent = p.consistent_answers;
+    let core = r["type_source"] == "core";
+    if !consistent && !core {
+        return None;
+    }
     if consistent && status != PENDING {
         return None;
     }
@@ -1184,6 +1189,18 @@ fn user_context_question(
             .iter()
             .any(|sc| sc.row["reason_type"] == "suspect_user")
     };
+    if !core {
+        let key = format!(
+            "review.types.{}.approval_heading",
+            crate::email_logs::underscore(s(&r["type"]))
+        );
+        return p
+            .cx
+            .i18n
+            .t(&key)
+            .filter(|h| !h.is_empty())
+            .map(str::to_string);
+    }
     // resolvedType: a queued post without its topic makes one.
     let queued_topic =
         s(&r["type"]) == "ReviewableQueuedPost" && store.get("topics", &r["topic_id"]).is_none();
@@ -1195,13 +1212,14 @@ fn user_context_question(
             }
             match (suspect(), consistent) {
                 (true, _) => "review.context_question.suspect_user",
-                (false, true) => "review.context_question.something_wrong_with_account",
+                (false, true) if r["signup_approval"] == true => "review.pending_account_approval",
+                (false, true) => "review.account_review",
                 (false, false) => "review.context_question.approve_user",
             }
         }
-        _ if queued_topic && consistent => "review.context_question.something_wrong_with_topic",
+        _ if queued_topic && consistent => "review.pending_topic_approval",
         _ if queued_topic => "review.context_question.approve_topic",
-        _ if consistent => "review.context_question.something_wrong_with_post",
+        _ if consistent => "review.pending_post_approval",
         _ => "review.context_question.approve_post",
     };
     Some(t(p.cx, key))
