@@ -418,6 +418,11 @@ pub async fn create(
     let mut conn = state.pool.acquire().await?;
     // The settings as the type configuration left them.
     let s = SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
+    // Category.set_permission!(guardian, @category) (fcef0c002d6).
+    let permission = match cs::GuardedCategory::load(&mut conn, id).await? {
+        Some(c) => cs::set_permission(&mut conn, &s, &guardian, &c).await?,
+        None => None,
+    };
     let json = cs::serialize(
         &mut conn,
         &cs::Cx::of(&state),
@@ -428,6 +433,7 @@ pub async fn create(
             category_setting: !reloaded,
             // The web hook payload asked has_children? (can_delete).
             has_children: hooked.then_some(false),
+            permission,
             ..Default::default()
         },
     )

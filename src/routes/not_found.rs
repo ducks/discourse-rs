@@ -157,6 +157,19 @@ pub async fn html_errors(
         crate::sidebar::Active::None,
     )
     .await?;
+    // error_page_title(status) (71e3de90b67).
+    let page_title = if error_page.is_some_and(|e| e.forbidden) {
+        state
+            .i18n
+            .t("js.errors.reasons.forbidden")
+            .unwrap_or("Access denied")
+    } else {
+        state
+            .i18n
+            .t("page_not_found.page_title")
+            .unwrap_or("Page Not Found")
+    }
+    .to_string();
     let mut crawler = Crawler::for_request(&urls, &uri, None)?;
     crawler.description = String::new();
     macro_rules! page {
@@ -169,11 +182,7 @@ pub async fn html_errors(
                 viewer: site.viewer,
                 bus_position: String::new(),
                 chrome: site.chrome,
-                page_title: state
-                    .i18n
-                    .t("page_not_found.page_title")
-                    .unwrap_or("Page Not Found")
-                    .to_string(),
+                page_title: page_title.clone(),
                 html,
             }
             .render()

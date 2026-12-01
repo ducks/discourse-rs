@@ -137,6 +137,12 @@ pub fn groups_target_allowed(def: &Definition) -> bool {
         .is_none_or(|allow| allow.iter().any(|a| a == "staff" || a == "specific_groups"))
 }
 
+/// `UpcomingChanges.logged_in_users_only?` (629244870c5): the audience is
+/// fixed to signed-in users.
+pub fn logged_in_users_only(def: &Definition) -> bool {
+    allow_enabled_for(def).is_some_and(|a| a == ["logged_in_users"])
+}
+
 /// Whether `allow_enabled_for` is exactly staff plus specific_groups (the
 /// audience must then include staff).
 pub fn staff_and_specific_groups(def: &Definition) -> bool {
@@ -191,6 +197,9 @@ pub fn group_ids_for(
             .into_iter()
             .map(|id| id as i32)
             .collect();
+    }
+    if logged_in_users_only(def) {
+        return vec![LOGGED_IN_USERS_GROUP_ID];
     }
     if def.upcoming_change == Some(ChangeStatus::Permanent) {
         return Vec::new();
@@ -264,6 +273,9 @@ pub async fn normalize_group_names(
 /// names fits `allow_enabled_for` (none is everyone, the staff group
 /// alone is staff).
 pub fn group_scope_allowed(def: &Definition, names: &[String], staff_name: &str) -> bool {
+    if logged_in_users_only(def) {
+        return names.is_empty();
+    }
     let staff = names.iter().any(|n| n == staff_name);
     if allow_enabled_for(def)
         .is_some_and(|a| a.iter().any(|t| t == "staff") && a.iter().any(|t| t == "specific_groups"))
