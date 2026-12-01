@@ -353,20 +353,7 @@ pub async fn handle_membership_request(
     let Some((user_id, _username, locale)) = user else {
         return Ok(super::search::invalid_parameters(&state, "user_id"));
     };
-    let user_locale = locale
-        .filter(|l| {
-            !l.is_empty()
-                && req
-                    .settings
-                    .get("allow_user_locale")
-                    .is_ok_and(|v| v.truthy())
-        })
-        .unwrap_or_else(|| {
-            req.settings
-                .get("default_locale")
-                .map(|v| v.to_s())
-                .unwrap_or_default()
-        });
+    let user_locale = req.settings.effective_locale(locale.as_deref())?;
     if user_locale != "en" {
         return Err(Unsupported("membership request messages in other locales").into());
     }

@@ -141,7 +141,6 @@ const CUSTOM_VALIDATIONS: &[&str] = &[
     "allow_all_users_to_flag_illegal_content",
     "allow_likes_in_anonymous_mode",
     "backup_location",
-    "enable_local_logins",
     "enable_page_publishing",
     "enable_s3_uploads",
     "enforce_second_factor",

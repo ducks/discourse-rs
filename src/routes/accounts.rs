@@ -638,6 +638,12 @@ pub async fn password_reset_update(
             }
         }
     }
+    // revoke_connected_apps_on_password_change (5d5dbbf86a7) is not ported.
+    if crate::ruby::cast_boolean(params::string(&p, "revoke_connected_apps").as_deref())
+        == Some(true)
+    {
+        return Err(crate::Unsupported("revoking connected apps with a password reset").into());
+    }
     let password = params::string(&p, "password").unwrap_or_default();
     if password.trim().is_empty() || password.chars().count() > 200 {
         errors.push(("password", "Password"));
@@ -778,8 +784,19 @@ pub async fn password_reset_update(
         || owner.approved
         || !settings.get("must_approve_users")?.truthy();
     let mut cookies = Vec::new();
-    let message = if can_access {
-        let ip = crate::remote_ip::remote_ip(&headers, peer)?;
+    let ip = crate::remote_ip::remote_ip(&headers, peer)?;
+    // An admin outside the IP allowlist is refused the logon
+    // (3b829579941), the reset still done.
+    let mut login_error: Option<String> = None;
+    let message = if !can_access {
+        "password_reset.success_unapproved"
+    } else if crate::accounts::block_admin_login(&mut tx, &settings, owner.admin, &ip).await? {
+        login_error = state.i18n.t_with(
+            "login.admin_not_allowed_from_ip_address",
+            &[("username", owner.username.as_str())],
+        );
+        "password_reset.success_unapproved"
+    } else {
         let user_agent = headers
             .get(header::USER_AGENT)
             .and_then(|v| v.to_str().ok())
@@ -831,17 +848,12 @@ pub async fn password_reset_update(
             &unhashed,
         )?);
         "password_reset.success"
-    } else {
-        "password_reset.success_unapproved"
     };
-    // Wizard.user_requires_completion?: the first admin goes to the wizard.
-    let redirect_to = if crate::wizard::requires_completion(
-        &mut tx,
-        &state.site_setting_defs,
-        &settings,
-        user_id,
-    )
-    .await?
+    // Wizard.user_requires_completion?: the first admin goes to the wizard,
+    // unless refused the logon.
+    let redirect_to = if login_error.is_none()
+        && crate::wizard::requires_completion(&mut tx, &state.site_setting_defs, &settings, user_id)
+            .await?
     {
         Some(format!(
             "{}/wizard",
@@ -858,6 +870,7 @@ pub async fn password_reset_update(
             "success": true,
             "message": state.i18n.t(message).unwrap_or(""),
             "requires_approval": !can_access,
+            "login_error": login_error,
             "redirect_to": redirect_to,
         })),
     )
@@ -1230,20 +1243,19 @@ pub async fn create_user(
                 .await?;
             crate::session::server::delete(&mut tx, &session_id, HONEYPOT_KEY).await?;
             crate::session::server::delete(&mut tx, &session_id, CHALLENGE_KEY).await?;
-            // The request's I18n.locale: the acting user's own under
-            // allow_user_locale (an API request's key user).
+            // The request's I18n.locale: the acting user's effective_locale
+            // (an API request's key user) when it is their own.
             let mut own_locale: Option<String> = None;
-            if let Some(acting) = guardian.user_id()
-                && settings.get("allow_user_locale")?.truthy()
-            {
-                own_locale = sqlx::query_scalar::<_, Option<String>>(
+            if let Some(acting) = guardian.user_id() {
+                let own = sqlx::query_scalar::<_, Option<String>>(
                     "SELECT locale FROM users WHERE id = $1",
                 )
                 .bind(acting)
                 .fetch_optional(&mut *tx)
                 .await?
-                .flatten()
-                .filter(|l| !l.is_empty());
+                .flatten();
+                let effective = settings.effective_locale(own.as_deref())?;
+                own_locale = own.filter(|l| *l == effective);
             }
             let message = match own_locale.as_deref() {
                 Some(l) => state.i18n.locale(l).t("login.active"),

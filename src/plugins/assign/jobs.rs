@@ -207,10 +207,7 @@ async fn create_notification(
         .await?;
         // PostAlerter.create_notification_alert: nothing for a suspended user.
         if !suspended {
-            let locale = match locale.filter(|l| !l.is_empty()) {
-                Some(l) if settings.get("allow_user_locale")?.truthy() => l,
-                _ => settings.get("default_locale")?.to_s(),
-            };
+            let locale = settings.effective_locale(locale.as_deref())?;
             let excerpt = state
                 .i18n
                 .locale(&locale)

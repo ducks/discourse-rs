@@ -817,7 +817,7 @@ async fn revise_owner(
         crate::jobs::enqueue(
             &mut *conn,
             "post_alert",
-            json!({"post_id": post.id, "added_mentions": []}),
+            json!({"post_id": post.id, "added_mentions": [], "editor_id": editor_user.id}),
         )
         .await?;
     }

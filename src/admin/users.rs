@@ -73,6 +73,7 @@ pub(crate) struct Row {
     pub suspended_till: Option<NaiveDateTime>,
     pub silenced_till: Option<NaiveDateTime>,
     pub staged: bool,
+    pub interactive_bot: bool,
     pub time_read: Option<i32>,
     pub days_visited: Option<i32>,
     pub posts_read_count: Option<i32>,
@@ -408,7 +409,7 @@ pub async fn list(
 pub(crate) const ROW_SELECT: &str = "SELECT users.id, users.username, users.name, users.uploaded_avatar_id, \
     users.active, users.admin, users.moderator, users.last_seen_at, users.last_emailed_at, users.created_at, \
     users.trust_level, users.manual_locked_trust_level, users.title, users.approved, users.suspended_at, \
-    users.suspended_till, users.silenced_till, users.staged, user_stats.time_read, user_stats.days_visited, \
+    users.suspended_till, users.silenced_till, users.staged, users.interactive_bot, user_stats.time_read, user_stats.days_visited, \
     user_stats.posts_read_count, user_stats.topics_entered, user_stats.post_count, user_stats.topic_count, \
     user_stats.first_post_created_at, \
     (EXISTS (SELECT 1 FROM user_second_factors f WHERE f.user_id = users.id AND f.method = 1 AND f.enabled) \
@@ -550,6 +551,10 @@ pub(crate) async fn entry(
     }
     if let Some(reason) = &opts.suspend_reason {
         u.insert("suspend_reason".into(), reason.clone());
+    }
+    // include_interactive_bot?: object.bot? (d51d71902f6).
+    if r.id <= 0 {
+        u.insert("interactive_bot".into(), json!(r.interactive_bot));
     }
     u.insert("days_visited".into(), json!(r.days_visited));
     u.insert("posts_read_count".into(), json!(r.posts_read_count));

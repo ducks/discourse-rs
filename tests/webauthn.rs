@@ -736,7 +736,9 @@ async fn the_2fa_page_offers_security_keys() {
         .await;
     let body = reply.json();
     assert_eq!(body["security_keys_enabled"], true, "{body}");
-    assert_eq!(body["passkeys_enabled"], false);
+    // allow_passkeys_for_2fa is on by default since 544114173d9, and the
+    // challenge allows passkeys: user1's passkey is offered too.
+    assert_eq!(body["passkeys_enabled"], true);
     assert_eq!(
         body["allowed_credential_ids"],
         json!([r["security_key"]["row"]["credential_id"]])

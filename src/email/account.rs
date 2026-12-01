@@ -115,12 +115,7 @@ async fn recipient(
     .bind(user_id)
     .fetch_one(&mut *conn)
     .await?;
-    let default_locale = s.get("default_locale")?.to_s();
-    if locale
-        .as_deref()
-        .is_some_and(|l| !l.is_empty() && l != default_locale)
-        && s.get("allow_user_locale")?.truthy()
-    {
+    if s.effective_locale(locale.as_deref())? != s.get("default_locale")?.to_s() {
         return Err(Unsupported("account emails in a user's own locale").into());
     }
     let to = email.ok_or(Unsupported("a recipient without an email"))?;

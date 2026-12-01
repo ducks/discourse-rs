@@ -987,7 +987,7 @@ pub async fn finish(
         crate::jobs::enqueue(
             &mut *conn,
             "post_alert",
-            json!({"post_id": post.id, "added_mentions": []}),
+            json!({"post_id": post.id, "added_mentions": [], "editor_id": p.editor_id}),
         )
         .await?;
     }

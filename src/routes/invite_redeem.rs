@@ -541,6 +541,7 @@ pub(crate) async fn create_staged_user(
             admin: false,
             moderator: false,
             staged: true,
+            interactive_bot: false,
             custom_fields: &[],
         },
     )
@@ -708,6 +709,7 @@ async fn create_user_from_invite(
             admin: false,
             moderator,
             staged: false,
+            interactive_bot: false,
             custom_fields: &custom_fields,
         },
     )

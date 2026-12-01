@@ -86,7 +86,17 @@ pub async fn show(
                     .cloned()
                     .unwrap_or(json!([])),
             );
-            if enabled.security_keys || enabled.passkeys {
+            // passkeys_for_2fa: the challenge allows passkeys and the user
+            // has one available.
+            let passkeys_for_2fa = enabled.passkeys
+                && challenge
+                    .get("allowed_methods")
+                    .and_then(Value::as_array)
+                    .is_some_and(|m| {
+                        m.iter()
+                            .any(|v| v.as_i64() == Some(crate::second_factor::PASSKEY))
+                    });
+            if enabled.security_keys || passkeys_for_2fa {
                 crate::webauthn::stage_challenge(&mut conn, &session_id, Some(user_id)).await?;
                 json.extend(
                     crate::webauthn::allowed_credentials(
@@ -94,13 +104,13 @@ pub async fn show(
                         &session_id,
                         user_id,
                         &enabled,
-                        enabled.passkeys,
+                        passkeys_for_2fa,
                     )
                     .await?,
                 );
             }
             json.insert("security_keys_enabled".into(), json!(enabled.security_keys));
-            json.insert("passkeys_enabled".into(), json!(enabled.passkeys));
+            json.insert("passkeys_enabled".into(), json!(passkeys_for_2fa));
             if let Some(description) = challenge.get("description") {
                 json.insert("description".into(), description.clone());
             }

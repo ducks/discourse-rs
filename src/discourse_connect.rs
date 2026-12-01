@@ -668,9 +668,9 @@ pub async fn lookup_or_create_user(
     }
     let mut new_locale: Option<String> = None;
     if sso.flag("locale_force_update").unwrap_or(false)
-        && s.get("allow_user_locale")?.truthy()
+        && s.allow_user_locale()?
         && let Some(locale) = sso.present("locale")
-        && valid_locale(locale)
+        && s.user_locale_allowed(locale)?
     {
         new_locale = Some(locale.to_string());
     }
@@ -870,11 +870,6 @@ pub async fn lookup_or_create_user(
 
     apply_group_rules(conn, cx, sso, user_id).await?;
     Ok(Ok(user_id))
-}
-
-/// `LocaleSiteSetting.valid_value?`
-fn valid_locale(locale: &str) -> bool {
-    crate::themes::locale_available(locale)
 }
 
 /// `user_profile.bio_raw = bio; user_profile.save!`: cooked before the
@@ -1252,10 +1247,10 @@ async fn match_email_or_create_user(
         }
         let name = resolve_name(s, sso);
         let username = resolve_username(conn, cx, sso).await?;
-        let locale = sso
-            .present("locale")
-            .filter(|l| valid_locale(l))
-            .filter(|_| s.get("allow_user_locale").is_ok_and(|v| v.truthy()));
+        let locale = match sso.present("locale") {
+            Some(l) if s.allow_user_locale()? && s.user_locale_allowed(l)? => Some(l),
+            _ => None,
+        };
         if s.get("must_approve_users")?.truthy() {
             return Err(Unsupported(
                 "approving users created by DiscourseConnect (can_auto_approve_user?)",
@@ -1280,6 +1275,7 @@ async fn match_email_or_create_user(
                 admin: false,
                 moderator: false,
                 staged: false,
+                interactive_bot: false,
                 locale,
                 ip,
                 custom_fields: &[],

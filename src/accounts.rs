@@ -395,3 +395,16 @@ pub async fn update_timezone_if_missing(
         .await?;
     Ok(())
 }
+
+/// `User#has_connected_apps?`: an active user API key (unrevoked and
+/// unexpired) or an unrevoked MCP authorization.
+pub async fn has_connected_apps(conn: &mut PgConnection, user_id: i32) -> Result<bool, AppError> {
+    Ok(sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM user_api_keys WHERE user_id = $1 AND revoked_at IS NULL \
+                          AND (expires_at IS NULL OR expires_at > now())) \
+             OR EXISTS (SELECT 1 FROM mcp_oauth_authorizations WHERE user_id = $1 AND revoked_at IS NULL)",
+    )
+    .bind(user_id)
+    .fetch_one(conn)
+    .await?)
+}

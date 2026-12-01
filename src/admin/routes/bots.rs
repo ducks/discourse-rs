@@ -2,7 +2,7 @@
 //! /admin/users/bots/new, StaffConstraint then ensure_admin) and
 //! `create_bot` (POST /admin/users/bots, AdminConstraint) running
 //! User::CreateBot: its contract, BotUser's reserved id, the account and its
-//! audit log, chat's `chat_discoverable` creation param, and an optional
+//! audit log (with `interactive_bot`, d51d71902f6), and an optional
 //! API key for the bot.
 
 use axum::Json;
@@ -137,8 +137,8 @@ struct Contract {
     name: Option<String>,
     username: String,
     trust_level: i32,
-    /// `chat_discoverable`, when given.
-    chat_discoverable: Option<Value>,
+    /// `attribute :interactive_bot, :boolean, default: false`
+    interactive_bot: bool,
     api_key: Option<KeyContract>,
 }
 
@@ -212,7 +212,10 @@ fn contract(
         name,
         username: username.unwrap_or_default(),
         trust_level: trust_level.unwrap_or_default() as i32,
-        chat_discoverable: bot.get("chat_discoverable").cloned(),
+        interactive_bot: bot
+            .get("interactive_bot")
+            .and_then(cast_boolean)
+            .unwrap_or(false),
         api_key,
     }))
 }
@@ -374,7 +377,8 @@ pub(crate) async fn create_bot(
     {
         return Ok(limit.into_response(&state.i18n));
     }
-    // `params.expect(bot: %i[name username trust_level] + plugin params)`:
+    // `params.expect(bot: %i[name username trust_level interactive_bot] +
+    // plugin params)` (chat registers none since d51d71902f6):
     // a hash with a permitted scalar, else ParameterMissing.
     let bot: Map<String, Value> = match p.get("bot") {
         Some(Value::Object(m)) => m
@@ -382,7 +386,7 @@ pub(crate) async fn create_bot(
             .filter(|(k, v)| {
                 matches!(
                     k.as_str(),
-                    "name" | "username" | "trust_level" | "chat_discoverable"
+                    "name" | "username" | "trust_level" | "interactive_bot"
                 ) && scalar(v)
             })
             .map(|(k, v)| (k.clone(), v.clone()))
@@ -472,6 +476,7 @@ pub(crate) async fn create_bot(
             admin: false,
             moderator: false,
             staged: false,
+            interactive_bot: c.interactive_bot,
             locale: None,
             ip: None,
             custom_fields: &[],
@@ -488,24 +493,13 @@ pub(crate) async fn create_bot(
     .bind(actor)
     .bind(user_id)
     .bind(&c.username)
-    .bind(format!("trust_level: {}", c.trust_level))
+    .bind(format!(
+        "trust_level: {}\ninteractive_bot: {}",
+        c.trust_level, c.interactive_bot
+    ))
     .bind(crate::staff_action_logs::admin_only("create_bot", &s)?)
     .execute(&mut *tx)
     .await?;
-    // apply_plugin_params: chat's register_bot_creation_param, while the
-    // plugin is enabled.
-    if let Some(v) = &c.chat_discoverable
-        && crate::plugins::chat::enabled(&s)?
-        && cast_boolean(v) == Some(true)
-    {
-        sqlx::query(
-            "INSERT INTO chat_discoverable_bots (user_id, created_at, updated_at) \
-             VALUES ($1, now(), now())",
-        )
-        .bind(user_id)
-        .execute(&mut *tx)
-        .await?;
-    }
     let key = match key_plan {
         Some((description, mode, scopes)) => Some(
             super::api_keys::insert(

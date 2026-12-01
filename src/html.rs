@@ -1212,17 +1212,13 @@ impl Site {
             // request's I18n.locale) gets the `_rtl` targets, flipped by
             // Rtlcss.
             let mut locale = settings.get("default_locale")?.to_s();
-            if let Some(user) = guardian.user()
-                && settings.get("allow_user_locale")?.truthy()
-            {
+            if let Some(user) = guardian.user() {
                 let own: Option<Option<String>> =
                     sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
                         .bind(user.id)
                         .fetch_optional(&mut *conn)
                         .await?;
-                if let Some(own) = own.flatten().filter(|l| !l.is_empty()) {
-                    locale = own;
-                }
+                locale = settings.effective_locale(own.flatten().as_deref())?;
             }
             let rtl = matches!(locale.as_str(), "ar" | "fa_IR" | "he" | "ug" | "ur");
             self.chrome.theme_stylesheets = crate::stylesheet::manager::link_tags_at(
@@ -1285,19 +1281,15 @@ impl Site {
             };
             // configureMoment's locale (crate::moment_locale), when it has
             // more than the formats: the request's I18n.locale, the
-            // member's own under allow_user_locale (effective_locale).
+            // member's own (effective_locale).
             let mut locale = settings.get("default_locale")?.to_s();
-            if let Some(user) = guardian.user()
-                && settings.get("allow_user_locale")?.truthy()
-            {
+            if let Some(user) = guardian.user() {
                 let own: Option<Option<String>> =
                     sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
                         .bind(user.id)
                         .fetch_optional(&mut *conn)
                         .await?;
-                if let Some(own) = own.flatten().filter(|l| !l.is_empty()) {
-                    locale = own;
-                }
+                locale = settings.effective_locale(own.flatten().as_deref())?;
             }
             let moment_locale = if crate::moment_locale::has_files(&locale) {
                 crate::moment_locale::url(&self.base_path, &locale, &state.i18n)

@@ -1050,7 +1050,7 @@ pub async fn revise_with(
         crate::jobs::enqueue(
             &mut tx,
             "post_alert",
-            json!({"post_id": post.id, "added_mentions": added_mentions}),
+            json!({"post_id": post.id, "added_mentions": added_mentions, "editor_id": editor_user.id}),
         )
         .await?;
     }

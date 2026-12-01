@@ -133,8 +133,19 @@ pub fn render(p: &Prefs, i: &Interface) -> Result<(String, Map<String, Value>), 
     ));
 
     let mut fields_locale = false;
-    if p.setting("allow_user_locale")? {
-        // siteSettings.available_locales: LocaleSiteSetting.values.
+    if p.s.allow_user_locale()? {
+        // availableInterfaceLocales: siteSettings.available_locales
+        // (LocaleSiteSetting.values), all of them for `all`, else the
+        // allowed ones, the site's default and the user's current locale.
+        let allowed = p.s.get("allowed_user_locales")?.to_s();
+        let default = p.s.get("default_locale")?.to_s();
+        let current = u["locale"].as_str().unwrap_or_default();
+        let offered = |value: &str| {
+            allowed == "all"
+                || value == default
+                || value == current
+                || allowed.split('|').any(|l| !l.is_empty() && l == value)
+        };
         let rows: Vec<(String, String)> = crate::setting_enums::recorded("default_locale")
             .and_then(|r| r.get("valid_values"))
             .and_then(Value::as_array)
@@ -146,6 +157,7 @@ pub fn render(p: &Prefs, i: &Interface) -> Result<(String, Map<String, Value>), 
                     v.get("name")?.as_str()?.to_string(),
                 ))
             })
+            .filter(|(value, _)| offered(value))
             .collect();
         out.push_str(&format!(
             "<div class=\"control-group pref-locale\" data-setting-name=\"user-locale\"><label class=\"control-label\" for=\"locale-selector\">{}</label><div class=\"controls\">{}</div><div class=\"instructions\">{}</div></div>",
