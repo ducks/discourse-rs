@@ -13,13 +13,13 @@
       }
     }
   ],
-  "started_at": "2026-11-24T01:23:07.170523",
-  "transaction_started_at": "2026-11-24T01:23:06.055056",
+  "started_at": "2026-11-30T20:31:44.453463",
+  "transaction_started_at": "2026-11-30T20:31:42.707278",
   "responses": [
     {
       "status": 200,
       "body": {
-        "id": 36,
+        "id": 38,
         "url": "//localhost:3042/uploads/default/original/1X/fc0fb5da9fe7e6045901b911b0b3072efdcb82ae.png",
         "original_filename": "small.png",
         "filesize": 38869,
@@ -41,6 +41,20 @@
     "optimized_images": {
       "inserted": [
         {
+          "id": 51,
+          "url": "/uploads/default/optimized/1X/fc0fb5da9fe7e6045901b911b0b3072efdcb82ae_2_288x288.png",
+          "etag": null,
+          "sha1": "fc0fb5da9fe7e6045901b911b0b3072efdcb82ae",
+          "width": 288,
+          "height": 288,
+          "version": 2,
+          "filesize": 38869,
+          "extension": ".png",
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:46.036111",
+          "updated_at": "2026-11-30T20:31:46.039767"
+        },
+        {
           "id": 46,
           "url": "/uploads/default/optimized/1X/fc0fb5da9fe7e6045901b911b0b3072efdcb82ae_2_24x24.png",
           "etag": null,
@@ -50,9 +64,9 @@
           "version": 2,
           "filesize": 1196,
           "extension": ".png",
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:08.156288",
-          "updated_at": "2026-11-24T01:23:08.160657"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:45.171374",
+          "updated_at": "2026-11-30T20:31:45.174963"
         },
         {
           "id": 47,
@@ -64,9 +78,9 @@
           "version": 2,
           "filesize": 2597,
           "extension": ".png",
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:08.292706",
-          "updated_at": "2026-11-24T01:23:08.296436"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:45.219931",
+          "updated_at": "2026-11-30T20:31:45.223269"
         },
         {
           "id": 48,
@@ -78,9 +92,9 @@
           "version": 2,
           "filesize": 3855,
           "extension": ".png",
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:08.429159",
-          "updated_at": "2026-11-24T01:23:08.434644"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:45.333251",
+          "updated_at": "2026-11-30T20:31:45.33638"
         },
         {
           "id": 49,
@@ -92,9 +106,9 @@
           "version": 2,
           "filesize": 5506,
           "extension": ".png",
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:08.614567",
-          "updated_at": "2026-11-24T01:23:08.61877"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:45.396665",
+          "updated_at": "2026-11-30T20:31:45.399981"
         },
         {
           "id": 50,
@@ -106,23 +120,9 @@
           "version": 2,
           "filesize": 10050,
           "extension": ".png",
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:08.874886",
-          "updated_at": "2026-11-24T01:23:08.879289"
-        },
-        {
-          "id": 51,
-          "url": "/uploads/default/optimized/1X/fc0fb5da9fe7e6045901b911b0b3072efdcb82ae_2_288x288.png",
-          "etag": null,
-          "sha1": "fc0fb5da9fe7e6045901b911b0b3072efdcb82ae",
-          "width": 288,
-          "height": 288,
-          "version": 2,
-          "filesize": 38869,
-          "extension": ".png",
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:09.644625",
-          "updated_at": "2026-11-24T01:23:09.649394"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:45.50126",
+          "updated_at": "2026-11-30T20:31:45.504246"
         }
       ],
       "deleted": [],
@@ -131,7 +131,7 @@
     "uploads": {
       "inserted": [
         {
-          "id": 36,
+          "id": 38,
           "url": "/uploads/default/original/1X/fc0fb5da9fe7e6045901b911b0b3072efdcb82ae.png",
           "etag": null,
           "sha1": "fc0fb5da9fe7e6045901b911b0b3072efdcb82ae",
@@ -143,8 +143,8 @@
           "animated": false,
           "filesize": 38869,
           "extension": "png",
-          "created_at": "2026-11-24T01:23:08.078363",
-          "updated_at": "2026-11-24T01:23:08.084123",
+          "created_at": "2026-11-30T20:31:45.108614",
+          "updated_at": "2026-11-30T20:31:45.112498",
           "retain_hours": null,
           "original_sha1": null,
           "dominant_color": "365152",
@@ -170,29 +170,29 @@
             "seen_at": null,
             "user_id": 5,
             "client_ip": "127.0.0.1",
-            "auth_token": "8PGrYD972DUuOjHV7mmELT+fZ6s=",
-            "created_at": "2026-11-24T01:23:06.475275",
-            "rotated_at": "2026-11-24T01:23:06.47396",
-            "updated_at": "2026-11-24T01:23:06.475275",
+            "auth_token": "wzBqSjhgQz37C9bxAc90/7Rb8sg=",
+            "created_at": "2026-11-30T20:31:43.283192",
+            "rotated_at": "2026-11-30T20:31:43.268804",
+            "updated_at": "2026-11-30T20:31:43.283192",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "8PGrYD972DUuOjHV7mmELT+fZ6s=",
+            "prev_auth_token": "wzBqSjhgQz37C9bxAc90/7Rb8sg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-24T01:23:07.182436",
+            "seen_at": "2026-11-30T20:31:44.467767",
             "user_id": 5,
             "client_ip": "127.0.0.1",
-            "auth_token": "8PGrYD972DUuOjHV7mmELT+fZ6s=",
-            "created_at": "2026-11-24T01:23:06.475275",
-            "rotated_at": "2026-11-24T01:23:06.47396",
-            "updated_at": "2026-11-24T01:23:06.475275",
+            "auth_token": "wzBqSjhgQz37C9bxAc90/7Rb8sg=",
+            "created_at": "2026-11-30T20:31:43.283192",
+            "rotated_at": "2026-11-30T20:31:43.268804",
+            "updated_at": "2026-11-30T20:31:43.283192",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "8PGrYD972DUuOjHV7mmELT+fZ6s=",
+            "prev_auth_token": "wzBqSjhgQz37C9bxAc90/7Rb8sg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -203,10 +203,10 @@
     "user_uploads": {
       "inserted": [
         {
-          "id": 36,
+          "id": 38,
           "user_id": 5,
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:08.093431"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:45.117893"
         }
       ],
       "deleted": [],
@@ -217,19 +217,19 @@
     [
       "create_avatar_thumbnails",
       {
-        "upload_id": 36
+        "upload_id": 38
       }
     ]
   ],
   "next_ids": {
     "optimized_images": 46,
-    "uploads": 36,
-    "user_uploads": 36
+    "uploads": 38,
+    "user_uploads": 38
   },
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "1fc356b2ca92d940ee4bed9507722ac19667602a0358973bc960375f18c0a7df",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

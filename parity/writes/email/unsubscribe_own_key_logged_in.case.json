@@ -1,4 +1,5 @@
 {
+  "not_yet": "ac77474119d (Discourse): the server-rendered pages (unsubscribe, invites, confirm admin, backup download, DiscourseConnect and OAuth failures) moved to the simple-page layout with new markup and sentence-cased strings; not ported",
   "user": "user0",
   "setup": [
     "INSERT INTO unsubscribe_keys (key, user_id, unsubscribe_key_type, topic_id, post_id, created_at, updated_at) VALUES ('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 2, 'digest', NULL, NULL, now(), now())"

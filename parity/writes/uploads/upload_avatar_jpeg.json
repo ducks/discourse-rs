@@ -13,13 +13,13 @@
       }
     }
   ],
-  "started_at": "2026-11-24T01:23:14.361773",
-  "transaction_started_at": "2026-11-24T01:23:13.09904",
+  "started_at": "2026-11-30T20:31:50.142988",
+  "transaction_started_at": "2026-11-30T20:31:49.188996",
   "responses": [
     {
       "status": 200,
       "body": {
-        "id": 36,
+        "id": 38,
         "url": "//localhost:3042/uploads/default/original/1X/af7e96e7c48ffd3b7ac078f15ddc2368085514be.jpeg",
         "original_filename": "photo.jpg",
         "filesize": 29253,
@@ -50,9 +50,9 @@
           "version": 2,
           "filesize": 769,
           "extension": ".jpeg",
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:14.551813",
-          "updated_at": "2026-11-24T01:23:14.557041"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:50.289423",
+          "updated_at": "2026-11-30T20:31:50.292619"
         },
         {
           "id": 47,
@@ -64,9 +64,9 @@
           "version": 2,
           "filesize": 1772,
           "extension": ".jpeg",
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:14.593281",
-          "updated_at": "2026-11-24T01:23:14.597756"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:50.323204",
+          "updated_at": "2026-11-30T20:31:50.326391"
         },
         {
           "id": 48,
@@ -78,9 +78,9 @@
           "version": 2,
           "filesize": 3121,
           "extension": ".jpeg",
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:14.632854",
-          "updated_at": "2026-11-24T01:23:14.637261"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:50.358212",
+          "updated_at": "2026-11-30T20:31:50.361611"
         },
         {
           "id": 49,
@@ -92,9 +92,9 @@
           "version": 2,
           "filesize": 4985,
           "extension": ".jpeg",
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:14.675927",
-          "updated_at": "2026-11-24T01:23:14.679367"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:50.395267",
+          "updated_at": "2026-11-30T20:31:50.399609"
         },
         {
           "id": 50,
@@ -106,9 +106,9 @@
           "version": 2,
           "filesize": 9205,
           "extension": ".jpeg",
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:14.716218",
-          "updated_at": "2026-11-24T01:23:14.720546"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:50.433846",
+          "updated_at": "2026-11-30T20:31:50.437354"
         },
         {
           "id": 51,
@@ -120,9 +120,9 @@
           "version": 2,
           "filesize": 28500,
           "extension": ".jpeg",
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:14.761451",
-          "updated_at": "2026-11-24T01:23:14.765687"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:50.473428",
+          "updated_at": "2026-11-30T20:31:50.476744"
         }
       ],
       "deleted": [],
@@ -131,7 +131,7 @@
     "uploads": {
       "inserted": [
         {
-          "id": 36,
+          "id": 38,
           "url": "/uploads/default/original/1X/af7e96e7c48ffd3b7ac078f15ddc2368085514be.jpeg",
           "etag": null,
           "sha1": "af7e96e7c48ffd3b7ac078f15ddc2368085514be",
@@ -143,8 +143,8 @@
           "animated": false,
           "filesize": 29253,
           "extension": "jpeg",
-          "created_at": "2026-11-24T01:23:14.490091",
-          "updated_at": "2026-11-24T01:23:14.496122",
+          "created_at": "2026-11-30T20:31:50.245416",
+          "updated_at": "2026-11-30T20:31:50.248716",
           "retain_hours": null,
           "original_sha1": null,
           "dominant_color": "434A51",
@@ -170,29 +170,29 @@
             "seen_at": null,
             "user_id": 5,
             "client_ip": "127.0.0.1",
-            "auth_token": "Oib5O6jh1Tvhte0eIVFeZenArzc=",
-            "created_at": "2026-11-24T01:23:13.492083",
-            "rotated_at": "2026-11-24T01:23:13.490769",
-            "updated_at": "2026-11-24T01:23:13.492083",
+            "auth_token": "fM+/6mBWgsf5rO0mNDDA7I/T1e0=",
+            "created_at": "2026-11-30T20:31:49.605121",
+            "rotated_at": "2026-11-30T20:31:49.60434",
+            "updated_at": "2026-11-30T20:31:49.605121",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Oib5O6jh1Tvhte0eIVFeZenArzc=",
+            "prev_auth_token": "fM+/6mBWgsf5rO0mNDDA7I/T1e0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-24T01:23:14.377304",
+            "seen_at": "2026-11-30T20:31:50.157066",
             "user_id": 5,
             "client_ip": "127.0.0.1",
-            "auth_token": "Oib5O6jh1Tvhte0eIVFeZenArzc=",
-            "created_at": "2026-11-24T01:23:13.492083",
-            "rotated_at": "2026-11-24T01:23:13.490769",
-            "updated_at": "2026-11-24T01:23:13.492083",
+            "auth_token": "fM+/6mBWgsf5rO0mNDDA7I/T1e0=",
+            "created_at": "2026-11-30T20:31:49.605121",
+            "rotated_at": "2026-11-30T20:31:49.60434",
+            "updated_at": "2026-11-30T20:31:49.605121",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Oib5O6jh1Tvhte0eIVFeZenArzc=",
+            "prev_auth_token": "fM+/6mBWgsf5rO0mNDDA7I/T1e0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -203,10 +203,10 @@
     "user_uploads": {
       "inserted": [
         {
-          "id": 36,
+          "id": 38,
           "user_id": 5,
-          "upload_id": 36,
-          "created_at": "2026-11-24T01:23:14.502759"
+          "upload_id": 38,
+          "created_at": "2026-11-30T20:31:50.252935"
         }
       ],
       "deleted": [],
@@ -217,19 +217,19 @@
     [
       "create_avatar_thumbnails",
       {
-        "upload_id": 36
+        "upload_id": 38
       }
     ]
   ],
   "next_ids": {
     "optimized_images": 46,
-    "uploads": 36,
-    "user_uploads": 36
+    "uploads": 38,
+    "user_uploads": 38
   },
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "abc4d102c1884edfb7b0abf3be2bcf7980dff998ec8361f3a2bcdaf0df9c3b6e",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

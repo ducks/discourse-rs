@@ -453,6 +453,20 @@ pub async fn create(
     if password_error.is_some() {
         return Err(Unsupported("signup validation errors other than the username").into());
     }
+    // validate :locale_is_allowed (6cdb3b0eb50), on the locale saved below.
+    let locale = if s.api {
+        s.locale
+    } else {
+        Some(s.locale.filter(|l| !l.is_empty()).unwrap_or("en"))
+    };
+    if !settings.locale_allowed(locale)? {
+        errors.push((
+            "locale",
+            i18n.t("errors.messages.invalid")
+                .unwrap_or("is invalid")
+                .to_string(),
+        ));
+    }
     // validates :validatable_user_fields_values, watched_words: true (an
     // error on the base), then before_save :apply_watched_words.
     if let Err(message) =
@@ -514,12 +528,9 @@ pub async fn create(
             admin: false,
             moderator: false,
             staged: s.staged,
+            interactive_bot: false,
             // `params[:locale] ||= I18n.locale unless current_user`
-            locale: if s.api {
-                s.locale
-            } else {
-                Some(s.locale.filter(|l| !l.is_empty()).unwrap_or("en"))
-            },
+            locale,
             ip: Some(s.ip),
             custom_fields: &custom_fields,
         },
@@ -641,6 +652,8 @@ pub struct NewUser<'a> {
     pub admin: bool,
     pub moderator: bool,
     pub staged: bool,
+    /// `interactive_bot` (d51d71902f6): a bot that gets notified of posts.
+    pub interactive_bot: bool,
     pub locale: Option<&'a str>,
     /// `ip_address` and `registration_ip_address`.
     pub ip: Option<&'a str>,
@@ -665,9 +678,9 @@ pub async fn insert_user(
     let trust_level = u.trust_level;
     let user_id: i32 = sqlx::query_scalar(
         "INSERT INTO users (id, username, username_lower, name, active, approved, approved_by_id, approved_at, \
-                            moderator, staged, trust_level, ip_address, registration_ip_address, locale, admin, created_at, updated_at) \
+                            moderator, staged, trust_level, ip_address, registration_ip_address, locale, admin, interactive_bot, created_at, updated_at) \
          VALUES (COALESCE($12, nextval('users_id_seq')::int), $1, $2, $3, $4, $5, CASE WHEN $5 THEN COALESCE($13, -1) END, CASE WHEN $5 THEN clock_timestamp() END, \
-                 $6, $10, $7, $8::inet, $8::inet, $9, $11, clock_timestamp(), clock_timestamp()) \
+                 $6, $10, $7, $8::inet, $8::inet, $9, $11, $14, clock_timestamp(), clock_timestamp()) \
          RETURNING id",
     )
     .bind(u.username)
@@ -683,6 +696,7 @@ pub async fn insert_user(
     .bind(u.admin)
     .bind(u.id)
     .bind(u.approved_by_id)
+    .bind(u.interactive_bot)
     .fetch_one(&mut *conn)
     .await?;
     sqlx::query(

@@ -1079,6 +1079,44 @@ impl SiteSettings {
             .get(name)
             .ok_or_else(|| SettingError::Unknown(name.into()))
     }
+
+    /// `SiteSetting.allow_user_locale`, read-only since 6cdb3b0eb50: whether
+    /// `allowed_user_locales` lets users pick a locale at all.
+    pub fn allow_user_locale(&self) -> Result<bool, SettingError> {
+        Ok(!self.get("allowed_user_locales")?.is_blank())
+    }
+
+    /// `SiteSetting.allowed_user_locale_values.include?(locale)`: the site's
+    /// default alone for an empty list, every supported locale for `all`,
+    /// else the listed ones and the default.
+    pub fn user_locale_allowed(&self, locale: &str) -> Result<bool, SettingError> {
+        let default = self.get("default_locale")?.to_s();
+        Ok(match self.get("allowed_user_locales")?.to_s().as_str() {
+            list if ruby::is_blank(list) => locale == default,
+            "all" => crate::themes::locale_available(locale),
+            list => locale == default || list.split('|').any(|l| l == locale),
+        })
+    }
+
+    /// `User#locale_allowed?`: a blank locale always is.
+    pub fn locale_allowed(&self, locale: Option<&str>) -> Result<bool, SettingError> {
+        match locale.filter(|l| !ruby::is_blank(l)) {
+            Some(l) => self.user_locale_allowed(l),
+            None => Ok(true),
+        }
+    }
+
+    /// `User#effective_locale`: the user's own locale when it is allowed
+    /// and installed, the site's default otherwise.
+    pub fn effective_locale(&self, own: Option<&str>) -> Result<String, SettingError> {
+        if let Some(l) = own.filter(|l| !ruby::is_blank(l))
+            && self.user_locale_allowed(l)?
+            && crate::themes::locale_available(l)
+        {
+            return Ok(l.to_string());
+        }
+        Ok(self.get("default_locale")?.to_s())
+    }
 }
 
 /// `UpcomingChanges.enabled?` (lib/upcoming_changes.rb). Plugin-owned

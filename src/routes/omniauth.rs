@@ -1819,33 +1819,19 @@ async fn user_found(
     result: &mut AuthResult,
     user_id: i32,
 ) -> Result<Option<String>, AppError> {
-    let enabled = crate::second_factor::Enabled::load(&mut *conn, settings, user_id).await?;
-    if enabled.has_any()
-        && settings
-            .get("enforce_second_factor_on_external_auth")?
-            .truthy()
-    {
-        result.omniauth_disallow_totp = true;
-        let email: Option<String> =
-            sqlx::query_scalar("SELECT email FROM user_emails WHERE user_id = $1 AND \"primary\"")
-                .bind(user_id)
-                .fetch_optional(&mut *conn)
-                .await?;
-        result.set_email(email);
-        return Ok(None);
-    }
-    // handle_account_activation
     #[derive(sqlx::FromRow)]
     struct U {
         active: bool,
         approved: bool,
         admin: bool,
         moderator: bool,
+        suspended: bool,
         email: Option<String>,
         registration_ip_address: Option<String>,
     }
     let user: U = sqlx::query_as(
         "SELECT active, approved, admin, moderator, \
+                COALESCE(suspended_till > now(), false) AS suspended, \
                 (SELECT email FROM user_emails WHERE user_id = u.id AND \"primary\") AS email, \
                 host(registration_ip_address) AS registration_ip_address \
          FROM users u WHERE id = $1",
@@ -1854,6 +1840,31 @@ async fn user_found(
     .fetch_one(&mut *conn)
     .await?;
     let ip = crate::remote_ip::remote_ip(headers, peer)?;
+    // pre_activation_blocked_message (3b829579941, 510d877deda): a
+    // suspended user or a screened address is refused before the account
+    // is activated or changed (the result reports the suspension).
+    if user.suspended {
+        return Ok(None);
+    }
+    if crate::accounts::ip_blocked(&mut *conn, &ip).await? {
+        result.not_allowed_from_ip_address = true;
+        return Ok(None);
+    }
+    if crate::accounts::block_admin_login(&mut *conn, settings, user.admin, &ip).await? {
+        result.admin_not_allowed_from_ip_address = true;
+        return Ok(None);
+    }
+    let enabled = crate::second_factor::Enabled::load(&mut *conn, settings, user_id).await?;
+    if enabled.has_any()
+        && settings
+            .get("enforce_second_factor_on_external_auth")?
+            .truthy()
+    {
+        // 544114173d9: Rails challenges the second factor here
+        // (start_login_second_factor!) instead of refusing the login.
+        return Err(crate::Unsupported("the second factor challenge for external logins").into());
+    }
+    // activate_account_from_provider
     let mut active = user.active;
     if result.email_valid && result.email() == user.email {
         let confirmed = crate::group_manager::email_confirmed(conn, user_id).await?;
@@ -1910,14 +1921,6 @@ async fn user_found(
         || user.approved
         || user.admin
         || user.moderator;
-    if crate::accounts::ip_blocked(&mut *conn, &ip).await? {
-        result.not_allowed_from_ip_address = true;
-        return Ok(None);
-    }
-    if crate::accounts::block_admin_login(&mut *conn, settings, user.admin, &ip).await? {
-        result.admin_not_allowed_from_ip_address = true;
-        return Ok(None);
-    }
     if can_access && active {
         let cx = crate::discourse_connect::Ctx {
             settings,

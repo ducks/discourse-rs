@@ -124,6 +124,42 @@
     {
       "html": "&lt;img src=&ldquo;test.png&rdquo;&gt; yay",
       "rendered": "&lt;img src=&ldquo;test.png&rdquo;&gt; yay"
+    },
+    {
+      "html": "preserves code/pre sections, single-character quote context, and plain titles",
+      "rendered": "preserves code/pre sections, single-character quote context, and plain titles"
+    },
+    {
+      "html": "",
+      "rendered": ""
+    },
+    {
+      "html": "Plain ASCII title without punctuation",
+      "rendered": "Plain ASCII title without punctuation"
+    },
+    {
+      "html": "<p><code>'raw' -- 1/2</code> and \"smart\"</p>",
+      "rendered": "<p><code>'raw' -- 1/2</code> and &ldquo;smart&rdquo;</p>"
+    },
+    {
+      "html": "<p><code>'raw' -- 1/2</code> and &ldquo;smart&rdquo;</p>",
+      "rendered": "<p><code>'raw' -- 1/2</code> and &ldquo;smart&rdquo;</p>"
+    },
+    {
+      "html": "<b>'</b>Hello<b>'</b>",
+      "rendered": "<b>&lsquo;</b>Hello<b>&rsquo;</b>"
+    },
+    {
+      "html": "<b>&lsquo;</b>Hello<b>&rsquo;</b>",
+      "rendered": "<b>&lsquo;</b>Hello<b>&rsquo;</b>"
+    },
+    {
+      "html": "``backticks'' and the '80s . . .",
+      "rendered": "&ldquo;backticks&rdquo; and the &rsquo;80s &hellip;"
+    },
+    {
+      "html": "&ldquo;backticks&rdquo; and the &rsquo;80s &hellip;",
+      "rendered": "&ldquo;backticks&rdquo; and the &rsquo;80s &hellip;"
     }
   ],
   "fancy_title": [

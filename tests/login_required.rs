@@ -76,7 +76,8 @@ async fn json_requests_get_a_403() {
         let (status, _, body) = get(&db.pool, path).await;
         assert_eq!(status, StatusCode::FORBIDDEN, "{path}");
         let json: Value = serde_json::from_str(&body).unwrap();
-        assert_eq!(json["extras"]["title"], "Page Not Found");
+        // error_page_title(403) (71e3de90b67).
+        assert_eq!(json["extras"]["title"], "Access denied");
     }
 }
 

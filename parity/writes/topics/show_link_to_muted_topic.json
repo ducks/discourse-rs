@@ -7,8 +7,8 @@
       "path": "/t/admin-guide-getting-started/6.json"
     }
   ],
-  "started_at": "2026-11-24T01:19:56.15699",
-  "transaction_started_at": "2026-11-24T01:19:54.794591",
+  "started_at": "2026-11-30T20:19:21.712434",
+  "transaction_started_at": "2026-11-30T20:19:20.546108",
   "responses": [
     {
       "status": 200,
@@ -52,10 +52,33 @@
               "can_wiki": true,
               "link_counts": [
                 {
-                  "url": "https://discover.discourse.com/",
+                  "url": "http://localhost:3000/admin/email/server-settings",
                   "internal": false,
                   "reflection": false,
-                  "title": "Discourse Discover",
+                  "clicks": 0
+                },
+                {
+                  "url": "http://localhost:3000/admin/config/login-and-authentication",
+                  "internal": false,
+                  "reflection": false,
+                  "clicks": 0
+                },
+                {
+                  "url": "http://localhost:3000/admin/config/logo",
+                  "internal": false,
+                  "reflection": false,
+                  "clicks": 0
+                },
+                {
+                  "url": "https://meta.discourse.org/c/documentation/10",
+                  "internal": false,
+                  "reflection": false,
+                  "clicks": 0
+                },
+                {
+                  "url": "https://meta.discourse.org/",
+                  "internal": false,
+                  "reflection": false,
                   "clicks": 0
                 },
                 {
@@ -73,15 +96,10 @@
                   "clicks": 0
                 },
                 {
-                  "url": "https://meta.discourse.org/c/documentation/10",
+                  "url": "https://discover.discourse.com/",
                   "internal": false,
                   "reflection": false,
-                  "clicks": 0
-                },
-                {
-                  "url": "https://meta.discourse.org/",
-                  "internal": false,
-                  "reflection": false,
+                  "title": "Discourse Discover",
                   "clicks": 0
                 },
                 {
@@ -89,24 +107,6 @@
                   "internal": false,
                   "reflection": false,
                   "title": "discourse/docs/INSTALL-email.md at main · discourse/discourse · GitHub",
-                  "clicks": 0
-                },
-                {
-                  "url": "http://localhost:3000/admin/config/login-and-authentication",
-                  "internal": false,
-                  "reflection": false,
-                  "clicks": 0
-                },
-                {
-                  "url": "http://localhost:3000/admin/config/logo",
-                  "internal": false,
-                  "reflection": false,
-                  "clicks": 0
-                },
-                {
-                  "url": "http://localhost:3000/admin/email/server-settings",
-                  "internal": false,
-                  "reflection": false,
                   "clicks": 0
                 }
               ],
@@ -172,7 +172,7 @@
         "timeline_lookup": [
           [
             1,
-            21
+            28
           ]
         ],
         "suggested_topics": [
@@ -185,10 +185,10 @@
             "reply_count": 0,
             "highest_post_number": 5,
             "image_url": null,
-            "created_at": "2026-11-23T20:53:06.673Z",
-            "last_posted_at": "2026-11-23T20:53:20.972Z",
+            "created_at": "2026-11-30T15:52:42.866Z",
+            "last_posted_at": "2026-11-30T15:52:50.578Z",
             "bumped": true,
-            "bumped_at": "2026-11-23T20:53:20.972Z",
+            "bumped_at": "2026-11-30T15:52:50.578Z",
             "archetype": "regular",
             "unseen": false,
             "last_read_post_number": 4,
@@ -274,10 +274,10 @@
             "reply_count": 0,
             "highest_post_number": 1,
             "image_url": null,
-            "created_at": "2026-11-23T20:53:10.444Z",
-            "last_posted_at": "2026-11-23T20:53:10.659Z",
+            "created_at": "2026-11-30T15:52:43.894Z",
+            "last_posted_at": "2026-11-30T15:52:43.932Z",
             "bumped": true,
-            "bumped_at": "2026-11-23T20:53:10.659Z",
+            "bumped_at": "2026-11-30T15:52:43.932Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -473,7 +473,7 @@
               "id": -1,
               "username": "system",
               "name": "system",
-              "avatar_template": "/user_avatar/localhost/system/{size}/35_2.png",
+              "avatar_template": "/user_avatar/localhost/system/{size}/36_2.png",
               "post_count": 1,
               "primary_group_name": null,
               "flair_name": null,
@@ -515,29 +515,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "l8OSDoL1QP+RMrtv48WmvjkH1dA=",
-            "created_at": "2026-11-24T01:19:55.451615",
-            "rotated_at": "2026-11-24T01:19:55.45023",
-            "updated_at": "2026-11-24T01:19:55.451615",
+            "auth_token": "cH16smsEyJOS5hbZH5YYsRpnIBY=",
+            "created_at": "2026-11-30T20:19:21.076011",
+            "rotated_at": "2026-11-30T20:19:21.074658",
+            "updated_at": "2026-11-30T20:19:21.076011",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "l8OSDoL1QP+RMrtv48WmvjkH1dA=",
+            "prev_auth_token": "cH16smsEyJOS5hbZH5YYsRpnIBY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-24T01:19:56.168031",
+            "seen_at": "2026-11-30T20:19:21.724865",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "l8OSDoL1QP+RMrtv48WmvjkH1dA=",
-            "created_at": "2026-11-24T01:19:55.451615",
-            "rotated_at": "2026-11-24T01:19:55.45023",
-            "updated_at": "2026-11-24T01:19:55.451615",
+            "auth_token": "cH16smsEyJOS5hbZH5YYsRpnIBY=",
+            "created_at": "2026-11-30T20:19:21.076011",
+            "rotated_at": "2026-11-30T20:19:21.074658",
+            "updated_at": "2026-11-30T20:19:21.076011",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "l8OSDoL1QP+RMrtv48WmvjkH1dA=",
+            "prev_auth_token": "cH16smsEyJOS5hbZH5YYsRpnIBY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -553,7 +553,7 @@
   ],
   "recorded_from": {
     "case": "9a1270b480264945f13bf739af21921f100b33c18f71c990c5faccd48e232233",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

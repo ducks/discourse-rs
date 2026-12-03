@@ -296,6 +296,7 @@ pub async fn create(state: &AppState, admin: &NewAdmin<'_>) -> Result<Outcome, A
                     admin: false,
                     moderator: false,
                     staged: false,
+                    interactive_bot: false,
                     locale: None,
                     ip: None,
                     custom_fields: &[],

@@ -590,7 +590,12 @@ async fn perform_user(
     let block = match action_id {
         "delete_user" => false,
         "delete_user_block" => true,
-        "approve_user" | "remove_avatar" | "scrub" | "silence_user" | "suspend_user" => {
+        "approve_user"
+        | "approve_account_review"
+        | "remove_avatar"
+        | "scrub"
+        | "silence_user"
+        | "suspend_user" => {
             return Err(Unsupported("review actions on users other than deleting them").into());
         }
         _ => {

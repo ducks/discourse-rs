@@ -27,8 +27,8 @@
       "path": "/admin/customize/site_texts.json?locale=en"
     }
   ],
-  "started_at": "2026-11-24T01:17:15.748405",
-  "transaction_started_at": "2026-11-24T01:17:14.635258",
+  "started_at": "2026-11-30T19:51:33.849253",
+  "transaction_started_at": "2026-11-30T19:51:32.830694",
   "responses": [
     {
       "status": 200,
@@ -101,6 +101,11 @@
         "__rest_serializer": "1",
         "extras": {
           "themes": [
+            {
+              "id": -3,
+              "name": "Concord",
+              "enabled": true
+            },
             {
               "id": -1,
               "name": "Foundation",
@@ -245,6 +250,17 @@
           {
             "id": "js.blog.panel.discussion.not_live",
             "value": "Not on the blog",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.blog.admin.blog_category",
+            "value": "Discussion category",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -416,6 +432,19 @@
             "can_revert": false
           },
           {
+            "id": "admin_js.blog.admin.delete_blog_confirm",
+            "value": "Delete “%{name}”? Its discussion category is kept.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "name"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
             "id": "embed.imported_from",
             "value": "This is a companion discussion topic for the original entry at %{link}",
             "override_value": null,
@@ -438,6 +467,17 @@
             "interpolation_keys": [
               "sources"
             ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.blog.admin.blog_category_description",
+            "value": "Each published article gets a discussion topic here.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
             "overridden": false,
             "can_revert": false
           },
@@ -475,6 +515,20 @@
             "can_revert": false
           },
           {
+            "id": "js.theme_translations.-3.create_channel.types.forum.description",
+            "value": "Create a space for organized discussions",
+            "override_value": null,
+            "preview_default": "Create a space for organized discussions",
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": "Create a space for organized discussions",
+            "default_text": "Create a space for organized discussions",
+            "default_locale": "en",
+            "overridden": false,
+            "can_revert": false,
+            "interpolation_keys": null
+          },
+          {
             "id": "admin_js.admin.config.category_management.keywords",
             "value": "categories|category types|discussion|category management",
             "override_value": null,
@@ -499,6 +553,17 @@
           {
             "id": "blog.discussion_closed",
             "value": "This conversation is closed to new replies. You can still read the discussion below.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "blog.errors.blog_category_locked",
+            "value": "This blog has published articles, so its discussion category cannot change.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -577,6 +642,17 @@
             "can_revert": false
           },
           {
+            "id": "admin_js.blog.admin.blog_category_locked",
+            "value": "This blog has published articles, so its discussion category cannot be changed.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
             "id": "admin_js.admin.config.welcome_banner.form.subheader_anonymous.placeholder",
             "value": "Join our community to participate in discussions",
             "override_value": null,
@@ -619,85 +695,16 @@
             "interpolation_keys": [],
             "overridden": false,
             "can_revert": false
-          },
-          {
-            "id": "js.blog.panel.publish_correction_confirm",
-            "value": "Replace the live article with the current draft? The article keeps its URL and public discussion.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "groups.default_descriptions.moderators",
-            "value": "Responsible for responding to flags, moderating discussions, and helping members with their accounts",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "emails.incoming.continuing_old_discussion.one",
-            "value": "Continuing the discussion from [%{title}](%{url}), because it was created more than %{count} day ago.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count",
-              "title",
-              "url"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "blog.categories.public_description",
-            "value": "Discussions of published blog articles. Each article gets a topic here when it is published, and anyone can reply.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "emails.incoming.continuing_old_discussion.other",
-            "value": "Continuing the discussion from [%{title}](%{url}), because it was created more than %{count} days ago.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count",
-              "title",
-              "url"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.chat.flags.off_topic",
-            "value": "This message is not relevant to the current discussion as defined by the channel title, and should probably be moved elsewhere.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
           }
         ],
         "__rest_serializer": "1",
         "extras": {
           "themes": [
+            {
+              "id": -3,
+              "name": "Concord",
+              "enabled": true
+            },
             {
               "id": -1,
               "name": "Foundation",
@@ -892,6 +899,11 @@
         "extras": {
           "themes": [
             {
+              "id": -3,
+              "name": "Concord",
+              "enabled": true
+            },
+            {
               "id": -1,
               "name": "Foundation",
               "enabled": true
@@ -954,6 +966,11 @@
         "extras": {
           "themes": [
             {
+              "id": -3,
+              "name": "Concord",
+              "enabled": true
+            },
+            {
               "id": -1,
               "name": "Foundation",
               "enabled": true
@@ -1003,6 +1020,11 @@
         "__rest_serializer": "1",
         "extras": {
           "themes": [
+            {
+              "id": -3,
+              "name": "Concord",
+              "enabled": true
+            },
             {
               "id": -1,
               "name": "Foundation",
@@ -1079,6 +1101,11 @@
         "extras": {
           "themes": [
             {
+              "id": -3,
+              "name": "Concord",
+              "enabled": true
+            },
+            {
               "id": -1,
               "name": "Foundation",
               "enabled": true
@@ -1105,29 +1132,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "teJ3ASpxqdMaBwefS+X/dUu5hVQ=",
-            "created_at": "2026-11-24T01:17:15.059863",
-            "rotated_at": "2026-11-24T01:17:15.058724",
-            "updated_at": "2026-11-24T01:17:15.059863",
+            "auth_token": "hkN9vgMLKOCeJ65Zmk74lU722LY=",
+            "created_at": "2026-11-30T19:51:33.259812",
+            "rotated_at": "2026-11-30T19:51:33.258862",
+            "updated_at": "2026-11-30T19:51:33.259812",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "teJ3ASpxqdMaBwefS+X/dUu5hVQ=",
+            "prev_auth_token": "hkN9vgMLKOCeJ65Zmk74lU722LY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-24T01:17:15.756237",
+            "seen_at": "2026-11-30T19:51:33.857573",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "teJ3ASpxqdMaBwefS+X/dUu5hVQ=",
-            "created_at": "2026-11-24T01:17:15.059863",
-            "rotated_at": "2026-11-24T01:17:15.058724",
-            "updated_at": "2026-11-24T01:17:15.059863",
+            "auth_token": "hkN9vgMLKOCeJ65Zmk74lU722LY=",
+            "created_at": "2026-11-30T19:51:33.259812",
+            "rotated_at": "2026-11-30T19:51:33.258862",
+            "updated_at": "2026-11-30T19:51:33.259812",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "teJ3ASpxqdMaBwefS+X/dUu5hVQ=",
+            "prev_auth_token": "hkN9vgMLKOCeJ65Zmk74lU722LY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1147,7 +1174,7 @@
   ],
   "recorded_from": {
     "case": "f0bba5e92cd378ccbd272108607bf5020bc1aef323d9f5b807696eec6f3b9e76",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

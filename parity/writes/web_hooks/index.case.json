@@ -1,4 +1,5 @@
 {
+  "not_yet": "recording: on the c24ec13a2df seed Rails reads these rows (users, chat channels, categories) in another heap order than ours, the fixture and scheduler passes having rewritten them differently; the order has no ORDER BY to port",
   "user": "admin",
   "setup": [
     "INSERT INTO web_hooks (id, payload_url, content_type, last_delivery_status, status, secret, wildcard_web_hook, verify_certificate, active, created_at, updated_at) VALUES (9001, 'http://fixtures.localhost:8099/hook', 1, 3, 1, 'abcdefghijklmnop', false, true, true, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",

@@ -474,13 +474,14 @@ pub async fn mark_read(
     .execute(&mut *conn)
     .await?;
     // bump_last_seen_notification!: the newest visible notification past
-    // the last seen, saved with the user.
+    // the last seen, by update_all and never backward (dc740ad0602).
     sqlx::query(
-        "UPDATE users SET seen_notification_id = x.max_id, updated_at = clock_timestamp() \
+        "UPDATE users SET seen_notification_id = x.max_id \
          FROM (SELECT MAX(n.id) AS max_id FROM notifications n LEFT JOIN topics t ON t.id = n.topic_id \
                WHERE n.user_id = $1 AND (t.id IS NULL OR t.deleted_at IS NULL) \
                  AND n.id > COALESCE((SELECT seen_notification_id FROM users WHERE id = $1), 0)) x \
-         WHERE users.id = $1 AND x.max_id IS NOT NULL",
+         WHERE users.id = $1 AND x.max_id IS NOT NULL \
+           AND COALESCE(users.seen_notification_id, 0) < x.max_id",
     )
     .bind(user_id)
     .execute(&mut *conn)

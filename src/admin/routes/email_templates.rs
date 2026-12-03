@@ -175,15 +175,13 @@ async fn english(conn: &mut PgConnection, s: &SiteSettings, user_id: i32) -> Res
     {
         return refuse();
     }
-    if s.get("allow_user_locale")?.truthy() {
-        let locale: Option<String> = sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
-            .bind(user_id)
-            .fetch_optional(&mut *conn)
-            .await?
-            .flatten();
-        if locale.is_some_and(|l| !l.is_empty() && l != "en") {
-            return refuse();
-        }
+    let locale: Option<String> = sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
+        .bind(user_id)
+        .fetch_optional(&mut *conn)
+        .await?
+        .flatten();
+    if s.effective_locale(locale.as_deref())? != "en" {
+        return refuse();
     }
     Ok(())
 }

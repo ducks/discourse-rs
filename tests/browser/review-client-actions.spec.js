@@ -105,7 +105,7 @@ test("suspending a queued post's author from the reject menu", async ({ page, co
   await page.goto("/review");
   const item = page.locator(`.review-item[data-reviewable-id="${queued.id}"]`);
   await expect(item).toBeVisible();
-  await item.locator("details summary", { hasText: /^\s*Yes/ }).first().click();
+  await item.locator("details summary", { hasText: /^\s*Deny topic/ }).first().click();
   await page.locator(".select-kit.is-expanded .select-kit-row", { hasText: /Reject and suspend user/ }).click();
   await penalize(page, "suspend", label("Suspended from the queue"));
 

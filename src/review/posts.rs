@@ -971,13 +971,7 @@ async fn revise_message(
     args: &Args,
 ) -> Result<(), AppError> {
     let s = ctx.settings;
-    let default_locale = s.get("default_locale")?.to_s();
-    if author
-        .locale
-        .as_deref()
-        .is_some_and(|l| !l.is_empty() && l != default_locale)
-        && s.get("allow_user_locale")?.truthy()
-    {
+    if s.effective_locale(author.locale.as_deref())? != s.get("default_locale")?.to_s() {
         return Err(Unsupported("system messages in a user's own locale").into());
     }
     let has_contact = !s.get("site_contact_username")?.to_s().trim().is_empty();

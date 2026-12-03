@@ -1537,6 +1537,12 @@ pub async fn password_reset_show(
                 "multiple_second_factor_methods".into(),
                 json!(u.enabled.multiple()),
             );
+            // User#has_connected_apps? (5d5dbbf86a7): an active user API key
+            // or an unrevoked MCP authorization.
+            params.insert(
+                "has_connected_apps".into(),
+                json!(crate::accounts::has_connected_apps(&mut tx, u.id).await?),
+            );
             params.extend(
                 crate::webauthn::allowed_credentials(&mut tx, &session_id, u.id, &u.enabled, false)
                     .await?,

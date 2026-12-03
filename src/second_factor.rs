@@ -38,9 +38,13 @@ impl Enabled {
         settings: &SiteSettings,
         user_id: i32,
     ) -> Result<Self, AppError> {
-        // Every *_enabled? first needs local logins without DiscourseConnect.
+        // second_factor_methods_allowed? (544114173d9): no DiscourseConnect,
+        // and local logins or the second factor on external logins.
         let local = !settings.get("enable_discourse_connect")?.truthy()
-            && settings.get("enable_local_logins")?.truthy();
+            && (settings.get("enable_local_logins")?.truthy()
+                || settings
+                    .get("enforce_second_factor_on_external_auth")?
+                    .truthy());
         let (totp, backup, security_keys, passkeys): (bool, bool, bool, bool) = sqlx::query_as(
             "SELECT EXISTS (SELECT 1 FROM user_second_factors WHERE user_id = $1 AND enabled AND method = 1), \
                     EXISTS (SELECT 1 FROM user_second_factors WHERE user_id = $1 AND enabled AND method = 2), \

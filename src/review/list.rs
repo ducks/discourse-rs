@@ -47,6 +47,9 @@ const REJECTED: i32 = 2;
 /// `ReviewableHistory.types[:transitioned]`
 const HISTORY_TRANSITIONED: i32 = 1;
 
+/// `ReviewableScore.types[:needs_approval]`
+const NEEDS_APPROVAL_SCORE: i32 = 9;
+
 /// `UserHistory.actions`
 const SUSPEND_USER: i32 = 10;
 const SILENCE_USER: i32 = 30;
@@ -1777,6 +1780,9 @@ struct ActionSpec {
     icon: Option<&'static str>,
     label: String,
     description: Option<String>,
+    /// `confirm_title` (e077161ff34): shown when it translates, with the
+    /// confirmation's arguments.
+    confirm_title: Option<String>,
     confirm: Option<(String, Vec<(&'static str, String)>)>,
     confirm_destructive: bool,
     client_action: Option<&'static str>,
@@ -1794,11 +1800,26 @@ impl ActionSpec {
         client_action: Option<&'static str>,
         confirm: bool,
     ) -> Self {
-        let prefix = format!("reviewables.actions.{id}");
+        Self::prefixed(
+            &format!("reviewables.actions.{id}"),
+            icon,
+            client_action,
+            confirm,
+        )
+    }
+
+    /// `build_action(translation_prefix:)`: the keys under `prefix`.
+    fn prefixed(
+        prefix: &str,
+        icon: &'static str,
+        client_action: Option<&'static str>,
+        confirm: bool,
+    ) -> Self {
         ActionSpec {
             icon: Some(icon),
             label: format!("{prefix}.title"),
             description: Some(format!("{prefix}.description")),
+            confirm_title: confirm.then(|| format!("{prefix}.confirm_title")),
             confirm: confirm.then(|| (format!("{prefix}.confirm"), Vec::new())),
             confirm_destructive: false,
             client_action,
@@ -1913,6 +1934,14 @@ impl<'a> Actions<'a> {
         );
         if let Some((key, args)) = &spec.confirm {
             let args: Vec<(&str, &str)> = args.iter().map(|(k, v)| (*k, v.as_str())).collect();
+            if let Some(title) = spec
+                .confirm_title
+                .as_deref()
+                .and_then(|t| i18n.t_with(t, &args))
+                .filter(|t| !t.is_empty())
+            {
+                a.insert("confirm_title".into(), json!(title));
+            }
             a.insert(
                 "confirm_message".into(),
                 json!(i18n.t_with(key, &args).unwrap_or_default()),
@@ -1964,23 +1993,35 @@ impl<'a> Actions<'a> {
         silence: &str,
         suspend: &str,
     ) {
+        self.penalties_prefixed(guardian, author, bundle, (silence, None), (suspend, None));
+    }
+
+    /// `build_penalty_actions` with `silence_options` / `suspend_options`
+    /// giving each action its own `translation_prefix`.
+    fn penalties_prefixed(
+        &mut self,
+        guardian: &Guardian,
+        author: Option<&UserRow>,
+        bundle: usize,
+        silence: (&str, Option<&str>),
+        suspend: (&str, Option<&str>),
+    ) {
         if let Some(a) = author
             && guardian.is_staff()
             && !a.admin
             && !a.moderator
         {
+            let spec = |(id, prefix): (&str, Option<&str>), icon, client_action| match prefix {
+                Some(p) => ActionSpec::prefixed(p, icon, Some(client_action), false),
+                None => ActionSpec::core(id, icon, Some(client_action), false),
+            };
             if !a.silenced() {
-                self.add(
-                    silence,
-                    "microphone-slash",
-                    Some(bundle),
-                    Some("silence"),
-                    false,
-                    false,
-                );
+                let s = spec(silence, "microphone-slash", "silence");
+                self.push(silence.0, s, Some(bundle), false);
             }
             if !a.suspended() {
-                self.add(suspend, "ban", Some(bundle), Some("suspend"), false, false);
+                let s = spec(suspend, "ban", "suspend");
+                self.push(suspend.0, s, Some(bundle), false);
             }
         }
     }
@@ -1999,6 +2040,7 @@ impl<'a> Actions<'a> {
                     icon: Some(icon),
                     label: format!("{prefix}.title"),
                     description: Some(format!("{prefix}.description")),
+                    confirm_title: Some(format!("{prefix}.confirm_title")),
                     confirm: Some((
                         format!("{prefix}.confirm"),
                         vec![("username", author.username.clone())],
@@ -2104,10 +2146,9 @@ async fn queued_actions(
         id.map(|id| {
             let mut spec = ActionSpec::core(id, "check", None, closed);
             if consistent {
-                // Resolved items have no question to answer, so approval is
-                // named outright.
-                spec.label = if pending {
-                    "reviewables.actions.answer_no.title".into()
+                // A pending new topic (no topic_id yet) is approved as one.
+                spec.label = if pending && r.topic_id.is_none() {
+                    "reviewables.actions.approve_topic.title".into()
                 } else {
                     "reviewables.actions.approve_post.action_title".into()
                 };
@@ -2120,16 +2161,23 @@ async fn queued_actions(
         b.push(id, spec, None, false);
     }
     if pending {
+        let deny_label = consistent.then(|| {
+            if r.topic_id.is_some() {
+                "reviewables.actions.deny_post.title"
+            } else {
+                "reviewables.actions.deny_topic.title"
+            }
+        });
         let reject = b.add_bundle(
             "reject-post",
             None,
-            if consistent {
-                "reviewables.actions.answer_yes.title"
-            } else {
-                "reviewables.actions.reject_post_bundle.title"
-            },
+            deny_label.unwrap_or("reviewables.actions.reject_post_bundle.title"),
         );
-        b.add("reject_post", "xmark", Some(reject), None, false, false);
+        let mut spec = ActionSpec::core("reject_post", "xmark", None, false);
+        if let Some(label) = deny_label {
+            spec.label = label.to_string();
+        }
+        b.push("reject_post", spec, Some(reject), false);
         if author.is_some() {
             b.add(
                 "revise_and_reject_post",
@@ -2153,7 +2201,6 @@ async fn queued_actions(
             b.delete_user(a, reject);
         }
     }
-    // "Yes, there's a problem" comes first, so approval follows as "No".
     if let Some((id, spec)) = approve {
         b.push(id, spec, None, false);
     }
@@ -2197,90 +2244,99 @@ async fn post_actions(
         return Ok(Vec::new());
     }
     let consistent = crate::reviewables::consistent_answers_for(&mut *conn, s, guardian).await?;
-    let (reject_label, keep_deleted_label, delete_label) = if consistent {
-        (
-            "reviewables.actions.answer_yes.title",
-            "reviewables.actions.answer_yes.keep_post_deleted_title",
-            "reviewables.actions.answer_yes.delete_post_title",
-        )
-    } else {
-        (
-            "reviewables.actions.reject_post_bundle.title",
-            "reviewables.actions.reject_and_keep_deleted_standalone.title",
-            "reviewables.actions.reject_and_delete_standalone.title",
-        )
-    };
     let mut b = Actions::new(ctx, r);
     let trashed = post.deleted_at.is_some();
+    let first_post = post.post_number == 1;
     // build_approve_action; can_recover_post?: staff moderate every topic.
-    let approve_id = if trashed && guardian.is_staff() {
-        "approve_and_restore"
+    // With consistent answers each approval is worded for what it does,
+    // a first post whose topic is gone (`post.topic` skips a trashed one)
+    // restoring the topic.
+    let (approve_id, wording) = if trashed && guardian.is_staff() {
+        let topic_gone = first_post
+            && sqlx::query_scalar::<_, Option<NaiveDateTime>>(
+                "SELECT deleted_at FROM topics WHERE id = $1",
+            )
+            .bind(post.topic_id)
+            .fetch_optional(&mut *conn)
+            .await?
+            .is_none_or(|deleted_at| deleted_at.is_some());
+        (
+            "approve_and_restore",
+            topic_gone.then_some("approve_and_restore_topic"),
+        )
     } else if post.hidden {
-        "approve_and_unhide"
+        ("approve_and_unhide", None)
     } else {
-        "approve"
+        ("approve", Some("approve_post"))
     };
-    let mut approve = ActionSpec::core(approve_id, "check", None, false);
-    if consistent {
-        approve.label = "reviewables.actions.answer_no.title".into();
-    }
-    let mut approve = Some(approve);
+    let mut approve = Some(if consistent {
+        let prefix = format!("reviewables.actions.{}", wording.unwrap_or(approve_id));
+        let mut spec = ActionSpec::prefixed(&prefix, "check", None, false);
+        spec.label = format!("{prefix}.action_title");
+        spec
+    } else {
+        ActionSpec::core(approve_id, "check", None, false)
+    });
     if !consistent && let Some(spec) = approve.take() {
         b.push(approve_id, spec, None, false);
     }
-    let reject = b.add_bundle("reject-post", Some("xmark"), reject_label);
-    let can_penalize = author.is_some_and(|a| guardian.is_staff() && !a.admin && !a.moderator);
-    // Without a penalty to offer, the reject reads on its own.
-    let standalone = |label: &str| ActionSpec {
-        icon: Some("trash-can"),
-        label: label.to_string(),
-        ..ActionSpec::default()
-    };
-    if trashed {
-        if can_penalize {
-            b.add(
-                "reject_and_keep_deleted",
-                "trash-can",
-                Some(reject),
-                None,
-                false,
-                false,
-            );
+    let reject = b.add_bundle(
+        "reject-post",
+        Some("xmark"),
+        if consistent {
+            "reviewables.actions.deny_post.title"
         } else {
-            b.push(
-                "reject_and_keep_deleted",
-                standalone(keep_deleted_label),
-                Some(reject),
-                false,
-            );
-        }
+            "reviewables.actions.reject_post_bundle.title"
+        },
+    );
+    let removal = if trashed {
+        Some(("reject_and_keep_deleted", "deny_and_keep_deleted"))
     } else if can_delete_post_or_topic(&mut *conn, ctx, guardian, post).await? {
-        if can_penalize {
-            b.add(
-                "reject_and_delete",
+        Some((
+            "reject_and_delete",
+            if first_post {
+                "deny_and_delete_topic"
+            } else {
+                "deny_and_delete_post"
+            },
+        ))
+    } else {
+        None
+    };
+    let can_penalize = author.is_some_and(|a| guardian.is_staff() && !a.admin && !a.moderator);
+    if let Some((id, wording)) = removal {
+        let spec = if consistent {
+            ActionSpec::prefixed(
+                &format!("reviewables.actions.{wording}"),
                 "trash-can",
-                Some(reject),
                 None,
                 false,
-                false,
-            );
+            )
+        } else if can_penalize {
+            ActionSpec::core(id, "trash-can", None, false)
         } else {
-            b.push(
-                "reject_and_delete",
-                standalone(delete_label),
-                Some(reject),
-                false,
-            );
-        }
+            // Without a penalty to offer, the reject reads on its own.
+            ActionSpec {
+                icon: Some("trash-can"),
+                label: format!("reviewables.actions.{id}_standalone.title"),
+                ..ActionSpec::default()
+            }
+        };
+        b.push(id, spec, Some(reject), false);
     }
-    b.penalties(
+    b.penalties_prefixed(
         guardian,
         author,
         reject,
-        "reject_and_silence",
-        "reject_and_suspend",
+        (
+            "reject_and_silence",
+            consistent.then_some("reviewables.actions.silence_user"),
+        ),
+        (
+            "reject_and_suspend",
+            consistent.then_some("reviewables.actions.suspend_user"),
+        ),
     );
-    // "Yes, there's a problem" comes first, so approval follows as "No".
     if let Some(spec) = approve {
         b.push(approve_id, spec, None, false);
     }
@@ -3045,6 +3101,9 @@ async fn user_json(
         }
         if pending && target_row.as_ref().is_some_and(|t| !t.1) && guardian.is_staff() {
             bundles.push(format!("{}-user-approve_user", r.id));
+        } else if consistent && target_row.as_ref().is_some_and(|t| t.1) && guardian.is_staff() {
+            // An approved user's account review is approved as one.
+            bundles.push(format!("{}-user-approve_account_review", r.id));
         }
         if pending && !consistent {
             bundles.push(format!("{}-reject_user", r.id));
@@ -3077,6 +3136,21 @@ async fn user_json(
     if let Some(target) = target {
         d.insert("target_user".into(), target);
     }
+    // signup_approval?: a pending review of an unapproved user whose every
+    // score asks approval for signing up.
+    let signup_approval = r.status == crate::reviewables::PENDING
+        && target_row.as_ref().is_some_and(|t| !t.1)
+        && sqlx::query_scalar::<_, Option<bool>>(
+            "SELECT bool_and(reviewable_score_type = $2 AND (btrim(coalesce(reason, '')) = '' \
+                    OR reason IN ('must_approve_users', 'invite_only'))) \
+             FROM reviewable_scores WHERE reviewable_id = $1",
+        )
+        .bind(r.id)
+        .bind(NEEDS_APPROVAL_SCORE)
+        .fetch_one(&mut *conn)
+        .await?
+        .unwrap_or(true);
+    d.insert("signup_approval".into(), json!(signup_approval));
     d.insert("removed_topic_id".into(), Value::Null);
     if present {
         d.insert("user_id".into(), json!(r.target_id));

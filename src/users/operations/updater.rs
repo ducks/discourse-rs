@@ -616,6 +616,17 @@ pub async fn update(
             return Err(Unsupported(what).into());
         }
     }
+    // `user.locale = attributes.fetch(:locale)`, refused before anything is
+    // written when the change isn't User#locale_allowed? (6cdb3b0eb50).
+    if attrs.contains_key("locale") {
+        let locale = text(attrs, "locale");
+        if locale != user.locale && !s.locale_allowed(locale.as_deref())? {
+            return Ok(Err(vec![format!(
+                "Locale {}",
+                ctx.t("errors.messages.invalid")
+            )]));
+        }
+    }
     let groups = titles_and_groups(&mut *conn, s, ctx.i18n, actor, user, attrs).await?;
 
     // LEGACY_SHOW_ORIGINAL_CONTENT_ATTR

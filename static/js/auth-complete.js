@@ -76,12 +76,6 @@
     window.location = base() + "/login";
     return;
   }
-  if (options.omniauth_disallow_totp) {
-    store("discourse-login-flash", labels.disallowTotp || "");
-    store("discourse-login-name", options.email || "");
-    window.location = base() + "/login";
-    return;
-  }
   if (options.authenticated) {
     var destination = readCookie("destination_url") || options.destination_url;
     if (destination) {

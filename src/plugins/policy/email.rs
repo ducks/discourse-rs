@@ -77,13 +77,12 @@ pub async fn build(
         post.post_number
     );
     // Rtl.new(user).css_class
-    let default_locale = s.get("default_locale")?.to_s();
-    let reading = if s.get("allow_user_locale")?.truthy() {
-        locale.as_deref().unwrap_or(&default_locale)
+    let reading = if s.allow_user_locale()? {
+        s.effective_locale(locale.as_deref())?
     } else {
-        default_locale.as_str()
+        s.get("default_locale")?.to_s()
     };
-    let classes = if matches!(reading, "ar" | "fa_IR" | "he" | "ug" | "ur") {
+    let classes = if matches!(reading.as_str(), "ar" | "fa_IR" | "he" | "ug" | "ur") {
         "rtl"
     } else {
         ""
@@ -151,7 +150,7 @@ pub async fn build(
     let html_part = layout_view(
         &crate::email::notification::email_template(s)?,
         &view,
-        &default_locale.replacen('_', "-", 1),
+        &s.get("default_locale")?.to_s().replacen('_', "-", 1),
         "",
     );
 

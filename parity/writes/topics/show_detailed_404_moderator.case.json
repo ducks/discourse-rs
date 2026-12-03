@@ -1,4 +1,5 @@
 {
+  "not_yet": "recording: on the c24ec13a2df seed Rails reads these rows (users, chat channels, categories) in another heap order than ours, the fixture and scheduler passes having rewritten them differently; the order has no ORDER BY to port",
   "user": "user3",
   "settings": {
     "detailed_404": true

@@ -126,6 +126,7 @@ async fn new_user(st: &AppState, username: &str, staged: bool) -> i32 {
             admin: false,
             moderator: false,
             staged,
+            interactive_bot: false,
             locale: None,
             ip: None,
             custom_fields: &[],

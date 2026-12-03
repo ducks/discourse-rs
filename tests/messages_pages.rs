@@ -130,7 +130,7 @@ async fn someone_elses_inbox_is_access_denied() {
     let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
     let mut user1 = Client::logged_in(st, "user1").await;
     let html = user1.page("/u/user2/messages").await;
-    assert!(html.contains("<div class=\"error-page\"><div class=\"face\">:(</div><div class=\"reason\">Access Denied</div>"), "{html}");
+    assert!(html.contains("<div class=\"error-page\"><div class=\"face\">:(</div><div class=\"reason\">Access denied</div>"), "{html}");
     assert!(html.contains("href=\"/topics/private-messages/user2.json\""));
     assert!(!html.contains("user-messages-page"));
     // An inbox of a group one is not in is not found.

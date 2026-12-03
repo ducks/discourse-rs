@@ -11,8 +11,8 @@
       }
     }
   ],
-  "started_at": "2026-11-23T21:37:15.75879",
-  "transaction_started_at": "2026-11-23T21:37:09.857974",
+  "started_at": "2026-11-30T20:59:02.307709",
+  "transaction_started_at": "2026-11-30T20:59:01.526029",
   "responses": [
     {
       "status": 200,
@@ -77,7 +77,7 @@
             "target_posts": false,
             "badge_type_id": 3,
             "multiple_grant": false,
-            "image_upload_id": 34,
+            "image_upload_id": 37,
             "long_description": "Custom long description",
             "badge_grouping_id": 5,
             "show_in_post_header": false
@@ -93,7 +93,7 @@
             "listable": true,
             "created_at": "2026-10-01T10:00:00",
             "show_posts": false,
-            "updated_at": "2026-11-23T21:37:15.861151",
+            "updated_at": "2026-11-30T20:59:02.323599",
             "allow_title": true,
             "auto_revoke": true,
             "description": "Custom description",
@@ -113,9 +113,9 @@
       "inserted": [],
       "deleted": [
         {
-          "id": 38,
+          "id": 40,
           "target_id": 138,
-          "upload_id": 34,
+          "upload_id": 37,
           "created_at": "2026-10-01T10:00:00",
           "updated_at": "2026-10-01T10:00:00",
           "target_type": "Badge"
@@ -129,33 +129,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "l5dbWRKgGwN4W831wG8siGB+rPw=",
-            "created_at": "2026-11-23T21:37:11.990232",
-            "rotated_at": "2026-11-23T21:37:11.984874",
-            "updated_at": "2026-11-23T21:37:11.990232",
+            "auth_token": "F9jDfb8YVwo+SMPindFFVSP55so=",
+            "created_at": "2026-11-30T20:59:01.838224",
+            "rotated_at": "2026-11-30T20:59:01.837433",
+            "updated_at": "2026-11-30T20:59:01.838224",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "l5dbWRKgGwN4W831wG8siGB+rPw=",
+            "prev_auth_token": "F9jDfb8YVwo+SMPindFFVSP55so=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-11-23T21:37:15.793099",
+            "id": 6,
+            "seen_at": "2026-11-30T20:59:02.315019",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "l5dbWRKgGwN4W831wG8siGB+rPw=",
-            "created_at": "2026-11-23T21:37:11.990232",
-            "rotated_at": "2026-11-23T21:37:11.984874",
-            "updated_at": "2026-11-23T21:37:11.990232",
+            "auth_token": "F9jDfb8YVwo+SMPindFFVSP55so=",
+            "created_at": "2026-11-30T20:59:01.838224",
+            "rotated_at": "2026-11-30T20:59:01.837433",
+            "updated_at": "2026-11-30T20:59:01.838224",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "l5dbWRKgGwN4W831wG8siGB+rPw=",
+            "prev_auth_token": "F9jDfb8YVwo+SMPindFFVSP55so=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -176,10 +176,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-23T21:37:16.131933",
+          "created_at": "2026-11-30T20:59:02.327664",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-23T21:37:16.131933",
+          "updated_at": "2026-11-30T20:59:02.327664",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -202,12 +202,12 @@
     "UPDATE user_stats SET distinct_badge_count = 3 WHERE user_id = 2",
     "UPDATE user_badges SET featured_rank = CASE id WHEN 3 THEN 4 WHEN 16 THEN 3 WHEN 17 THEN 2 WHEN 18 THEN 3 END WHERE id IN (3, 16, 17, 18)",
     "INSERT INTO badges (id, name, description, long_description, badge_type_id, allow_title, multiple_grant, icon, listable, enabled, auto_revoke, badge_grouping_id, system, show_posts, target_posts, grant_count, created_at, updated_at) VALUES (138, 'Custom Fixture', 'Custom description', 'Custom long description', 3, true, false, 'far-star', true, true, true, 5, false, false, false, 2, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
-    "UPDATE badges SET image_upload_id = 34, icon = NULL WHERE id = 138",
-    "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (34, 'Badge', 138, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+    "UPDATE badges SET image_upload_id = 37, icon = NULL WHERE id = 138",
+    "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (37, 'Badge', 138, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
   ],
   "recorded_from": {
-    "case": "cea28c0618059dd79cc832d4940b2f52b2ee43a951cc37edea5e0454a081de04",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "case": "c25545c42a958442656d781ead53b257af6312a67449281cbaebd3ab2668aa8b",
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

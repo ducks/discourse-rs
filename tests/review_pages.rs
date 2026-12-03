@@ -225,7 +225,7 @@ async fn members_get_the_exception_page() {
     // The Ember app loads; its model's request is refused.
     assert_eq!(status, StatusCode::OK);
     assert!(
-        html.contains("<div class=\"reason\">Access Denied</div>"),
+        html.contains("<div class=\"reason\">Access denied</div>"),
         "{html}"
     );
     assert!(html.contains(
@@ -513,11 +513,9 @@ async fn approve_a_queued_reply_as(username: &str) {
     assert!(html.contains(
         "<div class=\"review-item__post\"><div class=\"review-item__post-content\"><div class=\"post-body\"><p>A queued reply from a new member with <strong>bold</strong> text.</p></div><span></span></div></div>"
     ));
+    assert!(html.contains("<h3 class=\"review-item__aside-title\">Post approval</h3>"));
     assert!(html.contains(
-        "<h3 class=\"review-item__aside-title\">Is there something wrong with this post?</h3>"
-    ));
-    assert!(html.contains(
-        "<button class=\"btn btn-text btn-default reviewable-action approve-post\" type=\"button\"><span class=\"d-button-label\">No</span></button>"
+        "<button class=\"btn btn-text btn-default reviewable-action approve-post\" type=\"button\"><span class=\"d-button-label\">Approve post</span></button>"
     ));
     assert!(html.contains("data-value=\"revise_and_reject_post\""));
     assert!(html.contains("data-value=\"delete_user\""));
@@ -626,9 +624,7 @@ async fn a_queued_topic_draws_its_title_and_category() {
     assert!(html.contains(
         "<div class=\"reviewable-topic-link\"><div class=\"title-text\">A queued topic &amp; its &lt;b&gt;title&lt;/b&gt;</div><span class=\"badge-category__wrapper\""
     ));
-    assert!(html.contains(
-        "<h3 class=\"review-item__aside-title\">Is there something wrong with this topic?</h3>"
-    ));
+    assert!(html.contains("<h3 class=\"review-item__aside-title\">Topic approval</h3>"));
     assert!(html.contains(
         "<button class=\"btn btn-text reviewable-action btn-default edit\" type=\"button\">"
     ));

@@ -151,6 +151,7 @@ pub async fn show(
                 offset: 0,
                 filter: None,
                 types,
+                filter_by_types: None,
             };
             let urls = crate::url::Urls {
                 config: &state.config,

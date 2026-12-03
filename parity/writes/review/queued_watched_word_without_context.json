@@ -8,8 +8,8 @@
       "params": {}
     }
   ],
-  "started_at": "2026-11-23T22:25:44.966736",
-  "transaction_started_at": "2026-11-23T22:25:43.782454",
+  "started_at": "2026-11-30T18:52:14.736911",
+  "transaction_started_at": "2026-11-30T18:52:13.826379",
   "responses": [
     {
       "status": 200,
@@ -259,10 +259,10 @@
             "reply_count": 0,
             "highest_post_number": 5,
             "image_url": null,
-            "created_at": "2026-11-23T20:53:06.673Z",
-            "last_posted_at": "2026-11-23T20:53:20.972Z",
+            "created_at": "2026-11-30T15:52:42.866Z",
+            "last_posted_at": "2026-11-30T15:52:50.578Z",
             "bumped": true,
-            "bumped_at": "2026-11-23T20:53:20.972Z",
+            "bumped_at": "2026-11-30T15:52:50.578Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -335,7 +335,7 @@
         "bundled_actions": [
           {
             "id": "9562-reject-post",
-            "label": "Yes",
+            "label": "Deny topic",
             "action_ids": [
               "9562-reject_post",
               "9562-revise_and_reject_post",
@@ -353,7 +353,7 @@
           },
           {
             "id": "9561-reject-post",
-            "label": "Yes",
+            "label": "Deny post",
             "action_ids": [
               "9561-reject_post",
               "9561-revise_and_reject_post",
@@ -376,7 +376,7 @@
             "action_name": "reject_post",
             "icon": "xmark",
             "button_class": null,
-            "label": "Reject Post",
+            "label": "Deny topic",
             "server_action": "reject_post",
             "completed_message": "Post rejected."
           },
@@ -417,6 +417,7 @@
             "icon": "user-xmark",
             "button_class": null,
             "label": "Delete user",
+            "confirm_title": "Delete @user2?",
             "confirm_message": "Are you sure you want to delete @user2?",
             "confirm_destructive": true,
             "description": "Delete the user without blocking their email or IP address",
@@ -429,6 +430,7 @@
             "icon": "ban",
             "button_class": null,
             "label": "Delete and block user",
+            "confirm_title": "Delete and block @user2?",
             "confirm_message": "Are you sure you want to delete and block @user2?",
             "confirm_destructive": true,
             "description": "Delete the user and block their email and IP address",
@@ -440,7 +442,7 @@
             "action_name": "approve_post",
             "icon": "check",
             "button_class": null,
-            "label": "No",
+            "label": "Approve topic",
             "server_action": "approve_post",
             "completed_message": "Post approved."
           },
@@ -449,7 +451,7 @@
             "action_name": "reject_post",
             "icon": "xmark",
             "button_class": null,
-            "label": "Reject Post",
+            "label": "Deny post",
             "server_action": "reject_post",
             "completed_message": "Post rejected."
           },
@@ -490,6 +492,7 @@
             "icon": "user-xmark",
             "button_class": null,
             "label": "Delete user",
+            "confirm_title": "Delete @user1?",
             "confirm_message": "Are you sure you want to delete @user1?",
             "confirm_destructive": true,
             "description": "Delete the user without blocking their email or IP address",
@@ -502,6 +505,7 @@
             "icon": "ban",
             "button_class": null,
             "label": "Delete and block user",
+            "confirm_title": "Delete and block @user1?",
             "confirm_message": "Are you sure you want to delete and block @user1?",
             "confirm_destructive": true,
             "description": "Delete the user and block their email and IP address",
@@ -513,7 +517,7 @@
             "action_name": "approve_post",
             "icon": "check",
             "button_class": null,
-            "label": "No",
+            "label": "Approve post",
             "server_action": "approve_post",
             "completed_message": "Post approved."
           }
@@ -539,29 +543,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "SGxHzrg2+H+z40zz1xGwkG/bbKs=",
-            "created_at": "2026-11-23T22:25:44.219888",
-            "rotated_at": "2026-11-23T22:25:44.218629",
-            "updated_at": "2026-11-23T22:25:44.219888",
+            "auth_token": "TaM8ICPIi49+G9i5IamE/qljkbI=",
+            "created_at": "2026-11-30T18:52:14.213916",
+            "rotated_at": "2026-11-30T18:52:14.213127",
+            "updated_at": "2026-11-30T18:52:14.213916",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "SGxHzrg2+H+z40zz1xGwkG/bbKs=",
+            "prev_auth_token": "TaM8ICPIi49+G9i5IamE/qljkbI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-23T22:25:44.989016",
+            "seen_at": "2026-11-30T18:52:14.744999",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "SGxHzrg2+H+z40zz1xGwkG/bbKs=",
-            "created_at": "2026-11-23T22:25:44.219888",
-            "rotated_at": "2026-11-23T22:25:44.218629",
-            "updated_at": "2026-11-23T22:25:44.219888",
+            "auth_token": "TaM8ICPIi49+G9i5IamE/qljkbI=",
+            "created_at": "2026-11-30T18:52:14.213916",
+            "rotated_at": "2026-11-30T18:52:14.213127",
+            "updated_at": "2026-11-30T18:52:14.213916",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "SGxHzrg2+H+z40zz1xGwkG/bbKs=",
+            "prev_auth_token": "TaM8ICPIi49+G9i5IamE/qljkbI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -579,7 +583,7 @@
   ],
   "recorded_from": {
     "case": "ce390a8831464094b3ae9b8a7374404c9ea4382b9ee2542f3bc657721b3fe51a",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

@@ -184,14 +184,10 @@ pub async fn build(
             return Err(Unsupported("emails to staged users of a topic started by email").into());
         }
     }
-    // user_locale(user): User#effective_locale, the user's own when users
-    // may pick one; only English strings are vendored.
-    if s.get("allow_user_locale")?.truthy()
-        && user
-            .locale
-            .as_deref()
-            .is_some_and(|l| !l.trim().is_empty() && l != "en")
-    {
+    // user_locale(user): User#effective_locale, the user's own when
+    // allowed_user_locales has it; only English strings are vendored.
+    let own = user.locale.as_deref().filter(|l| !l.trim().is_empty());
+    if own.is_some_and(|l| l != "en") && own == Some(s.effective_locale(own)?.as_str()) {
         return Err(Unsupported("notification emails in a user's own locale").into());
     }
     if s.get("private_email")?.truthy() {
@@ -476,15 +472,14 @@ pub async fn build(
     );
 
     // The views.
-    // Rtl.new(user).css_class: the user's locale (else the site's) when
-    // users may pick one, the site's otherwise.
-    let default_locale = s.get("default_locale")?.to_s();
-    let reading_locale = if s.get("allow_user_locale")?.truthy() {
-        user.locale.as_deref().unwrap_or(&default_locale)
+    // Rtl.new(user).css_class: the user's effective locale when users may
+    // pick one, the site's otherwise.
+    let reading_locale = if s.allow_user_locale()? {
+        s.effective_locale(user.locale.as_deref())?
     } else {
-        default_locale.as_str()
+        s.get("default_locale")?.to_s()
     };
-    let classes = if matches!(reading_locale, "ar" | "fa_IR" | "he" | "ug" | "ur") {
+    let classes = if matches!(reading_locale.as_str(), "ar" | "fa_IR" | "he" | "ug" | "ur") {
         "rtl"
     } else {
         ""

@@ -684,6 +684,260 @@
       "https://www.youtube.com"
     ]
   },
+  "allowed_user_locales": {
+    "valid_values": [
+      {
+        "value": "all",
+        "name": "allowed_user_locales.all"
+      },
+      {
+        "native_name": "اللغة العربية",
+        "value": "ar",
+        "name": "languages.ar.name"
+      },
+      {
+        "native_name": "беларуская мова",
+        "value": "be",
+        "name": "languages.be.name"
+      },
+      {
+        "native_name": "български език",
+        "value": "bg",
+        "name": "languages.bg.name"
+      },
+      {
+        "native_name": "bosanski jezik",
+        "value": "bs_BA",
+        "name": "languages.bs_BA.name"
+      },
+      {
+        "native_name": "català",
+        "value": "ca",
+        "name": "languages.ca.name"
+      },
+      {
+        "native_name": "čeština",
+        "value": "cs",
+        "name": "languages.cs.name"
+      },
+      {
+        "native_name": "dansk",
+        "value": "da",
+        "name": "languages.da.name"
+      },
+      {
+        "native_name": "Deutsch",
+        "value": "de",
+        "name": "languages.de.name"
+      },
+      {
+        "native_name": "ελληνικά",
+        "value": "el",
+        "name": "languages.el.name"
+      },
+      {
+        "native_name": "English",
+        "value": "en",
+        "name": "languages.en.name"
+      },
+      {
+        "native_name": "English (UK)",
+        "value": "en_GB",
+        "name": "languages.en_GB.name"
+      },
+      {
+        "native_name": "Español",
+        "value": "es",
+        "name": "languages.es.name"
+      },
+      {
+        "native_name": "eesti",
+        "value": "et",
+        "name": "languages.et.name"
+      },
+      {
+        "native_name": "فارسی",
+        "value": "fa_IR",
+        "name": "languages.fa_IR.name"
+      },
+      {
+        "native_name": "suomi",
+        "value": "fi",
+        "name": "languages.fi.name"
+      },
+      {
+        "native_name": "Français",
+        "value": "fr",
+        "name": "languages.fr.name"
+      },
+      {
+        "native_name": "galego",
+        "value": "gl",
+        "name": "languages.gl.name"
+      },
+      {
+        "native_name": "עברית",
+        "value": "he",
+        "name": "languages.he.name"
+      },
+      {
+        "native_name": "hrvatski jezik",
+        "value": "hr",
+        "name": "languages.hr.name"
+      },
+      {
+        "native_name": "magyar",
+        "value": "hu",
+        "name": "languages.hu.name"
+      },
+      {
+        "native_name": "Հայերեն",
+        "value": "hy",
+        "name": "languages.hy.name"
+      },
+      {
+        "native_name": "Indonesian",
+        "value": "id",
+        "name": "languages.id.name"
+      },
+      {
+        "native_name": "Italiano",
+        "value": "it",
+        "name": "languages.it.name"
+      },
+      {
+        "native_name": "日本語",
+        "value": "ja",
+        "name": "languages.ja.name"
+      },
+      {
+        "native_name": "한국어",
+        "value": "ko",
+        "name": "languages.ko.name"
+      },
+      {
+        "native_name": "lietuvių kalba",
+        "value": "lt",
+        "name": "languages.lt.name"
+      },
+      {
+        "native_name": "latviešu valoda",
+        "value": "lv",
+        "name": "languages.lv.name"
+      },
+      {
+        "native_name": "Norsk bokmål",
+        "value": "nb_NO",
+        "name": "languages.nb_NO.name"
+      },
+      {
+        "native_name": "Nederlands",
+        "value": "nl",
+        "name": "languages.nl.name"
+      },
+      {
+        "native_name": "polski",
+        "value": "pl_PL",
+        "name": "languages.pl_PL.name"
+      },
+      {
+        "native_name": "Português",
+        "value": "pt",
+        "name": "languages.pt.name"
+      },
+      {
+        "native_name": "Português (BR)",
+        "value": "pt_BR",
+        "name": "languages.pt_BR.name"
+      },
+      {
+        "native_name": "limba română",
+        "value": "ro",
+        "name": "languages.ro.name"
+      },
+      {
+        "native_name": "Русский",
+        "value": "ru",
+        "name": "languages.ru.name"
+      },
+      {
+        "native_name": "slovenčina",
+        "value": "sk",
+        "name": "languages.sk.name"
+      },
+      {
+        "native_name": "slovenščina",
+        "value": "sl",
+        "name": "languages.sl.name"
+      },
+      {
+        "native_name": "Shqip",
+        "value": "sq",
+        "name": "languages.sq.name"
+      },
+      {
+        "native_name": "српски језик",
+        "value": "sr",
+        "name": "languages.sr.name"
+      },
+      {
+        "native_name": "svenska",
+        "value": "sv",
+        "name": "languages.sv.name"
+      },
+      {
+        "native_name": "Kiswahili",
+        "value": "sw",
+        "name": "languages.sw.name"
+      },
+      {
+        "native_name": "తెలుగు",
+        "value": "te",
+        "name": "languages.te.name"
+      },
+      {
+        "native_name": "ไทย",
+        "value": "th",
+        "name": "languages.th.name"
+      },
+      {
+        "native_name": "Türkçe",
+        "value": "tr_TR",
+        "name": "languages.tr_TR.name"
+      },
+      {
+        "native_name": "ئۇيغۇرچە",
+        "value": "ug",
+        "name": "languages.ug.name"
+      },
+      {
+        "native_name": "українська мова",
+        "value": "uk",
+        "name": "languages.uk.name"
+      },
+      {
+        "native_name": "اردو",
+        "value": "ur",
+        "name": "languages.ur.name"
+      },
+      {
+        "native_name": "tiếng Việt",
+        "value": "vi",
+        "name": "languages.vi.name"
+      },
+      {
+        "native_name": "简体中文",
+        "value": "zh_CN",
+        "name": "languages.zh_CN.name"
+      },
+      {
+        "native_name": "繁體中文",
+        "value": "zh_TW",
+        "name": "languages.zh_TW.name"
+      }
+    ],
+    "translate_names": true
+  },
   "amazon_through_trust_level": {
     "valid_values": [
       {
@@ -2496,6 +2750,10 @@
         "value": "noto"
       },
       {
+        "name": "emoji_set.noto_3d",
+        "value": "noto_3d"
+      },
+      {
         "name": "emoji_set.openmoji",
         "value": "openmoji"
       },
@@ -2983,6 +3241,10 @@
         "value": 50
       }
     ],
+    "translate_names": false
+  },
+  "inferred_concepts_match_decision_model": {
+    "valid_values": [],
     "translate_names": false
   },
   "interface_color_selector": {

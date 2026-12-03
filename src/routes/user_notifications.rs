@@ -121,6 +121,7 @@ pub async fn page(
             None
         },
         types: Vec::new(),
+        filter_by_types: None,
     };
     let (doc, bumped) = crate::notifications::Notifications {
         conn: &mut conn,

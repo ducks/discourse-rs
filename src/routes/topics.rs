@@ -251,7 +251,12 @@ pub(crate) async fn not_found_extras(
     let html =
         crate::not_found_page::build(&mut conn, &settings, &state.i18n, &urls, &page).await?;
     Ok(json!({
-        "title": state.i18n.t("page_not_found.page_title").unwrap_or("Page Not Found"),
+        // error_page_title(status) (71e3de90b67).
+        "title": if forbidden {
+            state.i18n.t("js.errors.reasons.forbidden").unwrap_or("Access denied")
+        } else {
+            state.i18n.t("page_not_found.page_title").unwrap_or("Page Not Found")
+        },
         "html": html,
         "group": null,
     }))

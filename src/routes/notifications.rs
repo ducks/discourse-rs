@@ -91,6 +91,7 @@ pub async fn index(
         offset,
         filter: params.filter.clone(),
         types,
+        filter_by_types: params.filter_by_types.clone().filter(|t| !t.is_empty()),
     };
     let urls = crate::url::Urls {
         config: &state.config,

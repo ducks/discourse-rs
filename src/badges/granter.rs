@@ -401,10 +401,8 @@ pub(crate) async fn send_notification(
     username: &str,
     user_locale: Option<&str>,
 ) -> Result<i64, AppError> {
-    let locale = match user_locale.filter(|l| !l.is_empty()) {
-        Some(l) if settings.get("allow_user_locale")?.truthy() => l.to_string(),
-        _ => settings.get("default_locale")?.to_s().to_string(),
-    };
+    // BadgeGranter.notification_locale(user.effective_locale)
+    let locale = settings.effective_locale(user_locale)?;
     if locale != "en" {
         return Err(Unsupported("badge notifications in locales other than English").into());
     }

@@ -36,6 +36,9 @@ pub enum Outcome {
     /// Discourse::InvalidAccess: the post out of sight, or the user may
     /// not like it or undo what they did.
     InvalidAccess,
+    /// Discourse::InvalidAccess with `cant_remove_reaction` as its message:
+    /// the like or reaction is older than the undo window.
+    UndoWindowPassed,
     /// `on_failed_policy(:reaction_is_valid)`: `render_json_error(post)`.
     InvalidReaction,
     /// The shadow like's limit, raised out of the toggle's transaction.
@@ -186,30 +189,42 @@ pub async fn toggle(
     if !can_use {
         return Ok(Outcome::InvalidAccess);
     }
-    if let Some((like_user, like_created_at)) = like
-        && !guardian.can_delete_post_action(
+    let like_refused = match like {
+        Some((like_user, like_created_at)) => !guardian.can_delete_post_action(
             ctx.settings,
             &access.topic,
             like_user,
             like_created_at,
             crate::post_actions::LIKE,
-        )?
-    {
-        return Ok(Outcome::InvalidAccess);
-    }
-    if let Some((reaction_user_id, _)) = existing {
-        // ReactionUser#can_undo?
-        let can_undo: bool = sqlx::query_scalar(
-            "SELECT created_at > now() - make_interval(mins => $2) \
-             FROM discourse_reactions_reaction_users WHERE id = $1",
-        )
-        .bind(reaction_user_id)
-        .bind(reactions.undo_window_mins as i32)
-        .fetch_one(&mut *conn)
-        .await?;
-        if !can_undo {
-            return Ok(Outcome::InvalidAccess);
+        )?,
+        None => false,
+    };
+    // ReactionUser#can_undo?, and when the reaction was made.
+    let reaction_user_row: Option<(bool, chrono::NaiveDateTime)> = match existing {
+        Some((reaction_user_id, _)) => {
+            sqlx::query_as(
+                "SELECT created_at > now() - make_interval(mins => $2), created_at \
+                 FROM discourse_reactions_reaction_users WHERE id = $1",
+            )
+            .bind(reaction_user_id)
+            .bind(reactions.undo_window_mins as i32)
+            .fetch_optional(&mut *conn)
+            .await?
         }
+        None => None,
+    };
+    let reaction_refused = reaction_user_row.is_some_and(|(can_undo, _)| !can_undo);
+    if like_refused || reaction_refused {
+        // da25e1f39a0: past the undo window, the refusal says why.
+        let oldest = [like.map(|(_, at)| at), reaction_user_row.map(|(_, at)| at)]
+            .into_iter()
+            .flatten()
+            .min();
+        let window = chrono::Duration::minutes(reactions.undo_window_mins);
+        if oldest.is_some_and(|at| at <= crate::clock::now_naive() - window) {
+            return Ok(Outcome::UndoWindowPassed);
+        }
+        return Ok(Outcome::InvalidAccess);
     }
 
     let reaction_id = first_or_create_reaction(&mut *conn, post_id, value).await?;

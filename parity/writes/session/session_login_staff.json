@@ -11,8 +11,8 @@
       }
     }
   ],
-  "started_at": "2026-11-24T01:13:01.044828",
-  "transaction_started_at": "2026-11-24T01:12:55.893259",
+  "started_at": "2026-11-30T19:46:53.257733",
+  "transaction_started_at": "2026-11-30T19:46:52.436745",
   "responses": [
     {
       "status": 200,
@@ -20,28 +20,28 @@
         "user_badges": [
           {
             "id": 10,
-            "granted_at": "2026-11-23T20:51:47.574Z",
-            "created_at": "2026-11-23T20:51:47.574Z",
+            "granted_at": "2026-11-30T15:51:56.803Z",
+            "created_at": "2026-11-30T15:51:56.803Z",
             "count": 1,
             "badge_id": 4,
             "user_id": 1,
             "granted_by_id": -1
           },
           {
-            "id": 13,
-            "granted_at": "2026-11-23T20:53:22.846Z",
-            "created_at": "2026-11-23T20:53:22.846Z",
+            "id": 6,
+            "granted_at": "2026-11-30T15:51:45.069Z",
+            "created_at": "2026-11-30T15:51:45.069Z",
             "count": 1,
-            "badge_id": 3,
+            "badge_id": 2,
             "user_id": 1,
             "granted_by_id": -1
           },
           {
-            "id": 6,
-            "granted_at": "2026-11-23T20:51:34.164Z",
-            "created_at": "2026-11-23T20:51:34.164Z",
+            "id": 1,
+            "granted_at": "2026-11-30T15:51:33.468Z",
+            "created_at": "2026-11-30T15:51:33.468Z",
             "count": 1,
-            "badge_id": 2,
+            "badge_id": 1,
             "user_id": 1,
             "granted_by_id": -1
           }
@@ -66,24 +66,6 @@
             "badge_type_id": 1
           },
           {
-            "id": 3,
-            "name": "Regular",
-            "description": "<a href=\"https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/\">Granted</a> recategorize, rename, followed links, wiki, more likes",
-            "grant_count": 2,
-            "allow_title": true,
-            "multiple_grant": false,
-            "icon": "user",
-            "image_url": null,
-            "listable": true,
-            "enabled": true,
-            "badge_grouping_id": 4,
-            "system": true,
-            "slug": "regular",
-            "manually_grantable": false,
-            "show_in_post_header": false,
-            "badge_type_id": 2
-          },
-          {
             "id": 2,
             "name": "Member",
             "description": "<a href=\"https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/\">Granted</a> invitations, group messaging, more likes",
@@ -100,6 +82,24 @@
             "manually_grantable": false,
             "show_in_post_header": false,
             "badge_type_id": 3
+          },
+          {
+            "id": 1,
+            "name": "Basic",
+            "description": "<a href=\"https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/\">Granted</a> all essential community functions",
+            "grant_count": 5,
+            "allow_title": false,
+            "multiple_grant": false,
+            "icon": "user",
+            "image_url": null,
+            "listable": true,
+            "enabled": true,
+            "badge_grouping_id": 4,
+            "system": true,
+            "slug": "basic",
+            "manually_grantable": false,
+            "show_in_post_header": false,
+            "badge_type_id": 3
           }
         ],
         "badge_types": [
@@ -107,11 +107,6 @@
             "id": 1,
             "name": "Gold",
             "sort_order": 9
-          },
-          {
-            "id": 2,
-            "name": "Silver",
-            "sort_order": 8
           },
           {
             "id": 3,
@@ -146,8 +141,8 @@
           "email": "admin@example.com",
           "secondary_emails": [],
           "unconfirmed_emails": [],
-          "last_posted_at": "2026-11-23T20:53:11.044Z",
-          "last_seen_at": "2026-11-23T20:53:28.169Z",
+          "last_posted_at": "2026-11-30T15:52:44.038Z",
+          "last_seen_at": "2026-11-30T15:52:57.791Z",
           "created_at": "2026-11-03T05:07:59.531Z",
           "ignored": false,
           "muted": false,
@@ -159,7 +154,7 @@
           "moderator": false,
           "admin": true,
           "title": null,
-          "badge_count": 4,
+          "badge_count": 3,
           "custom_fields": {},
           "time_read": 0,
           "recent_time_read": 0,
@@ -193,6 +188,7 @@
           "topic_count": 1,
           "can_be_deleted": false,
           "can_delete_all_posts": false,
+          "staff_only_settings": [],
           "locale": null,
           "muted_category_ids": [],
           "regular_category_ids": [],
@@ -228,9 +224,9 @@
               "device": "unknown device",
               "os": "unknown operating system",
               "icon": "question",
-              "created_at": "2026-11-24T01:13:01.710Z",
-              "seen_at": "2026-11-24T01:13:01.710Z",
-              "is_active": false
+              "created_at": "2026-11-30T19:46:53.346Z",
+              "seen_at": "2026-11-30T19:46:53.346Z",
+              "is_active": true
             }
           ],
           "user_notification_schedule": {
@@ -259,11 +255,12 @@
           ],
           "display_sidebar_tags": true,
           "can_pick_theme_with_custom_homepage": false,
+          "can_chat": true,
           "accepted_answers": 0,
           "featured_user_badge_ids": [
             10,
-            13,
-            6
+            6,
+            1
           ],
           "invited_by": null,
           "groups": [
@@ -616,8 +613,8 @@
           "action": "generate",
           "user_id": 1,
           "client_ip": "127.0.0.1",
-          "auth_token": "x83idGj71NaPiBAyDi0X7pA7nvE=",
-          "created_at": "2026-11-24T01:13:01.741504",
+          "auth_token": "jgTCaPU6dfOC/kiQ6DdOmIfe/9o=",
+          "created_at": "2026-11-30T19:46:53.349954",
           "user_agent": null,
           "user_auth_token_id": 1
         }
@@ -632,13 +629,13 @@
           "seen_at": null,
           "user_id": 1,
           "client_ip": "127.0.0.1",
-          "auth_token": "x83idGj71NaPiBAyDi0X7pA7nvE=",
-          "created_at": "2026-11-24T01:13:01.71089",
-          "rotated_at": "2026-11-24T01:13:01.701495",
-          "updated_at": "2026-11-24T01:13:01.71089",
+          "auth_token": "jgTCaPU6dfOC/kiQ6DdOmIfe/9o=",
+          "created_at": "2026-11-30T19:46:53.346852",
+          "rotated_at": "2026-11-30T19:46:53.345853",
+          "updated_at": "2026-11-30T19:46:53.346852",
           "user_agent": null,
           "auth_token_seen": false,
-          "prev_auth_token": "x83idGj71NaPiBAyDi0X7pA7nvE=",
+          "prev_auth_token": "jgTCaPU6dfOC/kiQ6DdOmIfe/9o=",
           "impersonated_user_id": null,
           "authenticated_with_oauth": false,
           "impersonation_expires_at": null
@@ -665,7 +662,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "e667920feea72cd7ec2293f24b9d6f09bd52709c8cb76ec5a40b3ff9c2a816a2",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

@@ -67,6 +67,10 @@ pub async fn toggle(
         }
         Outcome::NotFound => Ok(super::topics::not_found_response(&state)),
         Outcome::InvalidAccess => Ok(super::search::invalid_access(&state)),
+        Outcome::UndoWindowPassed => Ok(super::search::invalid_access_with(
+            &state,
+            "js.discourse_reactions.picker.cant_remove_reaction",
+        )),
         Outcome::RateLimited(refused) => Ok(refused.into_response(&state.i18n)),
         // render_json_error(post): a post without errors gets
         // JsonError.generic_error.

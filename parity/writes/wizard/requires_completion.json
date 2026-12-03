@@ -28,8 +28,8 @@
       "path": "/wizard.json"
     }
   ],
-  "started_at": "2026-11-24T01:27:02.809308",
-  "transaction_started_at": "2026-11-24T01:27:02.203859",
+  "started_at": "2026-11-30T20:47:52.933005",
+  "transaction_started_at": "2026-11-30T20:47:52.269202",
   "responses": [
     {
       "status": 200,
@@ -42,7 +42,7 @@
       "status": 200,
       "body": {
         "success": "OK",
-        "redirect_url": "/u/password-reset/01f801d77ddead5f2123a778406c19d1"
+        "redirect_url": "/u/password-reset/15376b52c6b5e7f8995f941a27dd8788"
       }
     },
     {
@@ -51,6 +51,7 @@
         "success": true,
         "message": "You successfully changed your password and are now logged in.",
         "requires_approval": false,
+        "login_error": null,
         "redirect_to": null
       }
     },
@@ -72,11 +73,11 @@
           "email": "user1@example.com",
           "purpose": 1,
           "attempts": 0,
-          "code_hash": "aa548d7031960ddb3df43906ba6ab213d3641b357a3d0f67ad29dbd0c13fd6f9",
-          "created_at": "2026-11-24T01:27:02.827386",
-          "expires_at": "2026-11-24T01:37:02.825638",
-          "updated_at": "2026-11-24T01:27:02.827386",
-          "consumed_at": "2026-11-24T01:27:02.870436"
+          "code_hash": "ea30c3b99b824e00d78375517ee75dfdc15335508445abbae8d8a135238c78e4",
+          "created_at": "2026-11-30T20:47:52.952355",
+          "expires_at": "2026-11-30T20:57:52.950566",
+          "updated_at": "2026-11-30T20:47:52.952355",
+          "consumed_at": "2026-11-30T20:47:53.001425"
         }
       ],
       "deleted": [],
@@ -91,9 +92,9 @@
           "expired": true,
           "user_id": 3,
           "confirmed": true,
-          "created_at": "2026-11-24T01:27:02.871771",
-          "token_hash": "ead24c837961ac28f0becf673021368ee925180a3b804cd8da0c1363624beb41",
-          "updated_at": "2026-11-24T01:27:02.907167"
+          "created_at": "2026-11-30T20:47:53.002867",
+          "token_hash": "25521529f860e9a1a5bfe5610b2b4710f7d5cef40c37a34249ef94d88af9c7e2",
+          "updated_at": "2026-11-30T20:47:53.042107"
         }
       ],
       "deleted": [],
@@ -130,20 +131,20 @@
       "updated": [
         {
           "before": {
-            "id": 36,
+            "id": 37,
             "name": "bypass_wizard_check",
             "value": "f",
             "data_type": 5,
-            "created_at": "2026-11-23T20:53:27.877068",
-            "updated_at": "2026-11-24T01:27:02.45388"
+            "created_at": "2026-11-30T15:52:57.447715",
+            "updated_at": "2026-11-30T20:47:52.583996"
           },
           "after": {
-            "id": 36,
+            "id": 37,
             "name": "bypass_wizard_check",
             "value": "t",
             "data_type": 5,
-            "created_at": "2026-11-23T20:53:27.877068",
-            "updated_at": "2026-11-24T01:27:03.101043"
+            "created_at": "2026-11-30T15:52:57.447715",
+            "updated_at": "2026-11-30T20:47:53.24334"
           }
         }
       ]
@@ -152,12 +153,12 @@
       "inserted": [
         {
           "id": 1,
-          "path": "/u/password-reset/01f801d77ddead5f2123a778406c19d1.json",
+          "path": "/u/password-reset/15376b52c6b5e7f8995f941a27dd8788.json",
           "action": "generate",
           "user_id": 3,
           "client_ip": "127.0.0.1",
-          "auth_token": "hH64QFhRVhqaJvseNGCwzQ648bA=",
-          "created_at": "2026-11-24T01:27:03.082707",
+          "auth_token": "LGjNoCHZ6eRRNuigqNDexBu1YCY=",
+          "created_at": "2026-11-30T20:47:53.236156",
           "user_agent": null,
           "user_auth_token_id": 1
         }
@@ -169,16 +170,16 @@
       "inserted": [
         {
           "id": 1,
-          "seen_at": "2026-11-24T01:27:03.186101",
+          "seen_at": "2026-11-30T20:47:53.275688",
           "user_id": 3,
           "client_ip": "127.0.0.1",
-          "auth_token": "hH64QFhRVhqaJvseNGCwzQ648bA=",
-          "created_at": "2026-11-24T01:27:03.08034",
-          "rotated_at": "2026-11-24T01:27:03.079557",
-          "updated_at": "2026-11-24T01:27:03.08034",
+          "auth_token": "LGjNoCHZ6eRRNuigqNDexBu1YCY=",
+          "created_at": "2026-11-30T20:47:53.233312",
+          "rotated_at": "2026-11-30T20:47:53.232481",
+          "updated_at": "2026-11-30T20:47:53.233312",
           "user_agent": null,
           "auth_token_seen": true,
-          "prev_auth_token": "hH64QFhRVhqaJvseNGCwzQ648bA=",
+          "prev_auth_token": "LGjNoCHZ6eRRNuigqNDexBu1YCY=",
           "impersonated_user_id": null,
           "authenticated_with_oauth": false,
           "impersonation_expires_at": null
@@ -200,10 +201,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": false,
-          "created_at": "2026-11-24T01:27:03.077751",
+          "created_at": "2026-11-30T20:47:53.229441",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-24T01:27:03.077751",
+          "updated_at": "2026-11-30T20:47:53.229441",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -234,9 +235,9 @@
             "id": 5,
             "user_id": 3,
             "created_at": "2026-11-03T05:08:00.519699",
-            "updated_at": "2026-11-24T01:27:03.063058",
-            "password_hash": "a21a361e83716e85fabf46efbde88b44821162f73595aa6272449ae174b79eaf",
-            "password_salt": "f264048e4394c8f833eafe79a182c93e",
+            "updated_at": "2026-11-30T20:47:53.213974",
+            "password_hash": "48908780de6a43c7eb96fe91ae90de2dea038a3b7739daffcc3dbe5e0ff04094",
+            "password_salt": "566489f5efacddae231bfdfcd4b0bbf1",
             "password_algorithm": "$pbkdf2-sha256$i=600000,l=32$",
             "password_expired_at": null
           }
@@ -249,7 +250,7 @@
       "send_email_login_code",
       {
         "to_address": "user1@example.com",
-        "code": "983616",
+        "code": "599070",
         "password_reset": true
       }
     ]
@@ -266,7 +267,7 @@
   },
   "recorded_from": {
     "case": "b96507130f3a65148f26944abeb27e57f58787f23b7d99eab1eb8dbb307871ee",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

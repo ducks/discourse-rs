@@ -121,7 +121,7 @@ async fn create_bot_makes_an_unprivileged_account() {
             admin_id,
             Some(id as i32),
             Some("release_helper".into()),
-            Some("trust_level: 0".into())
+            Some("trust_level: 0\ninteractive_bot: false".into())
         )
     );
 
@@ -237,7 +237,7 @@ async fn create_bot_refuses_bad_params() {
 }
 
 #[tokio::test]
-async fn create_bot_with_an_api_key_and_chat_discoverability() {
+async fn create_bot_with_an_api_key_and_interactivity() {
     let db = TestDb::new().await;
     let st = site(&db).await;
     let mut admin = Client::logged_in(st.clone(), "admin").await;
@@ -246,7 +246,7 @@ async fn create_bot_with_an_api_key_and_chat_discoverability() {
             "POST",
             "/admin/users/bots.json",
             &format!(
-                "{BOT}&bot[chat_discoverable]=true&key[description]=Release+key&key[scope_mode]=granular\
+                "{BOT}&bot[interactive_bot]=true&key[description]=Release+key&key[scope_mode]=granular\
                  &key[scopes][][scope_id]=topics:write&key[scopes][][topic_id]=1"
             ),
         )
@@ -265,7 +265,7 @@ async fn create_bot_with_an_api_key_and_chat_discoverability() {
     assert_eq!(
         count(
             &db,
-            &format!("SELECT count(*) FROM chat_discoverable_bots WHERE user_id = {id}")
+            &format!("SELECT count(*) FROM users WHERE id = {id} AND interactive_bot")
         )
         .await,
         1
@@ -314,26 +314,32 @@ async fn create_bot_with_an_api_key_and_chat_discoverability() {
     }
     assert_eq!(count(&db, "SELECT count(*) FROM users").await, users);
 
-    // chat_discoverable unchecked, or chat off: no listing.
-    let (status, _) = admin
+    // log_bot_creation records the interactivity.
+    let details: String = sqlx::query_scalar(
+        "SELECT details FROM user_histories WHERE action = 136 AND target_user_id = $1",
+    )
+    .bind(id)
+    .fetch_one(&db.pool)
+    .await
+    .unwrap();
+    assert_eq!(details, "trust_level: 0\ninteractive_bot: true");
+
+    // Unchecked, the bot is not interactive.
+    let (status, body) = admin
         .request(
             "POST",
             "/admin/users/bots.json",
-            "bot[username]=unlisted_bot&bot[chat_discoverable]=false",
+            "bot[username]=quiet_bot&bot[interactive_bot]=false",
         )
         .await;
-    assert_eq!(status, 201);
-    common::set_setting(&db.pool, "chat_enabled", 5, "f").await;
-    let (status, _) = admin
-        .request(
-            "POST",
-            "/admin/users/bots.json",
-            "bot[username]=disabled_bot&bot[chat_discoverable]=true",
-        )
-        .await;
-    assert_eq!(status, 201);
+    assert_eq!(status, 201, "{body}");
+    let quiet = body["user"]["id"].as_i64().unwrap();
     assert_eq!(
-        count(&db, "SELECT count(*) FROM chat_discoverable_bots").await,
+        count(
+            &db,
+            &format!("SELECT count(*) FROM users WHERE id = {quiet} AND NOT interactive_bot")
+        )
+        .await,
         1
     );
 }

@@ -7,8 +7,8 @@
       "path": "/user-badges/user1.json"
     }
   ],
-  "started_at": "2026-11-23T21:46:02.599655",
-  "transaction_started_at": "2026-11-23T21:46:01.465255",
+  "started_at": "2026-11-30T16:41:37.667363",
+  "transaction_started_at": "2026-11-30T16:41:36.644264",
   "responses": [
     {
       "status": 200,
@@ -33,24 +33,6 @@
             "badge_type_id": 3
           },
           {
-            "id": 5,
-            "name": "Welcome",
-            "description": "Received a like",
-            "grant_count": 2,
-            "allow_title": false,
-            "multiple_grant": false,
-            "icon": "heart",
-            "image_url": null,
-            "listable": true,
-            "enabled": true,
-            "badge_grouping_id": 2,
-            "system": true,
-            "slug": "welcome",
-            "manually_grantable": false,
-            "show_in_post_header": false,
-            "badge_type_id": 3
-          },
-          {
             "id": 2,
             "name": "Member",
             "description": "<a href=\"https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/\">Granted</a> invitations, group messaging, more likes",
@@ -64,6 +46,24 @@
             "badge_grouping_id": 4,
             "system": true,
             "slug": "member",
+            "manually_grantable": false,
+            "show_in_post_header": false,
+            "badge_type_id": 3
+          },
+          {
+            "id": 5,
+            "name": "Welcome",
+            "description": "Received a like",
+            "grant_count": 2,
+            "allow_title": false,
+            "multiple_grant": false,
+            "icon": "heart",
+            "image_url": null,
+            "listable": true,
+            "enabled": true,
+            "badge_grouping_id": 2,
+            "system": true,
+            "slug": "welcome",
             "manually_grantable": false,
             "show_in_post_header": false,
             "badge_type_id": 3
@@ -108,7 +108,7 @@
         "user_badges": [
           {
             "id": 3,
-            "granted_at": "2026-11-23T20:51:22.940Z",
+            "granted_at": "2026-11-30T15:51:33.468Z",
             "grouping_position": 13,
             "is_favorite": null,
             "can_favorite": false,
@@ -116,8 +116,17 @@
             "granted_by_id": -1
           },
           {
-            "id": 18,
-            "granted_at": "2026-11-23T20:53:21.124Z",
+            "id": 7,
+            "granted_at": "2026-11-30T15:51:45.069Z",
+            "grouping_position": 13,
+            "is_favorite": null,
+            "can_favorite": false,
+            "badge_id": 2,
+            "granted_by_id": -1
+          },
+          {
+            "id": 16,
+            "granted_at": "2026-11-30T15:52:50.737Z",
             "grouping_position": 11,
             "post_number": 2,
             "topic_id": 35,
@@ -128,17 +137,8 @@
             "granted_by_id": -1
           },
           {
-            "id": 7,
-            "granted_at": "2026-11-23T20:51:34.164Z",
-            "grouping_position": 13,
-            "is_favorite": null,
-            "can_favorite": false,
-            "badge_id": 2,
-            "granted_by_id": -1
-          },
-          {
-            "id": 16,
-            "granted_at": "2026-11-23T20:53:12.898Z",
+            "id": 12,
+            "granted_at": "2026-11-30T15:52:44.560Z",
             "grouping_position": 10,
             "post_number": 1,
             "topic_id": 41,
@@ -163,29 +163,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "1IaVFPBwbVUXIIjQ3sO4PQ0EQOk=",
-            "created_at": "2026-11-23T21:46:01.852855",
-            "rotated_at": "2026-11-23T21:46:01.851482",
-            "updated_at": "2026-11-23T21:46:01.852855",
+            "auth_token": "uAYNK1MBMPeh4uo3eo2k1dAgo0U=",
+            "created_at": "2026-11-30T16:41:37.030778",
+            "rotated_at": "2026-11-30T16:41:37.029083",
+            "updated_at": "2026-11-30T16:41:37.030778",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "1IaVFPBwbVUXIIjQ3sO4PQ0EQOk=",
+            "prev_auth_token": "uAYNK1MBMPeh4uo3eo2k1dAgo0U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-23T21:46:02.608694",
+            "seen_at": "2026-11-30T16:41:37.676033",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "1IaVFPBwbVUXIIjQ3sO4PQ0EQOk=",
-            "created_at": "2026-11-23T21:46:01.852855",
-            "rotated_at": "2026-11-23T21:46:01.851482",
-            "updated_at": "2026-11-23T21:46:01.852855",
+            "auth_token": "uAYNK1MBMPeh4uo3eo2k1dAgo0U=",
+            "created_at": "2026-11-30T16:41:37.030778",
+            "rotated_at": "2026-11-30T16:41:37.029083",
+            "updated_at": "2026-11-30T16:41:37.030778",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "1IaVFPBwbVUXIIjQ3sO4PQ0EQOk=",
+            "prev_auth_token": "uAYNK1MBMPeh4uo3eo2k1dAgo0U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -204,7 +204,7 @@
   ],
   "recorded_from": {
     "case": "72807b56a4230772616629fe73ed5bf6e7c9e5764f8cb0adff19b2bf018767f3",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

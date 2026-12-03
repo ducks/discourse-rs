@@ -453,7 +453,7 @@ impl Where {
 
 /// ActiveSupport's `underscore` for a class name: `BadDestinationAddress`
 /// to `bad_destination_address`, `::` to `/`.
-fn underscore(name: &str) -> String {
+pub(crate) fn underscore(name: &str) -> String {
     let chars: Vec<char> = name.replace("::", "/").chars().collect();
     let mut out = String::new();
     for (i, &c) in chars.iter().enumerate() {

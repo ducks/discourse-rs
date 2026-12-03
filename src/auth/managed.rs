@@ -127,7 +127,6 @@ pub struct AuthResult {
     pub admin_not_allowed_from_ip_address: bool,
     pub skip_email_validation: bool,
     pub destination_url: Option<String>,
-    pub omniauth_disallow_totp: bool,
     pub failed: bool,
     pub failed_reason: Option<String>,
     /// `associated_groups`: `{id, name}` each.
@@ -290,11 +289,6 @@ impl AuthResult {
         {
             out.insert("suspended".into(), json!(true));
             out.insert("suspended_message".into(), json!(message));
-            return Ok(out);
-        }
-        if self.omniauth_disallow_totp {
-            out.insert("omniauth_disallow_totp".into(), json!(true));
-            out.insert("email".into(), json!(self.email()));
             return Ok(out);
         }
         if self.user_id.is_some() {

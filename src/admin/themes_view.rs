@@ -367,7 +367,9 @@ pub fn themes(cx: &AdminCx, doc: &Value, can_run_design_wizard: bool) -> String 
         Ordering::Equal
     });
     let cards: String = sorted.iter().map(|th| theme_card(cx, th)).collect();
-    let install_more = if list.len() == 2
+    // showInstallMoreThemesCard: only system themes (Foundation, Horizon
+    // and, since 765610845e5, Concord).
+    let install_more = if !list.is_empty()
         && list.iter().all(|th| th["system"].as_bool() == Some(true))
     {
         format!(

@@ -31,8 +31,8 @@
       }
     }
   ],
-  "started_at": "2026-11-23T21:42:40.375507",
-  "transaction_started_at": "2026-11-23T21:42:36.565534",
+  "started_at": "2026-11-30T16:09:38.182974",
+  "transaction_started_at": "2026-11-30T16:09:37.278023",
   "responses": [
     {
       "status": 200,
@@ -44,7 +44,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:53:13.435Z",
+            "created_at": "2026-11-30T15:52:44.726Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -65,11 +65,11 @@
           },
           {
             "action_name": "delete_topic",
-            "details": "id: 40\ncreated_at: 2026-11-23 20:53:11 UTC\nuser: user2 (User2)\ntitle: Parity fixture: deleted topic\nraw: This topic is deleted and must not appear anywhere.",
+            "details": "id: 40\ncreated_at: 2026-11-30 15:52:44 UTC\nuser: user2 (User2)\ntitle: Parity fixture: deleted topic\nraw: This topic is deleted and must not appear anywhere.",
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:53:12.027Z",
+            "created_at": "2026-11-30T15:52:44.348Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -94,7 +94,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:53:10.218Z",
+            "created_at": "2026-11-30T15:52:43.845Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -119,7 +119,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:53:09.088Z",
+            "created_at": "2026-11-30T15:52:43.395Z",
             "expires_at": null,
             "subject": "download_remote_images_to_local",
             "previous_value": "true",
@@ -144,7 +144,7 @@
             "context": "This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:34.100Z",
+            "created_at": "2026-11-30T15:52:15.497Z",
             "expires_at": null,
             "subject": "review_queue_consistent_answers",
             "previous_value": "false",
@@ -169,7 +169,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:33.902Z",
+            "created_at": "2026-11-30T15:52:15.491Z",
             "expires_at": null,
             "subject": "reporting_improvements",
             "previous_value": "false",
@@ -194,7 +194,7 @@
             "context": "This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:33.662Z",
+            "created_at": "2026-11-30T15:52:15.485Z",
             "expires_at": null,
             "subject": "rename_faq_to_guidelines",
             "previous_value": "false",
@@ -219,7 +219,7 @@
             "context": "/c/uncategorized/1",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:30.313Z",
+            "created_at": "2026-11-30T15:52:15.012Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -244,7 +244,7 @@
             "context": "This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:29.598Z",
+            "created_at": "2026-11-30T15:52:14.978Z",
             "expires_at": null,
             "subject": "remove_and_replace_uncategorized",
             "previous_value": "false",
@@ -269,7 +269,7 @@
             "context": "This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:29.474Z",
+            "created_at": "2026-11-30T15:52:14.970Z",
             "expires_at": null,
             "subject": "modernize_foundation_theme",
             "previous_value": "false",
@@ -294,7 +294,7 @@
             "context": "This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:29.382Z",
+            "created_at": "2026-11-30T15:52:14.964Z",
             "expires_at": null,
             "subject": "granular_anonymous_and_logged_in_groups_permissions",
             "previous_value": "false",
@@ -319,7 +319,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:29.331Z",
+            "created_at": "2026-11-30T15:52:14.958Z",
             "expires_at": null,
             "subject": "floating_dismiss_topics_on_mobile",
             "previous_value": "false",
@@ -344,7 +344,7 @@
             "context": "This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:29.279Z",
+            "created_at": "2026-11-30T15:52:14.952Z",
             "expires_at": null,
             "subject": "enable_user_menu_mentions_tab",
             "previous_value": "false",
@@ -369,7 +369,7 @@
             "context": "This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:29.243Z",
+            "created_at": "2026-11-30T15:52:14.946Z",
             "expires_at": null,
             "subject": "enable_unified_new",
             "previous_value": "false",
@@ -394,7 +394,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:29.179Z",
+            "created_at": "2026-11-30T15:52:14.940Z",
             "expires_at": null,
             "subject": "enable_support_category_type_setup",
             "previous_value": "false",
@@ -419,7 +419,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:29.058Z",
+            "created_at": "2026-11-30T15:52:14.935Z",
             "expires_at": null,
             "subject": "enable_simplified_category_creation",
             "previous_value": "false",
@@ -444,7 +444,7 @@
             "context": "This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:28.511Z",
+            "created_at": "2026-11-30T15:52:14.920Z",
             "expires_at": null,
             "subject": "enable_new_reordering_controls",
             "previous_value": "false",
@@ -469,7 +469,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:28.218Z",
+            "created_at": "2026-11-30T15:52:14.915Z",
             "expires_at": null,
             "subject": "enable_new_post_reply_count_position",
             "previous_value": "false",
@@ -494,7 +494,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:28.075Z",
+            "created_at": "2026-11-30T15:52:14.908Z",
             "expires_at": null,
             "subject": "enable_new_defaults_for_trust_level_3_requirements",
             "previous_value": "false",
@@ -519,7 +519,7 @@
             "context": "This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:27.663Z",
+            "created_at": "2026-11-30T15:52:14.896Z",
             "expires_at": null,
             "subject": "enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons",
             "previous_value": "false",
@@ -544,7 +544,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:27.392Z",
+            "created_at": "2026-11-30T15:52:14.891Z",
             "expires_at": null,
             "subject": "enable_new_checkbox_style",
             "previous_value": "false",
@@ -569,7 +569,7 @@
             "context": "This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:27.176Z",
+            "created_at": "2026-11-30T15:52:14.885Z",
             "expires_at": null,
             "subject": "enable_markdown_endpoints",
             "previous_value": "false",
@@ -594,7 +594,7 @@
             "context": "This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:26.825Z",
+            "created_at": "2026-11-30T15:52:14.869Z",
             "expires_at": null,
             "subject": "enable_main_outlet_grid_layout_change",
             "previous_value": "false",
@@ -619,7 +619,7 @@
             "context": "This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:26.717Z",
+            "created_at": "2026-11-30T15:52:14.863Z",
             "expires_at": null,
             "subject": "enable_local_logins_via_code",
             "previous_value": "false",
@@ -644,7 +644,7 @@
             "context": "This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:26.591Z",
+            "created_at": "2026-11-30T15:52:14.856Z",
             "expires_at": null,
             "subject": "enable_invite_modal_with_roles",
             "previous_value": "false",
@@ -669,7 +669,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:26.279Z",
+            "created_at": "2026-11-30T15:52:14.840Z",
             "expires_at": null,
             "subject": "enable_ideas_category_type_setup",
             "previous_value": "false",
@@ -694,7 +694,7 @@
             "context": "This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:26.147Z",
+            "created_at": "2026-11-30T15:52:14.833Z",
             "expires_at": null,
             "subject": "enable_generated_llms_txt",
             "previous_value": "false",
@@ -719,7 +719,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:26.031Z",
+            "created_at": "2026-11-30T15:52:14.828Z",
             "expires_at": null,
             "subject": "enable_events_category_type_setup",
             "previous_value": "false",
@@ -744,7 +744,7 @@
             "context": "This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:25.755Z",
+            "created_at": "2026-11-30T15:52:14.820Z",
             "expires_at": null,
             "subject": "enable_discourse_workflows",
             "previous_value": "false",
@@ -769,7 +769,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:25.691Z",
+            "created_at": "2026-11-30T15:52:14.814Z",
             "expires_at": null,
             "subject": "enable_discourse_reactions_by_default",
             "previous_value": "false",
@@ -794,7 +794,7 @@
             "context": "This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:25.624Z",
+            "created_at": "2026-11-30T15:52:14.809Z",
             "expires_at": null,
             "subject": "enable_composer_redesign",
             "previous_value": "false",
@@ -819,7 +819,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:25.484Z",
+            "created_at": "2026-11-30T15:52:14.803Z",
             "expires_at": null,
             "subject": "dashboard_improvements",
             "previous_value": "false",
@@ -844,7 +844,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:25.418Z",
+            "created_at": "2026-11-30T15:52:14.798Z",
             "expires_at": null,
             "subject": "chat_pinned_messages",
             "previous_value": "false",
@@ -869,7 +869,7 @@
             "context": "This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:25.338Z",
+            "created_at": "2026-11-30T15:52:14.791Z",
             "expires_at": null,
             "subject": "boards_enabled",
             "previous_value": "false",
@@ -984,6 +984,10 @@
               "action_id": 81
             },
             {
+              "id": "approve_account_review",
+              "action_id": 140
+            },
+            {
               "id": "approve_user",
               "action_id": 69
             },
@@ -1010,6 +1014,10 @@
             {
               "id": "change_badge",
               "action_id": 58
+            },
+            {
+              "id": "change_bot_interactivity",
+              "action_id": 139
             },
             {
               "id": "change_category_settings",
@@ -1501,7 +1509,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:53:09.088Z",
+            "created_at": "2026-11-30T15:52:43.395Z",
             "expires_at": null,
             "subject": "download_remote_images_to_local",
             "previous_value": "true",
@@ -1526,7 +1534,7 @@
             "context": "This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:34.100Z",
+            "created_at": "2026-11-30T15:52:15.497Z",
             "expires_at": null,
             "subject": "review_queue_consistent_answers",
             "previous_value": "false",
@@ -1551,7 +1559,7 @@
             "context": "This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href=\"/admin/config/upcoming-changes\">upcoming changes page</a> for more detail.\n",
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-23T20:51:33.902Z",
+            "created_at": "2026-11-30T15:52:15.491Z",
             "expires_at": null,
             "subject": "reporting_improvements",
             "previous_value": "false",
@@ -1616,6 +1624,10 @@
               "action_id": 81
             },
             {
+              "id": "approve_account_review",
+              "action_id": 140
+            },
+            {
               "id": "approve_user",
               "action_id": 69
             },
@@ -1642,6 +1654,10 @@
             {
               "id": "change_badge",
               "action_id": 58
+            },
+            {
+              "id": "change_bot_interactivity",
+              "action_id": 139
             },
             {
               "id": "change_category_settings",
@@ -2172,6 +2188,10 @@
               "action_id": 81
             },
             {
+              "id": "approve_account_review",
+              "action_id": 140
+            },
+            {
               "id": "approve_user",
               "action_id": 69
             },
@@ -2198,6 +2218,10 @@
             {
               "id": "change_badge",
               "action_id": 58
+            },
+            {
+              "id": "change_bot_interactivity",
+              "action_id": 139
             },
             {
               "id": "change_category_settings",
@@ -2728,6 +2752,10 @@
               "action_id": 81
             },
             {
+              "id": "approve_account_review",
+              "action_id": 140
+            },
+            {
               "id": "approve_user",
               "action_id": 69
             },
@@ -2754,6 +2782,10 @@
             {
               "id": "change_badge",
               "action_id": 58
+            },
+            {
+              "id": "change_bot_interactivity",
+              "action_id": 139
             },
             {
               "id": "change_category_settings",
@@ -3247,29 +3279,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "nJuQtWnfDqWs4tp3lkE1lePdlL8=",
-            "created_at": "2026-11-23T21:42:38.176507",
-            "rotated_at": "2026-11-23T21:42:38.172695",
-            "updated_at": "2026-11-23T21:42:38.176507",
+            "auth_token": "4ZL5WU86Obbs+2Oaa+yINhYQX6I=",
+            "created_at": "2026-11-30T16:09:37.645405",
+            "rotated_at": "2026-11-30T16:09:37.644056",
+            "updated_at": "2026-11-30T16:09:37.645405",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "nJuQtWnfDqWs4tp3lkE1lePdlL8=",
+            "prev_auth_token": "4ZL5WU86Obbs+2Oaa+yINhYQX6I=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-23T21:42:40.398003",
+            "seen_at": "2026-11-30T16:09:38.19235",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "nJuQtWnfDqWs4tp3lkE1lePdlL8=",
-            "created_at": "2026-11-23T21:42:38.176507",
-            "rotated_at": "2026-11-23T21:42:38.172695",
-            "updated_at": "2026-11-23T21:42:38.176507",
+            "auth_token": "4ZL5WU86Obbs+2Oaa+yINhYQX6I=",
+            "created_at": "2026-11-30T16:09:37.645405",
+            "rotated_at": "2026-11-30T16:09:37.644056",
+            "updated_at": "2026-11-30T16:09:37.645405",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "nJuQtWnfDqWs4tp3lkE1lePdlL8=",
+            "prev_auth_token": "4ZL5WU86Obbs+2Oaa+yINhYQX6I=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -3282,7 +3314,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "9be36ee783de84ff7b411aeb6546b2039aedc5cd68dce9bb8d13812cbc6f0482",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

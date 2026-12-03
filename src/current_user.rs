@@ -1025,12 +1025,27 @@ pub async fn can_run_design_wizard(
     conn: &mut PgConnection,
     settings: &SiteSettings,
 ) -> Result<bool, AppError> {
+    // DesignWizard::Themes.ids: Theme::CORE_THEMES (Concord since
+    // 765610845e5) and an installed copy of the Concord theme.
+    let mut ids: Vec<i64> = crate::design_wizard::CORE_THEMES.map(i64::from).to_vec();
+    let concord: Vec<i64> = sqlx::query_scalar(
+        "SELECT t.id::bigint FROM themes t JOIN remote_themes r ON r.id = t.remote_theme_id \
+         WHERE NOT t.component AND lower(rtrim(r.remote_url, '/')) IN \
+           ('https://github.com/discourse/discourse-concord-theme', \
+            'https://github.com/discourse/discourse-concord-theme.git', \
+            'ssh://git@github.com/discourse/discourse-concord-theme', \
+            'ssh://git@github.com/discourse/discourse-concord-theme.git')",
+    )
+    .fetch_all(&mut *conn)
+    .await?;
+    ids.extend(concord);
     let theme = settings.get("default_theme_id")?.to_i();
-    let custom_themes: bool =
-        sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM themes WHERE id NOT IN (-1, -2))")
+    let other_themes: bool =
+        sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM themes WHERE NOT (id::bigint = ANY($1)))")
+            .bind(&ids)
             .fetch_one(&mut *conn)
             .await?;
-    Ok((theme == -1 || theme == -2) && !custom_themes)
+    Ok(ids.contains(&theme) && !other_themes)
 }
 
 pub async fn sidebar_member(

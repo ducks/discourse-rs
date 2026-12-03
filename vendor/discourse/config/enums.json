@@ -138,11 +138,14 @@
       "assume_access_control_ownership": 135,
       "create_bot": 136,
       "web_hook_ping": 137,
-      "web_hook_redeliver": 138
+      "web_hook_redeliver": 138,
+      "change_bot_interactivity": 139,
+      "approve_account_review": 140
     },
     "staff_actions": [
       "delete_user",
       "create_bot",
+      "change_bot_interactivity",
       "change_trust_level",
       "change_site_setting",
       "change_theme",
@@ -201,6 +204,7 @@
       "change_name",
       "topic_timestamps_changed",
       "approve_user",
+      "approve_account_review",
       "web_hook_create",
       "web_hook_update",
       "web_hook_destroy",
@@ -280,6 +284,7 @@
     ],
     "moderator_visible_actions": [
       "approve_user",
+      "approve_account_review",
       "activate_user",
       "deactivate_user",
       "delete_user",

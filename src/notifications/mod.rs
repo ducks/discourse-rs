@@ -194,6 +194,8 @@ pub struct Query {
     pub filter: Option<String>,
     /// `filter_by_types`, resolved to ids.
     pub types: Vec<i32>,
+    /// `params[:filter_by_types].presence`, for the load-more link.
+    pub filter_by_types: Option<String>,
 }
 
 pub struct Notifications<'a> {
@@ -286,8 +288,10 @@ impl Notifications<'_> {
             .fetch_one(&mut *self.conn)
             .await?;
             if let Some(max) = max {
+                // update_all, never backward (dc740ad0602).
                 sqlx::query(
-                    "UPDATE users SET updated_at = now(), seen_notification_id = $2 WHERE id = $1",
+                    "UPDATE users SET seen_notification_id = $2 \
+                     WHERE id = $1 AND COALESCE(seen_notification_id, 0) < $2",
                 )
                 .bind(user_id)
                 .bind(max)
@@ -329,21 +333,26 @@ impl Notifications<'_> {
             Some("unread") => " AND notifications.read = FALSE",
             _ => "",
         };
+        // filter_by_types applies to the full list too (6ac6966ddcd).
         let total: i64 = sqlx::query_scalar(&format!(
             "SELECT COUNT(*) FROM notifications LEFT JOIN topics ON notifications.topic_id = topics.id \
-             WHERE notifications.user_id = $1 AND (topics.id IS NULL OR topics.deleted_at IS NULL){read}"
+             WHERE notifications.user_id = $1 AND (topics.id IS NULL OR topics.deleted_at IS NULL){read} \
+               AND (cardinality($2::int[]) = 0 OR notifications.notification_type = ANY($2))"
         ))
         .bind(user_id)
+        .bind(&q.types)
         .fetch_one(&mut *self.conn)
         .await?;
         let rows: Vec<Row> = sqlx::query_as(&format!(
             "SELECT {COLUMNS} FROM notifications LEFT JOIN topics ON notifications.topic_id = topics.id \
              WHERE notifications.user_id = $1 AND (topics.id IS NULL OR topics.deleted_at IS NULL){read} \
+               AND (cardinality($4::int[]) = 0 OR notifications.notification_type = ANY($4)) \
              ORDER BY notifications.created_at DESC, notifications.id DESC LIMIT $2 OFFSET $3"
         ))
         .bind(user_id)
         .bind(q.limit)
         .bind(q.offset)
+        .bind(&q.types)
         .fetch_all(&mut *self.conn)
         .await?;
         let mut rows = self.post_filter(rows).await?;
@@ -358,6 +367,12 @@ impl Notifications<'_> {
             more.push_str(&format!(
                 "filter={}&",
                 form_urlencoded::byte_serialize(f.as_bytes()).collect::<String>()
+            ));
+        }
+        if let Some(t) = &q.filter_by_types {
+            more.push_str(&format!(
+                "filter_by_types={}&",
+                form_urlencoded::byte_serialize(t.as_bytes()).collect::<String>()
             ));
         }
         more.push_str(&format!(

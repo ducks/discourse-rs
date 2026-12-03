@@ -653,18 +653,18 @@ async fn recent_notifications_bump_the_seen_id_unless_silent() {
         .collect();
     // Unread high priority first (the bookmark reminder is the newest),
     // then unread non-likes, the like, the read one.
-    assert_eq!(ids, vec![26, 21, 19, 18, 29, 27, 22, 8, 23, 2]);
+    assert_eq!(ids, vec![25, 22, 20, 19, 27, 23, 17, 5, 24, 2]);
 
     // Without `silent` the newest visible id is recorded on the user.
     let reply = client.get("/notifications.json?recent=true&limit=3").await;
     let json = reply.json();
-    assert_eq!(json["seen_notification_id"], 29);
+    assert_eq!(json["seen_notification_id"], 27);
     assert_eq!(json["notifications"].as_array().unwrap().len(), 3);
     let seen: i64 = sqlx::query_scalar("SELECT seen_notification_id FROM users WHERE id = 3")
         .fetch_one(&db.pool)
         .await
         .unwrap();
-    assert_eq!(seen, 29);
+    assert_eq!(seen, 27);
     // And the counters current.json derives from it follow.
     let reply = client
         .send(
@@ -680,7 +680,7 @@ async fn recent_notifications_bump_the_seen_id_unless_silent() {
         current["current_user"]["unread_high_priority_notifications"],
         4
     );
-    assert_eq!(current["current_user"]["seen_notification_id"], 29);
+    assert_eq!(current["current_user"]["seen_notification_id"], 27);
 
     // Anonymous: 403 not_logged_in, like Rails' requires_login.
     let mut anon = Client::new(app_state);
@@ -976,11 +976,11 @@ async fn the_user_menu_pairs_unread_reminders_with_the_other_bookmarks() {
             .collect()
     };
 
-    // Notification 26 is the fired reminder of bookmark 5.
+    // Notification 25 is the fired reminder of bookmark 5.
     let reply = client.get(path).await;
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     let json = reply.json();
-    assert_eq!(ids(&json, "notifications"), vec![26]);
+    assert_eq!(ids(&json, "notifications"), vec![25]);
     assert_eq!(ids(&json, "bookmarks"), vec![4, 3, 2, 1]);
     // The topic bookmark links to the first unread post (2 read, so 3).
     let topic = json["bookmarks"]
@@ -1008,7 +1008,7 @@ async fn the_user_menu_pairs_unread_reminders_with_the_other_bookmarks() {
         .await
         .unwrap();
     let json = client.get(path).await.json();
-    assert_eq!(ids(&json, "notifications"), vec![26]);
+    assert_eq!(ids(&json, "notifications"), vec![25]);
     assert_eq!(ids(&json, "bookmarks"), vec![4, 3, 2, 1]);
 
     // And goes once the viewer can't see the post any more.
@@ -1033,9 +1033,9 @@ async fn the_user_menu_pairs_unread_reminders_with_the_other_bookmarks() {
     .await
     .unwrap();
     let json = client.get(path).await.json();
-    assert_eq!(ids(&json, "notifications"), vec![26]);
+    assert_eq!(ids(&json, "notifications"), vec![25]);
     assert_eq!(ids(&json, "bookmarks"), vec![4, 3, 2, 1]);
-    sqlx::query("UPDATE notifications SET read = TRUE WHERE id = 26")
+    sqlx::query("UPDATE notifications SET read = TRUE WHERE id = 25")
         .execute(&db.pool)
         .await
         .unwrap();

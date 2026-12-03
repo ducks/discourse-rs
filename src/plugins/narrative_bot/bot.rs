@@ -137,7 +137,7 @@ impl User {
         Ok(match self.locale.as_deref() {
             Some(locale)
                 if !locale.is_empty()
-                    && settings.get("allow_user_locale")?.truthy()
+                    && settings.user_locale_allowed(locale)?
                     && i18n.available_locales().contains(&locale) =>
             {
                 locale.to_string()

@@ -92,8 +92,8 @@
       }
     }
   ],
-  "started_at": "2026-11-24T01:19:12.266552",
-  "transaction_started_at": "2026-11-24T01:19:11.193451",
+  "started_at": "2026-11-30T20:00:11.709689",
+  "transaction_started_at": "2026-11-30T20:00:10.698566",
   "responses": [
     {
       "status": 422,
@@ -142,97 +142,8 @@
           "id": 1,
           "name": "forced-theme",
           "description": null,
-          "created_at": "2026-11-24T01:19:12.392Z",
-          "updated_at": "2026-11-24T01:19:12.392Z",
-          "component": false,
-          "color_scheme_id": null,
-          "dark_color_scheme_id": null,
-          "user_selectable": false,
-          "auto_update": true,
-          "remote_theme_id": 36,
-          "settings": [],
-          "translations_locale": "en",
-          "themeable_site_settings": [
-            {
-              "setting": "enable_welcome_banner",
-              "default": "true",
-              "description": "Display a banner on your main topic list pages to welcome members and allow them to search site content",
-              "humanized_name": "Enable welcome banner",
-              "type": "bool",
-              "value": "true"
-            },
-            {
-              "setting": "search_experience",
-              "default": "search_icon",
-              "description": "The default position and appearance of search on desktop devices",
-              "humanized_name": "Search experience",
-              "type": "enum",
-              "valid_values": [
-                {
-                  "name": "search.experience.search_field",
-                  "value": "search_field"
-                },
-                {
-                  "name": "search.experience.search_icon",
-                  "value": "search_icon"
-                }
-              ],
-              "translate_names": true,
-              "value": "search_icon"
-            }
-          ],
-          "supported": true,
-          "enabled": true,
-          "theme_fields": [],
-          "screenshot_dark_url": null,
-          "screenshot_light_url": null,
-          "system": false,
-          "only_theme_color_schemes": false,
-          "color_scheme": null,
-          "user": {
-            "id": 1,
-            "username": "admin",
-            "name": "Admin",
-            "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-            "title": null
-          },
-          "child_themes": [],
-          "parent_themes": [],
-          "remote_theme": {
-            "id": 36,
-            "remote_url": "git://example.com/forced-theme.git",
-            "remote_version": null,
-            "local_version": null,
-            "commits_behind": null,
-            "branch": "main",
-            "local_compat_ref": null,
-            "remote_compat_ref": null,
-            "remote_updated_at": null,
-            "updated_at": "2026-11-24T01:19:12.390Z",
-            "last_error_text": null,
-            "is_git": true,
-            "placeholder": true,
-            "license_url": null,
-            "about_url": null,
-            "authors": null,
-            "theme_version": null,
-            "minimum_discourse_version": null,
-            "maximum_discourse_version": null,
-            "has_private_key": false
-          },
-          "translations": []
-        }
-      }
-    },
-    {
-      "status": 201,
-      "body": {
-        "theme": {
-          "id": 2,
-          "name": "private-theme",
-          "description": null,
-          "created_at": "2026-11-24T01:19:12.506Z",
-          "updated_at": "2026-11-24T01:19:12.506Z",
+          "created_at": "2026-11-30T20:00:11.788Z",
+          "updated_at": "2026-11-30T20:00:11.788Z",
           "component": false,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -289,15 +200,15 @@
           "parent_themes": [],
           "remote_theme": {
             "id": 37,
-            "remote_url": "git@github.com:discourse/private-theme.git",
+            "remote_url": "git://example.com/forced-theme.git",
             "remote_version": null,
             "local_version": null,
             "commits_behind": null,
-            "branch": null,
+            "branch": "main",
             "local_compat_ref": null,
             "remote_compat_ref": null,
             "remote_updated_at": null,
-            "updated_at": "2026-11-24T01:19:12.503Z",
+            "updated_at": "2026-11-30T20:00:11.786Z",
             "last_error_text": null,
             "is_git": true,
             "placeholder": true,
@@ -307,27 +218,27 @@
             "theme_version": null,
             "minimum_discourse_version": null,
             "maximum_discourse_version": null,
-            "has_private_key": true
+            "has_private_key": false
           },
           "translations": []
         }
       }
     },
     {
-      "status": 200,
+      "status": 201,
       "body": {
         "theme": {
-          "id": 1,
-          "name": "forced-theme",
+          "id": 2,
+          "name": "private-theme",
           "description": null,
-          "created_at": "2026-11-24T01:19:12.392Z",
-          "updated_at": "2026-11-24T01:19:12.392Z",
+          "created_at": "2026-11-30T20:00:11.865Z",
+          "updated_at": "2026-11-30T20:00:11.865Z",
           "component": false,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
           "user_selectable": false,
           "auto_update": true,
-          "remote_theme_id": 36,
+          "remote_theme_id": 38,
           "settings": [],
           "translations_locale": "en",
           "themeable_site_settings": [
@@ -377,7 +288,96 @@
           "child_themes": [],
           "parent_themes": [],
           "remote_theme": {
-            "id": 36,
+            "id": 38,
+            "remote_url": "git@github.com:discourse/private-theme.git",
+            "remote_version": null,
+            "local_version": null,
+            "commits_behind": null,
+            "branch": null,
+            "local_compat_ref": null,
+            "remote_compat_ref": null,
+            "remote_updated_at": null,
+            "updated_at": "2026-11-30T20:00:11.864Z",
+            "last_error_text": null,
+            "is_git": true,
+            "placeholder": true,
+            "license_url": null,
+            "about_url": null,
+            "authors": null,
+            "theme_version": null,
+            "minimum_discourse_version": null,
+            "maximum_discourse_version": null,
+            "has_private_key": true
+          },
+          "translations": []
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "theme": {
+          "id": 1,
+          "name": "forced-theme",
+          "description": null,
+          "created_at": "2026-11-30T20:00:11.788Z",
+          "updated_at": "2026-11-30T20:00:11.788Z",
+          "component": false,
+          "color_scheme_id": null,
+          "dark_color_scheme_id": null,
+          "user_selectable": false,
+          "auto_update": true,
+          "remote_theme_id": 37,
+          "settings": [],
+          "translations_locale": "en",
+          "themeable_site_settings": [
+            {
+              "setting": "enable_welcome_banner",
+              "default": "true",
+              "description": "Display a banner on your main topic list pages to welcome members and allow them to search site content",
+              "humanized_name": "Enable welcome banner",
+              "type": "bool",
+              "value": "true"
+            },
+            {
+              "setting": "search_experience",
+              "default": "search_icon",
+              "description": "The default position and appearance of search on desktop devices",
+              "humanized_name": "Search experience",
+              "type": "enum",
+              "valid_values": [
+                {
+                  "name": "search.experience.search_field",
+                  "value": "search_field"
+                },
+                {
+                  "name": "search.experience.search_icon",
+                  "value": "search_icon"
+                }
+              ],
+              "translate_names": true,
+              "value": "search_icon"
+            }
+          ],
+          "supported": true,
+          "enabled": true,
+          "theme_fields": [],
+          "screenshot_dark_url": null,
+          "screenshot_light_url": null,
+          "system": false,
+          "only_theme_color_schemes": false,
+          "color_scheme": null,
+          "user": {
+            "id": 1,
+            "username": "admin",
+            "name": "Admin",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
+            "title": null
+          },
+          "child_themes": [],
+          "parent_themes": [],
+          "remote_theme": {
+            "id": 37,
             "remote_url": "git://example.com/forced-theme.git",
             "remote_version": null,
             "local_version": null,
@@ -386,7 +386,7 @@
             "local_compat_ref": null,
             "remote_compat_ref": null,
             "remote_updated_at": null,
-            "updated_at": "2026-11-24T01:19:12.390Z",
+            "updated_at": "2026-11-30T20:00:11.786Z",
             "last_error_text": null,
             "is_git": true,
             "placeholder": true,
@@ -407,22 +407,39 @@
       "body": {
         "themes": [
           {
+            "id": -3,
+            "name": "Concord",
+            "description": "Replaces the sidebar with a single channel list made of categories, chat channels and voice rooms.",
+            "created_at": "2026-11-30T15:48:56.565Z",
+            "updated_at": "2026-11-30T15:48:56.565Z",
+            "component": false,
+            "user_selectable": false,
+            "screenshot_dark_url": "/uploads/default/original/1X/64686459ff89d486f85942fc8110ddd4bd5fc8be.webp",
+            "screenshot_light_url": "/uploads/default/original/1X/d8e239e08e14d6a5b7af4dcb83c06ac4102595fd.webp",
+            "remote_theme_id": null,
+            "enabled": true,
+            "supported": true,
+            "system": true,
+            "color_scheme": null,
+            "remote_theme": null
+          },
+          {
             "id": 1,
             "name": "forced-theme",
             "description": null,
-            "created_at": "2026-11-24T01:19:12.392Z",
-            "updated_at": "2026-11-24T01:19:12.392Z",
+            "created_at": "2026-11-30T20:00:11.788Z",
+            "updated_at": "2026-11-30T20:00:11.788Z",
             "component": false,
             "user_selectable": false,
             "screenshot_dark_url": null,
             "screenshot_light_url": null,
-            "remote_theme_id": 36,
+            "remote_theme_id": 37,
             "enabled": true,
             "supported": true,
             "system": false,
             "color_scheme": null,
             "remote_theme": {
-              "id": 36,
+              "id": 37,
               "remote_url": "git://example.com/forced-theme.git",
               "remote_version": null,
               "local_version": null,
@@ -431,7 +448,7 @@
               "local_compat_ref": null,
               "remote_compat_ref": null,
               "remote_updated_at": null,
-              "updated_at": "2026-11-24T01:19:12.390Z",
+              "updated_at": "2026-11-30T20:00:11.786Z",
               "last_error_text": null,
               "is_git": true,
               "placeholder": true,
@@ -573,19 +590,19 @@
             "id": 2,
             "name": "private-theme",
             "description": null,
-            "created_at": "2026-11-24T01:19:12.506Z",
-            "updated_at": "2026-11-24T01:19:12.506Z",
+            "created_at": "2026-11-30T20:00:11.865Z",
+            "updated_at": "2026-11-30T20:00:11.865Z",
             "component": false,
             "user_selectable": false,
             "screenshot_dark_url": null,
             "screenshot_light_url": null,
-            "remote_theme_id": 37,
+            "remote_theme_id": 38,
             "enabled": true,
             "supported": true,
             "system": false,
             "color_scheme": null,
             "remote_theme": {
-              "id": 37,
+              "id": 38,
               "remote_url": "git@github.com:discourse/private-theme.git",
               "remote_version": null,
               "local_version": null,
@@ -594,7 +611,7 @@
               "local_compat_ref": null,
               "remote_compat_ref": null,
               "remote_updated_at": null,
-              "updated_at": "2026-11-24T01:19:12.503Z",
+              "updated_at": "2026-11-30T20:00:11.864Z",
               "last_error_text": null,
               "is_git": true,
               "placeholder": true,
@@ -636,13 +653,13 @@
     "remote_themes": {
       "inserted": [
         {
-          "id": 37,
+          "id": 38,
           "branch": null,
           "authors": null,
           "about_url": null,
-          "created_at": "2026-11-24T01:19:12.50322",
+          "created_at": "2026-11-30T20:00:11.864084",
           "remote_url": "git@github.com:discourse/private-theme.git",
-          "updated_at": "2026-11-24T01:19:12.50322",
+          "updated_at": "2026-11-30T20:00:11.864084",
           "license_url": null,
           "private_key": "-----BEGIN RSA PRIVATE KEY-----\nfancy\n-----END RSA PRIVATE KEY-----\n",
           "local_version": null,
@@ -663,7 +680,7 @@
     "theme_modifier_sets": {
       "inserted": [
         {
-          "id": 4,
+          "id": 36,
           "theme_id": 2,
           "svg_icons": null,
           "csp_extensions": null,
@@ -689,11 +706,11 @@
           "enabled": true,
           "user_id": 1,
           "component": false,
-          "created_at": "2026-11-24T01:19:12.506904",
-          "updated_at": "2026-11-24T01:19:12.506904",
+          "created_at": "2026-11-30T20:00:11.865764",
+          "updated_at": "2026-11-30T20:00:11.865764",
           "auto_update": true,
           "color_scheme_id": null,
-          "remote_theme_id": 37,
+          "remote_theme_id": 38,
           "user_selectable": false,
           "compiler_version": 0,
           "dark_color_scheme_id": null
@@ -712,29 +729,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Zbls9bsbdMwbRYVe5rO8x86DzuE=",
-            "created_at": "2026-11-24T01:19:11.637512",
-            "rotated_at": "2026-11-24T01:19:11.636025",
-            "updated_at": "2026-11-24T01:19:11.637512",
+            "auth_token": "cwIYuV7q4JcIIw6cUyofti2Dt1U=",
+            "created_at": "2026-11-30T20:00:11.167431",
+            "rotated_at": "2026-11-30T20:00:11.166396",
+            "updated_at": "2026-11-30T20:00:11.167431",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Zbls9bsbdMwbRYVe5rO8x86DzuE=",
+            "prev_auth_token": "cwIYuV7q4JcIIw6cUyofti2Dt1U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-24T01:19:12.274132",
+            "seen_at": "2026-11-30T20:00:11.716845",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Zbls9bsbdMwbRYVe5rO8x86DzuE=",
-            "created_at": "2026-11-24T01:19:11.637512",
-            "rotated_at": "2026-11-24T01:19:11.636025",
-            "updated_at": "2026-11-24T01:19:11.637512",
+            "auth_token": "cwIYuV7q4JcIIw6cUyofti2Dt1U=",
+            "created_at": "2026-11-30T20:00:11.167431",
+            "rotated_at": "2026-11-30T20:00:11.166396",
+            "updated_at": "2026-11-30T20:00:11.167431",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Zbls9bsbdMwbRYVe5rO8x86DzuE=",
+            "prev_auth_token": "cwIYuV7q4JcIIw6cUyofti2Dt1U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -755,15 +772,15 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-24T01:19:12.923742",
+          "created_at": "2026-11-30T20:00:12.087785",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-24T01:19:12.923742",
+          "updated_at": "2026-11-30T20:00:12.087785",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
           "acting_user_id": 1,
-          "previous_value": "{\"id\":1,\"name\":\"forced-theme\",\"description\":null,\"created_at\":\"2026-11-24T01:19:12.392Z\",\"updated_at\":\"2026-11-24T01:19:12.392Z\",\"component\":false,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":36,\"settings\":[],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"true\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":{\"id\":36,\"remote_url\":\"git://example.com/forced-theme.git\",\"remote_version\":null,\"local_version\":null,\"commits_behind\":null,\"branch\":\"main\",\"local_compat_ref\":null,\"remote_compat_ref\":null,\"remote_updated_at\":null,\"updated_at\":\"2026-11-24T01:19:12.390Z\",\"last_error_text\":null,\"is_git\":true,\"placeholder\":true,\"license_url\":null,\"about_url\":null,\"authors\":null,\"theme_version\":null,\"minimum_discourse_version\":null,\"maximum_discourse_version\":null,\"has_private_key\":false},\"translations\":[]}",
+          "previous_value": "{\"id\":1,\"name\":\"forced-theme\",\"description\":null,\"created_at\":\"2026-11-30T20:00:11.788Z\",\"updated_at\":\"2026-11-30T20:00:11.788Z\",\"component\":false,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":37,\"settings\":[],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"true\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":{\"id\":37,\"remote_url\":\"git://example.com/forced-theme.git\",\"remote_version\":null,\"local_version\":null,\"commits_behind\":null,\"branch\":\"main\",\"local_compat_ref\":null,\"remote_compat_ref\":null,\"remote_updated_at\":null,\"updated_at\":\"2026-11-30T20:00:11.786Z\",\"last_error_text\":null,\"is_git\":true,\"placeholder\":true,\"license_url\":null,\"about_url\":null,\"authors\":null,\"theme_version\":null,\"minimum_discourse_version\":null,\"maximum_discourse_version\":null,\"has_private_key\":false},\"translations\":[]}",
           "target_user_id": null
         }
       ],
@@ -773,8 +790,8 @@
   },
   "jobs": [],
   "next_ids": {
-    "remote_themes": 36,
-    "theme_modifier_sets": 3,
+    "remote_themes": 37,
+    "theme_modifier_sets": 35,
     "themes": 1,
     "user_histories": 69
   },
@@ -783,7 +800,7 @@
   },
   "recorded_from": {
     "case": "a8fbb776f98049feeab4a3112698f4d60ba4ab32a9554eb79a69fad9b5204ca7",
-    "seed": "cc890ca6335dee1d1951351ec507f355e66f0094aae533474925c817701a5476",
-    "discourse": "ba3bd0d0d47622cf8a9d216d1d935cf93aaec41d"
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
   }
 }

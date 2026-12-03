@@ -3,9 +3,9 @@
   "requests": [
     {
       "method": "PUT",
-      "path": "/admin/site_settings/allow_user_locale.json",
+      "path": "/admin/site_settings/enable_names.json",
       "params": {
-        "allow_user_locale": "false"
+        "enable_names": "false"
       }
     }
   ]
