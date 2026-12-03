@@ -1,5 +1,4 @@
 {
-  "not_yet": "765610845e5 (Discourse): with Concord's 101 theme fields in the seed, a theme field saved again lands on another heap page on Rails and on ours in a different order, so theme.theme_fields (no ORDER BY) lists the case's fields differently in the staff log's theme JSON; the port needs Rails' sequence of field writes",
   "user": "admin",
   "digests": [
     "theme_fields.value_baked"
