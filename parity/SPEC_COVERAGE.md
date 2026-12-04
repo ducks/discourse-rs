@@ -95,7 +95,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | Admin::RobotsTxtController#show | 3 | 1 | 0 | 0 |
 | Admin::RobotsTxtController#update | 4 | 1 | 0 | 0 |
 | Admin::RobotsTxtController#reset | 3 | 1 | 0 | 0 |
-| UsersController#create | 35 | 0 | 18 | 39 |
+| UsersController#create | 39 | 0 | 18 | 35 |
 | UsersController#perform_account_activation | 4 | 6 | 2 | 2 |
 | UsersController#email_login | 4 | 1 | 3 | 0 |
 | UsersController#password_reset_update (PUT /u/password-reset/:token) | 5 | 0 | 5 | 12 |
@@ -134,7 +134,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | PresenceController#get | 2 | 0 | 1 | 0 |
 | Quotes (QuotedPost, PostAlerter, CookedPostProcessor) | 12 | 21 | 1 | 0 |
 | PostAlerter (links, mentions, the job's options) | 36 | 12 | 2 | 13 |
-| **All (93 sections)** | **909** | **394** | **264** | **349** |
+| **All (93 sections)** | **913** | **394** | **264** | **345** |
 
 ## Cases added from this inventory
 
@@ -223,6 +223,11 @@ that differed (json_non_string_password: a JSON hash or array password was
 a 400; blocked_ip: any block screening was Unsupported; admin_ip_elsewhere:
 block_admin_login? was missing from the password login) were fixed on the
 same branch.
+
+The UsersController#create local logins batch added 4 more, under
+parity/writes/users as users_create_local_logins_disabled*, covering rows
+1134, 1139, 1145 and 1253 (marked unported against a stale signup.rs
+citation; the check was already ported). All 4 matched as added.
 
 ## PostsController#create
 
@@ -1496,13 +1501,13 @@ meta.discourse.org/new-features.json and served by the fixtures server)
 | 1077 | timezone guess on signup > sets the timezone | covered | users_create_timezone (new, matches) |
 | 1093 | protected profile attributes ignored on unauthenticated signup | covered | signup_ignores_protected_fields (new, matches) |
 | 1117 | discourse connect enabled > blocks local registration | covered | users_create_discourse_connect (new, matches) |
-| 1134 | local logins disabled > blocks without authenticator | unported | signup.rs:224 local logins off |
-| 1139 | local logins disabled > blocks with a regular api key | unported | signup.rs:224 |
-| 1145 | local logins disabled > works with an admin api key | unported | signup.rs:224 |
+| 1134 | local logins disabled > blocks without authenticator | covered | users_create_local_logins_disabled (new, matches) |
+| 1139 | local logins disabled > blocks with a regular api key | covered | users_create_local_logins_disabled_api_key (new, matches) |
+| 1145 | local logins disabled > works with an admin api key | covered | users_create_local_logins_disabled_admin_api_key (new, matches) |
 | 1183 | external_ids > creates User record | needs-harness | plugin auth provider registration + UserAuthenticator stub |
 | 1209 | external_ids > error for unknown provider | needs-harness | plugin auth provider registration |
 | 1222 | external_ids > granular users:create API key > 403, staged user untouched | covered | users_create_external_ids_granular_key (new, fixed: ensure_external_ids_allowed! ported for signup, a scoped admin key's external_ids are a 403; user3 staged by setup SQL) |
-| 1253 | non active user > 403 when local logins disabled | unported | signup.rs:224 |
+| 1253 | non active user > 403 when local logins disabled | covered | users_create_local_logins_disabled_no_provider (new, matches) |
 | 1260 | non active user > error when new registrations are disabled | covered | users_create_registrations_disabled (new, matches) |
 | 1271 | non active user > creates a user correctly | covered | signup |
 | 1290 | must approve users > creates a user correctly | unported | signup.rs:215 approval at signup |

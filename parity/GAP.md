@@ -7,15 +7,15 @@ are in the script's header.
 
 ## Headline
 
-- **Rails request-spec scenarios covered by a parity case: 861 of ~11493 (7.5%)**
+- **Rails request-spec scenarios covered by a parity case: 865 of ~11493 (7.5%)**
   (485 request-spec files in core and bundled plugins; 1818 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
 - **Refusals: 1806 distinct `Unsupported` messages** at 2119 sites
   (plus 33 sites with a computed message)
-- Write cases: 3840, 76 not_yet, 290 with ignored fields
+- Write cases: 3844, 65 not_yet, 290 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
-- Inventoried request-spec scenarios: 909 covered, 394 recordable,
-  264 needs-harness, 349 unported (1916 in 92 sections)
+- Inventoried request-spec scenarios: 913 covered, 394 recordable,
+  264 needs-harness, 345 unported (1916 in 92 sections)
 
 ## Refusals by area
 
@@ -248,10 +248,10 @@ Messages are distinct within an area; the total counts each text once.
 | site_texts | 21 | 1 | 0 | 0 |
 | solved | 45 | 0 | 0 | 3 |
 | static | 11 | 0 | 0 | 0 |
-| stylesheets | 10 | 3 | 1 | 7 |
+| stylesheets | 10 | 2 | 1 | 7 |
 | tags | 77 | 0 | 3 | 0 |
-| theme_html | 1 | 1 | 0 | 1 |
-| themes | 27 | 12 | 0 | 21 |
+| theme_html | 1 | 0 | 0 | 1 |
+| themes | 27 | 3 | 0 | 21 |
 | topic_admin | 28 | 0 | 0 | 0 |
 | topic_links | 2 | 1 | 0 | 0 |
 | topic_og_image | 4 | 0 | 1 | 0 |
@@ -262,22 +262,22 @@ Messages are distinct within an area; the total counts each text once.
 | uploads | 18 | 0 | 0 | 0 |
 | user_api_keys | 86 | 0 | 0 | 5 |
 | user_fields | 17 | 1 | 3 | 1 |
-| users | 165 | 1 | 10 | 0 |
+| users | 169 | 1 | 10 | 0 |
 | user_search | 49 | 0 | 0 | 0 |
 | user_status | 40 | 0 | 16 | 3 |
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3840** | **76** | **290** | **130** |
+| **All** | **3844** | **65** | **290** | **130** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 
 | Class | Scenarios |
 |---|---|
-| covered | 909 |
+| covered | 913 |
 | recordable | 394 |
 | needs-harness | 264 |
-| unported | 349 |
+| unported | 345 |
 | **All** | **1916** |
 
 ## Request specs by inventory
@@ -330,7 +330,7 @@ inventory's scenarios; the inventory covers chosen actions, not whole files):
 | spec/requests/uploads_controller_spec.rb | 152 | 84 | 29 |
 | spec/requests/user_actions_controller_spec.rb | 31 | 20 | 4 |
 | spec/requests/user_avatars_controller_spec.rb | 21 | 2 | 0 |
-| spec/requests/users_controller_spec.rb | 745 | 298 | 147 |
+| spec/requests/users_controller_spec.rb | 745 | 298 | 151 |
 
 Not inventoried at all: 441 spec files, 7514 `it`s, by size:
 

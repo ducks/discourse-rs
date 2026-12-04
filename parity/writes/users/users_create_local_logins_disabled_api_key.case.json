@@ -1,0 +1,27 @@
+{
+  "user": null,
+  "settings": {
+    "google_oauth2_client_id": "1234567890",
+    "google_oauth2_client_secret": "1234567890",
+    "enable_google_oauth2_logins": true,
+    "enable_local_logins": false
+  },
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9601, 3, 1, now() - interval '5 days', now() - interval '5 days', NULL, 'regular', encode(sha256(convert_to('regular-9601', 'UTF8')), 'hex'), 'regular', NULL, NULL, false)"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/u.json",
+      "headers": {
+        "Api-Key": "regular-9601"
+      },
+      "params": {
+        "name": "New Person",
+        "email": "new.person@example.com",
+        "password": "a-long-enough-pass-phrase",
+        "username": "newperson"
+      }
+    }
+  ]
+}
