@@ -1104,6 +1104,89 @@ async fn categories_page_draws_the_members_read_state() {
     ));
 }
 
+async fn set_category_page_style(pool: &PgPool, style: &str) {
+    // updated_at moves SiteSettings::load's fingerprint past its cache.
+    sqlx::query(
+        "UPDATE site_settings SET value = $1, updated_at = now() WHERE name = 'desktop_category_page_style'",
+    )
+    .bind(style)
+    .execute(pool)
+    .await
+    .unwrap();
+}
+
+// categories_boxes, the default since Discourse #46771: CategoriesBoxes'
+// boxes with their descriptions and subcategory links, no latest column;
+// a muted category's box keeps only its heading.
+#[tokio::test]
+async fn categories_page_draws_the_category_boxes() {
+    let db = TestDb::new().await;
+    set_category_page_style(&db.pool, "categories_boxes").await;
+    let (status, _, html) = get(&db.pool, "/categories").await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(html.contains(
+        r#"<div class="contents"><section class="category-boxes no-logos with-subcategories"><div class="category category-box category-box-general" data-category-id="4" data-notification-level="regular" data-url="/c/general/4" style="--category-badge-color: #25AAE2;"><div class="category-box-inner"><div class="category-logo"></div><div class="category-details"><div class="category-box-heading"><a class="parent-box-link" href="/c/general/4"><h3><span class="badge-category__wrapper" style="--category-badge-color: #25AAE2;--category-badge-text-color: #FFFFFF;"><span data-category-id="4" data-drop-close="true" class="badge-category --style-emoji">"#
+    ));
+    assert!(html.contains(
+        r#"<div class="description"><div><span>Create topics here that don’t fit into any other existing category.</span></div></div><div class="subcategories"><a class="subcategory" href="/c/general/sub-general/34"></a><a class="badge-category__wrapper " style="--category-badge-color: #AB9364;--category-badge-text-color: #FFFFFF;--parent-category-badge-color: #25AAE2;--parent-category-badge-text-color: #FFFFFF;" href="/c/general/sub-general/34"><span data-category-id="34" data-drop-close="true" class="badge-category --style-square"><span class="badge-category__name">Sub General</span></span></a></div></div></div></div>"#
+    ));
+    assert!(!html.contains("categories-and-latest"));
+    assert!(!html.contains("legacy-category-list"));
+    // Navigation's body classes, whatever the style.
+    assert!(html.contains(" navigation-categories categories-list"));
+
+    // user1 muted Site Feedback: its box has no logo, description or
+    // subcategories.
+    let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    let mut user1 = Member::logged_in(st, "user1").await;
+    let html = user1.page("/categories").await;
+    assert!(html.contains(
+        r#"<div class="category category-box category-box-site-feedback muted" data-category-id="2" data-notification-level="muted" data-url="/c/site-feedback/2" style="--category-badge-color: #808281;"><div class="category-box-inner"><div class="category-details"><div class="category-box-heading"><a class="parent-box-link" href="/c/site-feedback/2"><h3>"#
+    ));
+    assert!(html.contains(
+        r#"<span class="badge-category__name">Site Feedback</span></span></span></h3></a></div></div></div></div></section>"#
+    ));
+}
+
+// categories_boxes_with_topics: CategoriesBoxesWithTopics' boxes, each
+// with its featured topics: pinned, closed or archived, and plain icons,
+// links to the first unread post.
+#[tokio::test]
+async fn categories_page_draws_the_category_boxes_with_topics() {
+    let db = TestDb::new().await;
+    set_category_page_style(&db.pool, "categories_boxes_with_topics").await;
+    let (status, _, html) = get(&db.pool, "/categories").await;
+    assert_eq!(status, StatusCode::OK);
+    let icon = |name: &str| {
+        format!(
+            r##"<svg class="fa d-icon d-icon-{name} svg-icon fa-width-auto svg-string" width="1em" height="1em" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><use href="#{name}"></use></svg>"##
+        )
+    };
+    assert!(html.contains(
+        r#"<section class="category-boxes-with-topics no-logos"><div class="category category-box category-box-general" data-notification-level="regular" style="--category-badge-color: #25AAE2;"><div class="category-box-inner"><div class="category-box-heading"><a class="parent-box-link" href="/c/general/4"><h3>"#
+    ));
+    assert!(html.contains(&format!(
+        r#"</h3></a></div><div class="featured-topics"><ul><li data-topic-id="5">{} <a class="title" href="/t/welcome-to-discourse/5">Welcome to Discourse! <img width="20" height="20" src='/images/emoji/twitter/wave.png?v=16' title='wave' alt='wave' class='emoji'></a></li><li data-topic-id="35">{} <a class="title" href="/t/parity-fixture-replies-and-posters/35">Parity fixture: replies and posters</a></li><li data-topic-id="41">{} <a class="title" href="/t/parity-fixture-liked-and-archived/41">"#,
+        icon("thumbtack"),
+        icon("far-file-lines"),
+        icon("lock")
+    )));
+    assert!(!html.contains("category-details"));
+
+    // A member's box links each topic to its first unread post; a muted
+    // box has no topics.
+    let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    let mut user1 = Member::logged_in(st, "user1").await;
+    let html = user1.page("/categories").await;
+    assert!(html.contains(
+        r#"<a class="title" href="/t/parity-fixture-replies-and-posters/35/3">Parity fixture: replies and posters</a>"#
+    ));
+    assert!(html.contains(
+        r#"<div class="category category-box category-box-site-feedback muted" data-notification-level="muted" style="--category-badge-color: #808281;">"#
+    ));
+    assert!(!html.contains("parity-fixture-pinned-and-closed/37"));
+}
+
 /// A member's session on the in-process router.
 struct Member {
     state: discourse_rs::AppState,

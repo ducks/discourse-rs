@@ -22,6 +22,11 @@
       if (use) use.setAttribute("href", table.classList.contains("hidden") ? "#plus" : "#minus");
     });
   });
+  {#- CategoriesBoxes' subcategory links hold their linked badges, as Ember's DOM does. -#}
+  document.querySelectorAll(".category-boxes .subcategories > a.subcategory").forEach((link) => {
+    const badge = link.nextElementSibling;
+    if (badge && badge.classList.contains("badge-category__wrapper")) link.append(badge);
+  });
 </script>
 {% else %}
 <table class="category-list legacy-category-list">

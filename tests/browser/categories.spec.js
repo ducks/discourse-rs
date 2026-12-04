@@ -1,7 +1,7 @@
 // /categories for staff: the list controls' New Category button
 // (navigation-bar.js) opens the category editor, as Ember's
 // createCategory transitions to newCategory.
-const { test, expect, login } = require("./helpers");
+const { test, expect, login, api } = require("./helpers");
 
 test("New Category opens the new category page", async ({ page, context }) => {
   await login(context, "admin");
@@ -61,4 +61,85 @@ test("a category menu reports a failed load and retries", async ({ page, context
   await expect(categories).toContainText("Could not load categories (503)");
   await categories.getByRole("button", { name: "Retry" }).click();
   await expect(categories.getByRole("link", { name: "General", exact: true })).toBeVisible();
+});
+
+// The boxes styles (categories-boxes.gjs, categories-boxes-with-topics.gjs),
+// drawn with desktop_category_page_style set for the test and put back
+// after it. Each box's tree is Ember's, the subcategory links hold their
+// badges (an a inside an a, which the page moves in) and the boxes sit in
+// the stylesheet's grid. BROWSER_TEST_SCREENSHOTS=dir saves the page.
+async function withStyle(session, style, run) {
+  const admin = await session("admin");
+  const setting = (value) =>
+    api(admin, "PUT", "/admin/site_settings/desktop_category_page_style", { desktop_category_page_style: value });
+  await setting(style);
+  try {
+    await run();
+  } finally {
+    await setting("categories_and_latest_topics");
+  }
+}
+
+async function screenshot(page, name) {
+  const dir = process.env.BROWSER_TEST_SCREENSHOTS;
+  if (dir) {
+    await page.screenshot({ path: require("path").join(dir, `${name}.png`), fullPage: true });
+  }
+}
+
+test("categories_boxes draws Ember's boxes", async ({ page, context, session }) => {
+  await login(context, "user1");
+  await withStyle(session, "categories_boxes", async () => {
+    await page.goto("/categories");
+    const section = page.locator("#list-area .contents > section.category-boxes");
+    await expect(section).toHaveClass("category-boxes no-logos with-subcategories");
+    await expect(page.locator(".categories-and-latest, .latest-topic-list")).toHaveCount(0);
+    const general = section.locator("> .category-box.category-box-general");
+    await expect(general).toHaveAttribute("data-url", "/c/general/4");
+    await expect(general).toHaveAttribute("data-notification-level", "regular");
+    await expect(general).toHaveAttribute("style", "--category-badge-color: #25AAE2;");
+    await expect(general).toHaveCSS("border-left-color", "rgb(37, 170, 226)");
+    const inner = general.locator("> .category-box-inner");
+    await expect(inner.locator("> .category-logo")).toBeHidden();
+    const details = inner.locator("> .category-details");
+    const heading = details.locator("> .category-box-heading > a.parent-box-link[href='/c/general/4'] > h3");
+    await expect(heading.locator("> .badge-category__wrapper > .badge-category > .badge-category__name")).toHaveText("General");
+    await expect(details.locator("> .description > div > span")).toContainText("Create topics here");
+    const sub = details.locator("> .subcategories > a.subcategory[href='/c/general/sub-general/34']");
+    await expect(sub.locator("> a.badge-category__wrapper .badge-category__name")).toHaveText("Sub General");
+    await expect(sub.locator("> a.badge-category__wrapper > .badge-category")).not.toHaveAttribute("data-parent-category-id", /./);
+    // user1 muted Site Feedback: the box keeps its heading alone.
+    const muted = section.locator("> .category-box.category-box-site-feedback");
+    await expect(muted).toHaveClass("category category-box category-box-site-feedback muted");
+    await expect(muted).toHaveAttribute("data-notification-level", "muted");
+    await expect(muted.locator(".category-logo, .description, .subcategories")).toHaveCount(0);
+    await expect(section).toHaveCSS("display", "grid");
+    await screenshot(page, "categories-boxes");
+    await heading.click();
+    await expect(page).toHaveURL(/\/c\/general\/4$/);
+  });
+});
+
+test("categories_boxes_with_topics draws Ember's boxes with their topics", async ({ page, context, session }) => {
+  await login(context, "user1");
+  await withStyle(session, "categories_boxes_with_topics", async () => {
+    await page.goto("/categories");
+    const section = page.locator("#list-area .contents > section.category-boxes-with-topics");
+    await expect(section).toHaveClass("category-boxes-with-topics no-logos");
+    const general = section.locator("> .category-box.category-box-general");
+    await expect(general).not.toHaveAttribute("data-category-id", /./);
+    const inner = general.locator("> .category-box-inner");
+    await expect(inner.locator("> .category-box-heading > a.parent-box-link[href='/c/general/4'] > h3")).toContainText("General");
+    const topics = inner.locator("> .featured-topics > ul > li[data-topic-id]");
+    await expect(topics.first()).toBeVisible();
+    const first = topics.first();
+    await expect(first.locator("> svg.d-icon")).toHaveCount(1);
+    await expect(first.locator("> a.title")).toHaveAttribute("href", /^\/t\/[^/]+\/\d+(\/\d+)?$/);
+    const muted = section.locator("> .category-box.category-box-site-feedback.muted");
+    await expect(muted.locator(".featured-topics")).toHaveCount(0);
+    await screenshot(page, "categories-boxes-with-topics");
+    const title = await first.locator("> a.title").textContent();
+    await first.locator("> a.title").click();
+    await expect(page.locator("#topic-title")).toContainText(title.trim());
+  });
 });

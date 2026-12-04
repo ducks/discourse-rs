@@ -2,9 +2,11 @@
 //! `desktop_category_page_style: categories_and_latest_topics`
 //! (components/categories-and-latest-topics.gjs): the categories table
 //! (categories-only.gjs, parent-category-row.gjs) beside the latest
-//! topics (categories-topic-list.gjs, latest-topic-list-item.gjs).
+//! topics (categories-topic-list.gjs, latest-topic-list-item.gjs); for
+//! `categories_boxes` and `categories_boxes_with_topics`, the boxes
+//! (categories-boxes.gjs, categories-boxes-with-topics.gjs).
 //!
-//! Not drawn yet: category logos.
+//! Not drawn yet: category logos, and the boxes' grandchildren layout.
 
 use chrono::{DateTime, Utc};
 use serde_json::Value;
@@ -582,6 +584,166 @@ fn mobile_category_topic(cx: &ListContext, topic: &Value) -> String {
     format!(
         "<tr class=\"{classes}\"><td class=\"main-link\"><div class=\"topic-inset\"><span class=\"topic-statuses\">{}</span> <a href=\"{url}\" class=\"title\" data-topic-id=\"{id}\">{title}</a>{unseen} {age}</div></td><td class=\"num posts\">{count}</td></tr>",
         crate::topic_list_view::topic_statuses_with(cx, topic, true)
+    )
+}
+
+/// `dDirSpan` of trusted HTML.
+fn dir_span(cx: &ListContext, html: &str) -> String {
+    if cx.settings.support_mixed_text_direction {
+        format!("<span dir=\"auto\">{html}</span>")
+    } else {
+        format!("<span>{html}</span>")
+    }
+}
+
+/// CategoriesBoxes, or with `with_topics` CategoriesBoxesWithTopics, from
+/// the category list document; `muted`, the viewer's muted category ids;
+/// `with_logo`, the ids of categories with an uploaded logo.
+pub fn render_boxes(
+    cx: &ListContext,
+    category_list: &Value,
+    muted: &[i64],
+    with_logo: &[i64],
+    with_topics: bool,
+) -> Result<String, Unsupported> {
+    // CategoryList.categoriesFrom: the top level only.
+    let categories: Vec<(&Value, &ListCategory)> = category_list["category_list"]["categories"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|c| c["parent_category_id"].is_null())
+        .filter_map(|c| Some((c, cx.categories.get(&c["id"].as_i64()?)?)))
+        .collect();
+    let muting = Muting { cx, muted };
+    let logo = |id: i64| -> Result<(), Unsupported> {
+        if with_logo.contains(&id) {
+            return Err(Unsupported("category logos on the categories page"));
+        }
+        Ok(())
+    };
+    let mut boxes = String::new();
+    let mut any_subcategories = false;
+    for (c, category) in &categories {
+        logo(category.id)?;
+        let is_muted = muting.is_muted(category.id);
+        let url = crate::topic_list_view::category_url(cx, category);
+        let level = notification_level(c["notification_level"].as_i64().unwrap_or(1));
+        let heading = format!(
+            "<div class=\"category-box-heading\"><a class=\"parent-box-link\" href=\"{url}\"><h3>{}</h3></a></div>",
+            crate::topic_list_view::category_badge_any(cx, category, false, false)
+        );
+        let class = format!(
+            "category category-box category-box-{}{}",
+            escape(&category.slug),
+            if is_muted { " muted" } else { "" }
+        );
+        let style = format!("--category-badge-color: #{};", category.color);
+        if with_topics {
+            boxes.push_str(&format!(
+                "<div class=\"{class}\" data-notification-level=\"{level}\" style=\"{style}\"><div class=\"category-box-inner\">{heading}"
+            ));
+            if !is_muted {
+                boxes.push_str("<div class=\"featured-topics\">");
+                let topics: Vec<&Value> = c["topics"].as_array().into_iter().flatten().collect();
+                if !topics.is_empty() {
+                    boxes.push_str("<ul>");
+                    for topic in topics {
+                        boxes.push_str(&boxes_topic(cx, topic));
+                    }
+                    boxes.push_str("</ul>");
+                }
+                boxes.push_str("</div>");
+            }
+            boxes.push_str("</div></div>");
+            continue;
+        }
+        let subs: Vec<&ListCategory> = muting
+            .subs(c)
+            .into_iter()
+            .filter_map(|id| cx.categories.get(&id))
+            .collect();
+        any_subcategories |= !subs.is_empty();
+        boxes.push_str(&format!(
+            "<div class=\"{class}\" data-category-id=\"{}\" data-notification-level=\"{level}\" data-url=\"{url}\" style=\"{style}\"><div class=\"category-box-inner\">",
+            category.id
+        ));
+        if !is_muted {
+            boxes.push_str("<div class=\"category-logo\"></div>");
+        }
+        boxes.push_str(&format!("<div class=\"category-details\">{heading}"));
+        if !is_muted {
+            boxes.push_str(&format!(
+                "<div class=\"description\"><div>{}</div></div>",
+                dir_span(cx, s(&c["description_excerpt"]))
+            ));
+            // hasGrandchildren's layout: each subcategory as a box of its
+            // own children.
+            if subs
+                .iter()
+                .any(|sub| cx.categories.values().any(|g| g.parent_id == Some(sub.id)))
+            {
+                return Err(Unsupported(
+                    "subcategories with their own subcategories in the category boxes",
+                ));
+            }
+            if !subs.is_empty() {
+                // `a.subcategory` holds the linked badge, an a inside an a
+                // that the parser would split: categories.html moves the
+                // badge in.
+                boxes.push_str("<div class=\"subcategories\">");
+                for sub in subs {
+                    logo(sub.id)?;
+                    boxes.push_str(&format!(
+                        "<a class=\"subcategory\" href=\"{}\"></a>{}",
+                        crate::topic_list_view::category_url(cx, sub),
+                        category_badge_html(cx, sub, true, true)
+                    ));
+                }
+                boxes.push_str("</div>");
+            }
+        }
+        boxes.push_str("</div></div></div>");
+    }
+    Ok(if with_topics {
+        format!("<section class=\"category-boxes-with-topics no-logos\">{boxes}</section>")
+    } else {
+        format!(
+            "<section class=\"category-boxes no-logos{}\">{boxes}</section>",
+            if any_subcategories {
+                " with-subcategories"
+            } else {
+                ""
+            }
+        )
+    })
+}
+
+/// CategoriesBoxesTopic: the topic's status icon and its link.
+fn boxes_topic(cx: &ListContext, topic: &Value) -> String {
+    let icon = if topic["pinned"] == true {
+        "thumbtack"
+    } else if topic["closed"] == true || topic["archived"] == true {
+        // `category.restricted`
+        "lock"
+    } else {
+        "far-file-lines"
+    };
+    // Topic#fancyTitle
+    let title = crate::topic_list_view::emoji_unescape(
+        s(&topic["fancy_title"]),
+        &cx.settings.emojis,
+        cx.base_path,
+    );
+    let title = if cx.settings.support_mixed_text_direction {
+        format!("<span dir=\"auto\">{title}</span>")
+    } else {
+        title
+    };
+    format!(
+        "<li data-topic-id=\"{}\">{} <a class=\"title\" href=\"{}\">{title}</a></li>",
+        topic["id"].as_i64().unwrap_or(0),
+        crate::topic_list_view::icon(icon, None),
+        crate::topic_list_view::last_unread_url(cx, topic)
     )
 }
 
