@@ -1,0 +1,83 @@
+{
+  "name": "users_create_local_logins_disabled_api_key",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/u.json",
+      "headers": {
+        "Api-Key": "regular-9601"
+      },
+      "params": {
+        "name": "New Person",
+        "email": "new.person@example.com",
+        "password": "a-long-enough-pass-phrase",
+        "username": "newperson"
+      }
+    }
+  ],
+  "started_at": "2026-12-04T00:23:48.406151",
+  "transaction_started_at": "2026-12-04T00:23:47.661366",
+  "responses": [
+    {
+      "status": 403,
+      "body": ""
+    }
+  ],
+  "changes": {
+    "api_keys": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9601,
+            "hidden": false,
+            "user_id": 3,
+            "key_hash": "69cefdbef55e00b8e80a9df8d6e9af6bb0cf12feae91558fad2b94a1b474e7c9",
+            "created_at": "2026-11-29T00:23:47.661366",
+            "revoked_at": null,
+            "scope_mode": null,
+            "updated_at": "2026-11-29T00:23:47.661366",
+            "allowed_ips": null,
+            "description": "regular",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "regular"
+          },
+          "after": {
+            "id": 9601,
+            "hidden": false,
+            "user_id": 3,
+            "key_hash": "69cefdbef55e00b8e80a9df8d6e9af6bb0cf12feae91558fad2b94a1b474e7c9",
+            "created_at": "2026-11-29T00:23:47.661366",
+            "revoked_at": null,
+            "scope_mode": null,
+            "updated_at": "2026-11-29T00:23:47.661366",
+            "allowed_ips": null,
+            "description": "regular",
+            "last_used_at": "2026-12-04T00:23:48.429324",
+            "created_by_id": 1,
+            "truncated_key": "regular"
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "google_oauth2_client_id": "1234567890",
+    "google_oauth2_client_secret": "1234567890",
+    "enable_google_oauth2_logins": true,
+    "enable_local_logins": false
+  },
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9601, 3, 1, now() - interval '5 days', now() - interval '5 days', NULL, 'regular', encode(sha256(convert_to('regular-9601', 'UTF8')), 'hex'), 'regular', NULL, NULL, false)"
+  ],
+  "recorded_from": {
+    "case": "6110745cf8a1e966af973b382310fe162f539e1d950aeb4e30a802845d089f27",
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+  }
+}

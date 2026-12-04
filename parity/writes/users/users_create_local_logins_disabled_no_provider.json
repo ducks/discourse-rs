@@ -1,0 +1,49 @@
+{
+  "name": "users_create_local_logins_disabled_no_provider",
+  "user": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/session/hp.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u.json",
+      "params": {
+        "name": "New Person",
+        "email": "new.person@example.com",
+        "password": "a-long-enough-pass-phrase",
+        "username": "newperson",
+        "password_confirmation": "{{responses.0.body.value}}",
+        "challenge": "{{responses.0.body.challenge|reverse}}"
+      }
+    }
+  ],
+  "started_at": "2026-12-04T00:23:50.161571",
+  "transaction_started_at": "2026-12-04T00:23:49.587021",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "value": "526d653dc8356b1d659815f9bdb6758d",
+        "challenge": "b60ca2d90a7e885004991be2e9abb688",
+        "expires_in": 3600
+      }
+    },
+    {
+      "status": 403,
+      "body": ""
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "enable_local_logins": false
+  },
+  "recorded_from": {
+    "case": "9a78f44b6469a90b389fe1a695c1efced96f78d04cf46df98f007e4c20fc971d",
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+  }
+}
