@@ -2027,8 +2027,9 @@ pub async fn theme_json(
 fn strip_duplicates(old: &str, cur: &str) -> Result<(String, String), AppError> {
     let old: Map<String, Value> =
         serde_json::from_str(old).map_err(|_| Unsupported("a theme log without JSON"))?;
-    let cur: Map<String, Value> =
+    let mut cur: Map<String, Value> =
         serde_json::from_str(cur).map_err(|_| Unsupported("a theme log without JSON"))?;
+    keep_field_order(&old, &mut cur);
     let same: Vec<String> = old
         .iter()
         .filter(|(k, v)| *k != "name" && *k != "id" && cur.get(k.as_str()) == Some(*v))
@@ -2043,6 +2044,30 @@ fn strip_duplicates(old: &str, cur: &str) -> Result<(String, String), AppError> 
         crate::web_hooks::to_json(&Value::Object(old)),
         crate::web_hooks::to_json(&Value::Object(cur)),
     ))
+}
+
+/// Rails serializes both sides from one `@theme`, whose `theme_fields`
+/// association stays loaded across the save: fields keep the order they
+/// were read in, and fields built during the save come after. We read the
+/// table again, where a field saved again can move, so the new side takes
+/// the old side's order.
+fn keep_field_order(old: &Map<String, Value>, cur: &mut Map<String, Value>) {
+    let key = |f: &Value| (f["target"].clone(), f["name"].clone(), f["type_id"].clone());
+    let Some(before) = old.get("theme_fields").and_then(Value::as_array) else {
+        return;
+    };
+    let Some(Value::Array(fields)) = cur.get_mut("theme_fields") else {
+        return;
+    };
+    let rank = |f: &Value| {
+        let k = key(f);
+        before
+            .iter()
+            .position(|b| key(b) == k)
+            .unwrap_or(usize::MAX)
+    };
+    // A stable sort: fields new to this save keep their own order.
+    fields.sort_by_key(rank);
 }
 
 /// `UserHistory.create!` for a theme action.
@@ -2193,6 +2218,32 @@ mod tests {
             c,
             r#"{"id":1,"name":"A","updated_at":"y","color_scheme_id":13}"#
         );
+    }
+
+    #[test]
+    fn strip_duplicates_reads_fields_in_the_order_loaded_before_the_save() {
+        let old = r#"{"id":1,"name":"A","theme_fields":[{"target":"common","name":"scss","type_id":1,"value":"a"},{"target":"desktop","name":"header","type_id":0,"value":"b"}]}"#;
+        // The header was saved again and moved; a footer is new.
+        let cur = r#"{"id":1,"name":"A","theme_fields":[{"target":"desktop","name":"header","type_id":0,"value":"b"},{"target":"common","name":"footer","type_id":0,"value":"f"},{"target":"common","name":"scss","type_id":1,"value":"a"}]}"#;
+        let (_, c) = strip_duplicates(old, cur).unwrap();
+        let names: Vec<String> = serde_json::from_str::<Value>(&c).unwrap()["theme_fields"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|f| f["name"].as_str().unwrap().to_string())
+            .collect();
+        assert_eq!(names, ["scss", "header", "footer"]);
+        // Only moved, the fields are not a change.
+        let (o, c) = strip_duplicates(
+            old,
+            &cur.replace(
+                r#",{"target":"common","name":"footer","type_id":0,"value":"f"}"#,
+                "",
+            ),
+        )
+        .unwrap();
+        assert_eq!(o, r#"{"id":1,"name":"A"}"#);
+        assert_eq!(c, r#"{"id":1,"name":"A"}"#);
     }
 
     #[test]
