@@ -987,6 +987,54 @@ fn hide_secrets(doc: &mut Value) {
     walk(doc, &secrets);
 }
 
+/// A theme's staff log (`change_theme`, `delete_theme`) holds the theme as
+/// JSON, and its `theme_fields` come from `theme.theme_fields` with no ORDER
+/// BY: heap order, which moves once a field row is saved again. The value is
+/// compared as the JSON it holds, with those fields sorted.
+fn staff_log_themes(doc: &mut Value) {
+    fn expand(v: &mut Value) {
+        let Some(mut parsed) = v
+            .as_str()
+            .and_then(|s| serde_json::from_str::<Value>(s).ok())
+            .filter(|p| p["theme_fields"].is_array())
+        else {
+            return;
+        };
+        if let Some(fields) = parsed["theme_fields"].as_array_mut() {
+            let key = |f: &Value| {
+                (
+                    f["target"].to_string(),
+                    f["name"].to_string(),
+                    f["type_id"].to_string(),
+                )
+            };
+            fields.sort_by_key(key);
+        }
+        *v = parsed;
+    }
+    let Some(Value::Object(kinds)) = doc
+        .get_mut("changes")
+        .and_then(|c| c.get_mut("user_histories"))
+    else {
+        return;
+    };
+    for (kind, list) in kinds.iter_mut() {
+        for row in list.as_array_mut().into_iter().flatten() {
+            let rows: Vec<&mut Value> = match (kind.as_str(), row) {
+                ("updated", Value::Object(sides)) => sides.values_mut().collect(),
+                (_, row) => vec![row],
+            };
+            for row in rows {
+                for column in ["new_value", "previous_value"] {
+                    if let Some(v) = row.get_mut(column) {
+                        expand(v);
+                    }
+                }
+            }
+        }
+    }
+}
+
 /// Web hook deliveries: the JSON a payload carries in a string (the
 /// `emit_web_hook_event` job's `payload`, `web_hook_events.payload`) is
 /// compared as the JSON it holds, so the times in it normalize, and a
@@ -2438,6 +2486,7 @@ async fn replay(case: &Value, run_jobs: &[String], comparison: &Comparison) -> V
                     decrypt_user_api_payloads(&mut rails);
                     hide_secrets(&mut rails);
                     web_hook_values(&mut rails);
+                    staff_log_themes(&mut rails);
                     ignore_in_payloads(&mut rails, ignore);
                     approximate(&mut rails, case);
                     digests(&mut rails, case);
@@ -2456,6 +2505,7 @@ async fn replay(case: &Value, run_jobs: &[String], comparison: &Comparison) -> V
                     decrypt_user_api_payloads(&mut ours);
                     hide_secrets(&mut ours);
                     web_hook_values(&mut ours);
+                    staff_log_themes(&mut ours);
                     ignore_in_payloads(&mut ours, ignore);
                     approximate(&mut ours, case);
                     digests(&mut ours, case);
@@ -2902,6 +2952,31 @@ fn harness_checks() -> Vec<libtest_mimic::Trial> {
                 }))
                 .is_ok_and(|c| c.ignore == ["/x"] && c.unordered_responses.len() == 2),
                 "a good definition does not parse",
+            )
+        }),
+        trial("theme_logs_compare_fields_regardless_of_order", || {
+            let logged = |fields: Value| {
+                let theme = json!({"id": 1, "theme_fields": fields}).to_string();
+                let mut doc = json!({"changes": {"user_histories": {
+                    "inserted": [{"id": 5, "new_value": theme}], "updated": [], "deleted": [],
+                }}});
+                staff_log_themes(&mut doc);
+                doc
+            };
+            let a = json!({"target": "common", "name": "scss", "value": "a"});
+            let b = json!({"target": "desktop", "name": "header", "value": "b"});
+            let b2 = json!({"target": "desktop", "name": "header", "value": "c"});
+            check(
+                same(logged(json!([a, b])), logged(json!([b, a])), json!({})),
+                "fields listed in another order differ",
+            )?;
+            check(
+                !same(logged(json!([a, b])), logged(json!([a, b2])), json!({})),
+                "a field's other value compares the same",
+            )?;
+            check(
+                !same(logged(json!([a, b])), logged(json!([a])), json!({})),
+                "a missing field compares the same",
             )
         }),
     ]
