@@ -1683,15 +1683,17 @@ async fn categories_response(
     let style = settings.get("desktop_category_page_style")?.to_s();
     let mobile_style = settings.get("mobile_category_page_style")?.to_s();
     let created_order = style == "categories_and_latest_topics_created_date";
+    let and_latest = !mobile && (style == "categories_and_latest_topics" || created_order);
+    let boxes = !mobile && (style == "categories_boxes" || style == "categories_boxes_with_topics");
     let ported = if mobile {
         mobile_style == "categories_with_featured_topics" || mobile_style == "categories_only"
     } else {
-        style == "categories_and_latest_topics" || created_order
+        and_latest || boxes
     };
     if ported && !has_parent {
         // CategoriesController#fetch_topic_list: latest, topics_per_page,
-        // which the mobile view's styles don't show.
-        let latest = if mobile {
+        // which only the categories and latest styles show.
+        let latest = if !and_latest {
             serde_json::Value::Null
         } else {
             let mut latest_pairs = vec![(
@@ -1751,6 +1753,19 @@ async fn categories_response(
                 &doc,
                 &muted,
                 mobile_style == "categories_with_featured_topics",
+            )?
+        } else if boxes {
+            let with_logo: Vec<i64> = sqlx::query_scalar(
+                "SELECT id::int8 FROM categories WHERE uploaded_logo_id IS NOT NULL",
+            )
+            .fetch_all(&mut *conn)
+            .await?;
+            crate::categories_view::render_boxes(
+                &cx,
+                &doc,
+                &muted,
+                &with_logo,
+                style == "categories_boxes_with_topics",
             )?
         } else {
             crate::categories_view::render(

@@ -1991,7 +1991,8 @@ have handlers now.
 128. `feat/category-lists-rest` M: the subcategories_with_featured_topics
     styles and paginated category lists (category_list.rs:148,167),
     parent slugs needing CGI escapes (:120), category logos
-    (categories_view.rs:203,396), lazy-loaded categories
+    (categories_view.rs:203,396; the boxes' render_boxes, with their
+    grandchildren layout), lazy-loaded categories
     (categories.rs:189; bookmarks.rs:410; routes/drafts.rs:333),
     three-level nesting (topic_query.rs:386; hashtags.rs:424), encoded
     slugs and hidden parents in hashtags (pretty_text/helpers.rs:509,551;
@@ -6275,6 +6276,28 @@ wait on come first (211-214). 39 items: 16 S, 1 S/M, 18 M, 4 L.
     desktop-notification-opened app event, Mobile.mobileForced in
     isMobileDevice, isEnabledPush and the push half (186); the
     header's #notification-alert, which Ember has not, still drawn
+298. ~~`feat/category-boxes`~~ (done) S: Discourse #46771 made
+    categories_boxes desktop_category_page_style's default, and a fresh
+    site's /categories fell back to the plain table, as every desktop
+    style but the categories and latest ones did. Now
+    categories_view::render_boxes draws CategoriesBoxes (each top-level
+    category's box with data-url and its color variable, the empty
+    category-logo, the heading's parent-box-link around the unlinked
+    badge, the description, the subcategories' links, `with-subcategories`
+    on the section) and, for categories_boxes_with_topics,
+    CategoriesBoxesWithTopics (the heading and the featured topics,
+    each with CategoriesBoxesTopic's pinned, closed or plain icon and its
+    lastUnreadUrl link); a muted category's box keeps only its heading.
+    A subcategory link holds its linked badge in Ember's DOM, an a in an
+    a the parser splits, so categories.html moves the badge in. The
+    boxes' rules and discourse.scss's box variables are in
+    categories.css (not the logos' or grandchildren's). Tests:
+    html_pages categories_page_draws_the_category_boxes and
+    _with_topics, browser categories (2). Left: logos and the
+    grandchildren layout are refused (128), and the remaining desktop
+    styles (categories_only, categories_with_featured_topics,
+    categories_and_top_topics, subcategories_with_featured_topics) still
+    fall back to the table
 214. `feat/csp` M: the content_security_policy settings and header with a
     per-request nonce (only the problem check reads the setting,
     problem_checks.rs:227), and discourse-lti's resubmit page script
