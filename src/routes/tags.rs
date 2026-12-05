@@ -589,6 +589,7 @@ async fn show_list(
             kind,
             list_path: &list_path,
             tag_request: Some(&request),
+            categories_page: false,
         },
     )
     .await?

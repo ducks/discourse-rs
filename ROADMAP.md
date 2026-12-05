@@ -1988,11 +1988,12 @@ have handlers now.
     (topic_view.rs:1655; its root_domain needs MiniSuffix, as 126 does),
     links to topic and site paths the router isn't ported for
     (posting/links.rs:65,481)
-128. `feat/category-lists-rest` M: the subcategories_with_featured_topics
-    styles and paginated category lists (category_list.rs:148,167),
+128. `feat/category-lists-rest` M: ~~the subcategories_with_featured_topics
+    styles~~ (done in 299) and paginated category lists (category_list.rs),
     parent slugs needing CGI escapes (:120), category logos
-    (categories_view.rs:203,396; the boxes' render_boxes, with their
-    grandchildren layout), lazy-loaded categories
+    (categories_view.rs's row, mobile_card, render_subcategories and
+    render_boxes), the grandchildren layouts (row's
+    subcategories-with-subcategories, render_boxes'), lazy-loaded categories
     (categories.rs:189; bookmarks.rs:410; routes/drafts.rs:333),
     three-level nesting (topic_query.rs:386; hashtags.rs:424), encoded
     slugs and hidden parents in hashtags (pretty_text/helpers.rs:509,551;
@@ -6294,10 +6295,41 @@ wait on come first (211-214). 39 items: 16 S, 1 S/M, 18 M, 4 L.
     categories.css (not the logos' or grandchildren's). Tests:
     html_pages categories_page_draws_the_category_boxes and
     _with_topics, browser categories (2). Left: logos and the
-    grandchildren layout are refused (128), and the remaining desktop
+    grandchildren layout are refused (128), and ~~the remaining desktop
     styles (categories_only, categories_with_featured_topics,
     categories_and_top_topics, subcategories_with_featured_topics) still
-    fall back to the table
+    fall back to the table~~ (done in 299)
+299. ~~`feat/category-layouts`~~ (done) S: the four desktop styles the
+    boxes left (categories_only, categories_with_featured_topics,
+    categories_and_top_topics, subcategories_with_featured_topics) fell
+    back to the plain table, and CategoryList refused
+    subcategories_with_featured_topics outright (even /categories.json).
+    Now categories_view::render_only draws CategoriesOnly alone and, for
+    the featured style, in a div with the Latest header and each row's
+    td.latest of FeaturedTopic (topic-list/featured-topic.gjs: the
+    statuses, the title to lastUnreadUrl, TopicPostBadges, the last
+    post's age to lastPostUrl), none for a row muted in its list;
+    categories_view::render takes the topics column, so
+    categories_and_top_topics is CategoriesAndTopTopics (the table beside
+    .top-topic-list, "Top", More to /top) on CategoriesController's top
+    list (top_page_default_timeframe, topics_per_page); the categories
+    page's lists are always no_definitions, as fetch_topic_list's are,
+    and the created-date style's More keeps ?order=created.
+    CategoryList includes subcategories for the subcategories style, and
+    render_subcategories draws SubcategoriesWithFeaturedTopics: a table
+    for each category, headed by its title link and stat, whose rows are
+    its subcategory_list (serializedSubcategories, built without
+    CategoryList's stat, so their topics cell is empty, as Rails'
+    reference draws it) or the category itself. Fixed in passing:
+    ParentCategoryRow's CategoryUnread sat in an extra div.unread-new. The
+    featured topics', with-topics', subcategory-list's and
+    categories-and-top's rules, and the muted row's, are in
+    categories.css. Tests: html_pages categories_page_draws_categories_only,
+    _with_featured_topics, _and_top_topics, _subcategories_with_featured_topics;
+    browser categories (4). Left: a row whose subcategories have their
+    own (subcategories-with-subcategories, max_category_nesting 3) is
+    now refused on every table style rather than drawn flat (128), as
+    are logos
 214. `feat/csp` M: the content_security_policy settings and header with a
     per-request nonce (only the problem check reads the setting,
     problem_checks.rs:227), and discourse-lti's resubmit page script
