@@ -1,12 +1,18 @@
-//! The categories page as the Ember app renders it for
-//! `desktop_category_page_style: categories_and_latest_topics`
-//! (components/categories-and-latest-topics.gjs): the categories table
-//! (categories-only.gjs, parent-category-row.gjs) beside the latest
-//! topics (categories-topic-list.gjs, latest-topic-list-item.gjs); for
+//! The categories page as the Ember app renders it for each
+//! `desktop_category_page_style`: `categories_and_latest_topics` and
+//! `categories_and_top_topics` (categories-and-latest-topics.gjs,
+//! categories-and-top-topics.gjs), the categories table (categories-only.gjs,
+//! parent-category-row.gjs) beside the latest or top topics
+//! (categories-topic-list.gjs, latest-topic-list-item.gjs);
+//! `categories_only` and `categories_with_featured_topics`, the table alone,
+//! the second with each category's featured topics (featured-topic.gjs);
+//! `subcategories_with_featured_topics`, a table of each category's
+//! subcategories (subcategories-with-featured-topics.gjs); and
 //! `categories_boxes` and `categories_boxes_with_topics`, the boxes
 //! (categories-boxes.gjs, categories-boxes-with-topics.gjs).
 //!
-//! Not drawn yet: category logos, and the boxes' grandchildren layout.
+//! Not drawn yet: category logos, and the grandchildren layouts (the
+//! table's subcategories-with-subcategories, the boxes' subcategory boxes).
 
 use chrono::{DateTime, Utc};
 use serde_json::Value;
@@ -82,27 +88,140 @@ fn category_unread(
     out
 }
 
-/// `.categories-and-latest`, from the category list and latest list
-/// documents; `muted`, the viewer's muted category ids; `tracking`, a
-/// member's topic tracking state.
+/// The topics column beside the categories table: CategoriesTopicList's
+/// `@filter`.
+#[derive(Clone, Copy, PartialEq)]
+pub enum TopicsColumn {
+    Latest,
+    /// `categories_and_latest_topics_created_date`: the latest, whose
+    /// More link keeps the created order.
+    LatestCreated,
+    Top,
+}
+
+impl TopicsColumn {
+    fn filter(self) -> &'static str {
+        match self {
+            TopicsColumn::Latest | TopicsColumn::LatestCreated => "latest",
+            TopicsColumn::Top => "top",
+        }
+    }
+}
+
+/// CategoriesAndLatestTopics or CategoriesAndTopTopics, from the category
+/// list and topic list documents; `muted`, the viewer's muted category
+/// ids; `tracking`, a member's topic tracking state.
 pub fn render(
     cx: &ListContext,
     category_list: &Value,
     topic_list: &Value,
     muted: &[i64],
     tracking: Option<&Tracking>,
+    column: TopicsColumn,
 ) -> Result<String, Unsupported> {
-    let categories: Vec<&Value> = category_list["category_list"]["categories"]
+    let categories = top_level(category_list);
+    let mut out = format!(
+        "<div class=\"categories-and-{}\"><div class=\"column categories\">",
+        column.filter()
+    );
+    out.push_str(&categories_only(cx, &categories, muted, tracking, false)?);
+    out.push_str("</div><div class=\"column\">");
+    out.push_str(&topics_column(cx, topic_list, column));
+    out.push_str("</div></div>");
+    Ok(out)
+}
+
+/// CategoryList.categoriesFrom: the top level only.
+fn top_level(category_list: &Value) -> Vec<&Value> {
+    category_list["category_list"]["categories"]
         .as_array()
         .into_iter()
         .flatten()
-        .collect();
-    let mut out =
-        String::from("<div class=\"categories-and-latest\"><div class=\"column categories\">");
-    out.push_str(&categories_only(cx, &categories, muted, tracking)?);
-    out.push_str("</div><div class=\"column\">");
-    out.push_str(&latest_topics(cx, topic_list));
-    out.push_str("</div></div>");
+        .filter(|c| c["parent_category_id"].is_null())
+        .collect()
+}
+
+/// CategoriesOnly (`categories_only`), or with `show_topics`
+/// CategoriesWithFeaturedTopics, its table with each category's featured
+/// topics in a Latest column.
+pub fn render_only(
+    cx: &ListContext,
+    category_list: &Value,
+    muted: &[i64],
+    tracking: Option<&Tracking>,
+    show_topics: bool,
+) -> Result<String, Unsupported> {
+    let categories = top_level(category_list);
+    let table = categories_only(cx, &categories, muted, tracking, show_topics)?;
+    Ok(if show_topics {
+        format!("<div>{table}</div>")
+    } else {
+        table
+    })
+}
+
+/// SubcategoriesWithFeaturedTopics: for each category, a table headed by
+/// its title link and topic stat whose rows are its subcategories (each
+/// with its featured topics), or the category itself when it has none.
+pub fn render_subcategories(
+    cx: &ListContext,
+    category_list: &Value,
+    muted: &[i64],
+    tracking: Option<&Tracking>,
+) -> Result<String, Unsupported> {
+    let categories = top_level(category_list);
+    let muting = Muting { cx, muted };
+    let period = stat_period(&categories);
+    let mut out = String::from("<div>");
+    for c in &categories {
+        let Some(category) = c["id"].as_i64().and_then(|id| cx.categories.get(&id)) else {
+            continue;
+        };
+        if c["uploaded_logo"].is_object() {
+            return Err(Unsupported("category logos on the categories page"));
+        }
+        let (stat, title) = topic_stat(cx, c, period);
+        out.push_str(&format!(
+            "<table class=\"category-list subcategory-list with-topics\"><thead><tr><th class=\"parent-category\">{} <span class=\"stat\" title=\"{}\">{stat}</span></th>\
+             <th class=\"topics\">{}</th><th class=\"latest\">{}</th></tr></thead><tbody aria-labelledby=\"categories-only-category\">",
+            title_link(cx, category),
+            escape(&title),
+            escape(&t(cx, "categories.topics")),
+            escape(&t(cx, "categories.latest")),
+        ));
+        // Category#serializedSubcategories: Category.create of the
+        // subcategory_list, which skips CategoryList's stat, so their rows
+        // have none.
+        let subs: Vec<&Value> = c["subcategory_list"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .collect();
+        if subs.is_empty() {
+            out.push_str(&row(
+                cx,
+                &muting,
+                tracking,
+                c,
+                Some(period),
+                ListType::Normal,
+                true,
+            )?);
+        }
+        for sub in subs {
+            out.push_str(&row(
+                cx,
+                &muting,
+                tracking,
+                sub,
+                None,
+                ListType::Normal,
+                true,
+            )?);
+        }
+        out.push_str("</tbody></table>");
+    }
+    out.push_str("</div>");
     Ok(out)
 }
 
@@ -170,12 +289,14 @@ impl Muting<'_> {
 }
 
 /// CategoriesOnly: the categories table, then the muted ones behind their
-/// toggle.
+/// toggle; with `show_topics`, each category's featured topics in a Latest
+/// column.
 fn categories_only(
     cx: &ListContext,
     categories: &[&Value],
     muted: &[i64],
     tracking: Option<&Tracking>,
+    show_topics: bool,
 ) -> Result<String, Unsupported> {
     if categories.is_empty() {
         return Ok(String::new());
@@ -187,15 +308,34 @@ fn categories_only(
     let rows = |list: ListType| -> Result<String, Unsupported> {
         let mut rows = String::new();
         for c in categories {
-            rows.push_str(&row(cx, &muting, tracking, c, period, list)?);
+            rows.push_str(&row(
+                cx,
+                &muting,
+                tracking,
+                c,
+                Some(period),
+                list,
+                show_topics,
+            )?);
         }
         Ok(rows)
     };
+    let (with_topics, latest_th) = if show_topics {
+        (
+            " with-topics",
+            format!(
+                "<th class=\"latest\">{}</th>",
+                escape(&t(cx, "categories.latest"))
+            ),
+        )
+    } else {
+        ("", String::new())
+    };
     if !filtered.is_empty() {
         out.push_str(&format!(
-            "<table class=\"category-list\"><thead class=\"category-list-header\"><tr>\
+            "<table class=\"category-list{with_topics}\"><thead class=\"category-list-header\"><tr>\
              <th class=\"category topic-list-data default\"><span aria-level=\"2\" id=\"categories-only-category\" role=\"heading\">{}</span></th>\
-             <th class=\"topics topic-list-data num\">{}</th></tr></thead>\
+             <th class=\"topics topic-list-data num\">{}</th>{latest_th}</tr></thead>\
              <tbody aria-labelledby=\"categories-only-category\">{}</tbody></table>",
             escape(&t(cx, "categories.category")),
             escape(&t(cx, "categories.topics")),
@@ -214,8 +354,8 @@ fn categories_only(
         };
         out.push_str(&format!(
             "<div class=\"muted-categories\"><a class=\"muted-categories-link\" href><h3 class=\"muted-categories-heading\">{}</h3>{toggle}</a>\
-             <table class=\"category-list{}\"><thead><tr><th class=\"category\"><span aria-level=\"2\" id=\"categories-only-category-muted\" role=\"heading\">{}</span></th>\
-             <th class=\"topics\">{}</th></tr></thead><tbody aria-labelledby=\"categories-only-category-muted\">{}</tbody></table></div>",
+             <table class=\"category-list{with_topics}{}\"><thead><tr><th class=\"category\"><span aria-level=\"2\" id=\"categories-only-category-muted\" role=\"heading\">{}</span></th>\
+             <th class=\"topics\">{}</th>{latest_th}</tr></thead><tbody aria-labelledby=\"categories-only-category-muted\">{}</tbody></table></div>",
             escape(&t(cx, "categories.muted")),
             if show { "" } else { " hidden" },
             escape(&t(cx, "categories.category")),
@@ -226,83 +366,20 @@ fn categories_only(
     Ok(out)
 }
 
-/// ParentCategoryRow on desktop.
-fn row(
-    cx: &ListContext,
-    muting: &Muting,
-    tracking: Option<&Tracking>,
-    c: &Value,
-    period: &str,
-    list: ListType,
-) -> Result<String, Unsupported> {
-    let hidden = (muting.is_hidden(c) && list == ListType::Normal)
-        || (!muting.has_muted(c) && list == ListType::Muted);
-    let Some(category) = c["id"].as_i64().and_then(|id| cx.categories.get(&id)) else {
-        return Ok(String::new());
-    };
-    if hidden {
-        return Ok(String::new());
-    }
-    if c["uploaded_logo"].is_object() {
-        return Err(Unsupported("category logos on the categories page"));
-    }
-    let mut out = String::new();
-    let excerpt = c["description_excerpt"].as_str().filter(|e| !e.is_empty());
-    out.push_str(&format!(
-        "<tr class=\"{} no-logo\" data-category-id=\"{}\" data-notification-level=\"{}\">",
-        if excerpt.is_some() {
-            "has-description"
-        } else {
-            "no-description"
-        },
-        category.id,
-        notification_level(c["notification_level"].as_i64().unwrap_or(1))
-    ));
-    // categoryColorVariable
-    out.push_str(&format!(
-        "<td class=\"category{}\" style=\"--category-badge-color: #{};\">",
-        if muting.styled_muted(category.id, list) {
-            " muted"
-        } else {
-            ""
-        },
-        category.color
-    ));
-    // CategoryTitleLink
-    let url = format!("{}/c/{}/{}", cx.base_path, category.slug, category.id);
-    out.push_str(&format!(
-        "<h3><a class=\"category-title-link\" href=\"{url}\"><div class=\"category-text-title\"><span class=\"category-name\"><span>{}</span></span></div></a></h3>",
+/// CategoryTitleLink: the category's unlinked badge in its h3 link.
+fn title_link(cx: &ListContext, category: &ListCategory) -> String {
+    format!(
+        "<h3><a class=\"category-title-link\" href=\"{}\"><div class=\"category-text-title\"><span class=\"category-name\"><span>{}</span></span></div></a></h3>",
+        crate::topic_list_view::category_url(cx, category),
         category_badge_html(cx, category, false, false)
-    ));
-    if let Some(e) = excerpt {
-        out.push_str(&format!(
-            "<div class=\"category-description\"><div><span>{e}</span></div></div>"
-        ));
-    }
-    // SubCategoryItem: not the ones muted for this list.
-    let subs: Vec<String> = muting
-        .subs(c)
-        .into_iter()
-        .filter(|id| !muting.styled_muted(*id, list))
-        .filter_map(|id| cx.categories.get(&id))
-        .map(|sub| {
-            format!(
-                "<span class=\"subcategory\">{} {}</span>",
-                category_badge_html(cx, sub, true, true),
-                category_unread(cx, tracking, sub, "span", "")
-            )
-        })
-        .collect();
-    if !muting.subs(c).is_empty() {
-        out.push_str(&format!(
-            "<div class=\"subcategories\">{}</div>",
-            subs.join(" ")
-        ));
-    }
-    out.push_str("</td>");
-    // The topic stat
+    )
+}
+
+/// CategoryList._buildCategoryResult's `stat` and `statTitle`: the
+/// period's count unless it fell back to all time.
+fn topic_stat(cx: &ListContext, c: &Value, period: &str) -> (String, String) {
     let stat = c[format!("topics_{period}")].as_i64().unwrap_or(0);
-    let (stat_html, title) = if period != "all" && stat > 0 {
+    if period != "all" && stat > 0 {
         let unit = t(cx, &format!("categories.topic_stat_unit.{period}"));
         (
             t_count(
@@ -333,14 +410,161 @@ fn row(
             format!("<span class=\"value\">{}</span>", number(all)),
             t_count(cx, "categories.topic_sentence", all, &[]),
         )
+    }
+}
+
+/// ParentCategoryRow on desktop; `period`, the list's stat period, none
+/// for a category built without CategoryList's stat; with `show_topics`,
+/// the category's featured topics in the Latest cell.
+fn row(
+    cx: &ListContext,
+    muting: &Muting,
+    tracking: Option<&Tracking>,
+    c: &Value,
+    period: Option<&str>,
+    list: ListType,
+    show_topics: bool,
+) -> Result<String, Unsupported> {
+    let hidden = (muting.is_hidden(c) && list == ListType::Normal)
+        || (!muting.has_muted(c) && list == ListType::Muted);
+    let Some(category) = c["id"].as_i64().and_then(|id| cx.categories.get(&id)) else {
+        return Ok(String::new());
+    };
+    if hidden {
+        return Ok(String::new());
+    }
+    if c["uploaded_logo"].is_object() {
+        return Err(Unsupported("category logos on the categories page"));
+    }
+    // showsGrandchildren: the subcategories-with-subcategories table.
+    if muting
+        .subs(c)
+        .iter()
+        .any(|sub| cx.categories.values().any(|g| g.parent_id == Some(*sub)))
+    {
+        return Err(Unsupported(
+            "subcategories with their own subcategories on the categories page",
+        ));
+    }
+    let mut out = String::new();
+    let excerpt = c["description_excerpt"].as_str().filter(|e| !e.is_empty());
+    out.push_str(&format!(
+        "<tr class=\"{} no-logo\" data-category-id=\"{}\" data-notification-level=\"{}\">",
+        if excerpt.is_some() {
+            "has-description"
+        } else {
+            "no-description"
+        },
+        category.id,
+        notification_level(c["notification_level"].as_i64().unwrap_or(1))
+    ));
+    // categoryColorVariable
+    out.push_str(&format!(
+        "<td class=\"category{}\" style=\"--category-badge-color: #{};\">",
+        if muting.styled_muted(category.id, list) {
+            " muted"
+        } else {
+            ""
+        },
+        category.color
+    ));
+    out.push_str(&title_link(cx, category));
+    if let Some(e) = excerpt {
+        out.push_str(&format!(
+            "<div class=\"category-description\"><div><span>{e}</span></div></div>"
+        ));
+    }
+    // SubCategoryItem: not the ones muted for this list.
+    let subs: Vec<String> = muting
+        .subs(c)
+        .into_iter()
+        .filter(|id| !muting.styled_muted(*id, list))
+        .filter_map(|id| cx.categories.get(&id))
+        .map(|sub| {
+            format!(
+                "<span class=\"subcategory\">{} {}</span>",
+                category_badge_html(cx, sub, true, true),
+                category_unread(cx, tracking, sub, "span", "")
+            )
+        })
+        .collect();
+    if !muting.subs(c).is_empty() {
+        out.push_str(&format!(
+            "<div class=\"subcategories\">{}</div>",
+            subs.join(" ")
+        ));
+    }
+    out.push_str("</td>");
+    let stat = match period {
+        Some(period) => {
+            let (stat, title) = topic_stat(cx, c, period);
+            format!("<div title=\"{}\">{stat}</div>", escape(&title))
+        }
+        None => "<div></div>".to_string(),
     };
     out.push_str(&format!(
-        "<td class=\"topics topic-list-data num\"><div title=\"{}\">{stat_html}</div>\
-         <div class=\"unread-new\">{}</div></td></tr>",
-        escape(&title),
+        "<td class=\"topics topic-list-data num\">{stat}{}</td>",
         category_unread(cx, tracking, category, "div", " unread-new")
     ));
+    if show_topics && !muting.styled_muted(category.id, list) {
+        out.push_str("<td class=\"latest\">");
+        for topic in featured_topics(c) {
+            out.push_str(&featured_topic(cx, topic));
+        }
+        out.push_str("</td>");
+    }
+    out.push_str("</tr>");
     Ok(out)
+}
+
+/// Category#featuredTopics: the first num_featured_topics (2 when unset).
+fn featured_topics(c: &Value) -> impl Iterator<Item = &Value> {
+    let featured = c["num_featured_topics"]
+        .as_u64()
+        .filter(|n| *n > 0)
+        .unwrap_or(2) as usize;
+    c["topics"].as_array().into_iter().flatten().take(featured)
+}
+
+/// Topic#fancyTitle: the emoji unescaped, in a dir span with
+/// support_mixed_text_direction.
+fn fancy_title(cx: &ListContext, topic: &Value) -> String {
+    let title = crate::topic_list_view::emoji_unescape(
+        s(&topic["fancy_title"]),
+        &cx.settings.emojis,
+        cx.base_path,
+    );
+    if cx.settings.support_mixed_text_direction {
+        format!("<span dir=\"auto\">{title}</span>")
+    } else {
+        title
+    }
+}
+
+/// FeaturedTopic (topic-list/featured-topic.gjs): the statuses, the title
+/// to the first unread post, the post badges, and the last post's age
+/// linked to it.
+fn featured_topic(cx: &ListContext, topic: &Value) -> String {
+    let id = topic["id"].as_i64().unwrap_or(0);
+    let url = crate::topic_list_view::last_unread_url(cx, topic);
+    // Topic#lastPostUrl
+    let slug = match s(&topic["slug"]).trim() {
+        "" => "topic",
+        slug => slug,
+    };
+    let last_post_url = match topic["highest_post_number"].as_i64().filter(|n| *n > 0) {
+        Some(n) => format!("{}/t/{slug}/{id}/{n}", cx.base_path),
+        None => format!("{}/t/{slug}/{id}", cx.base_path),
+    };
+    let age = date(&topic["last_posted_at"])
+        .map(|at| crate::viewer_dates::tiny_span(cx, at))
+        .unwrap_or_default();
+    format!(
+        "<div class=\"featured-topic --glimmer\" data-topic-id=\"{id}\"><span class=\"topic-statuses\">{}</span> <a class=\"title\" href=\"{url}\">{}</a> {} <a class=\"last-posted-at\" href=\"{last_post_url}\">{age}</a></div>",
+        topic_statuses(cx, topic),
+        fancy_title(cx, topic),
+        crate::topic_list_view::topic_post_badges(cx, topic, &url),
+    )
 }
 
 /// The mobile view's categories (`mobile_category_page_style`):
@@ -460,13 +684,8 @@ fn mobile_card(
             "<tr class=\"category-description\"><td colspan=\"3\"><div><span>{e}</span></div></td></tr>"
         ));
     }
-    // Category#featuredTopics
     if show_topics && !is_muted {
-        let featured = c["num_featured_topics"]
-            .as_u64()
-            .filter(|n| *n > 0)
-            .unwrap_or(2) as usize;
-        for topic in c["topics"].as_array().into_iter().flatten().take(featured) {
+        for topic in featured_topics(c) {
             out.push_str(&mobile_category_topic(cx, topic));
         }
     }
@@ -728,27 +947,18 @@ fn boxes_topic(cx: &ListContext, topic: &Value) -> String {
     } else {
         "far-file-lines"
     };
-    // Topic#fancyTitle
-    let title = crate::topic_list_view::emoji_unescape(
-        s(&topic["fancy_title"]),
-        &cx.settings.emojis,
-        cx.base_path,
-    );
-    let title = if cx.settings.support_mixed_text_direction {
-        format!("<span dir=\"auto\">{title}</span>")
-    } else {
-        title
-    };
     format!(
-        "<li data-topic-id=\"{}\">{} <a class=\"title\" href=\"{}\">{title}</a></li>",
+        "<li data-topic-id=\"{}\">{} <a class=\"title\" href=\"{}\">{}</a></li>",
         topic["id"].as_i64().unwrap_or(0),
         crate::topic_list_view::icon(icon, None),
-        crate::topic_list_view::last_unread_url(cx, topic)
+        crate::topic_list_view::last_unread_url(cx, topic),
+        fancy_title(cx, topic)
     )
 }
 
-/// CategoriesTopicList for `latest`.
-fn latest_topics(cx: &ListContext, doc: &Value) -> String {
+/// CategoriesTopicList for the column's filter.
+fn topics_column(cx: &ListContext, doc: &Value, column: TopicsColumn) -> String {
+    let filter = column.filter();
     let topics: Vec<&Value> = doc["topic_list"]["topics"]
         .as_array()
         .into_iter()
@@ -756,21 +966,26 @@ fn latest_topics(cx: &ListContext, doc: &Value) -> String {
         .collect();
     let users: Vec<&Value> = doc["users"].as_array().into_iter().flatten().collect();
     let mut out = format!(
-        "<div class=\"latest-topic-list\"><div aria-level=\"2\" class=\"table-heading\" role=\"heading\">{}</div>",
-        escape(&t(cx, "filters.latest.title"))
+        "<div class=\"{filter}-topic-list\"><div aria-level=\"2\" class=\"table-heading\" role=\"heading\">{}</div>",
+        escape(&t(cx, &format!("filters.{filter}.title")))
     );
     if topics.is_empty() {
         out.push_str(&format!(
             "<div class=\"no-topics\"><h3>{}</h3></div></div>",
-            escape(&t(cx, "topics.none.latest"))
+            escape(&t(cx, &format!("topics.none.{filter}")))
         ));
         return out;
     }
     for topic in topics {
         out.push_str(&latest_item(cx, topic, &users));
     }
+    let order = if column == TopicsColumn::LatestCreated {
+        "?order=created"
+    } else {
+        ""
+    };
     out.push_str(&format!(
-        "<div class=\"more-topics\"><a class=\"btn btn-default pull-right\" href=\"{}/latest\">{}</a></div></div>",
+        "<div class=\"more-topics\"><a class=\"btn btn-default pull-right\" href=\"{}/{filter}{order}\">{}</a></div></div>",
         cx.base_path,
         escape(&t(cx, "more"))
     ));

@@ -1072,7 +1072,7 @@ async fn categories_page_draws_the_members_read_state() {
     assert!(html.contains(" navigation-categories categories-list"));
     // General: the replies-and-posters topic, read to post 2 of 5.
     assert!(html.contains(
-        r#"<div class="unread-new"><div class="category__badges unread-new"><a class="badge new-posts badge-notification" href="/c/general/4/l/unread" title="1 unread topic">1 unread</a></div></div>"#
+        r#"</div><div class="category__badges unread-new"><a class="badge new-posts badge-notification" href="/c/general/4/l/unread" title="1 unread topic">1 unread</a></div></td>"#
     ));
     // Sub General's definition topic is new, counted for it alone
     // (is_category_topic).
@@ -1093,9 +1093,7 @@ async fn categories_page_draws_the_members_read_state() {
 
     // A visitor: the badges' elements stay, empty, and nothing is read.
     let (_, _, html) = get(&db.pool, "/categories").await;
-    assert!(html.contains(
-        r#"<div class="unread-new"><div class="category__badges unread-new"></div></div>"#
-    ));
+    assert!(html.contains(r#"</div><div class="category__badges unread-new"></div></td>"#));
     assert!(html.contains(r#"<span class="category__badges"></span></span>"#));
     assert!(!html.contains("badge new-posts"));
     assert!(!html.contains(" visited\""));
@@ -1185,6 +1183,163 @@ async fn categories_page_draws_the_category_boxes_with_topics() {
         r#"<div class="category category-box category-box-site-feedback muted" data-notification-level="muted" style="--category-badge-color: #808281;">"#
     ));
     assert!(!html.contains("parity-fixture-pinned-and-closed/37"));
+}
+
+/// The page's `#list-area .contents`, for the assertion messages.
+fn contents(html: &str) -> &str {
+    let start = html
+        .find("<div id=\"list-area\"><div class=\"contents\">")
+        .map_or(0, |s| s + "<div id=\"list-area\">".len());
+    let end = html[start..]
+        .find("<script>")
+        .map_or(html.len(), |e| start + e);
+    &html[start..end]
+}
+
+// categories_only: CategoriesOnly's table alone, no Latest column, the
+// muted categories behind their toggle.
+#[tokio::test]
+async fn categories_page_draws_categories_only() {
+    let db = TestDb::new().await;
+    set_category_page_style(&db.pool, "categories_only").await;
+    let (status, _, html) = get(&db.pool, "/categories").await;
+    assert_eq!(status, StatusCode::OK);
+    let main = contents(&html);
+    assert!(
+        main.starts_with(
+            r#"<div class="contents"><table class="category-list"><thead class="category-list-header"><tr><th class="category topic-list-data default"><span aria-level="2" id="categories-only-category" role="heading">Category</span></th><th class="topics topic-list-data num">Topics</th></tr></thead><tbody aria-labelledby="categories-only-category"><tr class="has-description no-logo" data-category-id="4" data-notification-level="regular"><td class="category" style="--category-badge-color: #25AAE2;"><h3><a class="category-title-link" href="/c/general/4">"#
+        ),
+        "{main}"
+    );
+    assert!(!main.contains("class=\"latest\""), "{main}");
+    assert!(!main.contains("categories-and-latest"));
+
+    let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    let mut user1 = Member::logged_in(st, "user1").await;
+    let html = user1.page("/categories").await;
+    let main = contents(&html);
+    assert!(
+        main.contains(r#"<table class="category-list hidden"><thead><tr><th class="category"><span aria-level="2" id="categories-only-category-muted" role="heading">Category</span></th><th class="topics">Topics</th></tr></thead>"#),
+        "{main}"
+    );
+}
+
+// categories_with_featured_topics: the table in a div, with the Latest
+// header and each category's FeaturedTopic rows: statuses, the title to
+// the first unread post, the badges, the last post's age; none for a
+// category muted in its list.
+#[tokio::test]
+async fn categories_page_draws_categories_with_featured_topics() {
+    let db = TestDb::new().await;
+    set_category_page_style(&db.pool, "categories_with_featured_topics").await;
+    let (status, _, html) = get(&db.pool, "/categories").await;
+    assert_eq!(status, StatusCode::OK);
+    let main = contents(&html);
+    assert!(
+        main.starts_with(
+            r#"<div class="contents"><div><table class="category-list with-topics"><thead class="category-list-header"><tr><th class="category topic-list-data default"><span aria-level="2" id="categories-only-category" role="heading">Category</span></th><th class="topics topic-list-data num">Topics</th><th class="latest">Latest</th></tr></thead>"#
+        ),
+        "{main}"
+    );
+    assert!(
+        main.contains(r#"<td class="latest"><div class="featured-topic --glimmer" data-topic-id="5"><span class="topic-statuses"><span class="topic-status --pinned" title="This topic is pinned for you; it will display at the top of its category">"#),
+        "{main}"
+    );
+    assert!(
+        main.contains(r#"</span> <a class="title" href="/t/parity-fixture-replies-and-posters/35">Parity fixture: replies and posters</a> <span class="topic-post-badges"></span> <a class="last-posted-at" href="/t/parity-fixture-replies-and-posters/35/5"><span class="relative-date" title=""#),
+        "{main}"
+    );
+
+    // A member: titles to the first unread post with the unread count;
+    // the muted list has the Latest column and its rows' topics.
+    let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    let mut user1 = Member::logged_in(st, "user1").await;
+    let html = user1.page("/categories").await;
+    let main = contents(&html);
+    assert!(
+        main.contains(r#"<a class="title" href="/t/parity-fixture-replies-and-posters/35/3">Parity fixture: replies and posters</a> <span class="topic-post-badges"> &nbsp;<a aria-description="you have 3 unread posts in this topic" class="badge badge-notification unread-posts" href="/t/parity-fixture-replies-and-posters/35/3" title="you have 3 unread posts in this topic">3</a></span> <a class="last-posted-at" href="/t/parity-fixture-replies-and-posters/35/5">"#),
+        "{main}"
+    );
+    assert!(
+        main.contains(r#"<table class="category-list with-topics hidden"><thead><tr><th class="category"><span aria-level="2" id="categories-only-category-muted" role="heading">Category</span></th><th class="topics">Topics</th><th class="latest">Latest</th></tr></thead>"#),
+        "{main}"
+    );
+}
+
+// categories_and_top_topics: the table beside CategoriesTopicList's top
+// topics, More to /top; the created-date style's More keeps its order.
+#[tokio::test]
+async fn categories_page_draws_categories_and_top_topics() {
+    let db = TestDb::new().await;
+    set_category_page_style(&db.pool, "categories_and_top_topics").await;
+    let (status, _, html) = get(&db.pool, "/categories").await;
+    assert_eq!(status, StatusCode::OK);
+    let main = contents(&html);
+    assert!(
+        main.starts_with(
+            r#"<div class="contents"><div class="categories-and-top"><div class="column categories"><table class="category-list"><thead class="category-list-header">"#
+        ),
+        "{main}"
+    );
+    assert!(
+        main.contains(r#"</div><div class="column"><div class="top-topic-list"><div aria-level="2" class="table-heading" role="heading">Top</div>"#),
+        "{main}"
+    );
+    assert!(!main.contains("latest-topic-list\""), "{main}");
+
+    set_category_page_style(&db.pool, "categories_and_latest_topics_created_date").await;
+    let (_, _, html) = get(&db.pool, "/categories").await;
+    assert!(html.contains(
+        r#"<div class="more-topics"><a class="btn btn-default pull-right" href="/latest?order=created">More</a></div>"#
+    ));
+}
+
+// subcategories_with_featured_topics: a table for each category headed by
+// its title link and stat, its subcategories as rows (with no stat, as
+// Category.create leaves them) or itself when it has none; and
+// /categories.json carries the subcategory lists.
+#[tokio::test]
+async fn categories_page_draws_subcategories_with_featured_topics() {
+    let db = TestDb::new().await;
+    set_category_page_style(&db.pool, "subcategories_with_featured_topics").await;
+    let (status, _, html) = get(&db.pool, "/categories").await;
+    assert_eq!(status, StatusCode::OK);
+    let main = contents(&html);
+    assert!(
+        main.starts_with(
+            r#"<div class="contents"><div><table class="category-list subcategory-list with-topics"><thead><tr><th class="parent-category"><h3><a class="category-title-link" href="/c/general/4">"#
+        ),
+        "{main}"
+    );
+    assert!(
+        main.contains(r#"</a></h3> <span class="stat" title="#),
+        "{main}"
+    );
+    assert!(
+        main.contains(r#"</span></th><th class="topics">Topics</th><th class="latest">Latest</th></tr></thead><tbody aria-labelledby="categories-only-category"><tr class="no-description no-logo" data-category-id="34" data-notification-level="regular"><td class="category" style="--category-badge-color: #AB9364;"><h3><a class="category-title-link" href="/c/general/sub-general/34">"#),
+        "{main}"
+    );
+    assert!(
+        main.contains(r#"<td class="topics topic-list-data num"><div></div><div class="category__badges unread-new"></div></td><td class="latest"><div class="featured-topic --glimmer" data-topic-id="38">"#),
+        "{main}"
+    );
+    // Site Feedback has no subcategories: its own row, with its stat.
+    assert!(
+        main.contains(r#"<tr class="has-description no-logo" data-category-id="2" data-notification-level="regular"><td class="category" style="--category-badge-color: #808281;">"#),
+        "{main}"
+    );
+
+    let (status, _, json) = get(&db.pool, "/categories.json").await;
+    assert_eq!(status, StatusCode::OK, "{json}");
+    let doc: serde_json::Value = serde_json::from_str(&json).unwrap();
+    let general = doc["category_list"]["categories"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["id"] == 4)
+        .unwrap();
+    assert_eq!(general["subcategory_list"][0]["id"], 34);
+    assert!(general["subcategory_list"][0]["topics"].is_array());
 }
 
 /// A member's session on the in-process router.

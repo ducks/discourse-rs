@@ -3,9 +3,10 @@
 //! CategoryDetailedSerializer.
 //!
 //! Not ported: pagination (sites with more than 1000 categories or lazy
-//! loaded categories), the `/c/.../subcategories` route, tag filtering,
-//! and the `subcategories_with_featured_topics` page styles. The
-//! `include_subcategories` and `parent_category_id` params are.
+//! loaded categories), the `/c/.../subcategories` route and tag
+//! filtering. The `include_subcategories` and `parent_category_id` params
+//! are, and the `subcategories_with_featured_topics` page styles'
+//! subcategory lists.
 
 use chrono::NaiveDateTime;
 use serde_json::{Value, json};
@@ -96,13 +97,13 @@ impl CategoryList<'_> {
             .contains(&mobile.as_str()))
     }
 
-    fn subcategories_page_style(&self) -> Result<bool, CategoriesError> {
-        Ok(
-            self.setting_str("desktop_category_page_style")?
+    /// CategoriesController#index's `include_subcategories` rule.
+    fn include_subcategories(&self) -> Result<bool, CategoriesError> {
+        Ok(self.include_subcategories_param
+            || self.setting_str("desktop_category_page_style")?
                 == "subcategories_with_featured_topics"
-                || self.setting_str("mobile_category_page_style")?
-                    == "subcategories_with_featured_topics",
-        )
+            || self.setting_str("mobile_category_page_style")?
+                == "subcategories_with_featured_topics")
     }
 
     /// fetch_category_list's parent_category: by top-level slug
@@ -144,9 +145,6 @@ impl CategoryList<'_> {
 
     /// The whole `{"category_list": ...}` document.
     pub async fn json(&mut self) -> Result<Value, CategoriesError> {
-        if self.subcategories_page_style()? {
-            return Err(Unsupported("the subcategories_with_featured_topics page styles").into());
-        }
         let parent = self.parent_category().await?;
         let parent_id = parent.as_ref().map(|(id, _)| *id);
         // Category.secured(guardian) for every query below.
@@ -262,12 +260,10 @@ impl CategoryList<'_> {
                 .map(|c| c.id)
                 .collect()
         };
+        let include_subcategories = self.include_subcategories()?;
         let mut top: Vec<Entry> = Vec::new();
         for row in &rows {
-            if parent.is_none()
-                && row.parent_category_id.is_some()
-                && !self.include_subcategories_param
-            {
+            if parent.is_none() && row.parent_category_id.is_some() && !include_subcategories {
                 continue;
             }
             top.push(Entry {
