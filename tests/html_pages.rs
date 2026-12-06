@@ -1342,39 +1342,130 @@ async fn categories_page_draws_subcategories_with_featured_topics() {
     assert!(general["subcategory_list"][0]["topics"].is_array());
 }
 
-// A third level (max_category_nesting 3): the categories and latest page
-// draws General's row with its subcategory links flat, as it did before
-// subcategories-with-subcategories was ported; the ported table styles
-// refuse it.
+// A third level (max_category_nesting 3): Sub General has a child, Deep.
+// Each table style draws General's row with its
+// subcategories-with-subcategories table of SubCategoryRows (h4 title
+// link, the grandchildren's links without unread counts); the boxes draw
+// Sub General as a box of its own children; the subcategories style draws
+// Sub General's row with Deep's link; the mobile card draws its
+// subcategory-list-item rows. /categories.json nests the third level as
+// CategoryList does.
 #[tokio::test]
-async fn categories_page_draws_grandchildren_flat_beside_the_latest() {
+async fn categories_page_draws_grandchildren() {
     let db = TestDb::new().await;
-    sqlx::query(
+    let deep: i32 = sqlx::query_scalar(
         "INSERT INTO categories (name, name_lower, slug, color, text_color, user_id, parent_category_id, created_at, updated_at) \
-         VALUES ('Deep', 'deep', 'deep', '0088CC', 'FFFFFF', 1, 34, now(), now())",
+         VALUES ('Deep', 'deep', 'deep', '0088CC', 'FFFFFF', 1, 34, now(), now()) RETURNING id",
     )
-    .execute(&db.pool)
+    .fetch_one(&db.pool)
     .await
     .unwrap();
-    set_category_page_style(&db.pool, "categories_and_latest_topics").await;
+    let deep_link = format!(
+        r#"<span class="subcategory"><a class="badge-category__wrapper " style="--category-badge-color: #0088CC;--category-badge-text-color: #FFFFFF;--parent-category-badge-color: #AB9364;--parent-category-badge-text-color: #FFFFFF;" href="/c/general/sub-general/deep/{deep}"><span data-category-id="{deep}" data-drop-close="true" class="badge-category --style-square"><span class="badge-category__name">Deep</span></span></a></span>"#
+    );
+    let sub_row = format!(
+        r#"<table class="category-list subcategories-with-subcategories"><tbody><tr class="no-description no-logo" data-category-id="34" data-notification-level="regular"><td class="category" style="border-color: #AB9364 "><h4><a class="category-title-link" href="/c/general/sub-general/34"><div class="category-text-title"><span class="category-name"><span><span class="badge-category__wrapper" style="--category-badge-color: #AB9364;--category-badge-text-color: #FFFFFF;--parent-category-badge-color: #25AAE2;--parent-category-badge-text-color: #FFFFFF;"><span data-category-id="34" data-parent-category-id="4" data-drop-close="true" class="badge-category --has-parent --style-square"><span class="badge-category__name">Sub General</span></span></span></span></span></div></a></h4><div class="subcategories">{deep_link}</div></td></tr></tbody></table></td>"#
+    );
+
+    for style in [
+        "categories_and_latest_topics",
+        "categories_and_latest_topics_created_date",
+        "categories_and_top_topics",
+        "categories_only",
+        "categories_with_featured_topics",
+    ] {
+        set_category_page_style(&db.pool, style).await;
+        let (status, _, html) = get(&db.pool, "/categories").await;
+        assert_eq!(status, StatusCode::OK, "{style}");
+        let main = contents(&html);
+        assert!(main.contains(&sub_row), "{style}: {main}");
+    }
+
+    // A member's view: the same table, the grandchild still without its
+    // unread counts.
+    let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    let mut user1 = Member::logged_in(st, "user1").await;
+    let html = user1.page("/categories").await;
+    assert!(contents(&html).contains(&sub_row), "{html}");
+
+    set_category_page_style(&db.pool, "categories_boxes").await;
     let (status, _, html) = get(&db.pool, "/categories").await;
     assert_eq!(status, StatusCode::OK);
     let main = contents(&html);
     assert!(
-        main.contains(r#"<div class="subcategories"><span class="subcategory"><a class="badge-category__wrapper " style="--category-badge-color: #AB9364;"#),
+        main.contains(
+            r#"<div class="description"><div><span>Create topics here that don’t fit into any other existing category.</span></div></div><div class="subcategory with-subcategories no-logo" data-category-id="34" data-notification-level="regular" style="border-color: #AB9364 "><div class="subcategory-box-inner"><h4><a class="category-title-link" href="/c/general/sub-general/34">"#
+        ),
+        "{main}"
+    );
+    assert!(
+        main.contains(&format!(
+            r#"</a></h4><div class="subcategories">{deep_link}</div></div></div></div></div></div>"#
+        )),
+        "{main}"
+    );
+    assert!(
+        main.starts_with(
+            r#"<div class="contents"><section class="category-boxes no-logos with-subcategories">"#
+        ),
+        "{main}"
+    );
+
+    set_category_page_style(&db.pool, "subcategories_with_featured_topics").await;
+    let (status, _, html) = get(&db.pool, "/categories").await;
+    assert_eq!(status, StatusCode::OK);
+    let main = contents(&html);
+    assert!(
+        main.contains(
+            r#"<span class="badge-category__name">Sub General</span></span></span></span></span></div></a></h3><div class="subcategories"><span class="subcategory"><a class="badge-category__wrapper " style="--category-badge-color: #0088CC;"#
+        ),
         "{main}"
     );
     assert!(!main.contains("subcategories-with-subcategories"), "{main}");
 
-    for style in [
-        "categories_only",
-        "categories_with_featured_topics",
-        "categories_and_top_topics",
-    ] {
-        set_category_page_style(&db.pool, style).await;
-        let (status, _, _) = get(&db.pool, "/categories").await;
-        assert_ne!(status, StatusCode::OK, "{style}");
-    }
+    let html = mobile_page(&db.pool, "/categories").await;
+    assert!(
+        html.contains(r#"<tr class="subcategory-list-item category " data-category-id="34" style="border-color: #AB9364 "><td><h4><a class="category-title-link" href="/c/general/sub-general/34">"#),
+        "{html}"
+    );
+    assert!(
+        html.contains(&format!(
+            r#"</a></h4><div class="subcategories-list"><div class="subcategories"><a class="badge-category__wrapper " style="--category-badge-color: #0088CC;--category-badge-text-color: #FFFFFF;--parent-category-badge-color: #AB9364;--parent-category-badge-text-color: #FFFFFF;" href="/c/general/sub-general/deep/{deep}">"#
+        )),
+        "{html}"
+    );
+
+    // CategoryList: Deep is Sub General's subcategory id, and with
+    // include_subcategories Sub General's subcategory_list.
+    set_category_page_style(&db.pool, "categories_and_latest_topics").await;
+    let json = |path: &'static str| {
+        let pool = db.pool.clone();
+        async move {
+            let (status, _, body) = get(&pool, path).await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+            let doc: serde_json::Value = serde_json::from_str(&body).unwrap();
+            doc["category_list"]["categories"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|c| c["id"] == 4)
+                .unwrap()
+                .clone()
+        }
+    };
+    let general = json("/categories.json").await;
+    assert_eq!(general["subcategory_ids"], serde_json::json!([34]));
+    assert!(general.get("subcategory_list").is_none(), "{general}");
+    let general = json("/categories.json?include_subcategories=true").await;
+    let sub = &general["subcategory_list"][0];
+    assert_eq!(sub["id"], 34);
+    assert_eq!(sub["subcategory_ids"], serde_json::json!([deep]));
+    assert_eq!(sub["subcategory_list"][0]["id"], deep);
+    assert_eq!(
+        sub["subcategory_list"][0]["subcategory_ids"],
+        serde_json::json!([])
+    );
+    assert!(sub["subcategory_list"][0].get("subcategory_list").is_none());
 }
 
 /// A member's session on the in-process router.

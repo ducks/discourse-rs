@@ -1783,11 +1783,16 @@ async fn categories_response(
             .await?,
             None => Vec::new(),
         };
+        let site_categories = std::mem::take(&mut page.chrome.site_categories);
+        let viewer_site = crate::categories_view::Site {
+            categories: &site_categories,
+            muted: &muted,
+        };
         page.main = if mobile {
             crate::categories_view::render_mobile(
                 &cx,
                 &doc,
-                &muted,
+                &viewer_site,
                 mobile_style == "categories_with_featured_topics",
             )?
         } else if boxes {
@@ -1799,7 +1804,7 @@ async fn categories_response(
             crate::categories_view::render_boxes(
                 &cx,
                 &doc,
-                &muted,
+                &viewer_site,
                 &with_logo,
                 style == "categories_boxes_with_topics",
             )?
@@ -1807,7 +1812,7 @@ async fn categories_response(
             crate::categories_view::render_only(
                 &cx,
                 &doc,
-                &muted,
+                &viewer_site,
                 page.chrome.tracking.as_ref(),
                 style == "categories_with_featured_topics",
             )?
@@ -1815,7 +1820,7 @@ async fn categories_response(
             crate::categories_view::render_subcategories(
                 &cx,
                 &doc,
-                &muted,
+                &viewer_site,
                 page.chrome.tracking.as_ref(),
             )?
         } else if let Some(column) = column {
@@ -1823,7 +1828,7 @@ async fn categories_response(
                 &cx,
                 &doc,
                 &topics,
-                &muted,
+                &viewer_site,
                 page.chrome.tracking.as_ref(),
                 column,
             )?

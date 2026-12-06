@@ -11,8 +11,12 @@
 //! `categories_boxes` and `categories_boxes_with_topics`, the boxes
 //! (categories-boxes.gjs, categories-boxes-with-topics.gjs).
 //!
-//! Not drawn yet: category logos, and the grandchildren layouts (the
-//! table's subcategories-with-subcategories, the boxes' subcategory boxes).
+//! With a third level (max_category_nesting 3), a row whose subcategories
+//! have their own draws them as SubCategoryRow's in its
+//! subcategories-with-subcategories table, and a box draws each
+//! subcategory as a box of its own children.
+//!
+//! Not drawn yet: category logos.
 
 use chrono::{DateTime, Utc};
 use serde_json::Value;
@@ -108,14 +112,21 @@ impl TopicsColumn {
     }
 }
 
+/// The viewer's side of the categories: Site#categories as they get them,
+/// by position (what Category#subcategories reads), and the ids they muted.
+pub struct Site<'a> {
+    pub categories: &'a [Value],
+    pub muted: &'a [i64],
+}
+
 /// CategoriesAndLatestTopics or CategoriesAndTopTopics, from the category
-/// list and topic list documents; `muted`, the viewer's muted category
-/// ids; `tracking`, a member's topic tracking state.
+/// list and topic list documents; `tracking`, a member's topic tracking
+/// state.
 pub fn render(
     cx: &ListContext,
     category_list: &Value,
     topic_list: &Value,
-    muted: &[i64],
+    site: &Site,
     tracking: Option<&Tracking>,
     column: TopicsColumn,
 ) -> Result<String, Unsupported> {
@@ -124,13 +135,7 @@ pub fn render(
         "<div class=\"categories-and-{}\"><div class=\"column categories\">",
         column.filter()
     );
-    // The latest page drew a row with grandchildren flat before its
-    // subcategories-with-subcategories table was ported, and still does.
-    let style = TableStyle {
-        show_topics: false,
-        flat_grandchildren: column != TopicsColumn::Top,
-    };
-    out.push_str(&categories_only(cx, &categories, muted, tracking, style)?);
+    out.push_str(&categories_only(cx, &categories, site, tracking, false)?);
     out.push_str("</div><div class=\"column\">");
     out.push_str(&topics_column(cx, topic_list, column));
     out.push_str("</div></div>");
@@ -153,16 +158,12 @@ fn top_level(category_list: &Value) -> Vec<&Value> {
 pub fn render_only(
     cx: &ListContext,
     category_list: &Value,
-    muted: &[i64],
+    site: &Site,
     tracking: Option<&Tracking>,
     show_topics: bool,
 ) -> Result<String, Unsupported> {
     let categories = top_level(category_list);
-    let style = TableStyle {
-        show_topics,
-        flat_grandchildren: false,
-    };
-    let table = categories_only(cx, &categories, muted, tracking, style)?;
+    let table = categories_only(cx, &categories, site, tracking, show_topics)?;
     Ok(if show_topics {
         format!("<div>{table}</div>")
     } else {
@@ -176,11 +177,11 @@ pub fn render_only(
 pub fn render_subcategories(
     cx: &ListContext,
     category_list: &Value,
-    muted: &[i64],
+    site: &Site,
     tracking: Option<&Tracking>,
 ) -> Result<String, Unsupported> {
     let categories = top_level(category_list);
-    let muting = Muting { cx, muted };
+    let muting = Muting { cx, site };
     let period = stat_period(&categories);
     let mut out = String::from("<div>");
     for c in &categories {
@@ -215,10 +216,7 @@ pub fn render_subcategories(
                 c,
                 Some(period),
                 ListType::Normal,
-                TableStyle {
-                    show_topics: true,
-                    flat_grandchildren: false,
-                },
+                true,
             )?);
         }
         for sub in subs {
@@ -229,10 +227,7 @@ pub fn render_subcategories(
                 sub,
                 None,
                 ListType::Normal,
-                TableStyle {
-                    show_topics: true,
-                    flat_grandchildren: false,
-                },
+                true,
             )?);
         }
         out.push_str("</tbody></table>");
@@ -263,37 +258,75 @@ enum ListType {
     Muted,
 }
 
-/// The viewer's muted categories, for Category#isMuted, #isHidden and
-/// #hasMuted.
+/// The site's categories and the viewer's muted ones, for
+/// Category#subcategories, #isMuted, #isHidden and #hasMuted.
 struct Muting<'a> {
     cx: &'a ListContext<'a>,
-    muted: &'a [i64],
+    site: &'a Site<'a>,
 }
 
-impl Muting<'_> {
+impl<'a> Muting<'a> {
+    /// Category#subcategories (categoryListSubcategories): the site's
+    /// children of the category, by position.
+    fn children(&self, id: i64) -> Vec<&'a Value> {
+        self.site
+            .categories
+            .iter()
+            .filter(|c| c["parent_category_id"].as_i64() == Some(id))
+            .filter(|c| {
+                c["id"]
+                    .as_i64()
+                    .is_some_and(|id| self.cx.categories.contains_key(&id))
+            })
+            .collect()
+    }
+
     fn subs(&self, c: &Value) -> Vec<i64> {
-        c["subcategory_ids"]
-            .as_array()
+        self.children(c["id"].as_i64().unwrap_or(0))
             .into_iter()
-            .flatten()
-            .filter_map(Value::as_i64)
-            .filter(|id| self.cx.categories.contains_key(id))
+            .filter_map(|s| s["id"].as_i64())
             .collect()
     }
 
     fn is_muted(&self, id: i64) -> bool {
-        self.muted.contains(&id)
+        self.site.muted.contains(&id)
     }
 
-    /// Muted, and so are its subcategories.
+    /// Muted, and so are its subcategories, all the way down.
+    fn is_hidden_id(&self, id: i64) -> bool {
+        self.is_muted(id)
+            && self
+                .children(id)
+                .iter()
+                .all(|s| self.is_hidden_id(s["id"].as_i64().unwrap_or(0)))
+    }
+
+    fn has_muted_id(&self, id: i64) -> bool {
+        self.is_muted(id)
+            || self
+                .children(id)
+                .iter()
+                .any(|s| self.has_muted_id(s["id"].as_i64().unwrap_or(0)))
+    }
+
     fn is_hidden(&self, c: &Value) -> bool {
-        let id = c["id"].as_i64().unwrap_or(0);
-        self.is_muted(id) && self.subs(c).iter().all(|s| self.is_muted(*s))
+        self.is_hidden_id(c["id"].as_i64().unwrap_or(0))
     }
 
     fn has_muted(&self, c: &Value) -> bool {
-        let id = c["id"].as_i64().unwrap_or(0);
-        self.is_muted(id) || self.subs(c).iter().any(|s| self.is_muted(*s))
+        self.has_muted_id(c["id"].as_i64().unwrap_or(0))
+    }
+
+    /// CategoryListItem#showsGrandchildren (hasGrandchildren): a
+    /// subcategory has children of its own.
+    fn shows_grandchildren(&self, id: i64) -> bool {
+        self.children(id).iter().any(|s| !self.subs(s).is_empty())
+    }
+
+    /// CategoryListItem#isHidden in `list`.
+    fn hidden_in(&self, id: i64, list: ListType) -> bool {
+        (self.is_hidden_id(id) && list == ListType::Normal)
+            || (!self.has_muted_id(id) && list == ListType::Muted)
     }
 
     /// The muted styling in a list: muted ones in the normal list, the
@@ -304,41 +337,39 @@ impl Muting<'_> {
     }
 }
 
-/// How a desktop categories table draws its rows.
-#[derive(Clone, Copy)]
-struct TableStyle {
-    /// Each category's featured topics in a Latest column.
-    show_topics: bool,
-    /// A row whose subcategories have their own drawn with plain
-    /// subcategory links, not refused: the categories and latest page's
-    /// behavior until subcategories-with-subcategories is ported.
-    flat_grandchildren: bool,
-}
-
 /// CategoriesOnly: the categories table, then the muted ones behind their
-/// toggle, drawn as `style` says.
+/// toggle; with `show_topics`, each category's featured topics in a Latest
+/// column.
 fn categories_only(
     cx: &ListContext,
     categories: &[&Value],
-    muted: &[i64],
+    site: &Site,
     tracking: Option<&Tracking>,
-    style: TableStyle,
+    show_topics: bool,
 ) -> Result<String, Unsupported> {
     if categories.is_empty() {
         return Ok(String::new());
     }
-    let muting = Muting { cx, muted };
+    let muting = Muting { cx, site };
     let period = stat_period(categories);
     let filtered: Vec<&&Value> = categories.iter().filter(|c| !muting.is_hidden(c)).collect();
     let mut out = String::new();
     let rows = |list: ListType| -> Result<String, Unsupported> {
         let mut rows = String::new();
         for c in categories {
-            rows.push_str(&row(cx, &muting, tracking, c, Some(period), list, style)?);
+            rows.push_str(&row(
+                cx,
+                &muting,
+                tracking,
+                c,
+                Some(period),
+                list,
+                show_topics,
+            )?);
         }
         Ok(rows)
     };
-    let (with_topics, latest_th) = if style.show_topics {
+    let (with_topics, latest_th) = if show_topics {
         (
             " with-topics",
             format!(
@@ -386,10 +417,16 @@ fn categories_only(
 
 /// CategoryTitleLink: the category's unlinked badge in its h3 link.
 fn title_link(cx: &ListContext, category: &ListCategory) -> String {
+    title_link_in(cx, category, "h3")
+}
+
+/// CategoryTitleLink with its `@tagName` (allowUncategorized: the
+/// uncategorized category's badge too).
+fn title_link_in(cx: &ListContext, category: &ListCategory, tag: &str) -> String {
     format!(
-        "<h3><a class=\"category-title-link\" href=\"{}\"><div class=\"category-text-title\"><span class=\"category-name\"><span>{}</span></span></div></a></h3>",
+        "<{tag}><a class=\"category-title-link\" href=\"{}\"><div class=\"category-text-title\"><span class=\"category-name\"><span>{}</span></span></div></a></{tag}>",
         crate::topic_list_view::category_url(cx, category),
-        category_badge_html(cx, category, false, false)
+        crate::topic_list_view::category_badge_any(cx, category, false, false)
     )
 }
 
@@ -432,9 +469,8 @@ fn topic_stat(cx: &ListContext, c: &Value, period: &str) -> (String, String) {
 }
 
 /// ParentCategoryRow on desktop; `period`, the list's stat period, none
-/// for a category built without CategoryList's stat; `style`, whether the
-/// category's featured topics fill the Latest cell and whether grandchildren
-/// are drawn flat.
+/// for a category built without CategoryList's stat; `show_topics`, the
+/// category's featured topics in the Latest cell.
 fn row(
     cx: &ListContext,
     muting: &Muting,
@@ -442,29 +478,16 @@ fn row(
     c: &Value,
     period: Option<&str>,
     list: ListType,
-    style: TableStyle,
+    show_topics: bool,
 ) -> Result<String, Unsupported> {
-    let hidden = (muting.is_hidden(c) && list == ListType::Normal)
-        || (!muting.has_muted(c) && list == ListType::Muted);
     let Some(category) = c["id"].as_i64().and_then(|id| cx.categories.get(&id)) else {
         return Ok(String::new());
     };
-    if hidden {
+    if muting.hidden_in(category.id, list) {
         return Ok(String::new());
     }
     if c["uploaded_logo"].is_object() {
         return Err(Unsupported("category logos on the categories page"));
-    }
-    // showsGrandchildren: the subcategories-with-subcategories table.
-    if !style.flat_grandchildren
-        && muting
-            .subs(c)
-            .iter()
-            .any(|sub| cx.categories.values().any(|g| g.parent_id == Some(*sub)))
-    {
-        return Err(Unsupported(
-            "subcategories with their own subcategories on the categories page",
-        ));
     }
     let mut out = String::new();
     let excerpt = c["description_excerpt"].as_str().filter(|e| !e.is_empty());
@@ -494,25 +517,14 @@ fn row(
             "<div class=\"category-description\"><div><span>{e}</span></div></div>"
         ));
     }
-    // SubCategoryItem: not the ones muted for this list.
-    let subs: Vec<String> = muting
-        .subs(c)
-        .into_iter()
-        .filter(|id| !muting.styled_muted(*id, list))
-        .filter_map(|id| cx.categories.get(&id))
-        .map(|sub| {
-            format!(
-                "<span class=\"subcategory\">{} {}</span>",
-                category_badge_html(cx, sub, true, true),
-                category_unread(cx, tracking, sub, "span", "")
-            )
-        })
-        .collect();
-    if !muting.subs(c).is_empty() {
-        out.push_str(&format!(
-            "<div class=\"subcategories\">{}</div>",
-            subs.join(" ")
-        ));
+    if muting.shows_grandchildren(category.id) {
+        out.push_str("<table class=\"category-list subcategories-with-subcategories\"><tbody>");
+        for sub in muting.children(category.id) {
+            out.push_str(&sub_category_row(cx, muting, sub, list)?);
+        }
+        out.push_str("</tbody></table>");
+    } else if !muting.subs(c).is_empty() {
+        out.push_str(&subcategory_items(cx, muting, tracking, false, c, list));
     }
     out.push_str("</td>");
     let stat = match period {
@@ -526,7 +538,7 @@ fn row(
         "<td class=\"topics topic-list-data num\">{stat}{}</td>",
         category_unread(cx, tracking, category, "div", " unread-new")
     ));
-    if style.show_topics && !muting.styled_muted(category.id, list) {
+    if show_topics && !muting.styled_muted(category.id, list) {
         out.push_str("<td class=\"latest\">");
         for topic in featured_topics(c) {
             out.push_str(&featured_topic(cx, topic));
@@ -534,6 +546,88 @@ fn row(
         out.push_str("</td>");
     }
     out.push_str("</tr>");
+    Ok(out)
+}
+
+/// The desktop SubCategoryItems of `c`'s subcategories in their div, but
+/// the ones muted for this list; each with its CategoryUnread unless
+/// `hide_unread`.
+fn subcategory_items(
+    cx: &ListContext,
+    muting: &Muting,
+    tracking: Option<&Tracking>,
+    hide_unread: bool,
+    c: &Value,
+    list: ListType,
+) -> String {
+    let items: Vec<String> = muting
+        .subs(c)
+        .into_iter()
+        .filter(|id| !muting.styled_muted(*id, list))
+        .filter_map(|id| cx.categories.get(&id))
+        .map(|sub| {
+            let badge = category_badge_html(cx, sub, true, true);
+            if hide_unread {
+                format!("<span class=\"subcategory\">{badge}</span>")
+            } else {
+                format!(
+                    "<span class=\"subcategory\">{badge} {}</span>",
+                    category_unread(cx, tracking, sub, "span", "")
+                )
+            }
+        })
+        .collect();
+    format!("<div class=\"subcategories\">{}</div>", items.join(" "))
+}
+
+/// SubCategoryRow on desktop: a subcategory's row in its parent's
+/// subcategories-with-subcategories table, its h4 title link, description
+/// and its own subcategories' links without their unread counts.
+fn sub_category_row(
+    cx: &ListContext,
+    muting: &Muting,
+    sub: &Value,
+    list: ListType,
+) -> Result<String, Unsupported> {
+    let Some(category) = sub["id"].as_i64().and_then(|id| cx.categories.get(&id)) else {
+        return Ok(String::new());
+    };
+    if muting.hidden_in(category.id, list) {
+        return Ok(String::new());
+    }
+    if sub["uploaded_logo"].is_object() {
+        return Err(Unsupported("category logos on the categories page"));
+    }
+    let excerpt = sub["description_excerpt"]
+        .as_str()
+        .filter(|e| !e.is_empty());
+    let mut out = format!(
+        "<tr class=\"{} no-logo\" data-category-id=\"{}\" data-notification-level=\"{}\"><td class=\"category{}\" style=\"border-color: #{} \">{}",
+        if excerpt.is_some() {
+            "has-description"
+        } else {
+            "no-description"
+        },
+        category.id,
+        notification_level(sub["notification_level"].as_i64().unwrap_or(1)),
+        if muting.styled_muted(category.id, list) {
+            " muted"
+        } else {
+            ""
+        },
+        category.color,
+        title_link_in(cx, category, "h4")
+    );
+    if let Some(e) = excerpt {
+        out.push_str(&format!(
+            "<div class=\"category-description subcategory-description\"><div>{}</div></div>",
+            dir_span(cx, e)
+        ));
+    }
+    if !muting.subs(sub).is_empty() {
+        out.push_str(&subcategory_items(cx, muting, None, true, sub, list));
+    }
+    out.push_str("</td></tr>");
     Ok(out)
 }
 
@@ -594,7 +688,7 @@ fn featured_topic(cx: &ListContext, topic: &Value) -> String {
 pub fn render_mobile(
     cx: &ListContext,
     category_list: &Value,
-    muted: &[i64],
+    site: &Site,
     show_topics: bool,
 ) -> Result<String, Unsupported> {
     let categories: Vec<&Value> = category_list["category_list"]["categories"]
@@ -602,7 +696,7 @@ pub fn render_mobile(
         .into_iter()
         .flatten()
         .collect();
-    let inner = mobile_categories_only(cx, &categories, muted, show_topics)?;
+    let inner = mobile_categories_only(cx, &categories, site, show_topics)?;
     Ok(if show_topics {
         format!("<div>{inner}</div>")
     } else {
@@ -613,13 +707,13 @@ pub fn render_mobile(
 fn mobile_categories_only(
     cx: &ListContext,
     categories: &[&Value],
-    muted: &[i64],
+    site: &Site,
     show_topics: bool,
 ) -> Result<String, Unsupported> {
     if categories.is_empty() {
         return Ok(String::new());
     }
-    let muting = Muting { cx, muted };
+    let muting = Muting { cx, site };
     let period = stat_period(categories);
     let with_topics = if show_topics { " with-topics" } else { "" };
     let filtered: Vec<&&Value> = categories.iter().filter(|c| !muting.is_hidden(c)).collect();
@@ -693,11 +787,10 @@ fn mobile_card(
         notification_level(c["notification_level"].as_i64().unwrap_or(1)),
         category.color
     );
-    // CategoryTitleLink
-    let url = format!("{}/c/{}/{}", cx.base_path, category.slug, category.id);
+    let url = crate::topic_list_view::category_url(cx, category);
     out.push_str(&format!(
-        "<tr><th class=\"main-link\"><h3><a class=\"category-title-link\" href=\"{url}\"><div class=\"category-text-title\"><span class=\"category-name\"><span>{}</span></span></div></a></h3></th></tr>",
-        category_badge_html(cx, category, false, false)
+        "<tr><th class=\"main-link\">{}</th></tr>",
+        title_link(cx, category)
     ));
     if let Some(e) = c["description_excerpt"].as_str().filter(|e| !e.is_empty()) {
         out.push_str(&format!(
@@ -709,18 +802,14 @@ fn mobile_card(
             out.push_str(&mobile_category_topic(cx, topic));
         }
     }
-    // SubCategoryItem: not the ones muted for this list.
-    let subs: Vec<String> = muting
-        .subs(c)
-        .into_iter()
-        .filter(|id| !muting.styled_muted(*id, list))
-        .filter_map(|id| cx.categories.get(&id))
-        .map(|sub| category_badge(cx, sub))
-        .collect();
-    if !subs.is_empty() {
+    if muting.shows_grandchildren(category.id) {
+        for sub in muting.children(category.id) {
+            out.push_str(&mobile_sub_category_row(cx, muting, sub, list)?);
+        }
+    } else if !muting.subs(c).is_empty() {
         out.push_str(&format!(
-            "<tr class=\"subcategories-list\"><td><div class=\"subcategories\">{}</div></td></tr>",
-            subs.join("")
+            "<tr class=\"subcategories-list\"><td>{}</td></tr>",
+            mobile_subcategory_items(cx, muting, c, list)
         ));
     }
     out.push_str("</tbody></table>");
@@ -762,6 +851,59 @@ fn mobile_card(
     }
     out.push_str("</footer></div>");
     Ok(out)
+}
+
+/// The mobile SubCategoryItems of `c`'s subcategories in their div, but
+/// the ones muted for this list.
+fn mobile_subcategory_items(
+    cx: &ListContext,
+    muting: &Muting,
+    c: &Value,
+    list: ListType,
+) -> String {
+    let items: String = muting
+        .subs(c)
+        .into_iter()
+        .filter(|id| !muting.styled_muted(*id, list))
+        .filter_map(|id| cx.categories.get(&id))
+        .map(|sub| category_badge(cx, sub))
+        .collect();
+    format!("<div class=\"subcategories\">{items}</div>")
+}
+
+/// SubCategoryRow in the mobile view: a subcategory's row in its parent's
+/// card, its h4 title link and its own subcategories' links.
+fn mobile_sub_category_row(
+    cx: &ListContext,
+    muting: &Muting,
+    sub: &Value,
+    list: ListType,
+) -> Result<String, Unsupported> {
+    let Some(category) = sub["id"].as_i64().and_then(|id| cx.categories.get(&id)) else {
+        return Ok(String::new());
+    };
+    if muting.hidden_in(category.id, list) {
+        return Ok(String::new());
+    }
+    if sub["uploaded_logo"].is_object() {
+        return Err(Unsupported("category logos on the categories page"));
+    }
+    let items = if muting.subs(sub).is_empty() {
+        String::new()
+    } else {
+        mobile_subcategory_items(cx, muting, sub, list)
+    };
+    Ok(format!(
+        "<tr class=\"subcategory-list-item category {}\" data-category-id=\"{}\" style=\"border-color: #{} \"><td>{}<div class=\"subcategories-list\">{items}</div></td></tr>",
+        if muting.styled_muted(category.id, list) {
+            "muted"
+        } else {
+            ""
+        },
+        category.id,
+        category.color,
+        title_link_in(cx, category, "h4")
+    ))
 }
 
 /// MobileCategoryTopic: a featured topic's row in a category card.
@@ -836,12 +978,12 @@ fn dir_span(cx: &ListContext, html: &str) -> String {
 }
 
 /// CategoriesBoxes, or with `with_topics` CategoriesBoxesWithTopics, from
-/// the category list document; `muted`, the viewer's muted category ids;
-/// `with_logo`, the ids of categories with an uploaded logo.
+/// the category list document; `with_logo`, the ids of categories with an
+/// uploaded logo.
 pub fn render_boxes(
     cx: &ListContext,
     category_list: &Value,
-    muted: &[i64],
+    site: &Site,
     with_logo: &[i64],
     with_topics: bool,
 ) -> Result<String, Unsupported> {
@@ -853,7 +995,7 @@ pub fn render_boxes(
         .filter(|c| c["parent_category_id"].is_null())
         .filter_map(|c| Some((c, cx.categories.get(&c["id"].as_i64()?)?)))
         .collect();
-    let muting = Muting { cx, muted };
+    let muting = Muting { cx, site };
     let logo = |id: i64| -> Result<(), Unsupported> {
         if with_logo.contains(&id) {
             return Err(Unsupported("category logos on the categories page"));
@@ -915,17 +1057,42 @@ pub fn render_boxes(
                 "<div class=\"description\"><div>{}</div></div>",
                 dir_span(cx, s(&c["description_excerpt"]))
             ));
-            // hasGrandchildren's layout: each subcategory as a box of its
-            // own children.
-            if subs
-                .iter()
-                .any(|sub| cx.categories.values().any(|g| g.parent_id == Some(sub.id)))
-            {
-                return Err(Unsupported(
-                    "subcategories with their own subcategories in the category boxes",
-                ));
-            }
-            if !subs.is_empty() {
+            if muting.shows_grandchildren(category.id) {
+                // hasGrandchildren: each subcategory a box of its own, its
+                // children's links but the muted ones.
+                for sub in muting.children(category.id) {
+                    let Some(sub_category) =
+                        sub["id"].as_i64().and_then(|id| cx.categories.get(&id))
+                    else {
+                        continue;
+                    };
+                    logo(sub_category.id)?;
+                    boxes.push_str(&format!(
+                        "<div class=\"subcategory with-subcategories no-logo\" data-category-id=\"{}\" data-notification-level=\"{}\" style=\"border-color: #{} \"><div class=\"subcategory-box-inner\">{}",
+                        sub_category.id,
+                        notification_level(sub["notification_level"].as_i64().unwrap_or(1)),
+                        sub_category.color,
+                        title_link_in(cx, sub_category, "h4")
+                    ));
+                    let grandchildren = muting.subs(sub);
+                    if !grandchildren.is_empty() {
+                        boxes.push_str("<div class=\"subcategories\">");
+                        for g in grandchildren {
+                            if muting.is_muted(g) {
+                                continue;
+                            }
+                            if let Some(g) = cx.categories.get(&g) {
+                                boxes.push_str(&format!(
+                                    "<span class=\"subcategory\">{}</span>",
+                                    category_badge_html(cx, g, true, true)
+                                ));
+                            }
+                        }
+                        boxes.push_str("</div>");
+                    }
+                    boxes.push_str("</div></div>");
+                }
+            } else if !subs.is_empty() {
                 // `a.subcategory` holds the linked badge, an a inside an a
                 // that the parser would split: categories.html moves the
                 // badge in.
