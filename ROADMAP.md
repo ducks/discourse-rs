@@ -1992,10 +1992,10 @@ have handlers now.
     styles~~ (done in 299) and paginated category lists (category_list.rs),
     parent slugs needing CGI escapes (:120), category logos
     (categories_view.rs's row, mobile_card, render_subcategories and
-    render_boxes), the grandchildren layouts still to port (row's
+    render_boxes), ~~the grandchildren layouts still to port (row's
     subcategories-with-subcategories, refused on the newly ported table
     styles while the default categories and latest page draws them flat
-    meanwhile; render_boxes'), lazy-loaded categories
+    meanwhile; render_boxes')~~ (done in 300), lazy-loaded categories
     (categories.rs:189; bookmarks.rs:410; routes/drafts.rs:333),
     three-level nesting (topic_query.rs:386; hashtags.rs:424), encoded
     slugs and hidden parents in hashtags (pretty_text/helpers.rs:509,551;
@@ -6328,11 +6328,32 @@ wait on come first (211-214). 39 items: 16 S, 1 S/M, 18 M, 4 L.
     categories-and-top's rules, and the muted row's, are in
     categories.css. Tests: html_pages categories_page_draws_categories_only,
     _with_featured_topics, _and_top_topics, _subcategories_with_featured_topics,
-    _grandchildren_flat_beside_the_latest; browser categories (4). Left: a row whose
-    subcategories have their own (subcategories-with-subcategories,
+    _grandchildren_flat_beside_the_latest; browser categories (4). Left:
+    ~~a row whose subcategories have their own (subcategories-with-subcategories,
     max_category_nesting 3) is refused on the styles ported here and the
     boxes, while the categories and latest page keeps drawing it flat,
-    as before (128); logos are refused too
+    as before (128)~~ (done in 300); logos are refused too
+300. ~~`feat/category-nesting`~~ (done) S: with max_category_nesting 3, a
+    row whose subcategories had their own was refused on every desktop
+    style but the categories and latest ones, which drew it flat. Now
+    categories_view reads Category#subcategories as Ember does, from the
+    viewer's Site#categories by position (Chrome::site_categories), not
+    the list's subcategory_ids, and isHidden/hasMuted recurse.
+    ParentCategoryRow's showsGrandchildren draws the
+    subcategories-with-subcategories table of SubCategoryRows (h4
+    CategoryTitleLink, subcategory-description, the grandchildren's
+    SubCategoryItems with hideUnread) on every table style, the mobile
+    card's subcategory-list-item rows, and CategoriesBoxes'
+    `subcategory with-subcategories` boxes with their children's links.
+    CategoryTitleLink now allows the uncategorized badge. /categories.json
+    already nested the third level as CategoryList does (each
+    subcategory's subcategory_ids, and its subcategory_list with
+    include_subcategories). The table's, boxes' and categories-and-latest's
+    grandchildren rules are in categories.css. Tests: html_pages
+    categories_page_draws_grandchildren; browser categories (grandchildren
+    on the latest table and the boxes). Left: subcategories__more-subcategories
+    and the hidden subcategory count (only differ with lazy-loaded
+    categories, 128); logos
 214. `feat/csp` M: the content_security_policy settings and header with a
     per-request nonce (only the problem check reads the setting,
     problem_checks.rs:227), and discourse-lti's resubmit page script

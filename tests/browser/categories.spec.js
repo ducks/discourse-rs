@@ -1,7 +1,7 @@
 // /categories for staff: the list controls' New Category button
 // (navigation-bar.js) opens the category editor, as Ember's
 // createCategory transitions to newCategory.
-const { test, expect, login, api } = require("./helpers");
+const { test, expect, login, api, label, sql } = require("./helpers");
 
 test("New Category opens the new category page", async ({ page, context }) => {
   await login(context, "admin");
@@ -237,5 +237,75 @@ test("subcategories_with_featured_topics draws a table for each category", async
     await screenshot(page, "subcategories-with-featured-topics");
     await sub.locator("a.category-title-link").click();
     await expect(page).toHaveURL(/\/c\/general\/sub-general\/34$/);
+  });
+});
+
+// A third level, as max_category_nesting 3 allows (a hidden setting the
+// admin can't change): a child of Sub General, inserted for the test and
+// removed after it.
+async function withGrandchild(run) {
+  const name = label("Deep");
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const [[id]] = sql(
+    "INSERT INTO categories (name, name_lower, slug, color, text_color, user_id, parent_category_id, created_at, updated_at) \
+     VALUES (:'p1', lower(:'p1'), :'p2', '0088CC', 'FFFFFF', 1, 34, now(), now()) RETURNING id",
+    name,
+    slug
+  );
+  try {
+    await run({ id, name });
+  } finally {
+    sql("DELETE FROM categories WHERE id = :p1", id);
+  }
+}
+
+// parent-category-row.gjs's showsGrandchildren: General's row holds the
+// subcategories-with-subcategories table of SubCategoryRows
+// (sub-category-row.gjs), each with its own subcategories' links.
+test("a row with grandchildren draws its subcategories as rows", async ({ page, context, session }) => {
+  await login(context, "user1");
+  await withGrandchild(async (deep) => {
+    await withStyle(session, "categories_and_latest_topics", async () => {
+      await page.goto("/categories");
+      const general = page.locator("#list-area .categories-and-latest table.category-list > tbody > tr[data-category-id='4']");
+      const table = general.locator("> td.category > table.category-list.subcategories-with-subcategories");
+      await expect(table).toHaveCSS("border-top-width", "1px");
+      const sub = table.locator("> tbody > tr[data-category-id='34']");
+      await expect(sub).toHaveAttribute("data-notification-level", "regular");
+      await expect(sub.locator("> td.category")).toHaveCSS("border-left-color", "rgb(171, 147, 100)");
+      await expect(sub.locator("> td.category > h4 > a.category-title-link")).toHaveAttribute("href", "/c/general/sub-general/34");
+      const link = sub.locator("> td.category > .subcategories > span.subcategory > a.badge-category__wrapper");
+      await expect(link).toHaveAttribute("href", new RegExp(`^/c/general/sub-general/[^/]+/${deep.id}$`));
+      await expect(link.locator(".badge-category__name")).toHaveText(deep.name);
+      await expect(sub.locator(".category__badges")).toHaveCount(0);
+      await screenshot(page, "categories-and-latest-grandchildren");
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`/${deep.id}$`));
+    });
+  });
+});
+
+// categories-boxes.gjs's hasGrandchildren: each subcategory a box of its
+// own children's links.
+test("categories_boxes draws a subcategory with children as a box", async ({ page, context, session }) => {
+  await login(context, "user1");
+  await withGrandchild(async (deep) => {
+    await withStyle(session, "categories_boxes", async () => {
+      await page.goto("/categories");
+      const details = page.locator("#list-area section.category-boxes > .category-box-general > .category-box-inner > .category-details");
+      const sub = details.locator("> .subcategory.with-subcategories[data-category-id='34']");
+      await expect(sub).toHaveClass("subcategory with-subcategories no-logo");
+      await expect(sub).toHaveCSS("border-left-width", "4px");
+      await expect(sub).toHaveCSS("border-left-color", "rgb(171, 147, 100)");
+      const inner = sub.locator("> .subcategory-box-inner");
+      await expect(inner).toHaveCSS("border-top-width", "1px");
+      await expect(inner.locator("> h4 > a.category-title-link")).toHaveAttribute("href", "/c/general/sub-general/34");
+      const link = inner.locator("> .subcategories > span.subcategory > a.badge-category__wrapper");
+      await expect(link).toHaveAttribute("href", new RegExp(`^/c/general/sub-general/[^/]+/${deep.id}$`));
+      await expect(details.locator("> .subcategories > a.subcategory")).toHaveCount(0);
+      await screenshot(page, "categories-boxes-grandchildren");
+      await inner.locator("> h4 > a.category-title-link").click();
+      await expect(page).toHaveURL(/\/c\/general\/sub-general\/34$/);
+    });
   });
 });

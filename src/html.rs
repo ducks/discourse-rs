@@ -306,6 +306,10 @@ pub struct Chrome {
     /// loaded).
     pub hashtag_css: String,
     pub hashtag_category_ids: String,
+    /// Site#categories as the viewer gets them, by position: what
+    /// Category#subcategories reads (site.categoriesByParentId), for the
+    /// categories page's subcategory and grandchild layouts.
+    pub site_categories: Vec<serde_json::Value>,
     /// What hashtags.js makes emoji and the tag icon from: Emoji.url_for's
     /// location for the set, the images' version, `hashtag_icons.tag`.
     pub emoji_base: String,
@@ -1132,6 +1136,7 @@ impl Site {
             .map(|id| id.to_string())
             .collect::<Vec<_>>()
             .join(",");
+        self.chrome.site_categories = site_categories;
         let emoji_set = settings.get("emoji_set")?.to_s().to_string();
         self.chrome.emoji_base = match settings.get("external_emoji_url")?.presence() {
             Some(external) => format!("{external}/{emoji_set}"),
