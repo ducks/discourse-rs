@@ -1,0 +1,28 @@
+{
+  "user": "user0",
+  "settings": {
+    "personal_message_enabled_groups": "10"
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/post_actions.json",
+      "params": {
+        "id": 36,
+        "post_action_type_id": 6,
+        "message": "action message goes here",
+        "is_warning": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/post_actions.json",
+      "params": {
+        "id": 36,
+        "post_action_type_id": 6,
+        "message": "action message goes here",
+        "is_warning": "true"
+      }
+    }
+  ]
+}

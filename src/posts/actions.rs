@@ -215,6 +215,9 @@ impl Guardian {
         opts: &ActOpts<'_>,
     ) -> Result<bool, GuardianError> {
         let (key, id) = action;
+        if key == "illegal" && settings.get("dsa_reporting_enabled")?.truthy() {
+            return Ok(false);
+        }
         if !opts.can_see_post {
             return Ok(false);
         }

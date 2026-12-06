@@ -1,0 +1,18 @@
+{
+  "user": "user0",
+  "setup": [
+    "UPDATE user_options SET allow_private_messages = FALSE WHERE user_id = 3"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/post_actions.json",
+      "params": {
+        "id": 36,
+        "post_action_type_id": 6,
+        "message": "testing",
+        "flag_topic": false
+      }
+    }
+  ]
+}

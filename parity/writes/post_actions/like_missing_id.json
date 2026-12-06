@@ -1,0 +1,79 @@
+{
+  "name": "like_missing_id",
+  "user": "user3",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/post_actions.json",
+      "params": {
+        "post_action_type_id": 2
+      }
+    }
+  ],
+  "started_at": "2026-12-06T19:21:29.061676",
+  "transaction_started_at": "2026-12-06T19:21:28.174586",
+  "responses": [
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "param is missing or the value is empty or invalid: id"
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 5,
+            "client_ip": "127.0.0.1",
+            "auth_token": "DVn3SMwhyAIUqzBVCe6NaTQLIfw=",
+            "created_at": "2026-12-06T19:21:28.480793",
+            "rotated_at": "2026-12-06T19:21:28.479718",
+            "updated_at": "2026-12-06T19:21:28.480793",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "DVn3SMwhyAIUqzBVCe6NaTQLIfw=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-06T19:21:29.077592",
+            "user_id": 5,
+            "client_ip": "127.0.0.1",
+            "auth_token": "DVn3SMwhyAIUqzBVCe6NaTQLIfw=",
+            "created_at": "2026-12-06T19:21:28.480793",
+            "rotated_at": "2026-12-06T19:21:28.479718",
+            "updated_at": "2026-12-06T19:21:28.480793",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "DVn3SMwhyAIUqzBVCe6NaTQLIfw=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 5",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (2, 5, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (3, 5, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "UPDATE groups SET user_count = user_count + 1 WHERE id IN (2, 3)"
+  ],
+  "recorded_from": {
+    "case": "cf570108fe936ce5e54b68ad38b3d46cd76b2fee4f70a33cc6acc786c45aa2ee",
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+  }
+}

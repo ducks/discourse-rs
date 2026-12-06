@@ -52,8 +52,8 @@ Scenarios per action (an `it` marked (xN) counts N).
 | TopicsController#timings | 5 | 1 | 1 | 0 |
 | TopicsController#show | 153 | 0 | 40 | 21 |
 | ListController#private_messages* | 5 | 13 | 0 | 6 |
-| PostActionsController#destroy | 5 | 2 | 0 | 0 |
-| PostActionsController#create | 9 | 11 | 0 | 0 |
+| PostActionsController#destroy | 7 | 0 | 0 | 0 |
+| PostActionsController#create | 20 | 0 | 0 | 0 |
 | DraftsController#index | 2 | 4 | 0 | 2 |
 | DraftsController#show | 1 | 0 | 0 | 0 |
 | DraftsController#create | 10 | 7 | 2 | 0 |
@@ -134,7 +134,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | PresenceController#get | 2 | 0 | 1 | 0 |
 | Quotes (QuotedPost, PostAlerter, CookedPostProcessor) | 12 | 21 | 1 | 0 |
 | PostAlerter (links, mentions, the job's options) | 36 | 12 | 2 | 13 |
-| **All (93 sections)** | **913** | **394** | **264** | **345** |
+| **All (93 sections)** | **926** | **381** | **264** | **345** |
 
 ## Cases added from this inventory
 
@@ -228,6 +228,17 @@ The UsersController#create local logins batch added 4 more, under
 parity/writes/users as users_create_local_logins_disabled*, covering rows
 1134, 1139, 1145 and 1253 (marked unported against a stale signup.rs
 citation; the check was already ported). All 4 matched as added.
+
+The PostActionsController batch added 12 more, under
+parity/writes/post_actions, covering the 13 recordable rows of #create and
+#destroy (the non-staff is_warning true and "true" rows share one case).
+11 matched as added: unlike_anonymous, unlike_missing_type,
+flag_topic_hidden, flag_notify_user_pms_disabled,
+flag_notify_user_warning_non_staff, flag_notify_user_warning_false,
+flag_notify_user_warning_false_string, like_missing_id, like_missing_type,
+flag_notify_user_moderator, flag_notify_user_moderator_warning. The one
+that differed (flag_illegal_dsa_enabled: post_can_act? did not refuse an
+illegal flag while dsa_reporting_enabled) was fixed on the same branch.
 
 ## PostsController#create
 
@@ -617,8 +628,8 @@ citation; the check was already ported). All 4 matched as added.
 
 | Line | Scenario | Class | Case / note |
 |---|---|---|---|
-| 10 | #destroy > requires you to be logged in | recordable | unlike_anonymous (DELETE /post_actions/52.json anon, 403; not proposed, trivial) |
-| 18 | #destroy > logged in > 400 when post_action_type_id is missing | recordable | unlike_missing_type (not proposed, no data change) |
+| 10 | #destroy > requires you to be logged in | covered | unlike_anonymous (new, matches) |
+| 18 | #destroy > logged in > 400 when post_action_type_id is missing | covered | unlike_missing_type (new, matches) |
 | 23 | #destroy > logged in > 404 when the action doesn't exist for that user | covered | unlike_not_liked (new) |
 | 40 | #destroy > with a post_action > returns success | covered | unlike |
 | 48 | #destroy > with a post_action > deletes the action | covered | unlike |
@@ -632,20 +643,20 @@ citation; the check was already ported). All 4 matched as added.
 | Line | Scenario | Class | Case / note |
 |---|---|---|---|
 | 101 | #create > requires you to be logged in | covered | like_anonymous |
-| 106 | #create > forbids illegal flags when DSA reporting is enabled (403, no illegal post action, reviewable not marked potentially_illegal) | recordable | flag_illegal_dsa_enabled (dsa_reporting_enabled + setup off_topic flag/reviewable rows on the post, illegal flag with message, 403). flags.rs has no DSA check for illegal (flag_illegal_with_message passes), expect a diff |
+| 106 | #create > forbids illegal flags when DSA reporting is enabled (403, no illegal post action, reviewable not marked potentially_illegal) | covered | flag_illegal_dsa_enabled (new, fixed: post_can_act? did not refuse illegal while dsa_reporting_enabled) |
 | 130 | #create > does not reveal private post existence (PM post, then max id + 1) | covered | like_pm_not_participant (new, matches) |
-| 152 | #create > 404 when flagging a hidden topic (flag_topic=true) | recordable | no case yet: ported in 8ef1061b (was: Unsupported("flagging topics") in routes/post_actions.rs) |
-| 172 | #create > notify_user to a user with PMs disabled, 422 | recordable | no case yet: ported in 8ef1061b (was: Unsupported("flags that send a message (notify user, notify moderators, illegal)") in flags.rs) |
-| 199, 214 | #create > non-staff > forbids warnings when is_warning is true / "true" (x2) | recordable | flag_notify_user_warning_non_staff (JSON body, is_warning true and "true", 403). Was unported: flags.rs now ports message flags, and can_act refuses notify_user + is_warning for non-staff |
-| 230 | #create > non-staff > notifying a user without an official warning, is_warning false / "false" via include_examples at 257, 261 (x2) | recordable | flag_notify_user_warning_false (JSON body, 200, related post not an official warning); flag_notify_user covers it without is_warning. Was unported: message flags are ported in flags.rs |
-| 271 | #create > moderator > 400 when id is missing | recordable | like_missing_id (not proposed, no data change) |
+| 152 | #create > 404 when flagging a hidden topic (flag_topic=true) | covered | flag_topic_hidden (new, matches) |
+| 172 | #create > notify_user to a user with PMs disabled, 422 | covered | flag_notify_user_pms_disabled (new, matches) |
+| 199, 214 | #create > non-staff > forbids warnings when is_warning is true / "true" (x2) | covered | flag_notify_user_warning_non_staff (new, matches; both values, one request each) |
+| 230 | #create > non-staff > notifying a user without an official warning, is_warning false / "false" via include_examples at 257, 261 (x2) | covered | flag_notify_user_warning_false, flag_notify_user_warning_false_string (new, match) |
+| 271 | #create > moderator > 400 when id is missing | covered | like_missing_id (new, matches) |
 | 276 | #create > moderator > 404 when the id is invalid (-1) | covered | like_pm_not_participant (new, matches) |
-| 286 | #create > moderator > 400 when post_action_type_id is missing | recordable | like_missing_type (not proposed, no data change) |
+| 286 | #create > moderator > 400 when post_action_type_id is missing | covered | like_missing_type (new, matches) |
 | 291 | #create > moderator > does not reveal private post existence | covered | like_pm_not_participant (new, matches) |
 | 303 | #create > moderator > creates a post action on a post | covered | like |
 | 319 | #create > moderator > passes a list of taken actions through (flag after flag, 403) | covered | flag_twice |
-| 335 | #create > moderator > passes the message through (notify_user) | recordable | no case yet: ported in 8ef1061b (was: message-flag Unsupported) |
-| 350 | #create > moderator > passes the message through as warning | recordable | no case yet: ported in 8ef1061b (was: message-flag Unsupported) |
+| 335 | #create > moderator > passes the message through (notify_user) | covered | flag_notify_user_moderator (new, matches) |
+| 350 | #create > moderator > passes the message through as warning | covered | flag_notify_user_moderator_warning (new, matches) |
 | 370 | #create > moderator > passes take_action through | covered | flag_take_action |
 | 388 | #create > moderator > doesn't pass take_action through for non-staff | covered | flag_inappropriate (spec sends no take_action param either) |
 | - | extra (brief): flag a hidden post, 403 | covered | flag_hidden_post (new, matches) |

@@ -1,0 +1,88 @@
+{
+  "name": "flag_illegal_dsa_enabled",
+  "user": "user0",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/post_actions.json",
+      "params": {
+        "id": 36,
+        "post_action_type_id": 10,
+        "message": "This content appears to be illegal."
+      }
+    }
+  ],
+  "started_at": "2026-12-06T19:21:16.342908",
+  "transaction_started_at": "2026-12-06T19:21:13.640055",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 2,
+            "client_ip": "127.0.0.1",
+            "auth_token": "ByteDwJUBUQnPAE7vrTlSZm3OXs=",
+            "created_at": "2026-12-06T19:21:14.785768",
+            "rotated_at": "2026-12-06T19:21:14.781315",
+            "updated_at": "2026-12-06T19:21:14.785768",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "ByteDwJUBUQnPAE7vrTlSZm3OXs=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-06T19:21:16.359125",
+            "user_id": 2,
+            "client_ip": "127.0.0.1",
+            "auth_token": "ByteDwJUBUQnPAE7vrTlSZm3OXs=",
+            "created_at": "2026-12-06T19:21:14.785768",
+            "rotated_at": "2026-12-06T19:21:14.781315",
+            "updated_at": "2026-12-06T19:21:14.785768",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "ByteDwJUBUQnPAE7vrTlSZm3OXs=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "dsa_community_rules": "[{\"ground\":\"Terms, section 3\",\"explanation\":\"Personal attacks are prohibited.\"}]",
+    "dsa_reporting_enabled": true
+  },
+  "setup": [
+    "INSERT INTO post_actions (id, post_id, user_id, post_action_type_id, created_at, updated_at, staff_took_action, targets_topic) VALUES (9301, 36, 4, 3, '2026-10-02 10:00:00', '2026-10-02 10:00:00', FALSE, FALSE)",
+    "UPDATE posts SET off_topic_count = 1 WHERE id = 36",
+    "INSERT INTO reviewables (id, type, type_source, status, created_by_id, reviewable_by_moderator, category_id, topic_id, score, potential_spam, target_id, target_type, target_created_by_id, payload, version, latest_score, force_review, potentially_illegal, created_at, updated_at) VALUES (9301, 'ReviewableFlaggedPost', 'core', 0, 4, TRUE, 4, 35, 3, FALSE, 36, 'Post', 3, '{\"targets_topic\":false}', 0, '2026-10-02 10:00:00', FALSE, FALSE, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "INSERT INTO reviewable_scores (id, reviewable_id, user_id, reviewable_score_type, status, score, take_action_bonus, user_accuracy_bonus, created_at, updated_at) VALUES (9301, 9301, 4, 3, 0, 3, 0, 0, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "INSERT INTO reviewable_histories (id, reviewable_id, reviewable_history_type, status, created_by_id, created_at, updated_at) VALUES (9301, 9301, 0, 0, 4, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "UPDATE topics SET reviewable_score = 3 WHERE id = 35"
+  ],
+  "recorded_from": {
+    "case": "9e01b0c54e98bc876d9b369b5f9b7f197411da917d3b590009718a2322cf6ca2",
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+  }
+}
