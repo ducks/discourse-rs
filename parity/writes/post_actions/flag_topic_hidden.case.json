@@ -1,0 +1,21 @@
+{
+  "user": "user0",
+  "settings": {
+    "detailed_404": false
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/t/43.json"
+    },
+    {
+      "method": "POST",
+      "path": "/post_actions.json",
+      "params": {
+        "id": 43,
+        "flag_topic": "true",
+        "post_action_type_id": 4
+      }
+    }
+  ]
+}

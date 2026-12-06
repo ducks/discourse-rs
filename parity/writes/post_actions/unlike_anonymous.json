@@ -1,0 +1,31 @@
+{
+  "name": "unlike_anonymous",
+  "user": null,
+  "requests": [
+    {
+      "method": "DELETE",
+      "path": "/post_actions/52.json"
+    }
+  ],
+  "started_at": "2026-12-06T19:21:31.395853",
+  "transaction_started_at": "2026-12-06T19:21:30.595896",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You need to be logged in to do that."
+        ],
+        "error_type": "not_logged_in"
+      }
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "7371ae668f9f8d57937890131563a52b8cd0a72086c8ad555952afb18b1ae1bc",
+    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
+    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+  }
+}

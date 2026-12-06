@@ -7,21 +7,21 @@ are in the script's header.
 
 ## Headline
 
-- **Rails request-spec scenarios covered by a parity case: 865 of ~11493 (7.5%)**
+- **Rails request-spec scenarios covered by a parity case: 878 of ~11493 (7.6%)**
   (485 request-spec files in core and bundled plugins; 1818 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1806 distinct `Unsupported` messages** at 2119 sites
+- **Refusals: 1808 distinct `Unsupported` messages** at 2123 sites
   (plus 33 sites with a computed message)
-- Write cases: 3844, 65 not_yet, 290 with ignored fields
+- Write cases: 3856, 60 not_yet, 290 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
-- Inventoried request-spec scenarios: 913 covered, 394 recordable,
+- Inventoried request-spec scenarios: 926 covered, 381 recordable,
   264 needs-harness, 345 unported (1916 in 92 sections)
 
 ## Refusals by area
 
 | Area | Sites | Messages |
 |---|---|---|
-| src/routes | 478 | 406 |
+| src/routes | 479 | 407 |
 | src/admin | 153 | 136 |
 | src/email | 120 | 110 |
 | src/users | 104 | 97 |
@@ -33,7 +33,7 @@ are in the script's header.
 | src/topics | 66 | 54 |
 | src/posts | 62 | 56 |
 | src/themes | 61 | 54 |
-| src/categories | 48 | 40 |
+| src/categories | 51 | 41 |
 | src/auth | 32 | 29 |
 | src/signup | 23 | 18 |
 | src/site_setting_update | 23 | 23 |
@@ -132,7 +132,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2119** | **1806** |
+| **All** | **2123** | **1808** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -142,7 +142,7 @@ Messages are distinct within an area; the total counts each text once.
 |---|---|
 | src/routes/invite_redeem.rs | 44 |
 | src/routes/themes.rs | 25 |
-| src/routes/list.rs | 20 |
+| src/routes/list.rs | 21 |
 | src/routes/accounts.rs | 17 |
 | src/routes/posts.rs | 15 |
 | src/routes/sidebar_sections.rs | 15 |
@@ -220,7 +220,7 @@ Messages are distinct within an area; the total counts each text once.
 | pages | 17 | 0 | 0 | 0 |
 | permalinks | 11 | 0 | 0 | 0 |
 | polls | 30 | 0 | 0 | 6 |
-| post_actions | 43 | 0 | 1 | 0 |
+| post_actions | 55 | 0 | 1 | 0 |
 | post_admin | 38 | 0 | 0 | 1 |
 | post_replies | 4 | 0 | 0 | 0 |
 | posts | 220 | 5 | 2 | 0 |
@@ -248,10 +248,10 @@ Messages are distinct within an area; the total counts each text once.
 | site_texts | 21 | 1 | 0 | 0 |
 | solved | 45 | 0 | 0 | 3 |
 | static | 11 | 0 | 0 | 0 |
-| stylesheets | 10 | 2 | 1 | 7 |
+| stylesheets | 10 | 0 | 1 | 7 |
 | tags | 77 | 0 | 3 | 0 |
 | theme_html | 1 | 0 | 0 | 1 |
-| themes | 27 | 3 | 0 | 21 |
+| themes | 27 | 0 | 0 | 21 |
 | topic_admin | 28 | 0 | 0 | 0 |
 | topic_links | 2 | 1 | 0 | 0 |
 | topic_og_image | 4 | 0 | 1 | 0 |
@@ -268,14 +268,14 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3844** | **65** | **290** | **130** |
+| **All** | **3856** | **60** | **290** | **130** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 
 | Class | Scenarios |
 |---|---|
-| covered | 913 |
-| recordable | 394 |
+| covered | 926 |
+| recordable | 381 |
 | needs-harness | 264 |
 | unported | 345 |
 | **All** | **1916** |
@@ -314,7 +314,7 @@ inventory's scenarios; the inventory covers chosen actions, not whole files):
 | spec/requests/hashtags_controller_spec.rb | 15 | 4 | 4 |
 | spec/requests/list_controller_spec.rb | 219 | 160 | 25 |
 | spec/requests/notifications_controller_spec.rb | 56 | 41 | 26 |
-| spec/requests/post_actions_controller_spec.rb | 27 | 27 | 14 |
+| spec/requests/post_actions_controller_spec.rb | 27 | 27 | 27 |
 | spec/requests/posts_controller_spec.rb | 369 | 190 | 88 |
 | spec/requests/presence_controller_spec.rb | 8 | 8 | 4 |
 | spec/requests/reviewables_controller_spec.rb | 122 | 65 | 9 |
