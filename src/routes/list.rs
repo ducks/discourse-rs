@@ -542,6 +542,7 @@ pub(super) async fn list_document(
             kind,
             list_path,
             tag_request: None,
+            categories_page: false,
         },
     )
     .await
@@ -554,6 +555,9 @@ pub(super) struct ListScope<'a> {
     pub(super) kind: ListKind,
     pub(super) list_path: &'a str,
     pub(super) tag_request: Option<&'a TagListRequest>,
+    /// CategoriesController#fetch_topic_list's list: no_definitions
+    /// whatever the kind or show_category_definitions_in_topic_lists.
+    pub(super) categories_page: bool,
 }
 
 pub(super) async fn list_document_for(
@@ -568,6 +572,7 @@ pub(super) async fn list_document_for(
         kind,
         list_path,
         tag_request,
+        categories_page,
     } = scope;
     let t0 = std::time::Instant::now();
     let mut conn = state.pool.acquire().await?;
@@ -614,6 +619,9 @@ pub(super) async fn list_document_for(
     // no_definitions only when `params[:category].blank? && filter == :latest`.
     if kind != ListKind::Latest {
         options.no_definitions = false;
+    }
+    if categories_page {
+        options.no_definitions = true;
     }
     if let Some(c) = category {
         // set_category puts the id in params[:category], which is why
@@ -1682,49 +1690,77 @@ async fn categories_response(
     let mobile = crate::mobile::mobile_view();
     let style = settings.get("desktop_category_page_style")?.to_s();
     let mobile_style = settings.get("mobile_category_page_style")?.to_s();
-    let created_order = style == "categories_and_latest_topics_created_date";
-    let and_latest = !mobile && (style == "categories_and_latest_topics" || created_order);
+    // The topics beside the table, for the categories and latest or top
+    // styles.
+    let column = match style.as_str() {
+        _ if mobile => None,
+        "categories_and_latest_topics" => Some(crate::categories_view::TopicsColumn::Latest),
+        "categories_and_latest_topics_created_date" => {
+            Some(crate::categories_view::TopicsColumn::LatestCreated)
+        }
+        "categories_and_top_topics" => Some(crate::categories_view::TopicsColumn::Top),
+        _ => None,
+    };
     let boxes = !mobile && (style == "categories_boxes" || style == "categories_boxes_with_topics");
+    let only =
+        !mobile && (style == "categories_only" || style == "categories_with_featured_topics");
+    let subcategories = !mobile && style == "subcategories_with_featured_topics";
     let ported = if mobile {
         mobile_style == "categories_with_featured_topics" || mobile_style == "categories_only"
     } else {
-        and_latest || boxes
+        column.is_some() || boxes || only || subcategories
     };
     if ported && !has_parent {
-        // CategoriesController#fetch_topic_list: latest, topics_per_page,
-        // which only the categories and latest styles show.
-        let latest = if !and_latest {
-            serde_json::Value::Null
-        } else {
-            let mut latest_pairs = vec![(
+        // CategoriesController#fetch_topic_list: the latest (by created
+        // date for its style) or the top of top_page_default_timeframe,
+        // topics_per_page of them, no definitions.
+        let topics = if let Some(column) = column {
+            let mut pairs = vec![(
                 "per_page".to_string(),
                 topics_per_page(&mut conn, &settings, &guardian)
                     .await?
                     .to_string(),
             )];
-            if created_order {
-                latest_pairs.push(("order".to_string(), "created".to_string()));
-            }
-            let latest_params = ListParams::from(latest_pairs);
-            // list_document takes its own connection: this one is put back
-            // meanwhile.
+            let kind = match column {
+                crate::categories_view::TopicsColumn::Top => {
+                    pairs.push((
+                        "period".to_string(),
+                        settings.get("top_page_default_timeframe")?.to_s(),
+                    ));
+                    ListKind::Top
+                }
+                crate::categories_view::TopicsColumn::LatestCreated => {
+                    pairs.push(("order".to_string(), "created".to_string()));
+                    ListKind::Latest
+                }
+                crate::categories_view::TopicsColumn::Latest => ListKind::Latest,
+            };
+            let params = ListParams::from(pairs);
+            // list_document_for takes its own connection: this one is put
+            // back meanwhile.
             drop(conn);
-            let latest = match list_document(
+            let topics = match list_document_for(
                 &state,
                 &guardian,
-                &latest_params,
-                None,
-                false,
-                ListKind::Latest,
-                &format!("{base_path}/latest"),
+                &params,
+                ListScope {
+                    category: None,
+                    no_subcategories: false,
+                    kind,
+                    list_path: &format!("{base_path}/{}", kind.name()),
+                    tag_request: None,
+                    categories_page: true,
+                },
             )
             .await?
             {
-                Ok((latest, _)) => latest,
+                Ok((topics, _)) => topics,
                 Err(message) => return Ok(invalid_list_params(&state, &message, false)),
             };
             conn = state.pool.acquire().await?;
-            latest
+            topics
+        } else {
+            serde_json::Value::Null
         };
         let categories = crate::topic_list_view::categories(&mut conn).await?;
         let cx = crate::topic_list_view::ListContext {
@@ -1767,14 +1803,32 @@ async fn categories_response(
                 &with_logo,
                 style == "categories_boxes_with_topics",
             )?
-        } else {
-            crate::categories_view::render(
+        } else if only {
+            crate::categories_view::render_only(
                 &cx,
                 &doc,
-                &latest,
+                &muted,
+                page.chrome.tracking.as_ref(),
+                style == "categories_with_featured_topics",
+            )?
+        } else if subcategories {
+            crate::categories_view::render_subcategories(
+                &cx,
+                &doc,
                 &muted,
                 page.chrome.tracking.as_ref(),
             )?
+        } else if let Some(column) = column {
+            crate::categories_view::render(
+                &cx,
+                &doc,
+                &topics,
+                &muted,
+                page.chrome.tracking.as_ref(),
+                column,
+            )?
+        } else {
+            return Err(crate::Unsupported("a desktop_category_page_style not drawn").into());
         };
         page.nav = crate::html::nav_items(
             &state.i18n,

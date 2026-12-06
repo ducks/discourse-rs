@@ -1,8 +1,9 @@
 /*
- * The categories page (categories and latest topics, the boxes), ported
- * from base/category-list.scss (the .category-list table, .categories-list,
- * .categories-and-latest and the boxes but for their logos and
- * grandchildren, which are not drawn), base/discourse.scss's box
+ * The categories page (each desktop_category_page_style), ported from
+ * base/category-list.scss (the .category-list table with its featured
+ * topics, the subcategory lists, .categories-list, .categories-and-latest,
+ * .categories-and-top and the boxes, but for logos and the grandchildren
+ * layouts, which are not drawn), base/discourse.scss's box
  * variables, base/categories-topic-list.scss (with the
  * topic-list-icons mixin) and the categories of the
  * uc-modernize-foundation-theme upcoming change. Breakpoint sm: 40rem.
@@ -122,6 +123,52 @@
     padding: 0;
   }
 
+  .category-list .subcategories .badge-notification.unread-posts {
+    display: block;
+    padding: 0;
+  }
+
+  .category-list .subcategories__more-subcategories {
+    font-size: var(--font-down-1);
+  }
+
+  .category-list .subcategories__more-subcategories a {
+    color: var(--primary-high);
+  }
+
+  .category-list .featured-topic {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .category-list .featured-topic a.last-posted-at,
+  .category-list .featured-topic a.last-posted-at:visited {
+    font-size: var(--font-down-1);
+    color: var(--primary-med-or-secondary-high);
+  }
+
+  .category-list .featured-topic .title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    flex: 0 1 auto;
+  }
+
+  .category-list .featured-topic .topic-post-badges .badge.unread-posts,
+  .category-list .featured-topic .title {
+    margin-right: 5px;
+  }
+
+  .category-list .featured-topic.--glimmer button.-trigger {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  .category-list .featured-topic .topic-statuses {
+    display: flex;
+  }
+
   .category-list tbody .category {
     border-left: 6px solid var(--category-badge-color, var(--primary-low));
   }
@@ -142,6 +189,18 @@
 
   .category-list tbody .category h4 {
     font-size: var(--font-up-1);
+  }
+
+  .category-list tbody .category .latest {
+    padding: 0 0 10px 10px;
+  }
+
+  .category-list.with-topics {
+    margin-left: 3px;
+  }
+
+  .category-list.with-topics .category {
+    width: 45%;
   }
 }
 
@@ -170,6 +229,33 @@
   display: none;
 }
 
+.navigation-categories .category-list.subcategory-list {
+  margin-bottom: 1em;
+}
+
+.subcategory-list .parent-category h3 {
+  display: inline;
+}
+
+.subcategory-list .parent-category .category-text-title {
+  display: inline-flex;
+}
+
+.subcategory-list .parent-category .stat {
+  margin-left: 0.5em;
+}
+
+.category-list .category.muted > h3 a.category-title-link,
+.category-list .category.muted > h4 a.category-title-link {
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
+.category-list .category.muted > .category-description,
+.category-list .category.muted tr.category-description {
+  display: none;
+}
+
 .categories-list .category h3,
 .categories-list .category h4 {
   margin-bottom: var(--d-categories-list-title-margin-bottom);
@@ -182,28 +268,33 @@
 }
 
 @media (width >= 40rem) {
-  .categories-and-latest {
+  .categories-and-latest,
+  .categories-and-top {
     display: flex;
     flex-flow: row wrap;
   }
 
-  .categories-and-latest div.column {
+  .categories-and-latest div.column,
+  .categories-and-top div.column {
     flex: 1 0 0px;
     flex-direction: row;
     min-width: 300px;
   }
 
-  .categories-and-latest div.column.categories {
+  .categories-and-latest div.column.categories,
+  .categories-and-top div.column.categories {
     margin-right: 1em;
   }
 
-  .categories-and-latest .discourse-tags .discourse-tag {
+  .categories-and-latest .discourse-tags .discourse-tag,
+  .categories-and-top .discourse-tags .discourse-tag {
     font-size: var(--font-down-1);
   }
 }
 
 @media all and (width >= 700px) and (width >= 40rem) {
-  .categories-and-latest div.column.categories {
+  .categories-and-latest div.column.categories,
+  .categories-and-top div.column.categories {
     margin-right: 2em;
   }
 }
@@ -434,26 +525,34 @@
 /* categories-topic-list.scss */
 .latest-topic-list .d-icon-thumbtack,
 .latest-topic-list .d-icon-thumbtack.unpinned,
-.latest-topic-list .d-icon-bookmark {
+.latest-topic-list .d-icon-bookmark,
+.top-topic-list .d-icon-thumbtack,
+.top-topic-list .d-icon-thumbtack.unpinned,
+.top-topic-list .d-icon-bookmark {
   color: var(--primary-med-or-secondary-med);
 }
 
-.latest-topic-list a.title {
+.latest-topic-list a.title,
+.top-topic-list a.title {
   color: var(--primary);
 }
 
-.latest-topic-list .table-heading {
+.latest-topic-list .table-heading,
+.top-topic-list .table-heading {
   padding: var(--space-2) var(--space-1);
   color: var(--d-topic-list-header-text-color);
   font-size: var(--d-topic-list-data-font-size);
 }
 
 .latest-topic-list .no-topics,
-.latest-topic-list .more-topics {
+.latest-topic-list .more-topics,
+.top-topic-list .no-topics,
+.top-topic-list .more-topics {
   margin-top: 1em;
 }
 
-.latest-topic-list .posts-map {
+.latest-topic-list .posts-map,
+.top-topic-list .posts-map {
   font-size: var(--font-up-1);
   font-weight: bold;
   color: var(--primary-medium);
