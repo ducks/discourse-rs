@@ -1342,6 +1342,41 @@ async fn categories_page_draws_subcategories_with_featured_topics() {
     assert!(general["subcategory_list"][0]["topics"].is_array());
 }
 
+// A third level (max_category_nesting 3): the categories and latest page
+// draws General's row with its subcategory links flat, as it did before
+// subcategories-with-subcategories was ported; the ported table styles
+// refuse it.
+#[tokio::test]
+async fn categories_page_draws_grandchildren_flat_beside_the_latest() {
+    let db = TestDb::new().await;
+    sqlx::query(
+        "INSERT INTO categories (name, name_lower, slug, color, text_color, user_id, parent_category_id, created_at, updated_at) \
+         VALUES ('Deep', 'deep', 'deep', '0088CC', 'FFFFFF', 1, 34, now(), now())",
+    )
+    .execute(&db.pool)
+    .await
+    .unwrap();
+    set_category_page_style(&db.pool, "categories_and_latest_topics").await;
+    let (status, _, html) = get(&db.pool, "/categories").await;
+    assert_eq!(status, StatusCode::OK);
+    let main = contents(&html);
+    assert!(
+        main.contains(r#"<div class="subcategories"><span class="subcategory"><a class="badge-category__wrapper " style="--category-badge-color: #AB9364;"#),
+        "{main}"
+    );
+    assert!(!main.contains("subcategories-with-subcategories"), "{main}");
+
+    for style in [
+        "categories_only",
+        "categories_with_featured_topics",
+        "categories_and_top_topics",
+    ] {
+        set_category_page_style(&db.pool, style).await;
+        let (status, _, _) = get(&db.pool, "/categories").await;
+        assert_ne!(status, StatusCode::OK, "{style}");
+    }
+}
+
 /// A member's session on the in-process router.
 struct Member {
     state: discourse_rs::AppState,

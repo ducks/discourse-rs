@@ -1992,8 +1992,10 @@ have handlers now.
     styles~~ (done in 299) and paginated category lists (category_list.rs),
     parent slugs needing CGI escapes (:120), category logos
     (categories_view.rs's row, mobile_card, render_subcategories and
-    render_boxes), the grandchildren layouts (row's
-    subcategories-with-subcategories, render_boxes'), lazy-loaded categories
+    render_boxes), the grandchildren layouts still to port (row's
+    subcategories-with-subcategories, refused on the newly ported table
+    styles while the default categories and latest page draws them flat
+    meanwhile; render_boxes'), lazy-loaded categories
     (categories.rs:189; bookmarks.rs:410; routes/drafts.rs:333),
     three-level nesting (topic_query.rs:386; hashtags.rs:424), encoded
     slugs and hidden parents in hashtags (pretty_text/helpers.rs:509,551;
@@ -6325,11 +6327,12 @@ wait on come first (211-214). 39 items: 16 S, 1 S/M, 18 M, 4 L.
     featured topics', with-topics', subcategory-list's and
     categories-and-top's rules, and the muted row's, are in
     categories.css. Tests: html_pages categories_page_draws_categories_only,
-    _with_featured_topics, _and_top_topics, _subcategories_with_featured_topics;
-    browser categories (4). Left: a row whose subcategories have their
-    own (subcategories-with-subcategories, max_category_nesting 3) is
-    now refused on every table style rather than drawn flat (128), as
-    are logos
+    _with_featured_topics, _and_top_topics, _subcategories_with_featured_topics,
+    _grandchildren_flat_beside_the_latest; browser categories (4). Left: a row whose
+    subcategories have their own (subcategories-with-subcategories,
+    max_category_nesting 3) is refused on the styles ported here and the
+    boxes, while the categories and latest page keeps drawing it flat,
+    as before (128); logos are refused too
 214. `feat/csp` M: the content_security_policy settings and header with a
     per-request nonce (only the problem check reads the setting,
     problem_checks.rs:227), and discourse-lti's resubmit page script

@@ -124,7 +124,13 @@ pub fn render(
         "<div class=\"categories-and-{}\"><div class=\"column categories\">",
         column.filter()
     );
-    out.push_str(&categories_only(cx, &categories, muted, tracking, false)?);
+    // The latest page drew a row with grandchildren flat before its
+    // subcategories-with-subcategories table was ported, and still does.
+    let style = TableStyle {
+        show_topics: false,
+        flat_grandchildren: column != TopicsColumn::Top,
+    };
+    out.push_str(&categories_only(cx, &categories, muted, tracking, style)?);
     out.push_str("</div><div class=\"column\">");
     out.push_str(&topics_column(cx, topic_list, column));
     out.push_str("</div></div>");
@@ -152,7 +158,11 @@ pub fn render_only(
     show_topics: bool,
 ) -> Result<String, Unsupported> {
     let categories = top_level(category_list);
-    let table = categories_only(cx, &categories, muted, tracking, show_topics)?;
+    let style = TableStyle {
+        show_topics,
+        flat_grandchildren: false,
+    };
+    let table = categories_only(cx, &categories, muted, tracking, style)?;
     Ok(if show_topics {
         format!("<div>{table}</div>")
     } else {
@@ -205,7 +215,10 @@ pub fn render_subcategories(
                 c,
                 Some(period),
                 ListType::Normal,
-                true,
+                TableStyle {
+                    show_topics: true,
+                    flat_grandchildren: false,
+                },
             )?);
         }
         for sub in subs {
@@ -216,7 +229,10 @@ pub fn render_subcategories(
                 sub,
                 None,
                 ListType::Normal,
-                true,
+                TableStyle {
+                    show_topics: true,
+                    flat_grandchildren: false,
+                },
             )?);
         }
         out.push_str("</tbody></table>");
@@ -288,15 +304,25 @@ impl Muting<'_> {
     }
 }
 
+/// How a desktop categories table draws its rows.
+#[derive(Clone, Copy)]
+struct TableStyle {
+    /// Each category's featured topics in a Latest column.
+    show_topics: bool,
+    /// A row whose subcategories have their own drawn with plain
+    /// subcategory links, not refused: the categories and latest page's
+    /// behavior until subcategories-with-subcategories is ported.
+    flat_grandchildren: bool,
+}
+
 /// CategoriesOnly: the categories table, then the muted ones behind their
-/// toggle; with `show_topics`, each category's featured topics in a Latest
-/// column.
+/// toggle, drawn as `style` says.
 fn categories_only(
     cx: &ListContext,
     categories: &[&Value],
     muted: &[i64],
     tracking: Option<&Tracking>,
-    show_topics: bool,
+    style: TableStyle,
 ) -> Result<String, Unsupported> {
     if categories.is_empty() {
         return Ok(String::new());
@@ -308,19 +334,11 @@ fn categories_only(
     let rows = |list: ListType| -> Result<String, Unsupported> {
         let mut rows = String::new();
         for c in categories {
-            rows.push_str(&row(
-                cx,
-                &muting,
-                tracking,
-                c,
-                Some(period),
-                list,
-                show_topics,
-            )?);
+            rows.push_str(&row(cx, &muting, tracking, c, Some(period), list, style)?);
         }
         Ok(rows)
     };
-    let (with_topics, latest_th) = if show_topics {
+    let (with_topics, latest_th) = if style.show_topics {
         (
             " with-topics",
             format!(
@@ -414,8 +432,9 @@ fn topic_stat(cx: &ListContext, c: &Value, period: &str) -> (String, String) {
 }
 
 /// ParentCategoryRow on desktop; `period`, the list's stat period, none
-/// for a category built without CategoryList's stat; with `show_topics`,
-/// the category's featured topics in the Latest cell.
+/// for a category built without CategoryList's stat; `style`, whether the
+/// category's featured topics fill the Latest cell and whether grandchildren
+/// are drawn flat.
 fn row(
     cx: &ListContext,
     muting: &Muting,
@@ -423,7 +442,7 @@ fn row(
     c: &Value,
     period: Option<&str>,
     list: ListType,
-    show_topics: bool,
+    style: TableStyle,
 ) -> Result<String, Unsupported> {
     let hidden = (muting.is_hidden(c) && list == ListType::Normal)
         || (!muting.has_muted(c) && list == ListType::Muted);
@@ -437,10 +456,11 @@ fn row(
         return Err(Unsupported("category logos on the categories page"));
     }
     // showsGrandchildren: the subcategories-with-subcategories table.
-    if muting
-        .subs(c)
-        .iter()
-        .any(|sub| cx.categories.values().any(|g| g.parent_id == Some(*sub)))
+    if !style.flat_grandchildren
+        && muting
+            .subs(c)
+            .iter()
+            .any(|sub| cx.categories.values().any(|g| g.parent_id == Some(*sub)))
     {
         return Err(Unsupported(
             "subcategories with their own subcategories on the categories page",
@@ -506,7 +526,7 @@ fn row(
         "<td class=\"topics topic-list-data num\">{stat}{}</td>",
         category_unread(cx, tracking, category, "div", " unread-new")
     ));
-    if show_topics && !muting.styled_muted(category.id, list) {
+    if style.show_topics && !muting.styled_muted(category.id, list) {
         out.push_str("<td class=\"latest\">");
         for topic in featured_topics(c) {
             out.push_str(&featured_topic(cx, topic));
