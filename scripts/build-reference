@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Build the reference agent's database from its migrated state: the
+# database is replaced by <dump> (a pg_dump -Fc taken inside the agent
+# after `bin/rails db:migrate`, before Rails first started; see
+# scripts/bump-discourse), then the passes run in order with Rails and
+# Sidekiq stopped:
+#
+#   1. scripts/fixtures/first_pass.rb: the scheduler's first run (onceoffs,
+#      upcoming changes, badge grants, then every interval job by name).
+#   2. scripts/fixtures/topics.rb, messages.rb, bookmarks.rb and
+#      reference_state.rb.
+#
+# After each pass scripts/fixtures/drain_jobs.rb runs what it enqueued, one
+# job at a time in a fixed order, as a running Sidekiq would have in its
+# own order. Then scripts/reference-env starts Rails without Sidekiq, and
+# the same dump gives the same database: `scripts/snapshot-dv <agent>`.
+#
+# The agent's Redis is flushed and its discourse_development dropped, so
+# this is for the reference agent only.
+#
+# Usage: scripts/build-reference <agent-name> <dump-path-inside-agent>
+set -euo pipefail
+
+if [ $# -ne 2 ]; then
+  echo "usage: $0 <agent-name> <dump-path-inside-agent>" >&2
+  exit 64
+fi
+
+agent="$1"
+dump="$2"
+root="$(cd "$(dirname "$0")/.." && pwd)"
+db=discourse_development
+
+commit="$(dv run --name "$agent" -- git -C /var/www/discourse rev-parse HEAD)"
+vendored="$(sed -n 's/^commit=//p' "$root/vendor/discourse/DISCOURSE_REF")"
+if [ "$commit" != "$vendored" ]; then
+  echo "agent $agent runs Discourse $commit but vendor/discourse is at $vendored" >&2
+  exit 1
+fi
+dv run --name "$agent" -- test -f "$dump" || { echo "no $dump in $agent" >&2; exit 1; }
+
+say() { echo "== $*"; }
+
+runner() {
+  local name
+  name="$(basename "$1")"
+  dv copy "$1" "$agent:/tmp/$name" > /dev/null
+  say "$name"
+  dv run --name "$agent" -- bin/rails runner "/tmp/$name"
+}
+
+say "replacing $db with $dump"
+dv run --name "$agent" --root -- sv down rails > /dev/null
+# The service's finish script runs `pkill -f pitchfork`: keep the word out
+# of any command line until it has.
+dv run --name "$agent" -- bash -c "while pgrep -f '[p]itchfork' > /dev/null; do sleep 1; done"
+dv run --name "$agent" -- bash -c "
+  set -euo pipefail
+  redis-cli flushall > /dev/null
+  dropdb --force $db
+  createdb --template=template0 --locale-provider=libc --locale=en_US.UTF-8 $db
+  pg_restore --exit-on-error -d $db '$dump'"
+
+for pass in first_pass topics messages bookmarks reference_state; do
+  runner "$root/scripts/fixtures/$pass.rb"
+  runner "$root/scripts/fixtures/drain_jobs.rb"
+done
+
+"$root/scripts/reference-env" "$agent"

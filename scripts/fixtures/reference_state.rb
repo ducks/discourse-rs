@@ -1,8 +1,8 @@
 # Sixth pass (2026-11-15): the state rs-parity's seed carried beyond the
 # fixture passes, from browsing and its scheduler, made explicitly so a
 # new reference agent reproduces it. Run inside the reference dv agent
-# (dv copy + bin/rails runner) after scripts/fixtures/bookmarks.rb, with
-# Sidekiq still running, then apply scripts/reference-env and snapshot.
+# (scripts/build-reference runs it) after scripts/fixtures/bookmarks.rb,
+# then apply scripts/reference-env and snapshot.
 #
 #   - login_required stored off (it was turned on and off) and
 #     bypass_wizard_check on
@@ -41,7 +41,8 @@ puts PostSearchData.group(:version).count.inspect
 # problem checks' notices, hot scores, sitemaps and fancy titles.
 # BadgeGranter.backfill rather than Jobs::BadgeGrant: its inline backfill_badge
 # jobs try to start threads and the runner hangs.
-Badge.enabled.each { |badge| BadgeGranter.backfill(badge) }
+# By id, as first_pass.rb grants them.
+Badge.enabled.order(:id).each { |badge| BadgeGranter.backfill(badge) }
 Group.refresh_automatic_groups!
 CategoryFeaturedTopic.feature_topics
 DirectoryItem.period_types.each_key { |period| DirectoryItem.refresh_period!(period, force: true) }
