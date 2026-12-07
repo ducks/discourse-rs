@@ -12,7 +12,7 @@ are in the script's header.
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
 - **Refusals: 1807 distinct `Unsupported` messages** at 2125 sites
   (plus 33 sites with a computed message)
-- Write cases: 3856, 73 not_yet, 290 with ignored fields
+- Write cases: 3856, 69 not_yet, 290 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 926 covered, 381 recordable,
   264 needs-harness, 345 unported (1916 in 92 sections)
@@ -174,7 +174,7 @@ Messages are distinct within an area; the total counts each text once.
 | admin_backups | 30 | 1 | 0 | 0 |
 | admin_badges | 66 | 0 | 0 | 2 |
 | admin_config | 26 | 1 | 2 | 0 |
-| admin_dashboard | 35 | 1 | 10 | 4 |
+| admin_dashboard | 35 | 0 | 10 | 4 |
 | admin_discourse_id | 9 | 0 | 1 | 0 |
 | admin_email | 43 | 0 | 0 | 0 |
 | admin_email_logs | 2 | 0 | 0 | 0 |
@@ -202,7 +202,7 @@ Messages are distinct within an area; the total counts each text once.
 | email | 32 | 22 | 0 | 0 |
 | embedding | 4 | 0 | 0 | 0 |
 | emojis | 22 | 0 | 4 | 0 |
-| external_auth | 39 | 8 | 35 | 5 |
+| external_auth | 39 | 7 | 35 | 5 |
 | flags | 6 | 0 | 1 | 0 |
 | footnote | 1 | 0 | 0 | 0 |
 | form_templates | 9 | 0 | 2 | 0 |
@@ -216,7 +216,7 @@ Messages are distinct within an area; the total counts each text once.
 | local_dates | 5 | 0 | 0 | 0 |
 | messages | 48 | 1 | 0 | 0 |
 | notifications | 12 | 0 | 0 | 0 |
-| oneboxes | 23 | 2 | 0 | 0 |
+| oneboxes | 23 | 1 | 0 | 0 |
 | pages | 17 | 0 | 0 | 0 |
 | permalinks | 11 | 0 | 0 | 0 |
 | polls | 30 | 0 | 0 | 6 |
@@ -253,7 +253,7 @@ Messages are distinct within an area; the total counts each text once.
 | theme_html | 1 | 0 | 0 | 1 |
 | themes | 27 | 0 | 0 | 21 |
 | topic_admin | 28 | 0 | 0 | 0 |
-| topic_links | 2 | 1 | 0 | 0 |
+| topic_links | 2 | 0 | 0 | 0 |
 | topic_og_image | 4 | 0 | 1 | 0 |
 | topic_print | 5 | 0 | 0 | 0 |
 | topics | 239 | 1 | 16 | 17 |
@@ -268,7 +268,7 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3856** | **73** | **290** | **130** |
+| **All** | **3856** | **69** | **290** | **130** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 
