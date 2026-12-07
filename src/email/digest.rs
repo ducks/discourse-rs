@@ -18,8 +18,6 @@ use crate::{AppError, Unsupported};
 const POPULAR_POST_SCORE: f64 = 75.0;
 /// `Notification.types[:liked]`
 const LIKED: i32 = 5;
-/// `User::MAX_UNREAD_NOTIFICATIONS`
-const MAX_UNREAD_NOTIFICATIONS: i64 = 99;
 
 /// What the caller asks of the mailer: the admin's preview gives a date
 /// (as the time it means and the text it was given in, which the digest
@@ -35,7 +33,6 @@ pub struct Options {
 #[derive(sqlx::FromRow)]
 struct Recipient {
     last_seen_at: Option<NaiveDateTime>,
-    seen_notification_id: i64,
     digest_attempted_at: Option<NaiveDateTime>,
     include_tl0_in_digests: Option<bool>,
     digest_after_minutes: Option<i32>,
@@ -485,7 +482,7 @@ pub async fn build(
         .ok_or(Unsupported("a user that vanished"))?;
     let guardian = crate::guardian::Guardian::for_user(&mut *conn, &session).await?;
     let user: Recipient = sqlx::query_as(
-        "SELECT u.last_seen_at, u.seen_notification_id::int8 AS seen_notification_id, s.digest_attempted_at, \
+        "SELECT u.last_seen_at, s.digest_attempted_at, \
                 o.include_tl0_in_digests, o.digest_after_minutes \
          FROM users u LEFT JOIN user_stats s ON s.user_id = u.id \
          LEFT JOIN user_options o ON o.user_id = u.id WHERE u.id = $1",
@@ -753,23 +750,11 @@ pub async fn build(
         value: new_topics_count,
         href: format!("{base_url}/new"),
     }];
-    let unread: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM (SELECT 1 FROM notifications n LEFT JOIN topics t ON t.id = n.topic_id \
-         WHERE t.deleted_at IS NULL AND n.high_priority = FALSE AND n.user_id = $1 \
-           AND n.id > $2 AND NOT read LIMIT $3) AS x",
-    )
-    .bind(user_id)
-    .bind(user.seen_notification_id)
-    .bind(MAX_UNREAD_NOTIFICATIONS)
-    .fetch_one(&mut *conn)
-    .await?;
-    let unread_high: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM notifications n LEFT JOIN topics t ON t.id = n.topic_id \
-         WHERE t.deleted_at IS NULL AND n.high_priority = TRUE AND n.user_id = $1 AND NOT read",
-    )
-    .bind(user_id)
-    .fetch_one(&mut *conn)
-    .await?;
+    // The counts through the Feed (eed278d3901).
+    let feed = crate::notifications::Feed::new(&mut *conn, s, &guardian, None).await?;
+    let feed_counts = feed.counts(&mut *conn).await?;
+    let unread = feed_counts.unseen_low_priority();
+    let unread_high = feed_counts.high_priority();
     if unread + unread_high > 0 {
         counts.push(Count {
             id: "unread_notifications",
@@ -779,16 +764,15 @@ pub async fn build(
         });
     }
     if counts.len() < 3 {
-        let likes: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM notifications n LEFT JOIN topics t ON t.id = n.topic_id \
-             WHERE t.deleted_at IS NULL AND n.notification_type = $3 AND n.user_id = $1 \
-               AND NOT read AND n.created_at > $2",
-        )
-        .bind(user_id)
-        .bind(since)
-        .bind(LIKED)
-        .fetch_one(&mut *conn)
-        .await?;
+        // unread_notifications_of_type(liked, since:)
+        let likes = feed
+            .count(
+                &mut *conn,
+                &[LIKED],
+                Some(crate::notifications::State::Unread),
+                Some(since),
+            )
+            .await?;
         if likes > 0 {
             counts.push(Count {
                 id: "likes_received",

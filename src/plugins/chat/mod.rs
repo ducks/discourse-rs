@@ -36,6 +36,7 @@ pub mod messages;
 pub mod modify;
 pub mod mover;
 pub mod new_message;
+pub mod notification_visibility;
 pub mod notify;
 pub mod page;
 pub mod pins;

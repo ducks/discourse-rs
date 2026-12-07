@@ -405,6 +405,27 @@ impl Guardian {
         settings: &SiteSettings,
         posts: &str,
     ) -> Result<Option<String>, GuardianError> {
+        let Some(posts_clause) = self.visible_posts_without_topic_check_clause(settings, posts)?
+        else {
+            return Ok(None);
+        };
+        let topics = self
+            .visible_topic_clause(&mut *conn, settings, false)
+            .await?
+            .unwrap_or_else(|| "TRUE".to_string());
+        Ok(Some(format!(
+            "{posts_clause} AND EXISTS (SELECT 1 FROM topics WHERE topics.id = {posts}.topic_id AND {topics})"
+        )))
+    }
+
+    /// `filter_visible_posts_without_topic_check(scope)` (eed278d3901): the
+    /// post type and post state rules of `filter_visible_posts`, the
+    /// topic left to the caller. None for admins, who are unfiltered.
+    pub fn visible_posts_without_topic_check_clause(
+        &self,
+        settings: &SiteSettings,
+        posts: &str,
+    ) -> Result<Option<String>, GuardianError> {
         if self.is_admin() {
             return Ok(None);
         }
@@ -430,13 +451,6 @@ impl Guardian {
                 None => format!("({rules})"),
             });
         }
-        let topics = self
-            .visible_topic_clause(&mut *conn, settings, false)
-            .await?
-            .unwrap_or_else(|| "TRUE".to_string());
-        clauses.push(format!(
-            "EXISTS (SELECT 1 FROM topics WHERE topics.id = {posts}.topic_id AND {topics})"
-        ));
         Ok(Some(clauses.join(" AND ")))
     }
 

@@ -200,7 +200,7 @@ pub async fn build(
         return Ok(None);
     }
     let channels = if allow_mentions {
-        let mentions = unread_mentions(conn, user_id).await?;
+        let mentions = unread_mentions(conn, s, &guardian, user_id).await?;
         messages_for(conn, ctx, &guardian, &mentions, false).await?
     } else {
         Vec::new()
@@ -624,11 +624,17 @@ async fn unread_messages(
 
 /// `#unread_mentions`: per followed, unmuted category channel, the first
 /// unread mention of the user in the last day not yet emailed (the
-/// membership marked emailed up to the last).
+/// membership marked emailed up to the last). Only the unread
+/// notifications the Feed shows count (eed278d3901, ee3689b8566).
 async fn unread_mentions(
     conn: &mut PgConnection,
+    settings: &crate::site_settings::SiteSettings,
+    guardian: &Guardian,
     user_id: i32,
 ) -> Result<Vec<(i64, i64)>, AppError> {
+    let unread = crate::notifications::Feed::new(&mut *conn, settings, guardian, None)
+        .await?
+        .notifications_sql(&[], Some(crate::notifications::State::Unread));
     let group_ids: Vec<i32> = sqlx::query_scalar(
         "SELECT groups.id FROM groups JOIN group_users ON group_users.group_id = groups.id \
          WHERE group_users.user_id = $1 AND groups.mentionable_level <> 0",
@@ -653,7 +659,7 @@ async fn unread_mentions(
            JOIN chat_messages ON chat_messages.chat_channel_id = chat_channels.id \
            JOIN chat_mentions ON chat_mentions.chat_message_id = chat_messages.id \
            JOIN chat_mention_notifications cmn ON cmn.chat_mention_id = chat_mentions.id \
-           JOIN notifications ON notifications.id = cmn.notification_id \
+           JOIN ({unread}) notifications ON notifications.id = cmn.notification_id \
            JOIN users ON users.id = chat_messages.user_id \
            WHERE uccm.user_id = $1 \
            AND NOT uccm.muted \
@@ -671,7 +677,6 @@ async fn unread_mentions(
              WHEN 'Chat::AllMention' THEN chat_channels.allow_channel_wide_mentions = true \
              {group_sql} END \
            ) \
-           AND NOT notifications.read \
            GROUP BY uccm.id \
          ) \
          UPDATE user_chat_channel_memberships uccm \

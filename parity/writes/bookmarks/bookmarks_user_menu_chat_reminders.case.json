@@ -1,5 +1,4 @@
 {
-  "not_yet": "9bc23cb71a5 (Discourse): Notification::Feed hides bookmark reminders whose bookmarkable the user can no longer see (here the chat message reminders), and the list pages by cursor over what it shows; the Feed's visibility query is not ported",
   "user": "user1",
   "setup": [
     "INSERT INTO direct_message_channels (id, \"group\", created_at, updated_at) VALUES (1, false, '2026-10-02 09:00:00', '2026-10-02 09:00:00')",

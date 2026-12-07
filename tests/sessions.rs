@@ -1087,14 +1087,11 @@ async fn notification_state_goes_live_to_its_user_only() {
     let data = &messages[0]["data"];
     assert_eq!(data["unread_notifications"], 0, "{data}");
     assert_eq!(data["all_unread_notifications_count"], 0, "{data}");
-    // Newest first, and the seed's notifications were marked read with it.
-    let recent = data["recent"].as_array().unwrap();
-    assert_eq!(recent[0], serde_json::json!([notification_id, true]));
-    assert!(recent.iter().all(|r| r[1] == true), "{data}");
-    assert_eq!(
-        data["last_notification"]["notification"]["id"],
-        notification_id
-    );
+    // Counts alone since eed278d3901 (no recent list, no last
+    // notification), and the mark read moved the seen id to the newest.
+    assert!(data.get("recent").is_none(), "{data}");
+    assert!(data.get("last_notification").is_none(), "{data}");
+    assert_eq!(data["seen_notification_id"], notification_id, "{data}");
     assert_eq!(poll["position"], messages[0]["id"]);
 
     // Nobody else holds the user's tag: not an anonymous viewer, not
@@ -1525,9 +1522,21 @@ async fn members_hear_their_notifications_on_every_page() {
     .unwrap();
 
     let mut conn = db.pool.acquire().await.unwrap();
-    let unread = discourse_rs::bus::all_unread_notifications_count(&mut conn, user_id)
+    let settings = discourse_rs::site_settings::SiteSettings::load(
+        &mut conn,
+        &app_state.site_setting_defs,
+        &app_state.config.globals,
+    )
+    .await
+    .unwrap();
+    let unread = discourse_rs::notifications::Feed::load(&mut conn, &settings, user_id)
         .await
-        .unwrap();
+        .unwrap()
+        .unwrap()
+        .counts(&mut conn)
+        .await
+        .unwrap()
+        .unseen(None);
     drop(conn);
     assert!(unread > 0);
     let badge = format!(

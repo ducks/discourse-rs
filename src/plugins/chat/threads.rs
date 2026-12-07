@@ -578,6 +578,12 @@ impl Context<'_> {
                 " AND chat_threads.id = ANY($3)"
             },
         );
+        // The unread mentions the Feed shows (eed278d3901).
+        let unread_mentions =
+            crate::notifications::Feed::new(&mut *self.conn, self.settings, self.guardian, None)
+                .await?
+                .notifications_sql(&[CHAT_MENTION], Some(crate::notifications::State::Unread));
+        let message_id = crate::notifications::feed::data_id("chat_message_id");
         let mut sql = format!(
             "WITH limited_memberships AS ( \
                SELECT memberships.thread_id, memberships.last_read_message_id, memberships.notification_level, \
@@ -604,10 +610,9 @@ impl Context<'_> {
                  AND EXISTS (SELECT 1 FROM chat_messages om WHERE om.id = lm.original_message_id AND om.deleted_at IS NULL) \
              ) unread_calc ON true \
              LEFT JOIN LATERAL ( \
-               SELECT COUNT(*) AS cnt FROM notifications n \
-               INNER JOIN chat_messages cm ON cm.id = (n.data::json->>'chat_message_id')::bigint \
-               WHERE n.user_id = $1 AND n.notification_type = {CHAT_MENTION} AND NOT n.read \
-                 AND cm.thread_id = lm.thread_id AND cm.deleted_at IS NULL \
+               SELECT COUNT(*) AS cnt FROM ({unread_mentions}) notifications \
+               INNER JOIN chat_messages cm ON cm.id = {message_id} \
+               WHERE cm.thread_id = lm.thread_id AND cm.deleted_at IS NULL \
                  AND cm.id > COALESCE(lm.last_read_message_id, 0) \
                  AND lm.threading_enabled AND NOT lm.channel_muted \
              ) mention_calc ON true"

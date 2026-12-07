@@ -29,6 +29,7 @@ pub mod footnote;
 pub mod gamification;
 pub mod graphviz;
 pub mod lazy_videos;
+pub mod live;
 pub mod local_dates;
 pub mod login_with_amazon;
 pub mod lti;

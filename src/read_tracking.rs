@@ -429,6 +429,8 @@ pub enum MarkRead {
 /// `NotificationsController#mark_read`
 pub async fn mark_read(
     conn: &mut PgConnection,
+    settings: &crate::site_settings::SiteSettings,
+    guardian: &crate::guardian::Guardian,
     user_id: i32,
     id: Option<i64>,
     dismiss_types: Option<&str>,
@@ -480,19 +482,12 @@ pub async fn mark_read(
     .bind(&types)
     .execute(&mut *conn)
     .await?;
-    // bump_last_seen_notification!: the newest visible notification past
-    // the last seen, by update_all and never backward (dc740ad0602).
-    sqlx::query(
-        "UPDATE users SET seen_notification_id = x.max_id \
-         FROM (SELECT MAX(n.id) AS max_id FROM notifications n LEFT JOIN topics t ON t.id = n.topic_id \
-               WHERE n.user_id = $1 AND (t.id IS NULL OR t.deleted_at IS NULL) \
-                 AND n.id > COALESCE((SELECT seen_notification_id FROM users WHERE id = $1), 0)) x \
-         WHERE users.id = $1 AND x.max_id IS NOT NULL \
-           AND COALESCE(users.seen_notification_id, 0) < x.max_id",
-    )
-    .bind(user_id)
-    .execute(&mut *conn)
-    .await?;
+    // bump_last_seen_notification!: the newest the Feed counts, by
+    // update_all and never backward (dc740ad0602, eed278d3901).
+    crate::notifications::Feed::new(&mut *conn, settings, guardian, None)
+        .await?
+        .bump_last_seen(&mut *conn)
+        .await?;
     Ok(MarkRead::Done)
 }
 

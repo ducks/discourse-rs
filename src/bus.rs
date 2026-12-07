@@ -141,64 +141,20 @@ pub async fn publish_notifications_state(
     if !live {
         return Ok(());
     }
-    let last = crate::notifications::last_visible(conn, settings, user_id).await?;
-    let recent: Vec<(i64, bool)> = sqlx::query_as(
-        "SELECT * FROM ( \
-           SELECT n.id, n.read FROM notifications n LEFT JOIN topics t ON n.topic_id = t.id \
-           WHERE t.deleted_at IS NULL AND n.high_priority AND n.user_id = $1 AND NOT read \
-           ORDER BY n.id DESC LIMIT 20) AS x \
-         UNION ALL \
-         SELECT * FROM ( \
-           SELECT n.id, n.read FROM notifications n LEFT JOIN topics t ON n.topic_id = t.id \
-           WHERE t.deleted_at IS NULL AND (n.high_priority = FALSE OR read) AND n.user_id = $1 \
-           ORDER BY n.id DESC LIMIT 20) AS y",
-    )
-    .bind(user_id)
-    .fetch_all(&mut *conn)
-    .await?;
-    // unread_notifications and all_unread_notifications_count stop at
-    // User::MAX_UNREAD_NOTIFICATIONS, grouped_unread_notifications reads at
-    // most MAX_UNREAD_BACKLOG.
-    let (unread, unread_high, all_unread, new_pms): (i64, i64, i64, i64) = sqlx::query_as(
-        "SELECT \
-           (SELECT COUNT(*) FROM (SELECT 1 FROM notifications n LEFT JOIN topics t ON t.id = n.topic_id \
-              WHERE t.deleted_at IS NULL AND n.high_priority = FALSE AND n.user_id = $1 \
-              AND n.id > $2 AND NOT read LIMIT 99) x), \
-           (SELECT COUNT(*) FROM notifications n LEFT JOIN topics t ON t.id = n.topic_id \
-              WHERE t.deleted_at IS NULL AND n.high_priority = TRUE AND n.user_id = $1 AND NOT read), \
-           (SELECT COUNT(*) FROM (SELECT 1 FROM notifications n LEFT JOIN topics t ON t.id = n.topic_id \
-              WHERE t.deleted_at IS NULL AND n.user_id = $1 AND n.id > $2 AND NOT read LIMIT 99) x), \
-           (SELECT COUNT(*) FROM notifications WHERE user_id = $1 AND id > $2 AND NOT read \
-              AND notification_type = 6)",
-    )
-    .bind(user_id)
-    .bind(seen)
-    .fetch_one(&mut *conn)
-    .await?;
-    let grouped: Vec<(i32, i64)> = sqlx::query_as(
-        "SELECT x.notification_type, COUNT(*) FROM (SELECT n.notification_type FROM notifications n \
-         LEFT JOIN topics t ON t.id = n.topic_id WHERE t.deleted_at IS NULL AND n.user_id = $1 \
-         AND NOT n.read LIMIT 400) x GROUP BY x.notification_type ORDER BY x.notification_type",
-    )
-    .bind(user_id)
-    .fetch_all(&mut *conn)
-    .await?;
-    let grouped: Map<String, Value> = grouped
-        .into_iter()
-        .map(|(t, c)| (t.to_string(), json!(c)))
-        .collect();
+    // notifications_state (eed278d3901): the counts through the Feed.
+    let Some(feed) = crate::notifications::Feed::load(&mut *conn, settings, user_id).await? else {
+        return Ok(());
+    };
+    let counts = feed.counts(&mut *conn).await?;
     let payload = json!({
-        "unread_notifications": unread,
-        "unread_high_priority_notifications": unread_high,
+        "unread_notifications": counts.unseen_low_priority(),
+        "unread_high_priority_notifications": counts.high_priority(),
         "read_first_notification": seen != 0 || skip_new_user_tips,
-        // as_json with the serializer's root.
-        "last_notification": last.map(|n| json!({ "notification": n })),
-        "recent": recent.into_iter().map(|(id, read)| json!([id, read])).collect::<Vec<_>>(),
         "seen_notification_id": seen,
-        "all_unread_notifications_count": all_unread,
-        "grouped_unread_notifications": grouped,
-        "available_notification_types": crate::notifications::available_types(&mut *conn, user_id).await?,
-        "new_personal_messages_notifications_count": new_pms,
+        "all_unread_notifications_count": counts.unseen(None),
+        "grouped_unread_notifications": counts.grouped(),
+        "available_notification_types": feed.types(&mut *conn, &counts).await?,
+        "new_personal_messages_notifications_count": counts.new_personal_messages(),
     });
     bus.publish(
         conn,
@@ -559,21 +515,4 @@ pub async fn publish_notification_alert(
 /// /bus/events and /bus/poll.
 pub async fn page_position(bus: &pg_bus::Bus) -> Result<String, AppError> {
     Ok(bus.now().await?.to_string())
-}
-
-/// `User#all_unread_notifications_count`: unread notifications newer than
-/// the last one the user saw, at most 99 (as in the published state).
-pub async fn all_unread_notifications_count(
-    conn: &mut PgConnection,
-    user_id: i32,
-) -> Result<i64, AppError> {
-    Ok(sqlx::query_scalar(
-        "SELECT COUNT(*) FROM (SELECT 1 FROM notifications n LEFT JOIN topics t ON t.id = n.topic_id \
-           WHERE t.deleted_at IS NULL AND n.user_id = $1 \
-             AND n.id > (SELECT seen_notification_id FROM users WHERE id = $1) \
-             AND NOT read LIMIT 99) x",
-    )
-    .bind(user_id)
-    .fetch_one(&mut *conn)
-    .await?)
 }

@@ -40,14 +40,11 @@ impl Badge {
         let Some(user_id) = guardian.user_id() else {
             return Ok(Badge::default());
         };
-        let new_pms: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM notifications WHERE user_id = $1 \
-               AND id > (SELECT seen_notification_id FROM users WHERE id = $1) \
-               AND NOT read AND notification_type = 6",
-        )
-        .bind(user_id)
-        .fetch_one(&mut *conn)
-        .await?;
+        // The counts through the Feed (eed278d3901).
+        let counts = crate::notifications::Feed::new(&mut *conn, settings, guardian, None)
+            .await?
+            .counts(&mut *conn)
+            .await?;
         let unseen_reviewables = if guardian.is_staff() {
             if settings.get("enable_category_group_moderation")?.truthy() {
                 return Err(crate::Unsupported(
@@ -63,9 +60,9 @@ impl Badge {
         };
         Ok(Badge {
             do_not_disturb_until: crate::do_not_disturb::until(&mut *conn, user_id).await?,
-            new_pms,
+            new_pms: counts.new_personal_messages(),
             unseen_reviewables,
-            all_unread: crate::bus::all_unread_notifications_count(&mut *conn, user_id).await?,
+            all_unread: counts.unseen(None),
         })
     }
 
