@@ -241,12 +241,20 @@ pub async fn mark_read(
         .map(|v| crate::ruby::to_i(&v));
     let dismiss_types = p.get("dismiss_types").and_then(params::scalar);
     let mut tx = state.pool.begin().await?;
+    let settings =
+        SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals).await?;
     Ok(
-        match read_tracking::mark_read(&mut tx, user_id, id, dismiss_types.as_deref()).await? {
+        match read_tracking::mark_read(
+            &mut tx,
+            &settings,
+            &guardian,
+            user_id,
+            id,
+            dismiss_types.as_deref(),
+        )
+        .await?
+        {
             MarkRead::Done => {
-                let settings =
-                    SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals)
-                        .await?;
                 crate::bus::publish_notifications_state(&state.bus, &mut tx, &settings, user_id)
                     .await?;
                 tx.commit().await?;

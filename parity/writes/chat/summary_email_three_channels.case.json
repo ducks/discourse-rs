@@ -1,5 +1,4 @@
 {
-  "not_yet": "ee3689b8566, eed278d3901 (Discourse): chat summary emails count only the unread mention notifications Notification::Feed shows, and chat's notification visibility rule hides a chat_mention whose data names no channel the user can access (this case's notifications have empty data); Notification::Feed is not ported",
   "user": null,
   "setup": [
     "INSERT INTO direct_message_channels (id, \"group\", created_at, updated_at) VALUES (4, true, now() - interval '1 day', now() - interval '1 day')",

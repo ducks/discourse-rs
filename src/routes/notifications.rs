@@ -142,6 +142,8 @@ pub async fn index(
 
 /// `Notification.types[:group_message_summary]`
 const GROUP_MESSAGE_SUMMARY: i32 = 16;
+/// `Notification.types[:private_message]`
+const PRIVATE_MESSAGE: i32 = 6;
 
 /// GET /notifications/totals (NotificationsController#totals):
 /// UserNotificationTotalSerializer for the current user, with chat's
@@ -159,14 +161,20 @@ pub async fn totals(
     let viewer = guardian.user().expect("authenticated");
     let user_id = viewer.id;
     let badge = crate::header_badge::Badge::load(&mut conn, &settings, &guardian).await?;
+    // The counts through the Feed (eed278d3901).
+    let feed = notifications::Feed::new(&mut conn, &settings, &guardian, None).await?;
+    let counts = feed.counts(&mut conn).await?;
     let mut out = Map::new();
     out.insert("username".into(), json!(viewer.username));
     out.insert(
         "unread_notifications".into(),
-        json!(badge.all_unread - badge.new_pms),
+        json!(counts.unseen(Some(PRIVATE_MESSAGE))),
     );
     if guardian.in_setting_groups(&settings, "personal_message_enabled_groups")? {
-        out.insert("unread_personal_messages".into(), json!(badge.new_pms));
+        out.insert(
+            "unread_personal_messages".into(),
+            json!(counts.new_personal_messages()),
+        );
     }
     if guardian.is_staff() {
         out.insert("unseen_reviewables".into(), json!(badge.unseen_reviewables));
@@ -175,13 +183,11 @@ pub async fn totals(
         .await?
         .unwrap_or_default();
     out.insert("topic_tracking".into(), tracking.report_totals());
-    // group_inboxes: the unread group message summaries' data.
-    let data: Vec<Option<String>> = sqlx::query_scalar(
-        "SELECT data FROM notifications WHERE user_id = $1 AND NOT read \
-           AND notification_type = $2 ORDER BY id",
-    )
-    .bind(user_id)
-    .bind(GROUP_MESSAGE_SUMMARY)
+    // group_inboxes: the unread group message summaries the Feed shows.
+    let data: Vec<Option<String>> = sqlx::query_scalar(&format!(
+        "SELECT notifications.data FROM notifications WHERE {} ORDER BY notifications.id",
+        feed.condition(&[GROUP_MESSAGE_SUMMARY], Some(notifications::State::Unread))
+    ))
     .fetch_all(&mut *conn)
     .await?;
     let mut inboxes = Vec::new();

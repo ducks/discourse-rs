@@ -265,7 +265,14 @@ impl Context<'_> {
         if channel_ids.is_empty() {
             return Ok(out);
         }
-        let rows: Vec<(i64, i64, i64, i64)> = sqlx::query_as(
+        // The unread mentions the Feed shows (eed278d3901).
+        let unread_mentions =
+            crate::notifications::Feed::new(&mut *self.conn, self.settings, self.guardian, None)
+                .await?
+                .notifications_sql(&[29], Some(crate::notifications::State::Unread));
+        let message_id = crate::notifications::feed::data_id("chat_message_id");
+        let channel_id = crate::notifications::feed::data_id("chat_channel_id");
+        let rows: Vec<(i64, i64, i64, i64)> = sqlx::query_as(&format!(
             "WITH limited_channels AS ( \
                SELECT memberships.chat_channel_id, memberships.last_read_message_id, memberships.muted, \
                       chat_channels.threading_enabled \
@@ -292,12 +299,11 @@ impl Context<'_> {
                            AND cm.id > COALESCE(lc.last_read_message_id, 0) AND cm.user_id != $1) AS cnt \
              ) unread_calc ON true \
              LEFT JOIN LATERAL ( \
-               SELECT COUNT(*) AS cnt FROM notifications n \
-               INNER JOIN chat_messages cm ON cm.id = (n.data::json->>'chat_message_id')::bigint \
+               SELECT COUNT(*) AS cnt FROM ({unread_mentions}) notifications \
+               INNER JOIN chat_messages cm ON cm.id = {message_id} \
                LEFT JOIN chat_threads ct ON ct.id = cm.thread_id \
                LEFT JOIN user_chat_thread_memberships uctm ON uctm.thread_id = cm.thread_id AND uctm.user_id = $1 \
-               WHERE n.user_id = $1 AND n.notification_type = 29 AND NOT n.read \
-                 AND (n.data::json->>'chat_channel_id')::bigint = lc.chat_channel_id \
+               WHERE {channel_id} = lc.chat_channel_id \
                  AND (((cm.thread_id IS NULL OR cm.id = ct.original_message_id \
                          OR (NOT lc.threading_enabled AND NOT ct.force)) \
                        AND cm.id > COALESCE(lc.last_read_message_id, 0)) \
@@ -318,8 +324,8 @@ impl Context<'_> {
              LEFT JOIN user_chat_channel_memberships ON user_chat_channel_memberships.chat_channel_id = chat_channels.id \
                AND user_chat_channel_memberships.user_id = $1 \
              WHERE chat_channels.id = ANY($2) AND user_chat_channel_memberships.id IS NULL \
-             GROUP BY chat_channels.id",
-        )
+             GROUP BY chat_channels.id"
+        ))
         .bind(user_id)
         .bind(channel_ids)
         .fetch_all(&mut *self.conn)

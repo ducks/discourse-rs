@@ -145,5 +145,9 @@ pub async fn user_menu(
     }
     .user_menu(viewer.id)
     .await?;
+    if !crate::readonly::mode(&mut conn).await?.readonly {
+        crate::bus::publish_notifications_state(&state.bus, &mut conn, &settings, viewer.id)
+            .await?;
+    }
     Ok(no_store(doc))
 }

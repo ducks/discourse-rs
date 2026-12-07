@@ -1,10 +1,10 @@
-//! Port of NotificationsController#index, Notification.prioritized_list,
-//! the accessible-topic and disabled-badge filters, and
-//! NotificationSerializer.
+//! Port of NotificationsController#index over Notification::Feed (feed.rs),
+//! and NotificationSerializer.
 
 pub mod create;
 pub mod desktop;
 pub mod emailer;
+pub mod feed;
 pub mod schedule;
 
 use chrono::NaiveDateTime;
@@ -13,9 +13,12 @@ use sqlx::PgConnection;
 
 use crate::Unsupported;
 use crate::guardian::{Guardian, GuardianError};
+use crate::session::current::SessionUser;
 use crate::site_settings::{SettingError, SiteSettings};
 use crate::topic_list::time_json;
 use crate::url::{UrlError, Urls};
+
+pub use feed::{Feed, State};
 
 /// `Notification.types`
 pub const TYPES: &[(&str, i32)] = &[
@@ -71,9 +74,7 @@ pub const TYPES: &[(&str, i32)] = &[
     ("live_invitation", 1000),
 ];
 
-const MENTIONED: i32 = 1;
-const GRANTED_BADGE: i32 = 12;
-/// `Notification.like_types`
+/// `Notification.like_types`, written in.
 const LIKE_TYPES: &str = "5,19,25";
 
 #[derive(Debug)]
@@ -84,6 +85,8 @@ pub enum NotificationsError {
     /// The pending reviewables' list (crate::reviewables::user_menu_list).
     Review(crate::AppError),
     Url(UrlError),
+    /// The Feed's visibility query (feed.rs) and the plugin rules in it.
+    Feed(crate::AppError),
 }
 
 impl std::fmt::Display for NotificationsError {
@@ -94,6 +97,7 @@ impl std::fmt::Display for NotificationsError {
             NotificationsError::Unsupported(e) => e.fmt(f),
             NotificationsError::Review(e) => e.fmt(f),
             NotificationsError::Url(e) => e.fmt(f),
+            NotificationsError::Feed(e) => e.fmt(f),
         }
     }
 }
@@ -224,85 +228,40 @@ impl Notifications<'_> {
         }
     }
 
-    /// `Notification.prioritized_list` + the bump of `seen_notification_id`.
+    /// The Feed of `user_id`, which is the guardian's user or, for the
+    /// paged list, the one an admin reads (`viewer:`).
+    async fn feed(&mut self, user_id: i32) -> Result<Feed, NotificationsError> {
+        if self.guardian.user_id() == Some(user_id) {
+            return Feed::new(&mut *self.conn, self.settings, self.guardian, None)
+                .await
+                .map_err(NotificationsError::Feed);
+        }
+        let Some(user) = SessionUser::load(&mut *self.conn, user_id).await? else {
+            return Err(Unsupported("notifications of a user that is gone").into());
+        };
+        let owner = Guardian::for_user(&mut *self.conn, &user).await?;
+        Feed::new(&mut *self.conn, self.settings, &owner, Some(self.guardian))
+            .await
+            .map_err(NotificationsError::Feed)
+    }
+
+    /// `notification_feed.menu(limit:, types:)` + the bump of
+    /// `seen_notification_id`.
     async fn recent(
         &mut self,
         user_id: i32,
         q: &Query,
     ) -> Result<(Value, bool), NotificationsError> {
-        let has_option: bool =
-            sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM user_options WHERE user_id = $1)")
-                .bind(user_id)
-                .fetch_one(&mut *self.conn)
-                .await?;
-        let rows: Vec<Row> = if !has_option {
-            Vec::new()
-        } else {
-            let never_likes: bool = sqlx::query_scalar(
-                "SELECT like_notification_frequency = 3 FROM user_options WHERE user_id = $1",
-            )
-            .bind(user_id)
-            .fetch_one(&mut *self.conn)
-            .await?;
-            let (types, order) = if !q.types.is_empty() {
-                (
-                    " AND notifications.notification_type = ANY($3::int[])".to_string(),
-                    "NOT notifications.read DESC".to_string(),
-                )
-            } else if never_likes {
-                (
-                    " AND notifications.notification_type <> 5 AND notifications.notification_type <> 19 \
-                     AND notifications.notification_type <> 25"
-                        .to_string(),
-                    format!("NOT notifications.read AND notifications.notification_type NOT IN ({LIKE_TYPES}) DESC"),
-                )
-            } else {
-                (
-                    String::new(),
-                    format!(
-                        "NOT notifications.read AND notifications.notification_type NOT IN ({LIKE_TYPES}) DESC"
-                    ),
-                )
-            };
-            sqlx::query_as(&format!(
-                "SELECT {COLUMNS} FROM notifications LEFT JOIN topics ON notifications.topic_id = topics.id \
-                 WHERE notifications.user_id = $1 AND (topics.id IS NULL OR topics.deleted_at IS NULL) \
-                 AND (cardinality($3::int[]) = 0 OR TRUE){types} \
-                 ORDER BY notifications.high_priority AND NOT notifications.read DESC, {order}, \
-                          notifications.created_at DESC, notifications.id DESC LIMIT $2"
-            ))
-            .bind(user_id)
-            .bind(q.limit)
-            .bind(&q.types)
-            .fetch_all(&mut *self.conn)
-            .await?
-        };
-        // bump_last_seen_notification!: the newest visible notification,
-        // before the in-memory filters.
+        let feed = self.feed(user_id).await?;
+        let mut rows = self.menu(&feed, &q.types, None, q.limit).await?;
+        // bump_last_seen_notification!: the newest counted notification.
         let mut bumped = false;
         if !rows.is_empty() && !q.silent {
-            let max: Option<i64> = sqlx::query_scalar(
-                "SELECT MAX(notifications.id) FROM notifications LEFT JOIN topics ON notifications.topic_id = topics.id \
-                 WHERE notifications.user_id = $1 AND (topics.id IS NULL OR topics.deleted_at IS NULL) \
-                 AND notifications.id > (SELECT seen_notification_id FROM users WHERE id = $1)",
-            )
-            .bind(user_id)
-            .fetch_one(&mut *self.conn)
-            .await?;
-            if let Some(max) = max {
-                // update_all, never backward (dc740ad0602).
-                sqlx::query(
-                    "UPDATE users SET seen_notification_id = $2 \
-                     WHERE id = $1 AND COALESCE(seen_notification_id, 0) < $2",
-                )
-                .bind(user_id)
-                .bind(max)
-                .execute(&mut *self.conn)
-                .await?;
-                bumped = true;
-            }
+            bumped = feed
+                .bump_last_seen(&mut *self.conn)
+                .await
+                .map_err(NotificationsError::Feed)?;
         }
-        let mut rows = self.post_filter(rows).await?;
         self.populate_acting_user(&mut rows).await?;
         let seen: i64 = sqlx::query_scalar("SELECT seen_notification_id FROM users WHERE id = $1")
             .bind(user_id)
@@ -323,6 +282,35 @@ impl Notifications<'_> {
         Ok((Value::Object(out), bumped))
     }
 
+    /// `Feed#menu(limit:, types:, state:)`: the visible ones, unread high
+    /// priority first, then unread (likes after the rest when no types
+    /// are asked for), newest first.
+    async fn menu(
+        &mut self,
+        feed: &Feed,
+        types: &[i32],
+        state: Option<State>,
+        limit: i64,
+    ) -> Result<Vec<Row>, NotificationsError> {
+        let unread_first = if types.is_empty() {
+            format!(
+                "NOT notifications.read AND notifications.notification_type NOT IN ({LIKE_TYPES}) DESC"
+            )
+        } else {
+            "NOT notifications.read DESC".to_string()
+        };
+        Ok(sqlx::query_as(&format!(
+            "SELECT {COLUMNS} FROM notifications LEFT JOIN topics ON notifications.topic_id = topics.id \
+             WHERE {} \
+             ORDER BY notifications.high_priority AND NOT notifications.read DESC, {unread_first}, \
+                      notifications.created_at DESC, notifications.id DESC LIMIT $1",
+            feed.condition(types, state)
+        ))
+        .bind(limit)
+        .fetch_all(&mut *self.conn)
+        .await?)
+    }
+
     /// The paged branch (`Notification::Feed#page`, 60dd0764641): newest
     /// first, after the cursor, one more fetched than the page to tell
     /// whether a next page exists.
@@ -332,27 +320,17 @@ impl Notifications<'_> {
         username: &str,
         q: &Query,
     ) -> Result<Value, NotificationsError> {
-        let state = match q.filter.as_deref() {
-            Some("read") => Some("read"),
-            Some("unread") => Some("unread"),
-            _ => None,
-        };
-        let read = match state {
-            Some("read") => " AND notifications.read = TRUE",
-            Some(_) => " AND notifications.read = FALSE",
-            None => "",
-        };
+        let state = State::from_param(q.filter.as_deref());
+        let feed = self.feed(user_id).await?;
         let (before_at, before_id) = q.before.unzip();
         let rows: Vec<Row> = sqlx::query_as(&format!(
             "SELECT {COLUMNS} FROM notifications LEFT JOIN topics ON notifications.topic_id = topics.id \
-             WHERE notifications.user_id = $1 AND (topics.id IS NULL OR topics.deleted_at IS NULL){read} \
-               AND (cardinality($3::int[]) = 0 OR notifications.notification_type = ANY($3)) \
-               AND ($4::timestamp IS NULL OR (notifications.created_at, notifications.id) < ($4, $5)) \
-             ORDER BY notifications.created_at DESC, notifications.id DESC LIMIT $2"
+             WHERE {} \
+               AND ($2::timestamp IS NULL OR (notifications.created_at, notifications.id) < ($2, $3)) \
+             ORDER BY notifications.created_at DESC, notifications.id DESC LIMIT $1",
+            feed.condition(&q.types, state)
         ))
-        .bind(user_id)
         .bind(q.limit + 1)
-        .bind(&q.types)
         .bind(before_at)
         .bind(before_id)
         .fetch_all(&mut *self.conn)
@@ -360,8 +338,7 @@ impl Notifications<'_> {
         let limit = usize::try_from(q.limit).unwrap_or(0);
         let cursor = (limit > 0 && rows.len() > limit)
             .then(|| (rows[limit - 1].created_at, rows[limit - 1].id));
-        let rows: Vec<Row> = rows.into_iter().take(limit).collect();
-        let mut rows = self.post_filter(rows).await?;
+        let mut rows: Vec<Row> = rows.into_iter().take(limit).collect();
         self.populate_acting_user(&mut rows).await?;
         let seen: i64 = sqlx::query_scalar("SELECT seen_notification_id FROM users WHERE id = $1")
             .bind(user_id)
@@ -384,7 +361,7 @@ impl Notifications<'_> {
                 ("username", username.to_string()),
             ];
             if let Some(f) = state {
-                pairs.push(("filter", f.to_string()));
+                pairs.push(("filter", f.name().to_string()));
             }
             if let Some(t) = &q.filter_by_types {
                 pairs.push(("filter_by_types", t.clone()));
@@ -406,193 +383,24 @@ impl Notifications<'_> {
         Ok(Value::Object(out))
     }
 
-    /// `Notification.for_user_menu(user_id, limit:).unread.where(notification_type:)`,
-    /// serialized. The user-menu endpoints filter these by what `data`
-    /// points at before returning them, so each comes back on its own.
-    pub async fn unread_for_user_menu(
-        &mut self,
-        user_id: i32,
-        notification_type: i32,
-        limit: i64,
-    ) -> Result<Vec<Value>, NotificationsError> {
-        self.for_user_menu(user_id, &[notification_type], false, limit)
-            .await
-    }
-
-    /// `Notification.for_user_menu(user_id, limit:).where(read:,
-    /// notification_type: types)`, serialized, unfiltered.
+    /// `current_user.notification_feed.menu(limit:, types:, state:)` for
+    /// the guardian's user, serialized: the user menu's tabs.
     pub async fn for_user_menu(
         &mut self,
-        user_id: i32,
         types: &[i32],
-        read: bool,
+        state: State,
         limit: i64,
     ) -> Result<Vec<Value>, NotificationsError> {
-        let mut rows: Vec<Row> = sqlx::query_as(&format!(
-            "SELECT {COLUMNS} FROM notifications LEFT JOIN topics ON notifications.topic_id = topics.id \
-             WHERE notifications.user_id = $1 AND (topics.id IS NULL OR topics.deleted_at IS NULL) \
-             AND notifications.read = $4 AND notifications.notification_type = ANY($2) \
-             ORDER BY notifications.high_priority AND NOT notifications.read DESC, NOT notifications.read DESC, \
-                      notifications.created_at DESC, notifications.id DESC LIMIT $3"
-        ))
-        .bind(user_id)
-        .bind(types)
-        .bind(limit)
-        .bind(read)
-        .fetch_all(&mut *self.conn)
-        .await?;
+        let Some(user_id) = self.guardian.user_id() else {
+            return Ok(Vec::new());
+        };
+        let feed = self.feed(user_id).await?;
+        let mut rows = self.menu(&feed, types, Some(state), limit).await?;
         self.populate_acting_user(&mut rows).await?;
         match self.serialize(&rows)? {
             Value::Array(items) => Ok(items),
             _ => Ok(Vec::new()),
         }
-    }
-
-    /// `Notification.filter_inaccessible_topic_notifications` on serialized
-    /// notifications: the ones whose topic the guardian can't see go.
-    pub async fn filter_inaccessible_topics(
-        &mut self,
-        items: Vec<Value>,
-    ) -> Result<Vec<Value>, NotificationsError> {
-        let mut topic_ids: Vec<i32> = Vec::new();
-        for n in &items {
-            if let Some(id) = n["topic_id"].as_i64().map(|id| id as i32)
-                && !topic_ids.contains(&id)
-            {
-                topic_ids.push(id);
-            }
-        }
-        let accessible = self
-            .guardian
-            .can_see_topic_ids(&mut *self.conn, self.settings, &topic_ids)
-            .await?;
-        Ok(items
-            .into_iter()
-            .filter(|n| {
-                n["topic_id"]
-                    .as_i64()
-                    .is_none_or(|id| accessible.contains(&(id as i32)))
-            })
-            .collect())
-    }
-
-    /// `Notification.filter_inaccessible_reviewable_notifications`: the
-    /// review note mentions (b1a0af17849) of reviewables the viewer can't
-    /// see in the queue are left out.
-    async fn filter_inaccessible_reviewables(
-        &mut self,
-        rows: &mut Vec<Row>,
-    ) -> Result<(), NotificationsError> {
-        // reviewable_mention?: a mention whose data names a reviewable
-        // (data_hash[:reviewable_id].to_i).
-        let reviewable_id = |r: &Row| -> Option<i64> {
-            if r.notification_type != MENTIONED {
-                return None;
-            }
-            let data: Value = serde_json::from_str(&r.data).ok()?;
-            match data.get("reviewable_id")? {
-                Value::Number(n) => n.as_i64(),
-                Value::String(s) if !crate::ruby::is_blank(s) => Some(crate::ruby::to_i(s)),
-                _ => None,
-            }
-        };
-        let mut ids: Vec<i64> = Vec::new();
-        for r in rows.iter() {
-            if let Some(id) = reviewable_id(r)
-                && !ids.contains(&id)
-            {
-                ids.push(id);
-            }
-        }
-        if ids.is_empty() {
-            return Ok(());
-        }
-        // guardian.can_see_review_queue?
-        let accessible: Vec<i64> = if self.guardian.is_staff() {
-            let (joins, clause) = match crate::reviewables::viewable_by(
-                &mut *self.conn,
-                self.settings,
-                self.guardian,
-            )
-            .await?
-            {
-                Some(v) => (v.joins, v.clause),
-                None => ("", "TRUE".to_string()),
-            };
-            sqlx::query_scalar(&format!(
-                "SELECT reviewables.id FROM reviewables{joins} \
-                 WHERE reviewables.id = ANY($1) AND {clause}"
-            ))
-            .bind(&ids)
-            .fetch_all(&mut *self.conn)
-            .await?
-        } else if self
-            .settings
-            .get("enable_category_group_moderation")?
-            .truthy()
-        {
-            return Err(Unsupported("review note mentions for category group moderators").into());
-        } else {
-            Vec::new()
-        };
-        rows.retain(|r| reviewable_id(r).is_none_or(|id| accessible.contains(&id)));
-        Ok(())
-    }
-
-    /// `filter_inaccessible_topic_notifications` then
-    /// `filter_disabled_badge_notifications`.
-    async fn post_filter(&mut self, rows: Vec<Row>) -> Result<Vec<Row>, NotificationsError> {
-        let mut topic_ids: Vec<i32> = Vec::new();
-        for r in &rows {
-            if let Some(id) = r.topic_id
-                && !topic_ids.contains(&id)
-            {
-                topic_ids.push(id);
-            }
-        }
-        let accessible = self
-            .guardian
-            .can_see_topic_ids(&mut *self.conn, self.settings, &topic_ids)
-            .await?;
-        let mut rows: Vec<Row> = rows
-            .into_iter()
-            .filter(|r| r.topic_id.is_none_or(|id| accessible.contains(&id)))
-            .collect();
-        self.filter_inaccessible_reviewables(&mut rows).await?;
-        if rows.is_empty() {
-            return Ok(rows);
-        }
-        if !self.settings.get("enable_badges")?.truthy() {
-            rows.retain(|r| r.notification_type != GRANTED_BADGE);
-            return Ok(rows);
-        }
-        let badge_ids: Vec<i64> = rows
-            .iter()
-            .filter(|r| r.notification_type == GRANTED_BADGE)
-            .filter_map(|r| {
-                serde_json::from_str::<Value>(&r.data)
-                    .ok()?
-                    .get("badge_id")?
-                    .as_i64()
-            })
-            .collect();
-        if badge_ids.is_empty() {
-            return Ok(rows);
-        }
-        let enabled: Vec<i64> = sqlx::query_scalar(
-            "SELECT id::bigint FROM badges WHERE id = ANY($1::bigint[]) AND enabled",
-        )
-        .bind(&badge_ids)
-        .fetch_all(&mut *self.conn)
-        .await?;
-        rows.retain(|r| {
-            r.notification_type != GRANTED_BADGE
-                || serde_json::from_str::<Value>(&r.data)
-                    .ok()
-                    .and_then(|d| d.get("badge_id")?.as_i64())
-                    .is_some_and(|id| enabled.contains(&id))
-        });
-        Ok(rows)
     }
 
     /// `Notification.populate_acting_user`: with avatars in the user menu
@@ -693,48 +501,6 @@ impl Notifications<'_> {
     fn serialize(&self, rows: &[Row]) -> Result<Value, NotificationsError> {
         serialize(self.settings, rows)
     }
-}
-
-/// `User#available_notification_types` (Discourse eafa0d1225a): the types of
-/// the user's visible notifications, read or not, which the user menu
-/// shows filters for. `distinct.pluck` without ORDER BY, so in the order
-/// the database hands them back.
-pub async fn available_types(
-    conn: &mut PgConnection,
-    user_id: i32,
-) -> Result<Vec<i32>, sqlx::Error> {
-    sqlx::query_scalar(
-        "SELECT DISTINCT notifications.notification_type FROM notifications \
-         LEFT JOIN topics ON notifications.topic_id = topics.id \
-         WHERE notifications.user_id = $1 AND (topics.id IS NULL OR topics.deleted_at IS NULL)",
-    )
-    .bind(user_id)
-    .fetch_all(conn)
-    .await
-}
-
-/// `notifications.visible.order("notifications.created_at desc").first`,
-/// serialized: the last notification in the published notification state.
-pub async fn last_visible(
-    conn: &mut PgConnection,
-    settings: &SiteSettings,
-    user_id: i32,
-) -> Result<Option<Value>, NotificationsError> {
-    let row: Option<Row> = sqlx::query_as(&format!(
-        "SELECT {COLUMNS} FROM notifications LEFT JOIN topics ON notifications.topic_id = topics.id \
-         WHERE notifications.user_id = $1 AND (topics.id IS NULL OR topics.deleted_at IS NULL) \
-         ORDER BY notifications.created_at DESC LIMIT 1"
-    ))
-    .bind(user_id)
-    .fetch_optional(&mut *conn)
-    .await?;
-    Ok(match row {
-        Some(row) => match serialize(settings, &[row])? {
-            Value::Array(mut items) => items.pop(),
-            _ => None,
-        },
-        None => None,
-    })
 }
 
 /// NotificationSerializer for one notification, its topic as the

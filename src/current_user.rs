@@ -325,37 +325,25 @@ pub async fn serialize(
         )?),
     );
 
-    // Notification counters.
+    // Notification counters, through the Feed (eed278d3901).
     let seen = row.seen_notification_id;
-    let unread: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM (SELECT 1 FROM notifications n LEFT JOIN topics t ON t.id = n.topic_id \
-         WHERE t.deleted_at IS NULL AND n.high_priority = FALSE AND n.user_id = $1 AND n.id > $2 AND NOT read LIMIT 99) x",
-    )
-    .bind(uid)
-    .bind(seen)
-    .fetch_one(&mut *conn)
-    .await?;
-    let unread_high: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM notifications n LEFT JOIN topics t ON t.id = n.topic_id \
-         WHERE t.deleted_at IS NULL AND n.high_priority = TRUE AND n.user_id = $1 AND NOT read",
-    )
-    .bind(uid)
-    .fetch_one(&mut *conn)
-    .await?;
-    let all_unread: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM (SELECT 1 FROM notifications n LEFT JOIN topics t ON t.id = n.topic_id \
-         WHERE t.deleted_at IS NULL AND n.user_id = $1 AND n.id > $2 AND NOT read LIMIT 99) x",
-    )
-    .bind(uid)
-    .bind(seen)
-    .fetch_one(&mut *conn)
-    .await?;
-    out.insert("unread_notifications".into(), json!(unread));
+    let feed = {
+        let full = crate::guardian::Guardian::for_user(&mut *conn, user).await?;
+        crate::notifications::Feed::new(&mut *conn, settings, &full, None).await?
+    };
+    let counts = feed.counts(&mut *conn).await?;
+    out.insert(
+        "unread_notifications".into(),
+        json!(counts.unseen_low_priority()),
+    );
     out.insert(
         "unread_high_priority_notifications".into(),
-        json!(unread_high),
+        json!(counts.high_priority()),
     );
-    out.insert("all_unread_notifications_count".into(), json!(all_unread));
+    out.insert(
+        "all_unread_notifications_count".into(),
+        json!(counts.unseen(None)),
+    );
     out.insert(
         "read_first_notification".into(),
         json!(seen != 0 || row.skip_new_user_tips),
@@ -572,16 +560,9 @@ pub async fn serialize(
         "unseen_reviewable_count".into(),
         json!(unseen_reviewable_count),
     );
-    let new_pms: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM notifications WHERE user_id = $1 AND id > $2 AND NOT read AND notification_type = 6",
-    )
-    .bind(uid)
-    .bind(seen)
-    .fetch_one(&mut *conn)
-    .await?;
     out.insert(
         "new_personal_messages_notifications_count".into(),
-        json!(new_pms),
+        json!(counts.new_personal_messages()),
     );
     out.insert("read_faq".into(), json!(row.read_faq));
     // The user as loaded with the session: the last seen update the
@@ -746,25 +727,13 @@ pub async fn serialize(
     out.insert("can_review".into(), json!(g.is_staff()));
     out.insert("draft_count".into(), json!(row.draft_count));
     out.insert("pending_posts_count".into(), json!(row.pending_posts_count));
-    let grouped: Vec<(i32, i64)> = sqlx::query_as(
-        "SELECT x.notification_type, COUNT(*) FROM (SELECT n.notification_type FROM notifications n \
-         LEFT JOIN topics t ON t.id = n.topic_id WHERE t.deleted_at IS NULL AND n.user_id = $1 AND NOT n.read LIMIT 400) x \
-         GROUP BY x.notification_type ORDER BY x.notification_type",
-    )
-    .bind(uid)
-    .fetch_all(&mut *conn)
-    .await?;
-    let mut grouped_json = Map::new();
-    for (t, c) in grouped {
-        grouped_json.insert(t.to_string(), json!(c));
-    }
     out.insert(
         "grouped_unread_notifications".into(),
-        Value::Object(grouped_json),
+        Value::Object(counts.grouped()),
     );
     out.insert(
         "available_notification_types".into(),
-        json!(crate::notifications::available_types(&mut *conn, uid).await?),
+        json!(feed.types(&mut *conn, &counts).await?),
     );
 
     out.extend(sidebar_fields(conn, settings, &g, user, tagging).await?);

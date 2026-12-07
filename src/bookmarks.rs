@@ -133,6 +133,7 @@ impl From<NotificationsError> for BookmarksError {
             NotificationsError::Unsupported(e) => BookmarksError::Unsupported(e),
             NotificationsError::Review(e) => BookmarksError::Review(e),
             NotificationsError::Url(e) => BookmarksError::Url(e),
+            NotificationsError::Feed(e) => BookmarksError::Review(e),
         }
     }
 }
@@ -466,28 +467,6 @@ impl Bookmarks<'_> {
         Ok(rows.into_iter().map(|b| (b.bookmark_id, b)).collect())
     }
 
-    /// The bookmarkable a reminder names once its bookmark is gone: the
-    /// post, or the topic's first post.
-    async fn bookmarkable_of(
-        &mut self,
-        topic: bool,
-        id: i64,
-    ) -> Result<Option<Bookmarkable>, BookmarksError> {
-        let subject = if topic {
-            "p.topic_id = $1 AND p.post_number = 1 AND t.deleted_at IS NULL"
-        } else {
-            "p.id = $1"
-        };
-        Ok(sqlx::query_as(&format!(
-            "SELECT 0::bigint AS bookmark_id, {BOOKMARKABLE_COLUMNS} FROM posts p {BOOKMARKABLE_JOINS} \
-             WHERE {subject} AND p.deleted_at IS NULL"
-        ))
-        .bind(id)
-        .bind(self.guardian.user_id().unwrap_or(0))
-        .fetch_optional(&mut *self.conn)
-        .await?)
-    }
-
     fn list_serializer(&mut self) -> TopicListSerializer<'_> {
         TopicListSerializer {
             conn: &mut *self.conn,
@@ -708,15 +687,6 @@ impl Bookmarks<'_> {
         Ok(Value::Object(user))
     }
 
-    /// `Bookmark.registered_bookmarkable_from_type` for a chat message
-    /// while chat is disabled: none, which Rails then fails on.
-    fn refuse_unregistered_chat(&self) -> Result<(), BookmarksError> {
-        if !crate::plugins::chat::bookmarks::registered(self.settings)? {
-            return Err(Unsupported("bookmarks of chat messages while chat is disabled").into());
-        }
-        Ok(())
-    }
-
     /// chat's context, for the viewer.
     fn chat(&mut self) -> crate::plugins::chat::channels::Context<'_> {
         crate::plugins::chat::channels::Context {
@@ -770,30 +740,22 @@ impl Bookmarks<'_> {
     }
 
     /// users#user_menu_bookmarks: the unread reminder notifications the
-    /// viewer can still see the subject of, then their bookmarks minus the
-    /// ones those reminders are about, up to the menu's limit together.
+    /// Feed shows (9bc23cb71a5: it hides those whose bookmarkable the user
+    /// can no longer see), then their bookmarks minus the ones those
+    /// reminders are about, up to the menu's limit together.
     pub async fn user_menu(&mut self, user_id: i32) -> Result<Value, BookmarksError> {
-        let unread = Notifications {
+        let notifications = Notifications {
             conn: &mut *self.conn,
             settings: self.settings,
             guardian: self.guardian,
             urls: self.urls,
         }
-        .unread_for_user_menu(user_id, BOOKMARK_REMINDER, USER_MENU_LIST_LIMIT.min(100))
+        .for_user_menu(
+            &[BOOKMARK_REMINDER],
+            crate::notifications::State::Unread,
+            USER_MENU_LIST_LIMIT,
+        )
         .await?;
-        let secure = self
-            .guardian
-            .secure_category_ids(&mut *self.conn, self.settings)
-            .await?;
-        let mut notifications = Vec::new();
-        for n in unread {
-            if self
-                .can_see_notification_bookmark(user_id, &n["data"], &secure)
-                .await?
-            {
-                notifications.push(n);
-            }
-        }
         let mut bookmarks = Vec::new();
         let remaining = USER_MENU_LIST_LIMIT - notifications.len() as i64;
         if remaining > 0 {
@@ -836,76 +798,6 @@ impl Bookmarks<'_> {
                 .collect();
         }
         Ok(json!({"notifications": notifications, "bookmarks": bookmarks}))
-    }
-
-    /// `can_see_notification_bookmark?`: through the bookmark while it
-    /// exists, else through the bookmarkable the notification names.
-    async fn can_see_notification_bookmark(
-        &mut self,
-        user_id: i32,
-        data: &Value,
-        secure: &[i32],
-    ) -> Result<bool, BookmarksError> {
-        let Some(bookmark_id) = data["bookmark_id"].as_i64() else {
-            return Ok(false);
-        };
-        let owned: Option<(Option<String>, Option<i64>)> = sqlx::query_as(
-            "SELECT bookmarkable_type, bookmarkable_id FROM bookmarks WHERE id = $1 AND user_id = $2",
-        )
-        .bind(bookmark_id)
-        .bind(i64::from(user_id))
-        .fetch_optional(&mut *self.conn)
-        .await?;
-        if let Some((kind, id)) = owned {
-            let kind = kind.unwrap_or_default();
-            if crate::plugins::chat::bookmarks::is_type(&kind) {
-                self.refuse_unregistered_chat()?;
-                // can_see?: the bookmark's message, which Rails reads the
-                // channel of even when the message is trashed (nil).
-                let mut chat = self.chat();
-                let Some(message) = chat.bookmarked_message(id.unwrap_or(0)).await? else {
-                    return Err(
-                        Unsupported("reminders of bookmarks of trashed chat messages").into(),
-                    );
-                };
-                return Ok(chat.can_see_bookmarked(&message).await?);
-            }
-            return match self.bookmarkables(&[bookmark_id]).await?.get(&bookmark_id) {
-                Some(b) => self.can_see_post(b, secure).await,
-                None => Ok(false),
-            };
-        }
-        // The bookmark is gone (auto-deleted with its reminder): the
-        // notification still shows while its subject is visible.
-        let Some(kind) = data["bookmarkable_type"].as_str().filter(|k| !k.is_empty()) else {
-            return Ok(false);
-        };
-        let id = data["bookmarkable_id"].as_i64();
-        let topic = match kind {
-            "Post" => false,
-            "Topic" => true,
-            kind if crate::plugins::chat::bookmarks::is_type(kind) => {
-                self.refuse_unregistered_chat()?;
-                let Some(id) = id else {
-                    return Ok(false);
-                };
-                // can_see_bookmarkable? on the message, when not trashed.
-                let mut chat = self.chat();
-                return Ok(match chat.bookmarked_message(id).await? {
-                    Some(message) => chat.can_see_bookmarked(&message).await?,
-                    None => false,
-                });
-            }
-            // registered_bookmarkable_from_type finds none: Rails fails.
-            _ => return Err(Unsupported("bookmarks of unregistered types").into()),
-        };
-        let Some(id) = id else {
-            return Ok(false);
-        };
-        match self.bookmarkable_of(topic, id).await? {
-            Some(b) => self.can_see_post(&b, secure).await,
-            None => Ok(false),
-        }
     }
 }
 

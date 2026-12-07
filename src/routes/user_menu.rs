@@ -259,13 +259,11 @@ async fn messages_doc(
     };
     let unread = notes
         .for_user_menu(
-            user_id,
             &[PRIVATE_MESSAGE, GROUP_MESSAGE_SUMMARY],
-            false,
+            notifications::State::Unread,
             USER_MENU_LIST_LIMIT,
         )
         .await?;
-    let unread = notes.filter_inaccessible_topics(unread).await?;
     let mut topics = Vec::new();
     let mut read = Vec::new();
     if (unread.len() as i64) < USER_MENU_LIST_LIMIT {
@@ -356,10 +354,9 @@ async fn messages_doc(
             guardian,
             urls: &urls,
         };
-        let r = notes
-            .for_user_menu(user_id, &[GROUP_MESSAGE_SUMMARY], true, limit)
+        read = notes
+            .for_user_menu(&[GROUP_MESSAGE_SUMMARY], notifications::State::Read, limit)
             .await?;
-        read = notes.filter_inaccessible_topics(r).await?;
     }
     Ok(json!({
         "unread_notifications": unread,
@@ -391,6 +388,9 @@ pub async fn messages(
         return Ok(super::search::invalid_access(&state));
     }
     let doc = messages_doc(&state, &mut conn, &settings, &guardian, user.id).await?;
+    if !crate::readonly::mode(&mut conn).await?.readonly {
+        crate::bus::publish_notifications_state(&state.bus, &mut conn, &settings, user.id).await?;
+    }
     Ok(([(header::CACHE_CONTROL, "no-cache, no-store")], Json(doc)).into_response())
 }
 

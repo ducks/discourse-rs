@@ -1,0 +1,18 @@
+{
+  "user": "user0",
+  "setup": [
+    "UPDATE posts SET deleted_at = '2026-10-02 09:00:00', deleted_by_id = 1 WHERE id = 37",
+    "INSERT INTO notifications (id, user_id, notification_type, data, read, topic_id, post_number, high_priority, created_at, updated_at) VALUES (9711, 2, 2, '{\"topic_title\":\"Parity fixture: replies and posters\",\"original_post_id\":38,\"original_post_type\":1,\"original_username\":\"admin\",\"display_username\":\"admin\",\"count\":2}', FALSE, 35, 3, FALSE, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "INSERT INTO notifications (id, user_id, notification_type, data, read, topic_id, post_number, high_priority, created_at, updated_at) VALUES (9712, 2, 1, '{\"topic_title\":\"Parity fixture: replies and posters\",\"original_post_id\":38,\"original_post_type\":1,\"original_username\":\"admin\",\"display_username\":\"admin\"}', FALSE, 35, 3, FALSE, '2026-10-02 10:01:00', '2026-10-02 10:01:00')"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/notifications.json"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/totals.json"
+    }
+  ]
+}

@@ -10,9 +10,9 @@ are in the script's header.
 - **Rails request-spec scenarios covered by a parity case: 878 of ~11771 (7.5%)**
   (498 request-spec files in core and bundled plugins; 1818 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1807 distinct `Unsupported` messages** at 2125 sites
+- **Refusals: 1805 distinct `Unsupported` messages** at 2123 sites
   (plus 33 sites with a computed message)
-- Write cases: 3856, 69 not_yet, 290 with ignored fields
+- Write cases: 3859, 63 not_yet, 290 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 926 covered, 381 recordable,
   264 needs-harness, 345 unported (1916 in 92 sections)
@@ -43,9 +43,9 @@ are in the script's header.
 | src/discourse_connect | 16 | 12 |
 | src/problem_checks | 16 | 16 |
 | src/search | 15 | 14 |
+| src/notifications | 14 | 14 |
 | src/reports | 14 | 13 |
 | src/invites | 13 | 12 |
-| src/notifications | 13 | 13 |
 | src/plugins/narrative_bot | 13 | 10 |
 | src/session | 13 | 13 |
 | src/badges | 12 | 12 |
@@ -60,7 +60,6 @@ are in the script's header.
 | src/custom_emoji_import | 8 | 7 |
 | src/form_templates | 8 | 8 |
 | src/word_watcher | 8 | 3 |
-| src/bookmarks | 7 | 7 |
 | src/modifications | 7 | 5 |
 | src/plugins/solved | 7 | 7 |
 | src/request_tracking | 7 | 7 |
@@ -79,6 +78,7 @@ are in the script's header.
 | src/seed_topics | 5 | 5 |
 | src/uploads | 5 | 5 |
 | src/about | 4 | 4 |
+| src/bookmarks | 4 | 4 |
 | src/design_wizard | 4 | 3 |
 | src/likes | 4 | 4 |
 | src/plugins/oauth2_basic | 4 | 4 |
@@ -132,7 +132,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2125** | **1807** |
+| **All** | **2123** | **1805** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -187,10 +187,10 @@ Messages are distinct within an area; the total counts each text once.
 | api | 22 | 0 | 0 | 1 |
 | avatars | 17 | 1 | 2 | 0 |
 | badges | 71 | 0 | 3 | 2 |
-| bookmarks | 39 | 1 | 0 | 0 |
+| bookmarks | 39 | 0 | 0 | 0 |
 | categories | 54 | 0 | 7 | 0 |
 | category_types | 10 | 0 | 5 | 0 |
-| chat | 308 | 7 | 43 | 13 |
+| chat | 308 | 2 | 43 | 13 |
 | checklist | 21 | 0 | 0 | 0 |
 | color_modes | 21 | 0 | 0 | 0 |
 | color_schemes | 8 | 0 | 1 | 0 |
@@ -215,7 +215,7 @@ Messages are distinct within an area; the total counts each text once.
 | lists | 25 | 0 | 1 | 1 |
 | local_dates | 5 | 0 | 0 | 0 |
 | messages | 48 | 1 | 0 | 0 |
-| notifications | 12 | 0 | 0 | 0 |
+| notifications | 15 | 0 | 0 | 0 |
 | oneboxes | 23 | 1 | 0 | 0 |
 | pages | 17 | 0 | 0 | 0 |
 | permalinks | 11 | 0 | 0 | 0 |
@@ -268,7 +268,7 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3856** | **69** | **290** | **130** |
+| **All** | **3859** | **63** | **290** | **130** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 
