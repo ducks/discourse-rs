@@ -786,7 +786,8 @@ impl Site<'_> {
             let display = full_name
                 .filter(|n| !n.is_empty())
                 .unwrap_or_else(|| name.clone());
-            let flair_url = match (flair_icon.filter(|i| !i.is_empty()), flair_upload_id) {
+            let icon = crate::groups::flair_icon(flair_icon.as_deref()).map(str::to_string);
+            let flair_url = match (icon, flair_upload_id) {
                 (Some(icon), _) => Some(icon),
                 (None, Some(_)) => return Err(Unsupported("group flair uploads").into()),
                 (None, None) => None,

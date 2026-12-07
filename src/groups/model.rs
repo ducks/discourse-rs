@@ -24,7 +24,7 @@ pub struct Group {
 impl Group {
     /// `Group#flair_url`: the icon name, else the upload's URL (no CDN yet).
     pub fn flair_url(&self) -> Result<Option<String>, Unsupported> {
-        if let Some(icon) = self.flair_icon.as_deref().filter(|i| !i.is_empty()) {
+        if let Some(icon) = flair_icon(self.flair_icon.as_deref()) {
             return Ok(Some(icon.to_string()));
         }
         match (&self.flair_upload_id, &self.flair_upload_url) {
@@ -479,4 +479,29 @@ pub fn insert_before(
         rebuilt.insert(key.to_string(), value);
     }
     *out = rebuilt;
+}
+
+/// `Group::FLAIR_ICON_REGEX` (e562694f3bb): an icon name, or a Font
+/// Awesome 5 style prefix and name.
+pub fn flair_icon_valid(icon: &str) -> bool {
+    let name = |s: &str| {
+        !s.is_empty()
+            && s.chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '.' || c == '-')
+    };
+    if name(icon) {
+        return true;
+    }
+    match icon.split_once(' ') {
+        Some((prefix, rest)) if ["far", "fab", "fas"].contains(&prefix) => {
+            rest.strip_prefix("fa-").is_some_and(name)
+        }
+        _ => false,
+    }
+}
+
+/// `Group#flair_type`'s icon branch: the stripped icon when it is valid.
+pub fn flair_icon(raw: Option<&str>) -> Option<&str> {
+    raw.map(str::trim)
+        .filter(|i| !i.is_empty() && flair_icon_valid(i))
 }

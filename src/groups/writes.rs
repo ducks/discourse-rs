@@ -402,6 +402,23 @@ pub async fn validate(
                 .unwrap_or_default()
         ));
     }
+    // The flair colors and icon (e562694f3bb): checked when they change.
+    for (column, label, ok) in [
+        (
+            "flair_bg_color",
+            "Flair bg color",
+            flair_color_valid as fn(&str) -> bool,
+        ),
+        ("flair_color", "Flair color", flair_color_valid),
+        ("flair_icon", "Flair icon", crate::groups::flair_icon_valid),
+    ] {
+        if changed(row, column)
+            && let Some(value) = s(&row[column]).filter(|v| !crate::ruby::is_blank(v))
+            && !ok(value)
+        {
+            errors.push(format!("{label} {}", t("errors.messages.invalid")));
+        }
+    }
     Ok(errors)
 }
 
@@ -707,4 +724,9 @@ pub async fn batch_set(
         .await?;
     }
     Ok(())
+}
+
+/// `Group::FLAIR_COLOR_REGEX`: 3, 4, 6 or 8 hex digits.
+fn flair_color_valid(value: &str) -> bool {
+    matches!(value.len(), 3 | 4 | 6 | 8) && value.bytes().all(|b| b.is_ascii_hexdigit())
 }
