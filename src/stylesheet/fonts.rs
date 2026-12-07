@@ -356,7 +356,10 @@ pub fn css(base_font: &str, heading_font: &str, fonts_dir: &str) -> String {
         out.push_str(&format!(":root {{\n  --font-family: {};\n}}\n", font.stack));
     }
     if let Some(font) = find(heading_font) {
-        out.push_str(&faces(font, fonts_dir));
+        // A heading font that is the body font shares its faces (47fd0174223).
+        if heading_font != base_font {
+            out.push_str(&faces(font, fonts_dir));
+        }
         out.push_str(&special_properties(font, "h1, h2, h3, h4, h5, h6"));
         out.push_str(&format!(
             ":root {{\n  --heading-font-family: {};\n}}\n",
