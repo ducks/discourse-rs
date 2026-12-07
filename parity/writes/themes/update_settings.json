@@ -121,8 +121,8 @@
       "path": "/admin/themes/{{responses.0.body.theme.id}}.json"
     }
   ],
-  "started_at": "2026-11-30T20:02:08.165489",
-  "transaction_started_at": "2026-11-30T20:02:07.213233",
+  "started_at": "2026-12-07T05:50:52.680592",
+  "transaction_started_at": "2026-12-07T05:50:51.827636",
   "responses": [
     {
       "status": 201,
@@ -131,8 +131,8 @@
           "id": 1,
           "name": "Configurable",
           "description": null,
-          "created_at": "2026-11-30T20:02:08.178Z",
-          "updated_at": "2026-11-30T20:02:08.178Z",
+          "created_at": "2026-12-07T05:50:52.697Z",
+          "updated_at": "2026-12-07T05:50:52.697Z",
           "component": false,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -266,8 +266,8 @@
           "id": 1,
           "name": "Configurable",
           "description": null,
-          "created_at": "2026-11-30T20:02:08.178Z",
-          "updated_at": "2026-11-30T20:02:08.178Z",
+          "created_at": "2026-12-07T05:50:52.697Z",
+          "updated_at": "2026-12-07T05:50:52.697Z",
           "component": false,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -436,8 +436,8 @@
           "id": 1,
           "name": "Configurable",
           "description": null,
-          "created_at": "2026-11-30T20:02:08.178Z",
-          "updated_at": "2026-11-30T20:02:08.178Z",
+          "created_at": "2026-12-07T05:50:52.697Z",
+          "updated_at": "2026-12-07T05:50:52.697Z",
           "component": false,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -571,8 +571,8 @@
           "id": 1,
           "name": "Configurable",
           "description": null,
-          "created_at": "2026-11-30T20:02:08.178Z",
-          "updated_at": "2026-11-30T20:02:08.178Z",
+          "created_at": "2026-12-07T05:50:52.697Z",
+          "updated_at": "2026-12-07T05:50:52.697Z",
           "component": false,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -715,8 +715,8 @@
           "id": 1,
           "name": "Configurable",
           "description": null,
-          "created_at": "2026-11-30T20:02:08.178Z",
-          "updated_at": "2026-11-30T20:02:08.178Z",
+          "created_at": "2026-12-07T05:50:52.697Z",
+          "updated_at": "2026-12-07T05:50:52.697Z",
           "component": false,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -853,9 +853,9 @@
           "digest": "e5daa592db0c840c2c4995f6f86af891f3f73222",
           "content": "/* Translation data for theme 1 (en)*/\nconst localeData = window._discourse_locale_data ??= {};\nlocaleData.theme ??= {};\nlocaleData.theme[1] = {\"en\":{\"greeting\":\"Hello\",\"farewell\":\"Later\"}};\n",
           "theme_id": null,
-          "created_at": "2026-11-30T20:02:08.317449",
+          "created_at": "2026-12-07T05:50:52.827564",
           "source_map": null,
-          "updated_at": "2026-11-30T20:02:09.551716",
+          "updated_at": "2026-12-07T05:50:53.901974",
           "theme_field_id": 264,
           "external_plugin_imports": []
         }
@@ -874,8 +874,8 @@
           "theme_id": 1,
           "target_id": 3,
           "upload_id": null,
-          "created_at": "2026-11-30T20:02:08.180041",
-          "updated_at": "2026-11-30T20:02:08.180041",
+          "created_at": "2026-12-07T05:50:52.69878",
+          "updated_at": "2026-12-07T05:50:52.69878",
           "value_baked": "baked",
           "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
         },
@@ -888,8 +888,8 @@
           "theme_id": 1,
           "target_id": 0,
           "upload_id": null,
-          "created_at": "2026-11-30T20:02:08.185483",
-          "updated_at": "2026-11-30T20:02:08.185483",
+          "created_at": "2026-12-07T05:50:52.705536",
+          "updated_at": "2026-12-07T05:50:52.705536",
           "value_baked": "<div>banner</div>",
           "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
         },
@@ -902,8 +902,8 @@
           "theme_id": 1,
           "target_id": 4,
           "upload_id": null,
-          "created_at": "2026-11-30T20:02:08.183061",
-          "updated_at": "2026-11-30T20:02:08.183061",
+          "created_at": "2026-12-07T05:50:52.7017",
+          "updated_at": "2026-12-07T05:50:52.7017",
           "value_baked": "<script type=\"module\" src=\"/theme-javascripts/e5daa592db0c840c2c4995f6f86af891f3f73222.js?__ws=localhost\" data-theme-id=\"1\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
           "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
         }
@@ -939,9 +939,9 @@
           "value": "false",
           "theme_id": 1,
           "data_type": 3,
-          "created_at": "2026-11-30T20:02:08.447455",
+          "created_at": "2026-12-07T05:50:52.958529",
           "json_value": null,
-          "updated_at": "2026-11-30T20:02:08.447455"
+          "updated_at": "2026-12-07T05:50:52.958529"
         },
         {
           "id": 2,
@@ -949,9 +949,9 @@
           "value": "large",
           "theme_id": 1,
           "data_type": 5,
-          "created_at": "2026-11-30T20:02:08.454931",
+          "created_at": "2026-12-07T05:50:52.964209",
           "json_value": null,
-          "updated_at": "2026-11-30T20:02:08.454931"
+          "updated_at": "2026-12-07T05:50:52.964209"
         },
         {
           "id": 3,
@@ -959,9 +959,9 @@
           "value": "Hi there",
           "theme_id": 1,
           "data_type": 2,
-          "created_at": "2026-11-30T20:02:08.564644",
+          "created_at": "2026-12-07T05:50:53.047565",
           "json_value": null,
-          "updated_at": "2026-11-30T20:02:08.564644"
+          "updated_at": "2026-12-07T05:50:53.047565"
         },
         {
           "id": 4,
@@ -969,9 +969,9 @@
           "value": "7",
           "theme_id": 1,
           "data_type": 0,
-          "created_at": "2026-11-30T20:02:08.790753",
+          "created_at": "2026-12-07T05:50:53.234808",
           "json_value": null,
-          "updated_at": "2026-11-30T20:02:08.790753"
+          "updated_at": "2026-12-07T05:50:53.234808"
         }
       ],
       "deleted": [],
@@ -984,8 +984,8 @@
           "value": "Later",
           "locale": "en",
           "theme_id": 1,
-          "created_at": "2026-11-30T20:02:09.42388",
-          "updated_at": "2026-11-30T20:02:09.42388",
+          "created_at": "2026-12-07T05:50:53.792947",
+          "updated_at": "2026-12-07T05:50:53.792947",
           "translation_key": "farewell",
           "original_translation": "Bye"
         }
@@ -1002,8 +1002,8 @@
           "enabled": true,
           "user_id": 1,
           "component": false,
-          "created_at": "2026-11-30T20:02:08.178554",
-          "updated_at": "2026-11-30T20:02:08.178554",
+          "created_at": "2026-12-07T05:50:52.697038",
+          "updated_at": "2026-12-07T05:50:52.697038",
           "auto_update": true,
           "color_scheme_id": null,
           "remote_theme_id": null,
@@ -1025,29 +1025,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "GuFcfeafR1THIA3WnN9etzJbt98=",
-            "created_at": "2026-11-30T20:02:07.605557",
-            "rotated_at": "2026-11-30T20:02:07.604706",
-            "updated_at": "2026-11-30T20:02:07.605557",
+            "auth_token": "MoaBZ5FAQ0FGqEe5W7kkk8OoApU=",
+            "created_at": "2026-12-07T05:50:52.213385",
+            "rotated_at": "2026-12-07T05:50:52.212595",
+            "updated_at": "2026-12-07T05:50:52.213385",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "GuFcfeafR1THIA3WnN9etzJbt98=",
+            "prev_auth_token": "MoaBZ5FAQ0FGqEe5W7kkk8OoApU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T20:02:08.171533",
+            "seen_at": "2026-12-07T05:50:52.688691",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "GuFcfeafR1THIA3WnN9etzJbt98=",
-            "created_at": "2026-11-30T20:02:07.605557",
-            "rotated_at": "2026-11-30T20:02:07.604706",
-            "updated_at": "2026-11-30T20:02:07.605557",
+            "auth_token": "MoaBZ5FAQ0FGqEe5W7kkk8OoApU=",
+            "created_at": "2026-12-07T05:50:52.213385",
+            "rotated_at": "2026-12-07T05:50:52.212595",
+            "updated_at": "2026-12-07T05:50:52.213385",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "GuFcfeafR1THIA3WnN9etzJbt98=",
+            "prev_auth_token": "MoaBZ5FAQ0FGqEe5W7kkk8OoApU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1058,7 +1058,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 4,
           "context": null,
@@ -1066,12 +1066,12 @@
           "post_id": null,
           "subject": "Configurable",
           "topic_id": null,
-          "new_value": "{\"id\":1,\"name\":\"Configurable\",\"description\":null,\"created_at\":\"2026-11-30T20:02:08.178Z\",\"updated_at\":\"2026-11-30T20:02:08.178Z\",\"component\":false,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[{\"setting\":\"show_banner\",\"humanized_name\":\"Show banner\",\"type\":\"bool\",\"default\":true,\"value\":true},{\"setting\":\"banner_text\",\"humanized_name\":\"Banner text\",\"type\":\"string\",\"default\":\"Welcome\",\"value\":\"Welcome\",\"textarea\":false},{\"setting\":\"size\",\"humanized_name\":\"Size\",\"type\":\"enum\",\"default\":\"small\",\"value\":\"small\",\"valid_values\":[\"small\",\"large\"]},{\"setting\":\"count\",\"humanized_name\":\"Count\",\"type\":\"integer\",\"default\":3,\"value\":3}],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"true\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"header\",\"target\":\"common\",\"value\":\"\\u003cdiv\\u003ebanner\\u003c/div\\u003e\",\"type_id\":0,\"file_path\":\"common/header.html\"},{\"name\":\"yaml\",\"target\":\"settings\",\"value\":\"show_banner: true\\nbanner_text:\\n  default: Welcome\\nsize:\\n  type: enum\\n  default: small\\n  choices:\\n    - small\\n    - large\\ncount: 3\\n\",\"type_id\":5,\"file_path\":\"settings.yml\"},{\"name\":\"en\",\"target\":\"translations\",\"value\":\"en:\\n  greeting: Hello\\n  farewell: Bye\\n\",\"type_id\":5,\"file_path\":\"locales/en.yml\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[{\"key\":\"greeting\",\"value\":\"Hello\",\"default\":\"Hello\"},{\"key\":\"farewell\",\"value\":\"Bye\",\"default\":\"Bye\"}]}",
+          "new_value": "{\"id\":1,\"name\":\"Configurable\",\"description\":null,\"created_at\":\"2026-12-07T05:50:52.697Z\",\"updated_at\":\"2026-12-07T05:50:52.697Z\",\"component\":false,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[{\"setting\":\"show_banner\",\"humanized_name\":\"Show banner\",\"type\":\"bool\",\"default\":true,\"value\":true},{\"setting\":\"banner_text\",\"humanized_name\":\"Banner text\",\"type\":\"string\",\"default\":\"Welcome\",\"value\":\"Welcome\",\"textarea\":false},{\"setting\":\"size\",\"humanized_name\":\"Size\",\"type\":\"enum\",\"default\":\"small\",\"value\":\"small\",\"valid_values\":[\"small\",\"large\"]},{\"setting\":\"count\",\"humanized_name\":\"Count\",\"type\":\"integer\",\"default\":3,\"value\":3}],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"true\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"header\",\"target\":\"common\",\"value\":\"\\u003cdiv\\u003ebanner\\u003c/div\\u003e\",\"type_id\":0,\"file_path\":\"common/header.html\"},{\"name\":\"yaml\",\"target\":\"settings\",\"value\":\"show_banner: true\\nbanner_text:\\n  default: Welcome\\nsize:\\n  type: enum\\n  default: small\\n  choices:\\n    - small\\n    - large\\ncount: 3\\n\",\"type_id\":5,\"file_path\":\"settings.yml\"},{\"name\":\"en\",\"target\":\"translations\",\"value\":\"en:\\n  greeting: Hello\\n  farewell: Bye\\n\",\"type_id\":5,\"file_path\":\"locales/en.yml\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[{\"key\":\"greeting\",\"value\":\"Hello\",\"default\":\"Hello\"},{\"key\":\"farewell\",\"value\":\"Bye\",\"default\":\"Bye\"}]}",
           "admin_only": true,
-          "created_at": "2026-11-30T20:02:08.370013",
+          "created_at": "2026-12-07T05:50:52.87701",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T20:02:08.370013",
+          "updated_at": "2026-12-07T05:50:52.87701",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1080,7 +1080,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 76,
           "email": null,
           "action": 4,
           "context": null,
@@ -1090,10 +1090,10 @@
           "topic_id": null,
           "new_value": "{\"id\":1,\"name\":\"Configurable\",\"settings\":[{\"setting\":\"show_banner\",\"humanized_name\":\"Show banner\",\"type\":\"bool\",\"default\":true,\"value\":false},{\"setting\":\"banner_text\",\"humanized_name\":\"Banner text\",\"type\":\"string\",\"default\":\"Welcome\",\"value\":\"Welcome\",\"textarea\":false},{\"setting\":\"size\",\"humanized_name\":\"Size\",\"type\":\"enum\",\"default\":\"small\",\"value\":\"large\",\"valid_values\":[\"small\",\"large\"]},{\"setting\":\"count\",\"humanized_name\":\"Count\",\"type\":\"integer\",\"default\":3,\"value\":3}]}",
           "admin_only": true,
-          "created_at": "2026-11-30T20:02:08.528267",
+          "created_at": "2026-12-07T05:50:53.01677",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T20:02:08.528267",
+          "updated_at": "2026-12-07T05:50:53.01677",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1102,7 +1102,7 @@
           "target_user_id": null
         },
         {
-          "id": 71,
+          "id": 77,
           "email": null,
           "action": 77,
           "context": null,
@@ -1112,10 +1112,10 @@
           "topic_id": null,
           "new_value": "Hi there",
           "admin_only": true,
-          "created_at": "2026-11-30T20:02:08.725948",
+          "created_at": "2026-12-07T05:50:53.185057",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T20:02:08.725948",
+          "updated_at": "2026-12-07T05:50:53.185057",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1124,7 +1124,7 @@
           "target_user_id": null
         },
         {
-          "id": 72,
+          "id": 78,
           "email": null,
           "action": 77,
           "context": null,
@@ -1134,10 +1134,10 @@
           "topic_id": null,
           "new_value": "7",
           "admin_only": true,
-          "created_at": "2026-11-30T20:02:08.808203",
+          "created_at": "2026-12-07T05:50:53.251059",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T20:02:08.808203",
+          "updated_at": "2026-12-07T05:50:53.251059",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1146,7 +1146,7 @@
           "target_user_id": null
         },
         {
-          "id": 73,
+          "id": 79,
           "email": null,
           "action": 77,
           "context": null,
@@ -1156,10 +1156,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T20:02:09.046685",
+          "created_at": "2026-12-07T05:50:53.456491",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T20:02:09.046685",
+          "updated_at": "2026-12-07T05:50:53.456491",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1168,7 +1168,7 @@
           "target_user_id": null
         },
         {
-          "id": 74,
+          "id": 80,
           "email": null,
           "action": 4,
           "context": null,
@@ -1178,10 +1178,10 @@
           "topic_id": null,
           "new_value": "{\"id\":1,\"name\":\"Configurable\",\"translations\":[{\"key\":\"greeting\",\"value\":\"Howdy\",\"default\":\"Hello\"},{\"key\":\"farewell\",\"value\":\"Bye\",\"default\":\"Bye\"}]}",
           "admin_only": true,
-          "created_at": "2026-11-30T20:02:09.370154",
+          "created_at": "2026-12-07T05:50:53.743013",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T20:02:09.370154",
+          "updated_at": "2026-12-07T05:50:53.743013",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1190,7 +1190,7 @@
           "target_user_id": null
         },
         {
-          "id": 75,
+          "id": 81,
           "email": null,
           "action": 4,
           "context": null,
@@ -1200,10 +1200,10 @@
           "topic_id": null,
           "new_value": "{\"id\":1,\"name\":\"Configurable\",\"translations\":[{\"key\":\"greeting\",\"value\":\"Hello\",\"default\":\"Hello\"},{\"key\":\"farewell\",\"value\":\"Later\",\"default\":\"Bye\"}]}",
           "admin_only": true,
-          "created_at": "2026-11-30T20:02:09.642507",
+          "created_at": "2026-12-07T05:50:53.977548",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T20:02:09.642507",
+          "updated_at": "2026-12-07T05:50:53.977548",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1224,11 +1224,11 @@
     "theme_settings": 1,
     "theme_translation_overrides": 1,
     "themes": 1,
-    "user_histories": 69
+    "user_histories": 75
   },
   "recorded_from": {
     "case": "9ecaa690fb0a2af4c6c59ae9e505a28d4426096fcbc491ddee7e4b6e16d4ac42",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

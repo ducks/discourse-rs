@@ -620,7 +620,7 @@ pub(crate) async fn show_json(
     }
     // include_flair_icon?/include_flair_type?: is_group_owner is always
     // true there, so only presence counts.
-    if let Some(icon) = group.flair_icon.as_deref().filter(|i| !i.is_empty()) {
+    if let Some(icon) = crate::groups::flair_icon(group.flair_icon.as_deref()) {
         out.insert("flair_icon".into(), json!(icon));
         out.insert("flair_type".into(), json!("icon"));
     } else if group.flair_upload_id.is_some() {

@@ -653,12 +653,17 @@ async fn update_site_settings(
         true,
     )
     .await?;
+    // User.username_site_setting_names (3a0e3492dfe): normalized, and not
+    // the settings a global setting shadows.
+    let source = crate::avatar::normalize_username(source_username);
     for def in ctx.host.site_setting_defs.iter() {
-        if def.data_type as i32 != crate::site_settings::DataType::Username as i32 {
+        if def.data_type as i32 != crate::site_settings::DataType::Username as i32
+            || ctx.config.globals.get(&def.name).is_some()
+        {
             continue;
         }
         let value = s.get(&def.name)?.clone();
-        if value.to_s() != source_username {
+        if crate::avatar::normalize_username(&value.to_s()) != source {
             continue;
         }
         crate::site_setting_update::set_and_log(

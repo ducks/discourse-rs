@@ -244,6 +244,9 @@ pub async fn change(
         user.name.as_deref(),
     )
     .await?;
+    // User#rename_in_username_site_settings (3a0e3492dfe): a freed name
+    // must not stay in a setting for a new account to claim.
+    rename_in_settings(&mut *conn, ctx, &user.username, new_username).await?;
     if let Some(actor) = actor {
         // StaffActionLogger#log_username_change
         sqlx::query(
@@ -282,6 +285,39 @@ pub async fn change(
         Update::Skip => {}
     }
     Ok(Changed::Changed)
+}
+
+/// `User.username_site_setting_names(old)` each set to `new` by the system
+/// user (`SiteSetting.set_and_log`): the username settings naming `old`
+/// (normalized), but not those a global setting shadows.
+pub async fn rename_in_settings(
+    conn: &mut PgConnection,
+    ctx: &Ctx<'_>,
+    old: &str,
+    new: &str,
+) -> Result<(), AppError> {
+    let old = crate::avatar::normalize_username(old);
+    for def in ctx.host.site_setting_defs.iter() {
+        if def.data_type as i32 != crate::site_settings::DataType::Username as i32
+            || ctx.config.globals.get(&def.name).is_some()
+        {
+            continue;
+        }
+        let value = current_value(&mut *conn, ctx, &def.name).await?;
+        if crate::avatar::normalize_username(&value.to_s()) != old {
+            continue;
+        }
+        crate::site_setting_update::set_and_log(
+            &mut *conn,
+            ctx.bus,
+            def,
+            &value,
+            &crate::site_settings::Value::Str(new.to_string()),
+            -1,
+        )
+        .await?;
+    }
+    Ok(())
 }
 
 /// `UsernameChanger.override`'s first branch is not used here; this is
@@ -954,6 +990,25 @@ pub async fn fix_clash(state: &AppState) -> Result<(), AppError> {
         tx.commit().await?;
     }
     Ok(())
+}
+
+/// `SiteSetting.current[name]` as this request left it: the stored value
+/// (a setting renamed earlier in the same request included), else the
+/// loaded one.
+pub async fn current_value(
+    conn: &mut PgConnection,
+    ctx: &Ctx<'_>,
+    name: &str,
+) -> Result<crate::site_settings::Value, AppError> {
+    let stored: Option<Option<String>> =
+        sqlx::query_scalar("SELECT value FROM site_settings WHERE name = $1")
+            .bind(name)
+            .fetch_optional(&mut *conn)
+            .await?;
+    Ok(match stored {
+        Some(v) => crate::site_settings::Value::Str(v.unwrap_or_default()),
+        None => ctx.settings.get(name)?.clone(),
+    })
 }
 
 #[cfg(test)]

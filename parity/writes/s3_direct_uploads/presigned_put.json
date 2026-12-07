@@ -48,15 +48,15 @@
       }
     }
   ],
-  "started_at": "2026-11-30T19:05:38.766857",
-  "transaction_started_at": "2026-11-30T19:05:32.326189",
+  "started_at": "2026-12-07T04:55:31.295202",
+  "transaction_started_at": "2026-12-07T04:55:30.371232",
   "responses": [
     {
       "status": 200,
       "body": {
-        "url": "http://s3-direct-put.minio.localhost:9122/temp/uploads/default/265253cd54cbb688ee0a167f0ed939ba/c92d5875646264d37b36c4c493677a2d.gif?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=discourse-rs-test%2F20261130%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261130T190538Z&X-Amz-Expires=600&X-Amz-SignedHeaders=host%3Bx-amz-acl%3Bx-amz-meta-sha1-checksum&X-Amz-Signature=7b2ef6c0e1b1575962eea1b60c79283d24704680c188d3cd23fced781f4dc84a",
-        "key": "temp/uploads/default/265253cd54cbb688ee0a167f0ed939ba/c92d5875646264d37b36c4c493677a2d.gif",
-        "unique_identifier": "ac541e5c-4564-4858-a43a-f89210e398a4",
+        "url": "http://s3-direct-put.minio.localhost:9122/temp/uploads/default/49d65426e0a6b1c30ab8426c247970e7/0e9acae1ea0804ee92ae3dd90f577bef.gif?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=discourse-rs-test%2F20261207%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261207T045531Z&X-Amz-Expires=600&X-Amz-SignedHeaders=host%3Bx-amz-acl%3Bx-amz-meta-sha1-checksum&X-Amz-Signature=eb4ff12aa0c97ecd7b9ef5bd1d9cab114785d58449001a70e7995eb565a966bb",
+        "key": "temp/uploads/default/49d65426e0a6b1c30ab8426c247970e7/0e9acae1ea0804ee92ae3dd90f577bef.gif",
+        "unique_identifier": "dd0d6a19-a967-4a79-9b61-db85b6bbefba",
         "signed_headers": {
           "x-amz-acl": "private",
           "x-amz-meta-sha1-checksum": "f5cebe42706fcad01568026c8db70c8ec640d4a2"
@@ -108,29 +108,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "IlUihtHnmPuKb3Jf6tn1HgGYtMU=",
-            "created_at": "2026-11-30T19:05:35.065443",
-            "rotated_at": "2026-11-30T19:05:35.060051",
-            "updated_at": "2026-11-30T19:05:35.065443",
+            "auth_token": "WAk0Lc3uT61l2u7T5UffuiV6SEo=",
+            "created_at": "2026-12-07T04:55:30.745406",
+            "rotated_at": "2026-12-07T04:55:30.744618",
+            "updated_at": "2026-12-07T04:55:30.745406",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "IlUihtHnmPuKb3Jf6tn1HgGYtMU=",
+            "prev_auth_token": "WAk0Lc3uT61l2u7T5UffuiV6SEo=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T19:05:38.798406",
+            "seen_at": "2026-12-07T04:55:31.301457",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "IlUihtHnmPuKb3Jf6tn1HgGYtMU=",
-            "created_at": "2026-11-30T19:05:35.065443",
-            "rotated_at": "2026-11-30T19:05:35.060051",
-            "updated_at": "2026-11-30T19:05:35.065443",
+            "auth_token": "WAk0Lc3uT61l2u7T5UffuiV6SEo=",
+            "created_at": "2026-12-07T04:55:30.745406",
+            "rotated_at": "2026-12-07T04:55:30.744618",
+            "updated_at": "2026-12-07T04:55:30.745406",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "IlUihtHnmPuKb3Jf6tn1HgGYtMU=",
+            "prev_auth_token": "WAk0Lc3uT61l2u7T5UffuiV6SEo=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -158,7 +158,7 @@
   "s3_objects": [],
   "recorded_from": {
     "case": "ca4f91a23f365ce9d6d31288311dd453d660d4c657359f87f6bd620f473a1aaa",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

@@ -72,8 +72,8 @@
       "path": "/admin/mcp/access.json"
     }
   ],
-  "started_at": "2026-11-30T16:10:11.079464",
-  "transaction_started_at": "2026-11-30T16:10:08.681987",
+  "started_at": "2026-12-07T02:54:56.799732",
+  "transaction_started_at": "2026-12-07T02:54:54.544342",
   "responses": [
     {
       "status": 200,
@@ -91,6 +91,7 @@
           "mcp:content:read",
           "mcp:content:write",
           "mcp:data-explorer:read",
+          "mcp:data-explorer:write",
           "mcp:drafts:read",
           "mcp:drafts:write",
           "mcp:groups:read",
@@ -260,6 +261,22 @@
             "available": true
           },
           {
+            "id": "tool:discourse_create_query",
+            "field_name": "primitive_tool_08b06ac926122a52",
+            "identifier": "discourse_create_query",
+            "kind": "tool",
+            "title": "Create Data Explorer query",
+            "description": "Saves a query without running its SQL. Group access allows members to run the query and read its results. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_create_tag_group",
             "field_name": "primitive_tool_03e3927a6b9a127c",
             "identifier": "discourse_create_tag_group",
@@ -402,6 +419,22 @@
             "enabled": false,
             "emergency_blocked": false,
             "available": true
+          },
+          {
+            "id": "tool:discourse_delete_query",
+            "field_name": "primitive_tool_0ac7a7accd24f5fa",
+            "identifier": "discourse_delete_query",
+            "kind": "tool",
+            "title": "Delete Data Explorer query",
+            "description": "Hides a saved query and removes it from the admin dashboard. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
           },
           {
             "id": "tool:discourse_delete_tag_group",
@@ -622,6 +655,22 @@
             "risk": "moderation",
             "required_scopes": [
               "mcp:moderation:read"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": true
+          },
+          {
+            "id": "tool:discourse_get_setup_guide",
+            "field_name": "primitive_tool_fe75cc7df6aafdaf",
+            "identifier": "discourse_get_setup_guide",
+            "kind": "tool",
+            "title": "Get site setup guide",
+            "description": "Returns the guide for helping an administrator set up or reconfigure this community, with a snapshot of its current settings, default theme, color palettes, categories and seeded topics, and the tools this connection can use. Call it before making setup changes and follow it. Administrator only.",
+            "provider": "core",
+            "risk": "read",
+            "required_scopes": [
+              "mcp:site-settings:read"
             ],
             "enabled": false,
             "emergency_blocked": false,
@@ -1732,6 +1781,22 @@
             "available": true
           },
           {
+            "id": "tool:discourse_update_query",
+            "field_name": "primitive_tool_77445c05220db687",
+            "identifier": "discourse_update_query",
+            "kind": "tool",
+            "title": "Update Data Explorer query",
+            "description": "Updates only supplied fields without running SQL. Group access allows members to read query results; an empty group_ids array removes group access. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_update_site_setting",
             "field_name": "primitive_tool_b5645cfb44adc665",
             "identifier": "discourse_update_site_setting",
@@ -1988,6 +2053,7 @@
               "mcp:content:read",
               "mcp:content:write",
               "mcp:data-explorer:read",
+              "mcp:data-explorer:write",
               "mcp:drafts:read",
               "mcp:drafts:write",
               "mcp:groups:read",
@@ -2044,6 +2110,7 @@
           "mcp:content:read",
           "mcp:content:write",
           "mcp:data-explorer:read",
+          "mcp:data-explorer:write",
           "mcp:drafts:read",
           "mcp:drafts:write",
           "mcp:groups:read",
@@ -2213,6 +2280,22 @@
             "available": true
           },
           {
+            "id": "tool:discourse_create_query",
+            "field_name": "primitive_tool_08b06ac926122a52",
+            "identifier": "discourse_create_query",
+            "kind": "tool",
+            "title": "Create Data Explorer query",
+            "description": "Saves a query without running its SQL. Group access allows members to run the query and read its results. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_create_tag_group",
             "field_name": "primitive_tool_03e3927a6b9a127c",
             "identifier": "discourse_create_tag_group",
@@ -2355,6 +2438,22 @@
             "enabled": false,
             "emergency_blocked": false,
             "available": true
+          },
+          {
+            "id": "tool:discourse_delete_query",
+            "field_name": "primitive_tool_0ac7a7accd24f5fa",
+            "identifier": "discourse_delete_query",
+            "kind": "tool",
+            "title": "Delete Data Explorer query",
+            "description": "Hides a saved query and removes it from the admin dashboard. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
           },
           {
             "id": "tool:discourse_delete_tag_group",
@@ -2575,6 +2674,22 @@
             "risk": "moderation",
             "required_scopes": [
               "mcp:moderation:read"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": true
+          },
+          {
+            "id": "tool:discourse_get_setup_guide",
+            "field_name": "primitive_tool_fe75cc7df6aafdaf",
+            "identifier": "discourse_get_setup_guide",
+            "kind": "tool",
+            "title": "Get site setup guide",
+            "description": "Returns the guide for helping an administrator set up or reconfigure this community, with a snapshot of its current settings, default theme, color palettes, categories and seeded topics, and the tools this connection can use. Call it before making setup changes and follow it. Administrator only.",
+            "provider": "core",
+            "risk": "read",
+            "required_scopes": [
+              "mcp:site-settings:read"
             ],
             "enabled": false,
             "emergency_blocked": false,
@@ -3685,6 +3800,22 @@
             "available": true
           },
           {
+            "id": "tool:discourse_update_query",
+            "field_name": "primitive_tool_77445c05220db687",
+            "identifier": "discourse_update_query",
+            "kind": "tool",
+            "title": "Update Data Explorer query",
+            "description": "Updates only supplied fields without running SQL. Group access allows members to read query results; an empty group_ids array removes group access. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_update_site_setting",
             "field_name": "primitive_tool_b5645cfb44adc665",
             "identifier": "discourse_update_site_setting",
@@ -3941,6 +4072,7 @@
               "mcp:content:read",
               "mcp:content:write",
               "mcp:data-explorer:read",
+              "mcp:data-explorer:write",
               "mcp:drafts:read",
               "mcp:drafts:write",
               "mcp:groups:read",
@@ -4044,6 +4176,7 @@
           "mcp:content:read",
           "mcp:content:write",
           "mcp:data-explorer:read",
+          "mcp:data-explorer:write",
           "mcp:drafts:read",
           "mcp:drafts:write",
           "mcp:groups:read",
@@ -4213,6 +4346,22 @@
             "available": true
           },
           {
+            "id": "tool:discourse_create_query",
+            "field_name": "primitive_tool_08b06ac926122a52",
+            "identifier": "discourse_create_query",
+            "kind": "tool",
+            "title": "Create Data Explorer query",
+            "description": "Saves a query without running its SQL. Group access allows members to run the query and read its results. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_create_tag_group",
             "field_name": "primitive_tool_03e3927a6b9a127c",
             "identifier": "discourse_create_tag_group",
@@ -4355,6 +4504,22 @@
             "enabled": false,
             "emergency_blocked": false,
             "available": true
+          },
+          {
+            "id": "tool:discourse_delete_query",
+            "field_name": "primitive_tool_0ac7a7accd24f5fa",
+            "identifier": "discourse_delete_query",
+            "kind": "tool",
+            "title": "Delete Data Explorer query",
+            "description": "Hides a saved query and removes it from the admin dashboard. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
           },
           {
             "id": "tool:discourse_delete_tag_group",
@@ -4575,6 +4740,22 @@
             "risk": "moderation",
             "required_scopes": [
               "mcp:moderation:read"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": true
+          },
+          {
+            "id": "tool:discourse_get_setup_guide",
+            "field_name": "primitive_tool_fe75cc7df6aafdaf",
+            "identifier": "discourse_get_setup_guide",
+            "kind": "tool",
+            "title": "Get site setup guide",
+            "description": "Returns the guide for helping an administrator set up or reconfigure this community, with a snapshot of its current settings, default theme, color palettes, categories and seeded topics, and the tools this connection can use. Call it before making setup changes and follow it. Administrator only.",
+            "provider": "core",
+            "risk": "read",
+            "required_scopes": [
+              "mcp:site-settings:read"
             ],
             "enabled": false,
             "emergency_blocked": false,
@@ -5683,6 +5864,22 @@
             "enabled": false,
             "emergency_blocked": false,
             "available": true
+          },
+          {
+            "id": "tool:discourse_update_query",
+            "field_name": "primitive_tool_77445c05220db687",
+            "identifier": "discourse_update_query",
+            "kind": "tool",
+            "title": "Update Data Explorer query",
+            "description": "Updates only supplied fields without running SQL. Group access allows members to read query results; an empty group_ids array removes group access. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
           },
           {
             "id": "tool:discourse_update_site_setting",
@@ -5955,6 +6152,7 @@
           "mcp:content:read",
           "mcp:content:write",
           "mcp:data-explorer:read",
+          "mcp:data-explorer:write",
           "mcp:drafts:read",
           "mcp:drafts:write",
           "mcp:groups:read",
@@ -6124,6 +6322,22 @@
             "available": true
           },
           {
+            "id": "tool:discourse_create_query",
+            "field_name": "primitive_tool_08b06ac926122a52",
+            "identifier": "discourse_create_query",
+            "kind": "tool",
+            "title": "Create Data Explorer query",
+            "description": "Saves a query without running its SQL. Group access allows members to run the query and read its results. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_create_tag_group",
             "field_name": "primitive_tool_03e3927a6b9a127c",
             "identifier": "discourse_create_tag_group",
@@ -6266,6 +6480,22 @@
             "enabled": false,
             "emergency_blocked": false,
             "available": true
+          },
+          {
+            "id": "tool:discourse_delete_query",
+            "field_name": "primitive_tool_0ac7a7accd24f5fa",
+            "identifier": "discourse_delete_query",
+            "kind": "tool",
+            "title": "Delete Data Explorer query",
+            "description": "Hides a saved query and removes it from the admin dashboard. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
           },
           {
             "id": "tool:discourse_delete_tag_group",
@@ -6486,6 +6716,22 @@
             "risk": "moderation",
             "required_scopes": [
               "mcp:moderation:read"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": true
+          },
+          {
+            "id": "tool:discourse_get_setup_guide",
+            "field_name": "primitive_tool_fe75cc7df6aafdaf",
+            "identifier": "discourse_get_setup_guide",
+            "kind": "tool",
+            "title": "Get site setup guide",
+            "description": "Returns the guide for helping an administrator set up or reconfigure this community, with a snapshot of its current settings, default theme, color palettes, categories and seeded topics, and the tools this connection can use. Call it before making setup changes and follow it. Administrator only.",
+            "provider": "core",
+            "risk": "read",
+            "required_scopes": [
+              "mcp:site-settings:read"
             ],
             "enabled": false,
             "emergency_blocked": false,
@@ -7594,6 +7840,22 @@
             "enabled": false,
             "emergency_blocked": false,
             "available": true
+          },
+          {
+            "id": "tool:discourse_update_query",
+            "field_name": "primitive_tool_77445c05220db687",
+            "identifier": "discourse_update_query",
+            "kind": "tool",
+            "title": "Update Data Explorer query",
+            "description": "Updates only supplied fields without running SQL. Group access allows members to read query results; an empty group_ids array removes group access. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
           },
           {
             "id": "tool:discourse_update_site_setting",
@@ -7855,18 +8117,18 @@
     "mcp_group_scopes": {
       "inserted": [
         {
-          "id": 39,
+          "id": 40,
           "scope": "mcp:content:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:11.428983",
-          "updated_at": "2026-11-30T16:10:11.428983"
+          "created_at": "2026-12-07T02:54:57.022956",
+          "updated_at": "2026-12-07T02:54:57.022956"
         },
         {
-          "id": 40,
+          "id": 41,
           "scope": "mcp:profile:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:11.4321",
-          "updated_at": "2026-11-30T16:10:11.4321"
+          "created_at": "2026-12-07T02:54:57.03054",
+          "updated_at": "2026-12-07T02:54:57.03054"
         }
       ],
       "deleted": [],
@@ -7882,29 +8144,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "+OLlluGWEYR4b8yO6aevbe4wEJM=",
-            "created_at": "2026-11-30T16:10:09.836157",
-            "rotated_at": "2026-11-30T16:10:09.830603",
-            "updated_at": "2026-11-30T16:10:09.836157",
+            "auth_token": "1IvtEgazZ+Y7J3/wBDpuH8RMJKk=",
+            "created_at": "2026-12-07T02:54:55.602466",
+            "rotated_at": "2026-12-07T02:54:55.598163",
+            "updated_at": "2026-12-07T02:54:55.602466",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "+OLlluGWEYR4b8yO6aevbe4wEJM=",
+            "prev_auth_token": "1IvtEgazZ+Y7J3/wBDpuH8RMJKk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T16:10:11.091829",
+            "seen_at": "2026-12-07T02:54:56.813183",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "+OLlluGWEYR4b8yO6aevbe4wEJM=",
-            "created_at": "2026-11-30T16:10:09.836157",
-            "rotated_at": "2026-11-30T16:10:09.830603",
-            "updated_at": "2026-11-30T16:10:09.836157",
+            "auth_token": "1IvtEgazZ+Y7J3/wBDpuH8RMJKk=",
+            "created_at": "2026-12-07T02:54:55.602466",
+            "rotated_at": "2026-12-07T02:54:55.598163",
+            "updated_at": "2026-12-07T02:54:55.602466",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "+OLlluGWEYR4b8yO6aevbe4wEJM=",
+            "prev_auth_token": "1IvtEgazZ+Y7J3/wBDpuH8RMJKk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -7915,7 +8177,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 23,
           "context": null,
@@ -7925,10 +8187,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T16:10:11.12373",
+          "created_at": "2026-12-07T02:54:56.841586",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:10:11.12373",
+          "updated_at": "2026-12-07T02:54:56.841586",
           "category_id": null,
           "custom_type": "mcp_access_rule_updated",
           "reviewable_id": null,
@@ -7937,7 +8199,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 76,
           "email": null,
           "action": 23,
           "context": null,
@@ -7947,10 +8209,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T16:10:11.162393",
+          "created_at": "2026-12-07T02:54:56.877123",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:10:11.162393",
+          "updated_at": "2026-12-07T02:54:56.877123",
           "category_id": null,
           "custom_type": "mcp_access_rule_updated",
           "reviewable_id": null,
@@ -7959,7 +8221,7 @@
           "target_user_id": null
         },
         {
-          "id": 71,
+          "id": 77,
           "email": null,
           "action": 23,
           "context": null,
@@ -7969,10 +8231,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T16:10:11.337243",
+          "created_at": "2026-12-07T02:54:56.944397",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:10:11.337243",
+          "updated_at": "2026-12-07T02:54:56.944397",
           "category_id": null,
           "custom_type": "mcp_access_rule_deleted",
           "reviewable_id": null,
@@ -7981,7 +8243,7 @@
           "target_user_id": null
         },
         {
-          "id": 72,
+          "id": 78,
           "email": null,
           "action": 23,
           "context": null,
@@ -7991,10 +8253,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T16:10:11.433443",
+          "created_at": "2026-12-07T02:54:57.032658",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:10:11.433443",
+          "updated_at": "2026-12-07T02:54:57.032658",
           "category_id": null,
           "custom_type": "mcp_access_rule_updated",
           "reviewable_id": null,
@@ -8010,11 +8272,11 @@
   "jobs": [],
   "next_ids": {
     "mcp_group_scopes": 1,
-    "user_histories": 69
+    "user_histories": 75
   },
   "recorded_from": {
     "case": "16b6206591365425c2d30afe6d519bae7e416ebac721bc0e47a2a11b61b14111",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

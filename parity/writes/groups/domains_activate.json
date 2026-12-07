@@ -7,8 +7,8 @@
       "path": "/admin/users/5/activate.json"
     }
   ],
-  "started_at": "2026-11-30T18:08:04.126275",
-  "transaction_started_at": "2026-11-30T18:08:02.936852",
+  "started_at": "2026-12-07T04:03:24.447261",
+  "transaction_started_at": "2026-12-07T04:03:23.357345",
   "responses": [
     {
       "status": 200,
@@ -27,9 +27,9 @@
           "expired": true,
           "user_id": 5,
           "confirmed": false,
-          "created_at": "2026-11-30T18:08:04.216374",
-          "token_hash": "557f4042cb83b595c21cde496e4d20e8afa3b4d79bbe6bcd57a045b10590ffa8",
-          "updated_at": "2026-11-30T18:08:04.216374"
+          "created_at": "2026-12-07T04:03:24.520182",
+          "token_hash": "ba8ecac61ee00dd496ed42aa51a2df41027c65472069114488e4a95b5855f993",
+          "updated_at": "2026-12-07T04:03:24.520182"
         },
         {
           "id": 14,
@@ -38,9 +38,9 @@
           "expired": false,
           "user_id": 5,
           "confirmed": true,
-          "created_at": "2026-11-30T18:08:04.22162",
-          "token_hash": "6ed893f39b9ed1ce8b6f1e539715f98cd7626a562ff8eb2b0a7f95b59df58d07",
-          "updated_at": "2026-11-30T18:08:04.229752"
+          "created_at": "2026-12-07T04:03:24.525509",
+          "token_hash": "eb9244cf54e6e6ca292c3215e13de6ae49baec8c3331c7a84e8712e557ad5c75",
+          "updated_at": "2026-12-07T04:03:24.532676"
         }
       ],
       "deleted": [],
@@ -79,9 +79,9 @@
           "subject": null,
           "group_id": 9001,
           "new_value": null,
-          "created_at": "2026-11-30T18:08:04.272188",
+          "created_at": "2026-12-07T04:03:24.569276",
           "prev_value": null,
-          "updated_at": "2026-11-30T18:08:04.272188",
+          "updated_at": "2026-12-07T04:03:24.569276",
           "acting_user_id": -1,
           "target_user_id": 5
         }
@@ -96,9 +96,9 @@
           "owner": false,
           "user_id": 5,
           "group_id": 9001,
-          "created_at": "2026-11-30T18:08:02.936852",
-          "updated_at": "2026-11-30T18:08:02.936852",
-          "first_unread_pm_at": "2026-11-30T18:08:02.936852",
+          "created_at": "2026-12-07T04:03:23.357345",
+          "updated_at": "2026-12-07T04:03:23.357345",
+          "first_unread_pm_at": "2026-12-07T04:03:23.357345",
           "notification_level": 3
         }
       ],
@@ -231,29 +231,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "MdgClHgl1HoFJm/tMiDOuLMWFJc=",
-            "created_at": "2026-11-30T18:08:03.332889",
-            "rotated_at": "2026-11-30T18:08:03.33169",
-            "updated_at": "2026-11-30T18:08:03.332889",
+            "auth_token": "6IDnQQciO2As6izxaczpk34jVOU=",
+            "created_at": "2026-12-07T04:03:23.717352",
+            "rotated_at": "2026-12-07T04:03:23.716209",
+            "updated_at": "2026-12-07T04:03:23.717352",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "MdgClHgl1HoFJm/tMiDOuLMWFJc=",
+            "prev_auth_token": "6IDnQQciO2As6izxaczpk34jVOU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T18:08:04.202158",
+            "seen_at": "2026-12-07T04:03:24.50645",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "MdgClHgl1HoFJm/tMiDOuLMWFJc=",
-            "created_at": "2026-11-30T18:08:03.332889",
-            "rotated_at": "2026-11-30T18:08:03.33169",
-            "updated_at": "2026-11-30T18:08:03.332889",
+            "auth_token": "6IDnQQciO2As6izxaczpk34jVOU=",
+            "created_at": "2026-12-07T04:03:23.717352",
+            "rotated_at": "2026-12-07T04:03:23.716209",
+            "updated_at": "2026-12-07T04:03:23.717352",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "MdgClHgl1HoFJm/tMiDOuLMWFJc=",
+            "prev_auth_token": "6IDnQQciO2As6izxaczpk34jVOU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -264,7 +264,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 43,
           "context": null,
@@ -274,10 +274,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": false,
-          "created_at": "2026-11-30T18:08:04.287172",
+          "created_at": "2026-12-07T04:03:24.585253",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T18:08:04.287172",
+          "updated_at": "2026-12-07T04:03:24.585253",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -350,7 +350,7 @@
             "created_at": "2026-11-03T05:08:00.934987",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-11-30T18:08:04.238565",
+            "updated_at": "2026-12-07T04:03:24.541322",
             "approved_at": null,
             "trust_level": 4,
             "last_seen_at": null,
@@ -385,7 +385,7 @@
     "email_tokens": 13,
     "group_histories": 1,
     "group_users": 37,
-    "user_histories": 69
+    "user_histories": 75
   },
   "setup": [
     "INSERT INTO groups (id, name, automatic_membership_email_domains, title, user_count, created_at, updated_at) VALUES (9001, 'domains', 'example.com', 'Domain', 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
@@ -393,7 +393,7 @@
   ],
   "recorded_from": {
     "case": "cceacfc399a0649139d4fc4f81d9790d23976d89e78a467c15f4f1b9ff782d56",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

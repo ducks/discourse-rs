@@ -31,8 +31,8 @@
       "path": "/admin/email/templates/user_notifications.signup"
     }
   ],
-  "started_at": "2026-11-30T16:07:55.326976",
-  "transaction_started_at": "2026-11-30T16:07:54.323319",
+  "started_at": "2026-12-07T02:51:34.497297",
+  "transaction_started_at": "2026-12-07T02:51:33.537407",
   "responses": [
     {
       "status": 200,
@@ -225,6 +225,18 @@
             "title": "Password reset code",
             "subject": "%{code} is your password reset code",
             "body": "Use this code to reset your password on %{site_name}:\n\n## %{code}\n\nThis code expires in %{minutes} minutes. If you didn't request it, you can safely ignore this email.\n",
+            "can_revert": false,
+            "interpolation_keys": [
+              "code",
+              "minutes",
+              "site_name"
+            ]
+          },
+          {
+            "id": "session_confirmation_code_mailer",
+            "title": "Session confirmation code",
+            "subject": "%{code} is your confirmation code",
+            "body": "Use this code to confirm your identity on %{site_name}:\n\n## %{code}\n\nThis code expires in %{minutes} minutes. If you didn't request this code, someone may have access to your account and you should change your password or review your security settings.\n",
             "can_revert": false,
             "interpolation_keys": [
               "code",
@@ -2024,29 +2036,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "ZNOwv8KJg604GBwKUG1oe9ZjzvY=",
-            "created_at": "2026-11-30T16:07:54.689871",
-            "rotated_at": "2026-11-30T16:07:54.688796",
-            "updated_at": "2026-11-30T16:07:54.689871",
+            "auth_token": "cqOTvO4ZKyYoVD11GuxgSicuUEk=",
+            "created_at": "2026-12-07T02:51:33.926816",
+            "rotated_at": "2026-12-07T02:51:33.925865",
+            "updated_at": "2026-12-07T02:51:33.926816",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "ZNOwv8KJg604GBwKUG1oe9ZjzvY=",
+            "prev_auth_token": "cqOTvO4ZKyYoVD11GuxgSicuUEk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T16:07:55.334351",
+            "seen_at": "2026-12-07T02:51:34.504863",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "ZNOwv8KJg604GBwKUG1oe9ZjzvY=",
-            "created_at": "2026-11-30T16:07:54.689871",
-            "rotated_at": "2026-11-30T16:07:54.688796",
-            "updated_at": "2026-11-30T16:07:54.689871",
+            "auth_token": "cqOTvO4ZKyYoVD11GuxgSicuUEk=",
+            "created_at": "2026-12-07T02:51:33.926816",
+            "rotated_at": "2026-12-07T02:51:33.925865",
+            "updated_at": "2026-12-07T02:51:33.926816",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "ZNOwv8KJg604GBwKUG1oe9ZjzvY=",
+            "prev_auth_token": "cqOTvO4ZKyYoVD11GuxgSicuUEk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -2057,7 +2069,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 29,
           "context": null,
@@ -2067,10 +2079,10 @@
           "topic_id": null,
           "new_value": "Confirm your %{email_prefix} account",
           "admin_only": true,
-          "created_at": "2026-11-30T16:07:55.518068",
+          "created_at": "2026-12-07T02:51:34.700466",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:07:55.518068",
+          "updated_at": "2026-12-07T02:51:34.700466",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2079,7 +2091,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 76,
           "email": null,
           "action": 29,
           "context": null,
@@ -2089,10 +2101,10 @@
           "topic_id": null,
           "new_value": "Hello!\n\nConfirm here: %{base_url}/u/activate-account/%{email_token}",
           "admin_only": true,
-          "created_at": "2026-11-30T16:07:55.521836",
+          "created_at": "2026-12-07T02:51:34.703977",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:07:55.521836",
+          "updated_at": "2026-12-07T02:51:34.703977",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2101,7 +2113,7 @@
           "target_user_id": null
         },
         {
-          "id": 71,
+          "id": 77,
           "email": null,
           "action": 29,
           "context": null,
@@ -2111,10 +2123,10 @@
           "topic_id": null,
           "new_value": "Again %{email_prefix}",
           "admin_only": true,
-          "created_at": "2026-11-30T16:07:55.717458",
+          "created_at": "2026-12-07T02:51:34.908994",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:07:55.717458",
+          "updated_at": "2026-12-07T02:51:34.908994",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2123,7 +2135,7 @@
           "target_user_id": null
         },
         {
-          "id": 72,
+          "id": 78,
           "email": null,
           "action": 29,
           "context": null,
@@ -2133,10 +2145,10 @@
           "topic_id": null,
           "new_value": "Again: %{base_url}/u/activate-account/%{email_token}",
           "admin_only": true,
-          "created_at": "2026-11-30T16:07:55.722604",
+          "created_at": "2026-12-07T02:51:34.915432",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:07:55.722604",
+          "updated_at": "2026-12-07T02:51:34.915432",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2145,7 +2157,7 @@
           "target_user_id": null
         },
         {
-          "id": 73,
+          "id": 79,
           "email": null,
           "action": 29,
           "context": null,
@@ -2155,10 +2167,10 @@
           "topic_id": null,
           "new_value": "[%{email_prefix}] Confirm your new account",
           "admin_only": true,
-          "created_at": "2026-11-30T16:07:55.837164",
+          "created_at": "2026-12-07T02:51:35.009266",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:07:55.837164",
+          "updated_at": "2026-12-07T02:51:35.009266",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2167,7 +2179,7 @@
           "target_user_id": null
         },
         {
-          "id": 74,
+          "id": 80,
           "email": null,
           "action": 29,
           "context": null,
@@ -2177,10 +2189,10 @@
           "topic_id": null,
           "new_value": "Welcome to %{site_name}!\n\nClick the following link to confirm and activate your new account:\n%{base_url}/u/activate-account/%{email_token}\n\nIf the above link is not clickable, try copying and pasting it into the address bar of your web browser.\n",
           "admin_only": true,
-          "created_at": "2026-11-30T16:07:55.84266",
+          "created_at": "2026-12-07T02:51:35.013586",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:07:55.84266",
+          "updated_at": "2026-12-07T02:51:35.013586",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2195,11 +2207,11 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 69
+    "user_histories": 75
   },
   "recorded_from": {
     "case": "96bbd9ef71b90ac19696deed0679373ce30c512191e16d2b3cd9b3349cd1e691",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

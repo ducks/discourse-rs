@@ -207,6 +207,27 @@
         ]
       }
     },
+    "private_messages": {
+      "list": {
+        "actions": [
+          "list#private_messages",
+          "list#private_messages_sent",
+          "list#private_messages_unread",
+          "list#private_messages_new",
+          "list#private_messages_archive"
+        ],
+        "path_params": [
+          "username"
+        ],
+        "urls": [
+          "/topics/private-messages/:username (GET)",
+          "/topics/private-messages-sent/:username (GET)",
+          "/topics/private-messages-archive/:username (GET)",
+          "/topics/private-messages-unread/:username (GET)",
+          "/topics/private-messages-new/:username (GET)"
+        ]
+      }
+    },
     "revisions": {
       "read": {
         "actions": [
@@ -7339,6 +7360,24 @@
     },
     {
       "verb": "POST",
+      "path": "/users/confirm-session/email-code(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "users#send_confirm_session_email_code",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/users/confirm-session/second-factor(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "users#complete_confirm_session_second_factor",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
       "path": "/users/second_factors(.:format)",
       "requirements": {
         "format": "json|html"
@@ -8100,6 +8139,16 @@
       "constraints": []
     },
     {
+      "verb": "POST",
+      "path": "/users/:username/profile-flags(.:format)",
+      "requirements": {
+        "format": "json|html",
+        "username": "[%\\w.\\-]+?"
+      },
+      "action": "user_profile_flags#create",
+      "constraints": []
+    },
+    {
       "verb": "PUT",
       "path": "/users/:username/notification_level(.:format)",
       "requirements": {
@@ -8418,6 +8467,24 @@
         "format": "json|html"
       },
       "action": "users#confirm_session",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/u/confirm-session/email-code(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "users#send_confirm_session_email_code",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/u/confirm-session/second-factor(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "users#complete_confirm_session_second_factor",
       "constraints": []
     },
     {
@@ -9180,6 +9247,16 @@
         "username": "[%\\w.\\-]+?"
       },
       "action": "users#summary",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/u/:username/profile-flags(.:format)",
+      "requirements": {
+        "format": "json|html",
+        "username": "[%\\w.\\-]+?"
+      },
+      "action": "user_profile_flags#create",
       "constraints": []
     },
     {
@@ -11154,6 +11231,15 @@
         "format": "json|html"
       },
       "action": "users/omniauth_callbacks#complete_second_factor",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/auth/confirm-session/second-factor(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "users/omniauth_callbacks#complete_confirm_session_second_factor",
       "constraints": []
     },
     {
@@ -13171,6 +13257,15 @@
         "format": "json|html"
       },
       "action": "static#llms_txt",
+      "constraints": []
+    },
+    {
+      "verb": "GET",
+      "path": "/agent-setup.md(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "agent_setup#show",
       "constraints": []
     },
     {
@@ -17019,6 +17114,13 @@
       "constraints": []
     },
     {
+      "verb": "DELETE",
+      "path": "/api/data-explorer/queries/:id(.:format)",
+      "requirements": {},
+      "action": "discourse_data_explorer/queries#destroy",
+      "constraints": []
+    },
+    {
       "verb": "GET",
       "path": "/api/data-explorer/queries/:id(.:format)",
       "requirements": {},
@@ -17050,7 +17152,28 @@
       "verb": "GET",
       "path": "/api/data-explorer/queries/:id/relationships/groups(.:format)",
       "requirements": {},
-      "action": "discourse_data_explorer/query_relationships#show",
+      "action": "discourse_data_explorer/query_group_relationships#show",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/api/data-explorer/queries/:id/relationships/groups(.:format)",
+      "requirements": {},
+      "action": "discourse_data_explorer/query_group_relationships#create",
+      "constraints": []
+    },
+    {
+      "verb": "PATCH",
+      "path": "/api/data-explorer/queries/:id/relationships/groups(.:format)",
+      "requirements": {},
+      "action": "discourse_data_explorer/query_group_relationships#update",
+      "constraints": []
+    },
+    {
+      "verb": "DELETE",
+      "path": "/api/data-explorer/queries/:id/relationships/groups(.:format)",
+      "requirements": {},
+      "action": "discourse_data_explorer/query_group_relationships#destroy",
       "constraints": []
     },
     {
@@ -17483,6 +17606,14 @@
       "constraints": []
     },
     {
+      "verb": "GET",
+      "path": "/discourse-ai/concepts/filter/search(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/inferred_concepts/concepts#search",
+      "format": "json",
+      "constraints": []
+    },
+    {
       "verb": "POST",
       "path": "/discourse-ai/discord/interactions(.:format)",
       "requirements": {},
@@ -17495,6 +17626,14 @@
       "path": "/discourse-ai/ai-bot/bot-username(.:format)",
       "requirements": {},
       "action": "discourse_ai/ai_bot/bot#show_bot_username",
+      "format": "json",
+      "constraints": []
+    },
+    {
+      "verb": "GET",
+      "path": "/discourse-ai/ai-bot/check-access(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/ai_bot/bot#check_access",
       "format": "json",
       "constraints": []
     },
@@ -17745,6 +17884,34 @@
       "path": "/discourse-ai/ai-bot/artifacts/:id/:version(.:format)",
       "requirements": {},
       "action": "discourse_ai/ai_bot/artifacts#show",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/discourse-ai/artifacts(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/artifacts#create",
+      "format": "json",
+      "constraints": []
+    },
+    {
+      "verb": "GET",
+      "path": "/discourse-ai/artifacts/:id(.:format)",
+      "requirements": {
+        "id": "\\d+"
+      },
+      "action": "discourse_ai/artifacts#show",
+      "format": "json",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/discourse-ai/artifacts/:id/versions(.:format)",
+      "requirements": {
+        "id": "\\d+"
+      },
+      "action": "discourse_ai/artifacts#create_version",
+      "format": "json",
       "constraints": []
     },
     {
@@ -18044,6 +18211,42 @@
       "path": "/admin/plugins/discourse-ai/ai-agents/:id(.:format)",
       "requirements": {},
       "action": "discourse_ai/admin/ai_agents#destroy",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-agents/bot-candidates(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_agents#bot_candidates",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-agents/external/new(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_agents#new",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-agents/:id/external(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_agents#external",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/:id/api-key(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_agents#generate_api_key",
       "constraints": [
         "AdminConstraint"
       ]
@@ -18844,6 +19047,24 @@
     },
     {
       "verb": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-concepts/:id/promote-to-tag(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#promote_to_tag",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-concepts/tree(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#tree",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "POST",
       "path": "/admin/plugins/discourse-ai/ai-concepts/curate(.:format)",
       "requirements": {},
       "action": "discourse_ai/admin/ai_concepts#curate",
@@ -19057,6 +19278,14 @@
       "path": "/boards/api/boards/:board_id/cards(.:format)",
       "requirements": {},
       "action": "boards/api/cards#create",
+      "format": "json",
+      "constraints": []
+    },
+    {
+      "verb": "GET",
+      "path": "/boards/api/boards/:board_id/cards/:id(.:format)",
+      "requirements": {},
+      "action": "boards/api/cards#show",
       "format": "json",
       "constraints": []
     },
@@ -20187,9 +20416,51 @@
     },
     {
       "verb": "GET",
+      "path": "/ad_plugin/dfp_category_settings(.:format)",
+      "requirements": {},
+      "action": "ad_plugin/dfp_category_settings#map",
+      "constraints": []
+    },
+    {
+      "verb": "GET",
       "path": "/admin/plugins/pluginad/",
       "requirements": {},
       "action": "ad_plugin/house_ads#index",
+      "constraints": []
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/pluginad/dfp_category_settings(.:format)",
+      "requirements": {},
+      "action": "ad_plugin/dfp_category_settings#index",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/admin/plugins/pluginad/dfp_category_settings(.:format)",
+      "requirements": {},
+      "action": "ad_plugin/dfp_category_settings#create",
+      "constraints": []
+    },
+    {
+      "verb": "PATCH",
+      "path": "/admin/plugins/pluginad/dfp_category_settings/:id(.:format)",
+      "requirements": {},
+      "action": "ad_plugin/dfp_category_settings#update",
+      "constraints": []
+    },
+    {
+      "verb": "PUT",
+      "path": "/admin/plugins/pluginad/dfp_category_settings/:id(.:format)",
+      "requirements": {},
+      "action": "ad_plugin/dfp_category_settings#update",
+      "constraints": []
+    },
+    {
+      "verb": "DELETE",
+      "path": "/admin/plugins/pluginad/dfp_category_settings/:id(.:format)",
+      "requirements": {},
+      "action": "ad_plugin/dfp_category_settings#destroy",
       "constraints": []
     },
     {
@@ -20298,6 +20569,33 @@
       "path": "/admin/plugins/discourse-adplugin/house-settings/:id",
       "requirements": {},
       "action": "ad_plugin/house_ad_settings#update",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/discourse-adplugin/dfp-settings",
+      "requirements": {},
+      "action": "ad_plugin/dfp_category_settings#index",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/discourse-adplugin/dfp-settings/new",
+      "requirements": {},
+      "action": "ad_plugin/dfp_category_settings#index",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/discourse-adplugin/dfp-settings/:id/edit",
+      "requirements": {},
+      "action": "ad_plugin/dfp_category_settings#index",
       "constraints": [
         "AdminConstraint"
       ]
@@ -20423,13 +20721,6 @@
     },
     {
       "verb": "POST",
-      "path": "/chat-integration/mattermost/command(.:format)",
-      "requirements": {},
-      "action": "discourse_chat_integration/provider/mattermost_provider/mattermost_command#command",
-      "constraints": []
-    },
-    {
-      "verb": "POST",
       "path": "/chat-integration/slack/command(.:format)",
       "requirements": {},
       "action": "discourse_chat_integration/provider/slack_provider/slack_command#command",
@@ -20440,6 +20731,13 @@
       "path": "/chat-integration/slack/interactive(.:format)",
       "requirements": {},
       "action": "discourse_chat_integration/provider/slack_provider/slack_command#interactive",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/chat-integration/mattermost/command(.:format)",
+      "requirements": {},
+      "action": "discourse_chat_integration/provider/mattermost_provider/mattermost_command#command",
       "constraints": []
     },
     {

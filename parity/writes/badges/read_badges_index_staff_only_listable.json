@@ -7,8 +7,8 @@
       "path": "/badges.json?only_listable=true"
     }
   ],
-  "started_at": "2026-11-30T16:41:25.730175",
-  "transaction_started_at": "2026-11-30T16:41:24.765319",
+  "started_at": "2026-12-07T03:28:18.567312",
+  "transaction_started_at": "2026-12-07T03:28:17.745908",
   "responses": [
     {
       "status": 200,
@@ -382,24 +382,24 @@
             "badge_type_id": 3
           },
           {
-            "id": 3,
-            "name": "Regular",
-            "description": "<a href=\"https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/\">Granted</a> recategorize, rename, followed links, wiki, more likes",
+            "id": 11,
+            "name": "First Like",
+            "description": "Liked a post",
             "grant_count": 2,
-            "allow_title": true,
+            "allow_title": false,
             "multiple_grant": false,
-            "icon": "user",
+            "icon": "heart",
             "image_url": null,
             "listable": true,
             "enabled": true,
-            "badge_grouping_id": 4,
+            "badge_grouping_id": 1,
             "system": true,
-            "long_description": "This badge is granted when you reach trust level 3. Thanks for being a regular part of our community over a period of months. You’re now one of the most active readers, and a reliable contributor that makes our community great. You can now recategorize and rename topics, take advantage of more powerful spam flags, and you’ll also get lots more likes per day.\n",
-            "slug": "regular",
-            "has_badge": true,
+            "long_description": "This badge is granted the first time you like a post using the :heart: button. Liking posts is a great way to let your fellow community members know that what they posted was interesting, useful, cool, or fun. Share the love!\n",
+            "slug": "first-like",
+            "has_badge": false,
             "manually_grantable": false,
             "show_in_post_header": false,
-            "badge_type_id": 2
+            "badge_type_id": 3
           },
           {
             "id": 5,
@@ -422,24 +422,24 @@
             "badge_type_id": 3
           },
           {
-            "id": 11,
-            "name": "First Like",
-            "description": "Liked a post",
+            "id": 3,
+            "name": "Regular",
+            "description": "<a href=\"https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/\">Granted</a> recategorize, rename, followed links, wiki, more likes",
             "grant_count": 2,
-            "allow_title": false,
+            "allow_title": true,
             "multiple_grant": false,
-            "icon": "heart",
+            "icon": "user",
             "image_url": null,
             "listable": true,
             "enabled": true,
-            "badge_grouping_id": 1,
+            "badge_grouping_id": 4,
             "system": true,
-            "long_description": "This badge is granted the first time you like a post using the :heart: button. Liking posts is a great way to let your fellow community members know that what they posted was interesting, useful, cool, or fun. Share the love!\n",
-            "slug": "first-like",
-            "has_badge": false,
+            "long_description": "This badge is granted when you reach trust level 3. Thanks for being a regular part of our community over a period of months. You’re now one of the most active readers, and a reliable contributor that makes our community great. You can now recategorize and rename topics, take advantage of more powerful spam flags, and you’ll also get lots more likes per day.\n",
+            "slug": "regular",
+            "has_badge": true,
             "manually_grantable": false,
             "show_in_post_header": false,
-            "badge_type_id": 3
+            "badge_type_id": 2
           },
           {
             "id": 48,
@@ -1256,29 +1256,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "nQRSweWoUHpRxjN9/Ru7NhmQy8o=",
-            "created_at": "2026-11-30T16:41:25.140893",
-            "rotated_at": "2026-11-30T16:41:25.139986",
-            "updated_at": "2026-11-30T16:41:25.140893",
+            "auth_token": "/LOVnefLfSYeJUK9GVLHrAT4rds=",
+            "created_at": "2026-12-07T03:28:18.07008",
+            "rotated_at": "2026-12-07T03:28:18.069296",
+            "updated_at": "2026-12-07T03:28:18.07008",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "nQRSweWoUHpRxjN9/Ru7NhmQy8o=",
+            "prev_auth_token": "/LOVnefLfSYeJUK9GVLHrAT4rds=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T16:41:25.741102",
+            "seen_at": "2026-12-07T03:28:18.574345",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "nQRSweWoUHpRxjN9/Ru7NhmQy8o=",
-            "created_at": "2026-11-30T16:41:25.140893",
-            "rotated_at": "2026-11-30T16:41:25.139986",
-            "updated_at": "2026-11-30T16:41:25.140893",
+            "auth_token": "/LOVnefLfSYeJUK9GVLHrAT4rds=",
+            "created_at": "2026-12-07T03:28:18.07008",
+            "rotated_at": "2026-12-07T03:28:18.069296",
+            "updated_at": "2026-12-07T03:28:18.07008",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "nQRSweWoUHpRxjN9/Ru7NhmQy8o=",
+            "prev_auth_token": "/LOVnefLfSYeJUK9GVLHrAT4rds=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1297,7 +1297,7 @@
   ],
   "recorded_from": {
     "case": "6b8577f2a6c5d64b77fe4fc03e40891bcd6bc54c53f1fb042869c71a23be2014",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

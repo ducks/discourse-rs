@@ -7,8 +7,8 @@
       "path": "/review.json"
     }
   ],
-  "started_at": "2026-11-30T18:52:35.291766",
-  "transaction_started_at": "2026-11-30T18:52:34.410854",
+  "started_at": "2026-12-07T04:52:25.115238",
+  "transaction_started_at": "2026-12-07T04:52:24.042793",
   "responses": [
     {
       "status": 200,
@@ -23,7 +23,7 @@
             "target_type": "Post",
             "target_id": 52,
             "target_url": "http://localhost:3042/t/parity-fixture-replies-and-posters/35/5",
-            "target_created_at": "2026-11-30T15:52:50.578Z",
+            "target_created_at": "2026-12-07T02:37:05.199Z",
             "topic_tags": [
               {
                 "id": 2,
@@ -43,7 +43,7 @@
             "cooked": "<p>Reply from user0 mentioning <a class=\"mention\" href=\"/u/user1\">@user1</a> so a mention notification exists.</p>",
             "raw": "Reply from user0 mentioning @user1 so a mention notification exists.",
             "reply_count": 0,
-            "post_updated_at": "2026-11-30T15:52:50.578Z",
+            "post_updated_at": "2026-12-07T02:37:05.199Z",
             "post_version": 1,
             "post_id": 52,
             "target_created_by_id": 2,
@@ -173,10 +173,10 @@
             "reply_count": 0,
             "highest_post_number": 5,
             "image_url": null,
-            "created_at": "2026-11-30T15:52:42.866Z",
-            "last_posted_at": "2026-11-30T15:52:50.578Z",
+            "created_at": "2026-12-07T02:36:58.524Z",
+            "last_posted_at": "2026-12-07T02:37:05.199Z",
             "bumped": true,
-            "bumped_at": "2026-11-30T15:52:50.578Z",
+            "bumped_at": "2026-12-07T02:37:05.199Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -371,29 +371,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "OnS3nlvQsDdAga8C/avrq4w+lPk=",
-            "created_at": "2026-11-30T18:52:34.798699",
-            "rotated_at": "2026-11-30T18:52:34.797822",
-            "updated_at": "2026-11-30T18:52:34.798699",
+            "auth_token": "dZyPrXzAaK5KkTxOkWhc1cugdOc=",
+            "created_at": "2026-12-07T04:52:24.443269",
+            "rotated_at": "2026-12-07T04:52:24.442341",
+            "updated_at": "2026-12-07T04:52:24.443269",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "OnS3nlvQsDdAga8C/avrq4w+lPk=",
+            "prev_auth_token": "dZyPrXzAaK5KkTxOkWhc1cugdOc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T18:52:35.300818",
+            "seen_at": "2026-12-07T04:52:25.124509",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "OnS3nlvQsDdAga8C/avrq4w+lPk=",
-            "created_at": "2026-11-30T18:52:34.798699",
-            "rotated_at": "2026-11-30T18:52:34.797822",
-            "updated_at": "2026-11-30T18:52:34.798699",
+            "auth_token": "dZyPrXzAaK5KkTxOkWhc1cugdOc=",
+            "created_at": "2026-12-07T04:52:24.443269",
+            "rotated_at": "2026-12-07T04:52:24.442341",
+            "updated_at": "2026-12-07T04:52:24.443269",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "OnS3nlvQsDdAga8C/avrq4w+lPk=",
+            "prev_auth_token": "dZyPrXzAaK5KkTxOkWhc1cugdOc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -415,7 +415,7 @@
   ],
   "recorded_from": {
     "case": "5b90bcccbbfca77003c27c9d3d6fb10d04dc2a63348ff3c00ac40dd573b70ad2",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

@@ -2,8 +2,8 @@
   "name": "bookmark_reminder_chat_channel",
   "user": null,
   "requests": [],
-  "started_at": "2026-11-30T19:12:57.384874",
-  "transaction_started_at": "2026-11-30T19:12:52.694863",
+  "started_at": "2026-12-07T04:57:10.135209",
+  "transaction_started_at": "2026-12-07T04:57:08.963816",
   "responses": [],
   "changes": {
     "bookmarks": {
@@ -18,9 +18,9 @@
             "user_id": 3,
             "created_at": "2026-10-02T11:00:00",
             "updated_at": "2026-10-02T11:00:00",
-            "reminder_at": "2026-11-30T19:07:52.694863",
+            "reminder_at": "2026-12-07T04:52:08.963816",
             "bookmarkable_id": 1,
-            "reminder_set_at": "2026-11-29T19:12:52.694863",
+            "reminder_set_at": "2026-12-06T04:57:08.963816",
             "bookmarkable_type": "ChatMessage",
             "reminder_last_sent_at": null,
             "auto_delete_preference": 3
@@ -31,12 +31,12 @@
             "pinned": null,
             "user_id": 3,
             "created_at": "2026-10-02T11:00:00",
-            "updated_at": "2026-11-30T19:12:57.442788",
+            "updated_at": "2026-12-07T04:57:10.205353",
             "reminder_at": null,
             "bookmarkable_id": 1,
             "reminder_set_at": null,
             "bookmarkable_type": "ChatMessage",
-            "reminder_last_sent_at": "2026-11-30T19:12:57.436781",
+            "reminder_last_sent_at": "2026-12-07T04:57:10.203068",
             "auto_delete_preference": 3
           }
         }
@@ -45,13 +45,13 @@
     "notifications": {
       "inserted": [
         {
-          "id": 31,
+          "id": 33,
           "data": "{\"title\":\"message in General\",\"bookmarkable_url\":\"/chat/c/-/2/1\",\"display_username\":\"user1\",\"bookmark_name\":\"Chat fixture: named\",\"bookmark_id\":10,\"bookmarkable_type\":\"ChatMessage\",\"bookmarkable_id\":1}",
           "read": false,
           "user_id": 3,
           "topic_id": null,
-          "created_at": "2026-11-30T19:12:57.43119",
-          "updated_at": "2026-11-30T19:12:57.43119",
+          "created_at": "2026-12-07T04:57:10.201396",
+          "updated_at": "2026-12-07T04:57:10.201396",
           "post_number": null,
           "high_priority": true,
           "post_action_id": null,
@@ -64,7 +64,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "notifications": 31
+    "notifications": 33
   },
   "setup": [
     "INSERT INTO direct_message_channels (id, \"group\", created_at, updated_at) VALUES (1, false, '2026-10-02 09:00:00', '2026-10-02 09:00:00')",
@@ -88,7 +88,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "98fa3443d264287837a42a0c7d4b7fdd8c7c358cf7034f0c9bd118402de98917",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

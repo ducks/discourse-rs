@@ -1,7 +1,7 @@
 {
   "request": "GET /notifications.json?limit=61 as=user1",
   "source": "http://127.0.0.1:3042",
-  "recorded_at": "2026-11-30T20:54:28.608864106+00:00",
+  "recorded_at": "2026-12-07T06:39:06.557171357+00:00",
   "status": 400,
   "content_type": "application/json; charset=utf-8",
   "body": "{\"errors\":[\"You supplied invalid parameters to the request: limit\"],\"error_type\":\"invalid_parameters\"}"

@@ -8,8 +8,8 @@
       "params": {}
     }
   ],
-  "started_at": "2026-11-30T16:50:16.534216",
-  "transaction_started_at": "2026-11-30T16:50:11.513368",
+  "started_at": "2026-12-07T03:34:25.224402",
+  "transaction_started_at": "2026-12-07T03:34:24.319855",
   "responses": [
     {
       "status": 200,
@@ -197,7 +197,8 @@
             "applies_to": [
               "Post",
               "Topic",
-              "Chat::Message"
+              "Chat::Message",
+              "UserProfile"
             ],
             "position": 3,
             "require_message": false,
@@ -216,7 +217,8 @@
             "applies_to": [
               "Post",
               "Topic",
-              "Chat::Message"
+              "Chat::Message",
+              "UserProfile"
             ],
             "position": 4,
             "require_message": false,
@@ -235,7 +237,8 @@
             "applies_to": [
               "Post",
               "Topic",
-              "Chat::Message"
+              "Chat::Message",
+              "UserProfile"
             ],
             "position": 5,
             "require_message": true,
@@ -254,7 +257,8 @@
             "applies_to": [
               "Post",
               "Topic",
-              "Chat::Message"
+              "Chat::Message",
+              "UserProfile"
             ],
             "position": 6,
             "require_message": true,
@@ -292,7 +296,8 @@
             "applies_to": [
               "Post",
               "Topic",
-              "Chat::Message"
+              "Chat::Message",
+              "UserProfile"
             ],
             "position": 3,
             "require_message": false,
@@ -311,7 +316,8 @@
             "applies_to": [
               "Post",
               "Topic",
-              "Chat::Message"
+              "Chat::Message",
+              "UserProfile"
             ],
             "position": 4,
             "require_message": false,
@@ -330,7 +336,8 @@
             "applies_to": [
               "Post",
               "Topic",
-              "Chat::Message"
+              "Chat::Message",
+              "UserProfile"
             ],
             "position": 5,
             "require_message": true,
@@ -349,7 +356,8 @@
             "applies_to": [
               "Post",
               "Topic",
-              "Chat::Message"
+              "Chat::Message",
+              "UserProfile"
             ],
             "position": 6,
             "require_message": true,
@@ -1477,7 +1485,7 @@
   ],
   "recorded_from": {
     "case": "7b9d939abfbef323c6a1fa27ee83f5713a3ff31a70aa2947d6fdfaa6ac04111e",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

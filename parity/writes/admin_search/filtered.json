@@ -59,8 +59,8 @@
       }
     }
   ],
-  "started_at": "2026-11-30T16:30:17.11643",
-  "transaction_started_at": "2026-11-30T16:30:15.973523",
+  "started_at": "2026-12-07T03:01:58.237124",
+  "transaction_started_at": "2026-12-07T03:01:53.854923",
   "responses": [
     {
       "status": 200,
@@ -354,11 +354,12 @@
           {
             "setting": "chat_enabled",
             "humanized_name": "Chat enabled",
-            "description": "Enable chat.",
+            "description": "",
             "keywords": [],
             "category": "chat",
             "primary_area": null,
-            "plugin": "chat"
+            "plugin": "chat",
+            "section": "chat_general"
           }
         ],
         "themes_and_components": [
@@ -366,8 +367,8 @@
             "id": -3,
             "name": "Concord",
             "description": "Replaces the sidebar with a single channel list made of categories, chat channels and voice rooms.",
-            "created_at": "2026-11-30T15:48:56.565Z",
-            "updated_at": "2026-11-30T15:48:56.565Z",
+            "created_at": "2026-12-07T02:32:33.881Z",
+            "updated_at": "2026-12-07T02:32:33.881Z",
             "component": false
           },
           {
@@ -645,7 +646,7 @@
                 "height": 851
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.688Z"
+              "status_changed_at": "2026-12-07T02:35:53.473Z"
             },
             "plugin": "Boards",
             "depends_on": [],
@@ -675,36 +676,9 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.691Z"
+              "status_changed_at": "2026-12-07T02:35:53.476Z"
             },
             "plugin": "Chat",
-            "depends_on": [],
-            "depends_on_humanized_names": [],
-            "dependents": [],
-            "depends_on_met": true,
-            "overriding_defaults": false,
-            "groups": null
-          },
-          {
-            "setting": "composer_media_optimization_image_convert_enabled",
-            "humanized_name": "Composer media optimization image convert enabled",
-            "description": "Enables client-side conversion of JXL, HEIC, and animated GIF images before upload. JXL and HEIC are converted to JPEG, animated GIFs larger than the threshold are converted to animated WEBP.",
-            "value": false,
-            "upcoming_change": {
-              "status": "alpha",
-              "learn_more_url": "https://meta.discourse.org/t/-/402705",
-              "group_setting": null,
-              "impact_type": "feature",
-              "impact_role": "all_members",
-              "allow_enabled_for": [
-                "everyone"
-              ],
-              "body_class": null,
-              "permanent_warning": true,
-              "hide_settings": null,
-              "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.692Z"
-            },
             "depends_on": [],
             "depends_on_humanized_names": [],
             "dependents": [],
@@ -731,7 +705,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.695Z"
+              "status_changed_at": "2026-12-07T02:35:53.479Z"
             },
             "plugin": "Rewind",
             "depends_on": [],
@@ -757,7 +731,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.701Z"
+              "status_changed_at": "2026-12-07T02:35:53.483Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -787,7 +761,7 @@
                 "height": 1544
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.703Z"
+              "status_changed_at": "2026-12-07T02:35:53.484Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -812,7 +786,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.705Z"
+              "status_changed_at": "2026-12-07T02:35:53.485Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -845,7 +819,7 @@
                 "height": 687
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.710Z"
+              "status_changed_at": "2026-12-07T02:35:53.487Z"
             },
             "plugin": "Workflows",
             "depends_on": [],
@@ -873,7 +847,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.712Z"
+              "status_changed_at": "2026-12-07T02:35:53.490Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -903,7 +877,7 @@
                 "height": 410
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.718Z"
+              "status_changed_at": "2026-12-07T02:35:53.495Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -935,7 +909,7 @@
                 "height": 730
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.719Z"
+              "status_changed_at": "2026-12-07T02:35:53.496Z"
             },
             "depends_on": [
               "enable_local_logins",
@@ -968,7 +942,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.721Z"
+              "status_changed_at": "2026-12-07T02:35:53.497Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -995,7 +969,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.722Z"
+              "status_changed_at": "2026-12-07T02:35:53.499Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1022,7 +996,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.725Z"
+              "status_changed_at": "2026-12-07T02:35:53.501Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1037,7 +1011,7 @@
             "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
             "value": true,
             "upcoming_change": {
-              "status": "beta",
+              "status": "stable",
               "learn_more_url": "https://meta.discourse.org/t/-/414613",
               "group_setting": null,
               "impact_type": "feature",
@@ -1047,7 +1021,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.729Z"
+              "status_changed_at": "2026-12-07T02:35:53.504Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1077,7 +1051,7 @@
                 "height": 436
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.735Z"
+              "status_changed_at": "2026-12-07T02:35:53.508Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1107,7 +1081,32 @@
                 "height": 442
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.737Z"
+              "status_changed_at": "2026-12-07T02:35:53.509Z"
+            },
+            "depends_on": [],
+            "depends_on_humanized_names": [],
+            "dependents": [],
+            "depends_on_met": true,
+            "overriding_defaults": false,
+            "groups": null
+          },
+          {
+            "setting": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "value": false,
+            "upcoming_change": {
+              "status": "alpha",
+              "learn_more_url": "https://meta.discourse.org/t/-/418513",
+              "group_setting": null,
+              "impact_type": "feature",
+              "impact_role": "all_members",
+              "allow_enabled_for": null,
+              "body_class": null,
+              "permanent_warning": true,
+              "hide_settings": null,
+              "enabled_for": "no_one",
+              "status_changed_at": "2026-12-07T02:35:53.510Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1134,7 +1133,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.740Z"
+              "status_changed_at": "2026-12-07T02:35:53.513Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1161,7 +1160,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.741Z"
+              "status_changed_at": "2026-12-07T02:35:53.514Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1176,7 +1175,7 @@
             "description": "Live brings integrated voice and video rooms to Discourse, with screen sharing, background blur, noise suppression, live subtitles, direct calls, room chat, and group-based permissions. Members can keep browsing while they talk, with no external app required.",
             "value": false,
             "upcoming_change": {
-              "status": "experimental",
+              "status": "alpha",
               "learn_more_url": "https://meta.discourse.org/t/-/411337",
               "requires_plugin_enabled": false,
               "permanent_warning": false,
@@ -1192,7 +1191,7 @@
                 "height": 407
               },
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.743Z"
+              "status_changed_at": "2026-12-07T02:35:53.515Z"
             },
             "plugin": "Live",
             "depends_on": [],
@@ -1235,11 +1234,13 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.744Z"
+              "status_changed_at": "2026-12-07T02:35:53.516Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
-            "dependents": [],
+            "dependents": [
+              "mobile_footer_navigation_tabs"
+            ],
             "depends_on_met": true,
             "overriding_defaults": false,
             "groups": null
@@ -1260,7 +1261,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.745Z"
+              "status_changed_at": "2026-12-07T02:35:53.517Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1285,7 +1286,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.747Z"
+              "status_changed_at": "2026-12-07T02:35:53.519Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1315,7 +1316,7 @@
                 "suppress_uncategorized_badge"
               ],
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.748Z"
+              "status_changed_at": "2026-12-07T02:35:53.520Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1340,7 +1341,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.750Z"
+              "status_changed_at": "2026-12-07T02:35:53.522Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1365,7 +1366,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.753Z"
+              "status_changed_at": "2026-12-07T02:35:53.524Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1390,7 +1391,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.755Z"
+              "status_changed_at": "2026-12-07T02:35:53.526Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1417,7 +1418,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.758Z"
+              "status_changed_at": "2026-12-07T02:35:53.528Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1747,7 +1748,7 @@
           {
             "setting": "content_localization_supported_locales",
             "humanized_name": "Content localization supported locales",
-            "description": "List of supported locales that user content can be translated to. The site's default locale is always included. Requires <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=content_localization_enabled\" data-setting-name=\"content_localization_enabled\" data-setting-area=\"localization\" data-setting-category=\"content_localization\">Content localization enabled</a>.",
+            "description": "List of supported locales that user content can be translated to. The site's default locale is always included. Requires <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=content_localization_enabled\" data-setting-name=\"content_localization_enabled\" data-setting-area=\"localization\" data-setting-category=\"content_localization\">Content localization enabled</a>. Content translation languages must also be allowed interface languages. The site default is always included.",
             "keywords": [
               "translate into"
             ],
@@ -1856,8 +1857,8 @@
             "id": -3,
             "name": "Concord",
             "description": "Replaces the sidebar with a single channel list made of categories, chat channels and voice rooms.",
-            "created_at": "2026-11-30T15:48:56.565Z",
-            "updated_at": "2026-11-30T15:48:56.565Z",
+            "created_at": "2026-12-07T02:32:33.881Z",
+            "updated_at": "2026-12-07T02:32:33.881Z",
             "component": false
           },
           {
@@ -2135,7 +2136,7 @@
                 "height": 851
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.688Z"
+              "status_changed_at": "2026-12-07T02:35:53.473Z"
             },
             "plugin": "Boards",
             "depends_on": [],
@@ -2165,36 +2166,9 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.691Z"
+              "status_changed_at": "2026-12-07T02:35:53.476Z"
             },
             "plugin": "Chat",
-            "depends_on": [],
-            "depends_on_humanized_names": [],
-            "dependents": [],
-            "depends_on_met": true,
-            "overriding_defaults": false,
-            "groups": null
-          },
-          {
-            "setting": "composer_media_optimization_image_convert_enabled",
-            "humanized_name": "Composer media optimization image convert enabled",
-            "description": "Enables client-side conversion of JXL, HEIC, and animated GIF images before upload. JXL and HEIC are converted to JPEG, animated GIFs larger than the threshold are converted to animated WEBP.",
-            "value": false,
-            "upcoming_change": {
-              "status": "alpha",
-              "learn_more_url": "https://meta.discourse.org/t/-/402705",
-              "group_setting": null,
-              "impact_type": "feature",
-              "impact_role": "all_members",
-              "allow_enabled_for": [
-                "everyone"
-              ],
-              "body_class": null,
-              "permanent_warning": true,
-              "hide_settings": null,
-              "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.692Z"
-            },
             "depends_on": [],
             "depends_on_humanized_names": [],
             "dependents": [],
@@ -2221,7 +2195,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.695Z"
+              "status_changed_at": "2026-12-07T02:35:53.479Z"
             },
             "plugin": "Rewind",
             "depends_on": [],
@@ -2247,7 +2221,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.701Z"
+              "status_changed_at": "2026-12-07T02:35:53.483Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2277,7 +2251,7 @@
                 "height": 1544
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.703Z"
+              "status_changed_at": "2026-12-07T02:35:53.484Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2302,7 +2276,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.705Z"
+              "status_changed_at": "2026-12-07T02:35:53.485Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2335,7 +2309,7 @@
                 "height": 687
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.710Z"
+              "status_changed_at": "2026-12-07T02:35:53.487Z"
             },
             "plugin": "Workflows",
             "depends_on": [],
@@ -2363,7 +2337,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.712Z"
+              "status_changed_at": "2026-12-07T02:35:53.490Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2393,7 +2367,7 @@
                 "height": 410
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.718Z"
+              "status_changed_at": "2026-12-07T02:35:53.495Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2425,7 +2399,7 @@
                 "height": 730
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.719Z"
+              "status_changed_at": "2026-12-07T02:35:53.496Z"
             },
             "depends_on": [
               "enable_local_logins",
@@ -2458,7 +2432,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.721Z"
+              "status_changed_at": "2026-12-07T02:35:53.497Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2485,7 +2459,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.722Z"
+              "status_changed_at": "2026-12-07T02:35:53.499Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2512,7 +2486,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.725Z"
+              "status_changed_at": "2026-12-07T02:35:53.501Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2527,7 +2501,7 @@
             "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
             "value": true,
             "upcoming_change": {
-              "status": "beta",
+              "status": "stable",
               "learn_more_url": "https://meta.discourse.org/t/-/414613",
               "group_setting": null,
               "impact_type": "feature",
@@ -2537,7 +2511,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.729Z"
+              "status_changed_at": "2026-12-07T02:35:53.504Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2567,7 +2541,7 @@
                 "height": 436
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.735Z"
+              "status_changed_at": "2026-12-07T02:35:53.508Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2597,7 +2571,32 @@
                 "height": 442
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.737Z"
+              "status_changed_at": "2026-12-07T02:35:53.509Z"
+            },
+            "depends_on": [],
+            "depends_on_humanized_names": [],
+            "dependents": [],
+            "depends_on_met": true,
+            "overriding_defaults": false,
+            "groups": null
+          },
+          {
+            "setting": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "value": false,
+            "upcoming_change": {
+              "status": "alpha",
+              "learn_more_url": "https://meta.discourse.org/t/-/418513",
+              "group_setting": null,
+              "impact_type": "feature",
+              "impact_role": "all_members",
+              "allow_enabled_for": null,
+              "body_class": null,
+              "permanent_warning": true,
+              "hide_settings": null,
+              "enabled_for": "no_one",
+              "status_changed_at": "2026-12-07T02:35:53.510Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2624,7 +2623,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.740Z"
+              "status_changed_at": "2026-12-07T02:35:53.513Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2651,7 +2650,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.741Z"
+              "status_changed_at": "2026-12-07T02:35:53.514Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2666,7 +2665,7 @@
             "description": "Live brings integrated voice and video rooms to Discourse, with screen sharing, background blur, noise suppression, live subtitles, direct calls, room chat, and group-based permissions. Members can keep browsing while they talk, with no external app required.",
             "value": false,
             "upcoming_change": {
-              "status": "experimental",
+              "status": "alpha",
               "learn_more_url": "https://meta.discourse.org/t/-/411337",
               "requires_plugin_enabled": false,
               "permanent_warning": false,
@@ -2682,7 +2681,7 @@
                 "height": 407
               },
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.743Z"
+              "status_changed_at": "2026-12-07T02:35:53.515Z"
             },
             "plugin": "Live",
             "depends_on": [],
@@ -2725,11 +2724,13 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.744Z"
+              "status_changed_at": "2026-12-07T02:35:53.516Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
-            "dependents": [],
+            "dependents": [
+              "mobile_footer_navigation_tabs"
+            ],
             "depends_on_met": true,
             "overriding_defaults": false,
             "groups": null
@@ -2750,7 +2751,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.745Z"
+              "status_changed_at": "2026-12-07T02:35:53.517Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2775,7 +2776,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.747Z"
+              "status_changed_at": "2026-12-07T02:35:53.519Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2805,7 +2806,7 @@
                 "suppress_uncategorized_badge"
               ],
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.748Z"
+              "status_changed_at": "2026-12-07T02:35:53.520Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2830,7 +2831,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.750Z"
+              "status_changed_at": "2026-12-07T02:35:53.522Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2855,7 +2856,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.753Z"
+              "status_changed_at": "2026-12-07T02:35:53.524Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2880,7 +2881,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.755Z"
+              "status_changed_at": "2026-12-07T02:35:53.526Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -2907,7 +2908,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.758Z"
+              "status_changed_at": "2026-12-07T02:35:53.528Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3005,8 +3006,8 @@
             "id": -3,
             "name": "Concord",
             "description": "Replaces the sidebar with a single channel list made of categories, chat channels and voice rooms.",
-            "created_at": "2026-11-30T15:48:56.565Z",
-            "updated_at": "2026-11-30T15:48:56.565Z",
+            "created_at": "2026-12-07T02:32:33.881Z",
+            "updated_at": "2026-12-07T02:32:33.881Z",
             "component": false
           },
           {
@@ -3284,7 +3285,7 @@
                 "height": 851
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.688Z"
+              "status_changed_at": "2026-12-07T02:35:53.473Z"
             },
             "plugin": "Boards",
             "depends_on": [],
@@ -3314,36 +3315,9 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.691Z"
+              "status_changed_at": "2026-12-07T02:35:53.476Z"
             },
             "plugin": "Chat",
-            "depends_on": [],
-            "depends_on_humanized_names": [],
-            "dependents": [],
-            "depends_on_met": true,
-            "overriding_defaults": false,
-            "groups": null
-          },
-          {
-            "setting": "composer_media_optimization_image_convert_enabled",
-            "humanized_name": "Composer media optimization image convert enabled",
-            "description": "Enables client-side conversion of JXL, HEIC, and animated GIF images before upload. JXL and HEIC are converted to JPEG, animated GIFs larger than the threshold are converted to animated WEBP.",
-            "value": false,
-            "upcoming_change": {
-              "status": "alpha",
-              "learn_more_url": "https://meta.discourse.org/t/-/402705",
-              "group_setting": null,
-              "impact_type": "feature",
-              "impact_role": "all_members",
-              "allow_enabled_for": [
-                "everyone"
-              ],
-              "body_class": null,
-              "permanent_warning": true,
-              "hide_settings": null,
-              "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.692Z"
-            },
             "depends_on": [],
             "depends_on_humanized_names": [],
             "dependents": [],
@@ -3370,7 +3344,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.695Z"
+              "status_changed_at": "2026-12-07T02:35:53.479Z"
             },
             "plugin": "Rewind",
             "depends_on": [],
@@ -3396,7 +3370,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.701Z"
+              "status_changed_at": "2026-12-07T02:35:53.483Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3426,7 +3400,7 @@
                 "height": 1544
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.703Z"
+              "status_changed_at": "2026-12-07T02:35:53.484Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3451,7 +3425,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.705Z"
+              "status_changed_at": "2026-12-07T02:35:53.485Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3484,7 +3458,7 @@
                 "height": 687
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.710Z"
+              "status_changed_at": "2026-12-07T02:35:53.487Z"
             },
             "plugin": "Workflows",
             "depends_on": [],
@@ -3512,7 +3486,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.712Z"
+              "status_changed_at": "2026-12-07T02:35:53.490Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3542,7 +3516,7 @@
                 "height": 410
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.718Z"
+              "status_changed_at": "2026-12-07T02:35:53.495Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3574,7 +3548,7 @@
                 "height": 730
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.719Z"
+              "status_changed_at": "2026-12-07T02:35:53.496Z"
             },
             "depends_on": [
               "enable_local_logins",
@@ -3607,7 +3581,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.721Z"
+              "status_changed_at": "2026-12-07T02:35:53.497Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3634,7 +3608,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.722Z"
+              "status_changed_at": "2026-12-07T02:35:53.499Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3661,7 +3635,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.725Z"
+              "status_changed_at": "2026-12-07T02:35:53.501Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3676,7 +3650,7 @@
             "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
             "value": true,
             "upcoming_change": {
-              "status": "beta",
+              "status": "stable",
               "learn_more_url": "https://meta.discourse.org/t/-/414613",
               "group_setting": null,
               "impact_type": "feature",
@@ -3686,7 +3660,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.729Z"
+              "status_changed_at": "2026-12-07T02:35:53.504Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3716,7 +3690,7 @@
                 "height": 436
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.735Z"
+              "status_changed_at": "2026-12-07T02:35:53.508Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3746,7 +3720,32 @@
                 "height": 442
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.737Z"
+              "status_changed_at": "2026-12-07T02:35:53.509Z"
+            },
+            "depends_on": [],
+            "depends_on_humanized_names": [],
+            "dependents": [],
+            "depends_on_met": true,
+            "overriding_defaults": false,
+            "groups": null
+          },
+          {
+            "setting": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "value": false,
+            "upcoming_change": {
+              "status": "alpha",
+              "learn_more_url": "https://meta.discourse.org/t/-/418513",
+              "group_setting": null,
+              "impact_type": "feature",
+              "impact_role": "all_members",
+              "allow_enabled_for": null,
+              "body_class": null,
+              "permanent_warning": true,
+              "hide_settings": null,
+              "enabled_for": "no_one",
+              "status_changed_at": "2026-12-07T02:35:53.510Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3773,7 +3772,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.740Z"
+              "status_changed_at": "2026-12-07T02:35:53.513Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3800,7 +3799,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.741Z"
+              "status_changed_at": "2026-12-07T02:35:53.514Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3815,7 +3814,7 @@
             "description": "Live brings integrated voice and video rooms to Discourse, with screen sharing, background blur, noise suppression, live subtitles, direct calls, room chat, and group-based permissions. Members can keep browsing while they talk, with no external app required.",
             "value": false,
             "upcoming_change": {
-              "status": "experimental",
+              "status": "alpha",
               "learn_more_url": "https://meta.discourse.org/t/-/411337",
               "requires_plugin_enabled": false,
               "permanent_warning": false,
@@ -3831,7 +3830,7 @@
                 "height": 407
               },
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.743Z"
+              "status_changed_at": "2026-12-07T02:35:53.515Z"
             },
             "plugin": "Live",
             "depends_on": [],
@@ -3874,11 +3873,13 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.744Z"
+              "status_changed_at": "2026-12-07T02:35:53.516Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
-            "dependents": [],
+            "dependents": [
+              "mobile_footer_navigation_tabs"
+            ],
             "depends_on_met": true,
             "overriding_defaults": false,
             "groups": null
@@ -3899,7 +3900,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.745Z"
+              "status_changed_at": "2026-12-07T02:35:53.517Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3924,7 +3925,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.747Z"
+              "status_changed_at": "2026-12-07T02:35:53.519Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3954,7 +3955,7 @@
                 "suppress_uncategorized_badge"
               ],
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.748Z"
+              "status_changed_at": "2026-12-07T02:35:53.520Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -3979,7 +3980,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.750Z"
+              "status_changed_at": "2026-12-07T02:35:53.522Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -4004,7 +4005,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.753Z"
+              "status_changed_at": "2026-12-07T02:35:53.524Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -4029,7 +4030,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.755Z"
+              "status_changed_at": "2026-12-07T02:35:53.526Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -4056,7 +4057,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.758Z"
+              "status_changed_at": "2026-12-07T02:35:53.528Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -4600,8 +4601,8 @@
             "id": -3,
             "name": "Concord",
             "description": "Replaces the sidebar with a single channel list made of categories, chat channels and voice rooms.",
-            "created_at": "2026-11-30T15:48:56.565Z",
-            "updated_at": "2026-11-30T15:48:56.565Z",
+            "created_at": "2026-12-07T02:32:33.881Z",
+            "updated_at": "2026-12-07T02:32:33.881Z",
             "component": false
           },
           {
@@ -4879,7 +4880,7 @@
                 "height": 851
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.688Z"
+              "status_changed_at": "2026-12-07T02:35:53.473Z"
             },
             "plugin": "Boards",
             "depends_on": [],
@@ -4909,36 +4910,9 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.691Z"
+              "status_changed_at": "2026-12-07T02:35:53.476Z"
             },
             "plugin": "Chat",
-            "depends_on": [],
-            "depends_on_humanized_names": [],
-            "dependents": [],
-            "depends_on_met": true,
-            "overriding_defaults": false,
-            "groups": null
-          },
-          {
-            "setting": "composer_media_optimization_image_convert_enabled",
-            "humanized_name": "Composer media optimization image convert enabled",
-            "description": "Enables client-side conversion of JXL, HEIC, and animated GIF images before upload. JXL and HEIC are converted to JPEG, animated GIFs larger than the threshold are converted to animated WEBP.",
-            "value": false,
-            "upcoming_change": {
-              "status": "alpha",
-              "learn_more_url": "https://meta.discourse.org/t/-/402705",
-              "group_setting": null,
-              "impact_type": "feature",
-              "impact_role": "all_members",
-              "allow_enabled_for": [
-                "everyone"
-              ],
-              "body_class": null,
-              "permanent_warning": true,
-              "hide_settings": null,
-              "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.692Z"
-            },
             "depends_on": [],
             "depends_on_humanized_names": [],
             "dependents": [],
@@ -4965,7 +4939,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.695Z"
+              "status_changed_at": "2026-12-07T02:35:53.479Z"
             },
             "plugin": "Rewind",
             "depends_on": [],
@@ -4991,7 +4965,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.701Z"
+              "status_changed_at": "2026-12-07T02:35:53.483Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5021,7 +4995,7 @@
                 "height": 1544
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.703Z"
+              "status_changed_at": "2026-12-07T02:35:53.484Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5046,7 +5020,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.705Z"
+              "status_changed_at": "2026-12-07T02:35:53.485Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5079,7 +5053,7 @@
                 "height": 687
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.710Z"
+              "status_changed_at": "2026-12-07T02:35:53.487Z"
             },
             "plugin": "Workflows",
             "depends_on": [],
@@ -5107,7 +5081,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.712Z"
+              "status_changed_at": "2026-12-07T02:35:53.490Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5137,7 +5111,7 @@
                 "height": 410
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.718Z"
+              "status_changed_at": "2026-12-07T02:35:53.495Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5169,7 +5143,7 @@
                 "height": 730
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.719Z"
+              "status_changed_at": "2026-12-07T02:35:53.496Z"
             },
             "depends_on": [
               "enable_local_logins",
@@ -5202,7 +5176,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.721Z"
+              "status_changed_at": "2026-12-07T02:35:53.497Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5229,7 +5203,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.722Z"
+              "status_changed_at": "2026-12-07T02:35:53.499Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5256,7 +5230,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.725Z"
+              "status_changed_at": "2026-12-07T02:35:53.501Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5271,7 +5245,7 @@
             "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
             "value": true,
             "upcoming_change": {
-              "status": "beta",
+              "status": "stable",
               "learn_more_url": "https://meta.discourse.org/t/-/414613",
               "group_setting": null,
               "impact_type": "feature",
@@ -5281,7 +5255,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.729Z"
+              "status_changed_at": "2026-12-07T02:35:53.504Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5311,7 +5285,7 @@
                 "height": 436
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.735Z"
+              "status_changed_at": "2026-12-07T02:35:53.508Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5341,7 +5315,32 @@
                 "height": 442
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.737Z"
+              "status_changed_at": "2026-12-07T02:35:53.509Z"
+            },
+            "depends_on": [],
+            "depends_on_humanized_names": [],
+            "dependents": [],
+            "depends_on_met": true,
+            "overriding_defaults": false,
+            "groups": null
+          },
+          {
+            "setting": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "value": false,
+            "upcoming_change": {
+              "status": "alpha",
+              "learn_more_url": "https://meta.discourse.org/t/-/418513",
+              "group_setting": null,
+              "impact_type": "feature",
+              "impact_role": "all_members",
+              "allow_enabled_for": null,
+              "body_class": null,
+              "permanent_warning": true,
+              "hide_settings": null,
+              "enabled_for": "no_one",
+              "status_changed_at": "2026-12-07T02:35:53.510Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5368,7 +5367,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.740Z"
+              "status_changed_at": "2026-12-07T02:35:53.513Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5395,7 +5394,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.741Z"
+              "status_changed_at": "2026-12-07T02:35:53.514Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5410,7 +5409,7 @@
             "description": "Live brings integrated voice and video rooms to Discourse, with screen sharing, background blur, noise suppression, live subtitles, direct calls, room chat, and group-based permissions. Members can keep browsing while they talk, with no external app required.",
             "value": false,
             "upcoming_change": {
-              "status": "experimental",
+              "status": "alpha",
               "learn_more_url": "https://meta.discourse.org/t/-/411337",
               "requires_plugin_enabled": false,
               "permanent_warning": false,
@@ -5426,7 +5425,7 @@
                 "height": 407
               },
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.743Z"
+              "status_changed_at": "2026-12-07T02:35:53.515Z"
             },
             "plugin": "Live",
             "depends_on": [],
@@ -5469,11 +5468,13 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.744Z"
+              "status_changed_at": "2026-12-07T02:35:53.516Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
-            "dependents": [],
+            "dependents": [
+              "mobile_footer_navigation_tabs"
+            ],
             "depends_on_met": true,
             "overriding_defaults": false,
             "groups": null
@@ -5494,7 +5495,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.745Z"
+              "status_changed_at": "2026-12-07T02:35:53.517Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5519,7 +5520,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.747Z"
+              "status_changed_at": "2026-12-07T02:35:53.519Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5549,7 +5550,7 @@
                 "suppress_uncategorized_badge"
               ],
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.748Z"
+              "status_changed_at": "2026-12-07T02:35:53.520Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5574,7 +5575,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.750Z"
+              "status_changed_at": "2026-12-07T02:35:53.522Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5599,7 +5600,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.753Z"
+              "status_changed_at": "2026-12-07T02:35:53.524Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5624,7 +5625,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.755Z"
+              "status_changed_at": "2026-12-07T02:35:53.526Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5651,7 +5652,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.758Z"
+              "status_changed_at": "2026-12-07T02:35:53.528Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -5915,8 +5916,8 @@
             "id": -3,
             "name": "Concord",
             "description": "Replaces the sidebar with a single channel list made of categories, chat channels and voice rooms.",
-            "created_at": "2026-11-30T15:48:56.565Z",
-            "updated_at": "2026-11-30T15:48:56.565Z",
+            "created_at": "2026-12-07T02:32:33.881Z",
+            "updated_at": "2026-12-07T02:32:33.881Z",
             "component": false
           },
           {
@@ -6194,7 +6195,7 @@
                 "height": 851
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.688Z"
+              "status_changed_at": "2026-12-07T02:35:53.473Z"
             },
             "plugin": "Boards",
             "depends_on": [],
@@ -6224,36 +6225,9 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.691Z"
+              "status_changed_at": "2026-12-07T02:35:53.476Z"
             },
             "plugin": "Chat",
-            "depends_on": [],
-            "depends_on_humanized_names": [],
-            "dependents": [],
-            "depends_on_met": true,
-            "overriding_defaults": false,
-            "groups": null
-          },
-          {
-            "setting": "composer_media_optimization_image_convert_enabled",
-            "humanized_name": "Composer media optimization image convert enabled",
-            "description": "Enables client-side conversion of JXL, HEIC, and animated GIF images before upload. JXL and HEIC are converted to JPEG, animated GIFs larger than the threshold are converted to animated WEBP.",
-            "value": false,
-            "upcoming_change": {
-              "status": "alpha",
-              "learn_more_url": "https://meta.discourse.org/t/-/402705",
-              "group_setting": null,
-              "impact_type": "feature",
-              "impact_role": "all_members",
-              "allow_enabled_for": [
-                "everyone"
-              ],
-              "body_class": null,
-              "permanent_warning": true,
-              "hide_settings": null,
-              "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.692Z"
-            },
             "depends_on": [],
             "depends_on_humanized_names": [],
             "dependents": [],
@@ -6280,7 +6254,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.695Z"
+              "status_changed_at": "2026-12-07T02:35:53.479Z"
             },
             "plugin": "Rewind",
             "depends_on": [],
@@ -6306,7 +6280,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.701Z"
+              "status_changed_at": "2026-12-07T02:35:53.483Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6336,7 +6310,7 @@
                 "height": 1544
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.703Z"
+              "status_changed_at": "2026-12-07T02:35:53.484Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6361,7 +6335,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.705Z"
+              "status_changed_at": "2026-12-07T02:35:53.485Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6394,7 +6368,7 @@
                 "height": 687
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.710Z"
+              "status_changed_at": "2026-12-07T02:35:53.487Z"
             },
             "plugin": "Workflows",
             "depends_on": [],
@@ -6422,7 +6396,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.712Z"
+              "status_changed_at": "2026-12-07T02:35:53.490Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6452,7 +6426,7 @@
                 "height": 410
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.718Z"
+              "status_changed_at": "2026-12-07T02:35:53.495Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6484,7 +6458,7 @@
                 "height": 730
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.719Z"
+              "status_changed_at": "2026-12-07T02:35:53.496Z"
             },
             "depends_on": [
               "enable_local_logins",
@@ -6517,7 +6491,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.721Z"
+              "status_changed_at": "2026-12-07T02:35:53.497Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6544,7 +6518,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.722Z"
+              "status_changed_at": "2026-12-07T02:35:53.499Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6571,7 +6545,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.725Z"
+              "status_changed_at": "2026-12-07T02:35:53.501Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6586,7 +6560,7 @@
             "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
             "value": true,
             "upcoming_change": {
-              "status": "beta",
+              "status": "stable",
               "learn_more_url": "https://meta.discourse.org/t/-/414613",
               "group_setting": null,
               "impact_type": "feature",
@@ -6596,7 +6570,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.729Z"
+              "status_changed_at": "2026-12-07T02:35:53.504Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6626,7 +6600,7 @@
                 "height": 436
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.735Z"
+              "status_changed_at": "2026-12-07T02:35:53.508Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6656,7 +6630,32 @@
                 "height": 442
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.737Z"
+              "status_changed_at": "2026-12-07T02:35:53.509Z"
+            },
+            "depends_on": [],
+            "depends_on_humanized_names": [],
+            "dependents": [],
+            "depends_on_met": true,
+            "overriding_defaults": false,
+            "groups": null
+          },
+          {
+            "setting": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "value": false,
+            "upcoming_change": {
+              "status": "alpha",
+              "learn_more_url": "https://meta.discourse.org/t/-/418513",
+              "group_setting": null,
+              "impact_type": "feature",
+              "impact_role": "all_members",
+              "allow_enabled_for": null,
+              "body_class": null,
+              "permanent_warning": true,
+              "hide_settings": null,
+              "enabled_for": "no_one",
+              "status_changed_at": "2026-12-07T02:35:53.510Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6683,7 +6682,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.740Z"
+              "status_changed_at": "2026-12-07T02:35:53.513Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6710,7 +6709,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.741Z"
+              "status_changed_at": "2026-12-07T02:35:53.514Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6725,7 +6724,7 @@
             "description": "Live brings integrated voice and video rooms to Discourse, with screen sharing, background blur, noise suppression, live subtitles, direct calls, room chat, and group-based permissions. Members can keep browsing while they talk, with no external app required.",
             "value": false,
             "upcoming_change": {
-              "status": "experimental",
+              "status": "alpha",
               "learn_more_url": "https://meta.discourse.org/t/-/411337",
               "requires_plugin_enabled": false,
               "permanent_warning": false,
@@ -6741,7 +6740,7 @@
                 "height": 407
               },
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.743Z"
+              "status_changed_at": "2026-12-07T02:35:53.515Z"
             },
             "plugin": "Live",
             "depends_on": [],
@@ -6784,11 +6783,13 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.744Z"
+              "status_changed_at": "2026-12-07T02:35:53.516Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
-            "dependents": [],
+            "dependents": [
+              "mobile_footer_navigation_tabs"
+            ],
             "depends_on_met": true,
             "overriding_defaults": false,
             "groups": null
@@ -6809,7 +6810,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.745Z"
+              "status_changed_at": "2026-12-07T02:35:53.517Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6834,7 +6835,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.747Z"
+              "status_changed_at": "2026-12-07T02:35:53.519Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6864,7 +6865,7 @@
                 "suppress_uncategorized_badge"
               ],
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.748Z"
+              "status_changed_at": "2026-12-07T02:35:53.520Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6889,7 +6890,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.750Z"
+              "status_changed_at": "2026-12-07T02:35:53.522Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6914,7 +6915,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.753Z"
+              "status_changed_at": "2026-12-07T02:35:53.524Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6939,7 +6940,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.755Z"
+              "status_changed_at": "2026-12-07T02:35:53.526Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6966,7 +6967,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.758Z"
+              "status_changed_at": "2026-12-07T02:35:53.528Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -6994,29 +6995,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "98CWN9bhgveKD+haQPVh/ND8+Ks=",
-            "created_at": "2026-11-30T16:30:16.35851",
-            "rotated_at": "2026-11-30T16:30:16.35703",
-            "updated_at": "2026-11-30T16:30:16.35851",
+            "auth_token": "BbSH9FOMjV/Q4xN/267lAgkjk9k=",
+            "created_at": "2026-12-07T03:01:55.489653",
+            "rotated_at": "2026-12-07T03:01:55.486391",
+            "updated_at": "2026-12-07T03:01:55.489653",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "98CWN9bhgveKD+haQPVh/ND8+Ks=",
+            "prev_auth_token": "BbSH9FOMjV/Q4xN/267lAgkjk9k=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T16:30:17.124966",
+            "seen_at": "2026-12-07T03:01:58.257928",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "98CWN9bhgveKD+haQPVh/ND8+Ks=",
-            "created_at": "2026-11-30T16:30:16.35851",
-            "rotated_at": "2026-11-30T16:30:16.35703",
-            "updated_at": "2026-11-30T16:30:16.35851",
+            "auth_token": "BbSH9FOMjV/Q4xN/267lAgkjk9k=",
+            "created_at": "2026-12-07T03:01:55.489653",
+            "rotated_at": "2026-12-07T03:01:55.486391",
+            "updated_at": "2026-12-07T03:01:55.489653",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "98CWN9bhgveKD+haQPVh/ND8+Ks=",
+            "prev_auth_token": "BbSH9FOMjV/Q4xN/267lAgkjk9k=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -7027,12 +7028,12 @@
     "user_custom_fields": {
       "inserted": [
         {
-          "id": 1,
+          "id": 2,
           "name": "last_visited_upcoming_changes_at",
-          "value": "2026-11-30T16:30:17Z",
+          "value": "2026-12-07T03:01:59Z",
           "user_id": 1,
-          "created_at": "2026-11-30T16:30:17.316857",
-          "updated_at": "2026-11-30T16:30:17.316857"
+          "created_at": "2026-12-07T03:01:59.087565",
+          "updated_at": "2026-12-07T03:01:59.087565"
         }
       ],
       "deleted": [],
@@ -7045,7 +7046,7 @@
   },
   "recorded_from": {
     "case": "f4109fbbece8b061f61b851d06d572f7c404f4f4461e757009afaa9fd0cb53b4",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

@@ -166,8 +166,8 @@
       }
     }
   ],
-  "started_at": "2026-11-30T20:59:15.474609",
-  "transaction_started_at": "2026-11-30T20:59:14.536702",
+  "started_at": "2026-12-07T02:49:09.604172",
+  "transaction_started_at": "2026-12-07T02:49:08.529576",
   "responses": [
     {
       "status": 200,
@@ -771,9 +771,9 @@
                     "kind": "synthetic",
                     "group_id": null,
                     "name": "New members",
-                    "count": 1,
-                    "share": 100.0,
-                    "share_formatted": "100.0%"
+                    "count": 0,
+                    "share": 0.0,
+                    "share_formatted": "0.0%"
                   },
                   {
                     "type": "returning",
@@ -794,7 +794,7 @@
                     "share_formatted": "0.0%"
                   }
                 ],
-                "total": 1,
+                "total": 0,
                 "category_ids": null,
                 "groups": [
                   "new_members",
@@ -835,8 +835,8 @@
             "data": {
               "version": {
                 "installed_version": "2026.12.0-latest",
-                "installed_sha": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-                "installed_describe": "v2026.12.0-latest +152",
+                "installed_sha": "47fd0174223cfdbc256f119aecc260957e3a3390",
+                "installed_describe": "v2026.12.0-latest +335",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -845,18 +845,18 @@
               "storage": {
                 "backups": {
                   "used_bytes": 0,
-                  "free_bytes": 153948491776,
+                  "free_bytes": 109182222336,
                   "count": 0,
                   "last_backup_taken_at": null,
                   "remote": false
                 },
                 "uploads": {
                   "used_bytes": 736203,
-                  "free_bytes": 153948491776,
+                  "free_bytes": 109182222336,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-11-30T15:14:26.000+00:00"
+              "discourse_updated_at": "2026-12-07T02:06:07.000+00:00"
             }
           },
           {
@@ -875,7 +875,7 @@
               "category_ids": [],
               "kpis": {
                 "resolution_rate": {
-                  "value": 0.0,
+                  "value": null,
                   "previous_value": null,
                   "report_type": "accepted_solutions",
                   "report_query": {
@@ -884,50 +884,44 @@
                   }
                 },
                 "staff_involvement": {
-                  "value": 0.0,
+                  "value": null,
                   "previous_value": null
                 },
                 "avg_first_reply": {
-                  "value": 10800,
+                  "value": null,
                   "previous_value": null
                 }
               },
               "topic_outcomes": {
                 "resolved": 0,
-                "in_progress": 1,
+                "in_progress": 0,
                 "unanswered": 0
               },
               "whos_answering": {
-                "rows": [
-                  {
-                    "type": "leader",
-                    "count": 1,
-                    "share": 100
-                  }
-                ],
-                "total": 1
+                "rows": [],
+                "total": 0
               },
               "response_time_distribution": {
                 "buckets": [
                   {
                     "key": "lt_1h",
                     "count": 0,
-                    "share": 0
+                    "share": 0.0
                   },
                   {
                     "key": "1_4h",
-                    "count": 1,
-                    "share": 100
+                    "count": 0,
+                    "share": 0.0
                   },
                   {
                     "key": "4_24h",
                     "count": 0,
-                    "share": 0
+                    "share": 0.0
                   },
                   {
                     "key": "gt_24h",
                     "count": 0,
-                    "share": 0
+                    "share": 0.0
                   }
                 ],
                 "trend": {
@@ -1002,13 +996,13 @@
               "kpis": [
                 {
                   "type": "new_signups",
-                  "value": 5,
-                  "previous_value": 0,
+                  "value": null,
+                  "previous_value": 5,
                   "percent_change": null,
                   "report_type": "signups",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
@@ -1018,8 +1012,8 @@
                   "percent_change": null,
                   "report_type": "dau_by_mau",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
@@ -1029,8 +1023,8 @@
                   "percent_change": null,
                   "report_type": "new_contributors",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
@@ -1040,8 +1034,8 @@
                   "percent_change": null,
                   "report_type": "accepted_solutions",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 }
               ]
@@ -1100,34 +1094,6 @@
                   "color": "#4B3CE0",
                   "data": [
                     {
-                      "x": "2026-11-01",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-02",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-03",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-04",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-05",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-06",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-07",
-                      "y": 0
-                    },
-                    {
                       "x": "2026-11-08",
                       "y": 0
                     },
@@ -1217,6 +1183,34 @@
                     },
                     {
                       "x": "2026-11-30",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-01",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-02",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-03",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-04",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-05",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-06",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-07",
                       "y": 0
                     }
                   ]
@@ -1227,34 +1221,6 @@
                   "color": "#9C8DEC",
                   "data": [
                     {
-                      "x": "2026-11-01",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-02",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-03",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-04",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-05",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-06",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-07",
-                      "y": 0
-                    },
-                    {
                       "x": "2026-11-08",
                       "y": 0
                     },
@@ -1344,6 +1310,34 @@
                     },
                     {
                       "x": "2026-11-30",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-01",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-02",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-03",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-04",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-05",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-06",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-07",
                       "y": 0
                     }
                   ]
@@ -1354,34 +1348,6 @@
                   "color": "#D5CDF7",
                   "data": [
                     {
-                      "x": "2026-11-01",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-02",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-03",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-04",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-05",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-06",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-07",
-                      "y": 0
-                    },
-                    {
                       "x": "2026-11-08",
                       "y": 0
                     },
@@ -1471,6 +1437,34 @@
                     },
                     {
                       "x": "2026-11-30",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-01",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-02",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-03",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-04",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-05",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-06",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-07",
                       "y": 0
                     }
                   ]
@@ -1501,30 +1495,30 @@
                   "percent_change": null,
                   "report_type": "dau_by_mau",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
                   "type": "daily_engaged_users",
-                  "value": 3.0,
-                  "previous_value": 0,
-                  "percent_change": null,
+                  "value": 5.0,
+                  "previous_value": 1.0,
+                  "percent_change": 400.0,
                   "report_type": "daily_engaged_users",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
                   "type": "new_signups",
-                  "value": 5,
-                  "previous_value": 0,
+                  "value": null,
+                  "previous_value": 5,
                   "percent_change": null,
                   "report_type": "signups",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 }
               ],
@@ -1536,7 +1530,7 @@
                     "count": 2,
                     "share": 40.0,
                     "share_formatted": "40.0%",
-                    "promoted_in": 2,
+                    "promoted_in": 0,
                     "demoted_in": 0,
                     "signups": 0
                   },
@@ -1546,7 +1540,7 @@
                     "count": 0,
                     "share": 0.0,
                     "share_formatted": "0.0%",
-                    "promoted_in": 1,
+                    "promoted_in": 0,
                     "demoted_in": 0,
                     "signups": 0
                   },
@@ -1556,7 +1550,7 @@
                     "count": 2,
                     "share": 40.0,
                     "share_formatted": "40.0%",
-                    "promoted_in": 1,
+                    "promoted_in": 0,
                     "demoted_in": 1,
                     "signups": 0
                   },
@@ -1566,7 +1560,7 @@
                     "count": 1,
                     "share": 20.0,
                     "share_formatted": "20.0%",
-                    "promoted_in": 1,
+                    "promoted_in": 0,
                     "demoted_in": 0,
                     "signups": 0
                   },
@@ -1578,12 +1572,12 @@
                     "share_formatted": "0.0%",
                     "promoted_in": 0,
                     "demoted_in": 0,
-                    "signups": 5
+                    "signups": 0
                   }
                 ],
                 "trend": {
-                  "direction": "climbing",
-                  "net": 4
+                  "direction": "dropping",
+                  "net": 1
                 },
                 "total_members": 5
               },
@@ -1594,18 +1588,18 @@
                     "kind": "synthetic",
                     "group_id": null,
                     "name": "New members",
-                    "count": 7,
-                    "share": 58.33,
-                    "share_formatted": "58.33%"
+                    "count": 0,
+                    "share": 0.0,
+                    "share_formatted": "0.0%"
                   },
                   {
                     "type": "returning",
                     "kind": "synthetic",
                     "group_id": null,
                     "name": "Returning",
-                    "count": 0,
-                    "share": 0.0,
-                    "share_formatted": "0.0%"
+                    "count": 7,
+                    "share": 58.33,
+                    "share_formatted": "58.33%"
                   },
                   {
                     "type": "staff",
@@ -1626,48 +1620,8 @@
                 ]
               },
               "activity_by_category": {
-                "rows": [
-                  {
-                    "category_id": 3,
-                    "name": "Staff",
-                    "color": "E45735",
-                    "slug": "staff",
-                    "topics": 3,
-                    "posts": 4,
-                    "page_views": 0,
-                    "share": 53.85,
-                    "share_change": 53.85,
-                    "share_formatted": "53.85%",
-                    "share_change_formatted": "+53.85%"
-                  },
-                  {
-                    "category_id": 4,
-                    "name": "General",
-                    "color": "25AAE2",
-                    "slug": "general",
-                    "topics": 2,
-                    "posts": 2,
-                    "page_views": 0,
-                    "share": 30.77,
-                    "share_change": 30.77,
-                    "share_formatted": "30.77%",
-                    "share_change_formatted": "+30.77%"
-                  },
-                  {
-                    "category_id": 2,
-                    "name": "Site Feedback",
-                    "color": "808281",
-                    "slug": "site-feedback",
-                    "topics": 1,
-                    "posts": 1,
-                    "page_views": 0,
-                    "share": 15.38,
-                    "share_change": 15.38,
-                    "share_formatted": "15.38%",
-                    "share_change_formatted": "+15.38%"
-                  }
-                ],
-                "total": 13,
+                "rows": [],
+                "total": 0,
                 "category_ids": null
               }
             }
@@ -1698,8 +1652,8 @@
             "data": {
               "version": {
                 "installed_version": "2026.12.0-latest",
-                "installed_sha": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-                "installed_describe": "v2026.12.0-latest +152",
+                "installed_sha": "47fd0174223cfdbc256f119aecc260957e3a3390",
+                "installed_describe": "v2026.12.0-latest +335",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -1708,18 +1662,18 @@
               "storage": {
                 "backups": {
                   "used_bytes": 0,
-                  "free_bytes": 153948491776,
+                  "free_bytes": 109182222336,
                   "count": 0,
                   "last_backup_taken_at": null,
                   "remote": false
                 },
                 "uploads": {
                   "used_bytes": 736203,
-                  "free_bytes": 153948491776,
+                  "free_bytes": 109182222336,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-11-30T15:14:26.000+00:00"
+              "discourse_updated_at": "2026-12-07T02:06:07.000+00:00"
             }
           },
           {
@@ -1738,16 +1692,16 @@
               "category_ids": [],
               "kpis": {
                 "resolution_rate": {
-                  "value": 16.7,
+                  "value": 33.3,
                   "previous_value": 0.0,
                   "report_type": "accepted_solutions",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 "staff_involvement": {
-                  "value": 16.7,
+                  "value": 33.3,
                   "previous_value": 0.0
                 },
                 "avg_first_reply": {
@@ -1758,7 +1712,7 @@
               "topic_outcomes": {
                 "resolved": 1,
                 "in_progress": 2,
-                "unanswered": 3
+                "unanswered": 0
               },
               "whos_answering": {
                 "rows": [
@@ -1881,16 +1835,16 @@
         "category_ids": [],
         "kpis": {
           "resolution_rate": {
-            "value": 16.7,
+            "value": 33.3,
             "previous_value": 0.0,
             "report_type": "accepted_solutions",
             "report_query": {
-              "start_date": "2026-10-31",
-              "end_date": "2026-11-30"
+              "start_date": "2026-11-07",
+              "end_date": "2026-12-07"
             }
           },
           "staff_involvement": {
-            "value": 16.7,
+            "value": 33.3,
             "previous_value": 0.0
           },
           "avg_first_reply": {
@@ -1901,7 +1855,7 @@
         "topic_outcomes": {
           "resolved": 1,
           "in_progress": 2,
-          "unanswered": 3
+          "unanswered": 0
         },
         "whos_answering": {
           "rows": [
@@ -1972,7 +1926,7 @@
         ],
         "kpis": {
           "resolution_rate": {
-            "value": 0.0,
+            "value": null,
             "previous_value": null,
             "report_type": "accepted_solutions",
             "report_query": {
@@ -1984,50 +1938,44 @@
             }
           },
           "staff_involvement": {
-            "value": 0.0,
+            "value": null,
             "previous_value": null
           },
           "avg_first_reply": {
-            "value": 10800,
+            "value": null,
             "previous_value": null
           }
         },
         "topic_outcomes": {
           "resolved": 0,
-          "in_progress": 1,
+          "in_progress": 0,
           "unanswered": 0
         },
         "whos_answering": {
-          "rows": [
-            {
-              "type": "leader",
-              "count": 1,
-              "share": 100
-            }
-          ],
-          "total": 1
+          "rows": [],
+          "total": 0
         },
         "response_time_distribution": {
           "buckets": [
             {
               "key": "lt_1h",
               "count": 0,
-              "share": 0
+              "share": 0.0
             },
             {
               "key": "1_4h",
-              "count": 1,
-              "share": 100
+              "count": 0,
+              "share": 0.0
             },
             {
               "key": "4_24h",
               "count": 0,
-              "share": 0
+              "share": 0.0
             },
             {
               "key": "gt_24h",
               "count": 0,
-              "share": 0
+              "share": 0.0
             }
           ],
           "trend": {
@@ -2206,7 +2154,7 @@
             "previous_value": null,
             "report_type": "accepted_solutions",
             "report_query": {
-              "start_date": "2026-10-31",
+              "start_date": "2026-11-07",
               "end_date": "2026-10-20"
             }
           },
@@ -2274,7 +2222,7 @@
         "category_ids": [],
         "kpis": {
           "resolution_rate": {
-            "value": 0.0,
+            "value": null,
             "previous_value": null,
             "report_type": "accepted_solutions",
             "report_query": {
@@ -2283,50 +2231,44 @@
             }
           },
           "staff_involvement": {
-            "value": 0.0,
+            "value": null,
             "previous_value": null
           },
           "avg_first_reply": {
-            "value": 10800,
+            "value": null,
             "previous_value": null
           }
         },
         "topic_outcomes": {
           "resolved": 0,
-          "in_progress": 1,
+          "in_progress": 0,
           "unanswered": 0
         },
         "whos_answering": {
-          "rows": [
-            {
-              "type": "leader",
-              "count": 1,
-              "share": 100
-            }
-          ],
-          "total": 1
+          "rows": [],
+          "total": 0
         },
         "response_time_distribution": {
           "buckets": [
             {
               "key": "lt_1h",
               "count": 0,
-              "share": 0
+              "share": 0.0
             },
             {
               "key": "1_4h",
-              "count": 1,
-              "share": 100
+              "count": 0,
+              "share": 0.0
             },
             {
               "key": "4_24h",
               "count": 0,
-              "share": 0
+              "share": 0.0
             },
             {
               "key": "gt_24h",
               "count": 0,
-              "share": 0
+              "share": 0.0
             }
           ],
           "trend": {
@@ -2942,9 +2884,9 @@
                     "kind": "synthetic",
                     "group_id": null,
                     "name": "New members",
-                    "count": 1,
-                    "share": 100.0,
-                    "share_formatted": "100.0%"
+                    "count": 0,
+                    "share": 0.0,
+                    "share_formatted": "0.0%"
                   },
                   {
                     "type": "returning",
@@ -2965,7 +2907,7 @@
                     "share_formatted": "0.0%"
                   }
                 ],
-                "total": 1,
+                "total": 0,
                 "category_ids": null,
                 "groups": [
                   "new_members",
@@ -3006,8 +2948,8 @@
             "data": {
               "version": {
                 "installed_version": "2026.12.0-latest",
-                "installed_sha": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-                "installed_describe": "v2026.12.0-latest +152",
+                "installed_sha": "47fd0174223cfdbc256f119aecc260957e3a3390",
+                "installed_describe": "v2026.12.0-latest +335",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -3016,18 +2958,18 @@
               "storage": {
                 "backups": {
                   "used_bytes": 0,
-                  "free_bytes": 153948491776,
+                  "free_bytes": 109182222336,
                   "count": 0,
                   "last_backup_taken_at": null,
                   "remote": false
                 },
                 "uploads": {
                   "used_bytes": 736203,
-                  "free_bytes": 153948491776,
+                  "free_bytes": 109182222336,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-11-30T15:14:26.000+00:00"
+              "discourse_updated_at": "2026-12-07T02:06:07.000+00:00"
             }
           },
           {
@@ -3048,7 +2990,7 @@
               ],
               "kpis": {
                 "resolution_rate": {
-                  "value": 0.0,
+                  "value": null,
                   "previous_value": null,
                   "report_type": "accepted_solutions",
                   "report_query": {
@@ -3060,50 +3002,44 @@
                   }
                 },
                 "staff_involvement": {
-                  "value": 0.0,
+                  "value": null,
                   "previous_value": null
                 },
                 "avg_first_reply": {
-                  "value": 10800,
+                  "value": null,
                   "previous_value": null
                 }
               },
               "topic_outcomes": {
                 "resolved": 0,
-                "in_progress": 1,
+                "in_progress": 0,
                 "unanswered": 0
               },
               "whos_answering": {
-                "rows": [
-                  {
-                    "type": "leader",
-                    "count": 1,
-                    "share": 100
-                  }
-                ],
-                "total": 1
+                "rows": [],
+                "total": 0
               },
               "response_time_distribution": {
                 "buckets": [
                   {
                     "key": "lt_1h",
                     "count": 0,
-                    "share": 0
+                    "share": 0.0
                   },
                   {
                     "key": "1_4h",
-                    "count": 1,
-                    "share": 100
+                    "count": 0,
+                    "share": 0.0
                   },
                   {
                     "key": "4_24h",
                     "count": 0,
-                    "share": 0
+                    "share": 0.0
                   },
                   {
                     "key": "gt_24h",
                     "count": 0,
-                    "share": 0
+                    "share": 0.0
                   }
                 ],
                 "trend": {
@@ -3819,9 +3755,9 @@
                     "kind": "synthetic",
                     "group_id": null,
                     "name": "New members",
-                    "count": 1,
-                    "share": 100.0,
-                    "share_formatted": "100.0%"
+                    "count": 0,
+                    "share": 0.0,
+                    "share_formatted": "0.0%"
                   },
                   {
                     "type": "returning",
@@ -3842,7 +3778,7 @@
                     "share_formatted": "0.0%"
                   }
                 ],
-                "total": 1,
+                "total": 0,
                 "category_ids": null,
                 "groups": [
                   "new_members",
@@ -3883,8 +3819,8 @@
             "data": {
               "version": {
                 "installed_version": "2026.12.0-latest",
-                "installed_sha": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-                "installed_describe": "v2026.12.0-latest +152",
+                "installed_sha": "47fd0174223cfdbc256f119aecc260957e3a3390",
+                "installed_describe": "v2026.12.0-latest +335",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -3893,18 +3829,18 @@
               "storage": {
                 "backups": {
                   "used_bytes": 0,
-                  "free_bytes": 153948491776,
+                  "free_bytes": 109182222336,
                   "count": 0,
                   "last_backup_taken_at": null,
                   "remote": false
                 },
                 "uploads": {
                   "used_bytes": 736203,
-                  "free_bytes": 153948491776,
+                  "free_bytes": 109182222336,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-11-30T15:14:26.000+00:00"
+              "discourse_updated_at": "2026-12-07T02:06:07.000+00:00"
             }
           },
           {
@@ -3926,7 +3862,7 @@
               ],
               "kpis": {
                 "resolution_rate": {
-                  "value": 0.0,
+                  "value": null,
                   "previous_value": null,
                   "report_type": "accepted_solutions",
                   "report_query": {
@@ -3938,50 +3874,44 @@
                   }
                 },
                 "staff_involvement": {
-                  "value": 0.0,
+                  "value": null,
                   "previous_value": null
                 },
                 "avg_first_reply": {
-                  "value": 10800,
+                  "value": null,
                   "previous_value": null
                 }
               },
               "topic_outcomes": {
                 "resolved": 0,
-                "in_progress": 1,
+                "in_progress": 0,
                 "unanswered": 0
               },
               "whos_answering": {
-                "rows": [
-                  {
-                    "type": "leader",
-                    "count": 1,
-                    "share": 100
-                  }
-                ],
-                "total": 1
+                "rows": [],
+                "total": 0
               },
               "response_time_distribution": {
                 "buckets": [
                   {
                     "key": "lt_1h",
                     "count": 0,
-                    "share": 0
+                    "share": 0.0
                   },
                   {
                     "key": "1_4h",
-                    "count": 1,
-                    "share": 100
+                    "count": 0,
+                    "share": 0.0
                   },
                   {
                     "key": "4_24h",
                     "count": 0,
-                    "share": 0
+                    "share": 0.0
                   },
                   {
                     "key": "gt_24h",
                     "count": 0,
-                    "share": 0
+                    "share": 0.0
                   }
                 ],
                 "trend": {
@@ -4652,9 +4582,9 @@
                     "kind": "synthetic",
                     "group_id": null,
                     "name": "New members",
-                    "count": 1,
-                    "share": 100.0,
-                    "share_formatted": "100.0%"
+                    "count": 0,
+                    "share": 0.0,
+                    "share_formatted": "0.0%"
                   },
                   {
                     "type": "returning",
@@ -4675,7 +4605,7 @@
                     "share_formatted": "0.0%"
                   }
                 ],
-                "total": 1,
+                "total": 0,
                 "category_ids": null,
                 "groups": [
                   "new_members",
@@ -4716,8 +4646,8 @@
             "data": {
               "version": {
                 "installed_version": "2026.12.0-latest",
-                "installed_sha": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-                "installed_describe": "v2026.12.0-latest +152",
+                "installed_sha": "47fd0174223cfdbc256f119aecc260957e3a3390",
+                "installed_describe": "v2026.12.0-latest +335",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -4726,18 +4656,18 @@
               "storage": {
                 "backups": {
                   "used_bytes": 0,
-                  "free_bytes": 153948491776,
+                  "free_bytes": 109182222336,
                   "count": 0,
                   "last_backup_taken_at": null,
                   "remote": false
                 },
                 "uploads": {
                   "used_bytes": 736203,
-                  "free_bytes": 153948491776,
+                  "free_bytes": 109182222336,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-11-30T15:14:26.000+00:00"
+              "discourse_updated_at": "2026-12-07T02:06:07.000+00:00"
             }
           }
         ],
@@ -4811,9 +4741,9 @@
               ]
             }
           },
-          "created_at": "2026-11-30T20:59:15.980777",
+          "created_at": "2026-12-07T02:49:10.20847",
           "section_id": "support",
-          "updated_at": "2026-11-30T20:59:15.980777"
+          "updated_at": "2026-12-07T02:49:10.20847"
         }
       ],
       "deleted": [],
@@ -4833,9 +4763,9 @@
             "visible": true,
             "position": 1,
             "settings": {},
-            "created_at": "2026-11-30T20:59:15.980777",
+            "created_at": "2026-12-07T02:49:10.20847",
             "section_id": "highlights",
-            "updated_at": "2026-11-30T20:59:15.980777"
+            "updated_at": "2026-12-07T02:49:10.20847"
           }
         },
         {
@@ -4853,9 +4783,9 @@
             "visible": true,
             "position": 2,
             "settings": {},
-            "created_at": "2026-11-30T20:59:15.980777",
+            "created_at": "2026-12-07T02:49:10.20847",
             "section_id": "reports",
-            "updated_at": "2026-11-30T20:59:15.980777"
+            "updated_at": "2026-12-07T02:49:10.20847"
           }
         },
         {
@@ -4873,9 +4803,9 @@
             "visible": true,
             "position": 3,
             "settings": {},
-            "created_at": "2026-11-30T20:59:15.980777",
+            "created_at": "2026-12-07T02:49:10.20847",
             "section_id": "traffic",
-            "updated_at": "2026-11-30T20:59:15.980777"
+            "updated_at": "2026-12-07T02:49:10.20847"
           }
         },
         {
@@ -4893,9 +4823,9 @@
             "visible": true,
             "position": 4,
             "settings": {},
-            "created_at": "2026-11-30T20:59:15.980777",
+            "created_at": "2026-12-07T02:49:10.20847",
             "section_id": "engagement",
-            "updated_at": "2026-11-30T20:59:15.980777"
+            "updated_at": "2026-12-07T02:49:10.20847"
           }
         },
         {
@@ -4913,9 +4843,9 @@
             "visible": true,
             "position": 5,
             "settings": {},
-            "created_at": "2026-11-30T20:59:15.980777",
+            "created_at": "2026-12-07T02:49:10.20847",
             "section_id": "search",
-            "updated_at": "2026-11-30T20:59:15.980777"
+            "updated_at": "2026-12-07T02:49:10.20847"
           }
         },
         {
@@ -4933,9 +4863,9 @@
             "visible": true,
             "position": 6,
             "settings": {},
-            "created_at": "2026-11-30T20:59:15.980777",
+            "created_at": "2026-12-07T02:49:10.20847",
             "section_id": "system",
-            "updated_at": "2026-11-30T20:59:15.980777"
+            "updated_at": "2026-12-07T02:49:10.20847"
           }
         }
       ]
@@ -4946,33 +4876,33 @@
       "updated": [
         {
           "before": {
-            "id": 6,
+            "id": 1,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "xiskgopY21Mk8k62f5TRoqn7G6w=",
-            "created_at": "2026-11-30T20:59:14.841443",
-            "rotated_at": "2026-11-30T20:59:14.840179",
-            "updated_at": "2026-11-30T20:59:14.841443",
+            "auth_token": "GNa7NKcTAZf+IAeMfoXoCA7X5kw=",
+            "created_at": "2026-12-07T02:49:09.049606",
+            "rotated_at": "2026-12-07T02:49:09.048663",
+            "updated_at": "2026-12-07T02:49:09.049606",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "xiskgopY21Mk8k62f5TRoqn7G6w=",
+            "prev_auth_token": "GNa7NKcTAZf+IAeMfoXoCA7X5kw=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 6,
-            "seen_at": "2026-11-30T20:59:15.481967",
+            "id": 1,
+            "seen_at": "2026-12-07T02:49:09.613233",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "xiskgopY21Mk8k62f5TRoqn7G6w=",
-            "created_at": "2026-11-30T20:59:14.841443",
-            "rotated_at": "2026-11-30T20:59:14.840179",
-            "updated_at": "2026-11-30T20:59:14.841443",
+            "auth_token": "GNa7NKcTAZf+IAeMfoXoCA7X5kw=",
+            "created_at": "2026-12-07T02:49:09.049606",
+            "rotated_at": "2026-12-07T02:49:09.048663",
+            "updated_at": "2026-12-07T02:49:09.049606",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "xiskgopY21Mk8k62f5TRoqn7G6w=",
+            "prev_auth_token": "GNa7NKcTAZf+IAeMfoXoCA7X5kw=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -4983,7 +4913,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 23,
           "context": null,
@@ -4993,10 +4923,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T20:59:15.984495",
+          "created_at": "2026-12-07T02:49:10.212455",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T20:59:15.984495",
+          "updated_at": "2026-12-07T02:49:10.212455",
           "category_id": null,
           "custom_type": "update_dashboard_sections",
           "reviewable_id": null,
@@ -5043,7 +4973,7 @@
   ],
   "next_ids": {
     "admin_dashboard_sections": 7,
-    "user_histories": 69
+    "user_histories": 75
   },
   "setup": [
     "DELETE FROM search_logs",
@@ -5059,7 +4989,7 @@
   ],
   "recorded_from": {
     "case": "68dd6eae906eb5d3bee0660ab3cfec02b82d96f973b1cdc76c00cb3c87e620c6",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

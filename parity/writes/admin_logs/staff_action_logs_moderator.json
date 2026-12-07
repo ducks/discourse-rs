@@ -7,8 +7,8 @@
       "path": "/admin/logs/staff_action_logs.json"
     }
   ],
-  "started_at": "2026-11-30T16:09:41.160826",
-  "transaction_started_at": "2026-11-30T16:09:40.02001",
+  "started_at": "2026-12-07T02:53:31.131369",
+  "transaction_started_at": "2026-12-07T02:53:24.992482",
   "responses": [
     {
       "status": 200,
@@ -20,7 +20,7 @@
             "context": null,
             "ip_address": "10.0.0.9",
             "email": null,
-            "created_at": "2026-11-30T16:09:40.020Z",
+            "created_at": "2026-12-07T02:53:24.992Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -30,7 +30,7 @@
             "category_id": null,
             "action": 2,
             "custom_type": null,
-            "id": 69,
+            "id": 75,
             "acting_user": {
               "id": 1,
               "username": "admin",
@@ -50,7 +50,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-30T15:52:44.726Z",
+            "created_at": "2026-12-07T02:37:00.106Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -60,7 +60,7 @@
             "category_id": null,
             "action": 93,
             "custom_type": null,
-            "id": 67,
+            "id": 73,
             "acting_user": {
               "id": 1,
               "username": "admin",
@@ -75,7 +75,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-30T15:52:44.348Z",
+            "created_at": "2026-12-07T02:36:59.784Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -100,7 +100,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-30T15:52:43.845Z",
+            "created_at": "2026-12-07T02:36:59.357Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -692,29 +692,29 @@
             "seen_at": null,
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "TPCPQIYL5Hv3XHfv7maVtHNeQVg=",
-            "created_at": "2026-11-30T16:09:40.368125",
-            "rotated_at": "2026-11-30T16:09:40.366768",
-            "updated_at": "2026-11-30T16:09:40.368125",
+            "auth_token": "B6K8holUvElIBD5ytlLPeyQcqf0=",
+            "created_at": "2026-12-07T02:53:27.849591",
+            "rotated_at": "2026-12-07T02:53:27.842678",
+            "updated_at": "2026-12-07T02:53:27.849591",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "TPCPQIYL5Hv3XHfv7maVtHNeQVg=",
+            "prev_auth_token": "B6K8holUvElIBD5ytlLPeyQcqf0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T16:09:41.168771",
+            "seen_at": "2026-12-07T02:53:31.16067",
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "TPCPQIYL5Hv3XHfv7maVtHNeQVg=",
-            "created_at": "2026-11-30T16:09:40.368125",
-            "rotated_at": "2026-11-30T16:09:40.366768",
-            "updated_at": "2026-11-30T16:09:40.368125",
+            "auth_token": "B6K8holUvElIBD5ytlLPeyQcqf0=",
+            "created_at": "2026-12-07T02:53:27.849591",
+            "rotated_at": "2026-12-07T02:53:27.842678",
+            "updated_at": "2026-12-07T02:53:27.849591",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "TPCPQIYL5Hv3XHfv7maVtHNeQVg=",
+            "prev_auth_token": "B6K8holUvElIBD5ytlLPeyQcqf0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -731,7 +731,7 @@
   ],
   "recorded_from": {
     "case": "049f5c766e655913db280925b60c16f1d845691077d7575f280c91f4396ed645",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

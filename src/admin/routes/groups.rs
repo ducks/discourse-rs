@@ -1481,7 +1481,29 @@ pub async fn update(
     if !crate::groups::can_see_level(&guardian, visibility, membership) {
         return Err(Unsupported("an editor who can no longer see the group (a redirect)").into());
     }
-    Ok(Json(json!({ "success": "OK" })).into_response())
+    // The saved flair, as the group renders it (e562694f3bb).
+    let saved = crate::groups::load(&mut conn, &[group.id])
+        .await?
+        .remove(&group.id)
+        .ok_or(Unsupported("a group gone after its update"))?;
+    let flair_type = if crate::groups::flair_icon(saved.flair_icon.as_deref()).is_some() {
+        Some("icon")
+    } else if saved.flair_upload_url.is_some() {
+        Some("image")
+    } else {
+        None
+    };
+    let flair_url = saved.flair_url()?;
+    Ok(Json(json!({
+        "success": "OK",
+        "flair_url": flair_url,
+        "flair_type": flair_type,
+        "flair_icon": if flair_type == Some("icon") { flair_url.clone() } else { None },
+        "flair_upload_id": saved.flair_upload_id,
+        "flair_bg_color": saved.flair_bg_color,
+        "flair_color": saved.flair_color,
+    }))
+    .into_response())
 }
 
 /// One level's entry in user_default_notifications.

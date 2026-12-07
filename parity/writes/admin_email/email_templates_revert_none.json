@@ -7,8 +7,8 @@
       "path": "/admin/email/templates/test_mailer"
     }
   ],
-  "started_at": "2026-11-30T16:07:50.104381",
-  "transaction_started_at": "2026-11-30T16:07:49.18872",
+  "started_at": "2026-12-07T02:51:29.426012",
+  "transaction_started_at": "2026-12-07T02:51:28.497288",
   "responses": [
     {
       "status": 200,
@@ -39,29 +39,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "UnJpJQx1cYPKty5iUTmc8KCTfWI=",
-            "created_at": "2026-11-30T16:07:49.515417",
-            "rotated_at": "2026-11-30T16:07:49.514507",
-            "updated_at": "2026-11-30T16:07:49.515417",
+            "auth_token": "duMM6O6j2o5aMtQsx5v3bqU+teU=",
+            "created_at": "2026-12-07T02:51:28.853737",
+            "rotated_at": "2026-12-07T02:51:28.85273",
+            "updated_at": "2026-12-07T02:51:28.853737",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "UnJpJQx1cYPKty5iUTmc8KCTfWI=",
+            "prev_auth_token": "duMM6O6j2o5aMtQsx5v3bqU+teU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T16:07:50.111693",
+            "seen_at": "2026-12-07T02:51:29.436261",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "UnJpJQx1cYPKty5iUTmc8KCTfWI=",
-            "created_at": "2026-11-30T16:07:49.515417",
-            "rotated_at": "2026-11-30T16:07:49.514507",
-            "updated_at": "2026-11-30T16:07:49.515417",
+            "auth_token": "duMM6O6j2o5aMtQsx5v3bqU+teU=",
+            "created_at": "2026-12-07T02:51:28.853737",
+            "rotated_at": "2026-12-07T02:51:28.85273",
+            "updated_at": "2026-12-07T02:51:28.853737",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "UnJpJQx1cYPKty5iUTmc8KCTfWI=",
+            "prev_auth_token": "duMM6O6j2o5aMtQsx5v3bqU+teU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -72,7 +72,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 29,
           "context": null,
@@ -82,10 +82,10 @@
           "topic_id": null,
           "new_value": "[%{email_prefix}] Email Deliverability Test",
           "admin_only": true,
-          "created_at": "2026-11-30T16:07:50.197487",
+          "created_at": "2026-12-07T02:51:29.527371",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:07:50.197487",
+          "updated_at": "2026-12-07T02:51:29.527371",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -94,7 +94,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 76,
           "email": null,
           "action": 29,
           "context": null,
@@ -104,10 +104,10 @@
           "topic_id": null,
           "new_value": "This is a test email from\n\n[**%{base_url}**][0]\n\nWe hope you received this email deliverability test OK!\n\nHere is a [handy checklist for verifying email delivery configuration][1].\n\nGood luck,\n\nYour friends at [Discourse](https://www.discourse.org)\n\n[0]: %{base_url}\n[1]: https://meta.discourse.org/t/email-delivery-configuration-checklist/209839\n",
           "admin_only": true,
-          "created_at": "2026-11-30T16:07:50.201242",
+          "created_at": "2026-12-07T02:51:29.53242",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:07:50.201242",
+          "updated_at": "2026-12-07T02:51:29.53242",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -122,11 +122,11 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 69
+    "user_histories": 75
   },
   "recorded_from": {
     "case": "22071dfd7215787b089f5bbed849ccb876e6b832d1a38fe1778214e3950bb6aa",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

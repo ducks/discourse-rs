@@ -444,22 +444,29 @@ pub async fn mark_read(
         .await?;
         return Ok(MarkRead::Done);
     }
-    let types = match dismiss_types.map(str::trim).filter(|t| !t.is_empty()) {
+    // notification_type_ids(:dismiss_types) (eed278d3901): String#split
+    // (trailing empties dropped), refused when that leaves nothing, and at
+    // the first unknown name.
+    let types = match dismiss_types {
         None => None,
         Some(list) => {
+            let mut names: Vec<&str> = list.split(',').collect();
+            while names.last().is_some_and(|n| n.is_empty()) {
+                names.pop();
+            }
+            if names.is_empty() {
+                return Ok(MarkRead::Invalid("dismiss_types".to_string()));
+            }
             let mut ids = Vec::new();
-            let mut invalid = Vec::new();
-            for name in list.split(',') {
+            for name in names {
                 match crate::notifications::TYPES.iter().find(|(n, _)| *n == name) {
                     Some((_, id)) => ids.push(*id),
-                    None => invalid.push(format!("{name:?}")),
+                    None => {
+                        return Ok(MarkRead::Invalid(format!(
+                            "invalid notification type: {name}"
+                        )));
+                    }
                 }
-            }
-            if !invalid.is_empty() {
-                return Ok(MarkRead::Invalid(format!(
-                    "invalid notification types: [{}]",
-                    invalid.join(", ")
-                )));
             }
             Some(ids)
         }

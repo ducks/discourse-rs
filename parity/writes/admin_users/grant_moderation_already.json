@@ -7,8 +7,8 @@
       "path": "/admin/users/1/grant_moderation.json"
     }
   ],
-  "started_at": "2026-11-30T16:35:08.754573",
-  "transaction_started_at": "2026-11-30T16:35:07.550859",
+  "started_at": "2026-12-07T03:09:59.330016",
+  "transaction_started_at": "2026-12-07T03:09:55.043777",
   "responses": [
     {
       "status": 200,
@@ -22,12 +22,12 @@
         "active": true,
         "admin": true,
         "moderator": true,
-        "last_seen_at": "2026-11-30T15:52:57.791Z",
+        "last_seen_at": "2026-12-07T02:37:11.701Z",
         "last_emailed_at": null,
         "created_at": "2026-11-03T05:07:59.531Z",
-        "last_seen_age": 2531.057117966,
+        "last_seen_age": 1967.875402789,
         "last_emailed_age": null,
-        "created_at_age": 2374029.317424407,
+        "created_at_age": 2930520.04580521,
         "trust_level": 4,
         "manual_locked_trust_level": null,
         "title": null,
@@ -67,9 +67,9 @@
           "silenced": 0,
           "suspended": 0
         },
-        "next_penalty": "2026-12-01T16:35:08.931Z",
+        "next_penalty": "2026-12-08T03:09:59.833Z",
         "primary_group_id": null,
-        "badge_count": 3,
+        "badge_count": 4,
         "warnings_received_count": 0,
         "bounce_score": 0.0,
         "reset_bounce_score_after": null,
@@ -108,14 +108,6 @@
             "name": "chat_thread_improvements",
             "humanized_name": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
-            "enabled": false,
-            "specific_groups": [],
-            "reason": "enabled_for_no_one"
-          },
-          {
-            "name": "composer_media_optimization_image_convert_enabled",
-            "humanized_name": "Composer media optimization image convert enabled",
-            "description": "Enables client-side conversion of JXL, HEIC, and animated GIF images before upload. JXL and HEIC are converted to JPEG, animated GIFs larger than the threshold are converted to animated WEBP.",
             "enabled": false,
             "specific_groups": [],
             "reason": "enabled_for_no_one"
@@ -337,6 +329,14 @@
             "enabled": true,
             "specific_groups": [],
             "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
           },
           {
             "name": "floating_dismiss_topics_on_mobile",
@@ -759,9 +759,9 @@
           "owner": false,
           "user_id": 1,
           "group_id": 2,
-          "created_at": "2026-11-30T16:35:07.550859",
-          "updated_at": "2026-11-30T16:35:07.550859",
-          "first_unread_pm_at": "2026-11-30T16:35:07.550859",
+          "created_at": "2026-12-07T03:09:55.043777",
+          "updated_at": "2026-12-07T03:09:55.043777",
+          "first_unread_pm_at": "2026-12-07T03:09:55.043777",
           "notification_level": 2
         }
       ],
@@ -894,29 +894,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "vR1fbbnxpFSUmJu7lNn44jHMQww=",
-            "created_at": "2026-11-30T16:35:08.05935",
-            "rotated_at": "2026-11-30T16:35:08.058188",
-            "updated_at": "2026-11-30T16:35:08.05935",
+            "auth_token": "uI+fm5uSECjHboPj2HMq+tjdvDg=",
+            "created_at": "2026-12-07T03:09:56.984697",
+            "rotated_at": "2026-12-07T03:09:56.98094",
+            "updated_at": "2026-12-07T03:09:56.984697",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "vR1fbbnxpFSUmJu7lNn44jHMQww=",
+            "prev_auth_token": "uI+fm5uSECjHboPj2HMq+tjdvDg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T16:35:08.767663",
+            "seen_at": "2026-12-07T03:09:59.348763",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "vR1fbbnxpFSUmJu7lNn44jHMQww=",
-            "created_at": "2026-11-30T16:35:08.05935",
-            "rotated_at": "2026-11-30T16:35:08.058188",
-            "updated_at": "2026-11-30T16:35:08.05935",
+            "auth_token": "uI+fm5uSECjHboPj2HMq+tjdvDg=",
+            "created_at": "2026-12-07T03:09:56.984697",
+            "rotated_at": "2026-12-07T03:09:56.98094",
+            "updated_at": "2026-12-07T03:09:56.984697",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "vR1fbbnxpFSUmJu7lNn44jHMQww=",
+            "prev_auth_token": "uI+fm5uSECjHboPj2HMq+tjdvDg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -927,7 +927,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 34,
           "context": null,
@@ -937,10 +937,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T16:35:08.844182",
+          "created_at": "2026-12-07T03:09:59.56449",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:35:08.844182",
+          "updated_at": "2026-12-07T03:09:59.56449",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -972,17 +972,17 @@
             "created_at": "2026-11-03T05:07:59.531425",
             "flag_level": 0,
             "ip_address": "127.0.0.1",
-            "updated_at": "2026-11-30T15:52:44.070815",
+            "updated_at": "2026-12-07T02:36:59.579615",
             "approved_at": "2026-11-03T05:07:59.903079",
             "trust_level": 4,
-            "last_seen_at": "2026-11-30T15:52:57.79172",
+            "last_seen_at": "2026-12-07T02:37:11.7018",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-11-30T15:52:57.79172",
+            "first_seen_at": "2026-12-07T02:37:11.7018",
             "silenced_till": null,
             "approved_by_id": -1,
             "flair_group_id": null,
-            "last_posted_at": "2026-11-30T15:52:44.038431",
+            "last_posted_at": "2026-12-07T02:36:59.554201",
             "suspended_till": null,
             "username_lower": "admin",
             "interactive_bot": false,
@@ -1013,17 +1013,17 @@
             "created_at": "2026-11-03T05:07:59.531425",
             "flag_level": 0,
             "ip_address": "127.0.0.1",
-            "updated_at": "2026-11-30T16:35:08.783672",
+            "updated_at": "2026-12-07T03:09:59.387194",
             "approved_at": "2026-11-03T05:07:59.903079",
             "trust_level": 4,
-            "last_seen_at": "2026-11-30T15:52:57.79172",
+            "last_seen_at": "2026-12-07T02:37:11.7018",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-11-30T15:52:57.79172",
+            "first_seen_at": "2026-12-07T02:37:11.7018",
             "silenced_till": null,
             "approved_by_id": -1,
             "flair_group_id": null,
-            "last_posted_at": "2026-11-30T15:52:44.038431",
+            "last_posted_at": "2026-12-07T02:36:59.554201",
             "suspended_till": null,
             "username_lower": "admin",
             "interactive_bot": false,
@@ -1057,11 +1057,11 @@
   ],
   "next_ids": {
     "group_users": 37,
-    "user_histories": 69
+    "user_histories": 75
   },
   "recorded_from": {
     "case": "2d2e1f72f048529d7a08626062ffe5d47c5b953489ab444a93f7f487698cf93e",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

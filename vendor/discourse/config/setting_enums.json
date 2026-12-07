@@ -1257,46 +1257,36 @@
   "chat_archive_destination_topic_status": {
     "valid_values": [
       {
-        "name": "archived",
+        "name": "admin.site_settings.chat_archive_destination_topic_status.archived",
         "value": "archived"
       },
       {
-        "name": "open",
+        "name": "admin.site_settings.chat_archive_destination_topic_status.open",
         "value": "open"
       },
       {
-        "name": "closed",
+        "name": "admin.site_settings.chat_archive_destination_topic_status.closed",
         "value": "closed"
       }
     ],
-    "translate_names": false,
-    "choices": [
-      "archived",
-      "open",
-      "closed"
-    ]
+    "translate_names": true
   },
   "chat_preferred_index": {
     "valid_values": [
       {
-        "name": "channels",
+        "name": "admin.site_settings.chat_preferred_index.channels",
         "value": "channels"
       },
       {
-        "name": "direct_messages",
+        "name": "admin.site_settings.chat_preferred_index.direct_messages",
         "value": "direct_messages"
       },
       {
-        "name": "my_threads",
+        "name": "admin.site_settings.chat_preferred_index.my_threads",
         "value": "my_threads"
       }
     ],
-    "translate_names": false,
-    "choices": [
-      "channels",
-      "direct_messages",
-      "my_threads"
-    ]
+    "translate_names": true
   },
   "chat_separate_sidebar_mode": {
     "valid_values": [

@@ -477,6 +477,10 @@ pub async fn show(
         );
     }
     u.insert("groups".into(), groups(conn, cx, guardian, user_id).await?);
+    // include_condition: an admin viewing a bot.
+    if guardian.is_admin() && user_id <= 0 {
+        u.insert("sources".into(), ai_sources(conn, cx, user_id).await?);
+    }
     Ok(Some(Value::Object(u)))
 }
 
@@ -501,6 +505,70 @@ pub(crate) async fn tl3_met_lost(
         req["requirements_lost"] == true,
     ))
 }
+
+/// discourse-ai's `sources` on AdminDetailedUserSerializer (0bfa69a8092),
+/// whether or not the plugin is enabled: what a bot user belongs to
+/// (`DiscourseAi::AiBot::Sources.for_user_ids`).
+async fn ai_sources(
+    conn: &mut PgConnection,
+    cx: &Context<'_>,
+    user_id: i32,
+) -> Result<Value, AppError> {
+    let s = cx.settings;
+    let enabled = s.get("discourse_ai_enabled")?.truthy();
+    let t = |key: &str| cx.i18n.t(key).unwrap_or(key).to_string();
+    let base = cx.urls.config.globals.relative_url_root();
+    let source = |label: String, path: String| {
+        if enabled {
+            json!({ "label": label, "url": format!("{base}/admin/plugins/discourse-ai/{path}") })
+        } else {
+            json!({ "label": label, "note": t("discourse_ai.ai_bot.sources.plugin_disabled") })
+        }
+    };
+    let mut sources = Vec::new();
+    let agents: Vec<(i64, String, bool)> = sqlx::query_as(
+        "SELECT id, name, external_bot FROM ai_agents WHERE user_id = $1 ORDER BY id",
+    )
+    .bind(user_id)
+    .fetch_all(&mut *conn)
+    .await?;
+    for (id, name, external) in agents {
+        let path = if external { "external" } else { "edit" };
+        sources.push(source(name, format!("ai-agents/{id}/{path}")));
+    }
+    let llms: Vec<(i64, Option<String>)> =
+        sqlx::query_as("SELECT id, display_name FROM llm_models WHERE user_id = $1 ORDER BY id")
+            .bind(user_id)
+            .fetch_all(&mut *conn)
+            .await?;
+    for (id, name) in llms {
+        sources.push(source(
+            name.unwrap_or_default(),
+            format!("ai-llms/{id}/edit"),
+        ));
+    }
+    let spam = s.get("ai_spam_detection_user_id")?.to_s();
+    if !crate::ruby::is_blank(&spam) && crate::ruby::to_i(&spam) == i64::from(user_id) {
+        sources.push(source(
+            t("discourse_ai.ai_bot.sources.spam_detection"),
+            "ai-spam".to_string(),
+        ));
+    }
+    if sources.is_empty() {
+        let historical: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM user_custom_fields \
+             WHERE user_id = $1 AND name = 'discourse_ai_historical_user')",
+        )
+        .bind(user_id)
+        .fetch_one(&mut *conn)
+        .await?;
+        if historical {
+            sources.push(json!({ "label": t("discourse_ai.ai_bot.sources.historical") }));
+        }
+    }
+    Ok(Value::Array(sources))
+}
+
 /// `suspend_record` / `silenced_record`: the latest such log, its acting
 /// user and details.
 async fn latest_penalty(

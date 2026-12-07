@@ -2,14 +2,14 @@
   "name": "tags_cleanup_none",
   "user": null,
   "requests": [],
-  "started_at": "2026-11-30T19:30:12.184323",
-  "transaction_started_at": "2026-11-30T19:30:07.368886",
+  "started_at": "2026-12-07T05:14:12.471864",
+  "transaction_started_at": "2026-12-07T05:14:05.774326",
   "responses": [],
   "changes": {
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 23,
           "context": null,
@@ -19,10 +19,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T19:30:12.195225",
+          "created_at": "2026-12-07T05:14:12.487212",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:30:12.195225",
+          "updated_at": "2026-12-07T05:14:12.487212",
           "category_id": null,
           "custom_type": "deleted_unused_tags",
           "reviewable_id": null,
@@ -37,7 +37,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 69
+    "user_histories": 75
   },
   "settings": {
     "automatically_clean_unused_tags": true
@@ -52,7 +52,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "49eb6c60c7000314bace3b1f04dfc97c70049541377dc27b1416f5d3567ab91f",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

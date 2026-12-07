@@ -100,27 +100,31 @@ pub async fn defaults(
     interpolations(ctx, &recipient, message_type, &[])
 }
 
-/// The site contact: site_contact_username's user, else the system user.
+/// `Discourse.site_contact_user`: site_contact_username's user when staff
+/// (3a0e3492dfe), else the system user.
 async fn site_contact(conn: &mut PgConnection, ctx: &Ctx<'_>) -> Result<SessionUser, AppError> {
     let username = ctx.settings.get("site_contact_username")?.to_s();
-    let username = username.trim();
-    let user: Option<SessionUser> = if username.is_empty() {
-        sqlx::query_as(&format!(
-            "SELECT {SESSION_USER_COLUMNS} FROM users WHERE users.id = -1"
-        ))
-        .fetch_optional(&mut *conn)
-        .await?
+    let named: Option<SessionUser> = if crate::ruby::is_blank(&username) {
+        None
     } else {
         sqlx::query_as(&format!(
-            "SELECT {SESSION_USER_COLUMNS} FROM users WHERE users.username_lower = lower($1)"
+            "SELECT {SESSION_USER_COLUMNS} FROM users WHERE users.username_lower = $1"
         ))
-        .bind(username)
+        .bind(crate::avatar::normalize_username(&username))
         .fetch_optional(&mut *conn)
         .await?
     };
-    match user {
+    if let Some(u) = named.filter(|u| u.admin || u.moderator) {
+        return Ok(u);
+    }
+    let system: Option<SessionUser> = sqlx::query_as(&format!(
+        "SELECT {SESSION_USER_COLUMNS} FROM users WHERE users.id = -1"
+    ))
+    .fetch_optional(&mut *conn)
+    .await?;
+    match system {
         Some(u) => Ok(u),
-        None => Err(Unsupported("a site contact that does not exist").into()),
+        None => Err(Unsupported("a site without its system user").into()),
     }
 }
 

@@ -27,8 +27,8 @@
       }
     }
   ],
-  "started_at": "2026-11-30T19:51:58.741838",
-  "transaction_started_at": "2026-11-30T19:51:57.772925",
+  "started_at": "2026-12-07T05:42:00.072782",
+  "transaction_started_at": "2026-12-07T05:41:59.207923",
   "responses": [
     {
       "status": 200,
@@ -104,8 +104,8 @@
           "value": "Liked once",
           "locale": "en",
           "status": 0,
-          "created_at": "2026-11-30T19:51:58.760028",
-          "updated_at": "2026-11-30T19:51:58.760028",
+          "created_at": "2026-12-07T05:42:00.087023",
+          "updated_at": "2026-12-07T05:42:00.087023",
           "translation_key": "badges.first_like.name",
           "original_translation": "First Like"
         },
@@ -114,8 +114,8 @@
           "value": "Liked a post once",
           "locale": "en",
           "status": 0,
-          "created_at": "2026-11-30T19:51:58.891376",
-          "updated_at": "2026-11-30T19:51:58.891376",
+          "created_at": "2026-12-07T05:42:00.191279",
+          "updated_at": "2026-12-07T05:42:00.191279",
           "translation_key": "badges.first_like.description",
           "original_translation": "Liked a post"
         }
@@ -133,29 +133,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "oE605eXQt2gnNFksjEdVpH3c5vs=",
-            "created_at": "2026-11-30T19:51:58.20613",
-            "rotated_at": "2026-11-30T19:51:58.204837",
-            "updated_at": "2026-11-30T19:51:58.20613",
+            "auth_token": "4FkoCGxpZGNXJUogKNcK6VIzZfQ=",
+            "created_at": "2026-12-07T05:41:59.593969",
+            "rotated_at": "2026-12-07T05:41:59.593088",
+            "updated_at": "2026-12-07T05:41:59.593969",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "oE605eXQt2gnNFksjEdVpH3c5vs=",
+            "prev_auth_token": "4FkoCGxpZGNXJUogKNcK6VIzZfQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T19:51:58.748845",
+            "seen_at": "2026-12-07T05:42:00.078288",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "oE605eXQt2gnNFksjEdVpH3c5vs=",
-            "created_at": "2026-11-30T19:51:58.20613",
-            "rotated_at": "2026-11-30T19:51:58.204837",
-            "updated_at": "2026-11-30T19:51:58.20613",
+            "auth_token": "4FkoCGxpZGNXJUogKNcK6VIzZfQ=",
+            "created_at": "2026-12-07T05:41:59.593969",
+            "rotated_at": "2026-12-07T05:41:59.593088",
+            "updated_at": "2026-12-07T05:41:59.593969",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "oE605eXQt2gnNFksjEdVpH3c5vs=",
+            "prev_auth_token": "4FkoCGxpZGNXJUogKNcK6VIzZfQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -166,7 +166,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 29,
           "context": null,
@@ -176,10 +176,10 @@
           "topic_id": null,
           "new_value": "Liked once",
           "admin_only": true,
-          "created_at": "2026-11-30T19:51:58.763798",
+          "created_at": "2026-12-07T05:42:00.090081",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:51:58.763798",
+          "updated_at": "2026-12-07T05:42:00.090081",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -188,7 +188,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 76,
           "email": null,
           "action": 29,
           "context": null,
@@ -198,10 +198,10 @@
           "topic_id": null,
           "new_value": "Liked a post once",
           "admin_only": true,
-          "created_at": "2026-11-30T19:51:58.896328",
+          "created_at": "2026-12-07T05:42:00.194396",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:51:58.896328",
+          "updated_at": "2026-12-07T05:42:00.194396",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -226,11 +226,11 @@
   ],
   "next_ids": {
     "translation_overrides": 1,
-    "user_histories": 69
+    "user_histories": 75
   },
   "recorded_from": {
     "case": "3202217417a48853d020b74730538b4437c6cdc9792fff059a74001aa15c0aaa",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

@@ -232,29 +232,79 @@ pub async fn index(
             _ => return Ok(crate::routes::search::invalid_parameters(&state, "limit")),
         },
     };
+    // A username narrows the keys to that user's (0bfa69a8092); blank is
+    // no filter, anything but a string an invalid parameter.
+    let username = match q.get("username") {
+        None | Some(Value::Null) => None,
+        Some(Value::String(s)) => Some(s.trim().to_string()).filter(|s| !s.is_empty()),
+        Some(_) => {
+            return Ok(crate::routes::search::invalid_parameters(
+                &state, "username",
+            ));
+        }
+    };
+    let user = username.as_deref().map(crate::avatar::normalize_username);
     let mut conn = state.pool.acquire().await?;
     let settings = settings(&state, &mut conn).await?;
     let urls = Urls {
         config: &state.config,
         settings: &settings,
     };
-    let keys = keys_doc(&mut conn, &urls, offset, limit).await?;
-    Ok(Json(json!({"keys": keys, "offset": offset, "limit": limit})).into_response())
+    let total: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM api_keys WHERE NOT hidden \
+         AND ($1::text IS NULL OR user_id IN (SELECT id FROM users WHERE username_lower = $1))",
+    )
+    .bind(user.as_deref())
+    .fetch_one(&mut *conn)
+    .await?;
+    let keys = keys_doc(&mut conn, &urls, user.as_deref(), offset, limit).await?;
+    let load_more = (limit > 0 && offset + limit < total).then(|| {
+        let mut pairs = vec![
+            ("limit".to_string(), limit.to_string()),
+            ("offset".to_string(), (offset + limit).to_string()),
+        ];
+        if let Some(u) = &username {
+            pairs.push(("username".to_string(), u.clone()));
+        }
+        pairs.sort();
+        let enc = |s: &str| form_urlencoded::byte_serialize(s.as_bytes()).collect::<String>();
+        let query = pairs
+            .iter()
+            .map(|(k, v)| format!("{}={}", enc(k), enc(v)))
+            .collect::<Vec<_>>()
+            .join("&");
+        format!(
+            "{}/admin/api/keys.json?{query}",
+            state.config.globals.relative_url_root()
+        )
+    });
+    Ok(Json(json!({
+        "keys": keys,
+        "offset": offset,
+        "limit": limit,
+        "total_rows_keys": total,
+        "load_more_keys": load_more,
+    }))
+    .into_response())
 }
 
-/// The index's keys (BasicApiKeySerializer).
+/// The index's keys (BasicApiKeySerializer), of one user (by
+/// username_lower) when given.
 async fn keys_doc(
     conn: &mut PgConnection,
     urls: &Urls<'_>,
+    user: Option<&str>,
     offset: i64,
     limit: i64,
 ) -> Result<Vec<Value>, AppError> {
     let rows: Vec<KeyRow> = sqlx::query_as(&format!(
         "SELECT {KEY_COLUMNS} FROM api_keys WHERE NOT hidden \
-         ORDER BY revoked_at DESC NULLS FIRST, created_at DESC OFFSET $1 LIMIT $2"
+         AND ($3::text IS NULL OR user_id IN (SELECT id FROM users WHERE username_lower = $3)) \
+         ORDER BY revoked_at DESC NULLS FIRST, created_at DESC, id DESC OFFSET $1 LIMIT $2"
     ))
     .bind(offset)
     .bind(limit)
+    .bind(user)
     .fetch_all(&mut *conn)
     .await?;
     let mut keys = Vec::with_capacity(rows.len());
@@ -307,7 +357,7 @@ async fn page(
     let cx = shell.cx(state);
     let (tab, content) = match page {
         Page::Index => {
-            let keys = keys_doc(&mut conn, &urls, 0, INDEX_LIMIT).await?;
+            let keys = keys_doc(&mut conn, &urls, None, 0, INDEX_LIMIT).await?;
             (Tab::Index, view::list(&cx, &keys))
         }
         Page::Show(id) => {
@@ -571,9 +621,15 @@ pub async fn create(
         }
         None => None,
     };
+    // render_json_error(api_key) before saving (0bfa69a8092): the errors
+    // without save!'s error_type.
     let errors = validation_errors(&state, description.as_deref(), mode, &scopes);
     if !errors.is_empty() {
-        return Ok(record_invalid(errors));
+        return Ok((
+            StatusCode::UNPROCESSABLE_ENTITY,
+            Json(json!({ "errors": errors })),
+        )
+            .into_response());
     }
     let mut tx = state.pool.begin().await?;
     let (k, key) = insert(

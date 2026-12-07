@@ -15,8 +15,8 @@
       "path": "/admin/backups/discourse-2026-10-01-033000-v20260925054715.tar.gz"
     }
   ],
-  "started_at": "2026-11-30T15:58:39.779494",
-  "transaction_started_at": "2026-11-30T15:58:38.933823",
+  "started_at": "2026-12-07T02:42:19.089067",
+  "transaction_started_at": "2026-12-07T02:42:13.787427",
   "responses": [
     {
       "status": 200,
@@ -42,29 +42,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "H97RBd7vgFXcOxUqyC15uG7SHmM=",
-            "created_at": "2026-11-30T15:58:39.256304",
-            "rotated_at": "2026-11-30T15:58:39.255489",
-            "updated_at": "2026-11-30T15:58:39.256304",
+            "auth_token": "Z9Xb5HGSR2Pa0QcNo2eIfMJRRx8=",
+            "created_at": "2026-12-07T02:42:16.081945",
+            "rotated_at": "2026-12-07T02:42:16.077621",
+            "updated_at": "2026-12-07T02:42:16.081945",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "H97RBd7vgFXcOxUqyC15uG7SHmM=",
+            "prev_auth_token": "Z9Xb5HGSR2Pa0QcNo2eIfMJRRx8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T15:58:39.786593",
+            "seen_at": "2026-12-07T02:42:19.117923",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "H97RBd7vgFXcOxUqyC15uG7SHmM=",
-            "created_at": "2026-11-30T15:58:39.256304",
-            "rotated_at": "2026-11-30T15:58:39.255489",
-            "updated_at": "2026-11-30T15:58:39.256304",
+            "auth_token": "Z9Xb5HGSR2Pa0QcNo2eIfMJRRx8=",
+            "created_at": "2026-12-07T02:42:16.081945",
+            "rotated_at": "2026-12-07T02:42:16.077621",
+            "updated_at": "2026-12-07T02:42:16.081945",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "H97RBd7vgFXcOxUqyC15uG7SHmM=",
+            "prev_auth_token": "Z9Xb5HGSR2Pa0QcNo2eIfMJRRx8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -75,7 +75,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 46,
           "context": null,
@@ -85,10 +85,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T15:58:39.793746",
+          "created_at": "2026-12-07T02:42:19.327539",
           "expires_at": null,
           "ip_address": "127.0.0.1",
-          "updated_at": "2026-11-30T15:58:39.793746",
+          "updated_at": "2026-12-07T02:42:19.327539",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -103,14 +103,14 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 69
+    "user_histories": 75
   },
   "files": {
     "/backups/default/discourse-2026-10-01-033000-v20260925054715.tar.gz": "backup.tar.gz"
   },
   "recorded_from": {
     "case": "6d3f897a9e9cffa194f28ffd68a8f6ea13c9d859ddcb021d5eadc4d2c9dff134",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

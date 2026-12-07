@@ -42,16 +42,16 @@
       }
     }
   ],
-  "started_at": "2026-11-30T20:33:13.31476",
-  "transaction_started_at": "2026-11-30T20:33:12.319023",
+  "started_at": "2026-12-07T06:10:16.241963",
+  "transaction_started_at": "2026-12-07T06:10:15.130739",
   "responses": [
     {
       "status": 200,
       "body": {
-        "device_code": "97cba2619966d077d4b529c06cf2cdaabe33045b2f959d948a5f0387be218efc",
-        "user_code": "M4KA-WUFG",
+        "device_code": "764eaa8dc4d9ea9fa7a446fc96efccfff46c18ced524977f78130f9890873459",
+        "user_code": "NZKD-MUSL",
         "verification_uri": "http://localhost:3042/user-api-key/activate",
-        "verification_uri_with_request": "http://localhost:3042/user-api-key/activate?request=A23BUaY-",
+        "verification_uri_with_request": "http://localhost:3042/user-api-key/activate?request=j9MQrBMO",
         "expires_in": 600,
         "interval": 5
       }
@@ -61,7 +61,7 @@
       "body": {
         "state": "authorize",
         "request_token": null,
-        "approval_token": "9f251061b29e33f262c440a92b2db8e25e25ecf1103ae2bc2135f98f0b5c9851",
+        "approval_token": "c125efe133d9d6e903be0a61b26dc7596ab715b90d2c268784ad20367eac009c",
         "no_trust_level": false,
         "invalid_code": false,
         "device_auth": {
@@ -91,7 +91,7 @@
       "status": 200,
       "body": {
         "status": "authorized",
-        "payload": "GaZLWupYFcFl5GfzEsL0npld+wa7ZVd+6lG+IJY7To2L/HDS9/qcraBmrdyk\nB+myy+6IltykYNXbCMIGloQPVsvZVw6eExD7OkOyckT+ciJ5R4aYoInGcjGL\n/FsjRay3JmORB0qEctuCAknYgY0s9QqSB7o9FTtq22rqPmBIhgE5Ub3woiro\nIQz7RJf628pgXfpS/3o2SAZwQx0oRUfA7rYMiUJW7XFZB4bZVCqhbaJSIw9s\nAWpxMq7r0NxIliu2qk3Rryb5lriB0iDA3y/L50QvBiTtdOz+795xnycVlW4N\nu5ozbkexPvZUO76w2xg6tJNdg4QA2sovpkXnFMW4Fw==\n"
+        "payload": "PpQInOP0C2rt8nhW9cWWNfeNPjwzX44MUu8eqxbWJmkHHMkawMQlA9jm11dJ\nNj5tYLXf1rzNWFwcHUCcGhnAWmeyAdwJVgJi1qzJDEw3cDlfCasJD7WN5gKL\nYW3b/cLl9ZXZRetnBEFDu6bcVvWlvaooW/VS+HMPYVC9lH+1Kg5tzJ/AQIea\nBU/A2Au/gNhFuJoRTEbxw9bacOfYIQXcpZLnbdGfOIOfsaaxVRCzAwUFyqEu\nBTsqcKlegMG2vlR8VV+YhQP7fhgTD9a6NOSMjqXqHlvAqxThfySepGvkOXZF\nqSxxgK0NF2a7huZNJdgXk65lubBBdyxKsq5DOXrAyQ==\n"
       }
     },
     {
@@ -107,9 +107,9 @@
         {
           "id": 1,
           "client_id": "device-app",
-          "created_at": "2026-11-30T20:33:13.383141",
+          "created_at": "2026-12-07T06:10:16.29513",
           "public_key": null,
-          "updated_at": "2026-11-30T20:33:13.383141",
+          "updated_at": "2026-12-07T06:10:16.29513",
           "auth_redirect": null,
           "application_name": "Device App"
         }
@@ -122,16 +122,16 @@
         {
           "id": 1,
           "name": "read",
-          "created_at": "2026-11-30T20:33:13.388766",
-          "updated_at": "2026-11-30T20:33:13.388766",
+          "created_at": "2026-12-07T06:10:16.299611",
+          "updated_at": "2026-12-07T06:10:16.299611",
           "user_api_key_id": 1,
           "allowed_parameters": null
         },
         {
           "id": 2,
           "name": "write",
-          "created_at": "2026-11-30T20:33:13.390207",
-          "updated_at": "2026-11-30T20:33:13.390207",
+          "created_at": "2026-12-07T06:10:16.300797",
+          "updated_at": "2026-12-07T06:10:16.300797",
           "user_api_key_id": 1,
           "allowed_parameters": null
         }
@@ -144,14 +144,14 @@
         {
           "id": 1,
           "user_id": 3,
-          "key_hash": "db30014d7bb9424e101cb0347c872677e4141c91a47a9878111c684a8b51a6d6",
+          "key_hash": "986eb8434d063f13a6dc9d59bf2bd98d923d88d863f0da6932656b5a625cb49d",
           "push_url": null,
           "client_id": null,
-          "created_at": "2026-11-30T20:33:13.387224",
+          "created_at": "2026-12-07T06:10:16.29802",
           "expires_at": null,
           "revoked_at": null,
-          "updated_at": "2026-11-30T20:33:13.387224",
-          "last_used_at": "2026-11-30T20:33:12.319023",
+          "updated_at": "2026-12-07T06:10:16.29802",
+          "last_used_at": "2026-12-07T06:10:15.130739",
           "application_name": null,
           "user_api_key_client_id": 1
         }
@@ -169,29 +169,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "dBVqznXiueTSNIvUChHX4bMmMH4=",
-            "created_at": "2026-11-30T20:33:12.770177",
-            "rotated_at": "2026-11-30T20:33:12.769137",
-            "updated_at": "2026-11-30T20:33:12.770177",
+            "auth_token": "GOsLa9gEyt6B1Hp7KUzkNjIPQ5Q=",
+            "created_at": "2026-12-07T06:10:15.720884",
+            "rotated_at": "2026-12-07T06:10:15.719871",
+            "updated_at": "2026-12-07T06:10:15.720884",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "dBVqznXiueTSNIvUChHX4bMmMH4=",
+            "prev_auth_token": "GOsLa9gEyt6B1Hp7KUzkNjIPQ5Q=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T20:33:13.324807",
+            "seen_at": "2026-12-07T06:10:16.249585",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "dBVqznXiueTSNIvUChHX4bMmMH4=",
-            "created_at": "2026-11-30T20:33:12.770177",
-            "rotated_at": "2026-11-30T20:33:12.769137",
-            "updated_at": "2026-11-30T20:33:12.770177",
+            "auth_token": "GOsLa9gEyt6B1Hp7KUzkNjIPQ5Q=",
+            "created_at": "2026-12-07T06:10:15.720884",
+            "rotated_at": "2026-12-07T06:10:15.719871",
+            "updated_at": "2026-12-07T06:10:15.720884",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "dBVqznXiueTSNIvUChHX4bMmMH4=",
+            "prev_auth_token": "GOsLa9gEyt6B1Hp7KUzkNjIPQ5Q=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -208,7 +208,7 @@
   },
   "recorded_from": {
     "case": "8dc98683d191388ddc4b5195d6bd6900635a8fabfe48374e2d4b84e5e381f5d7",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

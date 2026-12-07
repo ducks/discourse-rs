@@ -11,8 +11,8 @@
       "path": "/admin/dashboard/site-traffic-explorer.json"
     }
   ],
-  "started_at": "2026-11-30T20:59:07.748244",
-  "transaction_started_at": "2026-11-30T20:59:07.012656",
+  "started_at": "2026-12-07T02:49:00.987419",
+  "transaction_started_at": "2026-12-07T02:48:59.941335",
   "responses": [
     {
       "status": 200,
@@ -24,13 +24,13 @@
               "kpis": [
                 {
                   "type": "new_signups",
-                  "value": 5,
-                  "previous_value": 0,
+                  "value": null,
+                  "previous_value": 5,
                   "percent_change": null,
                   "report_type": "signups",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
@@ -40,8 +40,8 @@
                   "percent_change": null,
                   "report_type": "dau_by_mau",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
@@ -51,8 +51,8 @@
                   "percent_change": null,
                   "report_type": "new_contributors",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 }
               ]
@@ -111,34 +111,6 @@
                   "color": "#4B3CE0",
                   "data": [
                     {
-                      "x": "2026-11-01",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-02",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-03",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-04",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-05",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-06",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-07",
-                      "y": 0
-                    },
-                    {
                       "x": "2026-11-08",
                       "y": 0
                     },
@@ -228,6 +200,34 @@
                     },
                     {
                       "x": "2026-11-30",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-01",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-02",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-03",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-04",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-05",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-06",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-07",
                       "y": 0
                     }
                   ]
@@ -238,34 +238,6 @@
                   "color": "#9C8DEC",
                   "data": [
                     {
-                      "x": "2026-11-01",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-02",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-03",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-04",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-05",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-06",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-07",
-                      "y": 0
-                    },
-                    {
                       "x": "2026-11-08",
                       "y": 0
                     },
@@ -355,6 +327,34 @@
                     },
                     {
                       "x": "2026-11-30",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-01",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-02",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-03",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-04",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-05",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-06",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-07",
                       "y": 0
                     }
                   ]
@@ -365,34 +365,6 @@
                   "color": "#D5CDF7",
                   "data": [
                     {
-                      "x": "2026-11-01",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-02",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-03",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-04",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-05",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-06",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-07",
-                      "y": 0
-                    },
-                    {
                       "x": "2026-11-08",
                       "y": 0
                     },
@@ -482,6 +454,34 @@
                     },
                     {
                       "x": "2026-11-30",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-01",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-02",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-03",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-04",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-05",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-06",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-07",
                       "y": 0
                     }
                   ]
@@ -512,30 +512,30 @@
                   "percent_change": null,
                   "report_type": "dau_by_mau",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
                   "type": "daily_engaged_users",
-                  "value": 3.0,
-                  "previous_value": 0,
-                  "percent_change": null,
+                  "value": 5.0,
+                  "previous_value": 1.0,
+                  "percent_change": 400.0,
                   "report_type": "daily_engaged_users",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
                   "type": "new_signups",
-                  "value": 5,
-                  "previous_value": 0,
+                  "value": null,
+                  "previous_value": 5,
                   "percent_change": null,
                   "report_type": "signups",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 }
               ],
@@ -547,7 +547,7 @@
                     "count": 2,
                     "share": 40.0,
                     "share_formatted": "40.0%",
-                    "promoted_in": 2,
+                    "promoted_in": 0,
                     "demoted_in": 0,
                     "signups": 0
                   },
@@ -557,7 +557,7 @@
                     "count": 0,
                     "share": 0.0,
                     "share_formatted": "0.0%",
-                    "promoted_in": 1,
+                    "promoted_in": 0,
                     "demoted_in": 0,
                     "signups": 0
                   },
@@ -567,7 +567,7 @@
                     "count": 2,
                     "share": 40.0,
                     "share_formatted": "40.0%",
-                    "promoted_in": 1,
+                    "promoted_in": 0,
                     "demoted_in": 1,
                     "signups": 0
                   },
@@ -577,7 +577,7 @@
                     "count": 1,
                     "share": 20.0,
                     "share_formatted": "20.0%",
-                    "promoted_in": 1,
+                    "promoted_in": 0,
                     "demoted_in": 0,
                     "signups": 0
                   },
@@ -589,12 +589,12 @@
                     "share_formatted": "0.0%",
                     "promoted_in": 0,
                     "demoted_in": 0,
-                    "signups": 5
+                    "signups": 0
                   }
                 ],
                 "trend": {
-                  "direction": "climbing",
-                  "net": 4
+                  "direction": "dropping",
+                  "net": 1
                 },
                 "total_members": 5
               },
@@ -605,18 +605,18 @@
                     "kind": "synthetic",
                     "group_id": null,
                     "name": "New members",
-                    "count": 6,
-                    "share": 60.0,
-                    "share_formatted": "60.0%"
+                    "count": 0,
+                    "share": 0.0,
+                    "share_formatted": "0.0%"
                   },
                   {
                     "type": "returning",
                     "kind": "synthetic",
                     "group_id": null,
                     "name": "Returning",
-                    "count": 0,
-                    "share": 0.0,
-                    "share_formatted": "0.0%"
+                    "count": 6,
+                    "share": 60.0,
+                    "share_formatted": "60.0%"
                   },
                   {
                     "type": "staff",
@@ -637,48 +637,8 @@
                 ]
               },
               "activity_by_category": {
-                "rows": [
-                  {
-                    "category_id": 3,
-                    "name": "Staff",
-                    "color": "E45735",
-                    "slug": "staff",
-                    "topics": 3,
-                    "posts": 4,
-                    "page_views": 0,
-                    "share": 53.85,
-                    "share_change": 53.85,
-                    "share_formatted": "53.85%",
-                    "share_change_formatted": "+53.85%"
-                  },
-                  {
-                    "category_id": 4,
-                    "name": "General",
-                    "color": "25AAE2",
-                    "slug": "general",
-                    "topics": 2,
-                    "posts": 2,
-                    "page_views": 0,
-                    "share": 30.77,
-                    "share_change": 30.77,
-                    "share_formatted": "30.77%",
-                    "share_change_formatted": "+30.77%"
-                  },
-                  {
-                    "category_id": 2,
-                    "name": "Site Feedback",
-                    "color": "808281",
-                    "slug": "site-feedback",
-                    "topics": 1,
-                    "posts": 1,
-                    "page_views": 0,
-                    "share": 15.38,
-                    "share_change": 15.38,
-                    "share_formatted": "15.38%",
-                    "share_change_formatted": "+15.38%"
-                  }
-                ],
-                "total": 13,
+                "rows": [],
+                "total": 0,
                 "category_ids": null
               }
             }
@@ -689,56 +649,18 @@
               "logging_enabled": true,
               "kpis": {
                 "total_searches": {
-                  "value": 4,
+                  "value": 0,
                   "previous_value": 0
                 },
                 "no_result_rate": {
-                  "value": 100,
+                  "value": null,
                   "previous_value": null,
-                  "exceeds_threshold": true
+                  "exceeds_threshold": false
                 }
               },
-              "trending": [
-                {
-                  "term": "fixture",
-                  "searches": 1
-                },
-                {
-                  "term": "general",
-                  "searches": 1
-                },
-                {
-                  "term": "parity",
-                  "searches": 1
-                },
-                {
-                  "term": "staff",
-                  "searches": 1
-                }
-              ],
+              "trending": [],
               "trending_period": "monthly",
-              "content_gaps": [
-                {
-                  "term": "fixture",
-                  "searches": 1,
-                  "status": "no_match"
-                },
-                {
-                  "term": "general",
-                  "searches": 1,
-                  "status": "no_match"
-                },
-                {
-                  "term": "parity",
-                  "searches": 1,
-                  "status": "no_match"
-                },
-                {
-                  "term": "staff",
-                  "searches": 1,
-                  "status": "no_match"
-                }
-              ],
+              "content_gaps": [],
               "search_type": "non_staff_only"
             }
           },
@@ -747,8 +669,8 @@
             "data": {
               "version": {
                 "installed_version": "2026.12.0-latest",
-                "installed_sha": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-                "installed_describe": "v2026.12.0-latest +152",
+                "installed_sha": "47fd0174223cfdbc256f119aecc260957e3a3390",
+                "installed_describe": "v2026.12.0-latest +335",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -757,18 +679,18 @@
               "storage": {
                 "backups": {
                   "used_bytes": 0,
-                  "free_bytes": 153950158848,
+                  "free_bytes": 109191159808,
                   "count": 0,
                   "last_backup_taken_at": null,
                   "remote": false
                 },
                 "uploads": {
                   "used_bytes": 736203,
-                  "free_bytes": 153950158848,
+                  "free_bytes": 109191159808,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-11-30T15:14:26.000+00:00"
+              "discourse_updated_at": "2026-12-07T02:06:07.000+00:00"
             }
           }
         ],
@@ -839,33 +761,33 @@
       "updated": [
         {
           "before": {
-            "id": 6,
+            "id": 1,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "05uPCId6tSMXojVzzsyI8WWbibk=",
-            "created_at": "2026-11-30T20:59:07.295038",
-            "rotated_at": "2026-11-30T20:59:07.294173",
-            "updated_at": "2026-11-30T20:59:07.295038",
+            "auth_token": "fN68NQ90X2zfTBdgCYimfmeU50k=",
+            "created_at": "2026-12-07T02:49:00.285246",
+            "rotated_at": "2026-12-07T02:49:00.284257",
+            "updated_at": "2026-12-07T02:49:00.285246",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "05uPCId6tSMXojVzzsyI8WWbibk=",
+            "prev_auth_token": "fN68NQ90X2zfTBdgCYimfmeU50k=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 6,
-            "seen_at": "2026-11-30T20:59:07.75336",
+            "id": 1,
+            "seen_at": "2026-12-07T02:49:00.995444",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "05uPCId6tSMXojVzzsyI8WWbibk=",
-            "created_at": "2026-11-30T20:59:07.295038",
-            "rotated_at": "2026-11-30T20:59:07.294173",
-            "updated_at": "2026-11-30T20:59:07.295038",
+            "auth_token": "fN68NQ90X2zfTBdgCYimfmeU50k=",
+            "created_at": "2026-12-07T02:49:00.285246",
+            "rotated_at": "2026-12-07T02:49:00.284257",
+            "updated_at": "2026-12-07T02:49:00.285246",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "05uPCId6tSMXojVzzsyI8WWbibk=",
+            "prev_auth_token": "fN68NQ90X2zfTBdgCYimfmeU50k=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -888,7 +810,7 @@
   },
   "recorded_from": {
     "case": "e60cb69f55bfc9f20a54c375de666d5a08d9e163e5eb5e1db4c191935e60c265",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

@@ -89,8 +89,8 @@
       "path": "/admin/config/flags/1001/edit.json"
     }
   ],
-  "started_at": "2026-11-30T18:05:31.086035",
-  "transaction_started_at": "2026-11-30T18:05:29.984939",
+  "started_at": "2026-12-07T04:00:57.050007",
+  "transaction_started_at": "2026-12-07T04:00:56.102977",
   "responses": [
     {
       "status": 200,
@@ -188,9 +188,9 @@
             "applies_to": [
               "Post"
             ],
-            "created_at": "2026-11-29T18:05:29.984939",
+            "created_at": "2026-12-06T04:00:56.102977",
             "score_type": false,
-            "updated_at": "2026-11-29T18:05:29.984939",
+            "updated_at": "2026-12-06T04:00:56.102977",
             "description": "An old one",
             "notify_type": true,
             "require_message": false,
@@ -206,9 +206,9 @@
               "Post",
               "Topic"
             ],
-            "created_at": "2026-11-29T18:05:29.984939",
+            "created_at": "2026-12-06T04:00:56.102977",
             "score_type": false,
-            "updated_at": "2026-11-30T18:05:31.105025",
+            "updated_at": "2026-12-07T04:00:57.087058",
             "description": "New words",
             "notify_type": true,
             "require_message": true,
@@ -225,9 +225,9 @@
             "applies_to": [
               "Topic"
             ],
-            "created_at": "2026-11-29T18:05:29.984939",
+            "created_at": "2026-12-06T04:00:56.102977",
             "score_type": false,
-            "updated_at": "2026-11-29T18:05:29.984939",
+            "updated_at": "2026-12-06T04:00:56.102977",
             "description": "Another",
             "notify_type": true,
             "require_message": false,
@@ -242,9 +242,9 @@
             "applies_to": [
               "Topic"
             ],
-            "created_at": "2026-11-29T18:05:29.984939",
+            "created_at": "2026-12-06T04:00:56.102977",
             "score_type": false,
-            "updated_at": "2026-11-30T18:05:31.132746",
+            "updated_at": "2026-12-07T04:00:57.154746",
             "description": "Description only",
             "notify_type": true,
             "require_message": false,
@@ -263,29 +263,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "yOf+0xhfRhwDrf+jpMd/NEHsYGA=",
-            "created_at": "2026-11-30T18:05:30.443882",
-            "rotated_at": "2026-11-30T18:05:30.442793",
-            "updated_at": "2026-11-30T18:05:30.443882",
+            "auth_token": "9Bdh3RJorLSIi+GF/dwVNhaCn4g=",
+            "created_at": "2026-12-07T04:00:56.476626",
+            "rotated_at": "2026-12-07T04:00:56.475655",
+            "updated_at": "2026-12-07T04:00:56.476626",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "yOf+0xhfRhwDrf+jpMd/NEHsYGA=",
+            "prev_auth_token": "9Bdh3RJorLSIi+GF/dwVNhaCn4g=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T18:05:31.092313",
+            "seen_at": "2026-12-07T04:00:57.059371",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "yOf+0xhfRhwDrf+jpMd/NEHsYGA=",
-            "created_at": "2026-11-30T18:05:30.443882",
-            "rotated_at": "2026-11-30T18:05:30.442793",
-            "updated_at": "2026-11-30T18:05:30.443882",
+            "auth_token": "9Bdh3RJorLSIi+GF/dwVNhaCn4g=",
+            "created_at": "2026-12-07T04:00:56.476626",
+            "rotated_at": "2026-12-07T04:00:56.475655",
+            "updated_at": "2026-12-07T04:00:56.476626",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "yOf+0xhfRhwDrf+jpMd/NEHsYGA=",
+            "prev_auth_token": "9Bdh3RJorLSIi+GF/dwVNhaCn4g=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -296,7 +296,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 23,
           "context": null,
@@ -306,10 +306,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T18:05:31.106796",
+          "created_at": "2026-12-07T04:00:57.091315",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T18:05:31.106796",
+          "updated_at": "2026-12-07T04:00:57.091315",
           "category_id": null,
           "custom_type": "update_flag",
           "reviewable_id": null,
@@ -318,7 +318,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 76,
           "email": null,
           "action": 23,
           "context": null,
@@ -328,10 +328,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T18:05:31.13459",
+          "created_at": "2026-12-07T04:00:57.158629",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T18:05:31.13459",
+          "updated_at": "2026-12-07T04:00:57.158629",
           "category_id": null,
           "custom_type": "update_flag",
           "reviewable_id": null,
@@ -346,7 +346,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 69
+    "user_histories": 75
   },
   "setup": [
     "INSERT INTO flags (id, name, name_key, description, notify_type, auto_action_type, applies_to, position, enabled, require_message, score_type, created_at, updated_at) VALUES (1001, 'Old', 'custom_old', 'An old one', true, false, '{Post}', 9, true, false, false, now() - interval '1 day', now() - interval '1 day'), (1002, 'Other', 'custom_other', 'Another', true, false, '{Topic}', 10, true, false, false, now() - interval '1 day', now() - interval '1 day')",
@@ -355,7 +355,7 @@
   ],
   "recorded_from": {
     "case": "844dd2f26ee72fc1128a7d7d542d248eca95c7764e01a874864c12943fc696be",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

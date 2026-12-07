@@ -19,16 +19,16 @@
       "path": "/admin/customize/site_texts.json?q=new%20topic&locale=en&only_selected_locale=true"
     }
   ],
-  "started_at": "2026-11-30T19:51:37.472439",
-  "transaction_started_at": "2026-11-30T19:51:36.475835",
+  "started_at": "2026-12-07T05:41:41.919909",
+  "transaction_started_at": "2026-12-07T05:41:40.887613",
   "responses": [
     {
       "status": 200,
       "body": {
         "site_texts": [
           {
-            "id": "js.notifications.titles.bookmark_reminder",
-            "value": "bookmark reminder",
+            "id": "admin_js.admin.api.scopes.descriptions.users.bookmarks",
+            "value": "List user bookmarks. It returns bookmark reminders when using the ICS format.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -38,8 +38,8 @@
             "can_revert": false
           },
           {
-            "id": "js.user.calendar_subscriptions.bookmarks",
-            "value": "Bookmark Reminders",
+            "id": "bookmarks.errors.cannot_set_past_reminder",
+            "value": "You cannot set a bookmark reminder in the past.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -49,30 +49,8 @@
             "can_revert": false
           },
           {
-            "id": "user_api_key.scopes.bookmarks_calendar",
-            "value": "Read bookmark reminders",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.bookmarks.bulk.reminders_cleared",
-            "value": "Bookmark reminders successfully cleared.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.user.dismiss_bookmarks_tooltip",
-            "value": "Mark all unread bookmark reminders as read",
+            "id": "bookmarks.errors.cannot_set_reminder_in_distant_future",
+            "value": "You cannot set a bookmark reminder more than 10 years in the future.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -95,43 +73,19 @@
             "can_revert": false
           },
           {
-            "id": "js.notifications.titles.bookmark_reminder_with_name",
-            "value": "bookmark reminder - %{name}",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "name"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.user.bookmark_after_notification.title",
-            "value": "After a bookmark reminder notification is sent:",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "bookmarks.errors.cannot_set_past_reminder",
-            "value": "You cannot set a bookmark reminder in the past.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
             "id": "js.bookmarks.auto_delete_preference.after_reminder_checkbox",
             "value": "Set this as default for all future bookmark reminders",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.bookmarks.bulk.reminders_cleared",
+            "value": "Bookmark reminders successfully cleared.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -167,8 +121,8 @@
             "can_revert": false
           },
           {
-            "id": "bookmarks.errors.cannot_set_reminder_in_distant_future",
-            "value": "You cannot set a bookmark reminder more than 10 years in the future.",
+            "id": "js.notifications.titles.bookmark_reminder",
+            "value": "bookmark reminder",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -178,8 +132,32 @@
             "can_revert": false
           },
           {
-            "id": "admin_js.admin.api.scopes.descriptions.users.bookmarks",
-            "value": "List user bookmarks. It returns bookmark reminders when using the ICS format.",
+            "id": "js.notifications.titles.bookmark_reminder_with_name",
+            "value": "bookmark reminder - %{name}",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "name"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.user.bookmark_after_notification.title",
+            "value": "After a bookmark reminder notification is sent:",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.user.calendar_subscriptions.bookmarks",
+            "value": "Bookmark Reminders",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -191,6 +169,28 @@
           {
             "id": "js.user.calendar_subscriptions.description",
             "value": "Generate subscription URLs to sync with your favorite calendar app (Google Calendar, Apple Calendar, Outlook, etc.). These URLs are private links to calendar events for your account (bookmark reminders, calendar events, etc). You can always revoke or renew the generated subscription URLs.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.user.dismiss_bookmarks_tooltip",
+            "value": "Mark all unread bookmark reminders as read",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "user_api_key.scopes.bookmarks_calendar",
+            "value": "Read bookmark reminders",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -228,8 +228,8 @@
       "body": {
         "site_texts": [
           {
-            "id": "js.notifications.alt.solved.topic_solved_notification",
-            "value": "solved",
+            "id": "admin_js.admin.dashboard.sections.support.kpi.resolution_rate.tooltip",
+            "value": "The percentage of open support topics that were solved.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -239,8 +239,8 @@
             "can_revert": false
           },
           {
-            "id": "js.solved.title",
-            "value": "Solved",
+            "id": "admin_js.admin.dashboard.sections.support.outcomes.resolved.label",
+            "value": "Resolved",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -250,8 +250,8 @@
             "can_revert": false
           },
           {
-            "id": "js.solved.topic_status_filter.solved",
-            "value": "solved",
+            "id": "admin_js.admin.dashboard.sections.support.outcomes.resolved.tooltip",
+            "value": "The number of topics that were marked solved.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -261,453 +261,8 @@
             "can_revert": false
           },
           {
-            "id": "js.theme_translations.-2.solved",
-            "value": "Solved",
-            "override_value": null,
-            "preview_default": "Solved",
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": "Solved",
-            "default_text": "Solved",
-            "default_locale": "en",
-            "overridden": false,
-            "can_revert": false,
-            "interpolation_keys": null
-          },
-          {
-            "id": "js.solved.solution",
-            "value": "Solution",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "badges.solved_1.name",
-            "value": "Solved!",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "badges.solved_3.name",
-            "value": "Know-it-All",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.move_post_cancel",
-            "value": "Cancel",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.accepted_answer",
-            "value": "Solution",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.shared_issue.label",
-            "value": "Me too",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.topic_status_filter.all",
-            "value": "all",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.solution_summary.one",
-            "value": "solution",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "badges.solved_2.name",
-            "value": "Guidance Counsellor",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.move_post_confirm.one",
-            "value": "Move post",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "badges.solved_4.name",
-            "value": "Solution Institution",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.solution_summary.other",
-            "value": "solutions",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.theme_translations.-2.unsolved",
-            "value": "Unsolved",
-            "override_value": null,
-            "preview_default": "Unsolved",
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": "Unsolved",
-            "default_text": "Unsolved",
-            "default_locale": "en",
-            "overridden": false,
-            "can_revert": false,
-            "interpolation_keys": null
-          },
-          {
-            "id": "js.solved.move_post_confirm.other",
-            "value": "Move posts",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.search.advanced.statuses.solved",
-            "value": "are solved",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.category_type_support.title",
-            "value": "Support",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.marked_solved_by",
-            "value": "accepted by %{user}",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "user"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.confirm_solved_removal_cancel",
-            "value": "Cancel",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.topic_status_filter.unsolved",
-            "value": "unsolved",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.confirm_solved_removal_confirm",
-            "value": "Confirm",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.search.advanced.statuses.unsolved",
-            "value": "are unsolved",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "solved.no_solutions.others",
-            "value": "No accepted solutions.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.notification.topic_solved_title",
-            "value": "Topic solved",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic_statuses.solved.help",
-            "value": "This topic has a solution",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.admin.web_hooks.solved_event.group_name",
-            "value": "Solved Event",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.confirm_move_solution_title",
-            "value": "Move solution post",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.shared_issue.closed_title",
-            "value": "This topic is closed",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.admin.reports.related_items.labels.solved_by",
-            "value": "Solved by",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.accepted_answer_post_number",
-            "value": "post %{post_number}",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "post_number"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.notifications.alt.solved.accepted_notification",
-            "value": "accepted",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.dont_show_again",
-            "value": "Got it, don't show me this again",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.shared_issue.author_title",
-            "value": "You started this topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.no_answer.title",
-            "value": "Has your question been answered?",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.has_no_accepted_answer",
-            "value": "This topic has no solution",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.accepted_answer_solver_info",
-            "value": "by %{user} in %{post}",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "post",
-              "user"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.shared_issue.label_with_count",
-            "value": "%{label} (%{count})",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count",
-              "label"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.shared_issue.archived_title",
-            "value": "This topic is archived",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "solved.no_solutions.self",
-            "value": "You have no accepted solutions yet.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.notification.title",
-            "value": "your post was marked as solution",
+            "id": "admin_js.admin.site_settings.categories.discourse_solved",
+            "value": "Discourse Solved",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -728,8 +283,8 @@
             "can_revert": false
           },
           {
-            "id": "js.solved.shared_issue.title",
-            "value": "I am also experiencing this issue",
+            "id": "badges.solved_1.long_description",
+            "value": "This badge is granted for having a reply marked as a Solution to a topic. :white_check_mark: Nice job. :+1:",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -739,30 +294,8 @@
             "can_revert": false
           },
           {
-            "id": "discourse_ai.ai_bot.tool_summary.mark_as_solved",
-            "value": "Mark as solved",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.accept_answer",
-            "value": "Select if this reply solves the problem",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.confirm_solved_removal_title",
-            "value": "Solution will be removed",
+            "id": "badges.solved_1.name",
+            "value": "Solved!",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -783,8 +316,474 @@
             "can_revert": false
           },
           {
+            "id": "badges.solved_2.long_description",
+            "value": "This badge is granted for having 10 of your replies marked as Solutions to topics. :white_check_mark: You are a true asset to your fellow community members.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.solved_2.name",
+            "value": "Guidance Counsellor",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
             "id": "badges.solved_3.description",
             "value": "Have 50 replies marked as Solutions",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.solved_3.long_description",
+            "value": "This badge is granted for having 50 of your replies marked as Solutions to topics. :white_check_mark: You really know your stuff. :clap:",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.solved_3.name",
+            "value": "Know-it-All",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.solved_4.description",
+            "value": "Have 150 replies marked as Solutions",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.solved_4.long_description",
+            "value": "This badge is granted for having 150 of your replies marked as Solutions to topics. :white_check_mark: Excellent work. :slightly_smiling_face: You are officially a Solution Institution. :brain:",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.solved_4.name",
+            "value": "Solution Institution",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "dashboard.problem.ai_image_caption_agent_reasons.llm_vision_disabled",
+            "value": "the resolved LLM does not support image input",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_ai.ai_bot.mark_as_solved.errors.action_failed",
+            "value": "Failed to update the solved status.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_ai.ai_bot.mark_as_solved.errors.no_reason",
+            "value": "A reason is required to mark or unmark a post as solved.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_ai.ai_bot.mark_as_solved.errors.plugin_not_installed",
+            "value": "The discourse-solved plugin is not installed.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_ai.ai_bot.mark_as_solved.success",
+            "value": "Solved status updated successfully.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_ai.ai_bot.tool_description.mark_as_solved",
+            "value": "Marking post %{post_id} as solved (solved: %{solved})",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "post_id",
+              "solved"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_ai.ai_bot.tool_description.workflow_resolve_entity",
+            "value": "Resolved Discourse entities",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_ai.ai_bot.tool_help.mark_as_solved",
+            "value": "Mark or unmark a post as the accepted solution",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_ai.ai_bot.tool_summary.mark_as_solved",
+            "value": "Mark as solved",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_ai.discourse_workflows.ai_tool.errors.invalid_schema",
+            "value": "The tool returned an argument schema that cannot be resolved.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_ai.mcp_servers.errors.dns_lookup_failed",
+            "value": "The MCP server hostname could not be resolved.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_solved.category_type.allow_accepted_answers.label",
+            "value": "Allow topic owner and staff to mark a reply as the solution",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_solved.category_type.empty_box_on_unsolved.label",
+            "value": "Display unsolved topic state in the topic list for supported themes",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_solved.category_type.enable_shared_issues.description",
+            "value": "Adds a button to unsolved topics in this category that members can use to signal they're experiencing the same issue and opt in to notifications about the solution.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_solved.category_type.enable_shared_issues.label",
+            "value": "Enable shared issues",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_solved.category_type.notify_on_staff_accept_solved.label",
+            "value": "Notify topic creator when staff marks a solution",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_solved.category_type.shared_issue_label.description",
+            "value": "The label shown on the shared issue button.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_solved.category_type.shared_issue_label.label",
+            "value": "Shared issue label",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_solved.category_type.solved_topics_auto_close_duration.description",
+            "value": "Automatically close solved topics after this duration from the last reply. Set to 0 to disable.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_solved.category_type.solved_topics_auto_close_duration.label",
+            "value": "Auto close solved topics",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_solved.category_type.solved_topics_auto_close_hours.description",
+            "value": "Automatically close topic after this many hours once marked as solved. Set to 0 to disable.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_solved.category_type.solved_topics_auto_close_hours.label",
+            "value": "Auto close solved topics (hours)",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_workflows.errors.actor.blank",
+            "value": "The user for '%{field}' resolved to a blank value.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "field"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_workflows.hints.flag_user.already_resolved",
+            "value": "'%{username}' already has a review item with status '%{status}'. Turn on \"Reopen resolved reviews\" if this workflow should send them back to the queue.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "status",
+              "username"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "education.topic_is_solved",
+            "value": "### This topic has been solved\n\nOnly reply here if:\n\n- You have additional details\n\n- The solution doesn't work for you\n\nIf you have an unrelated issue, please [start a new topic](%{base_url}/new-topic) instead.\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "base_url"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "email_settings.host_resolve_failed",
+            "value": "The provided host could not be resolved.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.admin.api.scopes.descriptions.solved.answer",
+            "value": "Accept/Unaccept a solution.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.admin.reports.related_items.labels.solved_by",
+            "value": "Solved by",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.admin.reports.related_items.solved_topics.description",
+            "value": "Topics marked as solved between %{startDate} and %{endDate}, newest first.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "endDate",
+              "startDate"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.admin.reports.related_items.solved_topics.title",
+            "value": "Solved topics",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.admin.reports.related_items.table_summary.solved_topics_title",
+            "value": "Solved topics on %{date}",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "date"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.admin.web_hooks.solved_event.accepted_solution",
+            "value": "When an user marks a post as the accepted answer",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.admin.web_hooks.solved_event.group_name",
+            "value": "Solved Event",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.admin.web_hooks.solved_event.unaccepted_solution",
+            "value": "When an user marks a post as the unaccepted answer",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -823,72 +822,6 @@
       "body": {
         "site_texts": [
           {
-            "id": "js.user.no_messages_title",
-            "value": "You don’t have any messages",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.create_account.no_account_yet",
-            "value": "Don't have an account?",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "admin_js.admin.web_hooks.none",
-            "value": "You don't have any webhooks yet",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.user.no_assignments_title",
-            "value": "You don’t have any assignments yet",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "admin_js.admin.emoji.no_emoji",
-            "value": "You don't have any custom emoji yet.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.user.no_notifications_title",
-            "value": "You don’t have any notifications yet",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
             "id": "admin_js.admin.api_keys.no_api_keys",
             "value": "You don't have any API keys yet.",
             "override_value": null,
@@ -900,8 +833,8 @@
             "can_revert": false
           },
           {
-            "id": "js.chat.invalid_access",
-            "value": "You don't have access to view this chat channel",
+            "id": "admin_js.admin.config.flags.header_description",
+            "value": "The flagging system in Discourse helps you and your moderator team manage content and user behavior, keeping your community respectful and healthy. The defaults are suitable for most communities and you don’t have to change them. However, if your site has particular requirements you can disable flags you don’t need and add your own custom flags.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -911,8 +844,30 @@
             "can_revert": false
           },
           {
-            "id": "js.user.no_notifications_page_title",
-            "value": "You don’t have any notifications yet",
+            "id": "admin_js.admin.config.logo.form.generate_topic_og_image.description",
+            "value": "Automatically generate OpenGraph preview images for topics that don't have an image. Uses topic title, category, and site colors.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.admin.config.logo.form.og_image_source.description",
+            "value": "Choose how OpenGraph preview images are provided for topics that don't have their own image.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.admin.emoji.no_emoji",
+            "value": "You don't have any custom emoji yet.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -944,39 +899,6 @@
             "can_revert": false
           },
           {
-            "id": "js.user.no_other_notifications_title",
-            "value": "You don’t have any other notifications yet",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.invalid_access.description",
-            "value": "Sorry, you don't have access to that topic!",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.user_menu.no_chat_notifications_title",
-            "value": "You don’t have any chat notifications yet",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
             "id": "admin_js.admin.user_fields.no_user_fields",
             "value": "You don't have any custom user fields yet.",
             "override_value": null,
@@ -988,87 +910,8 @@
             "can_revert": false
           },
           {
-            "id": "js.post.controls.delete_topic_disallowed",
-            "value": "you don't have permission to delete this topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "live.errors.no_speak_invitation",
-            "value": "You don't have a pending invitation to speak in this room.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "discourse_workflows.errors.no_permission_to_manage",
-            "value": "You don't have permission to manage workflows.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.live.invite.skipped",
-            "value": "%{usernames} can't be invited because they don't have access to live rooms.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "usernames"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.tagging.category_restricted",
-            "value": "This tag is restricted to categories you don't have permission to access.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.chat.empty_state.my_threads",
-            "value": "You don't have any threads yet. Threads you participate in will be displayed here.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.user.passkeys.already_added_error",
-            "value": "You have already registered this passkey. You don’t have to register it again.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.theme_preview_failed",
-            "value": "Failed to preview theme because it doesn't exist, or you don't have permission to access it.",
+            "id": "admin_js.admin.web_hooks.none",
+            "value": "You don't have any webhooks yet",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -1091,52 +934,21 @@
             "can_revert": false
           },
           {
-            "id": "site_settings.allowed_link_domains",
-            "value": "Domains that users may link to even if they don't have the appropriate trust level to post links",
+            "id": "discourse_assign.forbidden_assignee_not_pm_participant",
+            "value": "@%{username} can't be assigned because they don't have access to this PM. You can grant @%{username} access by inviting them to this PM.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
             "new_default": null,
-            "interpolation_keys": [],
+            "interpolation_keys": [
+              "username"
+            ],
             "overridden": false,
             "can_revert": false
           },
           {
-            "id": "js.user.second_factor.security_key.already_added_error",
-            "value": "You have already registered this security key. You don’t have to register it again.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.user.invited.cannot_invite_to_forum",
-            "value": "Sorry, you don't have permission to create invites. Please contact an admin to grant you invite permission.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "admin_js.admin.config.logo.form.og_image_source.description",
-            "value": "Choose how OpenGraph preview images are provided for topics that don't have their own image.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.login.invitation_gate.description",
-            "value": "To join, open the invitation link you received. If you don’t have an invitation, contact the community owner to request one.",
+            "id": "discourse_workflows.errors.no_permission_to_manage",
+            "value": "You don't have permission to manage workflows.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -1157,8 +969,76 @@
             "can_revert": false
           },
           {
-            "id": "site_settings.generate_topic_og_image",
-            "value": "Automatically generate OpenGraph preview images for topics that don't have an image. Uses topic title, category, and site colors.",
+            "id": "js.chat.empty_state.my_threads",
+            "value": "You don't have any threads yet. Threads you participate in will be displayed here.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.chat.invalid_access",
+            "value": "You don't have access to view this chat channel",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.create_account.no_account_yet",
+            "value": "Don't have an account?",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.live.invite.skipped",
+            "value": "%{usernames} can't be invited because they don't have access to live rooms.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "usernames"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.login.invitation_gate.description",
+            "value": "To join, open the invitation link you received. If you don’t have an invitation, contact the community owner to request one.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.post.controls.delete_topic_disallowed",
+            "value": "you don't have permission to delete this topic",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.post.controls.delete_topic_disallowed_modal",
+            "value": "You don't have permission to delete this topic. If you really want it to be deleted, submit a flag for moderator attention together with reasoning.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -1181,21 +1061,8 @@
             "can_revert": false
           },
           {
-            "id": "discourse_assign.forbidden_assignee_not_pm_participant",
-            "value": "@%{username} can't be assigned because they don't have access to this PM. You can grant @%{username} access by inviting them to this PM.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "username"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.post.controls.delete_topic_disallowed_modal",
-            "value": "You don't have permission to delete this topic. If you really want it to be deleted, submit a flag for moderator attention together with reasoning.",
+            "id": "js.tagging.category_restricted",
+            "value": "This tag is restricted to categories you don't have permission to access.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -1205,7 +1072,150 @@
             "can_revert": false
           },
           {
-            "id": "admin_js.admin.config.logo.form.generate_topic_og_image.description",
+            "id": "js.theme_preview_failed",
+            "value": "Failed to preview theme because it doesn't exist, or you don't have permission to access it.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.topic.invalid_access.description",
+            "value": "Sorry, you don't have access to that topic!",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.user.invited.cannot_invite_to_forum",
+            "value": "Sorry, you don't have permission to create invites. Please contact an admin to grant you invite permission.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.user.no_assignments_title",
+            "value": "You don’t have any assignments yet",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.user.no_messages_title",
+            "value": "You don’t have any messages",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.user.no_notifications_page_title",
+            "value": "You don’t have any notifications yet",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.user.no_notifications_title",
+            "value": "You don’t have any notifications yet",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.user.no_other_notifications_title",
+            "value": "You don’t have any other notifications yet",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.user.passkeys.already_added_error",
+            "value": "You have already registered this passkey. You don’t have to register it again.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.user.second_factor.security_key.already_added_error",
+            "value": "You have already registered this security key. You don’t have to register it again.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.user_menu.no_chat_notifications_title",
+            "value": "You don’t have any chat notifications yet",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "live.errors.no_speak_invitation",
+            "value": "You don't have a pending invitation to speak in this room.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "site_settings.allowed_link_domains",
+            "value": "Domains that users may link to even if they don't have the appropriate trust level to post links",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "site_settings.generate_topic_og_image",
             "value": "Automatically generate OpenGraph preview images for topics that don't have an image. Uses topic title, category, and site colors.",
             "override_value": null,
             "status": "up_to_date",
@@ -1227,17 +1237,6 @@
               "destination",
               "former_title"
             ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "admin_js.admin.config.flags.header_description",
-            "value": "The flagging system in Discourse helps you and your moderator team manage content and user behavior, keeping your community respectful and healthy. The defaults are suitable for most communities and you don’t have to change them. However, if your site has particular requirements you can disable flags you don’t need and add your own custom flags.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
             "overridden": false,
             "can_revert": false
           }
@@ -1270,8 +1269,8 @@
       "body": {
         "site_texts": [
           {
-            "id": "js.notifications.watching_first_post_label",
-            "value": "New Topic",
+            "id": "admin_js.admin.api.scopes.descriptions.topics.write",
+            "value": "Create a new topic or post to an existing one.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -1281,8 +1280,8 @@
             "can_revert": false
           },
           {
-            "id": "js.notifications.titles.watching_first_post",
-            "value": "new topic",
+            "id": "admin_js.admin.form_templates.help",
+            "value": "Create a form template structure that can be used to create new topics.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -1292,8 +1291,8 @@
             "can_revert": false
           },
           {
-            "id": "js.share_target.new_topic",
-            "value": "New topic",
+            "id": "admin_js.admin.user.silence_confirm",
+            "value": "Are you sure you want to silence this user? They will not be able to create any new topics or posts.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -1303,475 +1302,8 @@
             "can_revert": false
           },
           {
-            "id": "js.topic.create",
-            "value": "New Topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.new",
-            "value": "new topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.split_topic.radio_label",
-            "value": "New topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.mobile_tab_bar.new_topic",
-            "value": "New topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.discourse_workflows.composer_paused.composer_actions_create_topic",
-            "value": "New topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "embed.new_topic",
-            "value": "Create new topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.drafts.new_topic",
-            "value": "New topic draft",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.boards.board.new_topic",
-            "value": "New topic...",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.create_long",
-            "value": "Create a new topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "reports.topics.yaxis",
-            "value": "Number of new topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topics.none.new",
-            "value": "You have no new topics.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.create_group",
-            "value": "New topic and drafts",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.new_topics.one",
-            "value": "%{count} new topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.browse_new_topics",
-            "value": "Browse new topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.split_topic.title",
-            "value": "Move to New Topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.filters.new.new_topics_tooltip",
-            "value": "New topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.discovery.headings.all.new",
-            "value": "All new topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic_count_all.one",
-            "value": "See %{count} new topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic_count_new.one",
-            "value": "See %{count} new topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.new_topics.other",
-            "value": "%{count} new topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.split_topic.action",
-            "value": "Move to new topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.templates.new_topic",
-            "value": "New topic from template",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.split_topic.topic_name",
-            "value": "New Topic Title",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "user_notifications.digest.new_topics",
-            "value": "New Topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic_count_all.other",
-            "value": "See %{count} new topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic_count_new.other",
-            "value": "See %{count} new topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "filter.description.in_new_topics",
-            "value": "Show new topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.category.new_topic_approval",
-            "value": "New topic approval",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.tagging.topics.none.new",
-            "value": "You have no new topics.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.chat.selection.new_topic.title",
-            "value": "Move to New Topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.search.start_new_topic",
-            "value": "Perhaps start a new topic?",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topics.bulk.dismiss_new_topics",
-            "value": "Dismiss new topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topics.bulk.dismiss_new_modal.topics",
-            "value": "Dismiss new topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.category.all_topics_wiki",
-            "value": "Make new topics wikis by default",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.discovery.headings.category.new",
-            "value": "New topics in %{category}",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "category"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.discovery.headings.single_tag.new",
-            "value": "New topics tagged %{tag}",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "tag"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.discovery.headings.no_tags.all.new",
-            "value": "New topics without tags",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.review.new_topic",
-            "value": "Approving this item will create a new topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.user.feature_topic_on_profile.open_search",
-            "value": "Select a New Topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.composer.composer_actions.create_topic.desc",
-            "value": "Create a new topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "reports.topics.description",
-            "value": "New topics created during this period.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.admin.rss_polling.history.imported_plain",
-            "value": "Imported as a new topic.",
+            "id": "category.errors.move_topic_to_category_disallowed",
+            "value": "You cannot move this topic to a category where you do not have permission to create new topics.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -1794,8 +1326,8 @@
             "can_revert": false
           },
           {
-            "id": "reports.bookmarks.description",
-            "value": "Number of new topics and posts bookmarked.",
+            "id": "chat_integration.provider.mattermost.help",
+            "value": "*New rule:* `/discourse [watch|follow|mute] [category] [tag:name]`\n(you must specify a rule type and at least one category or tag)\n- *watch* – notify this channel for new topics and new replies\n- *follow* – notify this channel for new topics\n- *mute* – block notifications to this channel\n\n*Remove rule:* `/discourse remove [rule number]`\n(`[rule number]` can be found by running `/discourse status`)\n\n*List rules:* `/discourse status`\n\n*Help:* `/discourse help`\n",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -1805,14 +1337,244 @@
             "can_revert": false
           },
           {
-            "id": "js.notifications.watching_first_post",
-            "value": "<span>New Topic</span> %{description}",
+            "id": "chat_integration.provider.slack.help",
+            "value": "*New rule:* `/discourse [thread|watch|follow|mute] [category] [tag:name]`\n(you must specify a rule type and at least one category or tag)\n- *thread* – notify this channel for new topics, thread replies if possible\n- *watch* – notify this channel for new topics and new replies\n- *follow* – notify this channel for new topics\n- *mute* – block notifications to this channel\n\n*Remove rule:* `/discourse remove [rule number]`\n(`[rule number]` can be found by running `/discourse status`)\n\n*List rules:* `/discourse status`\n\n*[Experimental] Post transcript:* `/discourse post [n]`\nCreate a draft topic on discourse containing the last `n` posts in this channel\n\n*Help:* `/discourse help`\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "chat_integration.provider.telegram.help",
+            "value": "<b>New rule:</b> <code>/[watch|follow|mute] [category] [tag:name]</code>\n(you must specify a rule type and at least one category or tag)\n- <b>watch</b> – notify this channel for new topics and new replies\n- <b>follow</b> – notify this channel for new topics\n- <b>mute</b> – block notifications to this channel\n\n<b>Remove rule:</b> <code>/remove [rule number]</code>\n(<code>[rule number]</code> can be found by running <code>/status</code>)\n\n<b>List rules:</b> <code>/status</code>\n\n<b>Help:</b> <code>/help</code>\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_push_notifications.popup.watching_first_post",
+            "value": "%{username} created a new topic \"%{topic}\" - %{site_title}",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
             "new_default": null,
             "interpolation_keys": [
-              "description"
+              "site_title",
+              "topic",
+              "username"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_welcome_topic.body",
+            "value": "We are so glad you joined us.\n\n%{site_info_quote}\n\nHere are some things you can do to get started:\n\n:speaking_head: **Introduce yourself** by adding your picture and information about yourself and your interests to [your profile](%{base_path}/my/preferences/account). What is one thing you’d like to be asked about?\n\n:open_book: **Get to know the community** by [browsing discussions](%{base_path}/latest) that are already happening here. When you find a post interesting, informative, or entertaining, use the :heart: to show your appreciation or support!\n\n:handshake: **Contribute** by commenting, sharing your own perspective, asking questions, or offering feedback in the discussion. Before replying or starting new topics, please review the [Community Guidelines](%{base_path}/faq).\n\n> If you need help or have a suggestion, feel free to ask in %{feedback_category} or [contact the admins](%{base_path}/about).\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "base_path",
+              "feedback_category",
+              "site_info_quote"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "education.topic_is_solved",
+            "value": "### This topic has been solved\n\nOnly reply here if:\n\n- You have additional details\n\n- The solution doesn't work for you\n\nIf you have an unrelated issue, please [start a new topic](%{base_url}/new-topic) instead.\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "base_url"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "emails.incoming.errors.insufficient_trust_level_error",
+            "value": "Happens when a user tried to create a new topic in a category they don't have the required trust level for.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "emails.incoming.errors.strangers_not_allowed_error",
+            "value": "Happens when a user tried to create a new topic in a category they're not a member of.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "embed.new_topic",
+            "value": "Create new topic",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "filter.description.in_new_topics",
+            "value": "Show new topics",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "guidelines_topic.body",
+            "value": "<a name=\"civilized\"></a>\n\n## [This is a Civilized Place for Public Discussion](#civilized)\n\nPlease treat this discussion forum with the same respect you would a public park. We, too, are a shared community resource &mdash; a place to share skills, knowledge and interests through ongoing conversation.\n\nThese are not hard and fast rules. They are guidelines to aid the human judgment of our community and keep this a kind, friendly place for civilized public discourse.\n\n<a name=\"improve\"></a>\n\n## [Improve the Discussion](#improve)\n\nHelp us make this a great place for discussion by always adding something positive to the discussion, however small. If you are not sure your post adds to the conversation, think over what you want to say and try again later.\n\nOne way to improve the discussion is by discovering ones that are already happening. Spend time browsing the topics here before replying or starting your own, and you’ll have a better chance of meeting others who share your interests.\n\nThe topics discussed here matter to us, and we want you to act as if they matter to you, too. Be respectful of the topics and the people discussing them, even if you disagree with some of what is being said.\n\n<a name=\"agreeable\"></a>\n\n## [Be Agreeable, Even When You Disagree](#agreeable)\n\nYou may wish to respond by disagreeing. That’s fine. But remember to _criticize ideas, not people_. Please avoid:\n\n* Name-calling\n* Ad hominem attacks\n* Responding to a post’s tone instead of its actual content\n* Knee-jerk contradiction\n\nInstead, provide thoughtful insights that improve the conversation.\n\n<a name=\"participate\"></a>\n\n## [Your Participation Counts](#participate)\n\nThe conversations we have here set the tone for every new arrival. Help us influence the future of this community by choosing to engage in discussions that make this forum an interesting place to be &mdash; and avoiding those that do not.\n\nDiscourse provides tools that enable the community to collectively identify the best (and worst) contributions: bookmarks, likes, flags, replies, edits, watching, muting and so forth. Use these tools to improve your own experience, and everyone else’s, too.\n\nLet’s leave our community better than we found it.\n\n<a name=\"flag-problems\"></a>\n\n## [If You See a Problem, Flag It](#flag-problems)\n\nModerators have special authority; they are responsible for this forum. But so are you. With your help, moderators can be community facilitators, not just janitors or police.\n\nWhen you see bad behavior, don’t reply. Replying encourages bad behavior by acknowledging it, consumes your energy, and wastes everyone’s time. _Just flag it_. If enough flags accrue, action will be taken, either automatically or by moderator intervention.\n\nIn order to maintain our community, moderators reserve the right to remove any content and any user account for any reason at any time. Moderators do not preview new posts; the moderators and site operators take no responsibility for any content posted by the community.\n\n<a name=\"be-civil\"></a>\n\n## [Always Be Civil](#be-civil)\n\nNothing sabotages a healthy conversation like rudeness:\n\n* Be civil. Don’t post anything that a reasonable person would consider offensive, abusive, or hate speech.\n* Keep it clean. Don’t post anything obscene or sexually explicit.\n* Respect each other. Don’t harass or grief anyone, impersonate people, or expose their private information.\n* Respect our forum. Don’t post spam or otherwise vandalize the forum.\n\nThese are not concrete terms with precise definitions &mdash; avoid even the _appearance_ of any of these things. If you’re unsure, ask yourself how you would feel if your post was featured on the front page of a major news site.\n\nThis is a public forum, and search engines index these discussions. Keep the language, links, and images safe for family and friends.\n\n<a name=\"keep-tidy\"></a>\n\n## [Keep It Tidy](#keep-tidy)\n\nMake the effort to put things in the right place, so that we can spend more time discussing and less cleaning up. So:\n\n* Don’t start a topic in the wrong category; please read the category definitions.\n* Don’t cross-post the same thing in multiple topics.\n* Don’t post no-content replies.\n* Don’t divert a topic by changing it midstream.\n* Don’t sign your posts &mdash; every post has your profile information attached to it.\n\nRather than posting “+1” or “Agreed”, use the Like button. Rather than taking an existing topic in a radically different direction, use Reply as a Linked Topic.\n\n<a name=\"stealing\"></a>\n\n## [Post Only Your Own Stuff](#stealing)\n\nYou may not post anything digital that belongs to someone else without permission. You may not post descriptions of, links to, or methods for stealing someone’s intellectual property (software, video, audio, images), or for breaking any other law.\n\n<a name=\"power\"></a>\n\n## [Powered by You](#power)\n\nThis site is operated by your [friendly moderator team](%{base_path}/about) and *you*, the community. If you have any further questions about how things should work here, open a new topic in %{feedback_category} and let’s discuss! If there’s a critical or urgent issue that can’t be handled by a meta topic or flag, [contact the moderators](%{base_path}/about).\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "base_path",
+              "feedback_category"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.admin.rss_polling.history.imported_plain",
+            "value": "Imported as a new topic.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.boards.board.new_topic",
+            "value": "New topic...",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.categories.topic_stat_sentence_month.one",
+            "value": "%{count} new topic in the past month.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "count"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.categories.topic_stat_sentence_month.other",
+            "value": "%{count} new topics in the past month.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "count"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.categories.topic_stat_sentence_week.one",
+            "value": "%{count} new topic in the past week.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "count"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.categories.topic_stat_sentence_week.other",
+            "value": "%{count} new topics in the past week.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "count"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.category.all_topics_wiki",
+            "value": "Make new topics wikis by default",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.category.create_as_post_voting_default",
+            "value": "New topics default to Post Voting topics in this category.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.category.default_slow_mode",
+            "value": "Enable \"Slow mode\" for new topics in this category.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.category.email_in_disabled",
+            "value": "Posting new topics via email is disabled. To enable posting new topics via email, enable the <a href='%{setting_url}'>'email in'</a> setting.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "setting_url"
             ],
             "overridden": false,
             "can_revert": false
@@ -1829,13 +1591,269 @@
             "can_revert": false
           },
           {
-            "id": "js.topic.split_topic.error",
-            "value": "There was an error moving posts to the new topic.",
+            "id": "js.category.new_topic_approval",
+            "value": "New topic approval",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
             "new_default": null,
             "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.category.notifications.muted.description",
+            "value": "You will never be notified of anything about new topics in this category, and they will not appear in latest.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.category.notifications.watching_first_post.description",
+            "value": "You will be notified of new topics in this category but not replies to the topics.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.category.only_post_voting_in_this_category",
+            "value": "New topics can only be Post Voting topics in this category.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.category.require_topic_approval",
+            "value": "Require moderator approval of all new topics",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.category.require_topic_approval_for",
+            "value": "Require moderator approval of new topics for...",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.category.required_tag_group.description",
+            "value": "Require new topics to have tags from tag groups:",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.category.uncategorized_general_warning",
+            "value": "This category is special. It is used as the default category for new topics that do not have a category selected. If you want to prevent this behavior and force category selection, <a href=\"%{settingLink}\">please disable the setting here</a>. If you want to change the name or description, go to <a href=\"%{customizeLink}\">Customize / Text Content</a>.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "customizeLink",
+              "settingLink"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.chat.selection.new_topic.instructions.one",
+            "value": "You are about to create a new topic and populate it with the chat message you've selected.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.chat.selection.new_topic.instructions.other",
+            "value": "You are about to create a new topic and populate it with the <b>%{count}</b> chat messages you've selected.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "count"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.chat.selection.new_topic.instructions_channel_archive",
+            "value": "You are about to create a new topic and archive the channel messages to it.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.chat.selection.new_topic.title",
+            "value": "Move to New Topic",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.composer.composer_actions.create_topic.desc",
+            "value": "Create a new topic",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.composer.composer_actions.reply_as_new_topic.confirm",
+            "value": "You have a new topic draft saved, which will be overwritten if you create a linked topic.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.composer.composer_actions.reply_as_new_topic.desc",
+            "value": "Create a new topic linked to this topic",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.discourse_workflows.composer_paused.composer_actions_create_topic",
+            "value": "New topic",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.discourse_workflows.node_descriptions.trigger:topic_created",
+            "value": "Fires when a new topic is created",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.discovery.headings.all.new",
+            "value": "All new topics",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.discovery.headings.category.new",
+            "value": "New topics in %{category}",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "category"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.discovery.headings.category_tag.new",
+            "value": "New topics in %{category} tagged %{tag}",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "category",
+              "tag"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.discovery.headings.no_tags.all.new",
+            "value": "New topics without tags",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.discovery.headings.no_tags.category.new",
+            "value": "New topics in %{category} without tags",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "category"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.discovery.headings.single_tag.new",
+            "value": "New topics tagged %{tag}",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "tag"
+            ],
             "overridden": false,
             "can_revert": false
           }
@@ -1876,29 +1894,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "hklVq5OGIVypBJ5GYlFee1sgFx8=",
-            "created_at": "2026-11-30T19:51:36.913129",
-            "rotated_at": "2026-11-30T19:51:36.911446",
-            "updated_at": "2026-11-30T19:51:36.913129",
+            "auth_token": "XK2+BiG9QXdrFzIb3OsJRZZ1qyA=",
+            "created_at": "2026-12-07T05:41:41.378503",
+            "rotated_at": "2026-12-07T05:41:41.376389",
+            "updated_at": "2026-12-07T05:41:41.378503",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "hklVq5OGIVypBJ5GYlFee1sgFx8=",
+            "prev_auth_token": "XK2+BiG9QXdrFzIb3OsJRZZ1qyA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T19:51:37.482049",
+            "seen_at": "2026-12-07T05:41:41.926926",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "hklVq5OGIVypBJ5GYlFee1sgFx8=",
-            "created_at": "2026-11-30T19:51:36.913129",
-            "rotated_at": "2026-11-30T19:51:36.911446",
-            "updated_at": "2026-11-30T19:51:36.913129",
+            "auth_token": "XK2+BiG9QXdrFzIb3OsJRZZ1qyA=",
+            "created_at": "2026-12-07T05:41:41.378503",
+            "rotated_at": "2026-12-07T05:41:41.376389",
+            "updated_at": "2026-12-07T05:41:41.378503",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "hklVq5OGIVypBJ5GYlFee1sgFx8=",
+            "prev_auth_token": "XK2+BiG9QXdrFzIb3OsJRZZ1qyA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1911,7 +1929,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "5182380a51c6733278c8743f2d717fbb561b45a27782c6beaed27c66175b0e2f",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

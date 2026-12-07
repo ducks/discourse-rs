@@ -15,14 +15,14 @@
       "path": "/session/current.json"
     }
   ],
-  "started_at": "2026-11-30T18:03:54.719931",
-  "transaction_started_at": "2026-11-30T18:03:53.94427",
+  "started_at": "2026-12-07T03:59:33.217654",
+  "transaction_started_at": "2026-12-07T03:59:32.395675",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to http://fixtures.localhost:8099/discord/oauth2/authorize?client_id=discord-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fdiscord%2Fcallback&amp;response_type=code&amp;scope=identify%20email%20guilds&amp;state=5a7027294f1310a89fc60730e7db99959e43609e3782be28...",
+      "body": "Redirecting to http://fixtures.localhost:8099/discord/oauth2/authorize?client_id=discord-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fdiscord%2Fcallback&amp;response_type=code&amp;scope=identify%20email%20guilds&amp;state=60fa5d4022022f4f1dcf6b04cc64e77ebbb77413516deae1...",
       "headers": {
-        "Location": "/discord/oauth2/authorize?client_id=discord-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fdiscord%2Fcallback&response_type=code&scope=identify%20email%20guilds&state=5a7027294f1310a89fc60730e7db99959e43609e3782be28"
+        "Location": "/discord/oauth2/authorize?client_id=discord-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fdiscord%2Fcallback&response_type=code&scope=identify%20email%20guilds&state=60fa5d4022022f4f1dcf6b04cc64e77ebbb77413516deae1"
       }
     },
     {
@@ -67,9 +67,9 @@
             }
           },
           "user_id": null,
-          "last_used": "2026-11-30T18:03:54.804511",
-          "created_at": "2026-11-30T18:03:54.806222",
-          "updated_at": "2026-11-30T18:03:54.806222",
+          "last_used": "2026-12-07T03:59:33.296228",
+          "created_at": "2026-12-07T03:59:33.297356",
+          "updated_at": "2026-12-07T03:59:33.297356",
           "credentials": {
             "token": "discord-token",
             "expires": false
@@ -125,7 +125,7 @@
   ],
   "recorded_from": {
     "case": "05d39929e337f0622e12d8998b115a02e8fa9e14744f1ea85a001b112ca6eda1",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

@@ -1,4 +1,5 @@
 {
+  "not_yet": "368f5bba102 (Discourse): Rails trusts a login younger than five minutes as a confirmed session (Auth::SessionConfirmation marks the fresh login in the server session), so the security actions right after this case's login go through where ours asks for the password; the session confirmation rewrite (fresh logins, email codes, external providers) is not ported",
   "user": "user1",
   "setup": [
     "INSERT INTO user_security_keys (id, user_id, credential_id, public_key, factor_type, enabled, name, created_at, updated_at) VALUES (9311, 3, 'nEIQqb5MYIcA+/f62owSYpNr/cXqn0tdeU4EBWPYw8k=', 'pQECAyYgASFYIJfWkffoqSQ/0aS6uQa3BgZ1jJd+nJ8Y9v5QoUk//TDlIlgg/bHd+npwRm6gPaRa0DLHgV+SrPjDXI69XfUExuEnLso=', 0, true, 'key one', now() - interval '1 day', now() - interval '1 day')",

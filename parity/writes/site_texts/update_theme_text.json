@@ -37,8 +37,8 @@
       }
     }
   ],
-  "started_at": "2026-11-30T19:52:03.711009",
-  "transaction_started_at": "2026-11-30T19:52:02.463165",
+  "started_at": "2026-12-07T05:42:04.048349",
+  "transaction_started_at": "2026-12-07T05:42:03.166612",
   "responses": [
     {
       "status": 200,
@@ -128,6 +128,96 @@
       "updated": [
         {
           "before": {
+            "id": 91,
+            "name": "en_GB",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nen_GB:\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.342084",
+            "updated_at": "2026-11-03T05:07:14.342084",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/88d86c6f3598a059978fa451efbbc14e354ea89c.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          },
+          "after": {
+            "id": 91,
+            "name": "en_GB",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nen_GB:\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.342084",
+            "updated_at": "2026-11-03T05:07:14.342084",
+            "value_baked": null,
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          }
+        },
+        {
+          "before": {
+            "id": 105,
+            "name": "ko",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nko:\n  solved: \"해결됨\"\n  posted: \"게시\"\n  vote_count:\n    other: \"%{count} 투표\"\n  like_count:\n    other: \"좋아요 %{count}\"\n  reply_count:\n    other: \"%{count} 댓글\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.36008",
+            "updated_at": "2026-11-03T05:07:14.36008",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/418384e45b97e52d4b51619a385b2c112b36cc20.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          },
+          "after": {
+            "id": 105,
+            "name": "ko",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nko:\n  solved: \"해결됨\"\n  posted: \"게시\"\n  vote_count:\n    other: \"%{count} 투표\"\n  like_count:\n    other: \"좋아요 %{count}\"\n  reply_count:\n    other: \"%{count} 댓글\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.36008",
+            "updated_at": "2026-11-03T05:07:14.36008",
+            "value_baked": null,
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          }
+        },
+        {
+          "before": {
+            "id": 92,
+            "name": "es",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nes:\n  solved: \"Solucionado\"\n  unsolved: \"Sin solucionar\"\n  posted: \"publicó\"\n  by_username: \"por @%{username}\"\n  replied: \"respondió\"\n  vote_count:\n    one: \"%{count} voto\"\n    other: \"%{count} votos\"\n  like_count:\n    one: \"%{count} me gusta\"\n    other: \"%{count} me gusta\"\n  reply_count:\n    one: \"%{count} respuesta\"\n    other: \"%{count} respuestas\"\n  theme_metadata:\n    description: \"Un tema sencillo y bonito que mejora la experiencia inigualable de los sitios de Discourse.\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.343276",
+            "updated_at": "2026-11-03T05:07:14.343276",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/ec96db94741097c92dfc413f52ad2ef324ca1eea.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          },
+          "after": {
+            "id": 92,
+            "name": "es",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nes:\n  solved: \"Solucionado\"\n  unsolved: \"Sin solucionar\"\n  posted: \"publicó\"\n  by_username: \"por @%{username}\"\n  replied: \"respondió\"\n  vote_count:\n    one: \"%{count} voto\"\n    other: \"%{count} votos\"\n  like_count:\n    one: \"%{count} me gusta\"\n    other: \"%{count} me gusta\"\n  reply_count:\n    one: \"%{count} respuesta\"\n    other: \"%{count} respuestas\"\n  theme_metadata:\n    description: \"Un tema sencillo y bonito que mejora la experiencia inigualable de los sitios de Discourse.\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.343276",
+            "updated_at": "2026-11-03T05:07:14.343276",
+            "value_baked": null,
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          }
+        },
+        {
+          "before": {
             "id": 82,
             "name": "be",
             "error": null,
@@ -158,60 +248,180 @@
         },
         {
           "before": {
-            "id": 95,
-            "name": "fi",
+            "id": 97,
+            "name": "gl",
             "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nfi:\n  solved: \"Ratkaistu\"\n  posted: \"lähetti viestin\"\n  by_username: \"käyttäjältä @%{username}\"\n  vote_count:\n    one: \"%{count} ääni\"\n    other: \"%{count} ääntä\"\n  like_count:\n    one: \"%{count} tykkäys\"\n    other: \"%{count} tykkäystä\"\n  reply_count:\n    one: \"%{count} vastaus\"\n    other: \"%{count} vastausta\"\n  theme_metadata:\n    description: \"Yksinkertainen ja upea teema, joka parantaa Discourse-sivustojen alustavaa käyttökokemusta.\"\n",
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\ngl:\n  posted: \"publicado\"\n  by_username: \"de %{username}\"\n  like_count:\n    one: \"%{count} gústame\"\n    other: \"%{count} gústame\"\n  reply_count:\n    one: \"%{count} resposta\"\n    other: \"%{count} repostas\"\n",
             "type_id": 5,
             "theme_id": -2,
             "target_id": 4,
             "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.347131",
-            "updated_at": "2026-11-03T05:07:14.347131",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/c85327c7ae9ff3affd015a8491289b4dd9801813.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "created_at": "2026-11-03T05:07:14.349745",
+            "updated_at": "2026-11-03T05:07:14.349745",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/e313b516eda5c5179fedf55920952969fec5d7a4.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           },
           "after": {
-            "id": 95,
-            "name": "fi",
+            "id": 97,
+            "name": "gl",
             "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nfi:\n  solved: \"Ratkaistu\"\n  posted: \"lähetti viestin\"\n  by_username: \"käyttäjältä @%{username}\"\n  vote_count:\n    one: \"%{count} ääni\"\n    other: \"%{count} ääntä\"\n  like_count:\n    one: \"%{count} tykkäys\"\n    other: \"%{count} tykkäystä\"\n  reply_count:\n    one: \"%{count} vastaus\"\n    other: \"%{count} vastausta\"\n  theme_metadata:\n    description: \"Yksinkertainen ja upea teema, joka parantaa Discourse-sivustojen alustavaa käyttökokemusta.\"\n",
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\ngl:\n  posted: \"publicado\"\n  by_username: \"de %{username}\"\n  like_count:\n    one: \"%{count} gústame\"\n    other: \"%{count} gústame\"\n  reply_count:\n    one: \"%{count} resposta\"\n    other: \"%{count} repostas\"\n",
             "type_id": 5,
             "theme_id": -2,
             "target_id": 4,
             "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.347131",
-            "updated_at": "2026-11-03T05:07:14.347131",
+            "created_at": "2026-11-03T05:07:14.349745",
+            "updated_at": "2026-11-03T05:07:14.349745",
             "value_baked": null,
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           }
         },
         {
           "before": {
-            "id": 93,
-            "name": "et",
+            "id": 102,
+            "name": "id",
             "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\net:\n  solved: \"Lahendatud\"\n  posted: \"postitatud\"\n  reply_count:\n    one: \"%{count} vastus\"\n    other: \"%{count} vastust\"\n",
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nid:\n  vote_count:\n    other: \"%{count} suara\"\n  like_count:\n    other: \"%{count} suka\"\n  reply_count:\n    other: \"%{count} balasan\"\n",
             "type_id": 5,
             "theme_id": -2,
             "target_id": 4,
             "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.344609",
-            "updated_at": "2026-11-03T05:07:14.344609",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/80cc29e0b44260e7a6dca1a5c87a8ad259986892.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "created_at": "2026-11-03T05:07:14.356224",
+            "updated_at": "2026-11-03T05:07:14.356224",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/73c54c97e9c923acde15109d772fb75179e9883e.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           },
           "after": {
-            "id": 93,
-            "name": "et",
+            "id": 102,
+            "name": "id",
             "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\net:\n  solved: \"Lahendatud\"\n  posted: \"postitatud\"\n  reply_count:\n    one: \"%{count} vastus\"\n    other: \"%{count} vastust\"\n",
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nid:\n  vote_count:\n    other: \"%{count} suara\"\n  like_count:\n    other: \"%{count} suka\"\n  reply_count:\n    other: \"%{count} balasan\"\n",
             "type_id": 5,
             "theme_id": -2,
             "target_id": 4,
             "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.344609",
-            "updated_at": "2026-11-03T05:07:14.344609",
+            "created_at": "2026-11-03T05:07:14.356224",
+            "updated_at": "2026-11-03T05:07:14.356224",
+            "value_baked": null,
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          }
+        },
+        {
+          "before": {
+            "id": 111,
+            "name": "pt",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npt:\n  solved: \"Resolvido\"\n  posted: \"publicou\"\n  vote_count:\n    one: \"%{count} voto\"\n    other: \"%{count} votos\"\n  like_count:\n    one: \"%{count} curtiu\"\n    other: \"%{count} curtiram\"\n  reply_count:\n    one: \"%{count} resposta\"\n    other: \"%{count} respostas\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.3682",
+            "updated_at": "2026-11-03T05:07:14.3682",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/4a2a2d085506c4898084e55e6e1bd06515f80e8b.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          },
+          "after": {
+            "id": 111,
+            "name": "pt",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npt:\n  solved: \"Resolvido\"\n  posted: \"publicou\"\n  vote_count:\n    one: \"%{count} voto\"\n    other: \"%{count} votos\"\n  like_count:\n    one: \"%{count} curtiu\"\n    other: \"%{count} curtiram\"\n  reply_count:\n    one: \"%{count} resposta\"\n    other: \"%{count} respostas\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.3682",
+            "updated_at": "2026-11-03T05:07:14.3682",
+            "value_baked": null,
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          }
+        },
+        {
+          "before": {
+            "id": 117,
+            "name": "sq",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsq:\n  posted: \"postuar\"\n  reply_count:\n    one: \"%{count} përgjigje\"\n    other: \"%{count} përgjigje\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.376288",
+            "updated_at": "2026-11-03T05:07:14.376288",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/0a5a62503fccf898436a5164dbd64fd2a5b32aaa.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          },
+          "after": {
+            "id": 117,
+            "name": "sq",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsq:\n  posted: \"postuar\"\n  reply_count:\n    one: \"%{count} përgjigje\"\n    other: \"%{count} përgjigje\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.376288",
+            "updated_at": "2026-11-03T05:07:14.376288",
+            "value_baked": null,
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          }
+        },
+        {
+          "before": {
+            "id": 94,
+            "name": "fa_IR",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nfa_IR:\n  solved: \"حل شده\"\n  posted: \"ارسال شده\"\n  vote_count:\n    one: \"%{count} رای\"\n    other: \"%{count} رای\"\n  like_count:\n    one: \"%{count} پسندیده\"\n    other: \"%{count} پسندیده\"\n  reply_count:\n    one: \"%{count} پاسخ\"\n    other: \"%{count} پاسخ\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.34597",
+            "updated_at": "2026-11-03T05:07:14.34597",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/90bf79f775db0e0b140b9a111d93c9eb448f93a1.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          },
+          "after": {
+            "id": 94,
+            "name": "fa_IR",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nfa_IR:\n  solved: \"حل شده\"\n  posted: \"ارسال شده\"\n  vote_count:\n    one: \"%{count} رای\"\n    other: \"%{count} رای\"\n  like_count:\n    one: \"%{count} پسندیده\"\n    other: \"%{count} پسندیده\"\n  reply_count:\n    one: \"%{count} پاسخ\"\n    other: \"%{count} پاسخ\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.34597",
+            "updated_at": "2026-11-03T05:07:14.34597",
+            "value_baked": null,
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          }
+        },
+        {
+          "before": {
+            "id": 107,
+            "name": "lv",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nlv:\n  posted: \"ierakstīts\"\n  reply_count:\n    zero: \"%{count} atbildes\"\n    one: \"%{count} atbilde\"\n    other: \"%{count} atbildes\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.362615",
+            "updated_at": "2026-11-03T05:07:14.362615",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/77e92afc66b2645a6ede203aa7c74ffd4ac41c64.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          },
+          "after": {
+            "id": 107,
+            "name": "lv",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nlv:\n  posted: \"ierakstīts\"\n  reply_count:\n    zero: \"%{count} atbildes\"\n    one: \"%{count} atbilde\"\n    other: \"%{count} atbildes\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.362615",
+            "updated_at": "2026-11-03T05:07:14.362615",
             "value_baked": null,
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           }
@@ -428,36 +638,6 @@
         },
         {
           "before": {
-            "id": 102,
-            "name": "id",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nid:\n  vote_count:\n    other: \"%{count} suara\"\n  like_count:\n    other: \"%{count} suka\"\n  reply_count:\n    other: \"%{count} balasan\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.356224",
-            "updated_at": "2026-11-03T05:07:14.356224",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/73c54c97e9c923acde15109d772fb75179e9883e.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          },
-          "after": {
-            "id": 102,
-            "name": "id",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nid:\n  vote_count:\n    other: \"%{count} suara\"\n  like_count:\n    other: \"%{count} suka\"\n  reply_count:\n    other: \"%{count} balasan\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.356224",
-            "updated_at": "2026-11-03T05:07:14.356224",
-            "value_baked": null,
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          }
-        },
-        {
-          "before": {
             "id": 89,
             "name": "el",
             "error": null,
@@ -518,90 +698,30 @@
         },
         {
           "before": {
-            "id": 91,
-            "name": "en_GB",
+            "id": 95,
+            "name": "fi",
             "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nen_GB:\n",
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nfi:\n  solved: \"Ratkaistu\"\n  posted: \"lähetti viestin\"\n  by_username: \"käyttäjältä @%{username}\"\n  vote_count:\n    one: \"%{count} ääni\"\n    other: \"%{count} ääntä\"\n  like_count:\n    one: \"%{count} tykkäys\"\n    other: \"%{count} tykkäystä\"\n  reply_count:\n    one: \"%{count} vastaus\"\n    other: \"%{count} vastausta\"\n  theme_metadata:\n    description: \"Yksinkertainen ja upea teema, joka parantaa Discourse-sivustojen alustavaa käyttökokemusta.\"\n",
             "type_id": 5,
             "theme_id": -2,
             "target_id": 4,
             "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.342084",
-            "updated_at": "2026-11-03T05:07:14.342084",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/88d86c6f3598a059978fa451efbbc14e354ea89c.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "created_at": "2026-11-03T05:07:14.347131",
+            "updated_at": "2026-11-03T05:07:14.347131",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/c85327c7ae9ff3affd015a8491289b4dd9801813.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           },
           "after": {
-            "id": 91,
-            "name": "en_GB",
+            "id": 95,
+            "name": "fi",
             "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nen_GB:\n",
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nfi:\n  solved: \"Ratkaistu\"\n  posted: \"lähetti viestin\"\n  by_username: \"käyttäjältä @%{username}\"\n  vote_count:\n    one: \"%{count} ääni\"\n    other: \"%{count} ääntä\"\n  like_count:\n    one: \"%{count} tykkäys\"\n    other: \"%{count} tykkäystä\"\n  reply_count:\n    one: \"%{count} vastaus\"\n    other: \"%{count} vastausta\"\n  theme_metadata:\n    description: \"Yksinkertainen ja upea teema, joka parantaa Discourse-sivustojen alustavaa käyttökokemusta.\"\n",
             "type_id": 5,
             "theme_id": -2,
             "target_id": 4,
             "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.342084",
-            "updated_at": "2026-11-03T05:07:14.342084",
-            "value_baked": null,
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          }
-        },
-        {
-          "before": {
-            "id": 92,
-            "name": "es",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nes:\n  solved: \"Solucionado\"\n  unsolved: \"Sin solucionar\"\n  posted: \"publicó\"\n  by_username: \"por @%{username}\"\n  replied: \"respondió\"\n  vote_count:\n    one: \"%{count} voto\"\n    other: \"%{count} votos\"\n  like_count:\n    one: \"%{count} me gusta\"\n    other: \"%{count} me gusta\"\n  reply_count:\n    one: \"%{count} respuesta\"\n    other: \"%{count} respuestas\"\n  theme_metadata:\n    description: \"Un tema sencillo y bonito que mejora la experiencia inigualable de los sitios de Discourse.\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.343276",
-            "updated_at": "2026-11-03T05:07:14.343276",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/ec96db94741097c92dfc413f52ad2ef324ca1eea.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          },
-          "after": {
-            "id": 92,
-            "name": "es",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nes:\n  solved: \"Solucionado\"\n  unsolved: \"Sin solucionar\"\n  posted: \"publicó\"\n  by_username: \"por @%{username}\"\n  replied: \"respondió\"\n  vote_count:\n    one: \"%{count} voto\"\n    other: \"%{count} votos\"\n  like_count:\n    one: \"%{count} me gusta\"\n    other: \"%{count} me gusta\"\n  reply_count:\n    one: \"%{count} respuesta\"\n    other: \"%{count} respuestas\"\n  theme_metadata:\n    description: \"Un tema sencillo y bonito que mejora la experiencia inigualable de los sitios de Discourse.\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.343276",
-            "updated_at": "2026-11-03T05:07:14.343276",
-            "value_baked": null,
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          }
-        },
-        {
-          "before": {
-            "id": 94,
-            "name": "fa_IR",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nfa_IR:\n  solved: \"حل شده\"\n  posted: \"ارسال شده\"\n  vote_count:\n    one: \"%{count} رای\"\n    other: \"%{count} رای\"\n  like_count:\n    one: \"%{count} پسندیده\"\n    other: \"%{count} پسندیده\"\n  reply_count:\n    one: \"%{count} پاسخ\"\n    other: \"%{count} پاسخ\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.34597",
-            "updated_at": "2026-11-03T05:07:14.34597",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/90bf79f775db0e0b140b9a111d93c9eb448f93a1.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          },
-          "after": {
-            "id": 94,
-            "name": "fa_IR",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nfa_IR:\n  solved: \"حل شده\"\n  posted: \"ارسال شده\"\n  vote_count:\n    one: \"%{count} رای\"\n    other: \"%{count} رای\"\n  like_count:\n    one: \"%{count} پسندیده\"\n    other: \"%{count} پسندیده\"\n  reply_count:\n    one: \"%{count} پاسخ\"\n    other: \"%{count} پاسخ\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.34597",
-            "updated_at": "2026-11-03T05:07:14.34597",
+            "created_at": "2026-11-03T05:07:14.347131",
+            "updated_at": "2026-11-03T05:07:14.347131",
             "value_baked": null,
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           }
@@ -632,36 +752,6 @@
             "upload_id": null,
             "created_at": "2026-11-03T05:07:14.348419",
             "updated_at": "2026-11-03T05:07:14.348419",
-            "value_baked": null,
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          }
-        },
-        {
-          "before": {
-            "id": 97,
-            "name": "gl",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\ngl:\n  posted: \"publicado\"\n  by_username: \"de %{username}\"\n  like_count:\n    one: \"%{count} gústame\"\n    other: \"%{count} gústame\"\n  reply_count:\n    one: \"%{count} resposta\"\n    other: \"%{count} repostas\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.349745",
-            "updated_at": "2026-11-03T05:07:14.349745",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/e313b516eda5c5179fedf55920952969fec5d7a4.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          },
-          "after": {
-            "id": 97,
-            "name": "gl",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\ngl:\n  posted: \"publicado\"\n  by_username: \"de %{username}\"\n  like_count:\n    one: \"%{count} gústame\"\n    other: \"%{count} gústame\"\n  reply_count:\n    one: \"%{count} resposta\"\n    other: \"%{count} repostas\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.349745",
-            "updated_at": "2026-11-03T05:07:14.349745",
             "value_baked": null,
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           }
@@ -848,36 +938,6 @@
         },
         {
           "before": {
-            "id": 105,
-            "name": "ko",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nko:\n  solved: \"해결됨\"\n  posted: \"게시\"\n  vote_count:\n    other: \"%{count} 투표\"\n  like_count:\n    other: \"좋아요 %{count}\"\n  reply_count:\n    other: \"%{count} 댓글\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.36008",
-            "updated_at": "2026-11-03T05:07:14.36008",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/418384e45b97e52d4b51619a385b2c112b36cc20.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          },
-          "after": {
-            "id": 105,
-            "name": "ko",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nko:\n  solved: \"해결됨\"\n  posted: \"게시\"\n  vote_count:\n    other: \"%{count} 투표\"\n  like_count:\n    other: \"좋아요 %{count}\"\n  reply_count:\n    other: \"%{count} 댓글\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.36008",
-            "updated_at": "2026-11-03T05:07:14.36008",
-            "value_baked": null,
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          }
-        },
-        {
-          "before": {
             "id": 106,
             "name": "lt",
             "error": null,
@@ -908,30 +968,30 @@
         },
         {
           "before": {
-            "id": 107,
-            "name": "lv",
+            "id": 115,
+            "name": "sk",
             "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nlv:\n  posted: \"ierakstīts\"\n  reply_count:\n    zero: \"%{count} atbildes\"\n    one: \"%{count} atbilde\"\n    other: \"%{count} atbildes\"\n",
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsk:\n  solved: \"Vyriešené\"\n  posted: \"zverejnené\"\n  by_username: \"od @%{username}\"\n  vote_count:\n    one: \"%{count} hlas\"\n    few: \"%{count} hlasy\"\n    many: \"%{count} hlasy\"\n    other: \"%{count} hlasy\"\n  like_count:\n    one: \"%{count} lajk\"\n    few: \"%{count} lajkov\"\n    many: \"%{count} lajky\"\n    other: \"%{count} lajky\"\n  reply_count:\n    one: \"%{count} odpoveď\"\n    few: \"%{count} odpovede\"\n    many: \"%{count} odpovedí\"\n    other: \"%{count} odpovedí\"\n  theme_metadata:\n    description: \"Jednoduchá a krásna téma, ktorá zlepšuje používateľské prostredie stránok Discourse.\"\n",
             "type_id": 5,
             "theme_id": -2,
             "target_id": 4,
             "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.362615",
-            "updated_at": "2026-11-03T05:07:14.362615",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/77e92afc66b2645a6ede203aa7c74ffd4ac41c64.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "created_at": "2026-11-03T05:07:14.373445",
+            "updated_at": "2026-11-03T05:07:14.373445",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/a7bd81881b918339d20d527470946d9c3f77bfb0.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           },
           "after": {
-            "id": 107,
-            "name": "lv",
+            "id": 115,
+            "name": "sk",
             "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nlv:\n  posted: \"ierakstīts\"\n  reply_count:\n    zero: \"%{count} atbildes\"\n    one: \"%{count} atbilde\"\n    other: \"%{count} atbildes\"\n",
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsk:\n  solved: \"Vyriešené\"\n  posted: \"zverejnené\"\n  by_username: \"od @%{username}\"\n  vote_count:\n    one: \"%{count} hlas\"\n    few: \"%{count} hlasy\"\n    many: \"%{count} hlasy\"\n    other: \"%{count} hlasy\"\n  like_count:\n    one: \"%{count} lajk\"\n    few: \"%{count} lajkov\"\n    many: \"%{count} lajky\"\n    other: \"%{count} lajky\"\n  reply_count:\n    one: \"%{count} odpoveď\"\n    few: \"%{count} odpovede\"\n    many: \"%{count} odpovedí\"\n    other: \"%{count} odpovedí\"\n  theme_metadata:\n    description: \"Jednoduchá a krásna téma, ktorá zlepšuje používateľské prostredie stránok Discourse.\"\n",
             "type_id": 5,
             "theme_id": -2,
             "target_id": 4,
             "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.362615",
-            "updated_at": "2026-11-03T05:07:14.362615",
+            "created_at": "2026-11-03T05:07:14.373445",
+            "updated_at": "2026-11-03T05:07:14.373445",
             "value_baked": null,
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           }
@@ -968,30 +1028,30 @@
         },
         {
           "before": {
-            "id": 119,
-            "name": "sv",
+            "id": 109,
+            "name": "nl",
             "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsv:\n  solved: \"Löst\"\n  posted: \"publicerade\"\n  by_username: \"av @%{username}\"\n  vote_count:\n    one: \"%{count} röst\"\n    other: \"%{count} röster\"\n  like_count:\n    one: \"%{count} gillning\"\n    other: \"%{count} gillningar\"\n  reply_count:\n    one: \"%{count} svar\"\n    other: \"%{count} svar\"\n",
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nnl:\n  solved: \"Opgelost\"\n  unsolved: \"Onopgelost\"\n  posted: \"geplaatst\"\n  by_username: \"van @%{username}\"\n  replied: \"beantwoord\"\n  vote_count:\n    one: \"%{count} stem\"\n    other: \"%{count} stemmen\"\n  like_count:\n    one: \"%{count} like\"\n    other: \"%{count} likes\"\n  reply_count:\n    one: \"%{count} antwoord\"\n    other: \"%{count} antwoorden\"\n  theme_metadata:\n    description: \"Een eenvoudig, mooi thema dat de out-of-the-box ervaring voor Discourse-sites verbetert.\"\n",
             "type_id": 5,
             "theme_id": -2,
             "target_id": 4,
             "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.37903",
-            "updated_at": "2026-11-03T05:07:14.37903",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/c6b6c77b7dab025c22a7b96be80e1328f38cda9d.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "created_at": "2026-11-03T05:07:14.365331",
+            "updated_at": "2026-11-03T05:07:14.365331",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/3168cc7c98f52ea0e210645fb4d3ca43f4aca1f0.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           },
           "after": {
-            "id": 119,
-            "name": "sv",
+            "id": 109,
+            "name": "nl",
             "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsv:\n  solved: \"Löst\"\n  posted: \"publicerade\"\n  by_username: \"av @%{username}\"\n  vote_count:\n    one: \"%{count} röst\"\n    other: \"%{count} röster\"\n  like_count:\n    one: \"%{count} gillning\"\n    other: \"%{count} gillningar\"\n  reply_count:\n    one: \"%{count} svar\"\n    other: \"%{count} svar\"\n",
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nnl:\n  solved: \"Opgelost\"\n  unsolved: \"Onopgelost\"\n  posted: \"geplaatst\"\n  by_username: \"van @%{username}\"\n  replied: \"beantwoord\"\n  vote_count:\n    one: \"%{count} stem\"\n    other: \"%{count} stemmen\"\n  like_count:\n    one: \"%{count} like\"\n    other: \"%{count} likes\"\n  reply_count:\n    one: \"%{count} antwoord\"\n    other: \"%{count} antwoorden\"\n  theme_metadata:\n    description: \"Een eenvoudig, mooi thema dat de out-of-the-box ervaring voor Discourse-sites verbetert.\"\n",
             "type_id": 5,
             "theme_id": -2,
             "target_id": 4,
             "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.37903",
-            "updated_at": "2026-11-03T05:07:14.37903",
+            "created_at": "2026-11-03T05:07:14.365331",
+            "updated_at": "2026-11-03T05:07:14.365331",
             "value_baked": null,
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           }
@@ -1028,36 +1088,6 @@
         },
         {
           "before": {
-            "id": 109,
-            "name": "nl",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nnl:\n  solved: \"Opgelost\"\n  unsolved: \"Onopgelost\"\n  posted: \"geplaatst\"\n  by_username: \"van @%{username}\"\n  replied: \"beantwoord\"\n  vote_count:\n    one: \"%{count} stem\"\n    other: \"%{count} stemmen\"\n  like_count:\n    one: \"%{count} like\"\n    other: \"%{count} likes\"\n  reply_count:\n    one: \"%{count} antwoord\"\n    other: \"%{count} antwoorden\"\n  theme_metadata:\n    description: \"Een eenvoudig, mooi thema dat de out-of-the-box ervaring voor Discourse-sites verbetert.\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.365331",
-            "updated_at": "2026-11-03T05:07:14.365331",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/3168cc7c98f52ea0e210645fb4d3ca43f4aca1f0.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          },
-          "after": {
-            "id": 109,
-            "name": "nl",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nnl:\n  solved: \"Opgelost\"\n  unsolved: \"Onopgelost\"\n  posted: \"geplaatst\"\n  by_username: \"van @%{username}\"\n  replied: \"beantwoord\"\n  vote_count:\n    one: \"%{count} stem\"\n    other: \"%{count} stemmen\"\n  like_count:\n    one: \"%{count} like\"\n    other: \"%{count} likes\"\n  reply_count:\n    one: \"%{count} antwoord\"\n    other: \"%{count} antwoorden\"\n  theme_metadata:\n    description: \"Een eenvoudig, mooi thema dat de out-of-the-box ervaring voor Discourse-sites verbetert.\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.365331",
-            "updated_at": "2026-11-03T05:07:14.365331",
-            "value_baked": null,
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          }
-        },
-        {
-          "before": {
             "id": 110,
             "name": "pl_PL",
             "error": null,
@@ -1082,36 +1112,6 @@
             "upload_id": null,
             "created_at": "2026-11-03T05:07:14.366644",
             "updated_at": "2026-11-03T05:07:14.366644",
-            "value_baked": null,
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          }
-        },
-        {
-          "before": {
-            "id": 111,
-            "name": "pt",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npt:\n  solved: \"Resolvido\"\n  posted: \"publicou\"\n  vote_count:\n    one: \"%{count} voto\"\n    other: \"%{count} votos\"\n  like_count:\n    one: \"%{count} curtiu\"\n    other: \"%{count} curtiram\"\n  reply_count:\n    one: \"%{count} resposta\"\n    other: \"%{count} respostas\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.3682",
-            "updated_at": "2026-11-03T05:07:14.3682",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/4a2a2d085506c4898084e55e6e1bd06515f80e8b.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          },
-          "after": {
-            "id": 111,
-            "name": "pt",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npt:\n  solved: \"Resolvido\"\n  posted: \"publicou\"\n  vote_count:\n    one: \"%{count} voto\"\n    other: \"%{count} votos\"\n  like_count:\n    one: \"%{count} curtiu\"\n    other: \"%{count} curtiram\"\n  reply_count:\n    one: \"%{count} resposta\"\n    other: \"%{count} respostas\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.3682",
-            "updated_at": "2026-11-03T05:07:14.3682",
             "value_baked": null,
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           }
@@ -1178,36 +1178,6 @@
         },
         {
           "before": {
-            "id": 126,
-            "name": "ur",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nur:\n  solved: \"حل شدہ\"\n  unsolved: \"غیر حل شدہ\"\n  posted: \"نشر کیا\"\n  by_username: \"@%{username} کی تخلیق\"\n  replied: \"نے جواب دیا\"\n  vote_count:\n    one: \"%{count} ووٹ\"\n    other: \"%{count} ووٹ\"\n  like_count:\n    one: \"%{count} پسندیدگی\"\n    other: \"%{count} پسندیدگیاں\"\n  reply_count:\n    one: \"%{count} جواب\"\n    other: \"%{count} جوابات\"\n  theme_metadata:\n    description: \"ایک سادہ، خوبصورت تھیم جو Discourse فورم کے آؤٹ آف دی باکس تجربے کو بہتر بناتی ہے۔\"\n    settings:\n      topic_card_high_context:\n        description: \"فعال ہو تو، ٹاپک کارڈز پر اضافی سیاق و سباق بشمول ٹیگز، اقتباسات، حل شدہ حیثیت، تفویض کردہ صارفین، اور ووٹوں کی تعداد دکھاتا ہے\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.388581",
-            "updated_at": "2026-11-03T05:07:14.388581",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/0f24989f311b8d64d346b33adf94bdaca3a607bd.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          },
-          "after": {
-            "id": 126,
-            "name": "ur",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nur:\n  solved: \"حل شدہ\"\n  unsolved: \"غیر حل شدہ\"\n  posted: \"نشر کیا\"\n  by_username: \"@%{username} کی تخلیق\"\n  replied: \"نے جواب دیا\"\n  vote_count:\n    one: \"%{count} ووٹ\"\n    other: \"%{count} ووٹ\"\n  like_count:\n    one: \"%{count} پسندیدگی\"\n    other: \"%{count} پسندیدگیاں\"\n  reply_count:\n    one: \"%{count} جواب\"\n    other: \"%{count} جوابات\"\n  theme_metadata:\n    description: \"ایک سادہ، خوبصورت تھیم جو Discourse فورم کے آؤٹ آف دی باکس تجربے کو بہتر بناتی ہے۔\"\n    settings:\n      topic_card_high_context:\n        description: \"فعال ہو تو، ٹاپک کارڈز پر اضافی سیاق و سباق بشمول ٹیگز، اقتباسات، حل شدہ حیثیت، تفویض کردہ صارفین، اور ووٹوں کی تعداد دکھاتا ہے\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.388581",
-            "updated_at": "2026-11-03T05:07:14.388581",
-            "value_baked": null,
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          }
-        },
-        {
-          "before": {
             "id": 114,
             "name": "ru",
             "error": null,
@@ -1238,66 +1208,6 @@
         },
         {
           "before": {
-            "id": 115,
-            "name": "sk",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsk:\n  solved: \"Vyriešené\"\n  posted: \"zverejnené\"\n  by_username: \"od @%{username}\"\n  vote_count:\n    one: \"%{count} hlas\"\n    few: \"%{count} hlasy\"\n    many: \"%{count} hlasy\"\n    other: \"%{count} hlasy\"\n  like_count:\n    one: \"%{count} lajk\"\n    few: \"%{count} lajkov\"\n    many: \"%{count} lajky\"\n    other: \"%{count} lajky\"\n  reply_count:\n    one: \"%{count} odpoveď\"\n    few: \"%{count} odpovede\"\n    many: \"%{count} odpovedí\"\n    other: \"%{count} odpovedí\"\n  theme_metadata:\n    description: \"Jednoduchá a krásna téma, ktorá zlepšuje používateľské prostredie stránok Discourse.\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.373445",
-            "updated_at": "2026-11-03T05:07:14.373445",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/a7bd81881b918339d20d527470946d9c3f77bfb0.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          },
-          "after": {
-            "id": 115,
-            "name": "sk",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsk:\n  solved: \"Vyriešené\"\n  posted: \"zverejnené\"\n  by_username: \"od @%{username}\"\n  vote_count:\n    one: \"%{count} hlas\"\n    few: \"%{count} hlasy\"\n    many: \"%{count} hlasy\"\n    other: \"%{count} hlasy\"\n  like_count:\n    one: \"%{count} lajk\"\n    few: \"%{count} lajkov\"\n    many: \"%{count} lajky\"\n    other: \"%{count} lajky\"\n  reply_count:\n    one: \"%{count} odpoveď\"\n    few: \"%{count} odpovede\"\n    many: \"%{count} odpovedí\"\n    other: \"%{count} odpovedí\"\n  theme_metadata:\n    description: \"Jednoduchá a krásna téma, ktorá zlepšuje používateľské prostredie stránok Discourse.\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.373445",
-            "updated_at": "2026-11-03T05:07:14.373445",
-            "value_baked": null,
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          }
-        },
-        {
-          "before": {
-            "id": 117,
-            "name": "sq",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsq:\n  posted: \"postuar\"\n  reply_count:\n    one: \"%{count} përgjigje\"\n    other: \"%{count} përgjigje\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.376288",
-            "updated_at": "2026-11-03T05:07:14.376288",
-            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/0a5a62503fccf898436a5164dbd64fd2a5b32aaa.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          },
-          "after": {
-            "id": 117,
-            "name": "sq",
-            "error": null,
-            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsq:\n  posted: \"postuar\"\n  reply_count:\n    one: \"%{count} përgjigje\"\n    other: \"%{count} përgjigje\"\n",
-            "type_id": 5,
-            "theme_id": -2,
-            "target_id": 4,
-            "upload_id": null,
-            "created_at": "2026-11-03T05:07:14.376288",
-            "updated_at": "2026-11-03T05:07:14.376288",
-            "value_baked": null,
-            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
-          }
-        },
-        {
-          "before": {
             "id": 118,
             "name": "sr",
             "error": null,
@@ -1322,6 +1232,36 @@
             "upload_id": null,
             "created_at": "2026-11-03T05:07:14.377753",
             "updated_at": "2026-11-03T05:07:14.377753",
+            "value_baked": null,
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          }
+        },
+        {
+          "before": {
+            "id": 119,
+            "name": "sv",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsv:\n  solved: \"Löst\"\n  unsolved: \"Olöst\"\n  posted: \"publicerade\"\n  by_username: \"av @%{username}\"\n  replied: \"svarade\"\n  vote_count:\n    one: \"%{count} röst\"\n    other: \"%{count} röster\"\n  like_count:\n    one: \"%{count} gilla-markering\"\n    other: \"%{count} gilla-markeringar\"\n  reply_count:\n    one: \"%{count} svar\"\n    other: \"%{count} svar\"\n  theme_metadata:\n    description: \"Ett enkelt och snyggt tema som förbättrar standardupplevelsen för webbplatser som använder Discourse.\"\n    settings:\n      topic_card_high_context:\n        description: \"När det här är aktiverat visas extra information på ämneskort, till exempel taggar, utdrag, lösningsstatus, tilldelade användare och antal röster\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.37903",
+            "updated_at": "2026-12-07T02:32:32.26335",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/06283d1445cb75b3be15e92ae31387c67a74c8db.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          },
+          "after": {
+            "id": 119,
+            "name": "sv",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsv:\n  solved: \"Löst\"\n  unsolved: \"Olöst\"\n  posted: \"publicerade\"\n  by_username: \"av @%{username}\"\n  replied: \"svarade\"\n  vote_count:\n    one: \"%{count} röst\"\n    other: \"%{count} röster\"\n  like_count:\n    one: \"%{count} gilla-markering\"\n    other: \"%{count} gilla-markeringar\"\n  reply_count:\n    one: \"%{count} svar\"\n    other: \"%{count} svar\"\n  theme_metadata:\n    description: \"Ett enkelt och snyggt tema som förbättrar standardupplevelsen för webbplatser som använder Discourse.\"\n    settings:\n      topic_card_high_context:\n        description: \"När det här är aktiverat visas extra information på ämneskort, till exempel taggar, utdrag, lösningsstatus, tilldelade användare och antal röster\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.37903",
+            "updated_at": "2026-12-07T02:32:32.26335",
             "value_baked": null,
             "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
           }
@@ -1478,6 +1418,36 @@
         },
         {
           "before": {
+            "id": 126,
+            "name": "ur",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nur:\n  solved: \"حل شدہ\"\n  unsolved: \"غیر حل شدہ\"\n  posted: \"نشر کیا\"\n  by_username: \"@%{username} کی تخلیق\"\n  replied: \"نے جواب دیا\"\n  vote_count:\n    one: \"%{count} ووٹ\"\n    other: \"%{count} ووٹ\"\n  like_count:\n    one: \"%{count} پسندیدگی\"\n    other: \"%{count} پسندیدگیاں\"\n  reply_count:\n    one: \"%{count} جواب\"\n    other: \"%{count} جوابات\"\n  theme_metadata:\n    description: \"ایک سادہ، خوبصورت تھیم جو Discourse فورم کے آؤٹ آف دی باکس تجربے کو بہتر بناتی ہے۔\"\n    settings:\n      topic_card_high_context:\n        description: \"فعال ہو تو، ٹاپک کارڈز پر اضافی سیاق و سباق بشمول ٹیگز، اقتباسات، حل شدہ حیثیت، تفویض کردہ صارفین، اور ووٹوں کی تعداد دکھاتا ہے\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.388581",
+            "updated_at": "2026-11-03T05:07:14.388581",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/0f24989f311b8d64d346b33adf94bdaca3a607bd.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          },
+          "after": {
+            "id": 126,
+            "name": "ur",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nur:\n  solved: \"حل شدہ\"\n  unsolved: \"غیر حل شدہ\"\n  posted: \"نشر کیا\"\n  by_username: \"@%{username} کی تخلیق\"\n  replied: \"نے جواب دیا\"\n  vote_count:\n    one: \"%{count} ووٹ\"\n    other: \"%{count} ووٹ\"\n  like_count:\n    one: \"%{count} پسندیدگی\"\n    other: \"%{count} پسندیدگیاں\"\n  reply_count:\n    one: \"%{count} جواب\"\n    other: \"%{count} جوابات\"\n  theme_metadata:\n    description: \"ایک سادہ، خوبصورت تھیم جو Discourse فورم کے آؤٹ آف دی باکس تجربے کو بہتر بناتی ہے۔\"\n    settings:\n      topic_card_high_context:\n        description: \"فعال ہو تو، ٹاپک کارڈز پر اضافی سیاق و سباق بشمول ٹیگز، اقتباسات، حل شدہ حیثیت، تفویض کردہ صارفین، اور ووٹوں کی تعداد دکھاتا ہے\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.388581",
+            "updated_at": "2026-11-03T05:07:14.388581",
+            "value_baked": null,
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          }
+        },
+        {
+          "before": {
             "id": 127,
             "name": "vi",
             "error": null,
@@ -1568,6 +1538,36 @@
         },
         {
           "before": {
+            "id": 93,
+            "name": "et",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\net:\n  solved: \"Lahendatud\"\n  posted: \"postitatud\"\n  reply_count:\n    one: \"%{count} vastus\"\n    other: \"%{count} vastust\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.344609",
+            "updated_at": "2026-11-03T05:07:14.344609",
+            "value_baked": "<script type=\"module\" src=\"/theme-javascripts/80cc29e0b44260e7a6dca1a5c87a8ad259986892.js?__ws=localhost\" data-theme-id=\"-2\" nonce=\"__CSP__NONCE__PLACEHOLDER__f72bff1b1768168a34ee092ce759f192__\"></script>\n",
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          },
+          "after": {
+            "id": 93,
+            "name": "et",
+            "error": null,
+            "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\net:\n  solved: \"Lahendatud\"\n  posted: \"postitatud\"\n  reply_count:\n    one: \"%{count} vastus\"\n    other: \"%{count} vastust\"\n",
+            "type_id": 5,
+            "theme_id": -2,
+            "target_id": 4,
+            "upload_id": null,
+            "created_at": "2026-11-03T05:07:14.344609",
+            "updated_at": "2026-11-03T05:07:14.344609",
+            "value_baked": null,
+            "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
+          }
+        },
+        {
+          "before": {
             "id": 122,
             "name": "th",
             "error": null,
@@ -1608,29 +1608,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "J38YRvRuPf2li11S94U7xVR4+Ac=",
-            "created_at": "2026-11-30T19:52:03.089858",
-            "rotated_at": "2026-11-30T19:52:03.088748",
-            "updated_at": "2026-11-30T19:52:03.089858",
+            "auth_token": "J6qYG7S+mkwbeRB47H8YmHNe4TQ=",
+            "created_at": "2026-12-07T05:42:03.535657",
+            "rotated_at": "2026-12-07T05:42:03.534818",
+            "updated_at": "2026-12-07T05:42:03.535657",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "J38YRvRuPf2li11S94U7xVR4+Ac=",
+            "prev_auth_token": "J6qYG7S+mkwbeRB47H8YmHNe4TQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T19:52:03.71893",
+            "seen_at": "2026-12-07T05:42:04.05557",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "J38YRvRuPf2li11S94U7xVR4+Ac=",
-            "created_at": "2026-11-30T19:52:03.089858",
-            "rotated_at": "2026-11-30T19:52:03.088748",
-            "updated_at": "2026-11-30T19:52:03.089858",
+            "auth_token": "J6qYG7S+mkwbeRB47H8YmHNe4TQ=",
+            "created_at": "2026-12-07T05:42:03.535657",
+            "rotated_at": "2026-12-07T05:42:03.534818",
+            "updated_at": "2026-12-07T05:42:03.535657",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "J38YRvRuPf2li11S94U7xVR4+Ac=",
+            "prev_auth_token": "J6qYG7S+mkwbeRB47H8YmHNe4TQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1641,7 +1641,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 29,
           "context": null,
@@ -1651,10 +1651,10 @@
           "topic_id": null,
           "new_value": "Answered",
           "admin_only": true,
-          "created_at": "2026-11-30T19:52:03.74697",
+          "created_at": "2026-12-07T05:42:04.078837",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:52:03.74697",
+          "updated_at": "2026-12-07T05:42:04.078837",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1663,7 +1663,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 76,
           "email": null,
           "action": 29,
           "context": null,
@@ -1673,10 +1673,10 @@
           "topic_id": null,
           "new_value": "Done",
           "admin_only": true,
-          "created_at": "2026-11-30T19:52:03.786314",
+          "created_at": "2026-12-07T05:42:04.116171",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:52:03.786314",
+          "updated_at": "2026-12-07T05:42:04.116171",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1685,7 +1685,7 @@
           "target_user_id": null
         },
         {
-          "id": 71,
+          "id": 77,
           "email": null,
           "action": 29,
           "context": null,
@@ -1695,10 +1695,10 @@
           "topic_id": null,
           "new_value": "Solved",
           "admin_only": true,
-          "created_at": "2026-11-30T19:52:03.831454",
+          "created_at": "2026-12-07T05:42:04.153316",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:52:03.831454",
+          "updated_at": "2026-12-07T05:42:04.153316",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1707,7 +1707,7 @@
           "target_user_id": null
         },
         {
-          "id": 72,
+          "id": 78,
           "email": null,
           "action": 29,
           "context": null,
@@ -1717,10 +1717,10 @@
           "topic_id": null,
           "new_value": "Unsolved",
           "admin_only": true,
-          "created_at": "2026-11-30T19:52:03.871488",
+          "created_at": "2026-12-07T05:42:04.185778",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:52:03.871488",
+          "updated_at": "2026-12-07T05:42:04.185778",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1735,11 +1735,11 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 69
+    "user_histories": 75
   },
   "recorded_from": {
     "case": "ffda80ed4a842b93b0bed66239614fbe80cfdeaca55e179ea048b80af6ac6d7c",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

@@ -7,8 +7,8 @@
       "path": "/chat/api/me/channels.json"
     }
   ],
-  "started_at": "2026-11-30T17:00:16.616477",
-  "transaction_started_at": "2026-11-30T17:00:15.687284",
+  "started_at": "2026-12-07T03:43:26.278434",
+  "transaction_started_at": "2026-12-07T03:43:25.410049",
   "responses": [
     {
       "status": 200,
@@ -84,7 +84,7 @@
               "notification_level": "mention",
               "chat_channel_id": 2,
               "last_read_message_id": null,
-              "last_viewed_at": "2026-11-30T15:52:57.767Z",
+              "last_viewed_at": "2026-12-07T02:37:11.687Z",
               "last_viewed_pins_at": null,
               "starred": false,
               "has_unseen_pins": false
@@ -111,7 +111,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-11-30T17:00:16+00:00",
+              "created_at": "2026-12-07T03:43:26+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -154,7 +154,7 @@
               "notification_level": "always",
               "chat_channel_id": 3,
               "last_read_message_id": null,
-              "last_viewed_at": "2026-11-30T15:00:15.687Z",
+              "last_viewed_at": "2026-12-07T01:43:25.410Z",
               "last_viewed_pins_at": null,
               "starred": false,
               "has_unseen_pins": false
@@ -180,7 +180,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-11-30T17:00:16+00:00",
+              "created_at": "2026-12-07T03:43:26+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -238,29 +238,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "3GELmp9ZBRtPG/DYcnOtNoO+F6w=",
-            "created_at": "2026-11-30T17:00:16.074489",
-            "rotated_at": "2026-11-30T17:00:16.07361",
-            "updated_at": "2026-11-30T17:00:16.074489",
+            "auth_token": "wdfXOlytj5lpK9xQxuthdMkzEtE=",
+            "created_at": "2026-12-07T03:43:25.743135",
+            "rotated_at": "2026-12-07T03:43:25.742216",
+            "updated_at": "2026-12-07T03:43:25.743135",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "3GELmp9ZBRtPG/DYcnOtNoO+F6w=",
+            "prev_auth_token": "wdfXOlytj5lpK9xQxuthdMkzEtE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T17:00:16.624488",
+            "seen_at": "2026-12-07T03:43:26.288628",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "3GELmp9ZBRtPG/DYcnOtNoO+F6w=",
-            "created_at": "2026-11-30T17:00:16.074489",
-            "rotated_at": "2026-11-30T17:00:16.07361",
-            "updated_at": "2026-11-30T17:00:16.074489",
+            "auth_token": "wdfXOlytj5lpK9xQxuthdMkzEtE=",
+            "created_at": "2026-12-07T03:43:25.743135",
+            "rotated_at": "2026-12-07T03:43:25.742216",
+            "updated_at": "2026-12-07T03:43:25.743135",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "3GELmp9ZBRtPG/DYcnOtNoO+F6w=",
+            "prev_auth_token": "wdfXOlytj5lpK9xQxuthdMkzEtE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -282,7 +282,7 @@
   ],
   "recorded_from": {
     "case": "2e97199e4a6bce81035ea936951f58d8e30fcc9bc9d3d9985a4216b127622908",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

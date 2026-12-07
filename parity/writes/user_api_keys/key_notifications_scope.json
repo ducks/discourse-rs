@@ -17,20 +17,20 @@
       }
     }
   ],
-  "started_at": "2026-11-30T20:33:36.254127",
-  "transaction_started_at": "2026-11-30T20:33:35.278939",
+  "started_at": "2026-12-07T06:10:37.629731",
+  "transaction_started_at": "2026-12-07T06:10:36.903306",
   "responses": [
     {
       "status": 200,
       "body": {
         "notifications": [
           {
-            "id": 27,
+            "id": 30,
             "user_id": 3,
             "notification_type": 12,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-11-30T15:52:58.093Z",
+            "created_at": "2026-12-07T02:37:11.991Z",
             "post_number": null,
             "topic_id": null,
             "slug": null,
@@ -43,13 +43,31 @@
             }
           },
           {
+            "id": 28,
+            "user_id": 3,
+            "notification_type": 12,
+            "read": false,
+            "high_priority": false,
+            "created_at": "2026-12-07T02:37:11.866Z",
+            "post_number": null,
+            "topic_id": null,
+            "slug": null,
+            "data": {
+              "badge_id": 11,
+              "badge_name": "First Like",
+              "badge_slug": "first-like",
+              "badge_title": false,
+              "username": "user1"
+            }
+          },
+          {
             "fancy_title": "Parity fixture: replies and posters",
-            "id": 25,
+            "id": 27,
             "user_id": 3,
             "notification_type": 24,
             "read": false,
             "high_priority": true,
-            "created_at": "2026-11-30T15:52:54.194Z",
+            "created_at": "2026-12-07T02:37:08.536Z",
             "post_number": 5,
             "topic_id": 35,
             "slug": "parity-fixture-replies-and-posters",
@@ -65,12 +83,12 @@
           },
           {
             "fancy_title": "Parity fixture: replies and posters",
-            "id": 24,
+            "id": 26,
             "user_id": 3,
             "notification_type": 5,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-11-30T15:52:50.793Z",
+            "created_at": "2026-12-07T02:37:05.416Z",
             "post_number": 2,
             "topic_id": 35,
             "slug": "parity-fixture-replies-and-posters",
@@ -86,12 +104,12 @@
           },
           {
             "fancy_title": "Parity fixture: replies and posters",
-            "id": 23,
+            "id": 25,
             "user_id": 3,
             "notification_type": 1,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-11-30T15:52:50.721Z",
+            "created_at": "2026-12-07T02:37:05.326Z",
             "post_number": 5,
             "topic_id": 35,
             "slug": "parity-fixture-replies-and-posters",
@@ -107,12 +125,12 @@
           },
           {
             "fancy_title": "Parity fixture: PM user2 to user1, archived",
-            "id": 22,
+            "id": 24,
             "user_id": 3,
             "notification_type": 6,
             "read": false,
             "high_priority": true,
-            "created_at": "2026-11-30T15:52:50.534Z",
+            "created_at": "2026-12-07T02:37:05.166Z",
             "post_number": 1,
             "topic_id": 44,
             "slug": "parity-fixture-pm-user2-to-user1-archived",
@@ -128,12 +146,12 @@
           },
           {
             "fancy_title": "Parity fixture: PM admin to user1 and user2",
-            "id": 20,
+            "id": 22,
             "user_id": 3,
             "notification_type": 6,
             "read": false,
             "high_priority": true,
-            "created_at": "2026-11-30T15:52:50.217Z",
+            "created_at": "2026-12-07T02:37:05.018Z",
             "post_number": 1,
             "topic_id": 43,
             "slug": "parity-fixture-pm-admin-to-user1-and-user2",
@@ -149,12 +167,12 @@
           },
           {
             "fancy_title": "Parity fixture: PM user1 to user0",
-            "id": 19,
+            "id": 21,
             "user_id": 3,
             "notification_type": 6,
             "read": false,
             "high_priority": true,
-            "created_at": "2026-11-30T15:52:50.063Z",
+            "created_at": "2026-12-07T02:37:04.778Z",
             "post_number": 2,
             "topic_id": 42,
             "slug": "parity-fixture-pm-user1-to-user0",
@@ -169,30 +187,12 @@
             }
           },
           {
-            "id": 17,
+            "id": 8,
             "user_id": 3,
             "notification_type": 12,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-11-30T15:52:47.563Z",
-            "post_number": null,
-            "topic_id": null,
-            "slug": null,
-            "data": {
-              "badge_id": 11,
-              "badge_name": "First Like",
-              "badge_slug": "first-like",
-              "badge_title": false,
-              "username": "user1"
-            }
-          },
-          {
-            "id": 5,
-            "user_id": 3,
-            "notification_type": 12,
-            "read": false,
-            "high_priority": false,
-            "created_at": "2026-11-30T15:51:45.072Z",
+            "created_at": "2026-12-07T02:35:47.456Z",
             "post_number": null,
             "topic_id": null,
             "slug": null,
@@ -210,7 +210,7 @@
             "notification_type": 12,
             "read": true,
             "high_priority": false,
-            "created_at": "2026-11-30T15:51:33.511Z",
+            "created_at": "2026-12-07T02:34:37.124Z",
             "post_number": null,
             "topic_id": null,
             "slug": null,
@@ -223,9 +223,7 @@
             }
           }
         ],
-        "total_rows_notifications": 10,
-        "seen_notification_id": 0,
-        "load_more_notifications": "/notifications?limit=60&offset=60&username=user1"
+        "seen_notification_id": 0
       }
     },
     {
@@ -250,11 +248,11 @@
             "key_hash": "6d29574cad155c0d372117af333d007c36d5ca2febd398c678f9fa227b7c2e3c",
             "push_url": null,
             "client_id": null,
-            "created_at": "2026-11-28T20:33:35.278939",
+            "created_at": "2026-12-05T06:10:36.903306",
             "expires_at": null,
             "revoked_at": null,
-            "updated_at": "2026-11-28T20:33:35.278939",
-            "last_used_at": "2026-11-29T20:33:35.278939",
+            "updated_at": "2026-12-05T06:10:36.903306",
+            "last_used_at": "2026-12-06T06:10:36.903306",
             "application_name": null,
             "user_api_key_client_id": 9101
           },
@@ -264,11 +262,11 @@
             "key_hash": "6d29574cad155c0d372117af333d007c36d5ca2febd398c678f9fa227b7c2e3c",
             "push_url": null,
             "client_id": null,
-            "created_at": "2026-11-28T20:33:35.278939",
+            "created_at": "2026-12-05T06:10:36.903306",
             "expires_at": null,
             "revoked_at": null,
-            "updated_at": "2026-11-28T20:33:35.278939",
-            "last_used_at": "2026-11-30T20:33:36.319496",
+            "updated_at": "2026-12-05T06:10:36.903306",
+            "last_used_at": "2026-12-07T06:10:37.673086",
             "application_name": null,
             "user_api_key_client_id": 9101
           }
@@ -285,7 +283,7 @@
   ],
   "recorded_from": {
     "case": "19003f244984cdbaecfb12c1437a4bb6f80813230a92f6b2fff668ccba95a060",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

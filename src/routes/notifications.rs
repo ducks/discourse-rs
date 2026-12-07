@@ -18,6 +18,8 @@ pub struct Params {
     silent: Option<String>,
     limit: Option<String>,
     offset: Option<String>,
+    before_created_at: Option<String>,
+    before_id: Option<String>,
     filter: Option<String>,
     username: Option<String>,
     filter_by_types: Option<String>,
@@ -62,6 +64,17 @@ pub async fn index(
         _ => (viewer.id, viewer.username.clone()),
     };
 
+    let types = match params.filter_by_types.as_deref().filter(|t| !t.is_empty()) {
+        Some(raw) => match notifications::parse_types(raw) {
+            Ok(types) => types,
+            Err(message) => return Ok(super::search::invalid_parameters(&state, &message)),
+        },
+        None => Vec::new(),
+    };
+    // The paged list goes by cursor (60dd0764641): an offset is refused.
+    if !recent && params.offset.is_some() {
+        return Ok(super::search::invalid_parameters(&state, "offset"));
+    }
     // fetch_limit_from_params: an integer within 0..=60.
     let default_limit = if recent { 15 } else { 60 };
     let limit = match params.limit.as_deref() {
@@ -71,24 +84,22 @@ pub async fn index(
             _ => return Ok(super::search::invalid_parameters(&state, "limit")),
         },
     };
-    let offset = params
-        .offset
-        .as_deref()
-        .map(crate::ruby::to_i)
-        .unwrap_or(0)
-        .max(0);
-    let types = match params.filter_by_types.as_deref().filter(|t| !t.is_empty()) {
-        Some(raw) => match notifications::parse_types(raw) {
-            Ok(types) => types,
-            Err(message) => return Ok(super::search::invalid_parameters(&state, &message)),
-        },
-        None => Vec::new(),
+    let before = if recent {
+        None
+    } else {
+        match page_cursor(&params) {
+            Ok(cursor) => cursor,
+            Err(CursorError::Missing(key)) => return Ok(param_missing(key)),
+            Err(CursorError::Invalid(key)) => {
+                return Ok(super::search::invalid_parameters(&state, key));
+            }
+        }
     };
     let query = notifications::Query {
         recent,
         silent: params.silent.is_some(),
         limit,
-        offset,
+        before,
         filter: params.filter.clone(),
         types,
         filter_by_types: params.filter_by_types.clone().filter(|t| !t.is_empty()),
@@ -97,7 +108,7 @@ pub async fn index(
         config: &state.config,
         settings: &settings,
     };
-    let (doc, bumped) = Notifications {
+    let (doc, _) = Notifications {
         conn: &mut conn,
         settings: &settings,
         guardian: &guardian,
@@ -105,7 +116,9 @@ pub async fn index(
     }
     .index(user_id, &username, &query)
     .await?;
-    if bumped {
+    // publish_notifications_state on every fetch of the menu, and of the
+    // viewer's own list (d4e875d35e6), unless read-only.
+    if (recent || user_id == viewer.id) && !crate::readonly::mode(&mut conn).await?.readonly {
         crate::bus::publish_notifications_state(&state.bus, &mut conn, &settings, user_id).await?;
     }
     // bump_last_seen_reviewable! for the all notifications tab, which
@@ -206,4 +219,63 @@ pub async fn totals(
         }
     }
     Ok(Json(Value::Object(out)).into_response())
+}
+
+/// Why `page_cursor` refused the request.
+enum CursorError {
+    /// `params.require`: a key absent or blank.
+    Missing(&'static str),
+    /// `Discourse::InvalidParameters`.
+    Invalid(&'static str),
+}
+
+/// `NotificationsController#page_cursor` (60dd0764641): the created_at and
+/// id of the last notification already listed, both or neither.
+fn page_cursor(params: &Params) -> Result<Option<(chrono::NaiveDateTime, i64)>, CursorError> {
+    let blank = |v: &Option<String>| v.as_deref().is_none_or(crate::ruby::is_blank);
+    if blank(&params.before_created_at) && blank(&params.before_id) {
+        return Ok(None);
+    }
+    if blank(&params.before_created_at) {
+        return Err(CursorError::Missing("before_created_at"));
+    }
+    if blank(&params.before_id) {
+        return Err(CursorError::Missing("before_id"));
+    }
+    let raw = params.before_created_at.as_deref().unwrap_or_default();
+    let created_at = iso8601(raw).ok_or(CursorError::Invalid("before_created_at"))?;
+    let latest = crate::clock::now_naive() + chrono::Duration::days(1);
+    if created_at < chrono::DateTime::UNIX_EPOCH.naive_utc() || created_at > latest {
+        return Err(CursorError::Invalid("before_created_at"));
+    }
+    // fetch_int_from_params(:before_id, min: 1, max: MAX_ID)
+    let id = params
+        .before_id
+        .as_deref()
+        .and_then(|v| v.trim().parse::<i64>().ok())
+        .filter(|id| *id >= 1)
+        .ok_or(CursorError::Invalid("before_id"))?;
+    Ok(Some((created_at, id)))
+}
+
+/// `Time.zone.iso8601` in UTC: a date and time, with an offset or without
+/// one (UTC).
+fn iso8601(raw: &str) -> Option<chrono::NaiveDateTime> {
+    let raw = raw.trim();
+    if let Ok(t) = chrono::DateTime::parse_from_rfc3339(raw) {
+        return Some(t.naive_utc());
+    }
+    ["%Y-%m-%dT%H:%M:%S%.f", "%Y-%m-%dT%H:%M:%S"]
+        .iter()
+        .find_map(|f| chrono::NaiveDateTime::parse_from_str(raw, f).ok())
+}
+
+fn param_missing(key: &str) -> Response {
+    (
+        StatusCode::BAD_REQUEST,
+        Json(json!({
+            "errors": [format!("param is missing or the value is empty or invalid: {key}")]
+        })),
+    )
+        .into_response()
 }

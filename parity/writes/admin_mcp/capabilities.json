@@ -69,8 +69,8 @@
       }
     }
   ],
-  "started_at": "2026-11-30T16:10:15.59497",
-  "transaction_started_at": "2026-11-30T16:10:14.642839",
+  "started_at": "2026-12-07T02:55:00.986984",
+  "transaction_started_at": "2026-12-07T02:55:00.099403",
   "responses": [
     {
       "status": 200,
@@ -88,6 +88,7 @@
           "mcp:content:read",
           "mcp:content:write",
           "mcp:data-explorer:read",
+          "mcp:data-explorer:write",
           "mcp:drafts:read",
           "mcp:drafts:write",
           "mcp:groups:read",
@@ -257,6 +258,22 @@
             "available": true
           },
           {
+            "id": "tool:discourse_create_query",
+            "field_name": "primitive_tool_08b06ac926122a52",
+            "identifier": "discourse_create_query",
+            "kind": "tool",
+            "title": "Create Data Explorer query",
+            "description": "Saves a query without running its SQL. Group access allows members to run the query and read its results. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_create_tag_group",
             "field_name": "primitive_tool_03e3927a6b9a127c",
             "identifier": "discourse_create_tag_group",
@@ -399,6 +416,22 @@
             "enabled": false,
             "emergency_blocked": false,
             "available": true
+          },
+          {
+            "id": "tool:discourse_delete_query",
+            "field_name": "primitive_tool_0ac7a7accd24f5fa",
+            "identifier": "discourse_delete_query",
+            "kind": "tool",
+            "title": "Delete Data Explorer query",
+            "description": "Hides a saved query and removes it from the admin dashboard. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
           },
           {
             "id": "tool:discourse_delete_tag_group",
@@ -619,6 +652,22 @@
             "risk": "moderation",
             "required_scopes": [
               "mcp:moderation:read"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": true
+          },
+          {
+            "id": "tool:discourse_get_setup_guide",
+            "field_name": "primitive_tool_fe75cc7df6aafdaf",
+            "identifier": "discourse_get_setup_guide",
+            "kind": "tool",
+            "title": "Get site setup guide",
+            "description": "Returns the guide for helping an administrator set up or reconfigure this community, with a snapshot of its current settings, default theme, color palettes, categories and seeded topics, and the tools this connection can use. Call it before making setup changes and follow it. Administrator only.",
+            "provider": "core",
+            "risk": "read",
+            "required_scopes": [
+              "mcp:site-settings:read"
             ],
             "enabled": false,
             "emergency_blocked": false,
@@ -1727,6 +1776,22 @@
             "enabled": false,
             "emergency_blocked": false,
             "available": true
+          },
+          {
+            "id": "tool:discourse_update_query",
+            "field_name": "primitive_tool_77445c05220db687",
+            "identifier": "discourse_update_query",
+            "kind": "tool",
+            "title": "Update Data Explorer query",
+            "description": "Updates only supplied fields without running SQL. Group access allows members to read query results; an empty group_ids array removes group access. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
           },
           {
             "id": "tool:discourse_update_site_setting",
@@ -2061,7 +2126,7 @@
             "scopes": [
               "mcp:profile:read"
             ],
-            "consented_at": "2026-11-29T16:10:14.642Z",
+            "consented_at": "2026-12-06T02:55:00.099Z",
             "revoked_at": null,
             "last_used_at": null,
             "token_count": 1
@@ -2077,7 +2142,7 @@
               "mcp:profile:read",
               "mcp:themes:write"
             ],
-            "consented_at": "2026-11-29T16:10:14.642Z",
+            "consented_at": "2026-12-06T02:55:00.099Z",
             "revoked_at": null,
             "last_used_at": null,
             "token_count": 0
@@ -2104,6 +2169,7 @@
           "mcp:content:read",
           "mcp:content:write",
           "mcp:data-explorer:read",
+          "mcp:data-explorer:write",
           "mcp:drafts:read",
           "mcp:drafts:write",
           "mcp:groups:read",
@@ -2273,6 +2339,22 @@
             "available": true
           },
           {
+            "id": "tool:discourse_create_query",
+            "field_name": "primitive_tool_08b06ac926122a52",
+            "identifier": "discourse_create_query",
+            "kind": "tool",
+            "title": "Create Data Explorer query",
+            "description": "Saves a query without running its SQL. Group access allows members to run the query and read its results. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_create_tag_group",
             "field_name": "primitive_tool_03e3927a6b9a127c",
             "identifier": "discourse_create_tag_group",
@@ -2415,6 +2497,22 @@
             "enabled": false,
             "emergency_blocked": false,
             "available": true
+          },
+          {
+            "id": "tool:discourse_delete_query",
+            "field_name": "primitive_tool_0ac7a7accd24f5fa",
+            "identifier": "discourse_delete_query",
+            "kind": "tool",
+            "title": "Delete Data Explorer query",
+            "description": "Hides a saved query and removes it from the admin dashboard. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
           },
           {
             "id": "tool:discourse_delete_tag_group",
@@ -2635,6 +2733,22 @@
             "risk": "moderation",
             "required_scopes": [
               "mcp:moderation:read"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": true
+          },
+          {
+            "id": "tool:discourse_get_setup_guide",
+            "field_name": "primitive_tool_fe75cc7df6aafdaf",
+            "identifier": "discourse_get_setup_guide",
+            "kind": "tool",
+            "title": "Get site setup guide",
+            "description": "Returns the guide for helping an administrator set up or reconfigure this community, with a snapshot of its current settings, default theme, color palettes, categories and seeded topics, and the tools this connection can use. Call it before making setup changes and follow it. Administrator only.",
+            "provider": "core",
+            "risk": "read",
+            "required_scopes": [
+              "mcp:site-settings:read"
             ],
             "enabled": false,
             "emergency_blocked": false,
@@ -3745,6 +3859,22 @@
             "available": true
           },
           {
+            "id": "tool:discourse_update_query",
+            "field_name": "primitive_tool_77445c05220db687",
+            "identifier": "discourse_update_query",
+            "kind": "tool",
+            "title": "Update Data Explorer query",
+            "description": "Updates only supplied fields without running SQL. Group access allows members to read query results; an empty group_ids array removes group access. Requires an admin account and explicit confirmation.",
+            "provider": "discourse-data-explorer",
+            "risk": "administration",
+            "required_scopes": [
+              "mcp:data-explorer:write"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_update_site_setting",
             "field_name": "primitive_tool_b5645cfb44adc665",
             "identifier": "discourse_update_site_setting",
@@ -3995,232 +4125,239 @@
           "id": 1,
           "scope": "chat:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 2,
           "scope": "chat:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 3,
           "scope": "discourse-calendar:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 4,
           "scope": "discourse-reactions:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 5,
           "scope": "discourse-solved:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 6,
           "scope": "discourse-topic-voting:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 7,
           "scope": "mcp:categories:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 8,
           "scope": "mcp:categories:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 9,
           "scope": "mcp:content:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 10,
           "scope": "mcp:content:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 11,
           "scope": "mcp:data-explorer:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 12,
-          "scope": "mcp:drafts:read",
+          "scope": "mcp:data-explorer:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 13,
-          "scope": "mcp:drafts:write",
+          "scope": "mcp:drafts:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 14,
-          "scope": "mcp:groups:read",
+          "scope": "mcp:drafts:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 15,
-          "scope": "mcp:groups:write",
+          "scope": "mcp:groups:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 16,
-          "scope": "mcp:moderation:read",
+          "scope": "mcp:groups:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 17,
-          "scope": "mcp:moderation:write",
+          "scope": "mcp:moderation:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 18,
-          "scope": "mcp:private-messages:read",
+          "scope": "mcp:moderation:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 19,
-          "scope": "mcp:private-messages:write",
+          "scope": "mcp:private-messages:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 20,
-          "scope": "mcp:profile:read",
+          "scope": "mcp:private-messages:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 21,
-          "scope": "mcp:profile:write",
+          "scope": "mcp:profile:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 22,
-          "scope": "mcp:reports:read",
+          "scope": "mcp:profile:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 23,
-          "scope": "mcp:repository:read",
+          "scope": "mcp:reports:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 24,
-          "scope": "mcp:site-settings:read",
+          "scope": "mcp:repository:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 25,
-          "scope": "mcp:site-settings:write",
+          "scope": "mcp:site-settings:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 26,
-          "scope": "mcp:tag-groups:read",
+          "scope": "mcp:site-settings:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 27,
-          "scope": "mcp:tag-groups:write",
+          "scope": "mcp:tag-groups:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 28,
-          "scope": "mcp:themes:read",
+          "scope": "mcp:tag-groups:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 29,
-          "scope": "mcp:themes:write",
+          "scope": "mcp:themes:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 30,
-          "scope": "mcp:users:read",
+          "scope": "mcp:themes:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 31,
-          "scope": "mcp:users:write",
+          "scope": "mcp:users:read",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 32,
-          "scope": "mcp:webhooks:read",
+          "scope": "mcp:users:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         },
         {
           "id": 33,
+          "scope": "mcp:webhooks:read",
+          "group_id": 1,
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
+        },
+        {
+          "id": 34,
           "scope": "mcp:webhooks:write",
           "group_id": 1,
-          "created_at": "2026-11-30T16:10:16.418951",
-          "updated_at": "2026-11-30T16:10:16.418951"
+          "created_at": "2026-12-07T02:55:01.759059",
+          "updated_at": "2026-12-07T02:55:01.759059"
         }
       ],
       "deleted": [],
@@ -4239,11 +4376,11 @@
             ],
             "user_id": 1,
             "resource": "http://localhost/mcp",
-            "created_at": "2026-11-30T16:10:14.642839",
-            "expires_at": "2026-11-30T17:10:14.642839",
+            "created_at": "2026-12-07T02:55:00.099403",
+            "expires_at": "2026-12-07T03:55:00.099403",
             "revoked_at": null,
             "token_hash": "hash-a",
-            "updated_at": "2026-11-30T16:10:14.642839",
+            "updated_at": "2026-12-07T02:55:00.099403",
             "last_used_at": null,
             "grant_version": 1,
             "mcp_oauth_client_id": 501,
@@ -4257,11 +4394,11 @@
             ],
             "user_id": 1,
             "resource": "http://localhost/mcp",
-            "created_at": "2026-11-30T16:10:14.642839",
-            "expires_at": "2026-11-30T17:10:14.642839",
-            "revoked_at": "2026-11-30T16:10:16.142915",
+            "created_at": "2026-12-07T02:55:00.099403",
+            "expires_at": "2026-12-07T03:55:00.099403",
+            "revoked_at": "2026-12-07T02:55:01.520553",
             "token_hash": "hash-a",
-            "updated_at": "2026-11-30T16:10:16.142915",
+            "updated_at": "2026-12-07T02:55:01.520553",
             "last_used_at": null,
             "grant_version": 1,
             "mcp_oauth_client_id": 501,
@@ -4280,10 +4417,10 @@
             "status": "active",
             "user_id": 1,
             "resource": "http://localhost/mcp",
-            "created_at": "2026-11-29T16:10:14.642839",
+            "created_at": "2026-12-06T02:55:00.099403",
             "revoked_at": null,
-            "updated_at": "2026-11-29T16:10:14.642839",
-            "consented_at": "2026-11-29T16:10:14.642839",
+            "updated_at": "2026-12-06T02:55:00.099403",
+            "consented_at": "2026-12-06T02:55:00.099403",
             "grant_version": 1,
             "revoked_reason": null,
             "revoked_by_user_id": null,
@@ -4295,10 +4432,10 @@
             "status": "consent_required",
             "user_id": 1,
             "resource": "http://localhost/mcp",
-            "created_at": "2026-11-29T16:10:14.642839",
+            "created_at": "2026-12-06T02:55:00.099403",
             "revoked_at": null,
-            "updated_at": "2026-11-30T16:10:16.142915",
-            "consented_at": "2026-11-29T16:10:14.642839",
+            "updated_at": "2026-12-07T02:55:01.520553",
+            "consented_at": "2026-12-06T02:55:00.099403",
             "grant_version": 1,
             "revoked_reason": null,
             "revoked_by_user_id": null,
@@ -4314,9 +4451,9 @@
           "id": 2,
           "kind": "tool",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.619586",
+          "created_at": "2026-12-07T02:55:01.00869",
           "identifier": "chat_message_create",
-          "updated_at": "2026-11-30T16:10:15.619586",
+          "updated_at": "2026-12-07T02:55:01.00869",
           "emergency_blocked": false,
           "consent_required_at": null
         },
@@ -4324,9 +4461,9 @@
           "id": 4,
           "kind": "resource_template",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.627282",
+          "created_at": "2026-12-07T02:55:01.014967",
           "identifier": "discourse.post",
-          "updated_at": "2026-11-30T16:10:15.627282",
+          "updated_at": "2026-12-07T02:55:01.014967",
           "emergency_blocked": false,
           "consent_required_at": null
         },
@@ -4334,9 +4471,9 @@
           "id": 5,
           "kind": "prompt",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.631023",
+          "created_at": "2026-12-07T02:55:01.018397",
           "identifier": "discourse.research_topic",
-          "updated_at": "2026-11-30T16:10:15.631023",
+          "updated_at": "2026-12-07T02:55:01.018397",
           "emergency_blocked": false,
           "consent_required_at": null
         },
@@ -4344,9 +4481,9 @@
           "id": 6,
           "kind": "resource_template",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.634619",
+          "created_at": "2026-12-07T02:55:01.021428",
           "identifier": "discourse.topic",
-          "updated_at": "2026-11-30T16:10:15.634619",
+          "updated_at": "2026-12-07T02:55:01.021428",
           "emergency_blocked": false,
           "consent_required_at": null
         },
@@ -4354,9 +4491,9 @@
           "id": 7,
           "kind": "tool",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.638519",
+          "created_at": "2026-12-07T02:55:01.02462",
           "identifier": "discourse_bookmark_list",
-          "updated_at": "2026-11-30T16:10:15.638519",
+          "updated_at": "2026-12-07T02:55:01.02462",
           "emergency_blocked": false,
           "consent_required_at": null
         },
@@ -4364,9 +4501,9 @@
           "id": 8,
           "kind": "tool",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.6421",
+          "created_at": "2026-12-07T02:55:01.027978",
           "identifier": "discourse_calendar_event_list",
-          "updated_at": "2026-11-30T16:10:15.6421",
+          "updated_at": "2026-12-07T02:55:01.027978",
           "emergency_blocked": false,
           "consent_required_at": null
         },
@@ -4374,9 +4511,9 @@
           "id": 9,
           "kind": "tool",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.645626",
+          "created_at": "2026-12-07T02:55:01.031225",
           "identifier": "discourse_category_list",
-          "updated_at": "2026-11-30T16:10:15.645626",
+          "updated_at": "2026-12-07T02:55:01.031225",
           "emergency_blocked": false,
           "consent_required_at": null
         },
@@ -4384,9 +4521,9 @@
           "id": 10,
           "kind": "tool",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.649237",
+          "created_at": "2026-12-07T02:55:01.034654",
           "identifier": "discourse_create_category",
-          "updated_at": "2026-11-30T16:10:15.649237",
+          "updated_at": "2026-12-07T02:55:01.034654",
           "emergency_blocked": false,
           "consent_required_at": null
         },
@@ -4394,9 +4531,9 @@
           "id": 11,
           "kind": "tool",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.652909",
+          "created_at": "2026-12-07T02:55:01.037751",
           "identifier": "discourse_create_group",
-          "updated_at": "2026-11-30T16:10:15.652909",
+          "updated_at": "2026-12-07T02:55:01.037751",
           "emergency_blocked": false,
           "consent_required_at": null
         },
@@ -4404,9 +4541,9 @@
           "id": 12,
           "kind": "tool",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.656415",
+          "created_at": "2026-12-07T02:55:01.040769",
           "identifier": "discourse_create_post",
-          "updated_at": "2026-11-30T16:10:15.656415",
+          "updated_at": "2026-12-07T02:55:01.040769",
           "emergency_blocked": false,
           "consent_required_at": null
         },
@@ -4414,9 +4551,9 @@
           "id": 13,
           "kind": "tool",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.660639",
+          "created_at": "2026-12-07T02:55:01.044172",
           "identifier": "discourse_create_private_message",
-          "updated_at": "2026-11-30T16:10:15.660639",
+          "updated_at": "2026-12-07T02:55:01.044172",
           "emergency_blocked": false,
           "consent_required_at": null
         },
@@ -4424,1039 +4561,9 @@
           "id": 14,
           "kind": "tool",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.666168",
-          "identifier": "discourse_create_tag_group",
-          "updated_at": "2026-11-30T16:10:15.666168",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 16,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.674072",
-          "identifier": "discourse_create_topic",
-          "updated_at": "2026-11-30T16:10:15.674072",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 17,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.678222",
-          "identifier": "discourse_create_user",
-          "updated_at": "2026-11-30T16:10:15.678222",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 18,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.682516",
-          "identifier": "discourse_create_webhook",
-          "updated_at": "2026-11-30T16:10:15.682516",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 19,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.68669",
-          "identifier": "discourse_current_user_get",
-          "updated_at": "2026-11-30T16:10:15.68669",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 20,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.691463",
-          "identifier": "discourse_delete_category",
-          "updated_at": "2026-11-30T16:10:15.691463",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 21,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.696583",
-          "identifier": "discourse_delete_draft",
-          "updated_at": "2026-11-30T16:10:15.696583",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 22,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.701616",
-          "identifier": "discourse_delete_group",
-          "updated_at": "2026-11-30T16:10:15.701616",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 23,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.706596",
-          "identifier": "discourse_delete_tag_group",
-          "updated_at": "2026-11-30T16:10:15.706596",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 24,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.711209",
-          "identifier": "discourse_delete_theme",
-          "updated_at": "2026-11-30T16:10:15.711209",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 25,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.715797",
-          "identifier": "discourse_delete_webhook",
-          "updated_at": "2026-11-30T16:10:15.715797",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 26,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.719254",
-          "identifier": "discourse_filter_topics",
-          "updated_at": "2026-11-30T16:10:15.719254",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 27,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.722886",
-          "identifier": "discourse_get_category",
-          "updated_at": "2026-11-30T16:10:15.722886",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 28,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.726529",
-          "identifier": "discourse_get_chat_messages",
-          "updated_at": "2026-11-30T16:10:15.726529",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 29,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.730363",
-          "identifier": "discourse_get_draft",
-          "updated_at": "2026-11-30T16:10:15.730363",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 30,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.733879",
-          "identifier": "discourse_get_group",
-          "updated_at": "2026-11-30T16:10:15.733879",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 31,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.737231",
-          "identifier": "discourse_get_post_replies",
-          "updated_at": "2026-11-30T16:10:15.737231",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 32,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.740846",
-          "identifier": "discourse_get_post_revision",
-          "updated_at": "2026-11-30T16:10:15.740846",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 33,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.744431",
-          "identifier": "discourse_get_query",
-          "updated_at": "2026-11-30T16:10:15.744431",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 34,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.747879",
-          "identifier": "discourse_get_report",
-          "updated_at": "2026-11-30T16:10:15.747879",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 35,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.751402",
-          "identifier": "discourse_get_review_queue_count",
-          "updated_at": "2026-11-30T16:10:15.751402",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 36,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.755927",
-          "identifier": "discourse_get_reviewable",
-          "updated_at": "2026-11-30T16:10:15.755927",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 37,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.759828",
-          "identifier": "discourse_get_tag_group",
-          "updated_at": "2026-11-30T16:10:15.759828",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 38,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.764585",
-          "identifier": "discourse_get_theme",
-          "updated_at": "2026-11-30T16:10:15.764585",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 39,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.768864",
-          "identifier": "discourse_get_topic_view_stats",
-          "updated_at": "2026-11-30T16:10:15.768864",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 40,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.772879",
-          "identifier": "discourse_get_user",
-          "updated_at": "2026-11-30T16:10:15.772879",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 41,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.776889",
-          "identifier": "discourse_get_user_moderation_summary",
-          "updated_at": "2026-11-30T16:10:15.776889",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 42,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.780483",
-          "identifier": "discourse_get_user_summary",
-          "updated_at": "2026-11-30T16:10:15.780483",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 43,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.784416",
-          "identifier": "discourse_get_webhook",
-          "updated_at": "2026-11-30T16:10:15.784416",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 44,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.787709",
-          "identifier": "discourse_handle_group_membership_request",
-          "updated_at": "2026-11-30T16:10:15.787709",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 45,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.79089",
-          "identifier": "discourse_install_theme",
-          "updated_at": "2026-11-30T16:10:15.79089",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 46,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.794178",
-          "identifier": "discourse_invite_group_members",
-          "updated_at": "2026-11-30T16:10:15.794178",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 47,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.798152",
-          "identifier": "discourse_invite_to_private_message",
-          "updated_at": "2026-11-30T16:10:15.798152",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 48,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.801639",
-          "identifier": "discourse_list_authoring_guides",
-          "updated_at": "2026-11-30T16:10:15.801639",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 49,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.804986",
-          "identifier": "discourse_list_directory_items",
-          "updated_at": "2026-11-30T16:10:15.804986",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 50,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.808765",
-          "identifier": "discourse_list_group_members",
-          "updated_at": "2026-11-30T16:10:15.808765",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 51,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.813577",
-          "identifier": "discourse_list_group_membership_requests",
-          "updated_at": "2026-11-30T16:10:15.813577",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 52,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.817228",
-          "identifier": "discourse_list_group_posts",
-          "updated_at": "2026-11-30T16:10:15.817228",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 53,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.829844",
-          "identifier": "discourse_list_groups",
-          "updated_at": "2026-11-30T16:10:15.829844",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 54,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.83568",
-          "identifier": "discourse_list_latest_posts",
-          "updated_at": "2026-11-30T16:10:15.83568",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 55,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.839909",
-          "identifier": "discourse_list_private_messages",
-          "updated_at": "2026-11-30T16:10:15.839909",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 56,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.845014",
-          "identifier": "discourse_list_reports",
-          "updated_at": "2026-11-30T16:10:15.845014",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 57,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.848966",
-          "identifier": "discourse_list_reviewable_topics",
-          "updated_at": "2026-11-30T16:10:15.848966",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 58,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.852763",
-          "identifier": "discourse_list_reviewables",
-          "updated_at": "2026-11-30T16:10:15.852763",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 59,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.857191",
-          "identifier": "discourse_list_site_settings",
-          "updated_at": "2026-11-30T16:10:15.857191",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 60,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.861139",
-          "identifier": "discourse_list_tag_groups",
-          "updated_at": "2026-11-30T16:10:15.861139",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 61,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.865111",
-          "identifier": "discourse_list_themes",
-          "updated_at": "2026-11-30T16:10:15.865111",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 62,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.870216",
-          "identifier": "discourse_list_user_actions",
-          "updated_at": "2026-11-30T16:10:15.870216",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 63,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.874307",
-          "identifier": "discourse_list_user_posts",
-          "updated_at": "2026-11-30T16:10:15.874307",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 64,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.878616",
-          "identifier": "discourse_list_users",
-          "updated_at": "2026-11-30T16:10:15.878616",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 65,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.882914",
-          "identifier": "discourse_list_webhook_events",
-          "updated_at": "2026-11-30T16:10:15.882914",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 66,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.887745",
-          "identifier": "discourse_list_webhooks",
-          "updated_at": "2026-11-30T16:10:15.887745",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 67,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.891763",
-          "identifier": "discourse_manage_group_members",
-          "updated_at": "2026-11-30T16:10:15.891763",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 68,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.895602",
-          "identifier": "discourse_manage_group_membership",
-          "updated_at": "2026-11-30T16:10:15.895602",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 69,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.899838",
-          "identifier": "discourse_manage_group_owners",
-          "updated_at": "2026-11-30T16:10:15.899838",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 70,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.903823",
-          "identifier": "discourse_manage_user_activation",
-          "updated_at": "2026-11-30T16:10:15.903823",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 71,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.908639",
-          "identifier": "discourse_notification_list",
-          "updated_at": "2026-11-30T16:10:15.908639",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 72,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.912744",
-          "identifier": "discourse_perform_reviewable_action",
-          "updated_at": "2026-11-30T16:10:15.912744",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 73,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.917065",
-          "identifier": "discourse_ping_webhook",
-          "updated_at": "2026-11-30T16:10:15.917065",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 74,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.921418",
-          "identifier": "discourse_post_set_deleted",
-          "updated_at": "2026-11-30T16:10:15.921418",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 75,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.925718",
-          "identifier": "discourse_reactions_post_reaction_set",
-          "updated_at": "2026-11-30T16:10:15.925718",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 76,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.930538",
-          "identifier": "discourse_read_authoring_guide",
-          "updated_at": "2026-11-30T16:10:15.930538",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 77,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.935152",
-          "identifier": "discourse_read_post",
-          "updated_at": "2026-11-30T16:10:15.935152",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 78,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.939626",
-          "identifier": "discourse_read_private_message",
-          "updated_at": "2026-11-30T16:10:15.939626",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 79,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.945532",
-          "identifier": "discourse_read_source",
-          "updated_at": "2026-11-30T16:10:15.945532",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 80,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.949675",
-          "identifier": "discourse_read_topic",
-          "updated_at": "2026-11-30T16:10:15.949675",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 81,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.9545",
-          "identifier": "discourse_read_topic_posts",
-          "updated_at": "2026-11-30T16:10:15.9545",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 82,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.959082",
-          "identifier": "discourse_redeliver_webhook_event",
-          "updated_at": "2026-11-30T16:10:15.959082",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 83,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.963167",
-          "identifier": "discourse_reply_private_message",
-          "updated_at": "2026-11-30T16:10:15.963167",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 84,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.966748",
-          "identifier": "discourse_run_query",
-          "updated_at": "2026-11-30T16:10:15.966748",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 85,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.970431",
-          "identifier": "discourse_save_draft",
-          "updated_at": "2026-11-30T16:10:15.970431",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 86,
-          "kind": "tool",
-          "enabled": true,
-          "created_at": "2026-11-30T16:10:15.9745",
-          "identifier": "discourse_search",
-          "updated_at": "2026-11-30T16:10:15.9745",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 87,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.979352",
-          "identifier": "discourse_search_posts",
-          "updated_at": "2026-11-30T16:10:15.979352",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 88,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.983655",
-          "identifier": "discourse_search_source",
-          "updated_at": "2026-11-30T16:10:15.983655",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 89,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.987512",
-          "identifier": "discourse_search_tag_groups",
-          "updated_at": "2026-11-30T16:10:15.987512",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 90,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.991697",
-          "identifier": "discourse_set_theme_code",
-          "updated_at": "2026-11-30T16:10:15.991697",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 91,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.995805",
-          "identifier": "discourse_set_topic_closed",
-          "updated_at": "2026-11-30T16:10:15.995805",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 92,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.000331",
-          "identifier": "discourse_set_topic_pin",
-          "updated_at": "2026-11-30T16:10:16.000331",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 93,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.00462",
-          "identifier": "discourse_silence_user",
-          "updated_at": "2026-11-30T16:10:16.00462",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 94,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.008934",
-          "identifier": "discourse_solved_solution_set",
-          "updated_at": "2026-11-30T16:10:16.008934",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 95,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.012927",
-          "identifier": "discourse_source_version",
-          "updated_at": "2026-11-30T16:10:16.012927",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 96,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.017111",
-          "identifier": "discourse_suspend_user",
-          "updated_at": "2026-11-30T16:10:16.017111",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 97,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.020803",
-          "identifier": "discourse_sync_remote_theme",
-          "updated_at": "2026-11-30T16:10:16.020803",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 98,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.025688",
-          "identifier": "discourse_tag_list",
-          "updated_at": "2026-11-30T16:10:16.025688",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 99,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.02964",
-          "identifier": "discourse_topic_list",
-          "updated_at": "2026-11-30T16:10:16.02964",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 100,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.033577",
-          "identifier": "discourse_topic_voting_vote_set",
-          "updated_at": "2026-11-30T16:10:16.033577",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 101,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.037568",
-          "identifier": "discourse_unsilence_user",
-          "updated_at": "2026-11-30T16:10:16.037568",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 102,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.040878",
-          "identifier": "discourse_unsuspend_user",
-          "updated_at": "2026-11-30T16:10:16.040878",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 103,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.044072",
-          "identifier": "discourse_update_category",
-          "updated_at": "2026-11-30T16:10:16.044072",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 104,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.0472",
-          "identifier": "discourse_update_group",
-          "updated_at": "2026-11-30T16:10:16.0472",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 105,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.05036",
-          "identifier": "discourse_update_post",
-          "updated_at": "2026-11-30T16:10:16.05036",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 106,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.053779",
-          "identifier": "discourse_update_site_setting",
-          "updated_at": "2026-11-30T16:10:16.053779",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 107,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.057026",
-          "identifier": "discourse_update_tag_group",
-          "updated_at": "2026-11-30T16:10:16.057026",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 108,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.060197",
-          "identifier": "discourse_update_theme",
-          "updated_at": "2026-11-30T16:10:16.060197",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 109,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.063561",
-          "identifier": "discourse_update_theme_setting",
-          "updated_at": "2026-11-30T16:10:16.063561",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 110,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.066911",
-          "identifier": "discourse_update_theme_translations",
-          "updated_at": "2026-11-30T16:10:16.066911",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 111,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.072881",
-          "identifier": "discourse_update_topic",
-          "updated_at": "2026-11-30T16:10:16.072881",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 112,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.082888",
-          "identifier": "discourse_update_user",
-          "updated_at": "2026-11-30T16:10:16.082888",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 113,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.091949",
-          "identifier": "discourse_update_webhook",
-          "updated_at": "2026-11-30T16:10:16.091949",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 114,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.101672",
-          "identifier": "discourse_upload_file",
-          "updated_at": "2026-11-30T16:10:16.101672",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 115,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.113382",
-          "identifier": "discourse_upload_theme_asset",
-          "updated_at": "2026-11-30T16:10:16.113382",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 116,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:16.125689",
-          "identifier": "discourse_user_status_set",
-          "updated_at": "2026-11-30T16:10:16.125689",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 1,
-          "kind": "tool",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.614946",
-          "identifier": "chat_channel_list",
-          "updated_at": "2026-11-30T16:10:16.445248",
-          "emergency_blocked": false,
-          "consent_required_at": null
-        },
-        {
-          "id": 3,
-          "kind": "prompt",
-          "enabled": false,
-          "created_at": "2026-11-30T16:10:15.62353",
-          "identifier": "discourse.draft_reply",
-          "updated_at": "2026-11-30T16:10:16.450072",
+          "created_at": "2026-12-07T02:55:01.048011",
+          "identifier": "discourse_create_query",
+          "updated_at": "2026-12-07T02:55:01.048011",
           "emergency_blocked": false,
           "consent_required_at": null
         },
@@ -5464,11 +4571,1081 @@
           "id": 15,
           "kind": "tool",
           "enabled": false,
-          "created_at": "2026-11-30T16:10:15.670293",
-          "identifier": "discourse_create_theme",
-          "updated_at": "2026-11-30T16:10:16.468087",
+          "created_at": "2026-12-07T02:55:01.052595",
+          "identifier": "discourse_create_tag_group",
+          "updated_at": "2026-12-07T02:55:01.052595",
           "emergency_blocked": false,
-          "consent_required_at": "2026-11-30T16:10:16.29849"
+          "consent_required_at": null
+        },
+        {
+          "id": 17,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.059963",
+          "identifier": "discourse_create_topic",
+          "updated_at": "2026-12-07T02:55:01.059963",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 18,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.063552",
+          "identifier": "discourse_create_user",
+          "updated_at": "2026-12-07T02:55:01.063552",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 19,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.067304",
+          "identifier": "discourse_create_webhook",
+          "updated_at": "2026-12-07T02:55:01.067304",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 20,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.071063",
+          "identifier": "discourse_current_user_get",
+          "updated_at": "2026-12-07T02:55:01.071063",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 21,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.074064",
+          "identifier": "discourse_delete_category",
+          "updated_at": "2026-12-07T02:55:01.074064",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 22,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.077806",
+          "identifier": "discourse_delete_draft",
+          "updated_at": "2026-12-07T02:55:01.077806",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 23,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.081151",
+          "identifier": "discourse_delete_group",
+          "updated_at": "2026-12-07T02:55:01.081151",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 24,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.084581",
+          "identifier": "discourse_delete_query",
+          "updated_at": "2026-12-07T02:55:01.084581",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 25,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.089962",
+          "identifier": "discourse_delete_tag_group",
+          "updated_at": "2026-12-07T02:55:01.089962",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 26,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.093566",
+          "identifier": "discourse_delete_theme",
+          "updated_at": "2026-12-07T02:55:01.093566",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 27,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.097536",
+          "identifier": "discourse_delete_webhook",
+          "updated_at": "2026-12-07T02:55:01.097536",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 28,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.102984",
+          "identifier": "discourse_filter_topics",
+          "updated_at": "2026-12-07T02:55:01.102984",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 29,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.107623",
+          "identifier": "discourse_get_category",
+          "updated_at": "2026-12-07T02:55:01.107623",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 30,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.113105",
+          "identifier": "discourse_get_chat_messages",
+          "updated_at": "2026-12-07T02:55:01.113105",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 31,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.118966",
+          "identifier": "discourse_get_draft",
+          "updated_at": "2026-12-07T02:55:01.118966",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 32,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.12355",
+          "identifier": "discourse_get_group",
+          "updated_at": "2026-12-07T02:55:01.12355",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 33,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.128022",
+          "identifier": "discourse_get_post_replies",
+          "updated_at": "2026-12-07T02:55:01.128022",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 34,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.131677",
+          "identifier": "discourse_get_post_revision",
+          "updated_at": "2026-12-07T02:55:01.131677",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 35,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.13564",
+          "identifier": "discourse_get_query",
+          "updated_at": "2026-12-07T02:55:01.13564",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 36,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.139441",
+          "identifier": "discourse_get_report",
+          "updated_at": "2026-12-07T02:55:01.139441",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 37,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.1428",
+          "identifier": "discourse_get_review_queue_count",
+          "updated_at": "2026-12-07T02:55:01.1428",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 38,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.145904",
+          "identifier": "discourse_get_reviewable",
+          "updated_at": "2026-12-07T02:55:01.145904",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 39,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.149531",
+          "identifier": "discourse_get_setup_guide",
+          "updated_at": "2026-12-07T02:55:01.149531",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 40,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.152581",
+          "identifier": "discourse_get_tag_group",
+          "updated_at": "2026-12-07T02:55:01.152581",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 41,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.156292",
+          "identifier": "discourse_get_theme",
+          "updated_at": "2026-12-07T02:55:01.156292",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 42,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.160715",
+          "identifier": "discourse_get_topic_view_stats",
+          "updated_at": "2026-12-07T02:55:01.160715",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 43,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.164123",
+          "identifier": "discourse_get_user",
+          "updated_at": "2026-12-07T02:55:01.164123",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 44,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.167958",
+          "identifier": "discourse_get_user_moderation_summary",
+          "updated_at": "2026-12-07T02:55:01.167958",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 45,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.171228",
+          "identifier": "discourse_get_user_summary",
+          "updated_at": "2026-12-07T02:55:01.171228",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 46,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.174609",
+          "identifier": "discourse_get_webhook",
+          "updated_at": "2026-12-07T02:55:01.174609",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 47,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.17838",
+          "identifier": "discourse_handle_group_membership_request",
+          "updated_at": "2026-12-07T02:55:01.17838",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 48,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.181816",
+          "identifier": "discourse_install_theme",
+          "updated_at": "2026-12-07T02:55:01.181816",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 49,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.185028",
+          "identifier": "discourse_invite_group_members",
+          "updated_at": "2026-12-07T02:55:01.185028",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 50,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.187984",
+          "identifier": "discourse_invite_to_private_message",
+          "updated_at": "2026-12-07T02:55:01.187984",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 51,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.190869",
+          "identifier": "discourse_list_authoring_guides",
+          "updated_at": "2026-12-07T02:55:01.190869",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 52,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.193738",
+          "identifier": "discourse_list_directory_items",
+          "updated_at": "2026-12-07T02:55:01.193738",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 53,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.196826",
+          "identifier": "discourse_list_group_members",
+          "updated_at": "2026-12-07T02:55:01.196826",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 54,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.200177",
+          "identifier": "discourse_list_group_membership_requests",
+          "updated_at": "2026-12-07T02:55:01.200177",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 55,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.203414",
+          "identifier": "discourse_list_group_posts",
+          "updated_at": "2026-12-07T02:55:01.203414",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 56,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.206569",
+          "identifier": "discourse_list_groups",
+          "updated_at": "2026-12-07T02:55:01.206569",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 57,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.209798",
+          "identifier": "discourse_list_latest_posts",
+          "updated_at": "2026-12-07T02:55:01.209798",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 58,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.212918",
+          "identifier": "discourse_list_private_messages",
+          "updated_at": "2026-12-07T02:55:01.212918",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 59,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.21604",
+          "identifier": "discourse_list_reports",
+          "updated_at": "2026-12-07T02:55:01.21604",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 60,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.228792",
+          "identifier": "discourse_list_reviewable_topics",
+          "updated_at": "2026-12-07T02:55:01.228792",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 61,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.23309",
+          "identifier": "discourse_list_reviewables",
+          "updated_at": "2026-12-07T02:55:01.23309",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 62,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.237364",
+          "identifier": "discourse_list_site_settings",
+          "updated_at": "2026-12-07T02:55:01.237364",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 63,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.241122",
+          "identifier": "discourse_list_tag_groups",
+          "updated_at": "2026-12-07T02:55:01.241122",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 64,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.244653",
+          "identifier": "discourse_list_themes",
+          "updated_at": "2026-12-07T02:55:01.244653",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 65,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.249081",
+          "identifier": "discourse_list_user_actions",
+          "updated_at": "2026-12-07T02:55:01.249081",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 66,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.252924",
+          "identifier": "discourse_list_user_posts",
+          "updated_at": "2026-12-07T02:55:01.252924",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 67,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.256585",
+          "identifier": "discourse_list_users",
+          "updated_at": "2026-12-07T02:55:01.256585",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 68,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.260451",
+          "identifier": "discourse_list_webhook_events",
+          "updated_at": "2026-12-07T02:55:01.260451",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 69,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.264036",
+          "identifier": "discourse_list_webhooks",
+          "updated_at": "2026-12-07T02:55:01.264036",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 70,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.267882",
+          "identifier": "discourse_manage_group_members",
+          "updated_at": "2026-12-07T02:55:01.267882",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 71,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.27134",
+          "identifier": "discourse_manage_group_membership",
+          "updated_at": "2026-12-07T02:55:01.27134",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 72,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.275103",
+          "identifier": "discourse_manage_group_owners",
+          "updated_at": "2026-12-07T02:55:01.275103",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 73,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.278832",
+          "identifier": "discourse_manage_user_activation",
+          "updated_at": "2026-12-07T02:55:01.278832",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 74,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.282351",
+          "identifier": "discourse_notification_list",
+          "updated_at": "2026-12-07T02:55:01.282351",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 75,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.286339",
+          "identifier": "discourse_perform_reviewable_action",
+          "updated_at": "2026-12-07T02:55:01.286339",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 76,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.290224",
+          "identifier": "discourse_ping_webhook",
+          "updated_at": "2026-12-07T02:55:01.290224",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 77,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.293758",
+          "identifier": "discourse_post_set_deleted",
+          "updated_at": "2026-12-07T02:55:01.293758",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 78,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.297371",
+          "identifier": "discourse_reactions_post_reaction_set",
+          "updated_at": "2026-12-07T02:55:01.297371",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 79,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.300918",
+          "identifier": "discourse_read_authoring_guide",
+          "updated_at": "2026-12-07T02:55:01.300918",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 80,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.304393",
+          "identifier": "discourse_read_post",
+          "updated_at": "2026-12-07T02:55:01.304393",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 81,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.308235",
+          "identifier": "discourse_read_private_message",
+          "updated_at": "2026-12-07T02:55:01.308235",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 82,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.311739",
+          "identifier": "discourse_read_source",
+          "updated_at": "2026-12-07T02:55:01.311739",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 83,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.315286",
+          "identifier": "discourse_read_topic",
+          "updated_at": "2026-12-07T02:55:01.315286",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 84,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.31898",
+          "identifier": "discourse_read_topic_posts",
+          "updated_at": "2026-12-07T02:55:01.31898",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 85,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.322506",
+          "identifier": "discourse_redeliver_webhook_event",
+          "updated_at": "2026-12-07T02:55:01.322506",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 86,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.32651",
+          "identifier": "discourse_reply_private_message",
+          "updated_at": "2026-12-07T02:55:01.32651",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 87,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.330519",
+          "identifier": "discourse_run_query",
+          "updated_at": "2026-12-07T02:55:01.330519",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 88,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.334322",
+          "identifier": "discourse_save_draft",
+          "updated_at": "2026-12-07T02:55:01.334322",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 89,
+          "kind": "tool",
+          "enabled": true,
+          "created_at": "2026-12-07T02:55:01.338019",
+          "identifier": "discourse_search",
+          "updated_at": "2026-12-07T02:55:01.338019",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 90,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.341849",
+          "identifier": "discourse_search_posts",
+          "updated_at": "2026-12-07T02:55:01.341849",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 91,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.345717",
+          "identifier": "discourse_search_source",
+          "updated_at": "2026-12-07T02:55:01.345717",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 92,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.349875",
+          "identifier": "discourse_search_tag_groups",
+          "updated_at": "2026-12-07T02:55:01.349875",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 93,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.353841",
+          "identifier": "discourse_set_theme_code",
+          "updated_at": "2026-12-07T02:55:01.353841",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 94,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.357666",
+          "identifier": "discourse_set_topic_closed",
+          "updated_at": "2026-12-07T02:55:01.357666",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 95,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.361564",
+          "identifier": "discourse_set_topic_pin",
+          "updated_at": "2026-12-07T02:55:01.361564",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 96,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.365296",
+          "identifier": "discourse_silence_user",
+          "updated_at": "2026-12-07T02:55:01.365296",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 97,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.369519",
+          "identifier": "discourse_solved_solution_set",
+          "updated_at": "2026-12-07T02:55:01.369519",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 98,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.373414",
+          "identifier": "discourse_source_version",
+          "updated_at": "2026-12-07T02:55:01.373414",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 99,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.377206",
+          "identifier": "discourse_suspend_user",
+          "updated_at": "2026-12-07T02:55:01.377206",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 100,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.380655",
+          "identifier": "discourse_sync_remote_theme",
+          "updated_at": "2026-12-07T02:55:01.380655",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 101,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.384333",
+          "identifier": "discourse_tag_list",
+          "updated_at": "2026-12-07T02:55:01.384333",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 102,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.387782",
+          "identifier": "discourse_topic_list",
+          "updated_at": "2026-12-07T02:55:01.387782",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 103,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.391105",
+          "identifier": "discourse_topic_voting_vote_set",
+          "updated_at": "2026-12-07T02:55:01.391105",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 104,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.394546",
+          "identifier": "discourse_unsilence_user",
+          "updated_at": "2026-12-07T02:55:01.394546",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 105,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.397993",
+          "identifier": "discourse_unsuspend_user",
+          "updated_at": "2026-12-07T02:55:01.397993",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 106,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.401417",
+          "identifier": "discourse_update_category",
+          "updated_at": "2026-12-07T02:55:01.401417",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 107,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.405469",
+          "identifier": "discourse_update_group",
+          "updated_at": "2026-12-07T02:55:01.405469",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 108,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.408836",
+          "identifier": "discourse_update_post",
+          "updated_at": "2026-12-07T02:55:01.408836",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 109,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.411778",
+          "identifier": "discourse_update_query",
+          "updated_at": "2026-12-07T02:55:01.411778",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 110,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.414749",
+          "identifier": "discourse_update_site_setting",
+          "updated_at": "2026-12-07T02:55:01.414749",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 111,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.422694",
+          "identifier": "discourse_update_tag_group",
+          "updated_at": "2026-12-07T02:55:01.422694",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 112,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.434304",
+          "identifier": "discourse_update_theme",
+          "updated_at": "2026-12-07T02:55:01.434304",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 113,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.441812",
+          "identifier": "discourse_update_theme_setting",
+          "updated_at": "2026-12-07T02:55:01.441812",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 114,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.453451",
+          "identifier": "discourse_update_theme_translations",
+          "updated_at": "2026-12-07T02:55:01.453451",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 115,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.463493",
+          "identifier": "discourse_update_topic",
+          "updated_at": "2026-12-07T02:55:01.463493",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 116,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.472024",
+          "identifier": "discourse_update_user",
+          "updated_at": "2026-12-07T02:55:01.472024",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 117,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.481271",
+          "identifier": "discourse_update_webhook",
+          "updated_at": "2026-12-07T02:55:01.481271",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 118,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.492285",
+          "identifier": "discourse_upload_file",
+          "updated_at": "2026-12-07T02:55:01.492285",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 119,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.501933",
+          "identifier": "discourse_upload_theme_asset",
+          "updated_at": "2026-12-07T02:55:01.501933",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 120,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.508445",
+          "identifier": "discourse_user_status_set",
+          "updated_at": "2026-12-07T02:55:01.508445",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 1,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.004715",
+          "identifier": "chat_channel_list",
+          "updated_at": "2026-12-07T02:55:01.783797",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 3,
+          "kind": "prompt",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.011755",
+          "identifier": "discourse.draft_reply",
+          "updated_at": "2026-12-07T02:55:01.787447",
+          "emergency_blocked": false,
+          "consent_required_at": null
+        },
+        {
+          "id": 16,
+          "kind": "tool",
+          "enabled": false,
+          "created_at": "2026-12-07T02:55:01.056361",
+          "identifier": "discourse_create_theme",
+          "updated_at": "2026-12-07T02:55:01.804552",
+          "emergency_blocked": false,
+          "consent_required_at": "2026-12-07T02:55:01.668779"
         }
       ],
       "deleted": [],
@@ -5484,29 +5661,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "a7OlS9e3OMqiD59x6Qew+Fcdv5w=",
-            "created_at": "2026-11-30T16:10:15.003159",
-            "rotated_at": "2026-11-30T16:10:15.00202",
-            "updated_at": "2026-11-30T16:10:15.003159",
+            "auth_token": "II6DQs6A9ujobMX5KV67ShK1kRI=",
+            "created_at": "2026-12-07T02:55:00.429526",
+            "rotated_at": "2026-12-07T02:55:00.428706",
+            "updated_at": "2026-12-07T02:55:00.429526",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "a7OlS9e3OMqiD59x6Qew+Fcdv5w=",
+            "prev_auth_token": "II6DQs6A9ujobMX5KV67ShK1kRI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T16:10:15.602256",
+            "seen_at": "2026-12-07T02:55:00.993526",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "a7OlS9e3OMqiD59x6Qew+Fcdv5w=",
-            "created_at": "2026-11-30T16:10:15.003159",
-            "rotated_at": "2026-11-30T16:10:15.00202",
-            "updated_at": "2026-11-30T16:10:15.003159",
+            "auth_token": "II6DQs6A9ujobMX5KV67ShK1kRI=",
+            "created_at": "2026-12-07T02:55:00.429526",
+            "rotated_at": "2026-12-07T02:55:00.428706",
+            "updated_at": "2026-12-07T02:55:00.429526",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "a7OlS9e3OMqiD59x6Qew+Fcdv5w=",
+            "prev_auth_token": "II6DQs6A9ujobMX5KV67ShK1kRI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -5517,7 +5694,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 23,
           "context": null,
@@ -5527,10 +5704,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T16:10:16.152347",
+          "created_at": "2026-12-07T02:55:01.529342",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:10:16.152347",
+          "updated_at": "2026-12-07T02:55:01.529342",
           "category_id": null,
           "custom_type": "mcp_primitives_updated",
           "reviewable_id": null,
@@ -5539,7 +5716,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 76,
           "email": null,
           "action": 23,
           "context": null,
@@ -5549,10 +5726,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T16:10:16.266651",
+          "created_at": "2026-12-07T02:55:01.632488",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:10:16.266651",
+          "updated_at": "2026-12-07T02:55:01.632488",
           "category_id": null,
           "custom_type": "mcp_primitive_emergency_block_updated",
           "reviewable_id": null,
@@ -5561,7 +5738,7 @@
           "target_user_id": null
         },
         {
-          "id": 71,
+          "id": 77,
           "email": null,
           "action": 23,
           "context": null,
@@ -5571,10 +5748,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T16:10:16.31003",
+          "created_at": "2026-12-07T02:55:01.687356",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:10:16.31003",
+          "updated_at": "2026-12-07T02:55:01.687356",
           "category_id": null,
           "custom_type": "mcp_primitive_emergency_block_updated",
           "reviewable_id": null,
@@ -5583,7 +5760,7 @@
           "target_user_id": null
         },
         {
-          "id": 72,
+          "id": 78,
           "email": null,
           "action": 23,
           "context": null,
@@ -5593,10 +5770,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T16:10:16.356811",
+          "created_at": "2026-12-07T02:55:01.710907",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:10:16.356811",
+          "updated_at": "2026-12-07T02:55:01.710907",
           "category_id": null,
           "custom_type": "mcp_primitive_emergency_block_updated",
           "reviewable_id": null,
@@ -5605,7 +5782,7 @@
           "target_user_id": null
         },
         {
-          "id": 73,
+          "id": 79,
           "email": null,
           "action": 23,
           "context": null,
@@ -5615,10 +5792,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T16:10:16.601483",
+          "created_at": "2026-12-07T02:55:01.931173",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:10:16.601483",
+          "updated_at": "2026-12-07T02:55:01.931173",
           "category_id": null,
           "custom_type": "mcp_primitives_updated",
           "reviewable_id": null,
@@ -5635,7 +5812,7 @@
   "next_ids": {
     "mcp_group_scopes": 1,
     "mcp_primitives": 1,
-    "user_histories": 69
+    "user_histories": 75
   },
   "settings": {
     "mcp_server_enabled": true,
@@ -5649,7 +5826,7 @@
   ],
   "recorded_from": {
     "case": "f7555ccd2adce23294c5394f487f2a67ed45aceeffc5aa7750ee0a9f96ef4127",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

@@ -2,8 +2,8 @@
   "name": "api_keys_max_life",
   "user": null,
   "requests": [],
-  "started_at": "2026-11-30T19:11:29.911378",
-  "transaction_started_at": "2026-11-30T19:11:25.159803",
+  "started_at": "2026-12-07T04:56:52.221491",
+  "transaction_started_at": "2026-12-07T04:56:51.234496",
   "responses": [],
   "changes": {
     "api_keys": {
@@ -16,13 +16,13 @@
             "hidden": false,
             "user_id": null,
             "key_hash": "h9501",
-            "created_at": "2026-10-01T19:11:25.159803",
+            "created_at": "2026-10-08T04:56:51.234496",
             "revoked_at": null,
             "scope_mode": 0,
-            "updated_at": "2026-10-01T19:11:25.159803",
+            "updated_at": "2026-10-08T04:56:51.234496",
             "allowed_ips": null,
             "description": "old",
-            "last_used_at": "2026-10-21T19:11:25.159803",
+            "last_used_at": "2026-10-28T04:56:51.234496",
             "created_by_id": 1,
             "truncated_key": "aaaa"
           },
@@ -31,13 +31,13 @@
             "hidden": false,
             "user_id": null,
             "key_hash": "h9501",
-            "created_at": "2026-10-01T19:11:25.159803",
-            "revoked_at": "2026-11-30T19:11:29.948384",
+            "created_at": "2026-10-08T04:56:51.234496",
+            "revoked_at": "2026-12-07T04:56:52.231568",
             "scope_mode": 0,
-            "updated_at": "2026-11-30T19:11:29.949634",
+            "updated_at": "2026-12-07T04:56:52.232013",
             "allowed_ips": null,
             "description": "old",
-            "last_used_at": "2026-10-21T19:11:25.159803",
+            "last_used_at": "2026-10-28T04:56:51.234496",
             "created_by_id": 1,
             "truncated_key": "aaaa"
           }
@@ -48,13 +48,13 @@
             "hidden": false,
             "user_id": null,
             "key_hash": "h9502",
-            "created_at": "2026-10-01T19:11:25.159803",
+            "created_at": "2026-10-08T04:56:51.234496",
             "revoked_at": null,
             "scope_mode": 0,
-            "updated_at": "2026-10-01T19:11:25.159803",
+            "updated_at": "2026-10-08T04:56:51.234496",
             "allowed_ips": null,
             "description": "used",
-            "last_used_at": "2026-11-20T19:11:25.159803",
+            "last_used_at": "2026-11-27T04:56:51.234496",
             "created_by_id": 1,
             "truncated_key": "bbbb"
           },
@@ -63,13 +63,13 @@
             "hidden": false,
             "user_id": null,
             "key_hash": "h9502",
-            "created_at": "2026-10-01T19:11:25.159803",
-            "revoked_at": "2026-11-30T19:11:30.018444",
+            "created_at": "2026-10-08T04:56:51.234496",
+            "revoked_at": "2026-12-07T04:56:52.247886",
             "scope_mode": 0,
-            "updated_at": "2026-11-30T19:11:30.019557",
+            "updated_at": "2026-12-07T04:56:52.248208",
             "allowed_ips": null,
             "description": "used",
-            "last_used_at": "2026-11-20T19:11:25.159803",
+            "last_used_at": "2026-11-27T04:56:51.234496",
             "created_by_id": 1,
             "truncated_key": "bbbb"
           }
@@ -79,7 +79,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 81,
           "context": "Automatically revoked, created at more than 30 days ago",
@@ -87,12 +87,12 @@
           "post_id": null,
           "subject": "aaaa",
           "topic_id": null,
-          "new_value": "revoked_at: 2026-11-30 19:11:29 UTC",
+          "new_value": "revoked_at: 2026-12-07 04:56:52 UTC",
           "admin_only": true,
-          "created_at": "2026-11-30T19:11:30.006667",
+          "created_at": "2026-12-07T04:56:52.244877",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:11:30.006667",
+          "updated_at": "2026-12-07T04:56:52.244877",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -101,7 +101,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 76,
           "email": null,
           "action": 81,
           "context": "Automatically revoked, created at more than 30 days ago",
@@ -109,12 +109,12 @@
           "post_id": null,
           "subject": "bbbb",
           "topic_id": null,
-          "new_value": "revoked_at: 2026-11-30 19:11:30 UTC",
+          "new_value": "revoked_at: 2026-12-07 04:56:52 UTC",
           "admin_only": true,
-          "created_at": "2026-11-30T19:11:30.02541",
+          "created_at": "2026-12-07T04:56:52.249479",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:11:30.02541",
+          "updated_at": "2026-12-07T04:56:52.249479",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -129,7 +129,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 69
+    "user_histories": 75
   },
   "settings": {
     "revoke_api_keys_maxlife_days": 30
@@ -147,7 +147,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "ef00740012c9b9f679632a45f57b820e0684c75ca7a082f826ffb63bbc843d65",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }
