@@ -799,6 +799,17 @@ impl Users<'_> {
         }
         u.insert("pending_count".into(), json!(0));
         u.insert("profile_view_count".into(), json!(user.views.unwrap_or(0)));
+        // Profile flags (8e75f6fb8ed): profile_reporting_available? needs the
+        // flaggable_user_profiles upcoming change for the viewer; without it
+        // there is nothing to flag or report.
+        if g.upcoming_change_enabled(&mut *self.conn, s, "flaggable_user_profiles")
+            .await?
+        {
+            return Err(Unsupported("flagging user profiles (flaggable_user_profiles)").into());
+        }
+        u.insert("available_profile_flag_ids".into(), json!([]));
+        u.insert("can_report_profile_by_email".into(), json!(false));
+        u.insert("can_submit_profile_dsa_notice".into(), json!(false));
         self.private().second_factor(user, &mut u).await?;
         if profile_details
             && let Some(url) = self.upload_url(user.profile_background_upload_id).await?
