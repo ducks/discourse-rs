@@ -435,7 +435,11 @@ async fn entry(
     // enabled (UpcomingChanges.enabled?, the resolved value) (d13ab104e23).
     let mut change_values = Map::new();
     for dep in &def.depends_on {
-        if cx.defs.get(dep).is_some_and(|d| d.upcoming_change.is_some()) {
+        if cx
+            .defs
+            .get(dep)
+            .is_some_and(|d| d.upcoming_change.is_some())
+        {
             change_values.insert(dep.clone(), json!(cx.settings.get(dep)?.truthy()));
         }
     }
