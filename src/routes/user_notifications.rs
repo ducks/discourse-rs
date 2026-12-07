@@ -114,7 +114,7 @@ pub async fn page(
         recent: false,
         silent: false,
         limit: 60,
-        offset: 0,
+        before: None,
         filter: if route == Route::Index {
             filter.clone()
         } else {

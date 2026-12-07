@@ -189,7 +189,9 @@ pub struct Query {
     /// `?silent`: skip the seen-id bump.
     pub silent: bool,
     pub limit: i64,
-    pub offset: i64,
+    /// The paged list's cursor: the created_at and id of the last one
+    /// already listed (60dd0764641).
+    pub before: Option<(NaiveDateTime, i64)>,
     /// "read" / "unread"; anything else is ignored (but echoed).
     pub filter: Option<String>,
     /// `filter_by_types`, resolved to ids.
@@ -321,72 +323,87 @@ impl Notifications<'_> {
         Ok((Value::Object(out), bumped))
     }
 
-    /// The paged branch: newest first, counted before the page is cut.
+    /// The paged branch (`Notification::Feed#page`, 60dd0764641): newest
+    /// first, after the cursor, one more fetched than the page to tell
+    /// whether a next page exists.
     async fn paged(
         &mut self,
         user_id: i32,
         username: &str,
         q: &Query,
     ) -> Result<Value, NotificationsError> {
-        let read = match q.filter.as_deref() {
-            Some("read") => " AND notifications.read = TRUE",
-            Some("unread") => " AND notifications.read = FALSE",
-            _ => "",
+        let state = match q.filter.as_deref() {
+            Some("read") => Some("read"),
+            Some("unread") => Some("unread"),
+            _ => None,
         };
-        // filter_by_types applies to the full list too (6ac6966ddcd).
-        let total: i64 = sqlx::query_scalar(&format!(
-            "SELECT COUNT(*) FROM notifications LEFT JOIN topics ON notifications.topic_id = topics.id \
-             WHERE notifications.user_id = $1 AND (topics.id IS NULL OR topics.deleted_at IS NULL){read} \
-               AND (cardinality($2::int[]) = 0 OR notifications.notification_type = ANY($2))"
-        ))
-        .bind(user_id)
-        .bind(&q.types)
-        .fetch_one(&mut *self.conn)
-        .await?;
+        let read = match state {
+            Some("read") => " AND notifications.read = TRUE",
+            Some(_) => " AND notifications.read = FALSE",
+            None => "",
+        };
+        let (before_at, before_id) = q.before.unzip();
         let rows: Vec<Row> = sqlx::query_as(&format!(
             "SELECT {COLUMNS} FROM notifications LEFT JOIN topics ON notifications.topic_id = topics.id \
              WHERE notifications.user_id = $1 AND (topics.id IS NULL OR topics.deleted_at IS NULL){read} \
-               AND (cardinality($4::int[]) = 0 OR notifications.notification_type = ANY($4)) \
-             ORDER BY notifications.created_at DESC, notifications.id DESC LIMIT $2 OFFSET $3"
+               AND (cardinality($3::int[]) = 0 OR notifications.notification_type = ANY($3)) \
+               AND ($4::timestamp IS NULL OR (notifications.created_at, notifications.id) < ($4, $5)) \
+             ORDER BY notifications.created_at DESC, notifications.id DESC LIMIT $2"
         ))
         .bind(user_id)
-        .bind(q.limit)
-        .bind(q.offset)
+        .bind(q.limit + 1)
         .bind(&q.types)
+        .bind(before_at)
+        .bind(before_id)
         .fetch_all(&mut *self.conn)
         .await?;
+        let limit = usize::try_from(q.limit).unwrap_or(0);
+        let cursor = (limit > 0 && rows.len() > limit)
+            .then(|| (rows[limit - 1].created_at, rows[limit - 1].id));
+        let rows: Vec<Row> = rows.into_iter().take(limit).collect();
         let mut rows = self.post_filter(rows).await?;
         self.populate_acting_user(&mut rows).await?;
         let seen: i64 = sqlx::query_scalar("SELECT seen_notification_id FROM users WHERE id = $1")
             .bind(user_id)
             .fetch_one(&mut *self.conn)
             .await?;
-        // notifications_path(username:, offset:, limit:, filter:), params sorted.
-        let mut more = String::from("/notifications?");
-        if let Some(f) = &q.filter {
-            more.push_str(&format!(
-                "filter={}&",
-                form_urlencoded::byte_serialize(f.as_bytes()).collect::<String>()
-            ));
+        let mut out = Map::new();
+        out.insert("notifications".into(), self.serialize(&rows)?);
+        out.insert("seen_notification_id".into(), json!(seen));
+        if let Some((created_at, id)) = cursor {
+            // notifications_path(username:, before_created_at:, before_id:,
+            // limit:, filter:, filter_by_types:): nil left out, keys sorted.
+            let enc = |s: &str| form_urlencoded::byte_serialize(s.as_bytes()).collect::<String>();
+            let mut pairs = vec![
+                (
+                    "before_created_at",
+                    created_at.format("%Y-%m-%dT%H:%M:%S%.6fZ").to_string(),
+                ),
+                ("before_id", id.to_string()),
+                ("limit", q.limit.to_string()),
+                ("username", username.to_string()),
+            ];
+            if let Some(f) = state {
+                pairs.push(("filter", f.to_string()));
+            }
+            if let Some(t) = &q.filter_by_types {
+                pairs.push(("filter_by_types", t.clone()));
+            }
+            pairs.sort();
+            let query = pairs
+                .iter()
+                .map(|(k, v)| format!("{k}={}", enc(v)))
+                .collect::<Vec<_>>()
+                .join("&");
+            out.insert(
+                "load_more_notifications".into(),
+                json!(format!(
+                    "{}/notifications?{query}",
+                    self.urls.config.globals.relative_url_root()
+                )),
+            );
         }
-        if let Some(t) = &q.filter_by_types {
-            more.push_str(&format!(
-                "filter_by_types={}&",
-                form_urlencoded::byte_serialize(t.as_bytes()).collect::<String>()
-            ));
-        }
-        more.push_str(&format!(
-            "limit={}&offset={}&username={}",
-            q.limit,
-            q.offset + q.limit,
-            form_urlencoded::byte_serialize(username.as_bytes()).collect::<String>()
-        ));
-        Ok(json!({
-            "notifications": self.serialize(&rows)?,
-            "total_rows_notifications": total,
-            "seen_notification_id": seen,
-            "load_more_notifications": more,
-        }))
+        Ok(Value::Object(out))
     }
 
     /// `Notification.for_user_menu(user_id, limit:).unread.where(notification_type:)`,

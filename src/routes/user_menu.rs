@@ -148,7 +148,7 @@ pub async fn show(
                 recent: true,
                 silent: !tab.types.is_empty(),
                 limit: LIMIT,
-                offset: 0,
+                before: None,
                 filter: None,
                 types,
                 filter_by_types: None,
