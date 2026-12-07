@@ -137,14 +137,6 @@ impl Hit {
     }
 }
 
-/// `String#casecmp(other) == 0`: equal but for ASCII case.
-fn casecmp_eq(a: &str, b: &str) -> bool {
-    a.len() == b.len()
-        && a.bytes()
-            .zip(b.bytes())
-            .all(|(x, y)| x.eq_ignore_ascii_case(&y))
-}
-
 /// GET /admin/customize/site_texts(.json)
 pub async fn index(
     State(state): State<AppState>,
@@ -262,16 +254,8 @@ pub(crate) async fn index_json(state: AppState, uri: Uri) -> Result<Response, Ap
                 Value::String(site_texts::search_regexp_string(&q)),
             );
         }
-        let size = |h: &Hit| h.id().chars().count() + h.value().chars().count();
-        crate::ruby::sort_by_block(&mut results, &mut |x, y| {
-            if casecmp_eq(x.value(), &q) {
-                std::cmp::Ordering::Less
-            } else if casecmp_eq(y.value(), &q) {
-                std::cmp::Ordering::Greater
-            } else {
-                size(x).cmp(&size(y))
-            }
-        });
+        // sort_by! { result[:id] } (3284862a13d): by key, theme texts too.
+        results.sort_by(|x, y| x.id().cmp(y.id()));
     }
 
     let page = crate::params::string(&query, "page")
