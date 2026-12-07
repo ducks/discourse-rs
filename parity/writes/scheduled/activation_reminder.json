@@ -2,8 +2,8 @@
   "name": "activation_reminder",
   "user": null,
   "requests": [],
-  "started_at": "2026-11-30T19:10:45.420965",
-  "transaction_started_at": "2026-11-30T19:10:38.340827",
+  "started_at": "2026-12-07T04:56:43.138232",
+  "transaction_started_at": "2026-12-07T04:56:41.723828",
   "responses": [],
   "changes": {
     "email_logs": {
@@ -16,11 +16,11 @@
           "user_id": 4,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-11-30T19:10:54.542838",
+          "created_at": "2026-12-07T04:56:44.863537",
           "email_type": "activation_reminder",
-          "message_id": "a85d73d2-9d16-4952-a87e-8b74ac7823d7@localhost",
+          "message_id": "d35242e0-82bd-4e75-b93d-7bcfddfb419b@localhost",
           "to_address": "user2@example.com",
-          "updated_at": "2026-11-30T19:10:54.542838",
+          "updated_at": "2026-12-07T04:56:44.863537",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -41,9 +41,9 @@
           "expired": false,
           "user_id": 4,
           "confirmed": false,
-          "created_at": "2026-11-30T19:10:45.579261",
-          "token_hash": "cda4d3bfb6006d1a02dc687c91453fee5c5edaea90c83c038afac5a9528ecc97",
-          "updated_at": "2026-11-30T19:10:45.579261"
+          "created_at": "2026-12-07T04:56:43.165208",
+          "token_hash": "81d5b2b1292ff3720714ce40a0f1031c40c41494e4034f64f7a49bba76d1299b",
+          "updated_at": "2026-12-07T04:56:43.165208"
         }
       ],
       "deleted": [],
@@ -81,8 +81,8 @@
           "name": "activation_reminder",
           "value": "t",
           "user_id": 4,
-          "created_at": "2026-11-30T19:10:45.525188",
-          "updated_at": "2026-11-30T19:10:45.525188"
+          "created_at": "2026-12-07T04:56:43.155371",
+          "updated_at": "2026-12-07T04:56:43.155371"
         }
       ],
       "deleted": [],
@@ -105,10 +105,10 @@
             "approved": false,
             "username": "user2",
             "moderator": false,
-            "created_at": "2026-11-28T07:10:38.340827",
+            "created_at": "2026-12-04T16:56:41.723828",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-11-30T15:52:57.524458",
+            "updated_at": "2026-12-07T02:37:11.491294",
             "approved_at": null,
             "trust_level": 2,
             "last_seen_at": null,
@@ -118,7 +118,7 @@
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-11-30T15:52:43.213178",
+            "last_posted_at": "2026-12-07T02:36:58.860894",
             "suspended_till": null,
             "username_lower": "user2",
             "interactive_bot": false,
@@ -146,10 +146,10 @@
             "approved": false,
             "username": "user2",
             "moderator": false,
-            "created_at": "2026-11-28T07:10:38.340827",
+            "created_at": "2026-12-04T16:56:41.723828",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-11-30T15:52:57.524458",
+            "updated_at": "2026-12-07T02:37:11.491294",
             "approved_at": null,
             "trust_level": 2,
             "last_seen_at": null,
@@ -159,11 +159,11 @@
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-11-30T15:52:43.213178",
+            "last_posted_at": "2026-12-07T02:36:58.860894",
             "suspended_till": null,
             "username_lower": "user2",
             "interactive_bot": false,
-            "last_emailed_at": "2026-11-30T19:10:38.340827",
+            "last_emailed_at": "2026-12-07T04:56:41.723828",
             "primary_group_id": null,
             "previous_visit_at": null,
             "secure_identifier": null,
@@ -201,7 +201,7 @@
       {
         "type": "activation_reminder",
         "user_id": 4,
-        "email_token": "28ec495229ce05b5fc0e6ab00f3ff3bb"
+        "email_token": "f08b472bf43b7c8f0e993ec808b0db26"
       }
     ]
   ],
@@ -222,7 +222,7 @@
         ],
         [
           "Message-ID",
-          "<a85d73d2-9d16-4952-a87e-8b74ac7823d7@localhost>"
+          "<d35242e0-82bd-4e75-b93d-7bcfddfb419b@localhost>"
         ],
         [
           "Subject",
@@ -234,7 +234,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b0dca3e79fda_121d1f38-494"
+          "multipart/alternative; boundary=--==_mimepart_6b163c8ccf6bc_ad98f68-4af"
         ],
         [
           "Content-Transfer-Encoding",
@@ -253,13 +253,13 @@
           "auto-generated"
         ]
       ],
-      "text": "Welcome to Discourse!\n\nThis is a friendly reminder to activate your account.\n\nClick the following link to confirm and activate your new account:\nhttp://localhost:3042/u/activate-account/28ec495229ce05b5fc0e6ab00f3ff3bb\n\nIf the above link is not clickable, try copying and pasting it into the address bar of your web browser.\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <p>Welcome to Discourse!</p>\n<p>This is a friendly reminder to activate your account.</p>\n<p>Click the following link to confirm and activate your new account:<br>\n<a href=\"http://localhost:3042/u/activate-account/28ec495229ce05b5fc0e6ab00f3ff3bb\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/u/activate-account/28ec495229ce05b5fc0e6ab00f3ff3bb</a></p>\n<p>If the above link is not clickable, try copying and pasting it into the address bar of your web browser.</p>\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
+      "text": "Welcome to Discourse!\n\nThis is a friendly reminder to activate your account.\n\nClick the following link to confirm and activate your new account:\nhttp://localhost:3042/u/activate-account/f08b472bf43b7c8f0e993ec808b0db26\n\nIf the above link is not clickable, try copying and pasting it into the address bar of your web browser.\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <p>Welcome to Discourse!</p>\n<p>This is a friendly reminder to activate your account.</p>\n<p>Click the following link to confirm and activate your new account:<br>\n<a href=\"http://localhost:3042/u/activate-account/f08b472bf43b7c8f0e993ec808b0db26\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/u/activate-account/f08b472bf43b7c8f0e993ec808b0db26</a></p>\n<p>If the above link is not clickable, try copying and pasting it into the address bar of your web browser.</p>\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
     }
   ],
   "recorded_from": {
     "case": "2b35aba46880e92caf35dee00907af683cae0cd2b36ce09732deac00c33962cc",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

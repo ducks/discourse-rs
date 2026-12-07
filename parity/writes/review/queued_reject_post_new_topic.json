@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-11-30T18:52:04.824143",
-  "transaction_started_at": "2026-11-30T18:52:03.660752",
+  "started_at": "2026-12-07T04:51:56.332378",
+  "transaction_started_at": "2026-12-07T04:51:55.442717",
   "responses": [
     {
       "status": 200,
@@ -35,8 +35,8 @@
           "id": 1,
           "edited": null,
           "status": 2,
-          "created_at": "2026-11-30T18:52:04.852348",
-          "updated_at": "2026-11-30T18:52:04.852348",
+          "created_at": "2026-12-07T04:51:56.36472",
+          "updated_at": "2026-12-07T04:51:56.36472",
           "created_by_id": 1,
           "reviewable_id": 9311,
           "reviewable_history_type": 1
@@ -76,7 +76,7 @@
             "user_id": -1,
             "created_at": "2026-10-02T10:00:00",
             "updated_at": "2026-10-02T10:00:00",
-            "reviewed_at": "2026-11-30T18:52:04.855213",
+            "reviewed_at": "2026-12-07T04:51:56.367907",
             "meta_topic_id": null,
             "reviewable_id": 9311,
             "reviewed_by_id": 1,
@@ -138,7 +138,7 @@
             "topic_id": null,
             "target_id": null,
             "created_at": "2026-10-02T10:00:00",
-            "updated_at": "2026-11-30T18:52:04.850833",
+            "updated_at": "2026-12-07T04:51:56.363232",
             "category_id": 4,
             "target_type": null,
             "type_source": "core",
@@ -165,29 +165,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "BWr8Xr8upOBBpp5WKqlSRWQx1qE=",
-            "created_at": "2026-11-30T18:52:04.250652",
-            "rotated_at": "2026-11-30T18:52:04.248144",
-            "updated_at": "2026-11-30T18:52:04.250652",
+            "auth_token": "sHdW1U6l7wMa18HjRBszR4LCG84=",
+            "created_at": "2026-12-07T04:51:55.801228",
+            "rotated_at": "2026-12-07T04:51:55.800063",
+            "updated_at": "2026-12-07T04:51:55.801228",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "BWr8Xr8upOBBpp5WKqlSRWQx1qE=",
+            "prev_auth_token": "sHdW1U6l7wMa18HjRBszR4LCG84=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T18:52:04.830594",
+            "seen_at": "2026-12-07T04:51:56.33986",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "BWr8Xr8upOBBpp5WKqlSRWQx1qE=",
-            "created_at": "2026-11-30T18:52:04.250652",
-            "rotated_at": "2026-11-30T18:52:04.248144",
-            "updated_at": "2026-11-30T18:52:04.250652",
+            "auth_token": "sHdW1U6l7wMa18HjRBszR4LCG84=",
+            "created_at": "2026-12-07T04:51:55.801228",
+            "rotated_at": "2026-12-07T04:51:55.800063",
+            "updated_at": "2026-12-07T04:51:55.801228",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "BWr8Xr8upOBBpp5WKqlSRWQx1qE=",
+            "prev_auth_token": "sHdW1U6l7wMa18HjRBszR4LCG84=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -198,20 +198,20 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 64,
           "context": null,
-          "details": "created_at: 2026-10-02 10:00:00 UTC\nrejected_at: 2026-11-30T18:52:04+00:00\nuser: user0 (User0)\ntopic: not found\nraw: This reply waits for approval in the queue.",
+          "details": "created_at: 2026-10-02 10:00:00 UTC\nrejected_at: 2026-12-07T04:51:56+00:00\nuser: user0 (User0)\ntopic: not found\nraw: This reply waits for approval in the queue.",
           "post_id": null,
           "subject": null,
           "topic_id": null,
           "new_value": null,
           "admin_only": false,
-          "created_at": "2026-11-30T18:52:04.849003",
+          "created_at": "2026-12-07T04:51:56.360806",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T18:52:04.849003",
+          "updated_at": "2026-12-07T04:51:56.360806",
           "category_id": 4,
           "custom_type": null,
           "reviewable_id": 9311,
@@ -251,7 +251,7 @@
             "digest_attempted_at": null,
             "pending_posts_count": 1,
             "distinct_badge_count": 1,
-            "first_post_created_at": "2026-11-30T15:52:42.915282",
+            "first_post_created_at": "2026-12-07T02:36:58.602031",
             "reset_bounce_score_after": null
           },
           "after": {
@@ -277,7 +277,7 @@
             "digest_attempted_at": null,
             "pending_posts_count": 0,
             "distinct_badge_count": 1,
-            "first_post_created_at": "2026-11-30T15:52:42.915282",
+            "first_post_created_at": "2026-12-07T02:36:58.602031",
             "reset_bounce_score_after": null
           }
         }
@@ -298,7 +298,7 @@
   ],
   "next_ids": {
     "reviewable_histories": 1,
-    "user_histories": 69
+    "user_histories": 75
   },
   "setup": [
     "INSERT INTO reviewables (id, type, type_source, status, created_by_id, reviewable_by_moderator, category_id, topic_id, score, potential_spam, target_id, target_type, target_created_by_id, payload, version, latest_score, force_review, potentially_illegal, created_at, updated_at) VALUES (9311, 'ReviewableQueuedPost', 'core', 0, -1, TRUE, 4, NULL, 6, FALSE, NULL, NULL, 2, '{\"raw\": \"This reply waits for approval in the queue.\", \"tags\": null, \"typing_duration_msecs\": 3000, \"composer_open_duration_msecs\": 12000, \"title\": \"A queued topic waiting for review\"}', 0, '2026-10-02 10:00:00', TRUE, FALSE, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
@@ -308,7 +308,7 @@
   ],
   "recorded_from": {
     "case": "bab6e0730d68166cad52ea267cd8825da78dd0fab5b68654d61366fe0c89d417",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

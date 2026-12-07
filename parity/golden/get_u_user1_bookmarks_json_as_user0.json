@@ -1,7 +1,7 @@
 {
   "request": "GET /u/user1/bookmarks.json as=user0",
   "source": "http://127.0.0.1:3042",
-  "recorded_at": "2026-11-30T20:55:50.833495505+00:00",
+  "recorded_at": "2026-12-07T06:40:28.672069516+00:00",
   "status": 403,
   "content_type": "application/json; charset=utf-8",
   "body": "{\"errors\":[\"You are not permitted to view the requested resource.\"],\"error_type\":\"invalid_access\"}"

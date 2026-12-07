@@ -15,8 +15,8 @@
       "path": "/u/confirm-old-email/known-token-193d.json"
     }
   ],
-  "started_at": "2026-11-30T20:36:38.077003",
-  "transaction_started_at": "2026-11-30T20:36:37.046019",
+  "started_at": "2026-12-07T06:13:44.538888",
+  "transaction_started_at": "2026-12-07T06:13:43.151315",
   "responses": [
     {
       "status": 200,
@@ -53,8 +53,8 @@
             "user_id": 1,
             "new_email": "admin-added@example.com",
             "old_email": null,
-            "created_at": "2026-11-30T20:36:37.046019",
-            "updated_at": "2026-11-30T20:36:37.046019",
+            "created_at": "2026-12-07T06:13:43.151315",
+            "updated_at": "2026-12-07T06:13:43.151315",
             "change_state": 1,
             "new_email_token_id": null,
             "old_email_token_id": 9601,
@@ -65,8 +65,8 @@
             "user_id": 1,
             "new_email": "admin-added@example.com",
             "old_email": null,
-            "created_at": "2026-11-30T20:36:37.046019",
-            "updated_at": "2026-11-30T20:36:38.11518",
+            "created_at": "2026-12-07T06:13:43.151315",
+            "updated_at": "2026-12-07T06:13:44.583764",
             "change_state": 2,
             "new_email_token_id": 13,
             "old_email_token_id": 9601,
@@ -85,11 +85,11 @@
           "user_id": 1,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-11-30T20:36:38.164142",
+          "created_at": "2026-12-07T06:13:44.648898",
           "email_type": "confirm_new_email",
-          "message_id": "1093f2ff-a0a6-4802-aa28-8776a3f8f5c1@localhost",
+          "message_id": "30132aee-66c6-4c88-a299-cc317172a101@localhost",
           "to_address": "admin-added@example.com",
-          "updated_at": "2026-11-30T20:36:38.164142",
+          "updated_at": "2026-12-07T06:13:44.648898",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -110,9 +110,9 @@
           "expired": false,
           "user_id": 1,
           "confirmed": false,
-          "created_at": "2026-11-30T20:36:38.112899",
-          "token_hash": "b111a700ad5832257583f1a1c9321880ac6a29990b31e70f8eac740822eb1790",
-          "updated_at": "2026-11-30T20:36:38.112899"
+          "created_at": "2026-12-07T06:13:44.581135",
+          "token_hash": "3f9e2e627e1ddf7318b64bf1f5be44d6efe068c5b4f02464dcc636feacaf70ef",
+          "updated_at": "2026-12-07T06:13:44.581135"
         }
       ],
       "deleted": [],
@@ -125,9 +125,9 @@
             "expired": false,
             "user_id": 1,
             "confirmed": false,
-            "created_at": "2026-11-30T20:36:37.046019",
+            "created_at": "2026-12-07T06:13:43.151315",
             "token_hash": "c351f96f39d5ae3328d96a8e325d0cb426475009121f75c932d9aef4104096b9",
-            "updated_at": "2026-11-30T20:36:37.046019"
+            "updated_at": "2026-12-07T06:13:43.151315"
           },
           "after": {
             "id": 9601,
@@ -136,9 +136,9 @@
             "expired": true,
             "user_id": 1,
             "confirmed": true,
-            "created_at": "2026-11-30T20:36:37.046019",
+            "created_at": "2026-12-07T06:13:43.151315",
             "token_hash": "c351f96f39d5ae3328d96a8e325d0cb426475009121f75c932d9aef4104096b9",
-            "updated_at": "2026-11-30T20:36:38.110576"
+            "updated_at": "2026-12-07T06:13:44.578046"
           }
         }
       ]
@@ -153,29 +153,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "H0j/qNjXYK0B2jii2ceEezCOx84=",
-            "created_at": "2026-11-30T20:36:37.591554",
-            "rotated_at": "2026-11-30T20:36:37.590721",
-            "updated_at": "2026-11-30T20:36:37.591554",
+            "auth_token": "yl6BjEnvC+jRpE/HVHEElLS0trk=",
+            "created_at": "2026-12-07T06:13:43.859798",
+            "rotated_at": "2026-12-07T06:13:43.858578",
+            "updated_at": "2026-12-07T06:13:43.859798",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "H0j/qNjXYK0B2jii2ceEezCOx84=",
+            "prev_auth_token": "yl6BjEnvC+jRpE/HVHEElLS0trk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T20:36:38.0863",
+            "seen_at": "2026-12-07T06:13:44.546765",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "H0j/qNjXYK0B2jii2ceEezCOx84=",
-            "created_at": "2026-11-30T20:36:37.591554",
-            "rotated_at": "2026-11-30T20:36:37.590721",
-            "updated_at": "2026-11-30T20:36:37.591554",
+            "auth_token": "yl6BjEnvC+jRpE/HVHEElLS0trk=",
+            "created_at": "2026-12-07T06:13:43.859798",
+            "rotated_at": "2026-12-07T06:13:43.858578",
+            "updated_at": "2026-12-07T06:13:43.859798",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "H0j/qNjXYK0B2jii2ceEezCOx84=",
+            "prev_auth_token": "yl6BjEnvC+jRpE/HVHEElLS0trk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -203,17 +203,17 @@
             "created_at": "2026-11-03T05:07:59.531425",
             "flag_level": 0,
             "ip_address": "127.0.0.1",
-            "updated_at": "2026-11-30T15:52:44.070815",
+            "updated_at": "2026-12-07T02:36:59.579615",
             "approved_at": "2026-11-03T05:07:59.903079",
             "trust_level": 4,
-            "last_seen_at": "2026-11-30T15:52:57.79172",
+            "last_seen_at": "2026-12-07T02:37:11.7018",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-11-30T15:52:57.79172",
+            "first_seen_at": "2026-12-07T02:37:11.7018",
             "silenced_till": null,
             "approved_by_id": -1,
             "flair_group_id": null,
-            "last_posted_at": "2026-11-30T15:52:44.038431",
+            "last_posted_at": "2026-12-07T02:36:59.554201",
             "suspended_till": null,
             "username_lower": "admin",
             "interactive_bot": false,
@@ -244,21 +244,21 @@
             "created_at": "2026-11-03T05:07:59.531425",
             "flag_level": 0,
             "ip_address": "127.0.0.1",
-            "updated_at": "2026-11-30T15:52:44.070815",
+            "updated_at": "2026-12-07T02:36:59.579615",
             "approved_at": "2026-11-03T05:07:59.903079",
             "trust_level": 4,
-            "last_seen_at": "2026-11-30T15:52:57.79172",
+            "last_seen_at": "2026-12-07T02:37:11.7018",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-11-30T15:52:57.79172",
+            "first_seen_at": "2026-12-07T02:37:11.7018",
             "silenced_till": null,
             "approved_by_id": -1,
             "flair_group_id": null,
-            "last_posted_at": "2026-11-30T15:52:44.038431",
+            "last_posted_at": "2026-12-07T02:36:59.554201",
             "suspended_till": null,
             "username_lower": "admin",
             "interactive_bot": false,
-            "last_emailed_at": "2026-11-30T20:36:37.046019",
+            "last_emailed_at": "2026-12-07T06:13:43.151315",
             "primary_group_id": null,
             "previous_visit_at": null,
             "secure_identifier": null,
@@ -281,7 +281,7 @@
         "to_address": "admin-added@example.com",
         "type": "confirm_new_email",
         "user_id": 1,
-        "email_token": "b1e7159974375312a1faafbbf38053ec"
+        "email_token": "57befa4e992562769390469a1d466043"
       }
     ]
   ],
@@ -311,7 +311,7 @@
         ],
         [
           "Message-ID",
-          "<1093f2ff-a0a6-4802-aa28-8776a3f8f5c1@localhost>"
+          "<30132aee-66c6-4c88-a299-cc317172a101@localhost>"
         ],
         [
           "Subject",
@@ -323,7 +323,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b0dde562758b_18f6ff385526b"
+          "multipart/alternative; boundary=--==_mimepart_6b164e989d6a7_e878f6881185"
         ],
         [
           "Content-Transfer-Encoding",
@@ -342,13 +342,13 @@
           "auto-generated"
         ]
       ],
-      "text": "Confirm your new email address for Discourse by clicking on the following link:\n\nhttp://localhost:3042/u/confirm-new-email/b1e7159974375312a1faafbbf38053ec\n\nIf you did not request this change, please contact a [site admin](http://localhost:3042/about).\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <p>Confirm your new email address for Discourse by clicking on the following link:</p>\n<p><a href=\"http://localhost:3042/u/confirm-new-email/b1e7159974375312a1faafbbf38053ec\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/u/confirm-new-email/b1e7159974375312a1faafbbf38053ec</a></p>\n<p>If you did not request this change, please contact a <a href=\"http://localhost:3042/about\" style=\"text-decoration:none;font-weight:bold;color:#006699\">site admin</a>.</p>\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
+      "text": "Confirm your new email address for Discourse by clicking on the following link:\n\nhttp://localhost:3042/u/confirm-new-email/57befa4e992562769390469a1d466043\n\nIf you did not request this change, please contact a [site admin](http://localhost:3042/about).\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <p>Confirm your new email address for Discourse by clicking on the following link:</p>\n<p><a href=\"http://localhost:3042/u/confirm-new-email/57befa4e992562769390469a1d466043\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/u/confirm-new-email/57befa4e992562769390469a1d466043</a></p>\n<p>If you did not request this change, please contact a <a href=\"http://localhost:3042/about\" style=\"text-decoration:none;font-weight:bold;color:#006699\">site admin</a>.</p>\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
     }
   ],
   "recorded_from": {
     "case": "1c75baf89ad3b278173e887fcd582e07d2452af6e519a5a5000344970eb12c4c",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

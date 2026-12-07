@@ -34,8 +34,8 @@
       "path": "/tag/1/settings.json"
     }
   ],
-  "started_at": "2026-11-30T19:57:10.656202",
-  "transaction_started_at": "2026-11-30T19:57:09.50476",
+  "started_at": "2026-12-07T05:46:57.311763",
+  "transaction_started_at": "2026-12-07T05:46:56.208042",
   "responses": [
     {
       "status": 200,
@@ -127,24 +127,6 @@
         {
           "before": {
             "locale": "en",
-            "post_id": 46,
-            "version": 5,
-            "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
-            "search_data": "'archiv':5A,10 'count':20,24 'first':13 'fixtur':2A 'general':6B 'got':15 'guid':8C 'howto':7C 'like':3A,17,19,23 'op':22 'pariti':1A 'post':14 'topic':11 'whose':12",
-            "private_message": false
-          },
-          "after": {
-            "locale": "en",
-            "post_id": 46,
-            "version": 0,
-            "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
-            "search_data": "'archiv':5A,10 'count':20,24 'first':13 'fixtur':2A 'general':6B 'got':15 'like':3A,17,19,23 'op':22 'pariti':1A 'post':14 'topic':11 'whose':12",
-            "private_message": false
-          }
-        },
-        {
-          "before": {
-            "locale": "en",
             "post_id": 42,
             "version": 5,
             "raw_data": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
@@ -157,6 +139,24 @@
             "version": 0,
             "raw_data": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
             "search_data": "'carri':15 'categori':21 'fixtur':2A 'general':8B 'id':22 'pariti':1A 'show':23 'sub':7B 'subcategori':6A,14 'tag':3A,17,19 'topic':11",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 46,
+            "version": 5,
+            "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
+            "search_data": "'archiv':5A,10 'count':20,24 'first':13 'fixtur':2A 'general':6B 'got':15 'guid':8C 'howto':7C 'like':3A,17,19,23 'op':22 'pariti':1A 'post':14 'topic':11 'whose':12",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 46,
+            "version": 0,
+            "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
+            "search_data": "'archiv':5A,10 'count':20,24 'first':13 'fixtur':2A 'general':6B 'got':15 'like':3A,17,19,23 'op':22 'pariti':1A 'post':14 'topic':11 'whose':12",
             "private_message": false
           }
         }
@@ -194,8 +194,8 @@
             "name": "how-to",
             "slug": "how-to",
             "locale": null,
-            "created_at": "2026-11-30T19:57:09.50476",
-            "updated_at": "2026-11-30T19:57:09.50476",
+            "created_at": "2026-12-07T05:46:56.208042",
+            "updated_at": "2026-12-07T05:46:56.208042",
             "description": null,
             "target_tag_id": 1,
             "pm_topic_count": 0,
@@ -209,8 +209,8 @@
             "name": "how-to",
             "slug": "how-to",
             "locale": null,
-            "created_at": "2026-11-30T19:57:09.50476",
-            "updated_at": "2026-11-30T19:57:09.50476",
+            "created_at": "2026-12-07T05:46:56.208042",
+            "updated_at": "2026-12-07T05:46:56.208042",
             "description": null,
             "target_tag_id": null,
             "pm_topic_count": 0,
@@ -226,8 +226,8 @@
             "name": "manual",
             "slug": "manual",
             "locale": null,
-            "created_at": "2026-11-30T19:57:09.50476",
-            "updated_at": "2026-11-30T19:57:09.50476",
+            "created_at": "2026-12-07T05:46:56.208042",
+            "updated_at": "2026-12-07T05:46:56.208042",
             "description": null,
             "target_tag_id": null,
             "pm_topic_count": 0,
@@ -241,8 +241,8 @@
             "name": "manual",
             "slug": "manual",
             "locale": null,
-            "created_at": "2026-11-30T19:57:09.50476",
-            "updated_at": "2026-11-30T19:57:09.50476",
+            "created_at": "2026-12-07T05:46:56.208042",
+            "updated_at": "2026-12-07T05:46:56.208042",
             "description": null,
             "target_tag_id": 1,
             "pm_topic_count": 0,
@@ -258,8 +258,8 @@
             "name": "howto",
             "slug": "howto",
             "locale": null,
-            "created_at": "2026-11-30T15:52:43.853801",
-            "updated_at": "2026-11-30T15:52:43.853801",
+            "created_at": "2026-12-07T02:36:59.363956",
+            "updated_at": "2026-12-07T02:36:59.363956",
             "description": null,
             "target_tag_id": null,
             "pm_topic_count": 0,
@@ -273,8 +273,8 @@
             "name": "how-to-guides",
             "slug": "custom-slug",
             "locale": null,
-            "created_at": "2026-11-30T15:52:43.853801",
-            "updated_at": "2026-11-30T19:57:10.771229",
+            "created_at": "2026-12-07T02:36:59.363956",
+            "updated_at": "2026-12-07T05:46:57.413676",
             "description": "Step by *step*, see https://example.com/howto",
             "target_tag_id": null,
             "pm_topic_count": 0,
@@ -296,29 +296,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "3JjyPeS3JN9YUYl6TIL2WbVmSRU=",
-            "created_at": "2026-11-30T19:57:10.066753",
-            "rotated_at": "2026-11-30T19:57:10.065756",
-            "updated_at": "2026-11-30T19:57:10.066753",
+            "auth_token": "2s/0oKC4b89QrZNqJbYVG58ctmY=",
+            "created_at": "2026-12-07T05:46:56.774957",
+            "rotated_at": "2026-12-07T05:46:56.773953",
+            "updated_at": "2026-12-07T05:46:56.774957",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "3JjyPeS3JN9YUYl6TIL2WbVmSRU=",
+            "prev_auth_token": "2s/0oKC4b89QrZNqJbYVG58ctmY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T19:57:10.664071",
+            "seen_at": "2026-12-07T05:46:57.319921",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "3JjyPeS3JN9YUYl6TIL2WbVmSRU=",
-            "created_at": "2026-11-30T19:57:10.066753",
-            "rotated_at": "2026-11-30T19:57:10.065756",
-            "updated_at": "2026-11-30T19:57:10.066753",
+            "auth_token": "2s/0oKC4b89QrZNqJbYVG58ctmY=",
+            "created_at": "2026-12-07T05:46:56.774957",
+            "rotated_at": "2026-12-07T05:46:56.773953",
+            "updated_at": "2026-12-07T05:46:56.774957",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "3JjyPeS3JN9YUYl6TIL2WbVmSRU=",
+            "prev_auth_token": "2s/0oKC4b89QrZNqJbYVG58ctmY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -329,7 +329,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 23,
           "context": null,
@@ -339,10 +339,10 @@
           "topic_id": null,
           "new_value": "how-to-guides",
           "admin_only": true,
-          "created_at": "2026-11-30T19:57:10.713319",
+          "created_at": "2026-12-07T05:46:57.362635",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:57:10.713319",
+          "updated_at": "2026-12-07T05:46:57.362635",
           "category_id": null,
           "custom_type": "renamed_tag",
           "reviewable_id": null,
@@ -390,7 +390,7 @@
     ]
   ],
   "next_ids": {
-    "user_histories": 69
+    "user_histories": 75
   },
   "setup": [
     "INSERT INTO web_hooks (id, payload_url, content_type, last_delivery_status, status, secret, wildcard_web_hook, verify_certificate, active, created_at, updated_at) VALUES (9001, 'http://fixtures.localhost:8099/hook', 1, 1, 1, '', false, true, true, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
@@ -399,7 +399,7 @@
   ],
   "recorded_from": {
     "case": "61898cdfec78939f05382970b0f08a238980de4272e6d72343874809d98a5ee6",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

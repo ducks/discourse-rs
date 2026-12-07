@@ -92,8 +92,8 @@
       "path": "/admin/config/customize/themes.json"
     }
   ],
-  "started_at": "2026-11-30T19:59:58.902611",
-  "transaction_started_at": "2026-11-30T19:59:57.675943",
+  "started_at": "2026-12-07T05:49:34.359006",
+  "transaction_started_at": "2026-12-07T05:49:33.418451",
   "responses": [
     {
       "status": 201,
@@ -102,8 +102,8 @@
           "id": 1,
           "name": "Host",
           "description": null,
-          "created_at": "2026-11-30T19:59:58.919Z",
-          "updated_at": "2026-11-30T19:59:58.919Z",
+          "created_at": "2026-12-07T05:49:34.373Z",
+          "updated_at": "2026-12-07T05:49:34.373Z",
           "component": false,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -199,8 +199,8 @@
           "id": 2,
           "name": "Addon",
           "description": null,
-          "created_at": "2026-11-30T19:59:59.140Z",
-          "updated_at": "2026-11-30T19:59:59.140Z",
+          "created_at": "2026-12-07T05:49:34.668Z",
+          "updated_at": "2026-12-07T05:49:34.668Z",
           "component": true,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -237,8 +237,8 @@
           "id": 2,
           "name": "Addon",
           "description": null,
-          "created_at": "2026-11-30T19:59:59.140Z",
-          "updated_at": "2026-11-30T19:59:59.140Z",
+          "created_at": "2026-12-07T05:49:34.668Z",
+          "updated_at": "2026-12-07T05:49:34.668Z",
           "component": true,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -275,8 +275,8 @@
               "id": 1,
               "name": "Host",
               "description": null,
-              "created_at": "2026-11-30T19:59:58.919Z",
-              "updated_at": "2026-11-30T19:59:58.919Z",
+              "created_at": "2026-12-07T05:49:34.373Z",
+              "updated_at": "2026-12-07T05:49:34.373Z",
               "component": false
             }
           ],
@@ -298,8 +298,8 @@
           "id": 1,
           "name": "Host",
           "description": null,
-          "created_at": "2026-11-30T19:59:58.919Z",
-          "updated_at": "2026-11-30T19:59:58.919Z",
+          "created_at": "2026-12-07T05:49:34.373Z",
+          "updated_at": "2026-12-07T05:49:34.373Z",
           "default": true,
           "component": false,
           "color_scheme_id": null,
@@ -381,8 +381,8 @@
               "id": 2,
               "name": "Addon",
               "description": null,
-              "created_at": "2026-11-30T19:59:59.140Z",
-              "updated_at": "2026-11-30T19:59:59.140Z",
+              "created_at": "2026-12-07T05:49:34.668Z",
+              "updated_at": "2026-12-07T05:49:34.668Z",
               "component": true
             }
           ],
@@ -760,11 +760,32 @@
               "file_path": "locales/he.yml"
             },
             {
+              "name": "buttons",
+              "target": "extra_scss",
+              "value": "@use \"lib/viewport\";\n\n:root {\n  --d-button-border-radius: 6.25rem;\n}\n\n.discourse-no-touch .topic-body .actions .fade-out {\n  transition: none;\n}\n\n.sidebar-new-topic-button__wrapper {\n  &:has(.fk-d-tooltip__trigger) {\n    #create-topic.btn {\n      border-radius: var(--d-button-border-radius) 0 0\n        var(--d-button-border-radius);\n    }\n  }\n}\n\n.discourse-no-touch .btn-default.sidebar-new-topic-button,\n.discourse-no-touch .btn-default,\n.discourse-no-touch .select-kit .select-kit-header.btn-default {\n  background: var(--primary-100);\n\n  .d-icon {\n    color: var(--accent-color);\n  }\n\n  &:focus-visible,\n  &:hover {\n    background: var(--primary-100);\n    color: var(--primary);\n    box-shadow: 0 0 0 4px var(--button-box-shadow);\n\n    .d-icon {\n      color: var(--accent-color);\n    }\n  }\n\n  &:active:not(:hover, :focus) {\n    color: var(--primary);\n    background: var(--tertiary-300);\n    background-image: none;\n\n    .d-icon {\n      color: var(--tertiary-high);\n    }\n  }\n}\n\n.btn-primary,\n.discourse-no-touch .btn-default.ai-new-question-button {\n  background-color: var(--accent-color);\n  color: var(--accent-text-color);\n\n  .d-icon {\n    color: var(--accent-text-color);\n  }\n\n  &:not([disabled]):focus-visible,\n  &:not([disabled]):hover {\n    .discourse-no-touch & {\n      background-color: var(--accent-color);\n      box-shadow: 0 0 0 4px var(--button-box-shadow);\n      color: var(--accent-text-color);\n\n      .d-icon {\n        color: var(--accent-text-color);\n      }\n    }\n  }\n\n  &:active {\n    background: light-dark(\n      oklch(from var(--accent-color) 40% c h),\n      oklch(from var(--accent-color) 50% c h)\n    );\n  }\n\n  &:visited {\n    color: var(--accent-text-color);\n  }\n}\n\n.btn-danger {\n  .discourse-no-touch & {\n    &:not([disabled]):focus-visible,\n    &:not([disabled]):hover {\n      background-color: var(--danger);\n      box-shadow: 0 0 0 4px var(--d-button-danger-bg-color--hover);\n    }\n  }\n}\n\n// DiscoToc plugin\n.d-toc-main,\n.timeline-footer-controls {\n  .btn.timeline-toggle {\n    border-top-right-radius: 8px;\n    border-top-left-radius: 8px;\n    border-bottom-left-radius: 0;\n    border-bottom-right-radius: 0;\n    bottom: var(--main-grid-gap);\n  }\n}\n\n.d-combo-button:hover {\n  border-radius: var(--d-button-border-radius);\n  box-shadow: 0 0 0 4px var(--button-box-shadow);\n\n  button:hover {\n    // remove duplicate shadow from child button\n    box-shadow: none;\n  }\n}\n\n// Solved\n.btn-default.post-action-menu__solved-shared-issue:not(.has-shared-issue) {\n  .d-icon {\n    color: var(--icon-color);\n  }\n}\n",
+              "type_id": 1,
+              "file_path": "stylesheets/buttons.scss"
+            },
+            {
+              "name": "categories-view",
+              "target": "extra_scss",
+              "value": "@use \"lib/viewport\";\n\n.list-container.--categories {\n  .avatar-flair {\n    display: none;\n  }\n}\n\n.categories-and-latest {\n  .category-list {\n    border-collapse: separate;\n\n    .category-list {\n      // when category nesting is set to 3\n      grid-column: 1/-1;\n      border: none;\n      margin: 0;\n\n      tbody {\n        padding: 0;\n      }\n    }\n\n    th.topics,\n    .category-logo {\n      display: none;\n    }\n\n    thead tr th {\n      font-size: var(--font-up-1-rem);\n      font-weight: bold;\n    }\n\n    tbody {\n      display: flex;\n      flex-direction: column;\n      gap: 1em;\n      padding-top: 1em;\n      border: 0;\n    }\n\n    tbody tr {\n      display: grid;\n      grid-template-columns: 1fr auto;\n      gap: var(--space-4);\n      padding: var(--space-4) var(--space-6);\n      border: 1px solid var(--primary-300);\n      border-radius: var(--d-border-radius-large);\n      box-shadow: 0 0 12px 1px var(--topic-card-shadow);\n    }\n\n    td.category {\n      display: contents;\n      border-top-left-radius: var(--d-border-radius-large);\n      border-bottom-left-radius: var(--d-border-radius-large);\n      border-width: 2px;\n      padding: 1em 1.5rem;\n    }\n\n    tbody h3 {\n      grid-column: 1;\n      grid-row: 1;\n      padding: 0;\n      font-size: var(--font-up-1-rem);\n\n      .category-name {\n        display: flex;\n        align-self: center;\n      }\n\n      .badge-category {\n        gap: 0.25em;\n        align-items: center;\n        font-size: var(--font-up-1-rem);\n\n        .d-icon:first-of-type:not([class*=\"d-icon-lock\"]),\n        &.--style-square::before,\n        &.--style-emoji .emoji {\n          width: 1.25em;\n          height: 1.25em;\n          margin-right: 0.25em;\n        }\n\n        &.--style-square::before {\n          border-radius: 6px;\n        }\n      }\n\n      [class*=\"d-icon-lock\"] {\n        order: 1;\n      }\n    }\n\n    .topics {\n      grid-column: 2;\n      grid-row: 1;\n      width: auto;\n      padding: 0;\n      display: flex;\n      align-items: center;\n      justify-content: end;\n    }\n\n    .category-description {\n      grid-column: 1 / -1;\n      padding: 0;\n      margin: 0;\n      font-size: var(--font-down-1-rem);\n    }\n\n    .subcategories {\n      grid-column: 1 / -1;\n      gap: 0.25em 0.5em;\n      padding: 0;\n      margin: 0;\n\n      .badge-category__wrapper {\n        background-color: var(--badge-category-bg);\n        padding: 0.25em 0.5rem;\n        border-radius: var(--d-border-radius);\n      }\n\n      .badge-category__name {\n        color: var(--badge-category-text);\n      }\n\n      .badge-category.--style-square::before {\n        border-radius: 3px;\n      }\n    }\n  }\n\n  .latest-topic-list {\n    .table-heading {\n      border: 0;\n      font-size: var(--font-up-1-rem);\n      font-weight: bold;\n    }\n\n    &-item {\n      display: grid;\n      grid-template-columns: min-content min-content auto min-content;\n      grid-template-areas:\n        \"creator title title status\"\n        \". category activity activity\";\n      column-gap: 0.75rem;\n      row-gap: 0.5rem;\n      background: var(--d-content-background);\n      box-shadow: 0 0 12px 1px var(--topic-card-shadow);\n      text-overflow: ellipsis;\n      padding: 0.75em 1rem;\n      border: 1px solid var(--primary-300);\n      border-radius: var(--d-border-radius-large);\n      margin-top: 1em;\n    }\n\n    .main-link,\n    .topic-stats {\n      display: contents;\n    }\n\n    .top-row {\n      grid-area: title;\n    }\n\n    .bottom-row {\n      grid-area: category;\n\n      .discourse-tags {\n        display: none;\n      }\n    }\n\n    .badge-category__wrapper {\n      border-radius: var(--d-border-radius);\n      padding: 0.25em 0.5rem;\n      background-color: var(--badge-category-bg);\n\n      @include viewport.until(md) {\n        padding: 0.25em 0.5rem;\n        font-size: var(--font-down-2);\n      }\n\n      .badge-category__name {\n        color: var(--badge-category-text);\n      }\n    }\n\n    .topic-list-data {\n      grid-area: likes-replies;\n    }\n\n    .num.posts-map {\n      display: none;\n    }\n\n    .topic-last-activity {\n      grid-area: activity;\n      display: flex;\n      align-items: center;\n      text-align: left;\n      font-size: var(--font-down-1-rem);\n\n      &::before {\n        content: \"\";\n        display: inline-block;\n        width: 0.25em;\n        height: 0.25em;\n        background-color: var(--primary-500);\n        border-radius: 100%;\n        margin-right: 0.5em;\n      }\n    }\n\n    .topic-poster {\n      grid-area: creator;\n      width: auto;\n      align-self: flex-start;\n\n      .avatar {\n        height: 24px;\n        width: 24px;\n        border-radius: var(--d-border-radius-small);\n      }\n    }\n  }\n}\n\n@include viewport.until(sm) {\n  .category-list.with-topics {\n    margin-inline: 1rem;\n\n    .num.posts,\n    .category-topics-count,\n    .category-logo {\n      display: none;\n    }\n\n    .category-list {\n      &-item {\n        padding-top: 0;\n        padding-bottom: 0;\n        border-top: 0 !important;\n        border-bottom: 0 !important;\n      }\n    }\n\n    tbody {\n      display: flex;\n      flex-direction: column;\n\n      tr:first-of-type {\n        order: -2;\n      }\n\n      tr.subcategories-list {\n        order: -1;\n      }\n\n      tr:nth-last-of-type(2) {\n        border-bottom: 0;\n      }\n    }\n\n    th.main-link {\n      padding-top: 0;\n    }\n  }\n}\n\n.category-boxes,\n.category-boxes-with-topics {\n  .category-logo {\n    display: none;\n  }\n\n  h3 {\n    overflow: visible;\n  }\n\n  @include viewport.from(sm) {\n    margin-top: 0;\n  }\n\n  @include viewport.until(md) {\n    padding-inline: 1rem;\n    box-sizing: border-box;\n  }\n\n  .category {\n    border: 0;\n\n    &-box-inner {\n      border-radius: var(--d-border-radius-large);\n      border: 1px solid var(--primary-300);\n      background: var(--d-content-background);\n      box-shadow: 0 0 12px 1px var(--topic-card-shadow);\n\n      &:hover {\n        .discourse-no-touch & {\n          border-color: var(--accent-color);\n          background: var(--d-content-background);\n        }\n      }\n\n      &.selected {\n        box-shadow:\n          0 0 0 2px var(--accent-color),\n          0 0 12px 1px var(--topic-card-shadow);\n      }\n    }\n\n    &-details {\n      display: flex;\n      flex-direction: column;\n      gap: 1rem;\n      height: 100%;\n    }\n\n    &-box-heading {\n      h3 {\n        text-align: left;\n      }\n\n      .badge-category {\n        display: flex;\n        flex-wrap: wrap;\n        align-items: flex-start;\n        gap: 1em;\n        justify-content: space-between;\n        width: 100%;\n\n        &__wrapper {\n          display: flex;\n          overflow: visible;\n        }\n\n        &.--style-square::before {\n          aspect-ratio: 1 / 1;\n          height: auto;\n          width: 13%;\n          border-radius: var(--d-border-radius);\n        }\n\n        &__name {\n          flex-basis: 100%;\n          font-size: var(--font-up-1-rem);\n        }\n\n        .d-icon:not([class*=\"d-icon-lock\"]),\n        img.emoji {\n          aspect-ratio: 1 / 1;\n          height: auto;\n          width: 13%;\n          max-width: 3em;\n        }\n      }\n    }\n\n    .description {\n      text-align: left;\n      margin: 0;\n      font-size: var(--font-down-1-rem);\n    }\n\n    .subcategories {\n      margin-top: auto;\n\n      .subcategory {\n        margin-bottom: 0;\n        font-size: var(--font-down-1);\n      }\n    }\n  }\n}\n\n// theme component: https://github.com/discourse/discourse-minimal-category-boxes\n.custom-category-boxes-container {\n  @include viewport.until(sm) {\n    padding-inline: var(--space-4);\n    box-sizing: border-box;\n  }\n}\n",
+              "type_id": 1,
+              "file_path": "stylesheets/categories-view.scss"
+            },
+            {
               "name": "hr",
               "target": "translations",
               "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nhr:\n  solved: \"Riješeno\"\n  posted: \"objavljeno\"\n  vote_count:\n    one: \"%{count} glas\"\n    few: \"%{count} glasa\"\n    other: \"%{count} glasa\"\n  like_count:\n    one: \"%{count} lajk\"\n    few: \"%{count} lajka\"\n    other: \"%{count} lajkova\"\n  reply_count:\n    one: \"%{count} odgovor\"\n    few: \"%{count} odgovora\"\n    other: \"%{count} odgovora\"\n",
               "type_id": 5,
               "file_path": "locales/hr.yml"
+            },
+            {
+              "name": "chat",
+              "target": "extra_scss",
+              "value": "@use \"lib/viewport\";\n\n.full-page-chat.full-page-chat-sidebar-enabled {\n  border: none;\n}\n\n.c-navbar-container {\n  background-color: var(--d-content-background);\n\n  .full-page-chat & {\n    @include viewport.from(sm) {\n      padding: 0 1.5em;\n    }\n  }\n\n  .chat-drawer.is-collapsed & {\n    background: var(--tertiary-low);\n    opacity: 0.7;\n  }\n}\n\nbody.has-full-page-chat {\n  background-color: var(--background-color);\n\n  #main-outlet-wrapper {\n    @media screen and (width < 87rem) {\n      // ideal width just slightly larger than our xl viewport variable\n      padding-inline: 0;\n    }\n  }\n}\n\n.chat-drawer-container {\n  .is-expanded & {\n    box-shadow: 0 0 0 2px var(--tertiary-medium);\n  }\n\n  .chat-drawer.is-expanded & {\n    border: none;\n  }\n\n  .c-navbar__title {\n    padding-left: 0.33em; // visual alignment for chat index, which does not have a back arrow\n  }\n}\n\n.chat-drawer-outlet-container {\n  z-index: z(\"composer\", \"content\");\n  padding-bottom: 0;\n  right: var(--main-grid-gap);\n\n  &:has(.is-expanded) {\n    z-index: calc(z(\"composer\", \"dropdown\") + 1);\n  }\n\n  &.above-composer {\n    padding-bottom: 0;\n  }\n}\n\n// the below are elements whose z-index needs to be adjusted due to the above change\n.chat-message-actions-container {\n  .has-drawer-chat & {\n    z-index: calc(z(\"composer\", \"dropdown\") + 1);\n  }\n}\n\n.fk-d-menu[data-identifier=\"usercard\"],\n.fk-d-menu[data-identifier=\"chat-message-reaction-users\"] {\n  .has-drawer-chat & {\n    z-index: z(\"modal\", \"dialog\");\n  }\n}\n\n.chat-drawer {\n  .peek-mode-active & {\n    max-width: 90vw;\n  }\n}\n\n.chat-drawer .channels-list-container .chat-channel-row {\n  margin-bottom: var(--spacing-block-xs);\n  font-size: var(--font-up-1);\n  border-bottom: none;\n\n  &:hover {\n    background-color: var(--d-sidebar-active-background);\n  }\n}\n\n.channel-title {\n  font-weight: bold;\n  text-transform: uppercase;\n  font-size: var(--font-down-1);\n}\n\n.chat-composer__wrapper {\n  background: var(--d-content-background);\n}\n\n.chat-message-actions .more-buttons .btn-icon-text {\n  &:hover {\n    background-color: var(--d-selected);\n    box-shadow: none;\n    color: var(--primary);\n  }\n}\n\n.chat-drawer-active.chat-drawer-expanded .chat-composer-dropdown__menu-content {\n  z-index: z(\"modal\", \"dialog\");\n}\n\n.chat-replying-indicator-container {\n  @include viewport.from(sm) {\n    margin-left: calc(0.65em + 0.2rem);\n  }\n}\n",
+              "type_id": 1,
+              "file_path": "stylesheets/chat.scss"
             },
             {
               "name": "hu",
@@ -795,20 +816,6 @@
               "file_path": "locales/it.yml"
             },
             {
-              "name": "buttons",
-              "target": "extra_scss",
-              "value": "@use \"lib/viewport\";\n\n:root {\n  --d-button-border-radius: 6.25rem;\n}\n\n.discourse-no-touch .topic-body .actions .fade-out {\n  transition: none;\n}\n\n.sidebar-new-topic-button__wrapper {\n  &:has(.fk-d-tooltip__trigger) {\n    #create-topic.btn {\n      border-radius: var(--d-button-border-radius) 0 0\n        var(--d-button-border-radius);\n    }\n  }\n}\n\n.discourse-no-touch .btn-default.sidebar-new-topic-button,\n.discourse-no-touch .btn-default,\n.discourse-no-touch .select-kit .select-kit-header.btn-default {\n  background: var(--primary-100);\n\n  .d-icon {\n    color: var(--accent-color);\n  }\n\n  &:focus-visible,\n  &:hover {\n    background: var(--primary-100);\n    color: var(--primary);\n    box-shadow: 0 0 0 4px var(--button-box-shadow);\n\n    .d-icon {\n      color: var(--accent-color);\n    }\n  }\n\n  &:active:not(:hover, :focus) {\n    color: var(--primary);\n    background: var(--tertiary-300);\n    background-image: none;\n\n    .d-icon {\n      color: var(--tertiary-high);\n    }\n  }\n}\n\n.btn-primary,\n.discourse-no-touch .btn-default.ai-new-question-button {\n  background-color: var(--accent-color);\n  color: var(--accent-text-color);\n\n  .d-icon {\n    color: var(--accent-text-color);\n  }\n\n  &:not([disabled]):focus-visible,\n  &:not([disabled]):hover {\n    .discourse-no-touch & {\n      background-color: var(--accent-color);\n      box-shadow: 0 0 0 4px var(--button-box-shadow);\n      color: var(--accent-text-color);\n\n      .d-icon {\n        color: var(--accent-text-color);\n      }\n    }\n  }\n\n  &:active {\n    background: light-dark(\n      oklch(from var(--accent-color) 40% c h),\n      oklch(from var(--accent-color) 50% c h)\n    );\n  }\n\n  &:visited {\n    color: var(--accent-text-color);\n  }\n}\n\n.btn-danger {\n  .discourse-no-touch & {\n    &:not([disabled]):focus-visible,\n    &:not([disabled]):hover {\n      background-color: var(--danger);\n      box-shadow: 0 0 0 4px var(--d-button-danger-bg-color--hover);\n    }\n  }\n}\n\n// DiscoToc plugin\n.d-toc-main,\n.timeline-footer-controls {\n  .btn.timeline-toggle {\n    border-top-right-radius: 8px;\n    border-top-left-radius: 8px;\n    border-bottom-left-radius: 0;\n    border-bottom-right-radius: 0;\n    bottom: var(--main-grid-gap);\n  }\n}\n\n.d-combo-button:hover {\n  border-radius: var(--d-button-border-radius);\n  box-shadow: 0 0 0 4px var(--button-box-shadow);\n\n  button:hover {\n    // remove duplicate shadow from child button\n    box-shadow: none;\n  }\n}\n\n// Solved\n.btn-default.post-action-menu__solved-shared-issue:not(.has-shared-issue) {\n  .d-icon {\n    color: var(--icon-color);\n  }\n}\n",
-              "type_id": 1,
-              "file_path": "stylesheets/buttons.scss"
-            },
-            {
-              "name": "categories-view",
-              "target": "extra_scss",
-              "value": "@use \"lib/viewport\";\n\n.list-container.--categories {\n  .avatar-flair {\n    display: none;\n  }\n}\n\n.categories-and-latest {\n  .category-list {\n    border-collapse: separate;\n\n    .category-list {\n      // when category nesting is set to 3\n      grid-column: 1/-1;\n      border: none;\n      margin: 0;\n\n      tbody {\n        padding: 0;\n      }\n    }\n\n    th.topics,\n    .category-logo {\n      display: none;\n    }\n\n    thead tr th {\n      font-size: var(--font-up-1-rem);\n      font-weight: bold;\n    }\n\n    tbody {\n      display: flex;\n      flex-direction: column;\n      gap: 1em;\n      padding-top: 1em;\n      border: 0;\n    }\n\n    tbody tr {\n      display: grid;\n      grid-template-columns: 1fr auto;\n      gap: var(--space-4);\n      padding: var(--space-4) var(--space-6);\n      border: 1px solid var(--primary-300);\n      border-radius: var(--d-border-radius-large);\n      box-shadow: 0 0 12px 1px var(--topic-card-shadow);\n    }\n\n    td.category {\n      display: contents;\n      border-top-left-radius: var(--d-border-radius-large);\n      border-bottom-left-radius: var(--d-border-radius-large);\n      border-width: 2px;\n      padding: 1em 1.5rem;\n    }\n\n    tbody h3 {\n      grid-column: 1;\n      grid-row: 1;\n      padding: 0;\n      font-size: var(--font-up-1-rem);\n\n      .category-name {\n        display: flex;\n        align-self: center;\n      }\n\n      .badge-category {\n        gap: 0.25em;\n        align-items: center;\n        font-size: var(--font-up-1-rem);\n\n        .d-icon:first-of-type:not([class*=\"d-icon-lock\"]),\n        &.--style-square::before,\n        &.--style-emoji .emoji {\n          width: 1.25em;\n          height: 1.25em;\n          margin-right: 0.25em;\n        }\n\n        &.--style-square::before {\n          border-radius: 6px;\n        }\n      }\n\n      [class*=\"d-icon-lock\"] {\n        order: 1;\n      }\n    }\n\n    .topics {\n      grid-column: 2;\n      grid-row: 1;\n      width: auto;\n      padding: 0;\n      display: flex;\n      align-items: center;\n      justify-content: end;\n    }\n\n    .category-description {\n      grid-column: 1 / -1;\n      padding: 0;\n      margin: 0;\n      font-size: var(--font-down-1-rem);\n    }\n\n    .subcategories {\n      grid-column: 1 / -1;\n      gap: 0.25em 0.5em;\n      padding: 0;\n      margin: 0;\n\n      .badge-category__wrapper {\n        background-color: var(--badge-category-bg);\n        padding: 0.25em 0.5rem;\n        border-radius: var(--d-border-radius);\n      }\n\n      .badge-category__name {\n        color: var(--badge-category-text);\n      }\n\n      .badge-category.--style-square::before {\n        border-radius: 3px;\n      }\n    }\n  }\n\n  .latest-topic-list {\n    .table-heading {\n      border: 0;\n      font-size: var(--font-up-1-rem);\n      font-weight: bold;\n    }\n\n    &-item {\n      display: grid;\n      grid-template-columns: min-content min-content auto min-content;\n      grid-template-areas:\n        \"creator title title status\"\n        \". category activity activity\";\n      column-gap: 0.75rem;\n      row-gap: 0.5rem;\n      background: var(--d-content-background);\n      box-shadow: 0 0 12px 1px var(--topic-card-shadow);\n      text-overflow: ellipsis;\n      padding: 0.75em 1rem;\n      border: 1px solid var(--primary-300);\n      border-radius: var(--d-border-radius-large);\n      margin-top: 1em;\n    }\n\n    .main-link,\n    .topic-stats {\n      display: contents;\n    }\n\n    .top-row {\n      grid-area: title;\n    }\n\n    .bottom-row {\n      grid-area: category;\n\n      .discourse-tags {\n        display: none;\n      }\n    }\n\n    .badge-category__wrapper {\n      border-radius: var(--d-border-radius);\n      padding: 0.25em 0.5rem;\n      background-color: var(--badge-category-bg);\n\n      @include viewport.until(md) {\n        padding: 0.25em 0.5rem;\n        font-size: var(--font-down-2);\n      }\n\n      .badge-category__name {\n        color: var(--badge-category-text);\n      }\n    }\n\n    .topic-list-data {\n      grid-area: likes-replies;\n    }\n\n    .num.posts-map {\n      display: none;\n    }\n\n    .topic-last-activity {\n      grid-area: activity;\n      display: flex;\n      align-items: center;\n      text-align: left;\n      font-size: var(--font-down-1-rem);\n\n      &::before {\n        content: \"\";\n        display: inline-block;\n        width: 0.25em;\n        height: 0.25em;\n        background-color: var(--primary-500);\n        border-radius: 100%;\n        margin-right: 0.5em;\n      }\n    }\n\n    .topic-poster {\n      grid-area: creator;\n      width: auto;\n      align-self: flex-start;\n\n      .avatar {\n        height: 24px;\n        width: 24px;\n        border-radius: var(--d-border-radius-small);\n      }\n    }\n  }\n}\n\n@include viewport.until(sm) {\n  .category-list.with-topics {\n    margin-inline: 1rem;\n\n    .num.posts,\n    .category-topics-count,\n    .category-logo {\n      display: none;\n    }\n\n    .category-list {\n      &-item {\n        padding-top: 0;\n        padding-bottom: 0;\n        border-top: 0 !important;\n        border-bottom: 0 !important;\n      }\n    }\n\n    tbody {\n      display: flex;\n      flex-direction: column;\n\n      tr:first-of-type {\n        order: -2;\n      }\n\n      tr.subcategories-list {\n        order: -1;\n      }\n\n      tr:nth-last-of-type(2) {\n        border-bottom: 0;\n      }\n    }\n\n    th.main-link {\n      padding-top: 0;\n    }\n  }\n}\n\n.category-boxes,\n.category-boxes-with-topics {\n  .category-logo {\n    display: none;\n  }\n\n  h3 {\n    overflow: visible;\n  }\n\n  @include viewport.from(sm) {\n    margin-top: 0;\n  }\n\n  @include viewport.until(md) {\n    padding-inline: 1rem;\n    box-sizing: border-box;\n  }\n\n  .category {\n    border: 0;\n\n    &-box-inner {\n      border-radius: var(--d-border-radius-large);\n      border: 1px solid var(--primary-300);\n      background: var(--d-content-background);\n      box-shadow: 0 0 12px 1px var(--topic-card-shadow);\n\n      &:hover {\n        .discourse-no-touch & {\n          border-color: var(--accent-color);\n          background: var(--d-content-background);\n        }\n      }\n\n      &.selected {\n        box-shadow:\n          0 0 0 2px var(--accent-color),\n          0 0 12px 1px var(--topic-card-shadow);\n      }\n    }\n\n    &-details {\n      display: flex;\n      flex-direction: column;\n      gap: 1rem;\n      height: 100%;\n    }\n\n    &-box-heading {\n      h3 {\n        text-align: left;\n      }\n\n      .badge-category {\n        display: flex;\n        flex-wrap: wrap;\n        align-items: flex-start;\n        gap: 1em;\n        justify-content: space-between;\n        width: 100%;\n\n        &__wrapper {\n          display: flex;\n          overflow: visible;\n        }\n\n        &.--style-square::before {\n          aspect-ratio: 1 / 1;\n          height: auto;\n          width: 13%;\n          border-radius: var(--d-border-radius);\n        }\n\n        &__name {\n          flex-basis: 100%;\n          font-size: var(--font-up-1-rem);\n        }\n\n        .d-icon:not([class*=\"d-icon-lock\"]),\n        img.emoji {\n          aspect-ratio: 1 / 1;\n          height: auto;\n          width: 13%;\n          max-width: 3em;\n        }\n      }\n    }\n\n    .description {\n      text-align: left;\n      margin: 0;\n      font-size: var(--font-down-1-rem);\n    }\n\n    .subcategories {\n      margin-top: auto;\n\n      .subcategory {\n        margin-bottom: 0;\n        font-size: var(--font-down-1);\n      }\n    }\n  }\n}\n\n// theme component: https://github.com/discourse/discourse-minimal-category-boxes\n.custom-category-boxes-container {\n  @include viewport.until(sm) {\n    padding-inline: var(--space-4);\n    box-sizing: border-box;\n  }\n}\n",
-              "type_id": 1,
-              "file_path": "stylesheets/categories-view.scss"
-            },
-            {
               "name": "ja",
               "target": "translations",
               "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nja:\n  solved: \"解決済み\"\n  unsolved: \"未解決\"\n  posted: \"投稿しました\"\n  by_username: \"作成者: @%{username}\"\n  replied: \"返信済み\"\n  vote_count:\n    other: \"%{count} 票\"\n  like_count:\n    other: \"「いいね！」 %{count}\"\n  reply_count:\n    other: \"返信: %{count} 件\"\n  theme_metadata:\n    description: \"Discourse サイトのすぐに使用できるエクスペリエンスを向上させる、シンプルで美しいテーマ\"\n",
@@ -816,11 +823,11 @@
               "file_path": "locales/ja.yml"
             },
             {
-              "name": "chat",
+              "name": "color-choice",
               "target": "extra_scss",
-              "value": "@use \"lib/viewport\";\n\n.full-page-chat.full-page-chat-sidebar-enabled {\n  border: none;\n}\n\n.c-navbar-container {\n  background-color: var(--d-content-background);\n\n  .full-page-chat & {\n    @include viewport.from(sm) {\n      padding: 0 1.5em;\n    }\n  }\n\n  .chat-drawer.is-collapsed & {\n    background: var(--tertiary-low);\n    opacity: 0.7;\n  }\n}\n\nbody.has-full-page-chat {\n  background-color: var(--background-color);\n\n  #main-outlet-wrapper {\n    @media screen and (width < 87rem) {\n      // ideal width just slightly larger than our xl viewport variable\n      padding-inline: 0;\n    }\n  }\n}\n\n.chat-drawer-container {\n  .is-expanded & {\n    box-shadow: 0 0 0 2px var(--tertiary-medium);\n  }\n\n  .chat-drawer.is-expanded & {\n    border: none;\n  }\n\n  .c-navbar__title {\n    padding-left: 0.33em; // visual alignment for chat index, which does not have a back arrow\n  }\n}\n\n.chat-drawer-outlet-container {\n  z-index: z(\"composer\", \"content\");\n  padding-bottom: 0;\n  right: var(--main-grid-gap);\n\n  &:has(.is-expanded) {\n    z-index: calc(z(\"composer\", \"dropdown\") + 1);\n  }\n\n  &.above-composer {\n    padding-bottom: 0;\n  }\n}\n\n// the below are elements whose z-index needs to be adjusted due to the above change\n.chat-message-actions-container {\n  .has-drawer-chat & {\n    z-index: calc(z(\"composer\", \"dropdown\") + 1);\n  }\n}\n\n.fk-d-menu[data-identifier=\"usercard\"],\n.fk-d-menu[data-identifier=\"chat-message-reaction-users\"] {\n  .has-drawer-chat & {\n    z-index: z(\"modal\", \"dialog\");\n  }\n}\n\n.chat-drawer {\n  .peek-mode-active & {\n    max-width: 90vw;\n  }\n}\n\n.chat-drawer .channels-list-container .chat-channel-row {\n  margin-bottom: var(--spacing-block-xs);\n  font-size: var(--font-up-1);\n  border-bottom: none;\n\n  &:hover {\n    background-color: var(--d-sidebar-active-background);\n  }\n}\n\n.channel-title {\n  font-weight: bold;\n  text-transform: uppercase;\n  font-size: var(--font-down-1);\n}\n\n.chat-composer__wrapper {\n  background: var(--d-content-background);\n}\n\n.chat-message-actions .more-buttons .btn-icon-text {\n  &:hover {\n    background-color: var(--d-selected);\n    box-shadow: none;\n    color: var(--primary);\n  }\n}\n\n.chat-drawer-active.chat-drawer-expanded .chat-composer-dropdown__menu-content {\n  z-index: z(\"modal\", \"dialog\");\n}\n\n.chat-replying-indicator-container {\n  @include viewport.from(sm) {\n    margin-left: calc(0.65em + 0.2rem);\n  }\n}\n",
+              "value": ".user-color-palette-menu {\n  &__item .btn-icon-text.btn-flat {\n    background-color: var(--d-content-background);\n    width: 100%;\n    justify-content: flex-start;\n  }\n\n  &__item .btn-icon-text.btn-flat:hover {\n    background-color: var(--d-selected);\n    box-shadow: none;\n    color: var(--primary);\n  }\n\n  &__item .btn-icon-text.btn-flat:hover svg {\n    color: var(--icon-color);\n  }\n\n  &__item .btn-icon-text.btn-flat svg {\n    color: var(--icon-color);\n  }\n\n  &__item-choice.active.btn-icon-text.btn-flat {\n    background-color: var(--d-selected);\n  }\n}\n\n.user-color-palette-content .fk-d-menu__inner-content {\n  border: none;\n}\n",
               "type_id": 1,
-              "file_path": "stylesheets/chat.scss"
+              "file_path": "stylesheets/color-choice.scss"
             },
             {
               "name": "ko",
@@ -837,6 +844,20 @@
               "file_path": "locales/lt.yml"
             },
             {
+              "name": "sk",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsk:\n  solved: \"Vyriešené\"\n  posted: \"zverejnené\"\n  by_username: \"od @%{username}\"\n  vote_count:\n    one: \"%{count} hlas\"\n    few: \"%{count} hlasy\"\n    many: \"%{count} hlasy\"\n    other: \"%{count} hlasy\"\n  like_count:\n    one: \"%{count} lajk\"\n    few: \"%{count} lajkov\"\n    many: \"%{count} lajky\"\n    other: \"%{count} lajky\"\n  reply_count:\n    one: \"%{count} odpoveď\"\n    few: \"%{count} odpovede\"\n    many: \"%{count} odpovedí\"\n    other: \"%{count} odpovedí\"\n  theme_metadata:\n    description: \"Jednoduchá a krásna téma, ktorá zlepšuje používateľské prostredie stránok Discourse.\"\n",
+              "type_id": 5,
+              "file_path": "locales/sk.yml"
+            },
+            {
+              "name": "compatibility",
+              "target": "extra_scss",
+              "value": "@use \"lib/viewport\";\n\n.custom-homepage-columns {\n  .header-wrapper {\n    @include viewport.from(lg) {\n      margin-bottom: 1.25em;\n    }\n  }\n\n  .topic-list .topic-list-item {\n    height: auto;\n\n    &:nth-child(odd) {\n      background: var(--topic-list-item-background-color);\n    }\n  }\n}\n\n.b-header {\n  .nav-pills > li > a:hover {\n    .discourse-no-touch & {\n      color: var(--secondary);\n    }\n  }\n\n  .nav-pills > li > a:hover::after {\n    .discourse-no-touch & {\n      background: var(--secondary);\n    }\n  }\n}\n\n// theme component: https://github.com/discourse/discourse-minimal-category-boxes\n.custom-category-boxes-container {\n  @include viewport.until(sm) {\n    padding-inline: var(--space-4);\n    box-sizing: border-box;\n  }\n}\n\n@include viewport.from(md) {\n  #main-outlet {\n    div[class^=\"category-title-header\"] {\n      width: calc(100% - (2 * var(--space-4)));\n      border-radius: var(--d-border-radius-large);\n      max-width: calc(1000px - 3rem) !important;\n    }\n\n    .list-container div[class^=\"category-title-header\"] {\n      width: 100%;\n    }\n  }\n}\n\n// livestream plugin: https://github.com/discourse/discourse-livestream\n.livestream-topic.chat-enabled.archetype-regular {\n  #custom-chat-container {\n    margin-left: 0;\n    border-top-left-radius: var(--d-border-radius-large);\n    border-top-right-radius: var(--d-border-radius-large);\n    border: 0;\n  }\n\n  .container.posts {\n    grid-template-columns: auto auto;\n  }\n}\n\n// TC: Blog Style\nbody:not(.d-toc-installed).blog-post .container.posts,\nbody.d-toc-installed.blog-post .container.posts {\n  grid-template-columns: var(--blog-width) 0;\n}\n",
+              "type_id": 1,
+              "file_path": "stylesheets/compatibility.scss"
+            },
+            {
               "name": "lv",
               "target": "translations",
               "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nlv:\n  posted: \"ierakstīts\"\n  reply_count:\n    zero: \"%{count} atbildes\"\n    one: \"%{count} atbilde\"\n    other: \"%{count} atbildes\"\n",
@@ -851,60 +872,11 @@
               "file_path": "locales/nb_NO.yml"
             },
             {
-              "name": "sv",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsv:\n  solved: \"Löst\"\n  posted: \"publicerade\"\n  by_username: \"av @%{username}\"\n  vote_count:\n    one: \"%{count} röst\"\n    other: \"%{count} röster\"\n  like_count:\n    one: \"%{count} gillning\"\n    other: \"%{count} gillningar\"\n  reply_count:\n    one: \"%{count} svar\"\n    other: \"%{count} svar\"\n",
-              "type_id": 5,
-              "file_path": "locales/sv.yml"
-            },
-            {
               "name": "nl",
               "target": "translations",
               "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nnl:\n  solved: \"Opgelost\"\n  unsolved: \"Onopgelost\"\n  posted: \"geplaatst\"\n  by_username: \"van @%{username}\"\n  replied: \"beantwoord\"\n  vote_count:\n    one: \"%{count} stem\"\n    other: \"%{count} stemmen\"\n  like_count:\n    one: \"%{count} like\"\n    other: \"%{count} likes\"\n  reply_count:\n    one: \"%{count} antwoord\"\n    other: \"%{count} antwoorden\"\n  theme_metadata:\n    description: \"Een eenvoudig, mooi thema dat de out-of-the-box ervaring voor Discourse-sites verbetert.\"\n",
               "type_id": 5,
               "file_path": "locales/nl.yml"
-            },
-            {
-              "name": "color-choice",
-              "target": "extra_scss",
-              "value": ".user-color-palette-menu {\n  &__item .btn-icon-text.btn-flat {\n    background-color: var(--d-content-background);\n    width: 100%;\n    justify-content: flex-start;\n  }\n\n  &__item .btn-icon-text.btn-flat:hover {\n    background-color: var(--d-selected);\n    box-shadow: none;\n    color: var(--primary);\n  }\n\n  &__item .btn-icon-text.btn-flat:hover svg {\n    color: var(--icon-color);\n  }\n\n  &__item .btn-icon-text.btn-flat svg {\n    color: var(--icon-color);\n  }\n\n  &__item-choice.active.btn-icon-text.btn-flat {\n    background-color: var(--d-selected);\n  }\n}\n\n.user-color-palette-content .fk-d-menu__inner-content {\n  border: none;\n}\n",
-              "type_id": 1,
-              "file_path": "stylesheets/color-choice.scss"
-            },
-            {
-              "name": "pl_PL",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npl_PL:\n  solved: \"Rozwiązany\"\n  unsolved: \"Nierozwiązano\"\n  posted: \"wysłano\"\n  by_username: \"przez @%{username}\"\n  replied: \"odpowiedziano\"\n  vote_count:\n    one: \"%{count} głos\"\n    few: \"%{count} głosy\"\n    many: \"%{count} głosy\"\n    other: \"%{count} głosy\"\n  like_count:\n    one: \"%{count} polubienie\"\n    few: \"%{count} polubienia\"\n    many: \"%{count} polubień\"\n    other: \"%{count} polubień\"\n  reply_count:\n    one: \"%{count} odpowiedź\"\n    few: \"%{count} odpowiedzi\"\n    many: \"%{count} odpowiedzi\"\n    other: \"%{count} odpowiedzi\"\n  theme_metadata:\n    description: \"Prosty, piękny motyw, który od razu po zainstalowaniu poprawia komfort korzystania ze stron Discourse.\"\n    settings:\n      topic_card_high_context:\n        description: \"Po włączeniu wyświetla dodatkowy kontekst na kartach tematów, w tym tagi, fragmenty, status rozwiązania, przypisanych użytkowników i liczbę głosów\"\n",
-              "type_id": 5,
-              "file_path": "locales/pl_PL.yml"
-            },
-            {
-              "name": "pt",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npt:\n  solved: \"Resolvido\"\n  posted: \"publicou\"\n  vote_count:\n    one: \"%{count} voto\"\n    other: \"%{count} votos\"\n  like_count:\n    one: \"%{count} curtiu\"\n    other: \"%{count} curtiram\"\n  reply_count:\n    one: \"%{count} resposta\"\n    other: \"%{count} respostas\"\n",
-              "type_id": 5,
-              "file_path": "locales/pt.yml"
-            },
-            {
-              "name": "compatibility",
-              "target": "extra_scss",
-              "value": "@use \"lib/viewport\";\n\n.custom-homepage-columns {\n  .header-wrapper {\n    @include viewport.from(lg) {\n      margin-bottom: 1.25em;\n    }\n  }\n\n  .topic-list .topic-list-item {\n    height: auto;\n\n    &:nth-child(odd) {\n      background: var(--topic-list-item-background-color);\n    }\n  }\n}\n\n.b-header {\n  .nav-pills > li > a:hover {\n    .discourse-no-touch & {\n      color: var(--secondary);\n    }\n  }\n\n  .nav-pills > li > a:hover::after {\n    .discourse-no-touch & {\n      background: var(--secondary);\n    }\n  }\n}\n\n// theme component: https://github.com/discourse/discourse-minimal-category-boxes\n.custom-category-boxes-container {\n  @include viewport.until(sm) {\n    padding-inline: var(--space-4);\n    box-sizing: border-box;\n  }\n}\n\n@include viewport.from(md) {\n  #main-outlet {\n    div[class^=\"category-title-header\"] {\n      width: calc(100% - (2 * var(--space-4)));\n      border-radius: var(--d-border-radius-large);\n      max-width: calc(1000px - 3rem) !important;\n    }\n\n    .list-container div[class^=\"category-title-header\"] {\n      width: 100%;\n    }\n  }\n}\n\n// livestream plugin: https://github.com/discourse/discourse-livestream\n.livestream-topic.chat-enabled.archetype-regular {\n  #custom-chat-container {\n    margin-left: 0;\n    border-top-left-radius: var(--d-border-radius-large);\n    border-top-right-radius: var(--d-border-radius-large);\n    border: 0;\n  }\n\n  .container.posts {\n    grid-template-columns: auto auto;\n  }\n}\n\n// TC: Blog Style\nbody:not(.d-toc-installed).blog-post .container.posts,\nbody.d-toc-installed.blog-post .container.posts {\n  grid-template-columns: var(--blog-width) 0;\n}\n",
-              "type_id": 1,
-              "file_path": "stylesheets/compatibility.scss"
-            },
-            {
-              "name": "pt_BR",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npt_BR:\n  solved: \"Resolvido\"\n  unsolved: \"Não resolvido\"\n  posted: \"postou\"\n  by_username: \"por @%{username}\"\n  replied: \"respondeu\"\n  vote_count:\n    one: \"%{count} voto\"\n    other: \"%{count} votos\"\n  like_count:\n    one: \"%{count} curtida\"\n    other: \"%{count} curtidas\"\n  reply_count:\n    one: \"%{count} resposta\"\n    other: \"%{count} respostas\"\n  theme_metadata:\n    description: \"Um tema simples e elegante que melhora a experiência pronta para uso dos sites do Discourse.\"\n",
-              "type_id": 5,
-              "file_path": "locales/pt_BR.yml"
-            },
-            {
-              "name": "ro",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nro:\n  solved: \"Rezolvat\"\n  posted: \"postat\"\n  by_username: \"de @%{username}\"\n  vote_count:\n    one: \"%{count} vot\"\n    few: \"%{count} voturi\"\n    other: \"%{count} voturi\"\n  reply_count:\n    one: \"%{count} răspuns\"\n    few: \"%{count} răspunsuri\"\n    other: \"%{count} de răspunsuri\"\n  theme_metadata:\n    description: \"O temă simplă și frumoasă care îmbunătățește experiența de utilizare pentru site-urile Discourse.\"\n",
-              "type_id": 5,
-              "file_path": "locales/ro.yml"
             },
             {
               "name": "composer-peek-mode",
@@ -921,23 +893,9 @@
               "file_path": "stylesheets/composer.scss"
             },
             {
-              "name": "ru",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nru:\n  solved: \"Решённые\"\n  unsolved: \"Нерешенные\"\n  posted: \"отправлено\"\n  by_username: \"от @%{username}\"\n  replied: \"ответил\"\n  vote_count:\n    one: \"%{count} голос\"\n    few: \"%{count} голоса\"\n    many: \"%{count} голосов\"\n    other: \"%{count} голосов\"\n  like_count:\n    one: \"%{count} лайк\"\n    few: \"%{count} лайка\"\n    many: \"%{count} лайков\"\n    other: \"%{count} лайков\"\n  reply_count:\n    one: \"%{count} ответ\"\n    few: \"%{count} ответа\"\n    many: \"%{count} ответов\"\n    other: \"%{count} ответа\"\n  theme_metadata:\n    description: \"Простая и красивая тема, которая улучшает работу сайтов с Discourse сразу после установки.\"\n    settings:\n      topic_card_high_context:\n        description: \"Показывать на карточках тем дополнительную информацию: теги, выдержки из сообщений, статус решения, назначенных пользователей и число голосов\"\n",
-              "type_id": 5,
-              "file_path": "locales/ru.yml"
-            },
-            {
-              "name": "sk",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsk:\n  solved: \"Vyriešené\"\n  posted: \"zverejnené\"\n  by_username: \"od @%{username}\"\n  vote_count:\n    one: \"%{count} hlas\"\n    few: \"%{count} hlasy\"\n    many: \"%{count} hlasy\"\n    other: \"%{count} hlasy\"\n  like_count:\n    one: \"%{count} lajk\"\n    few: \"%{count} lajkov\"\n    many: \"%{count} lajky\"\n    other: \"%{count} lajky\"\n  reply_count:\n    one: \"%{count} odpoveď\"\n    few: \"%{count} odpovede\"\n    many: \"%{count} odpovedí\"\n    other: \"%{count} odpovedí\"\n  theme_metadata:\n    description: \"Jednoduchá a krásna téma, ktorá zlepšuje používateľské prostredie stránok Discourse.\"\n",
-              "type_id": 5,
-              "file_path": "locales/sk.yml"
-            },
-            {
               "name": "desktop-full-width",
               "target": "extra_scss",
-              "value": "@use \"lib/viewport\";\n\n// Full width layout. Ported from the Discourse Full Width theme component here\n// https://meta.discourse.org/t/discourse-full-width-component/292496, which we\n// intend to move into core over time.\n//\n// We are copying this here so we can continue to iterate on Horizon with full\n// width without having to include the theme component as a dependency, we\n// need to remove this once full width is in core.\n\n$sidebar-width: 17em;\n\n.wrap {\n  max-width: unset; // undoing core default\n}\n\n.d-header #site-logo {\n  // this prevents the logo from shifting header content\n  // when the sidebar is opened\n  max-height: 100%;\n  max-width: 100%;\n  object-fit: contain; // contains logo without squishing/stretching\n\n  // allows some flexibility for wide logos\n  body:not(.has-sidebar-page) & {\n    max-width: unset;\n\n    @include viewport.until(sm) {\n      max-width: 25vw;\n    }\n  }\n}\n\n.d-header #site-text-logo {\n  font-size: clamp(var(--font-0), 2.5vw, var(--font-up-1));\n\n  .has-sidebar-page & {\n    white-space: wrap;\n    line-height: var(--line-height-medium);\n\n    @include line-clamp(2);\n  }\n}\n\n#main-outlet-wrapper {\n  body.has-sidebar-page & {\n    .sidebar-wrapper {\n      width: var(--d-sidebar-width);\n    }\n  }\n\n  body.has-full-page-chat & {\n    gap: 0;\n  }\n\n  .sidebar-wrapper {\n    width: 100%; // safari has issues without this\n  }\n\n  #main-outlet {\n    margin: 0 auto;\n    max-width: var(--d-max-width);\n    width: 100%;\n\n    body.has-full-page-chat & {\n      max-width: unset;\n    }\n  }\n}\n\n.has-full-page-chat:not(.discourse-sidebar) .full-page-chat {\n  border: none;\n}\n\n#main-outlet > .regular {\n  max-width: var(--d-max-width);\n  margin: 0 auto;\n\n  body.has-sidebar-page & {\n    margin: 0 auto;\n  }\n}\n\n.d-header .title:not(.title--minimized) {\n  // allowing overflow here isn't always ideal\n  // but works well enough most of the time\n  overflow: visible;\n}\n\n.d-header {\n  > .wrap {\n    .contents {\n      display: grid;\n      grid-template-areas: \"logo lspace extra-info rspace panel\";\n      grid-template-columns:\n        minmax(auto, 1fr)\n        auto\n        minmax(0, calc(var(--d-max-width)))\n        auto\n        minmax(auto, 1fr);\n\n      .d-header .title {\n        min-width: auto;\n      }\n\n      .has-sidebar-page & {\n        // at wide widths, when 1fr > 0\n        // we want the panel to be the same width as the sidebar\n        // this way we can get more accurate centering\n        grid-template-columns:\n          calc(var(--d-sidebar-width) - 11px) // 11px is wrap padding\n          1fr\n          minmax(0, calc(var(--d-max-width)))\n          1fr\n          minmax(0, calc(var(--d-sidebar-width) - 11px));\n        gap: 1em;\n\n        // at narrower widths, when 1fr = 0\n        // we can center without matching the sidebar's width\n        // which allows the title to take up the remaining width\n        @media screen and (width <= 1400px) {\n          grid-template-columns:\n            calc(var(--d-sidebar-width) - 11px)\n            1fr\n            minmax(0, calc(var(--d-max-width)))\n            1fr\n            auto;\n        }\n\n        @media screen and (width <= 1000px) {\n          gap: 0.5em;\n        }\n      }\n    }\n  }\n\n  .header-sidebar-toggle {\n    grid-area: logo;\n  }\n\n  .before-header-panel-outlet {\n    grid-area: extra-info;\n  }\n\n  .home-logo-wrapper-outlet {\n    grid-area: logo;\n    margin-left: 3.7em; // 2.7em hamburger width + 1em for margin\n    margin-right: 0.725em;\n    display: flex;\n    overflow: visible;\n\n    .title {\n      flex: 1 1 auto;\n    }\n  }\n\n  .panel {\n    grid-area: panel;\n  }\n}\n\n.extra-info-wrapper {\n  grid-area: extra-info;\n  max-width: var(--d-max-width);\n  width: 100%;\n  box-sizing: border-box;\n  padding: 0;\n}\n\n.header-search--enabled .floating-search-input-wrapper {\n  grid-area: extra-info;\n\n  @include viewport.until(md) {\n    grid-area: rspace;\n  }\n\n  @include viewport.until(sm) {\n    display: none;\n  }\n}\n\nbody.has-sidebar-page {\n  .wrap {\n    max-width: unset; // undoing core default\n  }\n\n  .extra-info-wrapper {\n    padding: 0;\n  }\n\n  @media screen and (width >= calc($reply-area-max-width + ($sidebar-width * 2))) {\n    #reply-control.show-preview {\n      margin-left: auto;\n      margin-right: auto;\n    }\n\n    .sidebar-container {\n      height: auto;\n    }\n  }\n\n  @media screen and (width <= calc($reply-area-max-width + ($sidebar-width * 2))) and (width >= calc($reply-area-max-width + calc($sidebar-width / 2))) {\n    #reply-control.show-preview:not(.fullscreen) {\n      margin-left: $sidebar-width;\n      width: auto;\n\n      // overruling new core composer changes\n      max-width: $reply-area-max-width;\n      transform: none;\n    }\n\n    .sidebar-container {\n      height: auto;\n    }\n  }\n\n  // overruling new core composer changes\n  @media screen and (min-width: $reply-area-max-width) {\n    #reply-control.show-preview:not(.fullscreen) {\n      max-width: $reply-area-max-width;\n      transform: none;\n    }\n  }\n}\n\nbody.sidebar-animate {\n  #main-outlet-wrapper {\n    transition: none;\n  }\n\n  .d-header-wrap .wrap {\n    transition: none;\n  }\n}\n\n.d-header-icons {\n  display: flex;\n}\n\n.rtl {\n  .d-header .title {\n    margin-right: 3.7em; // 2.7em hamburger width + 1em for margin\n    margin-left: 0.725em;\n  }\n}\n\n// provides some extra space for login buttons\n@media screen and (width >= 1400px) {\n  .anon {\n    .d-header .panel {\n      grid-column-start: -4;\n    }\n  }\n}\n",
+              "value": "@use \"lib/viewport\";\n\n// Full width layout. Ported from the Discourse Full Width theme component here\n// https://meta.discourse.org/t/discourse-full-width-component/292496, which we\n// intend to move into core over time.\n//\n// We are copying this here so we can continue to iterate on Horizon with full\n// width without having to include the theme component as a dependency, we\n// need to remove this once full width is in core.\n\n$sidebar-width: 17em;\n\n.wrap {\n  max-width: unset; // undoing core default\n}\n\n.d-header #site-logo {\n  // this prevents the logo from shifting header content\n  // when the sidebar is opened\n  max-height: 100%;\n  max-width: 100%;\n  object-fit: contain; // contains logo without squishing/stretching\n\n  // allows some flexibility for wide logos\n  body:not(.has-sidebar-page) & {\n    max-width: unset;\n\n    @include viewport.until(sm) {\n      max-width: 25vw;\n    }\n  }\n}\n\n.d-header #site-text-logo {\n  font-size: clamp(var(--font-0), 2.5vw, var(--font-up-1));\n\n  .has-sidebar-page & {\n    white-space: wrap;\n    line-height: var(--line-height-medium);\n\n    @include line-clamp(2);\n  }\n}\n\n#main-outlet-wrapper {\n  body.has-sidebar-page & {\n    .sidebar-wrapper {\n      width: var(--d-sidebar-width);\n    }\n  }\n\n  body.has-full-page-chat & {\n    gap: 0;\n  }\n\n  .sidebar-wrapper {\n    width: 100%; // safari has issues without this\n  }\n\n  #main-outlet {\n    margin: 0 auto;\n    max-width: var(--d-max-width);\n    width: 100%;\n\n    body.has-full-page-chat & {\n      max-width: unset;\n    }\n  }\n}\n\n.has-full-page-chat:not(.discourse-sidebar) .full-page-chat {\n  border: none;\n}\n\n#main-outlet > .regular {\n  max-width: var(--d-max-width);\n  margin: 0 auto;\n\n  body.has-sidebar-page & {\n    margin: 0 auto;\n  }\n}\n\n.d-header .title:not(.title--minimized) {\n  // allowing overflow here isn't always ideal\n  // but works well enough most of the time\n  overflow: visible;\n}\n\n.d-header {\n  > .wrap {\n    .contents {\n      display: grid;\n      grid-template-areas: \"logo lspace extra-info rspace panel\";\n      grid-template-columns:\n        minmax(auto, 1fr)\n        auto\n        minmax(0, calc(var(--d-max-width)))\n        auto\n        minmax(auto, 1fr);\n\n      .d-header .title {\n        min-width: auto;\n      }\n\n      .has-sidebar-page & {\n        // at wide widths, when 1fr > 0\n        // we want the panel to be the same width as the sidebar\n        // this way we can get more accurate centering\n        // (the panel still grows past it when its icons need more room)\n        grid-template-columns:\n          calc(var(--d-sidebar-width) - 11px) // 11px is wrap padding\n          1fr\n          minmax(0, calc(var(--d-max-width)))\n          1fr\n          minmax(max-content, calc(var(--d-sidebar-width) - 11px));\n        gap: 1em;\n\n        // at narrower widths, when 1fr = 0\n        // we can center without matching the sidebar's width\n        // which allows the title to take up the remaining width\n        @media screen and (width <= 1400px) {\n          grid-template-columns:\n            calc(var(--d-sidebar-width) - 11px)\n            1fr\n            minmax(0, calc(var(--d-max-width)))\n            1fr\n            auto;\n        }\n\n        @media screen and (width <= 1000px) {\n          gap: 0.5em;\n        }\n      }\n    }\n  }\n\n  .header-sidebar-toggle {\n    grid-area: logo;\n  }\n\n  .before-header-panel-outlet {\n    grid-area: extra-info;\n  }\n\n  .home-logo-wrapper-outlet {\n    grid-area: logo;\n    margin-left: 3.7em; // 2.7em hamburger width + 1em for margin\n    margin-right: 0.725em;\n    display: flex;\n    overflow: visible;\n\n    .title {\n      flex: 1 1 auto;\n    }\n  }\n\n  .panel {\n    grid-area: panel;\n  }\n}\n\n.extra-info-wrapper {\n  grid-area: extra-info;\n  max-width: var(--d-max-width);\n  width: 100%;\n  box-sizing: border-box;\n  padding: 0;\n}\n\n.header-search--enabled .floating-search-input-wrapper {\n  grid-area: extra-info;\n\n  @include viewport.until(md) {\n    grid-area: rspace;\n  }\n\n  @include viewport.until(sm) {\n    display: none;\n  }\n}\n\nbody.has-sidebar-page {\n  .wrap {\n    max-width: unset; // undoing core default\n  }\n\n  .extra-info-wrapper {\n    padding: 0;\n  }\n\n  @media screen and (width >= calc($reply-area-max-width + ($sidebar-width * 2))) {\n    #reply-control.show-preview {\n      margin-left: auto;\n      margin-right: auto;\n    }\n\n    .sidebar-container {\n      height: auto;\n    }\n  }\n\n  @media screen and (width <= calc($reply-area-max-width + ($sidebar-width * 2))) and (width >= calc($reply-area-max-width + calc($sidebar-width / 2))) {\n    #reply-control.show-preview:not(.fullscreen) {\n      margin-left: $sidebar-width;\n      width: auto;\n\n      // overruling new core composer changes\n      max-width: $reply-area-max-width;\n      transform: none;\n    }\n\n    .sidebar-container {\n      height: auto;\n    }\n  }\n\n  // overruling new core composer changes\n  @media screen and (min-width: $reply-area-max-width) {\n    #reply-control.show-preview:not(.fullscreen) {\n      max-width: $reply-area-max-width;\n      transform: none;\n    }\n  }\n}\n\nbody.sidebar-animate {\n  #main-outlet-wrapper {\n    transition: none;\n  }\n\n  .d-header-wrap .wrap {\n    transition: none;\n  }\n}\n\n.d-header-icons {\n  display: flex;\n}\n\n.rtl {\n  .d-header .title {\n    margin-right: 3.7em; // 2.7em hamburger width + 1em for margin\n    margin-left: 0.725em;\n  }\n}\n\n// provides some extra space for login buttons\n@media screen and (width >= 1400px) {\n  .anon {\n    .d-header .panel {\n      grid-column-start: -4;\n    }\n  }\n}\n",
               "type_id": 1,
               "file_path": "stylesheets/desktop-full-width.scss"
             },
@@ -949,18 +907,39 @@
               "file_path": "locales/sl.yml"
             },
             {
-              "name": "sq",
+              "name": "pl_PL",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsq:\n  posted: \"postuar\"\n  reply_count:\n    one: \"%{count} përgjigje\"\n    other: \"%{count} përgjigje\"\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npl_PL:\n  solved: \"Rozwiązany\"\n  unsolved: \"Nierozwiązano\"\n  posted: \"wysłano\"\n  by_username: \"przez @%{username}\"\n  replied: \"odpowiedziano\"\n  vote_count:\n    one: \"%{count} głos\"\n    few: \"%{count} głosy\"\n    many: \"%{count} głosy\"\n    other: \"%{count} głosy\"\n  like_count:\n    one: \"%{count} polubienie\"\n    few: \"%{count} polubienia\"\n    many: \"%{count} polubień\"\n    other: \"%{count} polubień\"\n  reply_count:\n    one: \"%{count} odpowiedź\"\n    few: \"%{count} odpowiedzi\"\n    many: \"%{count} odpowiedzi\"\n    other: \"%{count} odpowiedzi\"\n  theme_metadata:\n    description: \"Prosty, piękny motyw, który od razu po zainstalowaniu poprawia komfort korzystania ze stron Discourse.\"\n    settings:\n      topic_card_high_context:\n        description: \"Po włączeniu wyświetla dodatkowy kontekst na kartach tematów, w tym tagi, fragmenty, status rozwiązania, przypisanych użytkowników i liczbę głosów\"\n",
               "type_id": 5,
-              "file_path": "locales/sq.yml"
+              "file_path": "locales/pl_PL.yml"
             },
             {
-              "name": "sr",
+              "name": "pt",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsr:\n  posted: \"pisao\"\n  reply_count:\n    one: \"%{count} odgovor\"\n    few: \"%{count} odgovora\"\n    other: \"%{count} odgovora\"\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npt:\n  solved: \"Resolvido\"\n  posted: \"publicou\"\n  vote_count:\n    one: \"%{count} voto\"\n    other: \"%{count} votos\"\n  like_count:\n    one: \"%{count} curtiu\"\n    other: \"%{count} curtiram\"\n  reply_count:\n    one: \"%{count} resposta\"\n    other: \"%{count} respostas\"\n",
               "type_id": 5,
-              "file_path": "locales/sr.yml"
+              "file_path": "locales/pt.yml"
+            },
+            {
+              "name": "pt_BR",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npt_BR:\n  solved: \"Resolvido\"\n  unsolved: \"Não resolvido\"\n  posted: \"postou\"\n  by_username: \"por @%{username}\"\n  replied: \"respondeu\"\n  vote_count:\n    one: \"%{count} voto\"\n    other: \"%{count} votos\"\n  like_count:\n    one: \"%{count} curtida\"\n    other: \"%{count} curtidas\"\n  reply_count:\n    one: \"%{count} resposta\"\n    other: \"%{count} respostas\"\n  theme_metadata:\n    description: \"Um tema simples e elegante que melhora a experiência pronta para uso dos sites do Discourse.\"\n",
+              "type_id": 5,
+              "file_path": "locales/pt_BR.yml"
+            },
+            {
+              "name": "ro",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nro:\n  solved: \"Rezolvat\"\n  posted: \"postat\"\n  by_username: \"de @%{username}\"\n  vote_count:\n    one: \"%{count} vot\"\n    few: \"%{count} voturi\"\n    other: \"%{count} voturi\"\n  reply_count:\n    one: \"%{count} răspuns\"\n    few: \"%{count} răspunsuri\"\n    other: \"%{count} de răspunsuri\"\n  theme_metadata:\n    description: \"O temă simplă și frumoasă care îmbunătățește experiența de utilizare pentru site-urile Discourse.\"\n",
+              "type_id": 5,
+              "file_path": "locales/ro.yml"
+            },
+            {
+              "name": "ru",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nru:\n  solved: \"Решённые\"\n  unsolved: \"Нерешенные\"\n  posted: \"отправлено\"\n  by_username: \"от @%{username}\"\n  replied: \"ответил\"\n  vote_count:\n    one: \"%{count} голос\"\n    few: \"%{count} голоса\"\n    many: \"%{count} голосов\"\n    other: \"%{count} голосов\"\n  like_count:\n    one: \"%{count} лайк\"\n    few: \"%{count} лайка\"\n    many: \"%{count} лайков\"\n    other: \"%{count} лайков\"\n  reply_count:\n    one: \"%{count} ответ\"\n    few: \"%{count} ответа\"\n    many: \"%{count} ответов\"\n    other: \"%{count} ответа\"\n  theme_metadata:\n    description: \"Простая и красивая тема, которая улучшает работу сайтов с Discourse сразу после установки.\"\n    settings:\n      topic_card_high_context:\n        description: \"Показывать на карточках тем дополнительную информацию: теги, выдержки из сообщений, статус решения, назначенных пользователей и число голосов\"\n",
+              "type_id": 5,
+              "file_path": "locales/ru.yml"
             },
             {
               "name": "desktop-horizon-fixes",
@@ -977,20 +956,6 @@
               "file_path": "stylesheets/discourse-events.scss"
             },
             {
-              "name": "sw",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsw:\n  solved: \"Imetatuliwa\"\n  posted: \"ameandika\"\n  reply_count:\n    one: \"%{count} jibu\"\n    other: \"%{count} majibu\"\n",
-              "type_id": 5,
-              "file_path": "locales/sw.yml"
-            },
-            {
-              "name": "te",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nte:\n  posted: \"పోస్ట్ చేయబడింది\"\n  like_count:\n    one: \"%{count} ఇష్టం\"\n    other: \"%{count} ఇష్టాలు\"\n  reply_count:\n    one: \"%{count} ప్రత్యుత్తరం\"\n    other: \"%{count} ప్రత్యుత్తరాలు\"\n",
-              "type_id": 5,
-              "file_path": "locales/te.yml"
-            },
-            {
               "name": "experimental-screen",
               "target": "extra_scss",
               "value": "@use \"lib/viewport\";\n\n@media screen and (width >= 1300px) {\n  #main-outlet {\n    border-top-right-radius: var(--d-border-radius-large);\n    border-top-left-radius: var(--d-border-radius-large);\n  }\n}\n\n.chat-drawer-active.chat-drawer-expanded {\n  .experimental-screen {\n    &__top-left,\n    &__top-right,\n    &__bottom-left,\n    &__bottom-right,\n    &__bottom-bar {\n      z-index: 199;\n    }\n  }\n}\n\n.has-full-page-chat .chat-replying-indicator-container {\n  margin-bottom: var(--main-grid-gap);\n\n  @include viewport.until(lg) {\n    margin-bottom: 0;\n  }\n}\n\n.has-full-page-chat .chat-selection-management {\n  margin-bottom: var(--main-grid-gap);\n\n  @include viewport.until(lg) {\n    margin-bottom: 0;\n  }\n}\n\n.experimental-screen {\n  max-width: unset !important;\n  width: 100%;\n  display: block;\n  margin: 0;\n  padding: 0;\n  position: relative;\n\n  @include viewport.until(lg) {\n    display: none;\n  }\n\n  @media screen and (width <= 488px) {\n    display: none;\n  }\n\n  @include viewport.until(md) {\n    display: none;\n  }\n\n  li {\n    list-style: none;\n    margin: 0;\n    padding: 0;\n  }\n\n  &__top-left,\n  &__top-right,\n  &__bottom-left,\n  &__bottom-right {\n    position: fixed;\n    width: var(--d-border-radius-large);\n    height: var(--d-border-radius-large);\n    background-color: var(--background-color);\n    z-index: calc(\n      z(\"base\") + 1\n    ); // has to top list-controls, which is sticky in Horizon\n    mask: radial-gradient(\n      circle at var(--d-border-radius-large) var(--d-border-radius-large),\n      transparent var(--d-border-radius-large),\n      transparent var(--d-border-radius-large),\n      black var(--d-border-radius-large)\n    );\n  }\n\n  &__top-left {\n    top: var(--main-outlet-offset);\n    left: var(--left-distance);\n  }\n\n  &__top-right {\n    top: var(--main-outlet-offset);\n    transform: rotate(90deg);\n    left: calc(var(--right-distance) - var(--d-border-radius-large));\n  }\n\n  &__bottom-left {\n    transform: rotate(-90deg);\n    bottom: var(--main-grid-gap);\n    left: var(--left-distance);\n\n    @media screen and (width <= 768px) {\n      bottom: calc(var(--d-border-radius-large) * 2);\n    }\n  }\n\n  &__bottom-right {\n    transform: rotate(180deg);\n    bottom: var(--main-grid-gap);\n    left: calc(var(--right-distance) - var(--d-border-radius-large));\n\n    @media screen and (width <= 768px) {\n      bottom: calc(var(--d-border-radius-large) * 2);\n    }\n  }\n\n  &__bottom-bar {\n    position: fixed;\n    width: 100%;\n    z-index: calc(\n      z(\"base\") + 1\n    ); // has to top list-controls, which is sticky in Horizon\n    background-color: var(--background-color);\n    bottom: 0;\n    left: var(--left-distance);\n    height: var(--main-grid-gap);\n\n    @media screen and (width <= 768px) {\n      height: calc(var(--d-border-radius-large) * 2);\n    }\n\n    @container content-width (width > 1px) {\n      width: 100cqw;\n    }\n  }\n}\n\n.rtl .experimental-screen {\n  &__top-left {\n    right: var(--left-distance);\n    left: unset;\n  }\n\n  &__top-right {\n    transform: rotate(-90deg) !important;\n    right: calc(var(--right-distance) - var(--d-border-radius-large));\n    left: unset;\n  }\n\n  &__bottom-left {\n    transform: rotate(90deg);\n    right: var(--left-distance);\n    left: unset;\n  }\n\n  &__bottom-right {\n    transform: rotate(180deg);\n    left: unset;\n    right: calc(var(--right-distance) - var(--d-border-radius-large));\n  }\n\n  &__bottom-bar {\n    right: var(--left-distance);\n    left: unset;\n  }\n}\n\n@media screen and (width >= 768px) {\n  .with-topic-progress {\n    bottom: calc(\n      env(safe-area-inset-bottom) + var(--composer-height, 0px) +\n        var(--d-border-radius-large)\n    );\n  }\n}\n\n@media screen and (width <= 768px) {\n  .with-topic-progress {\n    bottom: calc(\n      env(safe-area-inset-bottom) + var(--composer-height, 0px) +\n        calc(var(--d-border-radius-large) * 2)\n    );\n  }\n}\n\n@media screen and (width <= 400px) {\n  .with-topic-progress {\n    bottom: calc(env(safe-area-inset-bottom) + var(--composer-height, 0px));\n  }\n}\n",
@@ -998,25 +963,32 @@
               "file_path": "stylesheets/experimental-screen.scss"
             },
             {
-              "name": "tr_TR",
+              "name": "sq",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\ntr_TR:\n  solved: \"Çözüldü\"\n  unsolved: \"Çözülmemiş\"\n  posted: \"gönderildi\"\n  by_username: \"@%{username} tarafından\"\n  replied: \"yanıtladı\"\n  vote_count:\n    one: \"%{count} oy\"\n    other: \"%{count} oy\"\n  like_count:\n    one: \"%{count} beğeni\"\n    other: \"%{count} beğeni\"\n  reply_count:\n    one: \"%{count} yanıt\"\n    other: \"%{count} yanıt\"\n  theme_metadata:\n    description: \"Discourse siteleri için kullanıma hazır deneyimi geliştiren basit ve güzel bir tema.\"\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsq:\n  posted: \"postuar\"\n  reply_count:\n    one: \"%{count} përgjigje\"\n    other: \"%{count} përgjigje\"\n",
               "type_id": 5,
-              "file_path": "locales/tr_TR.yml"
+              "file_path": "locales/sq.yml"
             },
             {
-              "name": "ug",
+              "name": "sr",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nug:\n  posted: \"يوللانغان ۋاقىت\"\n  vote_count:\n    one: \"%{count} بېلەت\"\n    other: \"%{count} بېلەت\"\n  like_count:\n    one: \"%{count} ياقتۇرۇش\"\n    other: \"%{count} ياقتۇرۇش\"\n  reply_count:\n    one: \"%{count} جاۋاب\"\n    other: \"%{count} جاۋاب\"\n  theme_metadata:\n    description: \"ئاددىي، چىرايلىق ئۆرنەك، Discourse تور بېكىتىنىڭ قولغا ئېلىپلا ئىشلىتىش تەسىراتىنى ياخشىلايدۇ.\"\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsr:\n  posted: \"pisao\"\n  reply_count:\n    one: \"%{count} odgovor\"\n    few: \"%{count} odgovora\"\n    other: \"%{count} odgovora\"\n",
               "type_id": 5,
-              "file_path": "locales/ug.yml"
+              "file_path": "locales/sr.yml"
             },
             {
-              "name": "uk",
+              "name": "sv",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nuk:\n  solved: \"Вирішено\"\n  unsolved: \"Невирішено\"\n  posted: \"розміщено\"\n  by_username: \"від @%{username}\"\n  replied: \"відповів\"\n  vote_count:\n    one: \"%{count} голос\"\n    few: \"%{count} голосів\"\n    many: \"%{count} голосів\"\n    other: \"%{count} голосів\"\n  like_count:\n    one: \"%{count} вподобання\"\n    few: \"%{count} вподобання\"\n    many: \"%{count} вподобань\"\n    other: \"%{count} вподобань\"\n  reply_count:\n    one: \"%{count} відповідь\"\n    few: \"%{count} відповідей\"\n    many: \"%{count} відповідей\"\n    other: \"%{count} відповідей\"\n  theme_metadata:\n    description: \"Проста прекрасна тема, яка покращує роботу з коробки для веб-сайтів Discourse.\"\n    settings:\n      topic_card_high_context:\n        description: \"Якщо ввімкнено, відображається додатковий контекст на картках тем, включаючи теги, уривки, статус розв’язання, призначених користувачів та кількість голосів.\"\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsv:\n  solved: \"Löst\"\n  unsolved: \"Olöst\"\n  posted: \"publicerade\"\n  by_username: \"av @%{username}\"\n  replied: \"svarade\"\n  vote_count:\n    one: \"%{count} röst\"\n    other: \"%{count} röster\"\n  like_count:\n    one: \"%{count} gilla-markering\"\n    other: \"%{count} gilla-markeringar\"\n  reply_count:\n    one: \"%{count} svar\"\n    other: \"%{count} svar\"\n  theme_metadata:\n    description: \"Ett enkelt och snyggt tema som förbättrar standardupplevelsen för webbplatser som använder Discourse.\"\n    settings:\n      topic_card_high_context:\n        description: \"När det här är aktiverat visas extra information på ämneskort, till exempel taggar, utdrag, lösningsstatus, tilldelade användare och antal röster\"\n",
               "type_id": 5,
-              "file_path": "locales/uk.yml"
+              "file_path": "locales/sv.yml"
+            },
+            {
+              "name": "sw",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsw:\n  solved: \"Imetatuliwa\"\n  posted: \"ameandika\"\n  reply_count:\n    one: \"%{count} jibu\"\n    other: \"%{count} majibu\"\n",
+              "type_id": 5,
+              "file_path": "locales/sw.yml"
             },
             {
               "name": "header",
@@ -1033,18 +1005,18 @@
               "file_path": "stylesheets/hiddenstuff.scss"
             },
             {
-              "name": "ur",
+              "name": "te",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nur:\n  solved: \"حل شدہ\"\n  unsolved: \"غیر حل شدہ\"\n  posted: \"نشر کیا\"\n  by_username: \"@%{username} کی تخلیق\"\n  replied: \"نے جواب دیا\"\n  vote_count:\n    one: \"%{count} ووٹ\"\n    other: \"%{count} ووٹ\"\n  like_count:\n    one: \"%{count} پسندیدگی\"\n    other: \"%{count} پسندیدگیاں\"\n  reply_count:\n    one: \"%{count} جواب\"\n    other: \"%{count} جوابات\"\n  theme_metadata:\n    description: \"ایک سادہ، خوبصورت تھیم جو Discourse فورم کے آؤٹ آف دی باکس تجربے کو بہتر بناتی ہے۔\"\n    settings:\n      topic_card_high_context:\n        description: \"فعال ہو تو، ٹاپک کارڈز پر اضافی سیاق و سباق بشمول ٹیگز، اقتباسات، حل شدہ حیثیت، تفویض کردہ صارفین، اور ووٹوں کی تعداد دکھاتا ہے\"\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nte:\n  posted: \"పోస్ట్ చేయబడింది\"\n  like_count:\n    one: \"%{count} ఇష్టం\"\n    other: \"%{count} ఇష్టాలు\"\n  reply_count:\n    one: \"%{count} ప్రత్యుత్తరం\"\n    other: \"%{count} ప్రత్యుత్తరాలు\"\n",
               "type_id": 5,
-              "file_path": "locales/ur.yml"
+              "file_path": "locales/te.yml"
             },
             {
-              "name": "vi",
+              "name": "tr_TR",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nvi:\n  solved: \"Giải pháp\"\n  unsolved: \"Chưa có giải pháp\"\n  posted: \"ngày đăng\"\n  by_username: \"bởi @%{username}\"\n  replied: \"đã trả lời\"\n  vote_count:\n    other: \"%{count} lượt bình chọn\"\n  like_count:\n    other: \"%{count} lượt thích\"\n  reply_count:\n    other: \"%{count} trả lời\"\n  theme_metadata:\n    description: \"Một giao diện đơn giản, đẹp mắt giúp cải thiện trải nghiệm mặc định cho các trang web Discourse.\"\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\ntr_TR:\n  solved: \"Çözüldü\"\n  unsolved: \"Çözülmemiş\"\n  posted: \"gönderildi\"\n  by_username: \"@%{username} tarafından\"\n  replied: \"yanıtladı\"\n  vote_count:\n    one: \"%{count} oy\"\n    other: \"%{count} oy\"\n  like_count:\n    one: \"%{count} beğeni\"\n    other: \"%{count} beğeni\"\n  reply_count:\n    one: \"%{count} yanıt\"\n    other: \"%{count} yanıt\"\n  theme_metadata:\n    description: \"Discourse siteleri için kullanıma hazır deneyimi geliştiren basit ve güzel bir tema.\"\n",
               "type_id": 5,
-              "file_path": "locales/vi.yml"
+              "file_path": "locales/tr_TR.yml"
             },
             {
               "name": "high-context-cards",
@@ -1054,18 +1026,18 @@
               "file_path": "stylesheets/high-context-cards.scss"
             },
             {
-              "name": "zh_CN",
+              "name": "ug",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nzh_CN:\n  solved: \"已解决\"\n  unsolved: \"未解决\"\n  posted: \"已发布\"\n  by_username: \"作者：@%{username}\"\n  replied: \"回复\"\n  vote_count:\n    other: \"%{count} 票\"\n  like_count:\n    other: \"%{count} 个赞\"\n  reply_count:\n    other: \"%{count} 条回复\"\n  theme_metadata:\n    description: \"一个简单、美观的主题，可以改善 Discourse 站点的开箱即用体验。\"\n    settings:\n      topic_card_high_context:\n        description: \"启用后，会在话题卡片上显示更多上下文信息，包括标签、摘要、已解决状态、指定的用户和投票数\"\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nug:\n  posted: \"يوللانغان ۋاقىت\"\n  vote_count:\n    one: \"%{count} بېلەت\"\n    other: \"%{count} بېلەت\"\n  like_count:\n    one: \"%{count} ياقتۇرۇش\"\n    other: \"%{count} ياقتۇرۇش\"\n  reply_count:\n    one: \"%{count} جاۋاب\"\n    other: \"%{count} جاۋاب\"\n  theme_metadata:\n    description: \"ئاددىي، چىرايلىق ئۆرنەك، Discourse تور بېكىتىنىڭ قولغا ئېلىپلا ئىشلىتىش تەسىراتىنى ياخشىلايدۇ.\"\n",
               "type_id": 5,
-              "file_path": "locales/zh_CN.yml"
+              "file_path": "locales/ug.yml"
             },
             {
-              "name": "zh_TW",
+              "name": "uk",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nzh_TW:\n  solved: \"已解決\"\n  unsolved: \"未解決\"\n  posted: \"發表於\"\n  by_username: \"由 @%{username}\"\n  replied: \"已回覆\"\n  vote_count:\n    other: \"%{count} 票\"\n  like_count:\n    other: \"%{count}個讚\"\n  reply_count:\n    other: \"%{count}個回覆\"\n  theme_metadata:\n    description: \"簡潔優美的佈景主題，可改善 Discourse 網站的預設使用體驗。\"\n    settings:\n      topic_card_high_context:\n        description: \"啟用時會在主題卡片顯示額外脈絡資訊，包括標籤、摘要、解決狀態、指派使用者及票數。\"\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nuk:\n  solved: \"Вирішено\"\n  unsolved: \"Невирішено\"\n  posted: \"розміщено\"\n  by_username: \"від @%{username}\"\n  replied: \"відповів\"\n  vote_count:\n    one: \"%{count} голос\"\n    few: \"%{count} голосів\"\n    many: \"%{count} голосів\"\n    other: \"%{count} голосів\"\n  like_count:\n    one: \"%{count} вподобання\"\n    few: \"%{count} вподобання\"\n    many: \"%{count} вподобань\"\n    other: \"%{count} вподобань\"\n  reply_count:\n    one: \"%{count} відповідь\"\n    few: \"%{count} відповідей\"\n    many: \"%{count} відповідей\"\n    other: \"%{count} відповідей\"\n  theme_metadata:\n    description: \"Проста прекрасна тема, яка покращує роботу з коробки для веб-сайтів Discourse.\"\n    settings:\n      topic_card_high_context:\n        description: \"Якщо ввімкнено, відображається додатковий контекст на картках тем, включаючи теги, уривки, статус розв’язання, призначених користувачів та кількість голосів.\"\n",
               "type_id": 5,
-              "file_path": "locales/zh_TW.yml"
+              "file_path": "locales/uk.yml"
             },
             {
               "name": "login",
@@ -1082,11 +1054,32 @@
               "file_path": "stylesheets/main.scss"
             },
             {
+              "name": "ur",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nur:\n  solved: \"حل شدہ\"\n  unsolved: \"غیر حل شدہ\"\n  posted: \"نشر کیا\"\n  by_username: \"@%{username} کی تخلیق\"\n  replied: \"نے جواب دیا\"\n  vote_count:\n    one: \"%{count} ووٹ\"\n    other: \"%{count} ووٹ\"\n  like_count:\n    one: \"%{count} پسندیدگی\"\n    other: \"%{count} پسندیدگیاں\"\n  reply_count:\n    one: \"%{count} جواب\"\n    other: \"%{count} جوابات\"\n  theme_metadata:\n    description: \"ایک سادہ، خوبصورت تھیم جو Discourse فورم کے آؤٹ آف دی باکس تجربے کو بہتر بناتی ہے۔\"\n    settings:\n      topic_card_high_context:\n        description: \"فعال ہو تو، ٹاپک کارڈز پر اضافی سیاق و سباق بشمول ٹیگز، اقتباسات، حل شدہ حیثیت، تفویض کردہ صارفین، اور ووٹوں کی تعداد دکھاتا ہے\"\n",
+              "type_id": 5,
+              "file_path": "locales/ur.yml"
+            },
+            {
+              "name": "vi",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nvi:\n  solved: \"Giải pháp\"\n  unsolved: \"Chưa có giải pháp\"\n  posted: \"ngày đăng\"\n  by_username: \"bởi @%{username}\"\n  replied: \"đã trả lời\"\n  vote_count:\n    other: \"%{count} lượt bình chọn\"\n  like_count:\n    other: \"%{count} lượt thích\"\n  reply_count:\n    other: \"%{count} trả lời\"\n  theme_metadata:\n    description: \"Một giao diện đơn giản, đẹp mắt giúp cải thiện trải nghiệm mặc định cho các trang web Discourse.\"\n",
+              "type_id": 5,
+              "file_path": "locales/vi.yml"
+            },
+            {
               "name": "misc",
               "target": "extra_scss",
               "value": "@use \"lib/viewport\";\n\n.user-main .about.collapsed-info .details {\n  background: var(--d-content-background);\n}\n\n.user-menu .quick-access-panel .read,\n.user-notifications-list .read {\n  background: var(--d-content-background);\n}\n\n.powered-by-discourse {\n  z-index: calc(\n    z(\"base\") + 2\n  ); // has to top experimental framing inset elements of Horizon\n}\n\n.boxed.white {\n  background-color: var(--d-content-background);\n}\n\n.admin-area .sidebar-wrapper .admin-panel {\n  background-color: transparent;\n}\n\n.admin-report .chart__body .report-alert.no-data,\n.admin-report .chart__body .report-alert.rate-limited {\n  background-color: var(--d-content-background);\n}\n\n.admin-detail {\n  background-color: var(--d-content-background);\n}\n\n.select-kit.combo-box .select-kit-header,\n.select-kit.multi-select .multi-select-header,\n.d-editor-textarea-wrapper,\n.fk-d-menu__inner-content,\n.menu-panel {\n  background-color: var(--d-content-background);\n}\n\n.d-editor-textarea-wrapper.in-focus,\ninput[type=\"text\"]:focus,\ninput[type=\"password\"]:focus,\ninput[type=\"datetime\"]:focus,\ninput[type=\"datetime-local\"]:focus,\ninput[type=\"date\"]:focus,\ninput[type=\"month\"]:focus,\ninput[type=\"time\"]:focus,\ninput[type=\"week\"]:focus,\ninput[type=\"number\"]:focus,\ninput[type=\"email\"]:focus,\ninput[type=\"url\"]:focus,\ninput[type=\"search\"]:focus,\ninput[type=\"tel\"]:focus,\ninput[type=\"color\"]:focus,\n.select-kit.multi-select.is-expanded .multi-select-header,\n.select-kit.multi-select .multi-select-header:focus {\n  border-color: var(--accent-color);\n  outline: 2px solid var(--accent-color);\n}\n\n@include viewport.until(sm) {\n  // pinned topic excerpts are hidden on small screens too\n  .fk-d-menu__trigger.topic-list-layout-trigger {\n    display: none;\n  }\n}\n\n.search-container .search-header,\n.search-container .search-bar,\n.search-container .search-filters,\n.search-container .search-filters .search-advanced-filters {\n  background-color: var(--d-content-background);\n}\n\n.user-main .about .details {\n  padding: 1em 1em 0;\n  border-bottom: 0;\n  border-radius: var(--d-border-radius);\n  background-color: var(--primary-50);\n}\n\n.alert.alert-info {\n  background: var(--tertiary-very-low);\n}\n\n.discourse-reactions-list .reactions {\n  gap: 0.15em;\n}\n\n.group-details-container {\n  border-radius: var(--d-border-radius);\n}\n\n.period-chooser-header {\n  border-radius: 0;\n}\n\n.upcoming-change__badge-info {\n  padding-right: var(--space-2);\n}\n\n// compatibility with the top contributors sidebar theme component\n// https://meta.discourse.org/t/top-contributors-sidebar/215110\n.list-container\n  #list-area\n  > .contents\n  > .topic-list:has(.discourse-top-contributors) {\n  grid-template-areas: \"head head\" \"body sidebar\";\n  grid-template-rows: auto 1fr;\n\n  @include viewport.until(lg) {\n    grid-template-areas: \"head head\" \"body body\";\n  }\n\n  tbody {\n    display: flex;\n  }\n\n  .discourse-top-contributors {\n    width: auto;\n    box-sizing: border-box;\n\n    @include viewport.until(lg) {\n      display: none;\n    }\n\n    .top-contributors-heading {\n      font-size: var(--font-up-2);\n      padding-bottom: 0.5em;\n    }\n  }\n}\n",
               "type_id": 1,
               "file_path": "stylesheets/misc.scss"
+            },
+            {
+              "name": "zh_CN",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nzh_CN:\n  solved: \"已解决\"\n  unsolved: \"未解决\"\n  posted: \"已发布\"\n  by_username: \"作者：@%{username}\"\n  replied: \"回复\"\n  vote_count:\n    other: \"%{count} 票\"\n  like_count:\n    other: \"%{count} 个赞\"\n  reply_count:\n    other: \"%{count} 条回复\"\n  theme_metadata:\n    description: \"一个简单、美观的主题，可以改善 Discourse 站点的开箱即用体验。\"\n    settings:\n      topic_card_high_context:\n        description: \"启用后，会在话题卡片上显示更多上下文信息，包括标签、摘要、已解决状态、指定的用户和投票数\"\n",
+              "type_id": 5,
+              "file_path": "locales/zh_CN.yml"
             },
             {
               "name": "mobile-stuff",
@@ -1101,6 +1094,13 @@
               "value": ".list-controls {\n  position: sticky;\n  top: var(--header-offset);\n  background: var(--d-content-background);\n  z-index: z(\"base\") + 1;\n  padding: 1rem 0 0 0;\n  max-width: unset;\n  border-top-left-radius: var(--d-border-radius-large);\n  border-top-right-radius: var(--d-border-radius-large);\n\n  .navigation-container {\n    gap: 1rem;\n\n    .category-breadcrumb {\n      order: 1;\n    }\n  }\n\n  .combo-box .combo-box-header {\n    // needs more specificity than just in the button file\n    background-color: var(--secondary);\n    border-radius: var(--d-border-radius);\n    border: 1px solid var(--primary-300);\n\n    &:hover {\n      border: 1px solid var(--accent-color);\n    }\n\n    &:focus-visible {\n      .discourse-no-touch & {\n        background: var(--secondary);\n        color: var(--accent-color);\n        box-shadow: 0 0 0 3px var(--button-box-shadow);\n\n        .d-icon {\n          color: var(--accent-color);\n        }\n      }\n    }\n  }\n}\n\n.select-kit.is-expanded .select-kit-body {\n  border-radius: var(--d-border-radius);\n  background-color: var(--d-content-background);\n}\n\n.nav-pills > li > a:hover,\n.nav-pills > li button:hover {\n  .discourse-no-touch & {\n    background: transparent;\n    color: var(--d-nav-color--hover);\n\n    &::after {\n      content: \"\";\n      position: absolute;\n      left: 0;\n      bottom: 0;\n      right: 0;\n      height: var(--d-nav-underline-height);\n      background: var(--d-nav-color--hover);\n    }\n  }\n}\n",
               "type_id": 1,
               "file_path": "stylesheets/nav-pills.scss"
+            },
+            {
+              "name": "zh_TW",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nzh_TW:\n  solved: \"已解決\"\n  unsolved: \"未解決\"\n  posted: \"發表於\"\n  by_username: \"由 @%{username}\"\n  replied: \"已回覆\"\n  vote_count:\n    other: \"%{count} 票\"\n  like_count:\n    other: \"%{count}個讚\"\n  reply_count:\n    other: \"%{count}個回覆\"\n  theme_metadata:\n    description: \"簡潔優美的佈景主題，可改善 Discourse 網站的預設使用體驗。\"\n    settings:\n      topic_card_high_context:\n        description: \"啟用時會在主題卡片顯示額外脈絡資訊，包括標籤、摘要、解決狀態、指派使用者及票數。\"\n",
+              "type_id": 5,
+              "file_path": "locales/zh_TW.yml"
             },
             {
               "name": "sidebar-new-topic-button",
@@ -1350,8 +1350,8 @@
               "id": 2,
               "name": "Addon",
               "description": null,
-              "created_at": "2026-11-30T19:59:59.140Z",
-              "updated_at": "2026-11-30T19:59:59.140Z",
+              "created_at": "2026-12-07T05:49:34.668Z",
+              "updated_at": "2026-12-07T05:49:34.668Z",
               "component": true
             }
           ],
@@ -1429,8 +1429,8 @@
             "id": -3,
             "name": "Concord",
             "description": "Replaces the sidebar with a single channel list made of categories, chat channels and voice rooms.",
-            "created_at": "2026-11-30T15:48:56.565Z",
-            "updated_at": "2026-11-30T15:48:56.565Z",
+            "created_at": "2026-12-07T02:32:33.881Z",
+            "updated_at": "2026-12-07T02:32:33.881Z",
             "component": false,
             "user_selectable": false,
             "screenshot_dark_url": "/uploads/default/original/1X/64686459ff89d486f85942fc8110ddd4bd5fc8be.webp",
@@ -1591,7 +1591,7 @@
             "value": "-1",
             "data_type": 3,
             "created_at": "2026-11-03T05:07:17.745255",
-            "updated_at": "2026-11-30T20:00:00.012919"
+            "updated_at": "2026-12-07T05:49:35.547238"
           }
         }
       ]
@@ -1606,29 +1606,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "e/YcvLWsJJEKWdtSNdDfLBJZuuQ=",
-            "created_at": "2026-11-30T19:59:58.16496",
-            "rotated_at": "2026-11-30T19:59:58.164037",
-            "updated_at": "2026-11-30T19:59:58.16496",
+            "auth_token": "Ox+E7AYuTUeNO09YzQG6SiGVHXE=",
+            "created_at": "2026-12-07T05:49:33.843169",
+            "rotated_at": "2026-12-07T05:49:33.842212",
+            "updated_at": "2026-12-07T05:49:33.843169",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "e/YcvLWsJJEKWdtSNdDfLBJZuuQ=",
+            "prev_auth_token": "Ox+E7AYuTUeNO09YzQG6SiGVHXE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T19:59:58.911248",
+            "seen_at": "2026-12-07T05:49:34.36572",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "e/YcvLWsJJEKWdtSNdDfLBJZuuQ=",
-            "created_at": "2026-11-30T19:59:58.16496",
-            "rotated_at": "2026-11-30T19:59:58.164037",
-            "updated_at": "2026-11-30T19:59:58.16496",
+            "auth_token": "Ox+E7AYuTUeNO09YzQG6SiGVHXE=",
+            "created_at": "2026-12-07T05:49:33.843169",
+            "rotated_at": "2026-12-07T05:49:33.842212",
+            "updated_at": "2026-12-07T05:49:33.843169",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "e/YcvLWsJJEKWdtSNdDfLBJZuuQ=",
+            "prev_auth_token": "Ox+E7AYuTUeNO09YzQG6SiGVHXE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1639,7 +1639,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 4,
           "context": null,
@@ -1647,12 +1647,12 @@
           "post_id": null,
           "subject": "Host",
           "topic_id": null,
-          "new_value": "{\"id\":1,\"name\":\"Host\",\"description\":null,\"created_at\":\"2026-11-30T19:59:58.919Z\",\"updated_at\":\"2026-11-30T19:59:58.919Z\",\"component\":false,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[{\"setting\":\"flag\",\"humanized_name\":\"Flag\",\"type\":\"bool\",\"default\":true,\"value\":true}],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"true\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"yaml\",\"target\":\"settings\",\"value\":\"flag: true\\n\",\"type_id\":5,\"file_path\":\"settings.yml\"},{\"name\":\"en\",\"target\":\"translations\",\"value\":\"en:\\n  hello: Hello\\n\",\"type_id\":5,\"file_path\":\"locales/en.yml\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[{\"key\":\"hello\",\"value\":\"Hello\",\"default\":\"Hello\"}]}",
+          "new_value": "{\"id\":1,\"name\":\"Host\",\"description\":null,\"created_at\":\"2026-12-07T05:49:34.373Z\",\"updated_at\":\"2026-12-07T05:49:34.373Z\",\"component\":false,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[{\"setting\":\"flag\",\"humanized_name\":\"Flag\",\"type\":\"bool\",\"default\":true,\"value\":true}],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"true\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"yaml\",\"target\":\"settings\",\"value\":\"flag: true\\n\",\"type_id\":5,\"file_path\":\"settings.yml\"},{\"name\":\"en\",\"target\":\"translations\",\"value\":\"en:\\n  hello: Hello\\n\",\"type_id\":5,\"file_path\":\"locales/en.yml\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[{\"key\":\"hello\",\"value\":\"Hello\",\"default\":\"Hello\"}]}",
           "admin_only": true,
-          "created_at": "2026-11-30T19:59:59.07286",
+          "created_at": "2026-12-07T05:49:34.531462",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:59:59.07286",
+          "updated_at": "2026-12-07T05:49:34.531462",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1661,7 +1661,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 76,
           "email": null,
           "action": 4,
           "context": null,
@@ -1669,12 +1669,12 @@
           "post_id": null,
           "subject": "Addon",
           "topic_id": null,
-          "new_value": "{\"id\":2,\"name\":\"Addon\",\"description\":null,\"created_at\":\"2026-11-30T19:59:59.140Z\",\"updated_at\":\"2026-11-30T19:59:59.140Z\",\"component\":true,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[],\"translations_locale\":\"en\",\"supported\":true,\"enabled\":true,\"theme_fields\":[],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"parent_themes\":[],\"remote_theme\":null,\"translations\":[]}",
+          "new_value": "{\"id\":2,\"name\":\"Addon\",\"description\":null,\"created_at\":\"2026-12-07T05:49:34.668Z\",\"updated_at\":\"2026-12-07T05:49:34.668Z\",\"component\":true,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[],\"translations_locale\":\"en\",\"supported\":true,\"enabled\":true,\"theme_fields\":[],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"parent_themes\":[],\"remote_theme\":null,\"translations\":[]}",
           "admin_only": true,
-          "created_at": "2026-11-30T19:59:59.16119",
+          "created_at": "2026-12-07T05:49:34.717405",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:59:59.16119",
+          "updated_at": "2026-12-07T05:49:34.717405",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1683,7 +1683,7 @@
           "target_user_id": null
         },
         {
-          "id": 71,
+          "id": 77,
           "email": null,
           "action": 4,
           "context": null,
@@ -1691,12 +1691,12 @@
           "post_id": null,
           "subject": "Addon",
           "topic_id": null,
-          "new_value": "{\"id\":2,\"name\":\"Addon\",\"parent_themes\":[{\"id\":-2,\"name\":\"Horizon\",\"description\":\"A simple, beautiful theme that improves the out of the box experience for Discourse sites.\",\"created_at\":\"2026-11-03T05:07:14.271Z\",\"updated_at\":\"2026-11-03T05:07:17.343Z\",\"component\":false},{\"id\":1,\"name\":\"Host\",\"description\":null,\"created_at\":\"2026-11-30T19:59:58.919Z\",\"updated_at\":\"2026-11-30T19:59:58.919Z\",\"component\":false}]}",
+          "new_value": "{\"id\":2,\"name\":\"Addon\",\"parent_themes\":[{\"id\":-2,\"name\":\"Horizon\",\"description\":\"A simple, beautiful theme that improves the out of the box experience for Discourse sites.\",\"created_at\":\"2026-11-03T05:07:14.271Z\",\"updated_at\":\"2026-11-03T05:07:17.343Z\",\"component\":false},{\"id\":1,\"name\":\"Host\",\"description\":null,\"created_at\":\"2026-12-07T05:49:34.373Z\",\"updated_at\":\"2026-12-07T05:49:34.373Z\",\"component\":false}]}",
           "admin_only": true,
-          "created_at": "2026-11-30T19:59:59.301352",
+          "created_at": "2026-12-07T05:49:34.88472",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:59:59.301352",
+          "updated_at": "2026-12-07T05:49:34.88472",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1705,7 +1705,7 @@
           "target_user_id": null
         },
         {
-          "id": 72,
+          "id": 78,
           "email": null,
           "action": 77,
           "context": null,
@@ -1715,10 +1715,10 @@
           "topic_id": null,
           "new_value": "false",
           "admin_only": true,
-          "created_at": "2026-11-30T19:59:59.45094",
+          "created_at": "2026-12-07T05:49:35.019876",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:59:59.45094",
+          "updated_at": "2026-12-07T05:49:35.019876",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1727,7 +1727,7 @@
           "target_user_id": null
         },
         {
-          "id": 73,
+          "id": 79,
           "email": null,
           "action": 4,
           "context": null,
@@ -1737,10 +1737,10 @@
           "topic_id": null,
           "new_value": "{\"id\":1,\"name\":\"Host\",\"default\":true,\"translations\":[{\"key\":\"hello\",\"value\":\"Hi\",\"default\":\"Hello\"}]}",
           "admin_only": true,
-          "created_at": "2026-11-30T19:59:59.80296",
+          "created_at": "2026-12-07T05:49:35.353325",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:59:59.80296",
+          "updated_at": "2026-12-07T05:49:35.353325",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1749,7 +1749,7 @@
           "target_user_id": null
         },
         {
-          "id": 74,
+          "id": 80,
           "email": null,
           "action": 120,
           "context": null,
@@ -1759,10 +1759,10 @@
           "topic_id": null,
           "new_value": "search_field",
           "admin_only": true,
-          "created_at": "2026-11-30T19:59:59.842492",
+          "created_at": "2026-12-07T05:49:35.387266",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:59:59.842492",
+          "updated_at": "2026-12-07T05:49:35.387266",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1771,7 +1771,7 @@
           "target_user_id": null
         },
         {
-          "id": 75,
+          "id": 81,
           "email": null,
           "action": 5,
           "context": null,
@@ -1781,19 +1781,19 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T19:59:59.974887",
+          "created_at": "2026-12-07T05:49:35.509932",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:59:59.974887",
+          "updated_at": "2026-12-07T05:49:35.509932",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
           "acting_user_id": 1,
-          "previous_value": "{\"id\":1,\"name\":\"Host\",\"description\":null,\"created_at\":\"2026-11-30T19:59:58.919Z\",\"updated_at\":\"2026-11-30T19:59:58.919Z\",\"default\":true,\"component\":false,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[{\"setting\":\"flag\",\"humanized_name\":\"Flag\",\"type\":\"bool\",\"default\":true,\"value\":false}],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"true\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"yaml\",\"target\":\"settings\",\"value\":\"flag: true\\n\",\"type_id\":5,\"file_path\":\"settings.yml\"},{\"name\":\"en\",\"target\":\"translations\",\"value\":\"en:\\n  hello: Hello\\n\",\"type_id\":5,\"file_path\":\"locales/en.yml\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[{\"id\":2,\"name\":\"Addon\",\"description\":null,\"created_at\":\"2026-11-30T19:59:59.140Z\",\"updated_at\":\"2026-11-30T19:59:59.140Z\",\"component\":true}],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[{\"key\":\"hello\",\"value\":\"Hi\",\"default\":\"Hello\"}]}",
+          "previous_value": "{\"id\":1,\"name\":\"Host\",\"description\":null,\"created_at\":\"2026-12-07T05:49:34.373Z\",\"updated_at\":\"2026-12-07T05:49:34.373Z\",\"default\":true,\"component\":false,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[{\"setting\":\"flag\",\"humanized_name\":\"Flag\",\"type\":\"bool\",\"default\":true,\"value\":false}],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"true\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"yaml\",\"target\":\"settings\",\"value\":\"flag: true\\n\",\"type_id\":5,\"file_path\":\"settings.yml\"},{\"name\":\"en\",\"target\":\"translations\",\"value\":\"en:\\n  hello: Hello\\n\",\"type_id\":5,\"file_path\":\"locales/en.yml\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[{\"id\":2,\"name\":\"Addon\",\"description\":null,\"created_at\":\"2026-12-07T05:49:34.668Z\",\"updated_at\":\"2026-12-07T05:49:34.668Z\",\"component\":true}],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[{\"key\":\"hello\",\"value\":\"Hi\",\"default\":\"Hello\"}]}",
           "target_user_id": null
         },
         {
-          "id": 76,
+          "id": 82,
           "email": null,
           "action": 5,
           "context": null,
@@ -1803,15 +1803,15 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T19:59:59.98363",
+          "created_at": "2026-12-07T05:49:35.518408",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T19:59:59.98363",
+          "updated_at": "2026-12-07T05:49:35.518408",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
           "acting_user_id": 1,
-          "previous_value": "{\"id\":2,\"name\":\"Addon\",\"description\":null,\"created_at\":\"2026-11-30T19:59:59.140Z\",\"updated_at\":\"2026-11-30T19:59:59.140Z\",\"component\":true,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[],\"translations_locale\":\"en\",\"supported\":true,\"enabled\":true,\"theme_fields\":[],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"parent_themes\":[{\"id\":-2,\"name\":\"Horizon\",\"description\":\"A simple, beautiful theme that improves the out of the box experience for Discourse sites.\",\"created_at\":\"2026-11-03T05:07:14.271Z\",\"updated_at\":\"2026-11-03T05:07:17.343Z\",\"component\":false},{\"id\":1,\"name\":\"Host\",\"description\":null,\"created_at\":\"2026-11-30T19:59:58.919Z\",\"updated_at\":\"2026-11-30T19:59:58.919Z\",\"default\":true,\"component\":false}],\"remote_theme\":null,\"translations\":[]}",
+          "previous_value": "{\"id\":2,\"name\":\"Addon\",\"description\":null,\"created_at\":\"2026-12-07T05:49:34.668Z\",\"updated_at\":\"2026-12-07T05:49:34.668Z\",\"component\":true,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[],\"translations_locale\":\"en\",\"supported\":true,\"enabled\":true,\"theme_fields\":[],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"parent_themes\":[{\"id\":-2,\"name\":\"Horizon\",\"description\":\"A simple, beautiful theme that improves the out of the box experience for Discourse sites.\",\"created_at\":\"2026-11-03T05:07:14.271Z\",\"updated_at\":\"2026-11-03T05:07:17.343Z\",\"component\":false},{\"id\":1,\"name\":\"Host\",\"description\":null,\"created_at\":\"2026-12-07T05:49:34.373Z\",\"updated_at\":\"2026-12-07T05:49:34.373Z\",\"default\":true,\"component\":false}],\"remote_theme\":null,\"translations\":[]}",
           "target_user_id": null
         }
       ],
@@ -1821,11 +1821,11 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 69
+    "user_histories": 75
   },
   "recorded_from": {
     "case": "77de01db790d6bbaf5fade1f758a35ffc404873fa9be225d0b8ee0b01c685f4e",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

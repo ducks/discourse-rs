@@ -2,8 +2,8 @@
   "name": "rejected_emails_purge",
   "user": null,
   "requests": [],
-  "started_at": "2026-11-30T19:27:13.472077",
-  "transaction_started_at": "2026-11-30T19:27:07.056967",
+  "started_at": "2026-12-07T05:10:33.807698",
+  "transaction_started_at": "2026-12-07T05:10:27.653217",
   "responses": [],
   "changes": {
     "incoming_emails": {
@@ -20,9 +20,9 @@
           "topic_id": null,
           "imap_sync": null,
           "is_bounce": false,
-          "created_at": "2026-08-22T19:27:07.056967",
+          "created_at": "2026-08-29T05:10:27.653217",
           "message_id": "m9501@example.com",
-          "updated_at": "2026-08-22T19:27:07.056967",
+          "updated_at": "2026-08-29T05:10:27.653217",
           "created_via": 0,
           "cc_addresses": null,
           "from_address": null,
@@ -51,7 +51,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "a55466f08fb172fb27218c45a19be9ed248aab14ef216b12ba17cd82d4b338be",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

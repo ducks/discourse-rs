@@ -779,8 +779,8 @@
       "path": "/admin/logs/screened_ip_addresses"
     }
   ],
-  "started_at": "2026-11-30T21:00:10.206959",
-  "transaction_started_at": "2026-11-30T21:00:09.437676",
+  "started_at": "2026-12-07T02:56:15.05409",
+  "transaction_started_at": "2026-12-07T02:56:14.290353",
   "responses": [
     {
       "status": 403,
@@ -1418,6 +1418,7 @@
           "auto_generated": false,
           "full_location": "adminPlugins.show"
         },
+        "use_horizontal_settings_form": false,
         "enabled": false,
         "enabled_setting": "discourse_gamification_enabled",
         "has_settings": true,
@@ -1426,8 +1427,8 @@
         "is_official": true,
         "is_discourse_owned": true,
         "label": null,
-        "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-        "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+        "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+        "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
         "meta_url": "https://meta.discourse.org/t/225916",
         "authors": "Discourse"
       }
@@ -1843,6 +1844,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "discourse_adplugin_enabled",
             "has_settings": true,
@@ -1851,8 +1853,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/33734",
             "authors": "Vi and Sarah (@ladydanger and @cyberkoi)"
           },
@@ -1869,6 +1871,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "affiliate_enabled",
             "has_settings": true,
@@ -1877,8 +1880,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/101937",
             "authors": "Régis Hanol (zogstrip), Sam Saffron"
           },
@@ -1895,6 +1898,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "discourse_ai_enabled",
             "has_settings": true,
@@ -1903,8 +1907,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/259214",
             "authors": "Discourse"
           },
@@ -1921,6 +1925,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "sign_in_with_apple_enabled",
             "has_settings": true,
@@ -1929,8 +1934,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/171485",
             "authors": "Robert Barrow, David Taylor"
           },
@@ -1947,6 +1952,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "assign_enabled",
             "has_settings": true,
@@ -1955,8 +1961,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/58044",
             "authors": "Sam Saffron"
           },
@@ -1973,6 +1979,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "discourse_automation_enabled",
             "has_settings": true,
@@ -1981,8 +1988,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/195773",
             "authors": "jjaffeux"
           },
@@ -1999,6 +2006,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "blog_enabled",
             "has_settings": true,
@@ -2007,8 +2015,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": null,
             "authors": "Discourse"
           },
@@ -2025,6 +2033,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "boards_enabled",
             "has_settings": true,
@@ -2033,8 +2042,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/411414",
             "authors": "Discourse"
           },
@@ -2051,6 +2060,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "cakeday_enabled",
             "has_settings": true,
@@ -2059,8 +2069,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": null,
             "authors": "Alan Tan"
           },
@@ -2077,6 +2087,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "discourse_captcha_enabled",
             "has_settings": true,
@@ -2085,8 +2096,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/291383",
             "authors": "Discourse"
           },
@@ -2103,6 +2114,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": true,
             "enabled": true,
             "enabled_setting": "chat_enabled",
             "has_settings": true,
@@ -2111,8 +2123,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/230881",
             "authors": "Kane York, Mark VanLandingham, Martin Brennan, Joffrey Jaffeux"
           },
@@ -2129,6 +2141,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "chat_integration_enabled",
             "has_settings": true,
@@ -2137,8 +2150,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/66522",
             "authors": null
           },
@@ -2148,6 +2161,7 @@
             "about": "Add checklist support to Discourse",
             "version": "1.0",
             "url": "https://github.com/discourse/discourse/tree/main/plugins/checklist",
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "checklist_enabled",
             "has_settings": true,
@@ -2156,8 +2170,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/36362",
             "authors": "Discourse Team"
           },
@@ -2174,6 +2188,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "data_explorer_enabled",
             "has_settings": true,
@@ -2182,8 +2197,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/32566",
             "authors": "Riking"
           },
@@ -2193,6 +2208,7 @@
             "about": "Adds collapsible `[details]` sections to posts",
             "version": "0.4",
             "url": "https://github.com/discourse/discourse/tree/main/plugins/discourse-details",
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "details_enabled",
             "has_settings": true,
@@ -2201,8 +2217,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": null,
             "authors": "Régis Hanol"
           },
@@ -2219,6 +2235,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "discourse_events_enabled",
             "has_settings": true,
@@ -2227,8 +2244,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/97376",
             "authors": null
           },
@@ -2245,6 +2262,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "enable_markdown_footnotes",
             "has_settings": true,
@@ -2253,8 +2271,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/84533",
             "authors": "Discourse Team"
           },
@@ -2271,6 +2289,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "discourse_gamification_enabled",
             "has_settings": true,
@@ -2279,8 +2298,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/225916",
             "authors": "Discourse"
           },
@@ -2297,6 +2316,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "enable_discourse_github_plugin",
             "has_settings": true,
@@ -2305,8 +2325,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/99895",
             "authors": "Robin Ward, Sam Saffron"
           },
@@ -2316,6 +2336,7 @@
             "about": "Provides the ability to add graphs to posts using the DOT language.",
             "version": "0.0.1",
             "url": "https://github.com/discourse/discourse/tree/main/plugins/discourse-graphviz",
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "discourse_graphviz_enabled",
             "has_settings": true,
@@ -2324,8 +2345,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/97554",
             "authors": "Maja Komel, Joffrey Jaffeux"
           },
@@ -2342,6 +2363,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "lazy_videos_enabled",
             "has_settings": true,
@@ -2350,8 +2372,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": null,
             "authors": "Jan Cernik"
           },
@@ -2368,6 +2390,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "live_enabled",
             "has_settings": true,
@@ -2376,8 +2399,8 @@
             "is_official": false,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": null,
             "authors": "Discourse Contributors"
           },
@@ -2393,6 +2416,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "discourse_local_dates_enabled",
             "has_settings": true,
@@ -2401,8 +2425,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": null,
             "authors": null
           },
@@ -2419,6 +2443,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "oauth2_enabled",
             "has_settings": true,
@@ -2427,8 +2452,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/33879",
             "authors": "Robin Ward"
           },
@@ -2445,6 +2470,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "enable_login_with_amazon",
             "has_settings": true,
@@ -2453,8 +2479,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/117564",
             "authors": "Alan Tan"
           },
@@ -2471,6 +2497,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "lti_enabled",
             "has_settings": true,
@@ -2479,8 +2506,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/196174",
             "authors": "David Taylor"
           },
@@ -2497,6 +2524,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "discourse_math_enabled",
             "has_settings": true,
@@ -2505,8 +2533,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/65770",
             "authors": "Sam Saffron (sam)"
           },
@@ -2523,6 +2551,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "microsoft_auth_enabled",
             "has_settings": true,
@@ -2531,8 +2560,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/51731",
             "authors": "Matthew Wilkin"
           },
@@ -2549,6 +2578,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "discourse_narrative_bot_enabled",
             "has_settings": true,
@@ -2557,8 +2587,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": null,
             "authors": "Nick Sahler, Alan Tan"
           },
@@ -2575,6 +2605,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "openid_connect_enabled",
             "has_settings": true,
@@ -2583,8 +2614,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/103632",
             "authors": "David Taylor"
           },
@@ -2601,6 +2632,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "patreon_enabled",
             "has_settings": true,
@@ -2609,8 +2641,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/44366",
             "authors": null
           },
@@ -2627,6 +2659,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "policy_enabled",
             "has_settings": true,
@@ -2635,8 +2668,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/88557",
             "authors": "Sam Saffron"
           },
@@ -2653,6 +2686,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "poll_enabled",
             "has_settings": true,
@@ -2661,8 +2695,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": null,
             "authors": "Vikhyat Korrapati (vikhyat), Régis Hanol (zogstrip)"
           },
@@ -2679,6 +2713,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "post_voting_enabled",
             "has_settings": true,
@@ -2687,8 +2722,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/227808",
             "authors": "Alan Tan"
           },
@@ -2705,6 +2740,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "presence_enabled",
             "has_settings": true,
@@ -2713,8 +2749,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": null,
             "authors": "André Pereira, David Taylor, tgxworld"
           },
@@ -2731,6 +2767,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "discourse_reactions_enabled",
             "has_settings": true,
@@ -2739,8 +2776,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/183261",
             "authors": null
           },
@@ -2750,6 +2787,7 @@
             "about": "A fun end-of-year summary for members' activity in the community.",
             "version": "2025.12.0",
             "url": "https://github.com/discourse/discourse/tree/main/plugins/discourse-rewind",
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "discourse_rewind_enabled",
             "has_settings": true,
@@ -2758,8 +2796,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/390847",
             "authors": "Discourse"
           },
@@ -2776,6 +2814,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "rss_polling_enabled",
             "has_settings": true,
@@ -2784,8 +2823,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": null,
             "authors": "xrav3nz"
           },
@@ -2802,6 +2841,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "solved_enabled",
             "has_settings": true,
@@ -2810,8 +2850,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/30155",
             "authors": "Sam Saffron"
           },
@@ -2821,6 +2861,7 @@
             "about": "Uses the Spoiler Alert plugin to blur text when spoiling it.",
             "version": "1.1.0",
             "url": "https://github.com/discourse/discourse/tree/main/plugins/spoiler-alert",
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "spoiler_enabled",
             "has_settings": true,
@@ -2829,8 +2870,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/12650",
             "authors": "Discourse Team"
           },
@@ -2846,6 +2887,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "styleguide_enabled",
             "has_settings": true,
@@ -2854,8 +2896,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/167293",
             "authors": null
           },
@@ -2872,6 +2914,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "discourse_subscriptions_enabled",
             "has_settings": true,
@@ -2880,8 +2923,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/140818",
             "authors": "Rimian Perkins, Justin DiRose"
           },
@@ -2898,6 +2941,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "discourse_templates_enabled",
             "has_settings": true,
@@ -2906,8 +2950,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/229250",
             "authors": "Discourse (discourse-templates), Jay Pfaffman and André Pereira (canned-replies)"
           },
@@ -2924,6 +2968,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "topic_voting_enabled",
             "has_settings": true,
@@ -2932,8 +2977,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/40121",
             "authors": null
           },
@@ -2950,6 +2995,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "user_notes_enabled",
             "has_settings": true,
@@ -2958,8 +3004,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/41026",
             "authors": "Robin Ward"
           },
@@ -2976,6 +3022,7 @@
               "auto_generated": false,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": true,
             "enabled_setting": "enable_discourse_workflows",
             "has_settings": true,
@@ -2984,8 +3031,8 @@
             "is_official": false,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/407100",
             "authors": "Discourse"
           },
@@ -3002,6 +3049,7 @@
               "auto_generated": true,
               "full_location": "adminPlugins.show"
             },
+            "use_horizontal_settings_form": false,
             "enabled": false,
             "enabled_setting": "zendesk_enabled",
             "has_settings": true,
@@ -3010,8 +3058,8 @@
             "is_official": true,
             "is_discourse_owned": true,
             "label": null,
-            "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-            "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+            "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+            "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
             "meta_url": "https://meta.discourse.org/t/68005",
             "authors": "Yana Agun Siswanto, Arpit Jalan"
           }
@@ -3033,6 +3081,7 @@
           "auto_generated": true,
           "full_location": "adminPlugins.show"
         },
+        "use_horizontal_settings_form": false,
         "enabled": true,
         "enabled_setting": "poll_enabled",
         "has_settings": true,
@@ -3041,8 +3090,8 @@
         "is_official": true,
         "is_discourse_owned": true,
         "label": null,
-        "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-        "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+        "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+        "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
         "meta_url": null,
         "authors": "Vikhyat Korrapati (vikhyat), Régis Hanol (zogstrip)"
       }
@@ -3062,6 +3111,7 @@
           "auto_generated": true,
           "full_location": "adminPlugins.show"
         },
+        "use_horizontal_settings_form": false,
         "enabled": true,
         "enabled_setting": "poll_enabled",
         "has_settings": true,
@@ -3070,8 +3120,8 @@
         "is_official": true,
         "is_discourse_owned": true,
         "label": null,
-        "commit_hash": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-        "commit_url": "https://github.com/discourse/discourse/commit/c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
+        "commit_hash": "47fd0174223cfdbc256f119aecc260957e3a3390",
+        "commit_url": "https://github.com/discourse/discourse/commit/47fd0174223cfdbc256f119aecc260957e3a3390",
         "meta_url": null,
         "authors": "Vikhyat Korrapati (vikhyat), Régis Hanol (zogstrip)"
       }
@@ -3288,14 +3338,14 @@
           "description": "New account registrations for this period.",
           "description_link": null,
           "data": [],
-          "start_date": "2026-11-29T00:00:00Z",
-          "end_date": "2026-12-29T23:59:59Z",
+          "start_date": "2026-12-06T00:00:00Z",
+          "end_date": "2027-01-05T23:59:59Z",
           "prev_data": null,
-          "prev_start_date": "2026-10-29T00:00:00Z",
-          "prev_end_date": "2026-11-29T00:00:00Z",
-          "prev30Days": 5,
+          "prev_start_date": "2026-11-05T00:00:00Z",
+          "prev_end_date": "2026-12-06T00:00:00Z",
+          "prev30Days": 0,
           "dates_filtering": true,
-          "report_key": "reports:signups:20261129:20261229:[:total, :prev30Days]:5:3:true:false",
+          "report_key": "reports:signups:20261206:20270105:[:total, :prev30Days]:5:3:true:false",
           "primary_color": "rgba(0,136,204,1)",
           "secondary_color": "rgba(0,136,204,0.1)",
           "available_filters": [
@@ -3345,7 +3395,7 @@
           "created_at": "2026-11-03T05:08:00.934Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2389935.498763543,
+          "created_at_age": 2929699.999079059,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3373,7 +3423,7 @@
           "created_at": "2026-11-03T05:08:00.661Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2389935.772612692,
+          "created_at_age": 2929700.272923395,
           "trust_level": 2,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3398,12 +3448,12 @@
           "active": true,
           "admin": false,
           "moderator": true,
-          "last_seen_at": "2026-11-30T15:52:57.762Z",
+          "last_seen_at": "2026-12-07T02:37:11.681Z",
           "last_emailed_at": null,
           "created_at": "2026-11-03T05:08:00.404Z",
-          "last_seen_age": 18438.680218563,
+          "last_seen_age": 1149.257877621,
           "last_emailed_age": null,
-          "created_at_age": 2389936.037802665,
+          "created_at_age": 2929700.534944558,
           "trust_level": 2,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3426,12 +3476,12 @@
           "active": true,
           "admin": false,
           "moderator": false,
-          "last_seen_at": "2026-11-30T15:52:57.589Z",
+          "last_seen_at": "2026-12-07T02:37:11.589Z",
           "last_emailed_at": null,
           "created_at": "2026-11-03T05:08:00.105Z",
-          "last_seen_age": 18438.853760091,
+          "last_seen_age": 1149.350283474,
           "last_emailed_age": null,
-          "created_at_age": 2389936.337752916,
+          "created_at_age": 2929700.834827029,
           "trust_level": 1,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3454,12 +3504,12 @@
           "active": true,
           "admin": true,
           "moderator": false,
-          "last_seen_at": "2026-11-30T15:52:57.791Z",
+          "last_seen_at": "2026-12-07T02:37:11.701Z",
           "last_emailed_at": null,
           "created_at": "2026-11-03T05:07:59.531Z",
-          "last_seen_age": 18438.653100654,
+          "last_seen_age": 1149.239723932,
           "last_emailed_age": null,
-          "created_at_age": 2389936.913399562,
+          "created_at_age": 2929701.410101858,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3487,7 +3537,7 @@
           "created_at": "2026-11-03T05:07:25.570Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2389970.87433617,
+          "created_at_age": 2929735.370854429,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3516,7 +3566,7 @@
           "created_at": "2026-11-03T05:07:10.272Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2389986.172838231,
+          "created_at_age": 2929750.669340735,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3550,7 +3600,7 @@
           "created_at": "2026-11-03T05:08:00.934Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2389935.605462319,
+          "created_at_age": 2929700.048627301,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3578,7 +3628,7 @@
           "created_at": "2026-11-03T05:08:00.661Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2389935.879315235,
+          "created_at_age": 2929700.322410864,
           "trust_level": 2,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3603,12 +3653,12 @@
           "active": true,
           "admin": false,
           "moderator": true,
-          "last_seen_at": "2026-11-30T15:52:57.762Z",
+          "last_seen_at": "2026-12-07T02:37:11.681Z",
           "last_emailed_at": null,
           "created_at": "2026-11-03T05:08:00.404Z",
-          "last_seen_age": 18438.792223221,
+          "last_seen_age": 1149.306763306,
           "last_emailed_age": null,
-          "created_at_age": 2389936.149807503,
+          "created_at_age": 2929700.583830243,
           "trust_level": 2,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3631,12 +3681,12 @@
           "active": true,
           "admin": false,
           "moderator": false,
-          "last_seen_at": "2026-11-30T15:52:57.589Z",
+          "last_seen_at": "2026-12-07T02:37:11.589Z",
           "last_emailed_at": null,
           "created_at": "2026-11-03T05:08:00.105Z",
-          "last_seen_age": 18438.965767915,
+          "last_seen_age": 1149.399146276,
           "last_emailed_age": null,
-          "created_at_age": 2389936.449760329,
+          "created_at_age": 2929700.883689521,
           "trust_level": 1,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3659,12 +3709,12 @@
           "active": true,
           "admin": true,
           "moderator": false,
-          "last_seen_at": "2026-11-30T15:52:57.791Z",
+          "last_seen_at": "2026-12-07T02:37:11.701Z",
           "last_emailed_at": null,
           "created_at": "2026-11-03T05:07:59.531Z",
-          "last_seen_age": 18438.764629864,
+          "last_seen_age": 1149.288061795,
           "last_emailed_age": null,
-          "created_at_age": 2389937.024927709,
+          "created_at_age": 2929701.45843964,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3692,7 +3742,7 @@
           "created_at": "2026-11-03T05:07:25.570Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2389970.985657716,
+          "created_at_age": 2929735.419168216,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3721,7 +3771,7 @@
           "created_at": "2026-11-03T05:07:10.272Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2389986.284142405,
+          "created_at_age": 2929750.717646497,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3750,12 +3800,12 @@
           "active": true,
           "admin": true,
           "moderator": false,
-          "last_seen_at": "2026-11-30T15:52:57.791Z",
+          "last_seen_at": "2026-12-07T02:37:11.701Z",
           "last_emailed_at": null,
           "created_at": "2026-11-03T05:07:59.531Z",
-          "last_seen_age": 18438.812333252,
+          "last_seen_age": 1149.328523262,
           "last_emailed_age": null,
-          "created_at_age": 2389937.072636757,
+          "created_at_age": 2929701.498906348,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3780,12 +3830,12 @@
           "active": true,
           "admin": false,
           "moderator": true,
-          "last_seen_at": "2026-11-30T15:52:57.762Z",
+          "last_seen_at": "2026-12-07T02:37:11.681Z",
           "last_emailed_at": null,
           "created_at": "2026-11-03T05:08:00.404Z",
-          "last_seen_age": 18438.846117676,
+          "last_seen_age": 1149.352302653,
           "last_emailed_age": null,
-          "created_at_age": 2389936.203701647,
+          "created_at_age": 2929700.629372326,
           "trust_level": 2,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3808,12 +3858,12 @@
           "active": true,
           "admin": false,
           "moderator": false,
-          "last_seen_at": "2026-11-30T15:52:57.589Z",
+          "last_seen_at": "2026-12-07T02:37:11.589Z",
           "last_emailed_at": null,
           "created_at": "2026-11-03T05:08:00.105Z",
-          "last_seen_age": 18439.019593843,
+          "last_seen_age": 1149.444800599,
           "last_emailed_age": null,
-          "created_at_age": 2389936.503586277,
+          "created_at_age": 2929700.929344735,
           "trust_level": 1,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3841,7 +3891,7 @@
           "created_at": "2026-11-03T05:07:25.570Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2389971.040212691,
+          "created_at_age": 2929735.466050141,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3870,7 +3920,7 @@
           "created_at": "2026-11-03T05:07:10.272Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2389986.338719712,
+          "created_at_age": 2929750.764620904,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3899,7 +3949,7 @@
           "created_at": "2026-11-03T05:08:00.661Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2389935.949911535,
+          "created_at_age": 2929700.375847916,
           "trust_level": 2,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3927,7 +3977,7 @@
           "created_at": "2026-11-03T05:08:00.934Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2389935.677485335,
+          "created_at_age": 2929700.103490305,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -3959,12 +4009,12 @@
         "active": true,
         "admin": false,
         "moderator": false,
-        "last_seen_at": "2026-11-30T15:52:57.589Z",
+        "last_seen_at": "2026-12-07T02:37:11.589Z",
         "last_emailed_at": null,
         "created_at": "2026-11-03T05:08:00.105Z",
-        "last_seen_age": 18439.105034196,
+        "last_seen_age": 1149.514283717,
         "last_emailed_age": null,
-        "created_at_age": 2389936.589071984,
+        "created_at_age": 2929700.998867417,
         "trust_level": 1,
         "manual_locked_trust_level": null,
         "title": null,
@@ -4004,7 +4054,7 @@
           "silenced": 0,
           "suspended": 0
         },
-        "next_penalty": "2026-12-01T21:00:16.716Z",
+        "next_penalty": "2026-12-08T02:56:21.139Z",
         "primary_group_id": null,
         "badge_count": 1,
         "warnings_received_count": 0,
@@ -4044,14 +4094,6 @@
             "name": "chat_thread_improvements",
             "humanized_name": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
-            "enabled": false,
-            "specific_groups": [],
-            "reason": "enabled_for_no_one"
-          },
-          {
-            "name": "composer_media_optimization_image_convert_enabled",
-            "humanized_name": "Composer media optimization image convert enabled",
-            "description": "Enables client-side conversion of JXL, HEIC, and animated GIF images before upload. JXL and HEIC are converted to JPEG, animated GIFs larger than the threshold are converted to animated WEBP.",
             "enabled": false,
             "specific_groups": [],
             "reason": "enabled_for_no_one"
@@ -4273,6 +4315,14 @@
             "enabled": true,
             "specific_groups": [],
             "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
           },
           {
             "name": "floating_dismiss_topics_on_mobile",
@@ -4465,12 +4515,12 @@
         "active": true,
         "admin": false,
         "moderator": false,
-        "last_seen_at": "2026-11-30T15:52:57.589Z",
+        "last_seen_at": "2026-12-07T02:37:11.589Z",
         "last_emailed_at": null,
         "created_at": "2026-11-03T05:08:00.105Z",
-        "last_seen_age": 18439.179926172,
+        "last_seen_age": 1149.590745484,
         "last_emailed_age": null,
-        "created_at_age": 2389936.663923666,
+        "created_at_age": 2929701.075295481,
         "trust_level": 1,
         "manual_locked_trust_level": null,
         "title": null,
@@ -4510,7 +4560,7 @@
           "silenced": 0,
           "suspended": 0
         },
-        "next_penalty": "2026-12-01T21:00:16.787Z",
+        "next_penalty": "2026-12-08T02:56:21.199Z",
         "primary_group_id": null,
         "badge_count": 1,
         "warnings_received_count": 0,
@@ -4550,14 +4600,6 @@
             "name": "chat_thread_improvements",
             "humanized_name": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
-            "enabled": false,
-            "specific_groups": [],
-            "reason": "enabled_for_no_one"
-          },
-          {
-            "name": "composer_media_optimization_image_convert_enabled",
-            "humanized_name": "Composer media optimization image convert enabled",
-            "description": "Enables client-side conversion of JXL, HEIC, and animated GIF images before upload. JXL and HEIC are converted to JPEG, animated GIFs larger than the threshold are converted to animated WEBP.",
             "enabled": false,
             "specific_groups": [],
             "reason": "enabled_for_no_one"
@@ -4779,6 +4821,14 @@
             "enabled": true,
             "specific_groups": [],
             "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
           },
           {
             "name": "floating_dismiss_topics_on_mobile",
@@ -4971,12 +5021,12 @@
         "active": true,
         "admin": false,
         "moderator": false,
-        "last_seen_at": "2026-11-30T15:52:57.589Z",
+        "last_seen_at": "2026-12-07T02:37:11.589Z",
         "last_emailed_at": null,
         "created_at": "2026-11-03T05:08:00.105Z",
-        "last_seen_age": 18439.25420241,
+        "last_seen_age": 1149.654411282,
         "last_emailed_age": null,
-        "created_at_age": 2389936.738201747,
+        "created_at_age": 2929701.13896195,
         "trust_level": 1,
         "manual_locked_trust_level": null,
         "title": null,
@@ -5016,7 +5066,7 @@
           "silenced": 0,
           "suspended": 0
         },
-        "next_penalty": "2026-12-01T21:00:16.863Z",
+        "next_penalty": "2026-12-08T02:56:21.265Z",
         "primary_group_id": null,
         "badge_count": 1,
         "warnings_received_count": 0,
@@ -5056,14 +5106,6 @@
             "name": "chat_thread_improvements",
             "humanized_name": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
-            "enabled": false,
-            "specific_groups": [],
-            "reason": "enabled_for_no_one"
-          },
-          {
-            "name": "composer_media_optimization_image_convert_enabled",
-            "humanized_name": "Composer media optimization image convert enabled",
-            "description": "Enables client-side conversion of JXL, HEIC, and animated GIF images before upload. JXL and HEIC are converted to JPEG, animated GIFs larger than the threshold are converted to animated WEBP.",
             "enabled": false,
             "specific_groups": [],
             "reason": "enabled_for_no_one"
@@ -5285,6 +5327,14 @@
             "enabled": true,
             "specific_groups": [],
             "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
           },
           {
             "name": "floating_dismiss_topics_on_mobile",
@@ -5477,12 +5527,12 @@
         "active": true,
         "admin": false,
         "moderator": false,
-        "last_seen_at": "2026-11-30T15:52:57.589Z",
+        "last_seen_at": "2026-12-07T02:37:11.589Z",
         "last_emailed_at": null,
         "created_at": "2026-11-03T05:08:00.105Z",
-        "last_seen_age": 18439.327978474,
+        "last_seen_age": 1149.717235068,
         "last_emailed_age": null,
-        "created_at_age": 2389936.811976259,
+        "created_at_age": 2929701.201784945,
         "trust_level": 1,
         "manual_locked_trust_level": null,
         "title": null,
@@ -5522,7 +5572,7 @@
           "silenced": 0,
           "suspended": 0
         },
-        "next_penalty": "2026-12-01T21:00:16.936Z",
+        "next_penalty": "2026-12-08T02:56:21.328Z",
         "primary_group_id": null,
         "badge_count": 1,
         "warnings_received_count": 0,
@@ -5562,14 +5612,6 @@
             "name": "chat_thread_improvements",
             "humanized_name": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
-            "enabled": false,
-            "specific_groups": [],
-            "reason": "enabled_for_no_one"
-          },
-          {
-            "name": "composer_media_optimization_image_convert_enabled",
-            "humanized_name": "Composer media optimization image convert enabled",
-            "description": "Enables client-side conversion of JXL, HEIC, and animated GIF images before upload. JXL and HEIC are converted to JPEG, animated GIFs larger than the threshold are converted to animated WEBP.",
             "enabled": false,
             "specific_groups": [],
             "reason": "enabled_for_no_one"
@@ -5791,6 +5833,14 @@
             "enabled": true,
             "specific_groups": [],
             "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
           },
           {
             "name": "floating_dismiss_topics_on_mobile",
@@ -5984,7 +6034,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-30T15:52:44.726Z",
+            "created_at": "2026-12-07T02:37:00.106Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -5994,7 +6044,7 @@
             "category_id": null,
             "action": 93,
             "custom_type": null,
-            "id": 67,
+            "id": 73,
             "acting_user": {
               "id": 1,
               "username": "admin",
@@ -6009,7 +6059,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-30T15:52:44.348Z",
+            "created_at": "2026-12-07T02:36:59.784Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -6034,7 +6084,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-30T15:52:43.845Z",
+            "created_at": "2026-12-07T02:36:59.357Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -6624,7 +6674,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-30T15:52:44.726Z",
+            "created_at": "2026-12-07T02:37:00.106Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -6634,7 +6684,7 @@
             "category_id": null,
             "action": 93,
             "custom_type": null,
-            "id": 67,
+            "id": 73,
             "acting_user": {
               "id": 1,
               "username": "admin",
@@ -6649,7 +6699,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-30T15:52:44.348Z",
+            "created_at": "2026-12-07T02:36:59.784Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -6674,7 +6724,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-11-30T15:52:43.845Z",
+            "created_at": "2026-12-07T02:36:59.357Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -7260,63 +7310,7 @@
     },
     {
       "status": 200,
-      "body": [
-        {
-          "term": "fixture",
-          "searches": 5,
-          "ctr": 0
-        },
-        {
-          "term": "general",
-          "searches": 2,
-          "ctr": 0
-        },
-        {
-          "term": "parity",
-          "searches": 2,
-          "ctr": 0
-        },
-        {
-          "term": "staff",
-          "searches": 2,
-          "ctr": 0
-        },
-        {
-          "term": "user",
-          "searches": 2,
-          "ctr": 0
-        },
-        {
-          "term": "ab cd",
-          "searches": 1,
-          "ctr": 0
-        },
-        {
-          "term": "fixture tagged",
-          "searches": 1,
-          "ctr": 0
-        },
-        {
-          "term": "howto",
-          "searches": 1,
-          "ctr": 0
-        },
-        {
-          "term": "it's",
-          "searches": 1,
-          "ctr": 0
-        },
-        {
-          "term": "nothingmatchesatall",
-          "searches": 1,
-          "ctr": 0
-        },
-        {
-          "term": "\"tagged in a\"",
-          "searches": 1,
-          "ctr": 0
-        }
-      ]
+      "body": []
     },
     {
       "status": 200,
@@ -7324,8 +7318,8 @@
         "term": {
           "type": "search_log_term",
           "title": "Search Count",
-          "start_date": "2026-08-30",
-          "end_date": "2026-11-30T21:00:17.169Z",
+          "start_date": "2026-09-07",
+          "end_date": "2026-12-07T02:56:21.504Z",
           "data": [],
           "period": "quarterly",
           "search_result": {
@@ -7396,13 +7390,13 @@
               "kpis": [
                 {
                   "type": "new_signups",
-                  "value": 5,
-                  "previous_value": 0,
+                  "value": null,
+                  "previous_value": 5,
                   "percent_change": null,
                   "report_type": "signups",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
@@ -7412,8 +7406,8 @@
                   "percent_change": null,
                   "report_type": "dau_by_mau",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
@@ -7423,8 +7417,8 @@
                   "percent_change": null,
                   "report_type": "new_contributors",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 }
               ]
@@ -7483,34 +7477,6 @@
                   "color": "#4B3CE0",
                   "data": [
                     {
-                      "x": "2026-11-01",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-02",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-03",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-04",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-05",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-06",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-07",
-                      "y": 0
-                    },
-                    {
                       "x": "2026-11-08",
                       "y": 0
                     },
@@ -7600,6 +7566,34 @@
                     },
                     {
                       "x": "2026-11-30",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-01",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-02",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-03",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-04",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-05",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-06",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-07",
                       "y": 0
                     }
                   ]
@@ -7610,34 +7604,6 @@
                   "color": "#9C8DEC",
                   "data": [
                     {
-                      "x": "2026-11-01",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-02",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-03",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-04",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-05",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-06",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-07",
-                      "y": 0
-                    },
-                    {
                       "x": "2026-11-08",
                       "y": 0
                     },
@@ -7727,6 +7693,34 @@
                     },
                     {
                       "x": "2026-11-30",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-01",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-02",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-03",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-04",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-05",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-06",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-07",
                       "y": 0
                     }
                   ]
@@ -7737,34 +7731,6 @@
                   "color": "#D5CDF7",
                   "data": [
                     {
-                      "x": "2026-11-01",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-02",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-03",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-04",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-05",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-06",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-11-07",
-                      "y": 0
-                    },
-                    {
                       "x": "2026-11-08",
                       "y": 0
                     },
@@ -7854,6 +7820,34 @@
                     },
                     {
                       "x": "2026-11-30",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-01",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-02",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-03",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-04",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-05",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-06",
+                      "y": 0
+                    },
+                    {
+                      "x": "2026-12-07",
                       "y": 0
                     }
                   ]
@@ -7872,30 +7866,30 @@
                   "percent_change": null,
                   "report_type": "dau_by_mau",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
                   "type": "daily_engaged_users",
-                  "value": 3.0,
-                  "previous_value": 0,
-                  "percent_change": null,
+                  "value": 5.0,
+                  "previous_value": 1.0,
+                  "percent_change": 400.0,
                   "report_type": "daily_engaged_users",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 },
                 {
                   "type": "new_signups",
-                  "value": 5,
-                  "previous_value": 0,
+                  "value": null,
+                  "previous_value": 5,
                   "percent_change": null,
                   "report_type": "signups",
                   "report_query": {
-                    "start_date": "2026-10-31",
-                    "end_date": "2026-11-30"
+                    "start_date": "2026-11-07",
+                    "end_date": "2026-12-07"
                   }
                 }
               ],
@@ -7907,7 +7901,7 @@
                     "count": 2,
                     "share": 40.0,
                     "share_formatted": "40.0%",
-                    "promoted_in": 2,
+                    "promoted_in": 0,
                     "demoted_in": 0,
                     "signups": 0
                   },
@@ -7917,7 +7911,7 @@
                     "count": 0,
                     "share": 0.0,
                     "share_formatted": "0.0%",
-                    "promoted_in": 1,
+                    "promoted_in": 0,
                     "demoted_in": 0,
                     "signups": 0
                   },
@@ -7927,7 +7921,7 @@
                     "count": 2,
                     "share": 40.0,
                     "share_formatted": "40.0%",
-                    "promoted_in": 1,
+                    "promoted_in": 0,
                     "demoted_in": 1,
                     "signups": 0
                   },
@@ -7937,7 +7931,7 @@
                     "count": 1,
                     "share": 20.0,
                     "share_formatted": "20.0%",
-                    "promoted_in": 1,
+                    "promoted_in": 0,
                     "demoted_in": 0,
                     "signups": 0
                   },
@@ -7949,12 +7943,12 @@
                     "share_formatted": "0.0%",
                     "promoted_in": 0,
                     "demoted_in": 0,
-                    "signups": 5
+                    "signups": 0
                   }
                 ],
                 "trend": {
-                  "direction": "climbing",
-                  "net": 4
+                  "direction": "dropping",
+                  "net": 1
                 },
                 "total_members": 5
               },
@@ -7965,18 +7959,18 @@
                     "kind": "synthetic",
                     "group_id": null,
                     "name": "New members",
-                    "count": 4,
-                    "share": 40.0,
-                    "share_formatted": "40.0%"
+                    "count": 0,
+                    "share": 0.0,
+                    "share_formatted": "0.0%"
                   },
                   {
                     "type": "returning",
                     "kind": "synthetic",
                     "group_id": null,
                     "name": "Returning",
-                    "count": 0,
-                    "share": 0.0,
-                    "share_formatted": "0.0%"
+                    "count": 4,
+                    "share": 40.0,
+                    "share_formatted": "40.0%"
                   },
                   {
                     "type": "staff",
@@ -7997,35 +7991,8 @@
                 ]
               },
               "activity_by_category": {
-                "rows": [
-                  {
-                    "category_id": 4,
-                    "name": "General",
-                    "color": "25AAE2",
-                    "slug": "general",
-                    "topics": 2,
-                    "posts": 2,
-                    "page_views": 0,
-                    "share": 66.67,
-                    "share_change": 66.67,
-                    "share_formatted": "66.67%",
-                    "share_change_formatted": "+66.67%"
-                  },
-                  {
-                    "category_id": 2,
-                    "name": "Site Feedback",
-                    "color": "808281",
-                    "slug": "site-feedback",
-                    "topics": 1,
-                    "posts": 1,
-                    "page_views": 0,
-                    "share": 33.33,
-                    "share_change": 33.33,
-                    "share_formatted": "33.33%",
-                    "share_change_formatted": "+33.33%"
-                  }
-                ],
-                "total": 6,
+                "rows": [],
+                "total": 0,
                 "category_ids": null
               }
             }
@@ -8036,29 +8003,18 @@
               "logging_enabled": true,
               "kpis": {
                 "total_searches": {
-                  "value": 1,
+                  "value": 0,
                   "previous_value": 0
                 },
                 "no_result_rate": {
-                  "value": 100,
+                  "value": null,
                   "previous_value": null,
-                  "exceeds_threshold": true
+                  "exceeds_threshold": false
                 }
               },
-              "trending": [
-                {
-                  "term": "parity",
-                  "searches": 1
-                }
-              ],
+              "trending": [],
               "trending_period": "monthly",
-              "content_gaps": [
-                {
-                  "term": "parity",
-                  "searches": 1,
-                  "status": "no_match"
-                }
-              ],
+              "content_gaps": [],
               "search_type": "non_staff_only"
             }
           },
@@ -8067,8 +8023,8 @@
             "data": {
               "version": {
                 "installed_version": "2026.12.0-latest",
-                "installed_sha": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2",
-                "installed_describe": "v2026.12.0-latest +152",
+                "installed_sha": "47fd0174223cfdbc256f119aecc260957e3a3390",
+                "installed_describe": "v2026.12.0-latest +335",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -8077,11 +8033,11 @@
               "storage": {
                 "uploads": {
                   "used_bytes": 736203,
-                  "free_bytes": 153917898752,
+                  "free_bytes": 102151524352,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-11-30T15:14:26.000+00:00"
+              "discourse_updated_at": "2026-12-07T02:06:07.000+00:00"
             }
           }
         ],
@@ -8115,9 +8071,9 @@
             "title": "Reporting improvements",
             "description": "Improvements to navigation, design, and usability for Discourse's admin reports.",
             "link": "https://meta.discourse.org/t/-/395768",
-            "created_at": "2026-11-30T15:52:14.752Z",
-            "updated_at": "2026-11-30T15:52:14.752Z",
-            "released_at": "2026-11-30T15:52:14.752Z",
+            "created_at": "2026-12-07T02:35:53.523Z",
+            "updated_at": "2026-12-07T02:35:53.523Z",
+            "released_at": "2026-12-07T02:35:53.523Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "reporting_improvements"
           },
@@ -8125,9 +8081,9 @@
             "title": "Floating dismiss topics on mobile",
             "description": "Shows a floating 'Dismiss...' button on mobile for the topic list for easier access and to free up space in the top of the topic list",
             "link": "https://meta.discourse.org/t/-/387322",
-            "created_at": "2026-11-30T15:52:14.738Z",
-            "updated_at": "2026-11-30T15:52:14.738Z",
-            "released_at": "2026-11-30T15:52:14.738Z",
+            "created_at": "2026-12-07T02:35:53.511Z",
+            "updated_at": "2026-12-07T02:35:53.511Z",
+            "released_at": "2026-12-07T02:35:53.511Z",
             "screenshot_url": "http://localhost:3042/images/upcoming_changes/floating_dismiss_topics_on_mobile.png",
             "upcoming_change_setting_name": "floating_dismiss_topics_on_mobile"
           },
@@ -8135,9 +8091,9 @@
             "title": "Enable support category type setup",
             "description": "Enables the Support category type option during category creation setup.",
             "link": "https://meta.discourse.org/t/-/398338",
-            "created_at": "2026-11-30T15:52:14.733Z",
-            "updated_at": "2026-11-30T15:52:14.733Z",
-            "released_at": "2026-11-30T15:52:14.733Z",
+            "created_at": "2026-12-07T02:35:53.507Z",
+            "updated_at": "2026-12-07T02:35:53.507Z",
+            "released_at": "2026-12-07T02:35:53.507Z",
             "screenshot_url": "http://localhost:3042/plugins/discourse-solved/images/upcoming_changes/enable_support_category_type_setup.png",
             "upcoming_change_setting_name": "enable_support_category_type_setup"
           },
@@ -8145,9 +8101,9 @@
             "title": "Enable simplified category creation",
             "description": "Enables a simplified category creation flow with fewer options and a cleaner interface.",
             "link": "https://meta.discourse.org/t/-/394971",
-            "created_at": "2026-11-30T15:52:14.731Z",
-            "updated_at": "2026-11-30T15:52:14.731Z",
-            "released_at": "2026-11-30T15:52:14.731Z",
+            "created_at": "2026-12-07T02:35:53.505Z",
+            "updated_at": "2026-12-07T02:35:53.505Z",
+            "released_at": "2026-12-07T02:35:53.505Z",
             "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_simplified_category_creation.png",
             "upcoming_change_setting_name": "enable_simplified_category_creation"
           },
@@ -8155,9 +8111,9 @@
             "title": "Enable new post reply count position",
             "description": "Move the post reactions summary before the reply count in the post controls.",
             "link": "https://meta.discourse.org/t/-/403390",
-            "created_at": "2026-11-30T15:52:14.728Z",
-            "updated_at": "2026-11-30T15:52:14.728Z",
-            "released_at": "2026-11-30T15:52:14.728Z",
+            "created_at": "2026-12-07T02:35:53.503Z",
+            "updated_at": "2026-12-07T02:35:53.503Z",
+            "released_at": "2026-12-07T02:35:53.503Z",
             "screenshot_url": "http://localhost:3042/plugins/discourse-reactions/images/upcoming_changes/enable_new_post_reply_count_position.png",
             "upcoming_change_setting_name": "enable_new_post_reply_count_position"
           },
@@ -8165,9 +8121,9 @@
             "title": "Enable new defaults for trust level 3 requirements",
             "description": "We have updated the TL3 default requirements so they’re more reasonable for members of large, active communities. If you have previously overridden these settings, this upcoming change will have no effect.",
             "link": "https://meta.discourse.org/t/-/397098",
-            "created_at": "2026-11-30T15:52:14.727Z",
-            "updated_at": "2026-11-30T15:52:14.727Z",
-            "released_at": "2026-11-30T15:52:14.727Z",
+            "created_at": "2026-12-07T02:35:53.502Z",
+            "updated_at": "2026-12-07T02:35:53.502Z",
+            "released_at": "2026-12-07T02:35:53.502Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "enable_new_defaults_for_trust_level_3_requirements"
           },
@@ -8175,9 +8131,9 @@
             "title": "Enable new checkbox style",
             "description": "Enable the redesigned checkbox style for FormKit checkboxes.",
             "link": "https://meta.discourse.org/t/-/403284",
-            "created_at": "2026-11-30T15:52:14.724Z",
-            "updated_at": "2026-11-30T15:52:14.724Z",
-            "released_at": "2026-11-30T15:52:14.724Z",
+            "created_at": "2026-12-07T02:35:53.500Z",
+            "updated_at": "2026-12-07T02:35:53.500Z",
+            "released_at": "2026-12-07T02:35:53.500Z",
             "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_new_checkbox_style.png",
             "upcoming_change_setting_name": "enable_new_checkbox_style"
           },
@@ -8185,9 +8141,9 @@
             "title": "Enable ideas category type setup",
             "description": "Enables the Ideas category type option during category creation setup.",
             "link": "https://meta.discourse.org/t/-/399365",
-            "created_at": "2026-11-30T15:52:14.715Z",
-            "updated_at": "2026-11-30T15:52:14.715Z",
-            "released_at": "2026-11-30T15:52:14.715Z",
+            "created_at": "2026-12-07T02:35:53.492Z",
+            "updated_at": "2026-12-07T02:35:53.492Z",
+            "released_at": "2026-12-07T02:35:53.492Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "enable_ideas_category_type_setup"
           },
@@ -8195,9 +8151,9 @@
             "title": "Enable events category type setup",
             "description": "Enables the Events category type option during category creation setup.",
             "link": "https://meta.discourse.org/t/-/401309",
-            "created_at": "2026-11-30T15:52:14.711Z",
-            "updated_at": "2026-11-30T15:52:14.711Z",
-            "released_at": "2026-11-30T15:52:14.711Z",
+            "created_at": "2026-12-07T02:35:53.488Z",
+            "updated_at": "2026-12-07T02:35:53.488Z",
+            "released_at": "2026-12-07T02:35:53.488Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "enable_events_category_type_setup"
           },
@@ -8205,9 +8161,9 @@
             "title": "Enable Discourse reactions by default",
             "description": "Changes the default value for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=discourse_reactions_enabled\" data-setting-name=\"discourse_reactions_enabled\" data-setting-category=\"discourse_reactions\" data-setting-plugin=\"discourse-reactions\">Discourse reactions enabled</a> setting from disabled to enabled when this upcoming change is enabled.",
             "link": "https://meta.discourse.org/t/-/403795",
-            "created_at": "2026-11-30T15:52:14.708Z",
-            "updated_at": "2026-11-30T15:52:14.708Z",
-            "released_at": "2026-11-30T15:52:14.708Z",
+            "created_at": "2026-12-07T02:35:53.486Z",
+            "updated_at": "2026-12-07T02:35:53.486Z",
+            "released_at": "2026-12-07T02:35:53.486Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "enable_discourse_reactions_by_default"
           },
@@ -8215,9 +8171,9 @@
             "title": "Dashboard improvements",
             "description": "Enables the redesigned admin dashboard that lets you pin custom reports and includes improved site traffic, engagement, and other analytics tied to community success and value.",
             "link": "https://meta.discourse.org/t/-/404528",
-            "created_at": "2026-11-30T15:52:14.694Z",
-            "updated_at": "2026-11-30T15:52:14.694Z",
-            "released_at": "2026-11-30T15:52:14.694Z",
+            "created_at": "2026-12-07T02:35:53.478Z",
+            "updated_at": "2026-12-07T02:35:53.478Z",
+            "released_at": "2026-12-07T02:35:53.478Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "dashboard_improvements"
           },
@@ -8225,9 +8181,9 @@
             "title": "Chat pinned messages",
             "description": "Enable pinned messages in chat channels.",
             "link": "https://meta.discourse.org/t/-/397571",
-            "created_at": "2026-11-30T15:52:14.689Z",
-            "updated_at": "2026-11-30T15:52:14.689Z",
-            "released_at": "2026-11-30T15:52:14.689Z",
+            "created_at": "2026-12-07T02:35:53.475Z",
+            "updated_at": "2026-12-07T02:35:53.475Z",
+            "released_at": "2026-12-07T02:35:53.475Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "chat_pinned_messages"
           }
@@ -8244,9 +8200,9 @@
             "title": "Reporting improvements",
             "description": "Improvements to navigation, design, and usability for Discourse's admin reports.",
             "link": "https://meta.discourse.org/t/-/395768",
-            "created_at": "2026-11-30T15:52:14.752Z",
-            "updated_at": "2026-11-30T15:52:14.752Z",
-            "released_at": "2026-11-30T15:52:14.752Z",
+            "created_at": "2026-12-07T02:35:53.523Z",
+            "updated_at": "2026-12-07T02:35:53.523Z",
+            "released_at": "2026-12-07T02:35:53.523Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "reporting_improvements"
           },
@@ -8254,9 +8210,9 @@
             "title": "Floating dismiss topics on mobile",
             "description": "Shows a floating 'Dismiss...' button on mobile for the topic list for easier access and to free up space in the top of the topic list",
             "link": "https://meta.discourse.org/t/-/387322",
-            "created_at": "2026-11-30T15:52:14.738Z",
-            "updated_at": "2026-11-30T15:52:14.738Z",
-            "released_at": "2026-11-30T15:52:14.738Z",
+            "created_at": "2026-12-07T02:35:53.511Z",
+            "updated_at": "2026-12-07T02:35:53.511Z",
+            "released_at": "2026-12-07T02:35:53.511Z",
             "screenshot_url": "http://localhost:3042/images/upcoming_changes/floating_dismiss_topics_on_mobile.png",
             "upcoming_change_setting_name": "floating_dismiss_topics_on_mobile"
           },
@@ -8264,9 +8220,9 @@
             "title": "Enable support category type setup",
             "description": "Enables the Support category type option during category creation setup.",
             "link": "https://meta.discourse.org/t/-/398338",
-            "created_at": "2026-11-30T15:52:14.733Z",
-            "updated_at": "2026-11-30T15:52:14.733Z",
-            "released_at": "2026-11-30T15:52:14.733Z",
+            "created_at": "2026-12-07T02:35:53.507Z",
+            "updated_at": "2026-12-07T02:35:53.507Z",
+            "released_at": "2026-12-07T02:35:53.507Z",
             "screenshot_url": "http://localhost:3042/plugins/discourse-solved/images/upcoming_changes/enable_support_category_type_setup.png",
             "upcoming_change_setting_name": "enable_support_category_type_setup"
           },
@@ -8274,9 +8230,9 @@
             "title": "Enable simplified category creation",
             "description": "Enables a simplified category creation flow with fewer options and a cleaner interface.",
             "link": "https://meta.discourse.org/t/-/394971",
-            "created_at": "2026-11-30T15:52:14.731Z",
-            "updated_at": "2026-11-30T15:52:14.731Z",
-            "released_at": "2026-11-30T15:52:14.731Z",
+            "created_at": "2026-12-07T02:35:53.505Z",
+            "updated_at": "2026-12-07T02:35:53.505Z",
+            "released_at": "2026-12-07T02:35:53.505Z",
             "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_simplified_category_creation.png",
             "upcoming_change_setting_name": "enable_simplified_category_creation"
           },
@@ -8284,9 +8240,9 @@
             "title": "Enable new post reply count position",
             "description": "Move the post reactions summary before the reply count in the post controls.",
             "link": "https://meta.discourse.org/t/-/403390",
-            "created_at": "2026-11-30T15:52:14.728Z",
-            "updated_at": "2026-11-30T15:52:14.728Z",
-            "released_at": "2026-11-30T15:52:14.728Z",
+            "created_at": "2026-12-07T02:35:53.503Z",
+            "updated_at": "2026-12-07T02:35:53.503Z",
+            "released_at": "2026-12-07T02:35:53.503Z",
             "screenshot_url": "http://localhost:3042/plugins/discourse-reactions/images/upcoming_changes/enable_new_post_reply_count_position.png",
             "upcoming_change_setting_name": "enable_new_post_reply_count_position"
           },
@@ -8294,9 +8250,9 @@
             "title": "Enable new defaults for trust level 3 requirements",
             "description": "We have updated the TL3 default requirements so they’re more reasonable for members of large, active communities. If you have previously overridden these settings, this upcoming change will have no effect.",
             "link": "https://meta.discourse.org/t/-/397098",
-            "created_at": "2026-11-30T15:52:14.727Z",
-            "updated_at": "2026-11-30T15:52:14.727Z",
-            "released_at": "2026-11-30T15:52:14.727Z",
+            "created_at": "2026-12-07T02:35:53.502Z",
+            "updated_at": "2026-12-07T02:35:53.502Z",
+            "released_at": "2026-12-07T02:35:53.502Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "enable_new_defaults_for_trust_level_3_requirements"
           },
@@ -8304,9 +8260,9 @@
             "title": "Enable new checkbox style",
             "description": "Enable the redesigned checkbox style for FormKit checkboxes.",
             "link": "https://meta.discourse.org/t/-/403284",
-            "created_at": "2026-11-30T15:52:14.724Z",
-            "updated_at": "2026-11-30T15:52:14.724Z",
-            "released_at": "2026-11-30T15:52:14.724Z",
+            "created_at": "2026-12-07T02:35:53.500Z",
+            "updated_at": "2026-12-07T02:35:53.500Z",
+            "released_at": "2026-12-07T02:35:53.500Z",
             "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_new_checkbox_style.png",
             "upcoming_change_setting_name": "enable_new_checkbox_style"
           },
@@ -8314,9 +8270,9 @@
             "title": "Enable ideas category type setup",
             "description": "Enables the Ideas category type option during category creation setup.",
             "link": "https://meta.discourse.org/t/-/399365",
-            "created_at": "2026-11-30T15:52:14.715Z",
-            "updated_at": "2026-11-30T15:52:14.715Z",
-            "released_at": "2026-11-30T15:52:14.715Z",
+            "created_at": "2026-12-07T02:35:53.492Z",
+            "updated_at": "2026-12-07T02:35:53.492Z",
+            "released_at": "2026-12-07T02:35:53.492Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "enable_ideas_category_type_setup"
           },
@@ -8324,9 +8280,9 @@
             "title": "Enable events category type setup",
             "description": "Enables the Events category type option during category creation setup.",
             "link": "https://meta.discourse.org/t/-/401309",
-            "created_at": "2026-11-30T15:52:14.711Z",
-            "updated_at": "2026-11-30T15:52:14.711Z",
-            "released_at": "2026-11-30T15:52:14.711Z",
+            "created_at": "2026-12-07T02:35:53.488Z",
+            "updated_at": "2026-12-07T02:35:53.488Z",
+            "released_at": "2026-12-07T02:35:53.488Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "enable_events_category_type_setup"
           },
@@ -8334,9 +8290,9 @@
             "title": "Enable Discourse reactions by default",
             "description": "Changes the default value for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=discourse_reactions_enabled\" data-setting-name=\"discourse_reactions_enabled\" data-setting-category=\"discourse_reactions\" data-setting-plugin=\"discourse-reactions\">Discourse reactions enabled</a> setting from disabled to enabled when this upcoming change is enabled.",
             "link": "https://meta.discourse.org/t/-/403795",
-            "created_at": "2026-11-30T15:52:14.708Z",
-            "updated_at": "2026-11-30T15:52:14.708Z",
-            "released_at": "2026-11-30T15:52:14.708Z",
+            "created_at": "2026-12-07T02:35:53.486Z",
+            "updated_at": "2026-12-07T02:35:53.486Z",
+            "released_at": "2026-12-07T02:35:53.486Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "enable_discourse_reactions_by_default"
           },
@@ -8344,9 +8300,9 @@
             "title": "Dashboard improvements",
             "description": "Enables the redesigned admin dashboard that lets you pin custom reports and includes improved site traffic, engagement, and other analytics tied to community success and value.",
             "link": "https://meta.discourse.org/t/-/404528",
-            "created_at": "2026-11-30T15:52:14.694Z",
-            "updated_at": "2026-11-30T15:52:14.694Z",
-            "released_at": "2026-11-30T15:52:14.694Z",
+            "created_at": "2026-12-07T02:35:53.478Z",
+            "updated_at": "2026-12-07T02:35:53.478Z",
+            "released_at": "2026-12-07T02:35:53.478Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "dashboard_improvements"
           },
@@ -8354,9 +8310,9 @@
             "title": "Chat pinned messages",
             "description": "Enable pinned messages in chat channels.",
             "link": "https://meta.discourse.org/t/-/397571",
-            "created_at": "2026-11-30T15:52:14.689Z",
-            "updated_at": "2026-11-30T15:52:14.689Z",
-            "released_at": "2026-11-30T15:52:14.689Z",
+            "created_at": "2026-12-07T02:35:53.475Z",
+            "updated_at": "2026-12-07T02:35:53.475Z",
+            "released_at": "2026-12-07T02:35:53.475Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "chat_pinned_messages"
           }
@@ -8380,8 +8336,8 @@
             "previous_value": null,
             "report_type": "accepted_solutions",
             "report_query": {
-              "start_date": "2026-10-31",
-              "end_date": "2026-11-30"
+              "start_date": "2026-11-07",
+              "end_date": "2026-12-07"
             }
           },
           "staff_involvement": {
@@ -8500,33 +8456,33 @@
       "updated": [
         {
           "before": {
-            "id": 6,
+            "id": 1,
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "ahMYFzG8O4dh5pGwz7PAzfU5b84=",
-            "created_at": "2026-11-30T21:00:09.742976",
-            "rotated_at": "2026-11-30T21:00:09.74217",
-            "updated_at": "2026-11-30T21:00:09.742976",
+            "auth_token": "m3XS8QdTs8fSEZf4oM0ZR23YG/0=",
+            "created_at": "2026-12-07T02:56:14.58974",
+            "rotated_at": "2026-12-07T02:56:14.588942",
+            "updated_at": "2026-12-07T02:56:14.58974",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "ahMYFzG8O4dh5pGwz7PAzfU5b84=",
+            "prev_auth_token": "m3XS8QdTs8fSEZf4oM0ZR23YG/0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 6,
-            "seen_at": "2026-11-30T21:00:10.2124",
+            "id": 1,
+            "seen_at": "2026-12-07T02:56:15.060518",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "ahMYFzG8O4dh5pGwz7PAzfU5b84=",
-            "created_at": "2026-11-30T21:00:09.742976",
-            "rotated_at": "2026-11-30T21:00:09.74217",
-            "updated_at": "2026-11-30T21:00:09.742976",
+            "auth_token": "m3XS8QdTs8fSEZf4oM0ZR23YG/0=",
+            "created_at": "2026-12-07T02:56:14.58974",
+            "rotated_at": "2026-12-07T02:56:14.588942",
+            "updated_at": "2026-12-07T02:56:14.58974",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "ahMYFzG8O4dh5pGwz7PAzfU5b84=",
+            "prev_auth_token": "m3XS8QdTs8fSEZf4oM0ZR23YG/0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -8553,7 +8509,7 @@
   ],
   "recorded_from": {
     "case": "414e892dcd5fd8139174873dc2e943b29ba409f22329692c33a92c5cb08fe7dd",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

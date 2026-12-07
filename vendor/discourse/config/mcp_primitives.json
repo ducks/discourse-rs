@@ -152,6 +152,24 @@
   },
   {
     "kind": "tool",
+    "identifier": "discourse_create_query",
+    "title": "Create Data Explorer query",
+    "description": "Saves a query without running its SQL. Group access allows members to run the query and read its results. Requires an admin account and explicit confirmation.",
+    "provider": "discourse-data-explorer",
+    "risk": "administration",
+    "required_scopes": [
+      "mcp:data-explorer:write"
+    ],
+    "schema_bytes": 428,
+    "consent_relevant": true,
+    "plugin": "discourse-data-explorer",
+    "enabled_setting": "data_explorer_enabled",
+    "available_when": [
+      "data_explorer_enabled"
+    ]
+  },
+  {
+    "kind": "tool",
     "identifier": "discourse_create_tag_group",
     "title": "Create tag group",
     "description": "Creates a tag group. Requires staff authority and tagging enabled. Tags use ID or name selectors; synonyms resolve to original tags. Name selectors require allow_tag_creation=true and may create tags. permissions maps group IDs to full or readonly; group 0 means everyone. Omitted permissions default to everyone/full.",
@@ -295,6 +313,24 @@
     "plugin": null,
     "enabled_setting": null,
     "available_when": []
+  },
+  {
+    "kind": "tool",
+    "identifier": "discourse_delete_query",
+    "title": "Delete Data Explorer query",
+    "description": "Hides a saved query and removes it from the admin dashboard. Requires an admin account and explicit confirmation.",
+    "provider": "discourse-data-explorer",
+    "risk": "administration",
+    "required_scopes": [
+      "mcp:data-explorer:write"
+    ],
+    "schema_bytes": 164,
+    "consent_relevant": true,
+    "plugin": "discourse-data-explorer",
+    "enabled_setting": "data_explorer_enabled",
+    "available_when": [
+      "data_explorer_enabled"
+    ]
   },
   {
     "kind": "tool",
@@ -522,6 +558,22 @@
     ],
     "schema_bytes": 178,
     "consent_relevant": true,
+    "plugin": null,
+    "enabled_setting": null,
+    "available_when": []
+  },
+  {
+    "kind": "tool",
+    "identifier": "discourse_get_setup_guide",
+    "title": "Get site setup guide",
+    "description": "Returns the guide for helping an administrator set up or reconfigure this community, with a snapshot of its current settings, default theme, color palettes, categories and seeded topics, and the tools this connection can use. Call it before making setup changes and follow it. Administrator only.",
+    "provider": "core",
+    "risk": "read",
+    "required_scopes": [
+      "mcp:site-settings:read"
+    ],
+    "schema_bytes": 46,
+    "consent_relevant": false,
     "plugin": null,
     "enabled_setting": null,
     "available_when": []
@@ -1639,6 +1691,24 @@
     "plugin": null,
     "enabled_setting": null,
     "available_when": []
+  },
+  {
+    "kind": "tool",
+    "identifier": "discourse_update_query",
+    "title": "Update Data Explorer query",
+    "description": "Updates only supplied fields without running SQL. Group access allows members to read query results; an empty group_ids array removes group access. Requires an admin account and explicit confirmation.",
+    "provider": "discourse-data-explorer",
+    "risk": "administration",
+    "required_scopes": [
+      "mcp:data-explorer:write"
+    ],
+    "schema_bytes": 456,
+    "consent_relevant": true,
+    "plugin": "discourse-data-explorer",
+    "enabled_setting": "data_explorer_enabled",
+    "available_when": [
+      "data_explorer_enabled"
+    ]
   },
   {
     "kind": "tool",

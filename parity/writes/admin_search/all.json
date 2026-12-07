@@ -7,8 +7,8 @@
       "path": "/admin/search/all.json"
     }
   ],
-  "started_at": "2026-11-30T16:30:13.849031",
-  "transaction_started_at": "2026-11-30T16:29:58.8618",
+  "started_at": "2026-12-07T03:01:46.070134",
+  "transaction_started_at": "2026-12-07T03:01:36.2789",
   "responses": [
     {
       "status": 200,
@@ -3007,7 +3007,7 @@
           {
             "setting": "content_localization_supported_locales",
             "humanized_name": "Content localization supported locales",
-            "description": "List of supported locales that user content can be translated to. The site's default locale is always included. Requires <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=content_localization_enabled\" data-setting-name=\"content_localization_enabled\" data-setting-area=\"localization\" data-setting-category=\"content_localization\">Content localization enabled</a>.",
+            "description": "List of supported locales that user content can be translated to. The site's default locale is always included. Requires <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=content_localization_enabled\" data-setting-name=\"content_localization_enabled\" data-setting-area=\"localization\" data-setting-category=\"content_localization\">Content localization enabled</a>. Content translation languages must also be allowed interface languages. The site default is always included.",
             "keywords": [
               "translate into"
             ],
@@ -5564,6 +5564,14 @@
             "primary_area": "navigation"
           },
           {
+            "setting": "mobile_footer_navigation_tabs",
+            "humanized_name": "Mobile footer navigation tabs",
+            "description": "Choose which tabs appear and in what order when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=mobile_footer_navigation\" data-setting-name=\"mobile_footer_navigation\" data-setting-category=\"experimental\">Mobile footer navigation</a> is enabled. The default follows the tabs registered by the site and its plugins. Users only see tabs for sections they can access.",
+            "keywords": [],
+            "category": "navigation",
+            "primary_area": "navigation"
+          },
+          {
             "setting": "embed_full_app",
             "humanized_name": "Embed full app",
             "description": "Enable full app mode for embedded comments. When enabled, embedded comments will load the full Discourse application in an iframe, allowing users to interact with topics directly",
@@ -6347,7 +6355,7 @@
           {
             "setting": "suggest_weekends_in_date_pickers",
             "humanized_name": "Suggest weekends in date pickers",
-            "description": "Include weekends (Saturday and Sunday) in date picker suggestions (disable this if you use Discourse only on weekdays, Monday through Friday).",
+            "description": "Include weekends in date picker suggestions (disable this if you use Discourse only on weekdays).",
             "keywords": [],
             "category": "uncategorized",
             "primary_area": null
@@ -7144,200 +7152,32 @@
           {
             "setting": "chat_enabled",
             "humanized_name": "Chat enabled",
-            "description": "Enable chat.",
+            "description": "",
             "keywords": [],
             "category": "chat",
             "primary_area": null,
-            "plugin": "chat"
+            "plugin": "chat",
+            "section": "chat_general"
           },
           {
             "setting": "enable_public_channels",
             "humanized_name": "Enable public channels",
-            "description": "Enable public channels based on categories.",
+            "description": "",
             "keywords": [],
             "category": "chat",
             "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_allowed_groups",
-            "humanized_name": "Chat allowed groups",
-            "description": "Users in these groups can chat, except anonymous users who can only view chat when added to this setting. Adding anonymous users also lets search engines index public channels. Note that admins and moderators can always access chat.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": "group_permissions",
-            "plugin": "chat"
+            "plugin": "chat",
+            "section": "chat_general"
           },
           {
             "setting": "chat_search_enabled",
             "humanized_name": "Chat search enabled",
-            "description": "Enable this setting to allow users to search chat messages.",
+            "description": "",
             "keywords": [],
             "category": "chat",
             "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_channel_retention_days",
-            "humanized_name": "Chat channel retention days",
-            "description": "Chat messages in regular channels will be retained for this many days. Set to '0' to retain messages forever. When anonymous users can view chat, deleted messages also drop out of search engine results over time, so short retention limits how much chat history can be found through search.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_max_direct_message_users",
-            "humanized_name": "Chat max direct message users",
-            "description": "Users cannot add more than this number of other users when creating a new direct message. Set to 0 to only allow messages to oneself. Staff are exempt from this setting.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_dm_retention_days",
-            "humanized_name": "Chat DM retention days",
-            "description": "Chat messages in personal chat channels will be retained for this many days. Set to '0' to retain messages forever.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_auto_silence_duration",
-            "humanized_name": "Chat auto silence duration",
-            "description": "Number of minutes that users will be silenced for when they exceed the chat message creation rate limit. Set to '0' to disable auto-silencing.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_allowed_messages_for_trust_level_0",
-            "humanized_name": "Chat allowed messages for trust level 0",
-            "description": "Number of messages that trust level 0 users is allowed to send in 30 seconds. Set to '0' to disable limit.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_allowed_messages_for_other_trust_levels",
-            "humanized_name": "Chat allowed messages for other trust levels",
-            "description": "Number of messages that users with trust levels 1-4 is allowed to send in 30 seconds. Set to '0' to disable limit.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_silence_user_sensitivity",
-            "humanized_name": "Chat silence user sensitivity",
-            "description": "The likelihood that a user flagged in chat will be automatically silenced.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_auto_silence_from_flags_duration",
-            "humanized_name": "Chat auto silence from flags duration",
-            "description": "Number of minutes that users will be silenced for when they are automatically silenced due to flagged chat messages.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": "flags",
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_homepage_channel",
-            "humanized_name": "Chat homepage channel",
-            "description": "The channel people land on when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=default_homepage\" data-setting-name=\"default_homepage\" data-setting-area=\"interface\" data-setting-category=\"basic\">Default homepage</a> is set to a chat channel. People who cannot access the channel see the first item in <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=top_menu\" data-setting-name=\"top_menu\" data-setting-area=\"interface\" data-setting-category=\"basic\">Top menu</a> instead, including anonymous visitors, unless <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=chat_allowed_groups\" data-setting-name=\"chat_allowed_groups\" data-setting-area=\"group_permissions\" data-setting-category=\"chat\" data-setting-plugin=\"chat\">Chat allowed groups</a> includes anonymous users.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": "interface",
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_allow_archiving_channels",
-            "humanized_name": "Chat allow archiving channels",
-            "description": "Allow staff to archive messages to a topic when closing a channel.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_archive_destination_topic_status",
-            "humanized_name": "Chat archive destination topic status",
-            "description": "The status that the destination topic should be once a channel archive is completed. This only applies when the destination topic is a new topic, not an existing one.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_duplicate_message_sensitivity",
-            "humanized_name": "Chat duplicate message sensitivity",
-            "description": "The likelihood that a duplicate message by the same sender will be blocked in a short period. Decimal number between 0 and 1.0, with 1.0 being the highest setting (blocks messages more frequently in a shorter amount of time). Set to `0` to allow duplicate messages.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_minimum_message_length",
-            "humanized_name": "Chat minimum message length",
-            "description": "Minimum number of characters for a chat message.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_allow_uploads",
-            "humanized_name": "Chat allow uploads",
-            "description": "Allow uploads in public chat channels and direct message channels.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "direct_message_enabled_groups",
-            "humanized_name": "Direct message enabled groups",
-            "description": "Allow users within these groups to create user-to-user Personal Chats. Note: staff can always create Personal Chats, and users will be able to reply to Personal Chats initiated by users who have permission to create them.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": "group_permissions",
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_pinning_messages_allowed_groups",
-            "humanized_name": "Chat pinning messages allowed groups",
-            "description": "Users in these groups are allowed to pin chat messages in channels that they can access. Note that admins and moderators can always pin chat messages. Any member of a group chat or DM can pin messages there.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": "group_permissions",
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_message_flag_allowed_groups",
-            "humanized_name": "Chat message flag allowed groups",
-            "description": "Users in these groups are allowed to flag chat messages. Note that admins and moderators can always flag chat messages.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": "flags",
-            "plugin": "chat"
-          },
-          {
-            "setting": "max_mentions_per_chat_message",
-            "humanized_name": "Max mentions per chat message",
-            "description": "Maximum number of @name notifications a user can use in a chat message.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": "notifications",
-            "plugin": "chat"
+            "plugin": "chat",
+            "section": "chat_general"
           },
           {
             "setting": "chat_separate_sidebar_mode",
@@ -7346,34 +7186,8 @@
             "keywords": [],
             "category": "chat",
             "primary_area": "navigation",
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_editing_grace_period",
-            "humanized_name": "Chat editing grace period",
-            "description": "For (n) seconds after sending a chat, editing will not display the (edited) tag by the chat message.",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_editing_grace_period_max_diff_low_trust",
-            "humanized_name": "Chat editing grace period max diff low trust",
-            "description": "Maximum number of character changes allowed in chat editing grace period, if more changed display the (edited) tag by the chat message (trust level 0 and 1).",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
-          },
-          {
-            "setting": "chat_editing_grace_period_max_diff_high_trust",
-            "humanized_name": "Chat editing grace period max diff high trust",
-            "description": "Maximum number of character changes allowed in chat editing grace period, if more changed display the (edited) tag by the chat message (trust level 2 and up).",
-            "keywords": [],
-            "category": "chat",
-            "primary_area": null,
-            "plugin": "chat"
+            "plugin": "chat",
+            "section": "chat_general"
           },
           {
             "setting": "chat_preferred_index",
@@ -7382,16 +7196,254 @@
             "keywords": [],
             "category": "chat",
             "primary_area": null,
-            "plugin": "chat"
+            "plugin": "chat",
+            "section": "chat_general"
+          },
+          {
+            "setting": "chat_homepage_channel",
+            "humanized_name": "Chat homepage channel",
+            "description": "The channel people land on when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=default_homepage\" data-setting-name=\"default_homepage\" data-setting-area=\"interface\" data-setting-category=\"basic\">Default homepage</a> is set to a chat channel. People who cannot access the channel see the first item in <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=top_menu\" data-setting-name=\"top_menu\" data-setting-area=\"interface\" data-setting-category=\"basic\">Top menu</a> instead, including anonymous visitors, unless <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=chat_allowed_groups\" data-setting-name=\"chat_allowed_groups\" data-setting-area=\"group_permissions\" data-setting-category=\"chat\" data-setting-plugin=\"chat\">Chat allowed groups</a> includes anonymous users.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": "interface",
+            "plugin": "chat",
+            "section": "chat_general"
+          },
+          {
+            "setting": "chat_allowed_groups",
+            "humanized_name": "Chat allowed groups",
+            "description": "Users in these groups can chat, except anonymous users who can only view chat when added to this setting. Adding anonymous users also lets search engines index public channels. Note that admins and moderators can always access chat.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": "group_permissions",
+            "plugin": "chat",
+            "section": "chat_access",
+            "field_format": "full"
+          },
+          {
+            "setting": "chat_max_direct_message_users",
+            "humanized_name": "Chat max direct message",
+            "description": "Users cannot add more than this number of other users when creating a new direct message. Set to 0 to only allow messages to oneself. Staff are exempt from this setting.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_access",
+            "unit": "users"
+          },
+          {
+            "setting": "direct_message_enabled_groups",
+            "humanized_name": "Direct message enabled groups",
+            "description": "Allow users within these groups to create user-to-user Personal Chats. Note: staff can always create Personal Chats, and users will be able to reply to Personal Chats initiated by users who have permission to create them.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": "group_permissions",
+            "plugin": "chat",
+            "section": "chat_access",
+            "field_format": "full"
+          },
+          {
+            "setting": "chat_pinning_messages_allowed_groups",
+            "humanized_name": "Chat pinning messages allowed groups",
+            "description": "Users in these groups are allowed to pin chat messages in channels that they can access. Note that admins and moderators can always pin chat messages. Any member of a group chat or DM can pin messages there.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": "group_permissions",
+            "plugin": "chat",
+            "section": "chat_access",
+            "field_format": "full"
           },
           {
             "setting": "allow_chat_in_anonymous_mode",
             "humanized_name": "Allow chat in anonymous mode",
-            "description": "Enable this setting to allow users who are browsing your site anonymously to use chat. This setting requires the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=allow_anonymous_mode\" data-setting-name=\"allow_anonymous_mode\" data-setting-area=\"users\" data-setting-category=\"users\">Allow anonymous mode</a> setting to be enabled.",
+            "description": "Allow users who are browsing your site anonymously to use chat.",
             "keywords": [],
             "category": "chat",
             "primary_area": null,
-            "plugin": "chat"
+            "plugin": "chat",
+            "section": "chat_access"
+          },
+          {
+            "setting": "chat_minimum_message_length",
+            "humanized_name": "Chat minimum message length",
+            "description": "",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_messages",
+            "unit": "characters"
+          },
+          {
+            "setting": "chat_allow_uploads",
+            "humanized_name": "Chat allow uploads",
+            "description": "",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_messages"
+          },
+          {
+            "setting": "max_mentions_per_chat_message",
+            "humanized_name": "Max mentions per chat message",
+            "description": "Maximum number of @name notifications a user can use in a chat message.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": "notifications",
+            "plugin": "chat",
+            "section": "chat_messages",
+            "unit": "mentions"
+          },
+          {
+            "setting": "chat_editing_grace_period",
+            "humanized_name": "Chat editing grace period",
+            "description": "For (n) seconds after sending a chat, editing will not display the (edited) tag by the chat message.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_messages",
+            "unit": "seconds"
+          },
+          {
+            "setting": "chat_editing_grace_period_max_diff_low_trust",
+            "humanized_name": "Chat editing grace period max diff low trust",
+            "description": "Maximum number of character changes allowed in chat editing grace period, if more changed display the (edited) tag by the chat message (trust level 0 and 1).",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_messages",
+            "unit": "characters"
+          },
+          {
+            "setting": "chat_editing_grace_period_max_diff_high_trust",
+            "humanized_name": "Chat editing grace period max diff high trust",
+            "description": "Maximum number of character changes allowed in chat editing grace period, if more changed display the (edited) tag by the chat message (trust level 2 and up).",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_messages",
+            "unit": "characters"
+          },
+          {
+            "setting": "chat_auto_silence_duration",
+            "humanized_name": "Chat auto silence duration",
+            "description": "Number of minutes that users will be silenced for when they exceed the chat message creation rate limit. Set to '0' to disable auto-silencing.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_moderation",
+            "unit": "minutes"
+          },
+          {
+            "setting": "chat_allowed_messages_for_trust_level_0",
+            "humanized_name": "Chat allowed messages for trust level 0",
+            "description": "Number of messages that trust level 0 users is allowed to send in 30 seconds. Set to '0' to disable limit.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_moderation",
+            "unit": "messages"
+          },
+          {
+            "setting": "chat_allowed_messages_for_other_trust_levels",
+            "humanized_name": "Chat allowed messages for other trust levels",
+            "description": "Number of messages that users with trust levels 1-4 is allowed to send in 30 seconds. Set to '0' to disable limit.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_moderation",
+            "unit": "messages"
+          },
+          {
+            "setting": "chat_silence_user_sensitivity",
+            "humanized_name": "Chat silence user sensitivity",
+            "description": "The likelihood that a user flagged in chat will be automatically silenced.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_moderation"
+          },
+          {
+            "setting": "chat_auto_silence_from_flags_duration",
+            "humanized_name": "Chat auto silence from flags duration",
+            "description": "Number of minutes that users will be silenced for when they are automatically silenced due to flagged chat messages.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": "flags",
+            "plugin": "chat",
+            "section": "chat_moderation",
+            "unit": "minutes"
+          },
+          {
+            "setting": "chat_duplicate_message_sensitivity",
+            "humanized_name": "Chat duplicate message sensitivity",
+            "description": "The likelihood that a duplicate message by the same sender will be blocked in a short period. Decimal number between 0 and 1.0, with 1.0 being the highest setting (blocks messages more frequently in a shorter amount of time). Set to `0` to allow duplicate messages.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_moderation"
+          },
+          {
+            "setting": "chat_message_flag_allowed_groups",
+            "humanized_name": "Chat message flag allowed groups",
+            "description": "Users in these groups are allowed to flag chat messages. Note that admins and moderators can always flag chat messages.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": "flags",
+            "plugin": "chat",
+            "section": "chat_moderation",
+            "field_format": "full"
+          },
+          {
+            "setting": "chat_channel_retention_days",
+            "humanized_name": "Chat channel retention",
+            "description": "Chat messages in regular channels will be retained for this many days. Set to '0' to retain messages forever. When anonymous users can view chat, deleted messages also drop out of search engine results over time, so short retention limits how much chat history can be found through search.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_retention",
+            "unit": "days"
+          },
+          {
+            "setting": "chat_dm_retention_days",
+            "humanized_name": "Chat DM retention",
+            "description": "Chat messages in personal chat channels will be retained for this many days. Set to '0' to retain messages forever.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_retention",
+            "unit": "days"
+          },
+          {
+            "setting": "chat_allow_archiving_channels",
+            "humanized_name": "Chat allow archiving channels",
+            "description": "Allow staff to archive messages to a topic when closing a channel.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_retention"
+          },
+          {
+            "setting": "chat_archive_destination_topic_status",
+            "humanized_name": "Chat archive destination topic status",
+            "description": "The status that the destination topic should be once a channel archive is completed. This only applies when the destination topic is a new topic, not an existing one.",
+            "keywords": [],
+            "category": "chat",
+            "primary_area": null,
+            "plugin": "chat",
+            "section": "chat_retention"
           },
           {
             "setting": "checklist_enabled",
@@ -8672,6 +8724,15 @@
             "plugin": "discourse-ai"
           },
           {
+            "setting": "ai_artifact_authoring_allowed_groups",
+            "humanized_name": "AI artifact authoring allowed groups",
+            "description": "Trusted groups that can create and revise AI artifacts on their own editable posts. With no groups selected, only admins can author directly. Artifact code can identify signed-in viewers and use artifact storage as them. This does not grant standalone sharing rights. Set <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=ai_artifact_security\" data-setting-name=\"ai_artifact_security\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">AI artifact security</a> to strict to require a click for in-post previews.",
+            "keywords": [],
+            "category": "discourse_ai",
+            "primary_area": null,
+            "plugin": "discourse-ai"
+          },
+          {
             "setting": "ai_default_llm_model",
             "humanized_name": "AI default LLM model",
             "description": "The default language model for AI features and agents that don't specify their own",
@@ -8848,7 +8909,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "ai_helper_allowed_in_pm",
@@ -8857,7 +8919,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "post_ai_helper_allowed_groups",
@@ -8866,7 +8929,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "ai_helper_automatic_chat_thread_title",
@@ -8886,7 +8950,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "unit": "minutes"
           },
           {
             "setting": "ai_helper_enabled_features",
@@ -8895,7 +8960,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "ai_helper_proofreader_agent",
@@ -8904,7 +8970,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "large"
           },
           {
             "setting": "ai_helper_title_suggestions_agent",
@@ -8913,7 +8980,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "large"
           },
           {
             "setting": "ai_helper_explain_agent",
@@ -8922,7 +8990,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "large"
           },
           {
             "setting": "ai_helper_post_illustrator_agent",
@@ -8931,7 +9000,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "large"
           },
           {
             "setting": "ai_helper_smart_dates_agent",
@@ -8940,7 +9010,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "large"
           },
           {
             "setting": "ai_helper_translator_agent",
@@ -8949,7 +9020,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "large"
           },
           {
             "setting": "ai_helper_markdown_tables_agent",
@@ -8958,7 +9030,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "large"
           },
           {
             "setting": "ai_helper_custom_prompt_agent",
@@ -8967,7 +9040,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "large"
           },
           {
             "setting": "ai_image_caption_agent",
@@ -8976,7 +9050,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/image_caption",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "large"
           },
           {
             "setting": "ai_post_image_captions_enabled",
@@ -9021,7 +9096,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/ai_helper",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "large"
           },
           {
             "setting": "ai_embeddings_enabled",
@@ -9187,7 +9263,16 @@
           {
             "setting": "ai_summarization_agent",
             "humanized_name": "AI summarization agent",
-            "description": "Agent to use for summarize feature",
+            "description": "Agent to use for topic summarization",
+            "keywords": [],
+            "category": "discourse_ai",
+            "primary_area": "ai-features/summarization",
+            "plugin": "discourse-ai"
+          },
+          {
+            "setting": "ai_chat_summarization_agent",
+            "humanized_name": "AI chat summarization agent",
+            "description": "Agent to use for chat channel summarization",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/summarization",
@@ -9209,7 +9294,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/summarization",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "ai_summary_gists_enabled",
@@ -9301,16 +9387,18 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/bot",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "ai_bot_allowed_groups",
             "humanized_name": "AI bot allowed groups",
-            "description": "Members of these groups can have conversations with AI bots. Agents that allow personal messages use their own allowed groups instead. Anonymous users can't use the bot; when added to this setting, they can only preview the AI bot conversations page and are prompted to log in to ask a question.",
+            "description": "Members of these groups can start conversations from the AI conversations page if they also belong to one of the agent's allowed groups. This setting does not govern mentions, personal messages, or chat outside that page. Anonymous users can't use the bot; when added to this setting, they can only preview the AI bot conversations page and are prompted to log in to ask a question.",
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/bot",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "ai_bot_public_sharing_allowed_groups",
@@ -9319,7 +9407,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/bot",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "ai_bot_add_to_header",
@@ -9400,7 +9489,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/search",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "ai_ask_ai_report_max_asks",
@@ -9418,7 +9508,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/search",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "ai_ask_ai_summary_detail",
@@ -9517,7 +9608,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/search",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "ai_ask_ai_external_sources",
@@ -9544,7 +9636,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/search",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "ai_discord_search_enabled",
@@ -9747,7 +9840,8 @@
             "keywords": [],
             "category": "discourse_ai",
             "primary_area": "ai-features/translation",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "large"
           },
           {
             "setting": "ai_translation_categories",
@@ -9758,7 +9852,8 @@
             ],
             "category": "discourse_ai",
             "primary_area": "ai-features/translation",
-            "plugin": "discourse-ai"
+            "plugin": "discourse-ai",
+            "field_format": "full"
           },
           {
             "setting": "ai_translation_personal_messages",
@@ -9806,7 +9901,7 @@
             "description": "Enable automatic discovery, curation, and matching of inferred concepts across forum discussions. Requires <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=ai_embeddings_enabled\" data-setting-name=\"ai_embeddings_enabled\" data-setting-area=\"ai-features/embeddings\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">AI embeddings enabled</a>. Personal messages, unlisted topics, and deleted content are excluded.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
@@ -9815,7 +9910,7 @@
             "description": "Maximum number of popular topics analyzed each day to discover and assign concepts. Set to 0 to disable daily topic discovery.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
@@ -9824,7 +9919,7 @@
             "description": "Minimum number of posts a topic must have to qualify for daily concept discovery.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
@@ -9833,7 +9928,7 @@
             "description": "Minimum total likes a topic must have to qualify for daily concept discovery.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
@@ -9842,7 +9937,7 @@
             "description": "Minimum views a topic must have to qualify for daily concept discovery.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
@@ -9851,7 +9946,7 @@
             "description": "Number of recent days to consider when selecting popular topics and posts for daily concept discovery.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
@@ -9860,7 +9955,7 @@
             "description": "Maximum number of popular reply posts analyzed each day to discover and assign concepts. Set to 0 to disable daily post discovery.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
@@ -9869,7 +9964,7 @@
             "description": "Minimum likes a reply post must have to qualify for daily concept discovery.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
@@ -9878,16 +9973,16 @@
             "description": "Agent used during initial seeding and daily discovery to classify content and propose new concepts.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
             "setting": "inferred_concepts_match_agent",
             "humanized_name": "Inferred concepts match agent",
-            "description": "Agent used to match content against existing concepts when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_match_decision_model\" data-setting-name=\"inferred_concepts_match_decision_model\" data-setting-area=\"ai-features/inference\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts match decision model</a> is blank.",
+            "description": "Agent used to match content against existing concepts when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_match_decision_model\" data-setting-name=\"inferred_concepts_match_decision_model\" data-setting-area=\"ai-features/concepts\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts match decision model</a> is blank.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
@@ -9896,43 +9991,43 @@
             "description": "Agent used during weekly curation and after seeding to merge duplicate concepts and refine descriptions.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
             "setting": "inferred_concepts_match_decision_model",
             "humanized_name": "Inferred concepts match decision model",
-            "description": "Optional decision model used to match topics and posts to existing concepts during matching and historical backfill. Faster and cheaper than a language model; leave blank to use <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_match_agent\" data-setting-name=\"inferred_concepts_match_agent\" data-setting-area=\"ai-features/inference\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts match agent</a>.",
+            "description": "Optional decision model used to match topics and posts to existing concepts during matching and historical backfill. Faster and cheaper than a language model; leave blank to use <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_match_agent\" data-setting-name=\"inferred_concepts_match_agent\" data-setting-area=\"ai-features/concepts\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts match agent</a>.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
             "setting": "inferred_concepts_backfill_maximum_topics_per_hour",
             "humanized_name": "Inferred concepts backfill maximum topics per hour",
-            "description": "Maximum number of untagged topics to match against active concepts per hour, prioritizing newest topics first and backfilling older ones with remaining quota. Set to 0 to disable continuous matching and backfill. Uses <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_match_decision_model\" data-setting-name=\"inferred_concepts_match_decision_model\" data-setting-area=\"ai-features/inference\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts match decision model</a> when configured, or falls back to <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_match_agent\" data-setting-name=\"inferred_concepts_match_agent\" data-setting-area=\"ai-features/inference\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts match agent</a>. Requires existing topic embeddings and at least one active concept; personal messages, unlisted topics, and deleted content are excluded.",
+            "description": "Maximum number of untagged topics to match against active concepts per hour, prioritizing newest topics first and backfilling older ones with remaining quota. Set to 0 to disable continuous matching and backfill. Uses <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_match_decision_model\" data-setting-name=\"inferred_concepts_match_decision_model\" data-setting-area=\"ai-features/concepts\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts match decision model</a> when configured, or falls back to <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_match_agent\" data-setting-name=\"inferred_concepts_match_agent\" data-setting-area=\"ai-features/concepts\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts match agent</a>. Requires existing topic embeddings and at least one active concept; personal messages, unlisted topics, and deleted content are excluded.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
             "setting": "inferred_concepts_backfill_max_age_days",
             "humanized_name": "Inferred concepts backfill max age days",
-            "description": "Only backfill topics created within this many days when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_backfill_maximum_topics_per_hour\" data-setting-name=\"inferred_concepts_backfill_maximum_topics_per_hour\" data-setting-area=\"ai-features/inference\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts backfill maximum topics per hour</a> is above 0. Set to 0 to include topics of any age.",
+            "description": "Only backfill topics created within this many days when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_backfill_maximum_topics_per_hour\" data-setting-name=\"inferred_concepts_backfill_maximum_topics_per_hour\" data-setting-area=\"ai-features/concepts\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts backfill maximum topics per hour</a> is above 0. Set to 0 to include topics of any age.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
             "setting": "inferred_concepts_backfill_minimum_word_count",
             "humanized_name": "Inferred concepts backfill minimum word count",
-            "description": "Minimum word count required for a topic to be included in historical concept backfill when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_backfill_maximum_topics_per_hour\" data-setting-name=\"inferred_concepts_backfill_maximum_topics_per_hour\" data-setting-area=\"ai-features/inference\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts backfill maximum topics per hour</a> is above 0.",
+            "description": "Minimum word count required for a topic to be included in historical concept backfill when <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=inferred_concepts_backfill_maximum_topics_per_hour\" data-setting-name=\"inferred_concepts_backfill_maximum_topics_per_hour\" data-setting-area=\"ai-features/concepts\" data-setting-category=\"discourse_ai\" data-setting-plugin=\"discourse-ai\">Inferred concepts backfill maximum topics per hour</a> is above 0.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
@@ -9941,7 +10036,7 @@
             "description": "Maximum number of high-engagement topics sampled across categories when seeding initial concepts from the admin Concepts page.",
             "keywords": [],
             "category": "discourse_ai",
-            "primary_area": "ai-features/inference",
+            "primary_area": "ai-features/concepts",
             "plugin": "discourse-ai"
           },
           {
@@ -13831,8 +13926,8 @@
             "id": -3,
             "name": "Concord",
             "description": "Replaces the sidebar with a single channel list made of categories, chat channels and voice rooms.",
-            "created_at": "2026-11-30T15:48:56.565Z",
-            "updated_at": "2026-11-30T15:48:56.565Z",
+            "created_at": "2026-12-07T02:32:33.881Z",
+            "updated_at": "2026-12-07T02:32:33.881Z",
             "component": false
           },
           {
@@ -14110,7 +14205,7 @@
                 "height": 851
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.688Z"
+              "status_changed_at": "2026-12-07T02:35:53.473Z"
             },
             "plugin": "Boards",
             "depends_on": [],
@@ -14140,36 +14235,9 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.691Z"
+              "status_changed_at": "2026-12-07T02:35:53.476Z"
             },
             "plugin": "Chat",
-            "depends_on": [],
-            "depends_on_humanized_names": [],
-            "dependents": [],
-            "depends_on_met": true,
-            "overriding_defaults": false,
-            "groups": null
-          },
-          {
-            "setting": "composer_media_optimization_image_convert_enabled",
-            "humanized_name": "Composer media optimization image convert enabled",
-            "description": "Enables client-side conversion of JXL, HEIC, and animated GIF images before upload. JXL and HEIC are converted to JPEG, animated GIFs larger than the threshold are converted to animated WEBP.",
-            "value": false,
-            "upcoming_change": {
-              "status": "alpha",
-              "learn_more_url": "https://meta.discourse.org/t/-/402705",
-              "group_setting": null,
-              "impact_type": "feature",
-              "impact_role": "all_members",
-              "allow_enabled_for": [
-                "everyone"
-              ],
-              "body_class": null,
-              "permanent_warning": true,
-              "hide_settings": null,
-              "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.692Z"
-            },
             "depends_on": [],
             "depends_on_humanized_names": [],
             "dependents": [],
@@ -14196,7 +14264,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.695Z"
+              "status_changed_at": "2026-12-07T02:35:53.479Z"
             },
             "plugin": "Rewind",
             "depends_on": [],
@@ -14222,7 +14290,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.701Z"
+              "status_changed_at": "2026-12-07T02:35:53.483Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14252,7 +14320,7 @@
                 "height": 1544
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.703Z"
+              "status_changed_at": "2026-12-07T02:35:53.484Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14277,7 +14345,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.705Z"
+              "status_changed_at": "2026-12-07T02:35:53.485Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14310,7 +14378,7 @@
                 "height": 687
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.710Z"
+              "status_changed_at": "2026-12-07T02:35:53.487Z"
             },
             "plugin": "Workflows",
             "depends_on": [],
@@ -14338,7 +14406,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.712Z"
+              "status_changed_at": "2026-12-07T02:35:53.490Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14368,7 +14436,7 @@
                 "height": 410
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.718Z"
+              "status_changed_at": "2026-12-07T02:35:53.495Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14400,7 +14468,7 @@
                 "height": 730
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.719Z"
+              "status_changed_at": "2026-12-07T02:35:53.496Z"
             },
             "depends_on": [
               "enable_local_logins",
@@ -14433,7 +14501,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.721Z"
+              "status_changed_at": "2026-12-07T02:35:53.497Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14460,7 +14528,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.722Z"
+              "status_changed_at": "2026-12-07T02:35:53.499Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14487,7 +14555,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.725Z"
+              "status_changed_at": "2026-12-07T02:35:53.501Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14502,7 +14570,7 @@
             "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
             "value": true,
             "upcoming_change": {
-              "status": "beta",
+              "status": "stable",
               "learn_more_url": "https://meta.discourse.org/t/-/414613",
               "group_setting": null,
               "impact_type": "feature",
@@ -14512,7 +14580,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.729Z"
+              "status_changed_at": "2026-12-07T02:35:53.504Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14542,7 +14610,7 @@
                 "height": 436
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.735Z"
+              "status_changed_at": "2026-12-07T02:35:53.508Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14572,7 +14640,32 @@
                 "height": 442
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.737Z"
+              "status_changed_at": "2026-12-07T02:35:53.509Z"
+            },
+            "depends_on": [],
+            "depends_on_humanized_names": [],
+            "dependents": [],
+            "depends_on_met": true,
+            "overriding_defaults": false,
+            "groups": null
+          },
+          {
+            "setting": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "value": false,
+            "upcoming_change": {
+              "status": "alpha",
+              "learn_more_url": "https://meta.discourse.org/t/-/418513",
+              "group_setting": null,
+              "impact_type": "feature",
+              "impact_role": "all_members",
+              "allow_enabled_for": null,
+              "body_class": null,
+              "permanent_warning": true,
+              "hide_settings": null,
+              "enabled_for": "no_one",
+              "status_changed_at": "2026-12-07T02:35:53.510Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14599,7 +14692,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.740Z"
+              "status_changed_at": "2026-12-07T02:35:53.513Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14626,7 +14719,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.741Z"
+              "status_changed_at": "2026-12-07T02:35:53.514Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14641,7 +14734,7 @@
             "description": "Live brings integrated voice and video rooms to Discourse, with screen sharing, background blur, noise suppression, live subtitles, direct calls, room chat, and group-based permissions. Members can keep browsing while they talk, with no external app required.",
             "value": false,
             "upcoming_change": {
-              "status": "experimental",
+              "status": "alpha",
               "learn_more_url": "https://meta.discourse.org/t/-/411337",
               "requires_plugin_enabled": false,
               "permanent_warning": false,
@@ -14657,7 +14750,7 @@
                 "height": 407
               },
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.743Z"
+              "status_changed_at": "2026-12-07T02:35:53.515Z"
             },
             "plugin": "Live",
             "depends_on": [],
@@ -14700,11 +14793,13 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.744Z"
+              "status_changed_at": "2026-12-07T02:35:53.516Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
-            "dependents": [],
+            "dependents": [
+              "mobile_footer_navigation_tabs"
+            ],
             "depends_on_met": true,
             "overriding_defaults": false,
             "groups": null
@@ -14725,7 +14820,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.745Z"
+              "status_changed_at": "2026-12-07T02:35:53.517Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14750,7 +14845,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.747Z"
+              "status_changed_at": "2026-12-07T02:35:53.519Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14780,7 +14875,7 @@
                 "suppress_uncategorized_badge"
               ],
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.748Z"
+              "status_changed_at": "2026-12-07T02:35:53.520Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14805,7 +14900,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.750Z"
+              "status_changed_at": "2026-12-07T02:35:53.522Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14830,7 +14925,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-11-30T15:52:14.753Z"
+              "status_changed_at": "2026-12-07T02:35:53.524Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14855,7 +14950,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.755Z"
+              "status_changed_at": "2026-12-07T02:35:53.526Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14882,7 +14977,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-11-30T15:52:14.758Z"
+              "status_changed_at": "2026-12-07T02:35:53.528Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -14906,29 +15001,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "hhRMyP3Zcs3Oy03a33k+pWi3+aM=",
-            "created_at": "2026-11-30T16:30:09.677223",
-            "rotated_at": "2026-11-30T16:30:09.653774",
-            "updated_at": "2026-11-30T16:30:09.677223",
+            "auth_token": "ko7x+sm9DR5pzepT/N3wJl7DKLw=",
+            "created_at": "2026-12-07T03:01:41.230518",
+            "rotated_at": "2026-12-07T03:01:41.216294",
+            "updated_at": "2026-12-07T03:01:41.230518",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "hhRMyP3Zcs3Oy03a33k+pWi3+aM=",
+            "prev_auth_token": "ko7x+sm9DR5pzepT/N3wJl7DKLw=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T16:30:13.888165",
+            "seen_at": "2026-12-07T03:01:46.108938",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "hhRMyP3Zcs3Oy03a33k+pWi3+aM=",
-            "created_at": "2026-11-30T16:30:09.677223",
-            "rotated_at": "2026-11-30T16:30:09.653774",
-            "updated_at": "2026-11-30T16:30:09.677223",
+            "auth_token": "ko7x+sm9DR5pzepT/N3wJl7DKLw=",
+            "created_at": "2026-12-07T03:01:41.230518",
+            "rotated_at": "2026-12-07T03:01:41.216294",
+            "updated_at": "2026-12-07T03:01:41.230518",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "hhRMyP3Zcs3Oy03a33k+pWi3+aM=",
+            "prev_auth_token": "ko7x+sm9DR5pzepT/N3wJl7DKLw=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -14941,10 +15036,10 @@
         {
           "id": 1,
           "name": "last_visited_upcoming_changes_at",
-          "value": "2026-11-30T16:30:14Z",
+          "value": "2026-12-07T03:01:47Z",
           "user_id": 1,
-          "created_at": "2026-11-30T16:30:14.306955",
-          "updated_at": "2026-11-30T16:30:14.306955"
+          "created_at": "2026-12-07T03:01:47.484742",
+          "updated_at": "2026-12-07T03:01:47.484742"
         }
       ],
       "deleted": [],
@@ -14957,7 +15052,7 @@
   },
   "recorded_from": {
     "case": "8f58648b5a130fc4b29e4081e4de27d8d6a92bdf9a0a495fec3cef7590bcb1bb",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

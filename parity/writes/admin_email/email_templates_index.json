@@ -7,8 +7,8 @@
       "path": "/admin/email/templates.json"
     }
   ],
-  "started_at": "2026-11-30T16:07:47.623226",
-  "transaction_started_at": "2026-11-30T16:07:46.4484",
+  "started_at": "2026-12-07T02:51:26.708101",
+  "transaction_started_at": "2026-12-07T02:51:25.779444",
   "responses": [
     {
       "status": 200,
@@ -182,6 +182,18 @@
             "title": "Password reset code",
             "subject": "%{code} is your password reset code",
             "body": "Use this code to reset your password on %{site_name}:\n\n## %{code}\n\nThis code expires in %{minutes} minutes. If you didn't request it, you can safely ignore this email.\n",
+            "can_revert": false,
+            "interpolation_keys": [
+              "code",
+              "minutes",
+              "site_name"
+            ]
+          },
+          {
+            "id": "session_confirmation_code_mailer",
+            "title": "Session confirmation code",
+            "subject": "%{code} is your confirmation code",
+            "body": "Use this code to confirm your identity on %{site_name}:\n\n## %{code}\n\nThis code expires in %{minutes} minutes. If you didn't request this code, someone may have access to your account and you should change your password or review your security settings.\n",
             "can_revert": false,
             "interpolation_keys": [
               "code",
@@ -1943,29 +1955,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "9dDB5cJg81FwypYP2FByPwnOBkA=",
-            "created_at": "2026-11-30T16:07:47.040257",
-            "rotated_at": "2026-11-30T16:07:47.038812",
-            "updated_at": "2026-11-30T16:07:47.040257",
+            "auth_token": "uZ5l8RvbR2pPfKOUu1mc7mVHU7U=",
+            "created_at": "2026-12-07T02:51:26.142086",
+            "rotated_at": "2026-12-07T02:51:26.141119",
+            "updated_at": "2026-12-07T02:51:26.142086",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "9dDB5cJg81FwypYP2FByPwnOBkA=",
+            "prev_auth_token": "uZ5l8RvbR2pPfKOUu1mc7mVHU7U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T16:07:47.674333",
+            "seen_at": "2026-12-07T02:51:26.762786",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "9dDB5cJg81FwypYP2FByPwnOBkA=",
-            "created_at": "2026-11-30T16:07:47.040257",
-            "rotated_at": "2026-11-30T16:07:47.038812",
-            "updated_at": "2026-11-30T16:07:47.040257",
+            "auth_token": "uZ5l8RvbR2pPfKOUu1mc7mVHU7U=",
+            "created_at": "2026-12-07T02:51:26.142086",
+            "rotated_at": "2026-12-07T02:51:26.141119",
+            "updated_at": "2026-12-07T02:51:26.142086",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "9dDB5cJg81FwypYP2FByPwnOBkA=",
+            "prev_auth_token": "uZ5l8RvbR2pPfKOUu1mc7mVHU7U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1978,7 +1990,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "c5b27ec6aa323e8ac85a2c040aeffd167d5c9d5a13f5c0c51a625aaa969cc0a3",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

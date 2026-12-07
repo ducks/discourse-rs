@@ -100,8 +100,194 @@ enabled_site_setting: chat_enabled
 settings:
   chat:
     chat_enabled:
+      section: "chat_general"
       default: true
       client: true
+    enable_public_channels:
+      section: "chat_general"
+      default: true
+      client: true
+    chat_search_enabled:
+      section: "chat_general"
+      client: true
+      default: true
+    chat_separate_sidebar_mode:
+      section: "chat_general"
+      client: true
+      default: "never"
+      type: enum
+      enum: "Chat::SeparateSidebarModeSiteSetting"
+      area: "navigation"
+    chat_preferred_index:
+      section: "chat_general"
+      client: true
+      type: enum
+      default: channels
+      enum: "Chat::PreferredIndexSiteSetting"
+    chat_homepage_channel:
+      section: "chat_general"
+      refresh: true
+      type: enum
+      default: ""
+      enum: "Chat::HomepageChannelSiteSetting"
+      area: "interface"
+      depends_on:
+        - default_homepage
+      depends_on_values:
+        default_homepage:
+          - chat
+      depends_behavior: "hidden"
+      dependent_setting_display: "inline"
+    chat_allowed_groups:
+      section: "chat_access"
+      type: group_list
+      list_type: compact
+      default: "1|2|4|10" # @admins, @moderators, @anonymous_users, @trust_level_0
+      mandatory_values: "1|2" # @admins, @moderators
+      allow_any: false
+      client: true
+      refresh: true
+      area: "group_permissions"
+      field_format: "full"
+    chat_max_direct_message_users:
+      section: "chat_access"
+      unit: "users"
+      default: 20
+      min: 0
+      max: 100
+      client: true
+    direct_message_enabled_groups:
+      section: "chat_access"
+      default: "11" # @trust_level_1
+      type: group_list
+      allow_any: false
+      refresh: true
+      validator: "Chat::DirectMessageEnabledGroupsValidator"
+      area: "group_permissions"
+      field_format: "full"
+    chat_pinning_messages_allowed_groups:
+      section: "chat_access"
+      default: "1|2" # @admins, @moderators
+      mandatory_values: "1|2" # @admins, @moderators
+      type: group_list
+      list_type: compact
+      allow_any: false
+      refresh: true
+      area: "group_permissions"
+      field_format: "full"
+    allow_chat_in_anonymous_mode:
+      section: "chat_access"
+      default: false
+      validator: "Chat::AllowChatInAnonymousModeValidator"
+      depends_on:
+        - "allow_anonymous_mode"
+    chat_minimum_message_length:
+      section: "chat_messages"
+      unit: "characters"
+      type: integer
+      default: 1
+      min: 1
+      max: 50
+      client: true
+    chat_allow_uploads:
+      section: "chat_messages"
+      default: true
+      client: true
+      validator: "Chat::AllowUploadsValidator"
+    max_mentions_per_chat_message:
+      section: "chat_messages"
+      unit: "mentions"
+      client: true
+      type: integer
+      default: 5
+      max: 10
+      min: 0
+      area: "notifications"
+    chat_editing_grace_period:
+      section: "chat_messages"
+      unit: "seconds"
+      client: true
+      type: integer
+      default: 30
+      min: 0
+    chat_editing_grace_period_max_diff_low_trust:
+      section: "chat_messages"
+      unit: "characters"
+      client: true
+      type: integer
+      default: 10
+      min: 0
+    chat_editing_grace_period_max_diff_high_trust:
+      section: "chat_messages"
+      unit: "characters"
+      client: true
+      type: integer
+      default: 40
+      min: 0
+    chat_auto_silence_duration:
+      section: "chat_moderation"
+      unit: "minutes"
+      default: 30
+      min: 0
+    chat_allowed_messages_for_trust_level_0:
+      section: "chat_moderation"
+      unit: "messages"
+      default: 20
+      min: 0
+    chat_allowed_messages_for_other_trust_levels:
+      section: "chat_moderation"
+      unit: "messages"
+      default: 40
+      min: 0
+    chat_silence_user_sensitivity:
+      section: "chat_moderation"
+      type: enum
+      enum: "ReviewableSensitivitySetting"
+      default: 6
+    chat_auto_silence_from_flags_duration:
+      section: "chat_moderation"
+      unit: "minutes"
+      default: 60
+      min: 0
+      area: "flags"
+    chat_duplicate_message_sensitivity:
+      section: "chat_moderation"
+      type: float
+      default: 0.5
+      min: 0
+      max: 1
+    chat_message_flag_allowed_groups:
+      section: "chat_moderation"
+      default: "1|2|11" # @admins, @moderators, @trust_level_1
+      mandatory_values: "1|2" # @admins, @moderators
+      type: group_list
+      allow_any: false
+      refresh: true
+      area: "flags|group_permissions"
+      field_format: "full"
+    chat_channel_retention_days:
+      section: "chat_retention"
+      unit: "days"
+      default: 90
+      client: true
+      max: 3652 # 10 years
+      min: 0
+    chat_dm_retention_days:
+      section: "chat_retention"
+      unit: "days"
+      default: 0
+      client: true
+      max: 3652 # 10 years
+      min: 0
+    chat_allow_archiving_channels:
+      section: "chat_retention"
+      default: false
+      client: true
+    chat_archive_destination_topic_status:
+      section: "chat_retention"
+      type: enum
+      default: archived
+      enum: "Chat::ArchiveDestinationTopicStatusSiteSetting"
     chat_pinned_messages:
       default: false
       hidden: true
@@ -120,97 +306,16 @@ settings:
         learn_more_url: "https://meta.discourse.org/t/-/417837"
         allow_enabled_for:
           - everyone
-    enable_public_channels:
-      default: true
-      client: true
-    chat_allowed_groups:
-      type: group_list
-      list_type: compact
-      default: "1|2|4|10" # @admins, @moderators, @anonymous_users, @trust_level_0
-      mandatory_values: "1|2" # @admins, @moderators
-      allow_any: false
-      client: true
-      refresh: true
-      area: "group_permissions"
     chat_threads_enabled:
       client: true
       default: false
       hidden: true
-    chat_search_enabled:
-      client: true
-      default: true
     needs_chat_seeded:
       default: true
       hidden: true
     chat_debug_webhook_payloads:
       default: false
       hidden: true
-    chat_channel_retention_days:
-      default: 90
-      client: true
-      max: 3652 # 10 years
-      min: 0
-    chat_max_direct_message_users:
-      default: 20
-      min: 0
-      max: 100
-      client: true
-    chat_dm_retention_days:
-      default: 0
-      client: true
-      max: 3652 # 10 years
-      min: 0
-    chat_auto_silence_duration:
-      default: 30
-      min: 0
-    chat_allowed_messages_for_trust_level_0:
-      default: 20
-      min: 0
-    chat_allowed_messages_for_other_trust_levels:
-      default: 40
-      min: 0
-    chat_silence_user_sensitivity:
-      type: enum
-      enum: "ReviewableSensitivitySetting"
-      default: 6
-    chat_auto_silence_from_flags_duration:
-      default: 60
-      min: 0
-      area: "flags"
-    chat_homepage_channel:
-      refresh: true
-      type: enum
-      default: ""
-      enum: "Chat::HomepageChannelSiteSetting"
-      area: "interface"
-      depends_on:
-        - default_homepage
-      depends_on_values:
-        default_homepage:
-          - chat
-      depends_behavior: "hidden"
-      dependent_setting_display: "inline"
-    chat_allow_archiving_channels:
-      default: false
-      client: true
-    chat_archive_destination_topic_status:
-      type: enum
-      default: archived
-      choices:
-        - archived
-        - open
-        - closed
-    chat_duplicate_message_sensitivity:
-      type: float
-      default: 0.5
-      min: 0
-      max: 1
-    chat_minimum_message_length:
-      type: integer
-      default: 1
-      min: 1
-      max: 50
-      client: true
     chat_maximum_message_length:
       type: integer
       default: 6000
@@ -218,10 +323,6 @@ settings:
       hidden: true
       min: 100
       max: 12000
-    chat_allow_uploads:
-      default: true
-      client: true
-      validator: "Chat::AllowUploadsValidator"
     chat_show_copy_button_on_codeblocks:
       client: true
       default: true
@@ -231,72 +332,9 @@ settings:
       default: 10000
       hidden: true
       client: true
-    direct_message_enabled_groups:
-      default: "11" # @trust_level_1
-      type: group_list
-      allow_any: false
-      refresh: true
-      validator: "Chat::DirectMessageEnabledGroupsValidator"
-      area: "group_permissions"
-    chat_pinning_messages_allowed_groups:
-      default: "1|2" # @admins, @moderators
-      mandatory_values: "1|2" # @admins, @moderators
-      type: group_list
-      list_type: compact
-      allow_any: false
-      refresh: true
-      area: "group_permissions"
-    chat_message_flag_allowed_groups:
-      default: "1|2|11" # @admins, @moderators, @trust_level_1
-      mandatory_values: "1|2" # @admins, @moderators
-      type: group_list
-      allow_any: false
-      refresh: true
-      area: "flags|group_permissions"
-    max_mentions_per_chat_message:
-      client: true
-      type: integer
-      default: 5
-      max: 10
-      min: 0
-      area: "notifications"
     max_chat_draft_length:
       default: 50_000
       hidden: true
-    chat_separate_sidebar_mode:
-      client: true
-      default: "never"
-      type: enum
-      enum: "Chat::SeparateSidebarModeSiteSetting"
-      area: "navigation"
-    chat_editing_grace_period:
-      client: true
-      type: integer
-      default: 30
-      min: 0
-    chat_editing_grace_period_max_diff_low_trust:
-      client: true
-      type: integer
-      default: 10
-      min: 0
-    chat_editing_grace_period_max_diff_high_trust:
-      client: true
-      type: integer
-      default: 40
-      min: 0
-    chat_preferred_index:
-      client: true
-      type: enum
-      default: channels
-      choices:
-        - channels
-        - direct_messages
-        - my_threads
-    allow_chat_in_anonymous_mode:
-      default: false
-      validator: "Chat::AllowChatInAnonymousModeValidator"
-      depends_on:
-        - "allow_anonymous_mode"
   
 ---
 plugin: checklist
@@ -991,6 +1029,12 @@ settings:
         - "lax"
         - "hybrid"
         - "strict"
+    ai_artifact_authoring_allowed_groups:
+      client: false
+      type: group_list
+      list_type: compact
+      default: ""
+      allow_any: false
     ai_default_llm_model:
       default: ""
       type: enum
@@ -1151,10 +1195,12 @@ settings:
       allow_any: false
       refresh: true
       area: "ai-features/ai_helper"
+      field_format: "full"
     ai_helper_allowed_in_pm:
       default: false
       client: true
       area: "ai-features/ai_helper"
+      field_format: "full"
     post_ai_helper_allowed_groups:
       type: group_list
       list_type: compact
@@ -1162,12 +1208,14 @@ settings:
       allow_any: false
       refresh: true
       area: "ai-features/ai_helper"
+      field_format: "full"
     ai_helper_automatic_chat_thread_title:
       default: false
       area: "ai-features/ai_helper"
     ai_helper_automatic_chat_thread_title_delay:
       default: 5
       area: "ai-features/ai_helper"
+      unit: "minutes"
     ai_helper_enabled_features:
       client: true
       default: "suggestions|context_menu"
@@ -1179,52 +1227,62 @@ settings:
         - "suggestions"
         - "context_menu"
       area: "ai-features/ai_helper"
+      field_format: "full"
     ai_helper_proofreader_agent:
       default: "-22"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
       area: "ai-features/ai_helper"
+      field_format: "large"
     ai_helper_title_suggestions_agent:
       default: "-23"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
       area: "ai-features/ai_helper"
+      field_format: "large"
     ai_helper_explain_agent:
       default: "-24"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
       area: "ai-features/ai_helper"
+      field_format: "large"
     ai_helper_post_illustrator_agent:
       default: "-21"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
       area: "ai-features/ai_helper"
+      field_format: "large"
     ai_helper_smart_dates_agent:
       default: "-19"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
       area: "ai-features/ai_helper"
+      field_format: "large"
     ai_helper_translator_agent:
       default: "-25"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
       area: "ai-features/ai_helper"
+      field_format: "large"
     ai_helper_markdown_tables_agent:
       default: "-20"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
       area: "ai-features/ai_helper"
+      field_format: "large"
     ai_helper_custom_prompt_agent:
       default: "-18"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
       area: "ai-features/ai_helper"
+      field_format: "large"
     ai_image_caption_agent:
       default: "-26"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
       validator: "DiscourseAi::Configuration::ImageCaptionAgentValidator"
       area: "ai-features/image_caption"
+      field_format: "large"
     ai_post_image_captions_enabled:
       default: false
       client: true
@@ -1248,6 +1306,7 @@ settings:
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
       area: "ai-features/ai_helper"
+      field_format: "large"
   
     ai_embeddings_enabled:
       default: false
@@ -1385,6 +1444,11 @@ settings:
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
       area: "ai-features/summarization"
+    ai_chat_summarization_agent:
+      default: "-43"
+      type: enum
+      enum: "DiscourseAi::Configuration::AgentEnumerator"
+      area: "ai-features/summarization"
     ai_summaries_for_crawlers:
       default: false
       validator: "DiscourseAi::Configuration::SummariesForCrawlersValidator"
@@ -1394,6 +1458,7 @@ settings:
       list_type: compact
       default: ""
       area: "ai-features/summarization"
+      field_format: "full"
     ai_summary_gists_enabled:
       default: false
       client: true
@@ -1452,12 +1517,14 @@ settings:
       default: ""
       allow_any: false
       area: "ai-features/bot"
+      field_format: "full"
     ai_bot_allowed_groups:
       type: group_list
       list_type: compact
       default: "3|14" # 3: @staff, 14: @trust_level_4
       area: "ai-features/bot"
       disallowed_groups: "0" # everyone
+      field_format: "full"
     ai_bot_public_sharing_allowed_groups:
       client: false
       type: group_list
@@ -1466,6 +1533,7 @@ settings:
       allow_any: false
       refresh: true
       area: "ai-features/bot"
+      field_format: "full"
     ai_bot_add_to_header:
       default: false
       client: true
@@ -1517,6 +1585,7 @@ settings:
       disallowed_groups: "0"
       allow_any: false
       area: "ai-features/search"
+      field_format: "full"
     ai_ask_ai_report_max_asks:
       default: 200
       min: 1
@@ -1529,6 +1598,7 @@ settings:
       disallowed_groups: "0"
       allow_any: false
       area: "ai-features/search"
+      field_format: "full"
     ai_ask_ai_summary_detail:
       default: "balanced"
       type: enum
@@ -1593,6 +1663,7 @@ settings:
       default: "3" # 3: @staff
       allow_any: false
       area: "ai-features/search"
+      field_format: "full"
     ai_ask_ai_external_sources:
       type: list
       list_type: compact
@@ -1612,6 +1683,7 @@ settings:
       allow_any: false
       refresh: true
       area: "ai-features/search"
+      field_format: "full"
     ai_automation_max_triage_per_minute:
       default: 60
       hidden: true
@@ -1736,11 +1808,13 @@ settings:
       enum: "CategoryScopeSiteSetting"
       client: false
       area: "ai-features/translation"
+      field_format: "large"
     ai_translation_categories:
       type: category_list
       default: ""
       client: false
       area: "ai-features/translation"
+      field_format: "full"
       depends_on:
         - ai_translation_category_scope
       depends_on_values:
@@ -1786,89 +1860,89 @@ settings:
       default: false
       client: false
       validator: "DiscourseAi::Configuration::EmbeddingsDependencyValidator"
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_daily_topics_limit:
       default: 20
       min: 0
       max: 500
       client: false
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_min_posts:
       default: 5
       min: 1
       max: 1000
       client: false
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_min_likes:
       default: 10
       min: 0
       max: 10000
       client: false
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_min_views:
       default: 100
       min: 0
       max: 1000000
       client: false
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_lookback_days:
       default: 30
       min: 1
       max: 3650
       client: false
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_daily_posts_limit:
       default: 0
       min: 0
       max: 500
       client: false
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_post_min_likes:
       default: 5
       min: 0
       max: 10000
       client: false
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_generate_agent:
       default: "-15"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_match_agent:
       default: "-16"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_deduplicate_agent:
       default: "-17"
       type: enum
       enum: "DiscourseAi::Configuration::AgentEnumerator"
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_match_decision_model:
       default: ""
       type: enum
       enum: "DiscourseAi::Configuration::DecisionModelEnumerator"
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_backfill_maximum_topics_per_hour:
       default: 240
       min: 0
       max: 10000
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_backfill_max_age_days:
       default: 365
       min: 0
       max: 36500
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_backfill_minimum_word_count:
       default: 50
       min: 0
       max: 10000
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     inferred_concepts_seed_topics_limit:
       default: 200
       min: 10
       max: 20000
-      area: "ai-features/inference"
+      area: "ai-features/concepts"
     ai_artifact_kv_value_max_length:
       default: 5000
       hidden: true
@@ -3603,7 +3677,7 @@ settings:
       client: true
       hidden: true
       upcoming_change:
-        status: "experimental"
+        status: "alpha"
         impact: "feature,all_members"
         group_setting: live_allowed_groups
         learn_more_url: "https://meta.discourse.org/t/-/411337"

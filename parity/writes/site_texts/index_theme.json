@@ -19,69 +19,13 @@
       "path": "/admin/customize/site_texts.json?q=Unsolved&locale=en"
     }
   ],
-  "started_at": "2026-11-30T19:51:40.966123",
-  "transaction_started_at": "2026-11-30T19:51:39.772942",
+  "started_at": "2026-12-07T05:41:44.798707",
+  "transaction_started_at": "2026-12-07T05:41:43.912061",
   "responses": [
     {
       "status": 200,
       "body": {
         "site_texts": [
-          {
-            "id": "js.theme_translations.-2.posted",
-            "value": "posted",
-            "override_value": null,
-            "preview_default": "posted",
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": "posted",
-            "default_text": "posted",
-            "default_locale": "en",
-            "overridden": false,
-            "can_revert": false,
-            "interpolation_keys": null
-          },
-          {
-            "id": "js.theme_translations.-2.solved",
-            "value": "Answered",
-            "override_value": "Answered",
-            "preview_default": "Solved",
-            "status": "unknown",
-            "old_default": null,
-            "new_default": "Solved",
-            "default_text": "Solved",
-            "default_locale": "en",
-            "overridden": true,
-            "can_revert": true,
-            "interpolation_keys": null
-          },
-          {
-            "id": "js.theme_translations.-2.replied",
-            "value": "replied",
-            "override_value": null,
-            "preview_default": "replied",
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": "replied",
-            "default_text": "replied",
-            "default_locale": "en",
-            "overridden": false,
-            "can_revert": false,
-            "interpolation_keys": null
-          },
-          {
-            "id": "js.theme_translations.-2.unsolved",
-            "value": "Unsolved",
-            "override_value": null,
-            "preview_default": "Unsolved",
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": "Unsolved",
-            "default_text": "Unsolved",
-            "default_locale": "en",
-            "overridden": false,
-            "can_revert": false,
-            "interpolation_keys": null
-          },
           {
             "id": "js.theme_translations.-2.by_username",
             "value": "by @%{username}",
@@ -91,20 +35,6 @@
             "old_default": null,
             "new_default": "by @%{username}",
             "default_text": "by @%{username}",
-            "default_locale": "en",
-            "overridden": false,
-            "can_revert": false,
-            "interpolation_keys": null
-          },
-          {
-            "id": "js.theme_translations.-2.vote_count.one",
-            "value": "%{count} vote",
-            "override_value": null,
-            "preview_default": "%{count} vote",
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": "%{count} vote",
-            "default_text": "%{count} vote",
             "default_locale": "en",
             "overridden": false,
             "can_revert": false,
@@ -125,34 +55,6 @@
             "interpolation_keys": null
           },
           {
-            "id": "js.theme_translations.-2.reply_count.one",
-            "value": "%{count} reply",
-            "override_value": null,
-            "preview_default": "%{count} reply",
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": "%{count} reply",
-            "default_text": "%{count} reply",
-            "default_locale": "en",
-            "overridden": false,
-            "can_revert": false,
-            "interpolation_keys": null
-          },
-          {
-            "id": "js.theme_translations.-2.vote_count.other",
-            "value": "%{count} votes",
-            "override_value": null,
-            "preview_default": "%{count} votes",
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": "%{count} votes",
-            "default_text": "%{count} votes",
-            "default_locale": "en",
-            "overridden": false,
-            "can_revert": false,
-            "interpolation_keys": null
-          },
-          {
             "id": "js.theme_translations.-2.like_count.other",
             "value": "%{count} likes",
             "override_value": null,
@@ -167,6 +69,48 @@
             "interpolation_keys": null
           },
           {
+            "id": "js.theme_translations.-2.posted",
+            "value": "posted",
+            "override_value": null,
+            "preview_default": "posted",
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": "posted",
+            "default_text": "posted",
+            "default_locale": "en",
+            "overridden": false,
+            "can_revert": false,
+            "interpolation_keys": null
+          },
+          {
+            "id": "js.theme_translations.-2.replied",
+            "value": "replied",
+            "override_value": null,
+            "preview_default": "replied",
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": "replied",
+            "default_text": "replied",
+            "default_locale": "en",
+            "overridden": false,
+            "can_revert": false,
+            "interpolation_keys": null
+          },
+          {
+            "id": "js.theme_translations.-2.reply_count.one",
+            "value": "%{count} reply",
+            "override_value": null,
+            "preview_default": "%{count} reply",
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": "%{count} reply",
+            "default_text": "%{count} reply",
+            "default_locale": "en",
+            "overridden": false,
+            "can_revert": false,
+            "interpolation_keys": null
+          },
+          {
             "id": "js.theme_translations.-2.reply_count.other",
             "value": "%{count} replies",
             "override_value": null,
@@ -175,6 +119,62 @@
             "old_default": null,
             "new_default": "%{count} replies",
             "default_text": "%{count} replies",
+            "default_locale": "en",
+            "overridden": false,
+            "can_revert": false,
+            "interpolation_keys": null
+          },
+          {
+            "id": "js.theme_translations.-2.solved",
+            "value": "Answered",
+            "override_value": "Answered",
+            "preview_default": "Solved",
+            "status": "unknown",
+            "old_default": null,
+            "new_default": "Solved",
+            "default_text": "Solved",
+            "default_locale": "en",
+            "overridden": true,
+            "can_revert": true,
+            "interpolation_keys": null
+          },
+          {
+            "id": "js.theme_translations.-2.unsolved",
+            "value": "Unsolved",
+            "override_value": null,
+            "preview_default": "Unsolved",
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": "Unsolved",
+            "default_text": "Unsolved",
+            "default_locale": "en",
+            "overridden": false,
+            "can_revert": false,
+            "interpolation_keys": null
+          },
+          {
+            "id": "js.theme_translations.-2.vote_count.one",
+            "value": "%{count} vote",
+            "override_value": null,
+            "preview_default": "%{count} vote",
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": "%{count} vote",
+            "default_text": "%{count} vote",
+            "default_locale": "en",
+            "overridden": false,
+            "can_revert": false,
+            "interpolation_keys": null
+          },
+          {
+            "id": "js.theme_translations.-2.vote_count.other",
+            "value": "%{count} votes",
+            "override_value": null,
+            "preview_default": "%{count} votes",
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": "%{count} votes",
+            "default_text": "%{count} votes",
             "default_locale": "en",
             "overridden": false,
             "can_revert": false,
@@ -209,22 +209,8 @@
       "body": {
         "site_texts": [
           {
-            "id": "js.theme_translations.-2.solved",
-            "value": "Answered",
-            "override_value": "Answered",
-            "preview_default": "Solved",
-            "status": "unknown",
-            "old_default": null,
-            "new_default": "Solved",
-            "default_text": "Solved",
-            "default_locale": "en",
-            "overridden": true,
-            "can_revert": true,
-            "interpolation_keys": null
-          },
-          {
-            "id": "js.solved.no_answer.title",
-            "value": "Has your question been answered?",
+            "id": "admin_js.admin.dashboard.ask_ai.outcomes.answered",
+            "value": "Answer provided",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -234,8 +220,63 @@
             "can_revert": false
           },
           {
-            "id": "admin_js.admin.dashboard.ask_ai.outcomes.answered",
-            "value": "Answer provided",
+            "id": "admin_js.admin.dashboard.sections.support.headline.cta.in_progress_and_unanswered",
+            "value": "Investigate the in progress and unanswered topics to make sure members are getting timely responses.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.admin.dashboard.sections.support.headline.cta.unanswered",
+            "value": "Check out the unanswered topics to see which you can address.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.admin.dashboard.sections.support.headline.summaries.more_answers",
+            "value": "More questions are getting answered.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.admin.dashboard.sections.support.headline.summaries.more_answers_and_faster_replies",
+            "value": "More questions are getting answered, and they're getting answered faster.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.admin.dashboard.sections.support.headline.summaries.more_answers_but_slower_replies",
+            "value": "More questions are getting answered, but the time to first reply has increased.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.admin.dashboard.sections.support.headline.summaries.more_answers_first_reply_time_flat",
+            "value": "More questions are getting answered, but the time to first reply is flat.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -267,17 +308,6 @@
             "can_revert": false
           },
           {
-            "id": "admin_js.admin.dashboard.sections.support.headline.summaries.more_answers",
-            "value": "More questions are getting answered.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
             "id": "js.discourse_ai.decision_models.test_success",
             "value": "The decision model answered the test question (yes: %{percentage}%).",
             "override_value": null,
@@ -291,8 +321,8 @@
             "can_revert": false
           },
           {
-            "id": "admin_js.admin.dashboard.sections.support.headline.cta.unanswered",
-            "value": "Check out the unanswered topics to see which you can address.",
+            "id": "js.solved.no_answer.title",
+            "value": "Has your question been answered?",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -302,48 +332,18 @@
             "can_revert": false
           },
           {
-            "id": "admin_js.admin.dashboard.sections.support.headline.summaries.more_answers_and_faster_replies",
-            "value": "More questions are getting answered, and they're getting answered faster.",
-            "override_value": null,
-            "status": "up_to_date",
+            "id": "js.theme_translations.-2.solved",
+            "value": "Answered",
+            "override_value": "Answered",
+            "preview_default": "Solved",
+            "status": "unknown",
             "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "admin_js.admin.dashboard.sections.support.headline.summaries.more_answers_first_reply_time_flat",
-            "value": "More questions are getting answered, but the time to first reply is flat.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "admin_js.admin.dashboard.sections.support.headline.summaries.more_answers_but_slower_replies",
-            "value": "More questions are getting answered, but the time to first reply has increased.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "admin_js.admin.dashboard.sections.support.headline.cta.in_progress_and_unanswered",
-            "value": "Investigate the in progress and unanswered topics to make sure members are getting timely responses.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
+            "new_default": "Solved",
+            "default_text": "Solved",
+            "default_locale": "en",
+            "overridden": true,
+            "can_revert": true,
+            "interpolation_keys": null
           }
         ],
         "__rest_serializer": "1",
@@ -416,8 +416,8 @@
       "body": {
         "site_texts": [
           {
-            "id": "js.solved.topic_status_filter.unsolved",
-            "value": "unsolved",
+            "id": "discourse_solved.category_type.empty_box_on_unsolved.label",
+            "value": "Display unsolved topic state in the topic list for supported themes",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -427,77 +427,19 @@
             "can_revert": false
           },
           {
-            "id": "js.theme_translations.-2.unsolved",
-            "value": "Unsolved",
+            "id": "discourse_solved.category_type.enable_shared_issues.description",
+            "value": "Adds a button to unsolved topics in this category that members can use to signal they're experiencing the same issue and opt in to notifications about the solution.",
             "override_value": null,
-            "preview_default": "Unsolved",
             "status": "up_to_date",
             "old_default": null,
-            "new_default": "Unsolved",
-            "default_text": "Unsolved",
-            "default_locale": "en",
+            "new_default": null,
+            "interpolation_keys": [],
             "overridden": false,
-            "can_revert": false,
-            "interpolation_keys": null
+            "can_revert": false
           },
           {
             "id": "js.search.advanced.statuses.unsolved",
             "value": "are unsolved",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "solved.filter.description.unsolved",
-            "value": "Filter topics that have not been solved",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "site_settings.empty_box_on_unsolved",
-            "value": "Display an empty box next to unsolved topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.solved.empty_box_on_unsolved",
-            "value": "Display unsolved topic state in the topic list for supported themes",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "site_settings.assignment_status_on_unsolve",
-            "value": "When a topic is unsolved update all assignments to this status",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "discourse_solved.category_type.empty_box_on_unsolved.label",
-            "value": "Display unsolved topic state in the topic list for supported themes",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -529,6 +471,64 @@
             "can_revert": false
           },
           {
+            "id": "js.solved.empty_box_on_unsolved",
+            "value": "Display unsolved topic state in the topic list for supported themes",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.solved.topic_status_filter.unsolved",
+            "value": "unsolved",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.theme_translations.-2.unsolved",
+            "value": "Unsolved",
+            "override_value": null,
+            "preview_default": "Unsolved",
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": "Unsolved",
+            "default_text": "Unsolved",
+            "default_locale": "en",
+            "overridden": false,
+            "can_revert": false,
+            "interpolation_keys": null
+          },
+          {
+            "id": "site_settings.assignment_status_on_unsolve",
+            "value": "When a topic is unsolved update all assignments to this status",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "site_settings.empty_box_on_unsolved",
+            "value": "Display an empty box next to unsolved topics",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
             "id": "site_settings.enable_solved_shared_issues",
             "value": "Adds a “Me too” button to unsolved topics in support categories, letting members signal they’re experiencing the same issue and opt-in to notifications about the topic's solution.",
             "override_value": null,
@@ -540,8 +540,8 @@
             "can_revert": false
           },
           {
-            "id": "discourse_solved.category_type.enable_shared_issues.description",
-            "value": "Adds a button to unsolved topics in this category that members can use to signal they're experiencing the same issue and opt in to notifications about the solution.",
+            "id": "solved.filter.description.unsolved",
+            "value": "Filter topics that have not been solved",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -586,29 +586,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Mw5/V/MaVZsxAwqqJHLXhCQ2uoc=",
-            "created_at": "2026-11-30T19:51:40.423304",
-            "rotated_at": "2026-11-30T19:51:40.422374",
-            "updated_at": "2026-11-30T19:51:40.423304",
+            "auth_token": "np1j1RgZpALBCW3hK1SnfzvJBRE=",
+            "created_at": "2026-12-07T05:41:44.304981",
+            "rotated_at": "2026-12-07T05:41:44.304112",
+            "updated_at": "2026-12-07T05:41:44.304981",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Mw5/V/MaVZsxAwqqJHLXhCQ2uoc=",
+            "prev_auth_token": "np1j1RgZpALBCW3hK1SnfzvJBRE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T19:51:40.97576",
+            "seen_at": "2026-12-07T05:41:44.804641",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Mw5/V/MaVZsxAwqqJHLXhCQ2uoc=",
-            "created_at": "2026-11-30T19:51:40.423304",
-            "rotated_at": "2026-11-30T19:51:40.422374",
-            "updated_at": "2026-11-30T19:51:40.423304",
+            "auth_token": "np1j1RgZpALBCW3hK1SnfzvJBRE=",
+            "created_at": "2026-12-07T05:41:44.304981",
+            "rotated_at": "2026-12-07T05:41:44.304112",
+            "updated_at": "2026-12-07T05:41:44.304981",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Mw5/V/MaVZsxAwqqJHLXhCQ2uoc=",
+            "prev_auth_token": "np1j1RgZpALBCW3hK1SnfzvJBRE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -624,7 +624,7 @@
   ],
   "recorded_from": {
     "case": "7120c725b8825b6a4c0c4297ee45472aba15aabfe2988e3584f655b282ab95c0",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

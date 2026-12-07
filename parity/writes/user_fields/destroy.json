@@ -15,8 +15,8 @@
       "path": "/admin/config/user_fields.json"
     }
   ],
-  "started_at": "2026-11-30T20:35:08.756177",
-  "transaction_started_at": "2026-11-30T20:35:07.898548",
+  "started_at": "2026-12-07T06:12:11.609489",
+  "transaction_started_at": "2026-12-07T06:12:10.354862",
   "responses": [
     {
       "status": 200,
@@ -48,7 +48,7 @@
           "type": 1,
           "enabled": true,
           "position": 10,
-          "created_at": "2026-11-30T20:35:07.898548",
+          "created_at": "2026-12-07T06:12:10.354862",
           "user_field_id": 1,
           "automatic_position": null
         }
@@ -65,29 +65,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "7d/0AKkpL79Tv80W+wHcum/3MLA=",
-            "created_at": "2026-11-30T20:35:08.287352",
-            "rotated_at": "2026-11-30T20:35:08.286535",
-            "updated_at": "2026-11-30T20:35:08.287352",
+            "auth_token": "PfpjXk1V2017CH3NBLwE8YCy/TM=",
+            "created_at": "2026-12-07T06:12:10.844282",
+            "rotated_at": "2026-12-07T06:12:10.843296",
+            "updated_at": "2026-12-07T06:12:10.844282",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "7d/0AKkpL79Tv80W+wHcum/3MLA=",
+            "prev_auth_token": "PfpjXk1V2017CH3NBLwE8YCy/TM=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T20:35:08.762909",
+            "seen_at": "2026-12-07T06:12:11.616826",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "7d/0AKkpL79Tv80W+wHcum/3MLA=",
-            "created_at": "2026-11-30T20:35:08.287352",
-            "rotated_at": "2026-11-30T20:35:08.286535",
-            "updated_at": "2026-11-30T20:35:08.287352",
+            "auth_token": "PfpjXk1V2017CH3NBLwE8YCy/TM=",
+            "created_at": "2026-12-07T06:12:10.844282",
+            "rotated_at": "2026-12-07T06:12:10.843296",
+            "updated_at": "2026-12-07T06:12:10.844282",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "7d/0AKkpL79Tv80W+wHcum/3MLA=",
+            "prev_auth_token": "PfpjXk1V2017CH3NBLwE8YCy/TM=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -101,15 +101,15 @@
         {
           "id": 1,
           "value": "cat",
-          "created_at": "2026-11-29T20:35:07.898548",
-          "updated_at": "2026-11-29T20:35:07.898548",
+          "created_at": "2026-12-06T06:12:10.354862",
+          "updated_at": "2026-12-06T06:12:10.354862",
           "user_field_id": 1
         },
         {
           "id": 2,
           "value": "dog",
-          "created_at": "2026-11-29T20:35:07.898548",
-          "updated_at": "2026-11-29T20:35:07.898548",
+          "created_at": "2026-12-06T06:12:10.354862",
+          "updated_at": "2026-12-06T06:12:10.354862",
           "user_field_id": 1
         }
       ],
@@ -124,10 +124,10 @@
           "editable": true,
           "position": 1,
           "required": true,
-          "created_at": "2026-11-29T20:35:07.898548",
+          "created_at": "2026-12-06T06:12:10.354862",
           "field_type": null,
           "searchable": false,
-          "updated_at": "2026-11-29T20:35:07.898548",
+          "updated_at": "2026-12-06T06:12:10.354862",
           "description": "Your pet",
           "requirement": 0,
           "external_name": null,
@@ -151,7 +151,7 @@
   ],
   "recorded_from": {
     "case": "f51f8ca452821c05d5ffb31230a6e95f0220f72452d59cc678d5d33435ec7a30",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

@@ -18,8 +18,8 @@
       }
     }
   ],
-  "started_at": "2026-11-30T15:58:34.358188",
-  "transaction_started_at": "2026-11-30T15:58:31.290302",
+  "started_at": "2026-12-07T02:41:52.231014",
+  "transaction_started_at": "2026-12-07T02:41:48.669301",
   "responses": [
     {
       "status": 200,
@@ -45,29 +45,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "+R2q/ozvnCl3SCD7B/QEkS+YZDw=",
-            "created_at": "2026-11-30T15:58:32.754085",
-            "rotated_at": "2026-11-30T15:58:32.750455",
-            "updated_at": "2026-11-30T15:58:32.754085",
+            "auth_token": "2uY7zOmgJxJvXpwhScQz1Dofyv0=",
+            "created_at": "2026-12-07T02:41:49.265537",
+            "rotated_at": "2026-12-07T02:41:49.263107",
+            "updated_at": "2026-12-07T02:41:49.265537",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "+R2q/ozvnCl3SCD7B/QEkS+YZDw=",
+            "prev_auth_token": "2uY7zOmgJxJvXpwhScQz1Dofyv0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T15:58:34.369119",
+            "seen_at": "2026-12-07T02:41:52.274354",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "+R2q/ozvnCl3SCD7B/QEkS+YZDw=",
-            "created_at": "2026-11-30T15:58:32.754085",
-            "rotated_at": "2026-11-30T15:58:32.750455",
-            "updated_at": "2026-11-30T15:58:32.754085",
+            "auth_token": "2uY7zOmgJxJvXpwhScQz1Dofyv0=",
+            "created_at": "2026-12-07T02:41:49.265537",
+            "rotated_at": "2026-12-07T02:41:49.263107",
+            "updated_at": "2026-12-07T02:41:49.265537",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "+R2q/ozvnCl3SCD7B/QEkS+YZDw=",
+            "prev_auth_token": "2uY7zOmgJxJvXpwhScQz1Dofyv0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -78,7 +78,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 36,
           "context": null,
@@ -88,10 +88,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T15:58:34.38265",
+          "created_at": "2026-12-07T02:41:52.309223",
           "expires_at": null,
           "ip_address": "127.0.0.1",
-          "updated_at": "2026-11-30T15:58:34.38265",
+          "updated_at": "2026-12-07T02:41:52.309223",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -100,7 +100,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 76,
           "email": null,
           "action": 36,
           "context": null,
@@ -110,10 +110,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T15:58:34.41411",
+          "created_at": "2026-12-07T02:41:52.387247",
           "expires_at": null,
           "ip_address": "127.0.0.1",
-          "updated_at": "2026-11-30T15:58:34.41411",
+          "updated_at": "2026-12-07T02:41:52.387247",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -153,11 +153,11 @@
     ]
   ],
   "next_ids": {
-    "user_histories": 69
+    "user_histories": 75
   },
   "recorded_from": {
     "case": "e2574d2e2d6290b61e64921e3325442fd1e2e8e44b63f4cd7652e4ace3564bee",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

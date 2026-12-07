@@ -19,8 +19,8 @@
       "path": "/posts/nobody-193f/deleted.json"
     }
   ],
-  "started_at": "2026-11-30T20:36:16.149976",
-  "transaction_started_at": "2026-11-30T20:36:15.297752",
+  "started_at": "2026-12-07T06:13:21.288003",
+  "transaction_started_at": "2026-12-07T06:13:20.357915",
   "responses": [
     {
       "status": 200,
@@ -28,7 +28,7 @@
         {
           "excerpt": "A private message from user1 to user0, long enough to be a real post body.",
           "id": 48,
-          "created_at": "2026-11-30T15:52:49.695Z",
+          "created_at": "2026-12-07T02:37:04.470Z",
           "post_number": 1,
           "post_id": 48,
           "name": "User1",
@@ -41,7 +41,7 @@
           "hidden": false,
           "moderator_action": false,
           "deleted": true,
-          "deleted_at": "2026-11-30T18:36:15.297Z",
+          "deleted_at": "2026-12-07T04:13:20.357Z",
           "deleted_by": {
             "id": 1,
             "username": "admin",
@@ -54,7 +54,7 @@
         {
           "excerpt": "Reply one from user1, also long enough to pass the minimum length check.",
           "id": 36,
-          "created_at": "2026-11-30T15:52:43.070Z",
+          "created_at": "2026-12-07T02:36:58.738Z",
           "post_number": 2,
           "post_id": 36,
           "name": "User1",
@@ -67,7 +67,7 @@
           "hidden": false,
           "moderator_action": false,
           "deleted": true,
-          "deleted_at": "2026-11-30T18:36:15.297Z",
+          "deleted_at": "2026-12-07T04:13:20.357Z",
           "deleted_by": {
             "id": 1,
             "username": "admin",
@@ -85,7 +85,7 @@
         {
           "excerpt": "Reply one from user1, also long enough to pass the minimum length check.",
           "id": 36,
-          "created_at": "2026-11-30T15:52:43.070Z",
+          "created_at": "2026-12-07T02:36:58.738Z",
           "post_number": 2,
           "post_id": 36,
           "name": "User1",
@@ -98,7 +98,7 @@
           "hidden": false,
           "moderator_action": false,
           "deleted": true,
-          "deleted_at": "2026-11-30T18:36:15.297Z",
+          "deleted_at": "2026-12-07T04:13:20.357Z",
           "deleted_by": {
             "id": 1,
             "username": "admin",
@@ -140,29 +140,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Z31EWbRFDYzXxJeVqKDtaWdDw1k=",
-            "created_at": "2026-11-30T20:36:15.679832",
-            "rotated_at": "2026-11-30T20:36:15.67903",
-            "updated_at": "2026-11-30T20:36:15.679832",
+            "auth_token": "+W25u2DRByqrdXr/apfxv2rTF30=",
+            "created_at": "2026-12-07T06:13:20.793759",
+            "rotated_at": "2026-12-07T06:13:20.792816",
+            "updated_at": "2026-12-07T06:13:20.793759",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Z31EWbRFDYzXxJeVqKDtaWdDw1k=",
+            "prev_auth_token": "+W25u2DRByqrdXr/apfxv2rTF30=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T20:36:16.159849",
+            "seen_at": "2026-12-07T06:13:21.299688",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Z31EWbRFDYzXxJeVqKDtaWdDw1k=",
-            "created_at": "2026-11-30T20:36:15.679832",
-            "rotated_at": "2026-11-30T20:36:15.67903",
-            "updated_at": "2026-11-30T20:36:15.679832",
+            "auth_token": "+W25u2DRByqrdXr/apfxv2rTF30=",
+            "created_at": "2026-12-07T06:13:20.793759",
+            "rotated_at": "2026-12-07T06:13:20.792816",
+            "updated_at": "2026-12-07T06:13:20.793759",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Z31EWbRFDYzXxJeVqKDtaWdDw1k=",
+            "prev_auth_token": "+W25u2DRByqrdXr/apfxv2rTF30=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -178,7 +178,7 @@
   ],
   "recorded_from": {
     "case": "667cac2c07b8ba235e2969ef80627acc34917b4555730cd7b5a17f37886daa8e",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

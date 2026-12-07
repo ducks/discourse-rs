@@ -7,8 +7,8 @@
       "path": "/chat/api/me/channels.json"
     }
   ],
-  "started_at": "2026-11-30T17:00:07.700752",
-  "transaction_started_at": "2026-11-30T17:00:06.846658",
+  "started_at": "2026-12-07T03:43:18.072821",
+  "transaction_started_at": "2026-12-07T03:43:17.220705",
   "responses": [
     {
       "status": 200,
@@ -84,7 +84,7 @@
               "notification_level": "mention",
               "chat_channel_id": 2,
               "last_read_message_id": null,
-              "last_viewed_at": "2026-11-30T15:52:57.767Z",
+              "last_viewed_at": "2026-12-07T02:37:11.687Z",
               "last_viewed_pins_at": null,
               "starred": false,
               "has_unseen_pins": false
@@ -111,7 +111,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-11-30T17:00:07+00:00",
+              "created_at": "2026-12-07T03:43:18+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -154,7 +154,7 @@
               "notification_level": "always",
               "chat_channel_id": 3,
               "last_read_message_id": null,
-              "last_viewed_at": "2026-11-30T15:00:06.846Z",
+              "last_viewed_at": "2026-12-07T01:43:17.220Z",
               "last_viewed_pins_at": null,
               "starred": false,
               "has_unseen_pins": false
@@ -180,7 +180,7 @@
               "id": 1,
               "message": "hi there",
               "cooked": "<p>hi there</p>",
-              "created_at": "2026-11-30T16:30:06Z",
+              "created_at": "2026-12-07T03:13:17Z",
               "excerpt": "hi there",
               "deleted_at": null,
               "deleted_by_id": null,
@@ -238,29 +238,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "HbNMfYxXD17IA3EIgbIPqFUi82Y=",
-            "created_at": "2026-11-30T17:00:07.188739",
-            "rotated_at": "2026-11-30T17:00:07.187938",
-            "updated_at": "2026-11-30T17:00:07.188739",
+            "auth_token": "AJZOs5wHzIC9qdtUI5wQX7xUuqs=",
+            "created_at": "2026-12-07T03:43:17.555885",
+            "rotated_at": "2026-12-07T03:43:17.554992",
+            "updated_at": "2026-12-07T03:43:17.555885",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "HbNMfYxXD17IA3EIgbIPqFUi82Y=",
+            "prev_auth_token": "AJZOs5wHzIC9qdtUI5wQX7xUuqs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T17:00:07.714133",
+            "seen_at": "2026-12-07T03:43:18.08378",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "HbNMfYxXD17IA3EIgbIPqFUi82Y=",
-            "created_at": "2026-11-30T17:00:07.188739",
-            "rotated_at": "2026-11-30T17:00:07.187938",
-            "updated_at": "2026-11-30T17:00:07.188739",
+            "auth_token": "AJZOs5wHzIC9qdtUI5wQX7xUuqs=",
+            "created_at": "2026-12-07T03:43:17.555885",
+            "rotated_at": "2026-12-07T03:43:17.554992",
+            "updated_at": "2026-12-07T03:43:17.555885",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "HbNMfYxXD17IA3EIgbIPqFUi82Y=",
+            "prev_auth_token": "AJZOs5wHzIC9qdtUI5wQX7xUuqs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -284,7 +284,7 @@
   ],
   "recorded_from": {
     "case": "5cd50b1c6d0aa4f825d301c170139c3cf8b61d5b2a6cd151a4e1e5811b675b47",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

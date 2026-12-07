@@ -7,8 +7,8 @@
       "path": "/admin/users/2/revoke_admin.json"
     }
   ],
-  "started_at": "2026-11-30T16:35:55.196598",
-  "transaction_started_at": "2026-11-30T16:35:54.178401",
+  "started_at": "2026-12-07T03:12:29.35427",
+  "transaction_started_at": "2026-12-07T03:12:25.519911",
   "responses": [
     {
       "status": 200,
@@ -20,12 +20,12 @@
         "active": true,
         "admin": false,
         "moderator": false,
-        "last_seen_at": "2026-11-30T15:52:57.589Z",
+        "last_seen_at": "2026-12-07T02:37:11.589Z",
         "last_emailed_at": null,
         "created_at": "2026-11-03T05:08:00.105Z",
-        "last_seen_age": 2577.670208231,
+        "last_seen_age": 2117.975938206,
         "last_emailed_age": null,
-        "created_at_age": 2374075.154212207,
+        "created_at_age": 2930669.460503973,
         "trust_level": 1,
         "manual_locked_trust_level": null,
         "title": null,
@@ -64,7 +64,7 @@
           "silenced": 0,
           "suspended": 0
         },
-        "next_penalty": "2026-12-01T16:35:55.281Z",
+        "next_penalty": "2026-12-08T03:12:29.630Z",
         "primary_group_id": null,
         "badge_count": 1,
         "warnings_received_count": 0,
@@ -105,14 +105,6 @@
             "name": "chat_thread_improvements",
             "humanized_name": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
-            "enabled": false,
-            "specific_groups": [],
-            "reason": "enabled_for_no_one"
-          },
-          {
-            "name": "composer_media_optimization_image_convert_enabled",
-            "humanized_name": "Composer media optimization image convert enabled",
-            "description": "Enables client-side conversion of JXL, HEIC, and animated GIF images before upload. JXL and HEIC are converted to JPEG, animated GIFs larger than the threshold are converted to animated WEBP.",
             "enabled": false,
             "specific_groups": [],
             "reason": "enabled_for_no_one"
@@ -336,6 +328,14 @@
             "reason": "enabled_for_everyone"
           },
           {
+            "name": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
             "name": "floating_dismiss_topics_on_mobile",
             "humanized_name": "Floating dismiss topics on mobile",
             "description": "Shows a floating 'Dismiss...' button on mobile for the topic list for easier access and to free up space in the top of the topic list",
@@ -532,7 +532,7 @@
           "group_id": 1,
           "created_at": "2026-10-01T10:00:00",
           "updated_at": "2026-10-01T10:00:00",
-          "first_unread_pm_at": "2026-11-30T16:35:54.178401",
+          "first_unread_pm_at": "2026-12-07T03:12:25.519911",
           "notification_level": 2
         },
         {
@@ -542,7 +542,7 @@
           "group_id": 3,
           "created_at": "2026-10-01T10:00:00",
           "updated_at": "2026-10-01T10:00:00",
-          "first_unread_pm_at": "2026-11-30T16:35:54.178401",
+          "first_unread_pm_at": "2026-12-07T03:12:25.519911",
           "notification_level": 2
         }
       ],
@@ -784,29 +784,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "/SNAgVq6CbArLPQAG0VCGhJa5rU=",
-            "created_at": "2026-11-30T16:35:54.559205",
-            "rotated_at": "2026-11-30T16:35:54.558336",
-            "updated_at": "2026-11-30T16:35:54.559205",
+            "auth_token": "i9IymVXBEzx2+FGGNQF9JcVUZQI=",
+            "created_at": "2026-12-07T03:12:26.899839",
+            "rotated_at": "2026-12-07T03:12:26.895617",
+            "updated_at": "2026-12-07T03:12:26.899839",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "/SNAgVq6CbArLPQAG0VCGhJa5rU=",
+            "prev_auth_token": "i9IymVXBEzx2+FGGNQF9JcVUZQI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T16:35:55.207261",
+            "seen_at": "2026-12-07T03:12:29.373448",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "/SNAgVq6CbArLPQAG0VCGhJa5rU=",
-            "created_at": "2026-11-30T16:35:54.559205",
-            "rotated_at": "2026-11-30T16:35:54.558336",
-            "updated_at": "2026-11-30T16:35:54.559205",
+            "auth_token": "i9IymVXBEzx2+FGGNQF9JcVUZQI=",
+            "created_at": "2026-12-07T03:12:26.899839",
+            "rotated_at": "2026-12-07T03:12:26.895617",
+            "updated_at": "2026-12-07T03:12:26.899839",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "/SNAgVq6CbArLPQAG0VCGhJa5rU=",
+            "prev_auth_token": "i9IymVXBEzx2+FGGNQF9JcVUZQI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -817,7 +817,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 33,
           "context": null,
@@ -827,10 +827,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-11-30T16:35:55.256141",
+          "created_at": "2026-12-07T03:12:29.55338",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T16:35:55.256141",
+          "updated_at": "2026-12-07T03:12:29.55338",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -862,17 +862,17 @@
             "created_at": "2026-11-03T05:08:00.105147",
             "flag_level": 0,
             "ip_address": "172.17.0.1",
-            "updated_at": "2026-11-30T15:52:50.654214",
+            "updated_at": "2026-12-07T02:37:05.265316",
             "approved_at": null,
             "trust_level": 1,
-            "last_seen_at": "2026-11-30T15:52:57.589137",
+            "last_seen_at": "2026-12-07T02:37:11.589688",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-11-30T15:52:57.589137",
+            "first_seen_at": "2026-12-07T02:37:11.589688",
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-11-30T15:52:50.578694",
+            "last_posted_at": "2026-12-07T02:37:05.199811",
             "suspended_till": null,
             "username_lower": "user0",
             "interactive_bot": false,
@@ -903,17 +903,17 @@
             "created_at": "2026-11-03T05:08:00.105147",
             "flag_level": 0,
             "ip_address": "172.17.0.1",
-            "updated_at": "2026-11-30T16:35:55.220183",
+            "updated_at": "2026-12-07T03:12:29.410181",
             "approved_at": null,
             "trust_level": 1,
-            "last_seen_at": "2026-11-30T15:52:57.589137",
+            "last_seen_at": "2026-12-07T02:37:11.589688",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-11-30T15:52:57.589137",
+            "first_seen_at": "2026-12-07T02:37:11.589688",
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-11-30T15:52:50.578694",
+            "last_posted_at": "2026-12-07T02:37:05.199811",
             "suspended_till": null,
             "username_lower": "user0",
             "interactive_bot": false,
@@ -956,7 +956,7 @@
     ]
   ],
   "next_ids": {
-    "user_histories": 69
+    "user_histories": 75
   },
   "setup": [
     "UPDATE users SET admin = TRUE WHERE id = 2",
@@ -965,7 +965,7 @@
   ],
   "recorded_from": {
     "case": "cb9bfe53b1be3d52e76fe8b093e429c94398b38f20205760174fa9f397cbecf3",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

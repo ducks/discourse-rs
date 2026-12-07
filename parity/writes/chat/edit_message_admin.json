@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-11-30T17:00:37.874039",
-  "transaction_started_at": "2026-11-30T17:00:36.941996",
+  "started_at": "2026-12-07T03:43:46.378164",
+  "transaction_started_at": "2026-12-07T03:43:45.522995",
   "responses": [
     {
       "status": 200,
@@ -29,8 +29,8 @@
           "id": 1,
           "type": "Chat::UserMention",
           "target_id": 2,
-          "created_at": "2026-11-30T16:20:36.941996",
-          "updated_at": "2026-11-30T16:20:36.941996",
+          "created_at": "2026-12-07T03:03:45.522995",
+          "updated_at": "2026-12-07T03:03:45.522995",
           "chat_message_id": 2
         }
       ],
@@ -41,8 +41,8 @@
         {
           "id": 2,
           "user_id": 1,
-          "created_at": "2026-11-30T17:00:37.957066",
-          "updated_at": "2026-11-30T17:00:37.957066",
+          "created_at": "2026-12-07T03:43:46.452369",
+          "updated_at": "2026-12-07T03:43:46.452369",
           "new_message": "moderated",
           "old_message": "@user0 hi back",
           "chat_message_id": 2
@@ -78,9 +78,9 @@
             "user_id": 3,
             "streaming": false,
             "thread_id": null,
-            "created_at": "2026-11-30T16:20:36.941996",
+            "created_at": "2026-12-07T03:03:45.522995",
             "deleted_at": null,
-            "updated_at": "2026-11-30T16:20:36.941996",
+            "updated_at": "2026-12-07T03:03:45.522995",
             "broadcasted": false,
             "deleted_by_id": null,
             "cooked_version": 1,
@@ -98,9 +98,9 @@
             "user_id": 3,
             "streaming": false,
             "thread_id": null,
-            "created_at": "2026-11-30T16:20:36.941996",
+            "created_at": "2026-12-07T03:03:45.522995",
             "deleted_at": null,
-            "updated_at": "2026-11-30T17:00:37.954",
+            "updated_at": "2026-12-07T03:43:46.45059",
             "broadcasted": false,
             "deleted_by_id": null,
             "cooked_version": 2,
@@ -122,29 +122,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "p5yrKZcwPB9aVcbV3Ogin9vCoZY=",
-            "created_at": "2026-11-30T17:00:37.318843",
-            "rotated_at": "2026-11-30T17:00:37.317938",
-            "updated_at": "2026-11-30T17:00:37.318843",
+            "auth_token": "wc7lhPWeoIA+3jxNIeBtnubSTNU=",
+            "created_at": "2026-12-07T03:43:45.837378",
+            "rotated_at": "2026-12-07T03:43:45.83646",
+            "updated_at": "2026-12-07T03:43:45.837378",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "p5yrKZcwPB9aVcbV3Ogin9vCoZY=",
+            "prev_auth_token": "wc7lhPWeoIA+3jxNIeBtnubSTNU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T17:00:37.884322",
+            "seen_at": "2026-12-07T03:43:46.3859",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "p5yrKZcwPB9aVcbV3Ogin9vCoZY=",
-            "created_at": "2026-11-30T17:00:37.318843",
-            "rotated_at": "2026-11-30T17:00:37.317938",
-            "updated_at": "2026-11-30T17:00:37.318843",
+            "auth_token": "wc7lhPWeoIA+3jxNIeBtnubSTNU=",
+            "created_at": "2026-12-07T03:43:45.837378",
+            "rotated_at": "2026-12-07T03:43:45.83646",
+            "updated_at": "2026-12-07T03:43:45.837378",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "p5yrKZcwPB9aVcbV3Ogin9vCoZY=",
+            "prev_auth_token": "wc7lhPWeoIA+3jxNIeBtnubSTNU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -158,7 +158,7 @@
       "Jobs::Chat::ProcessMessage",
       {
         "chat_message_id": 2,
-        "edit_timestamp": "2026-11-30T17:00:37.957066Z"
+        "edit_timestamp": "2026-12-07T03:43:46.452369Z"
       }
     ]
   ],
@@ -183,7 +183,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "f384e6f46e73e56bb2bb5d8b32b304b420e2f5e19ce126a31a8d2f9958c0ffbd",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

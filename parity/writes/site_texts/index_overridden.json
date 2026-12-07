@@ -27,39 +27,13 @@
       "path": "/admin/customize/site_texts.json?locale=en"
     }
   ],
-  "started_at": "2026-11-30T19:51:33.849253",
-  "transaction_started_at": "2026-11-30T19:51:32.830694",
+  "started_at": "2026-12-07T05:41:39.021902",
+  "transaction_started_at": "2026-12-07T05:41:38.073111",
   "responses": [
     {
       "status": 200,
       "body": {
         "site_texts": [
-          {
-            "id": "js.composer.reply",
-            "value": "Answer",
-            "override_value": "Answer",
-            "preview_default": "Reply",
-            "status": "outdated",
-            "old_default": "Reply",
-            "new_default": "Reply",
-            "interpolation_keys": [],
-            "overridden": true,
-            "can_revert": true
-          },
-          {
-            "id": "js.topic.filter_to.one",
-            "value": "One more",
-            "override_value": "One more",
-            "preview_default": "%{count} post in topic",
-            "status": "outdated",
-            "old_default": "There is <a href=\"%{basePath}/unread\">1 unread</a>",
-            "new_default": "%{count} post in topic",
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": true,
-            "can_revert": true
-          },
           {
             "id": "badges.first_like.name",
             "value": "Liked once",
@@ -68,6 +42,18 @@
             "status": "up_to_date",
             "old_default": "First Like",
             "new_default": "First Like",
+            "interpolation_keys": [],
+            "overridden": true,
+            "can_revert": true
+          },
+          {
+            "id": "js.composer.reply",
+            "value": "Answer",
+            "override_value": "Answer",
+            "preview_default": "Reply",
+            "status": "outdated",
+            "old_default": "Reply",
+            "new_default": "Reply",
             "interpolation_keys": [],
             "overridden": true,
             "can_revert": true
@@ -83,19 +69,6 @@
             "interpolation_keys": [],
             "overridden": true,
             "can_revert": true
-          },
-          {
-            "id": "js.topic.filter_to.other",
-            "value": "%{count} posts in topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": false,
-            "can_revert": false
           }
         ],
         "__rest_serializer": "1",
@@ -126,8 +99,8 @@
       "body": {
         "site_texts": [
           {
-            "id": "category_types.discussion.name",
-            "value": "Discussion",
+            "id": "admin_js.admin.config.category_management.keywords",
+            "value": "categories|category types|discussion|category management",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -137,8 +110,8 @@
             "can_revert": false
           },
           {
-            "id": "category_types.discussion.title",
-            "value": "discussion",
+            "id": "admin_js.admin.config.welcome_banner.form.subheader_anonymous.placeholder",
+            "value": "Join our community to participate in discussions",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -148,108 +121,8 @@
             "can_revert": false
           },
           {
-            "id": "blog.discussion",
-            "value": "The conversation",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "embed.loading",
-            "value": "Loading Discussion…",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "embed.continue",
-            "value": "Continue Discussion",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.create",
-            "value": "Start a discussion",
-            "override_value": "Start a discussion",
-            "preview_default": "New Topic",
-            "status": "up_to_date",
-            "old_default": "New Topic",
-            "new_default": "New Topic",
-            "interpolation_keys": [],
-            "overridden": true,
-            "can_revert": true
-          },
-          {
-            "id": "embed.start_discussion",
-            "value": "Start Discussion",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "blog.open_discussion",
-            "value": "Open in the community",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.blog.public_discussion",
-            "value": "Public discussion",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.blog.panel.discussion.live",
-            "value": "Live on the blog",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "llms_txt.links.latest.label",
-            "value": "Latest discussions",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.blog.panel.discussion.not_live",
-            "value": "Not on the blog",
+            "id": "admin_js.admin.user.delete_confirm",
+            "value": "It is generally preferable to anonymize users rather than deleting them, to avoid removing content from existing discussions.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -270,8 +143,8 @@
             "can_revert": false
           },
           {
-            "id": "js.blog.panel.discussion.edit_privately",
-            "value": "Edit privately",
+            "id": "admin_js.blog.admin.blog_category_description",
+            "value": "Each published article gets a discussion topic here.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -281,148 +154,8 @@
             "can_revert": false
           },
           {
-            "id": "user_notifications.previous_discussion",
-            "value": "Previous Replies",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "user_notifications.digest.join_the_discussion",
-            "value": "Read More",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.blog.panel.unpublished_notice",
-            "value": "The public discussion stays open",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "llms_txt.links.categories.note",
-            "value": "Browse public discussion categories",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.chat.unread_threads_count.one",
-            "value": "You have %{count} unread discussion",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.blog.panel.discussion.intro_not_live",
-            "value": "This topic is not on the blog.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.post.continue_discussion",
-            "value": "Continuing the discussion from %{postLink}:",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "postLink"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.chat.unread_threads_count.other",
-            "value": "You have %{count} unread discussions",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "post_action_types.off_topic.short_description",
-            "value": "Not relevant to the discussion",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.blog.panel.unpublish_hint",
-            "value": "Remove from the blog; the discussion stays public",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "create_linked_topic.small_action_post_raw",
-            "value": "Continue discussion at %{new_title}.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "new_title"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.discourse_ai.discobot_discoveries.sources.related_discussions",
-            "value": "Related topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "site_settings.github_linkback_enabled",
-            "value": "Link GitHub issues back to forum discussions",
+            "id": "admin_js.blog.admin.blog_category_locked",
+            "value": "This blog has published articles, so its discussion category cannot be changed.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -445,34 +178,147 @@
             "can_revert": false
           },
           {
-            "id": "embed.imported_from",
-            "value": "This is a companion discussion topic for the original entry at %{link}",
+            "id": "admin_js.blog.admin.layout_content",
+            "value": "The rendered page and discussion. Use once inside the layout’s main element.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "assign_mailer.text_body_template",
+            "value": "Hey, %{assignee_name} **assigned** you to a discussion\n> **%{topic_title}**\n>\n> %{topic_excerpt}\n\nIf you're interested, click the link below:\n[%{topic_link}](%{topic_link})\n",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
             "new_default": null,
             "interpolation_keys": [
-              "link"
+              "assignee_name",
+              "topic_excerpt",
+              "topic_link",
+              "topic_title"
             ],
             "overridden": false,
             "can_revert": false
           },
           {
-            "id": "discourse_ai.ai_bot.discoveries.continue_conversation.sources",
-            "value": "Selected discussions:\n%{sources}",
+            "id": "badges.certified.long_description",
+            "value": "This badge is granted upon successful completion of the interactive new user tutorial. You’ve taken the initiative to learn the basic tools of discussion, and now you're certified!\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.first_quote.long_description",
+            "value": "This badge is granted the first time you quote a post in your reply. Quoting relevant parts of earlier posts in your reply helps keep discussions connected together and on topic. The easiest way to quote is to highlight a section of a post, and then press any reply button. Quote generously!\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.first_share.long_description",
+            "value": "This badge is granted the first time you share a link to a reply or topic using the share button. Sharing links is a great way to show off interesting discussions with the rest of the world and grow your community.\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.good_share.long_description",
+            "value": "This badge is granted for sharing a link that was clicked by 300 unique outside visitors. Good work! You’ve shown off a great discussion to a bunch of new people and helped this community grow.\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.great_share.long_description",
+            "value": "This badge is granted for sharing a link that was clicked by 1000 unique outside visitors. Wow! You’ve promoted an interesting discussion to a huge new audience, and helped us grow our community in a big way!\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.great_topic.long_description",
+            "value": "This badge is granted when your topic gets 50 likes. You kicked off a fascinating conversation and the community loved the lively discussion that resulted!\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.hot_link.long_description",
+            "value": "This badge is granted when a link you shared gets 300 clicks. Thanks for posting a fascinating link that drove the conversation forward and illuminated the discussion!\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.licensed.long_description",
+            "value": "This badge is granted upon successful completion of the interactive advanced user tutorial. You’ve mastered the advanced tools of discussion — and now you’re fully licensed!\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.nice_share.long_description",
+            "value": "This badge is granted for sharing a link that was clicked by 25 unique outside visitors. Thanks for spreading the word about our discussions, and this community.\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "badges.out_of_love.long_description",
+            "value": "This badge is granted when you use all %{max_likes_per_day} of your daily likes. Remembering to take a moment and like the posts you enjoy and appreciate encourages your fellow community members to create even more great discussions in the future.\n",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
             "new_default": null,
             "interpolation_keys": [
-              "sources"
+              "max_likes_per_day"
             ],
             "overridden": false,
             "can_revert": false
           },
           {
-            "id": "admin_js.blog.admin.blog_category_description",
-            "value": "Each published article gets a discussion topic here.",
+            "id": "badges.promoter.long_description",
+            "value": "This badge is granted when you invite someone to join the community via the invite button on your user page, or at the bottom of a topic. Inviting friends who might be interested in specific discussions is a great way to introduce new people to our community, so thanks!\n",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -482,8 +328,8 @@
             "can_revert": false
           },
           {
-            "id": "js.blog.panel.discussion.intro",
-            "value": "This is the public discussion, replies here will appear on the blog.",
+            "id": "badges.reader.long_description",
+            "value": "This badge is granted the first time you read a long topic with more than 100 replies. Reading a conversation closely helps you follow the discussion, understand different viewpoints, and leads to more interesting conversations. The more you read, the better the conversation gets. As we like to say, Reading is Fundamental! :slight_smile:\n",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -493,8 +339,8 @@
             "can_revert": false
           },
           {
-            "id": "category_types.discussion.description",
-            "value": "A standard category with all the essentials for conversation.",
+            "id": "blog.categories.public_description",
+            "value": "Discussions of published blog articles. Each article gets a topic here when it is published, and anyone can reply.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -504,44 +350,8 @@
             "can_revert": false
           },
           {
-            "id": "discourse_ai.ai_bot.navigation.categories.description",
-            "value": "Browse, create, and manage discussion categories.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.theme_translations.-3.create_channel.types.forum.description",
-            "value": "Create a space for organized discussions",
-            "override_value": null,
-            "preview_default": "Create a space for organized discussions",
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": "Create a space for organized discussions",
-            "default_text": "Create a space for organized discussions",
-            "default_locale": "en",
-            "overridden": false,
-            "can_revert": false,
-            "interpolation_keys": null
-          },
-          {
-            "id": "admin_js.admin.config.category_management.keywords",
-            "value": "categories|category types|discussion|category management",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "llms_txt.links.search.note",
-            "value": "Search public discussions for a specific user request; do not crawl result pages",
+            "id": "blog.discussion",
+            "value": "The conversation",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -562,39 +372,6 @@
             "can_revert": false
           },
           {
-            "id": "blog.errors.blog_category_locked",
-            "value": "This blog has published articles, so its discussion category cannot change.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "admin_js.blog.admin.layout_content",
-            "value": "The rendered page and discussion. Use once inside the layout’s main element.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "meta_category_description",
-            "value": "Discussion about this site, its organization, how it works, and how we can improve it.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
             "id": "blog.discussion_description",
             "value": "Have a thought or a question? Join the discussion below with your community account.",
             "override_value": null,
@@ -606,8 +383,8 @@
             "can_revert": false
           },
           {
-            "id": "js.signup_cta.intro",
-            "value": "Hello! Looks like you’re enjoying the discussion, but you haven’t signed up for an account yet.",
+            "id": "blog.discussion_load_error",
+            "value": "The inline discussion could not load. Refresh this page to try again, or use Open in the community above.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -617,8 +394,74 @@
             "can_revert": false
           },
           {
-            "id": "staff_category_description",
-            "value": "Private category for staff discussions. Topics are only visible to admins and moderators.",
+            "id": "blog.errors.blog_category_is_drafts",
+            "value": "The drafts category is private, so it cannot hold a blog's discussions. Choose another category.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "blog.errors.blog_category_locked",
+            "value": "This blog has published articles, so its discussion category cannot change.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "blog.open_discussion",
+            "value": "Open in the community",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "cannot_edit_on_slow_mode",
+            "value": "This topic is in slow mode. To encourage thoughtful, considered discussion, editing old posts in this topic is not currently allowed during slow mode.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "category_types.discussion.description",
+            "value": "A standard category with all the essentials for conversation.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "category_types.discussion.name",
+            "value": "Discussion",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "category_types.discussion.title",
+            "value": "discussion",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -642,8 +485,53 @@
             "can_revert": false
           },
           {
-            "id": "admin_js.blog.admin.blog_category_locked",
-            "value": "This blog has published articles, so its discussion category cannot be changed.",
+            "id": "create_linked_topic.small_action_post_raw",
+            "value": "Continue discussion at %{new_title}.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "new_title"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "custom_invite_mailer.text_body_template",
+            "value": "%{inviter_name} invited you to a discussion\n\n> **%{topic_title}**\n>\n> %{topic_excerpt}\n\nat\n\n> %{site_title} -- %{site_description}\n\nWith this note\n\n> %{user_custom_message}\n\nIf you're interested, click the link below:\n\n%{invite_link}\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "invite_link",
+              "inviter_name",
+              "site_description",
+              "site_title",
+              "topic_excerpt",
+              "topic_title",
+              "user_custom_message"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_ai.ai_bot.discoveries.continue_conversation.sources",
+            "value": "Selected discussions:\n%{sources}",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "sources"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_ai.ai_bot.navigation.categories.description",
+            "value": "Browse, create, and manage discussion categories.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -653,8 +541,8 @@
             "can_revert": false
           },
           {
-            "id": "admin_js.admin.config.welcome_banner.form.subheader_anonymous.placeholder",
-            "value": "Join our community to participate in discussions",
+            "id": "discourse_narrative_bot.advanced_user_narrative.delete.reply",
+            "value": "Whoa! :boom:\n\nTo preserve continuity of discussions, deletes aren’t immediate, so the post will be removed after some time.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -664,8 +552,111 @@
             "can_revert": false
           },
           {
-            "id": "site_settings.ai_ask_ai_related_count",
-            "value": "Set the maximum number of related discussions Ask AI selects and shows with each answer.",
+            "id": "discourse_narrative_bot.new_user_narrative.end.message",
+            "value": "Thanks for sticking with me @%{username}! I made this for you, I think you’ve earned it:\n\n%{certificate}\n\nThat’s all for now! Check out [**our latest discussion topics**](%{base_uri}/latest) or [**discussion categories**](%{base_uri}/categories). :sunglasses:\n\n(If you’d like to speak with me again to learn more, just message or mention `@%{discobot_username}` any time!)",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "base_uri",
+              "certificate",
+              "discobot_username",
+              "username"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_narrative_bot.new_user_narrative.flag.instructions",
+            "value": "We like our discussions friendly, and we need your help to [keep things civilized](%{guidelines_url}). If you see a problem, please flag to let the author or [our helpful staff](%{about_url}) know about it. There are many reasons you might want to flag a post, ranging from an innocuous topic-splitting suggestion to a clear-cut community standards violation. If you select **Something Else**, you'll start a personal message discussion with the moderators where you can ask further questions.\n\n> :imp: I wrote something nasty here\n\nGo ahead and **flag this post** <img src=\"%{base_uri}/plugins/discourse-narrative-bot/images/font-awesome-flag.png\" width=\"16\" height=\"16\"> and select **It's Inappropriate** as the reason!",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "about_url",
+              "base_uri",
+              "guidelines_url"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_narrative_bot.new_user_narrative.search.reply",
+            "value": "Yay you found it :tada:\n\n- For more detailed searches, head over to the [full search page](%{search_url}).\n\n- To jump anywhere in a long discussion, try the topic timeline controls on the right (and bottom, on mobile).\n\n- If you have a physical :keyboard:, press <kbd>?</kbd> to view our handy keyboard shortcuts.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "search_url"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_welcome_topic.body",
+            "value": "We are so glad you joined us.\n\n%{site_info_quote}\n\nHere are some things you can do to get started:\n\n:speaking_head: **Introduce yourself** by adding your picture and information about yourself and your interests to [your profile](%{base_path}/my/preferences/account). What is one thing you’d like to be asked about?\n\n:open_book: **Get to know the community** by [browsing discussions](%{base_path}/latest) that are already happening here. When you find a post interesting, informative, or entertaining, use the :heart: to show your appreciation or support!\n\n:handshake: **Contribute** by commenting, sharing your own perspective, asking questions, or offering feedback in the discussion. Before replying or starting new topics, please review the [Community Guidelines](%{base_path}/faq).\n\n> If you need help or have a suggestion, feel free to ask in %{feedback_category} or [contact the admins](%{base_path}/about).\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "base_path",
+              "feedback_category",
+              "site_info_quote"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "education.new-topic",
+            "value": "Thanks for contributing to %{site_name}!\n\nBefore you post, please select a category or tag to group this topic with related discussions so that it's easy for others to find it.\n\nFor more tips and advice on participating in our community, [check out our community guidelines](%{base_path}/guidelines).\n",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "base_path",
+              "site_name"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "emails.incoming.continuing_old_discussion.one",
+            "value": "Continuing the discussion from [%{title}](%{url}), because it was created more than %{count} day ago.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "count",
+              "title",
+              "url"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "emails.incoming.continuing_old_discussion.other",
+            "value": "Continuing the discussion from [%{title}](%{url}), because it was created more than %{count} days ago.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "count",
+              "title",
+              "url"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "embed.continue",
+            "value": "Continue Discussion",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -675,8 +666,21 @@
             "can_revert": false
           },
           {
-            "id": "js.blog.panel.discussion.no_working_copy",
-            "value": "Edit privately to prepare changes in a private working copy without touching this topic.",
+            "id": "embed.imported_from",
+            "value": "This is a companion discussion topic for the original entry at %{link}",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "link"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "embed.loading",
+            "value": "Loading Discussion…",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -686,8 +690,8 @@
             "can_revert": false
           },
           {
-            "id": "blog.discussion_load_error",
-            "value": "The inline discussion could not load. Refresh this page to try again, or use Open in the community above.",
+            "id": "embed.start_discussion",
+            "value": "Start Discussion",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -726,61 +730,6 @@
       "body": {
         "site_texts": [
           {
-            "id": "js.composer.composer_actions.create_topic.desc",
-            "value": "Create a new topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.topic.create_long",
-            "value": "Create a new topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.review.new_topic",
-            "value": "Approving this item will create a new topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.keyboard_shortcuts_help.application.create",
-            "value": "Create a new topic or personal message",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.composer.composer_actions.reply_as_new_topic.desc",
-            "value": "Create a new topic linked to this topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
             "id": "admin_js.admin.api.scopes.descriptions.topics.write",
             "value": "Create a new topic or post to an existing one.",
             "override_value": null,
@@ -792,8 +741,8 @@
             "can_revert": false
           },
           {
-            "id": "js.topic.split_topic.instructions.one",
-            "value": "You are about to create a new topic and populate it with the post you've selected.",
+            "id": "emails.incoming.errors.insufficient_trust_level_error",
+            "value": "Happens when a user tried to create a new topic in a category they don't have the required trust level for.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -803,8 +752,8 @@
             "can_revert": false
           },
           {
-            "id": "js.chat.selection.new_topic.instructions_channel_archive",
-            "value": "You are about to create a new topic and archive the channel messages to it.",
+            "id": "emails.incoming.errors.strangers_not_allowed_error",
+            "value": "Happens when a user tried to create a new topic in a category they're not a member of.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -825,8 +774,98 @@
             "can_revert": false
           },
           {
-            "id": "emails.incoming.errors.strangers_not_allowed_error",
-            "value": "Happens when a user tried to create a new topic in a category they're not a member of.",
+            "id": "js.chat.selection.new_topic.instructions.other",
+            "value": "You are about to create a new topic and populate it with the <b>%{count}</b> chat messages you've selected.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "count"
+            ],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.chat.selection.new_topic.instructions_channel_archive",
+            "value": "You are about to create a new topic and archive the channel messages to it.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.composer.composer_actions.create_topic.desc",
+            "value": "Create a new topic",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.composer.composer_actions.reply_as_new_topic.desc",
+            "value": "Create a new topic linked to this topic",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.groups.manage.email.settings.allow_unknown_sender_topic_replies_hint",
+            "value": "Allows unknown senders to reply to group topics. If this is not enabled, replies from email addresses not already invited to the topic will create a new topic.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.keyboard_shortcuts_help.application.create",
+            "value": "Create a new topic or personal message",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.review.new_topic",
+            "value": "Approving this item will create a new topic",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.topic.create_long",
+            "value": "Create a new topic",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "js.topic.split_topic.instructions.one",
+            "value": "You are about to create a new topic and populate it with the post you've selected.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -849,43 +888,8 @@
             "can_revert": false
           },
           {
-            "id": "js.chat.selection.new_topic.instructions.other",
-            "value": "You are about to create a new topic and populate it with the <b>%{count}</b> chat messages you've selected.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "emails.incoming.errors.insufficient_trust_level_error",
-            "value": "Happens when a user tried to create a new topic in a category they don't have the required trust level for.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
             "id": "site_settings.default_subcategory_on_read_only_category",
             "value": "Enables 'New Topic' button and selects a default subcategory to post on categories where the user is not allowed to create a new topic.",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.groups.manage.email.settings.allow_unknown_sender_topic_replies_hint",
-            "value": "Allows unknown senders to reply to group topics. If this is not enabled, replies from email addresses not already invited to the topic will create a new topic.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -933,33 +937,6 @@
             "interpolation_keys": [],
             "overridden": true,
             "can_revert": true
-          },
-          {
-            "id": "js.topic.filter_to.one",
-            "value": "One more",
-            "override_value": "One more",
-            "preview_default": "%{count} post in topic",
-            "status": "outdated",
-            "old_default": "There is <a href=\"%{basePath}/unread\">1 unread</a>",
-            "new_default": "%{count} post in topic",
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": true,
-            "can_revert": true
-          },
-          {
-            "id": "js.topic.filter_to.other",
-            "value": "%{count} posts in topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": false,
-            "can_revert": false
           }
         ],
         "__rest_serializer": "1",
@@ -988,35 +965,7 @@
     {
       "status": 200,
       "body": {
-        "site_texts": [
-          {
-            "id": "js.topic.filter_to.one",
-            "value": "One more",
-            "override_value": "One more",
-            "preview_default": "%{count} post in topic",
-            "status": "outdated",
-            "old_default": "There is <a href=\"%{basePath}/unread\">1 unread</a>",
-            "new_default": "%{count} post in topic",
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": true,
-            "can_revert": true
-          },
-          {
-            "id": "js.topic.filter_to.other",
-            "value": "%{count} posts in topic",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "count"
-            ],
-            "overridden": false,
-            "can_revert": false
-          }
-        ],
+        "site_texts": [],
         "__rest_serializer": "1",
         "extras": {
           "themes": [
@@ -1035,8 +984,7 @@
               "name": "Horizon",
               "enabled": true
             }
-          ],
-          "regex": "filter_to"
+          ]
         }
       }
     },
@@ -1132,29 +1080,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "hkN9vgMLKOCeJ65Zmk74lU722LY=",
-            "created_at": "2026-11-30T19:51:33.259812",
-            "rotated_at": "2026-11-30T19:51:33.258862",
-            "updated_at": "2026-11-30T19:51:33.259812",
+            "auth_token": "TTnAhRrEpjw4sCdaOZx2sgZ/Des=",
+            "created_at": "2026-12-07T05:41:38.411809",
+            "rotated_at": "2026-12-07T05:41:38.410897",
+            "updated_at": "2026-12-07T05:41:38.411809",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "hkN9vgMLKOCeJ65Zmk74lU722LY=",
+            "prev_auth_token": "TTnAhRrEpjw4sCdaOZx2sgZ/Des=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T19:51:33.857573",
+            "seen_at": "2026-12-07T05:41:39.028635",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "hkN9vgMLKOCeJ65Zmk74lU722LY=",
-            "created_at": "2026-11-30T19:51:33.259812",
-            "rotated_at": "2026-11-30T19:51:33.258862",
-            "updated_at": "2026-11-30T19:51:33.259812",
+            "auth_token": "TTnAhRrEpjw4sCdaOZx2sgZ/Des=",
+            "created_at": "2026-12-07T05:41:38.411809",
+            "rotated_at": "2026-12-07T05:41:38.410897",
+            "updated_at": "2026-12-07T05:41:38.411809",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "hkN9vgMLKOCeJ65Zmk74lU722LY=",
+            "prev_auth_token": "TTnAhRrEpjw4sCdaOZx2sgZ/Des=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1174,7 +1122,7 @@
   ],
   "recorded_from": {
     "case": "f0bba5e92cd378ccbd272108607bf5020bc1aef323d9f5b807696eec6f3b9e76",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

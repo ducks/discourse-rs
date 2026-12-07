@@ -402,6 +402,9 @@ en:
       column_not_found: "Column not found"
       column_move_out_of_bounds: "Column cannot be moved further in that direction"
       card_not_found: "Card not found"
+      notes_too_long:
+        one: "Notes can't be longer than %{count} character."
+        other: "Notes can't be longer than %{count} characters."
       invalid_card_type: "Invalid card type"
       unknown_group_ids: "Unknown group ids: %{group_ids}"
       unknown_category_ids: "Unknown category ids: %{category_ids}"
@@ -434,10 +437,8 @@ en:
 en:
   site_settings:
     chat_separate_sidebar_mode: "Show separate sidebar modes for forum and chat."
-    chat_enabled: "Enable chat."
-    chat_pinned_messages: "Enable pinned messages in chat channels."
     chat_thread_improvements: "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel."
-    enable_public_channels: "Enable public channels based on categories."
+    chat_pinned_messages: "Enable pinned messages in chat channels."
     chat_allowed_groups: "Users in these groups can chat, except anonymous users who can only view chat when added to this setting. Adding anonymous users also lets search engines index public channels. Note that admins and moderators can always access chat."
     chat_channel_retention_days: "Chat messages in regular channels will be retained for this many days. Set to '0' to retain messages forever. When anonymous users can view chat, deleted messages also drop out of search engine results over time, so short retention limits how much chat history can be found through search."
     chat_dm_retention_days: "Chat messages in personal chat channels will be retained for this many days. Set to '0' to retain messages forever."
@@ -447,8 +448,6 @@ en:
     chat_silence_user_sensitivity: "The likelihood that a user flagged in chat will be automatically silenced."
     chat_auto_silence_from_flags_duration: "Number of minutes that users will be silenced for when they are automatically silenced due to flagged chat messages."
     chat_duplicate_message_sensitivity: "The likelihood that a duplicate message by the same sender will be blocked in a short period. Decimal number between 0 and 1.0, with 1.0 being the highest setting (blocks messages more frequently in a shorter amount of time). Set to `0` to allow duplicate messages."
-    chat_minimum_message_length: "Minimum number of characters for a chat message."
-    chat_allow_uploads: "Allow uploads in public chat channels and direct message channels."
     chat_show_copy_button_on_codeblocks: "Show copy button on codeblocks in chat messages."
     chat_archive_destination_topic_status: "The status that the destination topic should be once a channel archive is completed. This only applies when the destination topic is a new topic, not an existing one."
     direct_message_enabled_groups: "Allow users within these groups to create user-to-user Personal Chats. Note: staff can always create Personal Chats, and users will be able to reply to Personal Chats initiated by users who have permission to create them."
@@ -462,8 +461,7 @@ en:
     chat_editing_grace_period_max_diff_low_trust: "Maximum number of character changes allowed in chat editing grace period, if more changed display the (edited) tag by the chat message (trust level 0 and 1)."
     chat_editing_grace_period_max_diff_high_trust: "Maximum number of character changes allowed in chat editing grace period, if more changed display the (edited) tag by the chat message (trust level 2 and up)."
     chat_preferred_index: "Preferred tab when loading /chat."
-    allow_chat_in_anonymous_mode: "Enable this setting to allow users who are browsing your site anonymously to use chat. This setting requires the {{setting:allow_anonymous_mode}} setting to be enabled."
-    chat_search_enabled: "Enable this setting to allow users to search chat messages."
+    allow_chat_in_anonymous_mode: "Allow users who are browsing your site anonymously to use chat."
     errors:
       chat_default_channel: "The default chat channel must be a public channel."
       direct_message_enabled_groups_invalid: "You must specify at least one group for this setting. If you do not want anyone except staff to send direct messages, choose the staff group."
@@ -1114,6 +1112,7 @@ en:
     enable_ai_bot_starred_conversations: "Allow users to star AI bot conversations and show them in a Starred sidebar section."
     ai_default_llm_model: "The default language model for AI features and agents that don't specify their own"
     ai_artifact_security: "The AI artifact system generates IFRAMEs with runnable code. Strict mode forces an extra click to run code. Lax mode runs code immediately. Hybrid mode allows user to supply data-ai-artifact-autorun to show right away. Disabled mode disables the artifact system."
+    ai_artifact_authoring_allowed_groups: "Trusted groups that can create and revise AI artifacts on their own editable posts. With no groups selected, only admins can author directly. Artifact code can identify signed-in viewers and use artifact storage as them. This does not grant standalone sharing rights. Set {{setting:ai_artifact_security}} to strict to require a click for in-post previews."
     ai_toxicity_enabled: "Enable the toxicity module."
     ai_toxicity_inference_service_api_endpoint: "URL where the API is running for the toxicity module"
     ai_toxicity_inference_service_api_key: "API key for the toxicity API"
@@ -1194,7 +1193,8 @@ en:
     ai_admin_dashboard_highlights_categories: "Categories used when the AI highlights category scope is set to <strong>include</strong> or <strong>exclude</strong>."
     ai_summarization_enabled: "Enable the summarize feature"
     ai_summaries_for_crawlers: "Include AI topic summaries in public HTML topic pages served to search engines and other crawlers, and in the Markdown version of those pages. Requires {{setting:ai_summarization_enabled}} and {{setting:ai_summary_backfill_maximum_topics_per_hour}} above 0, so summaries stay up to date."
-    ai_summarization_agent: "Agent to use for summarize feature"
+    ai_summarization_agent: "Agent to use for topic summarization"
+    ai_chat_summarization_agent: "Agent to use for chat channel summarization"
     ai_pm_summarization_allowed_groups: "Groups allowed to create and view summaries in PMs."
     ai_summary_gists_enabled: "Generate brief summaries of latest replies in topics automatically"
     ai_summary_gists_agent: "Agent used to generate brief topic summaries. Gist generation always uses the built-in final-summary tool; other tools and structured response formats configured on the agent are ignored."
@@ -1204,7 +1204,7 @@ en:
     ai_bot_show_model_name: "Show the model name on AI bot posts and chat responses."
     ai_bot_enabled_llms: "LLMs available to select for AI bot conversations"
     ai_bot_enable_chat_warning: "Display a warning when PM chat is initiated. Can be overridden by editing the translation string: discourse_ai.ai_bot.pm_warning"
-    ai_bot_allowed_groups: "Members of these groups can have conversations with AI bots. Agents that allow personal messages use their own allowed groups instead. Anonymous users can't use the bot; when added to this setting, they can only preview the AI bot conversations page and are prompted to log in to ask a question."
+    ai_bot_allowed_groups: "Members of these groups can start conversations from the AI conversations page if they also belong to one of the agent's allowed groups. This setting does not govern mentions, personal messages, or chat outside that page. Anonymous users can't use the bot; when added to this setting, they can only preview the AI bot conversations page and are prompted to log in to ask a question."
     ai_bot_debugging_allowed_groups: "Allow these groups to see a debug button on posts which displays the raw AI request and response"
     ai_bot_public_sharing_allowed_groups: "Allow these groups to share AI personal messages with the public via a unique publicly available link. Note: if your site requires login, shares will also require login."
     ai_bot_add_to_header: "Display a button in the header to start a PM with an AI Bot"
@@ -1410,6 +1410,7 @@ en:
       disclaimer: "AI-generated observations describe the questions asked, not the quality or helpfulness of their answers. Suggested follow-ups are possibilities to investigate, not confirmed gaps. Questions can appear in multiple subjects."
     ai_artifact:
       share_version_conflict: "This link already publishes a different version. Refresh and choose Update pinned version to change it."
+      stale_version: "This artifact has a newer version. Fetch the latest version and try again."
       uploads_cannot_be_shared: "This artifact references uploads that may be private. Remove the upload references before publishing a standalone link."
       errors:
         max_keys_exceeded:
@@ -1622,6 +1623,9 @@ en:
       decision_refused: "The decision model did not answer, so the post was not flagged."
 
     ai_bot:
+      admin_assistant_access:
+        settings_off: "These site settings are turned off: %{settings}."
+        upcoming_changes_off: "These upcoming changes are turned off: %{settings}. Turn them on from the Upcoming Changes page, not from site settings."
       sources:
         historical: "Discourse AI"
         spam_detection: "Spam detection"
@@ -1687,6 +1691,7 @@ en:
       default_pm_prefix: "[Untitled AI bot PM]"
       thinking: "Thinking"
       tool_pending_approval: "This action requires approval:"
+      tool_status: "%{status}…"
       spawn_agent:
         description: "Delegate a self-contained prompt to one of the allowed agents and return its response"
         prompt_description: "The complete self-contained prompt sent to the selected agent and shown in the thinking block"
@@ -1697,6 +1702,9 @@ en:
         unknown_post: "post"
       tool_errors:
         invocation_limit_reached: "This tool has reached its configured invocation limit. Use the evidence already gathered."
+        approval_limit_reached:
+          one: "This change was not queued, because only %{count} change can be queued for approval per request. Tell the administrator which requested changes are left, and ask them to request those again after reviewing the queued ones."
+          other: "This change was not queued, because only %{count} changes can be queued for approval per request. Tell the administrator which requested changes are left, and ask them to request those again after reviewing the queued ones."
       subagent_errors:
         invalid_agent: "The requested subagent is invalid."
         invalid_prompt: "The delegated prompt is required."
@@ -1730,6 +1738,9 @@ en:
           existing_palettes: "Saves the choice of these palettes, which the site already has, without changing the site, so you can preview them first."
           theme: "Saves a new theme based on Foundation, core's default design, without making it the default theme, so you can preview it first."
           component: "Saves these styles as a component of the current theme, turned off, so you can preview them first. The site keeps its theme and layout."
+        earlier_preview_label: "Earlier preview"
+        earlier_preview_removed: "Removed when this is saved"
+        save_appearance_replaces_draft: "It replaces your earlier preview, %{name}, which hasn't gone live."
         save_appearance_question: "Do you want to save this?"
         activate_appearance_title: "Make live: %{name}"
         activate_appearance_details: "Everyone sees this as soon as you approve it. [Preview it first](%{preview_url}). You can switch back afterwards."
@@ -1803,14 +1814,15 @@ en:
         category_change: "Changing `%{field}` from %{before} → %{after}"
         category_group_access_label: "%{group}:"
         category_access_levels:
-          full: "Create, reply, see"
-          create_post: "Reply, see"
-          readonly: "See"
+          full: "Can create topics, reply and see"
+          create_post: "Can reply and see"
+          readonly: "Can see"
           none: "No access"
         category_group_access_change: "Changing `%{group}` from %{before} → %{after}"
         category_permissions_question: "Do you want to change who can access this category?"
-        category_make_private_question: "Do you want to make this category private?"
-        category_becomes_private: "The category becomes private. Only the listed groups and administrators will be able to see it."
+        category_make_private_for_groups_question: "Only %{groups} will be able to see this category. Do you want to make it private?"
+        category_administrators: "administrators"
+        category_make_public_question: "Everyone will be able to see this category. Do you want to make it public?"
         delete_category_title: "Delete category: %{category}"
         delete_category_details: "Permanently deletes this empty category. This can't be undone."
         delete_category_question: "Do you want to delete this category?"
@@ -1822,6 +1834,9 @@ en:
         details_shortened: "These details were shortened to fit in chat."
       agents:
         forced_default_llm_required: "Select a default language model before requiring this agent to always use it."
+        interactive_bot_required: "Choose an active interactive bot without staff permissions"
+        bot_already_connected: "This bot is already connected to an agent"
+        api_key_description: "External AI agent: %{name}"
         bot_user_unsupported: "This agent is used internally by a feature and cannot have a bot user"
         cannot_delete_system_agent: "System agents cannot be deleted, please disable it instead"
         cannot_edit_system_agent: "System agents can only be renamed, you may not edit tools or system prompt, instead disable and make a copy"
@@ -1879,6 +1894,9 @@ en:
         summarizer:
           name: "Summarizer"
           description: "Default agent used to power AI summaries"
+        chat_summarizer:
+          name: "Chat Summarizer"
+          description: "Default agent used to power AI summaries for chat channels"
         short_summarizer:
           name: "Summarizer (short form)"
           description: "Default agent used to power AI short summaries for topic lists' items"
@@ -2106,6 +2124,7 @@ en:
         search_discourse_navigation: "Searching site navigation"
         read_site_setting: "Read site setting"
         list_upcoming_changes: "List upcoming changes"
+        list_mcp_activity: "List your AI agent activity"
         change_site_setting: "Change site setting"
         generate_appearance_change: "Building palettes"
         save_appearance_change: "Save appearance change"
@@ -2181,6 +2200,7 @@ en:
         search_discourse_navigation: "Find verified links to available pages on this site"
         read_site_setting: "Read the current value of a site setting"
         list_upcoming_changes: "List available upcoming changes and their rollout state"
+        list_mcp_activity: "List the AI agents you connected over MCP and what they did recently"
         change_site_setting: "Change the value of a site setting"
         generate_appearance_change: "Build readable palettes and pick fonts from brand colors or a website"
         save_appearance_change: "Save palettes or a new theme without making them live"
@@ -2278,6 +2298,9 @@ en:
           other: "Found %{count} destinations"
         read_site_setting: "Reading site setting %{setting_name}"
         list_upcoming_changes: "Listing upcoming changes"
+        list_mcp_activity:
+          one: "Listing your AI agent activity from the last day"
+          other: "Listing your AI agent activity from the last %{count} days"
         change_site_setting: "Changing site setting %{setting_name} to '%{value}'"
         generate_appearance_change: "Built palettes"
         list_appearance_changes: "Listed appearance changes"
@@ -2359,6 +2382,7 @@ en:
         errors:
           not_found: "Post not found."
           not_allowed: "You are not allowed to edit this post."
+          title_not_allowed: "You are not allowed to change this topic's title."
           nothing_to_edit: "Either raw or title must be provided."
           no_reason: "An edit reason is required."
           revision_failed: "Failed to revise the post."
@@ -2544,6 +2568,9 @@ en:
           invalid_value: "Invalid value: %{error}"
           failed: "Failed to change the site setting."
         success: "Site setting %{setting_name} has been changed to '%{value}'."
+      list_mcp_activity:
+        errors:
+          not_allowed: "Only administrators can view AI agent activity."
       list_upcoming_changes:
         errors:
           not_allowed: "Only administrators can view upcoming changes."
@@ -2598,10 +2625,14 @@ en:
       installed: "Installed without making it the default theme. Share the preview link, then ask whether to make it live."
       install_failed: "The theme couldn't be installed. Try again later, or install it from Admin > Appearance > Themes."
       not_popular: "That isn't one of the ready-made themes I can install."
+      theme_not_found: "This site doesn't have that theme."
+      theme_not_selectable: "That theme can't be made the site's default theme here."
       saved_existing_theme: "Saved without changing the site. Share the preview link, then ask whether to make it live."
       already_default: "%{name} is already the default theme."
       theme_already_default: "That theme is already the default theme."
       theme_repo_not_allowed: "This site can't install that theme."
+      not_revisable: "That preview can't be adjusted: it isn't this administrator's, it's live or waiting for approval to go live, someone changed it by hand, it's for a theme the site doesn't use now, or it only picks palettes the site already has. Make a separate change instead."
+      revision_styles_invalid: "The styles from %{name} don't pass the checks with these colors, so they can't carry over. Describe the styles again to keep them."
       saved: "Saved without changing the site. Share the preview link, then ask whether to make it live. Fonts change when it goes live."
       live: "%{name} is live. Tell the administrator to refresh the page to see it, since pages already open keep the old look until they reload."
       switched_back: "Switched back from %{name}. Tell the administrator to refresh the page to see it, since pages already open keep the old look until they reload."
@@ -2731,6 +2762,7 @@ en:
         other: "Configure these settings first: %{settings}"
       chat:
         no_targets: "There were no messages during the selected period."
+        error: "Something went wrong while generating the summary. Please try again."
 
     sentiment:
       reports:
@@ -2839,10 +2871,20 @@ en:
         all_posts_translated: "All posts in this topic are already translated."
 
     concepts:
+      filter:
+        description: "Filter topics by inferred concept"
+        concepts_any: "Include topics matching any of these concepts"
+        concepts_all: "Include topics matching all of these concepts"
+        exclude_concept: "Exclude topics with this concept"
       errors:
         invalid_status: "Concept status must be active, candidate, or retired."
         invalid_parent: "Parent concept must exist and cannot be retired."
         invalid_merge: "Select a valid non-retired target concept to merge into."
+        invalid_promote_to_tag: "Only non-retired concepts can be promoted to a tag."
+        tagging_disabled: "Tagging must be enabled before promoting a concept to a tag."
+        invalid_tag_name: "Enter a valid tag name."
+        tag_name_too_long: "Tag name cannot be longer than %{max} characters."
+        tag_already_exists: "Tag \"%{name}\" already exists."
         curation_unavailable: "Enable inferred concepts and AI embeddings before running curation."
         seed_unavailable: "Enable inferred concepts and AI embeddings before seeding concepts."
         seed_in_progress: "Concept seeding is already in progress."
@@ -3446,6 +3488,7 @@ en:
       draft_used: "This query draft has already been used or is being saved. Please generate a new draft."
       generation_failed: "The query could not be generated. Please try again or refine your request."
       creation_failed: "The query could not be saved. No query was created."
+      unavailable_prompt: "Data Explorer query creation is not available in this conversation. Reason: %{reason} When an administrator asks you to create a Data Explorer query, tell them this reason. Do not only say that you lack a tool or send them to Data Explorer without explaining why."
       availability:
         available: "Data Explorer query creation is available. Saving requires explicit approval."
         restricted: "Data Explorer query creation is unavailable on this site."
@@ -3455,6 +3498,9 @@ en:
     mcp:
       query_failed: "The query could not be run: %{message}"
       query_not_found: "Query not found"
+      groups_not_found: "One or more groups do not exist."
+      no_changes: "Provide at least one query field to update."
+      invalid_fields: "Query fields cannot contain null characters. Name and SQL must not be blank."
     ai:
       error_agent_not_configured: "AI agent is not configured. Please check the AI features settings."
       error_no_sql_returned: "AI did not return a valid SQL query. Please try again or write the query manually."
@@ -3510,6 +3556,7 @@ en:
     oauth:
       scopes:
         mcp_data_explorer_read: "See and run Data Explorer queries"
+        mcp_data_explorer_write: "Create, edit, and delete Data Explorer queries"
 
 --- # plugins/discourse-details/config/locales/server.en.yml
 en:
@@ -4626,6 +4673,7 @@ en:
     comment:
       errors:
         post_voting_not_enabled: "Commenting on a post that is not in a Post Voting topic is not permitted."
+        requires_approval: "This comment requires moderator approval and wasn’t submitted."
         not_permitted: "Commenting on associated post is not permitted."
         limit_exceeded: "Limit of %{limit} comments per post has been reached."
         perform: "Post Voting Comment flagged with score high enough to silence user."
@@ -5010,6 +5058,7 @@ en:
       generation_failed: "The workflow could not be generated and validated. Please try again or refine your request."
       clarification_required: "More information is needed before the workflow can be generated."
       creation_failed: "The workflow could not be saved. No workflow was created."
+      unavailable_prompt: "Workflow creation is not available in this conversation. Reason: %{reason} When an administrator asks you to create a workflow, tell them this reason. Do not only say that you lack a tool or send them to the workflow editor without explaining why."
       availability:
         available: "Workflow creation is available. Saving requires explicit approval."
         restricted: "Workflow creation is unavailable on this site."

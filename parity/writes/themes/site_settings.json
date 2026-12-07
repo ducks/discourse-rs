@@ -62,8 +62,8 @@
       "path": "/admin/themes/-1.json"
     }
   ],
-  "started_at": "2026-11-30T20:01:05.147942",
-  "transaction_started_at": "2026-11-30T20:00:55.411441",
+  "started_at": "2026-12-07T05:50:38.633669",
+  "transaction_started_at": "2026-12-07T05:50:37.573726",
   "responses": [
     {
       "status": 200,
@@ -258,6 +258,13 @@
               "file_path": "about.json"
             },
             {
+              "name": "da",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nda:\n",
+              "type_id": 5,
+              "file_path": "locales/da.yml"
+            },
+            {
               "name": "de",
               "target": "translations",
               "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nde:\n  theme_metadata:\n    description: \"Das klassische Discourse-Theme, das sich gut für die Anpassung an die spezifischen Bedürfnisse deiner Community eignet.\"\n",
@@ -426,13 +433,6 @@
               "file_path": "locales/pt.yml"
             },
             {
-              "name": "pt_BR",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npt_BR:\n  theme_metadata:\n    description: \"O tema clássico do Discourse é adequado para a personalização de acordo com as necessidades específicas de sua comunidade.\"\n",
-              "type_id": 5,
-              "file_path": "locales/pt_BR.yml"
-            },
-            {
               "name": "ar",
               "target": "translations",
               "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nar:\n  theme_metadata:\n    description: \"السمة التقليدية لمنصة Discourse، الملائمة بشكل جيد للتخصيص بما يتوافق مع متطلبات مجتمعك المحدَّدة.\"\n",
@@ -445,6 +445,13 @@
               "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nbe:\n",
               "type_id": 5,
               "file_path": "locales/be.yml"
+            },
+            {
+              "name": "pt_BR",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npt_BR:\n  theme_metadata:\n    description: \"O tema clássico do Discourse é adequado para a personalização de acordo com as necessidades específicas de sua comunidade.\"\n",
+              "type_id": 5,
+              "file_path": "locales/pt_BR.yml"
             },
             {
               "name": "ro",
@@ -491,7 +498,7 @@
             {
               "name": "sv",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsv:\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nsv:\n  theme_metadata:\n    description: \"Det klassiska Discourse-temat lämpar sig väl för anpassning efter din gemenskaps särskilda behov.\"\n",
               "type_id": 5,
               "file_path": "locales/sv.yml"
             },
@@ -592,13 +599,6 @@
               "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\ncs:\n  theme_metadata:\n    description: \"Klasický motiv Discourse, který se dobře hodí k přizpůsobení specifickým potřebám vaší komunity.\"\n",
               "type_id": 5,
               "file_path": "locales/cs.yml"
-            },
-            {
-              "name": "da",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nda:\n",
-              "type_id": 5,
-              "file_path": "locales/da.yml"
             }
           ],
           "screenshot_dark_url": "/uploads/default/original/1X/9b5ee62c077f4537e940d3740f955fe8ba8a627c.png",
@@ -630,8 +630,8 @@
           "value": "f",
           "theme_id": -1,
           "data_type": 5,
-          "created_at": "2026-11-30T20:01:05.308114",
-          "updated_at": "2026-11-30T20:01:05.308114"
+          "created_at": "2026-12-07T05:50:38.647589",
+          "updated_at": "2026-12-07T05:50:38.647589"
         },
         {
           "id": 4,
@@ -639,8 +639,8 @@
           "value": "search_field",
           "theme_id": -1,
           "data_type": 7,
-          "created_at": "2026-11-30T20:01:05.530474",
-          "updated_at": "2026-11-30T20:01:05.530474"
+          "created_at": "2026-12-07T05:50:38.673607",
+          "updated_at": "2026-12-07T05:50:38.673607"
         }
       ],
       "deleted": [],
@@ -662,7 +662,7 @@
             "theme_id": -2,
             "data_type": 7,
             "created_at": "2026-11-03T05:07:17.391495",
-            "updated_at": "2026-11-30T20:01:05.725047"
+            "updated_at": "2026-12-07T05:50:38.699453"
           }
         }
       ]
@@ -677,29 +677,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "wBWCQkswSK4HwcR7ls7HZo9AMv8=",
-            "created_at": "2026-11-30T20:00:59.743674",
-            "rotated_at": "2026-11-30T20:00:59.736759",
-            "updated_at": "2026-11-30T20:00:59.743674",
+            "auth_token": "ds4Kz68PBuvFw/9nuX4cTV8IpsU=",
+            "created_at": "2026-12-07T05:50:37.99491",
+            "rotated_at": "2026-12-07T05:50:37.993782",
+            "updated_at": "2026-12-07T05:50:37.99491",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "wBWCQkswSK4HwcR7ls7HZo9AMv8=",
+            "prev_auth_token": "ds4Kz68PBuvFw/9nuX4cTV8IpsU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-11-30T20:01:05.207357",
+            "seen_at": "2026-12-07T05:50:38.639875",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "wBWCQkswSK4HwcR7ls7HZo9AMv8=",
-            "created_at": "2026-11-30T20:00:59.743674",
-            "rotated_at": "2026-11-30T20:00:59.736759",
-            "updated_at": "2026-11-30T20:00:59.743674",
+            "auth_token": "ds4Kz68PBuvFw/9nuX4cTV8IpsU=",
+            "created_at": "2026-12-07T05:50:37.99491",
+            "rotated_at": "2026-12-07T05:50:37.993782",
+            "updated_at": "2026-12-07T05:50:37.99491",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "wBWCQkswSK4HwcR7ls7HZo9AMv8=",
+            "prev_auth_token": "ds4Kz68PBuvFw/9nuX4cTV8IpsU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -710,7 +710,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 69,
+          "id": 75,
           "email": null,
           "action": 120,
           "context": null,
@@ -720,10 +720,10 @@
           "topic_id": null,
           "new_value": "f",
           "admin_only": true,
-          "created_at": "2026-11-30T20:01:05.329143",
+          "created_at": "2026-12-07T05:50:38.64906",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T20:01:05.329143",
+          "updated_at": "2026-12-07T05:50:38.64906",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -732,7 +732,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 76,
           "email": null,
           "action": 120,
           "context": null,
@@ -742,10 +742,10 @@
           "topic_id": null,
           "new_value": "search_field",
           "admin_only": true,
-          "created_at": "2026-11-30T20:01:05.54247",
+          "created_at": "2026-12-07T05:50:38.675237",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T20:01:05.54247",
+          "updated_at": "2026-12-07T05:50:38.675237",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -754,7 +754,7 @@
           "target_user_id": null
         },
         {
-          "id": 71,
+          "id": 77,
           "email": null,
           "action": 120,
           "context": null,
@@ -764,10 +764,10 @@
           "topic_id": null,
           "new_value": "search_icon",
           "admin_only": true,
-          "created_at": "2026-11-30T20:01:05.74424",
+          "created_at": "2026-12-07T05:50:38.701444",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T20:01:05.74424",
+          "updated_at": "2026-12-07T05:50:38.701444",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -776,7 +776,7 @@
           "target_user_id": null
         },
         {
-          "id": 72,
+          "id": 78,
           "email": null,
           "action": 120,
           "context": null,
@@ -786,10 +786,10 @@
           "topic_id": null,
           "new_value": "t",
           "admin_only": true,
-          "created_at": "2026-11-30T20:01:05.94373",
+          "created_at": "2026-12-07T05:50:38.72603",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-11-30T20:01:05.94373",
+          "updated_at": "2026-12-07T05:50:38.72603",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -805,11 +805,11 @@
   "jobs": [],
   "next_ids": {
     "theme_site_settings": 3,
-    "user_histories": 69
+    "user_histories": 75
   },
   "recorded_from": {
     "case": "1bea2fdc60653ab4687a956da93d986d1d4a195bbe443cae1892ea2098fef9f1",
-    "seed": "b8a47432acce2cc40554aef128ab09e3e023c723df76c297fb9738f686bd3198",
-    "discourse": "c24ec13a2df69d276873e4ebfe1ffd524c75dbe2"
+    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }
