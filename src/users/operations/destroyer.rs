@@ -688,6 +688,10 @@ async fn destroy_user_row(
     user_id: i32,
     after_commit: &mut Vec<(&'static str, serde_json::Value)>,
 ) -> Result<(), AppError> {
+    let username: Option<String> = sqlx::query_scalar("SELECT username FROM users WHERE id = $1")
+        .bind(user_id)
+        .fetch_optional(&mut *conn)
+        .await?;
     // HasDestroyedWebHook: the payload before the destroy, the hooks after.
     let payloads = crate::web_hooks::Payloads {
         settings: ctx.settings,
@@ -939,8 +943,44 @@ async fn destroy_user_row(
         json!({ "user_id": user_id }),
     )
     .await?;
+    // after_destroy :clear_username_site_settings (3a0e3492dfe): blank, as
+    // a missing user, where a default such as "system" would grant more.
+    if let Some(username) = username {
+        clear_username_settings(&mut *conn, ctx, &username).await?;
+    }
     // ... and discourse-narrative-bot's: the user's tutorial state.
     crate::plugins::narrative_bot::user_destroyed(&mut *conn, ctx.settings, user_id).await?;
+    Ok(())
+}
+
+/// `User#clear_username_site_settings`: the username settings naming the
+/// destroyed user set to "" by the system user.
+async fn clear_username_settings(
+    conn: &mut PgConnection,
+    ctx: &Ctx<'_>,
+    username: &str,
+) -> Result<(), AppError> {
+    let name = crate::avatar::normalize_username(username);
+    for def in ctx.host.site_setting_defs.iter() {
+        if def.data_type as i32 != crate::site_settings::DataType::Username as i32
+            || ctx.config.globals.get(&def.name).is_some()
+        {
+            continue;
+        }
+        let value = super::username_changer::current_value(&mut *conn, ctx, &def.name).await?;
+        if crate::avatar::normalize_username(&value.to_s()) != name {
+            continue;
+        }
+        crate::site_setting_update::set_and_log(
+            &mut *conn,
+            ctx.bus,
+            def,
+            &value,
+            &crate::site_settings::Value::Str(String::new()),
+            -1,
+        )
+        .await?;
+    }
     Ok(())
 }
 

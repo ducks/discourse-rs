@@ -264,15 +264,17 @@ pub(crate) async fn disable_if_low_on_disk_space(
     Ok(true)
 }
 
-/// `Discourse.site_contact_user`: site_contact_username's user, else the
-/// system user.
+/// `Discourse.site_contact_user`: site_contact_username's user when staff
+/// (3a0e3492dfe), else the system user.
 async fn site_contact_user(conn: &mut PgConnection, s: &SiteSettings) -> Result<i32, AppError> {
     let username = s.get("site_contact_username")?.to_s();
     if !crate::ruby::is_blank(&username) {
-        let id: Option<i32> = sqlx::query_scalar("SELECT id FROM users WHERE username_lower = $1")
-            .bind(username.to_lowercase())
-            .fetch_optional(&mut *conn)
-            .await?;
+        let id: Option<i32> = sqlx::query_scalar(
+            "SELECT id FROM users WHERE username_lower = $1 AND (admin OR moderator)",
+        )
+        .bind(crate::avatar::normalize_username(&username))
+        .fetch_optional(&mut *conn)
+        .await?;
         if let Some(id) = id {
             return Ok(id);
         }
