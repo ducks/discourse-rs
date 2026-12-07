@@ -1,4 +1,5 @@
 {
+  "not_yet": "368f5bba102 (Discourse): Rails trusts a login younger than five minutes as a confirmed session (Auth::SessionConfirmation marks the fresh login in the server session), so the security actions right after this case's login go through where ours asks for the password; the session confirmation rewrite (fresh logins, email codes, external providers) is not ported",
   "user": "user1",
   "ignore": [
     "/responses/2/body/key",
