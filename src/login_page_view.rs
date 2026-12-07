@@ -165,7 +165,7 @@ pub fn code_login_email_step(cx: &Cx, signup: bool, use_password: bool) -> Strin
         ));
         out.push_str(&format!(
             "<p class=\"code-login-form__instructions\">{}</p>",
-            escape(&t("code_login.signup_instructions"))
+            escape(&t("code_login.signup_email_instructions"))
         ));
     }
     out.push_str(&format!(
