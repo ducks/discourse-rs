@@ -176,7 +176,10 @@ stamped with the case, the seed and the Discourse commit it was recorded
 from; it records only the new or stale ones unless given a regex over
 `area/name` or `--all`. `tests/writes.rs` makes every case a test,
 `<area>::<name>`, replayed on its own copy of the seed: run one area with
-`cargo nextest run --profile parity -E 'test(/^drafts::/)'`. A case the port
+`cargo nextest run --profile parity -E 'test(/^drafts::/)'`. Use nextest, not
+`cargo test --test writes`: the replay pins a process-wide clock per case, so
+cases sharing one process as threads race and fail on times and token
+rotation. A case the port
 does not match yet carries `"not_yet": "<why>"`; it passes while it differs
 and fails once it matches, so the marker comes off.
 A case with `run_jobs` also runs those of its enqueued jobs (on Rails inside
