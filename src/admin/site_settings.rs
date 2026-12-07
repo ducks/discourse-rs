@@ -431,6 +431,20 @@ async fn entry(
     if !def.depends_on_values.is_empty() {
         e.insert("depends_on_values".into(), json!(def.depends_on_values));
     }
+    // The dependencies that are upcoming changes, with whether each is
+    // enabled (UpcomingChanges.enabled?, the resolved value) (d13ab104e23).
+    let mut change_values = Map::new();
+    for dep in &def.depends_on {
+        if cx.defs.get(dep).is_some_and(|d| d.upcoming_change.is_some()) {
+            change_values.insert(dep.clone(), json!(cx.settings.get(dep)?.truthy()));
+        }
+    }
+    if !change_values.is_empty() {
+        e.insert(
+            "depends_on_upcoming_change_values".into(),
+            Json::Object(change_values),
+        );
+    }
     if let Some(display) = opt_str(def, "dependent_setting_display") {
         e.insert("dependent_setting_display".into(), json!(display));
     }
