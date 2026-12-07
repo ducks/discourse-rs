@@ -128,13 +128,6 @@ impl Hit {
             Hit::Theme(v) => v["id"].as_str().unwrap_or_default(),
         }
     }
-
-    fn value(&self) -> &str {
-        match self {
-            Hit::Core(r) => r.value.as_str().unwrap_or_default(),
-            Hit::Theme(v) => v["value"].as_str().unwrap_or_default(),
-        }
-    }
 }
 
 /// GET /admin/customize/site_texts(.json)
