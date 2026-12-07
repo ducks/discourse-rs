@@ -368,7 +368,10 @@ async fn entry(
 
     let mut e = Map::new();
     e.insert("setting".into(), json!(name));
-    e.insert("humanized_name".into(), json!(humanized_name(name)));
+    e.insert(
+        "humanized_name".into(),
+        json!(humanized_name_with_unit(cx.defs, name)),
+    );
     e.insert("description".into(), json!(description(cx, name)));
     e.insert("keywords".into(), json!(keywords(cx, name)));
     e.insert("category".into(), json!(def.category));
@@ -377,6 +380,7 @@ async fn entry(
         if let Some(plugin) = &def.plugin {
             e.insert("plugin".into(), json!(plugin));
         }
+        layout_keys(def, &mut e);
         if let Some(upload) = upload {
             e.insert("upload".into(), upload);
         }
@@ -416,7 +420,7 @@ async fn entry(
         json!(
             def.depends_on
                 .iter()
-                .map(|d| humanized_name(d))
+                .map(|d| humanized_name_with_unit(cx.defs, d))
                 .collect::<Vec<_>>()
         ),
     );
@@ -446,10 +450,21 @@ async fn entry(
     if let Some(plugin) = &def.plugin {
         e.insert("plugin".into(), json!(plugin));
     }
+    layout_keys(def, &mut e);
     if let Some(upload) = upload {
         e.insert("upload".into(), upload);
     }
     Ok(Json::Object(e))
+}
+
+/// The settings page layout a setting's YAML gives it (104b2aa3dcb):
+/// its section of a plugin's page, its unit and its field's size.
+fn layout_keys(def: &Definition, e: &mut Map<String, Json>) {
+    for key in ["section", "unit", "field_format"] {
+        if let Some(v) = opt_str(def, key) {
+            e.insert(key.into(), json!(v));
+        }
+    }
 }
 
 /// `defaults.get(name, default_locale)`, with an enabled upcoming change's
@@ -576,6 +591,28 @@ fn type_name(def: &Definition) -> String {
         Value::List(_) => "string",
     }
     .into()
+}
+
+/// `SiteSetting.humanized_name(name)` (104b2aa3dcb): LabelFormatter's,
+/// without a trailing word naming the setting's unit (the field shows it).
+pub fn humanized_name_with_unit(defs: &Definitions, setting: &str) -> String {
+    let name = humanized_name(setting);
+    let Some(unit) = defs
+        .get(setting)
+        .and_then(|def| opt_str(def, "unit"))
+        .filter(|u| !u.is_empty())
+    else {
+        return name;
+    };
+    let suffix = format!(" {}", unit.replace('_', " "));
+    if name.len() >= suffix.len()
+        && name.is_char_boundary(name.len() - suffix.len())
+        && name[name.len() - suffix.len()..].eq_ignore_ascii_case(&suffix)
+    {
+        name[..name.len() - suffix.len()].to_string()
+    } else {
+        name
+    }
 }
 
 /// LabelFormatter.humanized_name
