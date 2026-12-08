@@ -7,8 +7,8 @@
       "path": "/t/35.json"
     }
   ],
-  "started_at": "2026-12-07T20:57:43.348511",
-  "transaction_started_at": "2026-12-07T20:57:42.398351",
+  "started_at": "2026-12-08T02:53:41.041637",
+  "transaction_started_at": "2026-12-08T02:53:40.121573",
   "responses": [
     {
       "status": 200,
@@ -790,10 +790,10 @@
               "trust_level": 4
             },
             {
-              "id": 3,
-              "username": "user1",
-              "name": "User1",
-              "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+              "id": 4,
+              "username": "user2",
+              "name": "User2",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/u/ecb155/{size}.png",
               "post_count": 1,
               "primary_group_name": null,
               "flair_name": null,
@@ -804,10 +804,10 @@
               "trust_level": 2
             },
             {
-              "id": 4,
-              "username": "user2",
-              "name": "User2",
-              "avatar_template": "/letter_avatar_proxy/v4/letter/u/ecb155/{size}.png",
+              "id": 3,
+              "username": "user1",
+              "name": "User1",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
               "post_count": 1,
               "primary_group_name": null,
               "flair_name": null,
@@ -834,13 +834,13 @@
         "pending_posts": [],
         "bookmarks": [
           {
-            "id": 5,
-            "bookmarkable_id": 52,
-            "bookmarkable_type": "Post",
+            "id": 2,
+            "bookmarkable_id": 35,
+            "bookmarkable_type": "Topic",
             "reminder_at": null,
-            "name": "Parity fixture: reminder sent",
+            "name": "Parity fixture: topic bookmark",
             "auto_delete_preference": 3,
-            "post_number": 5
+            "post_number": null
           },
           {
             "id": 3,
@@ -852,13 +852,13 @@
             "post_number": 2
           },
           {
-            "id": 2,
-            "bookmarkable_id": 35,
-            "bookmarkable_type": "Topic",
+            "id": 5,
+            "bookmarkable_id": 52,
+            "bookmarkable_type": "Post",
             "reminder_at": null,
-            "name": "Parity fixture: topic bookmark",
+            "name": "Parity fixture: reminder sent",
             "auto_delete_preference": 3,
-            "post_number": null
+            "post_number": 5
           }
         ]
       }
@@ -871,33 +871,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "Oh2jcZcWNn0T672qrMJjv31NDnI=",
-            "created_at": "2026-12-07T20:57:42.779249",
-            "rotated_at": "2026-12-07T20:57:42.77824",
-            "updated_at": "2026-12-07T20:57:42.779249",
+            "auth_token": "UxAYq3ZEZp8vpJvdMQhVT4Y0pqQ=",
+            "created_at": "2026-12-08T02:53:40.410886",
+            "rotated_at": "2026-12-08T02:53:40.410053",
+            "updated_at": "2026-12-08T02:53:40.410886",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Oh2jcZcWNn0T672qrMJjv31NDnI=",
+            "prev_auth_token": "UxAYq3ZEZp8vpJvdMQhVT4Y0pqQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-07T20:57:43.357233",
+            "id": 6,
+            "seen_at": "2026-12-08T02:53:41.048779",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "Oh2jcZcWNn0T672qrMJjv31NDnI=",
-            "created_at": "2026-12-07T20:57:42.779249",
-            "rotated_at": "2026-12-07T20:57:42.77824",
-            "updated_at": "2026-12-07T20:57:42.779249",
+            "auth_token": "UxAYq3ZEZp8vpJvdMQhVT4Y0pqQ=",
+            "created_at": "2026-12-08T02:53:40.410886",
+            "rotated_at": "2026-12-08T02:53:40.410053",
+            "updated_at": "2026-12-08T02:53:40.410886",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Oh2jcZcWNn0T672qrMJjv31NDnI=",
+            "prev_auth_token": "UxAYq3ZEZp8vpJvdMQhVT4Y0pqQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
