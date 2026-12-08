@@ -1,6 +1,22 @@
 {
   "user": "admin",
-  "setup": ["DELETE FROM user_badges WHERE id > 18"],
-  "requests": [{"method": "POST", "path": "/admin/badges/award/100.json", "params": {"file": {"fixture": "badge_award_quoted.csv"}}}],
-  "run_jobs": ["mass_award_badge"]
+  "setup": [
+    "DELETE FROM user_badges WHERE user_id = 2 AND badge_id = 40",
+    "UPDATE badges SET grant_count = (SELECT count(*) FROM user_badges WHERE badge_id = 40) WHERE id = 40",
+    "UPDATE user_stats SET distinct_badge_count = (SELECT count(DISTINCT badge_id) FROM user_badges WHERE user_id = 2) WHERE user_id = 2"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/badges/award/100.json",
+      "params": {
+        "file": {
+          "fixture": "badge_award_quoted.csv"
+        }
+      }
+    }
+  ],
+  "run_jobs": [
+    "mass_award_badge"
+  ]
 }
