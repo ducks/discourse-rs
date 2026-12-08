@@ -19,8 +19,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T22:18:07.991315",
-  "transaction_started_at": "2026-12-07T22:18:06.675773",
+  "started_at": "2026-12-08T03:06:24.25323",
+  "transaction_started_at": "2026-12-08T03:06:23.467143",
   "responses": [
     {
       "status": 204,
@@ -35,16 +35,16 @@
           "name": "whispers_allowed_groups",
           "value": "3|11",
           "data_type": 20,
-          "created_at": "2026-12-07T22:18:08.008948",
-          "updated_at": "2026-12-07T22:18:08.008948"
+          "created_at": "2026-12-08T03:06:24.274186",
+          "updated_at": "2026-12-08T03:06:24.274186"
         },
         {
           "id": 40,
           "name": "authorized_extensions",
           "value": "jpg|png|mov",
           "data_type": 8,
-          "created_at": "2026-12-07T22:18:08.014105",
-          "updated_at": "2026-12-07T22:18:08.014105"
+          "created_at": "2026-12-08T03:06:24.282146",
+          "updated_at": "2026-12-08T03:06:24.282146"
         }
       ],
       "deleted": [],
@@ -56,33 +56,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "zgnF6FSH6ru/6Jx1fNaAo8xM7eU=",
-            "created_at": "2026-12-07T22:18:07.281604",
-            "rotated_at": "2026-12-07T22:18:07.280415",
-            "updated_at": "2026-12-07T22:18:07.281604",
+            "auth_token": "xfWd34ivdUILSxFR8HMVYZF+/UA=",
+            "created_at": "2026-12-08T03:06:23.75558",
+            "rotated_at": "2026-12-08T03:06:23.754606",
+            "updated_at": "2026-12-08T03:06:23.75558",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "zgnF6FSH6ru/6Jx1fNaAo8xM7eU=",
+            "prev_auth_token": "xfWd34ivdUILSxFR8HMVYZF+/UA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-07T22:18:07.998762",
+            "id": 6,
+            "seen_at": "2026-12-08T03:06:24.263003",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "zgnF6FSH6ru/6Jx1fNaAo8xM7eU=",
-            "created_at": "2026-12-07T22:18:07.281604",
-            "rotated_at": "2026-12-07T22:18:07.280415",
-            "updated_at": "2026-12-07T22:18:07.281604",
+            "auth_token": "xfWd34ivdUILSxFR8HMVYZF+/UA=",
+            "created_at": "2026-12-08T03:06:23.75558",
+            "rotated_at": "2026-12-08T03:06:23.754606",
+            "updated_at": "2026-12-08T03:06:23.75558",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "zgnF6FSH6ru/6Jx1fNaAo8xM7eU=",
+            "prev_auth_token": "xfWd34ivdUILSxFR8HMVYZF+/UA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -103,10 +103,10 @@
           "topic_id": null,
           "new_value": "0|3|4|11",
           "admin_only": true,
-          "created_at": "2026-12-07T22:18:08.011371",
+          "created_at": "2026-12-08T03:06:24.27824",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T22:18:08.011371",
+          "updated_at": "2026-12-08T03:06:24.27824",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -125,10 +125,10 @@
           "topic_id": null,
           "new_value": "jpg|png|mov",
           "admin_only": true,
-          "created_at": "2026-12-07T22:18:08.016749",
+          "created_at": "2026-12-08T03:06:24.285335",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T22:18:08.016749",
+          "updated_at": "2026-12-08T03:06:24.285335",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,

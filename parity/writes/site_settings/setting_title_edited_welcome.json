@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-08T01:16:59.803713",
-  "transaction_started_at": "2026-12-08T01:16:53.034382",
+  "started_at": "2026-12-08T03:07:15.382328",
+  "transaction_started_at": "2026-12-08T03:07:14.453962",
   "responses": [
     {
       "status": 204,
@@ -26,8 +26,8 @@
           "name": "title",
           "value": "Duck Pond",
           "data_type": 1,
-          "created_at": "2026-12-08T01:16:59.853533",
-          "updated_at": "2026-12-08T01:16:59.853533"
+          "created_at": "2026-12-08T03:07:15.398591",
+          "updated_at": "2026-12-08T03:07:15.398591"
         }
       ],
       "deleted": [],
@@ -39,33 +39,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "rCUdBQj4V870VJQQZp++CjaGipo=",
-            "created_at": "2026-12-08T01:16:57.256405",
-            "rotated_at": "2026-12-08T01:16:57.252686",
-            "updated_at": "2026-12-08T01:16:57.256405",
+            "auth_token": "cexk3gH8u5M+NqgGJjaEssV6QU0=",
+            "created_at": "2026-12-08T03:07:14.887556",
+            "rotated_at": "2026-12-08T03:07:14.886238",
+            "updated_at": "2026-12-08T03:07:14.887556",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "rCUdBQj4V870VJQQZp++CjaGipo=",
+            "prev_auth_token": "cexk3gH8u5M+NqgGJjaEssV6QU0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-08T01:16:59.823367",
+            "id": 6,
+            "seen_at": "2026-12-08T03:07:15.390889",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "rCUdBQj4V870VJQQZp++CjaGipo=",
-            "created_at": "2026-12-08T01:16:57.256405",
-            "rotated_at": "2026-12-08T01:16:57.252686",
-            "updated_at": "2026-12-08T01:16:57.256405",
+            "auth_token": "cexk3gH8u5M+NqgGJjaEssV6QU0=",
+            "created_at": "2026-12-08T03:07:14.887556",
+            "rotated_at": "2026-12-08T03:07:14.886238",
+            "updated_at": "2026-12-08T03:07:14.887556",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "rCUdBQj4V870VJQQZp++CjaGipo=",
+            "prev_auth_token": "cexk3gH8u5M+NqgGJjaEssV6QU0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -86,10 +86,10 @@
           "topic_id": null,
           "new_value": "Duck Pond",
           "admin_only": true,
-          "created_at": "2026-12-08T01:17:00.089028",
+          "created_at": "2026-12-08T03:07:15.420948",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-08T01:17:00.089028",
+          "updated_at": "2026-12-08T03:07:15.420948",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,

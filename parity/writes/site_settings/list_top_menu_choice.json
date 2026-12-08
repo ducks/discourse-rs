@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-08T01:14:44.218608",
-  "transaction_started_at": "2026-12-08T01:14:24.876884",
+  "started_at": "2026-12-08T03:06:56.256654",
+  "transaction_started_at": "2026-12-08T03:06:55.464692",
   "responses": [
     {
       "status": 422,
@@ -29,33 +29,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "2/Dg4DXkslH6g3hNflH6CNKBUgY=",
-            "created_at": "2026-12-08T01:14:33.913289",
-            "rotated_at": "2026-12-08T01:14:33.876247",
-            "updated_at": "2026-12-08T01:14:33.913289",
+            "auth_token": "0UnjrAgpX0eurAsaT8nD932P/do=",
+            "created_at": "2026-12-08T03:06:55.772331",
+            "rotated_at": "2026-12-08T03:06:55.771466",
+            "updated_at": "2026-12-08T03:06:55.772331",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "2/Dg4DXkslH6g3hNflH6CNKBUgY=",
+            "prev_auth_token": "0UnjrAgpX0eurAsaT8nD932P/do=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-08T01:14:44.32729",
+            "id": 6,
+            "seen_at": "2026-12-08T03:06:56.266021",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "2/Dg4DXkslH6g3hNflH6CNKBUgY=",
-            "created_at": "2026-12-08T01:14:33.913289",
-            "rotated_at": "2026-12-08T01:14:33.876247",
-            "updated_at": "2026-12-08T01:14:33.913289",
+            "auth_token": "0UnjrAgpX0eurAsaT8nD932P/do=",
+            "created_at": "2026-12-08T03:06:55.772331",
+            "rotated_at": "2026-12-08T03:06:55.771466",
+            "updated_at": "2026-12-08T03:06:55.772331",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "2/Dg4DXkslH6g3hNflH6CNKBUgY=",
+            "prev_auth_token": "0UnjrAgpX0eurAsaT8nD932P/do=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
