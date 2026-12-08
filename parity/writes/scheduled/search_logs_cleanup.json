@@ -2,8 +2,8 @@
   "name": "search_logs_cleanup",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T05:12:46.871766",
-  "transaction_started_at": "2026-12-07T05:12:40.81719",
+  "started_at": "2026-12-07T22:01:51.114568",
+  "transaction_started_at": "2026-12-07T22:01:50.09922",
   "responses": [],
   "changes": {
     "search_logs": {
@@ -14,7 +14,7 @@
           "term": "one",
           "crawler": false,
           "user_id": 3,
-          "created_at": "2025-11-02T05:12:40.81719",
+          "created_at": "2025-11-02T22:01:50.09922",
           "ip_address": null,
           "session_id": null,
           "user_agent": null,
@@ -28,7 +28,7 @@
           "term": "two",
           "crawler": false,
           "user_id": 3,
-          "created_at": "2026-12-07T05:12:40.81719",
+          "created_at": "2026-12-07T22:01:50.09922",
           "ip_address": null,
           "session_id": null,
           "user_agent": null,
@@ -59,7 +59,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "94f7d664b313e33d2b340be111e870de6e23dbfa9ec0f9e2d80f59fe64086f08",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

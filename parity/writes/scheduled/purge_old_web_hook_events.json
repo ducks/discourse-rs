@@ -2,8 +2,8 @@
   "name": "purge_old_web_hook_events",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T05:09:33.66427",
-  "transaction_started_at": "2026-12-07T05:09:27.572951",
+  "started_at": "2026-12-07T22:01:22.633841",
+  "transaction_started_at": "2026-12-07T22:01:21.796294",
   "responses": [],
   "changes": {
     "web_hook_events": {
@@ -15,8 +15,8 @@
           "headers": "{}",
           "payload": "{}",
           "duration": 1,
-          "created_at": "2026-11-26T05:09:27.572951",
-          "updated_at": "2026-11-26T05:09:27.572951",
+          "created_at": "2026-11-26T22:01:21.796294",
+          "updated_at": "2026-11-26T22:01:21.796294",
           "web_hook_id": 9001,
           "response_body": null,
           "response_headers": null
@@ -30,8 +30,8 @@
         {
           "id": 9001,
           "date": "2026-08-01",
-          "created_at": "2026-10-27T05:09:27.572951",
-          "updated_at": "2026-10-27T05:09:27.572951",
+          "created_at": "2026-10-27T22:01:21.796294",
+          "updated_at": "2026-10-27T22:01:21.796294",
           "web_hook_id": 9001,
           "mean_duration": 5,
           "failed_event_count": 0,
@@ -67,7 +67,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "8d1bd8aa14bce4069da5346f197c22a945cf39b2b318207f565b3357c478a13d",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

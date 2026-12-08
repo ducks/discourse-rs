@@ -2,8 +2,8 @@
   "name": "job_close_deleted_topic",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T06:01:59.655965",
-  "transaction_started_at": "2026-12-07T06:01:58.328979",
+  "started_at": "2026-12-08T01:36:51.721501",
+  "transaction_started_at": "2026-12-08T01:36:51.013643",
   "responses": [],
   "changes": {
     "topic_timers": {
@@ -14,10 +14,10 @@
           "type": "TopicTimer",
           "user_id": 1,
           "topic_id": null,
-          "created_at": "2026-12-07T05:01:58.328979",
+          "created_at": "2026-12-08T00:36:51.013643",
           "deleted_at": null,
-          "execute_at": "2026-12-07T06:00:58.328979",
-          "updated_at": "2026-12-07T05:01:58.328979",
+          "execute_at": "2026-12-08T01:35:51.013643",
+          "updated_at": "2026-12-08T00:36:51.013643",
           "category_id": null,
           "public_type": true,
           "status_type": 1,
@@ -46,7 +46,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "52fad64ff5debd143effeec1a434cb89f557ce3189070b348a263aa3e87fec01",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

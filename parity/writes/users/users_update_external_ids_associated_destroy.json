@@ -15,8 +15,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T06:21:36.294987",
-  "transaction_started_at": "2026-12-07T06:21:35.594638",
+  "started_at": "2026-12-08T01:48:45.145354",
+  "transaction_started_at": "2026-12-08T01:48:44.37482",
   "responses": [
     {
       "status": 200,
@@ -27,7 +27,7 @@
           "username": "user2",
           "name": "User2",
           "avatar_template": "/letter_avatar_proxy/v4/letter/u/ecb155/{size}.png",
-          "last_posted_at": "2026-12-07T02:36:58.860Z",
+          "last_posted_at": "2026-12-07T19:34:55.755Z",
           "last_seen_at": null,
           "created_at": "2026-11-03T05:08:00.661Z",
           "ignored": false,
@@ -132,7 +132,7 @@
           "can_chat": true,
           "accepted_answers": 0,
           "featured_user_badge_ids": [
-            13,
+            8,
             4
           ],
           "invited_by": null,
@@ -337,10 +337,10 @@
             "hidden": false,
             "user_id": 1,
             "key_hash": "64f7e3567f2fd951831a78443fea4a6d5723466ae75297eb74b3efd1b8bac3c2",
-            "created_at": "2026-12-02T06:21:35.594638",
+            "created_at": "2026-12-03T01:48:44.37482",
             "revoked_at": null,
             "scope_mode": null,
-            "updated_at": "2026-12-02T06:21:35.594638",
+            "updated_at": "2026-12-03T01:48:44.37482",
             "allowed_ips": null,
             "description": "admin key",
             "last_used_at": null,
@@ -352,13 +352,13 @@
             "hidden": false,
             "user_id": 1,
             "key_hash": "64f7e3567f2fd951831a78443fea4a6d5723466ae75297eb74b3efd1b8bac3c2",
-            "created_at": "2026-12-02T06:21:35.594638",
+            "created_at": "2026-12-03T01:48:44.37482",
             "revoked_at": null,
             "scope_mode": null,
-            "updated_at": "2026-12-02T06:21:35.594638",
+            "updated_at": "2026-12-03T01:48:44.37482",
             "allowed_ips": null,
             "description": "admin key",
-            "last_used_at": "2026-12-07T06:21:36.435411",
+            "last_used_at": "2026-12-08T01:48:45.29523",
             "created_by_id": 1,
             "truncated_key": "admi"
           }
@@ -373,9 +373,9 @@
           "info": {},
           "extra": {},
           "user_id": 4,
-          "last_used": "2026-12-07T06:21:35.594638",
-          "created_at": "2026-12-05T06:21:35.594638",
-          "updated_at": "2026-12-05T06:21:35.594638",
+          "last_used": "2026-12-08T01:48:44.37482",
+          "created_at": "2026-12-06T01:48:44.37482",
+          "updated_at": "2026-12-06T01:48:44.37482",
           "credentials": {},
           "provider_uid": "github_uid",
           "provider_name": "github",
@@ -398,7 +398,7 @@
   ],
   "recorded_from": {
     "case": "dbcc9e28cbfb9863c1e197364e9c7f92cb0c9bd632a937c3ec61089e2de7363f",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

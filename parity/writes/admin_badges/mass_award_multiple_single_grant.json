@@ -13,8 +13,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T02:46:31.907617",
-  "transaction_started_at": "2026-12-07T02:46:30.784044",
+  "started_at": "2026-12-07T19:40:32.279952",
+  "transaction_started_at": "2026-12-07T19:40:31.173626",
   "responses": [
     {
       "status": 422,
@@ -36,29 +36,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "9i0qRQuZ5H+EQ0r73g/9ziV32Nk=",
-            "created_at": "2026-12-07T02:46:31.123859",
-            "rotated_at": "2026-12-07T02:46:31.122834",
-            "updated_at": "2026-12-07T02:46:31.123859",
+            "auth_token": "liXuKwqe2c+Ug4Koy3EbxWQX9ls=",
+            "created_at": "2026-12-07T19:40:31.519992",
+            "rotated_at": "2026-12-07T19:40:31.518979",
+            "updated_at": "2026-12-07T19:40:31.519992",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "9i0qRQuZ5H+EQ0r73g/9ziV32Nk=",
+            "prev_auth_token": "liXuKwqe2c+Ug4Koy3EbxWQX9ls=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T02:46:31.918795",
+            "seen_at": "2026-12-07T19:40:32.287745",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "9i0qRQuZ5H+EQ0r73g/9ziV32Nk=",
-            "created_at": "2026-12-07T02:46:31.123859",
-            "rotated_at": "2026-12-07T02:46:31.122834",
-            "updated_at": "2026-12-07T02:46:31.123859",
+            "auth_token": "liXuKwqe2c+Ug4Koy3EbxWQX9ls=",
+            "created_at": "2026-12-07T19:40:31.519992",
+            "rotated_at": "2026-12-07T19:40:31.518979",
+            "updated_at": "2026-12-07T19:40:31.519992",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "9i0qRQuZ5H+EQ0r73g/9ziV32Nk=",
+            "prev_auth_token": "liXuKwqe2c+Ug4Koy3EbxWQX9ls=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -70,14 +70,13 @@
   "jobs": [],
   "next_ids": {},
   "setup": [
-    "DELETE FROM user_badges WHERE id > 18",
-    "UPDATE badges SET grant_count = 0 WHERE id = 40",
-    "UPDATE user_stats SET distinct_badge_count = 3 WHERE user_id = 2",
-    "UPDATE user_badges SET featured_rank = CASE id WHEN 3 THEN 4 WHEN 16 THEN 3 WHEN 17 THEN 2 WHEN 18 THEN 3 END WHERE id IN (3, 16, 17, 18)"
+    "DELETE FROM user_badges WHERE user_id = 2 AND badge_id = 40",
+    "UPDATE badges SET grant_count = (SELECT count(*) FROM user_badges WHERE badge_id = 40) WHERE id = 40",
+    "UPDATE user_stats SET distinct_badge_count = (SELECT count(DISTINCT badge_id) FROM user_badges WHERE user_id = 2) WHERE user_id = 2"
   ],
   "recorded_from": {
-    "case": "847a33e4a9546e105d5979e1b6fd269ab0bd130da98a6b277499bba952a05c54",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "case": "9a08679ea0e0ce4fc6e2feddc0c554577c36c5cd26794da3587ae7c28507f3a1",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

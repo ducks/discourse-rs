@@ -19,19 +19,22 @@
       "path": "/invites/Fixture901"
     }
   ],
-  "started_at": "2026-12-07T03:59:50.318326",
-  "transaction_started_at": "2026-12-07T03:59:49.594741",
+  "started_at": "2026-12-08T02:13:25.214357",
+  "transaction_started_at": "2026-12-08T02:13:24.536262",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to http://fixtures.localhost:8099/authorize?client_id=basic-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&amp;response_type=code&amp;state=edeff448b0c861440983fb64e65e279ea8f708be5256e109...",
+      "body": "Redirecting to http://fixtures.localhost:8099/authorize?client_id=basic-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&amp;response_type=code&amp;state=da13e33a4d0d7d04799d3495dbb16e75c0ec5728c1a338e3...",
       "headers": {
-        "Location": "/authorize?client_id=basic-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&response_type=code&state=edeff448b0c861440983fb64e65e279ea8f708be5256e109"
+        "Location": "/authorize?client_id=basic-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&response_type=code&state=da13e33a4d0d7d04799d3495dbb16e75c0ec5728c1a338e3"
       }
     },
     {
-      "status": 500,
-      "body": "Template is missing\n\nMissing template users/omniauth_callbacks/failure, application/failure with {locale: [:en], formats: [:json], variants: [], handlers: [:raw, :erb, :html, :builder, :ruby]}.\n\nSearched in:\n  * \"/var/www/discourse/plugins/discourse-events/app/views\"\n  * \"/var/www/discourse/app/views\"\n  * \"/var/www/discourse/plugins/discourse-post-voting/app/views\"\n  * \"/var/www/discourse/plugins/discourse-policy/app/views\"\n  * \"/var/www/discourse/plugins/discourse-events/app/views\"\n  * \"/var/www/discourse/plugins/discourse-ai/app/views\"\n  * \"/var/www/discourse/plugins/chat/app/views\"\n  * \"/var/www/discourse/plugins/blog/app/views\"\n\n"
+      "status": 302,
+      "body": "",
+      "headers": {
+        "Location": "/invites/Fixture901"
+      }
     },
     {
       "status": 200,
@@ -47,7 +50,8 @@
         "hidden_email": false,
         "username": "",
         "is_invite_link": true,
-        "email_verified_by_link": false
+        "email_verified_by_link": false,
+        "different_external_email": true
       }
     },
     {
@@ -60,17 +64,46 @@
           "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
           "title": null
         },
-        "email": "f****d@e*****e.com",
-        "hidden_email": true,
+        "email": "friend@example.com",
+        "hidden_email": false,
         "username": "",
         "is_invite_link": false,
         "email_verified_by_link": false
       }
     }
   ],
-  "changes": {},
+  "changes": {
+    "user_associated_accounts": {
+      "inserted": [
+        {
+          "id": 1,
+          "info": {
+            "name": "",
+            "email": "Friend@Example.com",
+            "nickname": "friend"
+          },
+          "extra": {},
+          "user_id": null,
+          "last_used": "2026-12-08T02:13:25.316141",
+          "created_at": "2026-12-08T02:13:25.317431",
+          "updated_at": "2026-12-08T02:13:25.317431",
+          "credentials": {
+            "token": "access-2",
+            "expires": false
+          },
+          "provider_uid": "abc-7",
+          "provider_name": "oauth2_basic",
+          "avatar_upload_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
   "jobs": [],
-  "next_ids": {},
+  "next_ids": {
+    "user_associated_accounts": 1
+  },
   "settings": {
     "allowed_internal_hosts": "fixtures.localhost",
     "auth_require_interaction": false,
@@ -116,7 +149,7 @@
   ],
   "recorded_from": {
     "case": "0c611873356d511476dc8a766e868200cb1c9dbf412e38bcc98cf9a5083c3c1c",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

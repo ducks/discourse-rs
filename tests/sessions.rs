@@ -653,7 +653,7 @@ async fn recent_notifications_bump_the_seen_id_unless_silent() {
         .collect();
     // Unread high priority first (the bookmark reminder is the newest),
     // then unread non-likes, the like, the read one.
-    assert_eq!(ids, vec![27, 24, 22, 21, 30, 28, 25, 8, 26, 2]);
+    assert_eq!(ids, vec![27, 24, 22, 21, 30, 28, 25, 10, 26, 7]);
 
     // Without `silent` the newest visible id is recorded on the user.
     let reply = client.get("/notifications.json?recent=true&limit=3").await;

@@ -48,14 +48,14 @@
       }
     }
   ],
-  "started_at": "2026-12-07T04:11:04.509852",
-  "transaction_started_at": "2026-12-07T04:11:01.084953",
+  "started_at": "2026-12-07T20:47:11.188149",
+  "transaction_started_at": "2026-12-07T20:47:10.571238",
   "responses": [
     {
       "status": 200,
       "body": {
-        "value": "88563446997a19d4c2950df794f43ce4",
-        "challenge": "fb04b55673e3b9f343214dedebe0e198",
+        "value": "8b7621531880bbc0bcc6eb72295cf876",
+        "challenge": "b045723bc8a68846d5c15d16d77dad72",
         "expires_in": 3600
       }
     },
@@ -103,11 +103,11 @@
           "email": "user2@example.com",
           "purpose": 0,
           "attempts": 0,
-          "code_hash": "77c286d98a42c59159b074cebecc87fe03f1b567284430fd405eaf60897e976b",
-          "created_at": "2026-12-07T04:11:04.713869",
-          "expires_at": "2026-12-07T04:21:04.713377",
-          "updated_at": "2026-12-07T04:11:04.713869",
-          "consumed_at": "2026-12-07T04:11:05.457559"
+          "code_hash": "51af2dd90252faa78136c3ca4c6dc4d2077662712ade24df660e1140335789bc",
+          "created_at": "2026-12-07T20:47:11.243585",
+          "expires_at": "2026-12-07T20:57:11.243314",
+          "updated_at": "2026-12-07T20:47:11.243585",
+          "consumed_at": "2026-12-07T20:47:11.404322"
         }
       ],
       "deleted": [],
@@ -119,9 +119,9 @@
           "id": 1,
           "user_id": 4,
           "invite_id": 900,
-          "created_at": "2026-12-07T04:11:05.503324",
-          "updated_at": "2026-12-07T04:11:05.557564",
-          "redeemed_at": "2026-12-07T04:11:05.497272"
+          "created_at": "2026-12-07T20:47:11.417194",
+          "updated_at": "2026-12-07T20:47:11.431686",
+          "redeemed_at": "2026-12-07T20:47:11.415666"
         }
       ],
       "deleted": [],
@@ -138,11 +138,11 @@
             "email": null,
             "domain": null,
             "moderator": false,
-            "created_at": "2026-12-04T04:11:01.084953",
+            "created_at": "2026-12-04T20:47:10.571238",
             "deleted_at": null,
-            "expires_at": "2027-01-06T04:11:01.084953",
+            "expires_at": "2027-01-06T20:47:10.571238",
             "invite_key": "Fixture900",
-            "updated_at": "2026-12-04T04:11:01.084953",
+            "updated_at": "2026-12-04T20:47:10.571238",
             "description": "for the book club",
             "email_token": null,
             "deleted_by_id": null,
@@ -159,11 +159,11 @@
             "email": null,
             "domain": null,
             "moderator": false,
-            "created_at": "2026-12-04T04:11:01.084953",
+            "created_at": "2026-12-04T20:47:10.571238",
             "deleted_at": null,
-            "expires_at": "2027-01-06T04:11:01.084953",
+            "expires_at": "2027-01-06T20:47:10.571238",
             "invite_key": "Fixture900",
-            "updated_at": "2026-12-04T04:11:01.084953",
+            "updated_at": "2026-12-04T20:47:10.571238",
             "description": "for the book club",
             "email_token": null,
             "deleted_by_id": null,
@@ -185,8 +185,8 @@
           "read": false,
           "user_id": 3,
           "topic_id": null,
-          "created_at": "2026-12-07T04:11:05.564766",
-          "updated_at": "2026-12-07T04:11:05.564766",
+          "created_at": "2026-12-07T20:47:11.433726",
+          "updated_at": "2026-12-07T20:47:11.433726",
           "post_number": null,
           "high_priority": false,
           "post_action_id": null,
@@ -198,8 +198,8 @@
           "read": false,
           "user_id": 4,
           "topic_id": 35,
-          "created_at": "2026-12-07T04:11:05.688665",
-          "updated_at": "2026-12-07T04:11:05.688665",
+          "created_at": "2026-12-07T20:47:11.465625",
+          "updated_at": "2026-12-07T20:47:11.465625",
           "post_number": 1,
           "high_priority": false,
           "post_action_id": null,
@@ -217,8 +217,8 @@
           "action": "generate",
           "user_id": 4,
           "client_ip": "127.0.0.1",
-          "auth_token": "1GUO1HC+AN/WV4E60//CWBx/11c=",
-          "created_at": "2026-12-07T04:11:05.772686",
+          "auth_token": "eLjktxihr6MnFiDT/OKAj/gYTeQ=",
+          "created_at": "2026-12-07T20:47:11.484121",
           "user_agent": null,
           "user_auth_token_id": 1
         }
@@ -233,13 +233,13 @@
           "seen_at": null,
           "user_id": 4,
           "client_ip": "127.0.0.1",
-          "auth_token": "1GUO1HC+AN/WV4E60//CWBx/11c=",
-          "created_at": "2026-12-07T04:11:05.75917",
-          "rotated_at": "2026-12-07T04:11:05.755074",
-          "updated_at": "2026-12-07T04:11:05.75917",
+          "auth_token": "eLjktxihr6MnFiDT/OKAj/gYTeQ=",
+          "created_at": "2026-12-07T20:47:11.480923",
+          "rotated_at": "2026-12-07T20:47:11.479727",
+          "updated_at": "2026-12-07T20:47:11.480923",
           "user_agent": null,
           "auth_token_seen": false,
-          "prev_auth_token": "1GUO1HC+AN/WV4E60//CWBx/11c=",
+          "prev_auth_token": "eLjktxihr6MnFiDT/OKAj/gYTeQ=",
           "impersonated_user_id": null,
           "authenticated_with_oauth": false,
           "impersonation_expires_at": null
@@ -261,8 +261,8 @@
             "enabled": true,
             "user_id": 4,
             "last_used": null,
-            "created_at": "2026-12-07T04:11:01.084953",
-            "updated_at": "2026-12-07T04:11:01.084953"
+            "created_at": "2026-12-07T20:47:10.571238",
+            "updated_at": "2026-12-07T20:47:10.571238"
           },
           "after": {
             "id": 9301,
@@ -271,9 +271,9 @@
             "method": 1,
             "enabled": true,
             "user_id": 4,
-            "last_used": "2026-12-07T04:11:05.395482",
-            "created_at": "2026-12-07T04:11:01.084953",
-            "updated_at": "2026-12-07T04:11:05.399798"
+            "last_used": "2026-12-07T20:47:11.391986",
+            "created_at": "2026-12-07T20:47:10.571238",
+            "updated_at": "2026-12-07T20:47:11.393061"
           }
         }
       ]
@@ -284,7 +284,7 @@
       "send_email_login_code",
       {
         "to_address": "user2@example.com",
-        "code": "027581"
+        "code": "058339"
       }
     ],
     [
@@ -319,7 +319,7 @@
   ],
   "recorded_from": {
     "case": "18222da326abb42d60e70b5b2755e38b2c6526ba02a49985b64b0d17e41f821c",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

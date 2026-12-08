@@ -40,16 +40,16 @@
       "params": {}
     }
   ],
-  "started_at": "2026-12-07T06:10:23.044361",
-  "transaction_started_at": "2026-12-07T06:10:22.161079",
+  "started_at": "2026-12-08T01:42:41.152998",
+  "transaction_started_at": "2026-12-08T01:42:40.489863",
   "responses": [
     {
       "status": 200,
       "body": {
-        "device_code": "683418b96bbf637074727907c29dc03b016ca279c8dac806516721022f50fba1",
-        "user_code": "4XKM-YP5W",
+        "device_code": "dc8a205e667f1f4adff3b88712532346620a29336316b43ac75e99e143c213ce",
+        "user_code": "NBEX-4W8X",
         "verification_uri": "http://localhost:3042/user-api-key/activate",
-        "verification_uri_with_request": "http://localhost:3042/user-api-key/activate?request=-shijyZr",
+        "verification_uri_with_request": "http://localhost:3042/user-api-key/activate?request=oo0Ugggm",
         "expires_in": 600,
         "interval": 5
       }
@@ -86,7 +86,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "f82527074a0bc31c5d677faa0c8882253d91e5e4602b18f5831e7edf59b40ac4",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

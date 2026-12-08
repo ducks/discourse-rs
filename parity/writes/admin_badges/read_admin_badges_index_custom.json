@@ -7,8 +7,8 @@
       "path": "/admin/badges.json"
     }
   ],
-  "started_at": "2026-12-07T02:46:52.239042",
-  "transaction_started_at": "2026-12-07T02:46:51.288553",
+  "started_at": "2026-12-07T19:40:52.896457",
+  "transaction_started_at": "2026-12-07T19:40:51.979491",
   "responses": [
     {
       "status": 200,
@@ -2481,29 +2481,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "23NVMQEz6dAvOJ4ILT0O0s6Pcx8=",
-            "created_at": "2026-12-07T02:46:51.658309",
-            "rotated_at": "2026-12-07T02:46:51.657434",
-            "updated_at": "2026-12-07T02:46:51.658309",
+            "auth_token": "ApTFbVrQFYf2J0fXMta32uhx1/E=",
+            "created_at": "2026-12-07T19:40:52.343057",
+            "rotated_at": "2026-12-07T19:40:52.342134",
+            "updated_at": "2026-12-07T19:40:52.343057",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "23NVMQEz6dAvOJ4ILT0O0s6Pcx8=",
+            "prev_auth_token": "ApTFbVrQFYf2J0fXMta32uhx1/E=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T02:46:52.247208",
+            "seen_at": "2026-12-07T19:40:52.903886",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "23NVMQEz6dAvOJ4ILT0O0s6Pcx8=",
-            "created_at": "2026-12-07T02:46:51.658309",
-            "rotated_at": "2026-12-07T02:46:51.657434",
-            "updated_at": "2026-12-07T02:46:51.658309",
+            "auth_token": "ApTFbVrQFYf2J0fXMta32uhx1/E=",
+            "created_at": "2026-12-07T19:40:52.343057",
+            "rotated_at": "2026-12-07T19:40:52.342134",
+            "updated_at": "2026-12-07T19:40:52.343057",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "23NVMQEz6dAvOJ4ILT0O0s6Pcx8=",
+            "prev_auth_token": "ApTFbVrQFYf2J0fXMta32uhx1/E=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -2515,17 +2515,16 @@
   "jobs": [],
   "next_ids": {},
   "setup": [
-    "DELETE FROM user_badges WHERE id > 18",
-    "UPDATE badges SET grant_count = 0 WHERE id = 40",
-    "UPDATE user_stats SET distinct_badge_count = 3 WHERE user_id = 2",
-    "UPDATE user_badges SET featured_rank = CASE id WHEN 3 THEN 4 WHEN 16 THEN 3 WHEN 17 THEN 2 WHEN 18 THEN 3 END WHERE id IN (3, 16, 17, 18)",
+    "DELETE FROM user_badges WHERE user_id = 2 AND badge_id = 40",
+    "UPDATE badges SET grant_count = (SELECT count(*) FROM user_badges WHERE badge_id = 40) WHERE id = 40",
+    "UPDATE user_stats SET distinct_badge_count = (SELECT count(DISTINCT badge_id) FROM user_badges WHERE user_id = 2) WHERE user_id = 2",
     "INSERT INTO badges (id, name, description, long_description, badge_type_id, allow_title, multiple_grant, icon, listable, enabled, auto_revoke, badge_grouping_id, system, show_posts, target_posts, grant_count, created_at, updated_at) VALUES (138, 'Custom Fixture', 'Custom description', 'Custom long description', 3, true, false, 'far-star', true, true, true, 5, false, false, false, 2, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
     "INSERT INTO badge_groupings (id, name, description, position, created_at, updated_at) VALUES (39, 'Aardvark', 'First', 1, now(), now())",
     "UPDATE badges SET badge_grouping_id = 39 WHERE id = 138"
   ],
   "recorded_from": {
-    "case": "22c456213bdb4e8de78de4ebaed5784aa9212710378a845cb141206bb1d8ce4f",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "case": "2a17805fb5d7b6deac6f9dfea999342e771d2daff1d5f1ba9eaa6b5f8cab1f1a",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

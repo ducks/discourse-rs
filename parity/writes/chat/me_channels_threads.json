@@ -7,8 +7,8 @@
       "path": "/chat/api/me/channels.json"
     }
   ],
-  "started_at": "2026-12-07T03:44:24.336548",
-  "transaction_started_at": "2026-12-07T03:44:23.408003",
+  "started_at": "2026-12-07T20:23:11.108102",
+  "transaction_started_at": "2026-12-07T20:23:09.940905",
   "responses": [
     {
       "status": 200,
@@ -85,7 +85,7 @@
               "notification_level": "mention",
               "chat_channel_id": 2,
               "last_read_message_id": 4,
-              "last_viewed_at": "2026-12-07T02:37:11.706Z",
+              "last_viewed_at": "2026-12-07T19:35:26.338Z",
               "last_viewed_pins_at": null,
               "starred": false,
               "has_unseen_pins": false
@@ -112,7 +112,7 @@
               "id": 4,
               "message": "channel chatter",
               "cooked": "<p>channel chatter</p>",
-              "created_at": "2026-12-07T03:14:23Z",
+              "created_at": "2026-12-07T19:53:09Z",
               "excerpt": "channel chatter",
               "deleted_at": null,
               "deleted_by_id": null,
@@ -192,7 +192,7 @@
               "notification_level": "mention",
               "chat_channel_id": 1,
               "last_read_message_id": null,
-              "last_viewed_at": "2026-12-07T02:37:11.706Z",
+              "last_viewed_at": "2026-12-07T19:35:26.338Z",
               "last_viewed_pins_at": null,
               "starred": false,
               "has_unseen_pins": false
@@ -219,7 +219,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-12-07T03:44:24+00:00",
+              "created_at": "2026-12-07T20:23:11+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -278,29 +278,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "AOqGoJzNmDuyWiygLHz8yZ+wpNc=",
-            "created_at": "2026-12-07T03:44:23.81669",
-            "rotated_at": "2026-12-07T03:44:23.815845",
-            "updated_at": "2026-12-07T03:44:23.81669",
+            "auth_token": "HDPb9GejVXDawlU/ywjCJUveW/w=",
+            "created_at": "2026-12-07T20:23:10.315991",
+            "rotated_at": "2026-12-07T20:23:10.314841",
+            "updated_at": "2026-12-07T20:23:10.315991",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "AOqGoJzNmDuyWiygLHz8yZ+wpNc=",
+            "prev_auth_token": "HDPb9GejVXDawlU/ywjCJUveW/w=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T03:44:24.349237",
+            "seen_at": "2026-12-07T20:23:11.117016",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "AOqGoJzNmDuyWiygLHz8yZ+wpNc=",
-            "created_at": "2026-12-07T03:44:23.81669",
-            "rotated_at": "2026-12-07T03:44:23.815845",
-            "updated_at": "2026-12-07T03:44:23.81669",
+            "auth_token": "HDPb9GejVXDawlU/ywjCJUveW/w=",
+            "created_at": "2026-12-07T20:23:10.315991",
+            "rotated_at": "2026-12-07T20:23:10.314841",
+            "updated_at": "2026-12-07T20:23:10.315991",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "AOqGoJzNmDuyWiygLHz8yZ+wpNc=",
+            "prev_auth_token": "HDPb9GejVXDawlU/ywjCJUveW/w=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -328,7 +328,7 @@
   ],
   "recorded_from": {
     "case": "aa8e6caee566ea0d200b630228aad0a77a8e478e09de3df2ef9ebc06161b29ec",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

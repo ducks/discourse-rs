@@ -2,8 +2,8 @@
   "name": "category_activity_rollups_initial",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T04:57:39.791272",
-  "transaction_started_at": "2026-12-07T04:57:38.931644",
+  "started_at": "2026-12-07T21:59:01.174546",
+  "transaction_started_at": "2026-12-07T21:59:00.26945",
   "responses": [],
   "changes": {
     "category_activity_daily_rollups": {
@@ -19,15 +19,6 @@
         },
         {
           "id": 5,
-          "date": "2026-11-03",
-          "posts": 2,
-          "topics": 2,
-          "page_views": 0,
-          "category_id": 4,
-          "likely_crawler_page_views": 0
-        },
-        {
-          "id": 6,
           "date": "2026-12-07",
           "posts": 7,
           "topics": 3,
@@ -36,7 +27,7 @@
           "likely_crawler_page_views": 0
         },
         {
-          "id": 7,
+          "id": 6,
           "date": "2026-11-03",
           "posts": 4,
           "topics": 3,
@@ -45,7 +36,7 @@
           "likely_crawler_page_views": 0
         },
         {
-          "id": 8,
+          "id": 7,
           "date": "2026-11-03",
           "posts": 1,
           "topics": 1,
@@ -54,12 +45,21 @@
           "likely_crawler_page_views": 0
         },
         {
-          "id": 9,
+          "id": 8,
           "date": "2026-12-07",
           "posts": 2,
           "topics": 2,
           "page_views": 0,
           "category_id": 34,
+          "likely_crawler_page_views": 0
+        },
+        {
+          "id": 9,
+          "date": "2026-11-03",
+          "posts": 2,
+          "topics": 2,
+          "page_views": 0,
+          "category_id": 4,
           "likely_crawler_page_views": 0
         }
       ],
@@ -83,7 +83,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "c8ee989baff3cbb777d7eed29e77d789eb446387a34531cb567542089306cc51",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

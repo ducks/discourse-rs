@@ -1,7 +1,7 @@
 {
   "request": "GET /notifications.json?limit=2&offset=1 as=user1",
   "source": "http://127.0.0.1:3042",
-  "recorded_at": "2026-12-07T06:39:03.507111599+00:00",
+  "recorded_at": "2026-12-08T02:04:55.837072975+00:00",
   "status": 400,
   "content_type": "application/json; charset=utf-8",
   "body": "{\"errors\":[\"You supplied invalid parameters to the request: offset\"],\"error_type\":\"invalid_parameters\"}"

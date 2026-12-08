@@ -11,8 +11,8 @@
       "path": "/chat/api/channels/2/threads/1/messages.json"
     }
   ],
-  "started_at": "2026-12-07T03:46:45.84263",
-  "transaction_started_at": "2026-12-07T03:46:44.67665",
+  "started_at": "2026-12-07T20:25:37.714986",
+  "transaction_started_at": "2026-12-07T20:25:36.858429",
   "responses": [
     {
       "status": 200,
@@ -35,7 +35,7 @@
             "thread_title_prompt_seen": false
           },
           "preview": {
-            "last_reply_created_at": "2026-12-07T03:11:44Z",
+            "last_reply_created_at": "2026-12-07T19:50:36Z",
             "last_reply_excerpt": "thread reply two",
             "last_reply_id": 3,
             "participant_count": 3,
@@ -73,7 +73,7 @@
             "id": 1,
             "message": "Hello **world**",
             "cooked": "<p>Hello <strong>world</strong></p>",
-            "created_at": "2026-12-07T02:56:44.676Z",
+            "created_at": "2026-12-07T19:35:36.858Z",
             "excerpt": "Hello world",
             "chat_channel_id": 2,
             "deleted_at": null,
@@ -98,7 +98,7 @@
             "id": 1,
             "message": "Hello **world**",
             "cooked": "<p>Hello <strong>world</strong></p>",
-            "created_at": "2026-12-07T02:56:44Z",
+            "created_at": "2026-12-07T19:35:36Z",
             "excerpt": "Hello world",
             "thread_id": 1,
             "chat_channel_id": 2,
@@ -137,7 +137,7 @@
               },
               "reply_count": 2,
               "preview": {
-                "last_reply_created_at": "2026-12-07T03:11:44Z",
+                "last_reply_created_at": "2026-12-07T19:50:36Z",
                 "last_reply_excerpt": "thread reply two",
                 "last_reply_id": 3,
                 "reply_count": 2,
@@ -161,7 +161,7 @@
             "id": 2,
             "message": "@user0 hi back",
             "cooked": "<p><a class=\"mention\" href=\"/u/user0\">@user0</a> hi back</p>",
-            "created_at": "2026-12-07T03:06:44Z",
+            "created_at": "2026-12-07T19:45:36Z",
             "excerpt": "@user0 hi back",
             "thread_id": 1,
             "chat_channel_id": 2,
@@ -215,7 +215,7 @@
             "id": 3,
             "message": "thread reply two",
             "cooked": "<p>thread reply two</p>",
-            "created_at": "2026-12-07T03:11:44Z",
+            "created_at": "2026-12-07T19:50:36Z",
             "excerpt": "thread reply two",
             "thread_id": 1,
             "chat_channel_id": 2,
@@ -270,29 +270,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "mLsydsVVLHv3N0oZpVcgwg3rxsw=",
-            "created_at": "2026-12-07T03:46:45.312079",
-            "rotated_at": "2026-12-07T03:46:45.311154",
-            "updated_at": "2026-12-07T03:46:45.312079",
+            "auth_token": "sN/iWy6E0ysfmGXMSCmlA8lyWv8=",
+            "created_at": "2026-12-07T20:25:37.204911",
+            "rotated_at": "2026-12-07T20:25:37.20399",
+            "updated_at": "2026-12-07T20:25:37.204911",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "mLsydsVVLHv3N0oZpVcgwg3rxsw=",
+            "prev_auth_token": "sN/iWy6E0ysfmGXMSCmlA8lyWv8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T03:46:45.851421",
+            "seen_at": "2026-12-07T20:25:37.726134",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "mLsydsVVLHv3N0oZpVcgwg3rxsw=",
-            "created_at": "2026-12-07T03:46:45.312079",
-            "rotated_at": "2026-12-07T03:46:45.311154",
-            "updated_at": "2026-12-07T03:46:45.312079",
+            "auth_token": "sN/iWy6E0ysfmGXMSCmlA8lyWv8=",
+            "created_at": "2026-12-07T20:25:37.204911",
+            "rotated_at": "2026-12-07T20:25:37.20399",
+            "updated_at": "2026-12-07T20:25:37.204911",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "mLsydsVVLHv3N0oZpVcgwg3rxsw=",
+            "prev_auth_token": "sN/iWy6E0ysfmGXMSCmlA8lyWv8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -320,7 +320,7 @@
   ],
   "recorded_from": {
     "case": "ed76ba68da85a6473d2600f1f772a5f6ca803e5a43ef7641c62c8c7979730787",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

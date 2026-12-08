@@ -11,8 +11,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T02:47:14.842809",
-  "transaction_started_at": "2026-12-07T02:47:13.945933",
+  "started_at": "2026-12-07T19:41:16.413988",
+  "transaction_started_at": "2026-12-07T19:41:15.542351",
   "responses": [
     {
       "status": 200,
@@ -70,7 +70,7 @@
             "listable": true,
             "created_at": "2026-11-03T05:07:09.869719",
             "show_posts": true,
-            "updated_at": "2026-12-07T02:37:12.025545",
+            "updated_at": "2026-12-07T19:35:26.609274",
             "allow_title": false,
             "auto_revoke": true,
             "description": null,
@@ -94,7 +94,7 @@
             "listable": true,
             "created_at": "2026-11-03T05:07:09.869719",
             "show_posts": true,
-            "updated_at": "2026-12-07T02:47:14.861944",
+            "updated_at": "2026-12-07T19:41:16.433874",
             "allow_title": false,
             "auto_revoke": true,
             "description": "Custom welcome",
@@ -120,29 +120,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "6a2mPCfJzOl8+yqdno/fjU8r1Ag=",
-            "created_at": "2026-12-07T02:47:14.303772",
-            "rotated_at": "2026-12-07T02:47:14.302775",
-            "updated_at": "2026-12-07T02:47:14.303772",
+            "auth_token": "DkKRPI1cnrus6MckhPXsgTdSrZc=",
+            "created_at": "2026-12-07T19:41:15.882547",
+            "rotated_at": "2026-12-07T19:41:15.881507",
+            "updated_at": "2026-12-07T19:41:15.882547",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "6a2mPCfJzOl8+yqdno/fjU8r1Ag=",
+            "prev_auth_token": "DkKRPI1cnrus6MckhPXsgTdSrZc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T02:47:14.850158",
+            "seen_at": "2026-12-07T19:41:16.422716",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "6a2mPCfJzOl8+yqdno/fjU8r1Ag=",
-            "created_at": "2026-12-07T02:47:14.303772",
-            "rotated_at": "2026-12-07T02:47:14.302775",
-            "updated_at": "2026-12-07T02:47:14.303772",
+            "auth_token": "DkKRPI1cnrus6MckhPXsgTdSrZc=",
+            "created_at": "2026-12-07T19:41:15.882547",
+            "rotated_at": "2026-12-07T19:41:15.881507",
+            "updated_at": "2026-12-07T19:41:15.882547",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "6a2mPCfJzOl8+yqdno/fjU8r1Ag=",
+            "prev_auth_token": "DkKRPI1cnrus6MckhPXsgTdSrZc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -163,10 +163,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T02:47:14.865671",
+          "created_at": "2026-12-07T19:41:16.439321",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T02:47:14.865671",
+          "updated_at": "2026-12-07T19:41:16.439321",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -184,14 +184,13 @@
     "user_histories": 75
   },
   "setup": [
-    "DELETE FROM user_badges WHERE id > 18",
-    "UPDATE badges SET grant_count = 0 WHERE id = 40",
-    "UPDATE user_stats SET distinct_badge_count = 3 WHERE user_id = 2",
-    "UPDATE user_badges SET featured_rank = CASE id WHEN 3 THEN 4 WHEN 16 THEN 3 WHEN 17 THEN 2 WHEN 18 THEN 3 END WHERE id IN (3, 16, 17, 18)"
+    "DELETE FROM user_badges WHERE user_id = 2 AND badge_id = 40",
+    "UPDATE badges SET grant_count = (SELECT count(*) FROM user_badges WHERE badge_id = 40) WHERE id = 40",
+    "UPDATE user_stats SET distinct_badge_count = (SELECT count(DISTINCT badge_id) FROM user_badges WHERE user_id = 2) WHERE user_id = 2"
   ],
   "recorded_from": {
-    "case": "997fcf393fdd1c1d94643bc5d310a3894df5e059788542aaa81efb45a6da14cc",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "case": "ec79cbb83270b0f63180ae6f6e60757b469d880ad21a7871057167a95b48575e",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

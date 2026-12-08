@@ -2,8 +2,8 @@
   "name": "shelved_process_no_timing",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T05:13:29.177662",
-  "transaction_started_at": "2026-12-07T05:13:22.900036",
+  "started_at": "2026-12-07T22:01:56.369806",
+  "transaction_started_at": "2026-12-07T22:01:55.646963",
   "responses": [],
   "changes": {
     "do_not_disturb_timings": {
@@ -11,10 +11,10 @@
       "deleted": [
         {
           "id": 1,
-          "ends_at": "2026-12-07T05:03:22.900036",
+          "ends_at": "2026-12-07T21:51:55.646963",
           "user_id": 4,
           "scheduled": false,
-          "starts_at": "2026-12-07T03:13:22.900036"
+          "starts_at": "2026-12-07T20:01:55.646963"
         }
       ],
       "updated": []
@@ -36,7 +36,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "59a8161d39a2b1ab7683ba07238c206344f5d434d41717b41e8b1d19b411f64a",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

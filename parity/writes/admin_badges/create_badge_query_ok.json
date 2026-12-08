@@ -16,8 +16,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T02:46:09.289574",
-  "transaction_started_at": "2026-12-07T02:46:08.197065",
+  "started_at": "2026-12-07T19:40:08.608457",
+  "transaction_started_at": "2026-12-07T19:40:07.453699",
   "responses": [
     {
       "status": 200,
@@ -69,9 +69,9 @@
           "enabled": true,
           "trigger": 0,
           "listable": true,
-          "created_at": "2026-12-07T02:46:09.307927",
+          "created_at": "2026-12-07T19:40:08.629368",
           "show_posts": true,
-          "updated_at": "2026-12-07T02:46:09.307927",
+          "updated_at": "2026-12-07T19:40:08.629368",
           "allow_title": false,
           "auto_revoke": false,
           "description": null,
@@ -98,29 +98,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "axnMyz3MFBQc56Od4ldAdrtP1YQ=",
-            "created_at": "2026-12-07T02:46:08.54306",
-            "rotated_at": "2026-12-07T02:46:08.541946",
-            "updated_at": "2026-12-07T02:46:08.54306",
+            "auth_token": "HMfJrB//4w2sOonMKJ80evJELK8=",
+            "created_at": "2026-12-07T19:40:07.839812",
+            "rotated_at": "2026-12-07T19:40:07.838784",
+            "updated_at": "2026-12-07T19:40:07.839812",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "axnMyz3MFBQc56Od4ldAdrtP1YQ=",
+            "prev_auth_token": "HMfJrB//4w2sOonMKJ80evJELK8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T02:46:09.296311",
+            "seen_at": "2026-12-07T19:40:08.618447",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "axnMyz3MFBQc56Od4ldAdrtP1YQ=",
-            "created_at": "2026-12-07T02:46:08.54306",
-            "rotated_at": "2026-12-07T02:46:08.541946",
-            "updated_at": "2026-12-07T02:46:08.54306",
+            "auth_token": "HMfJrB//4w2sOonMKJ80evJELK8=",
+            "created_at": "2026-12-07T19:40:07.839812",
+            "rotated_at": "2026-12-07T19:40:07.838784",
+            "updated_at": "2026-12-07T19:40:07.839812",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "axnMyz3MFBQc56Od4ldAdrtP1YQ=",
+            "prev_auth_token": "HMfJrB//4w2sOonMKJ80evJELK8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -141,10 +141,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T02:46:09.313281",
+          "created_at": "2026-12-07T19:40:08.634316",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T02:46:09.313281",
+          "updated_at": "2026-12-07T19:40:08.634316",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -166,14 +166,13 @@
     "enable_badge_sql": true
   },
   "setup": [
-    "DELETE FROM user_badges WHERE id > 18",
-    "UPDATE badges SET grant_count = 0 WHERE id = 40",
-    "UPDATE user_stats SET distinct_badge_count = 3 WHERE user_id = 2",
-    "UPDATE user_badges SET featured_rank = CASE id WHEN 3 THEN 4 WHEN 16 THEN 3 WHEN 17 THEN 2 WHEN 18 THEN 3 END WHERE id IN (3, 16, 17, 18)"
+    "DELETE FROM user_badges WHERE user_id = 2 AND badge_id = 40",
+    "UPDATE badges SET grant_count = (SELECT count(*) FROM user_badges WHERE badge_id = 40) WHERE id = 40",
+    "UPDATE user_stats SET distinct_badge_count = (SELECT count(DISTINCT badge_id) FROM user_badges WHERE user_id = 2) WHERE user_id = 2"
   ],
   "recorded_from": {
-    "case": "e93004835c18f1df7788e793153951d046ccd7ae9ade8fd2e5b1b771c599d71b",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "case": "c5bcc96883d49ea9d433e5a1d2db2be398297ddb0a06a3482f0f0bf1f786225a",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

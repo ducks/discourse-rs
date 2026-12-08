@@ -11,8 +11,8 @@
       "path": "/notifications.json?recent=true&silent=true"
     }
   ],
-  "started_at": "2026-12-07T04:19:21.865176",
-  "transaction_started_at": "2026-12-07T04:19:21.019679",
+  "started_at": "2026-12-07T20:53:54.173308",
+  "transaction_started_at": "2026-12-07T20:53:53.358362",
   "responses": [
     {
       "status": 200,
@@ -24,7 +24,7 @@
             "notification_type": 12,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-12-07T02:37:12.095Z",
+            "created_at": "2026-12-07T19:35:26.781Z",
             "post_number": null,
             "topic_id": null,
             "slug": null,
@@ -42,25 +42,7 @@
             "notification_type": 12,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-12-07T02:37:12.009Z",
-            "post_number": null,
-            "topic_id": null,
-            "slug": null,
-            "data": {
-              "badge_id": 5,
-              "badge_name": "Welcome",
-              "badge_slug": "welcome",
-              "badge_title": false,
-              "username": "user0"
-            }
-          },
-          {
-            "id": 29,
-            "user_id": 2,
-            "notification_type": 12,
-            "read": false,
-            "high_priority": false,
-            "created_at": "2026-12-07T02:37:11.899Z",
+            "created_at": "2026-12-07T19:35:26.656Z",
             "post_number": null,
             "topic_id": null,
             "slug": null,
@@ -73,13 +55,31 @@
             }
           },
           {
+            "id": 29,
+            "user_id": 2,
+            "notification_type": 12,
+            "read": false,
+            "high_priority": false,
+            "created_at": "2026-12-07T19:35:26.588Z",
+            "post_number": null,
+            "topic_id": null,
+            "slug": null,
+            "data": {
+              "badge_id": 5,
+              "badge_name": "Welcome",
+              "badge_slug": "welcome",
+              "badge_title": false,
+              "username": "user0"
+            }
+          },
+          {
             "fancy_title": "Parity fixture: PM user1 to user0",
             "id": 20,
             "user_id": 2,
             "notification_type": 6,
             "read": false,
             "high_priority": true,
-            "created_at": "2026-12-07T02:37:04.669Z",
+            "created_at": "2026-12-07T19:35:08.253Z",
             "post_number": 1,
             "topic_id": 42,
             "slug": "parity-fixture-pm-user1-to-user0",
@@ -94,34 +94,13 @@
             }
           },
           {
-            "fancy_title": "Parity fixture: liked and archived",
-            "id": 19,
-            "user_id": 2,
-            "notification_type": 5,
-            "read": false,
-            "high_priority": false,
-            "created_at": "2026-12-07T02:37:00.050Z",
-            "post_number": 1,
-            "topic_id": 41,
-            "slug": "parity-fixture-liked-and-archived",
-            "data": {
-              "topic_title": "Parity fixture: liked and archived",
-              "original_post_id": 46,
-              "original_post_type": 1,
-              "original_username": "user1",
-              "revision_number": null,
-              "display_username": "user1",
-              "display_name": "User0"
-            }
-          },
-          {
             "fancy_title": "Parity fixture: replies and posters",
-            "id": 17,
+            "id": 19,
             "user_id": 2,
             "notification_type": 2,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-12-07T02:36:59.186Z",
+            "created_at": "2026-12-07T19:35:02.284Z",
             "post_number": 2,
             "topic_id": 35,
             "slug": "parity-fixture-replies-and-posters",
@@ -133,6 +112,27 @@
               "revision_number": null,
               "display_username": "3 replies",
               "display_name": "User1"
+            }
+          },
+          {
+            "fancy_title": "Parity fixture: liked and archived",
+            "id": 16,
+            "user_id": 2,
+            "notification_type": 5,
+            "read": false,
+            "high_priority": false,
+            "created_at": "2026-12-07T19:34:57.046Z",
+            "post_number": 1,
+            "topic_id": 41,
+            "slug": "parity-fixture-liked-and-archived",
+            "data": {
+              "topic_title": "Parity fixture: liked and archived",
+              "original_post_id": 46,
+              "original_post_type": 1,
+              "original_username": "user1",
+              "revision_number": null,
+              "display_username": "user1",
+              "display_name": "User0"
             }
           }
         ],
@@ -150,7 +150,7 @@
             "notification_type": 6,
             "read": false,
             "high_priority": true,
-            "created_at": "2026-12-07T02:37:04.669Z",
+            "created_at": "2026-12-07T19:35:08.253Z",
             "post_number": 1,
             "topic_id": 42,
             "slug": "parity-fixture-pm-user1-to-user0",
@@ -170,7 +170,7 @@
             "notification_type": 12,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-12-07T02:37:12.095Z",
+            "created_at": "2026-12-07T19:35:26.781Z",
             "post_number": null,
             "topic_id": null,
             "slug": null,
@@ -188,25 +188,7 @@
             "notification_type": 12,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-12-07T02:37:12.009Z",
-            "post_number": null,
-            "topic_id": null,
-            "slug": null,
-            "data": {
-              "badge_id": 5,
-              "badge_name": "Welcome",
-              "badge_slug": "welcome",
-              "badge_title": false,
-              "username": "user0"
-            }
-          },
-          {
-            "id": 29,
-            "user_id": 2,
-            "notification_type": 12,
-            "read": false,
-            "high_priority": false,
-            "created_at": "2026-12-07T02:37:11.899Z",
+            "created_at": "2026-12-07T19:35:26.656Z",
             "post_number": null,
             "topic_id": null,
             "slug": null,
@@ -219,13 +201,31 @@
             }
           },
           {
+            "id": 29,
+            "user_id": 2,
+            "notification_type": 12,
+            "read": false,
+            "high_priority": false,
+            "created_at": "2026-12-07T19:35:26.588Z",
+            "post_number": null,
+            "topic_id": null,
+            "slug": null,
+            "data": {
+              "badge_id": 5,
+              "badge_name": "Welcome",
+              "badge_slug": "welcome",
+              "badge_title": false,
+              "username": "user0"
+            }
+          },
+          {
             "fancy_title": "Parity fixture: replies and posters",
-            "id": 17,
+            "id": 19,
             "user_id": 2,
             "notification_type": 2,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-12-07T02:36:59.186Z",
+            "created_at": "2026-12-07T19:35:02.284Z",
             "post_number": 2,
             "topic_id": 35,
             "slug": "parity-fixture-replies-and-posters",
@@ -241,12 +241,12 @@
           },
           {
             "fancy_title": "Parity fixture: liked and archived",
-            "id": 19,
+            "id": 16,
             "user_id": 2,
             "notification_type": 5,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-12-07T02:37:00.050Z",
+            "created_at": "2026-12-07T19:34:57.046Z",
             "post_number": 1,
             "topic_id": 41,
             "slug": "parity-fixture-liked-and-archived",
@@ -276,29 +276,29 @@
             "seen_at": null,
             "user_id": 2,
             "client_ip": "127.0.0.1",
-            "auth_token": "v7TP6CyoIQIUxKdQhBDg9mPDgcI=",
-            "created_at": "2026-12-07T04:19:21.357625",
-            "rotated_at": "2026-12-07T04:19:21.35675",
-            "updated_at": "2026-12-07T04:19:21.357625",
+            "auth_token": "93Wgs1kz3heONAZ1QLqCgAHIOI8=",
+            "created_at": "2026-12-07T20:53:53.68516",
+            "rotated_at": "2026-12-07T20:53:53.684365",
+            "updated_at": "2026-12-07T20:53:53.68516",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "v7TP6CyoIQIUxKdQhBDg9mPDgcI=",
+            "prev_auth_token": "93Wgs1kz3heONAZ1QLqCgAHIOI8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T04:19:21.872462",
+            "seen_at": "2026-12-07T20:53:54.181462",
             "user_id": 2,
             "client_ip": "127.0.0.1",
-            "auth_token": "v7TP6CyoIQIUxKdQhBDg9mPDgcI=",
-            "created_at": "2026-12-07T04:19:21.357625",
-            "rotated_at": "2026-12-07T04:19:21.35675",
-            "updated_at": "2026-12-07T04:19:21.357625",
+            "auth_token": "93Wgs1kz3heONAZ1QLqCgAHIOI8=",
+            "created_at": "2026-12-07T20:53:53.68516",
+            "rotated_at": "2026-12-07T20:53:53.684365",
+            "updated_at": "2026-12-07T20:53:53.68516",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "v7TP6CyoIQIUxKdQhBDg9mPDgcI=",
+            "prev_auth_token": "93Wgs1kz3heONAZ1QLqCgAHIOI8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -315,7 +315,7 @@
   ],
   "recorded_from": {
     "case": "bba252e435ad10d0f563efe80eb29f64111eb59a0ff7fd4cd04d2fd973e29ab0",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }
