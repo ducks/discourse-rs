@@ -14,8 +14,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T06:09:41.21646",
-  "transaction_started_at": "2026-12-07T06:09:40.377025",
+  "started_at": "2026-12-08T01:42:02.339942",
+  "transaction_started_at": "2026-12-08T01:42:01.566175",
   "responses": [
     {
       "status": 200,
@@ -30,15 +30,15 @@
         {
           "id": 1,
           "name": "read",
-          "created_at": "2026-12-07T06:09:41.238571",
-          "updated_at": "2026-12-07T06:09:41.238571",
+          "created_at": "2026-12-08T01:42:02.360813",
+          "updated_at": "2026-12-08T01:42:02.360813",
           "user_api_key_client_id": 1
         },
         {
           "id": 2,
           "name": "write",
-          "created_at": "2026-12-07T06:09:41.240804",
-          "updated_at": "2026-12-07T06:09:41.240804",
+          "created_at": "2026-12-08T01:42:02.362199",
+          "updated_at": "2026-12-08T01:42:02.362199",
           "user_api_key_client_id": 1
         }
       ],
@@ -50,9 +50,9 @@
         {
           "id": 1,
           "client_id": "registered-app",
-          "created_at": "2026-12-07T06:09:41.232912",
+          "created_at": "2026-12-08T01:42:02.356712",
           "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqwmoi0ReR8abVU8G09ok\n3v/02ZaCQStHEzr8b4Wx6vTbOutpe7EoVL2O8OEeo49fpUJbTmmRsgJV7rm1rQVP\nVBQNGKHkpYLI+N24IyPyocJjZCsDdif7Fl2uVB8c1ASrI3PLb7PFV4Se1T3sgE7X\nB0ToQHK5gr/+1VCi0yW07GnZhXdmXZFuZNyGasalwxIcxwQtIVmWGriU80qNSsIV\nHI+phkrECrIa7V+qlqAUNb/XfGYQiiJYHSxkWsq29ZrSElF6P7+HwP5fVFBgnTQA\n9CspTQ6y6FmB4XqHeeFw1Nw2S4UGwEVCztVWdw2M0xOAYS//J9QES++Bkp3NDfMA\newIDAQAB\n-----END PUBLIC KEY-----\n",
-          "updated_at": "2026-12-07T06:09:41.232912",
+          "updated_at": "2026-12-08T01:42:02.356712",
           "auth_redirect": "https://app.example.com/auth",
           "application_name": "Registered App"
         }
@@ -71,7 +71,7 @@
   },
   "recorded_from": {
     "case": "5a50d334aaf5196d7065e38028facc4f808107aac58b7cda4d4f1b7ba048e764",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

@@ -2,8 +2,8 @@
   "name": "tags_cleanup",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T05:14:02.954583",
-  "transaction_started_at": "2026-12-07T05:13:57.200349",
+  "started_at": "2026-12-07T22:02:00.950392",
+  "transaction_started_at": "2026-12-07T22:02:00.183881",
   "responses": [],
   "changes": {
     "tag_users": {
@@ -13,8 +13,8 @@
           "id": 1,
           "tag_id": 9501,
           "user_id": 3,
-          "created_at": "2026-12-07T05:13:57.200349",
-          "updated_at": "2026-12-07T05:13:57.200349",
+          "created_at": "2026-12-07T22:02:00.183881",
+          "updated_at": "2026-12-07T22:02:00.183881",
           "notification_level": 3
         }
       ],
@@ -28,8 +28,8 @@
           "name": "stale",
           "slug": "",
           "locale": null,
-          "created_at": "2026-12-06T05:13:57.200349",
-          "updated_at": "2026-12-06T05:13:57.200349",
+          "created_at": "2026-12-06T22:02:00.183881",
+          "updated_at": "2026-12-06T22:02:00.183881",
           "description": null,
           "target_tag_id": null,
           "pm_topic_count": 0,
@@ -43,8 +43,8 @@
           "name": "abandoned",
           "slug": "",
           "locale": null,
-          "created_at": "2026-12-06T05:13:57.200349",
-          "updated_at": "2026-12-06T05:13:57.200349",
+          "created_at": "2026-12-06T22:02:00.183881",
+          "updated_at": "2026-12-06T22:02:00.183881",
           "description": null,
           "target_tag_id": null,
           "pm_topic_count": 0,
@@ -63,8 +63,8 @@
           "id": 5,
           "tag_id": 9504,
           "topic_id": 40,
-          "created_at": "2026-12-07T05:13:57.200349",
-          "updated_at": "2026-12-07T05:13:57.200349"
+          "created_at": "2026-12-07T22:02:00.183881",
+          "updated_at": "2026-12-07T22:02:00.183881"
         }
       ],
       "updated": []
@@ -82,10 +82,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T05:14:02.964695",
+          "created_at": "2026-12-07T22:02:00.95339",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T05:14:02.964695",
+          "updated_at": "2026-12-07T22:02:00.95339",
           "category_id": null,
           "custom_type": "deleted_unused_tags",
           "reviewable_id": null,
@@ -121,7 +121,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "56819b892a23a808dd8cb83bd7974a406786669c7da3ca472e72f96e5e8ea0a0",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

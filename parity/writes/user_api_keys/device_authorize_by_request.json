@@ -32,16 +32,16 @@
       }
     }
   ],
-  "started_at": "2026-12-07T06:10:14.710943",
-  "transaction_started_at": "2026-12-07T06:10:13.712113",
+  "started_at": "2026-12-08T01:42:33.447807",
+  "transaction_started_at": "2026-12-08T01:42:32.554516",
   "responses": [
     {
       "status": 200,
       "body": {
-        "device_code": "0ec391a16e6a06f24cafdc10a8ad9907e9b4feac39802dec039e2f9f903046cf",
-        "user_code": "937D-UAXX",
+        "device_code": "54698c86697d36901de6146c3a1c3288cf60ec83796c9e583b4bd92cfaea070b",
+        "user_code": "5GAX-2Q8F",
         "verification_uri": "http://localhost:3042/user-api-key/activate",
-        "verification_uri_with_request": "http://localhost:3042/user-api-key/activate?request=ieW_9C9y",
+        "verification_uri_with_request": "http://localhost:3042/user-api-key/activate?request=lEIsFTTs",
         "expires_in": 600,
         "interval": 5
       }
@@ -57,7 +57,7 @@
       "status": 200,
       "body": {
         "status": "authorized",
-        "payload": "hQuVQjJIV2h5bAAa3QJztoOVGal3+zHjG9KODznFSxv3O49PDG+f0VGOWYCo\n2UaK75O1KC4n/XzaFkCCNhgMC3BkfjrBzAGbYgP/4XbxS/+2uuoPmkw1+sCd\nIYOBPHZC5CvaG6Q6hDmhkAuhmFbP90TKoPZDnCU6xkgLotnj987EiYDRoOCX\nyjmZUgPVo566V5kjgbZQVfvpSkSK+fnzTLUSnr9O3nixdFzUQG8cY2OqOVD/\nLgoQobtNgwRxjZy6/RBjYaLukV33bZ2OvcypH+08Otr799QH9u9eAg2glbOb\nvpPQQejAHPJRAqx9D31BsbQuW9ohu70oxSb3s4oxMQ==\n"
+        "payload": "RxDxIn2AouFlEepTleuXiT61B6MBfvUfi0YmU1RnNjzQyzIMLdtrffwGgoe/\nS5cg5L+3oGrxr+TMI2BZiM+pwx2V8/D8xaH77dDnBmRLBKvGElRoxudzMsGT\nA0kU+22mhVa99u5RYGVWekBfW5sRf6vpNG8HTO24+nJLkAAPvdAHPKyh3x6K\nWWEGx20wcDD99AwKJgmFLte7kgyCiXJUoDGvYFDsBwY3zitAApsS/h0qbMlt\nkZ6Rm4h14lFiS2PHGyYsXmgunPHgPyyFz/Q7cfM2QE4ji5BX0paayHYaqM91\nnqDaasQHJ9I+tl5VBhLt1T30GnlovDah9O1ZMQC84g==\n"
       }
     }
   ],
@@ -67,9 +67,9 @@
         {
           "id": 1,
           "client_id": "device-app",
-          "created_at": "2026-12-07T06:10:14.755216",
+          "created_at": "2026-12-08T01:42:33.491204",
           "public_key": null,
-          "updated_at": "2026-12-07T06:10:14.755216",
+          "updated_at": "2026-12-08T01:42:33.491204",
           "auth_redirect": null,
           "application_name": "Device App"
         }
@@ -82,16 +82,16 @@
         {
           "id": 1,
           "name": "read",
-          "created_at": "2026-12-07T06:10:14.759627",
-          "updated_at": "2026-12-07T06:10:14.759627",
+          "created_at": "2026-12-08T01:42:33.495376",
+          "updated_at": "2026-12-08T01:42:33.495376",
           "user_api_key_id": 1,
           "allowed_parameters": null
         },
         {
           "id": 2,
           "name": "write",
-          "created_at": "2026-12-07T06:10:14.760898",
-          "updated_at": "2026-12-07T06:10:14.760898",
+          "created_at": "2026-12-08T01:42:33.49664",
+          "updated_at": "2026-12-08T01:42:33.49664",
           "user_api_key_id": 1,
           "allowed_parameters": null
         }
@@ -104,14 +104,14 @@
         {
           "id": 1,
           "user_id": 3,
-          "key_hash": "0a7975d2d9d0916f28bc5dc7a7c90ea86f78d9c7f23b8e808bad1fa2ce1a163e",
+          "key_hash": "b0f2ef8e5f52aa2d1f2393036c2a3f0da156be920395628c3edbfc922ae409c8",
           "push_url": "https://push.example.com/d",
           "client_id": null,
-          "created_at": "2026-12-07T06:10:14.758361",
-          "expires_at": "2026-12-07T07:10:14.724977",
+          "created_at": "2026-12-08T01:42:33.49418",
+          "expires_at": "2026-12-08T02:42:33.461732",
           "revoked_at": null,
-          "updated_at": "2026-12-07T06:10:14.758361",
-          "last_used_at": "2026-12-07T06:10:13.712113",
+          "updated_at": "2026-12-08T01:42:33.49418",
+          "last_used_at": "2026-12-08T01:42:32.554516",
           "application_name": null,
           "user_api_key_client_id": 1
         }
@@ -129,29 +129,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "oc6XqKHXCMdyDbuas4y/fR0GXYA=",
-            "created_at": "2026-12-07T06:10:14.146456",
-            "rotated_at": "2026-12-07T06:10:14.145318",
-            "updated_at": "2026-12-07T06:10:14.146456",
+            "auth_token": "x6esaOTXL9PGcZD3STM9mFNLx2U=",
+            "created_at": "2026-12-08T01:42:32.951044",
+            "rotated_at": "2026-12-08T01:42:32.950207",
+            "updated_at": "2026-12-08T01:42:32.951044",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "oc6XqKHXCMdyDbuas4y/fR0GXYA=",
+            "prev_auth_token": "x6esaOTXL9PGcZD3STM9mFNLx2U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T06:10:14.718975",
+            "seen_at": "2026-12-08T01:42:33.455715",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "oc6XqKHXCMdyDbuas4y/fR0GXYA=",
-            "created_at": "2026-12-07T06:10:14.146456",
-            "rotated_at": "2026-12-07T06:10:14.145318",
-            "updated_at": "2026-12-07T06:10:14.146456",
+            "auth_token": "x6esaOTXL9PGcZD3STM9mFNLx2U=",
+            "created_at": "2026-12-08T01:42:32.951044",
+            "rotated_at": "2026-12-08T01:42:32.950207",
+            "updated_at": "2026-12-08T01:42:32.951044",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "oc6XqKHXCMdyDbuas4y/fR0GXYA=",
+            "prev_auth_token": "x6esaOTXL9PGcZD3STM9mFNLx2U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -168,7 +168,7 @@
   },
   "recorded_from": {
     "case": "8d42d53b176d29c14ec83390c104352f3a951fef1fd0b6fd9ef850c8a1d89bd2",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

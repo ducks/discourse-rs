@@ -60,19 +60,16 @@
 #      rails` as root): while a new gem is missing it restarts in a loop,
 #      and its finish script's `pkill -f pitchfork` kills the pitchfork
 #      gem's native build.
-#   4. Give discourse_development the en_US.UTF-8 collation (dv's
-#      PostgreSQL 18 images use the builtin C.UTF-8): pg_dump it, then
-#      `createdb --template=template0 --locale-provider=libc
-#      --locale=en_US.UTF-8 discourse_development` and restore.
-#   5. Start rails (`sv up rails`) and let the scheduler's first pass
-#      finish before the fixtures: onceoff_logs has its rows, the
-#      Uncategorized category is gone and the badges are granted (11 on
-#      rs-parity-20261130). The fixtures' notification ids follow its badge
-#      notifications.
-#      With Sidekiq running, run scripts/fixtures/topics.rb, messages.rb,
-#      bookmarks.rb and reference_state.rb in that order (`dv copy <f>
-#      <agent>:/tmp/f.rb`, `dv run --name <agent> -- bin/rails runner
-#      /tmp/f.rb`). This script applies parity/reference.env afterwards.
+#   4. Before Rails starts again, `pg_dump -Fc -f /tmp/dev.dump
+#      discourse_development` in the agent, and keep the dump: it is the
+#      migrated state every build of the reference starts from.
+#   5. `scripts/build-reference <agent> /tmp/dev.dump`: it recreates
+#      discourse_development with the en_US.UTF-8 collation (dv's
+#      PostgreSQL 18 images use the builtin C.UTF-8) from the dump, runs
+#      the scheduler's first run (scripts/fixtures/first_pass.rb) and the
+#      fixture passes with no Sidekiq, the jobs each enqueues one at a time
+#      after it, and applies parity/reference.env. Building twice gives
+#      the same seed.
 #
 # Then run this with the agent's commit as --ref (the default origin/main
 # has usually moved on by then; the check says how far). Afterwards: `make

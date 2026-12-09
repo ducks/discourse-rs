@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T06:30:53.227732",
-  "transaction_started_at": "2026-12-07T06:30:52.345577",
+  "started_at": "2026-12-08T01:56:21.154563",
+  "transaction_started_at": "2026-12-08T01:56:20.049197",
   "responses": [
     {
       "status": 200,
@@ -25,8 +25,8 @@
         {
           "id": 1,
           "topic_id": 35,
-          "created_at": "2026-12-07T06:30:52.345577",
-          "updated_at": "2026-12-07T06:30:52.345577",
+          "created_at": "2026-12-08T01:56:20.049197",
+          "updated_at": "2026-12-08T01:56:20.049197",
           "answer_post_id": null,
           "topic_timer_id": null,
           "accepter_user_id": null
@@ -39,8 +39,8 @@
       "deleted": [
         {
           "id": 1,
-          "created_at": "2026-12-07T06:30:52.345577",
-          "updated_at": "2026-12-07T06:30:52.345577",
+          "created_at": "2026-12-08T01:56:20.049197",
+          "updated_at": "2026-12-08T01:56:20.049197",
           "answer_post_id": 36,
           "solved_topic_id": 1,
           "accepter_user_id": 2
@@ -58,29 +58,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "c5mdR0ztbxfp1x59DweLYENMiKc=",
-            "created_at": "2026-12-07T06:30:52.730925",
-            "rotated_at": "2026-12-07T06:30:52.730088",
-            "updated_at": "2026-12-07T06:30:52.730925",
+            "auth_token": "1ZpOkwE305ZivbQ0bys6VECcz20=",
+            "created_at": "2026-12-08T01:56:20.641489",
+            "rotated_at": "2026-12-08T01:56:20.64058",
+            "updated_at": "2026-12-08T01:56:20.641489",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "c5mdR0ztbxfp1x59DweLYENMiKc=",
+            "prev_auth_token": "1ZpOkwE305ZivbQ0bys6VECcz20=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T06:30:53.235868",
+            "seen_at": "2026-12-08T01:56:21.163566",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "c5mdR0ztbxfp1x59DweLYENMiKc=",
-            "created_at": "2026-12-07T06:30:52.730925",
-            "rotated_at": "2026-12-07T06:30:52.730088",
-            "updated_at": "2026-12-07T06:30:52.730925",
+            "auth_token": "1ZpOkwE305ZivbQ0bys6VECcz20=",
+            "created_at": "2026-12-08T01:56:20.641489",
+            "rotated_at": "2026-12-08T01:56:20.64058",
+            "updated_at": "2026-12-08T01:56:20.641489",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "c5mdR0ztbxfp1x59DweLYENMiKc=",
+            "prev_auth_token": "1ZpOkwE305ZivbQ0bys6VECcz20=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -98,7 +98,7 @@
         "tag_ids": [
           2
         ],
-        "payload": "{\"id\":36,\"name\":\"User1\",\"username\":\"user1\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png\",\"created_at\":\"2026-12-07T02:36:58.738Z\",\"cooked\":\"\\u003cp\\u003eReply one from user1, also long enough to pass the minimum length check.\\u003c/p\\u003e\",\"post_number\":2,\"post_type\":1,\"posts_count\":5,\"updated_at\":\"2026-12-07T02:36:58.738Z\",\"reply_count\":0,\"reply_to_post_number\":null,\"quote_count\":0,\"incoming_link_count\":0,\"reads\":1,\"score\":0,\"topic_id\":35,\"topic_slug\":\"parity-fixture-replies-and-posters\",\"topic_title\":\"Parity fixture: replies and posters\",\"category_id\":4,\"display_username\":\"User1\",\"primary_group_name\":null,\"flair_name\":null,\"flair_group_id\":null,\"version\":1,\"user_title\":null,\"bookmarked\":false,\"raw\":\"Reply one from user1, also long enough to pass the minimum length check.\",\"moderator\":false,\"admin\":false,\"staff\":false,\"user_id\":3,\"hidden\":false,\"trust_level\":2,\"deleted_at\":null,\"user_deleted\":false,\"edit_reason\":null,\"wiki\":false,\"reviewable_id\":null,\"reviewable_score_count\":0,\"reviewable_score_pending_count\":0,\"post_url\":\"/t/parity-fixture-replies-and-posters/35/2\",\"reactions\":[{\"id\":\"heart\",\"type\":\"emoji\",\"count\":1}],\"current_user_reaction\":null,\"reaction_users_count\":1,\"current_user_used_main_reaction\":false,\"can_accept_answer\":true,\"can_unaccept_answer\":false,\"accepted_answer\":false,\"topic_accepted_answer\":null,\"topic_posts_count\":5,\"topic_filtered_posts_count\":5,\"topic_archetype\":\"regular\",\"category_slug\":\"general\"}",
+        "payload": "{\"id\":36,\"name\":\"User1\",\"username\":\"user1\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png\",\"created_at\":\"2026-12-07T19:34:55.668Z\",\"cooked\":\"\\u003cp\\u003eReply one from user1, also long enough to pass the minimum length check.\\u003c/p\\u003e\",\"post_number\":2,\"post_type\":1,\"posts_count\":5,\"updated_at\":\"2026-12-07T19:34:55.668Z\",\"reply_count\":0,\"reply_to_post_number\":null,\"quote_count\":0,\"incoming_link_count\":0,\"reads\":1,\"score\":0,\"topic_id\":35,\"topic_slug\":\"parity-fixture-replies-and-posters\",\"topic_title\":\"Parity fixture: replies and posters\",\"category_id\":4,\"display_username\":\"User1\",\"primary_group_name\":null,\"flair_name\":null,\"flair_group_id\":null,\"version\":1,\"user_title\":null,\"bookmarked\":false,\"raw\":\"Reply one from user1, also long enough to pass the minimum length check.\",\"moderator\":false,\"admin\":false,\"staff\":false,\"user_id\":3,\"hidden\":false,\"trust_level\":2,\"deleted_at\":null,\"user_deleted\":false,\"edit_reason\":null,\"wiki\":false,\"reviewable_id\":null,\"reviewable_score_count\":0,\"reviewable_score_pending_count\":0,\"post_url\":\"/t/parity-fixture-replies-and-posters/35/2\",\"reactions\":[{\"id\":\"heart\",\"type\":\"emoji\",\"count\":1}],\"current_user_reaction\":null,\"reaction_users_count\":1,\"current_user_used_main_reaction\":false,\"can_accept_answer\":true,\"can_unaccept_answer\":false,\"accepted_answer\":false,\"topic_accepted_answer\":null,\"topic_posts_count\":5,\"topic_filtered_posts_count\":5,\"topic_archetype\":\"regular\",\"category_slug\":\"general\"}",
         "web_hook_id": 9001,
         "event_name": "unaccepted_solution",
         "event_type": "solved"
@@ -117,7 +117,7 @@
   ],
   "recorded_from": {
     "case": "b44fb20367ad249b08f92f0279eb7ddc310bfd9391a5d1ed2ca03baf89e48918",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

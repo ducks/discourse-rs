@@ -13,8 +13,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T04:36:21.978541",
-  "transaction_started_at": "2026-12-07T04:36:17.401718",
+  "started_at": "2026-12-07T21:26:45.479468",
+  "transaction_started_at": "2026-12-07T21:26:30.887826",
   "responses": [
     {
       "status": 200,
@@ -23,12 +23,12 @@
         "name": "User1",
         "username": "user1",
         "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-        "created_at": "2026-12-07T04:36:22.663Z",
+        "created_at": "2026-12-07T21:26:47.646Z",
         "cooked": "<p>Hello both, this is a private message to two recipients.</p>",
         "post_number": 1,
         "post_type": 1,
         "posts_count": 1,
-        "updated_at": "2026-12-07T04:36:22.663Z",
+        "updated_at": "2026-12-07T21:26:47.646Z",
         "reply_count": 0,
         "reply_to_post_number": null,
         "quote_count": 0,
@@ -132,11 +132,11 @@
           "user_id": 4,
           "topic_id": 45,
           "bounce_key": null,
-          "created_at": "2026-12-07T04:36:23.836342",
+          "created_at": "2026-12-07T21:26:50.424679",
           "email_type": "user_private_message",
           "message_id": "discourse/post/53@localhost",
           "to_address": "user2@example.com",
-          "updated_at": "2026-12-07T04:36:23.836342",
+          "updated_at": "2026-12-07T21:26:50.424679",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -152,11 +152,11 @@
           "user_id": 2,
           "topic_id": 45,
           "bounce_key": null,
-          "created_at": "2026-12-07T04:36:24.158512",
+          "created_at": "2026-12-07T21:26:51.323168",
           "email_type": "user_private_message",
           "message_id": "discourse/post/53@localhost",
           "to_address": "user0@example.com",
-          "updated_at": "2026-12-07T04:36:24.158512",
+          "updated_at": "2026-12-07T21:26:51.323168",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -176,8 +176,8 @@
           "read": false,
           "user_id": 4,
           "topic_id": 45,
-          "created_at": "2026-12-07T04:36:23.206809",
-          "updated_at": "2026-12-07T04:36:23.206809",
+          "created_at": "2026-12-07T21:26:49.101467",
+          "updated_at": "2026-12-07T21:26:49.101467",
           "post_number": 1,
           "high_priority": true,
           "post_action_id": null,
@@ -189,8 +189,8 @@
           "read": false,
           "user_id": 2,
           "topic_id": 45,
-          "created_at": "2026-12-07T04:36:23.317149",
-          "updated_at": "2026-12-07T04:36:23.317149",
+          "created_at": "2026-12-07T21:26:49.316411",
+          "updated_at": "2026-12-07T21:26:49.316411",
           "post_number": 1,
           "high_priority": true,
           "post_action_id": null,
@@ -219,8 +219,8 @@
         {
           "id": 52,
           "post_id": 53,
-          "created_at": "2026-12-07T04:36:22.755564",
-          "updated_at": "2026-12-07T04:36:22.755564",
+          "created_at": "2026-12-07T21:26:47.778611",
+          "updated_at": "2026-12-07T21:26:47.778611",
           "drafts_saved": 0,
           "writing_device": "unknown",
           "composer_version": null,
@@ -257,20 +257,20 @@
           "locale": null,
           "user_id": 3,
           "version": 1,
-          "baked_at": "2026-12-07T04:36:22.662824",
+          "baked_at": "2026-12-07T21:26:47.64674",
           "topic_id": 45,
           "hidden_at": null,
           "post_type": 1,
           "raw_email": null,
           "via_email": false,
-          "created_at": "2026-12-07T04:36:22.663008",
+          "created_at": "2026-12-07T21:26:47.646967",
           "deleted_at": null,
           "like_count": 0,
           "like_score": 0,
           "self_edits": 0,
           "sort_order": 1,
           "spam_count": 0,
-          "updated_at": "2026-12-07T04:36:22.663008",
+          "updated_at": "2026-12-07T21:26:47.646967",
           "word_count": 10,
           "action_code": null,
           "cook_method": 1,
@@ -290,7 +290,7 @@
           "last_editor_id": 3,
           "public_version": 1,
           "image_upload_id": null,
-          "last_version_at": "2026-12-07T04:36:22.746079",
+          "last_version_at": "2026-12-07T21:26:47.764701",
           "off_topic_count": 0,
           "hidden_reason_id": null,
           "reply_to_user_id": null,
@@ -311,22 +311,22 @@
           "id": 9,
           "user_id": 2,
           "topic_id": 45,
-          "created_at": "2026-12-07T04:36:22.373579",
-          "updated_at": "2026-12-07T04:36:22.373579"
+          "created_at": "2026-12-07T21:26:47.053712",
+          "updated_at": "2026-12-07T21:26:47.053712"
         },
         {
           "id": 10,
           "user_id": 4,
           "topic_id": 45,
-          "created_at": "2026-12-07T04:36:22.387008",
-          "updated_at": "2026-12-07T04:36:22.387008"
+          "created_at": "2026-12-07T21:26:47.077351",
+          "updated_at": "2026-12-07T21:26:47.077351"
         },
         {
           "id": 11,
           "user_id": 3,
           "topic_id": 45,
-          "created_at": "2026-12-07T04:36:22.399522",
-          "updated_at": "2026-12-07T04:36:22.399522"
+          "created_at": "2026-12-07T21:26:47.114205",
+          "updated_at": "2026-12-07T21:26:47.114205"
         }
       ],
       "deleted": [],
@@ -354,16 +354,16 @@
           "user_id": 3,
           "topic_id": 45,
           "bookmarked": false,
-          "last_posted_at": "2026-12-07T04:36:22.770222",
-          "last_visited_at": "2026-12-07T04:36:22.454531",
-          "first_visited_at": "2026-12-07T04:36:22.454531",
+          "last_posted_at": "2026-12-07T21:26:47.817014",
+          "last_visited_at": "2026-12-07T21:26:47.227409",
+          "first_visited_at": "2026-12-07T21:26:47.227409",
           "cleared_pinned_at": null,
           "notification_level": 3,
           "total_msecs_viewed": 0,
           "last_read_post_number": 1,
           "notifications_reason_id": 1,
           "last_emailed_post_number": null,
-          "notifications_changed_at": "2026-12-07T04:36:22.450337"
+          "notifications_changed_at": "2026-12-07T21:26:47.21756"
         },
         {
           "id": 57,
@@ -373,15 +373,15 @@
           "topic_id": 45,
           "bookmarked": false,
           "last_posted_at": null,
-          "last_visited_at": "2026-12-07T04:36:22.501388",
-          "first_visited_at": "2026-12-07T04:36:22.501388",
+          "last_visited_at": "2026-12-07T21:26:47.325878",
+          "first_visited_at": "2026-12-07T21:26:47.325878",
           "cleared_pinned_at": null,
           "notification_level": 3,
           "total_msecs_viewed": 0,
           "last_read_post_number": null,
           "notifications_reason_id": 2,
           "last_emailed_post_number": 1,
-          "notifications_changed_at": "2026-12-07T04:36:22.494985"
+          "notifications_changed_at": "2026-12-07T21:26:47.312369"
         },
         {
           "id": 56,
@@ -391,15 +391,15 @@
           "topic_id": 45,
           "bookmarked": false,
           "last_posted_at": null,
-          "last_visited_at": "2026-12-07T04:36:22.483653",
-          "first_visited_at": "2026-12-07T04:36:22.483653",
+          "last_visited_at": "2026-12-07T21:26:47.278996",
+          "first_visited_at": "2026-12-07T21:26:47.278996",
           "cleared_pinned_at": null,
           "notification_level": 3,
           "total_msecs_viewed": 0,
           "last_read_post_number": null,
           "notifications_reason_id": 2,
           "last_emailed_post_number": 1,
-          "notifications_changed_at": "2026-12-07T04:36:22.47979"
+          "notifications_changed_at": "2026-12-07T21:26:47.270979"
         }
       ],
       "deleted": [],
@@ -421,13 +421,13 @@
           "visible": true,
           "archived": false,
           "archetype": "private_message",
-          "bumped_at": "2026-12-07T04:36:22.663008",
+          "bumped_at": "2026-12-07T21:26:47.646967",
           "pinned_at": null,
-          "created_at": "2026-12-07T04:36:22.356912",
+          "created_at": "2026-12-07T21:26:47.027931",
           "deleted_at": null,
           "like_count": 0,
           "spam_count": 0,
-          "updated_at": "2026-12-07T04:36:22.789999",
+          "updated_at": "2026-12-07T21:26:47.867288",
           "word_count": 10,
           "category_id": null,
           "external_id": null,
@@ -440,7 +440,7 @@
           "deleted_by_id": null,
           "featured_link": null,
           "bannered_until": null,
-          "last_posted_at": "2026-12-07T04:36:22.663008",
+          "last_posted_at": "2026-12-07T21:26:47.646967",
           "image_upload_id": null,
           "pinned_globally": false,
           "reviewable_score": 0,
@@ -466,21 +466,21 @@
     "unsubscribe_keys": {
       "inserted": [
         {
-          "key": "b9f44c890298b5ee99b74b9df4707a4260f5f1c268eecdf8a787a0668be9b3a7",
+          "key": "7128520c960a03b3f38dfaee974fa68378eca95d2b79e8c2302667ef6fc3c817",
           "post_id": 53,
           "user_id": 4,
           "topic_id": 45,
-          "created_at": "2026-12-07T04:36:23.519329",
-          "updated_at": "2026-12-07T04:36:23.519329",
+          "created_at": "2026-12-07T21:26:49.792639",
+          "updated_at": "2026-12-07T21:26:49.792639",
           "unsubscribe_key_type": "topic"
         },
         {
-          "key": "1a05dc24efb65433467f07e66711bd87c4330cf1570d604d6524809b74cee2af",
+          "key": "73d02429248838c2273381d791c6919c24c915fd211b63befe215cfdf137dcf3",
           "post_id": 53,
           "user_id": 2,
           "topic_id": 45,
-          "created_at": "2026-12-07T04:36:23.938327",
-          "updated_at": "2026-12-07T04:36:23.938327",
+          "created_at": "2026-12-07T21:26:50.700508",
+          "updated_at": "2026-12-07T21:26:50.700508",
           "unsubscribe_key_type": "topic"
         }
       ],
@@ -492,8 +492,8 @@
         {
           "id": 65,
           "user_id": 3,
-          "created_at": "2026-12-07T04:36:22.356912",
-          "updated_at": "2026-12-07T04:36:22.540234",
+          "created_at": "2026-12-07T21:26:47.027931",
+          "updated_at": "2026-12-07T21:26:47.405932",
           "action_type": 12,
           "acting_user_id": 3,
           "target_post_id": -1,
@@ -503,8 +503,8 @@
         {
           "id": 66,
           "user_id": 2,
-          "created_at": "2026-12-07T04:36:22.356912",
-          "updated_at": "2026-12-07T04:36:22.569548",
+          "created_at": "2026-12-07T21:26:47.027931",
+          "updated_at": "2026-12-07T21:26:47.474414",
           "action_type": 13,
           "acting_user_id": 3,
           "target_post_id": -1,
@@ -514,8 +514,8 @@
         {
           "id": 67,
           "user_id": 4,
-          "created_at": "2026-12-07T04:36:22.356912",
-          "updated_at": "2026-12-07T04:36:22.611261",
+          "created_at": "2026-12-07T21:26:47.027931",
+          "updated_at": "2026-12-07T21:26:47.56004",
           "action_type": 13,
           "acting_user_id": 3,
           "target_post_id": -1,
@@ -536,29 +536,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "HRxMq2pxxfY8bzwCe2hD49e3SPo=",
-            "created_at": "2026-12-07T04:36:19.30743",
-            "rotated_at": "2026-12-07T04:36:19.303537",
-            "updated_at": "2026-12-07T04:36:19.30743",
+            "auth_token": "aDYl3BgwDN7mXfezFIHRlgzXgNY=",
+            "created_at": "2026-12-07T21:26:37.998285",
+            "rotated_at": "2026-12-07T21:26:37.986578",
+            "updated_at": "2026-12-07T21:26:37.998285",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "HRxMq2pxxfY8bzwCe2hD49e3SPo=",
+            "prev_auth_token": "aDYl3BgwDN7mXfezFIHRlgzXgNY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T04:36:22.007774",
+            "seen_at": "2026-12-07T21:26:45.535669",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "HRxMq2pxxfY8bzwCe2hD49e3SPo=",
-            "created_at": "2026-12-07T04:36:19.30743",
-            "rotated_at": "2026-12-07T04:36:19.303537",
-            "updated_at": "2026-12-07T04:36:19.30743",
+            "auth_token": "aDYl3BgwDN7mXfezFIHRlgzXgNY=",
+            "created_at": "2026-12-07T21:26:37.998285",
+            "rotated_at": "2026-12-07T21:26:37.986578",
+            "updated_at": "2026-12-07T21:26:37.998285",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "HRxMq2pxxfY8bzwCe2hD49e3SPo=",
+            "prev_auth_token": "aDYl3BgwDN7mXfezFIHRlgzXgNY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -586,7 +586,7 @@
             "created_at": "2026-11-03T05:08:00.661478",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-12-07T02:37:11.491294",
+            "updated_at": "2026-12-07T19:35:26.158194",
             "approved_at": null,
             "trust_level": 2,
             "last_seen_at": null,
@@ -596,7 +596,7 @@
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-07T02:36:58.860894",
+            "last_posted_at": "2026-12-07T19:34:55.755503",
             "suspended_till": null,
             "username_lower": "user2",
             "interactive_bot": false,
@@ -627,7 +627,7 @@
             "created_at": "2026-11-03T05:08:00.661478",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-12-07T02:37:11.491294",
+            "updated_at": "2026-12-07T19:35:26.158194",
             "approved_at": null,
             "trust_level": 2,
             "last_seen_at": null,
@@ -637,11 +637,11 @@
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-07T02:36:58.860894",
+            "last_posted_at": "2026-12-07T19:34:55.755503",
             "suspended_till": null,
             "username_lower": "user2",
             "interactive_bot": false,
-            "last_emailed_at": "2026-12-07T04:36:17.401718",
+            "last_emailed_at": "2026-12-07T21:26:30.887826",
             "primary_group_id": null,
             "previous_visit_at": null,
             "secure_identifier": null,
@@ -670,17 +670,17 @@
             "created_at": "2026-11-03T05:08:00.105147",
             "flag_level": 0,
             "ip_address": "172.17.0.1",
-            "updated_at": "2026-12-07T02:37:05.265316",
+            "updated_at": "2026-12-07T19:35:09.092726",
             "approved_at": null,
             "trust_level": 1,
-            "last_seen_at": "2026-12-07T02:37:11.589688",
+            "last_seen_at": "2026-12-07T19:35:26.218788",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-12-07T02:37:11.589688",
+            "first_seen_at": "2026-12-07T19:35:26.218788",
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-07T02:37:05.199811",
+            "last_posted_at": "2026-12-07T19:35:09.0126",
             "suspended_till": null,
             "username_lower": "user0",
             "interactive_bot": false,
@@ -711,21 +711,21 @@
             "created_at": "2026-11-03T05:08:00.105147",
             "flag_level": 0,
             "ip_address": "172.17.0.1",
-            "updated_at": "2026-12-07T02:37:05.265316",
+            "updated_at": "2026-12-07T19:35:09.092726",
             "approved_at": null,
             "trust_level": 1,
-            "last_seen_at": "2026-12-07T02:37:11.589688",
+            "last_seen_at": "2026-12-07T19:35:26.218788",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-12-07T02:37:11.589688",
+            "first_seen_at": "2026-12-07T19:35:26.218788",
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-07T02:37:05.199811",
+            "last_posted_at": "2026-12-07T19:35:09.0126",
             "suspended_till": null,
             "username_lower": "user0",
             "interactive_bot": false,
-            "last_emailed_at": "2026-12-07T04:36:17.401718",
+            "last_emailed_at": "2026-12-07T21:26:30.887826",
             "primary_group_id": null,
             "previous_visit_at": null,
             "secure_identifier": null,
@@ -887,7 +887,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b1637c7c2a05_91d1f68127e"
+          "multipart/alternative; boundary=--==_mimepart_6b17249a4e089_1ec06f68408d3"
         ],
         [
           "Content-Transfer-Encoding",
@@ -899,7 +899,7 @@
         ],
         [
           "List-Unsubscribe",
-          "<http://localhost:3042/email/unsubscribe/b9f44c890298b5ee99b74b9df4707a4260f5f1c268eecdf8a787a0668be9b3a7>"
+          "<http://localhost:3042/email/unsubscribe/7128520c960a03b3f38dfaee974fa68378eca95d2b79e8c2302667ef6fc3c817>"
         ],
         [
           "List-Unsubscribe-Post",
@@ -942,8 +942,8 @@
           "http://localhost:3042/t/a-private-message-to-two-people-at-once/45"
         ]
       ],
-      "text": "\n\nHello both, this is a private message to two recipients.\n\n\n\n\n\n---\n[Visit Message](http://localhost:3042/t/a-private-message-to-two-people-at-once/45/1) to respond to [user1](http://localhost:3042/u/user1), [user0](http://localhost:3042/u/user0).\n\nTo unsubscribe from these emails, [click here](http://localhost:3042/email/unsubscribe/b9f44c890298b5ee99b74b9df4707a4260f5f1c268eecdf8a787a0668be9b3a7).\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <div id=\"main\" class=\"\">\n\n  <div class=\"email-preview\" style=\"display:none\"><p>Someone sent you a PM.</p></div>\n\n  <div class=\"header-instructions\"></div>\n\n    <div class=\"post-wrapper  \" style=\"margin-bottom:25px\">\n  <table cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\n    <tbody><tr>\n      <td class=\"user-avatar\" style=\"vertical-align:top;width:55px\">\n        <img src=\"http://localhost:3042/letter_avatar_proxy/v4/letter/u/5daacb/45.png\" title=\"user1\" width=\"45\" height=\"45\">\n      </td>\n      <td>\n          <a rel=\"nofollow\" class=\"username username-link\" href=\"http://localhost:3042/u/user1\" target=\"_blank\" style=\"color:#006699;font-size:13px;font-family:'lucida grande',tahoma,verdana,arial,sans-serif;text-decoration:none;font-weight:bold\">user1</a>\n        <br>\n        <span class=\"notification-date\" style=\"text-align:right;color:#999999;padding-right:5px;font-family:'lucida grande',tahoma,verdana,arial,sans-serif;font-size:11px\">December 7</span>\n      </td>\n    </tr>\n  </tbody></table>\n  <div class=\"body\" style=\"padding-top:5px\" dm=\"body\"><p style=\"margin-top:0;border:0\">Hello both, this is a private message to two recipients.</p></div>\n</div>\n\n\n\n\n\n\n  <div class=\"footer undecorated-link-footer highlight\" style=\"color:#666\"><hr style=\"background-color:#ddd;height:1px;border:1px\">\n<p><a href=\"http://localhost:3042/t/a-private-message-to-two-people-at-once/45/1\" style=\"font-weight:bold;text-decoration:none;color:#FFFFFF;background-color:#2F70AC;border-top:4px solid #2F70AC;border-right:6px solid #2F70AC;border-bottom:4px solid #2F70AC;border-left:6px solid #2F70AC;display:inline-block\">Visit Message</a> to respond to <a href=\"http://localhost:3042/u/user1\" style=\"font-weight:bold;text-decoration:none;color:#666\">user1</a>, <a href=\"http://localhost:3042/u/user0\" style=\"font-weight:bold;text-decoration:none;color:#666\">user0</a>.</p></div>\n  <div class=\"footer\" style=\"color:#666\"><p>To unsubscribe from these emails, <a href=\"http://localhost:3042/email/unsubscribe/b9f44c890298b5ee99b74b9df4707a4260f5f1c268eecdf8a787a0668be9b3a7\" style=\"text-decoration:none;font-weight:bold;color:#666\">click here</a>.</p></div>\n\n</div>\n\n<div itemscope=\"\" itemtype=\"http://schema.org/EmailMessage\" style=\"display:none\">\n  <div itemprop=\"action\" itemscope=\"\" itemtype=\"http://schema.org/ViewAction\">\n    <link itemprop=\"url\" href=\"http://localhost:3042/t/a-private-message-to-two-people-at-once/45/1\">\n    <meta itemprop=\"name\" content=\"Read full topic\">\n  </div>\n</div>\n\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
+      "text": "\n\nHello both, this is a private message to two recipients.\n\n\n\n\n\n---\n[Visit Message](http://localhost:3042/t/a-private-message-to-two-people-at-once/45/1) to respond to [user1](http://localhost:3042/u/user1), [user0](http://localhost:3042/u/user0).\n\nTo unsubscribe from these emails, [click here](http://localhost:3042/email/unsubscribe/7128520c960a03b3f38dfaee974fa68378eca95d2b79e8c2302667ef6fc3c817).\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <div id=\"main\" class=\"\">\n\n  <div class=\"email-preview\" style=\"display:none\"><p>Someone sent you a PM.</p></div>\n\n  <div class=\"header-instructions\"></div>\n\n    <div class=\"post-wrapper  \" style=\"margin-bottom:25px\">\n  <table cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\n    <tbody><tr>\n      <td class=\"user-avatar\" style=\"vertical-align:top;width:55px\">\n        <img src=\"http://localhost:3042/letter_avatar_proxy/v4/letter/u/5daacb/45.png\" title=\"user1\" width=\"45\" height=\"45\">\n      </td>\n      <td>\n          <a rel=\"nofollow\" class=\"username username-link\" href=\"http://localhost:3042/u/user1\" target=\"_blank\" style=\"color:#006699;font-size:13px;font-family:'lucida grande',tahoma,verdana,arial,sans-serif;text-decoration:none;font-weight:bold\">user1</a>\n        <br>\n        <span class=\"notification-date\" style=\"text-align:right;color:#999999;padding-right:5px;font-family:'lucida grande',tahoma,verdana,arial,sans-serif;font-size:11px\">December 7</span>\n      </td>\n    </tr>\n  </tbody></table>\n  <div class=\"body\" style=\"padding-top:5px\" dm=\"body\"><p style=\"margin-top:0;border:0\">Hello both, this is a private message to two recipients.</p></div>\n</div>\n\n\n\n\n\n\n  <div class=\"footer undecorated-link-footer highlight\" style=\"color:#666\"><hr style=\"background-color:#ddd;height:1px;border:1px\">\n<p><a href=\"http://localhost:3042/t/a-private-message-to-two-people-at-once/45/1\" style=\"font-weight:bold;text-decoration:none;color:#FFFFFF;background-color:#2F70AC;border-top:4px solid #2F70AC;border-right:6px solid #2F70AC;border-bottom:4px solid #2F70AC;border-left:6px solid #2F70AC;display:inline-block\">Visit Message</a> to respond to <a href=\"http://localhost:3042/u/user1\" style=\"font-weight:bold;text-decoration:none;color:#666\">user1</a>, <a href=\"http://localhost:3042/u/user0\" style=\"font-weight:bold;text-decoration:none;color:#666\">user0</a>.</p></div>\n  <div class=\"footer\" style=\"color:#666\"><p>To unsubscribe from these emails, <a href=\"http://localhost:3042/email/unsubscribe/7128520c960a03b3f38dfaee974fa68378eca95d2b79e8c2302667ef6fc3c817\" style=\"text-decoration:none;font-weight:bold;color:#666\">click here</a>.</p></div>\n\n</div>\n\n<div itemscope=\"\" itemtype=\"http://schema.org/EmailMessage\" style=\"display:none\">\n  <div itemprop=\"action\" itemscope=\"\" itemtype=\"http://schema.org/ViewAction\">\n    <link itemprop=\"url\" href=\"http://localhost:3042/t/a-private-message-to-two-people-at-once/45/1\">\n    <meta itemprop=\"name\" content=\"Read full topic\">\n  </div>\n</div>\n\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
     },
     {
       "headers": [
@@ -973,7 +973,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b1637c81f1b9_91d1f68133a"
+          "multipart/alternative; boundary=--==_mimepart_6b17249b3567e_1ec06f684097b"
         ],
         [
           "Content-Transfer-Encoding",
@@ -985,7 +985,7 @@
         ],
         [
           "List-Unsubscribe",
-          "<http://localhost:3042/email/unsubscribe/1a05dc24efb65433467f07e66711bd87c4330cf1570d604d6524809b74cee2af>"
+          "<http://localhost:3042/email/unsubscribe/73d02429248838c2273381d791c6919c24c915fd211b63befe215cfdf137dcf3>"
         ],
         [
           "List-Unsubscribe-Post",
@@ -1028,13 +1028,13 @@
           "http://localhost:3042/t/a-private-message-to-two-people-at-once/45"
         ]
       ],
-      "text": "\n\nHello both, this is a private message to two recipients.\n\n\n\n\n\n---\n[Visit Message](http://localhost:3042/t/a-private-message-to-two-people-at-once/45/1) to respond to [user1](http://localhost:3042/u/user1), [user2](http://localhost:3042/u/user2).\n\nTo unsubscribe from these emails, [click here](http://localhost:3042/email/unsubscribe/1a05dc24efb65433467f07e66711bd87c4330cf1570d604d6524809b74cee2af).\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <div id=\"main\" class=\"\">\n\n  <div class=\"email-preview\" style=\"display:none\"><p>Someone sent you a PM.</p></div>\n\n  <div class=\"header-instructions\"></div>\n\n    <div class=\"post-wrapper  \" style=\"margin-bottom:25px\">\n  <table cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\n    <tbody><tr>\n      <td class=\"user-avatar\" style=\"vertical-align:top;width:55px\">\n        <img src=\"http://localhost:3042/letter_avatar_proxy/v4/letter/u/5daacb/45.png\" title=\"user1\" width=\"45\" height=\"45\">\n      </td>\n      <td>\n          <a rel=\"nofollow\" class=\"username username-link\" href=\"http://localhost:3042/u/user1\" target=\"_blank\" style=\"color:#006699;font-size:13px;font-family:'lucida grande',tahoma,verdana,arial,sans-serif;text-decoration:none;font-weight:bold\">user1</a>\n        <br>\n        <span class=\"notification-date\" style=\"text-align:right;color:#999999;padding-right:5px;font-family:'lucida grande',tahoma,verdana,arial,sans-serif;font-size:11px\">December 7</span>\n      </td>\n    </tr>\n  </tbody></table>\n  <div class=\"body\" style=\"padding-top:5px\" dm=\"body\"><p style=\"margin-top:0;border:0\">Hello both, this is a private message to two recipients.</p></div>\n</div>\n\n\n\n\n\n\n  <div class=\"footer undecorated-link-footer highlight\" style=\"color:#666\"><hr style=\"background-color:#ddd;height:1px;border:1px\">\n<p><a href=\"http://localhost:3042/t/a-private-message-to-two-people-at-once/45/1\" style=\"font-weight:bold;text-decoration:none;color:#FFFFFF;background-color:#2F70AC;border-top:4px solid #2F70AC;border-right:6px solid #2F70AC;border-bottom:4px solid #2F70AC;border-left:6px solid #2F70AC;display:inline-block\">Visit Message</a> to respond to <a href=\"http://localhost:3042/u/user1\" style=\"font-weight:bold;text-decoration:none;color:#666\">user1</a>, <a href=\"http://localhost:3042/u/user2\" style=\"font-weight:bold;text-decoration:none;color:#666\">user2</a>.</p></div>\n  <div class=\"footer\" style=\"color:#666\"><p>To unsubscribe from these emails, <a href=\"http://localhost:3042/email/unsubscribe/1a05dc24efb65433467f07e66711bd87c4330cf1570d604d6524809b74cee2af\" style=\"text-decoration:none;font-weight:bold;color:#666\">click here</a>.</p></div>\n\n</div>\n\n<div itemscope=\"\" itemtype=\"http://schema.org/EmailMessage\" style=\"display:none\">\n  <div itemprop=\"action\" itemscope=\"\" itemtype=\"http://schema.org/ViewAction\">\n    <link itemprop=\"url\" href=\"http://localhost:3042/t/a-private-message-to-two-people-at-once/45/1\">\n    <meta itemprop=\"name\" content=\"Read full topic\">\n  </div>\n</div>\n\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
+      "text": "\n\nHello both, this is a private message to two recipients.\n\n\n\n\n\n---\n[Visit Message](http://localhost:3042/t/a-private-message-to-two-people-at-once/45/1) to respond to [user1](http://localhost:3042/u/user1), [user2](http://localhost:3042/u/user2).\n\nTo unsubscribe from these emails, [click here](http://localhost:3042/email/unsubscribe/73d02429248838c2273381d791c6919c24c915fd211b63befe215cfdf137dcf3).\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <div id=\"main\" class=\"\">\n\n  <div class=\"email-preview\" style=\"display:none\"><p>Someone sent you a PM.</p></div>\n\n  <div class=\"header-instructions\"></div>\n\n    <div class=\"post-wrapper  \" style=\"margin-bottom:25px\">\n  <table cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\n    <tbody><tr>\n      <td class=\"user-avatar\" style=\"vertical-align:top;width:55px\">\n        <img src=\"http://localhost:3042/letter_avatar_proxy/v4/letter/u/5daacb/45.png\" title=\"user1\" width=\"45\" height=\"45\">\n      </td>\n      <td>\n          <a rel=\"nofollow\" class=\"username username-link\" href=\"http://localhost:3042/u/user1\" target=\"_blank\" style=\"color:#006699;font-size:13px;font-family:'lucida grande',tahoma,verdana,arial,sans-serif;text-decoration:none;font-weight:bold\">user1</a>\n        <br>\n        <span class=\"notification-date\" style=\"text-align:right;color:#999999;padding-right:5px;font-family:'lucida grande',tahoma,verdana,arial,sans-serif;font-size:11px\">December 7</span>\n      </td>\n    </tr>\n  </tbody></table>\n  <div class=\"body\" style=\"padding-top:5px\" dm=\"body\"><p style=\"margin-top:0;border:0\">Hello both, this is a private message to two recipients.</p></div>\n</div>\n\n\n\n\n\n\n  <div class=\"footer undecorated-link-footer highlight\" style=\"color:#666\"><hr style=\"background-color:#ddd;height:1px;border:1px\">\n<p><a href=\"http://localhost:3042/t/a-private-message-to-two-people-at-once/45/1\" style=\"font-weight:bold;text-decoration:none;color:#FFFFFF;background-color:#2F70AC;border-top:4px solid #2F70AC;border-right:6px solid #2F70AC;border-bottom:4px solid #2F70AC;border-left:6px solid #2F70AC;display:inline-block\">Visit Message</a> to respond to <a href=\"http://localhost:3042/u/user1\" style=\"font-weight:bold;text-decoration:none;color:#666\">user1</a>, <a href=\"http://localhost:3042/u/user2\" style=\"font-weight:bold;text-decoration:none;color:#666\">user2</a>.</p></div>\n  <div class=\"footer\" style=\"color:#666\"><p>To unsubscribe from these emails, <a href=\"http://localhost:3042/email/unsubscribe/73d02429248838c2273381d791c6919c24c915fd211b63befe215cfdf137dcf3\" style=\"text-decoration:none;font-weight:bold;color:#666\">click here</a>.</p></div>\n\n</div>\n\n<div itemscope=\"\" itemtype=\"http://schema.org/EmailMessage\" style=\"display:none\">\n  <div itemprop=\"action\" itemscope=\"\" itemtype=\"http://schema.org/ViewAction\">\n    <link itemprop=\"url\" href=\"http://localhost:3042/t/a-private-message-to-two-people-at-once/45/1\">\n    <meta itemprop=\"name\" content=\"Read full topic\">\n  </div>\n</div>\n\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
     }
   ],
   "recorded_from": {
     "case": "094f6faff5795711f48fbe22c733c0b9eea9b2259b275dbfc037918879401288",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

@@ -11,7 +11,7 @@
 #   (e) a reply on topic 35 by user0 that @mentions user1, and a like by user0
 #       on user1's reply in topic 35 (post 36), so user1 has mentioned/liked
 #       notifications
-#   (f) user1's "Basic" badge notification (id 2) marked read
+#   (f) user1's "Basic" badge notification marked read
 #
 # PostAlerter is called directly after each post so the notifications exist
 # when the script ends (the post_alert job is also enqueued for Sidekiq;
@@ -70,7 +70,10 @@ unless Topic.exists?(title: marker)
   mention = alerted(PostCreator.create!(u0, topic_id: 35, raw: "Reply from user0 mentioning @user1 so a mention notification exists.", skip_validations: true))
   like = PostActionCreator.like(u0, Post.find(36))
 
-  Notification.read(u1, [2])
+  # By its badge rather than its id, which followed the order the scheduler
+  # granted the badges in (2 until 2026-12-07).
+  basic = u1.user_badges.find_by!(badge_id: Badge::BasicUser)
+  Notification.read(u1, [basic.notification_id])
 
   puts "pms: a=#{pm_a.id} b=#{pm_b.id} c=#{pm_c&.id.inspect} d=#{pm_d.id}"
   puts "mention post: #{mention.id} (topic 35 post_number #{mention.post_number}); like post_action: #{like.post_action&.id.inspect}"

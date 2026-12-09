@@ -276,14 +276,18 @@ lists answer as they did when Rails was recorded.
 
 Recording workflow: create a fresh dv agent on host port 3042 (the
 recordings' DISCOURSE_PORT), check out the commit to vendor detached (its
-Discourse.git_branch is then "unknown", as recorded), give its
-discourse_development the en_US.UTF-8 collation (dv's PostgreSQL 18
-images default to C.UTF-8; scripts/snapshot-dv checks), run
-scripts/fixtures/topics.rb, messages.rb, bookmarks.rb and
-reference_state.rb in that order with Sidekiq running, then
-`scripts/reference-env <agent>` (no Sidekiq or scheduler, so its database
-only changes when a recording changes it; see `parity/reference.env`),
-vendor its commit, snapshot its database, write its env to
+Discourse.git_branch is then "unknown", as recorded), migrate, dump its
+discourse_development before Rails first starts and run
+`scripts/build-reference <agent> <dump>`: it restores the dump with the
+en_US.UTF-8 collation (dv's PostgreSQL 18 images default to C.UTF-8;
+scripts/snapshot-dv checks), runs the scheduler's first run
+(scripts/fixtures/first_pass.rb) and scripts/fixtures/topics.rb,
+messages.rb, bookmarks.rb and reference_state.rb with no Sidekiq, the
+jobs each pass enqueues one at a time after it
+(scripts/fixtures/drain_jobs.rb), so the ids do not depend on Sidekiq's
+timing, then `scripts/reference-env
+<agent>` (no Sidekiq or scheduler, so its database only changes when a
+recording changes it; see `parity/reference.env`). Then vendor its commit, snapshot its database, write its env to
 `parity/environment`, then `make parity-record`.
 Live comparison needs both sides on the same database and configuration:
 run discourse-rs against a `make db-load` of the snapshot with

@@ -59,8 +59,8 @@
       "stylesheet": "common_theme"
     }
   ],
-  "started_at": "2026-12-07T05:45:26.930303",
-  "transaction_started_at": "2026-12-07T05:45:26.125777",
+  "started_at": "2026-12-08T01:21:46.182805",
+  "transaction_started_at": "2026-12-08T01:21:45.253981",
   "responses": [
     {
       "status": 201,
@@ -69,8 +69,8 @@
           "id": 1,
           "name": "Objects",
           "description": null,
-          "created_at": "2026-12-07T05:45:26.944Z",
-          "updated_at": "2026-12-07T05:45:26.944Z",
+          "created_at": "2026-12-08T01:21:46.199Z",
+          "updated_at": "2026-12-08T01:21:46.199Z",
           "component": false,
           "color_scheme_id": null,
           "dark_color_scheme_id": null,
@@ -218,8 +218,8 @@
           "id": 1,
           "name": "Objects",
           "description": null,
-          "created_at": "2026-12-07T05:45:26.944Z",
-          "updated_at": "2026-12-07T05:45:26.944Z",
+          "created_at": "2026-12-08T01:21:46.199Z",
+          "updated_at": "2026-12-08T01:21:46.199Z",
           "default": true,
           "component": false,
           "color_scheme_id": null,
@@ -363,7 +363,7 @@
     },
     {
       "status": 200,
-      "body": ".objects::after{content:'[{\"name\" => \"Home\", \"url\" => \"/latest\"}]'}.objects-empty::after{content:\"[]\"}\n/*# sourceMappingURL=common_theme_1_c8d7e2f2da1ffd447941382947e9c792e86883d0.css.map?__ws=localhost */\n"
+      "body": ".objects::after{content:'[{\"name\" => \"Home\", \"url\" => \"/latest\"}]'}.objects-empty::after{content:\"[]\"}\n/*# sourceMappingURL=common_theme_1_777137bf924a52a7a8d33c5f66e91fc12d636ea0.css.map?__ws=localhost */\n"
     },
     {
       "status": 200,
@@ -391,7 +391,7 @@
     },
     {
       "status": 200,
-      "body": ".objects::after{content:\"[{\\\"url\\\" => \\\"https://example.com/a?b=c\\\", \\\"flag\\\" => false, \\\"name\\\" => \\\"It's \\\\\\\"quoted\\\\\\\" \\\\\\\\ \\\\#{x}\\\", \\\"ratio\\\" => 1.5, \\\"weight\\\" => 3, \\\"children\\\" => [{\\\"label\\\" => \\\"Kid\\\"}]}, {\\\"flag\\\" => true, \\\"name\\\" => \\\"Second\\\", \\\"ratio\\\" => 2.0}]\"}.objects-empty::after{content:\"[]\"}\n/*# sourceMappingURL=common_theme_1_f7d04aa82b9e144b5d66fcafb1a7738845f72a25.css.map?__ws=localhost */\n"
+      "body": ".objects::after{content:\"[{\\\"url\\\" => \\\"https://example.com/a?b=c\\\", \\\"flag\\\" => false, \\\"name\\\" => \\\"It's \\\\\\\"quoted\\\\\\\" \\\\\\\\ \\\\#{x}\\\", \\\"ratio\\\" => 1.5, \\\"weight\\\" => 3, \\\"children\\\" => [{\\\"label\\\" => \\\"Kid\\\"}]}, {\\\"flag\\\" => true, \\\"name\\\" => \\\"Second\\\", \\\"ratio\\\" => 2.0}]\"}.objects-empty::after{content:\"[]\"}\n/*# sourceMappingURL=common_theme_1_767a2bb3845107e462da963aa2d3920675a2da1e.css.map?__ws=localhost */\n"
     }
   ],
   "changes": {
@@ -414,7 +414,7 @@
             "value": "1",
             "data_type": 3,
             "created_at": "2026-11-03T05:07:17.745255",
-            "updated_at": "2026-12-07T05:45:27.500849"
+            "updated_at": "2026-12-08T01:21:46.880249"
           }
         }
       ]
@@ -423,23 +423,23 @@
       "inserted": [
         {
           "id": 37,
-          "digest": "c8d7e2f2da1ffd447941382947e9c792e86883d0",
+          "digest": "777137bf924a52a7a8d33c5f66e91fc12d636ea0",
           "target": "common_theme_1",
-          "content": ".objects::after{content:'[{\"name\" => \"Home\", \"url\" => \"/latest\"}]'}.objects-empty::after{content:\"[]\"}\n/*# sourceMappingURL=common_theme_1_c8d7e2f2da1ffd447941382947e9c792e86883d0.css.map?__ws=localhost */",
+          "content": ".objects::after{content:'[{\"name\" => \"Home\", \"url\" => \"/latest\"}]'}.objects-empty::after{content:\"[]\"}\n/*# sourceMappingURL=common_theme_1_777137bf924a52a7a8d33c5f66e91fc12d636ea0.css.map?__ws=localhost */",
           "theme_id": -1,
-          "created_at": "2026-12-07T05:45:27.351549",
-          "source_map": "{\"version\":3,\"sources\":[\"../../../tmp/discourse_theme_7afe2d13f651550edcc420a3d15db635/discourse-objects/_entry_loadpath/theme-entrypoint/common.scss\"],\"names\":[],\"mappings\":\"AAAA,gBAAA,kDAAA,CACA,sBAAA,YAAA\",\"file\":\"output.css\",\"sourcesContent\":[\".objects::after { content: \\\"#{$links}\\\"; }\\n.objects-empty::after { content: \\\"#{$empty_links}\\\"; }\\n\"]}",
-          "updated_at": "2026-12-07T05:45:27.351549"
+          "created_at": "2026-12-08T01:21:46.711144",
+          "source_map": "{\"version\":3,\"sources\":[\"../../../tmp/discourse_theme_563b78c6c207efb258b72ee6c6856149/discourse-objects/_entry_loadpath/theme-entrypoint/common.scss\"],\"names\":[],\"mappings\":\"AAAA,gBAAA,kDAAA,CACA,sBAAA,YAAA\",\"file\":\"output.css\",\"sourcesContent\":[\".objects::after { content: \\\"#{$links}\\\"; }\\n.objects-empty::after { content: \\\"#{$empty_links}\\\"; }\\n\"]}",
+          "updated_at": "2026-12-08T01:21:46.711144"
         },
         {
           "id": 38,
-          "digest": "f7d04aa82b9e144b5d66fcafb1a7738845f72a25",
+          "digest": "767a2bb3845107e462da963aa2d3920675a2da1e",
           "target": "common_theme_1",
-          "content": ".objects::after{content:\"[{\\\"url\\\" => \\\"https://example.com/a?b=c\\\", \\\"flag\\\" => false, \\\"name\\\" => \\\"It's \\\\\\\"quoted\\\\\\\" \\\\\\\\ \\\\#{x}\\\", \\\"ratio\\\" => 1.5, \\\"weight\\\" => 3, \\\"children\\\" => [{\\\"label\\\" => \\\"Kid\\\"}]}, {\\\"flag\\\" => true, \\\"name\\\" => \\\"Second\\\", \\\"ratio\\\" => 2.0}]\"}.objects-empty::after{content:\"[]\"}\n/*# sourceMappingURL=common_theme_1_f7d04aa82b9e144b5d66fcafb1a7738845f72a25.css.map?__ws=localhost */",
+          "content": ".objects::after{content:\"[{\\\"url\\\" => \\\"https://example.com/a?b=c\\\", \\\"flag\\\" => false, \\\"name\\\" => \\\"It's \\\\\\\"quoted\\\\\\\" \\\\\\\\ \\\\#{x}\\\", \\\"ratio\\\" => 1.5, \\\"weight\\\" => 3, \\\"children\\\" => [{\\\"label\\\" => \\\"Kid\\\"}]}, {\\\"flag\\\" => true, \\\"name\\\" => \\\"Second\\\", \\\"ratio\\\" => 2.0}]\"}.objects-empty::after{content:\"[]\"}\n/*# sourceMappingURL=common_theme_1_767a2bb3845107e462da963aa2d3920675a2da1e.css.map?__ws=localhost */",
           "theme_id": -1,
-          "created_at": "2026-12-07T05:45:28.306865",
-          "source_map": "{\"version\":3,\"sources\":[\"../../../tmp/discourse_theme_823c20ac7d244e8c32cf63384480d0bb/discourse-objects/_entry_loadpath/theme-entrypoint/common.scss\"],\"names\":[],\"mappings\":\"AAAA,gBAAA,qQAAA,CACA,sBAAA,YAAA\",\"file\":\"output.css\",\"sourcesContent\":[\".objects::after { content: \\\"#{$links}\\\"; }\\n.objects-empty::after { content: \\\"#{$empty_links}\\\"; }\\n\"]}",
-          "updated_at": "2026-12-07T05:45:28.306865"
+          "created_at": "2026-12-08T01:21:47.813172",
+          "source_map": "{\"version\":3,\"sources\":[\"../../../tmp/discourse_theme_7b0aab369eddd76938d4d18fdca627e9/discourse-objects/_entry_loadpath/theme-entrypoint/common.scss\"],\"names\":[],\"mappings\":\"AAAA,gBAAA,qQAAA,CACA,sBAAA,YAAA\",\"file\":\"output.css\",\"sourcesContent\":[\".objects::after { content: \\\"#{$links}\\\"; }\\n.objects-empty::after { content: \\\"#{$empty_links}\\\"; }\\n\"]}",
+          "updated_at": "2026-12-08T01:21:47.813172"
         }
       ],
       "deleted": [],
@@ -456,8 +456,8 @@
           "theme_id": 1,
           "target_id": 3,
           "upload_id": null,
-          "created_at": "2026-12-07T05:45:26.945972",
-          "updated_at": "2026-12-07T05:45:26.945972",
+          "created_at": "2026-12-08T01:21:46.20131",
+          "updated_at": "2026-12-08T01:21:46.20131",
           "value_baked": "baked",
           "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
         },
@@ -470,9 +470,9 @@
           "theme_id": 1,
           "target_id": 0,
           "upload_id": null,
-          "created_at": "2026-12-07T05:45:26.948633",
-          "updated_at": "2026-12-07T05:45:26.948633",
-          "value_baked": "88d055257b38029e483fc0e58eb0c148aafbb428",
+          "created_at": "2026-12-08T01:21:46.204907",
+          "updated_at": "2026-12-08T01:21:46.204907",
+          "value_baked": "5b71e2b363813f73e595cbcde335095aefa63812",
           "compiler_version": "a0254b1da90b2edceadeba6a37ba0361572ef128"
         }
       ],
@@ -507,7 +507,7 @@
           "value": null,
           "theme_id": 1,
           "data_type": 7,
-          "created_at": "2026-12-07T05:45:28.106977",
+          "created_at": "2026-12-08T01:21:47.597743",
           "json_value": [
             {
               "url": "https://example.com/a?b=c",
@@ -527,7 +527,7 @@
               "ratio": 2.0
             }
           ],
-          "updated_at": "2026-12-07T05:45:28.106977"
+          "updated_at": "2026-12-08T01:21:47.597743"
         }
       ],
       "deleted": [],
@@ -542,8 +542,8 @@
           "enabled": true,
           "user_id": 1,
           "component": false,
-          "created_at": "2026-12-07T05:45:26.944314",
-          "updated_at": "2026-12-07T05:45:26.944314",
+          "created_at": "2026-12-08T01:21:46.199766",
+          "updated_at": "2026-12-08T01:21:46.199766",
           "auto_update": true,
           "color_scheme_id": null,
           "remote_theme_id": null,
@@ -565,29 +565,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "ZXL5BVx9RPtjv9FF/7VWzbhejPE=",
-            "created_at": "2026-12-07T05:45:26.495323",
-            "rotated_at": "2026-12-07T05:45:26.494489",
-            "updated_at": "2026-12-07T05:45:26.495323",
+            "auth_token": "mgYc5mgSBe0lTkkP6Vmt0EFI7Rc=",
+            "created_at": "2026-12-08T01:21:45.663515",
+            "rotated_at": "2026-12-08T01:21:45.662499",
+            "updated_at": "2026-12-08T01:21:45.663515",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "ZXL5BVx9RPtjv9FF/7VWzbhejPE=",
+            "prev_auth_token": "mgYc5mgSBe0lTkkP6Vmt0EFI7Rc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T05:45:26.937379",
+            "seen_at": "2026-12-08T01:21:46.191159",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "ZXL5BVx9RPtjv9FF/7VWzbhejPE=",
-            "created_at": "2026-12-07T05:45:26.495323",
-            "rotated_at": "2026-12-07T05:45:26.494489",
-            "updated_at": "2026-12-07T05:45:26.495323",
+            "auth_token": "mgYc5mgSBe0lTkkP6Vmt0EFI7Rc=",
+            "created_at": "2026-12-08T01:21:45.663515",
+            "rotated_at": "2026-12-08T01:21:45.662499",
+            "updated_at": "2026-12-08T01:21:45.663515",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "ZXL5BVx9RPtjv9FF/7VWzbhejPE=",
+            "prev_auth_token": "mgYc5mgSBe0lTkkP6Vmt0EFI7Rc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -606,12 +606,12 @@
           "post_id": null,
           "subject": "Objects",
           "topic_id": null,
-          "new_value": "{\"id\":1,\"name\":\"Objects\",\"description\":null,\"created_at\":\"2026-12-07T05:45:26.944Z\",\"updated_at\":\"2026-12-07T05:45:26.944Z\",\"component\":false,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[{\"setting\":\"links\",\"humanized_name\":\"Links\",\"type\":\"objects\",\"default\":[{\"name\":\"Home\",\"url\":\"/latest\"}],\"value\":[{\"name\":\"Home\",\"url\":\"/latest\"}],\"objects_schema\":{\"name\":\"link\",\"properties\":{\"name\":{\"type\":\"string\",\"required\":true},\"url\":{\"type\":\"string\"},\"weight\":{\"type\":\"integer\"},\"ratio\":{\"type\":\"float\"},\"flag\":{\"type\":\"boolean\"},\"children\":{\"type\":\"objects\",\"schema\":{\"name\":\"child\",\"properties\":{\"label\":{\"type\":\"string\",\"required\":true}}}}}}},{\"setting\":\"empty_links\",\"humanized_name\":\"Empty links\",\"type\":\"objects\",\"default\":[],\"value\":[],\"objects_schema\":{\"name\":\"link\",\"properties\":{\"name\":{\"type\":\"string\"}}}}],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"true\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"scss\",\"target\":\"common\",\"value\":\".objects::after { content: \\\"#{$links}\\\"; }\\n.objects-empty::after { content: \\\"#{$empty_links}\\\"; }\\n\",\"type_id\":1,\"file_path\":\"common/common.scss\"},{\"name\":\"yaml\",\"target\":\"settings\",\"value\":\"links:\\n  type: objects\\n  default:\\n    - name: Home\\n      url: /latest\\n  schema:\\n    name: link\\n    properties:\\n      name:\\n        type: string\\n        required: true\\n      url:\\n        type: string\\n      weight:\\n        type: integer\\n      ratio:\\n        type: float\\n      flag:\\n        type: boolean\\n      children:\\n        type: objects\\n        schema:\\n          name: child\\n          properties:\\n            label:\\n              type: string\\n              required: true\\nempty_links:\\n  type: objects\\n  default: []\\n  schema:\\n    name: link\\n    properties:\\n      name:\\n        type: string\\n\",\"type_id\":5,\"file_path\":\"settings.yml\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[]}",
+          "new_value": "{\"id\":1,\"name\":\"Objects\",\"description\":null,\"created_at\":\"2026-12-08T01:21:46.199Z\",\"updated_at\":\"2026-12-08T01:21:46.199Z\",\"component\":false,\"color_scheme_id\":null,\"dark_color_scheme_id\":null,\"user_selectable\":false,\"auto_update\":true,\"remote_theme_id\":null,\"settings\":[{\"setting\":\"links\",\"humanized_name\":\"Links\",\"type\":\"objects\",\"default\":[{\"name\":\"Home\",\"url\":\"/latest\"}],\"value\":[{\"name\":\"Home\",\"url\":\"/latest\"}],\"objects_schema\":{\"name\":\"link\",\"properties\":{\"name\":{\"type\":\"string\",\"required\":true},\"url\":{\"type\":\"string\"},\"weight\":{\"type\":\"integer\"},\"ratio\":{\"type\":\"float\"},\"flag\":{\"type\":\"boolean\"},\"children\":{\"type\":\"objects\",\"schema\":{\"name\":\"child\",\"properties\":{\"label\":{\"type\":\"string\",\"required\":true}}}}}}},{\"setting\":\"empty_links\",\"humanized_name\":\"Empty links\",\"type\":\"objects\",\"default\":[],\"value\":[],\"objects_schema\":{\"name\":\"link\",\"properties\":{\"name\":{\"type\":\"string\"}}}}],\"translations_locale\":\"en\",\"themeable_site_settings\":[{\"setting\":\"enable_welcome_banner\",\"default\":\"true\",\"description\":\"Display a banner on your main topic list pages to welcome members and allow them to search site content\",\"humanized_name\":\"Enable welcome banner\",\"type\":\"bool\",\"value\":\"true\"},{\"setting\":\"search_experience\",\"default\":\"search_icon\",\"description\":\"The default position and appearance of search on desktop devices\",\"humanized_name\":\"Search experience\",\"type\":\"enum\",\"valid_values\":[{\"name\":\"search.experience.search_field\",\"value\":\"search_field\"},{\"name\":\"search.experience.search_icon\",\"value\":\"search_icon\"}],\"translate_names\":true,\"value\":\"search_icon\"}],\"supported\":true,\"enabled\":true,\"theme_fields\":[{\"name\":\"scss\",\"target\":\"common\",\"value\":\".objects::after { content: \\\"#{$links}\\\"; }\\n.objects-empty::after { content: \\\"#{$empty_links}\\\"; }\\n\",\"type_id\":1,\"file_path\":\"common/common.scss\"},{\"name\":\"yaml\",\"target\":\"settings\",\"value\":\"links:\\n  type: objects\\n  default:\\n    - name: Home\\n      url: /latest\\n  schema:\\n    name: link\\n    properties:\\n      name:\\n        type: string\\n        required: true\\n      url:\\n        type: string\\n      weight:\\n        type: integer\\n      ratio:\\n        type: float\\n      flag:\\n        type: boolean\\n      children:\\n        type: objects\\n        schema:\\n          name: child\\n          properties:\\n            label:\\n              type: string\\n              required: true\\nempty_links:\\n  type: objects\\n  default: []\\n  schema:\\n    name: link\\n    properties:\\n      name:\\n        type: string\\n\",\"type_id\":5,\"file_path\":\"settings.yml\"}],\"screenshot_dark_url\":null,\"screenshot_light_url\":null,\"system\":false,\"only_theme_color_schemes\":false,\"color_scheme\":null,\"user\":{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"title\":null},\"child_themes\":[],\"parent_themes\":[],\"remote_theme\":null,\"translations\":[]}",
           "admin_only": true,
-          "created_at": "2026-12-07T05:45:27.16565",
+          "created_at": "2026-12-08T01:21:46.393127",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T05:45:27.16565",
+          "updated_at": "2026-12-08T01:21:46.393127",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -630,10 +630,10 @@
           "topic_id": null,
           "new_value": "{\"id\":1,\"name\":\"Objects\",\"default\":true}",
           "admin_only": true,
-          "created_at": "2026-12-07T05:45:27.525654",
+          "created_at": "2026-12-08T01:21:46.911993",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T05:45:27.525654",
+          "updated_at": "2026-12-08T01:21:46.911993",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -652,16 +652,90 @@
           "topic_id": null,
           "new_value": "[{\"name\": \"It's \\\"quoted\\\" \\\\ #{x}\", \"url\": \"https://example.com/a?b=c\", \"weight\": 3, \"ratio\": 1.5, \"flag\": false, \"children\": [{\"label\": \"Kid\"}]}, {\"name\": \"Second\", \"ratio\": 2.0, \"flag\": true}]",
           "admin_only": true,
-          "created_at": "2026-12-07T05:45:28.168785",
+          "created_at": "2026-12-08T01:21:47.663964",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T05:45:28.168785",
+          "updated_at": "2026-12-08T01:21:47.663964",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
           "acting_user_id": 1,
           "previous_value": "[{\"name\" => \"Home\", \"url\" => \"/latest\"}]",
           "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_stats": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "user_id": 1,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:07:59.663488",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 1,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:07:59.53259",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 6,
+            "first_unread_pm_at": "2026-11-03T05:07:59.53259",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": "2026-12-07T19:34:55.881457",
+            "reset_bounce_score_after": null
+          },
+          "after": {
+            "user_id": 1,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:07:59.663488",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 2,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:07:59.53259",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 6,
+            "first_unread_pm_at": "2026-11-03T05:07:59.53259",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": "2026-12-07T19:34:55.881457",
+            "reset_bounce_score_after": null
+          }
+        }
+      ]
+    },
+    "user_visits": {
+      "inserted": [
+        {
+          "id": 4,
+          "mobile": false,
+          "user_id": 1,
+          "time_read": 0,
+          "posts_read": 0,
+          "visited_at": "2026-12-08"
         }
       ],
       "deleted": [],
@@ -687,17 +761,17 @@
             "created_at": "2026-11-03T05:07:59.531425",
             "flag_level": 0,
             "ip_address": "127.0.0.1",
-            "updated_at": "2026-12-07T02:36:59.579615",
+            "updated_at": "2026-12-07T19:34:56.583747",
             "approved_at": "2026-11-03T05:07:59.903079",
             "trust_level": 4,
-            "last_seen_at": "2026-12-07T02:37:11.7018",
+            "last_seen_at": "2026-12-07T19:35:26.333393",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-12-07T02:37:11.7018",
+            "first_seen_at": "2026-12-07T19:35:26.333393",
             "silenced_till": null,
             "approved_by_id": -1,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-07T02:36:59.554201",
+            "last_posted_at": "2026-12-07T19:34:56.558637",
             "suspended_till": null,
             "username_lower": "admin",
             "interactive_bot": false,
@@ -728,23 +802,23 @@
             "created_at": "2026-11-03T05:07:59.531425",
             "flag_level": 0,
             "ip_address": "127.0.0.1",
-            "updated_at": "2026-12-07T02:36:59.579615",
+            "updated_at": "2026-12-07T19:34:56.583747",
             "approved_at": "2026-11-03T05:07:59.903079",
             "trust_level": 4,
-            "last_seen_at": "2026-12-07T05:45:28.047312",
+            "last_seen_at": "2026-12-08T01:21:47.526123",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-12-07T02:37:11.7018",
+            "first_seen_at": "2026-12-07T19:35:26.333393",
             "silenced_till": null,
             "approved_by_id": -1,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-07T02:36:59.554201",
+            "last_posted_at": "2026-12-07T19:34:56.558637",
             "suspended_till": null,
             "username_lower": "admin",
             "interactive_bot": false,
             "last_emailed_at": null,
             "primary_group_id": null,
-            "previous_visit_at": "2026-12-07T02:37:11.7018",
+            "previous_visit_at": "2026-12-07T19:35:26.333393",
             "secure_identifier": null,
             "uploaded_avatar_id": null,
             "seen_notification_id": 0,
@@ -770,14 +844,15 @@
     "theme_modifier_sets": 35,
     "theme_settings": 1,
     "themes": 1,
-    "user_histories": 75
+    "user_histories": 75,
+    "user_visits": 4
   },
   "digests": [
     "theme_fields.value_baked"
   ],
   "recorded_from": {
     "case": "15a6f3fb2c978d784b824be8ac3981ce80d4489a59360294194aa95572404d30",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

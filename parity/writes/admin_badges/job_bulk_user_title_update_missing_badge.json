@@ -2,17 +2,16 @@
   "name": "job_bulk_user_title_update_missing_badge",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T02:46:21.265562",
-  "transaction_started_at": "2026-12-07T02:46:20.605296",
+  "started_at": "2026-12-07T19:40:21.168132",
+  "transaction_started_at": "2026-12-07T19:40:20.500931",
   "responses": [],
   "changes": {},
   "jobs": [],
   "next_ids": {},
   "setup": [
-    "DELETE FROM user_badges WHERE id > 18",
-    "UPDATE badges SET grant_count = 0 WHERE id = 40",
-    "UPDATE user_stats SET distinct_badge_count = 3 WHERE user_id = 2",
-    "UPDATE user_badges SET featured_rank = CASE id WHEN 3 THEN 4 WHEN 16 THEN 3 WHEN 17 THEN 2 WHEN 18 THEN 3 END WHERE id IN (3, 16, 17, 18)"
+    "DELETE FROM user_badges WHERE user_id = 2 AND badge_id = 40",
+    "UPDATE badges SET grant_count = (SELECT count(*) FROM user_badges WHERE badge_id = 40) WHERE id = 40",
+    "UPDATE user_stats SET distinct_badge_count = (SELECT count(DISTINCT badge_id) FROM user_badges WHERE user_id = 2) WHERE user_id = 2"
   ],
   "enqueue": [
     [
@@ -26,8 +25,8 @@
   ],
   "jobs_from_jobs": [],
   "recorded_from": {
-    "case": "44a8f4114b5d513eb43eba915c571f879d086ef5798eca46312b4639705ab92b",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "case": "2589b61a6586af3741491480de477215c667580470492633b2986be04ad650e2",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

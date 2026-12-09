@@ -64,10 +64,10 @@ ALTER TABLE public.ad_plugin_house_ads ENABLE TRIGGER ALL;
 ALTER TABLE public.categories DISABLE TRIGGER ALL;
 
 COPY public.categories (id, name, color, topic_id, topic_count, created_at, updated_at, user_id, topics_year, topics_month, topics_week, slug, description, text_color, read_restricted, auto_close_hours, post_count, latest_post_id, latest_topic_id, "position", parent_category_id, posts_year, posts_month, posts_week, email_in, email_in_allow_strangers, topics_day, posts_day, allow_badges, name_lower, auto_close_based_on_last_post, topic_template, contains_messages, sort_order, sort_ascending, uploaded_logo_id, uploaded_background_id, topic_featured_link_allowed, all_topics_wiki, show_subcategory_list, num_featured_topics, default_view, subcategory_list_style, default_top_period, mailinglist_mirror, minimum_required_tags, navigate_to_first_post_after_read, search_priority, allow_global_tags, reviewable_by_group_id, read_only_banner, default_list_filter, allow_unlimited_owner_edits_on_first_post, default_slow_mode_seconds, uploaded_logo_dark_id, uploaded_background_dark_id, style_type, emoji, icon, locale, topic_title_placeholder) FROM stdin;
-3	Staff	E45735	2	2	2026-11-03 05:07:12.943353	2026-12-07 02:33:39.849021	-1	2	0	0	staff	<p>Private category for staff discussions. Topics are only visible to admins and moderators.</p>	FFFFFF	t	\N	3	7	6	2	\N	3	0	0	\N	f	0	0	t	staff	f	\N	\N	\N	\N	\N	\N	t	f	f	3	\N	rows_with_featured_topics	all	f	0	f	0	f	\N	\N	all	f	\N	\N	\N	2	shield	\N	\N	\N
-2	Site Feedback	808281	1	1	2026-11-03 05:07:10.823929	2026-12-07 02:37:14.012701	-1	1	1	1	site-feedback	<p>Discussion about this site, its organization, how it works, and how we can improve it.</p>	FFFFFF	f	\N	1	41	37	1	\N	1	1	1	\N	f	1	1	t	site feedback	f	\N	\N	\N	\N	\N	\N	t	f	f	3	\N	rows_with_featured_topics	all	f	0	f	0	f	\N	\N	all	f	\N	\N	\N	2	thought_balloon	\N	\N	\N
-4	General	25AAE2	3	3	2026-11-03 05:07:13.024318	2026-12-07 02:37:14.041056	-1	3	2	2	general	<p>Create topics here that don’t fit into any other existing category.</p>	FFFFFF	f	\N	7	52	41	3	\N	7	6	6	\N	f	2	6	t	general	f	\N	\N	\N	\N	\N	\N	t	f	f	3	\N	rows_with_featured_topics	all	f	0	f	0	f	\N	\N	all	f	\N	\N	\N	2	blue_book	\N	\N	\N
-34	Sub General	AB9364	34	1	2026-12-07 02:36:57.021527	2026-12-07 02:37:14.059403	1	1	1	1	sub-general	\N	FFFFFF	f	\N	1	42	38	3	4	1	1	1	\N	f	1	1	t	sub general	f	\N	\N	\N	\N	\N	\N	t	f	f	3	\N	rows_with_featured_topics	all	f	0	f	0	f	\N	\N	all	f	\N	\N	\N	0	\N	\N	\N	\N
+3	Staff	E45735	2	2	2026-11-03 05:07:12.943353	2026-12-07 19:34:24.072523	-1	2	0	0	staff	<p>Private category for staff discussions. Topics are only visible to admins and moderators.</p>	FFFFFF	t	\N	3	7	6	2	\N	3	0	0	\N	f	0	0	t	staff	f	\N	\N	\N	\N	\N	\N	t	f	f	3	\N	rows_with_featured_topics	all	f	0	f	0	f	\N	\N	all	f	\N	\N	\N	2	shield	\N	\N	\N
+2	Site Feedback	808281	1	1	2026-11-03 05:07:10.823929	2026-12-07 19:35:28.59852	-1	1	1	1	site-feedback	<p>Discussion about this site, its organization, how it works, and how we can improve it.</p>	FFFFFF	f	\N	1	41	37	1	\N	1	1	1	\N	f	1	1	t	site feedback	f	\N	\N	\N	\N	\N	\N	t	f	f	3	\N	rows_with_featured_topics	all	f	0	f	0	f	\N	\N	all	f	\N	\N	\N	2	thought_balloon	\N	\N	\N
+4	General	25AAE2	3	3	2026-11-03 05:07:13.024318	2026-12-07 19:35:28.653113	-1	3	2	2	general	<p>Create topics here that don’t fit into any other existing category.</p>	FFFFFF	f	\N	7	52	41	3	\N	7	6	6	\N	f	2	6	t	general	f	\N	\N	\N	\N	\N	\N	t	f	f	3	\N	rows_with_featured_topics	all	f	0	f	0	f	\N	\N	all	f	\N	\N	\N	2	blue_book	\N	\N	\N
+34	Sub General	AB9364	34	1	2026-12-07 19:34:53.4603	2026-12-07 19:35:28.695722	1	1	1	1	sub-general	\N	FFFFFF	f	\N	1	42	38	3	4	1	1	1	\N	f	1	1	t	sub general	f	\N	\N	\N	\N	\N	\N	t	f	f	3	\N	rows_with_featured_topics	all	f	0	f	0	f	\N	\N	all	f	\N	\N	\N	0	\N	\N	\N	\N
 \.
 
 
@@ -140,12 +140,12 @@ ALTER TABLE public.users DISABLE TRIGGER ALL;
 
 COPY public.users (id, username, created_at, updated_at, name, last_posted_at, active, username_lower, last_seen_at, admin, last_emailed_at, trust_level, approved, approved_by_id, approved_at, previous_visit_at, suspended_at, suspended_till, date_of_birth, views, flag_level, ip_address, moderator, title, uploaded_avatar_id, locale, primary_group_id, registration_ip_address, staged, first_seen_at, silenced_till, group_locked_trust_level, manual_locked_trust_level, secure_identifier, flair_group_id, last_seen_reviewable_id, required_fields_version, seen_notification_id, interactive_bot) FROM stdin;
 5	user3	2026-11-03 05:08:00.934987	2026-11-03 05:08:01.110099	User3	\N	t	user3	\N	f	\N	4	f	\N	\N	\N	\N	\N	\N	0	0	\N	f	\N	\N	\N	\N	\N	f	\N	\N	\N	\N	\N	\N	\N	\N	0	f
--1	system	2026-11-03 05:07:10.272522	2026-12-07 02:33:13.216812	system	2026-11-03 05:07:24.677747	t	system	\N	t	\N	4	t	\N	\N	\N	\N	\N	\N	0	0	\N	t	\N	36	\N	\N	\N	f	\N	\N	\N	\N	\N	\N	\N	\N	0	f
--2	discobot	2026-11-03 05:07:25.57085	2026-12-07 02:33:13.274238	discobot	\N	t	discobot	\N	t	\N	4	t	\N	\N	\N	\N	\N	\N	0	0	\N	f	\N	37	\N	\N	\N	f	\N	\N	\N	\N	\N	\N	\N	\N	0	f
-4	user2	2026-11-03 05:08:00.661478	2026-12-07 02:37:11.491294	User2	2026-12-07 02:36:58.860894	t	user2	\N	f	\N	2	f	\N	\N	\N	\N	\N	\N	0	0	\N	f	\N	\N	\N	\N	\N	f	\N	\N	\N	\N	\N	\N	\N	\N	0	f
-2	user0	2026-11-03 05:08:00.105147	2026-12-07 02:37:05.265316	User0	2026-12-07 02:37:05.199811	t	user0	2026-12-07 02:37:11.589688	f	\N	1	f	\N	\N	\N	\N	\N	\N	0	0	172.17.0.1	f	\N	\N	\N	\N	\N	f	2026-12-07 02:37:11.589688	\N	\N	\N	\N	\N	\N	\N	0	f
-3	user1	2026-11-03 05:08:00.404788	2026-12-07 02:36:59.487586	User1	2026-12-07 02:36:59.462407	t	user1	2026-12-07 02:37:11.681851	f	\N	2	f	\N	\N	\N	\N	\N	\N	0	0	172.17.0.1	f	\N	\N	\N	\N	\N	f	2026-12-07 02:37:11.681851	\N	\N	\N	\N	\N	\N	\N	0	f
-1	admin	2026-11-03 05:07:59.531425	2026-12-07 02:36:59.579615	Admin	2026-12-07 02:36:59.554201	t	admin	2026-12-07 02:37:11.7018	t	\N	4	t	-1	2026-11-03 05:07:59.903079	\N	\N	\N	\N	0	0	127.0.0.1	f	\N	\N	\N	\N	\N	f	2026-12-07 02:37:11.7018	\N	\N	\N	\N	\N	\N	\N	0	f
+-2	discobot	2026-11-03 05:07:25.57085	2026-12-07 19:34:30.933249	discobot	\N	t	discobot	\N	t	\N	4	t	\N	\N	\N	\N	\N	\N	0	0	\N	f	\N	36	\N	\N	\N	f	\N	\N	\N	\N	\N	\N	\N	\N	0	f
+-1	system	2026-11-03 05:07:10.272522	2026-12-07 19:34:44.91084	system	2026-11-03 05:07:24.677747	t	system	\N	t	\N	4	t	\N	\N	\N	\N	\N	\N	0	0	\N	t	\N	37	\N	\N	\N	f	\N	\N	\N	\N	\N	\N	\N	\N	0	f
+4	user2	2026-11-03 05:08:00.661478	2026-12-07 19:35:26.158194	User2	2026-12-07 19:34:55.755503	t	user2	\N	f	\N	2	f	\N	\N	\N	\N	\N	\N	0	0	\N	f	\N	\N	\N	\N	\N	f	\N	\N	\N	\N	\N	\N	\N	\N	0	f
+2	user0	2026-11-03 05:08:00.105147	2026-12-07 19:35:09.092726	User0	2026-12-07 19:35:09.0126	t	user0	2026-12-07 19:35:26.218788	f	\N	1	f	\N	\N	\N	\N	\N	\N	0	0	172.17.0.1	f	\N	\N	\N	\N	\N	f	2026-12-07 19:35:26.218788	\N	\N	\N	\N	\N	\N	\N	0	f
+3	user1	2026-11-03 05:08:00.404788	2026-12-07 19:34:56.453989	User1	2026-12-07 19:34:56.424039	t	user1	2026-12-07 19:35:26.314464	f	\N	2	f	\N	\N	\N	\N	\N	\N	0	0	172.17.0.1	f	\N	\N	\N	\N	\N	f	2026-12-07 19:35:26.314464	\N	\N	\N	\N	\N	\N	\N	0	f
+1	admin	2026-11-03 05:07:59.531425	2026-12-07 19:34:56.583747	Admin	2026-12-07 19:34:56.558637	t	admin	2026-12-07 19:35:26.333393	t	\N	4	t	-1	2026-11-03 05:07:59.903079	\N	\N	\N	\N	0	0	127.0.0.1	f	\N	\N	\N	\N	\N	f	2026-12-07 19:35:26.333393	\N	\N	\N	\N	\N	\N	\N	0	f
 \.
 
 
@@ -202,9 +202,9 @@ ALTER TABLE public.admin_dashboard_sections ENABLE TRIGGER ALL;
 ALTER TABLE public.admin_notices DISABLE TRIGGER ALL;
 
 COPY public.admin_notices (id, subject, priority, identifier, details, created_at, updated_at) FROM stdin;
-1	0	0	force_https	{"base_path":"","target":"__NULL__"}	2026-12-07 02:35:03.532994	2026-12-07 02:35:03.532994
-2	0	0	host_names	{"base_path":"","target":"__NULL__"}	2026-12-07 02:35:03.552833	2026-12-07 02:35:03.552833
-3	0	0	rails_env	{"env":"development","base_path":"","target":"__NULL__"}	2026-12-07 02:35:03.647836	2026-12-07 02:35:03.647836
+1	0	0	force_https	{"base_path":"","target":"__NULL__"}	2026-12-07 19:34:26.999902	2026-12-07 19:34:26.999902
+2	0	0	host_names	{"base_path":"","target":"__NULL__"}	2026-12-07 19:34:27.019947	2026-12-07 19:34:27.019947
+3	0	0	rails_env	{"env":"development","base_path":"","target":"__NULL__"}	2026-12-07 19:34:27.076003	2026-12-07 19:34:27.076003
 \.
 
 
@@ -800,11 +800,11 @@ COPY public.badges (id, name, description, badge_type_id, grant_count, created_a
 23	Great Share	\N	1	0	2026-11-03 05:07:09.866655	2026-11-03 05:07:09.866655	f	t	share-nodes	t	t	SELECT i.user_id, i.post_id, CURRENT_TIMESTAMP granted_at\nFROM incoming_links i\nJOIN badge_posts p on p.id = i.post_id\nJOIN users u on u.id = i.user_id\nGROUP BY i.user_id,i.post_id\nHAVING COUNT(DISTINCT(i.ip_address, i.current_user_id)) >= 1000\n	t	t	2	0	t	t	\N	\N	f
 9	Autobiographer	\N	3	0	2026-11-03 05:07:09.8731	2026-11-03 05:07:09.8731	f	f	user-pen	t	f	SELECT u.id user_id, current_timestamp granted_at\nFROM users u\nJOIN user_profiles up on u.id = up.user_id\nWHERE bio_raw IS NOT NULL AND LENGTH(TRIM(bio_raw)) > 10 AND\n      uploaded_avatar_id IS NOT NULL AND\n      (:backfill OR u.id IN (:user_ids) )\n	t	t	1	8	f	t	\N	\N	f
 10	Editor	\N	3	0	2026-11-03 05:07:09.876336	2026-11-03 05:07:09.876336	f	f	pen	t	f	SELECT p.user_id, min(p.id) post_id, min(p.created_at) granted_at\nFROM badge_posts p\nWHERE p.self_edits > 0 AND\n    (:backfill OR p.id IN (:post_ids) )\nGROUP BY p.user_id\n	t	t	1	2	f	t	\N	\N	f
-1	Basic User	\N	3	5	2026-11-03 05:07:09.727562	2026-12-07 02:34:37.16226	f	f	user	t	f	SELECT u.id user_id, current_timestamp granted_at FROM users u\nWHERE trust_level >= 1 AND (\n  :backfill OR u.id IN (:user_ids)\n)\n	t	t	4	4	f	t	\N	\N	f
-2	Member	\N	3	4	2026-11-03 05:07:09.735546	2026-12-07 02:35:47.487732	f	f	user	t	f	SELECT u.id user_id, current_timestamp granted_at FROM users u\nWHERE trust_level >= 2 AND (\n  :backfill OR u.id IN (:user_ids)\n)\n	t	t	4	4	f	t	\N	\N	f
-11	First Like	\N	3	2	2026-11-03 05:07:09.797126	2026-12-07 02:37:11.953507	f	f	heart	t	t	SELECT pa1.user_id, pa1.created_at granted_at, pa1.post_id\nFROM (\n  SELECT pa.user_id, min(pa.id) id\n  FROM post_actions pa\n  JOIN badge_posts p on p.id = pa.post_id\n  WHERE post_action_type_id = 2 AND\n    (:backfill OR pa.post_id IN (:post_ids) )\n  GROUP BY pa.user_id\n) x\nJOIN post_actions pa1 on pa1.id = x.id\n	t	t	1	1	t	t	\N	\N	f
-5	Welcome	\N	3	2	2026-11-03 05:07:09.869719	2026-12-07 02:37:12.025545	f	f	heart	t	t	SELECT p.user_id, min(post_id) post_id, min(pa.created_at) granted_at\nFROM post_actions pa\nJOIN badge_posts p on p.id = pa.post_id\nWHERE post_action_type_id = 2 AND\n    (:backfill OR pa.post_id IN (:post_ids) )\nGROUP BY p.user_id\n	t	t	2	1	t	t	\N	\N	f
-3	Regular	\N	2	2	2026-11-03 05:07:09.745042	2026-12-07 02:37:12.038356	t	f	user	t	f	SELECT u.id user_id, current_timestamp granted_at FROM users u\nWHERE trust_level >= 3 AND (\n  :backfill OR u.id IN (:user_ids)\n)\n	t	t	4	4	f	t	\N	\N	f
+1	Basic User	\N	3	5	2026-11-03 05:07:09.727562	2026-12-07 19:34:23.031521	f	f	user	t	f	SELECT u.id user_id, current_timestamp granted_at FROM users u\nWHERE trust_level >= 1 AND (\n  :backfill OR u.id IN (:user_ids)\n)\n	t	t	4	4	f	t	\N	\N	f
+2	Member	\N	3	4	2026-11-03 05:07:09.735546	2026-12-07 19:34:23.063295	f	f	user	t	f	SELECT u.id user_id, current_timestamp granted_at FROM users u\nWHERE trust_level >= 2 AND (\n  :backfill OR u.id IN (:user_ids)\n)\n	t	t	4	4	f	t	\N	\N	f
+4	Leader	\N	1	2	2026-11-03 05:07:09.752034	2026-12-07 19:34:23.099741	t	f	user	t	f	SELECT u.id user_id, current_timestamp granted_at FROM users u\nWHERE trust_level >= 4 AND (\n  :backfill OR u.id IN (:user_ids)\n)\n	t	t	4	4	f	t	\N	\N	f
+5	Welcome	\N	3	2	2026-11-03 05:07:09.869719	2026-12-07 19:35:26.609274	f	f	heart	t	t	SELECT p.user_id, min(post_id) post_id, min(pa.created_at) granted_at\nFROM post_actions pa\nJOIN badge_posts p on p.id = pa.post_id\nWHERE post_action_type_id = 2 AND\n    (:backfill OR pa.post_id IN (:post_ids) )\nGROUP BY p.user_id\n	t	t	2	1	t	t	\N	\N	f
+11	First Like	\N	3	2	2026-11-03 05:07:09.797126	2026-12-07 19:35:26.675421	f	f	heart	t	t	SELECT pa1.user_id, pa1.created_at granted_at, pa1.post_id\nFROM (\n  SELECT pa.user_id, min(pa.id) id\n  FROM post_actions pa\n  JOIN badge_posts p on p.id = pa.post_id\n  WHERE post_action_type_id = 2 AND\n    (:backfill OR pa.post_id IN (:post_ids) )\n  GROUP BY pa.user_id\n) x\nJOIN post_actions pa1 on pa1.id = x.id\n	t	t	1	1	t	t	\N	\N	f
 48	Wiki Editor	\N	3	0	2026-11-03 05:07:09.879098	2026-11-03 05:07:09.879098	f	f	far-pen-to-square	t	t	SELECT pr2.user_id, pr2.post_id, pr2.created_at granted_at\nFROM\n(\n  SELECT min(pr.id) id\n  FROM post_revisions pr\n  JOIN badge_posts p on p.id = pr.post_id\n  WHERE p.wiki\n      AND NOT pr.hidden\n      AND (:backfill OR p.id IN (:post_ids))\n  GROUP BY pr.user_id\n) as X\nJOIN post_revisions pr2 ON pr2.id = X.id\n	t	t	1	2	f	t	\N	\N	f
 6	Nice Post	\N	3	0	2026-11-03 05:07:09.884231	2026-11-03 05:07:09.884231	f	t	reply	t	t	SELECT p.user_id, p.id post_id, current_timestamp granted_at\nFROM badge_posts p\nWHERE p.post_number > 1 AND p.like_count >= 10 AND\n  (:backfill OR p.id IN (:post_ids) )\n	t	t	3	1	t	t	\N	\N	f
 7	Good Post	\N	2	0	2026-11-03 05:07:09.8869	2026-11-03 05:07:09.8869	f	t	reply	t	t	SELECT p.user_id, p.id post_id, current_timestamp granted_at\nFROM badge_posts p\nWHERE p.post_number > 1 AND p.like_count >= 25 AND\n  (:backfill OR p.id IN (:post_ids) )\n	t	t	3	1	t	t	\N	\N	f
@@ -870,8 +870,8 @@ COPY public.badges (id, name, description, badge_type_id, grant_count, created_a
 135	Packed House	\N	2	0	2026-11-03 05:07:25.996013	2026-11-03 05:07:25.996013	f	f	people-group	t	f	\N	f	t	6	0	f	t	\N	\N	f
 136	Weekend Warrior	\N	2	0	2026-11-03 05:07:25.999543	2026-11-03 05:07:25.999543	f	f	calendar-week	t	f	SELECT user_id, current_timestamp granted_at\nFROM live_sessions\nWHERE EXTRACT(DOW FROM joined_at) IN (0, 6)\nGROUP BY user_id\nHAVING SUM(EXTRACT(EPOCH FROM (COALESCE(left_at, CURRENT_TIMESTAMP) - joined_at))) >= 18000\n	f	f	6	0	f	t	\N	\N	f
 137	Marathoner	\N	1	0	2026-11-03 05:07:26.002701	2026-11-03 05:07:26.002701	t	f	trophy	t	f	\N	f	t	6	0	f	t	\N	\N	f
-4	Leader	\N	1	2	2026-11-03 05:07:09.752034	2026-12-07 02:35:23.018546	t	f	user	t	f	SELECT u.id user_id, current_timestamp granted_at FROM users u\nWHERE trust_level >= 4 AND (\n  :backfill OR u.id IN (:user_ids)\n)\n	t	t	4	4	f	t	\N	\N	f
-40	First Mention	\N	3	1	2026-11-03 05:07:09.938947	2026-12-07 02:37:12.111386	f	f	at	t	t	SELECT acting_user_id AS user_id, min(target_post_id) AS post_id, min(p.created_at) AS granted_at\nFROM user_actions\nJOIN posts p ON p.id = target_post_id\nJOIN topics t ON t.id = topic_id\nJOIN categories c on c.id = category_id\nWHERE action_type = 7\n  AND NOT read_restricted\n  AND p.deleted_at IS  NULL\n  AND t.deleted_at IS  NULL\n  AND t.visible\n  AND t.archetype <> 'private_message'\n  AND (:backfill OR p.id IN (:post_ids))\nGROUP BY acting_user_id\n	t	t	1	2	t	t	\N	\N	f
+3	Regular	\N	2	2	2026-11-03 05:07:09.745042	2026-12-07 19:35:26.538143	t	f	user	t	f	SELECT u.id user_id, current_timestamp granted_at FROM users u\nWHERE trust_level >= 3 AND (\n  :backfill OR u.id IN (:user_ids)\n)\n	t	t	4	4	f	t	\N	\N	f
+40	First Mention	\N	3	1	2026-11-03 05:07:09.938947	2026-12-07 19:35:26.799299	f	f	at	t	t	SELECT acting_user_id AS user_id, min(target_post_id) AS post_id, min(p.created_at) AS granted_at\nFROM user_actions\nJOIN posts p ON p.id = target_post_id\nJOIN topics t ON t.id = topic_id\nJOIN categories c on c.id = category_id\nWHERE action_type = 7\n  AND NOT read_restricted\n  AND p.deleted_at IS  NULL\n  AND t.deleted_at IS  NULL\n  AND t.visible\n  AND t.archetype <> 'private_message'\n  AND (:backfill OR p.id IN (:post_ids))\nGROUP BY acting_user_id\n	t	t	1	2	t	t	\N	\N	f
 \.
 
 
@@ -957,13 +957,13 @@ ALTER TABLE public.blog_revisions ENABLE TRIGGER ALL;
 ALTER TABLE public.bookmarks DISABLE TRIGGER ALL;
 
 COPY public.bookmarks (id, user_id, name, reminder_at, created_at, updated_at, reminder_last_sent_at, reminder_set_at, auto_delete_preference, pinned, bookmarkable_id, bookmarkable_type) FROM stdin;
-1	3	\N	\N	2026-12-07 02:37:00.188991	2026-12-07 02:37:00.188991	\N	2026-12-07 02:37:00.181912	3	\N	40	Post
-2	3	Parity fixture: topic bookmark	\N	2026-12-07 02:37:08.468995	2026-12-07 02:37:08.468995	\N	2026-12-07 02:37:08.40609	3	\N	35	Topic
-3	3	Parity fixture: with a reminder	2031-01-15 09:30:00	2026-12-07 02:37:08.484963	2026-12-07 02:37:08.484963	\N	2026-12-07 02:37:08.481945	3	\N	36	Post
-4	3	Parity fixture: pinned, in a PM	\N	2026-12-07 02:37:08.508343	2026-12-07 02:37:08.515159	\N	2026-12-07 02:37:08.505693	3	t	49	Post
-5	3	Parity fixture: reminder sent	\N	2026-12-07 02:37:08.523183	2026-12-07 02:37:08.539184	2026-12-07 02:37:08.537954	\N	3	\N	52	Post
-6	1	\N	\N	2026-12-07 02:37:08.556704	2026-12-07 02:37:08.556704	\N	2026-12-07 02:37:08.55219	3	\N	2	Post
-7	1	Parity fixture: admin's PM bookmark	\N	2026-12-07 02:37:08.578132	2026-12-07 02:37:08.578132	\N	2026-12-07 02:37:08.575343	3	\N	43	Topic
+1	3	\N	\N	2026-12-07 19:34:57.194229	2026-12-07 19:34:57.194229	\N	2026-12-07 19:34:57.18827	3	\N	40	Post
+2	3	Parity fixture: topic bookmark	\N	2026-12-07 19:35:19.045457	2026-12-07 19:35:19.045457	\N	2026-12-07 19:35:18.971276	3	\N	35	Topic
+3	3	Parity fixture: with a reminder	2031-01-15 09:30:00	2026-12-07 19:35:19.069477	2026-12-07 19:35:19.069477	\N	2026-12-07 19:35:19.065275	3	\N	36	Post
+4	3	Parity fixture: pinned, in a PM	\N	2026-12-07 19:35:19.099183	2026-12-07 19:35:19.105932	\N	2026-12-07 19:35:19.09633	3	t	49	Post
+5	3	Parity fixture: reminder sent	\N	2026-12-07 19:35:19.118231	2026-12-07 19:35:19.137834	2026-12-07 19:35:19.136953	\N	3	\N	52	Post
+6	1	\N	\N	2026-12-07 19:35:19.154537	2026-12-07 19:35:19.154537	\N	2026-12-07 19:35:19.150644	3	\N	2	Post
+7	1	Parity fixture: admin's PM bookmark	\N	2026-12-07 19:35:19.176557	2026-12-07 19:35:19.176557	\N	2026-12-07 19:35:19.171552	3	\N	43	Topic
 \.
 
 
@@ -1151,12 +1151,12 @@ ALTER TABLE public.category_featured_topics DISABLE TRIGGER ALL;
 COPY public.category_featured_topics (category_id, topic_id, created_at, updated_at, rank, id) FROM stdin;
 3	6	2026-11-03 05:07:24.658393	2026-11-03 05:07:24.658393	0	3
 3	4	2026-11-03 05:07:24.659598	2026-11-03 05:07:24.659598	1	4
-34	38	2026-12-07 02:36:59.442699	2026-12-07 02:36:59.442699	0	37
-2	37	2026-12-07 02:37:12.346753	2026-12-07 02:37:12.346753	0	50
-4	5	2026-12-07 02:37:12.399192	2026-12-07 02:37:12.399192	0	51
-4	35	2026-12-07 02:37:12.400253	2026-12-07 02:37:12.400253	1	52
-4	41	2026-12-07 02:37:12.401033	2026-12-07 02:37:12.401033	2	53
-4	38	2026-12-07 02:37:12.401861	2026-12-07 02:37:12.401861	3	54
+34	38	2026-12-07 19:34:56.407713	2026-12-07 19:34:56.407713	0	37
+2	37	2026-12-07 19:35:26.927641	2026-12-07 19:35:26.927641	0	50
+4	5	2026-12-07 19:35:26.948439	2026-12-07 19:35:26.948439	0	51
+4	35	2026-12-07 19:35:26.949535	2026-12-07 19:35:26.949535	1	52
+4	41	2026-12-07 19:35:26.950242	2026-12-07 19:35:26.950242	2	53
+4	38	2026-12-07 19:35:26.95085	2026-12-07 19:35:26.95085	3	54
 \.
 
 
@@ -1242,9 +1242,9 @@ ALTER TABLE public.category_required_tag_groups ENABLE TRIGGER ALL;
 ALTER TABLE public.category_search_data DISABLE TRIGGER ALL;
 
 COPY public.category_search_data (category_id, search_data, raw_data, locale, version) FROM stdin;
-4	'general':1A	General	en	3
 2	'feedback':2A 'site':1A	Site Feedback	en	3
 3	'staff':1A	Staff	en	3
+4	'general':1A	General	en	3
 34	'general':2A 'sub':1A	Sub General	en	3
 \.
 
@@ -1261,7 +1261,7 @@ COPY public.category_settings (id, category_id, require_topic_approval, require_
 2	2	\N	\N	0	2026-11-03 05:07:10.825848	2026-11-03 05:07:10.825848	1	0	0	f
 3	3	\N	\N	0	2026-11-03 05:07:12.946362	2026-11-03 05:07:12.946362	1	0	0	f
 4	4	\N	\N	0	2026-11-03 05:07:13.025951	2026-11-03 05:07:13.025951	1	0	0	f
-34	34	\N	\N	0	2026-12-07 02:36:57.060821	2026-12-07 02:36:57.060821	1	0	0	f
+34	34	\N	\N	0	2026-12-07 19:34:53.463063	2026-12-07 19:34:53.463063	1	0	0	f
 \.
 
 
@@ -1350,8 +1350,8 @@ ALTER TABLE public.chat_channel_custom_fields ENABLE TRIGGER ALL;
 ALTER TABLE public.chat_channels DISABLE TRIGGER ALL;
 
 COPY public.chat_channels (id, chatable_id, deleted_at, deleted_by_id, featured_in_category_id, delete_after_seconds, chatable_type, created_at, updated_at, name, description, status, user_count, auto_join_users, user_count_stale, type, slug, allow_channel_wide_mentions, messages_count, threading_enabled, last_message_id, emoji) FROM stdin;
-2	4	\N	\N	\N	\N	Category	2026-11-03 05:07:24.951301	2026-12-07 02:37:11.759459	General	\N	0	3	t	f	CategoryChannel	general	t	0	f	\N	\N
-1	3	\N	\N	\N	\N	Category	2026-11-03 05:07:24.921737	2026-12-07 02:37:11.778222	Staff	\N	0	1	t	f	CategoryChannel	staff	t	0	f	\N	\N
+2	4	\N	\N	\N	\N	Category	2026-11-03 05:07:24.951301	2026-12-07 19:35:26.361687	General	\N	0	3	t	f	CategoryChannel	general	t	0	f	\N	\N
+1	3	\N	\N	\N	\N	Category	2026-11-03 05:07:24.921737	2026-12-07 19:35:26.38143	Staff	\N	0	1	t	f	CategoryChannel	staff	t	0	f	\N	\N
 \.
 
 
@@ -2171,8 +2171,8 @@ COPY public.directory_columns (id, name, automatic_position, icon, user_field_id
 5	topics_entered	5	\N	\N	t	5	2026-11-03 05:07:10.217712	0
 6	posts_read	6	\N	\N	t	6	2026-11-03 05:07:10.220021	0
 7	days_visited	7	\N	\N	t	7	2026-11-03 05:07:10.222839	0
-34	gamification_score	\N	\N	\N	f	8	2026-12-07 02:33:08.648159	2
-35	solutions	\N	\N	\N	f	9	2026-12-07 02:33:08.652649	2
+34	gamification_score	\N	\N	\N	f	8	2026-12-07 19:34:24.391505	2
+35	solutions	\N	\N	\N	f	9	2026-12-07 19:34:24.394461	2
 \.
 
 
@@ -2389,17 +2389,17 @@ COPY public.topics (id, title, last_posted_at, created_at, updated_at, views, po
 4	Guidelines	2026-11-03 05:07:24.391708	2026-11-03 05:07:24.080363	2026-11-03 05:07:24.442428	0	2	-1	-1	0	\N	\N	\N	\N	2	0	0	3	t	0	f	f	2026-11-03 05:07:24.391708	f	regular	\N	0	0	\N	0.2	1	\N	guidelines	\N	1	869	This is a Civilized Place for Public Discussion\nPlease treat this discussion forum with the same respect you would a public park. We, too, are a shared community resource — a place to share skills, knowledge and intere&hellip;	f	\N	Guidelines	2	\N	0	\N	0	\N	\N	\N	\N	\N
 5	Welcome to Discourse! :wave:	2026-11-03 05:07:24.525483	2026-11-03 05:07:24.494283	2026-11-03 05:07:24.585988	0	1	-1	-1	0	\N	\N	\N	\N	1	0	0	4	t	0	f	f	2026-11-03 05:07:24.525483	f	regular	\N	0	0	2026-11-03 05:07:24.620656	0.2	1	\N	welcome-to-discourse	\N	1	129	We are so glad you joined us. \nHere are some things you can do to get started: \n:speaking_head: Introduce yourself by adding your picture and information about yourself and your interests to your profile. What is one thi&hellip;	t	\N	Welcome to Discourse! :wave:	1	\N	0	\N	0	\N	\N	\N	\N	\N
 6	Admin Guide: Getting Started	2026-11-03 05:07:24.677747	2026-11-03 05:07:24.640855	2026-11-03 05:07:24.788454	0	1	-1	-1	0	\N	\N	\N	\N	1	0	0	3	t	0	f	f	2026-11-03 05:07:24.677747	f	regular	\N	0	0	\N	0.2	1	\N	admin-guide-getting-started	\N	1	272	Welcome to your new community, and thank you for choosing Discourse! \n:closed_mailbox_with_raised_flag: Test your email configuration\nEmail is required for new account signups and notifications. \n→ Send a test email. \n→ &hellip;	f	\N	Admin Guide: Getting Started	1	\N	0	\N	0	\N	\N	\N	\N	\N
-34	About the Sub General category	\N	2026-12-07 02:36:58.380958	2026-12-07 02:36:58.380958	0	1	1	1	0	\N	\N	\N	\N	1	0	0	34	t	0	f	f	2026-12-07 02:36:58.381053	f	regular	\N	0	0	2026-12-07 02:36:57.064871	\N	1	\N	about-the-sub-general-category	\N	1	\N	\N	f	\N	About the Sub General category	1	\N	0	\N	0	\N	\N	\N	\N	\N
-36	Downloading remote images disabled	2026-12-07 02:36:59.157346	2026-12-07 02:36:59.132718	2026-12-07 02:36:59.184111	0	1	-1	-1	0	\N	\N	\N	\N	1	0	0	\N	t	0	f	f	2026-12-07 02:36:59.157346	f	private_message	\N	0	0	\N	\N	1	system_message	downloading-remote-images-disabled	\N	1	14	The download_remote_images_to_local setting was disabled because the disk space limit at download_remote_images_threshold was reached.	f	\N	Downloading remote images disabled	1	\N	0	\N	0	\N	\N	\N	\N	\N
-38	Parity fixture: tagged in a subcategory	2026-12-07 02:36:59.462407	2026-12-07 02:36:59.399269	2026-12-07 02:36:59.483535	0	1	3	3	0	\N	\N	\N	\N	1	0	0	34	t	0	f	f	2026-12-07 02:36:59.462407	f	regular	\N	0	0	\N	\N	1	\N	parity-fixture-tagged-in-a-subcategory	\N	1	15	A topic in a subcategory carrying a tag, so tags and category ids show up.	f	\N	Parity fixture: tagged in a subcategory	1	\N	0	\N	0	\N	\N	\N	\N	\N
-37	Parity fixture: pinned and closed	2026-12-07 02:36:59.250603	2026-12-07 02:36:59.221674	2026-12-07 02:36:59.333263	0	1	1	1	0	\N	\N	\N	\N	1	0	0	2	t	1	t	f	2026-12-07 02:36:59.250603	f	regular	\N	0	0	2026-12-07 02:36:59.29982	\N	1	\N	parity-fixture-pinned-and-closed	\N	1	17	A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.	f	\N	Parity fixture: pinned and closed	1	\N	0	\N	0	\N	\N	\N	\N	\N
-41	Parity fixture: liked and archived	2026-12-07 02:36:59.912591	2026-12-07 02:36:59.882411	2026-12-07 02:37:00.161896	0	1	2	2	0	\N	\N	1	\N	1	1	0	4	t	1	f	t	2026-12-07 02:36:59.912591	f	regular	\N	0	0	\N	\N	1	\N	parity-fixture-liked-and-archived	\N	2	13	An archived topic whose first post got a like, for like_count and op_like_count.	f	\N	Parity fixture: liked and archived	1	\N	0	\N	0	\N	\N	\N	\N	\N
-40	Parity fixture: deleted topic	\N	2026-12-07 02:36:59.684826	2026-12-07 02:36:59.772933	0	0	4	4	0	\N	\N	\N	2026-12-07 02:36:59.787123	0	0	0	4	t	0	f	f	2026-12-07 02:36:59.711471	f	regular	\N	0	0	\N	\N	1	\N	parity-fixture-deleted-topic	1	1	\N	This topic is deleted and must not appear anywhere.	f	\N	Parity fixture: deleted topic	0	\N	0	\N	0	\N	\N	\N	\N	\N
-35	Parity fixture: replies and posters	2026-12-07 02:37:05.199811	2026-12-07 02:36:58.524582	2026-12-07 02:37:05.261352	0	5	2	2	0	3	\N	1	\N	5	1	0	4	t	0	f	f	2026-12-07 02:37:05.199811	f	regular	4	0	0	\N	\N	1	\N	parity-fixture-replies-and-posters	\N	4	68	First post of a topic with several repliers, long enough to be a real post body for the excerpt.	f	\N	Parity fixture: replies and posters	5	\N	0	\N	0	\N	\N	\N	\N	\N
-43	Parity fixture: PM admin to user1 and user2	2026-12-07 02:37:04.853355	2026-12-07 02:37:04.797394	2026-12-07 02:37:04.883846	0	1	1	1	0	\N	\N	\N	\N	1	0	0	\N	t	0	f	f	2026-12-07 02:37:04.853355	f	private_message	\N	0	0	\N	\N	1	user_to_user	parity-fixture-pm-admin-to-user1-and-user2	\N	1	14	A private message from admin to two users, so the list shows three participants.	f	\N	Parity fixture: PM admin to user1 and user2	1	\N	0	\N	0	\N	\N	\N	\N	\N
-42	Parity fixture: PM user1 to user0	2026-12-07 02:37:04.697991	2026-12-07 02:37:04.422773	2026-12-07 02:37:04.724525	0	2	3	2	0	\N	\N	\N	\N	2	0	0	\N	t	0	f	f	2026-12-07 02:37:04.697991	f	private_message	\N	0	0	\N	\N	1	user_to_user	parity-fixture-pm-user1-to-user0	\N	2	26	A private message from user1 to user0, long enough to be a real post body.	f	\N	Parity fixture: PM user1 to user0	2	\N	0	\N	0	\N	\N	\N	\N	\N
-44	Parity fixture: PM user2 to user1, archived	2026-12-07 02:37:05.101628	2026-12-07 02:37:05.081537	2026-12-07 02:37:05.119672	0	1	4	4	0	\N	\N	\N	\N	1	0	0	\N	t	0	f	f	2026-12-07 02:37:05.101628	f	private_message	\N	0	0	\N	\N	1	user_to_user	parity-fixture-pm-user2-to-user1-archived	\N	1	10	A private message from user2 to user1 that user1 archives.	f	\N	Parity fixture: PM user2 to user1, archived	1	\N	0	\N	0	\N	\N	\N	\N	\N
-39	Parity fixture: unlisted topic	2026-12-07 02:36:59.554201	2026-12-07 02:36:59.524384	2026-12-07 02:36:59.65568	0	1	1	1	0	\N	\N	\N	\N	1	0	0	4	f	1	f	f	2026-12-07 02:36:59.554201	f	regular	\N	0	0	\N	\N	1	\N	parity-fixture-unlisted-topic	\N	1	13	This topic is unlisted and must not appear in latest for anonymous users.	f	\N	Parity fixture: unlisted topic	1	\N	0	\N	0	\N	\N	99	\N	\N
+34	About the Sub General category	\N	2026-12-07 19:34:55.191306	2026-12-07 19:34:55.191306	0	1	1	1	0	\N	\N	\N	\N	1	0	0	34	t	0	f	f	2026-12-07 19:34:55.191441	f	regular	\N	0	0	2026-12-07 19:34:53.468093	\N	1	\N	about-the-sub-general-category	\N	1	\N	\N	f	\N	About the Sub General category	1	\N	0	\N	0	\N	\N	\N	\N	\N
+37	Parity fixture: pinned and closed	2026-12-07 19:34:56.255656	2026-12-07 19:34:56.232123	2026-12-07 19:34:56.336321	0	1	1	1	0	\N	\N	\N	\N	1	0	0	2	t	1	t	f	2026-12-07 19:34:56.255656	f	regular	\N	0	0	2026-12-07 19:34:56.306865	\N	1	\N	parity-fixture-pinned-and-closed	\N	1	17	A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.	f	\N	Parity fixture: pinned and closed	1	\N	0	\N	0	\N	\N	\N	\N	\N
+40	Parity fixture: deleted topic	\N	2026-12-07 19:34:56.701829	2026-12-07 19:34:56.783104	0	0	4	4	0	\N	\N	\N	2026-12-07 19:34:56.796759	0	0	0	4	t	0	f	f	2026-12-07 19:34:56.727368	f	regular	\N	0	0	\N	\N	1	\N	parity-fixture-deleted-topic	1	1	\N	This topic is deleted and must not appear anywhere.	f	\N	Parity fixture: deleted topic	0	\N	0	\N	0	\N	\N	\N	\N	\N
+38	Parity fixture: tagged in a subcategory	2026-12-07 19:34:56.424039	2026-12-07 19:34:56.390818	2026-12-07 19:34:56.450063	0	1	3	3	0	\N	\N	\N	\N	1	0	0	34	t	0	f	f	2026-12-07 19:34:56.424039	f	regular	\N	0	0	\N	\N	1	\N	parity-fixture-tagged-in-a-subcategory	\N	1	15	A topic in a subcategory carrying a tag, so tags and category ids show up.	f	\N	Parity fixture: tagged in a subcategory	1	\N	0	\N	0	\N	\N	\N	\N	\N
+39	Parity fixture: unlisted topic	2026-12-07 19:34:56.558637	2026-12-07 19:34:56.493563	2026-12-07 19:34:56.666256	0	1	1	1	0	\N	\N	\N	\N	1	0	0	4	f	1	f	f	2026-12-07 19:34:56.558637	f	regular	\N	0	0	\N	\N	1	\N	parity-fixture-unlisted-topic	\N	1	13	This topic is unlisted and must not appear in latest for anonymous users.	f	\N	Parity fixture: unlisted topic	1	\N	0	\N	0	\N	\N	99	\N	\N
+36	Downloading remote images disabled	2026-12-07 19:34:56.161003	2026-12-07 19:34:56.135411	2026-12-07 19:34:56.191546	0	1	-1	-1	0	\N	\N	\N	\N	1	0	0	\N	t	0	f	f	2026-12-07 19:34:56.161003	f	private_message	\N	0	0	\N	\N	1	system_message	downloading-remote-images-disabled	\N	1	14	The download_remote_images_to_local setting was disabled because the disk space limit at download_remote_images_threshold was reached.	f	\N	Downloading remote images disabled	1	\N	0	\N	0	\N	\N	\N	\N	\N
+44	Parity fixture: PM user2 to user1, archived	2026-12-07 19:35:08.721631	2026-12-07 19:35:08.69021	2026-12-07 19:35:08.74256	0	1	4	4	0	\N	\N	\N	\N	1	0	0	\N	t	0	f	f	2026-12-07 19:35:08.721631	f	private_message	\N	0	0	\N	\N	1	user_to_user	parity-fixture-pm-user2-to-user1-archived	\N	1	10	A private message from user2 to user1 that user1 archives.	f	\N	Parity fixture: PM user2 to user1, archived	1	\N	0	\N	0	\N	\N	\N	\N	\N
+42	Parity fixture: PM user1 to user0	2026-12-07 19:35:08.293465	2026-12-07 19:35:07.921725	2026-12-07 19:35:08.327848	0	2	3	2	0	\N	\N	\N	\N	2	0	0	\N	t	0	f	f	2026-12-07 19:35:08.293465	f	private_message	\N	0	0	\N	\N	1	user_to_user	parity-fixture-pm-user1-to-user0	\N	2	26	A private message from user1 to user0, long enough to be a real post body.	f	\N	Parity fixture: PM user1 to user0	2	\N	0	\N	0	\N	\N	\N	\N	\N
+43	Parity fixture: PM admin to user1 and user2	2026-12-07 19:35:08.469823	2026-12-07 19:35:08.424918	2026-12-07 19:35:08.497976	0	1	1	1	0	\N	\N	\N	\N	1	0	0	\N	t	0	f	f	2026-12-07 19:35:08.469823	f	private_message	\N	0	0	\N	\N	1	user_to_user	parity-fixture-pm-admin-to-user1-and-user2	\N	1	14	A private message from admin to two users, so the list shows three participants.	f	\N	Parity fixture: PM admin to user1 and user2	1	\N	0	\N	0	\N	\N	\N	\N	\N
+41	Parity fixture: liked and archived	2026-12-07 19:34:56.905229	2026-12-07 19:34:56.877549	2026-12-07 19:34:57.168566	0	1	2	2	0	\N	\N	1	\N	1	1	0	4	t	1	f	t	2026-12-07 19:34:56.905229	f	regular	\N	0	0	\N	\N	1	\N	parity-fixture-liked-and-archived	\N	2	13	An archived topic whose first post got a like, for like_count and op_like_count.	f	\N	Parity fixture: liked and archived	1	\N	0	\N	0	\N	\N	\N	\N	\N
+35	Parity fixture: replies and posters	2026-12-07 19:35:09.0126	2026-12-07 19:34:55.408597	2026-12-07 19:35:09.088313	0	5	2	2	0	3	\N	1	\N	5	1	0	4	t	0	f	f	2026-12-07 19:35:09.0126	f	regular	4	0	0	\N	\N	1	\N	parity-fixture-replies-and-posters	\N	4	68	First post of a topic with several repliers, long enough to be a real post body for the excerpt.	f	\N	Parity fixture: replies and posters	5	\N	0	\N	0	\N	\N	\N	\N	\N
 \.
 
 
@@ -2784,7 +2784,7 @@ ALTER TABLE public.discourse_workflows_workflows ENABLE TRIGGER ALL;
 ALTER TABLE public.dismissed_topic_users DISABLE TRIGGER ALL;
 
 COPY public.dismissed_topic_users (id, user_id, topic_id, created_at) FROM stdin;
-1	3	36	2026-12-07 02:37:00.206378
+1	3	36	2026-12-07 19:34:57.210875
 \.
 
 
@@ -3754,33 +3754,33 @@ ALTER TABLE public.nested_view_post_stats ENABLE TRIGGER ALL;
 ALTER TABLE public.notifications DISABLE TRIGGER ALL;
 
 COPY public.notifications (notification_type, user_id, data, read, created_at, updated_at, topic_id, post_number, post_action_id, high_priority, id) FROM stdin;
-12	2	{"badge_id":1,"badge_name":"Basic","badge_slug":"basic","badge_title":false,"username":"user0"}	f	2026-12-07 02:34:37.089873	2026-12-07 02:34:37.089873	\N	\N	\N	f	1
-12	4	{"badge_id":1,"badge_name":"Basic","badge_slug":"basic","badge_title":false,"username":"user2"}	f	2026-12-07 02:34:37.138751	2026-12-07 02:34:37.138751	\N	\N	\N	f	3
-12	5	{"badge_id":1,"badge_name":"Basic","badge_slug":"basic","badge_title":false,"username":"user3"}	f	2026-12-07 02:34:37.151065	2026-12-07 02:34:37.151065	\N	\N	\N	f	4
-12	4	{"badge_id":3,"badge_name":"Regular","badge_slug":"regular","badge_title":true,"username":"user2"}	f	2026-12-07 02:34:48.574268	2026-12-07 02:34:48.574268	\N	\N	\N	f	5
-12	5	{"badge_id":3,"badge_name":"Regular","badge_slug":"regular","badge_title":true,"username":"user3"}	f	2026-12-07 02:34:48.586028	2026-12-07 02:34:48.586028	\N	\N	\N	f	6
-12	5	{"badge_id":4,"badge_name":"Leader","badge_slug":"leader","badge_title":true,"username":"user3"}	f	2026-12-07 02:35:23.005454	2026-12-07 02:35:23.005454	\N	\N	\N	f	7
-12	3	{"badge_id":2,"badge_name":"Member","badge_slug":"member","badge_title":false,"username":"user1"}	f	2026-12-07 02:35:47.456567	2026-12-07 02:35:47.456567	\N	\N	\N	f	8
-12	4	{"badge_id":2,"badge_name":"Member","badge_slug":"member","badge_title":false,"username":"user2"}	f	2026-12-07 02:35:47.467821	2026-12-07 02:35:47.467821	\N	\N	\N	f	9
-12	5	{"badge_id":2,"badge_name":"Member","badge_slug":"member","badge_title":false,"username":"user3"}	f	2026-12-07 02:35:47.477682	2026-12-07 02:35:47.477682	\N	\N	\N	f	10
-42	1	{"upcoming_change_names":["enable_main_outlet_grid_layout_change","enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons","enable_new_reordering_controls","review_queue_consistent_answers"],"upcoming_change_humanized_names":["Enable main outlet grid layout change","Enable new default for hide suspension reasons and hide silencing reasons","Enable new reordering controls","Review queue consistent answers"],"count":4}	f	2026-12-07 02:35:54.019031	2026-12-07 02:35:54.019031	\N	\N	\N	f	14
-2	2	{"topic_title":"Parity fixture: replies and posters","original_post_id":38,"original_post_type":1,"original_username":"admin","revision_number":null,"display_username":"3 replies","display_name":"User1"}	f	2026-12-07 02:36:59.186815	2026-12-07 02:36:59.186815	35	2	\N	f	17
-41	1	{"upcoming_change_names":["chat_thread_improvements","discourse_rewind_enabled","enable_category_hashtag_cards","enable_composer_toolbar_customization","flaggable_user_profiles"],"upcoming_change_humanized_names":["Chat thread improvements","Discourse rewind enabled","Enable category hashtag cards","Enable composer toolbar customization","Flaggable user profiles"],"count":6}	f	2026-12-07 02:36:59.792534	2026-12-07 02:36:59.792534	\N	\N	\N	f	18
-5	2	{"topic_title":"Parity fixture: liked and archived","original_post_id":46,"original_post_type":1,"original_username":"user1","revision_number":null,"display_username":"user1","display_name":"User0"}	f	2026-12-07 02:37:00.050345	2026-12-07 02:37:00.050345	41	1	1	f	19
-6	2	{"topic_title":"Parity fixture: PM user1 to user0","original_post_id":48,"original_post_type":1,"original_username":"user1","revision_number":null,"display_username":"user1","display_name":"User1"}	f	2026-12-07 02:37:04.669409	2026-12-07 02:37:04.669409	42	1	\N	t	20
-6	3	{"topic_title":"Parity fixture: PM user1 to user0","original_post_id":49,"original_post_type":1,"original_username":"user0","revision_number":null,"display_username":"user0","display_name":"User0"}	f	2026-12-07 02:37:04.778539	2026-12-07 02:37:04.778539	42	2	\N	t	21
-6	3	{"topic_title":"Parity fixture: PM admin to user1 and user2","original_post_id":50,"original_post_type":1,"original_username":"admin","revision_number":null,"display_username":"admin","display_name":"Admin"}	f	2026-12-07 02:37:05.018038	2026-12-07 02:37:05.018038	43	1	\N	t	22
-6	4	{"topic_title":"Parity fixture: PM admin to user1 and user2","original_post_id":50,"original_post_type":1,"original_username":"admin","revision_number":null,"display_username":"admin","display_name":"Admin"}	f	2026-12-07 02:37:05.051398	2026-12-07 02:37:05.051398	43	1	\N	t	23
-6	3	{"topic_title":"Parity fixture: PM user2 to user1, archived","original_post_id":51,"original_post_type":1,"original_username":"user2","revision_number":null,"display_username":"user2","display_name":"User2"}	f	2026-12-07 02:37:05.166202	2026-12-07 02:37:05.166202	44	1	\N	t	24
-1	3	{"topic_title":"Parity fixture: replies and posters","original_post_id":52,"original_post_type":1,"original_username":"user0","revision_number":null,"display_username":"user0","display_name":"User0"}	f	2026-12-07 02:37:05.326703	2026-12-07 02:37:05.326703	35	5	\N	f	25
-5	3	{"topic_title":"Parity fixture: replies and posters","original_post_id":36,"original_post_type":1,"original_username":"user0","revision_number":null,"display_username":"user0","display_name":"User1"}	f	2026-12-07 02:37:05.416698	2026-12-07 02:37:05.416698	35	2	2	f	26
-12	3	{"badge_id":1,"badge_name":"Basic","badge_slug":"basic","badge_title":false,"username":"user1"}	t	2026-12-07 02:34:37.124863	2026-12-07 02:34:37.124863	\N	\N	\N	f	2
-24	3	{"title":"Parity fixture: replies and posters","bookmarkable_url":"/t/parity-fixture-replies-and-posters/35/5","display_username":"user1","bookmark_name":"Parity fixture: reminder sent","bookmark_id":5,"bookmarkable_type":"Post","bookmarkable_id":52}	f	2026-12-07 02:37:08.53639	2026-12-07 02:37:08.53639	35	5	\N	t	27
-12	3	{"badge_id":11,"badge_name":"First Like","badge_slug":"first-like","badge_title":false,"username":"user1"}	f	2026-12-07 02:37:11.866333	2026-12-07 02:37:11.866333	\N	\N	\N	f	28
-12	2	{"badge_id":11,"badge_name":"First Like","badge_slug":"first-like","badge_title":false,"username":"user0"}	f	2026-12-07 02:37:11.899074	2026-12-07 02:37:11.899074	\N	\N	\N	f	29
-12	3	{"badge_id":5,"badge_name":"Welcome","badge_slug":"welcome","badge_title":false,"username":"user1"}	f	2026-12-07 02:37:11.991266	2026-12-07 02:37:11.991266	\N	\N	\N	f	30
-12	2	{"badge_id":5,"badge_name":"Welcome","badge_slug":"welcome","badge_title":false,"username":"user0"}	f	2026-12-07 02:37:12.009334	2026-12-07 02:37:12.009334	\N	\N	\N	f	31
-12	2	{"badge_id":40,"badge_name":"First Mention","badge_slug":"first-mention","badge_title":false,"username":"user0"}	f	2026-12-07 02:37:12.095517	2026-12-07 02:37:12.095517	\N	\N	\N	f	32
+42	1	{"upcoming_change_names":["enable_main_outlet_grid_layout_change","enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons","enable_new_reordering_controls","review_queue_consistent_answers"],"upcoming_change_humanized_names":["Enable main outlet grid layout change","Enable new default for hide suspension reasons and hide silencing reasons","Enable new reordering controls","Review queue consistent answers"],"count":4}	f	2026-12-07 19:34:22.931644	2026-12-07 19:34:22.931644	\N	\N	\N	f	4
+41	1	{"upcoming_change_names":["chat_thread_improvements","discourse_rewind_enabled","enable_category_hashtag_cards","enable_composer_toolbar_customization","flaggable_user_profiles"],"upcoming_change_humanized_names":["Chat thread improvements","Discourse rewind enabled","Enable category hashtag cards","Enable composer toolbar customization","Flaggable user profiles"],"count":6}	f	2026-12-07 19:34:22.950719	2026-12-07 19:34:22.950719	\N	\N	\N	f	5
+12	2	{"badge_id":1,"badge_name":"Basic","badge_slug":"basic","badge_title":false,"username":"user0"}	f	2026-12-07 19:34:22.979761	2026-12-07 19:34:22.979761	\N	\N	\N	f	6
+12	4	{"badge_id":1,"badge_name":"Basic","badge_slug":"basic","badge_title":false,"username":"user2"}	f	2026-12-07 19:34:23.010147	2026-12-07 19:34:23.010147	\N	\N	\N	f	8
+12	5	{"badge_id":1,"badge_name":"Basic","badge_slug":"basic","badge_title":false,"username":"user3"}	f	2026-12-07 19:34:23.020626	2026-12-07 19:34:23.020626	\N	\N	\N	f	9
+12	3	{"badge_id":2,"badge_name":"Member","badge_slug":"member","badge_title":false,"username":"user1"}	f	2026-12-07 19:34:23.038792	2026-12-07 19:34:23.038792	\N	\N	\N	f	10
+12	4	{"badge_id":2,"badge_name":"Member","badge_slug":"member","badge_title":false,"username":"user2"}	f	2026-12-07 19:34:23.047473	2026-12-07 19:34:23.047473	\N	\N	\N	f	11
+12	5	{"badge_id":2,"badge_name":"Member","badge_slug":"member","badge_title":false,"username":"user3"}	f	2026-12-07 19:34:23.054996	2026-12-07 19:34:23.054996	\N	\N	\N	f	12
+12	4	{"badge_id":3,"badge_name":"Regular","badge_slug":"regular","badge_title":true,"username":"user2"}	f	2026-12-07 19:34:23.06866	2026-12-07 19:34:23.06866	\N	\N	\N	f	13
+12	5	{"badge_id":3,"badge_name":"Regular","badge_slug":"regular","badge_title":true,"username":"user3"}	f	2026-12-07 19:34:23.078149	2026-12-07 19:34:23.078149	\N	\N	\N	f	14
+12	5	{"badge_id":4,"badge_name":"Leader","badge_slug":"leader","badge_title":true,"username":"user3"}	f	2026-12-07 19:34:23.09095	2026-12-07 19:34:23.09095	\N	\N	\N	f	15
+5	2	{"topic_title":"Parity fixture: liked and archived","original_post_id":46,"original_post_type":1,"original_username":"user1","revision_number":null,"display_username":"user1","display_name":"User0"}	f	2026-12-07 19:34:57.046556	2026-12-07 19:34:57.046556	41	1	1	f	16
+2	2	{"topic_title":"Parity fixture: replies and posters","original_post_id":38,"original_post_type":1,"original_username":"admin","revision_number":null,"display_username":"3 replies","display_name":"User1"}	f	2026-12-07 19:35:02.284052	2026-12-07 19:35:02.284052	35	2	\N	f	19
+6	2	{"topic_title":"Parity fixture: PM user1 to user0","original_post_id":48,"original_post_type":1,"original_username":"user1","revision_number":null,"display_username":"user1","display_name":"User1"}	f	2026-12-07 19:35:08.253093	2026-12-07 19:35:08.253093	42	1	\N	t	20
+6	3	{"topic_title":"Parity fixture: PM user1 to user0","original_post_id":49,"original_post_type":1,"original_username":"user0","revision_number":null,"display_username":"user0","display_name":"User0"}	f	2026-12-07 19:35:08.398438	2026-12-07 19:35:08.398438	42	2	\N	t	21
+6	3	{"topic_title":"Parity fixture: PM admin to user1 and user2","original_post_id":50,"original_post_type":1,"original_username":"admin","revision_number":null,"display_username":"admin","display_name":"Admin"}	f	2026-12-07 19:35:08.607671	2026-12-07 19:35:08.607671	43	1	\N	t	22
+6	4	{"topic_title":"Parity fixture: PM admin to user1 and user2","original_post_id":50,"original_post_type":1,"original_username":"admin","revision_number":null,"display_username":"admin","display_name":"Admin"}	f	2026-12-07 19:35:08.641154	2026-12-07 19:35:08.641154	43	1	\N	t	23
+6	3	{"topic_title":"Parity fixture: PM user2 to user1, archived","original_post_id":51,"original_post_type":1,"original_username":"user2","revision_number":null,"display_username":"user2","display_name":"User2"}	f	2026-12-07 19:35:08.857012	2026-12-07 19:35:08.857012	44	1	\N	t	24
+1	3	{"topic_title":"Parity fixture: replies and posters","original_post_id":52,"original_post_type":1,"original_username":"user0","revision_number":null,"display_username":"user0","display_name":"User0"}	f	2026-12-07 19:35:09.160063	2026-12-07 19:35:09.160063	35	5	\N	f	25
+5	3	{"topic_title":"Parity fixture: replies and posters","original_post_id":36,"original_post_type":1,"original_username":"user0","revision_number":null,"display_username":"user0","display_name":"User1"}	f	2026-12-07 19:35:09.232966	2026-12-07 19:35:09.232966	35	2	2	f	26
+12	3	{"badge_id":1,"badge_name":"Basic","badge_slug":"basic","badge_title":false,"username":"user1"}	t	2026-12-07 19:34:23.002615	2026-12-07 19:34:23.002615	\N	\N	\N	f	7
+24	3	{"title":"Parity fixture: replies and posters","bookmarkable_url":"/t/parity-fixture-replies-and-posters/35/5","display_username":"user1","bookmark_name":"Parity fixture: reminder sent","bookmark_id":5,"bookmarkable_type":"Post","bookmarkable_id":52}	f	2026-12-07 19:35:19.135118	2026-12-07 19:35:19.135118	35	5	\N	t	27
+12	3	{"badge_id":5,"badge_name":"Welcome","badge_slug":"welcome","badge_title":false,"username":"user1"}	f	2026-12-07 19:35:26.55218	2026-12-07 19:35:26.55218	\N	\N	\N	f	28
+12	2	{"badge_id":5,"badge_name":"Welcome","badge_slug":"welcome","badge_title":false,"username":"user0"}	f	2026-12-07 19:35:26.588962	2026-12-07 19:35:26.588962	\N	\N	\N	f	29
+12	3	{"badge_id":11,"badge_name":"First Like","badge_slug":"first-like","badge_title":false,"username":"user1"}	f	2026-12-07 19:35:26.635997	2026-12-07 19:35:26.635997	\N	\N	\N	f	30
+12	2	{"badge_id":11,"badge_name":"First Like","badge_slug":"first-like","badge_title":false,"username":"user0"}	f	2026-12-07 19:35:26.656919	2026-12-07 19:35:26.656919	\N	\N	\N	f	31
+12	2	{"badge_id":40,"badge_name":"First Mention","badge_slug":"first-mention","badge_title":false,"username":"user0"}	f	2026-12-07 19:35:26.781584	2026-12-07 19:35:26.781584	\N	\N	\N	f	32
 \.
 
 
@@ -3805,11 +3805,11 @@ ALTER TABLE public.oauth2_user_infos ENABLE TRIGGER ALL;
 ALTER TABLE public.onceoff_logs DISABLE TRIGGER ALL;
 
 COPY public.onceoff_logs (id, job_name, created_at, updated_at) FROM stdin;
-1	MigrateDateOfBirthToUsersTable	2026-12-07 02:34:43.120893	2026-12-07 02:34:43.120893
-2	DiscourseChatAddTypeField	2026-12-07 02:34:43.125786	2026-12-07 02:34:43.125786
-3	DiscourseChatMigrateFromSlackOfficial	2026-12-07 02:34:43.125051	2026-12-07 02:34:43.125051
-4	MigrateZendeskAutogenerateCategoriesSiteSettings	2026-12-07 02:34:43.126394	2026-12-07 02:34:43.126394
-5	FixInvalidDateOfBirth	2026-12-07 02:34:43.12691	2026-12-07 02:34:43.12691
+1	DiscourseChatAddTypeField	2026-12-07 19:34:09.385665	2026-12-07 19:34:09.385665
+2	DiscourseChatMigrateFromSlackOfficial	2026-12-07 19:34:09.390198	2026-12-07 19:34:09.390198
+3	FixInvalidDateOfBirth	2026-12-07 19:34:09.395504	2026-12-07 19:34:09.395504
+4	MigrateDateOfBirthToUsersTable	2026-12-07 19:34:09.399527	2026-12-07 19:34:09.399527
+5	MigrateZendeskAutogenerateCategoriesSiteSettings	2026-12-07 19:34:09.403762	2026-12-07 19:34:09.403762
 \.
 
 
@@ -3825,18 +3825,18 @@ COPY public.optimized_images (id, sha1, extension, width, height, upload_id, url
 1	93159159989766da8794413ca9c674d61c9673fc	.png	512	512	-6	/uploads/default/optimized/1X/_b68166f4bb46bfd2d40d915426ff6a39607e4ea_2_512x512.png	32437	\N	2	2026-11-03 05:07:26.823012	2026-11-03 05:07:26.828898
 2	a86fd24c9bbcbccff3799ba7b4dca325a9aefec6	.png	32	32	-6	/uploads/default/optimized/1X/_b68166f4bb46bfd2d40d915426ff6a39607e4ea_2_32x32.png	1935	\N	2	2026-11-03 05:07:26.891058	2026-11-03 05:07:26.89533
 3	b17a05c6c349e98974cd2ce4682295ddde99484f	.png	180	180	-6	/uploads/default/optimized/1X/_b68166f4bb46bfd2d40d915426ff6a39607e4ea_2_180x180.png	17151	\N	2	2026-11-03 05:07:27.044038	2026-11-03 05:07:27.048669
-34	b4e4399cf8c04011a016a482e8bf666f20ae239e	.png	24	24	36	/uploads/default/optimized/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef_2_24x24.png	975	\N	2	2026-12-07 02:33:13.261517	2026-12-07 02:33:13.278315
-35	abb653cea3eca09b6ad3cb26464da1612eb27eb0	.png	24	24	37	/uploads/default/optimized/1X/fefde1dafd8c529f488f2e7671a631f59823fd89_2_24x24.png	1363	\N	2	2026-12-07 02:33:13.304798	2026-12-07 02:33:13.310049
-36	1c60bb61204df6ba0bdc5bbb314ecaa7ccd424c1	.png	48	48	36	/uploads/default/optimized/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef_2_48x48.png	1930	\N	2	2026-12-07 02:33:13.344224	2026-12-07 02:33:13.359103
-37	03193af4bcc87d5549d3a141e043a62f01e9bbc2	.png	48	48	37	/uploads/default/optimized/1X/fefde1dafd8c529f488f2e7671a631f59823fd89_2_48x48.png	2132	\N	2	2026-12-07 02:33:13.37767	2026-12-07 02:33:13.398911
-38	19b38ad7efb4cb0f2d77daec1c22097c0d59d9a3	.png	72	72	36	/uploads/default/optimized/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef_2_72x72.png	2706	\N	2	2026-12-07 02:33:13.467329	2026-12-07 02:33:13.48703
-39	38222d7d262f326aba87f599e2cba67191cf6fcb	.png	72	72	37	/uploads/default/optimized/1X/fefde1dafd8c529f488f2e7671a631f59823fd89_2_72x72.png	2859	\N	2	2026-12-07 02:33:13.5162	2026-12-07 02:33:13.535832
-40	f0537f8a904b245ef43697117a059c83a52055de	.png	96	96	36	/uploads/default/optimized/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef_2_96x96.png	3260	\N	2	2026-12-07 02:33:13.604581	2026-12-07 02:33:13.616665
-41	df0ed31cfd7be72052b1e33f9e2ab1e32bb9f9d5	.png	96	96	37	/uploads/default/optimized/1X/fefde1dafd8c529f488f2e7671a631f59823fd89_2_96x96.png	3511	\N	2	2026-12-07 02:33:13.640906	2026-12-07 02:33:13.654568
-42	5bb19c115165af896dd065ef1416af1299e3db28	.png	144	144	36	/uploads/default/optimized/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef_2_144x144.png	4364	\N	2	2026-12-07 02:33:13.772912	2026-12-07 02:33:13.810462
-43	8cae45c1b71870323d909f2f1ae7c485cdfb8095	.png	144	144	37	/uploads/default/optimized/1X/fefde1dafd8c529f488f2e7671a631f59823fd89_2_144x144.png	4981	\N	2	2026-12-07 02:33:13.829648	2026-12-07 02:33:13.844192
-44	a8670272bf927b0579eae0736b70f89854b253d5	.png	288	288	36	/uploads/default/optimized/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef_2_288x288.png	6154	\N	2	2026-12-07 02:33:14.002867	2026-12-07 02:33:14.007852
-45	66244264f2f70df8422185d3120eee73158d9fff	.png	288	288	37	/uploads/default/optimized/1X/fefde1dafd8c529f488f2e7671a631f59823fd89_2_288x288.png	10265	\N	2	2026-12-07 02:33:14.019274	2026-12-07 02:33:14.025665
+34	abb653cea3eca09b6ad3cb26464da1612eb27eb0	.png	24	24	36	/uploads/default/optimized/1X/fefde1dafd8c529f488f2e7671a631f59823fd89_2_24x24.png	1363	\N	2	2026-12-07 19:34:48.786448	2026-12-07 19:34:48.791363
+35	03193af4bcc87d5549d3a141e043a62f01e9bbc2	.png	48	48	36	/uploads/default/optimized/1X/fefde1dafd8c529f488f2e7671a631f59823fd89_2_48x48.png	2132	\N	2	2026-12-07 19:34:48.847042	2026-12-07 19:34:48.851108
+36	38222d7d262f326aba87f599e2cba67191cf6fcb	.png	72	72	36	/uploads/default/optimized/1X/fefde1dafd8c529f488f2e7671a631f59823fd89_2_72x72.png	2859	\N	2	2026-12-07 19:34:48.916642	2026-12-07 19:34:48.920937
+37	df0ed31cfd7be72052b1e33f9e2ab1e32bb9f9d5	.png	96	96	36	/uploads/default/optimized/1X/fefde1dafd8c529f488f2e7671a631f59823fd89_2_96x96.png	3511	\N	2	2026-12-07 19:34:48.997048	2026-12-07 19:34:49.002841
+38	8cae45c1b71870323d909f2f1ae7c485cdfb8095	.png	144	144	36	/uploads/default/optimized/1X/fefde1dafd8c529f488f2e7671a631f59823fd89_2_144x144.png	4981	\N	2	2026-12-07 19:34:49.127062	2026-12-07 19:34:49.131576
+39	66244264f2f70df8422185d3120eee73158d9fff	.png	288	288	36	/uploads/default/optimized/1X/fefde1dafd8c529f488f2e7671a631f59823fd89_2_288x288.png	10265	\N	2	2026-12-07 19:34:49.289954	2026-12-07 19:34:49.295453
+40	b4e4399cf8c04011a016a482e8bf666f20ae239e	.png	24	24	37	/uploads/default/optimized/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef_2_24x24.png	975	\N	2	2026-12-07 19:34:49.341903	2026-12-07 19:34:49.347205
+41	1c60bb61204df6ba0bdc5bbb314ecaa7ccd424c1	.png	48	48	37	/uploads/default/optimized/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef_2_48x48.png	1930	\N	2	2026-12-07 19:34:49.39795	2026-12-07 19:34:49.401238
+42	19b38ad7efb4cb0f2d77daec1c22097c0d59d9a3	.png	72	72	37	/uploads/default/optimized/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef_2_72x72.png	2706	\N	2	2026-12-07 19:34:49.473972	2026-12-07 19:34:49.477601
+43	f0537f8a904b245ef43697117a059c83a52055de	.png	96	96	37	/uploads/default/optimized/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef_2_96x96.png	3260	\N	2	2026-12-07 19:34:49.557134	2026-12-07 19:34:49.563366
+44	5bb19c115165af896dd065ef1416af1299e3db28	.png	144	144	37	/uploads/default/optimized/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef_2_144x144.png	4364	\N	2	2026-12-07 19:34:49.663658	2026-12-07 19:34:49.667017
+45	a8670272bf927b0579eae0736b70f89854b253d5	.png	288	288	37	/uploads/default/optimized/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef_2_288x288.png	6154	\N	2	2026-12-07 19:34:49.814568	2026-12-07 19:34:49.818279
 \.
 
 
@@ -3849,8 +3849,6 @@ ALTER TABLE public.optimized_images ENABLE TRIGGER ALL;
 ALTER TABLE public.uploads DISABLE TRIGGER ALL;
 
 COPY public.uploads (id, user_id, original_filename, filesize, width, height, url, created_at, updated_at, sha1, origin, retain_hours, extension, thumbnail_width, thumbnail_height, etag, secure, access_control_post_id, original_sha1, animated, verification_status, security_last_changed_at, security_last_changed_reason, dominant_color) FROM stdin;
-36	-1	gravatar.png	6228	288	288	/uploads/default/original/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef.png	2026-12-07 02:33:13.164114	2026-12-07 02:33:13.168028	55984b3217f6041cae0732f6a53b2df57bb4dcef	https://www.gravatar.com/avatar/56ef6e0c7fc2d68d83a6d7ab195da32c.png?s=288&d=404&reset_cache=voyrWn4	\N	png	288	288	\N	f	\N	\N	f	1	\N	\N	D3D3D3
-37	-2	gravatar.png	10136	288	288	/uploads/default/original/1X/fefde1dafd8c529f488f2e7671a631f59823fd89.png	2026-12-07 02:33:13.225988	2026-12-07 02:33:13.233581	fefde1dafd8c529f488f2e7671a631f59823fd89	https://www.gravatar.com/avatar/fcd2238dc051544c14ded71369fc33f7.png?s=288&d=404&reset_cache=oOYKAnE	\N	png	288	288	\N	f	\N	\N	f	1	\N	\N	81C8B9
 35	-1	dark.webp	57808	\N	\N	/uploads/default/original/1X/64686459ff89d486f85942fc8110ddd4bd5fc8be.webp	2026-12-07 02:32:33.775758	2026-12-07 02:32:33.777363	64686459ff89d486f85942fc8110ddd4bd5fc8be	\N	\N	webp	\N	\N	\N	f	\N	\N	\N	1	\N	\N	252525
 34	-1	light.webp	59570	\N	\N	/uploads/default/original/1X/d8e239e08e14d6a5b7af4dcb83c06ac4102595fd.webp	2026-12-07 02:32:33.74435	2026-12-07 02:32:33.767893	d8e239e08e14d6a5b7af4dcb83c06ac4102595fd	\N	\N	webp	\N	\N	\N	f	\N	\N	\N	1	\N	\N	FBFBFB
 4	-1	dark.png	91772	\N	\N	/uploads/default/original/1X/9c5b3f55a2171a4ceaf7b8b715a4328168efe5a6.png	2026-11-03 05:07:14.04094	2026-11-03 05:07:14.043856	9c5b3f55a2171a4ceaf7b8b715a4328168efe5a6	\N	\N	png	\N	\N	\N	f	\N	\N	\N	1	\N	\N	1C1B1D
@@ -3863,6 +3861,8 @@ COPY public.uploads (id, user_id, original_filename, filesize, width, height, ur
 -4	-1	default-apple-touch-icon.png	5706	\N	\N	/images/default-apple-touch-icon.png	2026-11-03 05:07:10.655433	2026-11-03 05:07:10.655433	_85fbbf697752cdfe5e216e6be5a5a75ed4070f9	\N	\N	png	\N	\N	\N	f	\N	\N	\N	1	\N	\N	242424
 -5	-1	discourse-logo-sketch.png	69835	1858	512	/images/discourse-logo-sketch.png	2026-11-03 05:07:10.68399	2026-11-03 05:07:10.68399	_4b77158b37d2e48c43ea948fcad26dc036c6b6f	\N	\N	png	690	190	\N	f	\N	\N	\N	1	\N	\N	9C9D9D
 -6	-1	discourse-logo-sketch-small.png	27886	512	512	/images/discourse-logo-sketch-small.png	2026-11-03 05:07:10.687726	2026-11-03 05:07:10.687726	_b68166f4bb46bfd2d40d915426ff6a39607e4ea	\N	\N	png	500	500	\N	f	\N	\N	\N	1	\N	\N	A3A3A3
+36	-2	gravatar.png	10136	288	288	/uploads/default/original/1X/fefde1dafd8c529f488f2e7671a631f59823fd89.png	2026-12-07 19:34:28.38973	2026-12-07 19:34:28.392267	fefde1dafd8c529f488f2e7671a631f59823fd89	https://www.gravatar.com/avatar/fcd2238dc051544c14ded71369fc33f7.png?s=288&d=404&reset_cache=54J2PIQ	\N	png	288	288	\N	f	\N	\N	f	1	\N	\N	81C8B9
+37	-1	gravatar.png	6228	288	288	/uploads/default/original/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef.png	2026-12-07 19:34:31.880332	2026-12-07 19:34:31.883517	55984b3217f6041cae0732f6a53b2df57bb4dcef	https://www.gravatar.com/avatar/56ef6e0c7fc2d68d83a6d7ab195da32c.png?s=288&d=404&reset_cache=fYI0vaI	\N	png	288	288	\N	f	\N	\N	f	1	\N	\N	D3D3D3
 \.
 
 
@@ -3923,32 +3923,32 @@ ALTER TABLE public.policy_users ENABLE TRIGGER ALL;
 ALTER TABLE public.posts DISABLE TRIGGER ALL;
 
 COPY public.posts (id, user_id, topic_id, post_number, raw, cooked, created_at, updated_at, reply_to_post_number, reply_count, quote_count, deleted_at, off_topic_count, like_count, incoming_link_count, bookmark_count, score, reads, post_type, sort_order, last_editor_id, hidden, hidden_reason_id, notify_moderators_count, spam_count, illegal_count, inappropriate_count, last_version_at, user_deleted, reply_to_user_id, percent_rank, notify_user_count, like_score, deleted_by_id, edit_reason, word_count, version, cook_method, wiki, baked_at, baked_version, hidden_at, self_edits, reply_quoted, via_email, raw_email, public_version, action_code, locked_by_id, image_upload_id, qa_vote_count, outbound_message_id, locale) FROM stdin;
-52	2	35	5	Reply from user0 mentioning @user1 so a mention notification exists.	<p>Reply from user0 mentioning <a class="mention" href="/u/user1">@user1</a> so a mention notification exists.</p>	2026-12-07 02:37:05.199811	2026-12-07 02:37:05.199811	\N	0	0	\N	0	0	0	0	\N	1	1	5	2	f	\N	0	0	0	0	2026-12-07 02:37:05.219024	f	\N	1	0	0	\N	\N	10	1	1	f	2026-12-07 02:37:05.199784	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-50	1	43	1	A private message from admin to two users, so the list shows three participants.	<p>A private message from admin to two users, so the list shows three participants.</p>	2026-12-07 02:37:04.853355	2026-12-07 02:37:04.853355	\N	0	0	\N	0	0	0	0	\N	1	1	1	1	f	\N	0	0	0	0	2026-12-07 02:37:04.869701	f	\N	1	0	0	\N	\N	14	1	1	f	2026-12-07 02:37:04.853323	2	\N	0	f	f	\N	1	\N	\N	\N	0	discourse/post/50@localhost	\N
+50	1	43	1	A private message from admin to two users, so the list shows three participants.	<p>A private message from admin to two users, so the list shows three participants.</p>	2026-12-07 19:35:08.469823	2026-12-07 19:35:08.469823	\N	0	0	\N	0	0	0	0	\N	1	1	1	1	f	\N	0	0	0	0	2026-12-07 19:35:08.490023	f	\N	1	0	0	\N	\N	14	1	1	f	2026-12-07 19:35:08.469784	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+51	4	44	1	A private message from user2 to user1 that user1 archives.	<p>A private message from user2 to user1 that user1 archives.</p>	2026-12-07 19:35:08.721631	2026-12-07 19:35:08.721631	\N	0	0	\N	0	0	0	0	\N	1	1	1	4	f	\N	0	0	0	0	2026-12-07 19:35:08.736778	f	\N	1	0	0	\N	\N	10	1	1	f	2026-12-07 19:35:08.721594	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+52	2	35	5	Reply from user0 mentioning @user1 so a mention notification exists.	<p>Reply from user0 mentioning <a class="mention" href="/u/user1">@user1</a> so a mention notification exists.</p>	2026-12-07 19:35:09.0126	2026-12-07 19:35:09.0126	\N	0	0	\N	0	0	0	0	\N	1	1	5	2	f	\N	0	0	0	0	2026-12-07 19:35:09.039306	f	\N	1	0	0	\N	\N	10	1	1	f	2026-12-07 19:35:09.01254	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
 1	-1	1	1	Discussion about this site, its organization, how it works, and how we can improve it.	<p>Discussion about this site, its organization, how it works, and how we can improve it.</p>	2026-11-03 05:07:12.843625	2026-11-03 05:07:12.843625	\N	0	0	\N	0	0	0	0	0	0	1	1	-1	f	\N	0	0	0	0	2026-11-03 05:07:12.905065	f	\N	0	0	0	\N	\N	15	1	1	f	2026-11-03 05:07:12.843565	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
 2	-1	2	1	Private category for staff discussions. Topics are only visible to admins and moderators.	<p>Private category for staff discussions. Topics are only visible to admins and moderators.</p>	2026-11-03 05:07:12.966468	2026-11-03 05:07:12.966468	\N	0	0	\N	0	0	0	0	0	0	1	1	-1	f	\N	0	0	0	0	2026-11-03 05:07:12.989475	f	\N	0	0	0	\N	\N	13	1	1	f	2026-11-03 05:07:12.966432	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
 3	-1	3	1	Create topics here that don’t fit into any other existing category.	<p>Create topics here that don’t fit into any other existing category.</p>	2026-11-03 05:07:13.066397	2026-11-03 05:07:13.066397	\N	0	0	\N	0	0	0	0	0	0	1	1	-1	f	\N	0	0	0	0	2026-11-03 05:07:13.092837	f	\N	0	0	0	\N	\N	12	1	1	f	2026-11-03 05:07:13.066322	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
 4	-1	4	1	<a name="civilized"></a>\n\n## [This is a Civilized Place for Public Discussion](#civilized)\n\nPlease treat this discussion forum with the same respect you would a public park. We, too, are a shared community resource &mdash; a place to share skills, knowledge and interests through ongoing conversation.\n\nThese are not hard and fast rules. They are guidelines to aid the human judgment of our community and keep this a kind, friendly place for civilized public discourse.\n\n<a name="improve"></a>\n\n## [Improve the Discussion](#improve)\n\nHelp us make this a great place for discussion by always adding something positive to the discussion, however small. If you are not sure your post adds to the conversation, think over what you want to say and try again later.\n\nOne way to improve the discussion is by discovering ones that are already happening. Spend time browsing the topics here before replying or starting your own, and you’ll have a better chance of meeting others who share your interests.\n\nThe topics discussed here matter to us, and we want you to act as if they matter to you, too. Be respectful of the topics and the people discussing them, even if you disagree with some of what is being said.\n\n<a name="agreeable"></a>\n\n## [Be Agreeable, Even When You Disagree](#agreeable)\n\nYou may wish to respond by disagreeing. That’s fine. But remember to _criticize ideas, not people_. Please avoid:\n\n* Name-calling\n* Ad hominem attacks\n* Responding to a post’s tone instead of its actual content\n* Knee-jerk contradiction\n\nInstead, provide thoughtful insights that improve the conversation.\n\n<a name="participate"></a>\n\n## [Your Participation Counts](#participate)\n\nThe conversations we have here set the tone for every new arrival. Help us influence the future of this community by choosing to engage in discussions that make this forum an interesting place to be &mdash; and avoiding those that do not.\n\nDiscourse provides tools that enable the community to collectively identify the best (and worst) contributions: bookmarks, likes, flags, replies, edits, watching, muting and so forth. Use these tools to improve your own experience, and everyone else’s, too.\n\nLet’s leave our community better than we found it.\n\n<a name="flag-problems"></a>\n\n## [If You See a Problem, Flag It](#flag-problems)\n\nModerators have special authority; they are responsible for this forum. But so are you. With your help, moderators can be community facilitators, not just janitors or police.\n\nWhen you see bad behavior, don’t reply. Replying encourages bad behavior by acknowledging it, consumes your energy, and wastes everyone’s time. _Just flag it_. If enough flags accrue, action will be taken, either automatically or by moderator intervention.\n\nIn order to maintain our community, moderators reserve the right to remove any content and any user account for any reason at any time. Moderators do not preview new posts; the moderators and site operators take no responsibility for any content posted by the community.\n\n<a name="be-civil"></a>\n\n## [Always Be Civil](#be-civil)\n\nNothing sabotages a healthy conversation like rudeness:\n\n* Be civil. Don’t post anything that a reasonable person would consider offensive, abusive, or hate speech.\n* Keep it clean. Don’t post anything obscene or sexually explicit.\n* Respect each other. Don’t harass or grief anyone, impersonate people, or expose their private information.\n* Respect our forum. Don’t post spam or otherwise vandalize the forum.\n\nThese are not concrete terms with precise definitions &mdash; avoid even the _appearance_ of any of these things. If you’re unsure, ask yourself how you would feel if your post was featured on the front page of a major news site.\n\nThis is a public forum, and search engines index these discussions. Keep the language, links, and images safe for family and friends.\n\n<a name="keep-tidy"></a>\n\n## [Keep It Tidy](#keep-tidy)\n\nMake the effort to put things in the right place, so that we can spend more time discussing and less cleaning up. So:\n\n* Don’t start a topic in the wrong category; please read the category definitions.\n* Don’t cross-post the same thing in multiple topics.\n* Don’t post no-content replies.\n* Don’t divert a topic by changing it midstream.\n* Don’t sign your posts &mdash; every post has your profile information attached to it.\n\nRather than posting “+1” or “Agreed”, use the Like button. Rather than taking an existing topic in a radically different direction, use Reply as a Linked Topic.\n\n<a name="stealing"></a>\n\n## [Post Only Your Own Stuff](#stealing)\n\nYou may not post anything digital that belongs to someone else without permission. You may not post descriptions of, links to, or methods for stealing someone’s intellectual property (software, video, audio, images), or for breaking any other law.\n\n<a name="power"></a>\n\n## [Powered by You](#power)\n\nThis site is operated by your [friendly moderator team](/about) and *you*, the community. If you have any further questions about how things should work here, open a new topic in #site-feedback and let’s discuss! If there’s a critical or urgent issue that can’t be handled by a meta topic or flag, [contact the moderators](/about).	<p><a name="civilized"></a></p>\n<h2><a name="this-is-a-civilized-place-for-public-discussioncivilized-1" class="anchor" href="#this-is-a-civilized-place-for-public-discussioncivilized-1" aria-label="Heading link"></a><a href="#civilized">This is a Civilized Place for Public Discussion</a></h2>\n<p>Please treat this discussion forum with the same respect you would a public park. We, too, are a shared community resource — a place to share skills, knowledge and interests through ongoing conversation.</p>\n<p>These are not hard and fast rules. They are guidelines to aid the human judgment of our community and keep this a kind, friendly place for civilized public discourse.</p>\n<p><a name="improve"></a></p>\n<h2><a name="improve-the-discussionimprove-2" class="anchor" href="#improve-the-discussionimprove-2" aria-label="Heading link"></a><a href="#improve">Improve the Discussion</a></h2>\n<p>Help us make this a great place for discussion by always adding something positive to the discussion, however small. If you are not sure your post adds to the conversation, think over what you want to say and try again later.</p>\n<p>One way to improve the discussion is by discovering ones that are already happening. Spend time browsing the topics here before replying or starting your own, and you’ll have a better chance of meeting others who share your interests.</p>\n<p>The topics discussed here matter to us, and we want you to act as if they matter to you, too. Be respectful of the topics and the people discussing them, even if you disagree with some of what is being said.</p>\n<p><a name="agreeable"></a></p>\n<h2><a name="be-agreeable-even-when-you-disagreeagreeable-3" class="anchor" href="#be-agreeable-even-when-you-disagreeagreeable-3" aria-label="Heading link"></a><a href="#agreeable">Be Agreeable, Even When You Disagree</a></h2>\n<p>You may wish to respond by disagreeing. That’s fine. But remember to <em>criticize ideas, not people</em>. Please avoid:</p>\n<ul>\n<li>Name-calling</li>\n<li>Ad hominem attacks</li>\n<li>Responding to a post’s tone instead of its actual content</li>\n<li>Knee-jerk contradiction</li>\n</ul>\n<p>Instead, provide thoughtful insights that improve the conversation.</p>\n<p><a name="participate"></a></p>\n<h2><a name="your-participation-countsparticipate-4" class="anchor" href="#your-participation-countsparticipate-4" aria-label="Heading link"></a><a href="#participate">Your Participation Counts</a></h2>\n<p>The conversations we have here set the tone for every new arrival. Help us influence the future of this community by choosing to engage in discussions that make this forum an interesting place to be — and avoiding those that do not.</p>\n<p>Discourse provides tools that enable the community to collectively identify the best (and worst) contributions: bookmarks, likes, flags, replies, edits, watching, muting and so forth. Use these tools to improve your own experience, and everyone else’s, too.</p>\n<p>Let’s leave our community better than we found it.</p>\n<p><a name="flag-problems"></a></p>\n<h2><a name="if-you-see-a-problem-flag-itflag-problems-5" class="anchor" href="#if-you-see-a-problem-flag-itflag-problems-5" aria-label="Heading link"></a><a href="#flag-problems">If You See a Problem, Flag It</a></h2>\n<p>Moderators have special authority; they are responsible for this forum. But so are you. With your help, moderators can be community facilitators, not just janitors or police.</p>\n<p>When you see bad behavior, don’t reply. Replying encourages bad behavior by acknowledging it, consumes your energy, and wastes everyone’s time. <em>Just flag it</em>. If enough flags accrue, action will be taken, either automatically or by moderator intervention.</p>\n<p>In order to maintain our community, moderators reserve the right to remove any content and any user account for any reason at any time. Moderators do not preview new posts; the moderators and site operators take no responsibility for any content posted by the community.</p>\n<p><a name="be-civil"></a></p>\n<h2><a name="always-be-civilbe-civil-6" class="anchor" href="#always-be-civilbe-civil-6" aria-label="Heading link"></a><a href="#be-civil">Always Be Civil</a></h2>\n<p>Nothing sabotages a healthy conversation like rudeness:</p>\n<ul>\n<li>Be civil. Don’t post anything that a reasonable person would consider offensive, abusive, or hate speech.</li>\n<li>Keep it clean. Don’t post anything obscene or sexually explicit.</li>\n<li>Respect each other. Don’t harass or grief anyone, impersonate people, or expose their private information.</li>\n<li>Respect our forum. Don’t post spam or otherwise vandalize the forum.</li>\n</ul>\n<p>These are not concrete terms with precise definitions — avoid even the <em>appearance</em> of any of these things. If you’re unsure, ask yourself how you would feel if your post was featured on the front page of a major news site.</p>\n<p>This is a public forum, and search engines index these discussions. Keep the language, links, and images safe for family and friends.</p>\n<p><a name="keep-tidy"></a></p>\n<h2><a name="keep-it-tidykeep-tidy-7" class="anchor" href="#keep-it-tidykeep-tidy-7" aria-label="Heading link"></a><a href="#keep-tidy">Keep It Tidy</a></h2>\n<p>Make the effort to put things in the right place, so that we can spend more time discussing and less cleaning up. So:</p>\n<ul>\n<li>Don’t start a topic in the wrong category; please read the category definitions.</li>\n<li>Don’t cross-post the same thing in multiple topics.</li>\n<li>Don’t post no-content replies.</li>\n<li>Don’t divert a topic by changing it midstream.</li>\n<li>Don’t sign your posts — every post has your profile information attached to it.</li>\n</ul>\n<p>Rather than posting “+1” or “Agreed”, use the Like button. Rather than taking an existing topic in a radically different direction, use Reply as a Linked Topic.</p>\n<p><a name="stealing"></a></p>\n<h2><a name="post-only-your-own-stuffstealing-8" class="anchor" href="#post-only-your-own-stuffstealing-8" aria-label="Heading link"></a><a href="#stealing">Post Only Your Own Stuff</a></h2>\n<p>You may not post anything digital that belongs to someone else without permission. You may not post descriptions of, links to, or methods for stealing someone’s intellectual property (software, video, audio, images), or for breaking any other law.</p>\n<p><a name="power"></a></p>\n<h2><a name="powered-by-youpower-9" class="anchor" href="#powered-by-youpower-9" aria-label="Heading link"></a><a href="#power">Powered by You</a></h2>\n<p>This site is operated by your <a href="/about">friendly moderator team</a> and <em>you</em>, the community. If you have any further questions about how things should work here, open a new topic in <a class="hashtag-cooked" href="/c/site-feedback/2" data-type="category" data-slug="site-feedback" data-id="2" data-style-type="emoji" data-emoji="thought_balloon"><span class="hashtag-icon-placeholder"><svg class="fa d-icon d-icon-square-full svg-icon svg-node"><use href="#square-full"></use></svg></span><span>Site Feedback</span></a> and let’s discuss! If there’s a critical or urgent issue that can’t be handled by a meta topic or flag, <a href="/about">contact the moderators</a>.</p>	2026-11-03 05:07:24.141705	2026-11-03 05:07:24.141705	\N	0	0	\N	0	0	0	0	0.2	1	1	1	-1	f	\N	0	0	0	0	2026-11-03 05:07:24.21963	f	\N	0	0	0	\N	\N	854	1	1	f	2026-11-03 05:07:24.141655	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
 5	-1	4	2	Edit the first post in this topic to change the contents of the Guidelines page.	<p>Edit the first post in this topic to change the contents of the Guidelines page.</p>	2026-11-03 05:07:24.391708	2026-11-03 05:07:24.391708	\N	0	0	\N	0	0	0	0	0.2	1	1	2	-1	f	\N	0	0	0	0	2026-11-03 05:07:24.42203	f	\N	0	0	0	\N	\N	15	1	1	f	2026-11-03 05:07:24.391635	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
 6	-1	5	1	We are so glad you joined us.\n\n\n\nHere are some things you can do to get started:\n\n:speaking_head: **Introduce yourself** by adding your picture and information about yourself and your interests to [your profile](/my/preferences/account). What is one thing you’d like to be asked about?\n\n:open_book: **Get to know the community** by [browsing discussions](/latest) that are already happening here. When you find a post interesting, informative, or entertaining, use the :heart: to show your appreciation or support!\n\n:handshake: **Contribute** by commenting, sharing your own perspective, asking questions, or offering feedback in the discussion. Before replying or starting new topics, please review the [Community Guidelines](/faq).\n\n> If you need help or have a suggestion, feel free to ask in #site-feedback or [contact the admins](/about).	<p>We are so glad you joined us.</p>\n<p>Here are some things you can do to get started:</p>\n<p><img src="/images/emoji/twitter/speaking_head.png?v=16" title=":speaking_head:" class="emoji" alt=":speaking_head:" loading="lazy" width="20" height="20"> <strong>Introduce yourself</strong> by adding your picture and information about yourself and your interests to <a href="/my/preferences/account">your profile</a>. What is one thing you’d like to be asked about?</p>\n<p><img src="/images/emoji/twitter/open_book.png?v=16" title=":open_book:" class="emoji" alt=":open_book:" loading="lazy" width="20" height="20"> <strong>Get to know the community</strong> by <a href="/latest">browsing discussions</a> that are already happening here. When you find a post interesting, informative, or entertaining, use the <img src="/images/emoji/twitter/heart.png?v=16" title=":heart:" class="emoji" alt=":heart:" loading="lazy" width="20" height="20"> to show your appreciation or support!</p>\n<p><img src="/images/emoji/twitter/handshake.png?v=16" title=":handshake:" class="emoji" alt=":handshake:" loading="lazy" width="20" height="20"> <strong>Contribute</strong> by commenting, sharing your own perspective, asking questions, or offering feedback in the discussion. Before replying or starting new topics, please review the <a href="/faq">Community Guidelines</a>.</p>\n<blockquote>\n<p>If you need help or have a suggestion, feel free to ask in <a class="hashtag-cooked" href="/c/site-feedback/2" data-type="category" data-slug="site-feedback" data-id="2" data-style-type="emoji" data-emoji="thought_balloon"><span class="hashtag-icon-placeholder"><svg class="fa d-icon d-icon-square-full svg-icon svg-node"><use href="#square-full"></use></svg></span><span>Site Feedback</span></a> or <a href="/about">contact the admins</a>.</p>\n</blockquote>	2026-11-03 05:07:24.525483	2026-11-03 05:07:24.525483	\N	0	0	\N	0	0	0	0	0.2	1	1	1	-1	f	\N	0	0	0	0	2026-11-03 05:07:24.563848	f	\N	0	0	0	\N	\N	129	1	1	f	2026-11-03 05:07:24.525444	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-49	2	42	2	A reply from user0 inside the private message, long enough too.	<p>A reply from user0 inside the private message, long enough too.</p>	2026-12-07 02:37:04.697991	2026-12-07 02:37:04.697991	\N	0	0	\N	0	0	0	0	\N	1	1	2	2	f	\N	0	0	0	0	2026-12-07 02:37:04.710557	f	\N	1	0	0	\N	\N	11	1	1	f	2026-12-07 02:37:04.697962	2	\N	0	f	f	\N	1	\N	\N	\N	0	discourse/post/49@localhost	\N
-48	3	42	1	A private message from user1 to user0, long enough to be a real post body.	<p>A private message from user1 to user0, long enough to be a real post body.</p>	2026-12-07 02:37:04.470654	2026-12-07 02:37:04.470654	\N	0	0	\N	0	0	0	0	\N	1	1	1	3	f	\N	0	0	0	0	2026-12-07 02:37:04.511024	f	\N	1	0	0	\N	\N	15	1	1	f	2026-12-07 02:37:04.47062	2	\N	0	f	f	\N	1	\N	\N	\N	0	discourse/post/48@localhost	\N
-51	4	44	1	A private message from user2 to user1 that user1 archives.	<p>A private message from user2 to user1 that user1 archives.</p>	2026-12-07 02:37:05.101628	2026-12-07 02:37:05.101628	\N	0	0	\N	0	0	0	0	\N	1	1	1	4	f	\N	0	0	0	0	2026-12-07 02:37:05.115009	f	\N	1	0	0	\N	\N	10	1	1	f	2026-12-07 02:37:05.101599	2	\N	0	f	f	\N	1	\N	\N	\N	0	discourse/post/51@localhost	\N
+48	3	42	1	A private message from user1 to user0, long enough to be a real post body.	<p>A private message from user1 to user0, long enough to be a real post body.</p>	2026-12-07 19:35:07.983175	2026-12-07 19:35:07.983175	\N	0	0	\N	0	0	0	0	\N	1	1	1	3	f	\N	0	0	0	0	2026-12-07 19:35:08.083129	f	\N	1	0	0	\N	\N	15	1	1	f	2026-12-07 19:35:07.983116	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+49	2	42	2	A reply from user0 inside the private message, long enough too.	<p>A reply from user0 inside the private message, long enough too.</p>	2026-12-07 19:35:08.293465	2026-12-07 19:35:08.293465	\N	0	0	\N	0	0	0	0	\N	1	1	2	2	f	\N	0	0	0	0	2026-12-07 19:35:08.309442	f	\N	1	0	0	\N	\N	11	1	1	f	2026-12-07 19:35:08.293426	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
 7	-1	6	1	*Welcome to your new community, and thank you for choosing Discourse!*\n\n## 📫 Test your email configuration\n\nEmail is required for new account signups and notifications.\n\n→ Send a **[<kbd>test email</kbd>](http://localhost:3000/admin/email/server-settings)**.\n\n→ Email didn’t arrive? Read our guide on [email providers](https://github.com/discourse/discourse/blob/main/docs/INSTALL-email.md).\n\n## 🤝 Invite your team\n\nCollaborating with others?\n\n→ **[<kbd>Send invites</kbd>](http://localhost:3000/new-invite)** to your team members.\n\n## :speech_balloon: Start some conversations\n\nGive your early members a place to start interacting.\n\n→ Add some topics with conversation starters, frequently asked questions, and other content.\n\n→ Discuss ideas and plans for your community with your team.\n\n## 🧑‍🎨 Make it your own\n\nHelp your new members feel right at home when they first arrive.\n\n→ Personalize your **[<kbd>welcome topic</kbd>](http://localhost:3000/t/-/5/)** and fill out your **[<kbd>about page</kbd>](http://localhost:3000/about)**.\n\n→ Customize your **[<kbd>site appearance</kbd>](http://localhost:3000/admin/config/logo)**.\n\n→ Set up different **[<kbd>login methods</kbd>](http://localhost:3000/admin/config/login-and-authentication)** for your members.\n\n## 👋  Invite your first members\n\nWelcome a few people in - the more, the merrier!\n\n→ Send out **[<kbd>invites</kbd>](http://localhost:3000/new-invite)** or send people the link to your community.\n\n## :books: Learn more about Discourse\n\n**Support resources:**\n\n* Ask our [AI-powered assistant](http://ask.discourse.com) anything about Discourse.\n* Browse the complete [Discourse documentation](https://meta.discourse.org/c/documentation/10).\n\n**Community resources:**\n\n* Join the [Discourse community](https://meta.discourse.org/).\n* Take inspiration from [other Discourse communities](https://discover.discourse.com/).\n* Read the [Discourse blog](https://blog.discourse.org/).	<p><em>Welcome to your new community, and thank you for choosing Discourse!</em></p>\n<h2><a name="test-your-email-configuration-1" class="anchor" href="#test-your-email-configuration-1" aria-label="Heading link"></a><img src="/images/emoji/twitter/closed_mailbox_with_raised_flag.png?v=16" title=":closed_mailbox_with_raised_flag:" class="emoji" alt=":closed_mailbox_with_raised_flag:" loading="lazy" width="20" height="20"> Test your email configuration</h2>\n<p>Email is required for new account signups and notifications.</p>\n<p>→ Send a <strong><a href="http://localhost:3000/admin/email/server-settings"><kbd>test email</kbd></a></strong>.</p>\n<p>→ Email didn’t arrive? Read our guide on <a href="https://github.com/discourse/discourse/blob/main/docs/INSTALL-email.md">email providers</a>.</p>\n<h2><a name="invite-your-team-2" class="anchor" href="#invite-your-team-2" aria-label="Heading link"></a><img src="/images/emoji/twitter/handshake.png?v=16" title=":handshake:" class="emoji" alt=":handshake:" loading="lazy" width="20" height="20"> Invite your team</h2>\n<p>Collaborating with others?</p>\n<p>→ <strong><a href="http://localhost:3000/new-invite"><kbd>Send invites</kbd></a></strong> to your team members.</p>\n<h2><a name="speech_balloon-start-some-conversations-3" class="anchor" href="#speech_balloon-start-some-conversations-3" aria-label="Heading link"></a><img src="/images/emoji/twitter/speech_balloon.png?v=16" title=":speech_balloon:" class="emoji" alt=":speech_balloon:" loading="lazy" width="20" height="20"> Start some conversations</h2>\n<p>Give your early members a place to start interacting.</p>\n<p>→ Add some topics with conversation starters, frequently asked questions, and other content.</p>\n<p>→ Discuss ideas and plans for your community with your team.</p>\n<h2><a name="make-it-your-own-4" class="anchor" href="#make-it-your-own-4" aria-label="Heading link"></a><img src="/images/emoji/twitter/artist.png?v=16" title=":artist:" class="emoji" alt=":artist:" loading="lazy" width="20" height="20"> Make it your own</h2>\n<p>Help your new members feel right at home when they first arrive.</p>\n<p>→ Personalize your <strong><a href="http://localhost:3000/t/-/5/"><kbd>welcome topic</kbd></a></strong> and fill out your <strong><a href="http://localhost:3000/about"><kbd>about page</kbd></a></strong>.</p>\n<p>→ Customize your <strong><a href="http://localhost:3000/admin/config/logo"><kbd>site appearance</kbd></a></strong>.</p>\n<p>→ Set up different <strong><a href="http://localhost:3000/admin/config/login-and-authentication"><kbd>login methods</kbd></a></strong> for your members.</p>\n<h2><a name="invite-your-first-members-5" class="anchor" href="#invite-your-first-members-5" aria-label="Heading link"></a><img src="/images/emoji/twitter/waving_hand.png?v=16" title=":waving_hand:" class="emoji" alt=":waving_hand:" loading="lazy" width="20" height="20">  Invite your first members</h2>\n<p>Welcome a few people in - the more, the merrier!</p>\n<p>→ Send out <strong><a href="http://localhost:3000/new-invite"><kbd>invites</kbd></a></strong> or send people the link to your community.</p>\n<h2><a name="books-learn-more-about-discourse-6" class="anchor" href="#books-learn-more-about-discourse-6" aria-label="Heading link"></a><img src="/images/emoji/twitter/books.png?v=16" title=":books:" class="emoji" alt=":books:" loading="lazy" width="20" height="20"> Learn more about Discourse</h2>\n<p><strong>Support resources:</strong></p>\n<ul>\n<li>Ask our <a href="http://ask.discourse.com">AI-powered assistant</a> anything about Discourse.</li>\n<li>Browse the complete <a href="https://meta.discourse.org/c/documentation/10">Discourse documentation</a>.</li>\n</ul>\n<p><strong>Community resources:</strong></p>\n<ul>\n<li>Join the <a href="https://meta.discourse.org/">Discourse community</a>.</li>\n<li>Take inspiration from <a href="https://discover.discourse.com/">other Discourse communities</a>.</li>\n<li>Read the <a href="https://blog.discourse.org/">Discourse blog</a>.</li>\n</ul>	2026-11-03 05:07:24.677747	2026-11-03 05:07:24.677747	\N	0	0	\N	0	0	0	0	0.2	1	1	1	-1	f	\N	0	0	0	0	2026-11-03 05:07:24.725448	f	\N	0	0	0	\N	\N	272	1	1	f	2026-11-03 05:07:24.677703	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-34	1	34	1	(Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.)\n\nUse the following paragraphs for a longer description, or to establish category guidelines or rules:\n\n- Why should people use this category? What is it for?\n\n- How exactly is this different than the other categories we already have?\n\n- What should topics in this category generally contain?\n\n- Do we need this category? Can we merge with another category, or subcategory?\n	<p>(Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.)</p>\n<p>Use the following paragraphs for a longer description, or to establish category guidelines or rules:</p>\n<ul>\n<li>\n<p>Why should people use this category? What is it for?</p>\n</li>\n<li>\n<p>How exactly is this different than the other categories we already have?</p>\n</li>\n<li>\n<p>What should topics in this category generally contain?</p>\n</li>\n<li>\n<p>Do we need this category? Can we merge with another category, or subcategory?</p>\n</li>\n</ul>	2026-12-07 02:36:58.410291	2026-12-07 02:36:58.410291	\N	0	0	\N	0	0	0	0	\N	0	1	1	1	f	\N	0	0	0	0	2026-12-07 02:36:58.463472	f	\N	1	0	0	\N	\N	87	1	1	f	2026-12-07 02:36:58.410233	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-35	2	35	1	First post of a topic with several repliers, long enough to be a real post body for the excerpt.	<p>First post of a topic with several repliers, long enough to be a real post body for the excerpt.</p>	2026-12-07 02:36:58.602031	2026-12-07 02:36:58.602031	\N	0	0	\N	0	0	0	0	\N	1	1	1	2	f	\N	0	0	0	0	2026-12-07 02:36:58.61527	f	\N	1	0	0	\N	\N	19	1	1	f	2026-12-07 02:36:58.601975	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-37	4	35	3	Reply two from user2, also long enough to pass the minimum length check.	<p>Reply two from user2, also long enough to pass the minimum length check.</p>	2026-12-07 02:36:58.860894	2026-12-07 02:36:58.860894	\N	0	0	\N	0	0	0	0	\N	1	1	3	4	f	\N	0	0	0	0	2026-12-07 02:36:58.879539	f	\N	1	0	0	\N	\N	13	1	1	f	2026-12-07 02:36:58.860826	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-38	1	35	4	Reply three from admin, also long enough to pass the minimum length check.	<p>Reply three from admin, also long enough to pass the minimum length check.</p>	2026-12-07 02:36:59.037085	2026-12-07 02:36:59.037085	\N	0	0	\N	0	0	0	0	\N	1	1	4	1	f	\N	0	0	0	0	2026-12-07 02:36:59.049836	f	\N	1	0	0	\N	\N	13	1	1	f	2026-12-07 02:36:59.03705	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-39	-1	36	1	The `download_remote_images_to_local` setting was disabled because the disk space limit at `download_remote_images_threshold` was reached.	<p>The <code>download_remote_images_to_local</code> setting was disabled because the disk space limit at <code>download_remote_images_threshold</code> was reached.</p>	2026-12-07 02:36:59.157346	2026-12-07 02:36:59.157346	\N	0	0	\N	0	0	0	0	\N	1	1	1	-1	f	\N	0	0	0	0	2026-12-07 02:36:59.17793	f	\N	1	0	0	\N	\N	14	1	1	f	2026-12-07 02:36:59.157288	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-40	1	37	1	A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.	<p>A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.</p>	2026-12-07 02:36:59.250603	2026-12-07 02:36:59.250603	\N	0	0	\N	0	0	0	0	\N	1	1	1	1	f	\N	0	0	0	0	2026-12-07 02:36:59.264427	f	\N	1	0	0	\N	\N	17	1	1	f	2026-12-07 02:36:59.250572	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-41	1	37	2			2026-12-07 02:36:59.308647	2026-12-07 02:36:59.308647	\N	0	0	\N	0	0	0	0	\N	1	3	2	1	f	\N	0	0	0	0	2026-12-07 02:36:59.319559	f	\N	1	0	0	\N	\N	0	1	1	f	2026-12-07 02:36:59.308615	2	\N	0	f	f	\N	1	closed.enabled	\N	\N	0	\N	\N
-42	3	38	1	A topic in a subcategory carrying a tag, so tags and category ids show up.	<p>A topic in a subcategory carrying a tag, so tags and category ids show up.</p>	2026-12-07 02:36:59.462407	2026-12-07 02:36:59.462407	\N	0	0	\N	0	0	0	0	\N	1	1	1	3	f	\N	0	0	0	0	2026-12-07 02:36:59.477585	f	\N	1	0	0	\N	\N	15	1	1	f	2026-12-07 02:36:59.462378	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-43	1	39	1	This topic is unlisted and must not appear in latest for anonymous users.	<p>This topic is unlisted and must not appear in latest for anonymous users.</p>	2026-12-07 02:36:59.554201	2026-12-07 02:36:59.554201	\N	0	0	\N	0	0	0	0	\N	1	1	1	1	f	\N	0	0	0	0	2026-12-07 02:36:59.569478	f	\N	1	0	0	\N	\N	13	1	1	f	2026-12-07 02:36:59.55417	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-44	1	39	2			2026-12-07 02:36:59.629811	2026-12-07 02:36:59.629811	\N	0	0	\N	0	0	0	0	\N	1	3	2	1	f	\N	0	0	0	0	2026-12-07 02:36:59.640413	f	\N	1	0	0	\N	\N	0	1	1	f	2026-12-07 02:36:59.629775	2	\N	0	f	f	\N	1	visible.disabled	\N	\N	0	\N	\N
-45	4	40	1	This topic is deleted and must not appear anywhere.	<p>This topic is deleted and must not appear anywhere.</p>	2026-12-07 02:36:59.711471	2026-12-07 02:36:59.711471	\N	0	0	2026-12-07 02:36:59.770732	0	0	0	0	\N	1	1	1	4	f	\N	0	0	0	0	2026-12-07 02:36:59.724881	f	\N	1	0	0	1	\N	9	1	1	f	2026-12-07 02:36:59.711447	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-46	2	41	1	An archived topic whose first post got a like, for like_count and op_like_count.	<p>An archived topic whose first post got a like, for like_count and op_like_count.</p>	2026-12-07 02:36:59.912591	2026-12-07 02:36:59.912591	\N	0	0	\N	0	1	0	0	\N	1	1	1	2	f	\N	0	0	0	0	2026-12-07 02:36:59.942464	f	\N	1	0	1	\N	\N	13	1	1	f	2026-12-07 02:36:59.912566	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
-47	1	41	2			2026-12-07 02:37:00.061852	2026-12-07 02:37:00.061852	\N	0	0	\N	0	0	0	0	\N	1	3	2	1	f	\N	0	0	0	0	2026-12-07 02:37:00.071008	f	\N	1	0	0	\N	\N	0	1	1	f	2026-12-07 02:37:00.061826	2	\N	0	f	f	\N	1	archived.enabled	\N	\N	0	\N	\N
-36	3	35	2	Reply one from user1, also long enough to pass the minimum length check.	<p>Reply one from user1, also long enough to pass the minimum length check.</p>	2026-12-07 02:36:58.738496	2026-12-07 02:36:58.738496	\N	0	0	\N	0	1	0	0	\N	1	1	2	3	f	\N	0	0	0	0	2026-12-07 02:36:58.752616	f	\N	1	0	1	\N	\N	13	1	1	f	2026-12-07 02:36:58.73844	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+34	1	34	1	(Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.)\n\nUse the following paragraphs for a longer description, or to establish category guidelines or rules:\n\n- Why should people use this category? What is it for?\n\n- How exactly is this different than the other categories we already have?\n\n- What should topics in this category generally contain?\n\n- Do we need this category? Can we merge with another category, or subcategory?\n	<p>(Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.)</p>\n<p>Use the following paragraphs for a longer description, or to establish category guidelines or rules:</p>\n<ul>\n<li>\n<p>Why should people use this category? What is it for?</p>\n</li>\n<li>\n<p>How exactly is this different than the other categories we already have?</p>\n</li>\n<li>\n<p>What should topics in this category generally contain?</p>\n</li>\n<li>\n<p>Do we need this category? Can we merge with another category, or subcategory?</p>\n</li>\n</ul>	2026-12-07 19:34:55.228007	2026-12-07 19:34:55.228007	\N	0	0	\N	0	0	0	0	\N	0	1	1	1	f	\N	0	0	0	0	2026-12-07 19:34:55.30511	f	\N	1	0	0	\N	\N	87	1	1	f	2026-12-07 19:34:55.227921	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+35	2	35	1	First post of a topic with several repliers, long enough to be a real post body for the excerpt.	<p>First post of a topic with several repliers, long enough to be a real post body for the excerpt.</p>	2026-12-07 19:34:55.462584	2026-12-07 19:34:55.462584	\N	0	0	\N	0	0	0	0	\N	1	1	1	2	f	\N	0	0	0	0	2026-12-07 19:34:55.518598	f	\N	1	0	0	\N	\N	19	1	1	f	2026-12-07 19:34:55.462522	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+37	4	35	3	Reply two from user2, also long enough to pass the minimum length check.	<p>Reply two from user2, also long enough to pass the minimum length check.</p>	2026-12-07 19:34:55.755503	2026-12-07 19:34:55.755503	\N	0	0	\N	0	0	0	0	\N	1	1	3	4	f	\N	0	0	0	0	2026-12-07 19:34:55.771608	f	\N	1	0	0	\N	\N	13	1	1	f	2026-12-07 19:34:55.755447	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+38	1	35	4	Reply three from admin, also long enough to pass the minimum length check.	<p>Reply three from admin, also long enough to pass the minimum length check.</p>	2026-12-07 19:34:55.881457	2026-12-07 19:34:55.881457	\N	0	0	\N	0	0	0	0	\N	1	1	4	1	f	\N	0	0	0	0	2026-12-07 19:34:55.899554	f	\N	1	0	0	\N	\N	13	1	1	f	2026-12-07 19:34:55.881424	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+39	-1	36	1	The `download_remote_images_to_local` setting was disabled because the disk space limit at `download_remote_images_threshold` was reached.	<p>The <code>download_remote_images_to_local</code> setting was disabled because the disk space limit at <code>download_remote_images_threshold</code> was reached.</p>	2026-12-07 19:34:56.161003	2026-12-07 19:34:56.161003	\N	0	0	\N	0	0	0	0	\N	1	1	1	-1	f	\N	0	0	0	0	2026-12-07 19:34:56.184929	f	\N	1	0	0	\N	\N	14	1	1	f	2026-12-07 19:34:56.16095	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+40	1	37	1	A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.	<p>A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.</p>	2026-12-07 19:34:56.255656	2026-12-07 19:34:56.255656	\N	0	0	\N	0	0	0	0	\N	1	1	1	1	f	\N	0	0	0	0	2026-12-07 19:34:56.269774	f	\N	1	0	0	\N	\N	17	1	1	f	2026-12-07 19:34:56.255628	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+41	1	37	2			2026-12-07 19:34:56.313924	2026-12-07 19:34:56.313924	\N	0	0	\N	0	0	0	0	\N	1	3	2	1	f	\N	0	0	0	0	2026-12-07 19:34:56.324291	f	\N	1	0	0	\N	\N	0	1	1	f	2026-12-07 19:34:56.313891	2	\N	0	f	f	\N	1	closed.enabled	\N	\N	0	\N	\N
+42	3	38	1	A topic in a subcategory carrying a tag, so tags and category ids show up.	<p>A topic in a subcategory carrying a tag, so tags and category ids show up.</p>	2026-12-07 19:34:56.424039	2026-12-07 19:34:56.424039	\N	0	0	\N	0	0	0	0	\N	1	1	1	3	f	\N	0	0	0	0	2026-12-07 19:34:56.44323	f	\N	1	0	0	\N	\N	15	1	1	f	2026-12-07 19:34:56.423996	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+43	1	39	1	This topic is unlisted and must not appear in latest for anonymous users.	<p>This topic is unlisted and must not appear in latest for anonymous users.</p>	2026-12-07 19:34:56.558637	2026-12-07 19:34:56.558637	\N	0	0	\N	0	0	0	0	\N	1	1	1	1	f	\N	0	0	0	0	2026-12-07 19:34:56.573448	f	\N	1	0	0	\N	\N	13	1	1	f	2026-12-07 19:34:56.5586	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+44	1	39	2			2026-12-07 19:34:56.641454	2026-12-07 19:34:56.641454	\N	0	0	\N	0	0	0	0	\N	1	3	2	1	f	\N	0	0	0	0	2026-12-07 19:34:56.653899	f	\N	1	0	0	\N	\N	0	1	1	f	2026-12-07 19:34:56.641415	2	\N	0	f	f	\N	1	visible.disabled	\N	\N	0	\N	\N
+45	4	40	1	This topic is deleted and must not appear anywhere.	<p>This topic is deleted and must not appear anywhere.</p>	2026-12-07 19:34:56.727368	2026-12-07 19:34:56.727368	\N	0	0	2026-12-07 19:34:56.780766	0	0	0	0	\N	1	1	1	4	f	\N	0	0	0	0	2026-12-07 19:34:56.742659	f	\N	1	0	0	1	\N	9	1	1	f	2026-12-07 19:34:56.727344	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+46	2	41	1	An archived topic whose first post got a like, for like_count and op_like_count.	<p>An archived topic whose first post got a like, for like_count and op_like_count.</p>	2026-12-07 19:34:56.905229	2026-12-07 19:34:56.905229	\N	0	0	\N	0	1	0	0	\N	1	1	1	2	f	\N	0	0	0	0	2026-12-07 19:34:56.921333	f	\N	1	0	1	\N	\N	13	1	1	f	2026-12-07 19:34:56.905202	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
+47	1	41	2			2026-12-07 19:34:57.06012	2026-12-07 19:34:57.06012	\N	0	0	\N	0	0	0	0	\N	1	3	2	1	f	\N	0	0	0	0	2026-12-07 19:34:57.070967	f	\N	1	0	0	\N	\N	0	1	1	f	2026-12-07 19:34:57.060089	2	\N	0	f	f	\N	1	archived.enabled	\N	\N	0	\N	\N
+36	3	35	2	Reply one from user1, also long enough to pass the minimum length check.	<p>Reply one from user1, also long enough to pass the minimum length check.</p>	2026-12-07 19:34:55.668449	2026-12-07 19:34:55.668449	\N	0	0	\N	0	1	0	0	\N	1	1	2	3	f	\N	0	0	0	0	2026-12-07 19:34:55.683826	f	\N	1	0	1	\N	\N	13	1	1	f	2026-12-07 19:34:55.6684	2	\N	0	f	f	\N	1	\N	\N	\N	0	\N	\N
 \.
 
 
@@ -4015,8 +4015,8 @@ ALTER TABLE public.post_action_types ENABLE TRIGGER ALL;
 ALTER TABLE public.post_actions DISABLE TRIGGER ALL;
 
 COPY public.post_actions (id, post_id, user_id, post_action_type_id, deleted_at, created_at, updated_at, deleted_by_id, related_post_id, staff_took_action, deferred_by_id, targets_topic, agreed_at, agreed_by_id, deferred_at, disagreed_at, disagreed_by_id) FROM stdin;
-1	46	3	2	\N	2026-12-07 02:36:59.981761	2026-12-07 02:36:59.993916	\N	\N	f	\N	f	\N	\N	\N	\N	\N
-2	36	2	2	\N	2026-12-07 02:37:05.341999	2026-12-07 02:37:05.352802	\N	\N	f	\N	f	\N	\N	\N	\N	\N
+1	46	3	2	\N	2026-12-07 19:34:56.962823	2026-12-07 19:34:56.970756	\N	\N	f	\N	f	\N	\N	\N	\N	\N
+2	36	2	2	\N	2026-12-07 19:35:09.177682	2026-12-07 19:35:09.189944	\N	\N	f	\N	f	\N	\N	\N	\N	\N
 \.
 
 
@@ -4029,9 +4029,9 @@ ALTER TABLE public.post_actions ENABLE TRIGGER ALL;
 ALTER TABLE public.post_custom_fields DISABLE TRIGGER ALL;
 
 COPY public.post_custom_fields (id, post_id, name, value, created_at, updated_at) FROM stdin;
-1	35	notice	{"type":"new_user"}	2026-12-07 02:36:58.620306	2026-12-07 02:36:58.620306
-2	36	notice	{"type":"new_user"}	2026-12-07 02:36:58.756955	2026-12-07 02:36:58.756955
-3	37	notice	{"type":"new_user"}	2026-12-07 02:36:58.890819	2026-12-07 02:36:58.890819
+1	35	notice	{"type":"new_user"}	2026-12-07 19:34:55.523836	2026-12-07 19:34:55.523836
+2	36	notice	{"type":"new_user"}	2026-12-07 19:34:55.687486	2026-12-07 19:34:55.687486
+3	37	notice	{"type":"new_user"}	2026-12-07 19:34:55.777719	2026-12-07 19:34:55.777719
 \.
 
 
@@ -4158,18 +4158,18 @@ COPY public.post_search_data (post_id, search_data, raw_data, locale, version, p
 4	'+1':688 '/about':767,821 '/c/site-feedback/2':792 'abus':495 'account':441 'accru':413 'acknowledg':397 'act':170 'action':414 'actual':240 'ad':228 'add':88,103 'agre':690 'agreeabl':199,201 'aid':55 'alreadi':130 'alway':87,472 'anyon':518 'anyth':487,505,722 'appear':549 'arriv':269 'ask':559 'attach':682 'attack':230 'audio':749 'author':360 'automat':419 'avoid':224,294,546 'bad':387,394 'be-civil':469 'behavior':388,395 'belong':725 'best':310 'better':149,342 'bookmark':314 'break':753 'brows':134 'button':694 'call':227 'categori':638,642 'chanc':150 'chang':668 'choos':279 'civil':3,7,70,471,474,483 'clean':501,627 'collect':307 'communiti':31,61,277,305,341,377 'concret':541 'consid':493 'consum':399 'contact':822 'content':241,437,464,660 'contradict':245 'contribut':313 'convers':43,106,253,259,479 'count':257 'critic':219,806 'cross':647 'cross-post':646 'definit':545,643 'descript':735 'differ':704 'digit':723 'direct':705 'disagre':191,205,212 'discours':72,299 'discov':126 'discuss':11,15,76,85,93,123 'divert':664 'edit':318 'effort':609 'either':418 'els':334,728 'enabl':303 'encourag':393 'energi':401 'engag':281 'engin':586 'enough':411 'even':188,202,547 'everi':267,676 'everyon':333,404 'exist':699 'experi':331 'explicit':509 'expos':522 'facilit':378 'famili':598 'fast':49 'featur':569 'feedback':797 'feel':564 'fine':215 'flag':316,348,355,408,412,820 'flag-problem':347 'forth':323 'forum':16,287,366,528,537,583 'found':345 'friend':67,600,768 'front':572 'full':795 'futur':274 'great':82 'grief':517 'guidelin':1A,53 'handl':814 'happen':131 'harass':515 'hard':47 'hate':497 'healthi':478 'help':77,270,373 'hominem':229 'howev':94 'human':57 'idea':220 'identifi':308 'imag':595,750 'imperson':519 'improv':73,74,121,251,328 'index':587 'influenc':272 'inform':525,681 'insight':249 'instead':237,246 'intellectu':745 'interest':40,157,289 'intervent':423 'issu':809 'janitor':381 'jerk':244 'judgment':58 'keep':63,499,590,602,604 'keep-tidi':601 'kind':66 'knee':243 'knee-jerk':242 'knowledg':38 'languag':592 'later':117 'law':756 'leav':339 'less':626 'let':337,799 'like':315,480,693 'link':593,710,737 'll':146 'maintain':427 'major':576 'make':79,285,607 'matter':162,174 'may':207,719,732 'meet':152 'meta':817 'method':740 'midstream':670 'moder':357,374,422,430,448,455 'multipl':653 'mute':320 'name':226 'name-cal':225 'new':268,452,789 'news':577 'no-cont':658 'noth':475 'obscen':506 'offens':494 'one':118,127 'ongo':42 'open':787 'oper':458,764 'order':425 'other':153 'otherwis':534 'page':573 'park':25 'particip':254,256 'peopl':185,222,520 'permiss':730 'person':491 'place':8,34,68,83,290,616 'pleas':12,223,639 'polic':383 'posit':90 'post':102,234,453,465,486,504 'power':757,758 'precis':544 'preview':451 'privat':524 'problem':349,354 'profil':680 'properti':746 'provid':247,300 'public':10,24,71,582 'put':611 'question':780 'radic':703 'rather':685,695 're':557 'read':640 'reason':444,490 'rememb':217 'remov':435 'repli':139,317,391,392,661,707 'reserv':431 'resourc':32 'respect':20,179,510,526 'respond':210,231 'respons':363,461 'right':433,615 'rude':481 'rule':50 'sabotag':476 'safe':596 'said':198 'say':113 'search':585 'see':352,386 'set':263 'sexual':508 'share':30,36,155 'sign':673 'site':457,578,762,796 'skill':37 'small':95 'softwar':747 'someon':727,743 'someth':89 'spam':532 'special':359 'speech':498 'spend':132,621 'squar':794 'square-ful':793 'staff':2B 'start':141,632 'steal':712,742 'stuff':717 'sure':100 'take':459,697 'taken':417 'team':770 'term':542 'thing':554,612,651,783 'think':107 'thought':248 'tidi':603,606 'time':133,406,447,623 'tone':236,265 'tool':301,326 'topic':136,159,182,634,654,666 'treat':13 'tri':115 'unsur':558 'urgent':808 'us':78,164,271 'use':324,691,706 'user':440 'vandal':535 'video':748 'want':111,167 'wast':403 'watch':319 'way':119 'wish':208 'without':729 'work':785 'worst':312 'would':22,492,563 'wrong':637	#civilized This is a Civilized Place for Public Discussion Please treat this discussion forum with the same respect you would a public park. We, too, are a shared community resource — a place to share skills, knowledge and interests through ongoing conversation. These are not hard and fast rules. They are guidelines to aid the human judgment of our community and keep this a kind, friendly place for civilized public discourse. #improve Improve the Discussion Help us make this a great place for discussion by always adding something positive to the discussion, however small. If you are not sure your post adds to the conversation, think over what you want to say and try again later. One way to improve the discussion is by discovering ones that are already happening. Spend time browsing the topics here before replying or starting your own, and you'll have a better chance of meeting others who share your interests. The topics discussed here matter to us, and we want you to act as if they matter to you, too. Be respectful of the topics and the people discussing them, even if you disagree with some of what is being said. #agreeable Be Agreeable, Even When You Disagree You may wish to respond by disagreeing. That's fine. But remember to criticize ideas, not people . Please avoid: Name-calling Ad hominem attacks Responding to a post's tone instead of its actual content Knee-jerk contradiction Instead, provide thoughtful insights that improve the conversation. #participate Your Participation Counts The conversations we have here set the tone for every new arrival. Help us influence the future of this community by choosing to engage in discussions that make this forum an interesting place to be — and avoiding those that do not. Discourse provides tools that enable the community to collectively identify the best (and worst) contributions: bookmarks, likes, flags, replies, edits, watching, muting and so forth. Use these tools to improve your own experience, and everyone else's, too. Let's leave our community better than we found it. #flag-problems If You See a Problem, Flag It Moderators have special authority; they are responsible for this forum. But so are you. With your help, moderators can be community facilitators, not just janitors or police. When you see bad behavior, don't reply. Replying encourages bad behavior by acknowledging it, consumes your energy, and wastes everyone's time. Just flag it . If enough flags accrue, action will be taken, either automatically or by moderator intervention. In order to maintain our community, moderators reserve the right to remove any content and any user account for any reason at any time. Moderators do not preview new posts; the moderators and site operators take no responsibility for any content posted by the community. #be-civil Always Be Civil Nothing sabotages a healthy conversation like rudeness: Be civil. Don't post anything that a reasonable person would consider offensive, abusive, or hate speech. Keep it clean. Don't post anything obscene or sexually explicit. Respect each other. Don't harass or grief anyone, impersonate people, or expose their private information. Respect our forum. Don't post spam or otherwise vandalize the forum. These are not concrete terms with precise definitions — avoid even the appearance of any of these things. If you're unsure, ask yourself how you would feel if your post was featured on the front page of a major news site. This is a public forum, and search engines index these discussions. Keep the language, links, and images safe for family and friends. #keep-tidy Keep It Tidy Make the effort to put things in the right place, so that we can spend more time discussing and less cleaning up. So: Don't start a topic in the wrong category; please read the category definitions. Don't cross-post the same thing in multiple topics. Don't post no-content replies. Don't divert a topic by changing it midstream. Don't sign your posts — every post has your profile information attached to it. Rather than posting "+1" or "Agreed", use the Like button. Rather than taking an existing topic in a radically different direction, use Reply as a Linked Topic. #stealing Post Only Your Own Stuff You may not post anything digital that belongs to someone else without permission. You may not post descriptions of, links to, or methods for stealing someone's intellectual property (software, video, audio, images), or for breaking any other law. #power Powered by You This site is operated by your /about friendly moderator team and you , the community. If you have any further questions about how things should work here, open a new topic in /c/site-feedback/2 #square-full Site Feedback and let's discuss! If there's a critical or urgent issue that can't be handled by a meta topic or flag, /about contact the moderators .	en	5	f
 5	'chang':11 'content':13 'edit':3 'first':5 'guidelin':1A,16 'page':17 'post':6 'staff':2B 'topic':9	Edit the first post in this topic to change the contents of the Guidelines page.	en	5	f
 6	'/about':135 '/c/site-feedback/2':128 '/faq':112 '/latest':61 '/my/preferences/account':39 'add':28 'admin':138 'alreadi':66 'appreci':84 'ask':51,95,126 'book':54 'brows':62 'comment':90 'communiti':59,113 'contact':136 'contribut':88 'd':47 'discours':3A 'discuss':63,102 'entertain':77 'feedback':99,133 'feel':123 'find':71 'free':124 'full':131 'general':5B 'get':21,55 'glad':9 'guidelin':114 'handshak':87 'happen':67 'head':24 'heart':80 'help':118 'inform':32,75 'interest':37,74 'introduc':25 'join':11 'know':57 'like':48 'need':117 'new':107 'offer':98 'one':44 'open':53 'perspect':94 'pictur':30 'pleas':109 'post':73 'profil':41 'question':96 'repli':104 'review':110 'share':91 'show':82 'site':132 'speak':23 'squar':130 'square-ful':129 'start':22,106 'suggest':122 'support':86 'thing':16,45 'topic':108 'us':12 'use':78 'wave':4A 'welcom':1A	We are so glad you joined us. Here are some things you can do to get started: :speaking_head: Introduce yourself by adding your picture and information about yourself and your interests to /my/preferences/account your profile . What is one thing you'd like to be asked about? :open_book: Get to know the community by /latest browsing discussions that are already happening here. When you find a post interesting, informative, or entertaining, use the :heart: to show your appreciation or support! :handshake: Contribute by commenting, sharing your own perspective, asking questions, or offering feedback in the discussion. Before replying or starting new topics, please review the /faq Community Guidelines . If you need help or have a suggestion, feel free to ask in /c/site-feedback/2 #square-full Site Feedback or /about contact the admins .	en	5	f
-52	'exist':17 'fixtur':2A 'general':6B 'guid':7C 'mention':11,15 'notif':16 'pariti':1A 'poster':5A 'repli':3A,8 'user0':10 'user1':12	Reply from user0 mentioning @user1 so a mention notification exists.	en	5	f
-7	'/5':126 '/c/documentation/10':203 '/discourse/discourse/blob/main/docs/install-email.md':51 '3000/about':134 '3000/admin/config/login-and-authentication':147 '3000/admin/config/logo':140 '3000/admin/email/server-settings':38 '3000/new-invite':62,171 '3000/t':125 'account':31 'add':83 'admin':1A 'ai':192 'ai-pow':191 'anyth':195 'appear':142 'arriv':44,121 'artist':105 'ask':90,188,190 'ask.discourse.com':190 'assist':194 'balloon':70 'blog':222,224 'blog.discourse.org':222 'book':181 'brows':198 'choos':15 'close':17 'collabor':58 'com':50,190,216 'communiti':10,101,180,206,212,219 'complet':200 'configur':25 'content':94 'convers':73,87 'custom':137 'didn':42 'differ':145 'discours':16,185,190,197,202,204,210,211,216,218,222 'discourse.com':190,216 'discourse.org':202,210,222 'discov':216 'discover.discourse.com':216 'discuss':95 'document':205 'earli':76 'email':24,26,40,41,52 'feel':114 'fill':130 'first':120,157 'flag':21 'frequent':89 'get':3A 'github':50 'github.com':50 'github.com/discourse/discourse/blob/main/docs/install-email.md':49 'give':74 'guid':2A,47 'hand':154 'handshak':54 'help':110 'home':117 'idea':96 'inspir':214 'interact':82 'invit':55,64,155,172 'join':208 'learn':182 'link':177 'localhost':37,61,124,133,139,146 'login':148 'mailbox':18 'make':106 'member':68,77,113,152,158 'merrier':167 'meta':202,210 'meta.discourse.org':202,210 'meta.discourse.org/c/documentation/10':201 'method':149 'new':9,30,112 'notif':34 'org':202,210,222 'other':60 'page':136 'peopl':162,175 'person':122 'place':79 'plan':98 'power':193 'provid':53 'question':91 'rais':20 'read':45,220 'requir':28 'resourc':187,207 'right':115 'send':35,63,168,174 'set':143 'signup':32 'site':141 'speech':69 'staff':5B 'start':4A,71,81 'starter':88 'support':186 'take':213 'team':57,67,104 'test':22,39 'thank':12 'topic':85,128 'wave':153 'welcom':6,127,159	Welcome to your new community, and thank you for choosing Discourse! :closed_mailbox_with_raised_flag: Test your email configuration Email is required for new account signups and notifications. → Send a http://localhost:3000/admin/email/server-settings test email . → Email didn't arrive? Read our guide on https://github.com/discourse/discourse/blob/main/docs/INSTALL-email.md email providers . :handshake: Invite your team Collaborating with others? → http://localhost:3000/new-invite Send invites to your team members. :speech_balloon: Start some conversations Give your early members a place to start interacting. → Add some topics with conversation starters, frequently asked questions, and other content. → Discuss ideas and plans for your community with your team. :artist: Make it your own Help your new members feel right at home when they first arrive. → Personalize your http://localhost:3000/t/-/5/ welcome topic and fill out your http://localhost:3000/about about page . → Customize your http://localhost:3000/admin/config/logo site appearance . → Set up different http://localhost:3000/admin/config/login-and-authentication login methods for your members. :waving_hand: Invite your first members Welcome a few people in - the more, the merrier! → Send out http://localhost:3000/new-invite invites or send people the link to your community. :books: Learn more about Discourse Support resources: Ask our http://ask.discourse.com AI-powered assistant anything about Discourse. Browse the complete https://meta.discourse.org/c/documentation/10 Discourse documentation . Community resources: Join the https://meta.discourse.org/ Discourse community . Take inspiration from https://discover.discourse.com/ other Discourse communities . Read the https://blog.discourse.org/ Discourse blog .	en	5	f
-34	'200':35 'alreadi':72 'anoth':91 'appear':23 'area':28 'brief':14 'categori':5A,19,26,48,57,70,79 'charact':36 'contain':81 'descript':15,44 'differ':66 'establish':47 'exact':63 'first':10 'follow':39 'general':4A,7B,80 'guidanc':21 'guidelin':49 'keep':32 'longer':43 'merg':89 'need':84 'new':18 'paragraph':11,40 'peopl':54 'replac':8 'rule':51 'select':27 'sub':3A,6B 'subcategori':94 'topic':76 'tri':30 'use':37,55	(Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.) Use the following paragraphs for a longer description, or to establish category guidelines or rules: Why should people use this category? What is it for? How exactly is this different than the other categories we already have? What should topics in this category generally contain? Do we need this category? Can we merge with another category, or subcategory?	en	5	f
-39	'disabl':4A,13 'disk':16 'download':1A,6,20 'imag':3A,8,22 'limit':18 'local':10 'reach':25 'remot':2A,7,21 'set':11 'space':17 'threshold':23	The download_remote_images_to_local setting was disabled because the disk space limit at download_remote_images_threshold was reached.	en	5	t
-40	'close':5A,10 'excerpt':17 'feedback':7B,14 'fixtur':2A 'list':24 'pariti':1A 'pin':3A,9 'shown':21 'site':6B,13 'topic':11	A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.	en	5	f
-42	'carri':15 'categori':21 'fixtur':2A 'general':8B 'howto':9C 'id':22 'pariti':1A 'show':23 'sub':7B 'subcategori':6A,14 'tag':3A,17,19 'topic':11	A topic in a subcategory carrying a tag, so tags and category ids show up.	en	5	f
-43	'anonym':17 'appear':13 'fixtur':2A 'general':5B 'latest':15 'must':11 'pariti':1A 'topic':4A,7 'unlist':3A,9 'user':18	This topic is unlisted and must not appear in latest for anonymous users.	en	5	f
-45	'anywher':14 'appear':13 'delet':3A,9 'fixtur':2A 'general':5B 'must':11 'pariti':1A 'topic':4A,7	This topic is deleted and must not appear anywhere.	en	5	f
 48	'bodi':21 'enough':15 'fixtur':2A 'long':14 'messag':9 'pariti':1A 'pm':3A 'post':20 'privat':8 'real':19 'user0':6A,13 'user1':4A,11	A private message from user1 to user0, long enough to be a real post body.	en	5	t
 49	'enough':16 'fixtur':2A 'insid':11 'long':15 'messag':14 'pariti':1A 'pm':3A 'privat':13 'repli':8 'user0':6A,10 'user1':4A	A reply from user0 inside the private message, long enough too.	en	5	t
 50	'admin':4A,13 'fixtur':2A 'list':19 'messag':11 'pariti':1A 'particip':22 'pm':3A 'privat':10 'show':20 'three':21 'two':15 'user':16 'user1':6A 'user2':8A	A private message from admin to two users, so the list shows three participants.	en	5	t
 51	'archiv':7A,17 'fixtur':2A 'messag':10 'pariti':1A 'pm':3A 'privat':9 'user1':6A,14,16 'user2':4A,12	A private message from user2 to user1 that user1 archives.	en	5	t
+52	'exist':17 'fixtur':2A 'general':6B 'guid':7C 'mention':11,15 'notif':16 'pariti':1A 'poster':5A 'repli':3A,8 'user0':10 'user1':12	Reply from user0 mentioning @user1 so a mention notification exists.	en	5	f
+42	'carri':15 'categori':21 'fixtur':2A 'general':8B 'howto':9C 'id':22 'pariti':1A 'show':23 'sub':7B 'subcategori':6A,14 'tag':3A,17,19 'topic':11	A topic in a subcategory carrying a tag, so tags and category ids show up.	en	5	f
+7	'/5':126 '/c/documentation/10':203 '/discourse/discourse/blob/main/docs/install-email.md':51 '3000/about':134 '3000/admin/config/login-and-authentication':147 '3000/admin/config/logo':140 '3000/admin/email/server-settings':38 '3000/new-invite':62,171 '3000/t':125 'account':31 'add':83 'admin':1A 'ai':192 'ai-pow':191 'anyth':195 'appear':142 'arriv':44,121 'artist':105 'ask':90,188,190 'ask.discourse.com':190 'assist':194 'balloon':70 'blog':222,224 'blog.discourse.org':222 'book':181 'brows':198 'choos':15 'close':17 'collabor':58 'com':50,190,216 'communiti':10,101,180,206,212,219 'complet':200 'configur':25 'content':94 'convers':73,87 'custom':137 'didn':42 'differ':145 'discours':16,185,190,197,202,204,210,211,216,218,222 'discourse.com':190,216 'discourse.org':202,210,222 'discov':216 'discover.discourse.com':216 'discuss':95 'document':205 'earli':76 'email':24,26,40,41,52 'feel':114 'fill':130 'first':120,157 'flag':21 'frequent':89 'get':3A 'github':50 'github.com':50 'github.com/discourse/discourse/blob/main/docs/install-email.md':49 'give':74 'guid':2A,47 'hand':154 'handshak':54 'help':110 'home':117 'idea':96 'inspir':214 'interact':82 'invit':55,64,155,172 'join':208 'learn':182 'link':177 'localhost':37,61,124,133,139,146 'login':148 'mailbox':18 'make':106 'member':68,77,113,152,158 'merrier':167 'meta':202,210 'meta.discourse.org':202,210 'meta.discourse.org/c/documentation/10':201 'method':149 'new':9,30,112 'notif':34 'org':202,210,222 'other':60 'page':136 'peopl':162,175 'person':122 'place':79 'plan':98 'power':193 'provid':53 'question':91 'rais':20 'read':45,220 'requir':28 'resourc':187,207 'right':115 'send':35,63,168,174 'set':143 'signup':32 'site':141 'speech':69 'staff':5B 'start':4A,71,81 'starter':88 'support':186 'take':213 'team':57,67,104 'test':22,39 'thank':12 'topic':85,128 'wave':153 'welcom':6,127,159	Welcome to your new community, and thank you for choosing Discourse! :closed_mailbox_with_raised_flag: Test your email configuration Email is required for new account signups and notifications. → Send a http://localhost:3000/admin/email/server-settings test email . → Email didn't arrive? Read our guide on https://github.com/discourse/discourse/blob/main/docs/INSTALL-email.md email providers . :handshake: Invite your team Collaborating with others? → http://localhost:3000/new-invite Send invites to your team members. :speech_balloon: Start some conversations Give your early members a place to start interacting. → Add some topics with conversation starters, frequently asked questions, and other content. → Discuss ideas and plans for your community with your team. :artist: Make it your own Help your new members feel right at home when they first arrive. → Personalize your http://localhost:3000/t/-/5/ welcome topic and fill out your http://localhost:3000/about about page . → Customize your http://localhost:3000/admin/config/logo site appearance . → Set up different http://localhost:3000/admin/config/login-and-authentication login methods for your members. :waving_hand: Invite your first members Welcome a few people in - the more, the merrier! → Send out http://localhost:3000/new-invite invites or send people the link to your community. :books: Learn more about Discourse Support resources: Ask our http://ask.discourse.com AI-powered assistant anything about Discourse. Browse the complete https://meta.discourse.org/c/documentation/10 Discourse documentation . Community resources: Join the https://meta.discourse.org/ Discourse community . Take inspiration from https://discover.discourse.com/ other Discourse communities . Read the https://blog.discourse.org/ Discourse blog .	en	5	f
+39	'disabl':4A,13 'disk':16 'download':1A,6,20 'imag':3A,8,22 'limit':18 'local':10 'reach':25 'remot':2A,7,21 'set':11 'space':17 'threshold':23	The download_remote_images_to_local setting was disabled because the disk space limit at download_remote_images_threshold was reached.	en	5	t
+40	'close':5A,10 'excerpt':17 'feedback':7B,14 'fixtur':2A 'list':24 'pariti':1A 'pin':3A,9 'shown':21 'site':6B,13 'topic':11	A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.	en	5	f
+43	'anonym':17 'appear':13 'fixtur':2A 'general':5B 'latest':15 'must':11 'pariti':1A 'topic':4A,7 'unlist':3A,9 'user':18	This topic is unlisted and must not appear in latest for anonymous users.	en	5	f
+45	'anywher':14 'appear':13 'delet':3A,9 'fixtur':2A 'general':5B 'must':11 'pariti':1A 'topic':4A,7	This topic is deleted and must not appear anywhere.	en	5	f
+34	'200':35 'alreadi':72 'anoth':91 'appear':23 'area':28 'brief':14 'categori':5A,19,26,48,57,70,79 'charact':36 'contain':81 'descript':15,44 'differ':66 'establish':47 'exact':63 'first':10 'follow':39 'general':4A,7B,80 'guidanc':21 'guidelin':49 'keep':32 'longer':43 'merg':89 'need':84 'new':18 'paragraph':11,40 'peopl':54 'replac':8 'rule':51 'select':27 'sub':3A,6B 'subcategori':94 'topic':76 'tri':30 'use':37,55	(Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.) Use the following paragraphs for a longer description, or to establish category guidelines or rules: Why should people use this category? What is it for? How exactly is this different than the other categories we already have? What should topics in this category generally contain? Do we need this category? Can we merge with another category, or subcategory?	en	5	f
 35	'bodi':23 'enough':17 'excerpt':26 'first':8 'fixtur':2A 'general':6B 'guid':7C 'long':16 'pariti':1A 'post':9,22 'poster':5A 'real':21 'repli':3A 'replier':15 'sever':14 'topic':12	First post of a topic with several repliers, long enough to be a real post body for the excerpt.	en	5	f
 36	'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'one':9 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'user1':11	Reply one from user1, also long enough to pass the minimum length check.	en	5	f
 37	'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'two':9 'user2':11	Reply two from user2, also long enough to pass the minimum length check.	en	5	f
@@ -4191,24 +4191,24 @@ COPY public.post_stats (id, post_id, drafts_saved, typing_duration_msecs, compos
 2	5	0	0	0	2026-11-03 05:07:24.424198	2026-11-03 05:07:24.424198	\N	\N	\N
 3	6	0	0	0	2026-11-03 05:07:24.566138	2026-11-03 05:07:24.566138	\N	\N	\N
 4	7	0	0	0	2026-11-03 05:07:24.727342	2026-11-03 05:07:24.727342	\N	\N	\N
-34	35	0	0	0	2026-12-07 02:36:58.617657	2026-12-07 02:36:58.617657	\N	\N	\N
-35	36	0	0	0	2026-12-07 02:36:58.754566	2026-12-07 02:36:58.754566	\N	\N	\N
-36	37	0	0	0	2026-12-07 02:36:58.883456	2026-12-07 02:36:58.883456	\N	\N	\N
-37	38	0	0	0	2026-12-07 02:36:59.051852	2026-12-07 02:36:59.051852	\N	\N	\N
-38	39	0	0	0	2026-12-07 02:36:59.179837	2026-12-07 02:36:59.179837	\N	\N	\N
-39	40	0	0	0	2026-12-07 02:36:59.265593	2026-12-07 02:36:59.265593	\N	\N	\N
-40	41	0	0	0	2026-12-07 02:36:59.321692	2026-12-07 02:36:59.321692	\N	\N	\N
-41	42	0	0	0	2026-12-07 02:36:59.478955	2026-12-07 02:36:59.478955	\N	\N	\N
-42	43	0	0	0	2026-12-07 02:36:59.570952	2026-12-07 02:36:59.570952	\N	\N	\N
-43	44	0	0	0	2026-12-07 02:36:59.642559	2026-12-07 02:36:59.642559	\N	\N	\N
-44	45	0	0	0	2026-12-07 02:36:59.726172	2026-12-07 02:36:59.726172	\N	\N	\N
-45	46	0	0	0	2026-12-07 02:36:59.943751	2026-12-07 02:36:59.943751	\N	\N	\N
-46	47	0	0	0	2026-12-07 02:37:00.072912	2026-12-07 02:37:00.072912	\N	\N	\N
-47	48	0	0	0	2026-12-07 02:37:04.512709	2026-12-07 02:37:04.512709	\N	\N	\N
-48	49	0	0	0	2026-12-07 02:37:04.712022	2026-12-07 02:37:04.712022	\N	\N	\N
-49	50	0	0	0	2026-12-07 02:37:04.872551	2026-12-07 02:37:04.872551	\N	\N	\N
-50	51	0	0	0	2026-12-07 02:37:05.116179	2026-12-07 02:37:05.116179	\N	\N	\N
-51	52	0	0	0	2026-12-07 02:37:05.220242	2026-12-07 02:37:05.220242	\N	\N	\N
+34	35	0	0	0	2026-12-07 19:34:55.520239	2026-12-07 19:34:55.520239	\N	\N	\N
+35	36	0	0	0	2026-12-07 19:34:55.685569	2026-12-07 19:34:55.685569	\N	\N	\N
+36	37	0	0	0	2026-12-07 19:34:55.774291	2026-12-07 19:34:55.774291	\N	\N	\N
+37	38	0	0	0	2026-12-07 19:34:55.903569	2026-12-07 19:34:55.903569	\N	\N	\N
+38	39	0	0	0	2026-12-07 19:34:56.186882	2026-12-07 19:34:56.186882	\N	\N	\N
+39	40	0	0	0	2026-12-07 19:34:56.271142	2026-12-07 19:34:56.271142	\N	\N	\N
+40	41	0	0	0	2026-12-07 19:34:56.325917	2026-12-07 19:34:56.325917	\N	\N	\N
+41	42	0	0	0	2026-12-07 19:34:56.4446	2026-12-07 19:34:56.4446	\N	\N	\N
+42	43	0	0	0	2026-12-07 19:34:56.574842	2026-12-07 19:34:56.574842	\N	\N	\N
+43	44	0	0	0	2026-12-07 19:34:56.655899	2026-12-07 19:34:56.655899	\N	\N	\N
+44	45	0	0	0	2026-12-07 19:34:56.744425	2026-12-07 19:34:56.744425	\N	\N	\N
+45	46	0	0	0	2026-12-07 19:34:56.922646	2026-12-07 19:34:56.922646	\N	\N	\N
+46	47	0	0	0	2026-12-07 19:34:57.072675	2026-12-07 19:34:57.072675	\N	\N	\N
+47	48	0	0	0	2026-12-07 19:35:08.085409	2026-12-07 19:35:08.085409	\N	\N	\N
+48	49	0	0	0	2026-12-07 19:35:08.311611	2026-12-07 19:35:08.311611	\N	\N	\N
+49	50	0	0	0	2026-12-07 19:35:08.491986	2026-12-07 19:35:08.491986	\N	\N	\N
+50	51	0	0	0	2026-12-07 19:35:08.738531	2026-12-07 19:35:08.738531	\N	\N	\N
+51	52	0	0	0	2026-12-07 19:35:09.040654	2026-12-07 19:35:09.040654	\N	\N	\N
 \.
 
 
@@ -7373,10 +7373,10 @@ COPY public.site_settings (id, name, data_type, value, created_at, updated_at) F
 16	vapid_private_key	1	z6FRs4S1YRF3NbbqYCttGeRWAnH3fWmb6-LeJOm_hLA=	2026-11-03 05:07:24.855188	2026-12-07 02:32:37.090614
 17	vapid_public_key_bytes	1	4|184|220|56|192|9|94|53|93|106|243|0|250|52|54|121|200|61|108|164|68|219|164|10|213|7|20|95|185|162|41|146|53|59|223|222|246|160|152|90|35|81|180|141|102|217|222|145|142|43|201|50|191|64|8|71|36|41|179|100|47|49|87|104|94	2026-11-03 05:07:24.858866	2026-12-07 02:32:37.092298
 18	vapid_base_url	1	http://localhost:3042	2026-11-03 05:07:24.865863	2026-12-07 02:32:37.093742
-2	uncategorized_category_id	3	-1	2026-11-03 05:07:10.812398	2026-12-07 02:35:53.71171
-36	download_remote_images_to_local	5	f	2026-12-07 02:36:59.105761	2026-12-07 02:36:59.105761
-37	login_required	5	f	2026-12-07 02:37:11.419293	2026-12-07 02:37:11.424584
-38	bypass_wizard_check	5	t	2026-12-07 02:37:11.429962	2026-12-07 02:37:11.429962
+2	uncategorized_category_id	3	-1	2026-11-03 05:07:10.812398	2026-12-07 19:34:21.908977
+36	download_remote_images_to_local	5	f	2026-12-07 19:34:56.099216	2026-12-07 19:34:56.099216
+37	login_required	5	f	2026-12-07 19:35:26.03406	2026-12-07 19:35:26.038826
+38	bypass_wizard_check	5	t	2026-12-07 19:35:26.041382	2026-12-07 19:35:26.041382
 \.
 
 
@@ -7389,9 +7389,9 @@ ALTER TABLE public.site_settings ENABLE TRIGGER ALL;
 ALTER TABLE public.sitemaps DISABLE TRIGGER ALL;
 
 COPY public.sitemaps (id, name, last_posted_at, enabled) FROM stdin;
-1	recent	2026-12-07 02:37:05.261352	t
-2	news	2026-12-07 02:37:05.261352	t
-3	1	2026-12-07 02:37:05.261352	t
+1	recent	2026-12-07 19:35:09.088313	t
+2	news	2026-12-07 19:35:09.088313	t
+3	1	2026-12-07 19:35:09.088313	t
 \.
 
 
@@ -7502,8 +7502,8 @@ ALTER TABLE public.tag_users ENABLE TRIGGER ALL;
 ALTER TABLE public.tags DISABLE TRIGGER ALL;
 
 COPY public.tags (id, name, created_at, updated_at, pm_topic_count, target_tag_id, description, public_topic_count, staff_topic_count, locale, slug, description_cooked, description_cooked_version) FROM stdin;
-1	howto	2026-12-07 02:36:59.363956	2026-12-07 02:36:59.363956	0	\N	\N	2	2	\N	howto	\N	\N
-2	guide	2026-12-07 02:37:00.111062	2026-12-07 02:37:00.111062	0	\N	\N	2	2	\N	guide	\N	\N
+1	howto	2026-12-07 19:34:56.361531	2026-12-07 19:34:56.361531	0	\N	\N	2	2	\N	howto	\N	\N
+2	guide	2026-12-07 19:34:57.112823	2026-12-07 19:34:57.112823	0	\N	\N	2	2	\N	guide	\N	\N
 \.
 
 
@@ -7895,8 +7895,8 @@ ALTER TABLE public.top_topics DISABLE TRIGGER ALL;
 COPY public.top_topics (id, topic_id, yearly_posts_count, yearly_views_count, yearly_likes_count, monthly_posts_count, monthly_views_count, monthly_likes_count, weekly_posts_count, weekly_views_count, weekly_likes_count, daily_posts_count, daily_views_count, daily_likes_count, daily_score, weekly_score, monthly_score, yearly_score, all_score, daily_op_likes_count, weekly_op_likes_count, monthly_op_likes_count, yearly_op_likes_count, quarterly_posts_count, quarterly_views_count, quarterly_likes_count, quarterly_score, quarterly_op_likes_count) FROM stdin;
 2	5	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 3	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-5	37	1	0	0	1	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0
-4	38	1	0	0	1	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0
+4	37	1	0	0	1	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0
+5	38	1	0	0	1	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0
 1	4	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0.3010299956639812	0	0	0	0	0	0	0	0	0
 6	35	5	0	1	5	0	1	5	0	1	5	0	1	0.6989700043360189	0.6989700043360189	0.6989700043360189	0.6989700043360189	0.6989700043360189	0	0	0	0	5	0	1	0.6989700043360189	0
 \.
@@ -7923,14 +7923,14 @@ ALTER TABLE public.topic_allowed_groups ENABLE TRIGGER ALL;
 ALTER TABLE public.topic_allowed_users DISABLE TRIGGER ALL;
 
 COPY public.topic_allowed_users (id, user_id, topic_id, created_at, updated_at) FROM stdin;
-1	-1	36	2026-12-07 02:36:59.136142	2026-12-07 02:36:59.136142
-2	2	42	2026-12-07 02:37:04.425979	2026-12-07 02:37:04.425979
-3	3	42	2026-12-07 02:37:04.427077	2026-12-07 02:37:04.427077
-4	3	43	2026-12-07 02:37:04.800863	2026-12-07 02:37:04.800863
-5	4	43	2026-12-07 02:37:04.802599	2026-12-07 02:37:04.802599
-6	1	43	2026-12-07 02:37:04.803776	2026-12-07 02:37:04.803776
-7	3	44	2026-12-07 02:37:05.083439	2026-12-07 02:37:05.083439
-8	4	44	2026-12-07 02:37:05.084345	2026-12-07 02:37:05.084345
+1	-1	36	2026-12-07 19:34:56.138986	2026-12-07 19:34:56.138986
+2	2	42	2026-12-07 19:35:07.925636	2026-12-07 19:35:07.925636
+3	3	42	2026-12-07 19:35:07.927083	2026-12-07 19:35:07.927083
+4	3	43	2026-12-07 19:35:08.42824	2026-12-07 19:35:08.42824
+5	4	43	2026-12-07 19:35:08.429837	2026-12-07 19:35:08.429837
+6	1	43	2026-12-07 19:35:08.430952	2026-12-07 19:35:08.430952
+7	3	44	2026-12-07 19:35:08.693141	2026-12-07 19:35:08.693141
+8	4	44	2026-12-07 19:35:08.694231	2026-12-07 19:35:08.694231
 \.
 
 
@@ -7991,17 +7991,17 @@ ALTER TABLE public.topic_groups ENABLE TRIGGER ALL;
 ALTER TABLE public.topic_hot_scores DISABLE TRIGGER ALL;
 
 COPY public.topic_hot_scores (id, topic_id, score, recent_likes, recent_posters, recent_first_bumped_at, created_at, updated_at) FROM stdin;
-4	3	0	0	0	\N	2026-12-07 02:37:12.605333	2026-12-07 02:37:48.027821
-1	37	0	0	1	2026-12-07 02:36:59.250603	2026-12-07 02:37:12.605333	2026-12-07 02:37:48.027821
-3	5	0	0	0	\N	2026-12-07 02:37:12.605333	2026-12-07 02:37:48.027821
-11	4	0	0	0	\N	2026-12-07 02:37:12.605333	2026-12-07 02:37:48.027821
-2	34	0	0	1	2026-12-07 02:36:58.410291	2026-12-07 02:37:12.605333	2026-12-07 02:37:48.027821
-7	35	2.1585770808698506	1	4	2026-12-07 02:36:58.602031	2026-12-07 02:37:12.605333	2026-12-07 02:37:48.027821
-10	6	0	0	0	\N	2026-12-07 02:37:12.605333	2026-12-07 02:37:48.027821
-5	2	0	0	0	\N	2026-12-07 02:37:12.605333	2026-12-07 02:37:48.027821
-8	41	0.8636182368405264	1	1	2026-12-07 02:36:59.912591	2026-12-07 02:37:12.605333	2026-12-07 02:37:48.027821
-9	38	0	0	1	2026-12-07 02:36:59.462407	2026-12-07 02:37:12.605333	2026-12-07 02:37:48.027821
-6	1	0	0	0	\N	2026-12-07 02:37:12.605333	2026-12-07 02:37:48.027821
+2	3	0	0	0	\N	2026-12-07 19:34:27.554262	2026-12-07 19:35:27.142826
+7	37	0	0	1	2026-12-07 19:34:56.255656	2026-12-07 19:35:27.142826	2026-12-07 19:35:27.142826
+1	5	0	0	0	\N	2026-12-07 19:34:27.554262	2026-12-07 19:35:27.142826
+6	4	0	0	0	\N	2026-12-07 19:34:27.554262	2026-12-07 19:35:27.142826
+8	34	0	0	1	2026-12-07 19:34:55.228007	2026-12-07 19:35:27.142826	2026-12-07 19:35:27.142826
+9	35	2.1649365329148447	1	4	2026-12-07 19:34:55.462584	2026-12-07 19:35:27.142826	2026-12-07 19:35:27.142826
+5	6	0	0	0	\N	2026-12-07 19:34:27.554262	2026-12-07 19:35:27.142826
+3	2	0	0	0	\N	2026-12-07 19:34:27.554262	2026-12-07 19:35:27.142826
+10	41	0.8661815244624786	1	1	2026-12-07 19:34:56.905229	2026-12-07 19:35:27.142826	2026-12-07 19:35:27.142826
+11	38	0	0	1	2026-12-07 19:34:56.424039	2026-12-07 19:35:27.142826	2026-12-07 19:35:27.142826
+4	1	0	0	0	\N	2026-12-07 19:34:27.554262	2026-12-07 19:35:27.142826
 \.
 
 
@@ -8044,19 +8044,19 @@ COPY public.topic_links (id, topic_id, post_id, user_id, url, domain, internal, 
 4	5	6	-1	/faq	localhost	t	\N	2026-11-03 05:07:24.574952	2026-11-03 05:07:24.574952	f	0	\N	\N	\N	f	\N
 5	5	6	-1	/c/site-feedback/2	localhost	t	\N	2026-11-03 05:07:24.576397	2026-11-03 05:07:24.576397	f	0	\N	\N	\N	f	\N
 6	5	6	-1	/about	localhost	t	\N	2026-11-03 05:07:24.578143	2026-11-03 05:07:24.578143	f	0	\N	\N	\N	f	\N
+7	6	7	-1	http://localhost:3000/admin/email/server-settings	localhost	f	\N	2026-11-03 05:07:24.747739	2026-11-03 05:07:24.747739	f	0	\N	\N	\N	f	\N
+8	6	7	-1	https://github.com/discourse/discourse/blob/main/docs/INSTALL-email.md	github.com	f	\N	2026-11-03 05:07:24.749426	2026-11-03 05:07:24.749426	f	0	\N	\N	\N	f	md
 9	6	7	-1	http://localhost:3000/new-invite	localhost	t	\N	2026-11-03 05:07:24.751878	2026-11-03 05:07:24.751878	f	0	\N	\N	\N	f	\N
 10	6	7	-1	http://localhost:3000/t/welcome-to-discourse/5	localhost	t	5	2026-11-03 05:07:24.763628	2026-11-03 05:07:24.763628	f	0	6	\N	\N	f	\N
 11	5	6	-1	http://localhost:3000/t/admin-guide-getting-started/6	localhost	t	6	2026-11-03 05:07:24.764259	2026-11-03 05:07:24.764259	t	0	7	\N	\N	f	\N
 12	6	7	-1	http://localhost:3000/about	localhost	t	\N	2026-11-03 05:07:24.766081	2026-11-03 05:07:24.766081	f	0	\N	\N	\N	f	\N
-7	6	7	-1	http://localhost:3000/admin/email/server-settings	localhost	f	\N	2026-11-03 05:07:24.747739	2026-11-03 05:07:24.747739	f	0	\N	\N	2026-12-07 02:32:57.666344	f	\N
-13	6	7	-1	http://localhost:3000/admin/config/logo	localhost	f	\N	2026-11-03 05:07:24.770684	2026-11-03 05:07:24.770684	f	0	\N	\N	2026-12-07 02:32:57.681836	f	\N
-14	6	7	-1	http://localhost:3000/admin/config/login-and-authentication	localhost	f	\N	2026-11-03 05:07:24.774579	2026-11-03 05:07:24.774579	f	0	\N	\N	2026-12-07 02:32:57.682645	f	\N
-16	6	7	-1	https://meta.discourse.org/c/documentation/10	meta.discourse.org	f	\N	2026-11-03 05:07:24.776462	2026-11-03 05:07:24.776462	f	0	\N	Documentation - Discourse Meta	2026-12-07 02:32:58.061315	f	\N
-8	6	7	-1	https://github.com/discourse/discourse/blob/main/docs/INSTALL-email.md	github.com	f	\N	2026-11-03 05:07:24.749426	2026-11-03 05:07:24.749426	f	0	\N	discourse/docs/INSTALL-email.md at main · discourse/discourse · GitHub	2026-12-07 02:32:58.124506	f	md
-15	6	7	-1	http://ask.discourse.com	ask.discourse.com	f	\N	2026-11-03 05:07:24.775163	2026-11-03 05:07:24.775163	f	0	\N	Ask Discourse	2026-12-07 02:32:58.217288	f	\N
-19	6	7	-1	https://blog.discourse.org/	blog.discourse.org	f	\N	2026-11-03 05:07:24.78081	2026-11-03 05:07:24.78081	f	0	\N	Blog | Discourse	2026-12-07 02:32:58.264153	f	\N
-17	6	7	-1	https://meta.discourse.org/	meta.discourse.org	f	\N	2026-11-03 05:07:24.777895	2026-11-03 05:07:24.777895	f	0	\N	Discourse Meta	2026-12-07 02:32:58.29042	f	\N
-18	6	7	-1	https://discover.discourse.com/	discover.discourse.com	f	\N	2026-11-03 05:07:24.779545	2026-11-03 05:07:24.779545	f	0	\N	Discourse Discover	2026-12-07 02:32:58.407697	f	\N
+13	6	7	-1	http://localhost:3000/admin/config/logo	localhost	f	\N	2026-11-03 05:07:24.770684	2026-11-03 05:07:24.770684	f	0	\N	\N	\N	f	\N
+14	6	7	-1	http://localhost:3000/admin/config/login-and-authentication	localhost	f	\N	2026-11-03 05:07:24.774579	2026-11-03 05:07:24.774579	f	0	\N	\N	\N	f	\N
+15	6	7	-1	http://ask.discourse.com	ask.discourse.com	f	\N	2026-11-03 05:07:24.775163	2026-11-03 05:07:24.775163	f	0	\N	\N	\N	f	\N
+16	6	7	-1	https://meta.discourse.org/c/documentation/10	meta.discourse.org	f	\N	2026-11-03 05:07:24.776462	2026-11-03 05:07:24.776462	f	0	\N	\N	\N	f	\N
+17	6	7	-1	https://meta.discourse.org/	meta.discourse.org	f	\N	2026-11-03 05:07:24.777895	2026-11-03 05:07:24.777895	f	0	\N	\N	\N	f	\N
+18	6	7	-1	https://discover.discourse.com/	discover.discourse.com	f	\N	2026-11-03 05:07:24.779545	2026-11-03 05:07:24.779545	f	0	\N	\N	\N	f	\N
+19	6	7	-1	https://blog.discourse.org/	blog.discourse.org	f	\N	2026-11-03 05:07:24.78081	2026-11-03 05:07:24.78081	f	0	\N	\N	\N	f	\N
 \.
 
 
@@ -8087,14 +8087,14 @@ COPY public.topic_search_data (topic_id, raw_data, locale, search_data, version)
 4	Guidelines #civilized This is a Civilized Place for Public Discussion Please treat this discussion forum with the same respect you would a public park. We, too, are a shared community resource — a place to share	en	'civil':2B,6B 'communiti':30B 'discuss':10B,14B 'forum':15B 'guidelin':1A 'park':24B 'place':7B,33B 'pleas':11B 'public':9B,23B 'resourc':31B 'respect':19B 'share':29B,35B 'treat':12B 'would':21B	4
 5	Welcome to Discourse! :wave: We are so glad you joined us. Here are some things you can do to get started: :speaking_head: Introduce yourself by adding your picture and information about yourself and your interests to /my/prefere	en	'/my/prefere':38B 'add':27B 'discours':3A 'get':20B 'glad':8B 'head':23B 'inform':31B 'interest':36B 'introduc':24B 'join':10B 'pictur':29B 'speak':22B 'start':21B 'thing':15B 'us':11B 'wave':4A 'welcom':1A	4
 6	Admin Guide: Getting Started Welcome to your new community, and thank you for choosing Discourse! :closed_mailbox_with_raised_flag: Test your email configuration Email is required for new account signups and notifications. → Send	en	'account':30B 'admin':1A 'choos':14B 'close':16B 'communiti':9B 'configur':24B 'discours':15B 'email':23B,25B 'flag':20B 'get':3A 'guid':2A 'mailbox':17B 'new':8B,29B 'notif':33B 'rais':19B 'requir':27B 'send':34B 'signup':31B 'start':4A 'test':21B 'thank':11B 'welcom':5B	4
-34	About the Sub General category (Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.) Use the following paragr	en	'200':33B 'appear':21B 'area':26B 'brief':12B 'categori':5A,17B,24B 'charact':34B 'descript':13B 'first':8B 'follow':37B 'general':4A 'guidanc':19B 'keep':30B 'new':16B 'paragr':38B 'paragraph':9B 'replac':6B 'select':25B 'sub':3A 'tri':28B 'use':35B	4
 36	Downloading remote images disabled The download_remote_images_to_local setting was disabled because the disk space limit at download_remote_images_threshold was reached.	en	'disabl':4A,13B 'disk':16B 'download':1A,6B,20B 'imag':3A,8B,22B 'limit':18B 'local':10B 'reach':25B 'remot':2A,7B,21B 'set':11B 'space':17B 'threshold':23B	4
 37	Parity fixture: pinned and closed A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.	en	'close':5A,8B 'excerpt':15B 'feedback':12B 'fixtur':2A 'list':22B 'pariti':1A 'pin':3A,7B 'shown':19B 'site':11B 'topic':9B	4
-38	Parity fixture: tagged in a subcategory A topic in a subcategory carrying a tag, so tags and category ids show up.	en	'carri':12B 'categori':18B 'fixtur':2A 'id':19B 'pariti':1A 'show':20B 'subcategori':6A,11B 'tag':3A,14B,16B 'topic':8B	4
 39	Parity fixture: unlisted topic This topic is unlisted and must not appear in latest for anonymous users.	en	'anonym':16B 'appear':12B 'fixtur':2A 'latest':14B 'must':10B 'pariti':1A 'topic':4A,6B 'unlist':3A,8B 'user':17B	4
 40	Parity fixture: deleted topic This topic is deleted and must not appear anywhere.	en	'anywher':13B 'appear':12B 'delet':3A,8B 'fixtur':2A 'must':10B 'pariti':1A 'topic':4A,6B	4
 42	Parity fixture: PM user1 to user0 A private message from user1 to user0, long enough to be a real post body.	en	'bodi':21B 'enough':15B 'fixtur':2A 'long':14B 'messag':9B 'pariti':1A 'pm':3A 'post':20B 'privat':8B 'real':19B 'user0':6A,13B 'user1':4A,11B	4
+34	About the Sub General category (Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.) Use the following paragr	en	'200':33B 'appear':21B 'area':26B 'brief':12B 'categori':5A,17B,24B 'charact':34B 'descript':13B 'first':8B 'follow':37B 'general':4A 'guidanc':19B 'keep':30B 'new':16B 'paragr':38B 'paragraph':9B 'replac':6B 'select':25B 'sub':3A 'tri':28B 'use':35B	4
 35	Parity fixture: replies and posters First post of a topic with several repliers, long enough to be a real post body for the excerpt.	en	'bodi':21B 'enough':15B 'excerpt':24B 'first':6B 'fixtur':2A 'long':14B 'pariti':1A 'post':7B,20B 'poster':5A 'real':19B 'repli':3A 'replier':13B 'sever':12B 'topic':10B	4
+38	Parity fixture: tagged in a subcategory A topic in a subcategory carrying a tag, so tags and category ids show up.	en	'carri':12B 'categori':18B 'fixtur':2A 'id':19B 'pariti':1A 'show':20B 'subcategori':6A,11B 'tag':3A,14B,16B 'topic':8B	4
 41	Parity fixture: liked and archived An archived topic whose first post got a like, for like_count and op_like_count.	en	'archiv':5A,7B 'count':17B,21B 'first':10B 'fixtur':2A 'got':12B 'like':3A,14B,16B,20B 'op':19B 'pariti':1A 'post':11B 'topic':8B 'whose':9B	4
 43	Parity fixture: PM admin to user1 and user2 A private message from admin to two users, so the list shows three participants.	en	'admin':4A,13B 'fixtur':2A 'list':19B 'messag':11B 'pariti':1A 'particip':22B 'pm':3A 'privat':10B 'show':20B 'three':21B 'two':15B 'user':16B 'user1':6A 'user2':8A	4
 44	Parity fixture: PM user2 to user1, archived A private message from user2 to user1 that user1 archives.	en	'archiv':7A,17B 'fixtur':2A 'messag':10B 'pariti':1A 'pm':3A 'privat':9B 'user1':6A,14B,16B 'user2':4A,12B	4
@@ -8110,10 +8110,10 @@ ALTER TABLE public.topic_search_data ENABLE TRIGGER ALL;
 ALTER TABLE public.topic_tags DISABLE TRIGGER ALL;
 
 COPY public.topic_tags (id, topic_id, tag_id, created_at, updated_at) FROM stdin;
-1	38	1	2026-12-07 02:36:59.401248	2026-12-07 02:36:59.401248
-2	35	2	2026-12-07 02:37:00.128268	2026-12-07 02:37:00.128268
-3	41	1	2026-12-07 02:37:00.154188	2026-12-07 02:37:00.154188
-4	41	2	2026-12-07 02:37:00.156909	2026-12-07 02:37:00.156909
+1	38	1	2026-12-07 19:34:56.392563	2026-12-07 19:34:56.392563
+2	35	2	2026-12-07 19:34:57.12887	2026-12-07 19:34:57.12887
+3	41	1	2026-12-07 19:34:57.159712	2026-12-07 19:34:57.159712
+4	41	2	2026-12-07 19:34:57.163083	2026-12-07 19:34:57.163083
 \.
 
 
@@ -8153,27 +8153,27 @@ COPY public.topic_users (user_id, topic_id, posted, last_read_post_number, last_
 -1	4	t	2	2026-11-03 05:07:24.114848	2026-11-03 05:07:24.114848	3	2026-11-03 05:07:24.113839	1	0	\N	1	\N	f	f	2026-11-03 05:07:24.437512
 -1	5	t	1	2026-11-03 05:07:24.51463	2026-11-03 05:07:24.51463	3	2026-11-03 05:07:24.513942	1	0	\N	2	\N	f	f	2026-11-03 05:07:24.580936
 -1	6	t	1	2026-11-03 05:07:24.664954	2026-11-03 05:07:24.664954	3	2026-11-03 05:07:24.663603	1	0	\N	3	\N	f	f	2026-11-03 05:07:24.783692
-4	35	t	3	2026-12-07 02:36:58.910929	2026-12-07 02:36:58.910929	2	2026-12-07 02:36:58.934445	4	0	\N	36	\N	f	f	2026-12-07 02:36:58.909752
-1	35	t	4	2026-12-07 02:36:59.061203	2026-12-07 02:36:59.061203	2	2026-12-07 02:36:59.069463	4	0	\N	37	\N	f	f	2026-12-07 02:36:59.060446
-3	44	f	\N	2026-12-07 02:37:05.092999	2026-12-07 02:37:05.092999	3	2026-12-07 02:37:05.092567	2	0	\N	53	1	f	f	\N
--1	36	t	1	2026-12-07 02:36:59.143473	2026-12-07 02:36:59.143473	3	2026-12-07 02:36:59.142778	1	0	\N	38	\N	f	f	2026-12-07 02:36:59.181721
-4	43	f	\N	2026-12-07 02:37:04.814121	2026-12-07 02:37:04.814121	3	2026-12-07 02:37:04.813706	2	0	\N	51	1	f	f	\N
-3	43	f	\N	2026-12-07 02:37:04.812285	2026-12-07 02:37:04.812285	3	2026-12-07 02:37:04.811898	2	0	\N	50	1	f	f	\N
-2	42	t	2	2026-12-07 02:37:04.455299	2026-12-07 02:37:04.455299	3	2026-12-07 02:37:04.454871	2	0	\N	48	1	f	f	2026-12-07 02:37:04.722671
-1	37	t	2	2026-12-07 02:36:59.240651	2026-12-07 02:36:59.240651	3	2026-12-07 02:36:59.239874	1	0	\N	39	\N	f	f	2026-12-07 02:36:59.329461
-3	42	t	1	2026-12-07 02:37:04.447681	2026-12-07 02:37:04.447681	3	2026-12-07 02:37:04.446652	1	0	\N	47	2	f	t	2026-12-07 02:37:04.51752
-3	38	t	1	2026-12-07 02:36:59.451716	2026-12-07 02:36:59.451716	3	2026-12-07 02:36:59.451225	1	0	\N	40	\N	f	f	2026-12-07 02:36:59.480884
-1	39	t	2	2026-12-07 02:36:59.545362	2026-12-07 02:36:59.545362	3	2026-12-07 02:36:59.544556	1	0	\N	41	\N	f	f	2026-12-07 02:36:59.651464
-4	40	f	0	2026-12-07 02:36:59.704843	2026-12-07 02:36:59.704843	3	2026-12-07 02:36:59.704294	1	0	\N	42	\N	f	f	2026-12-07 02:36:59.727612
-2	41	t	1	2026-12-07 02:36:59.904597	2026-12-07 02:36:59.904597	3	2026-12-07 02:36:59.904124	1	0	\N	43	\N	f	f	2026-12-07 02:36:59.945034
-1	41	t	2	2026-12-07 02:37:00.079584	2026-12-07 02:37:00.079584	2	2026-12-07 02:37:00.084686	4	0	\N	44	\N	f	f	2026-12-07 02:37:00.079119
-3	37	f	\N	2026-12-07 02:37:00.192551	2026-12-07 02:37:00.192551	1	\N	\N	0	2026-10-01 00:00:00	45	\N	f	t	\N
-3	41	f	\N	2026-12-07 02:37:00.197596	2026-12-07 02:37:00.197596	0	2026-12-07 02:37:00.19712	2	0	\N	46	\N	f	f	\N
-4	44	t	1	2026-12-07 02:37:05.089494	2026-12-07 02:37:05.089494	3	2026-12-07 02:37:05.08896	1	0	\N	52	\N	f	f	2026-12-07 02:37:05.118003
-2	35	t	5	2026-12-07 02:36:58.583587	2026-12-07 02:36:58.583587	3	2026-12-07 02:36:58.582694	1	0	\N	34	\N	t	f	2026-12-07 02:37:05.257709
-3	35	t	2	2026-12-07 02:36:58.766697	2026-12-07 02:36:58.766697	2	2026-12-07 02:36:58.779769	4	0	\N	35	\N	f	t	2026-12-07 02:36:58.766042
-1	2	f	\N	2026-12-07 02:37:08.561079	2026-12-07 02:37:08.561079	1	\N	\N	0	\N	54	\N	f	t	\N
-1	43	t	1	2026-12-07 02:37:04.809152	2026-12-07 02:37:04.809152	3	2026-12-07 02:37:04.808713	1	0	\N	49	\N	f	t	2026-12-07 02:37:04.878115
+4	35	t	3	2026-12-07 19:34:55.790256	2026-12-07 19:34:55.790256	2	2026-12-07 19:34:55.798391	4	0	\N	36	\N	f	f	2026-12-07 19:34:55.789551
+1	35	t	4	2026-12-07 19:34:55.935872	2026-12-07 19:34:55.935872	2	2026-12-07 19:34:55.957227	4	0	\N	37	\N	f	f	2026-12-07 19:34:55.933353
+-1	36	t	1	2026-12-07 19:34:56.146529	2026-12-07 19:34:56.146529	3	2026-12-07 19:34:56.145801	1	0	\N	38	\N	f	f	2026-12-07 19:34:56.188895
+1	37	t	2	2026-12-07 19:34:56.247973	2026-12-07 19:34:56.247973	3	2026-12-07 19:34:56.247469	1	0	\N	39	\N	f	f	2026-12-07 19:34:56.333823
+3	38	t	1	2026-12-07 19:34:56.415542	2026-12-07 19:34:56.415542	3	2026-12-07 19:34:56.415007	1	0	\N	40	\N	f	f	2026-12-07 19:34:56.446666
+1	39	t	2	2026-12-07 19:34:56.547437	2026-12-07 19:34:56.547437	3	2026-12-07 19:34:56.546718	1	0	\N	41	\N	f	f	2026-12-07 19:34:56.663443
+4	40	f	0	2026-12-07 19:34:56.720103	2026-12-07 19:34:56.720103	3	2026-12-07 19:34:56.719621	1	0	\N	42	\N	f	f	2026-12-07 19:34:56.746658
+2	41	t	1	2026-12-07 19:34:56.896647	2026-12-07 19:34:56.896647	3	2026-12-07 19:34:56.896046	1	0	\N	43	\N	f	f	2026-12-07 19:34:56.924706
+1	41	t	2	2026-12-07 19:34:57.081658	2026-12-07 19:34:57.081658	2	2026-12-07 19:34:57.087382	4	0	\N	44	\N	f	f	2026-12-07 19:34:57.080878
+3	37	f	\N	2026-12-07 19:34:57.197219	2026-12-07 19:34:57.197219	1	\N	\N	0	2026-10-01 00:00:00	45	\N	f	t	\N
+3	41	f	\N	2026-12-07 19:34:57.202245	2026-12-07 19:34:57.202245	0	2026-12-07 19:34:57.201735	2	0	\N	46	\N	f	f	\N
+2	42	t	2	2026-12-07 19:35:07.962063	2026-12-07 19:35:07.962063	3	2026-12-07 19:35:07.961095	2	0	\N	48	\N	f	f	2026-12-07 19:35:08.325607
+3	43	f	\N	2026-12-07 19:35:08.445111	2026-12-07 19:35:08.445111	3	2026-12-07 19:35:08.444571	2	0	\N	50	\N	f	f	\N
+4	43	f	\N	2026-12-07 19:35:08.448203	2026-12-07 19:35:08.448203	3	2026-12-07 19:35:08.447676	2	0	\N	51	\N	f	f	\N
+3	44	f	\N	2026-12-07 19:35:08.705239	2026-12-07 19:35:08.705239	3	2026-12-07 19:35:08.704804	2	0	\N	53	\N	f	f	\N
+4	44	t	1	2026-12-07 19:35:08.700794	2026-12-07 19:35:08.700794	3	2026-12-07 19:35:08.700171	1	0	\N	52	\N	f	f	2026-12-07 19:35:08.740279
+2	35	t	5	2026-12-07 19:34:55.440117	2026-12-07 19:34:55.440117	3	2026-12-07 19:34:55.43871	1	0	\N	34	\N	t	f	2026-12-07 19:35:09.083562
+3	42	t	1	2026-12-07 19:35:07.952648	2026-12-07 19:35:07.952648	3	2026-12-07 19:35:07.951342	1	0	\N	47	\N	f	t	2026-12-07 19:35:08.092764
+3	35	t	2	2026-12-07 19:34:55.697817	2026-12-07 19:34:55.697817	2	2026-12-07 19:34:55.709407	4	0	\N	35	\N	f	t	2026-12-07 19:34:55.697142
+1	2	f	\N	2026-12-07 19:35:19.158223	2026-12-07 19:35:19.158223	1	\N	\N	0	\N	54	\N	f	t	\N
+1	43	t	1	2026-12-07 19:35:08.439596	2026-12-07 19:35:08.439596	3	2026-12-07 19:35:08.438693	1	0	\N	49	\N	f	t	2026-12-07 19:35:08.494918
 \.
 
 
@@ -8222,9 +8222,9 @@ ALTER TABLE public.topic_voting_category_settings ENABLE TRIGGER ALL;
 ALTER TABLE public.topic_voting_topic_vote_count DISABLE TRIGGER ALL;
 
 COPY public.topic_voting_topic_vote_count (id, topic_id, votes_count, created_at, updated_at) FROM stdin;
-1	37	0	2026-12-07 02:36:59.368221	2026-12-07 02:36:59.368221
-2	40	0	2026-12-07 02:36:59.829563	2026-12-07 02:36:59.829563
-3	41	0	2026-12-07 02:37:00.116978	2026-12-07 02:37:00.116978
+1	37	0	2026-12-07 19:35:02.616734	2026-12-07 19:35:02.616734
+2	40	0	2026-12-07 19:35:02.810472	2026-12-07 19:35:02.810472
+3	41	0	2026-12-07 19:35:02.909622	2026-12-07 19:35:02.909622
 \.
 
 
@@ -8261,16 +8261,6 @@ ALTER TABLE public.translation_overrides ENABLE TRIGGER ALL;
 ALTER TABLE public.unsubscribe_keys DISABLE TRIGGER ALL;
 
 COPY public.unsubscribe_keys (key, user_id, created_at, updated_at, unsubscribe_key_type, topic_id, post_id) FROM stdin;
-831996a20ee7c125aa5946caf0609ed247fdcbbeb885125183a24028662e2430	3	2026-12-07 02:37:29.219901	2026-12-07 02:37:29.219901	topic	43	50
-b950b3aee47b03399c5236d895dd5dbf86c9d19ae1bd626906ba4a5d4924e425	2	2026-12-07 02:37:29.230802	2026-12-07 02:37:29.230802	topic	42	48
-5ce90c118f59ffb4dc11d0f9c729d071daf368bfabf3165f5bd941f5ad8d1d8d	3	2026-12-07 02:37:29.237822	2026-12-07 02:37:29.237822	topic	42	49
-4aab85929f9ded1c91cb68a800d35a9be1cac313aa7151fe6b5d4b4acaf37fc1	4	2026-12-07 02:37:29.266542	2026-12-07 02:37:29.266542	topic	43	50
-cd6f975fcf8f055533a63bbe36c8faf365a3c3412afb4e5b32b7ccff4dfa90ea	3	2026-12-07 02:37:29.276345	2026-12-07 02:37:29.276345	topic	44	51
-ea1be42bd8b090d55d70122fec50bdd52edc600d345e255327abfff5825ae485	3	2026-12-07 02:37:46.766304	2026-12-07 02:37:46.766304	topic	44	51
-29e4f5fbd9d056b2095292779a65d6eb8303755c25a42d2b15415e790c1b2969	4	2026-12-07 02:37:46.771065	2026-12-07 02:37:46.771065	topic	43	50
-9d7686607accb6ed686b2dbd305996c583c322fa5d572009e3f7131404a5ca2c	3	2026-12-07 02:37:46.776189	2026-12-07 02:37:46.776189	topic	43	50
-24d43eb44b06c2e4b6cc0da0c82cfb2be591e354d6f1df0543867a175522a60c	2	2026-12-07 02:37:55.67999	2026-12-07 02:37:55.67999	topic	42	48
-dba925a648fe7ffef42878f2e8971e80b9714b4b5de9b640e65d1b2dd82bd0dd	3	2026-12-07 02:37:55.68386	2026-12-07 02:37:55.68386	topic	42	49
 \.
 
 
@@ -8359,99 +8349,99 @@ COPY public.upcoming_change_events (id, event_type, upcoming_change_name, event_
 74	6	update_pending_users_reminder_default	{"backfilled":true}	\N	2026-11-03 05:07:24.89172	2026-11-03 05:07:24.89172
 75	0	update_whispers_allowed_groups_default	{"backfilled":true}	\N	2026-11-03 05:07:24.89172	2026-11-03 05:07:24.89172
 76	6	update_whispers_allowed_groups_default	{"backfilled":true}	\N	2026-11-03 05:07:24.89172	2026-11-03 05:07:24.89172
-100	0	chat_thread_improvements	\N	\N	2026-12-07 02:35:53.455675	2026-12-07 02:35:53.455675
-101	0	discourse_rewind_enabled	\N	\N	2026-12-07 02:35:53.45806	2026-12-07 02:35:53.45806
-102	0	enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons	\N	\N	2026-12-07 02:35:53.459444	2026-12-07 02:35:53.459444
-103	0	flaggable_user_profiles	\N	\N	2026-12-07 02:35:53.460616	2026-12-07 02:35:53.460616
-104	0	mobile_footer_navigation	\N	\N	2026-12-07 02:35:53.461828	2026-12-07 02:35:53.461828
-105	0	review_queue_consistent_answers	\N	\N	2026-12-07 02:35:53.463083	2026-12-07 02:35:53.463083
-106	1	composer_media_optimization_image_convert_enabled	\N	\N	2026-12-07 02:35:53.466482	2026-12-07 02:35:53.466482
-107	5	ai_bot_enable_docked_composer	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 02:35:53.470708	2026-12-07 02:35:53.470708
-108	5	blog_enabled	{"previous_value":null,"new_value":"conceptual"}	\N	2026-12-07 02:35:53.472525	2026-12-07 02:35:53.472525
-109	5	boards_enabled	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 02:35:53.473949	2026-12-07 02:35:53.473949
-111	5	chat_thread_improvements	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 02:35:53.47691	2026-12-07 02:35:53.47691
-113	5	discourse_rewind_enabled	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 02:35:53.479478	2026-12-07 02:35:53.479478
-115	5	enable_ai_combined_search	{"previous_value":null,"new_value":"experimental"}	\N	2026-12-07 02:35:53.481708	2026-12-07 02:35:53.481708
-116	5	enable_category_hashtag_cards	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 02:35:53.483024	2026-12-07 02:35:53.483024
-117	5	enable_composer_redesign	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 02:35:53.484119	2026-12-07 02:35:53.484119
-118	5	enable_composer_toolbar_customization	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 02:35:53.4852	2026-12-07 02:35:53.4852
-120	5	enable_discourse_workflows	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 02:35:53.487544	2026-12-07 02:35:53.487544
-122	5	enable_generated_llms_txt	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 02:35:53.490297	2026-12-07 02:35:53.490297
-123	5	enable_horizon_high_context_topic_cards	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 02:35:53.491409	2026-12-07 02:35:53.491409
-125	5	enable_improved_event_reminders	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 02:35:53.493747	2026-12-07 02:35:53.493747
-126	5	enable_invite_modal_with_roles	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 02:35:53.495133	2026-12-07 02:35:53.495133
-127	5	enable_local_logins_via_code	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 02:35:53.496522	2026-12-07 02:35:53.496522
-128	5	enable_main_outlet_grid_layout_change	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 02:35:53.497582	2026-12-07 02:35:53.497582
-129	5	enable_markdown_endpoints	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 02:35:53.499004	2026-12-07 02:35:53.499004
-131	5	enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 02:35:53.50145	2026-12-07 02:35:53.50145
-134	5	enable_new_reordering_controls	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 02:35:53.504755	2026-12-07 02:35:53.504755
-137	5	enable_unified_new	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 02:35:53.508403	2026-12-07 02:35:53.508403
-138	5	enable_user_menu_mentions_tab	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 02:35:53.509543	2026-12-07 02:35:53.509543
-139	5	flaggable_user_profiles	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 02:35:53.510686	2026-12-07 02:35:53.510686
-141	5	granular_anonymous_and_logged_in_groups_permissions	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 02:35:53.513022	2026-12-07 02:35:53.513022
-142	5	improved_crawler_detection	{"previous_value":null,"new_value":"experimental"}	\N	2026-12-07 02:35:53.514167	2026-12-07 02:35:53.514167
-143	5	live_enabled	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 02:35:53.5154	2026-12-07 02:35:53.5154
-144	5	mobile_footer_navigation	{"previous_value":null,"new_value":"experimental"}	\N	2026-12-07 02:35:53.516725	2026-12-07 02:35:53.516725
-145	5	modernize_foundation_theme	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 02:35:53.517885	2026-12-07 02:35:53.517885
-146	5	prioritize_recently_used_tags	{"previous_value":null,"new_value":"experimental"}	\N	2026-12-07 02:35:53.519196	2026-12-07 02:35:53.519196
-147	5	remove_and_replace_uncategorized	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 02:35:53.520508	2026-12-07 02:35:53.520508
-148	5	rename_faq_to_guidelines	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 02:35:53.522019	2026-12-07 02:35:53.522019
-150	5	review_queue_consistent_answers	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 02:35:53.524576	2026-12-07 02:35:53.524576
-151	5	sidebar_user_navigation	{"previous_value":null,"new_value":"experimental"}	\N	2026-12-07 02:35:53.526175	2026-12-07 02:35:53.526175
-152	5	update_pending_users_reminder_default	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 02:35:53.527351	2026-12-07 02:35:53.527351
-153	5	update_whispers_allowed_groups_default	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 02:35:53.528462	2026-12-07 02:35:53.528462
-110	5	chat_pinned_messages	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 02:35:53.475413	2026-12-07 02:35:53.530692
-112	5	dashboard_improvements	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 02:35:53.478181	2026-12-07 02:35:53.531978
-114	5	enable_ai_bot_starred_conversations	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":false}	\N	2026-12-07 02:35:53.480589	2026-12-07 02:35:53.533188
-119	5	enable_discourse_reactions_by_default	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 02:35:53.486423	2026-12-07 02:35:53.534351
-121	5	enable_events_category_type_setup	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 02:35:53.488671	2026-12-07 02:35:53.535489
-124	5	enable_ideas_category_type_setup	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 02:35:53.492547	2026-12-07 02:35:53.536556
-130	5	enable_new_checkbox_style	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 02:35:53.500282	2026-12-07 02:35:53.537664
-132	5	enable_new_defaults_for_trust_level_3_requirements	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 02:35:53.502537	2026-12-07 02:35:53.53881
-133	5	enable_new_post_reply_count_position	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 02:35:53.503629	2026-12-07 02:35:53.540011
-135	5	enable_simplified_category_creation	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 02:35:53.505861	2026-12-07 02:35:53.541087
-136	5	enable_support_category_type_setup	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 02:35:53.507208	2026-12-07 02:35:53.542219
-140	5	floating_dismiss_topics_on_mobile	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 02:35:53.511883	2026-12-07 02:35:53.543322
-149	5	reporting_improvements	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 02:35:53.52346	2026-12-07 02:35:53.544526
-154	2	boards_enabled	\N	-1	2026-12-07 02:35:53.567222	2026-12-07 02:35:53.567222
-155	2	chat_pinned_messages	\N	-1	2026-12-07 02:35:53.571994	2026-12-07 02:35:53.571994
-156	2	dashboard_improvements	\N	-1	2026-12-07 02:35:53.5757	2026-12-07 02:35:53.5757
-157	2	enable_composer_redesign	\N	-1	2026-12-07 02:35:53.579744	2026-12-07 02:35:53.579744
-158	2	enable_discourse_reactions_by_default	\N	-1	2026-12-07 02:35:53.584321	2026-12-07 02:35:53.584321
-159	2	enable_discourse_workflows	\N	-1	2026-12-07 02:35:53.588297	2026-12-07 02:35:53.588297
-160	2	enable_events_category_type_setup	\N	-1	2026-12-07 02:35:53.593828	2026-12-07 02:35:53.593828
-161	2	enable_generated_llms_txt	\N	-1	2026-12-07 02:35:53.597128	2026-12-07 02:35:53.597128
-162	2	enable_ideas_category_type_setup	\N	-1	2026-12-07 02:35:53.602269	2026-12-07 02:35:53.602269
-163	2	enable_invite_modal_with_roles	\N	-1	2026-12-07 02:35:53.607268	2026-12-07 02:35:53.607268
-164	2	enable_local_logins_via_code	\N	-1	2026-12-07 02:35:53.61103	2026-12-07 02:35:53.61103
-165	7	enable_main_outlet_grid_layout_change	\N	-1	2026-12-07 02:35:53.61679	2026-12-07 02:35:53.61679
-166	2	enable_main_outlet_grid_layout_change	\N	-1	2026-12-07 02:35:53.619381	2026-12-07 02:35:53.619381
-167	2	enable_markdown_endpoints	\N	-1	2026-12-07 02:35:53.627963	2026-12-07 02:35:53.627963
-168	2	enable_new_checkbox_style	\N	-1	2026-12-07 02:35:53.631565	2026-12-07 02:35:53.631565
-169	7	enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons	\N	-1	2026-12-07 02:35:53.635826	2026-12-07 02:35:53.635826
-170	2	enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons	\N	-1	2026-12-07 02:35:53.637185	2026-12-07 02:35:53.637185
-171	2	enable_new_defaults_for_trust_level_3_requirements	\N	-1	2026-12-07 02:35:53.651028	2026-12-07 02:35:53.651028
-172	2	enable_new_post_reply_count_position	\N	-1	2026-12-07 02:35:53.655482	2026-12-07 02:35:53.655482
-173	7	enable_new_reordering_controls	\N	-1	2026-12-07 02:35:53.660904	2026-12-07 02:35:53.660904
-174	2	enable_new_reordering_controls	\N	-1	2026-12-07 02:35:53.662778	2026-12-07 02:35:53.662778
-175	2	enable_simplified_category_creation	\N	-1	2026-12-07 02:35:53.670867	2026-12-07 02:35:53.670867
-176	2	enable_support_category_type_setup	\N	-1	2026-12-07 02:35:53.675034	2026-12-07 02:35:53.675034
-177	2	enable_unified_new	\N	-1	2026-12-07 02:35:53.678791	2026-12-07 02:35:53.678791
-178	2	enable_user_menu_mentions_tab	\N	-1	2026-12-07 02:35:53.682345	2026-12-07 02:35:53.682345
-179	2	floating_dismiss_topics_on_mobile	\N	-1	2026-12-07 02:35:53.686845	2026-12-07 02:35:53.686845
-180	2	granular_anonymous_and_logged_in_groups_permissions	\N	-1	2026-12-07 02:35:53.691921	2026-12-07 02:35:53.691921
-181	2	modernize_foundation_theme	\N	-1	2026-12-07 02:35:53.696212	2026-12-07 02:35:53.696212
-182	2	remove_and_replace_uncategorized	{"allow_uncategorized_topics":false,"default_composer_category":"4","uncategorized_category_id":1}	-1	2026-12-07 02:35:53.700142	2026-12-07 02:35:53.703507
-183	2	rename_faq_to_guidelines	\N	-1	2026-12-07 02:35:54.009247	2026-12-07 02:35:54.009247
-184	2	reporting_improvements	\N	-1	2026-12-07 02:35:54.014332	2026-12-07 02:35:54.014332
-185	7	review_queue_consistent_answers	\N	-1	2026-12-07 02:35:54.01984	2026-12-07 02:35:54.01984
-186	2	review_queue_consistent_answers	\N	-1	2026-12-07 02:35:54.022055	2026-12-07 02:35:54.022055
-187	6	chat_thread_improvements	\N	\N	2026-12-07 02:36:59.791621	2026-12-07 02:36:59.791621
-188	6	discourse_rewind_enabled	\N	\N	2026-12-07 02:36:59.791621	2026-12-07 02:36:59.791621
-189	6	enable_category_hashtag_cards	\N	\N	2026-12-07 02:36:59.791621	2026-12-07 02:36:59.791621
-190	6	enable_composer_toolbar_customization	\N	\N	2026-12-07 02:36:59.791621	2026-12-07 02:36:59.791621
-191	6	flaggable_user_profiles	\N	\N	2026-12-07 02:36:59.791621	2026-12-07 02:36:59.791621
-192	6	live_enabled	\N	\N	2026-12-07 02:36:59.791621	2026-12-07 02:36:59.791621
+100	0	chat_thread_improvements	\N	\N	2026-12-07 19:34:09.457729	2026-12-07 19:34:09.457729
+101	0	discourse_rewind_enabled	\N	\N	2026-12-07 19:34:09.460207	2026-12-07 19:34:09.460207
+102	0	enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons	\N	\N	2026-12-07 19:34:09.461783	2026-12-07 19:34:09.461783
+103	0	flaggable_user_profiles	\N	\N	2026-12-07 19:34:09.46311	2026-12-07 19:34:09.46311
+104	0	mobile_footer_navigation	\N	\N	2026-12-07 19:34:09.464681	2026-12-07 19:34:09.464681
+105	0	review_queue_consistent_answers	\N	\N	2026-12-07 19:34:09.466702	2026-12-07 19:34:09.466702
+106	1	composer_media_optimization_image_convert_enabled	\N	\N	2026-12-07 19:34:09.469705	2026-12-07 19:34:09.469705
+107	5	ai_bot_enable_docked_composer	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 19:34:09.473729	2026-12-07 19:34:09.473729
+108	5	blog_enabled	{"previous_value":null,"new_value":"conceptual"}	\N	2026-12-07 19:34:09.475617	2026-12-07 19:34:09.475617
+109	5	boards_enabled	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 19:34:09.477061	2026-12-07 19:34:09.477061
+111	5	chat_thread_improvements	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 19:34:09.48047	2026-12-07 19:34:09.48047
+113	5	discourse_rewind_enabled	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 19:34:09.484263	2026-12-07 19:34:09.484263
+115	5	enable_ai_combined_search	{"previous_value":null,"new_value":"experimental"}	\N	2026-12-07 19:34:09.487108	2026-12-07 19:34:09.487108
+116	5	enable_category_hashtag_cards	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 19:34:09.488373	2026-12-07 19:34:09.488373
+117	5	enable_composer_redesign	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 19:34:09.489958	2026-12-07 19:34:09.489958
+118	5	enable_composer_toolbar_customization	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 19:34:09.491564	2026-12-07 19:34:09.491564
+120	5	enable_discourse_workflows	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 19:34:09.494581	2026-12-07 19:34:09.494581
+122	5	enable_generated_llms_txt	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 19:34:09.497872	2026-12-07 19:34:09.497872
+123	5	enable_horizon_high_context_topic_cards	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 19:34:09.500263	2026-12-07 19:34:09.500263
+125	5	enable_improved_event_reminders	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 19:34:09.504362	2026-12-07 19:34:09.504362
+126	5	enable_invite_modal_with_roles	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 19:34:09.506348	2026-12-07 19:34:09.506348
+127	5	enable_local_logins_via_code	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 19:34:09.508297	2026-12-07 19:34:09.508297
+128	5	enable_main_outlet_grid_layout_change	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 19:34:09.510328	2026-12-07 19:34:09.510328
+129	5	enable_markdown_endpoints	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 19:34:09.512347	2026-12-07 19:34:09.512347
+131	5	enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 19:34:09.517978	2026-12-07 19:34:09.517978
+134	5	enable_new_reordering_controls	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 19:34:09.56469	2026-12-07 19:34:09.56469
+137	5	enable_unified_new	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 19:34:09.569349	2026-12-07 19:34:09.569349
+138	5	enable_user_menu_mentions_tab	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 19:34:09.571843	2026-12-07 19:34:09.571843
+139	5	flaggable_user_profiles	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 19:34:09.573552	2026-12-07 19:34:09.573552
+141	5	granular_anonymous_and_logged_in_groups_permissions	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 19:34:09.577242	2026-12-07 19:34:09.577242
+142	5	improved_crawler_detection	{"previous_value":null,"new_value":"experimental"}	\N	2026-12-07 19:34:09.578925	2026-12-07 19:34:09.578925
+143	5	live_enabled	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 19:34:09.580942	2026-12-07 19:34:09.580942
+144	5	mobile_footer_navigation	{"previous_value":null,"new_value":"experimental"}	\N	2026-12-07 19:34:09.58288	2026-12-07 19:34:09.58288
+145	5	modernize_foundation_theme	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 19:34:09.584286	2026-12-07 19:34:09.584286
+146	5	prioritize_recently_used_tags	{"previous_value":null,"new_value":"experimental"}	\N	2026-12-07 19:34:09.586002	2026-12-07 19:34:09.586002
+147	5	remove_and_replace_uncategorized	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 19:34:09.587917	2026-12-07 19:34:09.587917
+148	5	rename_faq_to_guidelines	{"previous_value":null,"new_value":"stable"}	\N	2026-12-07 19:34:09.590577	2026-12-07 19:34:09.590577
+150	5	review_queue_consistent_answers	{"previous_value":null,"new_value":"beta"}	\N	2026-12-07 19:34:09.593101	2026-12-07 19:34:09.593101
+151	5	sidebar_user_navigation	{"previous_value":null,"new_value":"experimental"}	\N	2026-12-07 19:34:09.594989	2026-12-07 19:34:09.594989
+152	5	update_pending_users_reminder_default	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 19:34:09.59666	2026-12-07 19:34:09.59666
+153	5	update_whispers_allowed_groups_default	{"previous_value":null,"new_value":"alpha"}	\N	2026-12-07 19:34:09.598242	2026-12-07 19:34:09.598242
+110	5	chat_pinned_messages	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 19:34:09.47828	2026-12-07 19:34:09.600768
+112	5	dashboard_improvements	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 19:34:09.48249	2026-12-07 19:34:09.602549
+114	5	enable_ai_bot_starred_conversations	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":false}	\N	2026-12-07 19:34:09.48564	2026-12-07 19:34:09.604169
+119	5	enable_discourse_reactions_by_default	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 19:34:09.493145	2026-12-07 19:34:09.605457
+121	5	enable_events_category_type_setup	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 19:34:09.496216	2026-12-07 19:34:09.607131
+124	5	enable_ideas_category_type_setup	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 19:34:09.502456	2026-12-07 19:34:09.608263
+130	5	enable_new_checkbox_style	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 19:34:09.51515	2026-12-07 19:34:09.609891
+132	5	enable_new_defaults_for_trust_level_3_requirements	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 19:34:09.521322	2026-12-07 19:34:09.611304
+133	5	enable_new_post_reply_count_position	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 19:34:09.562678	2026-12-07 19:34:09.613402
+135	5	enable_simplified_category_creation	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 19:34:09.566083	2026-12-07 19:34:09.615309
+136	5	enable_support_category_type_setup	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 19:34:09.567878	2026-12-07 19:34:09.616536
+140	5	floating_dismiss_topics_on_mobile	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 19:34:09.575014	2026-12-07 19:34:09.618878
+149	5	reporting_improvements	{"previous_value":null,"new_value":"permanent","was_conditionally_displayed":true}	\N	2026-12-07 19:34:09.591924	2026-12-07 19:34:09.620317
+154	2	boards_enabled	\N	-1	2026-12-07 19:34:09.733071	2026-12-07 19:34:09.733071
+155	2	chat_pinned_messages	\N	-1	2026-12-07 19:34:09.74116	2026-12-07 19:34:09.74116
+156	2	dashboard_improvements	\N	-1	2026-12-07 19:34:09.747161	2026-12-07 19:34:09.747161
+157	2	enable_composer_redesign	\N	-1	2026-12-07 19:34:09.753546	2026-12-07 19:34:09.753546
+158	2	enable_discourse_reactions_by_default	\N	-1	2026-12-07 19:34:09.758824	2026-12-07 19:34:09.758824
+159	2	enable_discourse_workflows	\N	-1	2026-12-07 19:34:09.763755	2026-12-07 19:34:09.763755
+160	2	enable_events_category_type_setup	\N	-1	2026-12-07 19:34:10.264704	2026-12-07 19:34:10.264704
+161	2	enable_generated_llms_txt	\N	-1	2026-12-07 19:34:10.271672	2026-12-07 19:34:10.271672
+162	2	enable_ideas_category_type_setup	\N	-1	2026-12-07 19:34:21.653487	2026-12-07 19:34:21.653487
+163	2	enable_invite_modal_with_roles	\N	-1	2026-12-07 19:34:21.664621	2026-12-07 19:34:21.664621
+164	2	enable_local_logins_via_code	\N	-1	2026-12-07 19:34:21.679845	2026-12-07 19:34:21.679845
+165	7	enable_main_outlet_grid_layout_change	\N	-1	2026-12-07 19:34:21.697062	2026-12-07 19:34:21.697062
+166	2	enable_main_outlet_grid_layout_change	\N	-1	2026-12-07 19:34:21.704182	2026-12-07 19:34:21.704182
+167	2	enable_markdown_endpoints	\N	-1	2026-12-07 19:34:21.746131	2026-12-07 19:34:21.746131
+168	2	enable_new_checkbox_style	\N	-1	2026-12-07 19:34:21.759064	2026-12-07 19:34:21.759064
+169	7	enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons	\N	-1	2026-12-07 19:34:21.771861	2026-12-07 19:34:21.771861
+170	2	enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons	\N	-1	2026-12-07 19:34:21.775406	2026-12-07 19:34:21.775406
+171	2	enable_new_defaults_for_trust_level_3_requirements	\N	-1	2026-12-07 19:34:21.788695	2026-12-07 19:34:21.788695
+172	2	enable_new_post_reply_count_position	\N	-1	2026-12-07 19:34:21.796114	2026-12-07 19:34:21.796114
+173	7	enable_new_reordering_controls	\N	-1	2026-12-07 19:34:21.802849	2026-12-07 19:34:21.802849
+174	2	enable_new_reordering_controls	\N	-1	2026-12-07 19:34:21.804734	2026-12-07 19:34:21.804734
+175	2	enable_simplified_category_creation	\N	-1	2026-12-07 19:34:21.81396	2026-12-07 19:34:21.81396
+176	2	enable_support_category_type_setup	\N	-1	2026-12-07 19:34:21.819509	2026-12-07 19:34:21.819509
+177	2	enable_unified_new	\N	-1	2026-12-07 19:34:21.830059	2026-12-07 19:34:21.830059
+178	2	enable_user_menu_mentions_tab	\N	-1	2026-12-07 19:34:21.838629	2026-12-07 19:34:21.838629
+179	2	floating_dismiss_topics_on_mobile	\N	-1	2026-12-07 19:34:21.846256	2026-12-07 19:34:21.846256
+180	2	granular_anonymous_and_logged_in_groups_permissions	\N	-1	2026-12-07 19:34:21.854818	2026-12-07 19:34:21.854818
+181	2	modernize_foundation_theme	\N	-1	2026-12-07 19:34:21.862731	2026-12-07 19:34:21.862731
+182	2	remove_and_replace_uncategorized	{"allow_uncategorized_topics":false,"default_composer_category":"4","uncategorized_category_id":1}	-1	2026-12-07 19:34:21.872796	2026-12-07 19:34:21.879799
+183	2	rename_faq_to_guidelines	\N	-1	2026-12-07 19:34:22.919247	2026-12-07 19:34:22.919247
+184	2	reporting_improvements	\N	-1	2026-12-07 19:34:22.92543	2026-12-07 19:34:22.92543
+185	7	review_queue_consistent_answers	\N	-1	2026-12-07 19:34:22.933031	2026-12-07 19:34:22.933031
+186	2	review_queue_consistent_answers	\N	-1	2026-12-07 19:34:22.934973	2026-12-07 19:34:22.934973
+187	6	chat_thread_improvements	\N	\N	2026-12-07 19:34:22.950002	2026-12-07 19:34:22.950002
+188	6	discourse_rewind_enabled	\N	\N	2026-12-07 19:34:22.950002	2026-12-07 19:34:22.950002
+189	6	enable_category_hashtag_cards	\N	\N	2026-12-07 19:34:22.950002	2026-12-07 19:34:22.950002
+190	6	enable_composer_toolbar_customization	\N	\N	2026-12-07 19:34:22.950002	2026-12-07 19:34:22.950002
+191	6	flaggable_user_profiles	\N	\N	2026-12-07 19:34:22.950002	2026-12-07 19:34:22.950002
+192	6	live_enabled	\N	\N	2026-12-07 19:34:22.950002	2026-12-07 19:34:22.950002
 \.
 
 
@@ -8470,10 +8460,10 @@ COPY public.upload_references (id, upload_id, target_type, target_id, created_at
 4	4	ThemeField	54	2026-11-03 05:07:14.281495	2026-11-03 05:07:14.281507
 34	34	ThemeField	166	2026-12-07 02:32:33.884861	2026-12-07 02:32:33.884872
 35	35	ThemeField	167	2026-12-07 02:32:33.891591	2026-12-07 02:32:33.891602
-36	36	UserAvatar	1	2026-12-07 02:33:13.198469	2026-12-07 02:33:13.198518
-37	36	User	-1	2026-12-07 02:33:13.231853	2026-12-07 02:33:13.231887
-38	37	UserAvatar	2	2026-12-07 02:33:13.263498	2026-12-07 02:33:13.263526
-39	37	User	-2	2026-12-07 02:33:13.281976	2026-12-07 02:33:13.282008
+36	36	UserAvatar	2	2026-12-07 19:34:28.407145	2026-12-07 19:34:28.407154
+37	36	User	-2	2026-12-07 19:34:31.393208	2026-12-07 19:34:31.39324
+38	37	UserAvatar	1	2026-12-07 19:34:44.907569	2026-12-07 19:34:44.907582
+39	37	User	-1	2026-12-07 19:34:44.920563	2026-12-07 19:34:44.920594
 \.
 
 
@@ -8490,36 +8480,36 @@ COPY public.user_actions (id, action_type, user_id, target_topic_id, target_post
 2	5	-1	4	5	\N	-1	2026-11-03 05:07:24.391708	2026-11-03 05:07:24.429046
 3	4	-1	5	-1	\N	-1	2026-11-03 05:07:24.494283	2026-11-03 05:07:24.520273
 4	4	-1	6	-1	\N	-1	2026-11-03 05:07:24.640855	2026-11-03 05:07:24.670464
-34	4	2	35	-1	\N	2	2026-12-07 02:36:58.524582	2026-12-07 02:36:58.59523
-35	5	3	35	36	\N	3	2026-12-07 02:36:58.738496	2026-12-07 02:36:58.760417
-36	5	4	35	37	\N	4	2026-12-07 02:36:58.860894	2026-12-07 02:36:58.899846
-37	6	2	35	36	\N	3	2026-12-07 02:36:58.911238	2026-12-07 02:36:58.911238
-38	5	1	35	38	\N	1	2026-12-07 02:36:59.037085	2026-12-07 02:36:59.055576
-39	6	2	35	37	\N	4	2026-12-07 02:36:59.078349	2026-12-07 02:36:59.078349
-40	12	-1	36	-1	\N	-1	2026-12-07 02:36:59.132718	2026-12-07 02:36:59.153571
-41	6	2	35	38	\N	1	2026-12-07 02:36:59.173783	2026-12-07 02:36:59.173783
-42	4	1	37	-1	\N	1	2026-12-07 02:36:59.221674	2026-12-07 02:36:59.245786
-43	5	1	37	41	\N	1	2026-12-07 02:36:59.308647	2026-12-07 02:36:59.324759
-44	4	3	38	-1	\N	3	2026-12-07 02:36:59.399269	2026-12-07 02:36:59.457416
-45	4	1	39	-1	\N	1	2026-12-07 02:36:59.524384	2026-12-07 02:36:59.548935
-46	5	1	39	44	\N	1	2026-12-07 02:36:59.629811	2026-12-07 02:36:59.646542
-48	4	2	41	-1	\N	2	2026-12-07 02:36:59.882411	2026-12-07 02:36:59.908404
-49	1	3	41	46	\N	3	2026-12-07 02:36:59.981761	2026-12-07 02:37:00.025783
-50	2	2	41	46	\N	3	2026-12-07 02:36:59.981761	2026-12-07 02:37:00.03068
-51	5	1	41	47	\N	1	2026-12-07 02:37:00.061852	2026-12-07 02:37:00.075976
-52	12	3	42	-1	\N	3	2026-12-07 02:37:04.422773	2026-12-07 02:37:04.463518
-53	13	2	42	-1	\N	3	2026-12-07 02:37:04.422773	2026-12-07 02:37:04.466894
-54	12	2	42	49	\N	2	2026-12-07 02:37:04.697991	2026-12-07 02:37:04.71575
-55	13	3	42	49	\N	2	2026-12-07 02:37:04.697991	2026-12-07 02:37:04.718895
-56	12	1	43	-1	\N	1	2026-12-07 02:37:04.797394	2026-12-07 02:37:04.821107
-57	13	3	43	-1	\N	1	2026-12-07 02:37:04.797394	2026-12-07 02:37:04.832382
-58	13	4	43	-1	\N	1	2026-12-07 02:37:04.797394	2026-12-07 02:37:04.843275
-59	12	4	44	-1	\N	4	2026-12-07 02:37:05.081537	2026-12-07 02:37:05.096295
-60	13	3	44	-1	\N	4	2026-12-07 02:37:05.081537	2026-12-07 02:37:05.098615
-61	5	2	35	52	\N	2	2026-12-07 02:37:05.199811	2026-12-07 02:37:05.222318
-62	7	3	35	52	\N	2	2026-12-07 02:37:05.32246	2026-12-07 02:37:05.32246
-63	1	2	35	36	\N	2	2026-12-07 02:37:05.341999	2026-12-07 02:37:05.372905
-64	2	3	35	36	\N	2	2026-12-07 02:37:05.341999	2026-12-07 02:37:05.37725
+34	4	2	35	-1	\N	2	2026-12-07 19:34:55.408597	2026-12-07 19:34:55.453629
+35	5	3	35	36	\N	3	2026-12-07 19:34:55.668449	2026-12-07 19:34:55.69178
+36	5	4	35	37	\N	4	2026-12-07 19:34:55.755503	2026-12-07 19:34:55.782892
+37	5	1	35	38	\N	1	2026-12-07 19:34:55.881457	2026-12-07 19:34:55.915962
+38	12	-1	36	-1	\N	-1	2026-12-07 19:34:56.135411	2026-12-07 19:34:56.157344
+39	4	1	37	-1	\N	1	2026-12-07 19:34:56.232123	2026-12-07 19:34:56.251449
+40	5	1	37	41	\N	1	2026-12-07 19:34:56.313924	2026-12-07 19:34:56.329438
+41	4	3	38	-1	\N	3	2026-12-07 19:34:56.390818	2026-12-07 19:34:56.419505
+42	4	1	39	-1	\N	1	2026-12-07 19:34:56.493563	2026-12-07 19:34:56.553181
+43	5	1	39	44	\N	1	2026-12-07 19:34:56.641454	2026-12-07 19:34:56.658942
+45	4	2	41	-1	\N	2	2026-12-07 19:34:56.877549	2026-12-07 19:34:56.900615
+46	1	3	41	46	\N	3	2026-12-07 19:34:56.962823	2026-12-07 19:34:56.999484
+47	2	2	41	46	\N	3	2026-12-07 19:34:56.962823	2026-12-07 19:34:57.023927
+48	5	1	41	47	\N	1	2026-12-07 19:34:57.06012	2026-12-07 19:34:57.076183
+49	6	2	35	36	\N	3	2026-12-07 19:35:02.067352	2026-12-07 19:35:02.067352
+50	6	2	35	37	\N	4	2026-12-07 19:35:02.19409	2026-12-07 19:35:02.19409
+51	6	2	35	38	\N	1	2026-12-07 19:35:02.279103	2026-12-07 19:35:02.279103
+52	12	3	42	-1	\N	3	2026-12-07 19:35:07.921725	2026-12-07 19:35:07.971311
+53	13	2	42	-1	\N	3	2026-12-07 19:35:07.921725	2026-12-07 19:35:07.976981
+54	12	2	42	49	\N	2	2026-12-07 19:35:08.293465	2026-12-07 19:35:08.317121
+55	13	3	42	49	\N	2	2026-12-07 19:35:08.293465	2026-12-07 19:35:08.321182
+56	12	1	43	-1	\N	1	2026-12-07 19:35:08.424918	2026-12-07 19:35:08.454625
+57	13	3	43	-1	\N	1	2026-12-07 19:35:08.424918	2026-12-07 19:35:08.459526
+58	13	4	43	-1	\N	1	2026-12-07 19:35:08.424918	2026-12-07 19:35:08.465207
+59	12	4	44	-1	\N	4	2026-12-07 19:35:08.69021	2026-12-07 19:35:08.710971
+60	13	3	44	-1	\N	4	2026-12-07 19:35:08.69021	2026-12-07 19:35:08.716368
+61	5	2	35	52	\N	2	2026-12-07 19:35:09.0126	2026-12-07 19:35:09.04389
+62	7	3	35	52	\N	2	2026-12-07 19:35:09.155572	2026-12-07 19:35:09.155572
+63	1	2	35	36	\N	2	2026-12-07 19:35:09.177682	2026-12-07 19:35:09.212891
+64	2	3	35	36	\N	2	2026-12-07 19:35:09.177682	2026-12-07 19:35:09.217063
 \.
 
 
@@ -8580,7 +8570,7 @@ ALTER TABLE public.user_api_keys ENABLE TRIGGER ALL;
 ALTER TABLE public.user_archived_messages DISABLE TRIGGER ALL;
 
 COPY public.user_archived_messages (id, user_id, topic_id, created_at, updated_at) FROM stdin;
-1	3	44	2026-12-07 02:37:05.177543	2026-12-07 02:37:05.177543
+1	3	44	2026-12-07 19:35:08.907768	2026-12-07 19:35:08.907768
 \.
 
 
@@ -8617,13 +8607,13 @@ ALTER TABLE public.user_associated_groups ENABLE TRIGGER ALL;
 ALTER TABLE public.user_avatars DISABLE TRIGGER ALL;
 
 COPY public.user_avatars (id, user_id, custom_upload_id, gravatar_upload_id, last_gravatar_download_attempt, created_at, updated_at, selected_user_associated_account_id) FROM stdin;
-1	-1	\N	36	2026-12-07 02:33:12.359653	2026-11-03 05:07:10.580523	2026-12-07 02:33:13.195219	\N
-2	-2	\N	37	2026-12-07 02:33:12.362159	2026-11-03 05:07:25.750805	2026-12-07 02:33:13.260524	\N
-6	4	\N	\N	2026-12-07 02:37:11.581924	2026-11-03 05:08:00.811434	2026-12-07 02:37:11.582309	\N
-4	2	\N	\N	2026-12-07 02:37:12.328237	2026-11-03 05:08:00.263369	2026-12-07 02:37:12.32854	\N
-5	3	\N	\N	2026-12-07 02:37:12.678401	2026-11-03 05:08:00.55266	2026-12-07 02:37:12.678666	\N
-3	1	\N	\N	2026-12-07 02:37:12.685455	2026-11-03 05:07:59.809383	2026-12-07 02:37:12.68572	\N
-7	5	\N	\N	2026-12-07 02:37:13.994543	2026-11-03 05:08:01.088366	2026-12-07 02:37:13.995302	\N
+2	-2	\N	36	2026-12-07 19:34:27.566238	2026-11-03 05:07:25.750805	2026-12-07 19:34:28.406415	\N
+1	-1	\N	37	2026-12-07 19:34:31.39894	2026-11-03 05:07:10.580523	2026-12-07 19:34:44.906639	\N
+6	4	\N	\N	2026-12-07 19:35:26.203529	2026-11-03 05:08:00.811434	2026-12-07 19:35:26.203817	\N
+3	1	\N	\N	2026-12-07 19:35:28.567922	2026-11-03 05:07:59.809383	2026-12-07 19:35:28.568837	\N
+4	2	\N	\N	2026-12-07 19:35:28.570518	2026-11-03 05:08:00.263369	2026-12-07 19:35:28.570995	\N
+5	3	\N	\N	2026-12-07 19:35:28.572321	2026-11-03 05:08:00.55266	2026-12-07 19:35:28.57279	\N
+7	5	\N	\N	2026-12-07 19:35:28.574502	2026-11-03 05:08:01.088366	2026-12-07 19:35:28.575883	\N
 \.
 
 
@@ -8636,24 +8626,24 @@ ALTER TABLE public.user_avatars ENABLE TRIGGER ALL;
 ALTER TABLE public.user_badges DISABLE TRIGGER ALL;
 
 COPY public.user_badges (id, badge_id, user_id, granted_at, granted_by_id, post_id, seq, featured_rank, created_at, is_favorite, notification_id) FROM stdin;
-2	1	2	2026-12-07 02:34:37.082549	-1	\N	0	1	2026-12-07 02:34:37.082549	\N	1
-9	4	1	2026-12-07 02:35:23.003427	-1	\N	0	1	2026-12-07 02:35:23.003427	\N	\N
-6	3	1	2026-12-07 02:34:48.572051	-1	\N	0	2	2026-12-07 02:34:48.572051	\N	\N
-10	4	5	2026-12-07 02:35:23.003427	-1	\N	0	1	2026-12-07 02:35:23.003427	\N	7
-8	3	5	2026-12-07 02:34:48.572051	-1	\N	0	2	2026-12-07 02:34:48.572051	\N	6
-3	1	3	2026-12-07 02:34:37.082549	-1	\N	0	2	2026-12-07 02:34:37.082549	\N	2
-4	1	4	2026-12-07 02:34:37.082549	-1	\N	0	3	2026-12-07 02:34:37.082549	\N	3
-1	1	1	2026-12-07 02:34:37.082549	-1	\N	0	4	2026-12-07 02:34:37.082549	\N	\N
-5	1	5	2026-12-07 02:34:37.082549	-1	\N	0	4	2026-12-07 02:34:37.082549	\N	4
-11	2	1	2026-12-07 02:35:47.454034	-1	\N	0	3	2026-12-07 02:35:47.454034	\N	\N
-12	2	3	2026-12-07 02:35:47.454034	-1	\N	0	1	2026-12-07 02:35:47.454034	\N	8
-13	2	4	2026-12-07 02:35:47.454034	-1	\N	0	2	2026-12-07 02:35:47.454034	\N	9
-14	2	5	2026-12-07 02:35:47.454034	-1	\N	0	3	2026-12-07 02:35:47.454034	\N	10
-16	11	3	2026-12-07 02:36:59.981761	-1	46	0	\N	2026-12-07 02:37:11.861958	\N	28
-15	11	2	2026-12-07 02:37:05.341999	-1	36	0	\N	2026-12-07 02:37:11.861958	\N	29
-18	5	3	2026-12-07 02:37:05.341999	-1	36	0	\N	2026-12-07 02:37:11.988667	\N	30
-17	5	2	2026-12-07 02:36:59.981761	-1	46	0	\N	2026-12-07 02:37:11.988667	\N	31
-19	40	2	2026-12-07 02:37:05.199811	-1	52	0	\N	2026-12-07 02:37:12.093956	\N	32
+2	1	2	2026-12-07 19:34:22.976213	-1	\N	0	1	2026-12-07 19:34:22.976213	\N	6
+3	1	3	2026-12-07 19:34:22.976213	-1	\N	0	2	2026-12-07 19:34:22.976213	\N	7
+7	2	3	2026-12-07 19:34:23.037589	-1	\N	0	1	2026-12-07 19:34:23.037589	\N	10
+4	1	4	2026-12-07 19:34:22.976213	-1	\N	0	3	2026-12-07 19:34:22.976213	\N	8
+8	2	4	2026-12-07 19:34:23.037589	-1	\N	0	2	2026-12-07 19:34:23.037589	\N	11
+13	4	1	2026-12-07 19:34:23.089904	-1	\N	0	1	2026-12-07 19:34:23.089904	\N	\N
+10	3	1	2026-12-07 19:34:23.067662	-1	\N	0	2	2026-12-07 19:34:23.067662	\N	\N
+6	2	1	2026-12-07 19:34:23.037589	-1	\N	0	3	2026-12-07 19:34:23.037589	\N	\N
+1	1	1	2026-12-07 19:34:22.976213	-1	\N	0	4	2026-12-07 19:34:22.976213	\N	\N
+14	4	5	2026-12-07 19:34:23.089904	-1	\N	0	1	2026-12-07 19:34:23.089904	\N	15
+12	3	5	2026-12-07 19:34:23.067662	-1	\N	0	2	2026-12-07 19:34:23.067662	\N	14
+9	2	5	2026-12-07 19:34:23.037589	-1	\N	0	3	2026-12-07 19:34:23.037589	\N	12
+5	1	5	2026-12-07 19:34:22.976213	-1	\N	0	4	2026-12-07 19:34:22.976213	\N	9
+16	5	3	2026-12-07 19:35:09.177682	-1	36	0	\N	2026-12-07 19:35:26.546208	\N	28
+15	5	2	2026-12-07 19:34:56.962823	-1	46	0	\N	2026-12-07 19:35:26.546208	\N	29
+18	11	3	2026-12-07 19:34:56.962823	-1	46	0	\N	2026-12-07 19:35:26.633874	\N	30
+17	11	2	2026-12-07 19:35:09.177682	-1	36	0	\N	2026-12-07 19:35:26.633874	\N	31
+19	40	2	2026-12-07 19:35:09.0126	-1	52	0	\N	2026-12-07 19:35:26.779754	\N	32
 \.
 
 
@@ -8666,10 +8656,10 @@ ALTER TABLE public.user_badges ENABLE TRIGGER ALL;
 ALTER TABLE public.user_chat_channel_memberships DISABLE TRIGGER ALL;
 
 COPY public.user_chat_channel_memberships (id, user_id, chat_channel_id, last_read_message_id, following, muted, desktop_notification_level, mobile_notification_level, created_at, updated_at, last_unread_mention_when_emailed_id, join_mode, last_viewed_at, notification_level, starred, last_viewed_pins_at, muted_until) FROM stdin;
-1	2	2	\N	t	f	1	1	2026-12-07 02:37:11.606457	2026-12-07 02:37:11.606457	\N	1	2026-12-07 02:37:11.606704	1	f	\N	\N
-2	3	2	\N	t	f	1	1	2026-12-07 02:37:11.687081	2026-12-07 02:37:11.687081	\N	1	2026-12-07 02:37:11.687287	1	f	\N	\N
-3	1	1	\N	t	f	1	1	2026-12-07 02:37:11.705999	2026-12-07 02:37:11.705999	\N	1	2026-12-07 02:37:11.706186	1	f	\N	\N
-4	1	2	\N	t	f	1	1	2026-12-07 02:37:11.705999	2026-12-07 02:37:11.705999	\N	1	2026-12-07 02:37:11.706186	1	f	\N	\N
+1	2	2	\N	t	f	1	1	2026-12-07 19:35:26.23972	2026-12-07 19:35:26.23972	\N	1	2026-12-07 19:35:26.239978	1	f	\N	\N
+2	3	2	\N	t	f	1	1	2026-12-07 19:35:26.318939	2026-12-07 19:35:26.318939	\N	1	2026-12-07 19:35:26.319142	1	f	\N	\N
+3	1	1	\N	t	f	1	1	2026-12-07 19:35:26.338239	2026-12-07 19:35:26.338239	\N	1	2026-12-07 19:35:26.338463	1	f	\N	\N
+4	1	2	\N	t	f	1	1	2026-12-07 19:35:26.338239	2026-12-07 19:35:26.338239	\N	1	2026-12-07 19:35:26.338463	1	f	\N	\N
 \.
 
 
@@ -8768,47 +8758,47 @@ COPY public.user_histories (id, action, acting_user_id, target_user_id, details,
 5	15	\N	3	\N	2026-11-03 05:08:00.571221	2026-11-03 05:08:00.571221	\N	\N	\N	\N	0	2	\N	f	\N	\N	\N	\N	\N
 6	15	\N	4	\N	2026-11-03 05:08:00.827936	2026-11-03 05:08:00.827936	\N	\N	\N	\N	0	3	\N	f	\N	\N	\N	\N	\N
 7	15	\N	5	\N	2026-11-03 05:08:01.106699	2026-11-03 05:08:01.106699	\N	\N	\N	\N	0	4	\N	f	\N	\N	\N	\N	\N
-34	122	-1	\N	\N	2026-12-07 02:35:53.563857	2026-12-07 02:35:53.563857	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	boards_enabled	false	true	\N	t	\N	\N	\N	\N	\N
-35	122	-1	\N	\N	2026-12-07 02:35:53.570276	2026-12-07 02:35:53.570276	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	chat_pinned_messages	false	true	\N	t	\N	\N	\N	\N	\N
-36	122	-1	\N	\N	2026-12-07 02:35:53.574049	2026-12-07 02:35:53.574049	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	dashboard_improvements	false	true	\N	t	\N	\N	\N	\N	\N
-37	122	-1	\N	\N	2026-12-07 02:35:53.57816	2026-12-07 02:35:53.57816	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_composer_redesign	false	true	\N	t	\N	\N	\N	\N	\N
-38	122	-1	\N	\N	2026-12-07 02:35:53.581759	2026-12-07 02:35:53.581759	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_discourse_reactions_by_default	false	true	\N	t	\N	\N	\N	\N	\N
-39	122	-1	\N	\N	2026-12-07 02:35:53.586676	2026-12-07 02:35:53.586676	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_discourse_workflows	false	true	\N	t	\N	\N	\N	\N	\N
-40	122	-1	\N	\N	2026-12-07 02:35:53.592469	2026-12-07 02:35:53.592469	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_events_category_type_setup	false	true	\N	t	\N	\N	\N	\N	\N
-41	122	-1	\N	\N	2026-12-07 02:35:53.595522	2026-12-07 02:35:53.595522	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_generated_llms_txt	false	true	\N	t	\N	\N	\N	\N	\N
-42	122	-1	\N	\N	2026-12-07 02:35:53.600716	2026-12-07 02:35:53.600716	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_ideas_category_type_setup	false	true	\N	t	\N	\N	\N	\N	\N
-43	122	-1	\N	\N	2026-12-07 02:35:53.604254	2026-12-07 02:35:53.604254	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_invite_modal_with_roles	false	true	\N	t	\N	\N	\N	\N	\N
-44	122	-1	\N	\N	2026-12-07 02:35:53.609446	2026-12-07 02:35:53.609446	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_local_logins_via_code	false	true	\N	t	\N	\N	\N	\N	\N
-45	122	-1	\N	\N	2026-12-07 02:35:53.612953	2026-12-07 02:35:53.612953	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_main_outlet_grid_layout_change	false	true	\N	t	\N	\N	\N	\N	\N
-46	122	-1	\N	\N	2026-12-07 02:35:53.626236	2026-12-07 02:35:53.626236	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_markdown_endpoints	false	true	\N	t	\N	\N	\N	\N	\N
-47	122	-1	\N	\N	2026-12-07 02:35:53.629955	2026-12-07 02:35:53.629955	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_new_checkbox_style	false	true	\N	t	\N	\N	\N	\N	\N
-48	122	-1	\N	\N	2026-12-07 02:35:53.633269	2026-12-07 02:35:53.633269	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons	false	true	\N	t	\N	\N	\N	\N	\N
-49	122	-1	\N	\N	2026-12-07 02:35:53.649204	2026-12-07 02:35:53.649204	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_new_defaults_for_trust_level_3_requirements	false	true	\N	t	\N	\N	\N	\N	\N
-50	122	-1	\N	\N	2026-12-07 02:35:53.653923	2026-12-07 02:35:53.653923	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_new_post_reply_count_position	false	true	\N	t	\N	\N	\N	\N	\N
-51	122	-1	\N	\N	2026-12-07 02:35:53.658364	2026-12-07 02:35:53.658364	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_new_reordering_controls	false	true	\N	t	\N	\N	\N	\N	\N
-52	122	-1	\N	\N	2026-12-07 02:35:53.669004	2026-12-07 02:35:53.669004	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_simplified_category_creation	false	true	\N	t	\N	\N	\N	\N	\N
-53	122	-1	\N	\N	2026-12-07 02:35:53.6727	2026-12-07 02:35:53.6727	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_support_category_type_setup	false	true	\N	t	\N	\N	\N	\N	\N
-54	122	-1	\N	\N	2026-12-07 02:35:53.67682	2026-12-07 02:35:53.67682	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_unified_new	false	true	\N	t	\N	\N	\N	\N	\N
-55	122	-1	\N	\N	2026-12-07 02:35:53.680544	2026-12-07 02:35:53.680544	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_user_menu_mentions_tab	false	true	\N	t	\N	\N	\N	\N	\N
-56	122	-1	\N	\N	2026-12-07 02:35:53.684406	2026-12-07 02:35:53.684406	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	floating_dismiss_topics_on_mobile	false	true	\N	t	\N	\N	\N	\N	\N
-57	122	-1	\N	\N	2026-12-07 02:35:53.689588	2026-12-07 02:35:53.689588	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	granular_anonymous_and_logged_in_groups_permissions	false	true	\N	t	\N	\N	\N	\N	\N
-58	122	-1	\N	\N	2026-12-07 02:35:53.694515	2026-12-07 02:35:53.694515	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	modernize_foundation_theme	false	true	\N	t	\N	\N	\N	\N	\N
-59	122	-1	\N	\N	2026-12-07 02:35:53.698266	2026-12-07 02:35:53.698266	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	remove_and_replace_uncategorized	false	true	\N	t	\N	\N	\N	\N	\N
-60	27	-1	\N	created_at: 2026-11-03 05:07:10 UTC\nname: Uncategorized\npermissions: {}	2026-12-07 02:35:53.728087	2026-12-07 02:35:53.728087	/c/uncategorized/1	\N	\N	\N	\N	\N	\N	t	\N	\N	1	\N	\N
-61	122	-1	\N	\N	2026-12-07 02:35:53.995556	2026-12-07 02:35:53.995556	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	rename_faq_to_guidelines	false	true	\N	t	\N	\N	\N	\N	\N
-62	122	-1	\N	\N	2026-12-07 02:35:54.011851	2026-12-07 02:35:54.011851	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	reporting_improvements	false	true	\N	t	\N	\N	\N	\N	\N
-63	122	-1	\N	\N	2026-12-07 02:35:54.016945	2026-12-07 02:35:54.016945	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	review_queue_consistent_answers	false	true	\N	t	\N	\N	\N	\N	\N
-64	3	-1	\N	Remote images download was disabled because there wasn't enough disk space available.	2026-12-07 02:36:59.117429	2026-12-07 02:36:59.117429	\N	\N	\N	download_remote_images_to_local	true	false	\N	t	\N	\N	\N	\N	\N
-65	91	1	\N	\N	2026-12-07 02:36:59.357112	2026-12-07 02:36:59.357112	\N	\N	\N	\N	\N	\N	37	f	\N	\N	\N	\N	\N
-66	18	1	\N	id: 40\ncreated_at: 2026-12-07 02:36:59 UTC\nuser: user2 (User2)\ntitle: Parity fixture: deleted topic\nraw: This topic is deleted and must not appear anywhere.	2026-12-07 02:36:59.784752	2026-12-07 02:36:59.784752	\N	\N	\N	\N	\N	\N	40	f	\N	\N	\N	\N	\N
-67	124	-1	\N	Chat thread improvements	2026-12-07 02:36:59.795882	2026-12-07 02:36:59.795882	\N	\N	\N	chat_thread_improvements	\N	\N	\N	t	\N	\N	\N	\N	\N
-68	124	-1	\N	Discourse rewind enabled	2026-12-07 02:36:59.798263	2026-12-07 02:36:59.798263	\N	\N	\N	discourse_rewind_enabled	\N	\N	\N	t	\N	\N	\N	\N	\N
-69	124	-1	\N	Enable category hashtag cards	2026-12-07 02:36:59.800825	2026-12-07 02:36:59.800825	\N	\N	\N	enable_category_hashtag_cards	\N	\N	\N	t	\N	\N	\N	\N	\N
-70	124	-1	\N	Enable composer toolbar customization	2026-12-07 02:36:59.802332	2026-12-07 02:36:59.802332	\N	\N	\N	enable_composer_toolbar_customization	\N	\N	\N	t	\N	\N	\N	\N	\N
-71	124	-1	\N	Flaggable user profiles	2026-12-07 02:36:59.804726	2026-12-07 02:36:59.804726	\N	\N	\N	flaggable_user_profiles	\N	\N	\N	t	\N	\N	\N	\N	\N
-72	124	-1	\N	Live enabled	2026-12-07 02:36:59.806179	2026-12-07 02:36:59.806179	\N	\N	\N	live_enabled	\N	\N	\N	t	\N	\N	\N	\N	\N
-73	93	1	\N	\N	2026-12-07 02:37:00.106548	2026-12-07 02:37:00.106548	\N	\N	\N	\N	\N	\N	41	f	\N	\N	\N	\N	\N
-74	15	\N	4	\N	2026-12-07 02:37:11.480609	2026-12-07 02:37:11.480609	\N	\N	\N	\N	3	2	\N	f	\N	\N	\N	\N	\N
+34	122	-1	\N	\N	2026-12-07 19:34:09.728942	2026-12-07 19:34:09.728942	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	boards_enabled	false	true	\N	t	\N	\N	\N	\N	\N
+35	122	-1	\N	\N	2026-12-07 19:34:09.737294	2026-12-07 19:34:09.737294	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	chat_pinned_messages	false	true	\N	t	\N	\N	\N	\N	\N
+36	122	-1	\N	\N	2026-12-07 19:34:09.744897	2026-12-07 19:34:09.744897	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	dashboard_improvements	false	true	\N	t	\N	\N	\N	\N	\N
+37	122	-1	\N	\N	2026-12-07 19:34:09.75075	2026-12-07 19:34:09.75075	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_composer_redesign	false	true	\N	t	\N	\N	\N	\N	\N
+38	122	-1	\N	\N	2026-12-07 19:34:09.756374	2026-12-07 19:34:09.756374	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_discourse_reactions_by_default	false	true	\N	t	\N	\N	\N	\N	\N
+39	122	-1	\N	\N	2026-12-07 19:34:09.761059	2026-12-07 19:34:09.761059	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_discourse_workflows	false	true	\N	t	\N	\N	\N	\N	\N
+40	122	-1	\N	\N	2026-12-07 19:34:10.26157	2026-12-07 19:34:10.26157	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_events_category_type_setup	false	true	\N	t	\N	\N	\N	\N	\N
+41	122	-1	\N	\N	2026-12-07 19:34:10.268268	2026-12-07 19:34:10.268268	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_generated_llms_txt	false	true	\N	t	\N	\N	\N	\N	\N
+42	122	-1	\N	\N	2026-12-07 19:34:10.279235	2026-12-07 19:34:10.279235	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_ideas_category_type_setup	false	true	\N	t	\N	\N	\N	\N	\N
+43	122	-1	\N	\N	2026-12-07 19:34:21.659796	2026-12-07 19:34:21.659796	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_invite_modal_with_roles	false	true	\N	t	\N	\N	\N	\N	\N
+44	122	-1	\N	\N	2026-12-07 19:34:21.674005	2026-12-07 19:34:21.674005	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_local_logins_via_code	false	true	\N	t	\N	\N	\N	\N	\N
+45	122	-1	\N	\N	2026-12-07 19:34:21.686522	2026-12-07 19:34:21.686522	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_main_outlet_grid_layout_change	false	true	\N	t	\N	\N	\N	\N	\N
+46	122	-1	\N	\N	2026-12-07 19:34:21.740138	2026-12-07 19:34:21.740138	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_markdown_endpoints	false	true	\N	t	\N	\N	\N	\N	\N
+47	122	-1	\N	\N	2026-12-07 19:34:21.754601	2026-12-07 19:34:21.754601	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_new_checkbox_style	false	true	\N	t	\N	\N	\N	\N	\N
+48	122	-1	\N	\N	2026-12-07 19:34:21.764938	2026-12-07 19:34:21.764938	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons	false	true	\N	t	\N	\N	\N	\N	\N
+49	122	-1	\N	\N	2026-12-07 19:34:21.785258	2026-12-07 19:34:21.785258	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_new_defaults_for_trust_level_3_requirements	false	true	\N	t	\N	\N	\N	\N	\N
+50	122	-1	\N	\N	2026-12-07 19:34:21.792551	2026-12-07 19:34:21.792551	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_new_post_reply_count_position	false	true	\N	t	\N	\N	\N	\N	\N
+51	122	-1	\N	\N	2026-12-07 19:34:21.799151	2026-12-07 19:34:21.799151	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_new_reordering_controls	false	true	\N	t	\N	\N	\N	\N	\N
+52	122	-1	\N	\N	2026-12-07 19:34:21.812084	2026-12-07 19:34:21.812084	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_simplified_category_creation	false	true	\N	t	\N	\N	\N	\N	\N
+53	122	-1	\N	\N	2026-12-07 19:34:21.816156	2026-12-07 19:34:21.816156	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_support_category_type_setup	false	true	\N	t	\N	\N	\N	\N	\N
+54	122	-1	\N	\N	2026-12-07 19:34:21.825594	2026-12-07 19:34:21.825594	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_unified_new	false	true	\N	t	\N	\N	\N	\N	\N
+55	122	-1	\N	\N	2026-12-07 19:34:21.834862	2026-12-07 19:34:21.834862	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	enable_user_menu_mentions_tab	false	true	\N	t	\N	\N	\N	\N	\N
+56	122	-1	\N	\N	2026-12-07 19:34:21.842983	2026-12-07 19:34:21.842983	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	floating_dismiss_topics_on_mobile	false	true	\N	t	\N	\N	\N	\N	\N
+57	122	-1	\N	\N	2026-12-07 19:34:21.850899	2026-12-07 19:34:21.850899	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	granular_anonymous_and_logged_in_groups_permissions	false	true	\N	t	\N	\N	\N	\N	\N
+58	122	-1	\N	\N	2026-12-07 19:34:21.859711	2026-12-07 19:34:21.859711	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	modernize_foundation_theme	false	true	\N	t	\N	\N	\N	\N	\N
+59	122	-1	\N	\N	2026-12-07 19:34:21.868404	2026-12-07 19:34:21.868404	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	remove_and_replace_uncategorized	false	true	\N	t	\N	\N	\N	\N	\N
+60	27	-1	\N	created_at: 2026-11-03 05:07:10 UTC\nname: Uncategorized\npermissions: {}	2026-12-07 19:34:22.059861	2026-12-07 19:34:22.059861	/c/uncategorized/1	\N	\N	\N	\N	\N	\N	t	\N	\N	1	\N	\N
+61	122	-1	\N	\N	2026-12-07 19:34:22.916074	2026-12-07 19:34:22.916074	This upcoming change reached 'Stable' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	rename_faq_to_guidelines	false	true	\N	t	\N	\N	\N	\N	\N
+62	122	-1	\N	\N	2026-12-07 19:34:22.922436	2026-12-07 19:34:22.922436	This upcoming change reached 'Permanent' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	reporting_improvements	false	true	\N	t	\N	\N	\N	\N	\N
+63	122	-1	\N	\N	2026-12-07 19:34:22.928405	2026-12-07 19:34:22.928405	This upcoming change reached 'Beta' status, so it was automatically enabled on your site. See the <a href="/admin/config/upcoming-changes">upcoming changes page</a> for more detail.\n	\N	\N	review_queue_consistent_answers	false	true	\N	t	\N	\N	\N	\N	\N
+64	124	-1	\N	Chat thread improvements	2026-12-07 19:34:22.953202	2026-12-07 19:34:22.953202	\N	\N	\N	chat_thread_improvements	\N	\N	\N	t	\N	\N	\N	\N	\N
+65	124	-1	\N	Discourse rewind enabled	2026-12-07 19:34:22.954479	2026-12-07 19:34:22.954479	\N	\N	\N	discourse_rewind_enabled	\N	\N	\N	t	\N	\N	\N	\N	\N
+66	124	-1	\N	Enable category hashtag cards	2026-12-07 19:34:22.955829	2026-12-07 19:34:22.955829	\N	\N	\N	enable_category_hashtag_cards	\N	\N	\N	t	\N	\N	\N	\N	\N
+67	124	-1	\N	Enable composer toolbar customization	2026-12-07 19:34:22.957146	2026-12-07 19:34:22.957146	\N	\N	\N	enable_composer_toolbar_customization	\N	\N	\N	t	\N	\N	\N	\N	\N
+68	124	-1	\N	Flaggable user profiles	2026-12-07 19:34:22.957956	2026-12-07 19:34:22.957956	\N	\N	\N	flaggable_user_profiles	\N	\N	\N	t	\N	\N	\N	\N	\N
+69	124	-1	\N	Live enabled	2026-12-07 19:34:22.958723	2026-12-07 19:34:22.958723	\N	\N	\N	live_enabled	\N	\N	\N	t	\N	\N	\N	\N	\N
+70	3	-1	\N	Remote images download was disabled because there wasn't enough disk space available.	2026-12-07 19:34:56.109943	2026-12-07 19:34:56.109943	\N	\N	\N	download_remote_images_to_local	true	false	\N	t	\N	\N	\N	\N	\N
+71	91	1	\N	\N	2026-12-07 19:34:56.355504	2026-12-07 19:34:56.355504	\N	\N	\N	\N	\N	\N	37	f	\N	\N	\N	\N	\N
+72	18	1	\N	id: 40\ncreated_at: 2026-12-07 19:34:56 UTC\nuser: user2 (User2)\ntitle: Parity fixture: deleted topic\nraw: This topic is deleted and must not appear anywhere.	2026-12-07 19:34:56.794829	2026-12-07 19:34:56.794829	\N	\N	\N	\N	\N	\N	40	f	\N	\N	\N	\N	\N
+73	93	1	\N	\N	2026-12-07 19:34:57.107523	2026-12-07 19:34:57.107523	\N	\N	\N	\N	\N	\N	41	f	\N	\N	\N	\N	\N
+74	15	\N	4	\N	2026-12-07 19:35:26.144431	2026-12-07 19:35:26.144431	\N	\N	\N	\N	3	2	\N	f	\N	\N	\N	\N	\N
 \.
 
 
@@ -8939,8 +8929,8 @@ ALTER TABLE public.user_search_data DISABLE TRIGGER ALL;
 
 COPY public.user_search_data (user_id, search_data, raw_data, locale, version) FROM stdin;
 5	'user3':1A,2B	user3 user3	en	3
--1	'system':1A,2B	system system	en	3
 -2	'discobot':1A,2B	discobot discobot	en	3
+-1	'system':1A,2B	system system	en	3
 3	'user1':1A,2B	user1 user1	en	3
 1	'admin':1A,2B	admin admin	en	3
 2	'user0':1A,2B	user0 user0	en	3
@@ -8983,11 +8973,11 @@ ALTER TABLE public.user_stats DISABLE TRIGGER ALL;
 COPY public.user_stats (user_id, topics_entered, time_read, days_visited, posts_read_count, likes_given, likes_received, new_since, read_faq, first_post_created_at, post_count, topic_count, bounce_score, reset_bounce_score_after, flags_agreed, flags_disagreed, flags_ignored, first_unread_at, distinct_badge_count, first_unread_pm_at, digest_attempted_at, post_edits_count, draft_count, pending_posts_count) FROM stdin;
 -1	0	0	0	4	0	0	2026-11-03 05:07:10.406443	\N	2026-11-03 05:07:24.141705	1	3	0	\N	0	0	0	2026-11-03 05:07:10.233166	0	2026-11-03 05:07:10.233166	\N	\N	0	0
 -2	0	0	0	0	0	0	2026-11-03 05:07:25.688554	\N	\N	0	0	0	\N	0	0	0	2026-11-03 05:07:25.553795	0	2026-11-03 05:07:25.553795	\N	\N	0	0
-2	0	0	1	3	1	1	2026-11-03 05:08:00.230026	\N	2026-12-07 02:36:58.602031	1	2	0	\N	0	0	0	2026-11-03 05:08:00.103863	1	2026-11-03 05:08:00.103863	\N	\N	0	0
-3	0	0	1	2	1	1	2026-11-03 05:08:00.524419	\N	2026-12-07 02:36:58.738496	1	1	0	\N	0	0	0	2026-11-03 05:08:00.403916	2	2026-11-03 05:08:00.403916	\N	\N	0	0
-1	0	0	1	6	0	0	2026-11-03 05:07:59.663488	\N	2026-12-07 02:36:59.037085	1	1	0	\N	0	0	0	2026-11-03 05:07:59.53259	4	2026-11-03 05:07:59.53259	\N	\N	0	0
+2	0	0	1	3	1	1	2026-11-03 05:08:00.230026	\N	2026-12-07 19:34:55.462584	1	2	0	\N	0	0	0	2026-11-03 05:08:00.103863	1	2026-11-03 05:08:00.103863	\N	\N	0	0
+3	0	0	1	2	1	1	2026-11-03 05:08:00.524419	\N	2026-12-07 19:34:55.668449	1	1	0	\N	0	0	0	2026-11-03 05:08:00.403916	2	2026-11-03 05:08:00.403916	\N	\N	0	0
+1	0	0	1	6	0	0	2026-11-03 05:07:59.663488	\N	2026-12-07 19:34:55.881457	1	1	0	\N	0	0	0	2026-11-03 05:07:59.53259	4	2026-11-03 05:07:59.53259	\N	\N	0	0
 5	0	0	0	0	0	0	2026-11-03 05:08:01.056554	\N	\N	0	0	0	\N	0	0	0	2026-11-03 05:08:00.933794	4	2026-11-03 05:08:00.933794	\N	\N	0	0
-4	0	0	0	2	0	0	2026-11-03 05:08:00.780867	\N	2026-12-07 02:36:58.860894	1	0	0	\N	0	0	0	2026-11-03 05:08:00.660415	3	2026-11-03 05:08:00.660415	\N	\N	0	0
+4	0	0	0	2	0	0	2026-11-03 05:08:00.780867	\N	2026-12-07 19:34:55.755503	1	0	0	\N	0	0	0	2026-11-03 05:08:00.660415	3	2026-11-03 05:08:00.660415	\N	\N	0	0
 \.
 
 
@@ -9018,8 +9008,8 @@ COPY public.user_uploads (id, upload_id, user_id, created_at) FROM stdin;
 4	4	-1	2026-11-03 05:07:14.04623
 34	34	-1	2026-12-07 02:32:33.771196
 35	35	-1	2026-12-07 02:32:33.779237
-36	36	-1	2026-12-07 02:33:13.178214
-37	37	-2	2026-12-07 02:33:13.243957
+36	36	-2	2026-12-07 19:34:28.399492
+37	37	-1	2026-12-07 19:34:31.886301
 \.
 
 
@@ -11076,7 +11066,7 @@ SELECT pg_catalog.setval('public.reviewables_id_seq', 1, false);
 -- Name: scheduler_stats_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.scheduler_stats_id_seq', 151, true);
+SELECT pg_catalog.setval('public.scheduler_stats_id_seq', 1, false);
 
 
 --

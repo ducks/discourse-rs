@@ -36,8 +36,8 @@
       "path": "/admin/api/web_hooks/9001/events/failed_redeliver.json"
     }
   ],
-  "started_at": "2026-12-07T06:30:44.339151",
-  "transaction_started_at": "2026-12-07T06:30:43.202246",
+  "started_at": "2026-12-08T01:56:11.935455",
+  "transaction_started_at": "2026-12-08T01:56:10.759078",
   "responses": [
     {
       "status": 200,
@@ -51,7 +51,7 @@
           "status": 200,
           "response_headers": "{\"user-agent\":\"Discourse/2026.12.0-latest-47fd0174223cfdbc256f119aecc260957e3a3390; +https://www.discourse.org/\",\"connection\":\"close\",\"content-length\":\"6\",\"content-type\":\"text/plain\"}",
           "response_body": "thanks",
-          "duration": 19,
+          "duration": 25,
           "created_at": "2026-10-02T10:00:00.000Z",
           "redelivering": false
         }
@@ -98,9 +98,9 @@
       "inserted": [
         {
           "id": 1,
-          "created_at": "2026-12-07T06:30:44.422418",
+          "created_at": "2026-12-08T01:56:12.017079",
           "processing": false,
-          "updated_at": "2026-12-07T06:30:44.422418",
+          "updated_at": "2026-12-08T01:56:12.017079",
           "web_hook_event_id": 9003
         }
       ],
@@ -117,29 +117,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "IL8LzydCavzfueNMcMvAM9cBTh0=",
-            "created_at": "2026-12-07T06:30:43.598669",
-            "rotated_at": "2026-12-07T06:30:43.597789",
-            "updated_at": "2026-12-07T06:30:43.598669",
+            "auth_token": "6U6UHRGoPYcLwiCHlLts9NOCJkI=",
+            "created_at": "2026-12-08T01:56:11.439847",
+            "rotated_at": "2026-12-08T01:56:11.438993",
+            "updated_at": "2026-12-08T01:56:11.439847",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "IL8LzydCavzfueNMcMvAM9cBTh0=",
+            "prev_auth_token": "6U6UHRGoPYcLwiCHlLts9NOCJkI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T06:30:44.346691",
+            "seen_at": "2026-12-08T01:56:11.942213",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "IL8LzydCavzfueNMcMvAM9cBTh0=",
-            "created_at": "2026-12-07T06:30:43.598669",
-            "rotated_at": "2026-12-07T06:30:43.597789",
-            "updated_at": "2026-12-07T06:30:43.598669",
+            "auth_token": "6U6UHRGoPYcLwiCHlLts9NOCJkI=",
+            "created_at": "2026-12-08T01:56:11.439847",
+            "rotated_at": "2026-12-08T01:56:11.438993",
+            "updated_at": "2026-12-08T01:56:11.439847",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "IL8LzydCavzfueNMcMvAM9cBTh0=",
+            "prev_auth_token": "6U6UHRGoPYcLwiCHlLts9NOCJkI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -169,9 +169,9 @@
             "status": 200,
             "headers": "{\"Accept\":\"*/*\",\"Content-Type\":\"application/json\",\"X-Discourse-Event-Id\":\"9001\",\"X-Discourse-Event-Type\":\"post\"}",
             "payload": "{\"post\":{\"id\":1}}",
-            "duration": 19,
+            "duration": 25,
             "created_at": "2026-10-02T10:00:00",
-            "updated_at": "2026-12-07T06:30:44.375365",
+            "updated_at": "2026-12-08T01:56:11.975432",
             "web_hook_id": 9001,
             "response_body": "thanks",
             "response_headers": "{\"user-agent\":\"Discourse/2026.12.0-latest-47fd0174223cfdbc256f119aecc260957e3a3390; +https://www.discourse.org/\",\"connection\":\"close\",\"content-length\":\"6\",\"content-type\":\"text/plain\"}"
@@ -203,7 +203,7 @@
             "secret": "",
             "status": 1,
             "created_at": "2026-10-01T10:00:00",
-            "updated_at": "2026-12-07T06:30:44.379433",
+            "updated_at": "2026-12-08T01:56:11.978951",
             "payload_url": "http://fixtures.localhost:8099/hook",
             "content_type": 1,
             "wildcard_web_hook": false,
@@ -241,7 +241,7 @@
   },
   "recorded_from": {
     "case": "83329374548fd8f9f741a05d83336be17bb107a52303fa4145389d3c3416c3b7",
-    "seed": "1f21b3e4a9f193f6c64c33df23ea2fdd001d3bc3956519b0448b9f391e6c8740",
+    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
     "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
   }
 }

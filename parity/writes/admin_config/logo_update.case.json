@@ -1,5 +1,4 @@
 {
-  "not_yet": "c053ab386d6 (Discourse): Rails no longer reads the logo uploads' dimensions when they are saved as site settings (upload file access unified); not traced further",
   "user": "admin",
   "requests": [
     {
@@ -26,7 +25,9 @@
       "method": "GET",
       "path": "/admin/config/site_settings.json",
       "params": {
-        "categories": ["branding"]
+        "categories": [
+          "branding"
+        ]
       }
     }
   ]
