@@ -474,7 +474,6 @@ impl Notifications<'_> {
                 .find(|(_, _, lower, ..)| Some(lower) == name.as_ref());
             r.acting = Some(match found {
                 Some((id, username, _, name, uploaded_avatar_id)) => {
-                    // avatar_template_url: absolute, without `http:`.
                     let template = crate::avatar::avatar_template(
                         self.urls,
                         *id,
@@ -482,11 +481,7 @@ impl Notifications<'_> {
                         *uploaded_avatar_id,
                         logo.as_deref(),
                     )?;
-                    let absolute = self.urls.absolute(&template)?;
-                    let avatar_template = match absolute.get(..5) {
-                        Some(p) if p.eq_ignore_ascii_case("http:") => absolute[5..].to_string(),
-                        _ => absolute,
-                    };
+                    let avatar_template = crate::avatar::template_url(self.urls, &template)?;
                     Some(ActingUser {
                         avatar_template,
                         name: name.clone(),

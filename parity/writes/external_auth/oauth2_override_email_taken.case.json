@@ -1,5 +1,4 @@
 {
-  "not_yet": "ac77474119d (Discourse): the server-rendered pages (unsubscribe, invites, confirm admin, backup download, DiscourseConnect and OAuth failures) moved to the simple-page layout with new markup and sentence-cased strings; not ported",
   "user": null,
   "settings": {
     "allowed_internal_hosts": "fixtures.localhost",
@@ -65,7 +64,7 @@
     "INSERT INTO user_associated_accounts (provider_name, provider_uid, user_id, info, credentials, extra, last_used, created_at, updated_at) VALUES ('oauth2_basic', '4242', 3, '{}', '{}', '{}', now(), now(), now())"
   ],
   "fragment": [
-    "<div id=\"simple-container\">",
+    "<div id=\"simple-container\" class=\"simple-page\">",
     "</div>\n</div>"
   ]
 }

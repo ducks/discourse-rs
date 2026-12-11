@@ -145,6 +145,15 @@ pub async fn template_for(
     .map_err(AvatarError::into_app)
 }
 
+/// `User#avatar_template_url`: the template made absolute, without `http:`.
+pub fn template_url(urls: &Urls<'_>, template: &str) -> Result<String, UrlError> {
+    let absolute = urls.absolute(template)?;
+    Ok(match absolute.get(..5) {
+        Some(p) if p.eq_ignore_ascii_case("http:") => absolute[5..].to_string(),
+        _ => absolute,
+    })
+}
+
 /// `User.avatar_template(username, upload_id)`, the class method: the
 /// uploaded avatar or the default template, with no system-user special
 /// case. BasicUserSerializer uses it for hash-wrapped users (participants).

@@ -377,11 +377,11 @@ fn check_box(name: &str, checked: bool) -> String {
     )
 }
 
-/// `submit_tag(text, class: 'btn btn-danger')`
+/// `submit_tag(text, class: "btn btn-primary")`
 fn submit(text: &str) -> String {
     let text = html_escape(text);
     format!(
-        "<input type=\"submit\" name=\"commit\" value=\"{text}\" class=\"btn btn-danger\" data-disable-with=\"{text}\" />"
+        "<input type=\"submit\" name=\"commit\" value=\"{text}\" class=\"btn btn-primary\" data-disable-with=\"{text}\" />"
     )
 }
 
@@ -397,6 +397,17 @@ fn token_tag(csrf: Option<&str>) -> String {
     .unwrap_or_default()
 }
 
+/// A `simple-page__checkbox` label: the check box and its text (HTML),
+/// at the view's indent.
+fn checkbox_label(indent: &str, check_box: &str, text: &str) -> String {
+    format!(
+        "{indent}<label class=\"simple-page__checkbox checkbox-label\">\n\
+         {indent}  {check_box}\n\
+         {indent}  <span>{text}</span>\n\
+         {indent}</label>\n"
+    )
+}
+
 /// What email/unsubscribe.html.erb shows.
 pub enum Page<'a> {
     NotFound,
@@ -410,7 +421,8 @@ pub enum Page<'a> {
     Form(&'a Options),
 }
 
-/// email/unsubscribe.html.erb
+/// email/unsubscribe.html.erb; a form's `</form>` lands where its `<%- end %>`
+/// line was, before the next line.
 pub fn render_unsubscribe(
     settings: &SiteSettings,
     i18n: &I18n,
@@ -421,18 +433,18 @@ pub fn render_unsubscribe(
     category_badge: &str,
 ) -> Result<String, AppError> {
     let base_path = urls.config.globals.relative_url_root();
-    let mut out = String::from("<div class='container unsubscribe'>\n");
+    let mut out = String::from("<div class=\"container unsubscribe simple-page\">\n");
     let options = match page {
         Page::NotFound => {
             out.push_str(&format!(
-                "\n      <p>{}</p>\n",
+                "      <p>{}</p>\n",
                 html_escape(&translated(i18n, "unsubscribe.not_found_description")?)
             ));
             None
         }
         Page::UserNotFound => {
             out.push_str(&format!(
-                "\n      <p>{}</p>\n",
+                "      <p>{}</p>\n",
                 html_escape(&translated(i18n, "unsubscribe.user_not_found_description")?)
             ));
             None
@@ -442,7 +454,7 @@ pub fn render_unsubscribe(
             return_url,
         } => {
             out.push_str(&format!(
-                "\n      <p>{}</p>\n",
+                "      <p>{}</p>\n",
                 translated(i18n, "unsubscribe.different_user_description")?
             ));
             out.push_str(&format!(
@@ -456,7 +468,7 @@ pub fn render_unsubscribe(
                 html_escape(return_url)
             ));
             out.push_str(&format!(
-                "        {}\n</form>",
+                "        <div class=\"simple-page__actions\">\n          {}\n        </div>\n</form>",
                 submit(&translated(i18n, "unsubscribe.log_out")?)
             ));
             None
@@ -464,68 +476,58 @@ pub fn render_unsubscribe(
         Page::Form(options) => Some(*options),
     };
     let Some(o) = options else {
-        out.push_str("\n</div>\n");
+        out.push_str("</div>\n");
         return Ok(out);
     };
-    out.push_str("    <br/>\n");
     out.push_str(&format!(
-        "    <h2>{}</h2>\n",
+        "    <h1>{}</h1>\n\n",
         html_escape(&translated_with(
             i18n,
             "unsubscribe.title",
             &[("email", &o.email)]
         )?)
     ));
-    out.push_str("    <br/>\n");
     out.push_str(&format!(
         "    <form action=\"{}\" accept-charset=\"UTF-8\" method=\"post\">{}\n",
         html_escape(&format!("{base_path}/email/unsubscribe/{key}")),
         token_tag(csrf)
     ));
-    if let Some(topic) = &o.topic {
-        let link = render_topic_title(base_path, settings.emojis(), topic);
-        let (name, text) = if o.watching_topic {
-            ("unwatch_topic", "unsubscribe.stop_watching_topic")
-        } else {
-            ("mute_topic", "unsubscribe.mute_topic")
-        };
-        out.push_str("          <p>\n          <label>\n");
-        out.push_str(&format!("            {}\n", check_box(name, true)));
-        out.push_str(&format!(
-            "            {}\n",
-            translated_with(i18n, text, &[("link", &link)])?
-        ));
-        out.push_str("          </label>\n          </p>\n");
-        out.push_str("\n\n");
-        if o.watched_category {
-            out.push_str("          <p>\n          <label>\n");
-            out.push_str(&format!(
-                "            {}\n",
-                check_box("unwatch_category", false)
+    if o.topic.is_some() || o.mailing_list_mode {
+        out.push_str("        <div class=\"simple-page__options\">\n");
+        if let Some(topic) = &o.topic {
+            let link = render_topic_title(base_path, settings.emojis(), topic);
+            let (name, text) = if o.watching_topic {
+                ("unwatch_topic", "unsubscribe.stop_watching_topic")
+            } else {
+                ("mute_topic", "unsubscribe.mute_topic")
+            };
+            out.push_str(&checkbox_label(
+                "              ",
+                &check_box(name, true),
+                &translated_with(i18n, text, &[("link", &link)])?,
             ));
-            out.push_str(&format!(
-                "            {}\n",
-                translated_with(
-                    i18n,
-                    "unsubscribe.unwatch_category",
-                    &[("category", category_badge)]
-                )?
-            ));
-            out.push_str("          </label>\n          </p>\n");
+            out.push('\n');
+            if o.watched_category {
+                out.push_str(&checkbox_label(
+                    "              ",
+                    &check_box("unwatch_category", false),
+                    &translated_with(
+                        i18n,
+                        "unsubscribe.unwatch_category",
+                        &[("category", category_badge)],
+                    )?,
+                ));
+            }
         }
-    }
-    out.push('\n');
-    if o.mailing_list_mode {
-        out.push_str("        <p>\n        <label>\n");
-        out.push_str(&format!(
-            "        {}\n",
-            check_box("disable_mailing_list", false)
-        ));
-        out.push_str(&format!(
-            "        {}\n",
-            html_escape(&translated(i18n, "unsubscribe.mailing_list_mode")?)
-        ));
-        out.push_str("        </label>\n        </p>\n");
+        out.push('\n');
+        if o.mailing_list_mode {
+            out.push_str(&checkbox_label(
+                "            ",
+                &check_box("disable_mailing_list", false),
+                &html_escape(&translated(i18n, "unsubscribe.mailing_list_mode")?),
+            ));
+        }
+        out.push_str("        </div>\n");
     }
     out.push('\n');
     if o.digest_unsubscribe
@@ -535,34 +537,19 @@ pub fn render_unsubscribe(
             selected,
         }) = &o.digest_frequencies
     {
-        out.push_str("          <p>\n\n");
-        out.push_str("            <h3>\n");
-        if current == "never" {
-            out.push_str(&format!(
-                "                {} \n",
-                html_escape(&translated(
-                    i18n,
-                    "unsubscribe.digest_frequency.never_title"
-                )?)
-            ));
+        let title = if current == "never" {
+            translated(i18n, "unsubscribe.digest_frequency.never_title")?
         } else {
             let frequency = translated(i18n, &format!("unsubscribe.digest_frequency.{current}"))?;
-            out.push_str(&format!(
-                "                {}\n",
-                html_escape(&translated_with(
-                    i18n,
-                    "unsubscribe.digest_frequency.title",
-                    &[("frequency", &frequency)]
-                )?)
-            ));
-        }
-        out.push_str("            </h3>\n            <br/>\n\n");
-        out.push_str(&format!(
-            "          <label>{}</label>\n",
-            html_escape(&translated(
+            translated_with(
                 i18n,
-                "unsubscribe.digest_frequency.select_title"
-            )?)
+                "unsubscribe.digest_frequency.title",
+                &[("frequency", &frequency)],
+            )?
+        };
+        out.push_str(&format!(
+            "          <h2>\n              {}\n          </h2>\n\n",
+            html_escape(&title)
         ));
         // select_tag with options_for_select, the options joined by "\n".
         let options: Vec<String> = frequencies
@@ -580,10 +567,14 @@ pub fn render_unsubscribe(
             })
             .collect();
         out.push_str(&format!(
-            "          <select name=\"digest_after_minutes\" id=\"digest_after_minutes\" class=\"combobox\">{}</select>\n",
+            "        <p>\n          <label for=\"digest_after_minutes\">{}</label>\n          \
+             <select name=\"digest_after_minutes\" id=\"digest_after_minutes\" class=\"combobox\">{}</select>\n        </p>\n",
+            html_escape(&translated(
+                i18n,
+                "unsubscribe.digest_frequency.select_title"
+            )?),
             options.join("\n")
         ));
-        out.push_str("          </p>\n");
     }
     // server_plugin_outlet "unsubscribe_options": chat's connector, then
     // discourse-policy's, each drawing its frequencies for its own keys.
@@ -629,28 +620,25 @@ pub fn render_unsubscribe(
     }
     out.push_str(&format!("\n      {outlet}\n\n"));
     if !o.unsubscribed_from_all {
-        out.push_str("        <p>\n        <label>\n");
-        out.push_str(&format!(
-            "          {}\n",
-            check_box("unsubscribe_all", o.key_type == ALL_TYPE)
-        ));
-        out.push_str(&format!(
-            "          {}\n",
-            html_escape(&translated_with(
+        out.push_str(&checkbox_label(
+            "        ",
+            &check_box("unsubscribe_all", o.key_type == ALL_TYPE),
+            &html_escape(&translated_with(
                 i18n,
                 "unsubscribe.all",
-                &[("sitename", &settings.get("title")?.to_s())]
-            )?)
+                &[("sitename", &settings.get("title")?.to_s())],
+            )?),
         ));
-        out.push_str("        </label>\n        </p>\n");
     }
-    out.push_str("\n      <br/>\n");
     let text = if o.key_type == DIGEST_TYPE {
         translated(i18n, "unsubscribe.submit")?
     } else {
         translated(i18n, "unsubscribe.unsubscribe")?
     };
-    out.push_str(&format!("      {}\n</form>\n\n\n</div>\n", submit(&text)));
+    out.push_str(&format!(
+        "\n      <div class=\"simple-page__actions\">\n        {}\n      </div>\n</form></div>\n",
+        submit(&text)
+    ));
     Ok(out)
 }
 
@@ -664,13 +652,13 @@ pub fn render_unsubscribed(
     topic: Option<&KeyTopic>,
     topic_id: bool,
 ) -> Result<String, AppError> {
-    let mut out = String::from("<div class='container unsubscribe'>\n  <br>\n");
+    let mut out = String::from("<div class=\"container unsubscribe simple-page\">\n");
     out.push_str(&format!(
-        "  <h2>{}</h2>\n  <br>\n  <p>\n",
+        "  <h1>{}</h1>\n",
         html_escape(&translated(i18n, "unsubscribed.title")?)
     ));
     out.push_str(&format!(
-        "    {}\n  </p>\n\n",
+        "  <p>{}</p>\n\n",
         translated_with(
             i18n,
             "unsubscribed.description",

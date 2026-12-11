@@ -26,8 +26,8 @@
     "INSERT INTO unsubscribe_keys (key, user_id, unsubscribe_key_type, topic_id, post_id, created_at, updated_at) VALUES ('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 4, 'topic', 35, 35, now(), now())"
   ],
   "fragment": [
-    "<div class='container unsubscribe'>",
-    "\n</div>\n"
+    "<div class=\"container unsubscribe simple-page\">",
+    "</form></div>"
   ],
   "recorded_from": {
     "case": "d35d913c9ec732a635db46dcd9fee60a128c079e614f39da4759455a14212254",

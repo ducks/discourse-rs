@@ -1,0 +1,53 @@
+/* The pages the server renders without the app (no_ember layout): email
+ * unsubscribe, invite and password reset errors, confirm admin, backup
+ * download, DiscourseConnect and OAuth failures, read-only mode. Ported
+ * from app/assets/stylesheets/common/base/simple-page.scss. */
+
+.simple-page {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+  overflow-wrap: anywhere;
+}
+.simple-page h1 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-up-5);
+  line-height: var(--line-height-small);
+}
+.simple-page h2 {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--font-up-1);
+}
+.simple-page p {
+  margin: 0 0 var(--space-4);
+}
+.simple-page select,
+.simple-page input[type="text"],
+.simple-page input[type="email"] {
+  width: 100%;
+  max-width: 24rem;
+}
+.simple-page .alert {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 0;
+  border-radius: var(--d-border-radius-large);
+}
+.simple-page__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+}
+.simple-page__checkbox {
+  gap: var(--space-2);
+  align-items: baseline;
+  margin: 0;
+}
+.simple-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-6);
+}

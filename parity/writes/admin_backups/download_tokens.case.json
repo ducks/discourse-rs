@@ -1,5 +1,4 @@
 {
-  "not_yet": "ac77474119d (Discourse): the server-rendered pages (unsubscribe, invites, confirm admin, backup download, DiscourseConnect and OAuth failures) moved to the simple-page layout with new markup and sentence-cased strings; not ported",
   "user": "admin",
   "files": {
     "/backups/default/discourse-2026-10-01-033000-v20260925054715.tar.gz": "backup.tar.gz"
@@ -19,7 +18,7 @@
     }
   ],
   "fragment": [
-    "<div id=\"simple-container\">",
+    "<div id=\"simple-container\" class=\"simple-page\">",
     "</div>\n</div>"
   ]
 }

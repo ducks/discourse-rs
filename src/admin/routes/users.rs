@@ -2262,19 +2262,20 @@ pub async fn confirm_admin(
     };
     let i18n = &state.i18n;
     let esc = |s: &str| html_escape::encode_quoted_attribute(s).into_owned();
-    let mut html = String::from("<div id='simple-container'>\n");
+    let base_url = crate::url::Urls {
+        config: &state.config,
+        settings: &settings,
+    }
+    .base_url()?;
+    let mut html =
+        String::from("<div id=\"simple-container\" class=\"simple-page confirm-admin\">\n");
     html.push_str(&format!(
-        "  <h2>{}</h2>\n  <br/>\n\n",
+        "  <h1>{}</h1>\n\n",
         esc(i18n.t("activation.admin_confirm.title").unwrap_or_default())
     ));
     if confirmed {
-        let base_url = crate::url::Urls {
-            config: &state.config,
-            settings: &settings,
-        }
-        .base_url()?;
         html.push_str(&format!(
-            "    {}\n    <br/>\n    <br/>\n    <a class=\"btn btn-primary\" href=\"{}\">{}</a>\n\n",
+            "    <p>{}</p>\n    <div class=\"simple-page__actions\">\n      <a class=\"btn btn-primary\" href=\"{}\">{}</a>\n    </div>\n</div>\n",
             i18n.t_with(
                 "activation.admin_confirm.complete",
                 &[("target_username", &target_username)]
@@ -2298,7 +2299,7 @@ pub async fn confirm_admin(
             esc(&csrf)
         );
         html.push_str(&format!(
-            "    {}\n    <br/>\n    <br/>\n\n    <form action=\"{base_path}/users/confirm-admin/{}\" accept-charset=\"UTF-8\" method=\"post\">{token_tag}\n      <input type=\"submit\" name=\"commit\" value=\"{grant}\" class=\"btn btn-primary\" data-disable-with=\"{grant}\" />\n</form>\n",
+            "    <p>{}</p>\n\n    <form action=\"{base_path}/users/confirm-admin/{}\" accept-charset=\"UTF-8\" method=\"post\">{token_tag}\n      <div class=\"simple-page__actions\">\n        <input type=\"submit\" name=\"commit\" value=\"{grant}\" class=\"btn btn-primary\" data-disable-with=\"{grant}\" />\n        <a class=\"btn btn-default\" href=\"{}\">{}</a>\n      </div>\n</form></div>\n",
             i18n.t_with(
                 "activation.admin_confirm.description",
                 &[
@@ -2308,8 +2309,9 @@ pub async fn confirm_admin(
             )
             .unwrap_or_default(),
             esc(&token),
+            esc(&base_url),
+            esc(i18n.t("activation.admin_confirm.cancel").unwrap_or_default()),
         ));
     }
-    html.push_str("</div>\n");
     crate::routes::email::render_page(&state, &mut conn, &settings, &uri, &guardian, html, vs).await
 }

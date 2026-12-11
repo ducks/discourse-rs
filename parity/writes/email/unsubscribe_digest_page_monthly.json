@@ -27,8 +27,8 @@
     "UPDATE user_options SET digest_after_minutes = 43200 WHERE user_id = 2"
   ],
   "fragment": [
-    "<div class='container unsubscribe'>",
-    "\n</div>\n"
+    "<div class=\"container unsubscribe simple-page\">",
+    "</form></div>"
   ],
   "recorded_from": {
     "case": "c0de136f2a2b5dafda4de8618439e6ad07579f40eef9aff5f52c9a555345c11a",

@@ -12,7 +12,7 @@ are in the script's header.
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
 - **Refusals: 1805 distinct `Unsupported` messages** at 2123 sites
   (plus 33 sites with a computed message)
-- Write cases: 3859, 63 not_yet, 290 with ignored fields
+- Write cases: 3859, 24 not_yet, 290 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 926 covered, 381 recordable,
   264 needs-harness, 345 unported (1916 in 92 sections)
@@ -171,9 +171,9 @@ Messages are distinct within an area; the total counts each text once.
 | Area | Cases | not_yet | ignore | unordered |
 |---|---|---|---|---|
 | about | 8 | 0 | 0 | 0 |
-| admin_backups | 30 | 1 | 0 | 0 |
+| admin_backups | 30 | 0 | 0 | 0 |
 | admin_badges | 66 | 0 | 0 | 2 |
-| admin_config | 26 | 1 | 2 | 0 |
+| admin_config | 26 | 0 | 2 | 0 |
 | admin_dashboard | 35 | 0 | 10 | 4 |
 | admin_discourse_id | 9 | 0 | 1 | 0 |
 | admin_email | 43 | 0 | 0 | 0 |
@@ -183,26 +183,26 @@ Messages are distinct within an area; the total counts each text once.
 | admin_page_loads | 21 | 0 | 21 | 0 |
 | admin_reports | 24 | 1 | 2 | 1 |
 | admin_search | 4 | 0 | 1 | 0 |
-| admin_users | 147 | 3 | 10 | 5 |
+| admin_users | 147 | 1 | 10 | 5 |
 | api | 22 | 0 | 0 | 1 |
 | avatars | 17 | 1 | 2 | 0 |
 | badges | 71 | 0 | 3 | 2 |
 | bookmarks | 39 | 0 | 0 | 0 |
 | categories | 54 | 0 | 7 | 0 |
 | category_types | 10 | 0 | 5 | 0 |
-| chat | 308 | 2 | 43 | 13 |
+| chat | 308 | 1 | 43 | 13 |
 | checklist | 21 | 0 | 0 | 0 |
 | color_modes | 21 | 0 | 0 | 0 |
 | color_schemes | 8 | 0 | 1 | 0 |
 | digest | 24 | 0 | 0 | 0 |
 | directory | 9 | 0 | 0 | 0 |
-| discourse_connect | 28 | 2 | 18 | 4 |
+| discourse_connect | 28 | 0 | 18 | 4 |
 | do_not_disturb | 30 | 0 | 0 | 0 |
 | drafts | 25 | 0 | 0 | 1 |
-| email | 32 | 22 | 0 | 0 |
+| email | 32 | 0 | 0 | 0 |
 | embedding | 4 | 0 | 0 | 0 |
 | emojis | 22 | 0 | 4 | 0 |
-| external_auth | 39 | 7 | 35 | 5 |
+| external_auth | 39 | 3 | 35 | 5 |
 | flags | 6 | 0 | 1 | 0 |
 | footnote | 1 | 0 | 0 | 0 |
 | form_templates | 9 | 0 | 2 | 0 |
@@ -211,7 +211,7 @@ Messages are distinct within an area; the total counts each text once.
 | highlight_js | 3 | 0 | 0 | 0 |
 | hotlinked_media | 5 | 0 | 0 | 0 |
 | incoming_mail | 16 | 0 | 8 | 0 |
-| invites | 138 | 4 | 1 | 0 |
+| invites | 138 | 0 | 1 | 0 |
 | lists | 25 | 0 | 1 | 1 |
 | local_dates | 5 | 0 | 0 | 0 |
 | messages | 48 | 1 | 0 | 0 |
@@ -245,7 +245,7 @@ Messages are distinct within an area; the total counts each text once.
 | similar_topics | 4 | 0 | 0 | 0 |
 | site_banner | 10 | 0 | 0 | 2 |
 | site_settings | 62 | 0 | 0 | 0 |
-| site_texts | 21 | 1 | 0 | 0 |
+| site_texts | 21 | 0 | 0 | 0 |
 | solved | 45 | 0 | 0 | 3 |
 | static | 11 | 0 | 0 | 0 |
 | stylesheets | 10 | 0 | 1 | 7 |
@@ -257,7 +257,7 @@ Messages are distinct within an area; the total counts each text once.
 | topic_og_image | 4 | 0 | 1 | 0 |
 | topic_print | 5 | 0 | 0 | 0 |
 | topics | 239 | 1 | 16 | 17 |
-| topic_timers | 95 | 1 | 11 | 0 |
+| topic_timers | 95 | 0 | 11 | 0 |
 | topic_voting | 63 | 0 | 2 | 4 |
 | uploads | 18 | 0 | 0 | 0 |
 | user_api_keys | 86 | 0 | 0 | 5 |
@@ -268,7 +268,7 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3859** | **63** | **290** | **130** |
+| **All** | **3859** | **24** | **290** | **130** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 

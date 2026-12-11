@@ -1,9 +1,8 @@
 {% extends "no_ember.html" %}
 {% block content %}
 {#- session/sso_login.html.erb: the error is HTML (raw). -#}
-<h1>{{ title }}</h1>
-
-<br/>
-
-<p>{{ error|safe }}</p>
+<div class="simple-page">
+  <h1>{{ title }}</h1>
+  <p>{{ error|safe }}</p>
+</div>
 {% endblock %}
