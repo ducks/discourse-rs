@@ -27,8 +27,8 @@
     "UPDATE user_options SET email_digests = false WHERE user_id = 2"
   ],
   "fragment": [
-    "<div class='container unsubscribe'>",
-    "\n</div>\n"
+    "<div class=\"container unsubscribe simple-page\">",
+    "</form></div>"
   ],
   "recorded_from": {
     "case": "ce82f0ad2adb55a7cfd666d76882f30a06ee9a8c39fa37eaaada18e32f64e225",

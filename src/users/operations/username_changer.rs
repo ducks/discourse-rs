@@ -177,11 +177,7 @@ async fn avatar_template_url(
         logo.as_deref(),
     )
     .map_err(crate::avatar::AvatarError::into_app)?;
-    let absolute = urls.absolute(&template)?;
-    Ok(match absolute.get(..5) {
-        Some(p) if p.eq_ignore_ascii_case("http:") => absolute[5..].to_string(),
-        _ => absolute,
-    })
+    Ok(crate::avatar::template_url(&urls, &template)?)
 }
 
 /// How the update job runs after a change.

@@ -311,7 +311,7 @@ pub async fn show(
                 .unwrap_or_default(),
         );
         let html = format!(
-            "<div id=\"simple-container\">\n    <div class='alert alert-error'>\n      {error}\n    </div>\n</div>\n"
+            "<div id=\"simple-container\" class=\"simple-page\">\n    <div class='alert alert-error'>\n      {error}\n    </div>\n</div>\n"
         );
         let vs = super::session::viewer_state(&state, &headers, &settings, &guardian)?;
         let mut response =

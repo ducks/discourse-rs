@@ -31,8 +31,8 @@
     "UPDATE user_options SET mailing_list_mode = true WHERE user_id = 2"
   ],
   "fragment": [
-    "<div class='container unsubscribe'>",
-    "\n</div>\n"
+    "<div class=\"container unsubscribe simple-page\">",
+    "</form></div>"
   ],
   "recorded_from": {
     "case": "7edc91187e6ad6e156747ab1a251b47a4737965b1287535c0a92cd800fe8d79c",

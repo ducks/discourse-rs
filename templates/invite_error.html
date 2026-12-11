@@ -5,7 +5,7 @@
 {#- invites/show.html.erb and users/password_reset.html.erb: the error of
     an invite that can't be redeemed (or of a site closed to new
     accounts), or of a reset link that no longer works. -#}
-<div id='simple-container'>
+<div id="simple-container" class="simple-page">
 {%- if !error.is_empty() %}
     <div class='invite-error'>
       <div class="error-image">

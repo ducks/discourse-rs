@@ -454,7 +454,10 @@ async fn refused(
         viewer: site.viewer,
         bus_position: String::new(),
         chrome: site.chrome,
-        html: format!("<p>{}</p>\n", crate::category_badge::html_escape(message)),
+        html: format!(
+            "<div class=\"simple-page\">\n  <p>{}</p>\n</div>\n",
+            crate::category_badge::html_escape(message)
+        ),
     }
     .render()
     .map_err(crate::html::HtmlError::from)?;

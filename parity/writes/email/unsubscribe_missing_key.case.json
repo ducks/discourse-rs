@@ -1,5 +1,4 @@
 {
-  "not_yet": "ac77474119d (Discourse): the server-rendered pages (unsubscribe, invites, confirm admin, backup download, DiscourseConnect and OAuth failures) moved to the simple-page layout with new markup and sentence-cased strings; not ported",
   "user": null,
   "setup": [],
   "requests": [
@@ -13,7 +12,7 @@
     }
   ],
   "fragment": [
-    "<div class='container unsubscribe'>",
+    "<div class=\"container unsubscribe simple-page\">",
     "\n</div>\n"
   ]
 }

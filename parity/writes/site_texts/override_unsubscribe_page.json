@@ -29,8 +29,8 @@
     "INSERT INTO translation_overrides (locale, translation_key, value, original_translation, status, created_at, updated_at) VALUES ('en', 'unsubscribe.submit', 'Save it', NULL, 0, now(), now())"
   ],
   "fragment": [
-    "<div class='container unsubscribe'>",
-    "\n</div>\n"
+    "<div class=\"container unsubscribe simple-page\">",
+    "</form></div>"
   ],
   "recorded_from": {
     "case": "ff182705b6553563cfff90e517d3fef51ef5724a5814ec5d97c5d5683f6b3880",

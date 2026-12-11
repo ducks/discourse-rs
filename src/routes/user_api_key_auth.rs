@@ -1116,14 +1116,14 @@ pub async fn session_otp(
     };
     let base_path = state.config.globals.relative_url_root();
     let home = format!("{base_path}/");
-    if let (Some(name), Some(user)) = (&username, user) {
+    if let (Some(name), Some(user)) = (&username, &user) {
         if guardian.user().is_some_and(|u| u.username == *name) {
             crate::session::server::delete(&mut conn, "", &key).await?;
             return Ok(found(&home));
         }
         if method == Method::POST {
             let cookie =
-                log_on_user(&state, &settings, &mut conn, &headers, peer, &uri, &user).await?;
+                log_on_user(&state, &settings, &mut conn, &headers, peer, &uri, user).await?;
             crate::session::server::delete(&mut conn, "", &key).await?;
             let mut response = found(&home);
             response
@@ -1133,15 +1133,7 @@ pub async fn session_otp(
         }
     }
     drop(conn);
-    otp_page(
-        &state,
-        &settings,
-        &guardian,
-        &headers,
-        &uri,
-        username.as_deref(),
-    )
-    .await
+    otp_page(&state, &settings, &guardian, &headers, &uri, user.as_ref()).await
 }
 
 /// `log_on_user(user)`: a new auth token and its cookie, the user
@@ -1207,6 +1199,7 @@ struct SessionOtpPage {
     chrome: crate::html::Chrome,
     error: String,
     confirm_title: String,
+    avatar_url: String,
     logging_in_as: String,
     confirm_button: String,
     action: String,
@@ -1220,7 +1213,7 @@ async fn otp_page(
     guardian: &Guardian,
     headers: &HeaderMap,
     uri: &Uri,
-    username: Option<&str>,
+    user: Option<&SessionUser>,
 ) -> Result<Response, AppError> {
     use askama::Template;
     let i18n = &state.i18n;
@@ -1235,15 +1228,25 @@ async fn otp_page(
         crate::sidebar::Active::None,
     )
     .await?;
-    drop(conn);
     let urls = crate::url::Urls {
         config: &state.config,
         settings,
     };
+    // @otp_user.avatar_template_url at 48.
+    let avatar_url = match user {
+        Some(user) => match crate::avatar::template_for(&mut conn, &urls, user.id).await? {
+            Some(template) => {
+                crate::avatar::template_url(&urls, &template)?.replace("{size}", "48")
+            }
+            None => String::new(),
+        },
+        None => String::new(),
+    };
+    drop(conn);
     let crawler = crate::html::Crawler::for_request(&urls, uri, None)?;
     // form_tag's authenticity token, for the session the form posts from.
     let (csrf_token, set_cookie) = super::session::anonymous_csrf(state, headers, settings)?;
-    let error = if username.is_some() {
+    let error = if user.is_some() {
         String::new()
     } else {
         i18n.t("user_api_key.invalid_token")
@@ -1260,7 +1263,7 @@ async fn otp_page(
         logging_in_as: i18n
             .t_with(
                 "user_api_key.otp_confirmation.logging_in_as",
-                &[("username", username.unwrap_or_default())],
+                &[("username", user.map_or("", |u| u.username.as_str()))],
             )
             .unwrap_or_default(),
         confirm_button: i18n
@@ -1275,6 +1278,7 @@ async fn otp_page(
         bus_position: String::new(),
         chrome: site.chrome,
         error,
+        avatar_url,
         action: uri.path().to_string(),
         csrf_token,
     };

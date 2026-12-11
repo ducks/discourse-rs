@@ -1,9 +1,8 @@
 {
-  "not_yet": "ac77474119d (Discourse): the server-rendered pages (unsubscribe, invites, confirm admin, backup download, DiscourseConnect and OAuth failures) moved to the simple-page layout with new markup and sentence-cased strings; not ported",
   "user": "admin",
   "fragment": [
-    "<div id='simple-container'>",
-    "</div>"
+    "<div id=\"simple-container\" class=\"simple-page confirm-admin\">",
+    "</form></div>"
   ],
   "requests": [
     {

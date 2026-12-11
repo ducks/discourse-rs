@@ -1,5 +1,4 @@
 {
-  "not_yet": "ac77474119d (Discourse): the server-rendered pages (unsubscribe, invites, confirm admin, backup download, DiscourseConnect and OAuth failures) moved to the simple-page layout with new markup and sentence-cased strings; not ported",
   "user": null,
   "settings": {
     "allowed_internal_hosts": "fixtures.localhost",
@@ -19,7 +18,7 @@
     }
   },
   "keep_headers": ["Location"],
-  "fragment": ["<div id=\"simple-container\">", "</div>\n</div>"],
+  "fragment": ["<div id=\"simple-container\" class=\"simple-page\">", "</div>\n</div>"],
   "requests": [
     {
       "method": "GET",

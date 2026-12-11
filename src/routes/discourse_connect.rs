@@ -261,7 +261,7 @@ async fn sso_error(
         title: state
             .i18n
             .t("discourse_connect.login_error")
-            .unwrap_or("Login Error")
+            .unwrap_or("Login error")
             .to_string(),
         error: text.to_string(),
         site_title: site.site_title,
