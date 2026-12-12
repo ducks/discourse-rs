@@ -299,7 +299,7 @@ async fn fonts_allow_any_origin() {
     let app = discourse_rs::app(state(db.pool.clone(), config(RailsEnv::Test, &[])).await);
     let response = app
         .oneshot(
-            Request::get("/fonts/InterVariable.woff2?v=0.0.19")
+            Request::get("/fonts/InterVariable-latin.woff2?v=0.0.20")
                 .header(header::HOST, "test.localhost")
                 .header(header::ORIGIN, "http://cdn.example.com")
                 .body(Body::empty())
@@ -319,7 +319,7 @@ async fn fonts_allow_any_origin() {
 async fn the_gems_other_fonts_come_from_the_checkout() {
     let db = TestDb::new().await;
     let src = std::env::temp_dir().join(format!("discourse-rs-fonts-{}", std::process::id()));
-    let fonts = src.join(".bundle/ruby/3.4.0/gems/discourse-fonts-0.0.19/vendor/assets/fonts");
+    let fonts = src.join(".bundle/ruby/3.4.0/gems/discourse-fonts-0.0.20/vendor/assets/fonts");
     std::fs::create_dir_all(&fonts).unwrap();
     std::fs::write(fonts.join("Lato-Bold.woff2"), b"lato").unwrap();
     std::fs::write(fonts.join("notes.txt"), b"not a font").unwrap();
@@ -344,7 +344,7 @@ async fn the_gems_other_fonts_come_from_the_checkout() {
             (status, body)
         }
     };
-    let (status, body) = fetch(Some(src.clone()), "/fonts/Lato-Bold.woff2?v=0.0.19").await;
+    let (status, body) = fetch(Some(src.clone()), "/fonts/Lato-Bold.woff2?v=0.0.20").await;
     assert_eq!((status, &body[..]), (StatusCode::OK, &b"lato"[..]));
     let (status, _) = fetch(Some(src.clone()), "/fonts/notes.txt").await;
     assert_eq!(status, StatusCode::NOT_FOUND);

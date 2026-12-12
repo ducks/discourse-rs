@@ -456,8 +456,9 @@ impl Site<'_> {
             "markdown_additional_options".into(),
             json!({
                 "chat": crate::plugins::chat::site_integration::markdown_additional_options(
+                    self.settings,
                     hashtag_configurations.clone()
-                )
+                )?
             }),
         );
         out.insert("hashtag_configurations".into(), hashtag_configurations);

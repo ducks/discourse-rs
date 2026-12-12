@@ -292,106 +292,6 @@ async fn calls_all_the_message_finders() {
     assert!(finder.find(&mut c.conn).await.unwrap().is_none());
 }
 
-// describe ".check_education_message"
-
-#[tokio::test]
-async fn education_when_creating_a_topic() {
-    let (db, st) = setup().await;
-    let user = fabricate_user(&db.pool, "educated").await;
-    set_setting(&db.pool, "educate_until_posts", INTEGER, "10").await;
-
-    // returns a message for a user who has not posted any topics
-    stats(&db.pool, user, 1, 8).await;
-    let mut c = ctx(&st, user).await;
-    let finder = Finder::new(
-        &mut c.conn,
-        &st,
-        &c.settings,
-        &c.guardian,
-        details("createTopic", None, None),
-    )
-    .await
-    .unwrap();
-    let message = finder.check_education_message(&mut c.conn).await.unwrap();
-    let message = message.expect("a message");
-    assert_eq!(message["id"], "education");
-    assert_eq!(message["templateName"], "education");
-    assert_eq!(message["wait_for_typing"], true);
-    let body = message["body"].as_str().unwrap();
-    assert!(body.contains("select a category"), "{body}");
-    assert!(body.contains("href=\"/guidelines\""), "{body}");
-
-    // returns no message when the user has posted enough topics
-    stats(&db.pool, user, 2, 8).await;
-    assert!(
-        finder
-            .check_education_message(&mut c.conn)
-            .await
-            .unwrap()
-            .is_none()
-    );
-}
-
-#[tokio::test]
-async fn no_education_in_a_private_message() {
-    let (db, st) = setup().await;
-    let user = fabricate_user(&db.pool, "messaging").await;
-    let pm = topic(&db.pool, user, None, "now()").await;
-    let mut c = ctx(&st, user).await;
-    for action in ["createTopic", "reply"] {
-        let finder = Finder::new(
-            &mut c.conn,
-            &st,
-            &c.settings,
-            &c.guardian,
-            details(action, Some(pm), None),
-        )
-        .await
-        .unwrap();
-        assert!(
-            finder
-                .check_education_message(&mut c.conn)
-                .await
-                .unwrap()
-                .is_none(),
-            "{action}"
-        );
-    }
-}
-
-#[tokio::test]
-async fn education_when_creating_a_reply() {
-    let (db, st) = setup().await;
-    let user = fabricate_user(&db.pool, "replying").await;
-    set_setting(&db.pool, "educate_until_posts", INTEGER, "10").await;
-    stats(&db.pool, user, 0, 9).await;
-    let mut c = ctx(&st, user).await;
-    let finder = Finder::new(
-        &mut c.conn,
-        &st,
-        &c.settings,
-        &c.guardian,
-        details("reply", None, None),
-    )
-    .await
-    .unwrap();
-    let message = finder.check_education_message(&mut c.conn).await.unwrap();
-    let body = message.expect("a message")["body"]
-        .as_str()
-        .unwrap()
-        .to_string();
-    assert!(body.contains("all real people"), "{body}");
-
-    stats(&db.pool, user, 0, 10).await;
-    assert!(
-        finder
-            .check_education_message(&mut c.conn)
-            .await
-            .unwrap()
-            .is_none()
-    );
-}
-
 // describe ".check_new_user_many_replies"
 
 #[tokio::test]
@@ -1222,10 +1122,17 @@ async fn index_delegates_args_to_the_finder() {
     fabricate_user(&db.pool, "ctrl_member").await;
     let mut client = Client::logged_in(st.clone(), "ctrl_member").await;
 
+    // A new user starting a topic gets no education message (118942d59db).
+    set_setting(&db.pool, "educate_until_posts", INTEGER, "10").await;
     let (status, body) = client
-        .json(Method::GET, "/composer_messages.json", "")
+        .json(
+            Method::GET,
+            "/composer_messages.json?composer_action=createTopic",
+            "",
+        )
         .await;
     assert_eq!(status, 200, "{body}");
+    assert_eq!(body["composer_messages"], serde_json::json!([]));
 
     let (status, body) = client
         .json(
@@ -1235,7 +1142,7 @@ async fn index_delegates_args_to_the_finder() {
         )
         .await;
     assert_eq!(status, 200, "{body}");
-    assert_eq!(body["composer_messages"][0]["id"], "education");
+    assert_eq!(body["composer_messages"], serde_json::json!([]));
     assert_eq!(body["__rest_serializer"], "1");
 }
 

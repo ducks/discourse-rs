@@ -551,28 +551,46 @@ pub async fn destroy_last_for(
 }
 
 /// `PostTiming.destroy_for`: the topics unread entirely. Their timings
-/// and topic users go, every post loses a read, and the first unread
-/// moves to the earliest update of the listable ones (and of each
-/// message).
+/// and topic users go, each post the user had a timing on loses a read,
+/// and the first unread moves to the earliest update of the listable ones
+/// (and of each message).
 pub async fn destroy_for(
     conn: &mut PgConnection,
     user_id: i32,
     topic_ids: &[i32],
 ) -> Result<(), AppError> {
-    sqlx::query("DELETE FROM post_timings WHERE user_id = $1 AND topic_id = ANY($2)")
-        .bind(user_id)
-        .bind(topic_ids)
-        .execute(&mut *conn)
-        .await?;
+    let destroyed: Vec<(i32, i32)> = sqlx::query_as(
+        "DELETE FROM post_timings WHERE user_id = $1 AND topic_id = ANY($2) \
+         RETURNING topic_id, post_number",
+    )
+    .bind(user_id)
+    .bind(topic_ids)
+    .fetch_all(&mut *conn)
+    .await?;
     sqlx::query("DELETE FROM topic_users WHERE user_id = $1 AND topic_id = ANY($2)")
         .bind(user_id)
         .bind(topic_ids)
         .execute(&mut *conn)
         .await?;
-    sqlx::query("UPDATE posts SET reads = reads - 1 WHERE topic_id = ANY($1)")
-        .bind(topic_ids)
+    // group_by(&:topic_id), one update per topic in the order the DELETE
+    // returned them.
+    let mut by_topic: Vec<(i32, Vec<i32>)> = Vec::new();
+    for (topic_id, post_number) in destroyed {
+        match by_topic.iter_mut().find(|(t, _)| *t == topic_id) {
+            Some((_, numbers)) => numbers.push(post_number),
+            None => by_topic.push((topic_id, vec![post_number])),
+        }
+    }
+    for (topic_id, numbers) in by_topic {
+        sqlx::query(
+            "UPDATE posts SET reads = reads - 1 \
+             WHERE deleted_at IS NULL AND topic_id = $1 AND post_number = ANY($2)",
+        )
+        .bind(topic_id)
+        .bind(&numbers)
         .execute(&mut *conn)
         .await?;
+    }
     // Topic.listable_topics: not messages (deleted ones are out of the
     // default scope).
     let listable: Option<chrono::NaiveDateTime> = sqlx::query_scalar(

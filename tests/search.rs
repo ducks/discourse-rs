@@ -255,7 +255,8 @@ async fn results_keep_each_topics_tags_and_solved_state() {
     assert_eq!(first["has_accepted_answer"], true);
     assert_eq!(second["has_accepted_answer"], false);
     assert_eq!(first["can_have_answer"], true);
-    assert!(second.get("can_have_answer").is_none());
+    // Always sent, false without the empty box (5ad3cbd2e3d).
+    assert_eq!(second["can_have_answer"], false);
 }
 
 #[tokio::test]

@@ -411,6 +411,8 @@ struct UserBadgeRow {
     created_at: NaiveDateTime,
     count: i64,
     post_id: Option<i32>,
+    /// `BOOL_OR(user_badges.is_favorite)`
+    is_favorite: Option<bool>,
 }
 
 /// The side-loaded roots a document accumulates while serializing badges
@@ -521,7 +523,9 @@ impl Users<'_> {
             let max = self.settings.get("max_favorite_badges")?.to_i();
             if max > 0 { max + 1 } else { 3 }
         };
-        let featured = self.featured_badges(user.id, rank_limit, &mut side).await?;
+        let featured = self
+            .featured_badges(user.id, rank_limit, false, &mut side)
+            .await?;
         out.insert("user_badges".into(), Value::Array(featured.clone()));
         if !side.badges.is_empty() {
             // UserCardSerializer's include_status reaches the badges'
@@ -1441,11 +1445,13 @@ impl Users<'_> {
 
     /// `User#featured_user_badges(limit)`: one row per badge with the grant
     /// count, by featured rank; each serialized (UserBadgeSerializer) with
-    /// its badge, badge type and users side-loaded.
+    /// its badge, badge type and users side-loaded. With `summary`,
+    /// UserSummarySerializer::BadgeSerializer's `is_favorite` too.
     async fn featured_badges(
         &mut self,
         user_id: i32,
         rank_limit: i64,
+        summary: bool,
         side: &mut SideLoads,
     ) -> Result<Vec<Value>, UsersError> {
         let rows: Vec<UserBadgeRow> = sqlx::query_as(
@@ -1453,7 +1459,8 @@ impl Users<'_> {
                     MAX(user_badges.user_id) AS user_id, MAX(user_badges.granted_at) AS granted_at, \
                     MAX(user_badges.granted_by_id) AS granted_by_id, \
                     MAX(user_badges.created_at) AS created_at, COUNT(*) AS count, \
-                    MAX(user_badges.post_id) AS post_id \
+                    MAX(user_badges.post_id) AS post_id, \
+                    BOOL_OR(user_badges.is_favorite) AS is_favorite \
              FROM user_badges \
              WHERE user_badges.user_id = $1 \
              AND (user_badges.badge_id IN (SELECT id FROM badges WHERE enabled)) \
@@ -1467,7 +1474,11 @@ impl Users<'_> {
         .await?;
         let mut out = Vec::new();
         for row in rows {
-            out.push(self.user_badge(&row, side).await?);
+            let mut ub = self.user_badge(&row, side).await?;
+            if summary && let Value::Object(map) = &mut ub {
+                map.insert("is_favorite".into(), json!(row.is_favorite));
+            }
+            out.push(ub);
         }
         Ok(out)
     }
@@ -1701,7 +1712,10 @@ impl Users<'_> {
         let most_replied_json = self.users_with_counts(&most_replied).await?;
 
         let badges = if self.settings.get("enable_badges")?.truthy() {
-            Some(self.featured_badges(user.id, MAX_BADGES, &mut side).await?)
+            Some(
+                self.featured_badges(user.id, MAX_BADGES, true, &mut side)
+                    .await?,
+            )
         } else {
             None
         };

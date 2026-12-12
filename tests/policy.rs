@@ -1328,7 +1328,7 @@ async fn the_builder_inserts_and_edits_policies() {
     );
     assert!(html.contains("value=\"weekly\">weekly</option>"), "{html}");
     assert!(
-        html.contains("name=\"accept\" type=\"text\" value=\"Accept Policy\""),
+        html.contains("name=\"accept\" type=\"text\" value=\"Accept policy\""),
         "{html}"
     );
     assert!(
