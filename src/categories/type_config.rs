@@ -7,7 +7,9 @@
 //!
 //! Ported for Discussion (nothing to configure), Ideas (topic voting's
 //! category setting: the voting toggle) and Support (solved's custom
-//! fields). Events (discourse-events' calendar settings) is refused.
+//! fields). Events (discourse-events' calendar settings) is refused, and
+//! so is configuring Documentation (its sidebar index), though removing
+//! it (the custom field turned off) is ported.
 
 use serde_json::{Map, Value, json};
 use sqlx::PgConnection;
@@ -23,16 +25,17 @@ pub(crate) fn parse(id: &str) -> Option<Type> {
 }
 
 /// `type_class.available_for?(guardian)`: a type whose plugin is off is
-/// for admins only.
+/// for admins only, and one that isn't `available?` for no one.
 pub(crate) fn available_for(
     r: &Registry<'_>,
     t: Type,
     guardian: &Guardian,
 ) -> Result<bool, AppError> {
-    Ok(match r.plugin(t)? {
+    let plugin_ok = match r.plugin(t)? {
         Some((_, enabled)) => enabled || guardian.is_admin(),
         None => true,
-    })
+    };
+    Ok(plugin_ok && r.visible(t)?)
 }
 
 /// `String#humanize` for a type id.
@@ -94,6 +97,7 @@ async fn enable_plugin(conn: &mut PgConnection, cx: &Cx<'_>, t: Type) -> Result<
         Type::Ideas => &["topic_voting_enabled"],
         Type::Support => &["solved_enabled"],
         Type::Events => &["discourse_events_enabled", "discourse_post_event_enabled"],
+        Type::Documentation => &["documentation_enabled"],
     };
     for name in names {
         match crate::site_setting_update::set(
@@ -205,6 +209,10 @@ pub(crate) async fn configure(
     if t == Type::Events {
         return Err(Unsupported("configuring a category as an Events category").into());
     }
+    if t == Type::Documentation {
+        // CategoryIndexManager / IndexSaver: the sidebar index tables.
+        return Err(Unsupported("configuring a category as a Documentation category").into());
+    }
     enable_plugin(conn, cx, t).await?;
     configure_site_settings(conn, cx, r, guardian, t, site_setting_values).await?;
     match t {
@@ -263,7 +271,7 @@ pub(crate) async fn configure(
             }
             crate::category_writes::write_custom_fields(&mut *conn, category_id, &fields).await?;
         }
-        Type::Discussion | Type::Events => {}
+        Type::Discussion | Type::Events | Type::Documentation => {}
     }
     log(conn, guardian, "configure_category_type", category_id, id).await?;
     Ok(Ok(()))
@@ -303,35 +311,28 @@ pub(crate) async fn unconfigure(
                 .execute(&mut *conn)
                 .await?;
         }
+        // custom_fields[enable_accepted_answers] = "false"; save!
         Type::Support => {
-            // custom_fields[enable_accepted_answers] = "false"; save!
-            let mut record = crate::category_writes::Record::load(&mut *conn, category_id)
-                .await?
-                .ok_or(Unsupported(
-                    "a category that vanished while unconfiguring it",
-                ))?;
-            let mut fields = record.custom_fields_loaded().clone();
-            fields.insert("enable_accepted_answers".into(), json!("false"));
-            record.set_custom_fields(fields);
-            match crate::category_writes::save(&mut *conn, cx, &mut record).await? {
-                crate::category_writes::Saved::Invalid(_) => {
-                    return Err(Unsupported(
-                        "a category failing its validations as Support is removed (save!)",
-                    )
-                    .into());
-                }
-                crate::category_writes::Saved::Done(_) => {}
-            }
-            crate::category_writes::after_commit(
-                &mut *conn,
+            save_custom_field(
+                conn,
                 cx,
                 category_id,
-                "category_updated",
-                Some(record.saved_changes.as_slice()),
-                true,
+                "enable_accepted_answers",
+                json!("false"),
             )
-            .await?;
-            record.run_deferred(&mut *conn).await?;
+            .await?
+        }
+        // custom_fields[CUSTOM_FIELD] = false; save!. Legacy indexes can be
+        // active without the type, so the field is written either way.
+        Type::Documentation => {
+            save_custom_field(
+                conn,
+                cx,
+                category_id,
+                crate::category_types::DOCUMENTATION_FIELD,
+                json!(false),
+            )
+            .await?
         }
         Type::Events => {
             return Err(Unsupported("removing the Events type from a category").into());
@@ -339,6 +340,45 @@ pub(crate) async fn unconfigure(
         Type::Discussion => {}
     }
     log(conn, guardian, "unconfigure_category_type", category_id, id).await?;
+    Ok(())
+}
+
+/// `category.custom_fields[name] = value; category.save!`, with the
+/// category's after-save effects.
+async fn save_custom_field(
+    conn: &mut PgConnection,
+    cx: &Cx<'_>,
+    category_id: i32,
+    name: &str,
+    value: Value,
+) -> Result<(), AppError> {
+    let mut record = crate::category_writes::Record::load(&mut *conn, category_id)
+        .await?
+        .ok_or(Unsupported(
+            "a category that vanished while unconfiguring it",
+        ))?;
+    let mut fields = record.custom_fields_loaded().clone();
+    fields.insert(name.into(), value);
+    record.set_custom_fields(fields);
+    match crate::category_writes::save(&mut *conn, cx, &mut record).await? {
+        crate::category_writes::Saved::Invalid(_) => {
+            return Err(Unsupported(
+                "a category failing its validations as its type is removed (save!)",
+            )
+            .into());
+        }
+        crate::category_writes::Saved::Done(_) => {}
+    }
+    crate::category_writes::after_commit(
+        &mut *conn,
+        cx,
+        category_id,
+        "category_updated",
+        Some(record.saved_changes.as_slice()),
+        true,
+    )
+    .await?;
+    record.run_deferred(&mut *conn).await?;
     Ok(())
 }
 

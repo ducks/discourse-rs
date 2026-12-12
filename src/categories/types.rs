@@ -1,9 +1,9 @@
 //! `Categories::TypeRegistry`: core's Discussion type and the types the
 //! bundled plugins register whether or not they are enabled (in load
 //! order: discourse-events' Events, discourse-solved's Support,
-//! discourse-topic-voting's Ideas), with each type's metadata
-//! (`Categories::Types::Base.metadata`) and its resolved configuration
-//! schema.
+//! discourse-topic-voting's Ideas, documentation's Documentation), with
+//! each type's metadata (`Categories::Types::Base.metadata`) and its
+//! resolved configuration schema.
 //!
 //! Configuring a category as a type is crate::category_type_config.
 
@@ -21,9 +21,20 @@ pub(crate) enum Type {
     Events,
     Support,
     Ideas,
+    Documentation,
 }
 
-pub(crate) const TYPES: [Type; 4] = [Type::Discussion, Type::Events, Type::Support, Type::Ideas];
+pub(crate) const TYPES: [Type; 5] = [
+    Type::Discussion,
+    Type::Events,
+    Type::Support,
+    Type::Ideas,
+    Type::Documentation,
+];
+
+/// documentation's `Categories::Types::Documentation::CUSTOM_FIELD`, a
+/// boolean custom field.
+pub(crate) const DOCUMENTATION_FIELD: &str = "doc_categories_documentation";
 
 /// One setting a type's schema configures.
 pub(crate) struct SiteSettingConfig {
@@ -106,6 +117,7 @@ impl Registry<'_> {
             Type::Events => "events",
             Type::Support => "support",
             Type::Ideas => "ideas",
+            Type::Documentation => "documentation",
         }
     }
 
@@ -115,6 +127,7 @@ impl Registry<'_> {
             Type::Events => "spiral_calendar",
             Type::Support => "person_raising_hand",
             Type::Ideas => "bulb",
+            Type::Documentation => "book",
         }
     }
 
@@ -125,6 +138,7 @@ impl Registry<'_> {
             Type::Events => "calendar-days",
             Type::Support => "circle-question",
             Type::Ideas => "lightbulb",
+            Type::Documentation => "book",
         }
     }
 
@@ -141,6 +155,21 @@ impl Registry<'_> {
             )),
             Type::Support => Some(("Solved", on("solved_enabled")?)),
             Type::Ideas => Some(("Topic Voting", on("topic_voting_enabled")?)),
+            Type::Documentation => Some(("Documentation", on("documentation_enabled")?)),
+        })
+    }
+
+    /// `plugin_enabled?`: true for a type that enables no plugin.
+    pub(crate) fn plugin_enabled(&self, t: Type) -> Result<bool, AppError> {
+        Ok(self.plugin(t)?.is_none_or(|(_, enabled)| enabled))
+    }
+
+    /// `visible?`, which every type here also answers for `available?`:
+    /// Documentation is behind its index editor upcoming change.
+    pub(crate) fn visible(&self, t: Type) -> Result<bool, AppError> {
+        Ok(match t {
+            Type::Documentation => self.cx.settings.get("documentation_index_editor")?.truthy(),
+            _ => true,
         })
     }
 
@@ -358,6 +387,41 @@ impl Registry<'_> {
                     ..Schema::default()
                 }
             }
+            Type::Documentation => Schema {
+                category_settings: vec![
+                    FieldConfig {
+                        show_on_create: Some(false),
+                        show_on_edit: Some(false),
+                        ..field(
+                            "doc_initial_index",
+                            Value::Null,
+                            "json",
+                            self.t("documentation.initial_sections"),
+                        )
+                    },
+                    FieldConfig {
+                        show_on_create: Some(false),
+                        show_on_edit: Some(false),
+                        ..field(
+                            "doc_include_topics",
+                            json!(false),
+                            "bool",
+                            self.t("documentation.include_topics"),
+                        )
+                    },
+                ],
+                category_custom_fields: vec![FieldConfig {
+                    show_on_create: Some(false),
+                    show_on_edit: Some(false),
+                    ..field(
+                        DOCUMENTATION_FIELD,
+                        json!(true),
+                        "bool",
+                        self.t("category_types.documentation.name"),
+                    )
+                }],
+                ..Schema::default()
+            },
         }))
     }
 
@@ -512,8 +576,9 @@ impl Registry<'_> {
         );
         out.insert("icon".into(), json!(Self::icon(t)));
         out.insert("svg_icon".into(), json!(Self::svg_icon(t)));
-        out.insert("available".into(), json!(true));
-        out.insert("visible".into(), json!(true));
+        let visible = self.visible(t)?;
+        out.insert("available".into(), json!(visible));
+        out.insert("visible".into(), json!(visible));
         out.insert(
             "configuration_schema".into(),
             self.resolved_schema(conn, t).await?,
@@ -521,7 +586,7 @@ impl Registry<'_> {
         if let Some((plugin, enabled)) = self.plugin(t)? {
             out.insert("required_plugin".into(), json!(plugin));
             // available_for?: a disabled plugin is for admins to enable.
-            let can_enable = !(!enabled && guardian.is_some_and(|g| !g.is_admin()));
+            let can_enable = !(!enabled && guardian.is_some_and(|g| !g.is_admin())) && visible;
             out.insert("can_enable_plugin".into(), json!(can_enable));
             if !can_enable {
                 let admin: Option<String> = sqlx::query_scalar(
@@ -545,7 +610,9 @@ impl Registry<'_> {
     ) -> Result<Value, AppError> {
         let mut out = Vec::new();
         for t in TYPES {
-            out.push(self.metadata(conn, t, Some(guardian)).await?);
+            if self.visible(t)? {
+                out.push(self.metadata(conn, t, Some(guardian)).await?);
+            }
         }
         Ok(Value::Array(out))
     }
@@ -592,6 +659,24 @@ impl Registry<'_> {
         } else {
             Vec::new()
         };
+        // `custom_fields[CUSTOM_FIELD] == true`: the boolean field's one
+        // row (several make an array) cast true.
+        let documentation: Vec<i32> =
+            if self.visible(Type::Documentation)? && self.plugin_enabled(Type::Documentation)? {
+                sqlx::query_scalar(
+                    "SELECT category_id FROM category_custom_fields \
+                     WHERE category_id = ANY($1) AND name = $2 \
+                     GROUP BY category_id \
+                     HAVING count(*) = 1 \
+                        AND bool_and(value IN ('1', 't', 'true', 'T', 'True', 'TRUE'))",
+                )
+                .bind(category_ids)
+                .bind(DOCUMENTATION_FIELD)
+                .fetch_all(&mut *conn)
+                .await?
+            } else {
+                Vec::new()
+            };
         let events = self.cx.settings.get("events_calendar_categories")?.to_s();
         let mut metadata: Vec<(Type, Value)> = Vec::new();
         let mut out = Vec::with_capacity(category_ids.len());
@@ -606,6 +691,7 @@ impl Registry<'_> {
                         .any(|id| id.trim().parse::<i32>() == Ok(*category_id)),
                     Type::Support => support.contains(category_id),
                     Type::Ideas => ideas.contains(category_id),
+                    Type::Documentation => documentation.contains(category_id),
                 };
                 if !matches {
                     continue;

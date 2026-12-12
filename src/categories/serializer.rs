@@ -40,6 +40,7 @@ const BOOLEAN_FIELDS: &[&str] = &[
     "only_post_voting_in_this_category",
     "sort_topics_by_event_start_date",
     "disable_topic_resorting",
+    "doc_categories_documentation",
 ];
 
 /// Whether a category custom field is registered as boolean.
