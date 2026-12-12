@@ -13,8 +13,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T21:25:30.077734",
-  "transaction_started_at": "2026-12-07T21:25:17.242257",
+  "started_at": "2026-12-11T22:45:20.652735",
+  "transaction_started_at": "2026-12-11T22:45:19.51316",
   "responses": [
     {
       "status": 422,
@@ -37,29 +37,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "pyXIlmaEPHEYroNrpdT8GCn/h6M=",
-            "created_at": "2026-12-07T21:25:23.797623",
-            "rotated_at": "2026-12-07T21:25:23.780957",
-            "updated_at": "2026-12-07T21:25:23.797623",
+            "auth_token": "isgTKIs3v8KbJIJHqYAUrfBgang=",
+            "created_at": "2026-12-11T22:45:20.002978",
+            "rotated_at": "2026-12-11T22:45:20.002007",
+            "updated_at": "2026-12-11T22:45:20.002978",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "pyXIlmaEPHEYroNrpdT8GCn/h6M=",
+            "prev_auth_token": "isgTKIs3v8KbJIJHqYAUrfBgang=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T21:25:30.125586",
+            "seen_at": "2026-12-11T22:45:20.662697",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "pyXIlmaEPHEYroNrpdT8GCn/h6M=",
-            "created_at": "2026-12-07T21:25:23.797623",
-            "rotated_at": "2026-12-07T21:25:23.780957",
-            "updated_at": "2026-12-07T21:25:23.797623",
+            "auth_token": "isgTKIs3v8KbJIJHqYAUrfBgang=",
+            "created_at": "2026-12-11T22:45:20.002978",
+            "rotated_at": "2026-12-11T22:45:20.002007",
+            "updated_at": "2026-12-11T22:45:20.002978",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "pyXIlmaEPHEYroNrpdT8GCn/h6M=",
+            "prev_auth_token": "isgTKIs3v8KbJIJHqYAUrfBgang=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -88,7 +88,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "71f413982484cf8df8d3b8dc982191cd5b3c34a97db9870c43f5a7463e4a37b0",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

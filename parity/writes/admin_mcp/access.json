@@ -72,8 +72,8 @@
       "path": "/admin/mcp/access.json"
     }
   ],
-  "started_at": "2026-12-07T19:49:59.882262",
-  "transaction_started_at": "2026-12-07T19:49:57.544288",
+  "started_at": "2026-12-11T21:43:30.504371",
+  "transaction_started_at": "2026-12-11T21:43:28.212544",
   "responses": [
     {
       "status": 200,
@@ -83,6 +83,8 @@
           "chat:read",
           "chat:write",
           "discourse-calendar:read",
+          "discourse-doc-categories:read_index",
+          "discourse-doc-categories:write_index",
           "discourse-reactions:write",
           "discourse-solved:write",
           "discourse-topic-voting:write",
@@ -485,6 +487,54 @@
             "available": true
           },
           {
+            "id": "tool:discourse_documentation_index_list_unindexed_topics",
+            "field_name": "primitive_tool_47a2e975bfd7ad9e",
+            "identifier": "discourse_documentation_index_list_unindexed_topics",
+            "kind": "tool",
+            "title": "List unindexed documentation topics",
+            "description": "Lists category topics that are missing from the saved documentation sidebar. Requires a site admin. Results are paginated starting at page 0.",
+            "provider": "documentation",
+            "risk": "read",
+            "required_scopes": [
+              "discourse-doc-categories:read_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
+            "id": "tool:discourse_documentation_index_patch",
+            "field_name": "primitive_tool_ae2741eb5bae1ec6",
+            "identifier": "discourse_documentation_index_patch",
+            "kind": "tool",
+            "title": "Edit documentation index",
+            "description": "Applies one change to a category's documentation sidebar. Add a section with optional topic links, move a section with its contents, append topic links, remove a section with its contents, or remove a topic link from a section. Use IDs from the read index tool. Adding a section without placement appends it at the top level. If the result includes a read_offset, use the read index tool with that offset to fetch the updated sidebar.",
+            "provider": "documentation",
+            "risk": "destructive",
+            "required_scopes": [
+              "discourse-doc-categories:write_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
+            "id": "tool:discourse_documentation_index_read",
+            "field_name": "primitive_tool_6e2bfe506ed195e1",
+            "identifier": "discourse_documentation_index_read",
+            "kind": "tool",
+            "title": "Read documentation index",
+            "description": "Reads the documentation sidebar for a category. Large indexes are returned as an ordered page of sections and links. If the result includes a next_offset, pass it as offset to continue.",
+            "provider": "documentation",
+            "risk": "read",
+            "required_scopes": [
+              "discourse-doc-categories:read_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_filter_topics",
             "field_name": "primitive_tool_0e686b5bde2f028b",
             "identifier": "discourse_filter_topics",
@@ -505,7 +555,7 @@
             "field_name": "primitive_tool_d13de2830c6214da",
             "identifier": "discourse_get_category",
             "kind": "tool",
-            "title": "Get category",
+            "title": "Get category settings",
             "description": "Reads category details needed for category management.",
             "provider": "core",
             "risk": "administration",
@@ -2045,6 +2095,8 @@
               "chat:read",
               "chat:write",
               "discourse-calendar:read",
+              "discourse-doc-categories:read_index",
+              "discourse-doc-categories:write_index",
               "discourse-reactions:write",
               "discourse-solved:write",
               "discourse-topic-voting:write",
@@ -2102,6 +2154,8 @@
           "chat:read",
           "chat:write",
           "discourse-calendar:read",
+          "discourse-doc-categories:read_index",
+          "discourse-doc-categories:write_index",
           "discourse-reactions:write",
           "discourse-solved:write",
           "discourse-topic-voting:write",
@@ -2504,6 +2558,54 @@
             "available": true
           },
           {
+            "id": "tool:discourse_documentation_index_list_unindexed_topics",
+            "field_name": "primitive_tool_47a2e975bfd7ad9e",
+            "identifier": "discourse_documentation_index_list_unindexed_topics",
+            "kind": "tool",
+            "title": "List unindexed documentation topics",
+            "description": "Lists category topics that are missing from the saved documentation sidebar. Requires a site admin. Results are paginated starting at page 0.",
+            "provider": "documentation",
+            "risk": "read",
+            "required_scopes": [
+              "discourse-doc-categories:read_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
+            "id": "tool:discourse_documentation_index_patch",
+            "field_name": "primitive_tool_ae2741eb5bae1ec6",
+            "identifier": "discourse_documentation_index_patch",
+            "kind": "tool",
+            "title": "Edit documentation index",
+            "description": "Applies one change to a category's documentation sidebar. Add a section with optional topic links, move a section with its contents, append topic links, remove a section with its contents, or remove a topic link from a section. Use IDs from the read index tool. Adding a section without placement appends it at the top level. If the result includes a read_offset, use the read index tool with that offset to fetch the updated sidebar.",
+            "provider": "documentation",
+            "risk": "destructive",
+            "required_scopes": [
+              "discourse-doc-categories:write_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
+            "id": "tool:discourse_documentation_index_read",
+            "field_name": "primitive_tool_6e2bfe506ed195e1",
+            "identifier": "discourse_documentation_index_read",
+            "kind": "tool",
+            "title": "Read documentation index",
+            "description": "Reads the documentation sidebar for a category. Large indexes are returned as an ordered page of sections and links. If the result includes a next_offset, pass it as offset to continue.",
+            "provider": "documentation",
+            "risk": "read",
+            "required_scopes": [
+              "discourse-doc-categories:read_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_filter_topics",
             "field_name": "primitive_tool_0e686b5bde2f028b",
             "identifier": "discourse_filter_topics",
@@ -2524,7 +2626,7 @@
             "field_name": "primitive_tool_d13de2830c6214da",
             "identifier": "discourse_get_category",
             "kind": "tool",
-            "title": "Get category",
+            "title": "Get category settings",
             "description": "Reads category details needed for category management.",
             "provider": "core",
             "risk": "administration",
@@ -4064,6 +4166,8 @@
               "chat:read",
               "chat:write",
               "discourse-calendar:read",
+              "discourse-doc-categories:read_index",
+              "discourse-doc-categories:write_index",
               "discourse-reactions:write",
               "discourse-solved:write",
               "discourse-topic-voting:write",
@@ -4168,6 +4272,8 @@
           "chat:read",
           "chat:write",
           "discourse-calendar:read",
+          "discourse-doc-categories:read_index",
+          "discourse-doc-categories:write_index",
           "discourse-reactions:write",
           "discourse-solved:write",
           "discourse-topic-voting:write",
@@ -4570,6 +4676,54 @@
             "available": true
           },
           {
+            "id": "tool:discourse_documentation_index_list_unindexed_topics",
+            "field_name": "primitive_tool_47a2e975bfd7ad9e",
+            "identifier": "discourse_documentation_index_list_unindexed_topics",
+            "kind": "tool",
+            "title": "List unindexed documentation topics",
+            "description": "Lists category topics that are missing from the saved documentation sidebar. Requires a site admin. Results are paginated starting at page 0.",
+            "provider": "documentation",
+            "risk": "read",
+            "required_scopes": [
+              "discourse-doc-categories:read_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
+            "id": "tool:discourse_documentation_index_patch",
+            "field_name": "primitive_tool_ae2741eb5bae1ec6",
+            "identifier": "discourse_documentation_index_patch",
+            "kind": "tool",
+            "title": "Edit documentation index",
+            "description": "Applies one change to a category's documentation sidebar. Add a section with optional topic links, move a section with its contents, append topic links, remove a section with its contents, or remove a topic link from a section. Use IDs from the read index tool. Adding a section without placement appends it at the top level. If the result includes a read_offset, use the read index tool with that offset to fetch the updated sidebar.",
+            "provider": "documentation",
+            "risk": "destructive",
+            "required_scopes": [
+              "discourse-doc-categories:write_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
+            "id": "tool:discourse_documentation_index_read",
+            "field_name": "primitive_tool_6e2bfe506ed195e1",
+            "identifier": "discourse_documentation_index_read",
+            "kind": "tool",
+            "title": "Read documentation index",
+            "description": "Reads the documentation sidebar for a category. Large indexes are returned as an ordered page of sections and links. If the result includes a next_offset, pass it as offset to continue.",
+            "provider": "documentation",
+            "risk": "read",
+            "required_scopes": [
+              "discourse-doc-categories:read_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_filter_topics",
             "field_name": "primitive_tool_0e686b5bde2f028b",
             "identifier": "discourse_filter_topics",
@@ -4590,7 +4744,7 @@
             "field_name": "primitive_tool_d13de2830c6214da",
             "identifier": "discourse_get_category",
             "kind": "tool",
-            "title": "Get category",
+            "title": "Get category settings",
             "description": "Reads category details needed for category management.",
             "provider": "core",
             "risk": "administration",
@@ -6144,6 +6298,8 @@
           "chat:read",
           "chat:write",
           "discourse-calendar:read",
+          "discourse-doc-categories:read_index",
+          "discourse-doc-categories:write_index",
           "discourse-reactions:write",
           "discourse-solved:write",
           "discourse-topic-voting:write",
@@ -6546,6 +6702,54 @@
             "available": true
           },
           {
+            "id": "tool:discourse_documentation_index_list_unindexed_topics",
+            "field_name": "primitive_tool_47a2e975bfd7ad9e",
+            "identifier": "discourse_documentation_index_list_unindexed_topics",
+            "kind": "tool",
+            "title": "List unindexed documentation topics",
+            "description": "Lists category topics that are missing from the saved documentation sidebar. Requires a site admin. Results are paginated starting at page 0.",
+            "provider": "documentation",
+            "risk": "read",
+            "required_scopes": [
+              "discourse-doc-categories:read_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
+            "id": "tool:discourse_documentation_index_patch",
+            "field_name": "primitive_tool_ae2741eb5bae1ec6",
+            "identifier": "discourse_documentation_index_patch",
+            "kind": "tool",
+            "title": "Edit documentation index",
+            "description": "Applies one change to a category's documentation sidebar. Add a section with optional topic links, move a section with its contents, append topic links, remove a section with its contents, or remove a topic link from a section. Use IDs from the read index tool. Adding a section without placement appends it at the top level. If the result includes a read_offset, use the read index tool with that offset to fetch the updated sidebar.",
+            "provider": "documentation",
+            "risk": "destructive",
+            "required_scopes": [
+              "discourse-doc-categories:write_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
+            "id": "tool:discourse_documentation_index_read",
+            "field_name": "primitive_tool_6e2bfe506ed195e1",
+            "identifier": "discourse_documentation_index_read",
+            "kind": "tool",
+            "title": "Read documentation index",
+            "description": "Reads the documentation sidebar for a category. Large indexes are returned as an ordered page of sections and links. If the result includes a next_offset, pass it as offset to continue.",
+            "provider": "documentation",
+            "risk": "read",
+            "required_scopes": [
+              "discourse-doc-categories:read_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_filter_topics",
             "field_name": "primitive_tool_0e686b5bde2f028b",
             "identifier": "discourse_filter_topics",
@@ -6566,7 +6770,7 @@
             "field_name": "primitive_tool_d13de2830c6214da",
             "identifier": "discourse_get_category",
             "kind": "tool",
-            "title": "Get category",
+            "title": "Get category settings",
             "description": "Reads category details needed for category management.",
             "provider": "core",
             "risk": "administration",
@@ -8117,18 +8321,18 @@
     "mcp_group_scopes": {
       "inserted": [
         {
-          "id": 40,
+          "id": 42,
           "scope": "mcp:content:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:00.213829",
-          "updated_at": "2026-12-07T19:50:00.213829"
+          "created_at": "2026-12-11T21:43:30.722277",
+          "updated_at": "2026-12-11T21:43:30.722277"
         },
         {
-          "id": 41,
+          "id": 43,
           "scope": "mcp:profile:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:00.216441",
-          "updated_at": "2026-12-07T19:50:00.216441"
+          "created_at": "2026-12-11T21:43:30.724415",
+          "updated_at": "2026-12-11T21:43:30.724415"
         }
       ],
       "deleted": [],
@@ -8144,29 +8348,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "6XlrVZfmYopZLvv6odQqJPtIKNE=",
-            "created_at": "2026-12-07T19:49:58.689453",
-            "rotated_at": "2026-12-07T19:49:58.6854",
-            "updated_at": "2026-12-07T19:49:58.689453",
+            "auth_token": "GHflkOJAirNqTg6YTtp87kx7eBY=",
+            "created_at": "2026-12-11T21:43:29.253833",
+            "rotated_at": "2026-12-11T21:43:29.247753",
+            "updated_at": "2026-12-11T21:43:29.253833",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "6XlrVZfmYopZLvv6odQqJPtIKNE=",
+            "prev_auth_token": "GHflkOJAirNqTg6YTtp87kx7eBY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T19:49:59.891542",
+            "seen_at": "2026-12-11T21:43:30.532269",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "6XlrVZfmYopZLvv6odQqJPtIKNE=",
-            "created_at": "2026-12-07T19:49:58.689453",
-            "rotated_at": "2026-12-07T19:49:58.6854",
-            "updated_at": "2026-12-07T19:49:58.689453",
+            "auth_token": "GHflkOJAirNqTg6YTtp87kx7eBY=",
+            "created_at": "2026-12-11T21:43:29.253833",
+            "rotated_at": "2026-12-11T21:43:29.247753",
+            "updated_at": "2026-12-11T21:43:29.253833",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "6XlrVZfmYopZLvv6odQqJPtIKNE=",
+            "prev_auth_token": "GHflkOJAirNqTg6YTtp87kx7eBY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -8177,7 +8381,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 23,
           "context": null,
@@ -8187,32 +8391,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T19:49:59.944774",
+          "created_at": "2026-12-11T21:43:30.575871",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T19:49:59.944774",
-          "category_id": null,
-          "custom_type": "mcp_access_rule_updated",
-          "reviewable_id": null,
-          "acting_user_id": 1,
-          "previous_value": null,
-          "target_user_id": null
-        },
-        {
-          "id": 76,
-          "email": null,
-          "action": 23,
-          "context": null,
-          "details": "group_id: 11\nscopes: [\"mcp:content:write\", \"mcp:profile:read\"]",
-          "post_id": null,
-          "subject": null,
-          "topic_id": null,
-          "new_value": null,
-          "admin_only": true,
-          "created_at": "2026-12-07T19:50:00.044834",
-          "expires_at": null,
-          "ip_address": null,
-          "updated_at": "2026-12-07T19:50:00.044834",
+          "updated_at": "2026-12-11T21:43:30.575871",
           "category_id": null,
           "custom_type": "mcp_access_rule_updated",
           "reviewable_id": null,
@@ -8231,12 +8413,12 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T19:50:00.170535",
+          "created_at": "2026-12-11T21:43:30.617363",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T19:50:00.170535",
+          "updated_at": "2026-12-11T21:43:30.617363",
           "category_id": null,
-          "custom_type": "mcp_access_rule_deleted",
+          "custom_type": "mcp_access_rule_updated",
           "reviewable_id": null,
           "acting_user_id": 1,
           "previous_value": null,
@@ -8247,16 +8429,38 @@
           "email": null,
           "action": 23,
           "context": null,
+          "details": "group_id: 11\nscopes: [\"mcp:content:write\", \"mcp:profile:read\"]",
+          "post_id": null,
+          "subject": null,
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2026-12-11T21:43:30.684762",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-11T21:43:30.684762",
+          "category_id": null,
+          "custom_type": "mcp_access_rule_deleted",
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        },
+        {
+          "id": 79,
+          "email": null,
+          "action": 23,
+          "context": null,
           "details": "group_id: 1\nscopes: [\"mcp:content:read\", \"mcp:profile:read\"]",
           "post_id": null,
           "subject": null,
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T19:50:00.217635",
+          "created_at": "2026-12-11T21:43:30.725498",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T19:50:00.217635",
+          "updated_at": "2026-12-11T21:43:30.725498",
           "category_id": null,
           "custom_type": "mcp_access_rule_updated",
           "reviewable_id": null,
@@ -8272,11 +8476,11 @@
   "jobs": [],
   "next_ids": {
     "mcp_group_scopes": 1,
-    "user_histories": 75
+    "user_histories": 76
   },
   "recorded_from": {
     "case": "16b6206591365425c2d30afe6d519bae7e416ebac721bc0e47a2a11b61b14111",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

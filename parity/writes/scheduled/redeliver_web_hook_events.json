@@ -2,8 +2,8 @@
   "name": "redeliver_web_hook_events",
   "user": "admin",
   "requests": [],
-  "started_at": "2026-12-07T22:01:29.726668",
-  "transaction_started_at": "2026-12-07T22:01:28.098613",
+  "started_at": "2026-12-11T23:07:43.178323",
+  "transaction_started_at": "2026-12-11T23:07:41.82662",
   "responses": [],
   "changes": {
     "redelivering_webhook_events": {
@@ -41,12 +41,12 @@
             "status": 200,
             "headers": "{\"Accept\":\"*/*\"}",
             "payload": "{\"post\":{\"id\":4}}",
-            "duration": 41,
+            "duration": 18,
             "created_at": "2026-10-03T12:00:00",
-            "updated_at": "2026-12-07T22:01:29.782076",
+            "updated_at": "2026-12-11T23:07:43.207048",
             "web_hook_id": 9001,
             "response_body": "thanks",
-            "response_headers": "{\"user-agent\":\"Discourse/2026.12.0-latest-47fd0174223cfdbc256f119aecc260957e3a3390; +https://www.discourse.org/\",\"connection\":\"close\",\"content-length\":\"6\",\"content-type\":\"text/plain\"}"
+            "response_headers": "{\"user-agent\":\"Discourse/2026.12.0-latest-b1d5c67eba888e3345b71af67caf73be31c045eb; +https://www.discourse.org/\",\"connection\":\"close\",\"content-length\":\"6\",\"content-type\":\"text/plain\"}"
           }
         }
       ]
@@ -75,7 +75,7 @@
             "secret": "",
             "status": 1,
             "created_at": "2026-10-01T10:00:00",
-            "updated_at": "2026-12-07T22:01:29.786639",
+            "updated_at": "2026-12-11T23:07:43.210916",
             "payload_url": "http://fixtures.localhost:8099/hook",
             "content_type": 1,
             "wildcard_web_hook": false,
@@ -116,7 +116,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "905301a0ed1bb021dbd2c9450053d425e8f90fb3de44a080da724e85de5e5120",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

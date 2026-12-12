@@ -15,8 +15,8 @@
       "path": "/session/current.json"
     }
   ],
-  "started_at": "2026-12-07T20:53:49.365651",
-  "transaction_started_at": "2026-12-07T20:53:48.519742",
+  "started_at": "2026-12-11T22:33:00.912595",
+  "transaction_started_at": "2026-12-11T22:32:59.704522",
   "responses": [
     {
       "status": 200,
@@ -24,12 +24,12 @@
         "notifications": [
           {
             "fancy_title": "Parity fixture: PM user1 to user0",
-            "id": 20,
+            "id": 22,
             "user_id": 2,
             "notification_type": 6,
             "read": false,
             "high_priority": true,
-            "created_at": "2026-12-07T19:35:08.253Z",
+            "created_at": "2026-12-11T21:29:21.972Z",
             "post_number": 1,
             "topic_id": 42,
             "slug": "parity-fixture-pm-user1-to-user0",
@@ -44,12 +44,12 @@
             }
           },
           {
-            "id": 32,
+            "id": 34,
             "user_id": 2,
             "notification_type": 12,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-12-07T19:35:26.781Z",
+            "created_at": "2026-12-11T21:29:39.140Z",
             "post_number": null,
             "topic_id": null,
             "slug": null,
@@ -62,12 +62,12 @@
             }
           },
           {
-            "id": 31,
+            "id": 33,
             "user_id": 2,
             "notification_type": 12,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-12-07T19:35:26.656Z",
+            "created_at": "2026-12-11T21:29:39.025Z",
             "post_number": null,
             "topic_id": null,
             "slug": null,
@@ -80,12 +80,12 @@
             }
           },
           {
-            "id": 29,
+            "id": 31,
             "user_id": 2,
             "notification_type": 12,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-12-07T19:35:26.588Z",
+            "created_at": "2026-12-11T21:29:38.967Z",
             "post_number": null,
             "topic_id": null,
             "slug": null,
@@ -99,12 +99,12 @@
           },
           {
             "fancy_title": "Parity fixture: replies and posters",
-            "id": 19,
+            "id": 21,
             "user_id": 2,
             "notification_type": 2,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-12-07T19:35:02.284Z",
+            "created_at": "2026-12-11T21:29:16.438Z",
             "post_number": 2,
             "topic_id": 35,
             "slug": "parity-fixture-replies-and-posters",
@@ -119,12 +119,12 @@
             }
           },
           {
-            "id": 6,
+            "id": 8,
             "user_id": 2,
             "notification_type": 12,
             "read": false,
             "high_priority": false,
-            "created_at": "2026-12-07T19:34:22.979Z",
+            "created_at": "2026-12-11T21:28:56.204Z",
             "post_number": null,
             "topic_id": null,
             "slug": null,
@@ -436,29 +436,29 @@
             "seen_at": null,
             "user_id": 2,
             "client_ip": "127.0.0.1",
-            "auth_token": "x6fB9gKHunNl5SNvEz1O+Iju874=",
-            "created_at": "2026-12-07T20:53:48.867719",
-            "rotated_at": "2026-12-07T20:53:48.866793",
-            "updated_at": "2026-12-07T20:53:48.867719",
+            "auth_token": "AvExiodmIVK7MQKX87iMmACCm0c=",
+            "created_at": "2026-12-11T22:33:00.226542",
+            "rotated_at": "2026-12-11T22:33:00.225048",
+            "updated_at": "2026-12-11T22:33:00.226542",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "x6fB9gKHunNl5SNvEz1O+Iju874=",
+            "prev_auth_token": "AvExiodmIVK7MQKX87iMmACCm0c=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:53:49.373698",
+            "seen_at": "2026-12-11T22:33:00.92459",
             "user_id": 2,
             "client_ip": "127.0.0.1",
-            "auth_token": "x6fB9gKHunNl5SNvEz1O+Iju874=",
-            "created_at": "2026-12-07T20:53:48.867719",
-            "rotated_at": "2026-12-07T20:53:48.866793",
-            "updated_at": "2026-12-07T20:53:48.867719",
+            "auth_token": "AvExiodmIVK7MQKX87iMmACCm0c=",
+            "created_at": "2026-12-11T22:33:00.226542",
+            "rotated_at": "2026-12-11T22:33:00.225048",
+            "updated_at": "2026-12-11T22:33:00.226542",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "x6fB9gKHunNl5SNvEz1O+Iju874=",
+            "prev_auth_token": "AvExiodmIVK7MQKX87iMmACCm0c=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -474,7 +474,7 @@
   ],
   "recorded_from": {
     "case": "74039c3b0ac647fd91d688de0c3485882a4f3ddbf8f54a89474929d0033092b8",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

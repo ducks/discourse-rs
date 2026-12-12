@@ -18,8 +18,8 @@
       "path": "/session/current.json"
     }
   ],
-  "started_at": "2026-12-07T20:02:24.165344",
-  "transaction_started_at": "2026-12-07T20:02:23.069428",
+  "started_at": "2026-12-11T21:49:57.18589",
+  "transaction_started_at": "2026-12-11T21:49:56.291954",
   "responses": [
     {
       "status": 200,
@@ -353,29 +353,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "6rTNRWVydN05BCil21k8+iP+VSA=",
-            "created_at": "2026-12-07T20:02:23.395174",
-            "rotated_at": "2026-12-07T20:02:23.394386",
-            "updated_at": "2026-12-07T20:02:23.395174",
+            "auth_token": "dgqWQ4L3O1uFU4JaDuLmTYAjMQQ=",
+            "created_at": "2026-12-11T21:49:56.621088",
+            "rotated_at": "2026-12-11T21:49:56.620275",
+            "updated_at": "2026-12-11T21:49:56.621088",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "6rTNRWVydN05BCil21k8+iP+VSA=",
+            "prev_auth_token": "dgqWQ4L3O1uFU4JaDuLmTYAjMQQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:02:24.172293",
+            "seen_at": "2026-12-11T21:49:57.201848",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "6rTNRWVydN05BCil21k8+iP+VSA=",
-            "created_at": "2026-12-07T20:02:23.395174",
-            "rotated_at": "2026-12-07T20:02:23.394386",
-            "updated_at": "2026-12-07T20:02:24.199261",
+            "auth_token": "dgqWQ4L3O1uFU4JaDuLmTYAjMQQ=",
+            "created_at": "2026-12-11T21:49:56.621088",
+            "rotated_at": "2026-12-11T21:49:56.620275",
+            "updated_at": "2026-12-11T21:49:57.271795",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "6rTNRWVydN05BCil21k8+iP+VSA=",
+            "prev_auth_token": "dgqWQ4L3O1uFU4JaDuLmTYAjMQQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -386,7 +386,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 19,
           "context": null,
@@ -396,10 +396,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T20:02:24.177257",
+          "created_at": "2026-12-11T21:49:57.218788",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T20:02:24.177257",
+          "updated_at": "2026-12-11T21:49:57.218788",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -408,7 +408,7 @@
           "target_user_id": 3
         },
         {
-          "id": 76,
+          "id": 77,
           "email": null,
           "action": 121,
           "context": null,
@@ -418,10 +418,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T20:02:24.204583",
+          "created_at": "2026-12-11T21:49:57.284887",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T20:02:24.204583",
+          "updated_at": "2026-12-11T21:49:57.284887",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -441,11 +441,11 @@
     ]
   ],
   "next_ids": {
-    "user_histories": 75
+    "user_histories": 76
   },
   "recorded_from": {
     "case": "eec32a69a8eebc0fda3e3dbb492e84e73cfe3aeabc484f7be5d5036b5a29fb9a",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

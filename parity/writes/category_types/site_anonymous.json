@@ -8,8 +8,8 @@
       "params": {}
     }
   ],
-  "started_at": "2026-12-07T20:18:58.964456",
-  "transaction_started_at": "2026-12-07T20:18:58.34126",
+  "started_at": "2026-12-11T21:58:51.285159",
+  "transaction_started_at": "2026-12-11T21:58:50.659151",
   "responses": [
     {
       "status": 200,
@@ -554,6 +554,7 @@
               "empty_box_on_unsolved": null,
               "enable_shared_issues": null,
               "enable_topic_voting": null,
+              "doc_categories_documentation": null,
               "enable_accepted_answers": "true"
             },
             "allow_global_tags": false,
@@ -780,6 +781,7 @@
               "empty_box_on_unsolved": null,
               "enable_shared_issues": null,
               "enable_topic_voting": null,
+              "doc_categories_documentation": null,
               "has_chat_enabled": true
             },
             "allow_global_tags": false,
@@ -1026,7 +1028,8 @@
               "notify_on_staff_accept_solved": null,
               "empty_box_on_unsolved": null,
               "enable_shared_issues": null,
-              "enable_topic_voting": null
+              "enable_topic_voting": null,
+              "doc_categories_documentation": null
             },
             "allow_global_tags": false,
             "read_only_banner": null,
@@ -1233,7 +1236,9 @@
               "text-post-process",
               "upload-protocol",
               "watched-words",
-              "chat-html-inline"
+              "chat-html-inline",
+              "discourse-math",
+              "math"
             ],
             "limited_pretty_text_markdown_rules": [
               "autolink",
@@ -1413,7 +1418,8 @@
           "enable_main_outlet_grid_layout_change",
           "enable_new_checkbox_style",
           "floating_dismiss_topics_on_mobile",
-          "modernize_foundation_theme"
+          "modernize_foundation_theme",
+          "user_profile_redesign"
         ],
         "access_control": {
           "mandatory_acl": {
@@ -1485,7 +1491,7 @@
   ],
   "recorded_from": {
     "case": "7b9d939abfbef323c6a1fa27ee83f5713a3ff31a70aa2947d6fdfaa6ac04111e",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

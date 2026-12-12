@@ -14,8 +14,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T19:42:21.455493",
-  "transaction_started_at": "2026-12-07T19:42:20.470052",
+  "started_at": "2026-12-11T21:38:19.922919",
+  "transaction_started_at": "2026-12-11T21:38:19.069716",
   "responses": [
     {
       "status": 200,
@@ -45,7 +45,7 @@
                 "height": 851
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.477Z"
+              "status_changed_at": "2026-12-11T21:28:55.201Z"
             },
             "plugin": "Boards",
             "depends_on": [],
@@ -73,7 +73,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.478Z"
+              "status_changed_at": "2026-12-11T21:28:55.203Z"
             },
             "plugin": "Chat",
             "depends_on": [],
@@ -87,9 +87,9 @@
             "setting": "chat_thread_improvements",
             "humanized_name": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
-            "value": false,
+            "value": true,
             "upcoming_change": {
-              "status": "alpha",
+              "status": "beta",
               "learn_more_url": "https://meta.discourse.org/t/-/417837",
               "group_setting": null,
               "impact_type": "feature",
@@ -100,8 +100,8 @@
               "body_class": null,
               "permanent_warning": true,
               "hide_settings": null,
-              "enabled_for": "no_one",
-              "status_changed_at": "2026-12-07T19:34:09.480Z"
+              "enabled_for": "everyone",
+              "status_changed_at": "2026-12-11T21:28:55.246Z"
             },
             "plugin": "Chat",
             "depends_on": [],
@@ -127,7 +127,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.482Z"
+              "status_changed_at": "2026-12-11T21:28:55.249Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -155,7 +155,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-12-07T19:34:09.484Z"
+              "status_changed_at": "2026-12-11T21:28:55.252Z"
             },
             "plugin": "Rewind",
             "depends_on": [],
@@ -164,6 +164,35 @@
             "depends_on_met": true,
             "overriding_defaults": false,
             "groups": "logged_in_users"
+          },
+          {
+            "setting": "documentation_index_editor",
+            "humanized_name": "Documentation index editor",
+            "description": "Enable the visual index editor for documentation categories. Allows building sidebar indexes directly instead of using a topic.",
+            "value": true,
+            "upcoming_change": {
+              "status": "beta",
+              "learn_more_url": "https://meta.discourse.org/t/-/415945",
+              "requires_plugin_enabled": false,
+              "group_setting": null,
+              "impact_type": "feature",
+              "impact_role": "admins",
+              "allow_enabled_for": [
+                "everyone"
+              ],
+              "body_class": null,
+              "permanent_warning": true,
+              "hide_settings": null,
+              "enabled_for": "everyone",
+              "status_changed_at": "2026-12-11T21:28:55.254Z"
+            },
+            "plugin": "Documentation",
+            "depends_on": [],
+            "depends_on_humanized_names": [],
+            "dependents": [],
+            "depends_on_met": true,
+            "overriding_defaults": false,
+            "groups": null
           },
           {
             "setting": "enable_category_hashtag_cards",
@@ -181,7 +210,32 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-12-07T19:34:09.488Z"
+              "status_changed_at": "2026-12-11T21:28:55.264Z"
+            },
+            "depends_on": [],
+            "depends_on_humanized_names": [],
+            "dependents": [],
+            "depends_on_met": true,
+            "overriding_defaults": false,
+            "groups": null
+          },
+          {
+            "setting": "enable_composer_picker_and_rich_chat",
+            "humanized_name": "Enable composer picker and rich chat",
+            "description": "Let members write chat messages in the rich text editor, with an optional formatting bar, and combine the emoji and GIF pickers into one tabbed popover on the post and chat composers.",
+            "value": false,
+            "upcoming_change": {
+              "status": "experimental",
+              "learn_more_url": "https://meta.discourse.org/t/-/415332",
+              "group_setting": null,
+              "impact_type": "feature",
+              "impact_role": "all_members",
+              "allow_enabled_for": null,
+              "body_class": null,
+              "permanent_warning": true,
+              "hide_settings": null,
+              "enabled_for": "no_one",
+              "status_changed_at": "2026-12-11T21:28:55.268Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -211,7 +265,7 @@
                 "height": 1544
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.489Z"
+              "status_changed_at": "2026-12-11T21:28:55.271Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -236,7 +290,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-12-07T19:34:09.491Z"
+              "status_changed_at": "2026-12-11T21:28:55.273Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -262,7 +316,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.493Z"
+              "status_changed_at": "2026-12-11T21:28:55.275Z"
             },
             "plugin": "Reactions",
             "depends_on": [],
@@ -296,7 +350,7 @@
                 "height": 687
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.494Z"
+              "status_changed_at": "2026-12-11T21:28:55.276Z"
             },
             "plugin": "Workflows",
             "depends_on": [],
@@ -323,7 +377,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.496Z"
+              "status_changed_at": "2026-12-11T21:28:55.277Z"
             },
             "plugin": "Events",
             "depends_on": [],
@@ -351,7 +405,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.497Z"
+              "status_changed_at": "2026-12-11T21:28:55.280Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -377,7 +431,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.502Z"
+              "status_changed_at": "2026-12-11T21:28:55.283Z"
             },
             "plugin": "Topic Voting",
             "depends_on": [],
@@ -393,7 +447,7 @@
             "description": "Enables a redesigned invite flow that lets admins invite someone directly as an admin. The invitee becomes a moderator on signup and an admin once the inviter confirms via email.",
             "value": true,
             "upcoming_change": {
-              "status": "stable",
+              "status": "permanent",
               "learn_more_url": "https://meta.discourse.org/t/-/407727",
               "group_setting": null,
               "impact_type": "feature",
@@ -408,7 +462,7 @@
                 "height": 410
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.506Z"
+              "status_changed_at": "2026-12-11T21:28:55.288Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -440,7 +494,7 @@
                 "height": 730
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.508Z"
+              "status_changed_at": "2026-12-11T21:28:55.291Z"
             },
             "depends_on": [
               "enable_local_logins",
@@ -473,7 +527,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.510Z"
+              "status_changed_at": "2026-12-11T21:28:55.292Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -500,7 +554,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.512Z"
+              "status_changed_at": "2026-12-11T21:28:55.294Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -530,7 +584,7 @@
                 "height": 396
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.515Z"
+              "status_changed_at": "2026-12-11T21:28:55.296Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -557,7 +611,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.517Z"
+              "status_changed_at": "2026-12-11T21:28:55.297Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -584,7 +638,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.521Z"
+              "status_changed_at": "2026-12-11T21:28:55.299Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -614,7 +668,7 @@
                 "height": 132
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.562Z"
+              "status_changed_at": "2026-12-11T21:28:55.300Z"
             },
             "plugin": "Reactions",
             "depends_on": [],
@@ -640,7 +694,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.564Z"
+              "status_changed_at": "2026-12-11T21:28:55.302Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -670,7 +724,7 @@
                 "height": 653
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.566Z"
+              "status_changed_at": "2026-12-11T21:28:55.304Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -701,7 +755,7 @@
                 "height": 467
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.567Z"
+              "status_changed_at": "2026-12-11T21:28:55.305Z"
             },
             "plugin": "Solved",
             "depends_on": [],
@@ -732,7 +786,7 @@
                 "height": 436
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.569Z"
+              "status_changed_at": "2026-12-11T21:28:55.307Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -762,7 +816,7 @@
                 "height": 442
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.571Z"
+              "status_changed_at": "2026-12-11T21:28:55.308Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -787,7 +841,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-12-07T19:34:09.573Z"
+              "status_changed_at": "2026-12-11T21:28:55.310Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -817,7 +871,7 @@
                 "height": 1077
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.575Z"
+              "status_changed_at": "2026-12-11T21:28:55.312Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -844,7 +898,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.577Z"
+              "status_changed_at": "2026-12-11T21:28:55.314Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -871,7 +925,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-12-07T19:34:09.578Z"
+              "status_changed_at": "2026-12-11T21:28:55.316Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -902,7 +956,7 @@
                 "height": 407
               },
               "enabled_for": "no_one",
-              "status_changed_at": "2026-12-07T19:34:09.580Z"
+              "status_changed_at": "2026-12-11T21:28:55.318Z"
             },
             "plugin": "Live",
             "depends_on": [],
@@ -945,7 +999,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-12-07T19:34:09.582Z"
+              "status_changed_at": "2026-12-11T21:28:55.319Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -972,7 +1026,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.584Z"
+              "status_changed_at": "2026-12-11T21:28:55.321Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -997,7 +1051,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-12-07T19:34:09.586Z"
+              "status_changed_at": "2026-12-11T21:28:55.323Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1012,14 +1066,12 @@
             "description": "Replaces the special Uncategorized category with a standard category of the same name, and migrates all topics over to it.",
             "value": true,
             "upcoming_change": {
-              "status": "stable",
+              "status": "permanent",
               "learn_more_url": "https://meta.discourse.org/t/-/406373",
               "group_setting": null,
               "impact_type": "other",
               "impact_role": "all_members",
-              "allow_enabled_for": [
-                "everyone"
-              ],
+              "allow_enabled_for": null,
               "body_class": null,
               "permanent_warning": true,
               "hide_settings": [
@@ -1027,7 +1079,7 @@
                 "suppress_uncategorized_badge"
               ],
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.587Z"
+              "status_changed_at": "2026-12-11T21:28:55.681Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1042,7 +1094,7 @@
             "description": "This change renames the FAQ page to Guidelines. The FAQ page will still be available at /faq. The <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=faq_url\" data-setting-name=\"faq_url\" data-setting-area=\"legal\" data-setting-category=\"legal\">FAQ URL</a> setting works as before.",
             "value": true,
             "upcoming_change": {
-              "status": "stable",
+              "status": "permanent",
               "learn_more_url": "https://meta.discourse.org/t/-/395099",
               "group_setting": null,
               "impact_type": "feature",
@@ -1052,7 +1104,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.590Z"
+              "status_changed_at": "2026-12-11T21:28:55.683Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1077,7 +1129,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.591Z"
+              "status_changed_at": "2026-12-11T21:28:55.685Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1102,7 +1154,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.593Z"
+              "status_changed_at": "2026-12-11T21:28:55.686Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1127,7 +1179,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-12-07T19:34:09.594Z"
+              "status_changed_at": "2026-12-11T21:28:55.688Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1154,7 +1206,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "no_one",
-              "status_changed_at": "2026-12-07T19:34:09.598Z"
+              "status_changed_at": "2026-12-11T21:28:55.691Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1194,7 +1246,7 @@
                 "height": 851
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.477Z"
+              "status_changed_at": "2026-12-11T21:28:55.201Z"
             },
             "plugin": "Boards",
             "depends_on": [],
@@ -1202,6 +1254,63 @@
             "dependents": [
               "boards_manage_board_allowed_groups"
             ],
+            "depends_on_met": true,
+            "overriding_defaults": false,
+            "groups": null
+          },
+          {
+            "setting": "chat_thread_improvements",
+            "humanized_name": "Chat thread improvements",
+            "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
+            "value": true,
+            "upcoming_change": {
+              "status": "beta",
+              "learn_more_url": "https://meta.discourse.org/t/-/417837",
+              "group_setting": null,
+              "impact_type": "feature",
+              "impact_role": "all_members",
+              "allow_enabled_for": [
+                "everyone"
+              ],
+              "body_class": null,
+              "permanent_warning": true,
+              "hide_settings": null,
+              "enabled_for": "everyone",
+              "status_changed_at": "2026-12-11T21:28:55.246Z"
+            },
+            "plugin": "Chat",
+            "depends_on": [],
+            "depends_on_humanized_names": [],
+            "dependents": [],
+            "depends_on_met": true,
+            "overriding_defaults": false,
+            "groups": null
+          },
+          {
+            "setting": "documentation_index_editor",
+            "humanized_name": "Documentation index editor",
+            "description": "Enable the visual index editor for documentation categories. Allows building sidebar indexes directly instead of using a topic.",
+            "value": true,
+            "upcoming_change": {
+              "status": "beta",
+              "learn_more_url": "https://meta.discourse.org/t/-/415945",
+              "requires_plugin_enabled": false,
+              "group_setting": null,
+              "impact_type": "feature",
+              "impact_role": "admins",
+              "allow_enabled_for": [
+                "everyone"
+              ],
+              "body_class": null,
+              "permanent_warning": true,
+              "hide_settings": null,
+              "enabled_for": "everyone",
+              "status_changed_at": "2026-12-11T21:28:55.254Z"
+            },
+            "plugin": "Documentation",
+            "depends_on": [],
+            "depends_on_humanized_names": [],
+            "dependents": [],
             "depends_on_met": true,
             "overriding_defaults": false,
             "groups": null
@@ -1227,7 +1336,7 @@
                 "height": 1544
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.489Z"
+              "status_changed_at": "2026-12-11T21:28:55.271Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1260,7 +1369,7 @@
                 "height": 687
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.494Z"
+              "status_changed_at": "2026-12-11T21:28:55.276Z"
             },
             "plugin": "Workflows",
             "depends_on": [],
@@ -1288,37 +1397,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.497Z"
-            },
-            "depends_on": [],
-            "depends_on_humanized_names": [],
-            "dependents": [],
-            "depends_on_met": true,
-            "overriding_defaults": false,
-            "groups": null
-          },
-          {
-            "setting": "enable_invite_modal_with_roles",
-            "humanized_name": "Enable invite modal with roles",
-            "description": "Enables a redesigned invite flow that lets admins invite someone directly as an admin. The invitee becomes a moderator on signup and an admin once the inviter confirms via email.",
-            "value": true,
-            "upcoming_change": {
-              "status": "stable",
-              "learn_more_url": "https://meta.discourse.org/t/-/407727",
-              "group_setting": null,
-              "impact_type": "feature",
-              "impact_role": "admins",
-              "allow_enabled_for": null,
-              "body_class": null,
-              "permanent_warning": true,
-              "hide_settings": null,
-              "image": {
-                "url": "http://localhost:3042/images/upcoming_changes/enable_invite_modal_with_roles.png",
-                "width": 700,
-                "height": 410
-              },
-              "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.506Z"
+              "status_changed_at": "2026-12-11T21:28:55.280Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1350,7 +1429,7 @@
                 "height": 730
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.508Z"
+              "status_changed_at": "2026-12-11T21:28:55.291Z"
             },
             "depends_on": [
               "enable_local_logins",
@@ -1383,7 +1462,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.510Z"
+              "status_changed_at": "2026-12-11T21:28:55.292Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1410,7 +1489,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.512Z"
+              "status_changed_at": "2026-12-11T21:28:55.294Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1437,7 +1516,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.517Z"
+              "status_changed_at": "2026-12-11T21:28:55.297Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1462,7 +1541,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.564Z"
+              "status_changed_at": "2026-12-11T21:28:55.302Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1492,7 +1571,7 @@
                 "height": 436
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.569Z"
+              "status_changed_at": "2026-12-11T21:28:55.307Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1522,7 +1601,7 @@
                 "height": 442
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.571Z"
+              "status_changed_at": "2026-12-11T21:28:55.308Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1549,7 +1628,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.577Z"
+              "status_changed_at": "2026-12-11T21:28:55.314Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1574,62 +1653,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.584Z"
-            },
-            "depends_on": [],
-            "depends_on_humanized_names": [],
-            "dependents": [],
-            "depends_on_met": true,
-            "overriding_defaults": false,
-            "groups": null
-          },
-          {
-            "setting": "remove_and_replace_uncategorized",
-            "humanized_name": "Remove and replace uncategorized",
-            "description": "Replaces the special Uncategorized category with a standard category of the same name, and migrates all topics over to it.",
-            "value": true,
-            "upcoming_change": {
-              "status": "stable",
-              "learn_more_url": "https://meta.discourse.org/t/-/406373",
-              "group_setting": null,
-              "impact_type": "other",
-              "impact_role": "all_members",
-              "allow_enabled_for": [
-                "everyone"
-              ],
-              "body_class": null,
-              "permanent_warning": true,
-              "hide_settings": [
-                "allow_uncategorized_topics",
-                "suppress_uncategorized_badge"
-              ],
-              "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.587Z"
-            },
-            "depends_on": [],
-            "depends_on_humanized_names": [],
-            "dependents": [],
-            "depends_on_met": true,
-            "overriding_defaults": false,
-            "groups": null
-          },
-          {
-            "setting": "rename_faq_to_guidelines",
-            "humanized_name": "Rename FAQ to guidelines",
-            "description": "This change renames the FAQ page to Guidelines. The FAQ page will still be available at /faq. The <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=faq_url\" data-setting-name=\"faq_url\" data-setting-area=\"legal\" data-setting-category=\"legal\">FAQ URL</a> setting works as before.",
-            "value": true,
-            "upcoming_change": {
-              "status": "stable",
-              "learn_more_url": "https://meta.discourse.org/t/-/395099",
-              "group_setting": null,
-              "impact_type": "feature",
-              "impact_role": "all_members",
-              "allow_enabled_for": null,
-              "body_class": null,
-              "permanent_warning": true,
-              "hide_settings": null,
-              "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.590Z"
+              "status_changed_at": "2026-12-11T21:28:55.321Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1654,7 +1678,7 @@
               "permanent_warning": true,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-07T19:34:09.593Z"
+              "status_changed_at": "2026-12-11T21:28:55.686Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -1678,29 +1702,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "eqKdJFqpuTZt3+THjb6oUZ5hfJc=",
-            "created_at": "2026-12-07T19:42:20.803238",
-            "rotated_at": "2026-12-07T19:42:20.802303",
-            "updated_at": "2026-12-07T19:42:20.803238",
+            "auth_token": "Pj70Wr9lKv1+tzGqITKPskX2MLc=",
+            "created_at": "2026-12-11T21:38:19.398786",
+            "rotated_at": "2026-12-11T21:38:19.397694",
+            "updated_at": "2026-12-11T21:38:19.398786",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "eqKdJFqpuTZt3+THjb6oUZ5hfJc=",
+            "prev_auth_token": "Pj70Wr9lKv1+tzGqITKPskX2MLc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T19:42:21.463857",
+            "seen_at": "2026-12-11T21:38:19.929412",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "eqKdJFqpuTZt3+THjb6oUZ5hfJc=",
-            "created_at": "2026-12-07T19:42:20.803238",
-            "rotated_at": "2026-12-07T19:42:20.802303",
-            "updated_at": "2026-12-07T19:42:20.803238",
+            "auth_token": "Pj70Wr9lKv1+tzGqITKPskX2MLc=",
+            "created_at": "2026-12-11T21:38:19.398786",
+            "rotated_at": "2026-12-11T21:38:19.397694",
+            "updated_at": "2026-12-11T21:38:19.398786",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "eqKdJFqpuTZt3+THjb6oUZ5hfJc=",
+            "prev_auth_token": "Pj70Wr9lKv1+tzGqITKPskX2MLc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1713,10 +1737,10 @@
         {
           "id": 1,
           "name": "last_visited_upcoming_changes_at",
-          "value": "2026-12-07T19:42:21Z",
+          "value": "2026-12-11T21:38:19Z",
           "user_id": 1,
-          "created_at": "2026-12-07T19:42:21.491432",
-          "updated_at": "2026-12-07T19:42:21.491432"
+          "created_at": "2026-12-11T21:38:19.965407",
+          "updated_at": "2026-12-11T21:38:19.965407"
         }
       ],
       "deleted": [],
@@ -1729,7 +1753,7 @@
   },
   "recorded_from": {
     "case": "263373944a07596fdc48c0ee99ebd5facd2558a396943ad7f07079d3e8e7ae6d",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

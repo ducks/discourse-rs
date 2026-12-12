@@ -7,8 +7,8 @@
       "path": "/u/user1/user-menu-private-messages.json"
     }
   ],
-  "started_at": "2026-12-07T20:54:04.171572",
-  "transaction_started_at": "2026-12-07T20:54:03.180622",
+  "started_at": "2026-12-11T22:33:29.08297",
+  "transaction_started_at": "2026-12-11T22:33:27.951793",
   "responses": [
     {
       "status": 200,
@@ -16,12 +16,12 @@
         "unread_notifications": [
           {
             "fancy_title": "Parity fixture: PM user2 to user1, archived",
-            "id": 24,
+            "id": 26,
             "user_id": 3,
             "notification_type": 6,
             "read": false,
             "high_priority": true,
-            "created_at": "2026-12-07T19:35:08.857Z",
+            "created_at": "2026-12-11T21:29:22.585Z",
             "post_number": 1,
             "topic_id": 44,
             "slug": "parity-fixture-pm-user2-to-user1-archived",
@@ -40,12 +40,12 @@
           },
           {
             "fancy_title": "Parity fixture: PM admin to user1 and user2",
-            "id": 22,
+            "id": 24,
             "user_id": 3,
             "notification_type": 6,
             "read": false,
             "high_priority": true,
-            "created_at": "2026-12-07T19:35:08.607Z",
+            "created_at": "2026-12-11T21:29:22.276Z",
             "post_number": 1,
             "topic_id": 43,
             "slug": "parity-fixture-pm-admin-to-user1-and-user2",
@@ -64,12 +64,12 @@
           },
           {
             "fancy_title": "Parity fixture: PM user1 to user0",
-            "id": 21,
+            "id": 23,
             "user_id": 3,
             "notification_type": 6,
             "read": false,
             "high_priority": true,
-            "created_at": "2026-12-07T19:35:08.398Z",
+            "created_at": "2026-12-11T21:29:22.097Z",
             "post_number": 2,
             "topic_id": 42,
             "slug": "parity-fixture-pm-user1-to-user0",
@@ -103,29 +103,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "s0twUCw0UubJpY7ewyfS6hj0R9Y=",
-            "created_at": "2026-12-07T20:54:03.521335",
-            "rotated_at": "2026-12-07T20:54:03.520527",
-            "updated_at": "2026-12-07T20:54:03.521335",
+            "auth_token": "Vah17i73pLEDO1f6jZoVUCmWVvo=",
+            "created_at": "2026-12-11T22:33:28.356624",
+            "rotated_at": "2026-12-11T22:33:28.355715",
+            "updated_at": "2026-12-11T22:33:28.356624",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "s0twUCw0UubJpY7ewyfS6hj0R9Y=",
+            "prev_auth_token": "Vah17i73pLEDO1f6jZoVUCmWVvo=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:54:04.181098",
+            "seen_at": "2026-12-11T22:33:29.100342",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "s0twUCw0UubJpY7ewyfS6hj0R9Y=",
-            "created_at": "2026-12-07T20:54:03.521335",
-            "rotated_at": "2026-12-07T20:54:03.520527",
-            "updated_at": "2026-12-07T20:54:03.521335",
+            "auth_token": "Vah17i73pLEDO1f6jZoVUCmWVvo=",
+            "created_at": "2026-12-11T22:33:28.356624",
+            "rotated_at": "2026-12-11T22:33:28.355715",
+            "updated_at": "2026-12-11T22:33:28.356624",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "s0twUCw0UubJpY7ewyfS6hj0R9Y=",
+            "prev_auth_token": "Vah17i73pLEDO1f6jZoVUCmWVvo=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -144,7 +144,7 @@
   ],
   "recorded_from": {
     "case": "d81db8a4503c1518df8bc15d00e1a111fb67a454d3912d7c67bf19ba4f05c109",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

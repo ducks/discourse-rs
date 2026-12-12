@@ -1,8 +1,8 @@
 {
   "request": "GET /admin/users/list.json?filter=127.0.0.1 as=admin",
   "source": "http://127.0.0.1:3042",
-  "recorded_at": "2026-12-08T02:07:13.493484686+00:00",
+  "recorded_at": "2026-12-12T00:21:44.102452615+00:00",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
-  "body": "[{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"email\":\"admin@example.com\",\"secondary_emails\":[],\"active\":true,\"admin\":true,\"moderator\":false,\"last_seen_at\":\"2026-12-07T19:35:26.333Z\",\"last_emailed_at\":null,\"created_at\":\"2026-11-03T05:07:59.531Z\",\"last_seen_age\":23507.157963437,\"last_emailed_age\":null,\"created_at_age\":3013153.959939262,\"trust_level\":4,\"manual_locked_trust_level\":null,\"title\":null,\"time_read\":0,\"staged\":false,\"can_be_deleted\":false,\"can_be_suspended\":false,\"silence_reason\":null,\"suspend_reason\":null,\"days_visited\":1,\"posts_read_count\":6,\"topics_entered\":0,\"post_count\":1}]"
+  "body": "[{\"id\":1,\"username\":\"admin\",\"name\":\"Admin\",\"avatar_template\":\"/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png\",\"email\":\"admin@example.com\",\"secondary_emails\":[],\"active\":true,\"admin\":true,\"moderator\":false,\"last_seen_at\":\"2026-12-11T21:29:38.715Z\",\"last_emailed_at\":null,\"created_at\":\"2026-11-03T05:07:59.531Z\",\"last_seen_age\":10325.384171675,\"last_emailed_age\":null,\"created_at_age\":3352424.568702502,\"trust_level\":4,\"manual_locked_trust_level\":null,\"title\":null,\"time_read\":0,\"staged\":false,\"can_be_deleted\":false,\"can_be_suspended\":false,\"silence_reason\":null,\"suspend_reason\":null,\"days_visited\":1,\"posts_read_count\":6,\"topics_entered\":0,\"post_count\":1}]"
 }

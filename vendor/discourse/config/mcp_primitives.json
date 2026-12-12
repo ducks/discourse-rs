@@ -96,7 +96,7 @@
     "required_scopes": [
       "mcp:categories:write"
     ],
-    "schema_bytes": 632,
+    "schema_bytes": 905,
     "consent_relevant": true,
     "plugin": null,
     "enabled_setting": null,
@@ -276,7 +276,7 @@
     "required_scopes": [
       "mcp:categories:write"
     ],
-    "schema_bytes": 251,
+    "schema_bytes": 293,
     "consent_relevant": true,
     "plugin": null,
     "enabled_setting": null,
@@ -384,6 +384,54 @@
   },
   {
     "kind": "tool",
+    "identifier": "discourse_documentation_index_list_unindexed_topics",
+    "title": "List unindexed documentation topics",
+    "description": "Lists category topics that are missing from the saved documentation sidebar. Requires a site admin. Results are paginated starting at page 0.",
+    "provider": "documentation",
+    "risk": "read",
+    "required_scopes": [
+      "discourse-doc-categories:read_index"
+    ],
+    "schema_bytes": 200,
+    "consent_relevant": false,
+    "plugin": "documentation",
+    "enabled_setting": "documentation_enabled",
+    "available_when": []
+  },
+  {
+    "kind": "tool",
+    "identifier": "discourse_documentation_index_patch",
+    "title": "Edit documentation index",
+    "description": "Applies one change to a category's documentation sidebar. Add a section with optional topic links, move a section with its contents, append topic links, remove a section with its contents, or remove a topic link from a section. Use IDs from the read index tool. Adding a section without placement appends it at the top level. If the result includes a read_offset, use the read index tool with that offset to fetch the updated sidebar.",
+    "provider": "documentation",
+    "risk": "destructive",
+    "required_scopes": [
+      "discourse-doc-categories:write_index"
+    ],
+    "schema_bytes": 1950,
+    "consent_relevant": true,
+    "plugin": "documentation",
+    "enabled_setting": "documentation_enabled",
+    "available_when": []
+  },
+  {
+    "kind": "tool",
+    "identifier": "discourse_documentation_index_read",
+    "title": "Read documentation index",
+    "description": "Reads the documentation sidebar for a category. Large indexes are returned as an ordered page of sections and links. If the result includes a next_offset, pass it as offset to continue.",
+    "provider": "documentation",
+    "risk": "read",
+    "required_scopes": [
+      "discourse-doc-categories:read_index"
+    ],
+    "schema_bytes": 244,
+    "consent_relevant": false,
+    "plugin": "documentation",
+    "enabled_setting": "documentation_enabled",
+    "available_when": []
+  },
+  {
+    "kind": "tool",
     "identifier": "discourse_filter_topics",
     "title": "Filter topics",
     "description": "Discover topics through a filtered, top, or hot view. Filtered uses Discourse TopicsFilter syntax; top uses Discourse's top score and defaults to weekly; hot is daily top. Returns a uniform topic projection and truthful pagination metadata.",
@@ -401,14 +449,14 @@
   {
     "kind": "tool",
     "identifier": "discourse_get_category",
-    "title": "Get category",
+    "title": "Get category settings",
     "description": "Reads category details needed for category management.",
     "provider": "core",
     "risk": "administration",
     "required_scopes": [
       "mcp:categories:read"
     ],
-    "schema_bytes": 133,
+    "schema_bytes": 173,
     "consent_relevant": true,
     "plugin": null,
     "enabled_setting": null,
@@ -1654,7 +1702,7 @@
     "required_scopes": [
       "mcp:categories:write"
     ],
-    "schema_bytes": 748,
+    "schema_bytes": 1047,
     "consent_relevant": true,
     "plugin": null,
     "enabled_setting": null,

@@ -2,15 +2,24 @@
   "name": "category_activity_rollups_rebuild",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T21:59:02.156973",
-  "transaction_started_at": "2026-12-07T21:59:01.480077",
+  "started_at": "2026-12-11T23:05:16.162101",
+  "transaction_started_at": "2026-12-11T23:05:15.433672",
   "responses": [],
   "changes": {
     "category_activity_daily_rollups": {
       "inserted": [
         {
           "id": 5,
-          "date": "2026-12-07",
+          "date": "2026-12-11",
+          "posts": 7,
+          "topics": 3,
+          "page_views": 0,
+          "category_id": 4,
+          "likely_crawler_page_views": 0
+        },
+        {
+          "id": 6,
+          "date": "2026-12-11",
           "posts": 1,
           "topics": 1,
           "page_views": 0,
@@ -18,21 +27,12 @@
           "likely_crawler_page_views": 0
         },
         {
-          "id": 6,
-          "date": "2026-12-06",
+          "id": 7,
+          "date": "2026-12-11",
           "posts": 1,
           "topics": 1,
-          "page_views": 0,
+          "page_views": 10,
           "category_id": 34,
-          "likely_crawler_page_views": 0
-        },
-        {
-          "id": 7,
-          "date": "2026-12-07",
-          "posts": 7,
-          "topics": 3,
-          "page_views": 0,
-          "category_id": 4,
           "likely_crawler_page_views": 0
         },
         {
@@ -46,20 +46,20 @@
         },
         {
           "id": 9,
+          "date": "2026-12-10",
+          "posts": 1,
+          "topics": 1,
+          "page_views": 0,
+          "category_id": 34,
+          "likely_crawler_page_views": 0
+        },
+        {
+          "id": 10,
           "date": "2026-11-03",
           "posts": 1,
           "topics": 1,
           "page_views": 0,
           "category_id": 2,
-          "likely_crawler_page_views": 0
-        },
-        {
-          "id": 10,
-          "date": "2026-12-07",
-          "posts": 1,
-          "topics": 1,
-          "page_views": 10,
-          "category_id": 34,
           "likely_crawler_page_views": 0
         },
         {
@@ -141,7 +141,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "9834584bdeccd7f232faa361747ad52f38ee18a8ff17469aa79da89d5184eb19",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

@@ -91,8 +91,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T19:43:13.879173",
-  "transaction_started_at": "2026-12-07T19:43:12.869782",
+  "started_at": "2026-12-12T03:30:10.488397",
+  "transaction_started_at": "2026-12-12T03:30:09.663967",
   "responses": [
     {
       "status": 204,
@@ -559,8 +559,8 @@
             "data": {
               "version": {
                 "installed_version": "2026.12.0-latest",
-                "installed_sha": "47fd0174223cfdbc256f119aecc260957e3a3390",
-                "installed_describe": "v2026.12.0-latest +335",
+                "installed_sha": "b1d5c67eba888e3345b71af67caf73be31c045eb",
+                "installed_describe": "v2026.12.0-latest +572",
                 "git_branch": "unknown",
                 "updated_at": null,
                 "version_check_pending": true,
@@ -569,18 +569,18 @@
               "storage": {
                 "backups": {
                   "used_bytes": 0,
-                  "free_bytes": 104172056576,
+                  "free_bytes": 247233282048,
                   "count": 0,
                   "last_backup_taken_at": null,
                   "remote": false
                 },
                 "uploads": {
                   "used_bytes": 736203,
-                  "free_bytes": 104172056576,
+                  "free_bytes": 247233282048,
                   "remote": false
                 }
               },
-              "discourse_updated_at": "2026-12-07T02:06:07.000+00:00"
+              "discourse_updated_at": "2026-12-11T20:28:40.000+00:00"
             }
           },
           {
@@ -846,9 +846,9 @@
               ]
             }
           },
-          "created_at": "2026-12-07T19:43:13.904042",
+          "created_at": "2026-12-12T03:30:10.51881",
           "section_id": "engagement",
-          "updated_at": "2026-12-07T19:43:14.014722"
+          "updated_at": "2026-12-12T03:30:10.599375"
         }
       ],
       "deleted": [],
@@ -860,33 +860,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "RneiO+6oQr96F3LTT4rINqLd2Ps=",
-            "created_at": "2026-12-07T19:43:13.232693",
-            "rotated_at": "2026-12-07T19:43:13.231555",
-            "updated_at": "2026-12-07T19:43:13.232693",
+            "auth_token": "XaOLgu5Zfq2LmfyltjP1Xt/jJbk=",
+            "created_at": "2026-12-12T03:30:09.973994",
+            "rotated_at": "2026-12-12T03:30:09.973097",
+            "updated_at": "2026-12-12T03:30:09.973994",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "RneiO+6oQr96F3LTT4rINqLd2Ps=",
+            "prev_auth_token": "XaOLgu5Zfq2LmfyltjP1Xt/jJbk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-07T19:43:13.886213",
+            "id": 6,
+            "seen_at": "2026-12-12T03:30:10.500374",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "RneiO+6oQr96F3LTT4rINqLd2Ps=",
-            "created_at": "2026-12-07T19:43:13.232693",
-            "rotated_at": "2026-12-07T19:43:13.231555",
-            "updated_at": "2026-12-07T19:43:13.232693",
+            "auth_token": "XaOLgu5Zfq2LmfyltjP1Xt/jJbk=",
+            "created_at": "2026-12-12T03:30:09.973994",
+            "rotated_at": "2026-12-12T03:30:09.973097",
+            "updated_at": "2026-12-12T03:30:09.973994",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "RneiO+6oQr96F3LTT4rINqLd2Ps=",
+            "prev_auth_token": "XaOLgu5Zfq2LmfyltjP1Xt/jJbk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -912,7 +912,7 @@
   ],
   "recorded_from": {
     "case": "61d4d4bd230b6fa6c6714cf104e6fb016d3c09be67de6461ea6672768241f543",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

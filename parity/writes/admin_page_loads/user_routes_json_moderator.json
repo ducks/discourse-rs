@@ -39,8 +39,8 @@
       "path": "/admin/users/bots/username_suggestion.json?name=Helper%20Bot"
     }
   ],
-  "started_at": "2026-12-07T19:56:34.127929",
-  "transaction_started_at": "2026-12-07T19:56:33.063198",
+  "started_at": "2026-12-11T21:46:12.062393",
+  "transaction_started_at": "2026-12-11T21:46:11.176283",
   "responses": [
     {
       "status": 200,
@@ -51,12 +51,12 @@
         "active": true,
         "admin": false,
         "moderator": false,
-        "last_seen_at": "2026-12-07T19:35:26.218Z",
+        "last_seen_at": "2026-12-11T21:29:38.586Z",
         "last_emailed_at": null,
         "created_at": "2026-11-03T05:08:00.105Z",
-        "last_seen_age": 1267.94069462,
+        "last_seen_age": 993.490760324,
         "last_emailed_age": null,
-        "created_at_age": 2990914.054346952,
+        "created_at_age": 3343091.972403223,
         "trust_level": 1,
         "manual_locked_trust_level": null,
         "title": null,
@@ -96,7 +96,7 @@
           "silenced": 0,
           "suspended": 0
         },
-        "next_penalty": "2026-12-08T19:56:34.177Z",
+        "next_penalty": "2026-12-12T21:46:12.096Z",
         "primary_group_id": null,
         "badge_count": 1,
         "warnings_received_count": 0,
@@ -136,9 +136,9 @@
             "name": "chat_thread_improvements",
             "humanized_name": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
-            "enabled": false,
+            "enabled": true,
             "specific_groups": [],
-            "reason": "enabled_for_no_one"
+            "reason": "enabled_for_everyone"
           },
           {
             "name": "dashboard_improvements",
@@ -157,6 +157,22 @@
               "logged_in_users"
             ],
             "reason": "not_in_specific_groups"
+          },
+          {
+            "name": "documentation_index_editor",
+            "humanized_name": "Documentation index editor",
+            "description": "Enable the visual index editor for documentation categories. Allows building sidebar indexes directly instead of using a topic.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "documentation_simple_mode",
+            "humanized_name": "Documentation simple mode",
+            "description": "Enable simple mode for documentation categories. Simplifies topic lists and collapses comments behind a toggle on topic pages.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
           },
           {
             "name": "enable_ai_bot_starred_conversations",
@@ -178,6 +194,14 @@
             "name": "enable_category_hashtag_cards",
             "humanized_name": "Enable category hashtag cards",
             "description": "Shows a floating category card when a category hashtag is hovered if the user has permission to view that category.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_composer_picker_and_rich_chat",
+            "humanized_name": "Enable composer picker and rich chat",
+            "description": "Let members write chat messages in the rich text editor, with an optional formatting bar, and combine the emoji and GIF pickers into one tabbed popover on the post and chat composers.",
             "enabled": false,
             "specific_groups": [],
             "reason": "enabled_for_no_one"
@@ -597,29 +621,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "zOdPuMaPGnx0f0kn/k/pAFSaAfo=",
-            "created_at": "2026-12-07T19:56:33.461734",
-            "rotated_at": "2026-12-07T19:56:33.460579",
-            "updated_at": "2026-12-07T19:56:33.461734",
+            "auth_token": "Z8tQDEp7fkHgtHiYQpQmDuuum3U=",
+            "created_at": "2026-12-11T21:46:11.512869",
+            "rotated_at": "2026-12-11T21:46:11.511906",
+            "updated_at": "2026-12-11T21:46:11.512869",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "zOdPuMaPGnx0f0kn/k/pAFSaAfo=",
+            "prev_auth_token": "Z8tQDEp7fkHgtHiYQpQmDuuum3U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T19:56:34.135591",
+            "seen_at": "2026-12-11T21:46:12.069082",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "zOdPuMaPGnx0f0kn/k/pAFSaAfo=",
-            "created_at": "2026-12-07T19:56:33.461734",
-            "rotated_at": "2026-12-07T19:56:33.460579",
-            "updated_at": "2026-12-07T19:56:33.461734",
+            "auth_token": "Z8tQDEp7fkHgtHiYQpQmDuuum3U=",
+            "created_at": "2026-12-11T21:46:11.512869",
+            "rotated_at": "2026-12-11T21:46:11.511906",
+            "updated_at": "2026-12-11T21:46:11.512869",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "zOdPuMaPGnx0f0kn/k/pAFSaAfo=",
+            "prev_auth_token": "Z8tQDEp7fkHgtHiYQpQmDuuum3U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -635,7 +659,7 @@
   ],
   "recorded_from": {
     "case": "534063092f0d7be6e25f68968c3c376a6fefb3bbc1bdde053bac0bf53f9234ee",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

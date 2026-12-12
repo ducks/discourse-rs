@@ -15,8 +15,8 @@
       "path": "/admin/customize/site_texts/js.composer.reply.json?locale=en"
     }
   ],
-  "started_at": "2026-12-08T01:18:16.996054",
-  "transaction_started_at": "2026-12-08T01:18:15.940561",
+  "started_at": "2026-12-11T23:18:25.775043",
+  "transaction_started_at": "2026-12-11T23:18:24.910456",
   "responses": [
     {
       "status": 200,
@@ -79,8 +79,8 @@
           "value": "Start a discussion",
           "locale": "en",
           "status": 0,
-          "created_at": "2026-12-08T01:18:15.940561",
-          "updated_at": "2026-12-08T01:18:15.940561",
+          "created_at": "2026-12-11T23:18:24.910456",
+          "updated_at": "2026-12-11T23:18:24.910456",
           "translation_key": "js.topic.create",
           "original_translation": "New Topic"
         },
@@ -89,8 +89,8 @@
           "value": "Liked once",
           "locale": "en",
           "status": 0,
-          "created_at": "2026-12-08T01:18:15.940561",
-          "updated_at": "2026-12-08T01:18:15.940561",
+          "created_at": "2026-12-11T23:18:24.910456",
+          "updated_at": "2026-12-11T23:18:24.910456",
           "translation_key": "badges.first_like.description",
           "original_translation": "Liked a post"
         }
@@ -107,29 +107,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "T0qrRRc+afjDDM7PmZe9uLByn3g=",
-            "created_at": "2026-12-08T01:18:16.363086",
-            "rotated_at": "2026-12-08T01:18:16.362136",
-            "updated_at": "2026-12-08T01:18:16.363086",
+            "auth_token": "tV4VUhWwaordDvu1VOu5j1FsLuo=",
+            "created_at": "2026-12-11T23:18:25.287586",
+            "rotated_at": "2026-12-11T23:18:25.286649",
+            "updated_at": "2026-12-11T23:18:25.287586",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "T0qrRRc+afjDDM7PmZe9uLByn3g=",
+            "prev_auth_token": "tV4VUhWwaordDvu1VOu5j1FsLuo=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-08T01:18:17.004136",
+            "seen_at": "2026-12-11T23:18:25.783978",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "T0qrRRc+afjDDM7PmZe9uLByn3g=",
-            "created_at": "2026-12-08T01:18:16.363086",
-            "rotated_at": "2026-12-08T01:18:16.362136",
-            "updated_at": "2026-12-08T01:18:16.363086",
+            "auth_token": "tV4VUhWwaordDvu1VOu5j1FsLuo=",
+            "created_at": "2026-12-11T23:18:25.287586",
+            "rotated_at": "2026-12-11T23:18:25.286649",
+            "updated_at": "2026-12-11T23:18:25.287586",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "T0qrRRc+afjDDM7PmZe9uLByn3g=",
+            "prev_auth_token": "tV4VUhWwaordDvu1VOu5j1FsLuo=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -140,7 +140,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 29,
           "context": null,
@@ -150,37 +150,15 @@
           "topic_id": null,
           "new_value": "New Topic",
           "admin_only": true,
-          "created_at": "2026-12-08T01:18:17.096132",
+          "created_at": "2026-12-11T23:18:25.883166",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-08T01:18:17.096132",
+          "updated_at": "2026-12-11T23:18:25.883166",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
           "acting_user_id": 1,
           "previous_value": "Start a discussion",
-          "target_user_id": null
-        },
-        {
-          "id": 76,
-          "email": null,
-          "action": 29,
-          "context": null,
-          "details": null,
-          "post_id": null,
-          "subject": "badges.first_like.description",
-          "topic_id": null,
-          "new_value": "Liked a post",
-          "admin_only": true,
-          "created_at": "2026-12-08T01:18:17.192546",
-          "expires_at": null,
-          "ip_address": null,
-          "updated_at": "2026-12-08T01:18:17.192546",
-          "category_id": null,
-          "custom_type": null,
-          "reviewable_id": null,
-          "acting_user_id": 1,
-          "previous_value": "Liked once",
           "target_user_id": null
         },
         {
@@ -190,14 +168,36 @@
           "context": null,
           "details": null,
           "post_id": null,
+          "subject": "badges.first_like.description",
+          "topic_id": null,
+          "new_value": "Liked a post",
+          "admin_only": true,
+          "created_at": "2026-12-11T23:18:25.972316",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-11T23:18:25.972316",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": "Liked once",
+          "target_user_id": null
+        },
+        {
+          "id": 78,
+          "email": null,
+          "action": 29,
+          "context": null,
+          "details": null,
+          "post_id": null,
           "subject": "js.composer.reply",
           "topic_id": null,
           "new_value": "Reply",
           "admin_only": true,
-          "created_at": "2026-12-08T01:18:17.280449",
+          "created_at": "2026-12-11T23:18:26.057611",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-08T01:18:17.280449",
+          "updated_at": "2026-12-11T23:18:26.057611",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -220,7 +220,7 @@
     ]
   ],
   "next_ids": {
-    "user_histories": 75
+    "user_histories": 76
   },
   "setup": [
     "INSERT INTO translation_overrides (locale, translation_key, value, original_translation, status, created_at, updated_at) VALUES ('en', 'js.topic.create', 'Start a discussion', 'New Topic', 0, now(), now())",
@@ -228,7 +228,7 @@
   ],
   "recorded_from": {
     "case": "0bc61119d13da1d26a08d8aa31c520f1251cb392dc60b6783778f63998bd7f49",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }
