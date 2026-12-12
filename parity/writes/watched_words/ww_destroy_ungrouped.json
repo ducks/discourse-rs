@@ -7,8 +7,8 @@
       "path": "/admin/customize/watched_words/903.json"
     }
   ],
-  "started_at": "2026-12-08T01:54:26.207048",
-  "transaction_started_at": "2026-12-08T01:54:25.115823",
+  "started_at": "2026-12-11T23:57:01.514823",
+  "transaction_started_at": "2026-12-11T23:57:00.515347",
   "responses": [
     {
       "status": 200,
@@ -28,29 +28,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "4+dhdWeelrrFbhJPOD9DHeeM0pg=",
-            "created_at": "2026-12-08T01:54:25.494427",
-            "rotated_at": "2026-12-08T01:54:25.493471",
-            "updated_at": "2026-12-08T01:54:25.494427",
+            "auth_token": "hzplos7CLekAeE7oHl58UPgUOGo=",
+            "created_at": "2026-12-11T23:57:00.97216",
+            "rotated_at": "2026-12-11T23:57:00.971177",
+            "updated_at": "2026-12-11T23:57:00.97216",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "4+dhdWeelrrFbhJPOD9DHeeM0pg=",
+            "prev_auth_token": "hzplos7CLekAeE7oHl58UPgUOGo=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-08T01:54:26.214179",
+            "seen_at": "2026-12-11T23:57:01.521532",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "4+dhdWeelrrFbhJPOD9DHeeM0pg=",
-            "created_at": "2026-12-08T01:54:25.494427",
-            "rotated_at": "2026-12-08T01:54:25.493471",
-            "updated_at": "2026-12-08T01:54:25.494427",
+            "auth_token": "hzplos7CLekAeE7oHl58UPgUOGo=",
+            "created_at": "2026-12-11T23:57:00.97216",
+            "rotated_at": "2026-12-11T23:57:00.971177",
+            "updated_at": "2026-12-11T23:57:00.97216",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "4+dhdWeelrrFbhJPOD9DHeeM0pg=",
+            "prev_auth_token": "hzplos7CLekAeE7oHl58UPgUOGo=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -61,7 +61,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 98,
           "context": "replace",
@@ -71,10 +71,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": false,
-          "created_at": "2026-12-08T01:54:26.225229",
+          "created_at": "2026-12-11T23:57:01.533428",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-08T01:54:26.225229",
+          "updated_at": "2026-12-11T23:57:01.533428",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -94,8 +94,8 @@
           "html": false,
           "word": "cat",
           "action": 5,
-          "created_at": "2026-12-08T01:54:25.115823",
-          "updated_at": "2026-12-08T01:54:25.115823",
+          "created_at": "2026-12-11T23:57:00.515347",
+          "updated_at": "2026-12-11T23:57:00.515347",
           "replacement": "dog",
           "case_sensitive": false,
           "watched_word_group_id": null
@@ -106,7 +106,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 75
+    "user_histories": 76
   },
   "setup": [
     "INSERT INTO watched_words (id, word, action, replacement, case_sensitive, html, watched_word_group_id, created_at, updated_at) VALUES (901, 'bad', 2, NULL, FALSE, FALSE, NULL, now(), now())",
@@ -118,7 +118,7 @@
   ],
   "recorded_from": {
     "case": "78446dbe9d8f8466dde9c9f97ba3d31a110bf48e8c1b773eb6f7017525e1ac3c",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

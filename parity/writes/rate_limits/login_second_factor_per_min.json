@@ -73,8 +73,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T21:47:12.802478",
-  "transaction_started_at": "2026-12-07T21:47:12.103618",
+  "started_at": "2026-12-11T22:51:54.649727",
+  "transaction_started_at": "2026-12-11T22:51:53.974832",
   "responses": [
     {
       "status": 200,
@@ -116,16 +116,16 @@
       "status": 429,
       "body": {
         "errors": [
-          "You’ve performed this action too many times. Please wait 59 seconds before trying again."
+          "You’ve performed this action too many times. Please wait 1 minute before trying again."
         ],
         "error_type": "rate_limit",
         "extras": {
-          "wait_seconds": 59,
-          "time_left": "59 seconds"
+          "wait_seconds": 60,
+          "time_left": "1 minute"
         }
       },
       "headers": {
-        "Retry-After": "59"
+        "Retry-After": "60"
       }
     }
   ],
@@ -138,7 +138,7 @@
   "rate_limits": true,
   "recorded_from": {
     "case": "126425fdaba1a77698dc2044ca5c9bc3d9d6adf5ce8bdc8cb8e5ac944fac453b",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

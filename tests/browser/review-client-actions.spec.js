@@ -273,7 +273,7 @@ test("a queued post by email shows its raw email", async ({ page, context, sessi
   const item = page.locator(`.review-item[data-reviewable-id="${queued.id}"]`);
   await item.locator("a.show-raw-email").click();
   const modal = page.locator(".d-modal.incoming-email-modal");
-  await expect(modal.locator(".d-modal__title")).toContainText("Incoming Email");
+  await expect(modal.locator(".d-modal__title")).toContainText("Incoming email");
   await expect(modal.locator(".incoming-email-tabs button.active")).toHaveText("Raw");
   await expect(modal.locator("pre.incoming-email-raw")).toHaveText(rawEmail);
 });

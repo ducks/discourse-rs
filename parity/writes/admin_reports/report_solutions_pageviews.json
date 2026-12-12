@@ -72,8 +72,8 @@
       "path": "/admin/reports/storage_stats.json"
     }
   ],
-  "started_at": "2026-12-07T19:59:12.239895",
-  "transaction_started_at": "2026-12-07T19:59:10.836636",
+  "started_at": "2026-12-11T21:47:10.215232",
+  "transaction_started_at": "2026-12-11T21:47:09.213595",
   "responses": [
     {
       "status": 200,
@@ -87,7 +87,7 @@
           "description_link": null,
           "data": [
             {
-              "x": "2026-10-18",
+              "x": "2026-10-22",
               "y": 1
             }
           ],
@@ -197,7 +197,7 @@
           "description_link": null,
           "data": [
             {
-              "x": "2026-10-18",
+              "x": "2026-10-22",
               "y": 1
             }
           ],
@@ -478,23 +478,23 @@
           "data": {
             "backups": {
               "used_bytes": 0,
-              "free_bytes": 97969340416,
+              "free_bytes": 262919958528,
               "count": 0,
               "last_backup_taken_at": null
             },
             "uploads": {
               "used_bytes": 736203,
-              "free_bytes": 97969307648
+              "free_bytes": 262919958528
             }
           },
-          "start_date": "2026-12-06T00:00:00Z",
-          "end_date": "2027-01-05T23:59:59Z",
+          "start_date": "2026-12-10T00:00:00Z",
+          "end_date": "2027-01-09T23:59:59Z",
           "prev_data": null,
-          "prev_start_date": "2026-11-05T00:00:00Z",
-          "prev_end_date": "2026-12-06T00:00:00Z",
+          "prev_start_date": "2026-11-09T00:00:00Z",
+          "prev_end_date": "2026-12-10T00:00:00Z",
           "prev30Days": null,
           "dates_filtering": true,
-          "report_key": "reports:storage_stats:20261206:20270105:[:total, :prev30Days]:5:1:true:false",
+          "report_key": "reports:storage_stats:20261210:20270109:[:total, :prev30Days]:5:1:true:false",
           "primary_color": "rgba(0,136,204,1)",
           "secondary_color": "rgba(0,136,204,0.1)",
           "available_filters": [],
@@ -532,29 +532,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "w4ylvxfdsARuoAoEMtb2CEvRJaU=",
-            "created_at": "2026-12-07T19:59:11.252406",
-            "rotated_at": "2026-12-07T19:59:11.251121",
-            "updated_at": "2026-12-07T19:59:11.252406",
+            "auth_token": "BN1Jjyupw/Qa4XkQi8B6cEoFFGc=",
+            "created_at": "2026-12-11T21:47:09.553355",
+            "rotated_at": "2026-12-11T21:47:09.552575",
+            "updated_at": "2026-12-11T21:47:09.553355",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "w4ylvxfdsARuoAoEMtb2CEvRJaU=",
+            "prev_auth_token": "BN1Jjyupw/Qa4XkQi8B6cEoFFGc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T19:59:12.24793",
+            "seen_at": "2026-12-11T21:47:10.222886",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "w4ylvxfdsARuoAoEMtb2CEvRJaU=",
-            "created_at": "2026-12-07T19:59:11.252406",
-            "rotated_at": "2026-12-07T19:59:11.251121",
-            "updated_at": "2026-12-07T19:59:11.252406",
+            "auth_token": "BN1Jjyupw/Qa4XkQi8B6cEoFFGc=",
+            "created_at": "2026-12-11T21:47:09.553355",
+            "rotated_at": "2026-12-11T21:47:09.552575",
+            "updated_at": "2026-12-11T21:47:09.553355",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "w4ylvxfdsARuoAoEMtb2CEvRJaU=",
+            "prev_auth_token": "BN1Jjyupw/Qa4XkQi8B6cEoFFGc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -574,7 +574,7 @@
   ],
   "recorded_from": {
     "case": "7a9f3a0988926d7d2facf7edfcd5c9636217cf127f40e592c2159a682f978d37",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

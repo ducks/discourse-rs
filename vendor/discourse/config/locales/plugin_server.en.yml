@@ -393,6 +393,8 @@ en:
         acl_update_failed: "Failed to update board permissions."
         acl_create_failed: "Failed to create board permissions."
     errors:
+      too_many_acl: "You can set up to %{max} board permissions at a time."
+      too_many_owner_user_ids: "You can set up to %{max} board owners at a time."
       slug_unavailable: "That board slug is already in use. Please choose another slug."
       board_not_found: "Board not found"
       board_read_forbidden: "You do not have permission to view this board"
@@ -1043,6 +1045,13 @@ en:
       llm_model:
         name: "Model ID"
         max_prompt_tokens: "Context window"
+    errors:
+      models:
+        ai_agent:
+          attributes:
+            tools:
+              duplicate_tool: "include %{tool} more than once. Select it only once."
+              conflicting_tool_names: "include %{builtin_tool} and %{custom_tool}. Both use the tool name %{tool_name}. Select one."
   dashboard:
     problem:
       ai_spam_scan_errors: "AI spam detection could not scan posts because its AI model failed to respond. Check for model configuration, provider availability, or credit issues. <a href='%{base_path}/admin/plugins/discourse-ai/ai-spam'>Review spam detection settings</a>."
@@ -1444,6 +1453,8 @@ en:
         errors:
           decision_model_not_found: "Decision model with id %{id} not found"
           classify_failed: "Decision model '%{decision_model}' could not answer: %{error}"
+          invalid_question_name: "\"%{name}\" can't be used as a question name because later steps use it to refer to the answer. Use only letters, numbers and underscores, starting with a letter."
+          invalid_question_name_with_suggestion: "\"%{name}\" can't be used as a question name because later steps use it to refer to the answer. Use only letters, numbers and underscores, like \"%{suggestion}\"."
       uploads:
         not_found: "Upload %{upload_id} was not found"
         not_visible: "%{username} cannot see upload %{upload_id}"
@@ -1455,6 +1466,20 @@ en:
 
     tools:
       custom_name: "%{name} (custom)"
+      api_run_failed: "The custom AI tool could not complete."
+      catalog_names:
+        change_topic_category: "Change topic category"
+        change_topic_tags: "Change topic tags"
+        create_category: "Create category"
+        create_tag: "Create tag"
+        delete_category: "Delete category"
+        edit_category: "Update category"
+        edit_tag: "Update tag"
+        find_category: "Find categories"
+        get_category: "Get category settings"
+        list_categories: "List categories"
+        list_tags: "List tags"
+        set_category_permissions: "Set category permissions"
       presets:
         browse_web_jina:
           name: "Browse web (jina.ai)"
@@ -1687,6 +1712,7 @@ en:
         no_user_for_agent: "The selected AI agent has no conversation user"
         target_unavailable: "You can no longer reply in this conversation"
       reply_error: "Sorry, it looks like our system encountered an unexpected issue while trying to reply.\n\n[details='Error details']\n%{details}\n[/details]"
+      tool_discovery_failed: "I couldn’t complete this reply with the available tools. Please try again."
       context_preparation_error: "I could not safely prepare this conversation without losing history (%{reason}). Please retry. If this persists, start a new conversation with the needed context, reduce the latest request or tool output, or use a model with a larger context window."
       default_pm_prefix: "[Untitled AI bot PM]"
       thinking: "Thinking"
@@ -1840,7 +1866,6 @@ en:
         bot_user_unsupported: "This agent is used internally by a feature and cannot have a bot user"
         cannot_delete_system_agent: "System agents cannot be deleted, please disable it instead"
         cannot_edit_system_agent: "System agents can only be renamed, you may not edit tools or system prompt, instead disable and make a copy"
-        cannot_have_duplicate_tools: "Can not have duplicate tools"
         native_tool_requires_forced_llm: "Provider-native tools require a default LLM with \"Force default LLM\" enabled"
         native_tool_unsupported_by_llm: "The selected default LLM does not support one of the enabled provider-native tools"
         invalid_subagent_ids: "Subagent IDs must be a list of integers"
@@ -2066,7 +2091,9 @@ en:
           help: "Lets the model write and run Python code in the provider's sandbox, when the agent is forced to a supported Gemini LLM."
       tool_summary:
         load_admin_tools: "Load administration tools"
+        tool_discovery: "Find and load tools"
         theme_app_handoff: "Checking how to build themes with an AI app"
+        connect_ai_app: "Checking how to connect your AI app"
         install_popular_theme: "Install theme"
         enable_mcp_theme_access: "Let AI apps build themes"
         load_discourse_website_page: "Load Discourse website page"
@@ -2083,6 +2110,7 @@ en:
         random_picker: "Random Picker"
         categories: "List categories"
         find_category: "Find category"
+        get_category: "Get category"
         users: "List users"
         flag_post: "Flag post"
         close_topic: "Close topic"
@@ -2140,7 +2168,9 @@ en:
         researcher_dry_run: "Preparing research"
       tool_help:
         load_admin_tools: "Load the administration tools needed for a request."
+        tool_discovery: "Find and load selected tools for the current reply."
         theme_app_handoff: "Explain how to build themes with an AI app through the MCP server"
+        connect_ai_app: "Explain how to connect your own AI app to this site through the MCP server"
         install_popular_theme: "Install a ready-made theme maintained by Discourse without making it live"
         enable_mcp_theme_access: "Let AI apps build themes through the MCP server"
         load_discourse_website_page: "Load a named page from the official Discourse website"
@@ -2157,6 +2187,7 @@ en:
         random_picker: "Pick a random number or a random element of a list"
         categories: "List all publicly visible categories on the forum"
         find_category: "Find a category by name, including private categories, with its permissions"
+        get_category: "Read the settings of a category you manage by ID"
         users: "List users on the forum"
         flag_post: "Flag the current post for staff review"
         close_topic: "Close or open a topic"
@@ -2213,6 +2244,7 @@ en:
         researcher: "Research forum information using the AI Bot"
       tool_description:
         load_admin_tools: "Loading administration tools"
+        tool_discovery: "Finding and loading tools for this reply"
         load_discourse_website_page: "Loaded the %{page_name} page from the official Discourse website"
         read_artifact: "Read a web artifact using the AI Bot"
         view_image: "Inspected an image available during this task"
@@ -2267,6 +2299,7 @@ en:
         find_category:
           one: "Found %{count} category matching '%{query}'"
           other: "Found %{count} categories matching '%{query}'"
+        get_category: "Read category settings"
         users:
           one: "Found %{count} user"
           other: "Found %{count} users"
@@ -2436,6 +2469,12 @@ en:
         errors:
           no_query: "A category name or slug is required."
           not_allowed: "Category lookup is only available to people who manage categories, in private conversations."
+
+      get_category:
+        errors:
+          invalid_id: "A positive category ID is required."
+          not_allowed: "Category settings are only available to people who manage categories, in a private conversation with the AI agent."
+          not_found: "Category not found."
 
       set_category_permissions:
         errors:
@@ -2695,6 +2734,13 @@ en:
 
     mcp_app_setup:
       none: "none"
+      not_allowed: "Only administrators can connect their own AI apps here."
+      unavailable: "Connecting your own AI app isn't available here."
+      private_only: "This only works in a private conversation with the assistant, since it lists your connected apps."
+      server_locked: "A global setting keeps the MCP server off, so it can't be turned on here."
+      starter_messages:
+        site_setup: "Help me set up my Discourse site at %{site_url}. Call discourse_get_setup_guide, then show me a plan before changing anything."
+        general: "I'm an administrator of the Discourse site %{site_url}, and you're connected to it. Ask me what I'd like to do, then show me a plan before changing anything."
       notes:
         approved_domains: "Apps can only sign in from approved domains (%{domains}). If an app's sign-in page says the page is private, add its domain, for example claude.ai or chatgpt.com, under MCP settings: %{settings_url}"
         pre_registered_only: "Apps can only sign in once an administrator registers them, under MCP clients: %{clients_url}"
@@ -3505,6 +3551,7 @@ en:
       error_agent_not_configured: "AI agent is not configured. Please check the AI features settings."
       error_no_sql_returned: "AI did not return a valid SQL query. Please try again or write the query manually."
     errors:
+      query_execution_failed: "The query could not be run."
       tags_contain_comma: "cannot contain commas"
       tags_exceed_count: "are limited to %{max} per query, not counting automatic tags"
       tags_exceed_length: "are limited to %{max} characters each"
@@ -4536,12 +4583,12 @@ en:
     patreon_verbose_log: 'enable verbose logging of patreon payload'
     patreon_donation_prompt_enabled: "Enable donation prompt?"
     patreon_donation_prompt_show_after_topics: "Show donation prompt after n topics"
-    patreon_api_version: "Patreon API version. Version 1 is deprecated — create a new OAuth client on Patreon and switch to version 2."
+    patreon_api_version: "Patreon API version. Patreon has retired version 1 — create a new v2 OAuth client on Patreon and switch to version 2."
     patreon_donation_prompt_campaign_url: "Donation prompt campaign URL"
   dashboard:
     problem:
-      access_token_invalid: "Patreon Creator's access and refresh token values are incorrect. You must copy-paste new tokens from <a href='https://www.patreon.com/platform/documentation/clients'>Patreon website</a> to <a href='%{base_path}/admin/site_settings/category/all_results?filter=patreon'>site settings</a>."
-      patreon_api_v1_deprecated: "You are using Patreon API v1, which is deprecated. Please <a href='https://www.patreon.com/portal/registration/register-clients'>create a new v2 OAuth client on Patreon</a>, update your credentials, and switch to API v2 in <a href='%{base_path}/admin/site_settings/category/all_results?filter=patreon_api_version'>site settings</a>."
+      access_token_invalid: "Patreon rejected the creator's access token. Patreon has retired API v1, so if your credentials come from a v1 client, <a href='https://www.patreon.com/portal/registration/register-clients'>create a new v2 OAuth client on Patreon</a> and copy its client ID, client secret, creator access token and creator refresh token to <a href='%{base_path}/admin/site_settings/category/all_results?filter=patreon'>site settings</a>. Otherwise, copy fresh creator tokens from your existing Patreon client."
+      patreon_api_v1_deprecated: "You are using Patreon API v1, which Patreon has retired. Patreon sync and login will stop working. Please <a href='https://www.patreon.com/portal/registration/register-clients'>create a new v2 OAuth client on Patreon</a>, update your credentials, and switch to API v2 in <a href='%{base_path}/admin/site_settings/category/all_results?filter=patreon_api_version'>site settings</a>."
   patreon:
     error:
       invalid_response: "Invalid response from Patreon API"
@@ -5396,6 +5443,64 @@ en:
   dashboard:
     problem:
       zendesk_api_token_deprecation: "The Discourse Zendesk plugin uses deprecated API token authentication. Configure the <a href='%{base_path}/admin/site_settings/category/all_results?filter=zendesk_oauth'>Zendesk OAuth client ID and client secret settings</a> before April 30, 2027."
+
+--- # plugins/documentation/config/locales/server.en.yml
+en:
+  category_types:
+    documentation:
+      name: "Documentation"
+      description: "Organize documentation topics with a sidebar editor."
+  reports:
+    doc_categories_missing_topics:
+      title: "Docs - Topics not indexed"
+      description: "List topics from the documentation categories that are not indexed in the sidebar"
+      labels:
+        index_category: "Index Category"
+        topic: "Topic"
+    doc_categories_extraneous_items:
+      title: "Docs - Extraneous items"
+      description: "List items indexed in the documentation categories that do not match a topic in the category"
+      labels:
+        index_category: "Index Category"
+        item: "Item"
+        reason: "Reason"
+  documentation:
+    initial_sections: "Initial sidebar sections"
+    include_topics: "Include existing topics"
+    all_topics: "All topics"
+    numbered_section: "%{title} (%{number})"
+    errors:
+      sidebar_changed: "The sidebar changed while you were editing. Reload the category to see the latest sidebar, then reapply your edits."
+      private_topic: "Topics in other private categories cannot be included in this index."
+      only_one_auto_index_section: "Only one auto-index section is allowed per index."
+      index_topic_managed: "This index is managed by a topic. Clear the index topic first to edit directly."
+      section_depth_limit: "Sections can be nested up to %{max} levels deep."
+      too_many_sections: "Too many sections. Maximum is %{max}."
+      too_many_links: "Too many links in a section. Maximum is %{max}."
+      invalid_sections: "Sections must be an array."
+      index_admin_required: "Only site admins can edit the documentation index."
+      index_editor_unavailable: "The documentation index editor is unavailable for this category."
+      index_section_not_found: "Section not found in this documentation index."
+      index_section_title_required: "Only the first top-level section can be untitled, and it cannot have subsections."
+      index_topic_unavailable: "A topic could not be found or is unavailable for linking."
+      index_topic_link_not_found: "The specified section does not link to this topic."
+      invalid_section_move: "A section cannot be moved relative to itself or into one of its descendants."
+      auto_index_section_must_be_at_root: "The auto-index section must stay at the top level."
+      auto_index_section_cannot_have_subsections: "The auto-index section cannot have subsections."
+      index_patch_conflict: "The documentation index changed during the edit. Read it again before retrying."
+      index_patch_failed: "The documentation index could not be updated."
+      unindexed_topics_unavailable: "Unindexed topics could not be listed."
+  site_settings:
+    documentation_enabled: "Enable the Documentation plugin."
+    documentation_simple_mode: "Enable simple mode for documentation categories. Simplifies topic lists and collapses comments behind a toggle on topic pages."
+    documentation_index_editor: "Enable the visual index editor for documentation categories. Allows building sidebar indexes directly instead of using a topic."
+    documentation_docs_legacy_enabled: "Enable redirects for old Docs Plugin URLs. This setting has no effect if the Docs plugin is installed and enabled"
+    documentation_homepage: "When {{setting:documentation_docs_legacy_enabled}} is enabled, the old Docs homepage redirects to this address."
+  mcp_tools:
+    index_page_structured: "The documentation index page is in the structured result."
+    errors:
+      category_not_found: "Category not found or you do not have permission to view it."
+      index_entry_too_large: "A documentation index entry is too large to return."
 
 --- # plugins/footnote/config/locales/server.en.yml
 en:

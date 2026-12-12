@@ -8,8 +8,8 @@
 //! - before_serialize: the answerers join the posters second, described
 //!   "Accepted Answer", and an answerer who posted last keeps their place
 //!   (TopicPostersSummaryExtension);
-//! - after_serialize: has_accepted_answer, and can_have_answer where the
-//!   category shows an empty box (TopicAnswerMixin).
+//! - after_serialize: has_accepted_answer, and can_have_answer (false
+//!   unless the category shows an empty box) (TopicAnswerMixin).
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
@@ -266,20 +266,22 @@ fn after_serialize(input: Input) -> Result<Value, String> {
             "has_accepted_answer".into(),
             json!(topic["data"]["answered"] == true),
         );
-        if let Some(allowed) = &allowed
-            && empty_box.iter().any(|t| int(&t["id"]) == Some(id))
-        {
-            let can_have = if allowed.all_topics {
-                true
-            } else if topic["archetype"] != "private_message"
-                && (topic["closed"] == true || topic["archived"] == true)
-            {
-                false
-            } else {
-                allowed.allows(topic)
-            };
-            keys.insert("can_have_answer".into(), json!(can_have));
-        }
+        let can_have = match &allowed {
+            Some(allowed) if empty_box.iter().any(|t| int(&t["id"]) == Some(id)) => {
+                if allowed.all_topics {
+                    true
+                } else if topic["archetype"] != "private_message"
+                    && (topic["closed"] == true || topic["archived"] == true)
+                {
+                    false
+                } else {
+                    allowed.allows(topic)
+                }
+            }
+            // No empty box: false, always sent (5ad3cbd2e3d).
+            _ => false,
+        };
+        keys.insert("can_have_answer".into(), json!(can_have));
         out.insert(id.to_string(), Value::Object(keys));
     }
     Ok(Value::Object(out))

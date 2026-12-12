@@ -7,8 +7,8 @@
       "path": "/review.json"
     }
   ],
-  "started_at": "2026-12-07T21:53:39.042287",
-  "transaction_started_at": "2026-12-07T21:53:37.883523",
+  "started_at": "2026-12-11T22:57:34.054551",
+  "transaction_started_at": "2026-12-11T22:57:32.951256",
   "responses": [
     {
       "status": 200,
@@ -23,7 +23,7 @@
             "target_type": "Post",
             "target_id": 52,
             "target_url": "http://localhost:3042/t/parity-fixture-replies-and-posters/35/5",
-            "target_created_at": "2026-12-07T19:35:09.012Z",
+            "target_created_at": "2026-12-11T21:29:22.627Z",
             "topic_tags": [
               {
                 "id": 2,
@@ -43,7 +43,7 @@
             "cooked": "<p>Reply from user0 mentioning <a class=\"mention\" href=\"/u/user1\">@user1</a> so a mention notification exists.</p>",
             "raw": "Reply from user0 mentioning @user1 so a mention notification exists.",
             "reply_count": 0,
-            "post_updated_at": "2026-12-07T19:35:09.012Z",
+            "post_updated_at": "2026-12-11T21:29:22.627Z",
             "post_version": 1,
             "post_id": 52,
             "target_created_by_id": 2,
@@ -73,7 +73,7 @@
             "target_type": "Post",
             "target_id": 37,
             "target_url": "http://localhost:3042/t/parity-fixture-replies-and-posters/35/3",
-            "target_created_at": "2026-12-07T19:34:55.755Z",
+            "target_created_at": "2026-12-11T21:29:09.619Z",
             "topic_tags": [
               {
                 "id": 2,
@@ -93,7 +93,7 @@
             "cooked": "<p>Reply two from user2, also long enough to pass the minimum length check.</p>",
             "raw": "Reply two from user2, also long enough to pass the minimum length check.",
             "reply_count": 0,
-            "post_updated_at": "2026-12-07T19:34:55.755Z",
+            "post_updated_at": "2026-12-11T21:29:09.619Z",
             "post_version": 1,
             "post_id": 37,
             "target_created_by_id": 4,
@@ -250,10 +250,10 @@
             "reply_count": 0,
             "highest_post_number": 5,
             "image_url": null,
-            "created_at": "2026-12-07T19:34:55.408Z",
-            "last_posted_at": "2026-12-07T19:35:09.012Z",
+            "created_at": "2026-12-11T21:29:09.261Z",
+            "last_posted_at": "2026-12-11T21:29:22.627Z",
             "bumped": true,
-            "bumped_at": "2026-12-07T19:35:09.012Z",
+            "bumped_at": "2026-12-11T21:29:22.627Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -263,7 +263,8 @@
             "archived": false,
             "bookmarked": null,
             "liked": null,
-            "has_accepted_answer": false
+            "has_accepted_answer": false,
+            "can_have_answer": false
           },
           {
             "fancy_title": "Parity fixture: replies and posters",
@@ -274,10 +275,10 @@
             "reply_count": 0,
             "highest_post_number": 5,
             "image_url": null,
-            "created_at": "2026-12-07T19:34:55.408Z",
-            "last_posted_at": "2026-12-07T19:35:09.012Z",
+            "created_at": "2026-12-11T21:29:09.261Z",
+            "last_posted_at": "2026-12-11T21:29:22.627Z",
             "bumped": true,
-            "bumped_at": "2026-12-07T19:35:09.012Z",
+            "bumped_at": "2026-12-11T21:29:22.627Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -287,7 +288,8 @@
             "archived": false,
             "bookmarked": null,
             "liked": null,
-            "has_accepted_answer": false
+            "has_accepted_answer": false,
+            "can_have_answer": false
           }
         ],
         "reviewable_scores": [
@@ -635,29 +637,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "0q9iuo0Ug0E2sDRPTQdaBED79CQ=",
-            "created_at": "2026-12-07T21:53:38.34852",
-            "rotated_at": "2026-12-07T21:53:38.347592",
-            "updated_at": "2026-12-07T21:53:38.34852",
+            "auth_token": "Ga/RLrt5j8IAXv7+EY9vytFay1Q=",
+            "created_at": "2026-12-11T22:57:33.552292",
+            "rotated_at": "2026-12-11T22:57:33.551223",
+            "updated_at": "2026-12-11T22:57:33.552292",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "0q9iuo0Ug0E2sDRPTQdaBED79CQ=",
+            "prev_auth_token": "Ga/RLrt5j8IAXv7+EY9vytFay1Q=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T21:53:39.057507",
+            "seen_at": "2026-12-11T22:57:34.062024",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "0q9iuo0Ug0E2sDRPTQdaBED79CQ=",
-            "created_at": "2026-12-07T21:53:38.34852",
-            "rotated_at": "2026-12-07T21:53:38.347592",
-            "updated_at": "2026-12-07T21:53:38.34852",
+            "auth_token": "Ga/RLrt5j8IAXv7+EY9vytFay1Q=",
+            "created_at": "2026-12-11T22:57:33.552292",
+            "rotated_at": "2026-12-11T22:57:33.551223",
+            "updated_at": "2026-12-11T22:57:33.552292",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "0q9iuo0Ug0E2sDRPTQdaBED79CQ=",
+            "prev_auth_token": "Ga/RLrt5j8IAXv7+EY9vytFay1Q=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -687,7 +689,7 @@
   ],
   "recorded_from": {
     "case": "fd110ce3e5abbc4e777274576b8fc80e1ed8795abad953dd13eae7a495c44f21",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

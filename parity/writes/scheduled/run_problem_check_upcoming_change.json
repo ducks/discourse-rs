@@ -2,57 +2,35 @@
   "name": "run_problem_check_upcoming_change",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T22:01:42.031103",
-  "transaction_started_at": "2026-12-07T22:01:41.194673",
+  "started_at": "2026-12-11T23:08:10.500527",
+  "transaction_started_at": "2026-12-11T23:08:09.478973",
   "responses": [],
   "changes": {
-    "admin_notices": {
-      "inserted": [
-        {
-          "id": 4,
-          "details": {
-            "target": "rename_faq_to_guidelines",
-            "base_path": "",
-            "upcoming_change": "Rename FAQ to guidelines"
-          },
-          "subject": 0,
-          "priority": 0,
-          "created_at": "2026-12-07T22:01:42.109765",
-          "identifier": "upcoming_change_stable_opted_out",
-          "updated_at": "2026-12-07T22:01:42.109765"
-        }
-      ],
-      "deleted": [],
-      "updated": []
-    },
     "problem_check_trackers": {
       "inserted": [
         {
-          "id": 78,
+          "id": 82,
+          "blips": 0,
+          "target": "rename_faq_to_guidelines",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": "2026-12-11T23:08:10.503934",
+          "next_run_at": "2026-12-12T00:08:10.501294",
+          "last_problem_at": null,
+          "last_success_at": "2026-12-11T23:08:10.503934"
+        },
+        {
+          "id": 83,
           "blips": 0,
           "target": "enable_unified_new",
           "details": {},
           "identifier": "upcoming_change_stable_opted_out",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T22:01:42.042463",
-          "next_run_at": "2026-12-07T23:01:42.035772",
+          "last_run_at": "2026-12-11T23:08:10.50935",
+          "next_run_at": "2026-12-12T00:08:10.506698",
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T22:01:42.042463"
-        },
-        {
-          "id": 81,
-          "blips": 1,
-          "target": "rename_faq_to_guidelines",
-          "details": {
-            "base_path": "",
-            "upcoming_change": "Rename FAQ to guidelines"
-          },
-          "identifier": "upcoming_change_stable_opted_out",
-          "ignored_at": null,
-          "last_run_at": "2026-12-07T22:01:42.095354",
-          "next_run_at": "2026-12-07T23:01:42.08249",
-          "last_problem_at": "2026-12-07T22:01:42.095354",
-          "last_success_at": null
+          "last_success_at": "2026-12-11T23:08:10.50935"
         }
       ],
       "deleted": [],
@@ -61,8 +39,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "admin_notices": 4,
-    "problem_check_trackers": 78
+    "problem_check_trackers": 82
   },
   "settings": {
     "rename_faq_to_guidelines": false
@@ -100,27 +77,10 @@
       }
     ]
   ],
-  "jobs_from_jobs": [
-    [
-      "run_problem_check in 30s",
-      {
-        "check_identifier": "upcoming_change_stable_opted_out",
-        "target": "rename_faq_to_guidelines",
-        "retry_count": 1
-      }
-    ],
-    [
-      "run_problem_check in 30s",
-      {
-        "check_identifier": "upcoming_change_stable_opted_out",
-        "target": "rename_faq_to_guidelines",
-        "retry_count": 2
-      }
-    ]
-  ],
+  "jobs_from_jobs": [],
   "recorded_from": {
     "case": "e08ea9fe14c7148a4f1f9b7484a50a3109b00eeee3e27adebecb2b813320d331",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

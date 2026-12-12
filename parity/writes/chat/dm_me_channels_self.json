@@ -7,8 +7,8 @@
       "path": "/chat/api/me/channels.json"
     }
   ],
-  "started_at": "2026-12-07T20:22:08.808761",
-  "transaction_started_at": "2026-12-07T20:22:07.674359",
+  "started_at": "2026-12-11T22:01:56.308703",
+  "transaction_started_at": "2026-12-11T22:01:55.453095",
   "responses": [
     {
       "status": 200,
@@ -62,6 +62,7 @@
                 "empty_box_on_unsolved": null,
                 "enable_shared_issues": null,
                 "enable_topic_voting": null,
+                "doc_categories_documentation": null,
                 "has_chat_enabled": true
               },
               "uploaded_logo": null,
@@ -84,7 +85,7 @@
               "notification_level": "mention",
               "chat_channel_id": 2,
               "last_read_message_id": null,
-              "last_viewed_at": "2026-12-07T19:35:26.319Z",
+              "last_viewed_at": "2026-12-11T21:29:38.699Z",
               "last_viewed_pins_at": null,
               "starred": false,
               "has_unseen_pins": false
@@ -111,7 +112,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-12-07T20:22:08+00:00",
+              "created_at": "2026-12-11T22:01:56+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -154,7 +155,7 @@
               "notification_level": "always",
               "chat_channel_id": 3,
               "last_read_message_id": null,
-              "last_viewed_at": "2026-12-07T18:22:07.674Z",
+              "last_viewed_at": "2026-12-11T20:01:55.453Z",
               "last_viewed_pins_at": null,
               "starred": false,
               "has_unseen_pins": false
@@ -180,7 +181,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-12-07T20:22:08+00:00",
+              "created_at": "2026-12-11T22:01:56+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -238,29 +239,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "S6HMiO198XlUmQaVYLjrrGc5JdE=",
-            "created_at": "2026-12-07T20:22:08.051863",
-            "rotated_at": "2026-12-07T20:22:08.051046",
-            "updated_at": "2026-12-07T20:22:08.051863",
+            "auth_token": "HglUo+OPyZhpbXffCMyoGRnmz60=",
+            "created_at": "2026-12-11T22:01:55.788964",
+            "rotated_at": "2026-12-11T22:01:55.788085",
+            "updated_at": "2026-12-11T22:01:55.788964",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "S6HMiO198XlUmQaVYLjrrGc5JdE=",
+            "prev_auth_token": "HglUo+OPyZhpbXffCMyoGRnmz60=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:22:08.819043",
+            "seen_at": "2026-12-11T22:01:56.318457",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "S6HMiO198XlUmQaVYLjrrGc5JdE=",
-            "created_at": "2026-12-07T20:22:08.051863",
-            "rotated_at": "2026-12-07T20:22:08.051046",
-            "updated_at": "2026-12-07T20:22:08.051863",
+            "auth_token": "HglUo+OPyZhpbXffCMyoGRnmz60=",
+            "created_at": "2026-12-11T22:01:55.788964",
+            "rotated_at": "2026-12-11T22:01:55.788085",
+            "updated_at": "2026-12-11T22:01:55.788964",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "S6HMiO198XlUmQaVYLjrrGc5JdE=",
+            "prev_auth_token": "HglUo+OPyZhpbXffCMyoGRnmz60=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -282,7 +283,7 @@
   ],
   "recorded_from": {
     "case": "2e97199e4a6bce81035ea936951f58d8e30fcc9bc9d3d9985a4216b127622908",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

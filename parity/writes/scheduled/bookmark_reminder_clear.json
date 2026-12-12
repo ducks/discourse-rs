@@ -2,8 +2,8 @@
   "name": "bookmark_reminder_clear",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T21:58:44.67422",
-  "transaction_started_at": "2026-12-07T21:58:43.861178",
+  "started_at": "2026-12-11T23:04:56.01951",
+  "transaction_started_at": "2026-12-11T23:04:53.28402",
   "responses": [],
   "changes": {
     "bookmarks": {
@@ -16,11 +16,11 @@
             "name": "Parity fixture: with a reminder",
             "pinned": null,
             "user_id": 3,
-            "created_at": "2026-12-07T19:35:19.069477",
-            "updated_at": "2026-12-07T19:35:19.069477",
-            "reminder_at": "2026-12-07T21:53:43.861178",
+            "created_at": "2026-12-11T21:29:31.957131",
+            "updated_at": "2026-12-11T21:29:31.957131",
+            "reminder_at": "2026-12-11T22:59:53.28402",
             "bookmarkable_id": 36,
-            "reminder_set_at": "2026-12-06T21:58:43.861178",
+            "reminder_set_at": "2026-12-10T23:04:53.28402",
             "bookmarkable_type": "Post",
             "reminder_last_sent_at": null,
             "auto_delete_preference": 3
@@ -30,13 +30,13 @@
             "name": "Parity fixture: with a reminder",
             "pinned": null,
             "user_id": 3,
-            "created_at": "2026-12-07T19:35:19.069477",
-            "updated_at": "2026-12-07T21:58:44.682704",
+            "created_at": "2026-12-11T21:29:31.957131",
+            "updated_at": "2026-12-11T23:04:56.02974",
             "reminder_at": null,
             "bookmarkable_id": 36,
             "reminder_set_at": null,
             "bookmarkable_type": "Post",
-            "reminder_last_sent_at": "2026-12-07T21:58:44.681962",
+            "reminder_last_sent_at": "2026-12-11T23:04:56.028422",
             "auto_delete_preference": 3
           }
         }
@@ -45,13 +45,13 @@
     "notifications": {
       "inserted": [
         {
-          "id": 33,
+          "id": 35,
           "data": "{\"title\":\"Parity fixture: replies and posters\",\"bookmarkable_url\":\"/t/parity-fixture-replies-and-posters/35/2\",\"display_username\":\"user1\",\"bookmark_name\":\"Parity fixture: with a reminder\",\"bookmark_id\":3,\"bookmarkable_type\":\"Post\",\"bookmarkable_id\":36}",
           "read": false,
           "user_id": 3,
           "topic_id": 35,
-          "created_at": "2026-12-07T21:58:44.681185",
-          "updated_at": "2026-12-07T21:58:44.681185",
+          "created_at": "2026-12-11T23:04:56.027095",
+          "updated_at": "2026-12-11T23:04:56.027095",
           "post_number": 2,
           "high_priority": true,
           "post_action_id": null,
@@ -64,7 +64,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "notifications": 33
+    "notifications": 35
   },
   "setup": [
     "UPDATE bookmarks SET reminder_at = now() - interval '5 minutes', reminder_set_at = now() - interval '1 day', auto_delete_preference = 3 WHERE id = 3"
@@ -78,7 +78,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "b2df47cfa3a3a487f18b7d1142fabb8dc48a016ae48df68781dd51c0e93053c7",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

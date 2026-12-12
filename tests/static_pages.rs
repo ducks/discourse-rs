@@ -166,32 +166,24 @@ async fn members_who_have_not_read_the_guidelines_are_watched() {
 }
 
 #[tokio::test]
-async fn the_faq_route_without_the_rename() {
+async fn the_old_names_redirect_to_the_guidelines() {
     let db = TestDb::new().await;
     let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
-    set_setting(&db.pool, "rename_faq_to_guidelines", BOOL, "f").await;
-    let reply = page(&st, "/faq", None).await;
-    assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
-    let html = &reply.body;
-    assert!(html.contains("<title>FAQ - "), "{html}");
-    assert!(html.contains(" static-faq"), "{html}");
-    assert!(
-        html.contains("<li class='nav-item-faq'><a class='active' href='/faq'>FAQ</a></li>"),
-        "{html}"
-    );
-    assert!(
-        html.contains("<a class=\"active sidebar-section-link sidebar-row\" title=\"Guidelines for using this site\" data-link-name=\"faq\" href=\"/faq\">"),
-        "{html}"
-    );
-    // /rules is its own route, the FAQ topic under its own name.
-    let html = page(&st, "/rules", None).await.body;
-    assert!(html.contains("<title>Rules - "), "{html}");
-    assert!(html.contains(" static-rules"), "{html}");
-    assert!(
-        html.contains("data-link-name=\"faq\" href=\"/faq\""),
-        "{html}"
-    );
-    assert!(!html.contains("active sidebar-section-link sidebar-row\" title=\"Guidelines for using this site\" data-link-name=\"faq\""), "{html}");
+    // rename_faq_to_guidelines is permanent (d2a87344d83): /rules,
+    // /conduct and, without a faq_url, /faq go to /guidelines.
+    for path in ["/rules", "/conduct", "/faq"] {
+        let reply = page(&st, path, None).await;
+        assert_eq!(reply.status, StatusCode::FOUND, "{path}: {}", reply.body);
+        assert!(
+            reply
+                .location
+                .as_deref()
+                .unwrap_or_default()
+                .ends_with("/guidelines"),
+            "{path}: {:?}",
+            reply.location
+        );
+    }
 }
 
 #[tokio::test]

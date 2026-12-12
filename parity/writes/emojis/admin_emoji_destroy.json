@@ -11,8 +11,8 @@
       "path": "/admin/config/emoji.json"
     }
   ],
-  "started_at": "2026-12-07T20:37:21.627833",
-  "transaction_started_at": "2026-12-07T20:37:20.626479",
+  "started_at": "2026-12-11T22:16:27.100927",
+  "transaction_started_at": "2026-12-11T22:16:26.257794",
   "responses": [
     {
       "status": 200,
@@ -42,8 +42,8 @@
           "group": "party",
           "user_id": 1,
           "upload_id": 34,
-          "created_at": "2026-12-07T20:37:20.626479",
-          "updated_at": "2026-12-07T20:37:20.626479"
+          "created_at": "2026-12-11T22:16:26.257794",
+          "updated_at": "2026-12-11T22:16:26.257794"
         }
       ],
       "updated": []
@@ -55,8 +55,8 @@
           "id": 40,
           "target_id": 900,
           "upload_id": 34,
-          "created_at": "2026-12-07T20:37:20.626479",
-          "updated_at": "2026-12-07T20:37:20.626479",
+          "created_at": "2026-12-11T22:16:26.257794",
+          "updated_at": "2026-12-11T22:16:26.257794",
           "target_type": "CustomEmoji"
         }
       ],
@@ -72,29 +72,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "/9yohNEA4srmTzqFIQSSx0qOQG0=",
-            "created_at": "2026-12-07T20:37:20.982218",
-            "rotated_at": "2026-12-07T20:37:20.981375",
-            "updated_at": "2026-12-07T20:37:20.982218",
+            "auth_token": "1lOsi5RMA1rd030LNdcbQoBtj4o=",
+            "created_at": "2026-12-11T22:16:26.581954",
+            "rotated_at": "2026-12-11T22:16:26.581187",
+            "updated_at": "2026-12-11T22:16:26.581954",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "/9yohNEA4srmTzqFIQSSx0qOQG0=",
+            "prev_auth_token": "1lOsi5RMA1rd030LNdcbQoBtj4o=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:37:21.637559",
+            "seen_at": "2026-12-11T22:16:27.106799",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "/9yohNEA4srmTzqFIQSSx0qOQG0=",
-            "created_at": "2026-12-07T20:37:20.982218",
-            "rotated_at": "2026-12-07T20:37:20.981375",
-            "updated_at": "2026-12-07T20:37:20.982218",
+            "auth_token": "1lOsi5RMA1rd030LNdcbQoBtj4o=",
+            "created_at": "2026-12-11T22:16:26.581954",
+            "rotated_at": "2026-12-11T22:16:26.581187",
+            "updated_at": "2026-12-11T22:16:26.581954",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "/9yohNEA4srmTzqFIQSSx0qOQG0=",
+            "prev_auth_token": "1lOsi5RMA1rd030LNdcbQoBtj4o=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -105,7 +105,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 113,
           "context": null,
@@ -115,10 +115,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T20:37:21.646182",
+          "created_at": "2026-12-11T22:16:27.114125",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T20:37:21.646182",
+          "updated_at": "2026-12-11T22:16:27.114125",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -140,7 +140,7 @@
     ]
   ],
   "next_ids": {
-    "user_histories": 75
+    "user_histories": 76
   },
   "setup": [
     "INSERT INTO custom_emojis (id, name, upload_id, created_at, updated_at, \"group\", user_id) VALUES (900, 'party_parrot', 34, now(), now(), 'party', 1), (901, 'blob', 35, now(), now(), NULL, 2)",
@@ -148,7 +148,7 @@
   ],
   "recorded_from": {
     "case": "58a99d31370fd9b7f292dfbd3c118bba06d78a9121c95d6b92eb133ca0248480",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

@@ -8,8 +8,8 @@
       "params": {}
     }
   ],
-  "started_at": "2026-12-08T01:39:12.131609",
-  "transaction_started_at": "2026-12-08T01:39:11.468589",
+  "started_at": "2026-12-11T23:41:53.62172",
+  "transaction_started_at": "2026-12-11T23:41:52.939203",
   "responses": [
     {
       "status": 200,
@@ -63,6 +63,7 @@
                 "empty_box_on_unsolved": null,
                 "enable_shared_issues": null,
                 "enable_topic_voting": null,
+                "doc_categories_documentation": null,
                 "has_chat_enabled": true
               },
               "can_vote": true,
@@ -104,6 +105,7 @@
                   "liked": null,
                   "unicode_title": "Welcome to Discourse! 👋",
                   "has_accepted_answer": false,
+                  "can_have_answer": false,
                   "last_poster": {
                     "id": -1,
                     "username": "system",
@@ -120,10 +122,10 @@
                   "reply_count": 0,
                   "highest_post_number": 5,
                   "image_url": null,
-                  "created_at": "2026-12-07T19:34:55.408Z",
-                  "last_posted_at": "2026-12-07T19:35:09.012Z",
+                  "created_at": "2026-12-11T21:29:09.261Z",
+                  "last_posted_at": "2026-12-11T21:29:22.627Z",
                   "bumped": true,
-                  "bumped_at": "2026-12-07T19:35:09.012Z",
+                  "bumped_at": "2026-12-11T21:29:22.627Z",
                   "archetype": "regular",
                   "unseen": false,
                   "pinned": false,
@@ -134,6 +136,7 @@
                   "bookmarked": null,
                   "liked": null,
                   "has_accepted_answer": false,
+                  "can_have_answer": false,
                   "last_poster": {
                     "id": 2,
                     "username": "user0",
@@ -150,10 +153,10 @@
                   "reply_count": 0,
                   "highest_post_number": 1,
                   "image_url": null,
-                  "created_at": "2026-12-07T19:34:56.877Z",
-                  "last_posted_at": "2026-12-07T19:34:56.905Z",
+                  "created_at": "2026-12-11T21:29:10.617Z",
+                  "last_posted_at": "2026-12-11T21:29:10.643Z",
                   "bumped": true,
-                  "bumped_at": "2026-12-07T19:34:56.905Z",
+                  "bumped_at": "2026-12-11T21:29:10.643Z",
                   "archetype": "regular",
                   "unseen": false,
                   "pinned": false,
@@ -164,6 +167,7 @@
                   "bookmarked": null,
                   "liked": null,
                   "has_accepted_answer": false,
+                  "can_have_answer": false,
                   "last_poster": {
                     "id": 2,
                     "username": "user0",
@@ -218,7 +222,8 @@
                 "notify_on_staff_accept_solved": null,
                 "empty_box_on_unsolved": null,
                 "enable_shared_issues": null,
-                "enable_topic_voting": null
+                "enable_topic_voting": null,
+                "doc_categories_documentation": null
               },
               "topics_day": 1,
               "topics_week": 1,
@@ -240,10 +245,10 @@
                   "reply_count": 0,
                   "highest_post_number": 1,
                   "image_url": null,
-                  "created_at": "2026-12-07T19:34:56.232Z",
-                  "last_posted_at": "2026-12-07T19:34:56.255Z",
+                  "created_at": "2026-12-11T21:29:09.931Z",
+                  "last_posted_at": "2026-12-11T21:29:09.958Z",
                   "bumped": true,
-                  "bumped_at": "2026-12-07T19:34:56.255Z",
+                  "bumped_at": "2026-12-11T21:29:09.958Z",
                   "archetype": "regular",
                   "unseen": false,
                   "pinned": true,
@@ -255,6 +260,7 @@
                   "bookmarked": null,
                   "liked": null,
                   "has_accepted_answer": false,
+                  "can_have_answer": false,
                   "last_poster": {
                     "id": 1,
                     "username": "admin",
@@ -279,7 +285,7 @@
   ],
   "recorded_from": {
     "case": "0bb0cf44912715c1c78a9e859067a13a152d5ea31f4f10cb257ea8f6cbb70273",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

@@ -174,8 +174,44 @@ pub async fn wizard_fonts(
 /// The discourse-fonts files this port has (static/fonts/README).
 const FONT_FILES: &[(&str, &[u8])] = &[
     (
-        "InterVariable.woff2",
-        include_bytes!("../../static/fonts/InterVariable.woff2"),
+        "InterVariable-arrows.woff2",
+        include_bytes!("../../static/fonts/InterVariable-arrows.woff2"),
+    ),
+    (
+        "InterVariable-symbols.woff2",
+        include_bytes!("../../static/fonts/InterVariable-symbols.woff2"),
+    ),
+    (
+        "InterVariable-rest.woff2",
+        include_bytes!("../../static/fonts/InterVariable-rest.woff2"),
+    ),
+    (
+        "InterVariable-cyrillic-ext.woff2",
+        include_bytes!("../../static/fonts/InterVariable-cyrillic-ext.woff2"),
+    ),
+    (
+        "InterVariable-cyrillic.woff2",
+        include_bytes!("../../static/fonts/InterVariable-cyrillic.woff2"),
+    ),
+    (
+        "InterVariable-greek-ext.woff2",
+        include_bytes!("../../static/fonts/InterVariable-greek-ext.woff2"),
+    ),
+    (
+        "InterVariable-greek.woff2",
+        include_bytes!("../../static/fonts/InterVariable-greek.woff2"),
+    ),
+    (
+        "InterVariable-vietnamese.woff2",
+        include_bytes!("../../static/fonts/InterVariable-vietnamese.woff2"),
+    ),
+    (
+        "InterVariable-latin-ext.woff2",
+        include_bytes!("../../static/fonts/InterVariable-latin-ext.woff2"),
+    ),
+    (
+        "InterVariable-latin.woff2",
+        include_bytes!("../../static/fonts/InterVariable-latin.woff2"),
     ),
     (
         "JetBrainsMono-Regular.woff2",

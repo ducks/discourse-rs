@@ -19,8 +19,8 @@
       "path": "/c/2/show.json"
     }
   ],
-  "started_at": "2026-12-07T20:17:58.557356",
-  "transaction_started_at": "2026-12-07T20:17:57.551435",
+  "started_at": "2026-12-11T21:57:54.146609",
+  "transaction_started_at": "2026-12-11T21:57:53.339783",
   "responses": [
     {
       "status": 200,
@@ -656,6 +656,63 @@
                 "site_texts": []
               },
               "required_plugin": "Topic Voting",
+              "can_enable_plugin": true
+            },
+            {
+              "id": "documentation",
+              "name": "Documentation",
+              "title": "Documentation",
+              "description": "Organize documentation topics with a sidebar editor.",
+              "icon": "book",
+              "svg_icon": "book",
+              "available": true,
+              "visible": true,
+              "configuration_schema": {
+                "general_category_settings": [],
+                "site_settings": [],
+                "category_settings": [
+                  {
+                    "key": "doc_initial_index",
+                    "default": null,
+                    "type": "json",
+                    "label": "Initial sidebar sections",
+                    "subtype": null,
+                    "choices": null,
+                    "description": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  },
+                  {
+                    "key": "doc_include_topics",
+                    "default": false,
+                    "type": "bool",
+                    "label": "Include existing topics",
+                    "subtype": null,
+                    "choices": null,
+                    "description": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  }
+                ],
+                "category_custom_fields": [
+                  {
+                    "key": "doc_categories_documentation",
+                    "default": true,
+                    "type": "bool",
+                    "subtype": null,
+                    "label": "Documentation",
+                    "description": null,
+                    "choices": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  }
+                ],
+                "site_texts": []
+              },
+              "required_plugin": "Documentation",
               "can_enable_plugin": true
             }
           ],
@@ -1310,6 +1367,63 @@
               },
               "required_plugin": "Topic Voting",
               "can_enable_plugin": true
+            },
+            {
+              "id": "documentation",
+              "name": "Documentation",
+              "title": "Documentation",
+              "description": "Organize documentation topics with a sidebar editor.",
+              "icon": "book",
+              "svg_icon": "book",
+              "available": true,
+              "visible": true,
+              "configuration_schema": {
+                "general_category_settings": [],
+                "site_settings": [],
+                "category_settings": [
+                  {
+                    "key": "doc_initial_index",
+                    "default": null,
+                    "type": "json",
+                    "label": "Initial sidebar sections",
+                    "subtype": null,
+                    "choices": null,
+                    "description": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  },
+                  {
+                    "key": "doc_include_topics",
+                    "default": false,
+                    "type": "bool",
+                    "label": "Include existing topics",
+                    "subtype": null,
+                    "choices": null,
+                    "description": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  }
+                ],
+                "category_custom_fields": [
+                  {
+                    "key": "doc_categories_documentation",
+                    "default": true,
+                    "type": "bool",
+                    "subtype": null,
+                    "label": "Documentation",
+                    "description": null,
+                    "choices": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  }
+                ],
+                "site_texts": []
+              },
+              "required_plugin": "Documentation",
+              "can_enable_plugin": true
             }
           ],
           "has_chat_channels": false,
@@ -1954,6 +2068,63 @@
               },
               "required_plugin": "Topic Voting",
               "can_enable_plugin": true
+            },
+            {
+              "id": "documentation",
+              "name": "Documentation",
+              "title": "Documentation",
+              "description": "Organize documentation topics with a sidebar editor.",
+              "icon": "book",
+              "svg_icon": "book",
+              "available": true,
+              "visible": true,
+              "configuration_schema": {
+                "general_category_settings": [],
+                "site_settings": [],
+                "category_settings": [
+                  {
+                    "key": "doc_initial_index",
+                    "default": null,
+                    "type": "json",
+                    "label": "Initial sidebar sections",
+                    "subtype": null,
+                    "choices": null,
+                    "description": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  },
+                  {
+                    "key": "doc_include_topics",
+                    "default": false,
+                    "type": "bool",
+                    "label": "Include existing topics",
+                    "subtype": null,
+                    "choices": null,
+                    "description": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  }
+                ],
+                "category_custom_fields": [
+                  {
+                    "key": "doc_categories_documentation",
+                    "default": true,
+                    "type": "bool",
+                    "subtype": null,
+                    "label": "Documentation",
+                    "description": null,
+                    "choices": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  }
+                ],
+                "site_texts": []
+              },
+              "required_plugin": "Documentation",
+              "can_enable_plugin": true
             }
           ],
           "has_chat_channels": false,
@@ -1977,29 +2148,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Leov2wAsGrDMqs9uZrxqybmAoUI=",
-            "created_at": "2026-12-07T20:17:57.986471",
-            "rotated_at": "2026-12-07T20:17:57.985637",
-            "updated_at": "2026-12-07T20:17:57.986471",
+            "auth_token": "eE3oSxSx7DSKbHmLQWtotiunwvw=",
+            "created_at": "2026-12-11T21:57:53.677743",
+            "rotated_at": "2026-12-11T21:57:53.676787",
+            "updated_at": "2026-12-11T21:57:53.677743",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Leov2wAsGrDMqs9uZrxqybmAoUI=",
+            "prev_auth_token": "eE3oSxSx7DSKbHmLQWtotiunwvw=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:17:58.566922",
+            "seen_at": "2026-12-11T21:57:54.155981",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Leov2wAsGrDMqs9uZrxqybmAoUI=",
-            "created_at": "2026-12-07T20:17:57.986471",
-            "rotated_at": "2026-12-07T20:17:57.985637",
-            "updated_at": "2026-12-07T20:17:57.986471",
+            "auth_token": "eE3oSxSx7DSKbHmLQWtotiunwvw=",
+            "created_at": "2026-12-11T21:57:53.677743",
+            "rotated_at": "2026-12-11T21:57:53.676787",
+            "updated_at": "2026-12-11T21:57:53.677743",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Leov2wAsGrDMqs9uZrxqybmAoUI=",
+            "prev_auth_token": "eE3oSxSx7DSKbHmLQWtotiunwvw=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -2012,7 +2183,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "eaa3732fa7f69eabb81a1358aef9866b893ec10dec42dcced4621e176ff855e6",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

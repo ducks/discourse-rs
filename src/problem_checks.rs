@@ -6,7 +6,7 @@
 //! The checks that read Rails' environment answer about the port itself:
 //! `rails_env` its configured RAILS_ENV, `host_names` the hostname it
 //! serves, `ram` /proc/meminfo, the email checks its job queue.
-//! `image_magick` and `landlock` never fire, since the port runs no
+//! `landlock` never fires, since the port runs no
 //! external commands (images are drawn in src/images.rs), and
 //! `email_polling_errored_recently` and `github_onebox_backoff` neither,
 //! since the port polls no mailbox and never backs off GitHub.
@@ -89,7 +89,7 @@ impl Check {
 }
 
 /// `ProblemCheck::CORE_PROBLEM_CHECKS`, in order.
-pub const CHECKS: [Check; 35] = [
+pub const CHECKS: [Check; 34] = [
     Check::new("bad_favicon_url", "low").inline(),
     Check::new("content_security_policy_disabled", "low"),
     Check::new("email_sending_failures", "low").every(3600),
@@ -105,7 +105,6 @@ pub const CHECKS: [Check; 35] = [
         .every(1800)
         .targeted(),
     Check::new("host_names", "low"),
-    Check::new("image_magick", "low"),
     Check::new("landlock", "high"),
     Check::new("missing_aws_sns_topic_arn", "low"),
     Check::new("missing_mailgun_api_key", "low"),
@@ -359,8 +358,8 @@ pub async fn call(
             }
             Ok(problem(&[]))
         }
-        // The port draws images itself and runs no external command.
-        "image_magick" | "landlock" => none,
+        // The port runs no external command.
+        "landlock" => none,
         "missing_aws_sns_topic_arn" => {
             if !env.blank("aws_sns_topic_arn_allowlist")? {
                 return none;
@@ -594,9 +593,9 @@ fn upcoming_change_opted_out(env: &Env<'_>, target: &str) -> Result<Option<Probl
                 return Ok(None);
             }
         }
-        "enable_horizon_high_context_topic_cards" | "remove_and_replace_uncategorized" => {
+        "enable_horizon_high_context_topic_cards" => {
             return Err(Unsupported(
-                "the display conditions of an upcoming change that reads themes or categories",
+                "the display conditions of an upcoming change that reads themes",
             )
             .into());
         }

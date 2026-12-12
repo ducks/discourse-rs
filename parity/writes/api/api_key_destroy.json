@@ -7,8 +7,8 @@
       "path": "/admin/api/keys/9202.json"
     }
   ],
-  "started_at": "2026-12-07T20:04:58.927964",
-  "transaction_started_at": "2026-12-07T20:04:57.894438",
+  "started_at": "2026-12-11T21:52:14.716994",
+  "transaction_started_at": "2026-12-11T21:52:13.832806",
   "responses": [
     {
       "status": 200,
@@ -26,13 +26,13 @@
           "hidden": false,
           "user_id": 3,
           "key_hash": "204717d7551fdf9e25ac0a693b8c8acd96b413b4134ac88e05231d3d6b321d0f",
-          "created_at": "2026-12-03T20:04:57.894438",
+          "created_at": "2026-12-07T21:52:13.832806",
           "revoked_at": null,
           "scope_mode": 2,
-          "updated_at": "2026-12-03T20:04:57.894438",
+          "updated_at": "2026-12-07T21:52:13.832806",
           "allowed_ips": null,
           "description": "user1 key",
-          "last_used_at": "2026-12-06T20:04:57.894438",
+          "last_used_at": "2026-12-10T21:52:13.832806",
           "created_by_id": 1,
           "truncated_key": "k920"
         }
@@ -49,29 +49,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "HVcBU69mgT37QP64TvlF6Ekoej0=",
-            "created_at": "2026-12-07T20:04:58.243978",
-            "rotated_at": "2026-12-07T20:04:58.243127",
-            "updated_at": "2026-12-07T20:04:58.243978",
+            "auth_token": "0n9Ywz1dcFtbCij0hNTc3US5dyk=",
+            "created_at": "2026-12-11T21:52:14.210368",
+            "rotated_at": "2026-12-11T21:52:14.208895",
+            "updated_at": "2026-12-11T21:52:14.210368",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "HVcBU69mgT37QP64TvlF6Ekoej0=",
+            "prev_auth_token": "0n9Ywz1dcFtbCij0hNTc3US5dyk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:04:58.934815",
+            "seen_at": "2026-12-11T21:52:14.723904",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "HVcBU69mgT37QP64TvlF6Ekoej0=",
-            "created_at": "2026-12-07T20:04:58.243978",
-            "rotated_at": "2026-12-07T20:04:58.243127",
-            "updated_at": "2026-12-07T20:04:58.243978",
+            "auth_token": "0n9Ywz1dcFtbCij0hNTc3US5dyk=",
+            "created_at": "2026-12-11T21:52:14.210368",
+            "rotated_at": "2026-12-11T21:52:14.208895",
+            "updated_at": "2026-12-11T21:52:14.210368",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "HVcBU69mgT37QP64TvlF6Ekoej0=",
+            "prev_auth_token": "0n9Ywz1dcFtbCij0hNTc3US5dyk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -82,7 +82,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 82,
           "context": null,
@@ -92,10 +92,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T20:04:58.942774",
+          "created_at": "2026-12-11T21:52:14.732737",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T20:04:58.942774",
+          "updated_at": "2026-12-11T21:52:14.732737",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -110,7 +110,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 75
+    "user_histories": 76
   },
   "setup": [
     "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9201, NULL, 1, now() - interval '5 days', now() - interval '5 days', NULL, 'all users', encode(sha256(convert_to('k9201aaaa', 'UTF8')), 'hex'), 'k920', NULL, NULL, false)",
@@ -122,7 +122,7 @@
   ],
   "recorded_from": {
     "case": "5b04810ec04e9d92ca107fc3ff84439d175fbe188f0b51753991069664024712",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

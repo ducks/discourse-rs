@@ -296,7 +296,7 @@ async fn the_site_texts_pages() {
     assert!(html.contains("<title>Site texts - Admin - "));
     assert!(html.contains("<div class=\"admin-contents admin-customize admin-site-text\">"));
     assert!(html.contains("<p class=\"site-texts__recommended\">Suggested texts to customize</p>"));
-    assert!(html.contains("data-site-text-id=\"education.new-reply\""));
+    assert!(html.contains("data-site-text-id=\"login_required.welcome_message\""));
     assert!(html.contains("<span class=\"d-button-label\">Filters</span>"));
     // A search, and a filter with its drawer open.
     let (_, html) = admin
@@ -306,11 +306,13 @@ async fn the_site_texts_pages() {
     assert!(html.contains("<input checked=\"\" id=\"toggle-overridden\" type=\"checkbox\">"));
     assert!(!html.contains("site-texts__recommended"));
     let (status, html) = admin
-        .page("/admin/customize/site_texts/education.new-reply?locale=en")
+        .page("/admin/customize/site_texts/login_required.welcome_message?locale=en")
         .await;
     assert_eq!(status, StatusCode::OK, "{html}");
     assert!(html.contains("<h1 class=\"d-page-header__title\">Edit site text</h1>"));
-    assert!(html.contains("<code class=\"edit-site-text__key\">education.new-reply</code>"));
+    assert!(
+        html.contains("<code class=\"edit-site-text__key\">login_required.welcome_message</code>")
+    );
     assert!(html.contains("Your text · English"));
     assert!(html.contains("<button class=\"interpolation-keys__pill is-used\""));
     assert!(html.contains("<a class=\"go-back\" href=\"/admin/customize/site_texts?locale=en\">"));

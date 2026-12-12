@@ -13,8 +13,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T19:40:12.445842",
-  "transaction_started_at": "2026-12-07T19:40:11.496424",
+  "started_at": "2026-12-11T21:36:26.924636",
+  "transaction_started_at": "2026-12-11T21:36:26.149184",
   "responses": [
     {
       "status": 200,
@@ -66,9 +66,9 @@
           "enabled": true,
           "trigger": null,
           "listable": true,
-          "created_at": "2026-12-07T19:40:12.465324",
+          "created_at": "2026-12-11T21:36:26.940906",
           "show_posts": false,
-          "updated_at": "2026-12-07T19:40:12.465324",
+          "updated_at": "2026-12-11T21:36:26.940906",
           "allow_title": false,
           "auto_revoke": true,
           "description": null,
@@ -91,8 +91,8 @@
           "id": 40,
           "target_id": 138,
           "upload_id": 37,
-          "created_at": "2026-12-07T19:40:12.468669",
-          "updated_at": "2026-12-07T19:40:12.468691",
+          "created_at": "2026-12-11T21:36:26.944234",
+          "updated_at": "2026-12-11T21:36:26.944244",
           "target_type": "Badge"
         }
       ],
@@ -109,29 +109,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "K2rogsxsWj70ZrGChU5KdUb7AT8=",
-            "created_at": "2026-12-07T19:40:11.860318",
-            "rotated_at": "2026-12-07T19:40:11.858097",
-            "updated_at": "2026-12-07T19:40:11.860318",
+            "auth_token": "imzTKDF+xxUBfF5C36ko9+BxntY=",
+            "created_at": "2026-12-11T21:36:26.453871",
+            "rotated_at": "2026-12-11T21:36:26.453031",
+            "updated_at": "2026-12-11T21:36:26.453871",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "K2rogsxsWj70ZrGChU5KdUb7AT8=",
+            "prev_auth_token": "imzTKDF+xxUBfF5C36ko9+BxntY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T19:40:12.455043",
+            "seen_at": "2026-12-11T21:36:26.930887",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "K2rogsxsWj70ZrGChU5KdUb7AT8=",
-            "created_at": "2026-12-07T19:40:11.860318",
-            "rotated_at": "2026-12-07T19:40:11.858097",
-            "updated_at": "2026-12-07T19:40:11.860318",
+            "auth_token": "imzTKDF+xxUBfF5C36ko9+BxntY=",
+            "created_at": "2026-12-11T21:36:26.453871",
+            "rotated_at": "2026-12-11T21:36:26.453031",
+            "updated_at": "2026-12-11T21:36:26.453871",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "K2rogsxsWj70ZrGChU5KdUb7AT8=",
+            "prev_auth_token": "imzTKDF+xxUBfF5C36ko9+BxntY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -142,7 +142,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 57,
           "context": null,
@@ -152,10 +152,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T19:40:12.474921",
+          "created_at": "2026-12-11T21:36:26.949017",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T19:40:12.474921",
+          "updated_at": "2026-12-11T21:36:26.949017",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -172,7 +172,7 @@
   "next_ids": {
     "badges": 138,
     "upload_references": 40,
-    "user_histories": 75
+    "user_histories": 76
   },
   "setup": [
     "DELETE FROM user_badges WHERE user_id = 2 AND badge_id = 40",
@@ -181,7 +181,7 @@
   ],
   "recorded_from": {
     "case": "830065bf9a30abe2bab56521ee65bd7908002a6f68a0fbd6562f63008f047535",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

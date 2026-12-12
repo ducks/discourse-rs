@@ -2,8 +2,8 @@
   "name": "run_problem_check_passing",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T22:01:37.000457",
-  "transaction_started_at": "2026-12-07T22:01:36.153388",
+  "started_at": "2026-12-11T23:07:52.207473",
+  "transaction_started_at": "2026-12-11T23:07:51.449686",
   "responses": [],
   "changes": {
     "admin_notices": {
@@ -17,9 +17,9 @@
           },
           "subject": 0,
           "priority": 0,
-          "created_at": "2026-12-07T21:41:36.153388",
+          "created_at": "2026-12-11T22:47:51.449686",
           "identifier": "github_onebox_backoff",
-          "updated_at": "2026-12-07T21:41:36.153388"
+          "updated_at": "2026-12-11T22:47:51.449686"
         }
       ],
       "updated": []
@@ -27,16 +27,16 @@
     "problem_check_trackers": {
       "inserted": [
         {
-          "id": 78,
+          "id": 82,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
           "identifier": "twitter_login",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T22:01:37.010514",
-          "next_run_at": "2026-12-08T22:01:37.007019",
+          "last_run_at": "2026-12-11T23:07:52.215926",
+          "next_run_at": "2026-12-12T23:07:52.213",
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T22:01:37.010514"
+          "last_success_at": "2026-12-11T23:07:52.215926"
         }
       ],
       "deleted": [],
@@ -51,9 +51,9 @@
             },
             "identifier": "github_onebox_backoff",
             "ignored_at": null,
-            "last_run_at": "2026-12-07T21:41:36.153388",
-            "next_run_at": "2026-12-07T21:51:36.153388",
-            "last_problem_at": "2026-12-07T21:41:36.153388",
+            "last_run_at": "2026-12-11T22:47:51.449686",
+            "next_run_at": "2026-12-11T22:57:51.449686",
+            "last_problem_at": "2026-12-11T22:47:51.449686",
             "last_success_at": null
           },
           "after": {
@@ -65,10 +65,10 @@
             },
             "identifier": "github_onebox_backoff",
             "ignored_at": null,
-            "last_run_at": "2026-12-07T22:01:37.00348",
-            "next_run_at": "2026-12-07T22:11:37.002537",
-            "last_problem_at": "2026-12-07T21:41:36.153388",
-            "last_success_at": "2026-12-07T22:01:37.00348"
+            "last_run_at": "2026-12-11T23:07:52.210215",
+            "next_run_at": "2026-12-11T23:17:52.209281",
+            "last_problem_at": "2026-12-11T22:47:51.449686",
+            "last_success_at": "2026-12-11T23:07:52.210215"
           }
         }
       ]
@@ -76,7 +76,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "problem_check_trackers": 78
+    "problem_check_trackers": 82
   },
   "setup": [
     "DELETE FROM problem_check_trackers",
@@ -109,7 +109,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "bf51f2319944c79a8b592a4829478632a2f2a53b87909d1ca89a10f4bddbb411",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

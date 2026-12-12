@@ -2,8 +2,8 @@
   "name": "user_visit_rollups_initial",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T22:02:41.24458",
-  "transaction_started_at": "2026-12-07T22:02:40.060591",
+  "started_at": "2026-12-11T23:09:08.944201",
+  "transaction_started_at": "2026-12-11T23:09:08.121041",
   "responses": [],
   "changes": {
     "user_visit_daily_rollups": {
@@ -12,31 +12,31 @@
           "id": 1,
           "dau": 1,
           "mau": 1,
-          "date": "2026-10-18"
+          "date": "2026-10-22"
         },
         {
           "id": 2,
           "dau": 1,
           "mau": 2,
-          "date": "2026-11-02"
+          "date": "2026-11-06"
         },
         {
           "id": 3,
           "dau": 2,
           "mau": 2,
-          "date": "2026-12-05"
+          "date": "2026-12-09"
         },
         {
           "id": 4,
           "dau": 1,
           "mau": 3,
-          "date": "2026-12-06"
+          "date": "2026-12-10"
         },
         {
           "id": 5,
           "dau": 3,
           "mau": 4,
-          "date": "2026-12-07"
+          "date": "2026-12-11"
         }
       ],
       "deleted": [],
@@ -60,7 +60,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "37970b819e108061f51e4b0540b38892d6b6965e8cefb3f9ca4f99b2f14d234a",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

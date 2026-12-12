@@ -2,8 +2,8 @@
   "name": "deliver_blocked",
   "user": "admin",
   "requests": [],
-  "started_at": "2026-12-08T01:55:29.965565",
-  "transaction_started_at": "2026-12-08T01:55:29.081065",
+  "started_at": "2026-12-11T23:58:05.478322",
+  "transaction_started_at": "2026-12-11T23:58:04.37666",
   "responses": [],
   "changes": {
     "web_hook_events": {
@@ -11,11 +11,11 @@
         {
           "id": 1,
           "status": -1,
-          "headers": "{\"Accept\":\"*/*\",\"Connection\":\"close\",\"Content-Length\":\"17\",\"Content-Type\":\"application/json\",\"Host\":\"fixtures.localhost\",\"User-Agent\":\"Discourse/2026.12.0-latest-47fd0174223cfdbc256f119aecc260957e3a3390; +https://www.discourse.org/\",\"X-Discourse-Instance\":\"http://localhost:3042\",\"X-Discourse-Event-Id\":\"1\",\"X-Discourse-Event-Type\":\"post\",\"X-Discourse-Event\":\"post_created\"}",
+          "headers": "{\"Accept\":\"*/*\",\"Connection\":\"close\",\"Content-Length\":\"17\",\"Content-Type\":\"application/json\",\"Host\":\"fixtures.localhost\",\"User-Agent\":\"Discourse/2026.12.0-latest-b1d5c67eba888e3345b71af67caf73be31c045eb; +https://www.discourse.org/\",\"X-Discourse-Instance\":\"http://localhost:3042\",\"X-Discourse-Event-Id\":\"1\",\"X-Discourse-Event-Type\":\"post\",\"X-Discourse-Event\":\"post_created\"}",
           "payload": "{\"post\":{\"id\":7}}",
-          "duration": 19,
-          "created_at": "2026-12-08T01:55:29.976405",
-          "updated_at": "2026-12-08T01:55:30.001967",
+          "duration": 22,
+          "created_at": "2026-12-11T23:58:05.497653",
+          "updated_at": "2026-12-11T23:58:05.52531",
           "web_hook_id": 9001,
           "response_body": null,
           "response_headers": "{\"error\":\"Payload URL cannot be used because it resolves to a blocked or internal IP\"}"
@@ -48,7 +48,7 @@
             "secret": "",
             "status": 1,
             "created_at": "2026-10-01T10:00:00",
-            "updated_at": "2026-12-08T01:55:29.979336",
+            "updated_at": "2026-12-11T23:58:05.499465",
             "payload_url": "http://fixtures.localhost:8099/hook",
             "content_type": 1,
             "wildcard_web_hook": false,
@@ -88,7 +88,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "765cda991378ac120b0100a867184ed102ff9991d57087ecccfd7ca887188ae9",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

@@ -7,8 +7,8 @@
       "path": "/chat/api/channels.json?chatable_type=Category&chatable_id=4&include_subcategories=true"
     }
   ],
-  "started_at": "2026-12-07T20:20:27.145062",
-  "transaction_started_at": "2026-12-07T20:20:25.948008",
+  "started_at": "2026-12-11T22:00:17.102225",
+  "transaction_started_at": "2026-12-11T22:00:16.058698",
   "responses": [
     {
       "status": 200,
@@ -62,6 +62,7 @@
                 "empty_box_on_unsolved": null,
                 "enable_shared_issues": null,
                 "enable_topic_voting": null,
+                "doc_categories_documentation": null,
                 "has_chat_enabled": true
               },
               "uploaded_logo": null,
@@ -99,7 +100,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-12-07T20:20:27+00:00",
+              "created_at": "2026-12-11T22:00:17+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -157,7 +158,8 @@
                 "notify_on_staff_accept_solved": null,
                 "empty_box_on_unsolved": null,
                 "enable_shared_issues": null,
-                "enable_topic_voting": null
+                "enable_topic_voting": null,
+                "doc_categories_documentation": null
               },
               "uploaded_logo": null,
               "uploaded_logo_dark": null,
@@ -181,7 +183,7 @@
               "notification_level": "never",
               "chat_channel_id": 3,
               "last_read_message_id": null,
-              "last_viewed_at": "2026-12-06T21:20:25.948Z",
+              "last_viewed_at": "2026-12-10T23:00:16.058Z",
               "last_viewed_pins_at": null,
               "starred": true,
               "has_unseen_pins": false
@@ -208,7 +210,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-12-07T20:20:27+00:00",
+              "created_at": "2026-12-11T22:00:17+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -235,29 +237,29 @@
             "seen_at": null,
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "oP6FuqA696BniMdak6o2MyYEQ0U=",
-            "created_at": "2026-12-07T20:20:26.549753",
-            "rotated_at": "2026-12-07T20:20:26.548667",
-            "updated_at": "2026-12-07T20:20:26.549753",
+            "auth_token": "UeNBIWpb2dCLAh9koBn/8137BN0=",
+            "created_at": "2026-12-11T22:00:16.4005",
+            "rotated_at": "2026-12-11T22:00:16.399681",
+            "updated_at": "2026-12-11T22:00:16.4005",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "oP6FuqA696BniMdak6o2MyYEQ0U=",
+            "prev_auth_token": "UeNBIWpb2dCLAh9koBn/8137BN0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:20:27.154588",
+            "seen_at": "2026-12-11T22:00:17.111593",
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "oP6FuqA696BniMdak6o2MyYEQ0U=",
-            "created_at": "2026-12-07T20:20:26.549753",
-            "rotated_at": "2026-12-07T20:20:26.548667",
-            "updated_at": "2026-12-07T20:20:26.549753",
+            "auth_token": "UeNBIWpb2dCLAh9koBn/8137BN0=",
+            "created_at": "2026-12-11T22:00:16.4005",
+            "rotated_at": "2026-12-11T22:00:16.399681",
+            "updated_at": "2026-12-11T22:00:16.4005",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "oP6FuqA696BniMdak6o2MyYEQ0U=",
+            "prev_auth_token": "UeNBIWpb2dCLAh9koBn/8137BN0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -275,7 +277,7 @@
   ],
   "recorded_from": {
     "case": "0a945da763151918bd38dc3f4dc154ca9e3820139b6bf2fb207ffd3c52c343df",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

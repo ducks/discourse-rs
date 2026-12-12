@@ -2,8 +2,8 @@
   "name": "bookmark_reminder_chat_delete",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T21:58:41.687279",
-  "transaction_started_at": "2026-12-07T21:58:40.892585",
+  "started_at": "2026-12-11T23:04:43.394335",
+  "transaction_started_at": "2026-12-11T23:04:42.398787",
   "responses": [],
   "changes": {
     "bookmarks": {
@@ -16,9 +16,9 @@
           "user_id": 3,
           "created_at": "2026-10-02T11:01:00",
           "updated_at": "2026-10-02T11:01:00",
-          "reminder_at": "2026-12-07T21:53:40.892585",
+          "reminder_at": "2026-12-11T22:59:42.398787",
           "bookmarkable_id": 2,
-          "reminder_set_at": "2026-12-06T21:58:40.892585",
+          "reminder_set_at": "2026-12-10T23:04:42.398787",
           "bookmarkable_type": "ChatMessage",
           "reminder_last_sent_at": null,
           "auto_delete_preference": 1
@@ -29,13 +29,13 @@
     "notifications": {
       "inserted": [
         {
-          "id": 33,
+          "id": 35,
           "data": "{\"title\":\"message in General\",\"bookmarkable_url\":\"/chat/c/-/2/2\",\"display_username\":\"user1\",\"bookmark_name\":null,\"bookmark_id\":11,\"bookmarkable_type\":\"ChatMessage\",\"bookmarkable_id\":2}",
           "read": false,
           "user_id": 3,
           "topic_id": null,
-          "created_at": "2026-12-07T21:58:41.697148",
-          "updated_at": "2026-12-07T21:58:41.697148",
+          "created_at": "2026-12-11T23:04:43.407335",
+          "updated_at": "2026-12-11T23:04:43.407335",
           "post_number": null,
           "high_priority": true,
           "post_action_id": null,
@@ -48,7 +48,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "notifications": 33
+    "notifications": 35
   },
   "setup": [
     "INSERT INTO direct_message_channels (id, \"group\", created_at, updated_at) VALUES (1, false, '2026-10-02 09:00:00', '2026-10-02 09:00:00')",
@@ -72,7 +72,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "94556eff45fca7f63ee17a3fcc6c4a76fb5c7f620b36dc775f0d06660fc88207",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

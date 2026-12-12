@@ -150,6 +150,53 @@ impl Guardian {
             .is_some_and(|u| u.admin || u.moderator || u.staged || u.trust_level >= level)
     }
 
+    /// `can_see_profile_sql`: can_see_profile? as a parenthesized
+    /// condition over `users`.
+    pub fn can_see_profile_sql(&self, settings: &SiteSettings) -> Result<String, SettingError> {
+        if self.is_staff() {
+            return Ok("(1 = 1)".into());
+        }
+        // public_can_see_profiles?
+        if settings.get("hide_user_profiles_from_public")?.truthy() && self.is_anonymous() {
+            return Ok("(1 = 0)".into());
+        }
+        let mut conditions: Vec<String> = Vec::new();
+        if settings.get("allow_users_to_hide_profile")?.truthy() {
+            conditions.push(
+                "NOT EXISTS ( SELECT 1 FROM user_options WHERE user_options.user_id = users.id \
+                 AND user_options.hide_profile )"
+                    .into(),
+            );
+        }
+        if settings.get("hide_new_user_profiles")?.truthy()
+            && !settings.get("invite_only")?.truthy()
+            && !settings.get("must_approve_users")?.truthy()
+        {
+            let staff_exempt = "users.admin OR users.moderator OR users.staged";
+            if !self.has_trust_level(2) {
+                conditions.push(format!(
+                    "({staff_exempt} OR users.trust_level >= 2 OR EXISTS ( SELECT 1 FROM user_stats \
+                     WHERE user_stats.user_id = users.id AND user_stats.post_count > 0 ))"
+                ));
+            }
+            if !self.has_trust_level(1) {
+                conditions.push(format!("({staff_exempt} OR users.trust_level >= 1)"));
+            }
+        }
+        let mut sql = conditions
+            .iter()
+            .map(|c| format!("({c})"))
+            .collect::<Vec<_>>()
+            .join(" AND ");
+        if sql.is_empty() {
+            sql = "1 = 1".into();
+        }
+        if let Some(id) = self.user_id() {
+            sql = format!("({sql}) OR users.id = {id}");
+        }
+        Ok(format!("({sql})"))
+    }
+
     /// `can_skip_bump?`
     pub fn can_skip_bump(&self) -> bool {
         self.is_staff() || self.has_trust_level(4)

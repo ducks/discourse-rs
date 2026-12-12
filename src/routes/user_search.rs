@@ -131,7 +131,7 @@ pub async fn search_users(
             } else {
                 let names: Vec<String> = usernames.iter().map(|n| quote(n)).collect();
                 let mut sql = format!(
-                    "SELECT groups.name, groups.full_name FROM groups WHERE ({scope}) AND groups.name IN ({}) ORDER BY groups.name ASC",
+                    "SELECT groups.name, groups.full_name FROM groups WHERE ({scope}) AND lower(groups.name) IN ({}) ORDER BY groups.name ASC",
                     names.join(", ")
                 );
                 if let Some(limit) = limit {

@@ -7,41 +7,13 @@
       "path": "/admin/customize/site_texts.json?locale=en"
     }
   ],
-  "started_at": "2026-12-08T01:18:00.537115",
-  "transaction_started_at": "2026-12-08T01:17:59.152657",
+  "started_at": "2026-12-11T23:18:11.158873",
+  "transaction_started_at": "2026-12-11T23:18:10.27058",
   "responses": [
     {
       "status": 200,
       "body": {
         "site_texts": [
-          {
-            "id": "education.new-reply",
-            "value": "Thanks for contributing to %{site_name}!\n\nRemember, we're all real people. Please be kind to your fellow community members.\n\nFor more tips and advice on participating in our community, [check out our community guidelines](%{base_path}/guidelines).\n",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "base_path",
-              "site_name"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "education.new-topic",
-            "value": "Thanks for contributing to %{site_name}!\n\nBefore you post, please select a category or tag to group this topic with related discussions so that it's easy for others to find it.\n\nFor more tips and advice on participating in our community, [check out our community guidelines](%{base_path}/guidelines).\n",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "base_path",
-              "site_name"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
           {
             "id": "login_required.welcome_message",
             "value": "# Welcome to %{title}",
@@ -102,29 +74,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "xPLdkdmNVMkUoc5+auBZx699OHM=",
-            "created_at": "2026-12-08T01:17:59.650324",
-            "rotated_at": "2026-12-08T01:17:59.649089",
-            "updated_at": "2026-12-08T01:17:59.650324",
+            "auth_token": "R5v6LN5bY17+6ZD4TjvgiyHzJQ4=",
+            "created_at": "2026-12-11T23:18:10.658763",
+            "rotated_at": "2026-12-11T23:18:10.657988",
+            "updated_at": "2026-12-11T23:18:10.658763",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "xPLdkdmNVMkUoc5+auBZx699OHM=",
+            "prev_auth_token": "R5v6LN5bY17+6ZD4TjvgiyHzJQ4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-08T01:18:00.545089",
+            "seen_at": "2026-12-11T23:18:11.166266",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "xPLdkdmNVMkUoc5+auBZx699OHM=",
-            "created_at": "2026-12-08T01:17:59.650324",
-            "rotated_at": "2026-12-08T01:17:59.649089",
-            "updated_at": "2026-12-08T01:17:59.650324",
+            "auth_token": "R5v6LN5bY17+6ZD4TjvgiyHzJQ4=",
+            "created_at": "2026-12-11T23:18:10.658763",
+            "rotated_at": "2026-12-11T23:18:10.657988",
+            "updated_at": "2026-12-11T23:18:10.658763",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "xPLdkdmNVMkUoc5+auBZx699OHM=",
+            "prev_auth_token": "R5v6LN5bY17+6ZD4TjvgiyHzJQ4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -137,7 +109,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "a5812f5764b17ca0130bdbb4eb8fd16e439fcc1c95352a6adb91adcddcbbe5d5",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

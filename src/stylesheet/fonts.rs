@@ -1,6 +1,6 @@
 //! The importer's font definitions (Stylesheet::Importer#font): the base
 //! and heading fonts the site settings name, and JetBrains Mono for code,
-//! from the discourse-fonts gem's table (0.0.19). Rails puts them in the
+//! from the discourse-fonts gem's table (0.0.20). Rails puts them in the
 //! color definitions file.
 
 /// `DiscourseFonts.fonts`, keyed as the gem keys them.
@@ -11,12 +11,81 @@ pub struct Font {
     pub feature_settings: Option<&'static str>,
     pub variation_settings: Option<&'static str>,
     pub variant_ligatures: Option<&'static str>,
-    /// (filename, weight)
-    pub variants: &'static [(&'static str, &'static str)],
+    pub variants: &'static [Variant],
 }
 
+/// A font file and its @font-face descriptors.
+pub struct Variant {
+    pub filename: &'static str,
+    pub weight: &'static str,
+    pub font_display: Option<&'static str>,
+    pub unicode_range: Option<&'static str>,
+}
+
+impl Variant {
+    const fn new(filename: &'static str, weight: &'static str) -> Self {
+        Variant {
+            filename,
+            weight,
+            font_display: None,
+            unicode_range: None,
+        }
+    }
+
+    /// `inter_variants`: one of InterVariable-subsets.json's subsets.
+    const fn inter(filename: &'static str, unicode_range: &'static str) -> Self {
+        Variant {
+            filename,
+            weight: "100 900",
+            font_display: Some("swap"),
+            unicode_range: Some(unicode_range),
+        }
+    }
+}
+
+/// `DiscourseFonts.inter_variants`, in InterVariable-subsets.json's order.
+const INTER_VARIANTS: &[Variant] = &[
+    Variant::inter(
+        "InterVariable-arrows.woff2",
+        "U+2190,U+2192,U+2194-2199,U+21A9-21AA,U+21B0-21B1,U+21B3-21B5,U+21BA-21BB,U+21D0,U+21D2,U+21D4,U+21DE-21DF,U+21E4-21E5,U+21E7,U+21EA",
+    ),
+    Variant::inter(
+        "InterVariable-symbols.woff2",
+        "U+2460-2468,U+24B6-24CF,U+24EA,U+25A0-25A2,U+25AA,U+25B2-25B3,U+25B6-25B7,U+25BA-25BD,U+25C0-25C1,U+25C4-25C7,U+25CA-25CB,U+25CF,U+25E6,U+25EF,U+2600,U+2605-2606,U+263C,U+2661,U+2665,U+266A-266B,U+26A0,U+2713,U+2717,U+2756,U+2764,U+2780-2788,U+27F5-27FA",
+    ),
+    Variant::inter(
+        "InterVariable-rest.woff2",
+        "U+02CD,U+02D8-02D9,U+02DB,U+0E3F,U+2100-2101,U+2103,U+2105-2106,U+2109,U+2117,U+211E-2121,U+2126,U+212A-212B,U+212E,U+2132,U+213B,U+214D,U+2150-217F,U+2183-2186,U+2189,U+2202,U+2205-2206,U+220F,U+2211,U+221A,U+221E,U+222B,U+2236,U+2248,U+2260,U+2264-2265,U+2295-2298,U+2303-2305,U+2318,U+2325-2327,U+232B,U+2380,U+2387,U+238B,U+23CE-23CF,U+2423,U+27EF,U+2913,U+2A38,U+2B06,U+2B12-2B13,U+2B1C,U+2B24,U+2E18,U+A92E,U+1F12F-1F149,U+1F16A-1F16B,U+1F850,U+1F852",
+    ),
+    Variant::inter(
+        "InterVariable-cyrillic-ext.woff2",
+        "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F",
+    ),
+    Variant::inter(
+        "InterVariable-cyrillic.woff2",
+        "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116",
+    ),
+    Variant::inter("InterVariable-greek-ext.woff2", "U+1F00-1FFF"),
+    Variant::inter(
+        "InterVariable-greek.woff2",
+        "U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF",
+    ),
+    Variant::inter(
+        "InterVariable-vietnamese.woff2",
+        "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB",
+    ),
+    Variant::inter(
+        "InterVariable-latin-ext.woff2",
+        "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF",
+    ),
+    Variant::inter(
+        "InterVariable-latin.woff2",
+        "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-2071,U+2074-208E,U+2090-209C,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+    ),
+];
+
 /// `DiscourseFonts::VERSION`, on the font urls.
-pub const VERSION: &str = "0.0.19";
+pub const VERSION: &str = "0.0.20";
 
 pub const FONTS: &[Font] = &[
     Font {
@@ -45,8 +114,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("OpenSans-Regular.woff2", "400"),
-            ("OpenSans-Bold.woff2", "700"),
+            Variant::new("OpenSans-Regular.woff2", "400"),
+            Variant::new("OpenSans-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -57,8 +126,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("oxanium-regular.woff2", "400"),
-            ("oxanium-bold.woff2", "700"),
+            Variant::new("oxanium-regular.woff2", "400"),
+            Variant::new("oxanium-bold.woff2", "700"),
         ],
     },
     Font {
@@ -69,8 +138,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("Roboto-Regular.woff2", "400"),
-            ("Roboto-Bold.woff2", "700"),
+            Variant::new("Roboto-Regular.woff2", "400"),
+            Variant::new("Roboto-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -80,7 +149,10 @@ pub const FONTS: &[Font] = &[
         feature_settings: None,
         variation_settings: None,
         variant_ligatures: None,
-        variants: &[("Lato-Regular.woff2", "400"), ("Lato-Bold.woff2", "700")],
+        variants: &[
+            Variant::new("Lato-Regular.woff2", "400"),
+            Variant::new("Lato-Bold.woff2", "700"),
+        ],
     },
     Font {
         key: "inter",
@@ -89,7 +161,7 @@ pub const FONTS: &[Font] = &[
         feature_settings: Some("'calt' 0"),
         variation_settings: None,
         variant_ligatures: None,
-        variants: &[("InterVariable.woff2", "100 900")],
+        variants: INTER_VARIANTS,
     },
     Font {
         key: "noto_sans_jp",
@@ -99,8 +171,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("NotoSansJP-Regular.woff2", "400"),
-            ("NotoSansJP-Bold.woff2", "700"),
+            Variant::new("NotoSansJP-Regular.woff2", "400"),
+            Variant::new("NotoSansJP-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -111,8 +183,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("Montserrat-Regular.woff2", "400"),
-            ("Montserrat-Bold.woff2", "700"),
+            Variant::new("Montserrat-Regular.woff2", "400"),
+            Variant::new("Montserrat-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -123,8 +195,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("RobotoCondensed-Regular.woff2", "400"),
-            ("RobotoCondensed-Bold.woff2", "700"),
+            Variant::new("RobotoCondensed-Regular.woff2", "400"),
+            Variant::new("RobotoCondensed-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -135,8 +207,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("SourceSansPro-Regular.woff2", "400"),
-            ("SourceSansPro-Bold.woff2", "700"),
+            Variant::new("SourceSansPro-Regular.woff2", "400"),
+            Variant::new("SourceSansPro-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -147,8 +219,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("Oswald-Regular.woff2", "400"),
-            ("Oswald-Bold.woff2", "700"),
+            Variant::new("Oswald-Regular.woff2", "400"),
+            Variant::new("Oswald-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -159,8 +231,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("Raleway-Regular.woff2", "400"),
-            ("Raleway-Bold.woff2", "700"),
+            Variant::new("Raleway-Regular.woff2", "400"),
+            Variant::new("Raleway-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -171,8 +243,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("RobotoMono-Regular.woff2", "400"),
-            ("RobotoMono-Bold.woff2", "700"),
+            Variant::new("RobotoMono-Regular.woff2", "400"),
+            Variant::new("RobotoMono-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -183,8 +255,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("Poppins-Regular.woff2", "400"),
-            ("Poppins-Bold.woff2", "700"),
+            Variant::new("Poppins-Regular.woff2", "400"),
+            Variant::new("Poppins-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -195,8 +267,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("NotoSans-Regular.woff2", "400"),
-            ("NotoSans-Bold.woff2", "700"),
+            Variant::new("NotoSans-Regular.woff2", "400"),
+            Variant::new("NotoSans-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -207,8 +279,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("RobotoSlab-Regular.woff2", "400"),
-            ("RobotoSlab-Bold.woff2", "700"),
+            Variant::new("RobotoSlab-Regular.woff2", "400"),
+            Variant::new("RobotoSlab-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -219,8 +291,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("Merriweather-Regular.woff2", "400"),
-            ("Merriweather-Bold.woff2", "700"),
+            Variant::new("Merriweather-Regular.woff2", "400"),
+            Variant::new("Merriweather-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -231,8 +303,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("Ubuntu-Regular.woff2", "400"),
-            ("Ubuntu-Bold.woff2", "700"),
+            Variant::new("Ubuntu-Regular.woff2", "400"),
+            Variant::new("Ubuntu-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -243,8 +315,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("PTSans-Regular.woff2", "400"),
-            ("PTSans-Bold.woff2", "700"),
+            Variant::new("PTSans-Regular.woff2", "400"),
+            Variant::new("PTSans-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -255,8 +327,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("PlayfairDisplay-Regular.woff2", "400"),
-            ("PlayfairDisplay-Bold.woff2", "700"),
+            Variant::new("PlayfairDisplay-Regular.woff2", "400"),
+            Variant::new("PlayfairDisplay-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -267,8 +339,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: None,
         variants: &[
-            ("Nunito-Regular.woff2", "400"),
-            ("Nunito-Bold.woff2", "700"),
+            Variant::new("Nunito-Regular.woff2", "400"),
+            Variant::new("Nunito-Bold.woff2", "700"),
         ],
     },
     Font {
@@ -278,7 +350,10 @@ pub const FONTS: &[Font] = &[
         feature_settings: None,
         variation_settings: None,
         variant_ligatures: None,
-        variants: &[("Lora-Regular.woff2", "400"), ("Lora-Bold.woff2", "700")],
+        variants: &[
+            Variant::new("Lora-Regular.woff2", "400"),
+            Variant::new("Lora-Bold.woff2", "700"),
+        ],
     },
     Font {
         key: "mukta",
@@ -287,7 +362,10 @@ pub const FONTS: &[Font] = &[
         feature_settings: None,
         variation_settings: None,
         variant_ligatures: None,
-        variants: &[("Mukta-Regular.woff2", "400"), ("Mukta-Bold.woff2", "700")],
+        variants: &[
+            Variant::new("Mukta-Regular.woff2", "400"),
+            Variant::new("Mukta-Bold.woff2", "700"),
+        ],
     },
     Font {
         key: "helvetica",
@@ -306,8 +384,8 @@ pub const FONTS: &[Font] = &[
         variation_settings: None,
         variant_ligatures: Some("none"),
         variants: &[
-            ("JetBrainsMono-Regular.woff2", "400"),
-            ("JetBrainsMono-Bold.woff2", "700"),
+            Variant::new("JetBrainsMono-Regular.woff2", "400"),
+            Variant::new("JetBrainsMono-Bold.woff2", "700"),
         ],
     },
 ];
@@ -320,11 +398,19 @@ pub fn find(key: &str) -> Option<&'static Font> {
 fn faces(font: &Font, fonts_dir: &str) -> String {
     font.variants
         .iter()
-        .map(|(filename, weight)| {
-            format!(
-                "@font-face {{\n  font-family: '{}';\n  src: url(\"{fonts_dir}/{filename}?v={VERSION}\") format(\"woff2\");\n  font-weight: {weight};\n}}\n",
-                font.name
-            )
+        .map(|v| {
+            let mut face = format!(
+                "@font-face {{\n  font-family: '{}';\n  src: url(\"{fonts_dir}/{}?v={VERSION}\") format(\"woff2\");\n  font-weight: {};",
+                font.name, v.filename, v.weight
+            );
+            if let Some(display) = v.font_display {
+                face.push_str(&format!("\n  font-display: {display};"));
+            }
+            if let Some(range) = v.unicode_range {
+                face.push_str(&format!("\n  unicode-range: {range};"));
+            }
+            face.push_str("\n}\n");
+            face
         })
         .collect()
 }
@@ -430,7 +516,7 @@ pub fn wizard_css(fonts_dir: &str) -> String {
 pub fn is_font_file(file: &str) -> bool {
     FONTS
         .iter()
-        .any(|font| font.variants.iter().any(|(name, _)| *name == file))
+        .any(|font| font.variants.iter().any(|v| v.filename == file))
 }
 
 #[cfg(test)]
@@ -447,7 +533,7 @@ mod tests {
             ".heading-font-roboto-slab {\n  font-family: RobotoSlab, Arial, sans-serif;\n}"
         ));
         assert!(css.contains(
-            "@font-face {\n  font-family: 'Oxanium';\n  src: url(\"http://h/fonts/oxanium-regular.woff2?v=0.0.19\") format(\"woff2\");\n  font-weight: 400;\n}"
+            "@font-face {\n  font-family: 'Oxanium';\n  src: url(\"http://h/fonts/oxanium-regular.woff2?v=0.0.20\") format(\"woff2\");\n  font-weight: 400;\n}"
         ));
         assert!(css.contains("font-family: 'System';\n  src: local(\".SFNS-Regular\")"));
         assert!(css.contains(

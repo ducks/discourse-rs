@@ -8,8 +8,8 @@
       "params": {}
     }
   ],
-  "started_at": "2026-12-08T01:40:21.655291",
-  "transaction_started_at": "2026-12-08T01:40:20.750431",
+  "started_at": "2026-12-11T23:43:03.396077",
+  "transaction_started_at": "2026-12-11T23:43:02.741337",
   "responses": [
     {
       "status": 200,
@@ -87,6 +87,7 @@
               "pinned_globally": true,
               "featured_link": null,
               "has_accepted_answer": false,
+              "can_have_answer": false,
               "vote_count": 1,
               "can_vote": true,
               "user_voted": null,
@@ -109,10 +110,10 @@
               "reply_count": 0,
               "highest_post_number": 1,
               "image_url": null,
-              "created_at": "2026-12-07T19:34:56.390Z",
-              "last_posted_at": "2026-12-07T19:34:56.424Z",
+              "created_at": "2026-12-11T21:29:10.117Z",
+              "last_posted_at": "2026-12-11T21:29:10.193Z",
               "bumped": true,
-              "bumped_at": "2026-12-07T19:34:56.424Z",
+              "bumped_at": "2026-12-11T21:29:10.193Z",
               "archetype": "regular",
               "unseen": false,
               "pinned": false,
@@ -139,6 +140,7 @@
               "pinned_globally": false,
               "featured_link": null,
               "has_accepted_answer": false,
+              "can_have_answer": false,
               "can_vote": false,
               "posters": [
                 {
@@ -165,7 +167,7 @@
   ],
   "recorded_from": {
     "case": "320e8a468eab385551c3f839b116239c048165de7d6873744f32f46eb4ad68cf",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

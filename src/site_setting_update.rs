@@ -369,7 +369,13 @@ async fn update_inner(
     if CHANGE_HANDLERS_WRITE.contains(&name) {
         return Err(Unsupported("settings whose change handlers write").into());
     }
-    let validator = opt(def, "validator").and_then(Yaml::as_str);
+    // TypeSupervisor: a color list holds 6-digit hex colors unless the
+    // setting names its own validator.
+    let validator = opt(def, "validator").and_then(Yaml::as_str).or_else(|| {
+        (def.data_type == DataType::List
+            && opt(def, "list_type").and_then(Yaml::as_str) == Some("color"))
+        .then_some("ColorListValidator")
+    });
     let css_validator = matches!(
         validator,
         Some("CssColorValidator" | "CssColorWithBlankValidator")

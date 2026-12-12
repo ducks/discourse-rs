@@ -13,8 +13,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T20:19:08.132921",
-  "transaction_started_at": "2026-12-07T20:19:07.194992",
+  "started_at": "2026-12-11T21:59:00.167374",
+  "transaction_started_at": "2026-12-11T21:58:59.318242",
   "responses": [
     {
       "status": 200,
@@ -651,6 +651,63 @@
               },
               "required_plugin": "Topic Voting",
               "can_enable_plugin": true
+            },
+            {
+              "id": "documentation",
+              "name": "Documentation",
+              "title": "Documentation",
+              "description": "Organize documentation topics with a sidebar editor.",
+              "icon": "book",
+              "svg_icon": "book",
+              "available": true,
+              "visible": true,
+              "configuration_schema": {
+                "general_category_settings": [],
+                "site_settings": [],
+                "category_settings": [
+                  {
+                    "key": "doc_initial_index",
+                    "default": null,
+                    "type": "json",
+                    "label": "Initial sidebar sections",
+                    "subtype": null,
+                    "choices": null,
+                    "description": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  },
+                  {
+                    "key": "doc_include_topics",
+                    "default": false,
+                    "type": "bool",
+                    "label": "Include existing topics",
+                    "subtype": null,
+                    "choices": null,
+                    "description": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  }
+                ],
+                "category_custom_fields": [
+                  {
+                    "key": "doc_categories_documentation",
+                    "default": true,
+                    "type": "bool",
+                    "subtype": null,
+                    "label": "Documentation",
+                    "description": null,
+                    "choices": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  }
+                ],
+                "site_texts": []
+              },
+              "required_plugin": "Documentation",
+              "can_enable_plugin": true
             }
           ],
           "has_chat_channels": false,
@@ -678,8 +735,8 @@
       "deleted": [
         {
           "id": 1,
-          "created_at": "2026-12-07T20:19:07.194992",
-          "updated_at": "2026-12-07T20:19:07.194992",
+          "created_at": "2026-12-11T21:58:59.318242",
+          "updated_at": "2026-12-11T21:58:59.318242",
           "category_id": 4
         }
       ],
@@ -719,29 +776,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "oC4niG7B+hnneaFY3NpbPaTenpY=",
-            "created_at": "2026-12-07T20:19:07.540678",
-            "rotated_at": "2026-12-07T20:19:07.539879",
-            "updated_at": "2026-12-07T20:19:07.540678",
+            "auth_token": "th4Gl9uvPJeLXgoRyijLVPMTPvw=",
+            "created_at": "2026-12-11T21:58:59.646636",
+            "rotated_at": "2026-12-11T21:58:59.645274",
+            "updated_at": "2026-12-11T21:58:59.646636",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "oC4niG7B+hnneaFY3NpbPaTenpY=",
+            "prev_auth_token": "th4Gl9uvPJeLXgoRyijLVPMTPvw=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:19:08.1519",
+            "seen_at": "2026-12-11T21:59:00.175683",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "oC4niG7B+hnneaFY3NpbPaTenpY=",
-            "created_at": "2026-12-07T20:19:07.540678",
-            "rotated_at": "2026-12-07T20:19:07.539879",
-            "updated_at": "2026-12-07T20:19:07.540678",
+            "auth_token": "th4Gl9uvPJeLXgoRyijLVPMTPvw=",
+            "created_at": "2026-12-11T21:58:59.646636",
+            "rotated_at": "2026-12-11T21:58:59.645274",
+            "updated_at": "2026-12-11T21:58:59.646636",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "oC4niG7B+hnneaFY3NpbPaTenpY=",
+            "prev_auth_token": "th4Gl9uvPJeLXgoRyijLVPMTPvw=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -752,7 +809,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 23,
           "context": null,
@@ -762,10 +819,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T20:19:08.223192",
+          "created_at": "2026-12-11T21:59:00.19832",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T20:19:08.223192",
+          "updated_at": "2026-12-11T21:59:00.19832",
           "category_id": 4,
           "custom_type": "unconfigure_category_type",
           "reviewable_id": null,
@@ -774,7 +831,7 @@
           "target_user_id": null
         },
         {
-          "id": 76,
+          "id": 77,
           "email": null,
           "action": 26,
           "context": "/c/general/4",
@@ -784,10 +841,10 @@
           "topic_id": null,
           "new_value": "null",
           "admin_only": true,
-          "created_at": "2026-12-07T20:19:08.315651",
+          "created_at": "2026-12-11T21:59:00.23989",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T20:19:08.315651",
+          "updated_at": "2026-12-11T21:59:00.23989",
           "category_id": 4,
           "custom_type": null,
           "reviewable_id": null,
@@ -810,7 +867,7 @@
     ]
   ],
   "next_ids": {
-    "user_histories": 75
+    "user_histories": 76
   },
   "setup": [
     "INSERT INTO topic_voting_category_settings (category_id, created_at, updated_at) VALUES (4, now(), now())",
@@ -818,7 +875,7 @@
   ],
   "recorded_from": {
     "case": "b7a9489c52ff23abaac3d72227423c80d70a47ad066cd6beb93c9c79396ac0a2",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

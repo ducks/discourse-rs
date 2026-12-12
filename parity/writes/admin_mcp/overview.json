@@ -15,8 +15,8 @@
       "path": "/admin/mcp/capabilities.json"
     }
   ],
-  "started_at": "2026-12-07T19:50:42.35445",
-  "transaction_started_at": "2026-12-07T19:50:37.707405",
+  "started_at": "2026-12-11T21:43:47.534516",
+  "transaction_started_at": "2026-12-11T21:43:46.557887",
   "responses": [
     {
       "status": 200,
@@ -67,6 +67,8 @@
           "chat:read",
           "chat:write",
           "discourse-calendar:read",
+          "discourse-doc-categories:read_index",
+          "discourse-doc-categories:write_index",
           "discourse-reactions:write",
           "discourse-solved:write",
           "discourse-topic-voting:write",
@@ -469,6 +471,54 @@
             "available": true
           },
           {
+            "id": "tool:discourse_documentation_index_list_unindexed_topics",
+            "field_name": "primitive_tool_47a2e975bfd7ad9e",
+            "identifier": "discourse_documentation_index_list_unindexed_topics",
+            "kind": "tool",
+            "title": "List unindexed documentation topics",
+            "description": "Lists category topics that are missing from the saved documentation sidebar. Requires a site admin. Results are paginated starting at page 0.",
+            "provider": "documentation",
+            "risk": "read",
+            "required_scopes": [
+              "discourse-doc-categories:read_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
+            "id": "tool:discourse_documentation_index_patch",
+            "field_name": "primitive_tool_ae2741eb5bae1ec6",
+            "identifier": "discourse_documentation_index_patch",
+            "kind": "tool",
+            "title": "Edit documentation index",
+            "description": "Applies one change to a category's documentation sidebar. Add a section with optional topic links, move a section with its contents, append topic links, remove a section with its contents, or remove a topic link from a section. Use IDs from the read index tool. Adding a section without placement appends it at the top level. If the result includes a read_offset, use the read index tool with that offset to fetch the updated sidebar.",
+            "provider": "documentation",
+            "risk": "destructive",
+            "required_scopes": [
+              "discourse-doc-categories:write_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
+            "id": "tool:discourse_documentation_index_read",
+            "field_name": "primitive_tool_6e2bfe506ed195e1",
+            "identifier": "discourse_documentation_index_read",
+            "kind": "tool",
+            "title": "Read documentation index",
+            "description": "Reads the documentation sidebar for a category. Large indexes are returned as an ordered page of sections and links. If the result includes a next_offset, pass it as offset to continue.",
+            "provider": "documentation",
+            "risk": "read",
+            "required_scopes": [
+              "discourse-doc-categories:read_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_filter_topics",
             "field_name": "primitive_tool_0e686b5bde2f028b",
             "identifier": "discourse_filter_topics",
@@ -489,7 +539,7 @@
             "field_name": "primitive_tool_d13de2830c6214da",
             "identifier": "discourse_get_category",
             "kind": "tool",
-            "title": "Get category",
+            "title": "Get category settings",
             "description": "Reads category details needed for category management.",
             "provider": "core",
             "risk": "administration",
@@ -2029,6 +2079,8 @@
               "chat:read",
               "chat:write",
               "discourse-calendar:read",
+              "discourse-doc-categories:read_index",
+              "discourse-doc-categories:write_index",
               "discourse-reactions:write",
               "discourse-solved:write",
               "discourse-topic-voting:write",
@@ -2075,6 +2127,8 @@
           "chat:read",
           "chat:write",
           "discourse-calendar:read",
+          "discourse-doc-categories:read_index",
+          "discourse-doc-categories:write_index",
           "discourse-reactions:write",
           "discourse-solved:write",
           "discourse-topic-voting:write",
@@ -2477,6 +2531,54 @@
             "available": true
           },
           {
+            "id": "tool:discourse_documentation_index_list_unindexed_topics",
+            "field_name": "primitive_tool_47a2e975bfd7ad9e",
+            "identifier": "discourse_documentation_index_list_unindexed_topics",
+            "kind": "tool",
+            "title": "List unindexed documentation topics",
+            "description": "Lists category topics that are missing from the saved documentation sidebar. Requires a site admin. Results are paginated starting at page 0.",
+            "provider": "documentation",
+            "risk": "read",
+            "required_scopes": [
+              "discourse-doc-categories:read_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
+            "id": "tool:discourse_documentation_index_patch",
+            "field_name": "primitive_tool_ae2741eb5bae1ec6",
+            "identifier": "discourse_documentation_index_patch",
+            "kind": "tool",
+            "title": "Edit documentation index",
+            "description": "Applies one change to a category's documentation sidebar. Add a section with optional topic links, move a section with its contents, append topic links, remove a section with its contents, or remove a topic link from a section. Use IDs from the read index tool. Adding a section without placement appends it at the top level. If the result includes a read_offset, use the read index tool with that offset to fetch the updated sidebar.",
+            "provider": "documentation",
+            "risk": "destructive",
+            "required_scopes": [
+              "discourse-doc-categories:write_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
+            "id": "tool:discourse_documentation_index_read",
+            "field_name": "primitive_tool_6e2bfe506ed195e1",
+            "identifier": "discourse_documentation_index_read",
+            "kind": "tool",
+            "title": "Read documentation index",
+            "description": "Reads the documentation sidebar for a category. Large indexes are returned as an ordered page of sections and links. If the result includes a next_offset, pass it as offset to continue.",
+            "provider": "documentation",
+            "risk": "read",
+            "required_scopes": [
+              "discourse-doc-categories:read_index"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": false
+          },
+          {
             "id": "tool:discourse_filter_topics",
             "field_name": "primitive_tool_0e686b5bde2f028b",
             "identifier": "discourse_filter_topics",
@@ -2497,7 +2599,7 @@
             "field_name": "primitive_tool_d13de2830c6214da",
             "identifier": "discourse_get_category",
             "kind": "tool",
-            "title": "Get category",
+            "title": "Get category settings",
             "description": "Reads category details needed for category management.",
             "provider": "core",
             "risk": "administration",
@@ -4039,239 +4141,253 @@
           "id": 1,
           "scope": "chat:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 2,
           "scope": "chat:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 3,
           "scope": "discourse-calendar:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 4,
-          "scope": "discourse-reactions:write",
+          "scope": "discourse-doc-categories:read_index",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 5,
-          "scope": "discourse-solved:write",
+          "scope": "discourse-doc-categories:write_index",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 6,
-          "scope": "discourse-topic-voting:write",
+          "scope": "discourse-reactions:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 7,
-          "scope": "mcp:categories:read",
+          "scope": "discourse-solved:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 8,
-          "scope": "mcp:categories:write",
+          "scope": "discourse-topic-voting:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 9,
-          "scope": "mcp:content:read",
+          "scope": "mcp:categories:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 10,
-          "scope": "mcp:content:write",
+          "scope": "mcp:categories:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 11,
-          "scope": "mcp:data-explorer:read",
+          "scope": "mcp:content:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 12,
-          "scope": "mcp:data-explorer:write",
+          "scope": "mcp:content:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 13,
-          "scope": "mcp:drafts:read",
+          "scope": "mcp:data-explorer:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 14,
-          "scope": "mcp:drafts:write",
+          "scope": "mcp:data-explorer:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 15,
-          "scope": "mcp:groups:read",
+          "scope": "mcp:drafts:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 16,
-          "scope": "mcp:groups:write",
+          "scope": "mcp:drafts:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 17,
-          "scope": "mcp:moderation:read",
+          "scope": "mcp:groups:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 18,
-          "scope": "mcp:moderation:write",
+          "scope": "mcp:groups:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 19,
-          "scope": "mcp:private-messages:read",
+          "scope": "mcp:moderation:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 20,
-          "scope": "mcp:private-messages:write",
+          "scope": "mcp:moderation:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 21,
-          "scope": "mcp:profile:read",
+          "scope": "mcp:private-messages:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 22,
-          "scope": "mcp:profile:write",
+          "scope": "mcp:private-messages:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 23,
-          "scope": "mcp:reports:read",
+          "scope": "mcp:profile:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 24,
-          "scope": "mcp:repository:read",
+          "scope": "mcp:profile:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 25,
-          "scope": "mcp:site-settings:read",
+          "scope": "mcp:reports:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 26,
-          "scope": "mcp:site-settings:write",
+          "scope": "mcp:repository:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 27,
-          "scope": "mcp:tag-groups:read",
+          "scope": "mcp:site-settings:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 28,
-          "scope": "mcp:tag-groups:write",
+          "scope": "mcp:site-settings:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 29,
-          "scope": "mcp:themes:read",
+          "scope": "mcp:tag-groups:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 30,
-          "scope": "mcp:themes:write",
+          "scope": "mcp:tag-groups:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 31,
-          "scope": "mcp:users:read",
+          "scope": "mcp:themes:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 32,
-          "scope": "mcp:users:write",
+          "scope": "mcp:themes:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 33,
-          "scope": "mcp:webhooks:read",
+          "scope": "mcp:users:read",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         },
         {
           "id": 34,
+          "scope": "mcp:users:write",
+          "group_id": 1,
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
+        },
+        {
+          "id": 35,
+          "scope": "mcp:webhooks:read",
+          "group_id": 1,
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
+        },
+        {
+          "id": 36,
           "scope": "mcp:webhooks:write",
           "group_id": 1,
-          "created_at": "2026-12-07T19:50:42.463152",
-          "updated_at": "2026-12-07T19:50:42.463152"
+          "created_at": "2026-12-11T21:43:47.56782",
+          "updated_at": "2026-12-11T21:43:47.56782"
         }
       ],
       "deleted": [],
@@ -4287,29 +4403,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "iNNW7lofWw+S6CRvB3TO9fF0FMQ=",
-            "created_at": "2026-12-07T19:50:39.841135",
-            "rotated_at": "2026-12-07T19:50:39.836565",
-            "updated_at": "2026-12-07T19:50:39.841135",
+            "auth_token": "p9xKFgNFx6cr3KBZ6YmxVswkxtM=",
+            "created_at": "2026-12-11T21:43:46.852983",
+            "rotated_at": "2026-12-11T21:43:46.852134",
+            "updated_at": "2026-12-11T21:43:46.852983",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "iNNW7lofWw+S6CRvB3TO9fF0FMQ=",
+            "prev_auth_token": "p9xKFgNFx6cr3KBZ6YmxVswkxtM=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T19:50:42.377126",
+            "seen_at": "2026-12-11T21:43:47.541631",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "iNNW7lofWw+S6CRvB3TO9fF0FMQ=",
-            "created_at": "2026-12-07T19:50:39.841135",
-            "rotated_at": "2026-12-07T19:50:39.836565",
-            "updated_at": "2026-12-07T19:50:39.841135",
+            "auth_token": "p9xKFgNFx6cr3KBZ6YmxVswkxtM=",
+            "created_at": "2026-12-11T21:43:46.852983",
+            "rotated_at": "2026-12-11T21:43:46.852134",
+            "updated_at": "2026-12-11T21:43:46.852983",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "iNNW7lofWw+S6CRvB3TO9fF0FMQ=",
+            "prev_auth_token": "p9xKFgNFx6cr3KBZ6YmxVswkxtM=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -4324,7 +4440,7 @@
   },
   "recorded_from": {
     "case": "e229e7dc20f35871af5ee2d9a32ca96d4c1786c25223d860c6e11af34625fa56",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

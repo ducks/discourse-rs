@@ -32,6 +32,8 @@ pub struct Options {
     pub user_directory_search: bool,
     /// Match searchable user fields too (the directory's search).
     pub search_custom_fields: bool,
+    /// `user_ids: User.not_suspended.select(:id)` (chat's search).
+    pub not_suspended_ids: bool,
 }
 
 /// Why the search can't run: what `Topic.find`, `Category.find` and the
@@ -162,7 +164,7 @@ impl<'a> UserSearch<'a> {
 
     /// `scoped_users` as joins and a condition over `users`.
     fn scoped_users(&self) -> Result<(String, String), AppError> {
-        let mut joins = String::new();
+        let joins = String::new();
         let mut conditions = vec!["users.active = TRUE".to_string()];
         if self.settings.get("must_approve_users")?.truthy() {
             conditions.push("users.approved = TRUE".into());
@@ -174,15 +176,24 @@ impl<'a> UserSearch<'a> {
             conditions
                 .push("(users.suspended_till IS NULL OR users.suspended_till <= now())".into());
         }
+        if self.opts.not_suspended_ids {
+            conditions.push(
+                "users.id IN (SELECT su.id FROM users su \
+                 WHERE su.suspended_till IS NULL OR su.suspended_till <= now())"
+                    .into(),
+            );
+        }
         if let Some(groups) = &self.opts.groups {
-            joins.push_str(" INNER JOIN group_users ON group_users.user_id = users.id");
-            // An empty relation still joins: nobody is in no group.
+            // An empty relation: nobody is in no group.
             let ids = if groups.is_empty() {
                 "NULL".to_string()
             } else {
                 id_list(groups)
             };
-            conditions.push(format!("group_users.group_id IN ({ids})"));
+            conditions.push(format!(
+                "users.id IN (SELECT group_users.user_id FROM group_users \
+                 WHERE group_users.group_id IN ({ids}))"
+            ));
         }
         if self.opts.can_review {
             if self
@@ -190,17 +201,16 @@ impl<'a> UserSearch<'a> {
                 .get("enable_category_group_moderation")?
                 .truthy()
             {
-                // left_joins(:group_users) after joins(:group_users) is the
-                // same inner join: the reviewers among the groups' members.
-                if self.opts.groups.is_none() {
-                    joins
-                        .push_str(" LEFT OUTER JOIN group_users ON group_users.user_id = users.id");
-                }
-                conditions.push(
-                    "(users.admin OR users.moderator OR group_users.group_id IN \
-                     (SELECT DISTINCT group_id FROM category_moderation_groups))"
-                        .into(),
-                );
+                // The category moderation groups the searcher may see, with
+                // members they may see.
+                conditions.push(format!(
+                    "(users.admin OR users.moderator OR users.id IN (SELECT group_users.user_id \
+                     FROM group_users WHERE group_users.group_id IN \
+                     (SELECT cg.id FROM groups cg WHERE cg.id IN \
+                     (SELECT group_id FROM category_moderation_groups) AND {} AND {})))",
+                    crate::groups::visible_groups_where(self.guardian, "cg"),
+                    crate::groups::members_visible_groups_where(self.guardian, "cg"),
+                ));
             } else {
                 conditions.push("(users.moderator OR users.admin)".into());
             }
@@ -282,6 +292,20 @@ impl<'a> UserSearch<'a> {
         let limit = self.limit;
         let remaining = |ids: &Vec<i32>| limit - ids.len() as i64;
         let searcher = self.guardian.user_id();
+        // last_seen_order: last seen only where the profile is visible,
+        // then by id (c93d6fc4b28).
+        let profile = self.guardian.can_see_profile_sql(self.settings)?;
+        let last_seen_order = format!(
+            "CASE WHEN {profile} THEN users.last_seen_at END DESC NULLS LAST, users.id ASC"
+        );
+        // where.not(users: { id: users.to_a })
+        let not_found = |ids: &Vec<i32>| {
+            if ids.is_empty() {
+                String::new()
+            } else {
+                format!(" AND users.id NOT IN ({})", id_list(ids))
+            }
+        };
 
         // 1. exact username matches
         if !self.term.is_empty() {
@@ -292,7 +316,9 @@ impl<'a> UserSearch<'a> {
             );
             // Don't pollute mentions with users who haven't shown up in a year.
             if self.opts.topic_id.is_some() || self.opts.category_id.is_some() {
-                sql.push_str(" AND users.last_seen_at > now() - interval '1 year'");
+                sql.push_str(&format!(
+                    " AND (NOT {profile} OR users.last_seen_at > now() - interval '1 year')"
+                ));
             }
             sql.push_str(&format!(" LIMIT {}", limit.max(0)));
             self.pluck(&sql, &mut ids).await?;
@@ -313,9 +339,10 @@ impl<'a> UserSearch<'a> {
             if let Some(id) = self.opts.prioritized_user_id {
                 order.push(format!("CASE WHEN users.id = {id} THEN 0 ELSE 1 END"));
             }
-            order.push("last_seen_at DESC NULLS LAST".into());
+            order.push(last_seen_order.clone());
             let sql = format!(
-                "SELECT users.id FROM users{joins} WHERE {condition} ORDER BY {} LIMIT {}",
+                "SELECT users.id FROM users{joins} WHERE {condition}{} ORDER BY {} LIMIT {}",
+                not_found(&ids),
                 order.join(", "),
                 remaining(&ids)
             );
@@ -367,9 +394,10 @@ impl<'a> UserSearch<'a> {
             if let Some(id) = searcher {
                 condition.push_str(&format!(" AND users.id <> {id}"));
             }
-            order.push("last_seen_at DESC NULLS LAST".into());
+            order.push(last_seen_order.clone());
             let sql = format!(
-                "SELECT users.id FROM users{joins} WHERE {condition} ORDER BY {} LIMIT {}",
+                "SELECT users.id FROM users{joins} WHERE {condition}{} ORDER BY {} LIMIT {}",
+                not_found(&ids),
                 order.join(", "),
                 remaining(&ids)
             );
@@ -382,9 +410,10 @@ impl<'a> UserSearch<'a> {
         // 4. global matches
         if !self.term.is_empty() {
             let (joins, condition, mut order) = self.filtered_by_term_users().await?;
-            order.push("last_seen_at DESC NULLS LAST".into());
+            order.push(last_seen_order.clone());
             let sql = format!(
-                "SELECT users.id FROM users{joins} WHERE {condition} ORDER BY {} LIMIT {}",
+                "SELECT users.id FROM users{joins} WHERE {condition}{} ORDER BY {} LIMIT {}",
+                not_found(&ids),
                 order.join(", "),
                 remaining(&ids)
             );
@@ -398,7 +427,8 @@ impl<'a> UserSearch<'a> {
         if self.last_seen {
             let (joins, condition) = self.scoped_users()?;
             let sql = format!(
-                "SELECT users.id FROM users{joins} WHERE {condition} ORDER BY last_seen_at DESC NULLS LAST LIMIT {}",
+                "SELECT users.id FROM users{joins} WHERE {condition}{} ORDER BY {last_seen_order} LIMIT {}",
+                not_found(&ids),
                 remaining(&ids)
             );
             self.pluck(&sql, &mut ids).await?;
