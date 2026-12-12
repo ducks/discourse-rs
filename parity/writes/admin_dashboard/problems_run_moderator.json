@@ -7,8 +7,8 @@
       "path": "/admin/dashboard/problems.json"
     }
   ],
-  "started_at": "2026-12-07T19:43:36.108263",
-  "transaction_started_at": "2026-12-07T19:43:34.884754",
+  "started_at": "2026-12-12T03:30:28.643357",
+  "transaction_started_at": "2026-12-12T03:30:27.836611",
   "responses": [
     {
       "status": 200,
@@ -40,102 +40,52 @@
     "problem_check_trackers": {
       "inserted": [
         {
-          "id": 78,
+          "id": 82,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
           "identifier": "content_security_policy_disabled",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.132578",
+          "last_run_at": "2026-12-12T03:30:28.66221",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.132578"
-        },
-        {
-          "id": 79,
-          "blips": 0,
-          "target": "__NULL__",
-          "details": {},
-          "identifier": "email_polling_errored_recently",
-          "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.144935",
-          "next_run_at": null,
-          "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.144935"
-        },
-        {
-          "id": 80,
-          "blips": 0,
-          "target": "__NULL__",
-          "details": {},
-          "identifier": "facebook_config",
-          "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.15573",
-          "next_run_at": null,
-          "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.15573"
-        },
-        {
-          "id": 81,
-          "blips": 0,
-          "target": "__NULL__",
-          "details": {},
-          "identifier": "failing_emails",
-          "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.166396",
-          "next_run_at": null,
-          "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.166396"
-        },
-        {
-          "id": 82,
-          "blips": 1,
-          "target": "__NULL__",
-          "details": {
-            "base_path": ""
-          },
-          "identifier": "force_https",
-          "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.177957",
-          "next_run_at": null,
-          "last_problem_at": "2026-12-07T19:43:36.177957",
-          "last_success_at": null
+          "last_success_at": "2026-12-12T03:30:28.66221"
         },
         {
           "id": 83,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "github_config",
+          "identifier": "email_polling_errored_recently",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.19199",
+          "last_run_at": "2026-12-12T03:30:28.671893",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.19199"
+          "last_success_at": "2026-12-12T03:30:28.671893"
         },
         {
           "id": 84,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "google_analytics_version",
+          "identifier": "facebook_config",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.216646",
+          "last_run_at": "2026-12-12T03:30:28.681324",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.216646"
+          "last_success_at": "2026-12-12T03:30:28.681324"
         },
         {
           "id": 85,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "google_oauth2_config",
+          "identifier": "failing_emails",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.227271",
+          "last_run_at": "2026-12-12T03:30:28.689355",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.227271"
+          "last_success_at": "2026-12-12T03:30:28.689355"
         },
         {
           "id": 86,
@@ -144,11 +94,11 @@
           "details": {
             "base_path": ""
           },
-          "identifier": "host_names",
+          "identifier": "force_https",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.239151",
+          "last_run_at": "2026-12-12T03:30:28.697988",
           "next_run_at": null,
-          "last_problem_at": "2026-12-07T19:43:36.239151",
+          "last_problem_at": "2026-12-12T03:30:28.697988",
           "last_success_at": null
         },
         {
@@ -156,75 +106,113 @@
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "image_magick",
+          "identifier": "github_config",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.252665",
+          "last_run_at": "2026-12-12T03:30:28.70801",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.252665"
+          "last_success_at": "2026-12-12T03:30:28.70801"
         },
         {
           "id": 88,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "landlock",
+          "identifier": "google_analytics_version",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.263425",
+          "last_run_at": "2026-12-12T03:30:28.71702",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.263425"
+          "last_success_at": "2026-12-12T03:30:28.71702"
         },
         {
           "id": 89,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "missing_aws_sns_topic_arn",
+          "identifier": "google_oauth2_config",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.274396",
+          "last_run_at": "2026-12-12T03:30:28.72511",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.274396"
+          "last_success_at": "2026-12-12T03:30:28.72511"
         },
         {
           "id": 90,
-          "blips": 0,
+          "blips": 1,
           "target": "__NULL__",
-          "details": {},
-          "identifier": "missing_mailgun_api_key",
+          "details": {
+            "base_path": ""
+          },
+          "identifier": "host_names",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.286748",
+          "last_run_at": "2026-12-12T03:30:28.734729",
           "next_run_at": null,
-          "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.286748"
+          "last_problem_at": "2026-12-12T03:30:28.734729",
+          "last_success_at": null
         },
         {
           "id": 91,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "out_of_date_themes",
+          "identifier": "landlock",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.297086",
+          "last_run_at": "2026-12-12T03:30:28.745437",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.297086"
+          "last_success_at": "2026-12-12T03:30:28.745437"
         },
         {
           "id": 92,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "qq_mail_smtp",
+          "identifier": "missing_aws_sns_topic_arn",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.307512",
+          "last_run_at": "2026-12-12T03:30:28.756611",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.307512"
+          "last_success_at": "2026-12-12T03:30:28.756611"
         },
         {
           "id": 93,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "missing_mailgun_api_key",
+          "ignored_at": null,
+          "last_run_at": "2026-12-12T03:30:28.767518",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-12T03:30:28.767518"
+        },
+        {
+          "id": 94,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "out_of_date_themes",
+          "ignored_at": null,
+          "last_run_at": "2026-12-12T03:30:28.77701",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-12T03:30:28.77701"
+        },
+        {
+          "id": 95,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "qq_mail_smtp",
+          "ignored_at": null,
+          "last_run_at": "2026-12-12T03:30:28.78469",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-12T03:30:28.78469"
+        },
+        {
+          "id": 96,
           "blips": 1,
           "target": "__NULL__",
           "details": {
@@ -233,142 +221,142 @@
           },
           "identifier": "rails_env",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.317953",
+          "last_run_at": "2026-12-12T03:30:28.792459",
           "next_run_at": null,
-          "last_problem_at": "2026-12-07T19:43:36.317953",
+          "last_problem_at": "2026-12-12T03:30:28.792459",
           "last_success_at": null
-        },
-        {
-          "id": 94,
-          "blips": 0,
-          "target": "__NULL__",
-          "details": {},
-          "identifier": "ram",
-          "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.336683",
-          "next_run_at": null,
-          "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.336683"
-        },
-        {
-          "id": 95,
-          "blips": 0,
-          "target": "__NULL__",
-          "details": {},
-          "identifier": "s3_backup_config",
-          "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.348113",
-          "next_run_at": null,
-          "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.348113"
-        },
-        {
-          "id": 96,
-          "blips": 0,
-          "target": "__NULL__",
-          "details": {},
-          "identifier": "s3_cdn",
-          "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.357035",
-          "next_run_at": null,
-          "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.357035"
         },
         {
           "id": 97,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "s3_upload_config",
+          "identifier": "ram",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.365778",
+          "last_run_at": "2026-12-12T03:30:28.805269",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.365778"
+          "last_success_at": "2026-12-12T03:30:28.805269"
         },
         {
           "id": 98,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "sidekiq_check",
+          "identifier": "s3_backup_config",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.377",
+          "last_run_at": "2026-12-12T03:30:28.814376",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.377"
+          "last_success_at": "2026-12-12T03:30:28.814376"
         },
         {
           "id": 99,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "subfolder_ends_in_slash",
+          "identifier": "s3_cdn",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.387998",
+          "last_run_at": "2026-12-12T03:30:28.822275",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.387998"
+          "last_success_at": "2026-12-12T03:30:28.822275"
         },
         {
           "id": 100,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "starttls_disabled",
+          "identifier": "s3_upload_config",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.40511",
+          "last_run_at": "2026-12-12T03:30:28.830037",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.40511"
+          "last_success_at": "2026-12-12T03:30:28.830037"
         },
         {
           "id": 101,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "translation_overrides",
+          "identifier": "sidekiq_check",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.418651",
+          "last_run_at": "2026-12-12T03:30:28.838931",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.418651"
+          "last_success_at": "2026-12-12T03:30:28.838931"
         },
         {
           "id": 102,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "twitter_config",
+          "identifier": "subfolder_ends_in_slash",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.430645",
+          "last_run_at": "2026-12-12T03:30:28.848441",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.430645"
+          "last_success_at": "2026-12-12T03:30:28.848441"
         },
         {
           "id": 103,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "unreachable_themes",
+          "identifier": "starttls_disabled",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.444855",
+          "last_run_at": "2026-12-12T03:30:28.865355",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.444855"
+          "last_success_at": "2026-12-12T03:30:28.865355"
         },
         {
           "id": 104,
           "blips": 0,
           "target": "__NULL__",
           "details": {},
-          "identifier": "watched_words",
+          "identifier": "translation_overrides",
           "ignored_at": null,
-          "last_run_at": "2026-12-07T19:43:36.467952",
+          "last_run_at": "2026-12-12T03:30:28.878383",
           "next_run_at": null,
           "last_problem_at": null,
-          "last_success_at": "2026-12-07T19:43:36.467952"
+          "last_success_at": "2026-12-12T03:30:28.878383"
+        },
+        {
+          "id": 105,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "twitter_config",
+          "ignored_at": null,
+          "last_run_at": "2026-12-12T03:30:28.891218",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-12T03:30:28.891218"
+        },
+        {
+          "id": 106,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "unreachable_themes",
+          "ignored_at": null,
+          "last_run_at": "2026-12-12T03:30:28.90284",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-12T03:30:28.90284"
+        },
+        {
+          "id": 107,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "watched_words",
+          "ignored_at": null,
+          "last_run_at": "2026-12-12T03:30:28.921932",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-12T03:30:28.921932"
         }
       ],
       "deleted": [],
@@ -380,33 +368,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "0SIes4CZOUUdSgQLIY6fAFcOo6Q=",
-            "created_at": "2026-12-07T19:43:35.25516",
-            "rotated_at": "2026-12-07T19:43:35.254159",
-            "updated_at": "2026-12-07T19:43:35.25516",
+            "auth_token": "KrjtmzLfsARLPbU3RQA32nmtaQ4=",
+            "created_at": "2026-12-12T03:30:28.156407",
+            "rotated_at": "2026-12-12T03:30:28.155473",
+            "updated_at": "2026-12-12T03:30:28.156407",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "0SIes4CZOUUdSgQLIY6fAFcOo6Q=",
+            "prev_auth_token": "KrjtmzLfsARLPbU3RQA32nmtaQ4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-07T19:43:36.116798",
+            "id": 6,
+            "seen_at": "2026-12-12T03:30:28.651778",
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "0SIes4CZOUUdSgQLIY6fAFcOo6Q=",
-            "created_at": "2026-12-07T19:43:35.25516",
-            "rotated_at": "2026-12-07T19:43:35.254159",
-            "updated_at": "2026-12-07T19:43:35.25516",
+            "auth_token": "KrjtmzLfsARLPbU3RQA32nmtaQ4=",
+            "created_at": "2026-12-12T03:30:28.156407",
+            "rotated_at": "2026-12-12T03:30:28.155473",
+            "updated_at": "2026-12-12T03:30:28.156407",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "0SIes4CZOUUdSgQLIY6fAFcOo6Q=",
+            "prev_auth_token": "KrjtmzLfsARLPbU3RQA32nmtaQ4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -417,7 +405,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "problem_check_trackers": 78
+    "problem_check_trackers": 82
   },
   "setup": [
     "UPDATE users SET moderator = TRUE WHERE id = 4",
@@ -425,7 +413,7 @@
   ],
   "recorded_from": {
     "case": "1a11ba4acf555df085732bba835b80bf695eca837c6774a9ca34abe92e736437",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

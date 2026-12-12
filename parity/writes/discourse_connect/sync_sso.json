@@ -62,8 +62,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T20:32:31.081046",
-  "transaction_started_at": "2026-12-07T20:32:29.950029",
+  "started_at": "2026-12-11T22:11:51.704658",
+  "transaction_started_at": "2026-12-11T22:11:50.821687",
   "responses": [
     {
       "status": 200,
@@ -77,10 +77,10 @@
         "moderator": false,
         "last_seen_at": null,
         "last_emailed_at": null,
-        "created_at": "2026-12-07T20:32:31.111Z",
+        "created_at": "2026-12-11T22:11:51.723Z",
         "last_seen_age": null,
         "last_emailed_age": null,
-        "created_at_age": 0.097042338,
+        "created_at_age": 0.071452722,
         "trust_level": 0,
         "manual_locked_trust_level": null,
         "title": "Synced",
@@ -119,7 +119,7 @@
           "silenced": 0,
           "suspended": 0
         },
-        "next_penalty": "2026-12-08T20:32:31.221Z",
+        "next_penalty": "2026-12-12T22:11:51.804Z",
         "primary_group_id": null,
         "badge_count": 0,
         "warnings_received_count": 0,
@@ -160,9 +160,9 @@
             "name": "chat_thread_improvements",
             "humanized_name": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
-            "enabled": false,
+            "enabled": true,
             "specific_groups": [],
-            "reason": "enabled_for_no_one"
+            "reason": "enabled_for_everyone"
           },
           {
             "name": "dashboard_improvements",
@@ -181,6 +181,22 @@
               "logged_in_users"
             ],
             "reason": "not_in_specific_groups"
+          },
+          {
+            "name": "documentation_index_editor",
+            "humanized_name": "Documentation index editor",
+            "description": "Enable the visual index editor for documentation categories. Allows building sidebar indexes directly instead of using a topic.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "documentation_simple_mode",
+            "humanized_name": "Documentation simple mode",
+            "description": "Enable simple mode for documentation categories. Simplifies topic lists and collapses comments behind a toggle on topic pages.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
           },
           {
             "name": "enable_ai_bot_starred_conversations",
@@ -202,6 +218,14 @@
             "name": "enable_category_hashtag_cards",
             "humanized_name": "Enable category hashtag cards",
             "description": "Shows a floating category card when a category hashtag is hovered if the user has permission to view that category.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_composer_picker_and_rich_chat",
+            "humanized_name": "Enable composer picker and rich chat",
+            "description": "Let members write chat messages in the rich text editor, with an optional formatting bar, and combine the emoji and GIF pickers into one tabbed popover on the post and chat composers.",
             "enabled": false,
             "specific_groups": [],
             "reason": "enabled_for_no_one"
@@ -508,8 +532,8 @@
         "single_sign_on_record": {
           "user_id": 6,
           "external_id": "ext-synced-new",
-          "created_at": "2026-12-07T20:32:31.176Z",
-          "updated_at": "2026-12-07T20:32:31.176Z",
+          "created_at": "2026-12-11T22:11:51.769Z",
+          "updated_at": "2026-12-11T22:11:51.769Z",
           "external_username": "synced",
           "external_name": "Synced Person",
           "external_avatar_url": null,
@@ -569,7 +593,7 @@
         "created_at": "2026-11-03T05:08:00.661Z",
         "last_seen_age": null,
         "last_emailed_age": null,
-        "created_at_age": 2993070.763413739,
+        "created_at_age": 3344631.333480784,
         "trust_level": 2,
         "manual_locked_trust_level": null,
         "title": null,
@@ -608,7 +632,7 @@
           "silenced": 0,
           "suspended": 0
         },
-        "next_penalty": "2026-12-08T20:32:31.436Z",
+        "next_penalty": "2026-12-12T22:11:52.005Z",
         "primary_group_id": null,
         "badge_count": 3,
         "warnings_received_count": 0,
@@ -649,9 +673,9 @@
             "name": "chat_thread_improvements",
             "humanized_name": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
-            "enabled": false,
+            "enabled": true,
             "specific_groups": [],
-            "reason": "enabled_for_no_one"
+            "reason": "enabled_for_everyone"
           },
           {
             "name": "dashboard_improvements",
@@ -670,6 +694,22 @@
               "logged_in_users"
             ],
             "reason": "not_in_specific_groups"
+          },
+          {
+            "name": "documentation_index_editor",
+            "humanized_name": "Documentation index editor",
+            "description": "Enable the visual index editor for documentation categories. Allows building sidebar indexes directly instead of using a topic.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "documentation_simple_mode",
+            "humanized_name": "Documentation simple mode",
+            "description": "Enable simple mode for documentation categories. Simplifies topic lists and collapses comments behind a toggle on topic pages.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
           },
           {
             "name": "enable_ai_bot_starred_conversations",
@@ -691,6 +731,14 @@
             "name": "enable_category_hashtag_cards",
             "humanized_name": "Enable category hashtag cards",
             "description": "Shows a floating category card when a category hashtag is hovered if the user has permission to view that category.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_composer_picker_and_rich_chat",
+            "humanized_name": "Enable composer picker and rich chat",
+            "description": "Let members write chat messages in the rich text editor, with an optional formatting bar, and combine the emoji and GIF pickers into one tabbed popover on the post and chat composers.",
             "enabled": false,
             "specific_groups": [],
             "reason": "enabled_for_no_one"
@@ -997,8 +1045,8 @@
         "single_sign_on_record": {
           "user_id": 4,
           "external_id": "ext-user2-sync",
-          "created_at": "2026-12-05T20:32:29.950Z",
-          "updated_at": "2026-12-07T20:32:31.422Z",
+          "created_at": "2026-12-09T22:11:50.821Z",
+          "updated_at": "2026-12-11T22:11:51.992Z",
           "external_username": "user2_renamed",
           "external_name": null,
           "external_avatar_url": null,
@@ -1173,9 +1221,9 @@
           "expired": false,
           "user_id": 6,
           "confirmed": false,
-          "created_at": "2026-12-07T20:32:31.117723",
-          "token_hash": "af1d2d9e891f71c001d9491e8292044e0dc9dd06fd45dc3cc0c8217236b0aa57",
-          "updated_at": "2026-12-07T20:32:31.117723"
+          "created_at": "2026-12-11T22:11:51.727836",
+          "token_hash": "cf475be374794b3add2e3b6b053f7f3a909775ee60c6b2f15c3164f1035c5e94",
+          "updated_at": "2026-12-11T22:11:51.727836"
         }
       ],
       "deleted": [],
@@ -1188,9 +1236,9 @@
           "owner": false,
           "user_id": 6,
           "group_id": 10,
-          "created_at": "2026-12-07T20:32:31.13566",
-          "updated_at": "2026-12-07T20:32:31.13566",
-          "first_unread_pm_at": "2026-12-07T20:32:29.950029",
+          "created_at": "2026-12-11T22:11:51.743221",
+          "updated_at": "2026-12-11T22:11:51.743221",
+          "first_unread_pm_at": "2026-12-11T22:11:50.821687",
           "notification_level": 3
         }
       ],
@@ -1319,8 +1367,8 @@
           "id": 28,
           "user_id": 6,
           "position": 0,
-          "created_at": "2026-12-07T20:32:29.950029",
-          "updated_at": "2026-12-07T20:32:29.950029",
+          "created_at": "2026-12-11T22:11:50.821687",
+          "updated_at": "2026-12-11T22:11:50.821687",
           "linkable_id": 3,
           "linkable_type": "Category",
           "sidebar_section_id": null
@@ -1329,8 +1377,8 @@
           "id": 29,
           "user_id": 6,
           "position": 0,
-          "created_at": "2026-12-07T20:32:29.950029",
-          "updated_at": "2026-12-07T20:32:29.950029",
+          "created_at": "2026-12-11T22:11:50.821687",
+          "updated_at": "2026-12-11T22:11:50.821687",
           "linkable_id": 2,
           "linkable_type": "Category",
           "sidebar_section_id": null
@@ -1339,8 +1387,8 @@
           "id": 30,
           "user_id": 6,
           "position": 0,
-          "created_at": "2026-12-07T20:32:29.950029",
-          "updated_at": "2026-12-07T20:32:29.950029",
+          "created_at": "2026-12-11T22:11:50.821687",
+          "updated_at": "2026-12-11T22:11:50.821687",
           "linkable_id": 4,
           "linkable_type": "Category",
           "sidebar_section_id": null
@@ -1354,8 +1402,8 @@
         {
           "id": 1,
           "user_id": 6,
-          "created_at": "2026-12-07T20:32:31.176683",
-          "updated_at": "2026-12-07T20:32:31.176683",
+          "created_at": "2026-12-11T22:11:51.769569",
+          "updated_at": "2026-12-11T22:11:51.769569",
           "external_id": "ext-synced-new",
           "last_payload": "email=synced.person%40example.com&external_id=ext-synced-new&name=Synced+Person&title=Synced&username=synced",
           "external_name": "Synced Person",
@@ -1372,8 +1420,8 @@
           "before": {
             "id": 9481,
             "user_id": 4,
-            "created_at": "2026-12-05T20:32:29.950029",
-            "updated_at": "2026-12-05T20:32:29.950029",
+            "created_at": "2026-12-09T22:11:50.821687",
+            "updated_at": "2026-12-09T22:11:50.821687",
             "external_id": "ext-user2-sync",
             "last_payload": "old",
             "external_name": "User Two",
@@ -1386,8 +1434,8 @@
           "after": {
             "id": 9481,
             "user_id": 4,
-            "created_at": "2026-12-05T20:32:29.950029",
-            "updated_at": "2026-12-07T20:32:31.422538",
+            "created_at": "2026-12-09T22:11:50.821687",
+            "updated_at": "2026-12-11T22:11:51.992729",
             "external_id": "ext-user2-sync",
             "last_payload": "email=user2%40example.com&external_id=ext-user2-sync&username=user2_renamed",
             "external_name": null,
@@ -1410,29 +1458,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "TDT2bkkhGSvGVYR6MfNtq1ny7to=",
-            "created_at": "2026-12-07T20:32:30.517549",
-            "rotated_at": "2026-12-07T20:32:30.516505",
-            "updated_at": "2026-12-07T20:32:30.517549",
+            "auth_token": "Vhcle06adM0HwGa79ZeScUKdB9U=",
+            "created_at": "2026-12-11T22:11:51.146444",
+            "rotated_at": "2026-12-11T22:11:51.145525",
+            "updated_at": "2026-12-11T22:11:51.146444",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "TDT2bkkhGSvGVYR6MfNtq1ny7to=",
+            "prev_auth_token": "Vhcle06adM0HwGa79ZeScUKdB9U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:32:31.090722",
+            "seen_at": "2026-12-11T22:11:51.710378",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "TDT2bkkhGSvGVYR6MfNtq1ny7to=",
-            "created_at": "2026-12-07T20:32:30.517549",
-            "rotated_at": "2026-12-07T20:32:30.516505",
-            "updated_at": "2026-12-07T20:32:30.517549",
+            "auth_token": "Vhcle06adM0HwGa79ZeScUKdB9U=",
+            "created_at": "2026-12-11T22:11:51.146444",
+            "rotated_at": "2026-12-11T22:11:51.145525",
+            "updated_at": "2026-12-11T22:11:51.146444",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "TDT2bkkhGSvGVYR6MfNtq1ny7to=",
+            "prev_auth_token": "Vhcle06adM0HwGa79ZeScUKdB9U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1445,8 +1493,8 @@
         {
           "id": 8,
           "user_id": 6,
-          "created_at": "2026-12-07T20:32:31.153427",
-          "updated_at": "2026-12-07T20:32:31.153427",
+          "created_at": "2026-12-11T22:11:51.756507",
+          "updated_at": "2026-12-11T22:11:51.756507",
           "custom_upload_id": null,
           "gravatar_upload_id": null,
           "last_gravatar_download_attempt": null,
@@ -1463,8 +1511,8 @@
           "email": "synced.person@example.com",
           "primary": true,
           "user_id": 6,
-          "created_at": "2026-12-07T20:32:31.11534",
-          "updated_at": "2026-12-07T20:32:31.11534",
+          "created_at": "2026-12-11T22:11:51.726228",
+          "updated_at": "2026-12-11T22:11:51.726228",
           "normalized_email": "syncedperson@example.com"
         }
       ],
@@ -1474,7 +1522,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 21,
           "context": null,
@@ -1484,10 +1532,10 @@
           "topic_id": null,
           "new_value": "user2_renamed",
           "admin_only": false,
-          "created_at": "2026-12-07T20:32:31.410812",
+          "created_at": "2026-12-11T22:11:51.982126",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T20:32:31.410812",
+          "updated_at": "2026-12-11T22:11:51.982126",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1647,7 +1695,7 @@
         {
           "user_id": 6,
           "read_faq": null,
-          "new_since": "2026-12-07T20:32:31.12052",
+          "new_since": "2026-12-11T22:11:51.730213",
           "time_read": 0,
           "post_count": 0,
           "draft_count": 0,
@@ -1659,11 +1707,11 @@
           "flags_ignored": 0,
           "likes_received": 0,
           "topics_entered": 0,
-          "first_unread_at": "2026-12-07T20:32:29.950029",
+          "first_unread_at": "2026-12-11T22:11:50.821687",
           "flags_disagreed": 0,
           "post_edits_count": null,
           "posts_read_count": 0,
-          "first_unread_pm_at": "2026-12-07T20:32:29.950029",
+          "first_unread_pm_at": "2026-12-11T22:11:50.821687",
           "digest_attempted_at": null,
           "pending_posts_count": 0,
           "distinct_badge_count": 0,
@@ -1688,10 +1736,10 @@
           "approved": false,
           "username": "synced",
           "moderator": false,
-          "created_at": "2026-12-07T20:32:31.11187",
+          "created_at": "2026-12-11T22:11:51.723531",
           "flag_level": 0,
           "ip_address": null,
-          "updated_at": "2026-12-07T20:32:31.199786",
+          "updated_at": "2026-12-11T22:11:51.788197",
           "approved_at": null,
           "trust_level": 0,
           "last_seen_at": null,
@@ -1736,7 +1784,7 @@
             "created_at": "2026-11-03T05:08:00.661478",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-12-07T19:35:26.158194",
+            "updated_at": "2026-12-11T21:29:38.517939",
             "approved_at": null,
             "trust_level": 2,
             "last_seen_at": null,
@@ -1746,7 +1794,7 @@
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-07T19:34:55.755503",
+            "last_posted_at": "2026-12-11T21:29:09.619579",
             "suspended_till": null,
             "username_lower": "user2",
             "interactive_bot": false,
@@ -1777,7 +1825,7 @@
             "created_at": "2026-11-03T05:08:00.661478",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-12-07T20:32:31.400332",
+            "updated_at": "2026-12-11T22:11:51.973399",
             "approved_at": null,
             "trust_level": 2,
             "last_seen_at": null,
@@ -1787,7 +1835,7 @@
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-07T19:34:55.755503",
+            "last_posted_at": "2026-12-11T21:29:09.619579",
             "suspended_till": null,
             "username_lower": "user2_renamed",
             "interactive_bot": false,
@@ -1832,7 +1880,7 @@
     "single_sign_on_records": 1,
     "user_avatars": 8,
     "user_emails": 6,
-    "user_histories": 75,
+    "user_histories": 76,
     "users": 6
   },
   "settings": {
@@ -1846,7 +1894,7 @@
   ],
   "recorded_from": {
     "case": "92522da4eaa6b7f71eda7ff03534bbf42e30e3beac6d0627f401f8d621d7468f",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

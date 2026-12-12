@@ -11,14 +11,14 @@
       "path": "/auth/linkedin_oidc/callback?code=good-code&state={{responses.0.headers.Location|state_param}}"
     }
   ],
-  "started_at": "2026-12-07T20:38:36.478801",
-  "transaction_started_at": "2026-12-07T20:38:35.799245",
+  "started_at": "2026-12-11T22:17:42.780924",
+  "transaction_started_at": "2026-12-11T22:17:42.095935",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to http://fixtures.localhost:8099/li-www/oauth/v2/authorization?client_id=liclient&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Flinkedin_oidc%2Fcallback&amp;response_type=code&amp;scope=openid%20profile%20email&amp;state=82026274de1bb2aa9e82fccf001ab8876565f9432e3743e7...",
+      "body": "Redirecting to http://fixtures.localhost:8099/li-www/oauth/v2/authorization?client_id=liclient&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Flinkedin_oidc%2Fcallback&amp;response_type=code&amp;scope=openid%20profile%20email&amp;state=e76e549e5aec6f4c610f13c3acbb6bc2219e6cd22e53b4e3...",
       "headers": {
-        "Location": "/li-www/oauth/v2/authorization?client_id=liclient&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Flinkedin_oidc%2Fcallback&response_type=code&scope=openid%20profile%20email&state=82026274de1bb2aa9e82fccf001ab8876565f9432e3743e7"
+        "Location": "/li-www/oauth/v2/authorization?client_id=liclient&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Flinkedin_oidc%2Fcallback&response_type=code&scope=openid%20profile%20email&state=e76e549e5aec6f4c610f13c3acbb6bc2219e6cd22e53b4e3"
       }
     },
     {
@@ -56,9 +56,9 @@
             }
           },
           "user_id": 5,
-          "last_used": "2026-12-07T20:38:36.52836",
-          "created_at": "2026-12-07T20:38:36.529552",
-          "updated_at": "2026-12-07T20:38:36.529552",
+          "last_used": "2026-12-11T22:17:42.854025",
+          "created_at": "2026-12-11T22:17:42.855602",
+          "updated_at": "2026-12-11T22:17:42.855602",
           "credentials": {
             "token": "li-token",
             "expires": false
@@ -79,8 +79,8 @@
           "action": "generate",
           "user_id": 5,
           "client_ip": "127.0.0.1",
-          "auth_token": "Jv9hFXPJ76YVQx6GG6mlxZDRk84=",
-          "created_at": "2026-12-07T20:38:36.575984",
+          "auth_token": "R0dNzj2lx0A7ncW9rT1OtpGzZFs=",
+          "created_at": "2026-12-11T22:17:42.904387",
           "user_agent": null,
           "user_auth_token_id": 1
         }
@@ -95,13 +95,13 @@
           "seen_at": null,
           "user_id": 5,
           "client_ip": "127.0.0.1",
-          "auth_token": "Jv9hFXPJ76YVQx6GG6mlxZDRk84=",
-          "created_at": "2026-12-07T20:38:36.573283",
-          "rotated_at": "2026-12-07T20:38:36.572384",
-          "updated_at": "2026-12-07T20:38:36.573283",
+          "auth_token": "R0dNzj2lx0A7ncW9rT1OtpGzZFs=",
+          "created_at": "2026-12-11T22:17:42.901213",
+          "rotated_at": "2026-12-11T22:17:42.900208",
+          "updated_at": "2026-12-11T22:17:42.901213",
           "user_agent": null,
           "auth_token_seen": false,
-          "prev_auth_token": "Jv9hFXPJ76YVQx6GG6mlxZDRk84=",
+          "prev_auth_token": "R0dNzj2lx0A7ncW9rT1OtpGzZFs=",
           "impersonated_user_id": null,
           "authenticated_with_oauth": true,
           "impersonation_expires_at": null
@@ -171,7 +171,7 @@
             "created_at": "2026-11-03T05:08:00.934987",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-12-07T20:38:36.554674",
+            "updated_at": "2026-12-11T22:17:42.880658",
             "approved_at": null,
             "trust_level": 4,
             "last_seen_at": null,
@@ -247,7 +247,7 @@
   ],
   "recorded_from": {
     "case": "4210d7e27b02bb327203dae95b340d5104ac9beda686f07dd2bab5fe0695dbaf",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

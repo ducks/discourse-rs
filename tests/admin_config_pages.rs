@@ -468,7 +468,7 @@ async fn the_logo_and_fonts_pages() {
     assert!(
         css.contains(".body-font-open-sans {\n  font-family: Open Sans, Arial, sans-serif;\n}")
     );
-    assert!(css.contains("/fonts/OpenSans-Regular.woff2?v=0.0.19\") format(\"woff2\");"));
+    assert!(css.contains("/fonts/OpenSans-Regular.woff2?v=0.0.20\") format(\"woff2\");"));
     let (_, html) = admin.page("/latest").await;
     assert!(html.contains("<link rel=\"stylesheet\" href=\"/assets/wizard_fonts.css\">"));
     let (status, html) = Client::logged_in(st.clone(), "user1")

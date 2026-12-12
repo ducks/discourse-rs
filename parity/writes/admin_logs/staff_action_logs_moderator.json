@@ -7,8 +7,8 @@
       "path": "/admin/logs/staff_action_logs.json"
     }
   ],
-  "started_at": "2026-12-07T19:49:29.194785",
-  "transaction_started_at": "2026-12-07T19:49:28.087909",
+  "started_at": "2026-12-11T21:43:01.67474",
+  "transaction_started_at": "2026-12-11T21:43:00.862352",
   "responses": [
     {
       "status": 200,
@@ -20,7 +20,7 @@
             "context": null,
             "ip_address": "10.0.0.9",
             "email": null,
-            "created_at": "2026-12-07T19:49:28.087Z",
+            "created_at": "2026-12-11T21:43:00.862Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -30,7 +30,7 @@
             "category_id": null,
             "action": 2,
             "custom_type": null,
-            "id": 75,
+            "id": 76,
             "acting_user": {
               "id": 1,
               "username": "admin",
@@ -50,7 +50,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-12-07T19:34:57.107Z",
+            "created_at": "2026-12-11T21:29:10.848Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -60,7 +60,7 @@
             "category_id": null,
             "action": 93,
             "custom_type": null,
-            "id": 73,
+            "id": 74,
             "acting_user": {
               "id": 1,
               "username": "admin",
@@ -75,7 +75,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-12-07T19:34:56.794Z",
+            "created_at": "2026-12-11T21:29:10.530Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -85,7 +85,7 @@
             "category_id": null,
             "action": 18,
             "custom_type": null,
-            "id": 72,
+            "id": 73,
             "acting_user": {
               "id": 1,
               "username": "admin",
@@ -100,7 +100,7 @@
             "context": null,
             "ip_address": null,
             "email": null,
-            "created_at": "2026-12-07T19:34:56.355Z",
+            "created_at": "2026-12-11T21:29:10.070Z",
             "expires_at": null,
             "subject": null,
             "previous_value": null,
@@ -110,7 +110,7 @@
             "category_id": null,
             "action": 91,
             "custom_type": null,
-            "id": 71,
+            "id": 72,
             "acting_user": {
               "id": 1,
               "username": "admin",
@@ -692,29 +692,29 @@
             "seen_at": null,
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "u9tJE4G6WzfolK7E2MEkIfym3z4=",
-            "created_at": "2026-12-07T19:49:28.642455",
-            "rotated_at": "2026-12-07T19:49:28.641602",
-            "updated_at": "2026-12-07T19:49:28.642455",
+            "auth_token": "uAQXLcfUXBcZkZymv5jiWeqig2E=",
+            "created_at": "2026-12-11T21:43:01.166577",
+            "rotated_at": "2026-12-11T21:43:01.165589",
+            "updated_at": "2026-12-11T21:43:01.166577",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "u9tJE4G6WzfolK7E2MEkIfym3z4=",
+            "prev_auth_token": "uAQXLcfUXBcZkZymv5jiWeqig2E=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T19:49:29.201782",
+            "seen_at": "2026-12-11T21:43:01.681375",
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "u9tJE4G6WzfolK7E2MEkIfym3z4=",
-            "created_at": "2026-12-07T19:49:28.642455",
-            "rotated_at": "2026-12-07T19:49:28.641602",
-            "updated_at": "2026-12-07T19:49:28.642455",
+            "auth_token": "uAQXLcfUXBcZkZymv5jiWeqig2E=",
+            "created_at": "2026-12-11T21:43:01.166577",
+            "rotated_at": "2026-12-11T21:43:01.165589",
+            "updated_at": "2026-12-11T21:43:01.166577",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "u9tJE4G6WzfolK7E2MEkIfym3z4=",
+            "prev_auth_token": "uAQXLcfUXBcZkZymv5jiWeqig2E=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -731,7 +731,7 @@
   ],
   "recorded_from": {
     "case": "049f5c766e655913db280925b60c16f1d845691077d7575f280c91f4396ed645",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

@@ -18,9 +18,7 @@ use crate::{AppError, Unsupported};
 const TREE_JSON: &str = include_str!("../vendor/discourse/config/locales/i18n_tree.en.json");
 
 /// `Admin::SiteTextsController::PREFERRED_KEYS`
-pub const PREFERRED_KEYS: [&str; 4] = [
-    "education.new-reply",
-    "education.new-topic",
+pub const PREFERRED_KEYS: [&str; 2] = [
     "login_required.welcome_message",
     "system_messages.usage_tips.text_body_template",
 ];

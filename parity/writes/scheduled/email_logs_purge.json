@@ -2,8 +2,8 @@
   "name": "email_logs_purge",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T22:00:01.721012",
-  "transaction_started_at": "2026-12-07T21:59:59.42052",
+  "started_at": "2026-12-11T23:06:18.752123",
+  "transaction_started_at": "2026-12-11T23:06:17.816624",
   "responses": [],
   "changes": {
     "email_logs": {
@@ -17,11 +17,11 @@
           "user_id": 3,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-08-29T21:59:59.42052",
+          "created_at": "2026-09-02T23:06:17.816624",
           "email_type": "user_replied",
           "message_id": null,
           "to_address": "user1@example.com",
-          "updated_at": "2026-08-29T21:59:59.42052",
+          "updated_at": "2026-09-02T23:06:17.816624",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -39,10 +39,10 @@
           "id": 9501,
           "post_id": null,
           "user_id": 3,
-          "created_at": "2026-08-29T21:59:59.42052",
+          "created_at": "2026-09-02T23:06:17.816624",
           "email_type": "user_replied",
           "to_address": "user1@example.com",
-          "updated_at": "2026-08-29T21:59:59.42052",
+          "updated_at": "2026-09-02T23:06:17.816624",
           "reason_type": 2,
           "custom_reason": null
         }
@@ -65,7 +65,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "f0fd366b0e56ffaad3a0f72ab8d61823373d3ef58ad77b63e03d8122a74b40a4",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

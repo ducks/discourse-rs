@@ -760,9 +760,12 @@ impl Search<'_> {
         {
             sql.push_str(" AND users.suspended_at IS NULL");
         }
-        sql.push_str(
-            " ORDER BY CASE WHEN username_lower = $2 THEN 0 ELSE 1 END, last_posted_at DESC LIMIT $3",
-        );
+        // Last posted only where the profile is visible (c93d6fc4b28).
+        sql.push_str(&format!(
+            " ORDER BY CASE WHEN username_lower = $2 THEN 0 ELSE 1 END, \
+             CASE WHEN {} THEN users.last_posted_at END DESC NULLS LAST, users.id ASC LIMIT $3",
+            self.guardian.can_see_profile_sql(self.settings)?
+        ));
         results.users = sqlx::query_as(&sql)
             .bind(ts_query_value(term, weight, true))
             .bind(original_term.to_lowercase())

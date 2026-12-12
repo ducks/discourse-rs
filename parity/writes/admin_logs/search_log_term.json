@@ -82,8 +82,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T19:49:23.333215",
-  "transaction_started_at": "2026-12-07T19:49:22.240834",
+  "started_at": "2026-12-11T21:42:56.225424",
+  "transaction_started_at": "2026-12-11T21:42:55.417762",
   "responses": [
     {
       "status": 200,
@@ -91,19 +91,19 @@
         "term": {
           "type": "search_log_term",
           "title": "Search Count",
-          "start_date": "2026-09-07",
-          "end_date": "2026-12-07T19:49:23.347Z",
+          "start_date": "2026-09-11",
+          "end_date": "2026-12-11T21:42:56.240Z",
           "data": [
             {
-              "x": "2026-10-28",
+              "x": "2026-11-01",
               "y": 1
             },
             {
-              "x": "2026-12-04",
+              "x": "2026-12-08",
               "y": 1
             },
             {
-              "x": "2026-12-05",
+              "x": "2026-12-09",
               "y": 2
             }
           ],
@@ -115,7 +115,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:55.462Z",
+                "created_at": "2026-12-11T21:29:09.311Z",
                 "like_count": 0,
                 "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
                 "post_number": 1,
@@ -126,7 +126,7 @@
                 "name": "User1",
                 "username": "user1",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.193Z",
                 "like_count": 0,
                 "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
                 "post_number": 1,
@@ -137,7 +137,7 @@
                 "name": "Admin",
                 "username": "admin",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.958Z",
                 "like_count": 0,
                 "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
                 "post_number": 1,
@@ -148,7 +148,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.643Z",
                 "like_count": 1,
                 "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
                 "post_number": 1,
@@ -164,10 +164,10 @@
                 "posts_count": 5,
                 "reply_count": 0,
                 "highest_post_number": 5,
-                "created_at": "2026-12-07T19:34:55.408Z",
-                "last_posted_at": "2026-12-07T19:35:09.012Z",
+                "created_at": "2026-12-11T21:29:09.261Z",
+                "last_posted_at": "2026-12-11T21:29:22.627Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:35:09.012Z",
+                "bumped_at": "2026-12-11T21:29:22.627Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -186,7 +186,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: tagged in a subcategory",
@@ -196,10 +197,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.390Z",
-                "last_posted_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.117Z",
+                "last_posted_at": "2026-12-11T21:29:10.193Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.424Z",
+                "bumped_at": "2026-12-11T21:29:10.193Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -218,7 +219,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 34,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: pinned and closed",
@@ -228,10 +230,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.232Z",
-                "last_posted_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.931Z",
+                "last_posted_at": "2026-12-11T21:29:09.958Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.255Z",
+                "bumped_at": "2026-12-11T21:29:09.958Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": true,
@@ -245,7 +247,8 @@
                 "tags": [],
                 "tags_descriptions": {},
                 "category_id": 2,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: liked and archived",
@@ -255,10 +258,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.877Z",
-                "last_posted_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.617Z",
+                "last_posted_at": "2026-12-11T21:29:10.643Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.905Z",
+                "bumped_at": "2026-12-11T21:29:10.643Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -282,7 +285,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               }
             ],
             "users": [],
@@ -319,11 +323,11 @@
         "term": {
           "type": "search_log_term",
           "title": "Search Count",
-          "start_date": "2026-11-30",
-          "end_date": "2026-12-07T19:49:23.536Z",
+          "start_date": "2026-12-04",
+          "end_date": "2026-12-11T21:42:56.424Z",
           "data": [
             {
-              "x": "2026-12-05",
+              "x": "2026-12-09",
               "y": 1
             }
           ],
@@ -335,7 +339,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:55.462Z",
+                "created_at": "2026-12-11T21:29:09.311Z",
                 "like_count": 0,
                 "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
                 "post_number": 1,
@@ -346,7 +350,7 @@
                 "name": "User1",
                 "username": "user1",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.193Z",
                 "like_count": 0,
                 "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
                 "post_number": 1,
@@ -357,7 +361,7 @@
                 "name": "Admin",
                 "username": "admin",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.958Z",
                 "like_count": 0,
                 "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
                 "post_number": 1,
@@ -368,7 +372,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.643Z",
                 "like_count": 1,
                 "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
                 "post_number": 1,
@@ -384,10 +388,10 @@
                 "posts_count": 5,
                 "reply_count": 0,
                 "highest_post_number": 5,
-                "created_at": "2026-12-07T19:34:55.408Z",
-                "last_posted_at": "2026-12-07T19:35:09.012Z",
+                "created_at": "2026-12-11T21:29:09.261Z",
+                "last_posted_at": "2026-12-11T21:29:22.627Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:35:09.012Z",
+                "bumped_at": "2026-12-11T21:29:22.627Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -406,7 +410,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: tagged in a subcategory",
@@ -416,10 +421,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.390Z",
-                "last_posted_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.117Z",
+                "last_posted_at": "2026-12-11T21:29:10.193Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.424Z",
+                "bumped_at": "2026-12-11T21:29:10.193Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -438,7 +443,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 34,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: pinned and closed",
@@ -448,10 +454,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.232Z",
-                "last_posted_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.931Z",
+                "last_posted_at": "2026-12-11T21:29:09.958Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.255Z",
+                "bumped_at": "2026-12-11T21:29:09.958Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": true,
@@ -465,7 +471,8 @@
                 "tags": [],
                 "tags_descriptions": {},
                 "category_id": 2,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: liked and archived",
@@ -475,10 +482,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.877Z",
-                "last_posted_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.617Z",
+                "last_posted_at": "2026-12-11T21:29:10.643Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.905Z",
+                "bumped_at": "2026-12-11T21:29:10.643Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -502,7 +509,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               }
             ],
             "users": [],
@@ -539,15 +547,15 @@
         "term": {
           "type": "search_log_term",
           "title": "Search Count",
-          "start_date": "2025-12-07",
-          "end_date": "2026-12-07T19:49:23.579Z",
+          "start_date": "2025-12-11",
+          "end_date": "2026-12-11T21:42:56.476Z",
           "data": [
             {
-              "x": "2026-12-04",
+              "x": "2026-12-08",
               "y": 1
             },
             {
-              "x": "2026-12-05",
+              "x": "2026-12-09",
               "y": 1
             }
           ],
@@ -559,7 +567,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:55.462Z",
+                "created_at": "2026-12-11T21:29:09.311Z",
                 "like_count": 0,
                 "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
                 "post_number": 1,
@@ -570,7 +578,7 @@
                 "name": "User1",
                 "username": "user1",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.193Z",
                 "like_count": 0,
                 "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
                 "post_number": 1,
@@ -581,7 +589,7 @@
                 "name": "Admin",
                 "username": "admin",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.958Z",
                 "like_count": 0,
                 "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
                 "post_number": 1,
@@ -592,7 +600,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.643Z",
                 "like_count": 1,
                 "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
                 "post_number": 1,
@@ -608,10 +616,10 @@
                 "posts_count": 5,
                 "reply_count": 0,
                 "highest_post_number": 5,
-                "created_at": "2026-12-07T19:34:55.408Z",
-                "last_posted_at": "2026-12-07T19:35:09.012Z",
+                "created_at": "2026-12-11T21:29:09.261Z",
+                "last_posted_at": "2026-12-11T21:29:22.627Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:35:09.012Z",
+                "bumped_at": "2026-12-11T21:29:22.627Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -630,7 +638,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: tagged in a subcategory",
@@ -640,10 +649,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.390Z",
-                "last_posted_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.117Z",
+                "last_posted_at": "2026-12-11T21:29:10.193Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.424Z",
+                "bumped_at": "2026-12-11T21:29:10.193Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -662,7 +671,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 34,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: pinned and closed",
@@ -672,10 +682,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.232Z",
-                "last_posted_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.931Z",
+                "last_posted_at": "2026-12-11T21:29:09.958Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.255Z",
+                "bumped_at": "2026-12-11T21:29:09.958Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": true,
@@ -689,7 +699,8 @@
                 "tags": [],
                 "tags_descriptions": {},
                 "category_id": 2,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: liked and archived",
@@ -699,10 +710,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.877Z",
-                "last_posted_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.617Z",
+                "last_posted_at": "2026-12-11T21:29:10.643Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.905Z",
+                "bumped_at": "2026-12-11T21:29:10.643Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -726,7 +737,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               }
             ],
             "users": [],
@@ -763,15 +775,15 @@
         "term": {
           "type": "search_log_term",
           "title": "Search Count",
-          "start_date": "1026-12-01",
-          "end_date": "2026-12-07T19:49:23.620Z",
+          "start_date": "1026-12-05",
+          "end_date": "2026-12-11T21:42:56.523Z",
           "data": [
             {
-              "x": "2026-05-21",
+              "x": "2026-05-25",
               "y": 1
             },
             {
-              "x": "2026-12-05",
+              "x": "2026-12-09",
               "y": 1
             }
           ],
@@ -783,7 +795,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:55.462Z",
+                "created_at": "2026-12-11T21:29:09.311Z",
                 "like_count": 0,
                 "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
                 "post_number": 1,
@@ -794,7 +806,7 @@
                 "name": "User1",
                 "username": "user1",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.193Z",
                 "like_count": 0,
                 "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
                 "post_number": 1,
@@ -805,7 +817,7 @@
                 "name": "Admin",
                 "username": "admin",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.958Z",
                 "like_count": 0,
                 "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
                 "post_number": 1,
@@ -816,7 +828,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.643Z",
                 "like_count": 1,
                 "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
                 "post_number": 1,
@@ -832,10 +844,10 @@
                 "posts_count": 5,
                 "reply_count": 0,
                 "highest_post_number": 5,
-                "created_at": "2026-12-07T19:34:55.408Z",
-                "last_posted_at": "2026-12-07T19:35:09.012Z",
+                "created_at": "2026-12-11T21:29:09.261Z",
+                "last_posted_at": "2026-12-11T21:29:22.627Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:35:09.012Z",
+                "bumped_at": "2026-12-11T21:29:22.627Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -854,7 +866,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: tagged in a subcategory",
@@ -864,10 +877,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.390Z",
-                "last_posted_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.117Z",
+                "last_posted_at": "2026-12-11T21:29:10.193Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.424Z",
+                "bumped_at": "2026-12-11T21:29:10.193Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -886,7 +899,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 34,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: pinned and closed",
@@ -896,10 +910,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.232Z",
-                "last_posted_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.931Z",
+                "last_posted_at": "2026-12-11T21:29:09.958Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.255Z",
+                "bumped_at": "2026-12-11T21:29:09.958Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": true,
@@ -913,7 +927,8 @@
                 "tags": [],
                 "tags_descriptions": {},
                 "category_id": 2,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: liked and archived",
@@ -923,10 +938,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.877Z",
-                "last_posted_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.617Z",
+                "last_posted_at": "2026-12-11T21:29:10.643Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.905Z",
+                "bumped_at": "2026-12-11T21:29:10.643Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -950,7 +965,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               }
             ],
             "users": [],
@@ -987,11 +1003,11 @@
         "term": {
           "type": "search_log_term",
           "title": "Search Count",
-          "start_date": "2026-11-07",
-          "end_date": "2026-12-07T19:49:23.667Z",
+          "start_date": "2026-11-11",
+          "end_date": "2026-12-11T21:42:56.566Z",
           "data": [
             {
-              "x": "2026-12-05",
+              "x": "2026-12-09",
               "y": 1
             }
           ],
@@ -1003,7 +1019,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:55.462Z",
+                "created_at": "2026-12-11T21:29:09.311Z",
                 "like_count": 0,
                 "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
                 "post_number": 1,
@@ -1014,7 +1030,7 @@
                 "name": "User1",
                 "username": "user1",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.193Z",
                 "like_count": 0,
                 "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
                 "post_number": 1,
@@ -1025,7 +1041,7 @@
                 "name": "Admin",
                 "username": "admin",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.958Z",
                 "like_count": 0,
                 "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
                 "post_number": 1,
@@ -1036,7 +1052,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.643Z",
                 "like_count": 1,
                 "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
                 "post_number": 1,
@@ -1052,10 +1068,10 @@
                 "posts_count": 5,
                 "reply_count": 0,
                 "highest_post_number": 5,
-                "created_at": "2026-12-07T19:34:55.408Z",
-                "last_posted_at": "2026-12-07T19:35:09.012Z",
+                "created_at": "2026-12-11T21:29:09.261Z",
+                "last_posted_at": "2026-12-11T21:29:22.627Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:35:09.012Z",
+                "bumped_at": "2026-12-11T21:29:22.627Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1074,7 +1090,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: tagged in a subcategory",
@@ -1084,10 +1101,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.390Z",
-                "last_posted_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.117Z",
+                "last_posted_at": "2026-12-11T21:29:10.193Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.424Z",
+                "bumped_at": "2026-12-11T21:29:10.193Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1106,7 +1123,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 34,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: pinned and closed",
@@ -1116,10 +1134,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.232Z",
-                "last_posted_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.931Z",
+                "last_posted_at": "2026-12-11T21:29:09.958Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.255Z",
+                "bumped_at": "2026-12-11T21:29:09.958Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": true,
@@ -1133,7 +1151,8 @@
                 "tags": [],
                 "tags_descriptions": {},
                 "category_id": 2,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: liked and archived",
@@ -1143,10 +1162,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.877Z",
-                "last_posted_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.617Z",
+                "last_posted_at": "2026-12-11T21:29:10.643Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.905Z",
+                "bumped_at": "2026-12-11T21:29:10.643Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1170,7 +1189,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               }
             ],
             "users": [],
@@ -1207,19 +1227,19 @@
         "term": {
           "type": "search_log_term",
           "title": "Search Count",
-          "start_date": "1026-12-01",
-          "end_date": "2026-12-07T19:49:23.711Z",
+          "start_date": "1026-12-05",
+          "end_date": "2026-12-11T21:42:56.605Z",
           "data": [
             {
-              "x": "2026-05-21",
+              "x": "2026-05-25",
               "y": 1
             },
             {
-              "x": "2026-10-28",
+              "x": "2026-11-01",
               "y": 1
             },
             {
-              "x": "2026-12-05",
+              "x": "2026-12-09",
               "y": 1
             }
           ],
@@ -1231,7 +1251,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:55.462Z",
+                "created_at": "2026-12-11T21:29:09.311Z",
                 "like_count": 0,
                 "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
                 "post_number": 1,
@@ -1242,7 +1262,7 @@
                 "name": "User1",
                 "username": "user1",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.193Z",
                 "like_count": 0,
                 "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
                 "post_number": 1,
@@ -1253,7 +1273,7 @@
                 "name": "Admin",
                 "username": "admin",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.958Z",
                 "like_count": 0,
                 "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
                 "post_number": 1,
@@ -1264,7 +1284,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.643Z",
                 "like_count": 1,
                 "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
                 "post_number": 1,
@@ -1280,10 +1300,10 @@
                 "posts_count": 5,
                 "reply_count": 0,
                 "highest_post_number": 5,
-                "created_at": "2026-12-07T19:34:55.408Z",
-                "last_posted_at": "2026-12-07T19:35:09.012Z",
+                "created_at": "2026-12-11T21:29:09.261Z",
+                "last_posted_at": "2026-12-11T21:29:22.627Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:35:09.012Z",
+                "bumped_at": "2026-12-11T21:29:22.627Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1302,7 +1322,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: tagged in a subcategory",
@@ -1312,10 +1333,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.390Z",
-                "last_posted_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.117Z",
+                "last_posted_at": "2026-12-11T21:29:10.193Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.424Z",
+                "bumped_at": "2026-12-11T21:29:10.193Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1334,7 +1355,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 34,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: pinned and closed",
@@ -1344,10 +1366,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.232Z",
-                "last_posted_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.931Z",
+                "last_posted_at": "2026-12-11T21:29:09.958Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.255Z",
+                "bumped_at": "2026-12-11T21:29:09.958Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": true,
@@ -1361,7 +1383,8 @@
                 "tags": [],
                 "tags_descriptions": {},
                 "category_id": 2,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: liked and archived",
@@ -1371,10 +1394,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.877Z",
-                "last_posted_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.617Z",
+                "last_posted_at": "2026-12-11T21:29:10.643Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.905Z",
+                "bumped_at": "2026-12-11T21:29:10.643Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1398,7 +1421,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               }
             ],
             "users": [],
@@ -1435,8 +1459,8 @@
         "term": {
           "type": "search_log_term",
           "title": "Search Count",
-          "start_date": "2026-12-07",
-          "end_date": "2026-12-07T19:49:23.769Z",
+          "start_date": "2026-12-11",
+          "end_date": "2026-12-11T21:42:56.644Z",
           "data": [],
           "period": "daily",
           "search_result": {
@@ -1446,7 +1470,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:55.462Z",
+                "created_at": "2026-12-11T21:29:09.311Z",
                 "like_count": 0,
                 "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
                 "post_number": 1,
@@ -1457,7 +1481,7 @@
                 "name": "User1",
                 "username": "user1",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.193Z",
                 "like_count": 0,
                 "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
                 "post_number": 1,
@@ -1468,7 +1492,7 @@
                 "name": "Admin",
                 "username": "admin",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.958Z",
                 "like_count": 0,
                 "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
                 "post_number": 1,
@@ -1479,7 +1503,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.643Z",
                 "like_count": 1,
                 "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
                 "post_number": 1,
@@ -1495,10 +1519,10 @@
                 "posts_count": 5,
                 "reply_count": 0,
                 "highest_post_number": 5,
-                "created_at": "2026-12-07T19:34:55.408Z",
-                "last_posted_at": "2026-12-07T19:35:09.012Z",
+                "created_at": "2026-12-11T21:29:09.261Z",
+                "last_posted_at": "2026-12-11T21:29:22.627Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:35:09.012Z",
+                "bumped_at": "2026-12-11T21:29:22.627Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1517,7 +1541,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: tagged in a subcategory",
@@ -1527,10 +1552,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.390Z",
-                "last_posted_at": "2026-12-07T19:34:56.424Z",
+                "created_at": "2026-12-11T21:29:10.117Z",
+                "last_posted_at": "2026-12-11T21:29:10.193Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.424Z",
+                "bumped_at": "2026-12-11T21:29:10.193Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1549,7 +1574,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 34,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: pinned and closed",
@@ -1559,10 +1585,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.232Z",
-                "last_posted_at": "2026-12-07T19:34:56.255Z",
+                "created_at": "2026-12-11T21:29:09.931Z",
+                "last_posted_at": "2026-12-11T21:29:09.958Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.255Z",
+                "bumped_at": "2026-12-11T21:29:09.958Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": true,
@@ -1576,7 +1602,8 @@
                 "tags": [],
                 "tags_descriptions": {},
                 "category_id": 2,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               },
               {
                 "fancy_title": "Parity fixture: liked and archived",
@@ -1586,10 +1613,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-07T19:34:56.877Z",
-                "last_posted_at": "2026-12-07T19:34:56.905Z",
+                "created_at": "2026-12-11T21:29:10.617Z",
+                "last_posted_at": "2026-12-11T21:29:10.643Z",
                 "bumped": true,
-                "bumped_at": "2026-12-07T19:34:56.905Z",
+                "bumped_at": "2026-12-11T21:29:10.643Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1613,7 +1640,8 @@
                 ],
                 "tags_descriptions": {},
                 "category_id": 4,
-                "has_accepted_answer": false
+                "has_accepted_answer": false,
+                "can_have_answer": false
               }
             ],
             "users": [],
@@ -1650,8 +1678,8 @@
         "term": {
           "type": "search_log_term",
           "title": "Search Count",
-          "start_date": "2026-09-07",
-          "end_date": "2026-12-07T19:49:23.821Z",
+          "start_date": "2026-09-11",
+          "end_date": "2026-12-11T21:42:56.688Z",
           "data": [],
           "period": "quarterly",
           "search_result": {
@@ -1714,29 +1742,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "3TDzUqVHjIWkLDwuA5J7I1nYncY=",
-            "created_at": "2026-12-07T19:49:22.759723",
-            "rotated_at": "2026-12-07T19:49:22.758243",
-            "updated_at": "2026-12-07T19:49:22.759723",
+            "auth_token": "93ZQ6+h2wjd1UhbbAmEFQfT79Vc=",
+            "created_at": "2026-12-11T21:42:55.713681",
+            "rotated_at": "2026-12-11T21:42:55.71284",
+            "updated_at": "2026-12-11T21:42:55.713681",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "3TDzUqVHjIWkLDwuA5J7I1nYncY=",
+            "prev_auth_token": "93ZQ6+h2wjd1UhbbAmEFQfT79Vc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T19:49:23.34062",
+            "seen_at": "2026-12-11T21:42:56.233564",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "3TDzUqVHjIWkLDwuA5J7I1nYncY=",
-            "created_at": "2026-12-07T19:49:22.759723",
-            "rotated_at": "2026-12-07T19:49:22.758243",
-            "updated_at": "2026-12-07T19:49:22.759723",
+            "auth_token": "93ZQ6+h2wjd1UhbbAmEFQfT79Vc=",
+            "created_at": "2026-12-11T21:42:55.713681",
+            "rotated_at": "2026-12-11T21:42:55.71284",
+            "updated_at": "2026-12-11T21:42:55.713681",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "3TDzUqVHjIWkLDwuA5J7I1nYncY=",
+            "prev_auth_token": "93ZQ6+h2wjd1UhbbAmEFQfT79Vc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1756,7 +1784,7 @@
   ],
   "recorded_from": {
     "case": "ea7622bf19056e104630d5f6d8f91d100e0c2cdc83409490c7058ffe1105439d",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

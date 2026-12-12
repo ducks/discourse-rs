@@ -2,24 +2,15 @@
   "name": "category_activity_rollups_initial",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T21:59:01.174546",
-  "transaction_started_at": "2026-12-07T21:59:00.26945",
+  "started_at": "2026-12-11T23:05:14.955306",
+  "transaction_started_at": "2026-12-11T23:05:14.224456",
   "responses": [],
   "changes": {
     "category_activity_daily_rollups": {
       "inserted": [
         {
           "id": 4,
-          "date": "2026-12-07",
-          "posts": 1,
-          "topics": 1,
-          "page_views": 0,
-          "category_id": 2,
-          "likely_crawler_page_views": 0
-        },
-        {
-          "id": 5,
-          "date": "2026-12-07",
+          "date": "2026-12-11",
           "posts": 7,
           "topics": 3,
           "page_views": 0,
@@ -27,7 +18,25 @@
           "likely_crawler_page_views": 0
         },
         {
+          "id": 5,
+          "date": "2026-12-11",
+          "posts": 1,
+          "topics": 1,
+          "page_views": 0,
+          "category_id": 2,
+          "likely_crawler_page_views": 0
+        },
+        {
           "id": 6,
+          "date": "2026-12-11",
+          "posts": 2,
+          "topics": 2,
+          "page_views": 0,
+          "category_id": 34,
+          "likely_crawler_page_views": 0
+        },
+        {
+          "id": 7,
           "date": "2026-11-03",
           "posts": 4,
           "topics": 3,
@@ -36,21 +45,12 @@
           "likely_crawler_page_views": 0
         },
         {
-          "id": 7,
+          "id": 8,
           "date": "2026-11-03",
           "posts": 1,
           "topics": 1,
           "page_views": 0,
           "category_id": 2,
-          "likely_crawler_page_views": 0
-        },
-        {
-          "id": 8,
-          "date": "2026-12-07",
-          "posts": 2,
-          "topics": 2,
-          "page_views": 0,
-          "category_id": 34,
           "likely_crawler_page_views": 0
         },
         {
@@ -83,7 +83,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "c8ee989baff3cbb777d7eed29e77d789eb446387a34531cb567542089306cc51",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

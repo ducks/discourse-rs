@@ -27,8 +27,8 @@
       "path": "/admin/customize/site_texts.json?locale=en"
     }
   ],
-  "started_at": "2026-12-08T01:17:54.549063",
-  "transaction_started_at": "2026-12-08T01:17:53.366015",
+  "started_at": "2026-12-11T23:18:06.342818",
+  "transaction_started_at": "2026-12-11T23:18:05.364454",
   "responses": [
     {
       "status": 200,
@@ -185,6 +185,41 @@
             "old_default": null,
             "new_default": null,
             "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.blog.admin.show_discussion",
+            "value": "Show discussion on articles",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.blog.admin.show_discussion_description",
+            "value": "Readers can read and reply under each article with their community account. When off, articles have no discussion section.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.blog.admin.show_discussion_needs_full_app",
+            "value": "Articles link to their discussion instead of showing it, because full app embedding is off. Turn it on in the <a href=\"%{url}\">embedding settings</a>. It applies to every embedding host on this site.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [
+              "url"
+            ],
             "overridden": false,
             "can_revert": false
           },
@@ -611,20 +646,6 @@
             "can_revert": false
           },
           {
-            "id": "education.new-topic",
-            "value": "Thanks for contributing to %{site_name}!\n\nBefore you post, please select a category or tag to group this topic with related discussions so that it's easy for others to find it.\n\nFor more tips and advice on participating in our community, [check out our community guidelines](%{base_path}/guidelines).\n",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "base_path",
-              "site_name"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
             "id": "emails.incoming.continuing_old_discussion.one",
             "value": "Continuing the discussion from [%{title}](%{url}), because it was created more than %{count} day ago.",
             "override_value": null,
@@ -675,28 +696,6 @@
             "interpolation_keys": [
               "link"
             ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "embed.loading",
-            "value": "Loading Discussion…",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "embed.start_discussion",
-            "value": "Start Discussion",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
             "overridden": false,
             "can_revert": false
           }
@@ -993,34 +992,6 @@
       "body": {
         "site_texts": [
           {
-            "id": "education.new-reply",
-            "value": "Thanks for contributing to %{site_name}!\n\nRemember, we're all real people. Please be kind to your fellow community members.\n\nFor more tips and advice on participating in our community, [check out our community guidelines](%{base_path}/guidelines).\n",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "base_path",
-              "site_name"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "education.new-topic",
-            "value": "Thanks for contributing to %{site_name}!\n\nBefore you post, please select a category or tag to group this topic with related discussions so that it's easy for others to find it.\n\nFor more tips and advice on participating in our community, [check out our community guidelines](%{base_path}/guidelines).\n",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "base_path",
-              "site_name"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
             "id": "login_required.welcome_message",
             "value": "# Welcome to %{title}",
             "override_value": null,
@@ -1080,29 +1051,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "djfHNCS0GoKDBSM4kquRKwVV4gc=",
-            "created_at": "2026-12-08T01:17:53.892529",
-            "rotated_at": "2026-12-08T01:17:53.891482",
-            "updated_at": "2026-12-08T01:17:53.892529",
+            "auth_token": "BnHC6P82LIS2UPQaInaOTvvnfbs=",
+            "created_at": "2026-12-11T23:18:05.849361",
+            "rotated_at": "2026-12-11T23:18:05.848437",
+            "updated_at": "2026-12-11T23:18:05.849361",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "djfHNCS0GoKDBSM4kquRKwVV4gc=",
+            "prev_auth_token": "BnHC6P82LIS2UPQaInaOTvvnfbs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-08T01:17:54.557447",
+            "seen_at": "2026-12-11T23:18:06.349579",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "djfHNCS0GoKDBSM4kquRKwVV4gc=",
-            "created_at": "2026-12-08T01:17:53.892529",
-            "rotated_at": "2026-12-08T01:17:53.891482",
-            "updated_at": "2026-12-08T01:17:53.892529",
+            "auth_token": "BnHC6P82LIS2UPQaInaOTvvnfbs=",
+            "created_at": "2026-12-11T23:18:05.849361",
+            "rotated_at": "2026-12-11T23:18:05.848437",
+            "updated_at": "2026-12-11T23:18:05.849361",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "djfHNCS0GoKDBSM4kquRKwVV4gc=",
+            "prev_auth_token": "BnHC6P82LIS2UPQaInaOTvvnfbs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1122,7 +1093,7 @@
   ],
   "recorded_from": {
     "case": "f0bba5e92cd378ccbd272108607bf5020bc1aef323d9f5b807696eec6f3b9e76",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

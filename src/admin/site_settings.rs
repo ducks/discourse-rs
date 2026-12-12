@@ -289,7 +289,9 @@ async fn entry(
     let mut upload = None;
     let mut objects_value: Option<Json> = None;
     match def.data_type {
-        DataType::Upload => {
+        // basic_attributes return before the value is read (3a445de4bb5),
+        // so no upload metadata and no fix_dimensions! save.
+        DataType::Upload if !basic => {
             // Seeded uploads (negative ids) default to their url.
             if crate::ruby::to_i(&default) < 0 {
                 default = upload_url(conn, crate::ruby::to_i(&default) as i32)
@@ -381,9 +383,6 @@ async fn entry(
             e.insert("plugin".into(), json!(plugin));
         }
         layout_keys(def, &mut e);
-        if let Some(upload) = upload {
-            e.insert("upload".into(), upload);
-        }
         return Ok(Json::Object(e));
     }
     e.insert("default".into(), json!(default));

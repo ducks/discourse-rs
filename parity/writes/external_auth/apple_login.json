@@ -19,21 +19,21 @@
       "path": "/auth/apple/callback"
     }
   ],
-  "started_at": "2026-12-07T20:38:11.526049",
-  "transaction_started_at": "2026-12-07T20:38:10.723863",
+  "started_at": "2026-12-11T22:17:14.957954",
+  "transaction_started_at": "2026-12-11T22:17:14.179734",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to http://fixtures.localhost:8099/apple/auth/authorize?client_id=com.example.app&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fapple%2Fcallback&amp;response_mode=form_post&amp;response_type=code&amp;scope=email%20name&amp;state=47355c964e663dc76dc0ed73e28c31a1ab53e45595b30d97...",
+      "body": "Redirecting to http://fixtures.localhost:8099/apple/auth/authorize?client_id=com.example.app&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fapple%2Fcallback&amp;response_mode=form_post&amp;response_type=code&amp;scope=email%20name&amp;state=a1544a92d1c8a22ea4e67d49c9f5e6e215a6c8e008c3116e...",
       "headers": {
-        "Location": "/apple/auth/authorize?client_id=com.example.app&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fapple%2Fcallback&response_mode=form_post&response_type=code&scope=email%20name&state=47355c964e663dc76dc0ed73e28c31a1ab53e45595b30d97"
+        "Location": "/apple/auth/authorize?client_id=com.example.app&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fapple%2Fcallback&response_mode=form_post&response_type=code&scope=email%20name&state=a1544a92d1c8a22ea4e67d49c9f5e6e215a6c8e008c3116e"
       }
     },
     {
       "status": 302,
-      "body": "Redirecting to http://localhost:3042/auth/apple/callback?code=good-code&amp;state=47355c964e663dc76dc0ed73e28c31a1ab53e45595b30d97&amp;user=%7B%22name%22%3A%7B%22firstName%22%3A%22Ann%22%2C%22lastName%22%3A%22Apple%22%7D%7D...",
+      "body": "Redirecting to http://localhost:3042/auth/apple/callback?code=good-code&amp;state=a1544a92d1c8a22ea4e67d49c9f5e6e215a6c8e008c3116e&amp;user=%7B%22name%22%3A%7B%22firstName%22%3A%22Ann%22%2C%22lastName%22%3A%22Apple%22%7D%7D...",
       "headers": {
-        "Location": "/auth/apple/callback?code=good-code&state=47355c964e663dc76dc0ed73e28c31a1ab53e45595b30d97&user=%7B%22name%22%3A%7B%22firstName%22%3A%22Ann%22%2C%22lastName%22%3A%22Apple%22%7D%7D"
+        "Location": "/auth/apple/callback?code=good-code&state=a1544a92d1c8a22ea4e67d49c9f5e6e215a6c8e008c3116e&user=%7B%22name%22%3A%7B%22firstName%22%3A%22Ann%22%2C%22lastName%22%3A%22Apple%22%7D%7D"
       }
     },
     {
@@ -78,9 +78,9 @@
             }
           },
           "user_id": 5,
-          "last_used": "2026-12-07T20:38:11.619288",
-          "created_at": "2026-12-07T20:38:11.620451",
-          "updated_at": "2026-12-07T20:38:11.620451",
+          "last_used": "2026-12-11T22:17:15.042881",
+          "created_at": "2026-12-11T22:17:15.044654",
+          "updated_at": "2026-12-11T22:17:15.044654",
           "credentials": {
             "token": "apple-access",
             "expires": false
@@ -101,8 +101,8 @@
           "action": "generate",
           "user_id": 5,
           "client_ip": "127.0.0.1",
-          "auth_token": "8c865NPMZGMwoR6ObhzjLpNVuGw=",
-          "created_at": "2026-12-07T20:38:11.706751",
+          "auth_token": "yN/BCB2BcHF2Z7Wa0KJVzpA9ulc=",
+          "created_at": "2026-12-11T22:17:15.124559",
           "user_agent": null,
           "user_auth_token_id": 1
         }
@@ -117,13 +117,13 @@
           "seen_at": null,
           "user_id": 5,
           "client_ip": "127.0.0.1",
-          "auth_token": "8c865NPMZGMwoR6ObhzjLpNVuGw=",
-          "created_at": "2026-12-07T20:38:11.701358",
-          "rotated_at": "2026-12-07T20:38:11.697304",
-          "updated_at": "2026-12-07T20:38:11.701358",
+          "auth_token": "yN/BCB2BcHF2Z7Wa0KJVzpA9ulc=",
+          "created_at": "2026-12-11T22:17:15.119781",
+          "rotated_at": "2026-12-11T22:17:15.116375",
+          "updated_at": "2026-12-11T22:17:15.119781",
           "user_agent": null,
           "auth_token_seen": false,
-          "prev_auth_token": "8c865NPMZGMwoR6ObhzjLpNVuGw=",
+          "prev_auth_token": "yN/BCB2BcHF2Z7Wa0KJVzpA9ulc=",
           "impersonated_user_id": null,
           "authenticated_with_oauth": true,
           "impersonation_expires_at": null
@@ -193,7 +193,7 @@
             "created_at": "2026-11-03T05:08:00.934987",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-12-07T20:38:11.656297",
+            "updated_at": "2026-12-11T22:17:15.074707",
             "approved_at": null,
             "trust_level": 4,
             "last_seen_at": null,
@@ -261,7 +261,7 @@
   ],
   "recorded_from": {
     "case": "e77189c5ad578d105569a976d94a85444d1b61fe87ab8c6daa755fe2df789c06",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

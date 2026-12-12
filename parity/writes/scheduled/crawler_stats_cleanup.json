@@ -2,8 +2,8 @@
   "name": "crawler_stats_cleanup",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T21:59:33.342534",
-  "transaction_started_at": "2026-12-07T21:59:32.655172",
+  "started_at": "2026-12-11T23:05:50.947937",
+  "transaction_started_at": "2026-12-11T23:05:49.912059",
   "responses": [],
   "changes": {
     "web_crawler_requests": {
@@ -11,49 +11,49 @@
       "deleted": [
         {
           "id": 1,
-          "date": "2026-10-28",
+          "date": "2026-11-01",
           "count": 100,
           "user_agent": "OldBot"
         },
         {
           "id": 2,
-          "date": "2026-11-06",
+          "date": "2026-11-10",
           "count": 5,
           "user_agent": "OldishBot"
         },
         {
           "id": 6,
-          "date": "2026-12-06",
+          "date": "2026-12-10",
           "count": 1,
           "user_agent": "Bot1"
         },
         {
           "id": 7,
-          "date": "2026-12-06",
+          "date": "2026-12-10",
           "count": 2,
           "user_agent": "Bot2"
         },
         {
           "id": 8,
-          "date": "2026-12-06",
+          "date": "2026-12-10",
           "count": 3,
           "user_agent": "Bot3"
         },
         {
           "id": 9,
-          "date": "2026-12-06",
+          "date": "2026-12-10",
           "count": 4,
           "user_agent": "Bot4"
         },
         {
           "id": 10,
-          "date": "2026-12-06",
+          "date": "2026-12-10",
           "count": 5,
           "user_agent": "Bot5"
         },
         {
           "id": 11,
-          "date": "2026-12-06",
+          "date": "2026-12-10",
           "count": 6,
           "user_agent": "Bot6"
         }
@@ -76,7 +76,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "249f235748e1b17d063d873f4daff0f946cc0a9ca7390905fb45d7c2270570ed",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

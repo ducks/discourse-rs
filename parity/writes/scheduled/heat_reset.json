@@ -2,8 +2,8 @@
   "name": "heat_reset",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T22:00:13.35793",
-  "transaction_started_at": "2026-12-07T22:00:12.423607",
+  "started_at": "2026-12-11T23:06:24.828052",
+  "transaction_started_at": "2026-12-11T23:06:23.9835",
   "responses": [],
   "changes": {
     "site_settings": {
@@ -16,16 +16,16 @@
             "name": "topic_views_heat_high",
             "value": "5000",
             "data_type": 3,
-            "created_at": "2026-12-07T22:00:12.805466",
-            "updated_at": "2026-12-07T22:00:12.805466"
+            "created_at": "2026-12-11T23:06:24.348008",
+            "updated_at": "2026-12-11T23:06:24.348008"
           },
           "after": {
             "id": 39,
             "name": "topic_views_heat_high",
             "value": "3500",
             "data_type": 3,
-            "created_at": "2026-12-07T22:00:12.805466",
-            "updated_at": "2026-12-07T22:00:13.361844"
+            "created_at": "2026-12-11T23:06:24.348008",
+            "updated_at": "2026-12-11T23:06:24.830084"
           }
         },
         {
@@ -34,16 +34,16 @@
             "name": "topic_post_like_heat_low",
             "value": "0.9",
             "data_type": 4,
-            "created_at": "2026-12-07T22:00:12.809495",
-            "updated_at": "2026-12-07T22:00:12.809495"
+            "created_at": "2026-12-11T23:06:24.353156",
+            "updated_at": "2026-12-11T23:06:24.353156"
           },
           "after": {
             "id": 40,
             "name": "topic_post_like_heat_low",
             "value": "0.5",
             "data_type": 4,
-            "created_at": "2026-12-07T22:00:12.809495",
-            "updated_at": "2026-12-07T22:00:13.37399"
+            "created_at": "2026-12-11T23:06:24.353156",
+            "updated_at": "2026-12-11T23:06:24.839204"
           }
         }
       ]
@@ -51,7 +51,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 3,
           "context": null,
@@ -61,10 +61,10 @@
           "topic_id": null,
           "new_value": "3500",
           "admin_only": true,
-          "created_at": "2026-12-07T22:00:13.368142",
+          "created_at": "2026-12-11T23:06:24.833772",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T22:00:13.368142",
+          "updated_at": "2026-12-11T23:06:24.833772",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -73,7 +73,7 @@
           "target_user_id": null
         },
         {
-          "id": 76,
+          "id": 77,
           "email": null,
           "action": 3,
           "context": null,
@@ -83,10 +83,10 @@
           "topic_id": null,
           "new_value": "0.5",
           "admin_only": true,
-          "created_at": "2026-12-07T22:00:13.380067",
+          "created_at": "2026-12-11T23:06:24.843791",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T22:00:13.380067",
+          "updated_at": "2026-12-11T23:06:24.843791",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -101,7 +101,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 75
+    "user_histories": 76
   },
   "settings": {
     "topic_views_heat_high": 5000,
@@ -117,7 +117,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "4c58ee9e6709ce4f99b59141f63a92b536142869c9964018c7aec543cc7dcea3",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

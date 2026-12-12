@@ -31,8 +31,8 @@
       "path": "/tags/unused.json"
     }
   ],
-  "started_at": "2026-12-08T01:22:53.936666",
-  "transaction_started_at": "2026-12-08T01:22:52.983469",
+  "started_at": "2026-12-11T23:23:03.307455",
+  "transaction_started_at": "2026-12-11T23:23:02.349025",
   "responses": [
     {
       "status": 200,
@@ -198,8 +198,8 @@
           "name": "unused-one",
           "slug": "unused-one",
           "locale": null,
-          "created_at": "2026-12-08T01:22:52.983469",
-          "updated_at": "2026-12-08T01:22:52.983469",
+          "created_at": "2026-12-11T23:23:02.349025",
+          "updated_at": "2026-12-11T23:23:02.349025",
           "description": null,
           "target_tag_id": null,
           "pm_topic_count": 0,
@@ -213,8 +213,8 @@
           "name": "unused-two",
           "slug": "unused-two",
           "locale": null,
-          "created_at": "2026-12-08T01:22:52.983469",
-          "updated_at": "2026-12-08T01:22:52.983469",
+          "created_at": "2026-12-11T23:23:02.349025",
+          "updated_at": "2026-12-11T23:23:02.349025",
           "description": null,
           "target_tag_id": null,
           "pm_topic_count": 0,
@@ -228,8 +228,8 @@
           "name": "syn-of-unused",
           "slug": "syn-of-unused",
           "locale": null,
-          "created_at": "2026-12-08T01:22:52.983469",
-          "updated_at": "2026-12-08T01:22:52.983469",
+          "created_at": "2026-12-11T23:23:02.349025",
+          "updated_at": "2026-12-11T23:23:02.349025",
           "description": null,
           "target_tag_id": 9601,
           "pm_topic_count": 0,
@@ -251,29 +251,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "bSL1kgRkfD+Li5e5xfRyimq9LSc=",
-            "created_at": "2026-12-08T01:22:53.388018",
-            "rotated_at": "2026-12-08T01:22:53.387199",
-            "updated_at": "2026-12-08T01:22:53.388018",
+            "auth_token": "lbunlEGJAKs5PiU477tont0uzXI=",
+            "created_at": "2026-12-11T23:23:02.761237",
+            "rotated_at": "2026-12-11T23:23:02.759995",
+            "updated_at": "2026-12-11T23:23:02.761237",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "bSL1kgRkfD+Li5e5xfRyimq9LSc=",
+            "prev_auth_token": "lbunlEGJAKs5PiU477tont0uzXI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-08T01:22:53.945679",
+            "seen_at": "2026-12-11T23:23:03.316788",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "bSL1kgRkfD+Li5e5xfRyimq9LSc=",
-            "created_at": "2026-12-08T01:22:53.388018",
-            "rotated_at": "2026-12-08T01:22:53.387199",
-            "updated_at": "2026-12-08T01:22:53.388018",
+            "auth_token": "lbunlEGJAKs5PiU477tont0uzXI=",
+            "created_at": "2026-12-11T23:23:02.761237",
+            "rotated_at": "2026-12-11T23:23:02.759995",
+            "updated_at": "2026-12-11T23:23:02.761237",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "bSL1kgRkfD+Li5e5xfRyimq9LSc=",
+            "prev_auth_token": "lbunlEGJAKs5PiU477tont0uzXI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -284,7 +284,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 23,
           "context": null,
@@ -294,10 +294,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-08T01:22:54.021919",
+          "created_at": "2026-12-11T23:23:03.393987",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-08T01:22:54.021919",
+          "updated_at": "2026-12-11T23:23:03.393987",
           "category_id": null,
           "custom_type": "deleted_unused_tags",
           "reviewable_id": null,
@@ -312,7 +312,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 75
+    "user_histories": 76
   },
   "setup": [
     "INSERT INTO tags (id, name, slug, created_at, updated_at) VALUES (9601, 'unused-one', 'unused-one', now(), now()), (9602, 'unused-two', 'unused-two', now(), now()), (9603, 'grouped', 'grouped', now(), now())",
@@ -322,7 +322,7 @@
   ],
   "recorded_from": {
     "case": "5b9eca399c8f4fb9759bc438a8c942bac5c0a6524a082c385fd532059f052203",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

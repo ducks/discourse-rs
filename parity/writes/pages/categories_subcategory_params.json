@@ -11,8 +11,8 @@
       "path": "/categories.json?parent_category_id=4"
     }
   ],
-  "started_at": "2026-12-07T20:55:33.238617",
-  "transaction_started_at": "2026-12-07T20:55:32.144094",
+  "started_at": "2026-12-11T22:35:01.000769",
+  "transaction_started_at": "2026-12-11T22:34:59.897485",
   "responses": [
     {
       "status": 200,
@@ -66,6 +66,7 @@
                 "empty_box_on_unsolved": null,
                 "enable_shared_issues": null,
                 "enable_topic_voting": null,
+                "doc_categories_documentation": null,
                 "has_chat_enabled": true
               },
               "topics_day": 3,
@@ -106,6 +107,7 @@
                   "liked": null,
                   "unicode_title": "Welcome to Discourse! 👋",
                   "has_accepted_answer": false,
+                  "can_have_answer": false,
                   "last_poster": {
                     "id": -1,
                     "username": "system",
@@ -122,10 +124,10 @@
                   "reply_count": 0,
                   "highest_post_number": 5,
                   "image_url": null,
-                  "created_at": "2026-12-07T19:34:55.408Z",
-                  "last_posted_at": "2026-12-07T19:35:09.012Z",
+                  "created_at": "2026-12-11T21:29:09.261Z",
+                  "last_posted_at": "2026-12-11T21:29:22.627Z",
                   "bumped": true,
-                  "bumped_at": "2026-12-07T19:35:09.012Z",
+                  "bumped_at": "2026-12-11T21:29:22.627Z",
                   "archetype": "regular",
                   "unseen": false,
                   "pinned": false,
@@ -136,6 +138,7 @@
                   "bookmarked": null,
                   "liked": null,
                   "has_accepted_answer": false,
+                  "can_have_answer": false,
                   "last_poster": {
                     "id": 2,
                     "username": "user0",
@@ -152,10 +155,10 @@
                   "reply_count": 0,
                   "highest_post_number": 1,
                   "image_url": null,
-                  "created_at": "2026-12-07T19:34:56.877Z",
-                  "last_posted_at": "2026-12-07T19:34:56.905Z",
+                  "created_at": "2026-12-11T21:29:10.617Z",
+                  "last_posted_at": "2026-12-11T21:29:10.643Z",
                   "bumped": true,
-                  "bumped_at": "2026-12-07T19:34:56.905Z",
+                  "bumped_at": "2026-12-11T21:29:10.643Z",
                   "archetype": "regular",
                   "unseen": false,
                   "pinned": false,
@@ -166,6 +169,7 @@
                   "bookmarked": null,
                   "liked": null,
                   "has_accepted_answer": false,
+                  "can_have_answer": false,
                   "last_poster": {
                     "id": 2,
                     "username": "user0",
@@ -221,7 +225,8 @@
                     "notify_on_staff_accept_solved": null,
                     "empty_box_on_unsolved": null,
                     "enable_shared_issues": null,
-                    "enable_topic_voting": null
+                    "enable_topic_voting": null,
+                    "doc_categories_documentation": null
                   },
                   "topics_day": 1,
                   "topics_week": 1,
@@ -243,10 +248,10 @@
                       "reply_count": 0,
                       "highest_post_number": 1,
                       "image_url": null,
-                      "created_at": "2026-12-07T19:34:56.390Z",
-                      "last_posted_at": "2026-12-07T19:34:56.424Z",
+                      "created_at": "2026-12-11T21:29:10.117Z",
+                      "last_posted_at": "2026-12-11T21:29:10.193Z",
                       "bumped": true,
-                      "bumped_at": "2026-12-07T19:34:56.424Z",
+                      "bumped_at": "2026-12-11T21:29:10.193Z",
                       "archetype": "regular",
                       "unseen": false,
                       "pinned": false,
@@ -257,6 +262,7 @@
                       "bookmarked": null,
                       "liked": null,
                       "has_accepted_answer": false,
+                      "can_have_answer": false,
                       "last_poster": {
                         "id": 3,
                         "username": "user1",
@@ -313,7 +319,8 @@
                 "notify_on_staff_accept_solved": null,
                 "empty_box_on_unsolved": null,
                 "enable_shared_issues": null,
-                "enable_topic_voting": null
+                "enable_topic_voting": null,
+                "doc_categories_documentation": null
               },
               "topics_day": 1,
               "topics_week": 1,
@@ -335,10 +342,10 @@
                   "reply_count": 0,
                   "highest_post_number": 1,
                   "image_url": null,
-                  "created_at": "2026-12-07T19:34:56.232Z",
-                  "last_posted_at": "2026-12-07T19:34:56.255Z",
+                  "created_at": "2026-12-11T21:29:09.931Z",
+                  "last_posted_at": "2026-12-11T21:29:09.958Z",
                   "bumped": true,
-                  "bumped_at": "2026-12-07T19:34:56.255Z",
+                  "bumped_at": "2026-12-11T21:29:09.958Z",
                   "archetype": "regular",
                   "unseen": false,
                   "pinned": true,
@@ -350,6 +357,7 @@
                   "bookmarked": null,
                   "liked": null,
                   "has_accepted_answer": false,
+                  "can_have_answer": false,
                   "last_poster": {
                     "id": 1,
                     "username": "admin",
@@ -416,7 +424,8 @@
                 "notify_on_staff_accept_solved": null,
                 "empty_box_on_unsolved": null,
                 "enable_shared_issues": null,
-                "enable_topic_voting": null
+                "enable_topic_voting": null,
+                "doc_categories_documentation": null
               },
               "topics_day": 1,
               "topics_week": 1,
@@ -438,10 +447,10 @@
                   "reply_count": 0,
                   "highest_post_number": 1,
                   "image_url": null,
-                  "created_at": "2026-12-07T19:34:56.390Z",
-                  "last_posted_at": "2026-12-07T19:34:56.424Z",
+                  "created_at": "2026-12-11T21:29:10.117Z",
+                  "last_posted_at": "2026-12-11T21:29:10.193Z",
                   "bumped": true,
-                  "bumped_at": "2026-12-07T19:34:56.424Z",
+                  "bumped_at": "2026-12-11T21:29:10.193Z",
                   "archetype": "regular",
                   "unseen": false,
                   "pinned": false,
@@ -452,6 +461,7 @@
                   "bookmarked": null,
                   "liked": null,
                   "has_accepted_answer": false,
+                  "can_have_answer": false,
                   "last_poster": {
                     "id": 3,
                     "username": "user1",
@@ -471,7 +481,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "cd8e0d8cd64c6704cae6e0c715d168d8fd6c2897a8af79fac2a5db3b8e1ec65a",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

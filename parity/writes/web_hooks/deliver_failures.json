@@ -2,14 +2,14 @@
   "name": "deliver_failures",
   "user": "admin",
   "requests": [],
-  "started_at": "2026-12-08T01:55:31.362443",
-  "transaction_started_at": "2026-12-08T01:55:30.331499",
+  "started_at": "2026-12-11T23:58:06.86947",
+  "transaction_started_at": "2026-12-11T23:58:05.814407",
   "responses": [],
   "changes": {
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 76,
           "context": "[\"webhook_id: 9003\", \"webhook_response_status: 410\"]",
@@ -19,10 +19,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-08T01:55:31.465233",
+          "created_at": "2026-12-11T23:58:06.966219",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-08T01:55:31.465233",
+          "updated_at": "2026-12-11T23:58:06.966219",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -39,38 +39,38 @@
         {
           "id": 1,
           "status": 410,
-          "headers": "{\"Accept\":\"*/*\",\"Connection\":\"close\",\"Content-Length\":\"17\",\"Content-Type\":\"application/json\",\"Host\":\"fixtures.localhost\",\"User-Agent\":\"Discourse/2026.12.0-latest-47fd0174223cfdbc256f119aecc260957e3a3390; +https://www.discourse.org/\",\"X-Discourse-Instance\":\"http://localhost:3042\",\"X-Discourse-Event-Id\":\"1\",\"X-Discourse-Event-Type\":\"post\",\"X-Discourse-Event\":\"post_created\"}",
+          "headers": "{\"Accept\":\"*/*\",\"Connection\":\"close\",\"Content-Length\":\"17\",\"Content-Type\":\"application/json\",\"Host\":\"fixtures.localhost\",\"User-Agent\":\"Discourse/2026.12.0-latest-b1d5c67eba888e3345b71af67caf73be31c045eb; +https://www.discourse.org/\",\"X-Discourse-Instance\":\"http://localhost:3042\",\"X-Discourse-Event-Id\":\"1\",\"X-Discourse-Event-Type\":\"post\",\"X-Discourse-Event\":\"post_created\"}",
           "payload": "{\"post\":{\"id\":7}}",
-          "duration": 46,
-          "created_at": "2026-12-08T01:55:31.366525",
-          "updated_at": "2026-12-08T01:55:31.41699",
+          "duration": 33,
+          "created_at": "2026-12-11T23:58:06.873473",
+          "updated_at": "2026-12-11T23:58:06.909769",
           "web_hook_id": 9001,
           "response_body": "gone",
-          "response_headers": "{\"user-agent\":\"Discourse/2026.12.0-latest-47fd0174223cfdbc256f119aecc260957e3a3390; +https://www.discourse.org/\",\"connection\":\"close\",\"content-length\":\"4\"}"
+          "response_headers": "{\"user-agent\":\"Discourse/2026.12.0-latest-b1d5c67eba888e3345b71af67caf73be31c045eb; +https://www.discourse.org/\",\"connection\":\"close\",\"content-length\":\"4\"}"
         },
         {
           "id": 2,
           "status": 500,
-          "headers": "{\"Accept\":\"*/*\",\"Connection\":\"close\",\"Content-Length\":\"17\",\"Content-Type\":\"application/json\",\"Host\":\"fixtures.localhost\",\"User-Agent\":\"Discourse/2026.12.0-latest-47fd0174223cfdbc256f119aecc260957e3a3390; +https://www.discourse.org/\",\"X-Discourse-Instance\":\"http://localhost:3042\",\"X-Discourse-Event-Id\":\"2\",\"X-Discourse-Event-Type\":\"post\",\"X-Discourse-Event\":\"post_created\"}",
+          "headers": "{\"Accept\":\"*/*\",\"Connection\":\"close\",\"Content-Length\":\"17\",\"Content-Type\":\"application/json\",\"Host\":\"fixtures.localhost\",\"User-Agent\":\"Discourse/2026.12.0-latest-b1d5c67eba888e3345b71af67caf73be31c045eb; +https://www.discourse.org/\",\"X-Discourse-Instance\":\"http://localhost:3042\",\"X-Discourse-Event-Id\":\"2\",\"X-Discourse-Event-Type\":\"post\",\"X-Discourse-Event\":\"post_created\"}",
           "payload": "{\"post\":{\"id\":7}}",
-          "duration": 15,
-          "created_at": "2026-12-08T01:55:31.422376",
-          "updated_at": "2026-12-08T01:55:31.440723",
+          "duration": 17,
+          "created_at": "2026-12-11T23:58:06.915432",
+          "updated_at": "2026-12-11T23:58:06.936111",
           "web_hook_id": 9002,
           "response_body": "<h1>error</h1>",
-          "response_headers": "{\"user-agent\":\"Discourse/2026.12.0-latest-47fd0174223cfdbc256f119aecc260957e3a3390; +https://www.discourse.org/\",\"connection\":\"close\",\"content-length\":\"14\",\"content-type\":\"text/html\"}"
+          "response_headers": "{\"user-agent\":\"Discourse/2026.12.0-latest-b1d5c67eba888e3345b71af67caf73be31c045eb; +https://www.discourse.org/\",\"connection\":\"close\",\"content-length\":\"14\",\"content-type\":\"text/html\"}"
         },
         {
           "id": 3,
           "status": 410,
-          "headers": "{\"Accept\":\"*/*\",\"Connection\":\"close\",\"Content-Length\":\"17\",\"Content-Type\":\"application/json\",\"Host\":\"fixtures.localhost\",\"User-Agent\":\"Discourse/2026.12.0-latest-47fd0174223cfdbc256f119aecc260957e3a3390; +https://www.discourse.org/\",\"X-Discourse-Instance\":\"http://localhost:3042\",\"X-Discourse-Event-Id\":\"3\",\"X-Discourse-Event-Type\":\"post\",\"X-Discourse-Event\":\"post_created\"}",
+          "headers": "{\"Accept\":\"*/*\",\"Connection\":\"close\",\"Content-Length\":\"17\",\"Content-Type\":\"application/json\",\"Host\":\"fixtures.localhost\",\"User-Agent\":\"Discourse/2026.12.0-latest-b1d5c67eba888e3345b71af67caf73be31c045eb; +https://www.discourse.org/\",\"X-Discourse-Instance\":\"http://localhost:3042\",\"X-Discourse-Event-Id\":\"3\",\"X-Discourse-Event-Type\":\"post\",\"X-Discourse-Event\":\"post_created\"}",
           "payload": "{\"post\":{\"id\":7}}",
-          "duration": 13,
-          "created_at": "2026-12-08T01:55:31.445237",
-          "updated_at": "2026-12-08T01:55:31.461188",
+          "duration": 17,
+          "created_at": "2026-12-11T23:58:06.941119",
+          "updated_at": "2026-12-11T23:58:06.96158",
           "web_hook_id": 9003,
           "response_body": "gone",
-          "response_headers": "{\"user-agent\":\"Discourse/2026.12.0-latest-47fd0174223cfdbc256f119aecc260957e3a3390; +https://www.discourse.org/\",\"connection\":\"close\",\"content-length\":\"4\"}"
+          "response_headers": "{\"user-agent\":\"Discourse/2026.12.0-latest-b1d5c67eba888e3345b71af67caf73be31c045eb; +https://www.discourse.org/\",\"connection\":\"close\",\"content-length\":\"4\"}"
         }
       ],
       "deleted": [],
@@ -100,7 +100,7 @@
             "secret": "",
             "status": 1,
             "created_at": "2026-10-01T10:00:00",
-            "updated_at": "2026-12-08T01:55:31.36858",
+            "updated_at": "2026-12-11T23:58:06.875496",
             "payload_url": "http://fixtures.localhost:8099/gone",
             "content_type": 1,
             "wildcard_web_hook": false,
@@ -128,7 +128,7 @@
             "secret": "",
             "status": 1,
             "created_at": "2026-10-01T10:00:00",
-            "updated_at": "2026-12-08T01:55:31.42393",
+            "updated_at": "2026-12-11T23:58:06.916915",
             "payload_url": "http://fixtures.localhost:8099/broken",
             "content_type": 1,
             "wildcard_web_hook": false,
@@ -156,7 +156,7 @@
             "secret": "",
             "status": 1,
             "created_at": "2026-10-01T10:00:00",
-            "updated_at": "2026-12-08T01:55:31.463082",
+            "updated_at": "2026-12-11T23:58:06.963788",
             "payload_url": "http://fixtures.localhost:8099/gone",
             "content_type": 1,
             "wildcard_web_hook": false,
@@ -169,7 +169,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 75,
+    "user_histories": 76,
     "web_hook_events": 1
   },
   "settings": {
@@ -232,7 +232,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "e9d9e823359cead26fd40524e882aab2018149d957e694b5aff53103db595cd0",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

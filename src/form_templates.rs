@@ -33,22 +33,33 @@ pub struct FormTemplate {
     pub id: i64,
     pub name: String,
     pub template: String,
+    pub output_template: Option<String>,
 }
 
-/// (Admin)FormTemplateSerializer: id, name, template.
+/// FormTemplateSerializer: id, name, template.
 pub fn serialize(t: &FormTemplate) -> Value {
     json!({ "id": t.id, "name": t.name, "template": t.template })
 }
 
+/// AdminFormTemplateSerializer: the output template too.
+pub fn serialize_admin(t: &FormTemplate) -> Value {
+    json!({
+        "id": t.id,
+        "name": t.name,
+        "template": t.template,
+        "output_template": t.output_template,
+    })
+}
+
 pub async fn find(conn: &mut PgConnection, id: i64) -> Result<Option<FormTemplate>, sqlx::Error> {
-    sqlx::query_as("SELECT id, name, template FROM form_templates WHERE id = $1")
+    sqlx::query_as("SELECT id, name, template, output_template FROM form_templates WHERE id = $1")
         .bind(id)
         .fetch_optional(conn)
         .await
 }
 
 pub async fn all(conn: &mut PgConnection) -> Result<Vec<FormTemplate>, sqlx::Error> {
-    sqlx::query_as("SELECT id, name, template FROM form_templates ORDER BY id")
+    sqlx::query_as("SELECT id, name, template, output_template FROM form_templates ORDER BY id")
         .fetch_all(conn)
         .await
 }
@@ -61,7 +72,7 @@ pub async fn accessible(
 ) -> Result<Vec<FormTemplate>, sqlx::Error> {
     let allowed: Vec<i64> = allowed_category_ids.iter().map(|i| i64::from(*i)).collect();
     sqlx::query_as(
-        "SELECT id, name, template FROM form_templates \
+        "SELECT id, name, template, output_template FROM form_templates \
          WHERE id NOT IN (SELECT form_template_id FROM category_form_templates) \
             OR id IN (SELECT form_template_id FROM category_form_templates WHERE category_id = ANY($1)) \
          ORDER BY id",
@@ -281,7 +292,7 @@ pub async fn create(
 ) -> Result<FormTemplate, sqlx::Error> {
     sqlx::query_as(
         "INSERT INTO form_templates (name, template, created_at, updated_at) \
-         VALUES ($1, $2, now(), now()) RETURNING id, name, template",
+         VALUES ($1, $2, now(), now()) RETURNING id, name, template, output_template",
     )
     .bind(name)
     .bind(template)
@@ -300,7 +311,7 @@ pub async fn update(
     }
     sqlx::query_as(
         "UPDATE form_templates SET name = $2, template = $3, updated_at = now() WHERE id = $1 \
-         RETURNING id, name, template",
+         RETURNING id, name, template, output_template",
     )
     .bind(before.id)
     .bind(name)

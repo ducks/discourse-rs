@@ -15,8 +15,8 @@
       "path": "/admin/users/list/active.json?show_emails=true"
     }
   ],
-  "started_at": "2026-12-07T20:31:53.664148",
-  "transaction_started_at": "2026-12-07T20:31:51.013777",
+  "started_at": "2026-12-11T22:11:19.243526",
+  "transaction_started_at": "2026-12-11T22:11:17.082691",
   "responses": [
     {
       "status": 200,
@@ -33,7 +33,7 @@
         "created_at": "2026-11-03T05:08:00.661Z",
         "last_seen_age": null,
         "last_emailed_age": null,
-        "created_at_age": 2993033.027007319,
+        "created_at_age": 3344598.601745352,
         "trust_level": 2,
         "manual_locked_trust_level": null,
         "title": null,
@@ -73,7 +73,7 @@
           "silenced": 0,
           "suspended": 0
         },
-        "next_penalty": "2026-12-08T20:31:53.711Z",
+        "next_penalty": "2026-12-12T22:11:19.282Z",
         "primary_group_id": null,
         "badge_count": 3,
         "warnings_received_count": 0,
@@ -119,9 +119,9 @@
             "name": "chat_thread_improvements",
             "humanized_name": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
-            "enabled": false,
+            "enabled": true,
             "specific_groups": [],
-            "reason": "enabled_for_no_one"
+            "reason": "enabled_for_everyone"
           },
           {
             "name": "dashboard_improvements",
@@ -140,6 +140,22 @@
               "logged_in_users"
             ],
             "reason": "not_in_specific_groups"
+          },
+          {
+            "name": "documentation_index_editor",
+            "humanized_name": "Documentation index editor",
+            "description": "Enable the visual index editor for documentation categories. Allows building sidebar indexes directly instead of using a topic.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "documentation_simple_mode",
+            "humanized_name": "Documentation simple mode",
+            "description": "Enable simple mode for documentation categories. Simplifies topic lists and collapses comments behind a toggle on topic pages.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
           },
           {
             "name": "enable_ai_bot_starred_conversations",
@@ -161,6 +177,14 @@
             "name": "enable_category_hashtag_cards",
             "humanized_name": "Enable category hashtag cards",
             "description": "Shows a floating category card when a category hashtag is hovered if the user has permission to view that category.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_composer_picker_and_rich_chat",
+            "humanized_name": "Enable composer picker and rich chat",
+            "description": "Let members write chat messages in the rich text editor, with an optional formatting bar, and combine the emoji and GIF pickers into one tabbed popover on the post and chat composers.",
             "enabled": false,
             "specific_groups": [],
             "reason": "enabled_for_no_one"
@@ -467,8 +491,8 @@
         "single_sign_on_record": {
           "user_id": 4,
           "external_id": "ext-user2-admin",
-          "created_at": "2026-12-05T20:31:51.013Z",
-          "updated_at": "2026-12-05T20:31:51.013Z",
+          "created_at": "2026-12-09T22:11:17.082Z",
+          "updated_at": "2026-12-09T22:11:17.082Z",
           "external_username": "user2",
           "external_name": "User Two",
           "external_avatar_url": "https://idp.example.com/a.png",
@@ -646,12 +670,12 @@
           "active": true,
           "admin": true,
           "moderator": false,
-          "last_seen_at": "2026-12-07T19:35:26.333Z",
+          "last_seen_at": "2026-12-11T21:29:38.715Z",
           "last_emailed_at": null,
           "created_at": "2026-11-03T05:07:59.531Z",
-          "last_seen_age": 3387.515312797,
+          "last_seen_age": 2500.676504427,
           "last_emailed_age": null,
-          "created_at_age": 2993034.317293921,
+          "created_at_age": 3344599.861034282,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -676,12 +700,12 @@
           "active": true,
           "admin": false,
           "moderator": false,
-          "last_seen_at": "2026-12-07T19:35:26.314Z",
+          "last_seen_at": "2026-12-11T21:29:38.693Z",
           "last_emailed_at": null,
           "created_at": "2026-11-03T05:08:00.404Z",
-          "last_seen_age": 3387.537186848,
+          "last_seen_age": 2500.700323996,
           "last_emailed_age": null,
-          "created_at_age": 2993033.446867927,
+          "created_at_age": 3344598.989528112,
           "trust_level": 2,
           "manual_locked_trust_level": null,
           "title": null,
@@ -706,12 +730,12 @@
           "active": true,
           "admin": false,
           "moderator": false,
-          "last_seen_at": "2026-12-07T19:35:26.218Z",
+          "last_seen_at": "2026-12-11T21:29:38.586Z",
           "last_emailed_at": null,
           "created_at": "2026-11-03T05:08:00.105Z",
-          "last_seen_age": 3387.636446079,
+          "last_seen_age": 2500.810556079,
           "last_emailed_age": null,
-          "created_at_age": 2993033.750091197,
+          "created_at_age": 3344599.292192095,
           "trust_level": 1,
           "manual_locked_trust_level": null,
           "title": null,
@@ -741,7 +765,7 @@
           "created_at": "2026-11-03T05:07:25.570Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2993068.287441119,
+          "created_at_age": 3344633.828925024,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -772,7 +796,7 @@
           "created_at": "2026-11-03T05:07:10.272Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2993083.586961853,
+          "created_at_age": 3344649.12823282,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -803,7 +827,7 @@
           "created_at": "2026-11-03T05:08:00.661Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2993033.199369916,
+          "created_at_age": 3344598.740480342,
           "trust_level": 2,
           "manual_locked_trust_level": null,
           "title": null,
@@ -833,7 +857,7 @@
           "created_at": "2026-11-03T05:08:00.934Z",
           "last_seen_age": null,
           "last_emailed_age": null,
-          "created_at_age": 2993032.928098047,
+          "created_at_age": 3344598.46889143,
           "trust_level": 4,
           "manual_locked_trust_level": null,
           "title": null,
@@ -862,29 +886,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "50YahPEvuAfMCz2m2ABqtmJuWhI=",
-            "created_at": "2026-12-07T20:31:52.255402",
-            "rotated_at": "2026-12-07T20:31:52.250118",
-            "updated_at": "2026-12-07T20:31:52.255402",
+            "auth_token": "YcNIBYSRHRSmIs2zNYpyWT2AooE=",
+            "created_at": "2026-12-11T22:11:18.13757",
+            "rotated_at": "2026-12-11T22:11:18.133613",
+            "updated_at": "2026-12-11T22:11:18.13757",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "50YahPEvuAfMCz2m2ABqtmJuWhI=",
+            "prev_auth_token": "YcNIBYSRHRSmIs2zNYpyWT2AooE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:31:53.679404",
+            "seen_at": "2026-12-11T22:11:19.255649",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "50YahPEvuAfMCz2m2ABqtmJuWhI=",
-            "created_at": "2026-12-07T20:31:52.255402",
-            "rotated_at": "2026-12-07T20:31:52.250118",
-            "updated_at": "2026-12-07T20:31:52.255402",
+            "auth_token": "YcNIBYSRHRSmIs2zNYpyWT2AooE=",
+            "created_at": "2026-12-11T22:11:18.13757",
+            "rotated_at": "2026-12-11T22:11:18.133613",
+            "updated_at": "2026-12-11T22:11:18.13757",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "50YahPEvuAfMCz2m2ABqtmJuWhI=",
+            "prev_auth_token": "YcNIBYSRHRSmIs2zNYpyWT2AooE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -895,7 +919,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 16,
           "context": null,
@@ -905,10 +929,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T20:31:53.788088",
+          "created_at": "2026-12-11T22:11:19.34772",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T20:31:53.788088",
+          "updated_at": "2026-12-11T22:11:19.34772",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -917,7 +941,7 @@
           "target_user_id": 4
         },
         {
-          "id": 76,
+          "id": 77,
           "email": null,
           "action": 16,
           "context": "/admin/users/list/active.json",
@@ -927,10 +951,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-07T20:31:53.841899",
+          "created_at": "2026-12-11T22:11:19.38687",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-07T20:31:53.841899",
+          "updated_at": "2026-12-11T22:11:19.38687",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -945,7 +969,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 75
+    "user_histories": 76
   },
   "setup": [
     "INSERT INTO single_sign_on_records (id, user_id, external_id, last_payload, created_at, updated_at, external_username, external_email, external_name, external_avatar_url) VALUES (9451, 4, 'ext-user2-admin', 'external_id=ext-user2-admin', now() - interval '2 days', now() - interval '2 days', 'user2', 'user2@example.com', 'User Two', 'https://idp.example.com/a.png')",
@@ -955,7 +979,7 @@
   ],
   "recorded_from": {
     "case": "64b16acc300501fc4d5ea7404033f8419128b196620b58b4de1bda4c124ab022",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

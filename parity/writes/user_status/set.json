@@ -15,8 +15,8 @@
       "path": "/user-status.json"
     }
   ],
-  "started_at": "2026-12-08T01:52:18.853866",
-  "transaction_started_at": "2026-12-08T01:52:17.769431",
+  "started_at": "2026-12-11T23:54:51.786",
+  "transaction_started_at": "2026-12-11T23:54:50.713226",
   "responses": [
     {
       "status": 200,
@@ -45,29 +45,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "BXUdeLJEdkmQYQ86crl52M2Qk9A=",
-            "created_at": "2026-12-08T01:52:18.35176",
-            "rotated_at": "2026-12-08T01:52:18.350837",
-            "updated_at": "2026-12-08T01:52:18.35176",
+            "auth_token": "ncTBFJw8o96bCZpmtzsPDnF695s=",
+            "created_at": "2026-12-11T23:54:51.140662",
+            "rotated_at": "2026-12-11T23:54:51.139838",
+            "updated_at": "2026-12-11T23:54:51.140662",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "BXUdeLJEdkmQYQ86crl52M2Qk9A=",
+            "prev_auth_token": "ncTBFJw8o96bCZpmtzsPDnF695s=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-08T01:52:18.861926",
+            "seen_at": "2026-12-11T23:54:51.79436",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "BXUdeLJEdkmQYQ86crl52M2Qk9A=",
-            "created_at": "2026-12-08T01:52:18.35176",
-            "rotated_at": "2026-12-08T01:52:18.350837",
-            "updated_at": "2026-12-08T01:52:18.35176",
+            "auth_token": "ncTBFJw8o96bCZpmtzsPDnF695s=",
+            "created_at": "2026-12-11T23:54:51.140662",
+            "rotated_at": "2026-12-11T23:54:51.139838",
+            "updated_at": "2026-12-11T23:54:51.140662",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "BXUdeLJEdkmQYQ86crl52M2Qk9A=",
+            "prev_auth_token": "ncTBFJw8o96bCZpmtzsPDnF695s=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -79,7 +79,7 @@
       "inserted": [
         {
           "emoji": "tooth",
-          "set_at": "2026-12-08T01:52:18.865251",
+          "set_at": "2026-12-11T23:54:51.797875",
           "ends_at": null,
           "user_id": 3,
           "description": "off to the dentist"
@@ -96,7 +96,7 @@
   },
   "recorded_from": {
     "case": "8642020ad5a480921370290ed06b7cee931d944c5acd935620e4b38223ba6ec1",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

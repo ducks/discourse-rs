@@ -11,8 +11,8 @@
       "path": "/user_actions.json?username=user0&filter=4,5"
     }
   ],
-  "started_at": "2026-12-08T01:47:31.394639",
-  "transaction_started_at": "2026-12-08T01:47:30.374959",
+  "started_at": "2026-12-11T23:50:11.971334",
+  "transaction_started_at": "2026-12-11T23:50:10.874361",
   "responses": [
     {
       "status": 200,
@@ -26,8 +26,9 @@
             "posts_count": 5,
             "category_id": 4,
             "like_count": 1,
-            "created_at": "2026-12-07T19:34:55.408Z",
-            "has_accepted_answer": false
+            "created_at": "2026-12-11T21:29:09.261Z",
+            "has_accepted_answer": false,
+            "can_have_answer": false
           }
         ],
         "badges": [
@@ -95,7 +96,7 @@
             {
               "post_number": 5,
               "like_count": 0,
-              "created_at": "2026-12-07T19:35:09.012Z",
+              "created_at": "2026-12-11T21:29:22.627Z",
               "topic_id": 35
             }
           ],
@@ -122,9 +123,10 @@
           "badges": [
             {
               "id": 2,
-              "granted_at": "2026-12-07T19:34:22.976Z",
-              "created_at": "2026-12-07T19:34:22.976Z",
+              "granted_at": "2026-12-11T21:28:56.195Z",
+              "created_at": "2026-12-11T21:28:56.195Z",
               "count": 1,
+              "is_favorite": null,
               "badge_id": 1,
               "user_id": 2,
               "granted_by_id": -1
@@ -156,7 +158,7 @@
           {
             "excerpt": "Reply from user0 mentioning <a class=\"mention\" href=\"/u/user1\">@user1</a> so a mention notification exists.",
             "action_type": 5,
-            "created_at": "2026-12-07T19:35:09.012Z",
+            "created_at": "2026-12-11T21:29:22.627Z",
             "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
             "acting_avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
             "slug": "parity-fixture-replies-and-posters",
@@ -185,7 +187,7 @@
           {
             "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
             "action_type": 4,
-            "created_at": "2026-12-07T19:34:55.408Z",
+            "created_at": "2026-12-11T21:29:09.261Z",
             "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
             "acting_avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
             "slug": "parity-fixture-replies-and-posters",
@@ -225,29 +227,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "m/SFaTTdYnOhbYV4AnsfPXpZQcE=",
-            "created_at": "2026-12-08T01:47:30.849842",
-            "rotated_at": "2026-12-08T01:47:30.848535",
-            "updated_at": "2026-12-08T01:47:30.849842",
+            "auth_token": "oOLB0SNbEP02pkRINKogApRcXF4=",
+            "created_at": "2026-12-11T23:50:11.320977",
+            "rotated_at": "2026-12-11T23:50:11.317325",
+            "updated_at": "2026-12-11T23:50:11.320977",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "m/SFaTTdYnOhbYV4AnsfPXpZQcE=",
+            "prev_auth_token": "oOLB0SNbEP02pkRINKogApRcXF4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-08T01:47:31.402596",
+            "seen_at": "2026-12-11T23:50:11.978226",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "m/SFaTTdYnOhbYV4AnsfPXpZQcE=",
-            "created_at": "2026-12-08T01:47:30.849842",
-            "rotated_at": "2026-12-08T01:47:30.848535",
-            "updated_at": "2026-12-08T01:47:30.849842",
+            "auth_token": "oOLB0SNbEP02pkRINKogApRcXF4=",
+            "created_at": "2026-12-11T23:50:11.320977",
+            "rotated_at": "2026-12-11T23:50:11.317325",
+            "updated_at": "2026-12-11T23:50:11.320977",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "m/SFaTTdYnOhbYV4AnsfPXpZQcE=",
+            "prev_auth_token": "oOLB0SNbEP02pkRINKogApRcXF4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -263,7 +265,7 @@
   ],
   "recorded_from": {
     "case": "baf07f5c4f849a0edd1295c8ec9133ec95cbbc5b301564897b05aba94d3b7793",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

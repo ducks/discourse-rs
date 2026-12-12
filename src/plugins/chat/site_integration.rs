@@ -81,14 +81,27 @@ pub fn hashtag_source_enabled(settings: &SiteSettings) -> Result<bool, SettingEr
 /// after_initialize, which runs whether or not chat is enabled, so the
 /// key is always there; its hashtag configurations are the ones core
 /// computes (`contexts_with_ordered_types`), here as of the request.
-pub fn markdown_additional_options(hashtag_configurations: Value) -> Value {
-    json!({
-        "limited_pretty_text_features": MARKDOWN_FEATURES,
+/// discourse-math's after_initialize (after chat's) enables its markdown
+/// features in chat when chat is on, which since dbb6bb6af2c also extends
+/// this list; the settings are read as of the request, not of the boot.
+pub fn markdown_additional_options(
+    settings: &SiteSettings,
+    hashtag_configurations: Value,
+) -> Result<Value, SettingError> {
+    let mut features: Vec<&str> = MARKDOWN_FEATURES.to_vec();
+    if settings.get("chat_enabled")?.truthy() {
+        features.extend(["discourse-math", "math"]);
+        if settings.get("discourse_math_enable_asciimath")?.truthy() {
+            features.push("asciimath");
+        }
+    }
+    Ok(json!({
+        "limited_pretty_text_features": features,
         "limited_pretty_text_markdown_rules": MARKDOWN_IT_RULES,
         // PrettyText::NO_ONEBOX_LIMIT (Discourse 1b7fe0235a7)
         "onebox_limit": "none",
         "hashtag_configurations": hashtag_configurations,
-    })
+    }))
 }
 
 impl Context<'_> {

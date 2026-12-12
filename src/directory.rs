@@ -475,16 +475,25 @@ pub async fn index(
         .bind(order)
         .fetch_optional(&mut *conn)
         .await?;
-        match field {
+        // public_can_see_profiles?
+        let public =
+            !(settings.get("hide_user_profiles_from_public")?.truthy() && guardian.is_anonymous());
+        match field.filter(|_| public) {
             // order_by_user_field: a row per value (a multiselect's user
             // comes once per value, and counts as many), users without one
-            // last. Rails orders no further (equal rows come as the plan
-            // reads them); di.id keeps them stable here.
+            // or whose profile the viewer can't see last, then by id.
             Some(id) => (
-                format!(
-                    "LEFT OUTER JOIN user_custom_fields ON user_custom_fields.user_id = di.user_id \
-                     AND user_custom_fields.name = 'user_field_{id}'"
-                ),
+                {
+                    let mut visible = guardian.can_see_profile_sql(settings)?;
+                    if guardian.is_anonymous() {
+                        visible = format!("({visible} AND users.trust_level > 0)");
+                    }
+                    format!(
+                        "JOIN users ON users.id = di.user_id \
+                         LEFT OUTER JOIN user_custom_fields ON user_custom_fields.user_id = di.user_id \
+                         AND user_custom_fields.name = 'user_field_{id}' AND {visible}"
+                    )
+                },
                 format!(
                     "user_custom_fields.name = 'user_field_{id}' ASC, \
                      user_custom_fields.value {direction}, di.id ASC"

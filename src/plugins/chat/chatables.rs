@@ -180,8 +180,11 @@ impl Context<'_> {
             settings,
             guardian,
             term,
+            // searching_user: the viewer, and never suspended users
+            // (c93d6fc4b28).
             crate::user_search::Options {
                 limit: Some(SEARCH_RESULT_LIMIT),
+                not_suspended_ids: true,
                 ..Default::default()
             },
         )

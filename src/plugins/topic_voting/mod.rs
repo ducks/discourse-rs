@@ -140,8 +140,8 @@ impl TopicListData {
     }
 }
 
-/// The topic view's keys: `can_vote`, `vote_count`, `user_voted` (false
-/// for an anonymous viewer).
+/// The topic view's keys: `can_vote`, then `vote_count` and `user_voted`
+/// (false for an anonymous viewer) only where the topic can be voted on.
 pub async fn topic_view_keys(
     conn: &mut PgConnection,
     guardian: &Guardian,
@@ -149,6 +149,10 @@ pub async fn topic_view_keys(
     can_vote: bool,
     out: &mut Map<String, Value>,
 ) -> Result<(), sqlx::Error> {
+    out.insert("can_vote".into(), json!(can_vote));
+    if !can_vote {
+        return Ok(());
+    }
     let count: Option<i32> = sqlx::query_scalar(
         "SELECT votes_count FROM topic_voting_topic_vote_count WHERE topic_id = $1",
     )
@@ -165,7 +169,6 @@ pub async fn topic_view_keys(
         .await?,
         None => false,
     };
-    out.insert("can_vote".into(), json!(can_vote));
     out.insert("vote_count".into(), json!(count.unwrap_or(0)));
     out.insert("user_voted".into(), json!(voted));
     Ok(())

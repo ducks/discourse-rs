@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T21:48:46.475646",
-  "transaction_started_at": "2026-12-07T21:48:45.193996",
+  "started_at": "2026-12-11T22:53:06.065264",
+  "transaction_started_at": "2026-12-11T22:53:05.177206",
   "responses": [
     {
       "status": 200,
@@ -20,7 +20,7 @@
           "id": 4,
           "user_id": 4,
           "post_id": 35,
-          "created_at": "2026-12-07T21:43:45.193Z",
+          "created_at": "2026-12-11T22:48:05.177Z",
           "user": {
             "id": 4,
             "username": "user2",
@@ -32,7 +32,7 @@
           "post": {
             "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
             "id": 35,
-            "created_at": "2026-12-07T19:34:55.462Z",
+            "created_at": "2026-12-11T21:29:09.311Z",
             "topic_id": 35,
             "topic_title": "Parity fixture: replies and posters",
             "topic_slug": "parity-fixture-replies-and-posters",
@@ -70,14 +70,14 @@
             "reaction_type": "emoji",
             "reaction_value": "clap",
             "reaction_users_count": 2,
-            "created_at": "2026-12-07T20:48:45.193Z"
+            "created_at": "2026-12-11T21:53:05.177Z"
           }
         },
         {
           "id": 5,
           "user_id": 3,
           "post_id": 52,
-          "created_at": "2026-12-07T21:28:45.193Z",
+          "created_at": "2026-12-11T22:33:05.177Z",
           "user": {
             "id": 3,
             "username": "user1",
@@ -89,7 +89,7 @@
           "post": {
             "excerpt": "Reply from user0 mentioning <a class=\"mention\" href=\"/u/user1\">@user1</a> so a mention notification exists.",
             "id": 52,
-            "created_at": "2026-12-07T19:35:09.012Z",
+            "created_at": "2026-12-11T21:29:22.627Z",
             "topic_id": 35,
             "topic_title": "Parity fixture: replies and posters",
             "topic_slug": "parity-fixture-replies-and-posters",
@@ -127,14 +127,14 @@
             "reaction_type": "emoji",
             "reaction_value": "hugs",
             "reaction_users_count": 1,
-            "created_at": "2026-12-07T21:28:45.193Z"
+            "created_at": "2026-12-11T22:33:05.177Z"
           }
         },
         {
           "id": 3,
           "user_id": 1,
           "post_id": 35,
-          "created_at": "2026-12-07T21:18:45.193Z",
+          "created_at": "2026-12-11T22:23:05.177Z",
           "user": {
             "id": 1,
             "username": "admin",
@@ -146,7 +146,7 @@
           "post": {
             "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
             "id": 35,
-            "created_at": "2026-12-07T19:34:55.462Z",
+            "created_at": "2026-12-11T21:29:09.311Z",
             "topic_id": 35,
             "topic_title": "Parity fixture: replies and posters",
             "topic_slug": "parity-fixture-replies-and-posters",
@@ -184,14 +184,14 @@
             "reaction_type": "emoji",
             "reaction_value": "laughing",
             "reaction_users_count": 1,
-            "created_at": "2026-12-07T21:18:45.193Z"
+            "created_at": "2026-12-11T22:23:05.177Z"
           }
         },
         {
           "id": 2,
           "user_id": 5,
           "post_id": 35,
-          "created_at": "2026-12-07T21:08:45.193Z",
+          "created_at": "2026-12-11T22:13:05.177Z",
           "user": {
             "id": 5,
             "username": "user3",
@@ -203,7 +203,7 @@
           "post": {
             "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
             "id": 35,
-            "created_at": "2026-12-07T19:34:55.462Z",
+            "created_at": "2026-12-11T21:29:09.311Z",
             "topic_id": 35,
             "topic_title": "Parity fixture: replies and posters",
             "topic_slug": "parity-fixture-replies-and-posters",
@@ -241,14 +241,14 @@
             "reaction_type": "emoji",
             "reaction_value": "-1",
             "reaction_users_count": 1,
-            "created_at": "2026-12-07T21:08:45.193Z"
+            "created_at": "2026-12-11T22:13:05.177Z"
           }
         },
         {
           "id": 1,
           "user_id": 3,
           "post_id": 35,
-          "created_at": "2026-12-07T20:48:45.193Z",
+          "created_at": "2026-12-11T21:53:05.177Z",
           "user": {
             "id": 3,
             "username": "user1",
@@ -260,7 +260,7 @@
           "post": {
             "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
             "id": 35,
-            "created_at": "2026-12-07T19:34:55.462Z",
+            "created_at": "2026-12-11T21:29:09.311Z",
             "topic_id": 35,
             "topic_title": "Parity fixture: replies and posters",
             "topic_slug": "parity-fixture-replies-and-posters",
@@ -298,7 +298,7 @@
             "reaction_type": "emoji",
             "reaction_value": "clap",
             "reaction_users_count": 2,
-            "created_at": "2026-12-07T20:48:45.193Z"
+            "created_at": "2026-12-11T21:53:05.177Z"
           }
         }
       ]
@@ -315,29 +315,29 @@
             "seen_at": null,
             "user_id": 2,
             "client_ip": "127.0.0.1",
-            "auth_token": "x9dVT1h6E/SgY4Tih0xX10rtxsQ=",
-            "created_at": "2026-12-07T21:48:45.655007",
-            "rotated_at": "2026-12-07T21:48:45.654116",
-            "updated_at": "2026-12-07T21:48:45.655007",
+            "auth_token": "OgByWtU1Mj0YRqYnyG1LIGmdrCs=",
+            "created_at": "2026-12-11T22:53:05.536648",
+            "rotated_at": "2026-12-11T22:53:05.535596",
+            "updated_at": "2026-12-11T22:53:05.536648",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "x9dVT1h6E/SgY4Tih0xX10rtxsQ=",
+            "prev_auth_token": "OgByWtU1Mj0YRqYnyG1LIGmdrCs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T21:48:46.486279",
+            "seen_at": "2026-12-11T22:53:06.074907",
             "user_id": 2,
             "client_ip": "127.0.0.1",
-            "auth_token": "x9dVT1h6E/SgY4Tih0xX10rtxsQ=",
-            "created_at": "2026-12-07T21:48:45.655007",
-            "rotated_at": "2026-12-07T21:48:45.654116",
-            "updated_at": "2026-12-07T21:48:45.655007",
+            "auth_token": "OgByWtU1Mj0YRqYnyG1LIGmdrCs=",
+            "created_at": "2026-12-11T22:53:05.536648",
+            "rotated_at": "2026-12-11T22:53:05.535596",
+            "updated_at": "2026-12-11T22:53:05.536648",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "x9dVT1h6E/SgY4Tih0xX10rtxsQ=",
+            "prev_auth_token": "OgByWtU1Mj0YRqYnyG1LIGmdrCs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -375,7 +375,7 @@
   ],
   "recorded_from": {
     "case": "23649bf96fb0741f852388fa49a1b3ece274447d2ad9faf01eb78a64fa4d0545",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

@@ -226,7 +226,9 @@ GET /t/parity-fixture-deleted-topic/40.json as=user1 ignore=/timeline_lookup
 # site#site for a logged-in user. Plugin-shaped keys ignored: the flag
 GET /site.json as=user1 ignore=/access_control,/categories/*/custom_fields,/valid_flag_applies_to_types,/admin_config_login_routes,/permanent_upcoming_change_names,/topic_admin_button_workflows,/post_button_workflows,/users_on_holiday
 GET /site.json as=user0 ignore=/access_control,/categories/*/custom_fields,/valid_flag_applies_to_types,/admin_config_login_routes,/permanent_upcoming_change_names,/topic_admin_button_workflows,/post_button_workflows,/users_on_holiday
-GET /site.json as=admin ignore=/access_control,/categories/*/custom_fields,/valid_flag_applies_to_types,/admin_config_login_routes,/permanent_upcoming_change_names,/topic_admin_button_workflows,/post_button_workflows,/users_on_holiday
+# The documentation plugin (discourse-doc-categories moved into core) is not
+# ported, so its Documentation category type is missing from category_types.
+GET /site.json as=admin ignore=/access_control,/categories/*/custom_fields,/valid_flag_applies_to_types,/admin_config_login_routes,/permanent_upcoming_change_names,/topic_admin_button_workflows,/post_button_workflows,/users_on_holiday not_yet=b64927e043c
 
 # search for a logged-in user: user data on /search.json topics only,
 # secure categories and staff group visibility, the log keyed by user.

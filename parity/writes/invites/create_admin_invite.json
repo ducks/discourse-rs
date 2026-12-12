@@ -11,24 +11,24 @@
       }
     }
   ],
-  "started_at": "2026-12-07T20:47:14.258984",
-  "transaction_started_at": "2026-12-07T20:47:13.135094",
+  "started_at": "2026-12-11T22:26:19.126797",
+  "transaction_started_at": "2026-12-11T22:26:17.827014",
   "responses": [
     {
       "status": 200,
       "body": {
         "id": 1,
-        "invite_key": "i87sv9Zr3S",
-        "link": "http://localhost:3042/invites/i87sv9Zr3S",
+        "invite_key": "5tqL9enKpU",
+        "link": "http://localhost:3042/invites/5tqL9enKpU",
         "description": null,
         "email": "boss@example.com",
         "domain": null,
         "emailed": true,
         "can_delete_invite": true,
         "custom_message": null,
-        "created_at": "2026-12-07T20:47:14.290Z",
-        "updated_at": "2026-12-07T20:47:14.290Z",
-        "expires_at": "2027-03-07T20:47:14.284Z",
+        "created_at": "2026-12-11T22:26:19.149Z",
+        "updated_at": "2026-12-11T22:26:19.149Z",
+        "expires_at": "2027-03-11T22:26:19.146Z",
         "expired": false,
         "grants_admin": true,
         "grants_moderator": false,
@@ -48,11 +48,11 @@
           "user_id": null,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-12-07T20:47:14.364559",
+          "created_at": "2026-12-11T22:26:19.215788",
           "email_type": "invite",
-          "message_id": "28754abd-027a-455d-b3bd-aa58b5cf4062@localhost",
+          "message_id": "14ff71a2-3d37-4a26-82c4-89e12a8afb1f@localhost",
           "to_address": "boss@example.com",
-          "updated_at": "2026-12-07T20:47:14.364559",
+          "updated_at": "2026-12-11T22:26:19.215788",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -72,13 +72,13 @@
           "email": "boss@example.com",
           "domain": null,
           "moderator": false,
-          "created_at": "2026-12-07T20:47:14.290556",
+          "created_at": "2026-12-11T22:26:19.149963",
           "deleted_at": null,
-          "expires_at": "2027-03-07T20:47:14.284467",
-          "invite_key": "i87sv9Zr3S",
-          "updated_at": "2026-12-07T20:47:14.290556",
+          "expires_at": "2027-03-11T22:26:19.146364",
+          "invite_key": "5tqL9enKpU",
+          "updated_at": "2026-12-11T22:26:19.149963",
           "description": null,
-          "email_token": "4c64974b25cc111ca32714bf2ab72f8b",
+          "email_token": "a2390a49c230e310531ec9bc9ad5dad4",
           "deleted_by_id": null,
           "invited_by_id": 1,
           "custom_message": null,
@@ -101,29 +101,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "JjfRkSjRNqj22blppMuxB+TXny8=",
-            "created_at": "2026-12-07T20:47:13.505543",
-            "rotated_at": "2026-12-07T20:47:13.504493",
-            "updated_at": "2026-12-07T20:47:13.505543",
+            "auth_token": "4u5NjzeMiepdOjqKR9wPEvk8BE4=",
+            "created_at": "2026-12-11T22:26:18.349864",
+            "rotated_at": "2026-12-11T22:26:18.349058",
+            "updated_at": "2026-12-11T22:26:18.349864",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "JjfRkSjRNqj22blppMuxB+TXny8=",
+            "prev_auth_token": "4u5NjzeMiepdOjqKR9wPEvk8BE4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:47:14.270947",
+            "seen_at": "2026-12-11T22:26:19.136867",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "JjfRkSjRNqj22blppMuxB+TXny8=",
-            "created_at": "2026-12-07T20:47:13.505543",
-            "rotated_at": "2026-12-07T20:47:13.504493",
-            "updated_at": "2026-12-07T20:47:13.505543",
+            "auth_token": "4u5NjzeMiepdOjqKR9wPEvk8BE4=",
+            "created_at": "2026-12-11T22:26:18.349864",
+            "rotated_at": "2026-12-11T22:26:18.349058",
+            "updated_at": "2026-12-11T22:26:18.349864",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "JjfRkSjRNqj22blppMuxB+TXny8=",
+            "prev_auth_token": "4u5NjzeMiepdOjqKR9wPEvk8BE4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -163,7 +163,7 @@
         ],
         [
           "Message-ID",
-          "<28754abd-027a-455d-b3bd-aa58b5cf4062@localhost>"
+          "<14ff71a2-3d37-4a26-82c4-89e12a8afb1f@localhost>"
         ],
         [
           "Subject",
@@ -175,7 +175,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b171b5257b6d_1d546f68166f"
+          "multipart/alternative; boundary=--==_mimepart_6b1c788b33912_7914f60881ed"
         ],
         [
           "Content-Transfer-Encoding",
@@ -194,13 +194,13 @@
           "auto-generated"
         ]
       ],
-      "text": "Admin (admin) invited you to join\n\n> **Discourse**\n>\n> \n\nIf you're interested, click the link below:\n\nhttp://localhost:3042/invites/i87sv9Zr3S\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <p>Admin (admin) invited you to join</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-bottom:0;margin-top:0\"><strong>Discourse</strong></p>\n</blockquote>\n<p>If you’re interested, click the link below:</p>\n<p><a href=\"http://localhost:3042/invites/i87sv9Zr3S\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/invites/i87sv9Zr3S</a></p>\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
+      "text": "Admin (admin) invited you to join\n\n> **Discourse**\n>\n> \n\nIf you're interested, click the link below:\n\nhttp://localhost:3042/invites/5tqL9enKpU\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <p>Admin (admin) invited you to join</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-bottom:0;margin-top:0\"><strong>Discourse</strong></p>\n</blockquote>\n<p>If you’re interested, click the link below:</p>\n<p><a href=\"http://localhost:3042/invites/5tqL9enKpU\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/invites/5tqL9enKpU</a></p>\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
     }
   ],
   "recorded_from": {
     "case": "8abbcea39d1eb01050970231a343f2763ae00419ad9063435d18b52c1680b08a",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

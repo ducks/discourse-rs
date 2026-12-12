@@ -2,20 +2,20 @@
   "name": "job_mass_award_count",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T19:40:22.292353",
-  "transaction_started_at": "2026-12-07T19:40:21.604378",
+  "started_at": "2026-12-11T21:36:35.096892",
+  "transaction_started_at": "2026-12-11T21:36:34.50552",
   "responses": [],
   "changes": {
     "notifications": {
       "inserted": [
         {
-          "id": 33,
+          "id": 35,
           "data": "{\"badge_id\":6,\"badge_name\":\"Nice Reply\",\"badge_slug\":\"nice-reply\",\"badge_title\":false,\"username\":\"user1\"}",
           "read": false,
           "user_id": 3,
           "topic_id": null,
-          "created_at": "2026-12-07T19:40:22.340751",
-          "updated_at": "2026-12-07T19:40:22.340751",
+          "created_at": "2026-12-11T21:36:35.101974",
+          "updated_at": "2026-12-11T21:36:35.101974",
           "post_number": null,
           "high_priority": false,
           "post_action_id": null,
@@ -33,12 +33,12 @@
           "post_id": null,
           "user_id": 3,
           "badge_id": 6,
-          "created_at": "2026-12-07T19:40:22.338179",
-          "granted_at": "2026-12-07T19:40:22.338179",
+          "created_at": "2026-12-11T21:36:35.099574",
+          "granted_at": "2026-12-11T21:36:35.099574",
           "is_favorite": null,
           "featured_rank": 2,
           "granted_by_id": -1,
-          "notification_id": 33
+          "notification_id": 35
         },
         {
           "id": 21,
@@ -46,12 +46,12 @@
           "post_id": null,
           "user_id": 3,
           "badge_id": 6,
-          "created_at": "2026-12-07T19:40:22.338179",
-          "granted_at": "2026-12-07T19:40:22.338179",
+          "created_at": "2026-12-11T21:36:35.099574",
+          "granted_at": "2026-12-11T21:36:35.099574",
           "is_favorite": null,
           "featured_rank": 2,
           "granted_by_id": -1,
-          "notification_id": 33
+          "notification_id": 35
         }
       ],
       "deleted": [],
@@ -63,12 +63,12 @@
             "post_id": null,
             "user_id": 3,
             "badge_id": 1,
-            "created_at": "2026-12-07T19:34:22.976213",
-            "granted_at": "2026-12-07T19:34:22.976213",
+            "created_at": "2026-12-11T21:28:56.195005",
+            "granted_at": "2026-12-11T21:28:56.195005",
             "is_favorite": null,
             "featured_rank": 2,
             "granted_by_id": -1,
-            "notification_id": 7
+            "notification_id": 9
           },
           "after": {
             "id": 3,
@@ -76,12 +76,12 @@
             "post_id": null,
             "user_id": 3,
             "badge_id": 1,
-            "created_at": "2026-12-07T19:34:22.976213",
-            "granted_at": "2026-12-07T19:34:22.976213",
+            "created_at": "2026-12-11T21:28:56.195005",
+            "granted_at": "2026-12-11T21:28:56.195005",
             "is_favorite": null,
             "featured_rank": 5,
             "granted_by_id": -1,
-            "notification_id": 7
+            "notification_id": 9
           }
         },
         {
@@ -91,12 +91,12 @@
             "post_id": 36,
             "user_id": 3,
             "badge_id": 5,
-            "created_at": "2026-12-07T19:35:26.546208",
-            "granted_at": "2026-12-07T19:35:09.177682",
+            "created_at": "2026-12-11T21:29:38.933365",
+            "granted_at": "2026-12-11T21:29:22.776238",
             "is_favorite": null,
             "featured_rank": null,
             "granted_by_id": -1,
-            "notification_id": 28
+            "notification_id": 30
           },
           "after": {
             "id": 16,
@@ -104,12 +104,12 @@
             "post_id": 36,
             "user_id": 3,
             "badge_id": 5,
-            "created_at": "2026-12-07T19:35:26.546208",
-            "granted_at": "2026-12-07T19:35:09.177682",
+            "created_at": "2026-12-11T21:29:38.933365",
+            "granted_at": "2026-12-11T21:29:22.776238",
             "is_favorite": null,
             "featured_rank": 4,
             "granted_by_id": -1,
-            "notification_id": 28
+            "notification_id": 30
           }
         },
         {
@@ -119,12 +119,12 @@
             "post_id": 46,
             "user_id": 3,
             "badge_id": 11,
-            "created_at": "2026-12-07T19:35:26.633874",
-            "granted_at": "2026-12-07T19:34:56.962823",
+            "created_at": "2026-12-11T21:29:39.006743",
+            "granted_at": "2026-12-11T21:29:10.721579",
             "is_favorite": null,
             "featured_rank": null,
             "granted_by_id": -1,
-            "notification_id": 30
+            "notification_id": 32
           },
           "after": {
             "id": 18,
@@ -132,12 +132,12 @@
             "post_id": 46,
             "user_id": 3,
             "badge_id": 11,
-            "created_at": "2026-12-07T19:35:26.633874",
-            "granted_at": "2026-12-07T19:34:56.962823",
+            "created_at": "2026-12-11T21:29:39.006743",
+            "granted_at": "2026-12-11T21:29:10.721579",
             "is_favorite": null,
             "featured_rank": 3,
             "granted_by_id": -1,
-            "notification_id": 30
+            "notification_id": 32
           }
         },
         {
@@ -165,7 +165,7 @@
             "is_favorite": null,
             "featured_rank": 2,
             "granted_by_id": -1,
-            "notification_id": 33
+            "notification_id": 35
           }
         }
       ]
@@ -173,7 +173,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "notifications": 33,
+    "notifications": 35,
     "user_badges": 20
   },
   "setup": [
@@ -195,7 +195,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "9bb0cfec58bff7cb4a4fae1ffa28b454c360bf965bfb604c2821646d7be2d12d",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

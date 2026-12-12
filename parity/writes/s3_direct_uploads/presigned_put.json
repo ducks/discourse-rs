@@ -48,15 +48,15 @@
       }
     }
   ],
-  "started_at": "2026-12-07T21:57:07.997461",
-  "transaction_started_at": "2026-12-07T21:57:06.979792",
+  "started_at": "2026-12-11T23:02:50.36795",
+  "transaction_started_at": "2026-12-11T23:02:49.230368",
   "responses": [
     {
       "status": 200,
       "body": {
-        "url": "http://s3-direct-put.minio.localhost:9122/temp/uploads/default/9858b586e80d7708d07a38364ab59df9/2956d5514c79446ace4b3b6d6cd3fabe.gif?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=discourse-rs-test%2F20261207%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261207T215708Z&X-Amz-Expires=600&X-Amz-SignedHeaders=host%3Bx-amz-acl%3Bx-amz-meta-sha1-checksum&X-Amz-Signature=5f9aa7b80696d22cb45ac850057a0030f9646fcc8fbb8294fe25850ecbbc5899",
-        "key": "temp/uploads/default/9858b586e80d7708d07a38364ab59df9/2956d5514c79446ace4b3b6d6cd3fabe.gif",
-        "unique_identifier": "24f2ba18-84cd-4b0e-bd45-7fe5148838e7",
+        "url": "http://s3-direct-put.minio.localhost:9122/temp/uploads/default/64a6c2a2ddec0040ac469eb8496347f0/ea9e8f111425787251780e3ad6477489.gif?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=discourse-rs-test%2F20261211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261211T230250Z&X-Amz-Expires=600&X-Amz-SignedHeaders=host%3Bx-amz-acl%3Bx-amz-meta-sha1-checksum&X-Amz-Signature=b230a6bc1b88dfdbe73ff8d23f4fa666a5cfc14a662bfbe2112a18013c8501b2",
+        "key": "temp/uploads/default/64a6c2a2ddec0040ac469eb8496347f0/ea9e8f111425787251780e3ad6477489.gif",
+        "unique_identifier": "b5520bed-a1bd-432d-b115-880a8aaf7680",
         "signed_headers": {
           "x-amz-acl": "private",
           "x-amz-meta-sha1-checksum": "f5cebe42706fcad01568026c8db70c8ec640d4a2"
@@ -108,29 +108,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "RHUeDE1RK5PMirb6sPP3b6e5214=",
-            "created_at": "2026-12-07T21:57:07.390127",
-            "rotated_at": "2026-12-07T21:57:07.389115",
-            "updated_at": "2026-12-07T21:57:07.390127",
+            "auth_token": "m4FtdRMsK3cDBcK7rZ/scqKqtm4=",
+            "created_at": "2026-12-11T23:02:49.761852",
+            "rotated_at": "2026-12-11T23:02:49.761031",
+            "updated_at": "2026-12-11T23:02:49.761852",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "RHUeDE1RK5PMirb6sPP3b6e5214=",
+            "prev_auth_token": "m4FtdRMsK3cDBcK7rZ/scqKqtm4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T21:57:08.006287",
+            "seen_at": "2026-12-11T23:02:50.374065",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "RHUeDE1RK5PMirb6sPP3b6e5214=",
-            "created_at": "2026-12-07T21:57:07.390127",
-            "rotated_at": "2026-12-07T21:57:07.389115",
-            "updated_at": "2026-12-07T21:57:07.390127",
+            "auth_token": "m4FtdRMsK3cDBcK7rZ/scqKqtm4=",
+            "created_at": "2026-12-11T23:02:49.761852",
+            "rotated_at": "2026-12-11T23:02:49.761031",
+            "updated_at": "2026-12-11T23:02:49.761852",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "RHUeDE1RK5PMirb6sPP3b6e5214=",
+            "prev_auth_token": "m4FtdRMsK3cDBcK7rZ/scqKqtm4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -158,7 +158,7 @@
   "s3_objects": [],
   "recorded_from": {
     "case": "ca4f91a23f365ce9d6d31288311dd453d660d4c657359f87f6bd620f473a1aaa",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

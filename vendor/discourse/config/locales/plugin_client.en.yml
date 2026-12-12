@@ -600,6 +600,9 @@ en:
         blog_category_description: Each published article gets a discussion topic here.
         blog_category_locked: This blog has published articles, so its discussion category cannot be changed.
         posts_per_page: Articles per page
+        show_discussion: Show discussion on articles
+        show_discussion_description: Readers can read and reply under each article with their community account. When off, articles have no discussion section.
+        show_discussion_needs_full_app: Articles link to their discussion instead of showing it, because full app embedding is off. Turn it on in the <a href="%{url}">embedding settings</a>. It applies to every embedding host on this site.
         settings_tab: Settings
         settings_tab_description: Choose where this blog lives and how its articles are addressed
         theme_tab: Theme
@@ -977,6 +980,7 @@ en:
         move_left: "Move left"
         move_right: "Move right"
         column_controls: "Column controls"
+        card_actions: "Card actions"
         board_settings: "Board settings"
         confirm_delete_column: "Are you sure you want to delete this column? All cards in this column will be deleted and cannot be recovered. The underlying topics for topic cards will not be deleted."
         confirm_delete_column_with_cards: "Are you sure you want to delete this column? All %{count} cards in this column will be deleted and cannot be recovered. The underlying topics for topic cards will not be deleted."
@@ -1728,7 +1732,10 @@ en:
           other: "<span>%{commaSeparatedUsernames} and %{count} others reacted with </span>:%{emoji}:"
 
       composer:
+        formatting: "Formatting"
         toggle_toolbar: "Toggle toolbar"
+        formatting_bar: "Formatting bar"
+        rich_text: "Rich text"
         italic_text: "emphasized text"
         bold_text: "strong text"
         code_text: "code text"
@@ -1984,6 +1991,16 @@ en:
         options:
           frequent: "Most frequently used chat reactions"
           custom: "Custom reactions"
+      command_center:
+        group: "Chat"
+        channel_subtitle: "Chat channel"
+        dm_subtitle: "Direct message"
+        new_message: "New chat message"
+        toggle_drawer: "Toggle chat drawer"
+        chat_with_user: "Chat with @%{username}"
+        chat_with_group: "Chat with %{group}"
+        user_cannot_chat: "Chat is not available for @%{username}."
+        group_cannot_chat: "Chat is not available for %{group}."
     notifications:
       chat_invitation: "invited you to join a chat channel"
       chat_invitation_html: "<span>%{username}</span> <span>invited you to join a chat channel</span>"
@@ -2049,6 +2066,7 @@ en:
           composer_bold: "%{shortcut} Bold (composer only)"
           composer_italic: "%{shortcut} Italic (composer only)"
           composer_code: "%{shortcut} Code (composer only)"
+          composer_formatting_bar: "%{shortcut} Toggle formatting bar (composer only)"
           drawer_toggle: "%{shortcut} Toggle chat drawer"
           drawer_close: "%{shortcut} Close chat drawer"
           mark_all_channels_read: "%{shortcut} Mark all channels read"
@@ -2283,6 +2301,8 @@ en:
           descriptions:
             ai:
               search: "Allows AI search"
+              list_custom_tools: "Allows listing the custom AI tools this key can run. Also requires the Run custom tool scope."
+              run_custom_tool: "Allows running saved custom AI tools. Restrict this scope to specific tool IDs."
               stream_completion: "Allows streaming AI agent completions"
               check_access: "Allows an external bot to check whether a user can use its agent"
               update_agents: "Allows updating AI agents"
@@ -3563,11 +3583,20 @@ en:
           uncategorized: "Other tools"
         tool_summary:
           context_estimate: "Context cost · ~%{tokens} tokens"
+          on_demand_estimate: "On-demand tools · ~%{tokens} tokens at the start of a reply"
+          discovery_tool: "Tool discovery"
+          on_demand_cost_explanation: "All selected tools would cost ~%{tokens} tokens if loaded upfront. Tool discovery is enabled, and reduces the starting cost. Forced tools still load upfront."
           forced: "Forced tools: %{names}"
           empty: "No tools selected"
           count:
             one: "%{count} tool selected"
             other: "%{count} tools selected"
+          includes_mcp:
+            one: "Including %{count} MCP tool"
+            other: "Including %{count} MCP tools"
+          unavailable:
+            one: "(%{count} tool unavailable)"
+            other: "(%{count} tools unavailable)"
           manage: "Manage tools"
           more: "+%{count} more"
           fewer: "Show fewer"
@@ -3593,6 +3622,8 @@ en:
           forced_status: "Forced"
           force_tool: "Force %{name}"
           configured_status: "Configured"
+          description: "Description"
+          tool_description: "Description for %{name}"
           group: "Group"
           tool: "Tool"
           browse: "Browse catalog"
@@ -3600,9 +3631,21 @@ en:
           catalog: "Catalog"
           selected: "Selected (%{count})"
           search: "Search tools"
+          search_group: "Search in %{name}"
           groups: "Tool groups"
           all_groups: "All groups"
           group_count: "%{name} (%{count})"
+          selected_count_label: "Selected"
+          check_all: "Check all (%{count})"
+          check_all_matching: "Check all matching (%{count})"
+          mcp_group_count: "%{name}, %{count} of %{total} tools selected"
+          mcp_group_ratio: "%{count} / %{total}"
+          mcp_tool_unavailable: "The MCP server currently does not list this tool."
+          mcp_use_server: "Use this server’s tools when available"
+          mcp_no_tools: "The server currently lists no tools."
+          mcp_server_assigned: "Assigned"
+          mcp_server_unassigned: "Unassigned"
+          mcp_assignment_changed: "MCP server assignment changed"
           configure: "Configure"
           configure_tool: "Configure %{name}"
           back: "Back to tools"
@@ -3623,19 +3666,6 @@ en:
         subagent_self: "An agent cannot select itself as a subagent"
         subagents_not_found: "The selected subagent IDs do not exist: %{ids}"
         subagent_tool_collision: "An agent with subagents cannot configure a tool named spawn_agent"
-        mcp_server_tools_help: "Selected MCP servers expose all of their tools by default. Narrow them per agent to reduce token usage and keep tool choice focused."
-        mcp_server_tool_count:
-          one: "%{count} tool"
-          other: "%{count} tools"
-        mcp_server_enabled_tool_count:
-          one: "%{count} tool enabled"
-          other: "%{count} tools enabled"
-        mcp_server_all_tools_enabled: "All tools enabled"
-        mcp_server_enabled_tools:
-          one: "%{count} of %{total} tool enabled"
-          other: "%{count} of %{total} tools enabled"
-        mcp_server_choose_tools: "Choose tools"
-        mcp_server_edit_tools: "Edit tools"
         tool_strategies:
           all: "Apply to all replies"
           replies:
@@ -3697,25 +3727,13 @@ en:
           one: "~%{tokens} tokens, %{count} tool"
           other: "~%{tokens} tokens, %{count} tools"
         mcp_server_tokens_only: "~%{tokens} tokens"
-        mcp_tools_modal:
-          title: "%{name} tools"
-          summary: "By default this agent can use every tool from this server. Select a smaller set to limit access and reduce prompt cost."
-          filter_placeholder: "Filter tools"
-          select_all: "Select all"
-          clear_all: "Clear all"
-          selection_summary:
-            one: "%{count} of %{total} tool selected"
-            other: "%{count} of %{total} tools selected"
-          empty: "No tools match this filter."
-        tool_severity_medium: "Moderate capacity"
-        tool_severity_high: "High capacity"
-        tool_severity_too_many: "Too many tools"
         tool_tokens_warning: "Excess tools degrade AI performance by taking up valuable conversation memory. Consider removing non-essential tools."
         tool_count_warning: "Each tool's definition is sent to the model on every request. Having many tools increases token usage and can confuse the model, leading to worse tool selection. Only keep tools this agent actually needs."
         forced_tools: "Forced tools"
         allowed_groups: "Allowed groups"
         confirm_delete: "Are you sure you want to delete this agent?"
         new: "New agent"
+        edit_agent: "Edit AI agent"
         new_group: "New or duplicate agent"
         duplicate: "Duplicate"
         duplicate_search: "Duplicate an agent"
@@ -6302,6 +6320,17 @@ en:
         inline_title: "Inline bulk invite"
         csv_title: "CSV bulk invite"
       upcoming_events:
+        agenda:
+          show_earlier: "Show earlier"
+          show_later: "Show later"
+          loaded_earlier:
+            one: "Loaded %{count} earlier event."
+            other: "Loaded %{count} earlier events."
+          loaded_later:
+            one: "Loaded %{count} later event."
+            other: "Loaded %{count} later events."
+          no_more_earlier: "No more earlier events."
+          no_more_later: "No more later events."
         title: "Upcoming events"
         creator: "Creator"
         status: "Status"
@@ -6545,6 +6574,7 @@ en:
     gamification_score: "Cheers"
     gamification:
       score: "Cheers"
+      profile_rank: "#%{position} all time"
       you: "You"
       leaderboard:
         title: "Leaderboards"
@@ -6904,8 +6934,17 @@ en:
       title: "Policy"
       accepted_tooltip: "Users who have accepted this policy"
       not_accepted_tooltip: "Users who have not accepted this policy"
-      accept_policy: "Accept Policy"
-      revoke_policy: "Revoke Policy"
+      accepted: "Accepted"
+      not_accepted: "Not accepted"
+      accepted_count: "Accepted: %{count}"
+      not_accepted_count: "Not accepted: %{count}"
+      show_more_users:
+        one: "Show %{count} more user"
+        other: "Show %{count} more users"
+      no_accepted_users: "No users have accepted this policy yet"
+      no_not_accepted_users: "Everyone has accepted this policy"
+      accept_policy: "Accept policy"
+      revoke_policy: "Revoke policy"
       edit_reason: "Policy settings have been modified"
       no_possible_users: "This policy has no possible users"
       accept_policy_template: "I accept this policy"
@@ -7654,6 +7693,10 @@ en:
       confirm_solved_removal: "This change will disable solutions for this topic and remove the accepted solution."
       confirm_solved_removal_confirm: "Confirm"
       confirm_solved_removal_cancel: "Cancel"
+      confirm_bulk_solved_removal_title: "Solutions will be removed"
+      confirm_bulk_solved_removal:
+        one: "%{count} of the selected topics has an accepted solution. Moving it to this category will disable solutions for it and remove the accepted solution."
+        other: "%{count} of the selected topics have accepted solutions. Moving them to this category will disable solutions for them and remove their accepted solutions."
 
       shared_issue:
         label: "Me too"
@@ -8345,6 +8388,11 @@ en:
           description: "AI-assisted workflow authoring"
           workflow_authoring: "Workflow authoring"
     discourse_workflows:
+      liquid_editor:
+        sections:
+          recommended: "Recommended"
+          properties: "Properties"
+          metadata: "Metadata"
       admin_assistant:
         preview:
           label: "Workflow preview"
@@ -9193,13 +9241,21 @@ en:
           site_setting: "Site setting"
           execution: "Execution"
         filter_placeholder: "Filter properties…"
+        properties: "Properties"
         no_properties: "No properties to drill into"
         no_matches: "No matches"
         edit_as_code: "Edit code"
         pick_property: "Pick a property"
+        reference: "Reference"
+        editor_hint: "Press Enter on a reference to pick one of its properties"
       expression_docs:
         sections:
+          recommended: "Recommended"
           previous_nodes: "Previous nodes"
+          properties: "Properties"
+          methods: "Methods"
+          metadata: "Metadata"
+          globals: "Globals"
         vars:
           input: "Current node input helpers. Use $input.item, $input.all(), $input.first(), $input.last(), or $input.params."
           item_index: "Index of the input item currently being processed."
@@ -9219,6 +9275,71 @@ en:
             last: "Returns the current node's last input item."
           helpers:
             absolute_url: "Converts a relative path (e.g. a post or topic URL) into an absolute URL using the site's base URL. Already-absolute paths are returned unchanged."
+      expression_language:
+        unclosed_expression: "This expression is missing its closing }}."
+        methods:
+          string:
+            length: "The number of characters in the string."
+            includes: "Returns true if the string contains the substring."
+            startsWith: "Returns true if the string starts with the given characters."
+            endsWith: "Returns true if the string ends with the given characters."
+            split: "Splits the string into an array of substrings."
+            replaceAll: "Replaces all occurrences of a search string."
+            replace: "Replaces the first occurrence of a search string."
+            trim: "Removes whitespace from both ends of the string."
+            trimStart: "Removes whitespace from the beginning of the string."
+            trimEnd: "Removes whitespace from the end of the string."
+            toLowerCase: "Converts the string to lowercase."
+            toUpperCase: "Converts the string to uppercase."
+            slice: "Extracts a section of the string."
+            substring: "Returns the part of the string between two indices."
+            indexOf: "Returns the index of the first occurrence, or -1 if not found."
+            match: "Matches the string against a regular expression."
+            concat: "Concatenates one or more strings."
+          number:
+            toFixed: "Formats the number with a fixed number of decimal places."
+            toString: "Returns a string representation of the number."
+            toPrecision: "Formats the number to a specified precision."
+            toLocaleString: "Returns a locale-sensitive string representation."
+          boolean:
+            toString: "Converts true to 'true' and false to 'false'."
+          array:
+            length: "The number of elements in the array."
+            map: "Creates a new array with the results of calling a function on every element."
+            filter: "Creates a new array with elements that pass the test."
+            find: "Returns the first element that satisfies the testing function."
+            includes: "Returns true if the array contains the specified value."
+            join: "Joins all elements into a string."
+            slice: "Returns a shallow copy of a portion of the array."
+            sort: "Sorts the elements of the array in place."
+            reverse: "Reverses the order of elements."
+            reduce: "Reduces the array to a single value."
+            indexOf: "Returns the first index of the value, or -1 if not found."
+            concat: "Merges arrays and/or values into a new array."
+          date:
+            toISOString: "Returns the date as an ISO 8601 string."
+            toLocaleDateString: "Returns a locale-sensitive date string."
+            getTime: "Returns milliseconds since Unix epoch."
+            getFullYear: "Returns the four-digit year."
+            getMonth: "Returns the month (0-11)."
+            getDate: "Returns the day of the month (1-31)."
+            getHours: "Returns the hour (0-23)."
+            getMinutes: "Returns the minutes (0-59)."
+            toLocaleString: "Returns a locale-sensitive date and time string."
+        globals:
+          Math: "Mathematical constants and functions (Math.round, Math.random, etc.)"
+          JSON: "JSON parsing and serialization (JSON.parse, JSON.stringify)."
+          Object: "Object utilities (Object.keys, Object.values, Object.entries)."
+          Array: "Array utilities (Array.isArray, Array.from)."
+          String: "String constructor and utilities."
+          Number: "Number utilities (Number.isInteger, Number.parseFloat)."
+          Date: "Date constructor. Use new Date() to create dates."
+          parseInt: "Parses a string and returns an integer."
+          parseFloat: "Parses a string and returns a floating-point number."
+          encodeURIComponent: "Encodes a URI component by replacing special characters."
+          decodeURIComponent: "Decodes an encoded URI component."
+          isNaN: "Returns true if the value is NaN."
+          isFinite: "Returns true if the value is a finite number."
       node_preview:
         title: "Preview"
         counts: "%{input} → %{output}"
@@ -10074,6 +10195,189 @@ en:
     zendesk_incoming_webhook_token: Token sent in the payload from the Zendesk outgoing webhook. Required only if `sync_comments_from_zendesk` is enabled.
     zendesk_tags: List of tags to add to each ticket
 
+--- # plugins/documentation/config/locales/client.en.yml
+en:
+  admin_js:
+    admin:
+      dashboard:
+        reports:
+          filters:
+            doc_category:
+              label: "Category"
+            include_topic_from_subcategories:
+              label: "Include topics from subcategories"
+      site_settings:
+        categories:
+          documentation: "Documentation"
+  js:
+    documentation:
+      placement:
+        section_unavailable: "The selected section is full or no longer available. Your topic will be published without adding it to the sidebar."
+        optional: "Optional section"
+        no_section: "No section"
+        selected_section: "Sidebar section: %{section}"
+      move_selection:
+        title: "Move…"
+        destination: "Destination"
+        position: "Position"
+        before: "Before %{item}"
+        end: "At the end"
+        move: "Move selected"
+        moved: "Selection moved to %{destination}."
+        no_destinations: "There’s no available position for this selection."
+      organize:
+        add_all: "Add all missing topics"
+        new_section: "(new section)"
+        capacity: "The sidebar is too full to add all topics. Use Review topics to choose a smaller set."
+        review: "Review and apply the changes below. You can still edit them before saving the category."
+        no_missing_topics: "There are no missing topics to add."
+        apply: "Apply to editor"
+        stale: "The sidebar changed. Close this preview and try again."
+      setup:
+        admin_only: "A site admin can organize this documentation sidebar."
+        include_topics: "Would you like to add all the topics in this category to an index in the sidebar? You can organize them into sections from the category's documentation tab after saving."
+        add_all: "Add all topics"
+        later: "Organize later"
+      simple_mode:
+        show_comments:
+          one: "Show %{count} comment"
+          other: "Show %{count} comments"
+        hide_comments: "Hide comments"
+        updated: "Updated"
+      category_settings:
+        title: "Documentation Mode"
+        tab_title: "Sidebar structure"
+        index_topic:
+          label: "Index Topic"
+          errors:
+            topic_not_found: "Topic not found! The index won't be displayed"
+            mismatched_category: "The sidebar won't be displayed because the topic belongs to a different category: %{category_name}"
+        sidebar_structure_editor:
+          select_mode: "Sidebar structure: "
+          unsaved_navigation: "You have unsaved changes to the sidebar. Discard them and leave this tab?"
+          discard_and_leave: "Discard and leave"
+          stay: "Stay"
+          mode_topic: "Index topic"
+          mode_topic_description: "Use a topic's content to build the sidebar structure"
+          topic_mode_help: 'Select a topic to use as the sidebar structure source. The sidebar will be automatically updated whenever the topic content changes. Format the topic with headings and links to define the sidebar structure. <a href="https://meta.discourse.org/t/322376" target="_blank" rel="noopener noreferrer">Learn more</a>.'
+          mode_none: "Disabled"
+          mode_none_description: "No sidebar structure for this category"
+          none_mode_help: "This page is used to organize links to documentation topics into sections in the sidebar. It is currently disabled for this category. Select a mode above to start building structure..."
+          inherited_mode_help: "The sidebar index is inherited from %{category_name}. Select a mode above to create one for this category."
+          mode_direct: "Editor"
+          mode_direct_description: "Build the sidebar structure with a visual editor"
+          switch_to_direct_warning: "This will disconnect the index topic. Editor changes won't sync back to it."
+          add_section: "Add section"
+          add_menu:
+            label: "Add…"
+            topic: "Topic"
+            subsection: "Subsection"
+            link: "Link"
+          remove_section: "Remove section"
+          optional_section_title: "Section title (optional)"
+          section_title_placeholder: "Section title"
+          first_section_no_title: "Not collapsible (no title)"
+          select_topic: "Select a topic..."
+          link_title_placeholder: "Link title"
+          custom_title: "Custom title"
+          reset_title: "Reset title"
+          link_url_placeholder: "URL (e.g. https://example.com)"
+          include_subcategories: "Include subcategories"
+          private_topics_help: "Topics in other private categories cannot be included in this index."
+          add_missing_topics: "Add missing topics"
+          edit_link_title: "Edit %{title}"
+          switch_to_url: "Use URL instead"
+          switch_to_topic: "Use topic instead"
+          duplicate_warning: "This URL appears more than once in the sidebar"
+          duplicate_title_warning: "This section title appears more than once"
+          confirm_remove_link: "Are you sure you want to remove this link?"
+          section_depth_limit: "Sections can be nested up to %{count} levels deep."
+          drop_sections_inside: "Drop sections here"
+          top_level: "Top level"
+          automatic_section_placement: "The automatic section stays at the top level and can only contain links."
+          select_section: "Select section %{section}"
+          select_link: "Select link %{title}"
+          expand_section: "Expand %{section}"
+          collapse_section: "Collapse %{section}"
+          invalid_section_destination: "Choose a named section outside the section you’re moving."
+          move_link_to_section: "Move this link to a section."
+          untitled_section_must_be_first: "The untitled section belongs at the top."
+          confirm_remove_section: "Remove this section and all its content?"
+          all_topics_section: "All topics"
+          save: "Save"
+          batch_edit: "Bulk select"
+          batch_select_hint: "Select items or sections below"
+          batch_selected_items:
+            one: "%{count} item selected"
+            other: "%{count} items selected"
+          batch_selected_sections:
+            one: "%{count} section selected"
+            other: "%{count} sections selected"
+          batch_selected_mixed: "%{items} items and %{sections} sections selected"
+          batch_select_all: "Select all"
+          batch_clear_selection: "Clear selection"
+          batch_invert: "Invert selection"
+          batch_delete: "Delete selected"
+          batch_delete_confirm: "Are you sure you want to delete the selected items?"
+          batch_close: "Exit bulk selection"
+          drag_selection: "Drag to reorder selection"
+          section_limit: "The sidebar can contain at most %{count} sections."
+          link_limit: "Sections can contain at most %{count} links."
+          validation_empty_section: "Sections must contain at least one item."
+          validation_empty_section_title: "Title required"
+          validation_empty_link_title: "All items must have a title."
+          validation_empty_link_url: "All items must have a URL."
+          empty: "No sections defined. Add a section to get started."
+          unindexed_topics:
+            count:
+              one: "%{count} topic in this category isn’t in the sidebar."
+              other: "%{count} topics in this category aren’t in the sidebar."
+            subcategory_count:
+              one: "%{count} topic in a subcategory isn’t in the sidebar."
+              other: "%{count} topics in subcategories aren’t in the sidebar."
+            review_subcategories: "Review subcategory topics"
+            checking: "Checking for topics that aren’t in the sidebar…"
+            review: "Review topics"
+            modal_title: "Add topics to the sidebar"
+            modal_subtitle: "Selected topics are added as sidebar links."
+            section_field: "Add to section"
+            new_section: "New section: %{title}"
+            numbered_section: "%{title} (%{count})"
+            search_field: "Search"
+            search_placeholder: "Filter by title"
+            topics_title: "Topics not in the sidebar"
+            open_topic: "Open ‘%{title}’ in a new tab"
+            shown: "%{shown} of %{total}"
+            selected:
+              one: "%{count} selected"
+              other: "%{count} selected"
+            select_shown: "Select all shown"
+            clear: "Clear"
+            clear_selection: "Clear selection"
+            load_more: "Load more"
+            retry: "Retry"
+            none_found: "Every topic here is already in the sidebar."
+            none_match: "No topics match your search."
+            add_none: "Add topics"
+            add:
+              one: "Add %{count} topic"
+              other: "Add %{count} topics"
+            section_full: "“%{section}” is full. Choose another section."
+            section_room:
+              one: "“%{section}” has room for %{count} more topic."
+              other: "“%{section}” has room for %{count} more topics."
+            destination_missing: "That section no longer exists. Choose another."
+            too_many_sections: "The sidebar already has as many sections as it can hold."
+            added:
+              one: "Added %{count} topic to “%{section}”."
+              other: "Added %{count} topics to “%{section}”."
+            dismiss: "Dismiss"
+      sidebar:
+        empty: "No sidebar links yet"
+        filter:
+          no_results:
+            description: 'We couldn’t find anything matching ‘%{filter}’.<br><br>Do you want to perform a <a class="docs-sidebar-suggested-category-search" href="%{content_search_url}">search on this category</a> or a <a class="docs-sidebar-suggested-site-search" href="%{site_search_url}">site wide search</a> instead?'
+
 --- # plugins/footnote/config/locales/client.en.yml
 en:
   admin_js:
@@ -10148,6 +10452,12 @@ en:
         title: "Live rooms"
         create: "Create room"
         empty: "No live rooms yet."
+      command_center:
+        group: "Live rooms"
+        room_subtitle: "Live room"
+        stage_subtitle: "Stage room"
+        connected: "Connected"
+        create_room: "Create live room"
       reactions:
         title: "Send a reaction"
         rate_limited: "You're sending reactions too quickly. Try again in a moment."
@@ -10335,10 +10645,15 @@ en:
         subtitles: "Show live subtitles"
         subtitles_hint: "Generates captions for what others say, on your device — nothing is sent anywhere. Requires a GPU-capable browser and downloads the subtitles model once."
         subtitles_model: "Subtitles model"
-        subtitles_model_hint: "Best quality is the most accurate. Smaller downloads about half as much, but makes more mistakes in noisy rooms and in some languages."
+        subtitles_model_hint: "Downloaded once and kept locally in your browser. Choose a model that covers the languages spoken in your calls."
         subtitles_models:
-          ultra: "Best quality (~410 MB)"
-          redux: "Smaller (~210 MB)"
+          ultra: "Parakeet Ultra (~410 MB)"
+          redux: "Parakeet Redux (~210 MB)"
+          cohere_2: "Cohere Transcribe 2 (~1.3 GB)"
+          cohere_2_nano: "Cohere Transcribe 2 Nano (~280 MB)"
+        subtitles_model_languages:
+          parakeet: "Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Ukrainian"
+          cohere: "Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish, Vietnamese"
         subtitles_failed: "Subtitles couldn't be started, so they were turned off."
         test_output: "Test"
         choose_output: "Choose output device"
@@ -11438,6 +11753,30 @@ en:
           keyboard_gate_description: "A shortcut is noise on a phone. `capabilities.hasKeyboard` infers a physical keyboard from a fine primary pointer, or from a keydown an on-screen keyboard never sends, and `DShortcut` draws and announces nothing without it. `@always` opts out, for surfaces that exist to document the keys."
           keyboard_gate_try_this: "Open this page on a phone: the default chip disappears while the `@always` one stays. Pair a keyboard and press a modifier key, and the default chip appears without a reload."
           keyboard_gate_note: "Every shortcut on the site is gated except the keyboard shortcuts help modal and this page."
+        pill:
+          title: "Pill"
+          description: "DPill is a short label on a tinted background, set beside other content: a relative day next to a time, a note on a category, how soon an event starts. One look for all of them, so pills read the same wherever they appear."
+          types_example: "Types"
+          types_description: "`@type` says what the pill conveys and sets its colour. Leave it out for plain information; use the others for a state the reader should notice."
+          types_note: "The colour is a hint, never the only signal: the label has to say what it means on its own."
+          icon_example: "With an icon"
+          icon_description: "`@icon` draws an icon before the label in the pill's colour. A `circle` marks a live state; any other icon works the same way."
+          context_example: "Beside other content"
+          context_description: "A pill sits on the line of the content it qualifies and stays smaller than it, so it reads as a note on that content rather than as its own control."
+          context_try_this: "Switch between light and dark to see each type keep its contrast."
+          neutral: "Tomorrow"
+          info: "In 6 days"
+          success: "Delivered"
+          warning: "Expiring soon"
+          danger: "Unavailable"
+          live: "Live now"
+          locked: "Read-only"
+          scheduled: "Scheduled"
+          timezone_place: "Brunei"
+          timezone_time: "8:01 AM"
+          category_name: "Staff"
+          event_title: "Thursday Night Riders"
+          device_name: "Unknown device"
         empty_state:
           title: "Empty State"
         tooltips:

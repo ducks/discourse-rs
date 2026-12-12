@@ -13,8 +13,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T20:48:39.786137",
-  "transaction_started_at": "2026-12-07T20:48:38.892641",
+  "started_at": "2026-12-11T22:27:49.820831",
+  "transaction_started_at": "2026-12-11T22:27:48.941001",
   "responses": [
     {
       "status": 200,
@@ -23,12 +23,12 @@
         "name": "Admin",
         "username": "admin",
         "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-        "created_at": "2026-12-07T20:48:40.000Z",
+        "created_at": "2026-12-11T22:27:50.063Z",
         "cooked": "<p>Hello there, this message goes to an email address that has no account yet.</p>",
         "post_number": 1,
         "post_type": 1,
         "posts_count": 1,
-        "updated_at": "2026-12-07T20:48:40.000Z",
+        "updated_at": "2026-12-11T22:27:50.063Z",
         "reply_count": 0,
         "reply_to_post_number": null,
         "quote_count": 0,
@@ -135,11 +135,11 @@
           "user_id": 6,
           "topic_id": 45,
           "bounce_key": null,
-          "created_at": "2026-12-07T20:48:40.215623",
+          "created_at": "2026-12-11T22:27:50.326522",
           "email_type": "user_private_message",
           "message_id": "discourse/post/53@localhost",
           "to_address": "stranger@example.com",
-          "updated_at": "2026-12-07T20:48:40.215623",
+          "updated_at": "2026-12-11T22:27:50.326522",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -160,9 +160,9 @@
           "expired": false,
           "user_id": 6,
           "confirmed": false,
-          "created_at": "2026-12-07T20:48:39.885107",
-          "token_hash": "5b2895e5cfc43b5068e495841e310bcca48fc44f15dc0be95d2a0387a6853f4b",
-          "updated_at": "2026-12-07T20:48:39.885107"
+          "created_at": "2026-12-11T22:27:49.902631",
+          "token_hash": "066e42f74c96530e15bfcad6f8dfd68a37e405c8b8a8a2c32759363fcefffe28",
+          "updated_at": "2026-12-11T22:27:49.902631"
         }
       ],
       "deleted": [],
@@ -175,9 +175,9 @@
           "owner": false,
           "user_id": 6,
           "group_id": 10,
-          "created_at": "2026-12-07T20:48:39.901619",
-          "updated_at": "2026-12-07T20:48:39.901619",
-          "first_unread_pm_at": "2026-12-07T20:48:38.892641",
+          "created_at": "2026-12-11T22:27:49.92635",
+          "updated_at": "2026-12-11T22:27:49.92635",
+          "first_unread_pm_at": "2026-12-11T22:27:48.941001",
           "notification_level": 3
         }
       ],
@@ -303,13 +303,13 @@
     "notifications": {
       "inserted": [
         {
-          "id": 33,
+          "id": 35,
           "data": "{\"topic_title\":\"A message for someone without an account\",\"original_post_id\":53,\"original_post_type\":1,\"original_username\":\"admin\",\"revision_number\":null,\"display_username\":\"admin\",\"display_name\":\"Admin\"}",
           "read": false,
           "user_id": 6,
           "topic_id": 45,
-          "created_at": "2026-12-07T20:48:40.137347",
-          "updated_at": "2026-12-07T20:48:40.137347",
+          "created_at": "2026-12-11T22:27:50.206959",
+          "updated_at": "2026-12-11T22:27:50.206959",
           "post_number": 1,
           "high_priority": true,
           "post_action_id": null,
@@ -338,8 +338,8 @@
         {
           "id": 52,
           "post_id": 53,
-          "created_at": "2026-12-07T20:48:40.021546",
-          "updated_at": "2026-12-07T20:48:40.021546",
+          "created_at": "2026-12-11T22:27:50.086033",
+          "updated_at": "2026-12-11T22:27:50.086033",
           "drafts_saved": 0,
           "writing_device": "unknown",
           "composer_version": null,
@@ -376,20 +376,20 @@
           "locale": null,
           "user_id": 1,
           "version": 1,
-          "baked_at": "2026-12-07T20:48:40.000201",
+          "baked_at": "2026-12-11T22:27:50.063766",
           "topic_id": 45,
           "hidden_at": null,
           "post_type": 1,
           "raw_email": null,
           "via_email": false,
-          "created_at": "2026-12-07T20:48:40.00024",
+          "created_at": "2026-12-11T22:27:50.063827",
           "deleted_at": null,
           "like_count": 0,
           "like_score": 0,
           "self_edits": 0,
           "sort_order": 1,
           "spam_count": 0,
-          "updated_at": "2026-12-07T20:48:40.00024",
+          "updated_at": "2026-12-11T22:27:50.063827",
           "word_count": 14,
           "action_code": null,
           "cook_method": 1,
@@ -409,7 +409,7 @@
           "last_editor_id": 1,
           "public_version": 1,
           "image_upload_id": null,
-          "last_version_at": "2026-12-07T20:48:40.018791",
+          "last_version_at": "2026-12-11T22:27:50.083289",
           "off_topic_count": 0,
           "hidden_reason_id": null,
           "reply_to_user_id": null,
@@ -430,15 +430,15 @@
           "id": 9,
           "user_id": 6,
           "topic_id": 45,
-          "created_at": "2026-12-07T20:48:39.954291",
-          "updated_at": "2026-12-07T20:48:39.954291"
+          "created_at": "2026-12-11T22:27:49.991498",
+          "updated_at": "2026-12-11T22:27:49.991498"
         },
         {
           "id": 10,
           "user_id": 1,
           "topic_id": 45,
-          "created_at": "2026-12-07T20:48:39.957011",
-          "updated_at": "2026-12-07T20:48:39.957011"
+          "created_at": "2026-12-11T22:27:49.995802",
+          "updated_at": "2026-12-11T22:27:49.995802"
         }
       ],
       "deleted": [],
@@ -466,16 +466,16 @@
           "user_id": 1,
           "topic_id": 45,
           "bookmarked": false,
-          "last_posted_at": "2026-12-07T20:48:40.02489",
-          "last_visited_at": "2026-12-07T20:48:39.969434",
-          "first_visited_at": "2026-12-07T20:48:39.969434",
+          "last_posted_at": "2026-12-11T22:27:50.089232",
+          "last_visited_at": "2026-12-11T22:27:50.015133",
+          "first_visited_at": "2026-12-11T22:27:50.015133",
           "cleared_pinned_at": null,
           "notification_level": 3,
           "total_msecs_viewed": 0,
           "last_read_post_number": 1,
           "notifications_reason_id": 1,
           "last_emailed_post_number": null,
-          "notifications_changed_at": "2026-12-07T20:48:39.968115"
+          "notifications_changed_at": "2026-12-11T22:27:50.013577"
         },
         {
           "id": 56,
@@ -485,15 +485,15 @@
           "topic_id": 45,
           "bookmarked": false,
           "last_posted_at": null,
-          "last_visited_at": "2026-12-07T20:48:39.976727",
-          "first_visited_at": "2026-12-07T20:48:39.976727",
+          "last_visited_at": "2026-12-11T22:27:50.026371",
+          "first_visited_at": "2026-12-11T22:27:50.026371",
           "cleared_pinned_at": null,
           "notification_level": 3,
           "total_msecs_viewed": 0,
           "last_read_post_number": null,
           "notifications_reason_id": 2,
           "last_emailed_post_number": 1,
-          "notifications_changed_at": "2026-12-07T20:48:39.975817"
+          "notifications_changed_at": "2026-12-11T22:27:50.024264"
         }
       ],
       "deleted": [],
@@ -515,13 +515,13 @@
           "visible": true,
           "archived": false,
           "archetype": "private_message",
-          "bumped_at": "2026-12-07T20:48:40.00024",
+          "bumped_at": "2026-12-11T22:27:50.063827",
           "pinned_at": null,
-          "created_at": "2026-12-07T20:48:39.950508",
+          "created_at": "2026-12-11T22:27:49.985889",
           "deleted_at": null,
           "like_count": 0,
           "spam_count": 0,
-          "updated_at": "2026-12-07T20:48:40.029276",
+          "updated_at": "2026-12-11T22:27:50.093501",
           "word_count": 14,
           "category_id": null,
           "external_id": null,
@@ -534,7 +534,7 @@
           "deleted_by_id": null,
           "featured_link": null,
           "bannered_until": null,
-          "last_posted_at": "2026-12-07T20:48:40.00024",
+          "last_posted_at": "2026-12-11T22:27:50.063827",
           "image_upload_id": null,
           "pinned_globally": false,
           "reviewable_score": 0,
@@ -560,12 +560,12 @@
     "unsubscribe_keys": {
       "inserted": [
         {
-          "key": "f77be346eb0739e251cc990155c20aa14b7bace13b895156adade9dda4df5768",
+          "key": "ccdec3ca0147ee50ea7304e5f33a47a08654ba8adaaf7c75fb6770315e7e1095",
           "post_id": 53,
           "user_id": 6,
           "topic_id": 45,
-          "created_at": "2026-12-07T20:48:40.184974",
-          "updated_at": "2026-12-07T20:48:40.184974",
+          "created_at": "2026-12-11T22:27:50.267114",
+          "updated_at": "2026-12-11T22:27:50.267114",
           "unsubscribe_key_type": "topic"
         }
       ],
@@ -577,8 +577,8 @@
         {
           "id": 65,
           "user_id": 1,
-          "created_at": "2026-12-07T20:48:39.950508",
-          "updated_at": "2026-12-07T20:48:39.985204",
+          "created_at": "2026-12-11T22:27:49.985889",
+          "updated_at": "2026-12-11T22:27:50.039307",
           "action_type": 12,
           "acting_user_id": 1,
           "target_post_id": -1,
@@ -588,8 +588,8 @@
         {
           "id": 66,
           "user_id": 6,
-          "created_at": "2026-12-07T20:48:39.950508",
-          "updated_at": "2026-12-07T20:48:39.991884",
+          "created_at": "2026-12-11T22:27:49.985889",
+          "updated_at": "2026-12-11T22:27:50.050828",
           "action_type": 13,
           "acting_user_id": 1,
           "target_post_id": -1,
@@ -610,29 +610,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "EmlXBUa7ftqQIUiHPsqJwK9/O8c=",
-            "created_at": "2026-12-07T20:48:39.255799",
-            "rotated_at": "2026-12-07T20:48:39.254838",
-            "updated_at": "2026-12-07T20:48:39.255799",
+            "auth_token": "o9QOEZ1zVmuCZlxZ9lB8zvRLbyA=",
+            "created_at": "2026-12-11T22:27:49.308599",
+            "rotated_at": "2026-12-11T22:27:49.307449",
+            "updated_at": "2026-12-11T22:27:49.308599",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "EmlXBUa7ftqQIUiHPsqJwK9/O8c=",
+            "prev_auth_token": "o9QOEZ1zVmuCZlxZ9lB8zvRLbyA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:48:39.795096",
+            "seen_at": "2026-12-11T22:27:49.82852",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "EmlXBUa7ftqQIUiHPsqJwK9/O8c=",
-            "created_at": "2026-12-07T20:48:39.255799",
-            "rotated_at": "2026-12-07T20:48:39.254838",
-            "updated_at": "2026-12-07T20:48:39.255799",
+            "auth_token": "o9QOEZ1zVmuCZlxZ9lB8zvRLbyA=",
+            "created_at": "2026-12-11T22:27:49.308599",
+            "rotated_at": "2026-12-11T22:27:49.307449",
+            "updated_at": "2026-12-11T22:27:49.308599",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "EmlXBUa7ftqQIUiHPsqJwK9/O8c=",
+            "prev_auth_token": "o9QOEZ1zVmuCZlxZ9lB8zvRLbyA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -645,8 +645,8 @@
         {
           "id": 8,
           "user_id": 6,
-          "created_at": "2026-12-07T20:48:39.912815",
-          "updated_at": "2026-12-07T20:48:39.912815",
+          "created_at": "2026-12-11T22:27:49.940746",
+          "updated_at": "2026-12-11T22:27:49.940746",
           "custom_upload_id": null,
           "gravatar_upload_id": null,
           "last_gravatar_download_attempt": null,
@@ -663,8 +663,8 @@
           "email": "stranger@example.com",
           "primary": true,
           "user_id": 6,
-          "created_at": "2026-12-07T20:48:39.883302",
-          "updated_at": "2026-12-07T20:48:39.883302",
+          "created_at": "2026-12-11T22:27:49.901233",
+          "updated_at": "2026-12-11T22:27:49.901233",
           "normalized_email": "stranger@example.com"
         }
       ],
@@ -802,7 +802,7 @@
         {
           "user_id": 6,
           "read_faq": null,
-          "new_since": "2026-12-07T20:48:39.887856",
+          "new_since": "2026-12-11T22:27:49.905712",
           "time_read": 0,
           "post_count": 0,
           "draft_count": 0,
@@ -814,11 +814,11 @@
           "flags_ignored": 0,
           "likes_received": 0,
           "topics_entered": 0,
-          "first_unread_at": "2026-12-07T20:48:38.892641",
+          "first_unread_at": "2026-12-11T22:27:48.941001",
           "flags_disagreed": 0,
           "post_edits_count": null,
           "posts_read_count": 0,
-          "first_unread_pm_at": "2026-12-07T20:48:38.892641",
+          "first_unread_pm_at": "2026-12-11T22:27:48.941001",
           "digest_attempted_at": null,
           "pending_posts_count": 0,
           "distinct_badge_count": 0,
@@ -843,10 +843,10 @@
           "approved": false,
           "username": "stranger",
           "moderator": false,
-          "created_at": "2026-12-07T20:48:39.879039",
+          "created_at": "2026-12-11T22:27:49.89861",
           "flag_level": 0,
           "ip_address": null,
-          "updated_at": "2026-12-07T20:48:39.879039",
+          "updated_at": "2026-12-11T22:27:49.89861",
           "approved_at": null,
           "trust_level": 0,
           "last_seen_at": null,
@@ -860,7 +860,7 @@
           "suspended_till": null,
           "username_lower": "stranger",
           "interactive_bot": false,
-          "last_emailed_at": "2026-12-07T20:48:38.892641",
+          "last_emailed_at": "2026-12-11T22:27:48.941001",
           "primary_group_id": null,
           "previous_visit_at": null,
           "secure_identifier": null,
@@ -937,7 +937,7 @@
     "email_logs": 1,
     "email_tokens": 13,
     "group_users": 37,
-    "notifications": 33,
+    "notifications": 35,
     "post_stats": 52,
     "posts": 53,
     "topic_allowed_users": 9,
@@ -954,7 +954,7 @@
       {
         "type": "user_private_message",
         "user_id": 6,
-        "notification_id": 33,
+        "notification_id": 35,
         "notification_data_hash": {
           "topic_title": "A message for someone without an account",
           "original_post_id": 53,
@@ -999,7 +999,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b171ba832976_1d546f682152"
+          "multipart/alternative; boundary=--==_mimepart_6b1c78e64c66f_7914f6088650"
         ],
         [
           "Content-Transfer-Encoding",
@@ -1043,12 +1043,12 @@
         ]
       ],
       "text": "\nHello there, this message goes to an email address that has no account yet.\n\n\n\nParticipants: [admin](http://localhost:3042/u/admin)\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <div id=\"main\" class=\"\">\n\n  <div class=\"email-preview\" style=\"display:none\"></div>\n\n  <div class=\"header-instructions\"></div>\n\n    <div class=\"post-wrapper  \" style=\"margin-bottom:25px\">\n  <table cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\n    <tbody><tr>\n      <td class=\"user-avatar\" style=\"vertical-align:top;width:55px\">\n        <img src=\"http://localhost:3042/letter_avatar_proxy/v4/letter/a/3ec8ea/45.png\" title=\"admin\" width=\"45\" height=\"45\">\n      </td>\n      <td>\n          <a rel=\"nofollow\" class=\"username username-link\" href=\"http://localhost:3042/u/admin\" target=\"_blank\" style=\"color:#006699;font-size:13px;font-family:'lucida grande',tahoma,verdana,arial,sans-serif;text-decoration:none;font-weight:bold\">admin</a>\n        <br>\n        <span class=\"notification-date\" style=\"text-align:right;color:#999999;padding-right:5px;font-family:'lucida grande',tahoma,verdana,arial,sans-serif;font-size:11px\">December 7</span>\n      </td>\n    </tr>\n  </tbody></table>\n  <div class=\"body\" style=\"padding-top:5px\" dm=\"body\"><p style=\"margin-top:0;border:0\">Hello there, this message goes to an email address that has no account yet.</p></div>\n</div>\n\n\n\n\n\n\n  <div class=\"footer undecorated-link-footer \" style=\"color:#666\"><p>Participants: <a href=\"http://localhost:3042/u/admin\" style=\"font-weight:bold;text-decoration:none;color:#666\">admin</a></p></div>\n  <div class=\"footer\" style=\"color:#666\"></div>\n\n</div>\n\n<div itemscope=\"\" itemtype=\"http://schema.org/EmailMessage\" style=\"display:none\">\n  <div itemprop=\"action\" itemscope=\"\" itemtype=\"http://schema.org/ViewAction\">\n    <link itemprop=\"url\" href=\"http://localhost:3042/t/a-message-for-someone-without-an-account/45/1\">\n    <meta itemprop=\"name\" content=\"Read full topic\">\n  </div>\n</div>\n\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <div id=\"main\" class=\"\">\n\n  <div class=\"email-preview\" style=\"display:none\"></div>\n\n  <div class=\"header-instructions\"></div>\n\n    <div class=\"post-wrapper  \" style=\"margin-bottom:25px\">\n  <table cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\n    <tbody><tr>\n      <td class=\"user-avatar\" style=\"vertical-align:top;width:55px\">\n        <img src=\"http://localhost:3042/letter_avatar_proxy/v4/letter/a/3ec8ea/45.png\" title=\"admin\" width=\"45\" height=\"45\">\n      </td>\n      <td>\n          <a rel=\"nofollow\" class=\"username username-link\" href=\"http://localhost:3042/u/admin\" target=\"_blank\" style=\"color:#006699;font-size:13px;font-family:'lucida grande',tahoma,verdana,arial,sans-serif;text-decoration:none;font-weight:bold\">admin</a>\n        <br>\n        <span class=\"notification-date\" style=\"text-align:right;color:#999999;padding-right:5px;font-family:'lucida grande',tahoma,verdana,arial,sans-serif;font-size:11px\">December 11</span>\n      </td>\n    </tr>\n  </tbody></table>\n  <div class=\"body\" style=\"padding-top:5px\" dm=\"body\"><p style=\"margin-top:0;border:0\">Hello there, this message goes to an email address that has no account yet.</p></div>\n</div>\n\n\n\n\n\n\n  <div class=\"footer undecorated-link-footer \" style=\"color:#666\"><p>Participants: <a href=\"http://localhost:3042/u/admin\" style=\"font-weight:bold;text-decoration:none;color:#666\">admin</a></p></div>\n  <div class=\"footer\" style=\"color:#666\"></div>\n\n</div>\n\n<div itemscope=\"\" itemtype=\"http://schema.org/EmailMessage\" style=\"display:none\">\n  <div itemprop=\"action\" itemscope=\"\" itemtype=\"http://schema.org/ViewAction\">\n    <link itemprop=\"url\" href=\"http://localhost:3042/t/a-message-for-someone-without-an-account/45/1\">\n    <meta itemprop=\"name\" content=\"Read full topic\">\n  </div>\n</div>\n\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
     }
   ],
   "recorded_from": {
     "case": "821eb02922392708b537a82f2a7b8b8a1f91bde86b607d85852526f0a64b8e9e",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

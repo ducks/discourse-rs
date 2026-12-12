@@ -86,7 +86,7 @@ fn record_invalid(errors: Vec<String>) -> Response {
 }
 
 fn rendered(t: &form_templates::FormTemplate) -> Response {
-    Json(json!({ "form_template": form_templates::serialize(t) })).into_response()
+    Json(json!({ "form_template": form_templates::serialize_admin(t) })).into_response()
 }
 
 /// GET /admin/customize/form-templates(.json)
@@ -103,7 +103,7 @@ pub async fn index(
     let list: Vec<Value> = form_templates::all(&mut conn)
         .await?
         .iter()
-        .map(form_templates::serialize)
+        .map(form_templates::serialize_admin)
         .collect();
     drop(conn);
     if !json_request(&headers, &uri) {
@@ -113,6 +113,15 @@ pub async fn index(
         .await;
     }
     Ok(Json(json!({ "form_templates": list })).into_response())
+}
+
+/// `template_params`' output_template: a Liquid template FormTemplate
+/// parses (OutputRenderer) and validates, which isn't ported.
+fn refuse_output_template(p: &Map<String, Value>) -> Result<(), AppError> {
+    match p.get("output_template") {
+        None | Some(Value::Null) => Ok(()),
+        Some(_) => Err(Unsupported("a form template's output_template (Liquid)").into()),
+    }
 }
 
 /// `params.require(key)` as a string.
@@ -151,6 +160,7 @@ pub async fn create(
     let Some(template) = required(&p, "template")? else {
         return Ok(crate::routes::accounts::param_missing("template"));
     };
+    refuse_output_template(&p)?;
     let errors = form_templates::errors(
         &mut tx,
         &settings,
@@ -240,6 +250,7 @@ async fn preview(
     let Some(template) = required(p, "template")? else {
         return Ok(crate::routes::accounts::param_missing("template"));
     };
+    refuse_output_template(p)?;
     let id = match p
         .get("id")
         .and_then(params::scalar)
@@ -331,8 +342,11 @@ pub async fn update(
             .map(Some)
             .ok_or(Unsupported("a form template param that isn't a string")),
     };
-    let name = s("name")?;
-    let template = s("template")?;
+    refuse_output_template(&p)?;
+    // update!(template_params): only the attributes sent change.
+    let name = s("name")?.or_else(|| (!p.contains_key("name")).then(|| before.name.clone()));
+    let template =
+        s("template")?.or_else(|| (!p.contains_key("template")).then(|| before.template.clone()));
     let errors = form_templates::errors(
         &mut tx,
         &settings,

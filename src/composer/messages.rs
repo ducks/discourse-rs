@@ -124,9 +124,6 @@ impl<'a> Finder<'a> {
             return Ok(None);
         }
         // check_methods, in their definition order.
-        if let Some(m) = self.check_education_message(conn).await? {
-            return Ok(Some(m));
-        }
         if let Some(m) = self.check_new_user_many_replies(conn).await? {
             return Ok(Some(m));
         }
@@ -177,42 +174,6 @@ impl<'a> Finder<'a> {
                 .await?;
         let (topics, posts) = row.unwrap_or_default();
         Ok((i64::from(topics), i64::from(posts)))
-    }
-
-    /// Determines whether to show the user education text
-    pub async fn check_education_message(
-        &self,
-        conn: &mut PgConnection,
-    ) -> Result<Option<Value>, AppError> {
-        if self.topic.as_ref().is_some_and(|t| t.private_message()) {
-            return Ok(None);
-        }
-        let education_key = if self.creating_topic() {
-            "education.new-topic"
-        } else {
-            "education.new-reply"
-        };
-        let (topics, posts) = self.stats(conn).await?;
-        let until = self.settings.get("educate_until_posts")?.to_i();
-        if topics + posts >= until {
-            return Ok(None);
-        }
-        let posts_text = self.t_count("education.until_posts", until, &[]);
-        let title = self.settings.get("title")?.to_s();
-        let text = self.t(
-            education_key,
-            &[
-                ("education_posts_text", &posts_text),
-                ("site_name", &title),
-                ("base_path", self.base_path()),
-            ],
-        );
-        Ok(Some(json!({
-            "id": "education",
-            "templateName": "education",
-            "wait_for_typing": true,
-            "body": self.cook(&text).await?,
-        })))
     }
 
     /// New users have a limited number of replies in a topic

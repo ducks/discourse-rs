@@ -301,7 +301,7 @@ settings:
       hidden: true
       client: true
       upcoming_change:
-        status: "alpha"
+        status: "beta"
         impact: "feature,all_members"
         learn_more_url: "https://meta.discourse.org/t/-/417837"
         allow_enabled_for:
@@ -1552,7 +1552,7 @@ settings:
       client: true
       area: "ai-features/bot"
       upcoming_change:
-        status: "stable"
+        status: "permanent"
         impact: "feature,all_members"
         learn_more_url: "https://meta.discourse.org/t/-/403327"
     ai_discover_enabled:
@@ -1988,6 +1988,7 @@ settings:
     apple_pem:
       default: ''
       textarea: true
+      secret: true
       area: "authenticators"
   
 ---
@@ -2263,6 +2264,7 @@ settings:
       default: 400
     chat_integration_groupme_bot_ids:
       default: ''
+      secret: true
     chat_integration_groupme_instance_names:
       default: ''
   ###########################################
@@ -3043,7 +3045,7 @@ settings:
       client: true
       validator: 'AuthProviderCredentialsValidator'
     patreon_api_version:
-      default: "1"
+      default: "2"
       type: enum
       choices:
         - "1"
@@ -3654,6 +3656,40 @@ settings:
       type: list
       client: false
       default: ""
+  
+---
+plugin: documentation
+enabled_site_setting: documentation_enabled
+settings:
+  documentation:
+    documentation_enabled:
+      default: false
+      client: true
+    documentation_docs_legacy_enabled:
+      default: false
+    documentation_simple_mode:
+      default: false
+      hidden: true
+      client: true
+      upcoming_change:
+        status: "experimental"
+        impact: "other,all_members"
+        learn_more_url: "https://meta.discourse.org/t/-/403366"
+    documentation_index_editor:
+      default: false
+      hidden: true
+      client: true
+      upcoming_change:
+        status: "beta"
+        impact: "feature,admins"
+        learn_more_url: "https://meta.discourse.org/t/-/415945"
+        # The Documentation setup card lets admins enable the plugin.
+        requires_plugin_enabled: false
+        allow_enabled_for:
+          - everyone
+    documentation_homepage:
+      default: ""
+      client: true
   
 ---
 plugin: footnote

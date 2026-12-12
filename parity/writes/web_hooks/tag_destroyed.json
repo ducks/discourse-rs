@@ -2,8 +2,8 @@
   "name": "tag_destroyed",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-08T01:56:28.394653",
-  "transaction_started_at": "2026-12-08T01:56:27.468091",
+  "started_at": "2026-12-11T23:59:05.291792",
+  "transaction_started_at": "2026-12-11T23:59:04.584271",
   "responses": [],
   "changes": {
     "tag_users": {
@@ -13,8 +13,8 @@
           "id": 1,
           "tag_id": 9501,
           "user_id": 3,
-          "created_at": "2026-12-08T01:56:27.468091",
-          "updated_at": "2026-12-08T01:56:27.468091",
+          "created_at": "2026-12-11T23:59:04.584271",
+          "updated_at": "2026-12-11T23:59:04.584271",
           "notification_level": 3
         }
       ],
@@ -28,8 +28,8 @@
           "name": "stale",
           "slug": "",
           "locale": null,
-          "created_at": "2026-12-07T01:56:27.468091",
-          "updated_at": "2026-12-07T01:56:27.468091",
+          "created_at": "2026-12-10T23:59:04.584271",
+          "updated_at": "2026-12-10T23:59:04.584271",
           "description": null,
           "target_tag_id": null,
           "pm_topic_count": 0,
@@ -43,8 +43,8 @@
           "name": "abandoned",
           "slug": "",
           "locale": null,
-          "created_at": "2026-12-07T01:56:27.468091",
-          "updated_at": "2026-12-07T01:56:27.468091",
+          "created_at": "2026-12-10T23:59:04.584271",
+          "updated_at": "2026-12-10T23:59:04.584271",
           "description": null,
           "target_tag_id": null,
           "pm_topic_count": 0,
@@ -63,8 +63,8 @@
           "id": 5,
           "tag_id": 9504,
           "topic_id": 40,
-          "created_at": "2026-12-08T01:56:27.468091",
-          "updated_at": "2026-12-08T01:56:27.468091"
+          "created_at": "2026-12-11T23:59:04.584271",
+          "updated_at": "2026-12-11T23:59:04.584271"
         }
       ],
       "updated": []
@@ -72,7 +72,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 75,
+          "id": 76,
           "email": null,
           "action": 23,
           "context": null,
@@ -82,10 +82,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-08T01:56:28.396722",
+          "created_at": "2026-12-11T23:59:05.294375",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-08T01:56:28.396722",
+          "updated_at": "2026-12-11T23:59:05.294375",
           "category_id": null,
           "custom_type": "deleted_unused_tags",
           "reviewable_id": null,
@@ -100,7 +100,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 75
+    "user_histories": 76
   },
   "settings": {
     "automatically_clean_unused_tags": true
@@ -144,7 +144,7 @@
   ],
   "recorded_from": {
     "case": "495e2e5c188c9f075938201c580c379f9eae052f86568b82749b248f04e79aaa",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

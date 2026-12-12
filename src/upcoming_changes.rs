@@ -391,9 +391,6 @@ pub async fn should_display(
             .fetch_one(&mut *conn)
             .await?
         }
-        "remove_and_replace_uncategorized" => {
-            truthy(settings, "allow_uncategorized_topics") || truthy(settings, name)
-        }
         "enable_local_logins_via_code" => {
             current_value(conn, def).await?
                 || truthy(settings, name)
@@ -678,10 +675,10 @@ mod tests {
         let defs = defs();
         let def = defs.get("remove_and_replace_uncategorized").unwrap();
         let m = metadata(def);
-        assert_eq!(m["status"], "stable");
+        assert_eq!(m["status"], "permanent");
         assert_eq!(m["impact_type"], "other");
         assert_eq!(m["impact_role"], "all_members");
-        assert_eq!(m["allow_enabled_for"], json!(["everyone"]));
+        assert_eq!(m["allow_enabled_for"], Json::Null);
         assert_eq!(
             m["hide_settings"],
             json!(["allow_uncategorized_topics", "suppress_uncategorized_badge"])
@@ -694,7 +691,7 @@ mod tests {
     #[test]
     fn targets_follow_allow_enabled_for() {
         let defs = defs();
-        let limited = defs.get("remove_and_replace_uncategorized").unwrap();
+        let limited = defs.get("boards_enabled").unwrap();
         assert!(target_allowed(limited, "everyone"));
         assert!(target_allowed(limited, "no_one"));
         assert!(!target_allowed(limited, "staff"));
@@ -739,7 +736,7 @@ mod tests {
             std::slice::from_ref(&staff),
             "staff"
         ));
-        let limited = defs.get("remove_and_replace_uncategorized").unwrap();
+        let limited = defs.get("boards_enabled").unwrap();
         assert!(group_scope_allowed(limited, &[], "staff"));
         assert!(!group_scope_allowed(limited, &[staff], "staff"));
         assert!(!staff_and_specific_groups(limited));

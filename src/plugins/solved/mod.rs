@@ -239,7 +239,7 @@ pub async fn allow_accepted_answers(
 }
 
 /// TopicAnswerMixin's keys for a topic in a list: `has_accepted_answer`,
-/// and `can_have_answer` where the category shows an empty box.
+/// and `can_have_answer` (false where the category shows no empty box).
 pub async fn topic_list_keys(
     conn: &mut PgConnection,
     settings: &SiteSettings,
@@ -252,20 +252,20 @@ pub async fn topic_list_keys(
         return Ok(());
     }
     out.insert("has_accepted_answer".into(), json!(answered));
-    if field(conn, fields, topic.category_id, "empty_box_on_unsolved")
+    let empty_box = field(conn, fields, topic.category_id, "empty_box_on_unsolved")
         .await?
         .as_deref()
-        == Some("true")
-    {
-        let can_have = if settings.get("allow_solved_on_all_topics")?.truthy() {
-            true
-        } else if !topic.private_message() && (topic.closed || topic.archived) {
-            false
-        } else {
-            allow_accepted_answers(conn, settings, topic, fields).await?
-        };
-        out.insert("can_have_answer".into(), json!(can_have));
-    }
+        == Some("true");
+    let can_have = if !empty_box {
+        false
+    } else if settings.get("allow_solved_on_all_topics")?.truthy() {
+        true
+    } else if !topic.private_message() && (topic.closed || topic.archived) {
+        false
+    } else {
+        allow_accepted_answers(conn, settings, topic, fields).await?
+    };
+    out.insert("can_have_answer".into(), json!(can_have));
     Ok(())
 }
 

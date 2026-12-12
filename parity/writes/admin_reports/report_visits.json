@@ -63,8 +63,8 @@
       }
     }
   ],
-  "started_at": "2026-12-07T19:59:22.746624",
-  "transaction_started_at": "2026-12-07T19:59:21.493573",
+  "started_at": "2026-12-11T21:47:19.304513",
+  "transaction_started_at": "2026-12-11T21:47:18.220364",
   "responses": [
     {
       "status": 200,
@@ -79,25 +79,7 @@
           "yaxis": "Number of visits",
           "description": "Number of signed-in user visits by device type.",
           "description_link": null,
-          "data": [
-            {
-              "req": "desktop",
-              "label": "Desktop",
-              "color": "#1EB8D1",
-              "data": []
-            },
-            {
-              "req": "mobile",
-              "label": "Mobile",
-              "color": "#9BC53D",
-              "data": [
-                {
-                  "x": "2026-10-28",
-                  "y": 1
-                }
-              ]
-            }
-          ],
+          "data": [],
           "start_date": "2026-09-20T00:00:00Z",
           "end_date": "2026-10-31T23:59:59Z",
           "prev_data": null,
@@ -134,7 +116,7 @@
             "stacked_chart"
           ],
           "icon": "user",
-          "total": "1.0",
+          "total": 0,
           "default_group_by": "weekly"
         }
       }
@@ -259,12 +241,7 @@
           "yaxis": "Number of visits",
           "description": "Number of unique signed-in users who visited using a mobile device.",
           "description_link": null,
-          "data": [
-            {
-              "x": "2026-10-28",
-              "y": 1
-            }
-          ],
+          "data": [],
           "start_date": "2026-09-20T00:00:00Z",
           "end_date": "2026-10-31T23:59:59Z",
           "prev_data": null,
@@ -310,12 +287,7 @@
           "yaxis": "DAU/MAU",
           "description": "The share of monthly active members who returned in the last day. This percentage shows how regularly people come back; also called the community 'stickiness'. Aim for > 20%.",
           "description_link": null,
-          "data": [
-            {
-              "x": "2026-10-28",
-              "y": 14.29
-            }
-          ],
+          "data": [],
           "start_date": "2026-09-20T00:00:00Z",
           "end_date": "2026-10-31T23:59:59Z",
           "prev_data": null,
@@ -405,29 +377,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "jPGp+Pdt0OEj1WsDZHvW96T69Sw=",
-            "created_at": "2026-12-07T19:59:22.10684",
-            "rotated_at": "2026-12-07T19:59:22.103876",
-            "updated_at": "2026-12-07T19:59:22.10684",
+            "auth_token": "5q2HTwG7M3oUCSWwIuWmVH5k2b4=",
+            "created_at": "2026-12-11T21:47:18.581242",
+            "rotated_at": "2026-12-11T21:47:18.58034",
+            "updated_at": "2026-12-11T21:47:18.581242",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "jPGp+Pdt0OEj1WsDZHvW96T69Sw=",
+            "prev_auth_token": "5q2HTwG7M3oUCSWwIuWmVH5k2b4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T19:59:22.756123",
+            "seen_at": "2026-12-11T21:47:19.31096",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "jPGp+Pdt0OEj1WsDZHvW96T69Sw=",
-            "created_at": "2026-12-07T19:59:22.10684",
-            "rotated_at": "2026-12-07T19:59:22.103876",
-            "updated_at": "2026-12-07T19:59:22.10684",
+            "auth_token": "5q2HTwG7M3oUCSWwIuWmVH5k2b4=",
+            "created_at": "2026-12-11T21:47:18.581242",
+            "rotated_at": "2026-12-11T21:47:18.58034",
+            "updated_at": "2026-12-11T21:47:18.581242",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "jPGp+Pdt0OEj1WsDZHvW96T69Sw=",
+            "prev_auth_token": "5q2HTwG7M3oUCSWwIuWmVH5k2b4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -446,7 +418,7 @@
   ],
   "recorded_from": {
     "case": "929b17f9bb0e1753ce6df307f7416a2607c7dc8804a3a00dbf5307502b18d98b",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

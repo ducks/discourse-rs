@@ -2,8 +2,8 @@
   "name": "reindex_category",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-07T22:03:29.694725",
-  "transaction_started_at": "2026-12-07T22:03:28.869315",
+  "started_at": "2026-12-11T23:09:56.911053",
+  "transaction_started_at": "2026-12-11T23:09:56.251475",
   "responses": [],
   "changes": {
     "category_search_data": {
@@ -32,6 +32,42 @@
       "inserted": [],
       "deleted": [],
       "updated": [
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 45,
+            "version": 5,
+            "raw_data": "This topic is deleted and must not appear anywhere.",
+            "search_data": "'anywher':14 'appear':13 'delet':3A,9 'fixtur':2A 'general':5B 'must':11 'pariti':1A 'topic':4A,7",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 45,
+            "version": 0,
+            "raw_data": "This topic is deleted and must not appear anywhere.",
+            "search_data": "'anywher':14 'appear':13 'delet':3A,9 'fixtur':2A 'general':5B 'must':11 'pariti':1A 'topic':4A,7",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 3,
+            "version": 5,
+            "raw_data": "Create topics here that don't fit into any other existing category.",
+            "search_data": "'categori':4A,17 'creat':6 'exist':16 'fit':12 'general':3A,5B 'topic':7",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 3,
+            "version": 5,
+            "raw_data": "Create topics here that don't fit into any other existing category.",
+            "search_data": "'categori':4A,18 'creat':7 'exist':17 'fit':13 'general':3A,5B 'renam':6B 'topic':8",
+            "private_message": false
+          }
+        },
         {
           "before": {
             "locale": "en",
@@ -107,60 +143,6 @@
         {
           "before": {
             "locale": "en",
-            "post_id": 46,
-            "version": 5,
-            "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
-            "search_data": "'archiv':5A,10 'count':20,24 'first':13 'fixtur':2A 'general':6B 'got':15 'guid':8C 'howto':7C 'like':3A,17,19,23 'op':22 'pariti':1A 'post':14 'topic':11 'whose':12",
-            "private_message": false
-          },
-          "after": {
-            "locale": "en",
-            "post_id": 46,
-            "version": 5,
-            "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
-            "search_data": "'archiv':5A,11 'count':21,25 'first':14 'fixtur':2A 'general':6B 'got':16 'guid':9C 'howto':8C 'like':3A,18,20,24 'op':23 'pariti':1A 'post':15 'renam':7B 'topic':12 'whose':13",
-            "private_message": false
-          }
-        },
-        {
-          "before": {
-            "locale": "en",
-            "post_id": 45,
-            "version": 5,
-            "raw_data": "This topic is deleted and must not appear anywhere.",
-            "search_data": "'anywher':14 'appear':13 'delet':3A,9 'fixtur':2A 'general':5B 'must':11 'pariti':1A 'topic':4A,7",
-            "private_message": false
-          },
-          "after": {
-            "locale": "en",
-            "post_id": 45,
-            "version": 0,
-            "raw_data": "This topic is deleted and must not appear anywhere.",
-            "search_data": "'anywher':14 'appear':13 'delet':3A,9 'fixtur':2A 'general':5B 'must':11 'pariti':1A 'topic':4A,7",
-            "private_message": false
-          }
-        },
-        {
-          "before": {
-            "locale": "en",
-            "post_id": 3,
-            "version": 5,
-            "raw_data": "Create topics here that don't fit into any other existing category.",
-            "search_data": "'categori':4A,17 'creat':6 'exist':16 'fit':12 'general':3A,5B 'topic':7",
-            "private_message": false
-          },
-          "after": {
-            "locale": "en",
-            "post_id": 3,
-            "version": 5,
-            "raw_data": "Create topics here that don't fit into any other existing category.",
-            "search_data": "'categori':4A,18 'creat':7 'exist':17 'fit':13 'general':3A,5B 'renam':6B 'topic':8",
-            "private_message": false
-          }
-        },
-        {
-          "before": {
-            "locale": "en",
             "post_id": 6,
             "version": 5,
             "raw_data": "We are so glad you joined us. Here are some things you can do to get started: :speaking_head: Introduce yourself by adding your picture and information about yourself and your interests to /my/preferences/account your profile . What is one thing you'd like to be asked about? :open_book: Get to know the community by /latest browsing discussions that are already happening here. When you find a post interesting, informative, or entertaining, use the :heart: to show your appreciation or support! :handshake: Contribute by commenting, sharing your own perspective, asking questions, or offering feedback in the discussion. Before replying or starting new topics, please review the /faq Community Guidelines . If you need help or have a suggestion, feel free to ask in /c/site-feedback/2 #square-full Site Feedback or /about contact the admins .",
@@ -191,6 +173,24 @@
             "version": 5,
             "raw_data": "This topic is unlisted and must not appear in latest for anonymous users.",
             "search_data": "'anonym':18 'appear':14 'fixtur':2A 'general':5B 'latest':16 'must':12 'pariti':1A 'renam':6B 'topic':4A,8 'unlist':3A,10 'user':19",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 46,
+            "version": 5,
+            "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
+            "search_data": "'archiv':5A,10 'count':20,24 'first':13 'fixtur':2A 'general':6B 'got':15 'guid':8C 'howto':7C 'like':3A,17,19,23 'op':22 'pariti':1A 'post':14 'topic':11 'whose':12",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 46,
+            "version": 5,
+            "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
+            "search_data": "'archiv':5A,11 'count':21,25 'first':14 'fixtur':2A 'general':6B 'got':16 'guid':9C 'howto':8C 'like':3A,18,20,24 'op':23 'pariti':1A 'post':15 'renam':7B 'topic':12 'whose':13",
             "private_message": false
           }
         },
@@ -230,7 +230,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "1eeffbee1400f987203be5e83b788f8ac034bb705274d3dcb3d3d151b4cb918e",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }

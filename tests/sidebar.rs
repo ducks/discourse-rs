@@ -154,14 +154,14 @@ async fn settings_shape_the_sidebar() {
     assert!(sub_general < site_feedback);
     assert!(!html.contains(r#"<li class="sidebar-section-link-wrapper" data-category-id="4""#));
 
-    // Directory links follow their settings; FAQ stays FAQ unless renamed.
+    // Directory links follow their settings; FAQ reads Guidelines, the rename
+    // being permanent (d2a87344d83).
     set_setting(&db.pool, "enable_user_directory", BOOL, "f").await;
     set_setting(&db.pool, "enable_badges", BOOL, "f").await;
-    set_setting(&db.pool, "rename_faq_to_guidelines", BOOL, "f").await;
     let (_, html) = get(&db.pool, "/latest").await;
     assert!(!html.contains(r#"data-list-item-name="users""#));
     assert!(!html.contains(r#"data-list-item-name="badges""#));
-    assert!(html.contains(r#"data-link-name="faq" href="/faq""#));
+    assert!(html.contains(r#"data-link-name="guidelines" href="/guidelines""#));
 
     // No tags section without tagging.
     set_setting(&db.pool, "tagging_enabled", BOOL, "f").await;

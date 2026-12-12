@@ -36,7 +36,8 @@
 #      after records against that seed.
 #   4. Every recorder (RECORDERS below; a scripts/record-* missing from it
 #      is reported). A failure is logged and the run goes on.
-#   5. scripts/record-writes once per parity/writes area, so a case that
+#   5. scripts/reset-reference (the recorders leave state behind), then
+#      scripts/record-writes once per parity/writes area, so a case that
 #      raises on Rails loses only its area's run. The raising case is the
 #      first one the run selected and did not print; the area is retried
 #      without it, and the dropped cases are listed in the summary.
@@ -45,7 +46,7 @@
 #      cases that raised, files changed.
 #
 # Before running it, the reference agent (by hand; the last one was
-# rs-parity-20261130, see parity/environment):
+# rs-parity-20261211, see parity/environment):
 #
 #   1. Stop the previous reference agent: the recordings' DISCOURSE_PORT is
 #      host port 3042 and only one agent can hold it. Keep it until the
@@ -54,7 +55,9 @@
 #      port rs-parity-YYYYMMDD`). If dv will not give it 3042 (a stopped
 #      agent still claims it), create the container with `docker run` from
 #      dv's image publishing 3042, as was done for rs-parity-20261115.
-#   3. In it, check out the commit to vendor detached (Discourse.git_branch
+#   3. In it, `git fetch --tags origin` (dv's image has stale tags, and
+#      the admin dashboard's installed_describe records `git describe`),
+#      check out the commit to vendor detached (Discourse.git_branch
 #      is then "unknown", as recorded), `bundle install`, `pnpm install`,
 #      `bin/rails db:migrate`. Stop the rails service first (`sv down
 #      rails` as root): while a new gem is missing it restarts in a loop,
@@ -63,7 +66,11 @@
 #   4. Before Rails starts again, `pg_dump -Fc -f /tmp/dev.dump
 #      discourse_development` in the agent, and keep the dump: it is the
 #      migrated state every build of the reference starts from.
-#   5. `scripts/build-reference <agent> /tmp/dev.dump`: it recreates
+#   5. `scripts/build-reference <agent> /tmp/dev.dump`, after vendoring
+#      the commit (`scripts/vendor-discourse <checkout> <commit>`, with
+#      DISCOURSE_EMOJIS_DIST copied from the agent as step 2 below does;
+#      build-reference checks vendor/discourse is at the agent's commit,
+#      and this script vendors it again in step 2): it recreates
 #      discourse_development with the en_US.UTF-8 collation (dv's
 #      PostgreSQL 18 images use the builtin C.UTF-8) from the dump, runs
 #      the scheduler's first run (scripts/fixtures/first_pass.rb) and the
@@ -293,6 +300,11 @@ done
 # 5. The write cases, an area per run.
 echo
 [ "$dry" -eq 1 ] && echo "write cases, one scripts/record-writes run per area:"
+# The recorders leave state behind (Upload#fix_dimensions! saved the seeded
+# logos' sizes, so admin_config/logo_update recorded no uploads change).
+# Not resumable, as before the recorders.
+rm -f "$log/reset-before-writes.ok"
+step reset-before-writes scripts/reset-reference "$agent" || die "reset-reference failed"
 
 # Lines of the log printing `<area>/<name>: asked` (selected) give the
 # order; record_writes.rb prints `<name>: <statuses>...` after each case.

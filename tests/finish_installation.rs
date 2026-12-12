@@ -144,7 +144,7 @@ async fn setup_loads_an_empty_database_once() {
             "SELECT string_agg(name, ',' ORDER BY id) FROM categories"
         )
         .await,
-        "Uncategorized,Site Feedback,Staff,General"
+        "Site Feedback,Staff,General"
     );
     assert_eq!(
         scalar(&mut conn, "SELECT count(*)::text FROM topics").await,

@@ -7,8 +7,8 @@
       "path": "/site.json"
     }
   ],
-  "started_at": "2026-12-07T20:06:14.077565",
-  "transaction_started_at": "2026-12-07T20:06:13.028481",
+  "started_at": "2026-12-11T21:53:24.844119",
+  "transaction_started_at": "2026-12-11T21:53:24.001124",
   "responses": [
     {
       "status": 200,
@@ -654,7 +654,8 @@
               "notify_on_staff_accept_solved": null,
               "empty_box_on_unsolved": null,
               "enable_shared_issues": null,
-              "enable_topic_voting": null
+              "enable_topic_voting": null,
+              "doc_categories_documentation": null
             },
             "allow_global_tags": false,
             "read_only_banner": null,
@@ -724,6 +725,7 @@
               "empty_box_on_unsolved": null,
               "enable_shared_issues": null,
               "enable_topic_voting": null,
+              "doc_categories_documentation": null,
               "has_chat_enabled": true
             },
             "allow_global_tags": false,
@@ -795,7 +797,8 @@
               "notify_on_staff_accept_solved": null,
               "empty_box_on_unsolved": null,
               "enable_shared_issues": null,
-              "enable_topic_voting": null
+              "enable_topic_voting": null,
+              "doc_categories_documentation": null
             },
             "allow_global_tags": false,
             "read_only_banner": null,
@@ -845,7 +848,9 @@
               "text-post-process",
               "upload-protocol",
               "watched-words",
-              "chat-html-inline"
+              "chat-html-inline",
+              "discourse-math",
+              "math"
             ],
             "limited_pretty_text_markdown_rules": [
               "autolink",
@@ -906,7 +911,8 @@
           "enable_main_outlet_grid_layout_change",
           "enable_new_checkbox_style",
           "floating_dismiss_topics_on_mobile",
-          "modernize_foundation_theme"
+          "modernize_foundation_theme",
+          "user_profile_redesign"
         ],
         "access_control": {
           "mandatory_acl": {
@@ -976,29 +982,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "7NOgQyzZWJFSnSTjPm76e22yHp0=",
-            "created_at": "2026-12-07T20:06:13.385851",
-            "rotated_at": "2026-12-07T20:06:13.384757",
-            "updated_at": "2026-12-07T20:06:13.385851",
+            "auth_token": "1ZdQvEwioExyMQ8PWngeEFZ9G3M=",
+            "created_at": "2026-12-11T21:53:24.335566",
+            "rotated_at": "2026-12-11T21:53:24.334577",
+            "updated_at": "2026-12-11T21:53:24.335566",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "7NOgQyzZWJFSnSTjPm76e22yHp0=",
+            "prev_auth_token": "1ZdQvEwioExyMQ8PWngeEFZ9G3M=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-07T20:06:14.085787",
+            "seen_at": "2026-12-11T21:53:24.850452",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "7NOgQyzZWJFSnSTjPm76e22yHp0=",
-            "created_at": "2026-12-07T20:06:13.385851",
-            "rotated_at": "2026-12-07T20:06:13.384757",
-            "updated_at": "2026-12-07T20:06:13.385851",
+            "auth_token": "1ZdQvEwioExyMQ8PWngeEFZ9G3M=",
+            "created_at": "2026-12-11T21:53:24.335566",
+            "rotated_at": "2026-12-11T21:53:24.334577",
+            "updated_at": "2026-12-11T21:53:24.335566",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "7NOgQyzZWJFSnSTjPm76e22yHp0=",
+            "prev_auth_token": "1ZdQvEwioExyMQ8PWngeEFZ9G3M=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1014,7 +1020,7 @@
   },
   "recorded_from": {
     "case": "177ad026560237a3edc7dd8ae801bf5ddc9db864b13b3084e741d4f4dc136111",
-    "seed": "f0b690287adb3f83a6b2e9b0c06e04643afe092fe8dad727d86fc70ecedca460",
-    "discourse": "47fd0174223cfdbc256f119aecc260957e3a3390"
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
   }
 }
