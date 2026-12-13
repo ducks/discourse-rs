@@ -429,9 +429,11 @@ pub async fn post_user(
 }
 
 /// PUT /u/:username/*rest: only preferences/badge_title has a PUT.
+#[allow(clippy::too_many_arguments)]
 pub async fn put_user_tail(
     state: State<AppState>,
     guardian: AuthGuardian,
+    incoming: axum::Extension<crate::session::current::Incoming>,
     Path((username, rest)): Path<(String, String)>,
     headers: HeaderMap,
     super::search::Peer(peer): super::search::Peer,
@@ -460,7 +462,7 @@ pub async fn put_user_tail(
         }
         "remove-password" | "remove-password.json" => {
             super::user_security::remove_password(
-                state.0, guardian.0, username, headers, peer, uri, body,
+                state.0, guardian.0, incoming.0, username, headers, peer, uri, body,
             )
             .await
         }

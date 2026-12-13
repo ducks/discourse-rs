@@ -18,6 +18,16 @@ function resetTokens(id) {
   return sql("SELECT COUNT(*) FROM email_tokens WHERE user_id = :'p1' AND scope = 2 AND NOT expired", id)[0][0];
 }
 
+// A login younger than five minutes is trusted for the security actions
+// (Auth::SessionConfirmation): the member's spent, so managing second
+// factors asks them to confirm the session.
+function spendFreshLogin(id) {
+  sql(
+    "DELETE FROM discourse_rs.server_sessions WHERE key LIKE '%fresh-login-session' AND value->>0 = :'p1'",
+    String(id),
+  );
+}
+
 async function opened(modal) {
   await expect(modal).toBeVisible();
   await expect(modal).not.toHaveClass(/is-animating/);
@@ -76,6 +86,7 @@ test("ConfirmSession's forgot password link closes the dialog for the modal", as
   const email = `${m.name}@example.com`;
   sql("UPDATE users SET moderator = TRUE WHERE id = :'p1'", m.id);
   await login(context, m.name);
+  spendFreshLogin(m.id);
   await page.goto(`/u/${m.name}/preferences/security`);
   // Managing second factors asks an unconfirmed session to confirm.
   await page.locator(".pref-second-factor .btn-second-factor").click();
@@ -97,6 +108,7 @@ test("ConfirmSession's forgot password link closes the dialog for the modal", as
 test("ConfirmSession's forgot password link shows a member the refusal of their username", async ({ page, context }) => {
   const m = member();
   await login(context, m.name);
+  spendFreshLogin(m.id);
   await page.goto(`/u/${m.name}/preferences/security`);
   await page.locator(".pref-second-factor .btn-second-factor").click();
   const dialog = page.locator(".dialog-container");
@@ -104,6 +116,41 @@ test("ConfirmSession's forgot password link shows a member the refusal of their 
   await expect(dialog.locator(".alert-error")).toHaveText("You supplied invalid parameters to the request: login");
   await expect(page.locator(".d-modal.forgot-password-modal")).toHaveCount(0);
   expect(resetCodes(`${m.name}@example.com`)).toBe("0");
+});
+
+test("a fresh login manages second factors without confirming the session", async ({ page, context }) => {
+  const m = member();
+  await login(context, m.name);
+  await page.goto(`/u/${m.name}/preferences/security`);
+  await page.locator(".pref-second-factor .btn-second-factor").click();
+  await expect(page).toHaveURL(new RegExp(`/u/${m.name}/preferences/second-factor$`));
+});
+
+test("ConfirmSession confirms with a code emailed to the member", async ({ page, context }) => {
+  const m = member();
+  const email = `${m.name}@example.com`;
+  await login(context, m.name);
+  spendFreshLogin(m.id);
+  await page.goto(`/u/${m.name}/preferences/security`);
+  await page.locator(".pref-second-factor .btn-second-factor").click();
+  const dialog = page.locator(".dialog-container .confirm-session");
+  await expect(dialog).toBeVisible();
+  // A password too, so the code is the other way: not the primary button.
+  const ask = dialog.locator(".confirm-session__email-code .btn");
+  await expect(ask).toHaveClass(/btn-default/);
+  await expect(ask).toHaveText("Confirm with email code");
+
+  await ask.click();
+  await expect(dialog.locator(".confirm-session__code-instructions")).toContainText(email);
+  await expect(dialog.locator(".confirm-session__resend-code")).toBeDisabled();
+  await expect(dialog.locator(".confirm-session__another-method")).toBeVisible();
+  const wrong = codeFor(email) === "000000" ? "111111" : "000000";
+  await dialog.locator(".d-otp-input").fill(wrong);
+  await expect(page.locator(".dialog-container .alert-error")).toHaveText(
+    "That code is incorrect or has expired. Request a new code and try again.",
+  );
+  await page.locator(".dialog-container .confirm-session .d-otp-input").fill(codeFor(email));
+  await expect(page).toHaveURL(new RegExp(`/u/${m.name}/preferences/second-factor$`));
 });
 
 test("the account preferences' avatar selector saves the system avatar", async ({ page, context }) => {

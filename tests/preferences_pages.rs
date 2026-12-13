@@ -276,7 +276,7 @@ async fn the_saved_text_size_sizes_every_page() {
 
 #[tokio::test]
 async fn the_routes_ember_redirects_go_where_it_does() {
-    let (_db, mut user1) = client("user1").await;
+    let (db, mut user1) = client("user1").await;
     let index = user1.page("/u/user1/preferences").await;
     assert_eq!(index.status, StatusCode::FOUND);
     assert!(
@@ -303,7 +303,16 @@ async fn the_routes_ember_redirects_go_where_it_does() {
     let unknown = user1.page("/u/user1/preferences/username").await;
     assert_eq!(unknown.status, StatusCode::OK);
     assert!(unknown.html.contains("page-not-found"));
-    // The second factor page wants a trusted session.
+    // The second factor page wants a trusted session: a fresh login is,
+    // for five minutes.
+    assert_eq!(
+        user1
+            .page("/u/user1/preferences/second-factor")
+            .await
+            .status,
+        StatusCode::OK
+    );
+    spend_fresh_login(&db).await;
     let second_factor = user1.page("/u/user1/preferences/second-factor").await;
     assert_eq!(second_factor.status, StatusCode::FOUND);
     assert!(
@@ -372,9 +381,23 @@ async fn the_security_apps_calendar_and_chat_tabs_draw() {
 
 #[tokio::test]
 async fn a_confirmed_session_opens_the_second_factor_page() {
-    let (_db, mut user1) = client("user1").await;
+    let (db, mut user1) = client("user1").await;
     let trusted = user1.send(Method::GET, "/u/trusted-session.json", "").await;
-    assert_eq!(trusted, "{\"failed\":\"FAILED\"}");
+    assert_eq!(trusted, "{\"success\":\"OK\"}", "a fresh login");
+    spend_fresh_login(&db).await;
+    let trusted = user1.send(Method::GET, "/u/trusted-session.json", "").await;
+    assert_eq!(
+        serde_json::from_str::<serde_json::Value>(&trusted).unwrap(),
+        serde_json::json!({
+            "failed": "FAILED",
+            "methods": {
+                "password": true,
+                "passkey": false,
+                "email_code": true,
+                "external_providers": [],
+            },
+        })
+    );
     let confirmed = user1
         .send(Method::POST, "/u/confirm-session.json", "password=password")
         .await;
@@ -414,6 +437,14 @@ async fn a_confirmed_session_opens_the_second_factor_page() {
     );
 }
 
+/// The login's five minutes of trust spent: the session needs confirming.
+async fn spend_fresh_login(db: &TestDb) {
+    sqlx::query("DELETE FROM discourse_rs.server_sessions WHERE key LIKE '%fresh-login-session'")
+        .execute(&db.pool)
+        .await
+        .unwrap();
+}
+
 async fn enforce(db: &TestDb, value: &str) {
     sqlx::query(
         "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) \
@@ -436,6 +467,7 @@ async fn enforced_second_factors_send_members_without_one_to_add_one() {
         Some("http://test.localhost/u/user1/preferences/second-factor")
     );
     // Not the page itself, and not JSON.
+    spend_fresh_login(&db).await;
     let page = user1.page("/u/user1/preferences/second-factor").await;
     // (Its own redirect, for an unconfirmed session, is the security tab.)
     assert_eq!(

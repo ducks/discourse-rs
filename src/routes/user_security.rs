@@ -1,5 +1,7 @@
 //! The preferences security endpoints: UsersController#trusted_session,
-//! #confirm_session (a password; a passkey is 155's), #list_second_factors
+//! #confirm_session (a password, a passkey or an emailed code, with
+//! #send_confirm_session_email_code and the second factor after a code,
+//! #complete_confirm_session_second_factor), #list_second_factors
 //! (the second factor page's lists; adding, editing and removing them is
 //! 155's), #remove_password and #revoke_auth_token, and
 //! CalendarSubscriptionsController (the calendar tab's private feed URLs).
@@ -14,9 +16,10 @@ use sqlx::PgConnection;
 
 use super::search::Peer;
 use super::session::{bad_csrf, csrf_ok};
+use crate::auth::session_confirmation::{self as confirmation, Current};
 use crate::params;
 use crate::rate_limiter::{LimitUser, RateLimiter};
-use crate::session::current::AuthGuardian;
+use crate::session::current::{AuthGuardian, Incoming};
 use crate::session::forum::load_forum_session;
 use crate::site_settings::SiteSettings;
 use crate::topic_list::time_json;
@@ -32,85 +35,256 @@ fn success() -> Response {
     Json(json!({ "success": "OK" })).into_response()
 }
 
-fn failed() -> Response {
-    Json(json!({ "failed": "FAILED" })).into_response()
-}
-
 /// `enable_discourse_connect || !enable_local_logins`: the session
-/// confirmation and second factor endpoints are not found.
+/// confirmation endpoints are not found.
 fn local_logins_off(s: &SiteSettings) -> Result<bool, AppError> {
     Ok(s.get("enable_discourse_connect")?.truthy() || !s.get("enable_local_logins")?.truthy())
 }
 
-fn confirmed_key(user_id: i32) -> String {
-    format!("confirmed-session-{user_id}")
+/// `second_factor_management_enabled?`
+fn second_factor_management_enabled(s: &SiteSettings) -> Result<bool, AppError> {
+    Ok(!s.get("enable_discourse_connect")?.truthy()
+        && (s.get("enable_local_logins")?.truthy()
+            || s.get("enforce_second_factor_on_external_auth")?.truthy()))
 }
 
-/// `session_is_trusted?`: the server session confirmed for the user, or
-/// the user created in the last five minutes (user_just_created).
+/// `CONFIRM_SESSION_EMAIL_CODE_SECOND_FACTOR_FLOW`
+const EMAIL_CODE_SECOND_FACTOR_FLOW: &str = "confirm_session_email_code";
+
+/// The request's user for the confirmation checks.
+async fn current(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    incoming: &Incoming,
+    headers: &HeaderMap,
+) -> Result<Option<Current>, AppError> {
+    Current::load(conn, settings, incoming, headers).await
+}
+
+/// `session_is_trusted?`: confirmed for this browser's token, or a login
+/// on it younger than five minutes. Never for an anonymous shadow, an
+/// impersonation, an API key or a DiscourseConnect site.
 pub async fn session_is_trusted(
     conn: &mut PgConnection,
+    settings: &SiteSettings,
+    current: Option<&Current>,
     session_id: &str,
-    user_id: i32,
-) -> Result<bool, sqlx::Error> {
-    let confirmed = crate::session::server::get(conn, session_id, &confirmed_key(user_id)).await?;
-    if confirmed.as_ref().and_then(Value::as_str) == Some("true") {
+) -> Result<bool, AppError> {
+    let Some(current) = current.filter(|c| !c.refused()) else {
+        return Ok(false);
+    };
+    if settings.get("enable_discourse_connect")?.truthy() {
+        return Ok(false);
+    }
+    let local = settings.get("enable_local_logins")?.truthy();
+    if confirmation::confirmed(&mut *conn, session_id, current, local).await? {
         return Ok(true);
     }
-    sqlx::query_scalar("SELECT created_at > now() - interval '5 minutes' FROM users WHERE id = $1")
-        .bind(user_id)
-        .fetch_optional(conn)
-        .await
-        .map(|v| v.unwrap_or(false))
+    Ok(confirmation::fresh_login(conn, session_id, current).await?)
 }
 
-/// GET /u/trusted-session(.json)
+/// `session_is_trusted?` for a request, from its session layer state.
+pub async fn request_is_trusted(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    incoming: &Incoming,
+    headers: &HeaderMap,
+    session_id: &str,
+) -> Result<bool, AppError> {
+    let current = current(&mut *conn, settings, incoming, headers).await?;
+    session_is_trusted(conn, settings, current.as_ref(), session_id).await
+}
+
+/// `email_code_confirmation_allowed?`
+async fn email_code_allowed(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    current: Option<&Current>,
+) -> Result<bool, AppError> {
+    let Some(current) = current else {
+        return Ok(false);
+    };
+    if settings.get("enable_discourse_connect")?.truthy()
+        || !settings.get("enable_local_logins")?.truthy()
+        || !settings.get("enable_local_logins_via_email")?.truthy()
+    {
+        return Ok(false);
+    }
+    let active: bool = sqlx::query_scalar("SELECT active FROM users WHERE id = $1")
+        .bind(current.user_id)
+        .fetch_one(&mut *conn)
+        .await?;
+    Ok(active && crate::groups::manager::email_confirmed(conn, current.user_id).await?)
+}
+
+/// `params.key?(:webauthn_supported) ? params[:webauthn_supported].to_s
+/// == "true" : true`
+fn webauthn_supported(p: &Map<String, Value>) -> bool {
+    match p.get("webauthn_supported") {
+        None => true,
+        Some(v) => params::scalar(v).as_deref() == Some("true"),
+    }
+}
+
+/// `confirm_session_methods(webauthn_supported:)`: how this user may
+/// confirm the session.
+async fn confirm_session_methods(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    current: Option<&Current>,
+    webauthn_supported: bool,
+) -> Result<Value, AppError> {
+    let none = json!({
+        "password": false,
+        "passkey": false,
+        "email_code": false,
+        "external_providers": [],
+    });
+    let Some(c) = current.filter(|c| !c.refused()) else {
+        return Ok(none);
+    };
+    if settings.get("enable_discourse_connect")?.truthy() {
+        return Ok(none);
+    }
+    let local = settings.get("enable_local_logins")?.truthy();
+    let (has_password, has_passkey): (bool, bool) = sqlx::query_as(
+        "SELECT EXISTS (SELECT 1 FROM user_passwords WHERE user_id = $1), \
+                EXISTS (SELECT 1 FROM user_security_keys WHERE user_id = $1 AND factor_type = 1)",
+    )
+    .bind(c.user_id)
+    .fetch_one(&mut *conn)
+    .await?;
+    let passkey =
+        local && webauthn_supported && settings.get("enable_passkeys")?.truthy() && has_passkey;
+    Ok(json!({
+        "password": local && has_password,
+        "passkey": passkey,
+        "email_code": email_code_allowed(&mut *conn, settings, Some(c)).await?,
+        "external_providers":
+            confirmation::connected_external_providers(conn, settings, Some(c)).await?,
+    }))
+}
+
+/// `any_confirm_session_method?(methods)`
+fn any_method(methods: &Value) -> bool {
+    methods["password"] == true
+        || methods["passkey"] == true
+        || methods["email_code"] == true
+        || methods["external_providers"]
+            .as_array()
+            .is_some_and(|a| !a.is_empty())
+}
+
+/// `second_factor_management_access(webauthn_supported:)`
+enum Access {
+    Denied,
+    Allowed,
+    /// With the methods that would confirm it.
+    ConfirmationRequired(Value),
+    ExternalLoginRequired,
+}
+
+async fn second_factor_management_access(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    current: Option<&Current>,
+    session_id: &str,
+    webauthn_supported: bool,
+) -> Result<Access, AppError> {
+    if current.is_none_or(Current::refused) || settings.get("enable_discourse_connect")?.truthy() {
+        return Ok(Access::Denied);
+    }
+    if session_is_trusted(&mut *conn, settings, current, session_id).await? {
+        return Ok(Access::Allowed);
+    }
+    let methods = confirm_session_methods(conn, settings, current, webauthn_supported).await?;
+    Ok(if any_method(&methods) {
+        Access::ConfirmationRequired(methods)
+    } else {
+        Access::ExternalLoginRequired
+    })
+}
+
+/// `check_second_factor_management_session`: a refusal for an
+/// untrusted session, else None.
+async fn check_second_factor_management_session(
+    state: &AppState,
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    current: Option<&Current>,
+    session_id: &str,
+) -> Result<Option<Response>, AppError> {
+    if !second_factor_management_enabled(settings)? {
+        return Ok(Some(super::topics::not_found_response(state)));
+    }
+    Ok(
+        match second_factor_management_access(conn, settings, current, session_id, true).await? {
+            Access::Allowed => None,
+            Access::ExternalLoginRequired => Some(
+                (
+                    StatusCode::FORBIDDEN,
+                    Json(json!({
+                        "errors": [state
+                            .i18n
+                            .t("login.second_factor_external_login_required")
+                            .unwrap_or_default()],
+                        "error_type": "second_factor_external_login_required",
+                    })),
+                )
+                    .into_response(),
+            ),
+            Access::Denied | Access::ConfirmationRequired(_) => {
+                Some(super::search::invalid_access(state))
+            }
+        },
+    )
+}
+
+/// GET /u/trusted-session(.json): success, or failed with the methods
+/// that would confirm the session.
 pub async fn trusted_session(
     State(state): State<AppState>,
-    AuthGuardian(guardian): AuthGuardian,
+    axum::Extension(incoming): axum::Extension<Incoming>,
     headers: HeaderMap,
     uri: Uri,
 ) -> Result<Response, AppError> {
     if !super::session::is_xhr_or_json(&headers, uri.path()) {
         return Ok(super::session::render_empty());
     }
-    let Some(user_id) = guardian.user_id() else {
+    if incoming.guardian.user_id().is_none() {
         return Ok(super::login_required::not_logged_in(&state));
-    };
+    }
+    let p = params::parse(uri.query(), &headers, &[]);
     let mut conn = state.pool.acquire().await?;
     let settings =
         SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
+    let current = current(&mut conn, &settings, &incoming, &headers).await?;
     let mut session = load_forum_session(&state, &headers);
     let session_id = session.server_session_id();
-    let trusted = session_is_trusted(&mut conn, &session_id, user_id).await?;
+    let body = if session_is_trusted(&mut conn, &settings, current.as_ref(), &session_id).await? {
+        json!({ "success": "OK" })
+    } else {
+        let methods = confirm_session_methods(
+            &mut conn,
+            &settings,
+            current.as_ref(),
+            webauthn_supported(&p),
+        )
+        .await?;
+        json!({ "failed": "FAILED", "methods": methods })
+    };
     let cookie = session.set_cookie(&state, &settings)?;
-    super::accounts::with_session_cookie(if trusted { success() } else { failed() }, cookie)
+    super::accounts::with_session_cookie(Json(body).into_response(), cookie)
 }
 
-/// POST /u/confirm-session(.json)
-pub async fn confirm_session(
-    State(state): State<AppState>,
-    AuthGuardian(guardian): AuthGuardian,
-    Peer(peer): Peer,
-    headers: HeaderMap,
-    uri: Uri,
-    body: Bytes,
-) -> Result<Response, AppError> {
-    let p = params::parse(uri.query(), &headers, &body);
-    if !csrf_ok(&state, &headers, &form_pairs(&p), uri.path(), "POST") {
-        return Ok(bad_csrf());
-    }
-    let Some(user) = guardian.user() else {
-        return Ok(super::login_required::not_logged_in(&state));
-    };
-    let mut conn = state.pool.acquire().await?;
-    let settings =
-        SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
-    if local_logins_off(&settings)? {
-        return Ok(super::topics::not_found_response(&state));
-    }
-    let ip = crate::remote_ip::remote_ip(&headers, peer)?;
-    if let Err(refused) = crate::rate_limiter::perform_each(
+/// The `login-hr-<ip>` and `login-min-<ip>` limits confirm_server_session
+/// counts.
+async fn login_limits(
+    state: &AppState,
+    settings: &SiteSettings,
+    ip: &str,
+) -> Result<Option<Response>, AppError> {
+    let refused = crate::rate_limiter::perform_each(
         &state.pool,
         state.config.rate_limits,
         [
@@ -128,46 +302,130 @@ pub async fn confirm_session(
             ),
         ],
     )
-    .await?
+    .await?;
+    Ok(refused.err().map(|r| r.into_response(&state.i18n)))
+}
+
+/// `confirm_session_origin`: a path on this site to come back to after
+/// the second factor, else the root.
+fn confirm_session_origin(state: &AppState, raw: Option<&str>) -> String {
+    let base = state.config.globals.relative_url_root();
+    let raw = raw.map(str::trim).unwrap_or_default();
+    if !raw.is_empty()
+        && let Some(uri) = crate::wildcard_url::parse(raw)
+        && valid_confirm_session_origin(base, &uri)
     {
-        return Ok(refused.into_response(&state.i18n));
+        let mut origin = uri.path.clone();
+        if let Some(q) = &uri.query {
+            origin.push('?');
+            origin.push_str(q);
+        }
+        return origin;
     }
-    let password = params::string(&p, "password").filter(|v| !v.trim().is_empty());
+    format!("{base}/")
+}
+
+/// `valid_confirm_session_origin?(uri)`: a relative path under the base,
+/// not a login, auth or second factor one.
+fn valid_confirm_session_origin(base: &str, uri: &crate::wildcard_url::Uri) -> bool {
+    if !uri.scheme.is_empty() || uri.host.as_deref().is_some_and(|h| !h.is_empty()) {
+        return false;
+    }
+    let path = uri.path.as_str();
+    if !path.starts_with('/') || path.starts_with("//") || path.contains('\\') {
+        return false;
+    }
+    if !base.is_empty() && path != base && !path.starts_with(&format!("{base}/")) {
+        return false;
+    }
+    !(path.starts_with(&format!("{base}/auth/"))
+        || path.starts_with(&format!("{base}/login"))
+        || path.starts_with(&format!("{base}/session/2fa")))
+}
+
+/// POST /u/confirm-session(.json): a password, a passkey or the emailed
+/// code confirms the session for this browser's token. A code for a user
+/// with a second factor goes on to /session/2fa first.
+#[allow(clippy::too_many_arguments)]
+pub async fn confirm_session(
+    State(state): State<AppState>,
+    axum::Extension(incoming): axum::Extension<Incoming>,
+    Peer(peer): Peer,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    let p = params::parse(uri.query(), &headers, &body);
+    if !csrf_ok(&state, &headers, &form_pairs(&p), uri.path(), "POST") {
+        return Ok(bad_csrf());
+    }
+    if incoming.guardian.user_id().is_none() {
+        return Ok(super::login_required::not_logged_in(&state));
+    }
+    let mut conn = state.pool.acquire().await?;
+    let settings =
+        SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
+    if local_logins_off(&settings)? {
+        return Ok(super::topics::not_found_response(&state));
+    }
+    let Some(current) = current(&mut conn, &settings, &incoming, &headers)
+        .await?
+        .filter(|c| !c.refused())
+    else {
+        return Ok(super::search::invalid_access(&state));
+    };
+    let ip = crate::remote_ip::remote_ip(&headers, peer)?;
+    if let Some(refused) = login_limits(&state, &settings, &ip).await? {
+        return Ok(refused);
+    }
+    let present = |key: &str| params::string(&p, key).filter(|v| !v.trim().is_empty());
+    let password = present("password");
+    let email_code = present("email_code");
     let credential = p.get("publicKeyCredential").is_some_and(|v| match v {
         Value::String(s) => !s.trim().is_empty(),
         Value::Null => false,
         _ => true,
     });
-    if password.is_none() && !credential {
+    if password.is_none() && !credential && email_code.is_none() {
         return Ok(super::search::invalid_parameters(
             &state,
-            "Missing password or passkey",
+            "Missing password, passkey, or email code",
         ));
     }
-    let incorrect = || {
-        let error = state
-            .i18n
-            .t("login.incorrect_password_or_passkey")
-            .unwrap_or_default();
-        Json(json!({ "failed": "FAILED", "error": error })).into_response()
-    };
-    if let Some(password) = password {
-        let check = crate::session::token::confirm_password(&mut conn, user.id, &password)
-            .await
-            .map_err(AppError::from)?;
-        if !check.is_some_and(|c| c.matches) {
-            return Ok(incorrect());
-        }
+    if email_code.is_some() && !email_code_allowed(&mut conn, &settings, Some(&current)).await? {
+        return Ok(super::topics::not_found_response(&state));
+    }
+    if credential && !settings.get("enable_passkeys")?.truthy() {
+        return Ok(super::topics::not_found_response(&state));
     }
     let mut session = load_forum_session(&state, &headers);
     let session_id = session.server_session_id();
+    let failed = |error: Option<&str>| {
+        let error = error.map(str::to_string).unwrap_or_else(|| {
+            state
+                .i18n
+                .t("login.incorrect_password_or_passkey")
+                .unwrap_or_default()
+                .to_string()
+        });
+        Json(json!({ "failed": "FAILED", "error": error })).into_response()
+    };
+    if let Some(password) = &password {
+        let check = crate::session::token::confirm_password(&mut conn, current.user_id, password)
+            .await
+            .map_err(AppError::from)?;
+        if !check.is_some_and(|c| c.matches) {
+            let cookie = session.set_cookie(&state, &settings)?;
+            return super::accounts::with_session_cookie(failed(None), cookie);
+        }
+    }
     if credential {
         let rp = crate::webauthn::RelyingParty::new(&state.config, &settings)?;
         let passkey = crate::webauthn::authenticate(
             &mut conn,
             &rp,
             &session_id,
-            Some(user.id),
+            Some(current.user_id),
             p.get("publicKeyCredential"),
             &[crate::webauthn::FIRST_FACTOR],
         )
@@ -185,23 +443,82 @@ pub async fn confirm_session(
             );
         }
     }
-    crate::session::server::set(
-        &mut conn,
-        &session_id,
-        &confirmed_key(user.id),
-        &json!("true"),
-        crate::session::server::EXPIRY_SECONDS,
-    )
-    .await?;
+    if let Some(code) = email_code {
+        let verified =
+            confirmation::verify_email_code(&mut conn, &state, &session_id, &current, &code, false)
+                .await?;
+        if !verified {
+            let error = state
+                .i18n
+                .t("email_login_code.invalid_code")
+                .unwrap_or_default()
+                .to_string();
+            let cookie = session.set_cookie(&state, &settings)?;
+            return super::accounts::with_session_cookie(failed(Some(&error)), cookie);
+        }
+        if password.is_none()
+            && !credential
+            && crate::second_factor::Enabled::load(&mut conn, &settings, current.user_id)
+                .await?
+                .any()
+        {
+            // start_login_second_factor!: the code alone does not stand in
+            // for the user's second factor.
+            let Some(token_id) = current.token_id else {
+                let cookie = session.set_cookie(&state, &settings)?;
+                return super::accounts::with_session_cookie(failed(None), cookie);
+            };
+            let email = confirmation::primary_email(&mut conn, current.user_id)
+                .await?
+                .unwrap_or_default();
+            let base = state.config.globals.relative_url_root();
+            let origin = confirm_session_origin(&state, params::string(&p, "origin").as_deref());
+            let description = state
+                .i18n
+                .t("second_factor_auth.actions.confirm_session.description")
+                .map(str::to_string);
+            let nonce = crate::second_factor_auth::initiate_login(
+                &mut conn,
+                &session_id,
+                EMAIL_CODE_SECOND_FACTOR_FLOW,
+                &format!("{base}/u/confirm-session/second-factor"),
+                json!({ "origin": origin, "token_id": token_id, "email": email }),
+                current.user_id,
+                description,
+            )
+            .await?;
+            let urls = crate::url::Urls {
+                config: &state.config,
+                settings: &settings,
+            };
+            let response = crate::second_factor_auth::required_response(
+                is_xhr(&headers),
+                &urls.base_url()?,
+                &nonce,
+            );
+            let cookie = session.set_cookie(&state, &settings)?;
+            return super::accounts::with_session_cookie(response, cookie);
+        }
+    }
+    let confirmed = confirmation::mark_confirmed(&mut conn, &session_id, &current, true).await?;
     let cookie = session.set_cookie(&state, &settings)?;
-    super::accounts::with_session_cookie(success(), cookie)
+    super::accounts::with_session_cookie(if confirmed { success() } else { failed(None) }, cookie)
 }
 
-/// POST /u/second_factors(.json): the enabled authenticators and second
-/// factor security keys, once the session is trusted.
-pub async fn list_second_factors(
+/// `request.xhr?`
+fn is_xhr(headers: &HeaderMap) -> bool {
+    headers
+        .get("x-requested-with")
+        .and_then(|v| v.to_str().ok())
+        .is_some_and(|v| v.eq_ignore_ascii_case("XMLHttpRequest"))
+}
+
+/// POST /u/confirm-session/email-code(.json): a code mailed to the
+/// user's address for this browser to confirm the session with.
+pub async fn send_confirm_session_email_code(
     State(state): State<AppState>,
-    AuthGuardian(guardian): AuthGuardian,
+    axum::Extension(incoming): axum::Extension<Incoming>,
+    Peer(peer): Peer,
     headers: HeaderMap,
     uri: Uri,
     body: Bytes,
@@ -210,29 +527,204 @@ pub async fn list_second_factors(
     if !csrf_ok(&state, &headers, &form_pairs(&p), uri.path(), "POST") {
         return Ok(bad_csrf());
     }
-    let Some(user_id) = guardian.user_id() else {
+    let Some(user) = incoming.guardian.user() else {
+        return Ok(super::login_required::not_logged_in(&state));
+    };
+    let limit_user = LimitUser {
+        id: user.id,
+        staff: user.admin || user.moderator,
+    };
+    let mut conn = state.pool.acquire().await?;
+    let settings =
+        SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
+    let Some(current) = current(&mut conn, &settings, &incoming, &headers)
+        .await?
+        .filter(|c| !c.refused())
+    else {
+        return Ok(super::search::invalid_access(&state));
+    };
+    if !email_code_allowed(&mut conn, &settings, Some(&current)).await? {
+        return Ok(super::topics::not_found_response(&state));
+    }
+    let ip = crate::remote_ip::remote_ip(&headers, peer)?;
+    if let Err(refused) = crate::rate_limiter::perform_each(
+        &state.pool,
+        state.config.rate_limits,
+        [
+            RateLimiter::new(None, &format!("confirm-session-email-hr-{ip}"), 30, 3600),
+            RateLimiter::new(None, &format!("confirm-session-email-min-{ip}"), 6, 60),
+            RateLimiter::new(Some(limit_user), "confirm-session-email-user-hr", 6, 3600),
+            RateLimiter::new(Some(limit_user), "confirm-session-email-user-min", 3, 60),
+        ],
+    )
+    .await?
+    {
+        return Ok(refused.into_response(&state.i18n));
+    }
+    let mut session = load_forum_session(&state, &headers);
+    let session_id = session.server_session_id();
+    let issued = confirmation::issue_email_code(&mut conn, &state, &session_id, &current).await?;
+    let cookie = session.set_cookie(&state, &settings)?;
+    if issued.is_none() {
+        return super::accounts::with_session_cookie(super::search::invalid_access(&state), cookie);
+    }
+    let email = confirmation::primary_email(&mut conn, current.user_id).await?;
+    super::accounts::with_session_cookie(
+        Json(json!({ "success": "OK", "email": email })).into_response(),
+        cookie,
+    )
+}
+
+/// POST /u/confirm-session/second-factor(.json): the second factor after
+/// an emailed code, completed at /session/2fa; the session confirmed for
+/// the same browser token and address.
+#[allow(clippy::too_many_arguments)]
+pub async fn complete_confirm_session_second_factor(
+    State(state): State<AppState>,
+    axum::Extension(incoming): axum::Extension<Incoming>,
+    mode: Option<axum::Extension<crate::readonly::Mode>>,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    let p = params::parse(uri.query(), &headers, &body);
+    if !csrf_ok(&state, &headers, &form_pairs(&p), uri.path(), "POST") {
+        return Ok(bad_csrf());
+    }
+    if incoming.guardian.user_id().is_none() {
+        return Ok(super::login_required::not_logged_in(&state));
+    }
+    let mut conn = state.pool.acquire().await?;
+    let settings =
+        SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
+    let Some(current) = current(&mut conn, &settings, &incoming, &headers)
+        .await?
+        .filter(|c| !c.refused())
+    else {
+        return Ok(super::search::invalid_access(&state));
+    };
+    if !email_code_allowed(&mut conn, &settings, Some(&current)).await? {
+        return Ok(super::topics::not_found_response(&state));
+    }
+    let Some(nonce) = params::string(&p, "second_factor_nonce").filter(|n| !n.trim().is_empty())
+    else {
+        return Ok(super::accounts::param_missing("second_factor_nonce"));
+    };
+    let mut session = load_forum_session(&state, &headers);
+    let session_id = session.server_session_id();
+    let completed = crate::second_factor_auth::complete_login(
+        &mut conn,
+        &session_id,
+        &nonce,
+        EMAIL_CODE_SECOND_FACTOR_FLOW,
+        Some(current.user_id),
+    )
+    .await?;
+    let cookie = session.set_cookie(&state, &settings)?;
+    let (user_id, payload) = match completed {
+        Ok(done) => done,
+        Err(bad) => {
+            return super::accounts::with_session_cookie(bad.response(&state.i18n), cookie);
+        }
+    };
+    let (staged, staff, suspended): (bool, bool, bool) = sqlx::query_as(
+        "SELECT staged, admin OR moderator, COALESCE(suspended_till > now(), false) \
+         FROM users WHERE id = $1",
+    )
+    .bind(user_id)
+    .fetch_one(&mut *conn)
+    .await?;
+    if staged {
+        return super::accounts::with_session_cookie(
+            super::topics::not_found_response(&state),
+            cookie,
+        );
+    }
+    if mode.is_some_and(|m| m.0.staff_writes_only) && !staff {
+        return Err(crate::readonly::ReadOnly.into());
+    }
+    let email = confirmation::primary_email(&mut conn, current.user_id)
+        .await?
+        .unwrap_or_default();
+    let payload_email = payload
+        .get("email")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    if current.user_id != user_id
+        || current.token_id.map(i64::from) != payload.get("token_id").and_then(Value::as_i64)
+        || current.token_id.is_none()
+        || email.to_lowercase() != payload_email.to_lowercase()
+        || suspended
+    {
+        return super::accounts::with_session_cookie(super::search::invalid_access(&state), cookie);
+    }
+    if !confirmation::mark_confirmed(&mut conn, &session_id, &current, true).await? {
+        return super::accounts::with_session_cookie(super::search::invalid_access(&state), cookie);
+    }
+    let origin = payload.get("origin").cloned().unwrap_or(Value::Null);
+    super::accounts::with_session_cookie(
+        Json(json!({ "redirect_url": origin })).into_response(),
+        cookie,
+    )
+}
+
+/// POST /u/second_factors(.json): the enabled authenticators and second
+/// factor security keys once the session is trusted, else how to trust
+/// it.
+pub async fn list_second_factors(
+    State(state): State<AppState>,
+    axum::Extension(incoming): axum::Extension<Incoming>,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    let p = params::parse(uri.query(), &headers, &body);
+    if !csrf_ok(&state, &headers, &form_pairs(&p), uri.path(), "POST") {
+        return Ok(bad_csrf());
+    }
+    let Some(user_id) = incoming.guardian.user_id() else {
         return Ok(super::login_required::not_logged_in(&state));
     };
     let mut conn = state.pool.acquire().await?;
     let settings =
         SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
-    if local_logins_off(&settings)? {
+    if !second_factor_management_enabled(&settings)? {
         return Ok(super::topics::not_found_response(&state));
     }
+    let current = current(&mut conn, &settings, &incoming, &headers).await?;
     let mut session = load_forum_session(&state, &headers);
     let session_id = session.server_session_id();
-    let body = if session_is_trusted(&mut conn, &session_id, user_id).await? {
-        let lists = second_factors(&mut conn, user_id).await?;
-        json!({
+    let access = second_factor_management_access(
+        &mut conn,
+        &settings,
+        current.as_ref(),
+        &session_id,
+        webauthn_supported(&p),
+    )
+    .await?;
+    let response = match access {
+        Access::Allowed => {
+            let lists = second_factors(&mut conn, user_id).await?;
+            Json(json!({
+                "success": "OK",
+                "totps": lists.totps,
+                "security_keys": lists.security_keys,
+            }))
+            .into_response()
+        }
+        Access::ExternalLoginRequired => {
+            Json(json!({ "success": "OK", "external_login_required": true })).into_response()
+        }
+        Access::ConfirmationRequired(methods) => Json(json!({
             "success": "OK",
-            "totps": lists.totps,
-            "security_keys": lists.security_keys,
-        })
-    } else {
-        json!({ "success": "OK", "unconfirmed_session": true })
+            "unconfirmed_session": true,
+            "methods": methods,
+        }))
+        .into_response(),
+        Access::Denied => super::search::invalid_access(&state),
     };
     let cookie = session.set_cookie(&state, &settings)?;
-    super::accounts::with_session_cookie(Json(body).into_response(), cookie)
+    super::accounts::with_session_cookie(response, cookie)
 }
 
 /// The second factor page's lists, as list_second_factors' as_json has
@@ -318,7 +810,7 @@ pub async fn second_factors(
 /// and backup code ones refused.
 pub async fn second_factor_write(
     State(state): State<AppState>,
-    AuthGuardian(guardian): AuthGuardian,
+    axum::Extension(incoming): axum::Extension<Incoming>,
     Peer(peer): Peer,
     method: axum::http::Method,
     headers: HeaderMap,
@@ -330,7 +822,7 @@ pub async fn second_factor_write(
     if !csrf_ok(&state, &headers, &form_pairs(&p), &path, method.as_str()) {
         return Ok(bad_csrf());
     }
-    let Some(user_id) = guardian.user_id() else {
+    let Some(user_id) = incoming.guardian.user_id() else {
         return Ok(super::login_required::not_logged_in(&state));
     };
     // The action: the segment after /u or /users, less .json; the id after
@@ -344,22 +836,27 @@ pub async fn second_factor_write(
     let id = segments
         .next()
         .map(|s| s.trim_end_matches(".json").to_string());
-    let unconfirmed_ok = action == "create_passkey" || action == "rename_passkey";
+    // check_second_factor_management_session: every action here but
+    // rename_passkey.
+    let checked = action != "rename_passkey";
     let mut conn = state.pool.acquire().await?;
     let settings =
         SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
     let mut session = load_forum_session(&state, &headers);
-    if !unconfirmed_ok {
-        if local_logins_off(&settings)? {
-            return Ok(super::topics::not_found_response(&state));
-        }
+    if checked {
+        let current = current(&mut conn, &settings, &incoming, &headers).await?;
         let session_id = session.server_session_id();
-        if !session_is_trusted(&mut conn, &session_id, user_id).await? {
+        if let Some(refused) = check_second_factor_management_session(
+            &state,
+            &mut conn,
+            &settings,
+            current.as_ref(),
+            &session_id,
+        )
+        .await?
+        {
             let cookie = session.set_cookie(&state, &settings)?;
-            return super::accounts::with_session_cookie(
-                super::search::invalid_access(&state),
-                cookie,
-            );
+            return super::accounts::with_session_cookie(refused, cookie);
         }
     }
     let response = match action.as_str() {
@@ -843,9 +1340,11 @@ async fn delete_passkey(
 }
 
 /// PUT /u/:username/remove-password(.json)
+#[allow(clippy::too_many_arguments)]
 pub async fn remove_password(
     state: AppState,
     guardian: crate::guardian::Guardian,
+    incoming: Incoming,
     username: String,
     headers: HeaderMap,
     peer: Option<std::net::SocketAddr>,
@@ -856,9 +1355,9 @@ pub async fn remove_password(
     if !csrf_ok(&state, &headers, &form_pairs(&p), uri.path(), "PUT") {
         return Ok(bad_csrf());
     }
-    let Some(me) = guardian.user_id() else {
+    if guardian.user_id().is_none() {
         return Ok(super::login_required::not_logged_in(&state));
-    };
+    }
     let ip = crate::remote_ip::remote_ip(&headers, peer)?;
     let ip_limits = [
         RateLimiter::new(None, &format!("remove-password-hr-{ip}"), 6, 3600),
@@ -900,7 +1399,7 @@ pub async fn remove_password(
     }
     let mut session = load_forum_session(&state, &headers);
     let session_id = session.server_session_id();
-    if !session_is_trusted(&mut tx, &session_id, me).await? {
+    if !request_is_trusted(&mut tx, &settings, &incoming, &headers, &session_id).await? {
         return Ok(super::search::invalid_access(&state));
     }
     // User#can_remove_password?: an associated account or a passkey.

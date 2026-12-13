@@ -20,6 +20,13 @@
 .discourse-no-touch .btn-link:hover, .discourse-no-touch .btn-link.btn-hover, .no-ember .btn-link:hover, .no-ember .btn-link.btn-hover { background-color: transparent; color: var(--tertiary-hover); border: 0; }
 .confirm-session__instructions { margin-bottom: 0.5em; }
 .confirm-session form { margin: 1.5em 0; }
+.confirm-session__methods { display: flex; flex-direction: column; gap: 0.75em; align-items: flex-start; margin: 1em 0 1.5em; }
+.confirm-session__external-providers { display: flex; flex-direction: column; gap: 0.5em; }
+.confirm-session__provider-btn { border: 1px solid var(--content-border-color); }
+.confirm-session__provider-btn.discourse_id { border-color: var(--discourse_id-border); }
+.confirm-session__code-step { display: flex; flex-direction: column; gap: 1em; margin: 1.5em 0; }
+.confirm-session__code-actions { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; }
+.confirm-session__notice { margin: 0; font-size: var(--font-down-1); color: var(--primary-high); }
 .confirm-session__fine-print { font-size: var(--font-down-1); color: var(--primary-medium); max-width: 600px; }
 .confirm-session__reset { font-size: var(--font-down-1); color: var(--primary-medium); }
 .user-preferences .form-vertical:has(.calendar-subscriptions) { width: 750px; }

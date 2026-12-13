@@ -802,13 +802,22 @@ pub async fn password_reset_update(
             .and_then(|v| v.to_str().ok())
             .map(str::to_string);
 
-        let (_, unhashed) = crate::session::token::generate(
+        let (token, unhashed) = crate::session::token::generate(
             &mut tx,
             user_id,
             &state.keys.secret_key_base,
             user_agent.as_deref(),
             &ip,
             Some(uri.path()),
+        )
+        .await?;
+        crate::auth::session_confirmation::mark_fresh_login(
+            &mut tx,
+            &headers,
+            &session_id,
+            user_id,
+            token.id,
+            None,
         )
         .await?;
         crate::roles::bootstrap_first_admin(
@@ -1120,8 +1129,10 @@ pub async fn create_user(
     let timezone = params::string(&p, "timezone");
     let ip = crate::remote_ip::remote_ip(&headers, peer)?;
     // UserAuthenticator: the external login the callback kept.
+    let mut enrollment_proof_expires_at: Option<i64> = None;
     let auth = match crate::session::server::get(&mut tx, &session_id, "authentication").await? {
         Some(data @ Value::Object(_)) => {
+            enrollment_proof_expires_at = data["enrollment_proof_expires_at"].as_i64();
             Some(crate::auth::managed::AuthResult::from_session_data(&data))
         }
         _ => None,
@@ -1218,19 +1229,29 @@ pub async fn create_user(
                 user_activate(&state, &mut tx, &settings, user_id, &email).await?;
             }
             // activation.finish: LoginActivator.
-            extra_cookies.push(
-                crate::session::login::log_on_user(
-                    &state,
-                    &settings,
-                    &mut tx,
-                    &headers,
-                    peer,
-                    uri.path(),
-                    user_id,
-                    true,
-                )
-                .await?,
-            );
+            let (token_id, cookie) = crate::session::login::log_on_user_with_token(
+                &state,
+                &settings,
+                &mut tx,
+                &headers,
+                peer,
+                uri.path(),
+                user_id,
+                true,
+            )
+            .await?;
+            extra_cookies.push(cookie);
+            // The provider's verified address proves a fresh login until
+            // the callback's five minutes run out.
+            crate::auth::session_confirmation::mark_fresh_login(
+                &mut tx,
+                &headers,
+                &session_id,
+                user_id,
+                token_id,
+                enrollment_proof_expires_at.filter(|_| authenticated),
+            )
+            .await?;
             if settings.get("send_welcome_message")?.truthy() {
                 crate::jobs::enqueue(
                     &mut tx,
@@ -1403,13 +1424,22 @@ pub async fn perform_account_activation(
         .and_then(|v| v.to_str().ok())
         .map(str::to_string);
 
-    let (_, unhashed) = crate::session::token::generate(
+    let (token, unhashed) = crate::session::token::generate(
         &mut tx,
         user_id,
         &state.keys.secret_key_base,
         user_agent.as_deref(),
         &ip,
         Some(uri.path()),
+    )
+    .await?;
+    crate::auth::session_confirmation::mark_fresh_login(
+        &mut tx,
+        &headers,
+        &session_id,
+        user_id,
+        token.id,
+        None,
     )
     .await?;
     crate::roles::bootstrap_first_admin(

@@ -188,6 +188,10 @@ the jobs it enqueues in turn are measured the same way.
 A case can turn settings on (`settings`, set with `SiteSetting.set` inside
 the transaction) and add fixture rows (`setup`, SQL run on both sides
 before the snapshot), as the reply-by-email cases do for their reply key.
+A request can carry `travel` (seconds): the clock moves on that far before
+it (Rails' `travel`, which also stops it there; the replay shifts both of
+its clocks), for what expires, such as a fresh login's trust or an emailed
+code.
 `ignore` lists JSON pointers into the recording (`*` for any key or index)
 left out on both sides, for what Rails leaves to chance, such as a topic's
 random suggested topics.

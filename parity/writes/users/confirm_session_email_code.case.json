@@ -1,0 +1,45 @@
+{
+  "user": "user1",
+  "run_jobs": ["send_session_confirmation_code"],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/u/trusted-session.json"
+    },
+    {
+      "method": "GET",
+      "path": "/u/trusted-session.json",
+      "travel": 301
+    },
+    {
+      "method": "POST",
+      "path": "/u/second_factors.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u/confirm-session/email-code.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u/confirm-session.json",
+      "params": {
+        "email_code": "{{jobs.send_session_confirmation_code.code}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/u/trusted-session.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u/second_factors.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u/confirm-session.json",
+      "params": {
+        "email_code": "{{jobs.send_session_confirmation_code.code}}"
+      }
+    }
+  ]
+}

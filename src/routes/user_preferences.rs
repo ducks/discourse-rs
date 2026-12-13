@@ -597,7 +597,15 @@ pub async fn page(
         }
         let mut session = crate::session::forum::load_forum_session(&state, &headers);
         let session_id = session.server_session_id();
-        if !super::user_security::session_is_trusted(&mut conn, &session_id, viewer).await? {
+        if !super::user_security::request_is_trusted(
+            &mut conn,
+            &settings,
+            &incoming,
+            &headers,
+            &session_id,
+        )
+        .await?
+        {
             return Ok(found(format!(
                 "{}{user_path}/preferences/security",
                 origin(&headers)
@@ -903,6 +911,8 @@ pub async fn page(
         PrefTab::Security | PrefTab::Apps | PrefTab::CalendarSubscriptions | PrefTab::SecondFactor
     ) {
         let viewer_username = current_user["username"].as_str().unwrap_or_default();
+        let confirm_strings =
+            confirm_strings(&mut conn, &cx, &settings, guardian.user_id()).await?;
         // And the ForgotPassword modal's, which a password reset code
         // opens from the change password button and ConfirmSession.
         format!(
@@ -914,6 +924,7 @@ pub async fn page(
                 guardian.is_me(user.id)
                     && settings.get("enable_passkeys")?.truthy()
                     && u["user_passkeys"].as_array().is_some_and(|a| !a.is_empty()),
+                &confirm_strings,
             ),
             super::login_required::forgot_password_modal_data(&state.i18n, &settings)?,
         )
@@ -1108,4 +1119,43 @@ pub(crate) async fn app_page(
     };
     let response = Html(page.render().map_err(crate::html::HtmlError::from)?).into_response();
     Ok(crate::html::with_viewer_headers(response, &vs))
+}
+
+/// ConfirmSession's fallbacks and login provider buttons, for the
+/// security pages' strings.
+async fn confirm_strings(
+    conn: &mut sqlx::PgConnection,
+    cx: &crate::topic_list_view::ListContext<'_>,
+    settings: &SiteSettings,
+    viewer: Option<i32>,
+) -> Result<view::security::ConfirmStrings, AppError> {
+    let viewer_has_password = match viewer {
+        Some(id) => {
+            sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM user_passwords WHERE user_id = $1)")
+                .bind(id)
+                .fetch_one(&mut *conn)
+                .await?
+        }
+        None => false,
+    };
+    let providers: Vec<serde_json::Value> = crate::auth::enabled(settings)?
+        .into_iter()
+        .map(|p| {
+            // LoginMethod#prettyName, and ConfirmSession's icon: Google's
+            // own, else the icon override or "user".
+            let pretty_name = crate::topic_list_view::t(cx, &format!("login.{}.name", p.name));
+            let icon_html = if p.name == "google_oauth2" {
+                crate::login_page_view::GOOGLE_ICON.to_string()
+            } else {
+                crate::login_page_view::icon(p.icon.unwrap_or("user"))
+            };
+            serde_json::json!({ "name": p.name, "pretty_name": pretty_name, "icon_html": icon_html })
+        })
+        .collect();
+    Ok(view::security::ConfirmStrings {
+        viewer_has_password,
+        local_logins: settings.get("enable_local_logins")?.truthy(),
+        local_logins_via_email: settings.get("enable_local_logins_via_email")?.truthy(),
+        auth_providers: serde_json::Value::Array(providers),
+    })
 }

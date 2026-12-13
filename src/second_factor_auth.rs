@@ -163,6 +163,84 @@ pub async fn initiate(
     Ok(nonce)
 }
 
+/// `SecondFactor::Actions::Login`'s class name, kept as the challenge's
+/// action.
+const LOGIN_ACTION: &str = "SecondFactor::Actions::Login";
+
+/// `start_login_second_factor!(flow:, target_user:, callback_path:,
+/// description:)` for a target who requires a second factor and is the
+/// current user: a Login action's challenge (backup codes allowed, the
+/// flow as its scope) carrying `payload` for the continuation; its nonce.
+pub async fn initiate_login(
+    conn: &mut PgConnection,
+    session_id: &str,
+    flow: &str,
+    callback_path: &str,
+    payload: Value,
+    target_user_id: i32,
+    description: Option<String>,
+) -> Result<String, sqlx::Error> {
+    let nonce = new_nonce();
+    let mut allowed = DEFAULT_ALLOWED_METHODS.to_vec();
+    allowed.push(crate::second_factor::BACKUP_CODES);
+    let mut challenge = Map::new();
+    challenge.insert("nonce".into(), json!(nonce));
+    challenge.insert("action".into(), json!(LOGIN_ACTION));
+    challenge.insert("scope".into(), json!(flow));
+    challenge.insert("callback_method".into(), json!("POST"));
+    challenge.insert("callback_path".into(), json!(callback_path));
+    challenge.insert("callback_params".into(), payload);
+    challenge.insert("allowed_methods".into(), json!(allowed));
+    challenge.insert(
+        "generated_at".into(),
+        json!(crate::clock::now().timestamp()),
+    );
+    challenge.insert("target_user_id".into(), json!(target_user_id));
+    if let Some(description) = description.filter(|d| !d.trim().is_empty()) {
+        challenge.insert("description".into(), json!(description));
+    }
+    store(conn, session_id, &challenge).await?;
+    Ok(nonce)
+}
+
+/// `complete_login_second_factor!(flow:)` once the nonce is in hand: the
+/// completed Login challenge of this flow, taken out of the session, as
+/// its target and payload.
+pub async fn complete_login(
+    conn: &mut PgConnection,
+    session_id: &str,
+    nonce: &str,
+    flow: &str,
+    current_user_id: Option<i32>,
+) -> Result<Result<(i32, Map<String, Value>), BadChallenge>, AppError> {
+    let challenge = match find(&mut *conn, session_id, nonce, current_user_id).await? {
+        Ok(c) => c,
+        Err(bad) => return Ok(Err(bad)),
+    };
+    if challenge.get("action").and_then(Value::as_str) != Some(LOGIN_ACTION)
+        || challenge.get("scope").and_then(Value::as_str) != Some(flow)
+    {
+        return Ok(Err(BadChallenge::not_found()));
+    }
+    if challenge.get("successful") != Some(&Value::Bool(true)) {
+        return Ok(Err(BadChallenge {
+            key: "second_factor_auth.challenge_not_completed",
+            status: StatusCode::UNAUTHORIZED,
+        }));
+    }
+    delete(&mut *conn, session_id).await?;
+    let target = challenge
+        .get("target_user_id")
+        .and_then(Value::as_i64)
+        .and_then(|n| i32::try_from(n).ok())
+        .ok_or(Unsupported("a second factor challenge without its user"))?;
+    let payload = match challenge.get("callback_params") {
+        Some(Value::Object(p)) => p.clone(),
+        _ => Map::new(),
+    };
+    Ok(Ok((target, payload)))
+}
+
 /// `SecondFactorRequired`'s response: the nonce to an xhr request, else
 /// a redirect to the 2FA page.
 pub fn required_response(xhr: bool, base_path: &str, nonce: &str) -> Response {

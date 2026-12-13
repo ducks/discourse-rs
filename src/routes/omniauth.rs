@@ -25,6 +25,7 @@ use serde_json::{Map, Value, json};
 use super::search::Peer;
 use crate::auth::managed::{AuthHash, AuthResult};
 use crate::auth::oauth2::{self, Client, Failure, Http};
+use crate::auth::session_confirmation as confirmation;
 use crate::auth::twitter;
 use crate::session::cookie::Scalar;
 use crate::session::current::Incoming;
@@ -209,8 +210,25 @@ pub async fn request(
             return failure_redirect(&state, "csrf_detected", None, name, &cookies);
         }
     }
-    let reconnect = params.contains_key("reconnect");
-    session_set(&mut session, "auth_reconnect", Scalar::Bool(reconnect));
+    // A session confirmation (ConfirmSession's provider button) is not a
+    // login: the callback confirms the session of the browser that asked.
+    confirmation::clear_external_confirmation(&mut conn, &session_id).await?;
+    let confirm_session = method == Method::POST
+        && crate::params::string(&params, "confirm_session")
+            .is_some_and(|v| confirmation::cast_boolean(&v));
+    if confirm_session {
+        if let Some(current) =
+            confirmation::Current::load(&mut conn, &settings, &incoming, &headers).await?
+            && !current.api
+        {
+            confirmation::start_external_confirmation(&mut conn, &session_id, &current, name)
+                .await?;
+        }
+        session_set(&mut session, "auth_reconnect", Scalar::Bool(false));
+    } else {
+        let reconnect = params.contains_key("reconnect");
+        session_set(&mut session, "auth_reconnect", Scalar::Bool(reconnect));
+    }
     let origin = crate::params::string(&params, "origin").filter(|o| !o.is_empty());
     if let Some(origin) = &origin {
         crate::session::server::set(
@@ -1453,6 +1471,534 @@ fn valid_origin(
     Ok(Some(out))
 }
 
+/// `resolve_origin(include_sso_payload:)`: where the browser goes after
+/// the callback. The server session's destination, the provider
+/// request's payload (when included), the destination_url cookie, else
+/// OmniAuth's; the destination forgotten either way. A path on this site,
+/// else the root.
+#[allow(clippy::too_many_arguments)]
+async fn resolve_origin(
+    state: &AppState,
+    conn: &mut sqlx::PgConnection,
+    settings: &SiteSettings,
+    headers: &HeaderMap,
+    session_id: &str,
+    omniauth_origin: Option<String>,
+    include_sso_payload: bool,
+    cookies: &mut Vec<String>,
+) -> Result<String, AppError> {
+    let mut preferred = omniauth_origin;
+    let destination: Option<String> =
+        crate::session::server::get(&mut *conn, session_id, "destination_url")
+            .await?
+            .and_then(|v| v.as_str().map(str::to_string))
+            .filter(|v| !v.trim().is_empty());
+    let base = base_path(state);
+    if let Some(d) = destination {
+        preferred = Some(d);
+    } else if include_sso_payload
+        && settings.get("enable_discourse_connect_provider")?.truthy()
+        && let Some(payload) = crate::session::current::cookie(headers, "sso_payload")
+    {
+        let urls = crate::url::Urls {
+            config: &state.config,
+            settings,
+        };
+        let payload = form_urlencoded::parse(format!("v={payload}").as_bytes())
+            .next()
+            .map(|(_, v)| v.into_owned())
+            .unwrap_or_default();
+        preferred = Some(format!(
+            "{}/session/sso_provider?{payload}",
+            urls.base_url()?
+        ));
+        cookies.push(format!(
+            "sso_payload=; path={}; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT",
+            if base.is_empty() { "/" } else { &base }
+        ));
+    } else if let Some(cookie) =
+        crate::session::current::cookie(headers, "destination_url").filter(|c| !c.is_empty())
+    {
+        preferred = form_urlencoded::parse(format!("v={cookie}").as_bytes())
+            .next()
+            .map(|(_, v)| v.into_owned());
+    }
+    crate::session::server::delete(&mut *conn, session_id, "destination_url").await?;
+    cookies.extend(super::discourse_connect::delete_cookie(
+        headers,
+        "destination_url",
+        &base,
+    ));
+    let origin = match &preferred {
+        Some(p) => valid_origin(state, settings, p)?,
+        None => None,
+    };
+    Ok(origin
+        .filter(|o| !o.trim().is_empty())
+        .unwrap_or_else(|| format!("{base}/")))
+}
+
+/// `CONFIRM_SESSION_SECOND_FACTOR_FLOW`
+const CONFIRM_SESSION_SECOND_FACTOR_FLOW: &str = "omniauth_confirm_session";
+
+/// `login_account_snapshot(user)`: what a login must still find when the
+/// second factor completes it.
+async fn login_account_snapshot(
+    conn: &mut sqlx::PgConnection,
+    user_id: i32,
+) -> Result<Value, AppError> {
+    let (email, active, password_updated_at): (Option<String>, bool, Option<String>) =
+        sqlx::query_as(
+            "SELECT (SELECT email FROM user_emails WHERE user_id = u.id AND \"primary\"), u.active, \
+                    (SELECT to_char(updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') \
+                     FROM user_passwords WHERE user_id = u.id) \
+             FROM users u WHERE u.id = $1",
+        )
+        .bind(user_id)
+        .fetch_one(conn)
+        .await?;
+    Ok(json!({
+        "email": email,
+        "active": active,
+        "password_updated_at": password_updated_at,
+    }))
+}
+
+/// `provider_identity(authenticator, auth, user)`: the associated account
+/// the login matched, as it stood (a later change to it voids the
+/// continuation).
+async fn provider_identity(
+    conn: &mut sqlx::PgConnection,
+    result: &AuthResult,
+    auth: &AuthHash,
+    user_id: i32,
+) -> Result<Value, AppError> {
+    let (provider, uid) = match &result.extra_data {
+        Some((p, u)) => (p.clone(), u.clone()),
+        None => (auth.provider.clone(), auth.uid.clone()),
+    };
+    if provider.trim().is_empty() || uid.trim().is_empty() {
+        return Ok(Value::Null);
+    }
+    let row: Option<(i64, String, String, String)> = sqlx::query_as(
+        "SELECT id, provider_name, provider_uid, \
+                to_char(updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') \
+         FROM user_associated_accounts WHERE provider_name = $1 AND provider_uid = $2 AND user_id = $3",
+    )
+    .bind(&provider)
+    .bind(&uid)
+    .bind(user_id)
+    .fetch_optional(conn)
+    .await?;
+    Ok(match row {
+        Some((id, provider_name, provider_uid, updated_at)) => json!({
+            "id": id,
+            "provider_name": provider_name,
+            "provider_uid": provider_uid,
+            "updated_at": updated_at,
+        }),
+        None => Value::Null,
+    })
+}
+
+/// `valid_provider_identity?(user, identity)`
+async fn valid_provider_identity(
+    conn: &mut sqlx::PgConnection,
+    user_id: i32,
+    identity: Option<&Value>,
+) -> Result<bool, AppError> {
+    let Some(identity) = identity.filter(|i| !i.is_null()) else {
+        return Ok(true);
+    };
+    Ok(sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM user_associated_accounts WHERE id = $1 AND provider_name = $2 \
+         AND provider_uid = $3 AND user_id = $4 \
+         AND to_char(updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') = $5)",
+    )
+    .bind(identity["id"].as_i64())
+    .bind(identity["provider_name"].as_str())
+    .bind(identity["provider_uid"].as_str())
+    .bind(user_id)
+    .bind(identity["updated_at"].as_str())
+    .fetch_one(conn)
+    .await?)
+}
+
+/// `pre_activation_blocked_message(user) || access_blocked_message(user)`
+/// for a user already logged in: suspended, screened, or not (yet)
+/// allowed in.
+async fn blocked_message(
+    state: &AppState,
+    conn: &mut sqlx::PgConnection,
+    settings: &SiteSettings,
+    headers: &HeaderMap,
+    peer: Option<std::net::SocketAddr>,
+    user_id: i32,
+) -> Result<Option<String>, AppError> {
+    let (username, admin, moderator, approved, active, suspended): (
+        String,
+        bool,
+        bool,
+        bool,
+        bool,
+        bool,
+    ) = sqlx::query_as(
+        "SELECT username, admin, moderator, approved, active, \
+                COALESCE(suspended_till > now(), false) FROM users WHERE id = $1",
+    )
+    .bind(user_id)
+    .fetch_one(&mut *conn)
+    .await?;
+    if suspended {
+        return crate::auth::managed::suspended_message(conn, &state.i18n, user_id).await;
+    }
+    let ip = crate::remote_ip::remote_ip(headers, peer)?;
+    let named = |key: &str| {
+        state
+            .i18n
+            .t_with(key, &[("username", username.as_str())])
+            .unwrap_or_default()
+    };
+    if crate::accounts::ip_blocked(&mut *conn, &ip).await? {
+        return Ok(Some(named("login.not_allowed_from_ip_address")));
+    }
+    if crate::accounts::block_admin_login(&mut *conn, settings, admin, &ip).await? {
+        return Ok(Some(named("login.admin_not_allowed_from_ip_address")));
+    }
+    // !user.guardian.can_access_forum?
+    if settings.get("must_approve_users")?.truthy() && !approved && !admin && !moderator {
+        return Ok(Some(
+            state
+                .i18n
+                .t("login.not_approved")
+                .unwrap_or_default()
+                .to_string(),
+        ));
+    }
+    if !active {
+        return Ok(Some(
+            state
+                .i18n
+                .t("login.not_activated")
+                .unwrap_or_default()
+                .to_string(),
+        ));
+    }
+    Ok(None)
+}
+
+/// `handle_external_session_confirmation(authenticator, auth,
+/// external_confirm)`: the provider's answer for the browser that started
+/// a session confirmation. The same user, token and provider, the account
+/// the user has with it, and no block: the session is confirmed (after
+/// the second factor, where external logins must give it) and the browser
+/// sent back.
+#[allow(clippy::too_many_arguments)]
+async fn external_session_confirmation(
+    state: &AppState,
+    mut tx: sqlx::Transaction<'static, sqlx::Postgres>,
+    settings: &SiteSettings,
+    headers: &HeaderMap,
+    peer: Option<std::net::SocketAddr>,
+    uri: &Uri,
+    incoming: &Incoming,
+    mode: Option<crate::readonly::Mode>,
+    mut session: ForumSession,
+    session_id: &str,
+    omniauth_origin: Option<String>,
+    authenticator: &'static crate::auth::Provider,
+    auth: AuthHash,
+    external: confirmation::ExternalConfirmation,
+) -> Result<Response, AppError> {
+    session.map.remove("auth_reconnect");
+    session.changed = true;
+    let mut cookies: Vec<String> = Vec::new();
+    let origin = resolve_origin(
+        state,
+        &mut tx,
+        settings,
+        headers,
+        session_id,
+        omniauth_origin,
+        false,
+        &mut cookies,
+    )
+    .await?;
+    let current = confirmation::Current::load(&mut tx, settings, incoming, headers).await?;
+    // flash[:error] and the failure page.
+    async fn fail(
+        state: &AppState,
+        tx: sqlx::Transaction<'static, sqlx::Postgres>,
+        settings: &SiteSettings,
+        uri: &Uri,
+        session: &ForumSession,
+        mut cookies: Vec<String>,
+        error_html: String,
+    ) -> Result<Response, AppError> {
+        tx.commit().await?;
+        cookies.extend(session.set_cookie(state, settings)?);
+        let page = failure_page(state, settings, uri, error_html).await?;
+        with_cookies(page, &cookies)
+    }
+    let message =
+        |key: &str| crate::email::notification::html_escape(state.i18n.t(key).unwrap_or_default());
+    let mismatch = || {
+        crate::email::notification::html_escape(
+            &state
+                .i18n
+                .t_with(
+                    "login.confirm_session_external_mismatch",
+                    &[("provider", authenticator.display_name())],
+                )
+                .unwrap_or_default(),
+        )
+    };
+    let Some(current) = current.filter(|c| {
+        c.token_id.is_some()
+            && Some(i64::from(c.user_id)) == external.user_id
+            && c.token_id.map(i64::from) == external.token_id
+            && external.provider.as_deref() == Some(authenticator.name)
+    }) else {
+        let error = message("login.confirm_session_external_failed");
+        return fail(state, tx, settings, uri, &session, cookies, error).await;
+    };
+    if mode.is_some_and(|m| m.staff_writes_only) {
+        let staff: bool = sqlx::query_scalar("SELECT admin OR moderator FROM users WHERE id = $1")
+            .bind(current.user_id)
+            .fetch_one(&mut *tx)
+            .await?;
+        if !staff {
+            return Err(crate::readonly::ReadOnly.into());
+        }
+    }
+    if description_for_user(state, &mut tx, authenticator.name, current.user_id)
+        .await?
+        .is_empty()
+    {
+        return fail(state, tx, settings, uri, &session, cookies, mismatch()).await;
+    }
+    // A managed authenticator's account must be the one the user has.
+    let associated = !auth.uid.is_empty()
+        && sqlx::query_scalar::<_, bool>(
+            "SELECT EXISTS (SELECT 1 FROM user_associated_accounts \
+             WHERE provider_name = $1 AND provider_uid = $2 AND user_id = $3)",
+        )
+        .bind(authenticator.name)
+        .bind(&auth.uid)
+        .bind(current.user_id)
+        .fetch_one(&mut *tx)
+        .await?;
+    if !associated {
+        return fail(state, tx, settings, uri, &session, cookies, mismatch()).await;
+    }
+    let (result, auth) = after_authenticate(state, &mut tx, settings, auth, None).await?;
+    if result.failed {
+        let reason = discourse_markdown::sanitizer::sanitize(
+            result.failed_reason.as_deref().unwrap_or(""),
+            &discourse_markdown::sanitizer::AllowList::new(),
+        );
+        return fail(state, tx, settings, uri, &session, cookies, reason).await;
+    }
+    if result.user_id != Some(current.user_id) {
+        return fail(state, tx, settings, uri, &session, cookies, mismatch()).await;
+    }
+    if let Some(blocked) =
+        blocked_message(state, &mut tx, settings, headers, peer, current.user_id).await?
+    {
+        let error = crate::email::notification::html_escape(&blocked);
+        return fail(state, tx, settings, uri, &session, cookies, error).await;
+    }
+    if settings
+        .get("enforce_second_factor_on_external_auth")?
+        .truthy()
+        && crate::second_factor::Enabled::load(&mut tx, settings, current.user_id)
+            .await?
+            .any()
+    {
+        let payload = json!({
+            "origin": origin,
+            "provider": authenticator.name,
+            "token_id": current.token_id,
+            "account_snapshot": login_account_snapshot(&mut tx, current.user_id).await?,
+            "provider_identity": provider_identity(&mut tx, &result, &auth, current.user_id).await?,
+        });
+        let base = base_path(state);
+        let nonce = crate::second_factor_auth::initiate_login(
+            &mut tx,
+            session_id,
+            CONFIRM_SESSION_SECOND_FACTOR_FLOW,
+            &format!("{base}/auth/confirm-session/second-factor"),
+            payload,
+            current.user_id,
+            state
+                .i18n
+                .t("second_factor_auth.actions.confirm_session.description")
+                .map(str::to_string),
+        )
+        .await?;
+        tx.commit().await?;
+        cookies.extend(session.set_cookie(state, settings)?);
+        let urls = crate::url::Urls {
+            config: &state.config,
+            settings,
+        };
+        let response =
+            crate::second_factor_auth::required_response(false, &urls.base_url()?, &nonce);
+        return with_cookies(response, &cookies);
+    }
+    confirmation::mark_confirmed(&mut tx, session_id, &current, false).await?;
+    tx.commit().await?;
+    cookies.extend(session.set_cookie(state, settings)?);
+    with_cookies(
+        (
+            StatusCode::FOUND,
+            [(
+                header::LOCATION,
+                HeaderValue::from_str(&format!("http://{}{origin}", host(headers)))?,
+            )],
+        )
+            .into_response(),
+        &cookies,
+    )
+}
+
+/// POST /auth/confirm-session/second-factor(.json)
+/// (complete_confirm_session_second_factor): the second factor a
+/// provider's session confirmation needed, completed at /session/2fa. The
+/// same browser token, a provider the user still has, and the account
+/// unchanged since: the session is confirmed.
+pub async fn complete_confirm_session_second_factor(
+    State(state): State<AppState>,
+    axum::Extension(incoming): axum::Extension<Incoming>,
+    mode: Option<axum::Extension<crate::readonly::Mode>>,
+    Peer(peer): Peer,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    if !super::session::is_xhr_or_json(&headers, uri.path()) {
+        return Ok(super::session::render_empty());
+    }
+    let params = crate::params::parse(uri.query(), &headers, &body);
+    let form: Vec<(String, String)> = params
+        .iter()
+        .filter_map(|(k, v)| crate::params::scalar(v).map(|v| (k.clone(), v)))
+        .collect();
+    if !super::session::csrf_ok(&state, &headers, &form, uri.path(), "POST") {
+        return Ok(super::session::bad_csrf());
+    }
+    if incoming.guardian.user_id().is_none() {
+        return Ok(super::login_required::not_logged_in(&state));
+    }
+    let Some(nonce) =
+        crate::params::string(&params, "second_factor_nonce").filter(|n| !n.trim().is_empty())
+    else {
+        return Ok(super::accounts::param_missing("second_factor_nonce"));
+    };
+    let mut tx = state.pool.begin().await?;
+    let settings =
+        SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals).await?;
+    let current = confirmation::Current::load(&mut tx, &settings, &incoming, &headers).await?;
+    let mut session = load_forum_session(&state, &headers);
+    let session_id = session.server_session_id();
+    let completed = crate::second_factor_auth::complete_login(
+        &mut tx,
+        &session_id,
+        &nonce,
+        CONFIRM_SESSION_SECOND_FACTOR_FLOW,
+        incoming.guardian.user_id(),
+    )
+    .await?;
+    let respond = |response: Response, session: &ForumSession| {
+        let cookie = session.set_cookie(&state, &settings)?;
+        super::accounts::with_session_cookie(response, cookie)
+    };
+    let (user_id, payload) = match completed {
+        Ok(done) => done,
+        Err(bad) => {
+            tx.commit().await?;
+            return respond(bad.response(&state.i18n), &session);
+        }
+    };
+    let (staged, staff): (bool, bool) =
+        sqlx::query_as("SELECT staged, admin OR moderator FROM users WHERE id = $1")
+            .bind(user_id)
+            .fetch_one(&mut *tx)
+            .await?;
+    if staged {
+        tx.commit().await?;
+        return respond(super::topics::not_found_response(&state), &session);
+    }
+    if mode.is_some_and(|m| m.0.staff_writes_only) && !staff {
+        return Err(crate::readonly::ReadOnly.into());
+    }
+    let invalid = |state: &AppState| super::search::invalid_access(state);
+    let Some(current) = current.filter(|c| {
+        c.user_id == user_id
+            && c.token_id.is_some()
+            && c.token_id.map(i64::from) == payload.get("token_id").and_then(Value::as_i64)
+    }) else {
+        tx.commit().await?;
+        return respond(invalid(&state), &session);
+    };
+    // find_authenticator(payload.fetch(:provider))
+    let provider = payload
+        .get("provider")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let authenticator = if settings.get("enable_discourse_connect")?.truthy() {
+        None
+    } else {
+        crate::auth::enabled(&settings)?
+            .into_iter()
+            .find(|p| p.name == provider)
+    };
+    let Some(authenticator) = authenticator else {
+        tx.commit().await?;
+        return respond(
+            super::search::invalid_access_with(&state, "authenticator_not_found"),
+            &session,
+        );
+    };
+    if description_for_user(&state, &mut tx, authenticator.name, user_id)
+        .await?
+        .is_empty()
+    {
+        tx.commit().await?;
+        return respond(invalid(&state), &session);
+    }
+    let snapshot = login_account_snapshot(&mut tx, user_id).await?;
+    if payload.get("account_snapshot") != Some(&snapshot)
+        || !valid_provider_identity(&mut tx, user_id, payload.get("provider_identity")).await?
+    {
+        tx.commit().await?;
+        return respond(invalid(&state), &session);
+    }
+    if let Some(blocked) =
+        blocked_message(&state, &mut tx, &settings, &headers, peer, user_id).await?
+    {
+        tx.commit().await?;
+        return respond(
+            (
+                StatusCode::FORBIDDEN,
+                axum::Json(json!({ "errors": [blocked] })),
+            )
+                .into_response(),
+            &session,
+        );
+    }
+    if !confirmation::mark_confirmed(&mut tx, &session_id, &current, false).await? {
+        tx.commit().await?;
+        return respond(invalid(&state), &session);
+    }
+    tx.commit().await?;
+    let origin = payload.get("origin").cloned().unwrap_or(Value::Null);
+    respond(
+        axum::Json(json!({ "redirect_url": origin, "reload": true })).into_response(),
+        &session,
+    )
+}
+
 /// `invite_required?` on an invite-only site: unless the login started
 /// on the page of an invite that can still be redeemed
 /// (`Discourse.route_for(@origin)` as invites#show).
@@ -1561,6 +2107,27 @@ pub async fn callback(
     let can_connect = (authenticator.can_connect)(&settings)?;
     let current_user = incoming.guardian.user_id();
     let mut cookies: Vec<String> = Vec::new();
+    if let Some(external) =
+        confirmation::consume_external_confirmation(&mut tx, &session_id).await?
+    {
+        return external_session_confirmation(
+            &state,
+            tx,
+            &settings,
+            &headers,
+            peer,
+            &uri,
+            &incoming,
+            mode,
+            session,
+            &session_id,
+            origin,
+            authenticator,
+            auth,
+            external,
+        )
+        .await;
+    }
     let reconnect = matches!(
         session.map.remove("auth_reconnect"),
         Some(Scalar::Bool(true))
@@ -1644,57 +2211,18 @@ pub async fn callback(
             );
         }
     }
-    // preferred_origin: the server session's destination, the provider
-    // request's payload, the destination_url cookie, else OmniAuth's.
-    let mut preferred = origin.clone();
-    let destination: Option<String> =
-        crate::session::server::get(&mut tx, &session_id, "destination_url")
-            .await?
-            .and_then(|v| v.as_str().map(str::to_string))
-            .filter(|v| !v.trim().is_empty());
-    let base = base_path(&state);
-    if let Some(d) = destination {
-        preferred = Some(d);
-    } else if settings.get("enable_discourse_connect_provider")?.truthy()
-        && let Some(payload) = crate::session::current::cookie(&headers, "sso_payload")
-    {
-        let urls = crate::url::Urls {
-            config: &state.config,
-            settings: &settings,
-        };
-        let payload = form_urlencoded::parse(format!("v={payload}").as_bytes())
-            .next()
-            .map(|(_, v)| v.into_owned())
-            .unwrap_or_default();
-        preferred = Some(format!(
-            "{}/session/sso_provider?{payload}",
-            urls.base_url()?
-        ));
-        cookies.push(format!(
-            "sso_payload=; path={}; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT",
-            if base.is_empty() { "/" } else { &base }
-        ));
-    } else if let Some(cookie) =
-        crate::session::current::cookie(&headers, "destination_url").filter(|c| !c.is_empty())
-    {
-        preferred = form_urlencoded::parse(format!("v={cookie}").as_bytes())
-            .next()
-            .map(|(_, v)| v.into_owned());
-    }
-    crate::session::server::delete(&mut tx, &session_id, "destination_url").await?;
-    cookies.extend(super::discourse_connect::delete_cookie(
+    let origin_path = resolve_origin(
+        &state,
+        &mut tx,
+        &settings,
         &headers,
-        "destination_url",
-        &base,
-    ));
-    let mut origin_path = match &preferred {
-        Some(p) => valid_origin(&state, &settings, p)?,
-        None => None,
-    };
-    if origin_path.as_deref().is_none_or(|o| o.trim().is_empty()) {
-        origin_path = Some(format!("{base}/"));
-    }
-    let origin_path = origin_path.expect("an origin");
+        &session_id,
+        origin.clone(),
+        true,
+        &mut cookies,
+    )
+    .await?;
+    let base = base_path(&state);
     result.destination_url = Some(origin_path.clone());
     result.authenticator_name = Some(name.to_string());
     if result.failed {
@@ -1741,11 +2269,18 @@ pub async fn callback(
     {
         result.requires_invite = true;
     } else {
+        // A verified address stands in for a fresh login once the signup
+        // completes: the proof lasts as long as one.
+        let mut data = result.session_data();
+        if result.email_valid {
+            data["enrollment_proof_expires_at"] =
+                json!(crate::clock::now().timestamp() + confirmation::FRESH_LOGIN_LIFETIME);
+        }
         crate::session::server::set(
             &mut tx,
             &session_id,
             "authentication",
-            &result.session_data(),
+            &data,
             crate::session::server::EXPIRY_SECONDS,
         )
         .await?;
@@ -1945,7 +2480,7 @@ async fn user_found(
             provides_groups(settings, name)?,
         )
         .await?;
-        let cookie = crate::session::login::log_on_user(
+        let (token_id, cookie) = crate::session::login::log_on_user_with_token(
             state,
             settings,
             conn,
@@ -1956,6 +2491,8 @@ async fn user_found(
             true,
         )
         .await?;
+        confirmation::mark_fresh_login(&mut *conn, headers, session_id, user_id, token_id, None)
+            .await?;
         // Invite.invalidate_for_email
         if let Some(email) = &user.email {
             sqlx::query(

@@ -173,6 +173,9 @@ fn handler<'a>(
         "send_email_login_code" => {
             Box::pin(async move { send_email_login_code(state, &job.args).await })
         }
+        "send_session_confirmation_code" => {
+            Box::pin(async move { send_session_confirmation_code(state, &job.args).await })
+        }
         crate::bulk_invite::BULK_INVITE => {
             Box::pin(async move { crate::bulk_invite::bulk_invite(state, &job.args).await })
         }
@@ -1943,6 +1946,73 @@ async fn send_email_login_code(state: &AppState, args: &Value) -> Result<(), App
     )
     .await?;
     crate::email::sender::send(&mut tx, &ctx, built, "email_login_code", None).await?;
+    tx.commit().await?;
+    Ok(())
+}
+
+/// `Jobs::SendSessionConfirmationCode`: the code ConfirmSession asked
+/// for, mailed (EmailLoginCodeMailer, purpose: :session_confirmation) in
+/// the user's locale, while email logins are on.
+async fn send_session_confirmation_code(state: &AppState, args: &Value) -> Result<(), AppError> {
+    let present = |k: &str| {
+        args.get(k)
+            .and_then(Value::as_str)
+            .filter(|v| !crate::ruby::is_blank(v))
+    };
+    let (Some(to), Some(code)) = (present("to_address"), present("code")) else {
+        return Err(Unsupported(
+            "send_session_confirmation_code without an address or code (InvalidParameters)",
+        )
+        .into());
+    };
+    let mut conn = state.pool.acquire().await?;
+    let s = settings(state, &mut conn).await?;
+    if s.get("enable_discourse_connect")?.truthy()
+        || !s.get("enable_local_logins")?.truthy()
+        || !s.get("enable_local_logins_via_email")?.truthy()
+    {
+        return Ok(());
+    }
+    let user: Option<(String, Option<String>)> = match args.get("user_id").and_then(Value::as_i64) {
+        Some(id) => {
+            sqlx::query_as("SELECT username, locale FROM users WHERE id = $1")
+                .bind(id)
+                .fetch_optional(&mut *conn)
+                .await?
+        }
+        None => None,
+    };
+    let mut extra: Vec<(&str, &str)> = vec![("code", code), ("minutes", "10")];
+    if let Some((username, locale)) = &user {
+        // I18n.with_locale(user.effective_locale)
+        if s.effective_locale(locale.as_deref())? != s.get("default_locale")?.to_s() {
+            return Err(Unsupported("account emails in a user's own locale").into());
+        }
+        extra.push(("recipient_username", username));
+    }
+    let host = crate::pretty_text::Host::from_state(state);
+    let ctx = crate::email::sender::Ctx {
+        host: &host,
+        settings: &s,
+        config: &state.config,
+        i18n: &state.i18n,
+        mailer: &state.mailer,
+    };
+    let user_id = args
+        .get("user_id")
+        .and_then(Value::as_i64)
+        .and_then(|id| i32::try_from(id).ok())
+        .filter(|_| user.is_some());
+    let mut tx = state.pool.begin().await?;
+    let built = crate::email::account::build_template(
+        &ctx,
+        "session_confirmation_code_mailer",
+        to,
+        &extra,
+        user_id,
+    )
+    .await?;
+    crate::email::sender::send(&mut tx, &ctx, built, "session_confirmation_code", None).await?;
     tx.commit().await?;
     Ok(())
 }

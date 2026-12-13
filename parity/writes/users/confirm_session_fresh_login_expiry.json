@@ -1,0 +1,152 @@
+{
+  "name": "confirm_session_fresh_login_expiry",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/u/trusted-session.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u/second_factors.json"
+    },
+    {
+      "method": "GET",
+      "path": "/u/trusted-session.json",
+      "travel": 290
+    },
+    {
+      "method": "GET",
+      "path": "/u/trusted-session.json?webauthn_supported=false",
+      "travel": 15
+    },
+    {
+      "method": "POST",
+      "path": "/u/second_factors.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/u/second_factors_backup.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/u/user1/remove-password.json"
+    }
+  ],
+  "started_at": "2026-12-12T23:27:57.223496",
+  "transaction_started_at": "2026-12-12T23:27:56.422562",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": "OK"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "totps": [],
+        "security_keys": []
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "failed": "FAILED",
+        "methods": {
+          "password": true,
+          "passkey": false,
+          "email_code": true,
+          "external_providers": []
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "unconfirmed_session": true,
+        "methods": {
+          "password": true,
+          "passkey": false,
+          "email_code": true,
+          "external_providers": []
+        }
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "JrWsOSjZmMRR5jtOW6rr5WVox6o=",
+            "created_at": "2026-12-12T23:27:56.729452",
+            "rotated_at": "2026-12-12T23:27:56.728448",
+            "updated_at": "2026-12-12T23:27:56.729452",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "JrWsOSjZmMRR5jtOW6rr5WVox6o=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-12T23:27:57.232343",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "JrWsOSjZmMRR5jtOW6rr5WVox6o=",
+            "created_at": "2026-12-12T23:27:56.729452",
+            "rotated_at": "2026-12-12T23:27:56.728448",
+            "updated_at": "2026-12-12T23:27:56.729452",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "JrWsOSjZmMRR5jtOW6rr5WVox6o=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "8e0cca392275041f1477e2dc4f8c85a604fc572dbedc56c761e7e35a5238779a",
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+  }
+}

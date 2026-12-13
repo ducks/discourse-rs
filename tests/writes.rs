@@ -1883,8 +1883,10 @@ async fn replay(case: &Value, run_jobs: &[String], comparison: &Comparison) -> V
     let db = TestDb::with_clock().await;
     // The case runs from when Rails ran it, so what counts from now (days
     // ago, new topic windows) answers as it did then.
+    let mut shift = chrono::Duration::zero();
     if let Some(started) = case["started_at"].as_str().and_then(timestamp) {
-        db.shift_clock(started.and_utc() - chrono::Utc::now()).await;
+        shift = started.and_utc() - chrono::Utc::now();
+        db.shift_clock(shift).await;
     }
     // A public dir of the case's own, for the files uploads store.
     let public = std::env::temp_dir().join(format!(
@@ -2061,6 +2063,12 @@ async fn replay(case: &Value, run_jobs: &[String], comparison: &Comparison) -> V
     let mail_before_requests = client.state.mailer.sent().len();
     for request in case["requests"].as_array().unwrap() {
         let method = Method::from_bytes(request["method"].as_str().unwrap().as_bytes()).unwrap();
+        // `travel`: the clock moved on first, as the recorder's travel moves
+        // Rails'.
+        if let Some(seconds) = request["travel"].as_i64() {
+            shift += chrono::Duration::seconds(seconds);
+            db.shift_clock(shift).await;
+        }
         // {{...}} references, as the recorder resolves them: earlier
         // responses and the last queued job of a name.
         let mut jobs = Map::new();
