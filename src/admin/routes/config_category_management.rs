@@ -22,7 +22,7 @@ const DEFAULT_PER_PAGE: i64 = 50;
 const MAX_PER_PAGE: i64 = 100;
 
 /// The registered types' ids, as `Categories::TypeRegistry.all` holds them.
-const TYPE_IDS: [&str; 4] = ["discussion", "events", "support", "ideas"];
+const TYPE_IDS: [&str; 5] = ["discussion", "events", "support", "ideas", "documentation"];
 
 /// `find_matches` of a type that matches a subset of the categories.
 async fn matching_ids(
@@ -49,6 +49,21 @@ async fn matching_ids(
             sqlx::query_scalar("SELECT DISTINCT category_id FROM topic_voting_category_settings")
                 .fetch_all(&mut *conn)
                 .await?
+        }
+        // none while the type is hidden or its plugin off
+        "documentation" => {
+            if settings.get("documentation_index_editor")?.truthy()
+                && settings.get("documentation_enabled")?.truthy()
+            {
+                sqlx::query_scalar(
+                    "SELECT DISTINCT category_id FROM category_custom_fields \
+                     WHERE name = 'doc_categories_documentation' AND value = 't'",
+                )
+                .fetch_all(&mut *conn)
+                .await?
+            } else {
+                Vec::new()
+            }
         }
         _ => Vec::new(),
     })
