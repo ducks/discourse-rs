@@ -10,10 +10,10 @@ are in the script's header.
 - **Rails request-spec scenarios covered by a parity case: 878 of ~12113 (7.2%)**
   (510 request-spec files in core and bundled plugins; 1818 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1806 distinct `Unsupported` messages** at 2125 sites
+- **Refusals: 1807 distinct `Unsupported` messages** at 2126 sites
   (plus 33 sites with a computed message)
-- Write cases: 3867, 48 not_yet, 294 with ignored fields
-- Golden cases: 277, 1 not_yet, 108 with ignored fields
+- Write cases: 3867, 18 not_yet, 294 with ignored fields
+- Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 926 covered, 381 recordable,
   264 needs-harness, 345 unported (1916 in 92 sections)
 
@@ -33,7 +33,7 @@ are in the script's header.
 | src/topics | 66 | 54 |
 | src/posts | 62 | 56 |
 | src/themes | 61 | 54 |
-| src/categories | 51 | 39 |
+| src/categories | 52 | 40 |
 | src/auth | 32 | 29 |
 | src/signup | 23 | 18 |
 | src/site_setting_update | 23 | 23 |
@@ -132,7 +132,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2125** | **1806** |
+| **All** | **2126** | **1807** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -188,8 +188,8 @@ Messages are distinct within an area; the total counts each text once.
 | avatars | 17 | 1 | 2 | 0 |
 | badges | 71 | 0 | 3 | 2 |
 | bookmarks | 39 | 0 | 0 | 0 |
-| categories | 54 | 23 | 7 | 0 |
-| category_types | 10 | 7 | 5 | 0 |
+| categories | 54 | 0 | 7 | 0 |
+| category_types | 10 | 0 | 5 | 0 |
 | chat | 308 | 1 | 43 | 13 |
 | checklist | 21 | 0 | 0 | 0 |
 | color_modes | 21 | 0 | 0 | 0 |
@@ -268,7 +268,7 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3867** | **48** | **294** | **130** |
+| **All** | **3867** | **18** | **294** | **130** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 
