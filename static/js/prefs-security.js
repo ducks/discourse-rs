@@ -209,7 +209,12 @@
     var errorMessage = null;
     var resetEmailSent = null;
 
-    var holder = Discourse.dialog.dialog({ title: s.confirm_access_title, bodyHtml: "", type: "notice" });
+    // render() fills the body; dialog() leaves out an empty one.
+    var holder = Discourse.dialog.dialog({
+      title: s.confirm_access_title,
+      bodyHtml: '<div class="confirm-session"></div>',
+      type: "notice",
+    });
     var body = holder.querySelector(".dialog-body");
 
     function confirmed() {
