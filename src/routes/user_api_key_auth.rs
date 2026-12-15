@@ -653,15 +653,7 @@ pub async fn create(
     };
     let payload = crate::user_api_key_crypto::encode64(&encrypted);
     let otp = if scopes.iter().any(|s| s == "one_time_password") {
-        match one_time_password(
-            &state,
-            &settings,
-            public_key,
-            padding.as_deref(),
-            &user.username,
-        )
-        .await?
-        {
+        match one_time_password(&state, &settings, public_key, padding.as_deref(), user.id).await? {
             Ok(otp) => Some(otp),
             Err(r) => return Ok(no_store(refusal(&state, r))),
         }
@@ -722,15 +714,18 @@ fn found(location: &str) -> Response {
         .into_response()
 }
 
+/// `User::ONE_TIME_PASSWORD_LIFETIME`: 10 minutes.
+const ONE_TIME_PASSWORD_LIFETIME: i64 = 600;
+
 /// `one_time_password`: a token the application can log the member in
-/// with once in the next 10 minutes (a ServerSession row standing in for
-/// the `otp_<token>` Redis key), encrypted to its key.
+/// with once in the next 10 minutes (the `otp_<token>` Redis key, holding
+/// `User#one_time_password_payload`), encrypted to its key.
 async fn one_time_password(
     state: &AppState,
     settings: &SiteSettings,
     public_key: &rsa::RsaPublicKey,
     padding: Option<&str>,
-    username: &str,
+    user_id: i32,
 ) -> Result<Result<String, Refusal>, AppError> {
     if !allowed_scopes(settings)?
         .iter()
@@ -740,13 +735,115 @@ async fn one_time_password(
     }
     let otp = crate::accounts::random_hex();
     let mut conn = state.pool.acquire().await?;
-    crate::session::server::set(&mut conn, "", &format!("otp_{otp}"), &json!(username), 600)
-        .await?;
+    let payload = one_time_password_payload(&mut conn, user_id).await?;
+    crate::owned_schema::cached_setex(
+        &mut conn,
+        &format!("otp_{otp}"),
+        ONE_TIME_PASSWORD_LIFETIME,
+        &payload,
+    )
+    .await?;
     let Some(encrypted) = crate::user_api_key_crypto::encrypt(public_key, otp.as_bytes(), padding)
     else {
         return Ok(Err(Refusal::Params("public_key".into())));
     };
     Ok(Ok(crate::user_api_key_crypto::encode64(&encrypted)))
+}
+
+/// `user_password&.password_salt`
+async fn password_salt(
+    conn: &mut sqlx::PgConnection,
+    user_id: i32,
+) -> Result<Option<String>, sqlx::Error> {
+    Ok(sqlx::query_scalar::<_, Option<String>>(
+        "SELECT password_salt FROM user_passwords WHERE user_id = $1",
+    )
+    .bind(user_id)
+    .fetch_optional(conn)
+    .await?
+    .flatten())
+}
+
+/// `User#one_time_password_payload`: bound to the password salt, so a
+/// password change invalidates the token.
+async fn one_time_password_payload(
+    conn: &mut sqlx::PgConnection,
+    user_id: i32,
+) -> Result<String, sqlx::Error> {
+    let salt = password_salt(conn, user_id).await?;
+    Ok(json!({"user_id": user_id, "password_salt": salt}).to_string())
+}
+
+/// `User#one_time_password_payload_valid?(payload)`, with Ruby `==`: a
+/// string user_id, or a missing salt against a set one, does not match.
+fn one_time_password_payload_valid(
+    payload: &Map<String, Value>,
+    user_id: i32,
+    salt: Option<&str>,
+) -> bool {
+    let id_matches = payload
+        .get("user_id")
+        .and_then(Value::as_i64)
+        .is_some_and(|id| id == i64::from(user_id));
+    let salt_matches = match payload.get("password_salt") {
+        None | Some(Value::Null) => salt.is_none(),
+        Some(Value::String(s)) => salt == Some(s.as_str()),
+        Some(_) => false,
+    };
+    id_matches && salt_matches
+}
+
+/// `one_time_password_user`: the member the `otp_<token>` payload names
+/// while its salt still matches. Anything that does not parse to a JSON
+/// object (a missing or expired key, a bare username) names no one.
+async fn one_time_password_user(
+    conn: &mut sqlx::PgConnection,
+    token: &str,
+) -> Result<Option<SessionUser>, sqlx::Error> {
+    let raw = crate::owned_schema::cached_get(conn, &format!("otp_{token}"))
+        .await?
+        .unwrap_or_default();
+    let Ok(Value::Object(payload)) = serde_json::from_str::<Value>(&raw) else {
+        return Ok(None);
+    };
+    // User.find_by(id: payload["user_id"]); a non-integer id finds no one
+    // or fails the == check below.
+    let Some(id) = payload
+        .get("user_id")
+        .and_then(Value::as_i64)
+        .and_then(|id| i32::try_from(id).ok())
+    else {
+        return Ok(None);
+    };
+    let Some(user) = SessionUser::load(conn, id).await? else {
+        return Ok(None);
+    };
+    let salt = password_salt(conn, user.id).await?;
+    Ok(one_time_password_payload_valid(&payload, user.id, salt.as_deref()).then_some(user))
+}
+
+/// `lock_credential_identity`: the row lock `with_credential_lock` takes,
+/// on the anonymous shadow's master when there is one.
+async fn lock_credential_identity(
+    conn: &mut sqlx::PgConnection,
+    user_id: i32,
+) -> Result<(), sqlx::Error> {
+    let master: Option<i32> =
+        sqlx::query_scalar("SELECT master_user_id FROM anonymous_users WHERE user_id = $1")
+            .bind(user_id)
+            .fetch_optional(&mut *conn)
+            .await?;
+    let identity: Option<i32> = sqlx::query_scalar("SELECT id FROM users WHERE id = $1 FOR UPDATE")
+        .bind(master.unwrap_or(user_id))
+        .fetch_optional(&mut *conn)
+        .await?;
+    if master.is_some() && identity.is_none() {
+        sqlx::query("SELECT id FROM users WHERE id = $1 FOR UPDATE")
+            .bind(user_id)
+            .execute(&mut *conn)
+            .await?;
+    }
+    Ok(())
 }
 
 /// require_params_otp, find_client_by_public_key, validate_params_otp and
@@ -841,9 +938,7 @@ pub async fn create_otp(
         return Ok(no_store(super::search::invalid_access(&state)));
     }
     let padding = params::string(&p, "padding").filter(|v| !v.trim().is_empty());
-    let otp = match one_time_password(&state, &settings, &key, padding.as_deref(), &user.username)
-        .await?
-    {
+    let otp = match one_time_password(&state, &settings, &key, padding.as_deref(), user.id).await? {
         Ok(otp) => otp,
         Err(r) => return Ok(no_store(refusal(&state, r))),
     };
@@ -1097,43 +1192,91 @@ pub async fn session_otp(
     let settings = load_settings(&state).await?;
     let key = format!("otp_{token}");
     let mut conn = state.pool.acquire().await?;
-    let username = crate::session::server::get(&mut conn, "", &key)
-        .await?
-        .and_then(|v| v.as_str().map(str::to_string));
-    let user = match &username {
-        Some(name) => {
-            let id: Option<i32> =
-                sqlx::query_scalar("SELECT id FROM users WHERE username_lower = lower($1) LIMIT 1")
-                    .bind(name)
-                    .fetch_optional(&mut *conn)
-                    .await?;
-            match id {
-                Some(id) => SessionUser::load(&mut conn, id).await?,
-                None => None,
-            }
-        }
-        None => None,
-    };
+    let user = one_time_password_user(&mut conn, &token).await?;
     let base_path = state.config.globals.relative_url_root();
     let home = format!("{base_path}/");
-    if let (Some(name), Some(user)) = (&username, &user) {
-        if guardian.user().is_some_and(|u| u.username == *name) {
-            crate::session::server::delete(&mut conn, "", &key).await?;
+    let i18n = &state.i18n;
+    let invalid_token = || {
+        i18n.t("user_api_key.invalid_token")
+            .unwrap_or_default()
+            .to_string()
+    };
+    let error = match &user {
+        None => Some(invalid_token()),
+        Some(user) if guardian.user().is_some_and(|u| u.id == user.id) => {
+            crate::owned_schema::cached_del(&mut conn, &key).await?;
             return Ok(found(&home));
         }
-        if method == Method::POST {
-            let cookie =
-                log_on_user(&state, &settings, &mut conn, &headers, peer, &uri, user).await?;
-            crate::session::server::delete(&mut conn, "", &key).await?;
-            let mut response = found(&home);
-            response
-                .headers_mut()
-                .append(header::SET_COOKIE, HeaderValue::from_str(&cookie)?);
-            return Ok(response);
+        Some(user) if method == Method::POST => {
+            let ip = crate::remote_ip::remote_ip(&headers, peer)?;
+            match login_error_check(&state, &settings, &mut conn, user, &ip).await? {
+                Some(error) => Some(error),
+                None => {
+                    // Re-check the token under the credential lock so a
+                    // password change cannot commit between the check and
+                    // the new session.
+                    let mut tx = sqlx::Connection::begin(&mut *conn).await?;
+                    lock_credential_identity(&mut tx, user.id).await?;
+                    let still = one_time_password_user(&mut tx, &token).await?;
+                    if still.as_ref().is_some_and(|u| u.id == user.id) {
+                        let cookie =
+                            log_on_user(&state, &settings, &mut tx, &headers, peer, &uri, user)
+                                .await?;
+                        crate::owned_schema::cached_del(&mut tx, &key).await?;
+                        tx.commit().await?;
+                        let mut response = found(&home);
+                        response
+                            .headers_mut()
+                            .append(header::SET_COOKIE, HeaderValue::from_str(&cookie)?);
+                        return Ok(response);
+                    }
+                    tx.commit().await?;
+                    Some(invalid_token())
+                }
+            }
         }
-    }
+        Some(_) => None,
+    };
     drop(conn);
-    otp_page(&state, &settings, &guardian, &headers, &uri, user.as_ref()).await
+    otp_page(
+        &state,
+        &settings,
+        &guardian,
+        &headers,
+        &uri,
+        user.as_ref(),
+        error,
+    )
+    .await
+}
+
+/// `login_error_check(user)`: the error a suspended member, a blocked
+/// address or an admin outside the allowlist logs in with, if any.
+async fn login_error_check(
+    state: &AppState,
+    settings: &SiteSettings,
+    conn: &mut sqlx::PgConnection,
+    user: &SessionUser,
+    ip: &str,
+) -> Result<Option<String>, AppError> {
+    if user.suspended() {
+        // failed_to_login: a truthy payload even when its message is nil.
+        let message = crate::auth::managed::suspended_message(conn, &state.i18n, user.id).await?;
+        return Ok(Some(message.unwrap_or_default()));
+    }
+    let key = if crate::accounts::ip_blocked(conn, ip).await? {
+        "login.not_allowed_from_ip_address"
+    } else if crate::accounts::block_admin_login(conn, settings, user.admin, ip).await? {
+        "login.admin_not_allowed_from_ip_address"
+    } else {
+        return Ok(None);
+    };
+    Ok(Some(
+        state
+            .i18n
+            .t_with(key, &[("username", &user.username)])
+            .unwrap_or_default(),
+    ))
 }
 
 /// `log_on_user(user)`: a new auth token and its cookie, the user
@@ -1214,6 +1357,7 @@ async fn otp_page(
     headers: &HeaderMap,
     uri: &Uri,
     user: Option<&SessionUser>,
+    error: Option<String>,
 ) -> Result<Response, AppError> {
     use askama::Template;
     let i18n = &state.i18n;
@@ -1246,13 +1390,7 @@ async fn otp_page(
     let crawler = crate::html::Crawler::for_request(&urls, uri, None)?;
     // form_tag's authenticity token, for the session the form posts from.
     let (csrf_token, set_cookie) = super::session::anonymous_csrf(state, headers, settings)?;
-    let error = if user.is_some() {
-        String::new()
-    } else {
-        i18n.t("user_api_key.invalid_token")
-            .unwrap_or_default()
-            .to_string()
-    };
+    let error = error.unwrap_or_default();
     let page = SessionOtpPage {
         confirm_title: i18n
             .t_with(
@@ -1290,4 +1428,54 @@ async fn otp_page(
             .append(header::SET_COOKIE, HeaderValue::from_str(&cookie)?);
     }
     Ok(response)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::one_time_password_payload_valid;
+    use serde_json::{Value, json};
+
+    fn valid(payload: Value, user_id: i32, salt: Option<&str>) -> bool {
+        one_time_password_payload_valid(payload.as_object().unwrap(), user_id, salt)
+    }
+
+    #[test]
+    fn payload_matches_id_and_salt() {
+        assert!(valid(
+            json!({"user_id": 3, "password_salt": "ab"}),
+            3,
+            Some("ab")
+        ));
+        assert!(valid(json!({"user_id": 3, "password_salt": null}), 3, None));
+        assert!(valid(json!({"user_id": 3}), 3, None));
+    }
+
+    #[test]
+    fn payload_rejects_what_ruby_equality_rejects() {
+        assert!(!valid(
+            json!({"user_id": 3, "password_salt": "ab"}),
+            3,
+            Some("cd")
+        ));
+        assert!(!valid(
+            json!({"user_id": 3, "password_salt": null}),
+            3,
+            Some("ab")
+        ));
+        assert!(!valid(
+            json!({"user_id": 3, "password_salt": "ab"}),
+            3,
+            None
+        ));
+        assert!(!valid(
+            json!({"user_id": "3", "password_salt": "ab"}),
+            3,
+            Some("ab")
+        ));
+        assert!(!valid(
+            json!({"user_id": 4, "password_salt": "ab"}),
+            3,
+            Some("ab")
+        ));
+    }
 }
