@@ -261,13 +261,14 @@ pub async fn post_edited(
     if !super::enabled(settings)? {
         return Ok(());
     }
-    let current: Option<i64> =
-        sqlx::query_scalar::<_, Option<i32>>("SELECT category_id FROM topics WHERE id = $1::bigint")
-            .bind(topic_id)
-            .fetch_optional(&mut *conn)
-            .await?
-            .flatten()
-            .map(i64::from);
+    let current: Option<i64> = sqlx::query_scalar::<_, Option<i32>>(
+        "SELECT category_id FROM topics WHERE id = $1::bigint",
+    )
+    .bind(topic_id)
+    .fetch_optional(&mut *conn)
+    .await?
+    .flatten()
+    .map(i64::from);
     let index_category = index_category_of_topic(&mut *conn, topic_id).await?;
     let is_index_of = |category: Option<i64>| category.is_some() && category == index_category;
     if post_number == 1 && cooked_changed && is_index_of(current) {

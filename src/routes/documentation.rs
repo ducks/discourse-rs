@@ -207,11 +207,12 @@ pub async fn docs_legacy(
     let base_path = state.config.globals.relative_url_root().to_string();
     if let Some(topic) = topic {
         let id = crate::ruby::to_i(&topic);
-        let row: Option<(i32, Option<String>)> =
-            sqlx::query_as("SELECT id, slug FROM topics WHERE id = $1::bigint AND deleted_at IS NULL")
-                .bind(id)
-                .fetch_optional(&mut *conn)
-                .await?;
+        let row: Option<(i32, Option<String>)> = sqlx::query_as(
+            "SELECT id, slug FROM topics WHERE id = $1::bigint AND deleted_at IS NULL",
+        )
+        .bind(id)
+        .fetch_optional(&mut *conn)
+        .await?;
         let visible = match &row {
             Some((id, _)) => !guardian
                 .can_see_topic_ids(&mut conn, &settings, &[*id])
