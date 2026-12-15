@@ -801,13 +801,36 @@ fn second_factor_section(
 }
 
 /// The strings prefs-security.js's dialogs and actions show.
+/// `confirm` is what ConfirmSession falls back on without trusted-session's
+/// methods, and the login providers its buttons are drawn from.
 pub fn strings(
     cx: &ListContext,
     viewer_username: &str,
     viewer_path: &str,
     viewer_has_passkeys: bool,
+    confirm: &ConfirmStrings,
 ) -> String {
     let doc = json!({
+        "viewer_has_password": confirm.viewer_has_password,
+        "local_logins": confirm.local_logins,
+        "local_logins_via_email": confirm.local_logins_via_email,
+        "auth_providers": confirm.auth_providers,
+        "use_email_code": t(cx, "user.confirm_access.use_email_code"),
+        "send_email_code": t(cx, "user.confirm_access.send_email_code"),
+        "code_instructions": t(cx, "user.confirm_access.code_instructions"),
+        "code_instructions_generic": t(cx, "user.confirm_access.code_instructions_generic"),
+        "confirm_code": t(cx, "user.confirm_access.confirm_code"),
+        "resend_code": t(cx, "user.confirm_access.resend_code"),
+        "resend_code_countdown": t(cx, "user.confirm_access.resend_code_countdown"),
+        "code_resent": t(cx, "user.confirm_access.code_resent"),
+        "use_another_method": t(cx, "user.confirm_access.use_another_method"),
+        "confirm_with_provider": t(cx, "user.confirm_access.confirm_with_provider"),
+        "cannot_send_email_code": t(cx, "user.confirm_access.cannot_send_email_code"),
+        "incorrect_code": t(cx, "user.confirm_access.incorrect_code"),
+        "external_login_required": t(cx, "user.confirm_access.external_login_required"),
+        "passkeys_external_login_required": t(cx, "user.passkeys.external_login_required"),
+        "second_factor_external_login_required": t(cx, "user.second_factor.external_login_required"),
+        "log_out": t(cx, "user.log_out"),
         "confirm_access_title": t(cx, "user.confirm_access.title"),
         "instructions": t(cx, "user.confirm_access.instructions"),
         "logged_in_as": t(cx, "user.confirm_access.logged_in_as"),
@@ -984,4 +1007,14 @@ pub fn render_chat(p: &Prefs) -> Result<String, AppError> {
         ),
         escape(&t(cx, "submit")),
     ))
+}
+
+/// What ConfirmSession needs besides its strings.
+pub struct ConfirmStrings {
+    pub viewer_has_password: bool,
+    pub local_logins: bool,
+    pub local_logins_via_email: bool,
+    /// The enabled login providers as LoginMethod draws them: name,
+    /// prettyName and the button's icon.
+    pub auth_providers: Value,
 }

@@ -185,6 +185,7 @@ pub async fn block_admin_login(
 pub mod code_purposes {
     pub const LOGIN: i32 = 0;
     pub const PASSWORD_RESET: i32 = 1;
+    pub const SESSION_CONFIRMATION: i32 = 2;
 }
 
 /// `EmailLoginCode.hash_code`: HMAC-SHA256 under secret_key_base.

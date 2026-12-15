@@ -577,17 +577,24 @@ async fn registers_keys_and_confirms_the_session_with_a_passkey() {
     assert_eq!(reply.status, StatusCode::OK);
     let reply = client.send(Method::GET, "/session/csrf.json", "").await;
     client.csrf = reply.json()["csrf"].as_str().map(str::to_string);
+    // The login's five minutes of trust spent.
+    sqlx::query("DELETE FROM discourse_rs.server_sessions WHERE key LIKE '%fresh-login-session'")
+        .execute(&db.pool)
+        .await
+        .unwrap();
 
-    // Unconfirmed: the security key needs the session confirmed.
+    // Unconfirmed: security keys and passkeys need the session confirmed.
+    for path in [
+        "/u/create_second_factor_security_key.json",
+        "/u/create_passkey.json",
+    ] {
+        let reply = client.send(Method::POST, path, "").await;
+        assert_eq!(reply.status, StatusCode::FORBIDDEN, "{path}");
+    }
     let reply = client
-        .send(
-            Method::POST,
-            "/u/create_second_factor_security_key.json",
-            "",
-        )
+        .send(Method::POST, "/u/confirm-session.json", "password=password")
         .await;
-    assert_eq!(reply.status, StatusCode::FORBIDDEN);
-    // create_passkey does not.
+    assert_eq!(reply.json(), json!({"success": "OK"}));
     let reply = client
         .send(Method::POST, "/u/create_passkey.json", "")
         .await;
@@ -603,10 +610,6 @@ async fn registers_keys_and_confirms_the_session_with_a_passkey() {
     let secure_id = body["user_secure_id"].as_str().unwrap().to_string();
     assert_eq!(secure_id.len(), 40);
 
-    let reply = client
-        .send(Method::POST, "/u/confirm-session.json", "password=password")
-        .await;
-    assert_eq!(reply.json(), json!({"success": "OK"}));
     let reply = client
         .send(
             Method::POST,

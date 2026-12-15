@@ -858,7 +858,7 @@ async fn topic_invite_notifications(
 }
 
 /// `log_on_user(user)`: a new auth token, the user's logged_in hooks;
-/// the auth cookie.
+/// the token's id and the auth cookie.
 async fn log_on_user(
     conn: &mut PgConnection,
     state: &AppState,
@@ -867,7 +867,7 @@ async fn log_on_user(
     peer: Option<std::net::SocketAddr>,
     uri: &Uri,
     user_id: i32,
-) -> Result<String, AppError> {
+) -> Result<(i32, String), AppError> {
     if crate::session::current::cookie(headers, "anonymous_action").is_some() {
         return Err(Unsupported("replaying an anonymous action after a login").into());
     }
@@ -879,7 +879,7 @@ async fn log_on_user(
         .get(header::USER_AGENT)
         .and_then(|v| v.to_str().ok())
         .map(str::to_string);
-    let (_, unhashed) = crate::session::token::generate(
+    let (token, unhashed) = crate::session::token::generate(
         &mut *conn,
         user_id,
         &state.keys.secret_key_base,
@@ -914,7 +914,8 @@ async fn log_on_user(
     )
     .await?;
     crate::plugins::narrative_bot::user_logged_in(&mut *conn, s, user_id).await?;
-    crate::session::current::auth_cookie(&state.keys, s, &user, &unhashed)
+    let cookie = crate::session::current::auth_cookie(&state.keys, s, &user, &unhashed)?;
+    Ok((token.id, cookie))
 }
 
 /// The user's view of the invite's first topic: its path when they can
@@ -1067,8 +1068,8 @@ pub async fn perform_accept_invitation(
     if s.get("enable_discourse_connect")?.truthy() {
         return Ok(not_found());
     }
-    let session_id =
-        crate::session::forum::load_forum_session(&state, &headers).server_session_id();
+    let mut forum = crate::session::forum::load_forum_session(&state, &headers);
+    let session_id = forum.server_session_id();
     let authenticated_externally = guardian.is_anonymous()
         && crate::session::server::get(&mut tx, &session_id, "authentication")
             .await?
@@ -1140,7 +1141,19 @@ pub async fn perform_accept_invitation(
     let can_access = !s.get("must_approve_users")?.truthy() || approved || admin;
     let mut cookies = Vec::new();
     if redeeming_user.is_none() && active && can_access {
-        cookies.push(log_on_user(&mut tx, &state, &s, &headers, peer, &uri, user_id).await?);
+        let (token_id, cookie) =
+            log_on_user(&mut tx, &state, &s, &headers, peer, &uri, user_id).await?;
+        cookies.push(cookie);
+        crate::auth::session_confirmation::mark_fresh_login(
+            &mut tx,
+            &headers,
+            &session_id,
+            user_id,
+            token_id,
+            None,
+        )
+        .await?;
+        cookies.extend(forum.set_cookie(&state, &s)?);
     }
     crate::accounts::update_timezone_if_missing(&mut tx, user_id, string("timezone").as_deref())
         .await?;
@@ -2443,8 +2456,19 @@ pub async fn verify_login_code(
         tx.commit().await?;
         return Ok(Json(json!({"pending_approval": true})).into_response());
     }
-    let cookie = log_on_user(&mut tx, &state, &s, &headers, peer, &uri, user_id).await?;
+    let (token_id, cookie) =
+        log_on_user(&mut tx, &state, &s, &headers, peer, &uri, user_id).await?;
     let mut session = crate::session::forum::load_forum_session(&state, &headers);
+    let session_id = session.server_session_id();
+    crate::auth::session_confirmation::mark_fresh_login(
+        &mut tx,
+        &headers,
+        &session_id,
+        user_id,
+        token_id,
+        None,
+    )
+    .await?;
     if session.map.remove("activate_user").is_some() {
         session.changed = true;
     }

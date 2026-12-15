@@ -215,7 +215,7 @@ function captureCodes() {
      CREATE TABLE IF NOT EXISTS public.browser_test_login_codes (id bigserial PRIMARY KEY, to_address text, code text); \
      CREATE OR REPLACE FUNCTION public.browser_test_keep_login_code() RETURNS trigger LANGUAGE plpgsql AS $$ \
        BEGIN \
-         IF NEW.name = 'send_email_login_code' THEN \
+         IF NEW.name IN ('send_email_login_code', 'send_session_confirmation_code') THEN \
            INSERT INTO public.browser_test_login_codes (to_address, code) VALUES (NEW.args->>'to_address', NEW.args->>'code'); \
          END IF; \
          RETURN NEW; \

@@ -1,0 +1,182 @@
+{
+  "name": "confirm_session_email_code_wrong",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/u/trusted-session.json",
+      "travel": 301
+    },
+    {
+      "method": "POST",
+      "path": "/u/confirm-session/email-code.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u/confirm-session.json",
+      "params": {
+        "email_code": "12345"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/confirm-session.json",
+      "params": {
+        "email_code": "123456"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/u/trusted-session.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u/confirm-session.json",
+      "params": {
+        "email_code": " {{jobs.send_session_confirmation_code.code}} "
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/u/trusted-session.json"
+    }
+  ],
+  "started_at": "2026-12-12T23:27:53.255959",
+  "transaction_started_at": "2026-12-12T23:27:52.449419",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "failed": "FAILED",
+        "methods": {
+          "password": true,
+          "passkey": false,
+          "email_code": true,
+          "external_providers": []
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "email": "user1@example.com"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "failed": "FAILED",
+        "error": "That code is incorrect or has expired. Request a new code and try again."
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "failed": "FAILED",
+        "error": "That code is incorrect or has expired. Request a new code and try again."
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "failed": "FAILED",
+        "methods": {
+          "password": true,
+          "passkey": false,
+          "email_code": true,
+          "external_providers": []
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK"
+      }
+    }
+  ],
+  "changes": {
+    "email_login_codes": {
+      "inserted": [
+        {
+          "id": 1,
+          "email": "user1@example.com",
+          "purpose": 2,
+          "attempts": 0,
+          "code_hash": "53be4ec96a9e16cf44ae72fb53c7376cb2c301789a21825b50046920ccc94f05",
+          "created_at": "2026-12-12T23:32:54",
+          "expires_at": "2026-12-12T23:42:54",
+          "updated_at": "2026-12-12T23:32:54",
+          "consumed_at": "2026-12-12T23:32:54"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "hw97xYVjT0M61WE/SG8ZC5duotY=",
+            "created_at": "2026-12-12T23:27:52.746113",
+            "rotated_at": "2026-12-12T23:27:52.745213",
+            "updated_at": "2026-12-12T23:27:52.746113",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "hw97xYVjT0M61WE/SG8ZC5duotY=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-12T23:32:54",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "hw97xYVjT0M61WE/SG8ZC5duotY=",
+            "created_at": "2026-12-12T23:27:52.746113",
+            "rotated_at": "2026-12-12T23:27:52.745213",
+            "updated_at": "2026-12-12T23:27:52.746113",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "hw97xYVjT0M61WE/SG8ZC5duotY=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    [
+      "send_session_confirmation_code",
+      {
+        "user_id": 3,
+        "to_address": "user1@example.com",
+        "code": "280267"
+      }
+    ]
+  ],
+  "next_ids": {
+    "email_login_codes": 1
+  },
+  "recorded_from": {
+    "case": "2a3dd828521db7e8d2a68c681e232d0c11985425dbc99b8ab0b58258247ad240",
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+  }
+}

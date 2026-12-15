@@ -10,9 +10,9 @@ are in the script's header.
 - **Rails request-spec scenarios covered by a parity case: 878 of ~12113 (7.2%)**
   (510 request-spec files in core and bundled plugins; 1818 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1806 distinct `Unsupported` messages** at 2123 sites
+- **Refusals: 1807 distinct `Unsupported` messages** at 2126 sites
   (plus 33 sites with a computed message)
-- Write cases: 3859, 24 not_yet, 290 with ignored fields
+- Write cases: 3867, 18 not_yet, 294 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 926 covered, 381 recordable,
   264 needs-harness, 345 unported (1916 in 92 sections)
@@ -29,7 +29,7 @@ are in the script's header.
 | src/review | 96 | 85 |
 | src/onebox | 90 | 79 |
 | src/posting | 81 | 77 |
-| src/jobs | 77 | 70 |
+| src/jobs | 79 | 72 |
 | src/topics | 66 | 54 |
 | src/posts | 62 | 56 |
 | src/themes | 61 | 54 |
@@ -93,6 +93,7 @@ are in the script's header.
 | src/optimized_images | 3 | 3 |
 | src/plugins/checklist | 3 | 3 |
 | src/plugins/lti | 3 | 3 |
+| src/second_factor_auth | 3 | 2 |
 | src/staff_action_logs | 3 | 3 |
 | crates/markdown | 2 | 1 |
 | src/accounts | 2 | 2 |
@@ -108,7 +109,6 @@ are in the script's header.
 | src/plugins/apple | 2 | 2 |
 | src/plugins/login_with_amazon | 2 | 2 |
 | src/plugins/policy | 2 | 2 |
-| src/second_factor_auth | 2 | 1 |
 | src/site_setting_lists | 2 | 2 |
 | src/upload_references | 2 | 2 |
 | src/about_view | 1 | 1 |
@@ -132,7 +132,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2123** | **1806** |
+| **All** | **2126** | **1807** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -262,13 +262,13 @@ Messages are distinct within an area; the total counts each text once.
 | uploads | 18 | 0 | 0 | 0 |
 | user_api_keys | 86 | 0 | 0 | 5 |
 | user_fields | 17 | 1 | 3 | 1 |
-| users | 169 | 6 | 10 | 0 |
+| users | 177 | 0 | 14 | 0 |
 | user_search | 49 | 0 | 0 | 0 |
 | user_status | 40 | 0 | 16 | 3 |
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3859** | **24** | **290** | **130** |
+| **All** | **3867** | **18** | **294** | **130** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 

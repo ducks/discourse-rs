@@ -44,6 +44,10 @@ require "backup_restore"
 # which `dv run` leaves unset: the process's own user, as a shell has it.
 require "etc"
 ENV["USER"] ||= Etc.getpwuid.name
+# A request's `travel` (seconds): the clock moved on before it, as a
+# test's `travel` moves it (and stops it there), for what expires.
+require "active_support/testing/time_helpers"
+include ActiveSupport::Testing::TimeHelpers
 BackupRestore.define_singleton_method(:spawn_process!) do |type, user_id, opts|
   ENQUEUED << ["spawn_backup_restore", { type: type.to_s, user_id: user_id, opts: opts }]
   nil
@@ -613,6 +617,7 @@ cases.each do |c|
           sig = OpenSSL::HMAC.hexdigest("sha256", dc["secret"], payload)
           path = "#{path}#{path.include?("?") ? "&" : "?"}sso=#{CGI.escape(payload)}&sig=#{sig}"
         end
+        travel(r["travel"].to_i.seconds) if r["travel"]
         # Unicorn sets REQUEST_PATH; log_on_user logs it as the token's path.
         options[:env] = { "REQUEST_PATH" => path.split("?").first }
         session.public_send(r["method"].downcase, path, **options)
@@ -743,6 +748,7 @@ cases.each do |c|
     (backup_files - backups_before).sort.reverse.each { |p| File.directory?(p) ? Dir.rmdir(p) : File.delete(p) }
     # Nor are a case's objects.
     s3_empty(s3_buckets(c)) if c["s3"]
+    travel_back
     RateLimiter.disable
     ENV_BEFORE.each { |k, v| ENV[k] = v }
     ENV_BEFORE.clear

@@ -111,47 +111,122 @@
     return link ? link.getAttribute("href").replace(/\/preferences\/.*$/, "") : "";
   }
 
-  // ConfirmSession in a notice dialog: the password (or a passkey)
-  // confirms the session, then didConfirm.
-  function confirmSession(didConfirm) {
+  // ConfirmSession's hasConfirmSessionMethod: any way to confirm.
+  function hasConfirmSessionMethod(methods) {
+    return Boolean(
+      methods &&
+        (methods.password ||
+          methods.passkey ||
+          methods.email_code ||
+          (methods.external_providers && methods.external_providers.length))
+    );
+  }
+
+  // I18n's %{name} interpolation.
+  function interpolate(text, values) {
+    return String(text || "").replace(/%\{(\w+)\}/g, function (all, key) {
+      return Object.prototype.hasOwnProperty.call(values, key) ? values[key] : all;
+    });
+  }
+
+  // LoginMethod#doLogin({ confirmSession: true, params: { origin } }): a
+  // POST to the provider's start, the login form's way.
+  function confirmWithProvider(name) {
+    var form = document.createElement("form");
+    form.setAttribute("style", "display:none;");
+    form.setAttribute("method", "post");
+    form.setAttribute("action", base() + "/auth/" + name);
+    var params = {
+      authenticity_token: csrf(),
+      confirm_session: true,
+      origin: location.pathname + location.search,
+    };
+    Object.keys(params).forEach(function (key) {
+      var input = document.createElement("input");
+      input.setAttribute("name", key);
+      input.setAttribute("value", params[key]);
+      form.appendChild(input);
+    });
+    document.body.appendChild(form);
+    form.submit();
+  }
+
+  // The logout route action, coming back here after the next login.
+  function logOutAndReturn() {
     var s = strings();
-    var body =
-      '<div class="control-group confirm-session"><div class="confirm-session__instructions">' +
-      escape(s.instructions) +
-      '</div><div class="confirm-session__instructions"><span>' +
-      escape(s.logged_in_as) +
-      ' </span><a aria-label="' +
-      escape(s.viewer_profile) +
-      '" data-user-card="' +
-      escape(s.viewer_username) +
-      '" href="' +
-      escape(s.viewer_path) +
-      '" tabindex="0">' +
-      escape(s.viewer_username) +
-      '</a></div><form><label class="control-label">' +
-      escape(s.password_label) +
-      '</label><div class="controls"><div class="inline-form"><input id="password" class="ember-text-field ember-view input-large" autofocus="autofocus" type="password"><button class="btn btn-primary" type="submit"><span class="d-button-label">' +
-      escape(s.password_confirm) +
-      '</span></button></div><div class="confirm-session__reset"><button class="btn btn-link btn-flat confirm-session__reset-btn" type="button"><span class="d-button-label">' +
-      escape(s.forgot_password) +
-      "</span></button></div>" +
-      (s.viewer_has_passkeys
-        ? '<div class="confirm-session__passkey"><button class="btn btn-icon-text btn-default" type="button">' +
-          icon("user") +
-          '<span class="d-button-label">' +
-          escape(s.passkey_confirm) +
-          "</span></button></div>"
-        : "") +
-      '</div></form><div class="confirm-session__fine-print">' +
-      escape(s.fine_print) +
-      "</div></div>";
-    var holder = Discourse.dialog.dialog({ title: s.confirm_access_title, bodyHtml: body, type: "notice" });
-    var root = holder.querySelector(".confirm-session");
-    var input = root.querySelector("#password");
-    input.focus();
-    function error(text) {
-      var alert = holder.querySelector(".dialog-body > .alert-error");
-      if (!text) {
+    document.cookie =
+      "destination_url=" + encodeURIComponent(location.pathname + location.search) + "; path=/";
+    ajax("DELETE", "/session/" + encodeURIComponent(s.viewer_username))
+      .then(function () {
+        window.location.href = base() + "/";
+      })
+      .catch(popupAjaxError);
+  }
+
+  // No method can confirm the session here: log out and in again.
+  function promptExternalRelogin(message) {
+    var s = strings();
+    Discourse.dialog.confirm({
+      title: s.confirm_access_title,
+      message: escape(message),
+      confirmLabel: s.log_out,
+      didConfirm: logOutAndReturn,
+    });
+  }
+
+  // ConfirmSession in a notice dialog: the password, a passkey, a code
+  // emailed to the user or a connected login provider confirms the
+  // session, then didConfirm. `methods` (trusted-session's) says which;
+  // without them, the site settings and the user decide.
+  function confirmSession(didConfirm, methods) {
+    var s = strings();
+    var RESEND_COOLDOWN_SECONDS = 30;
+    var canUsePassword = methods ? Boolean(methods.password) : s.local_logins && s.viewer_has_password;
+    var canUsePasskeys = methods
+      ? Boolean(methods.passkey)
+      : s.local_logins && s.viewer_has_passkeys && webauthnSupported();
+    var canUseEmailCode = methods ? Boolean(methods.email_code) : s.local_logins && s.local_logins_via_email;
+    var providers = ((methods && methods.external_providers) || [])
+      .map(function (name) {
+        return (s.auth_providers || []).filter(function (p) {
+          return p.name === name;
+        })[0];
+      })
+      .filter(Boolean);
+    var hasAlternativeMethods = canUsePassword || canUsePasskeys || providers.length > 0;
+    var isEmailCodePrimary = canUseEmailCode && !canUsePassword && !canUsePasskeys && providers.length === 0;
+    var isPasskeyPrimary = canUsePasskeys && !canUsePassword;
+    var showAdditionalMethods = canUsePasskeys || canUseEmailCode || providers.length > 0;
+
+    var mode = "default";
+    var codeEmail = null;
+    var codeNotice = null;
+    var emailCode = "";
+    var loading = false;
+    var sending = false;
+    var resendCooldown = 0;
+    var cooldownTimer = null;
+    var errorMessage = null;
+    var resetEmailSent = null;
+
+    // render() fills the body; dialog() leaves out an empty one.
+    var holder = Discourse.dialog.dialog({
+      title: s.confirm_access_title,
+      bodyHtml: '<div class="confirm-session"></div>',
+      type: "notice",
+    });
+    var body = holder.querySelector(".dialog-body");
+
+    function confirmed() {
+      clearTimeout(cooldownTimer);
+      Discourse.dialog.close();
+      didConfirm();
+    }
+
+    function setError(text) {
+      errorMessage = text || null;
+      var alert = body.querySelector(":scope > .alert-error");
+      if (!errorMessage) {
         if (alert) {
           alert.remove();
         }
@@ -160,83 +235,345 @@
       if (!alert) {
         alert = document.createElement("div");
         alert.className = "alert alert-error";
-        root.parentNode.insertBefore(alert, root);
+        alert.setAttribute("role", "alert");
+        body.insertBefore(alert, body.firstChild);
       }
-      alert.textContent = text;
+      alert.textContent = errorMessage;
     }
-    root.querySelector("form").addEventListener("submit", function (event) {
-      event.preventDefault();
-      var button = root.querySelector(".inline-form .btn-primary");
-      button.disabled = true;
-      button.classList.add("is-loading");
-      error(input.value ? null : s.incorrect_password);
-      ajax("POST", "/u/confirm-session.json", { password: input.value })
+
+    function resendLabel() {
+      return resendCooldown > 0
+        ? interpolate(s.resend_code_countdown, { count: resendCooldown })
+        : s.resend_code;
+    }
+
+    function syncResend() {
+      var resend = body.querySelector(".confirm-session__resend-code");
+      if (resend) {
+        resend.disabled = resendCooldown > 0 || sending || loading;
+        resend.querySelector(".d-button-label").textContent = resendLabel();
+      }
+    }
+
+    function tickCooldown() {
+      if (resendCooldown <= 0) {
+        return;
+      }
+      cooldownTimer = setTimeout(function () {
+        if (!document.body.contains(holder)) {
+          return;
+        }
+        resendCooldown -= 1;
+        syncResend();
+        tickCooldown();
+      }, 1000);
+    }
+
+    function startCooldown() {
+      clearTimeout(cooldownTimer);
+      resendCooldown = RESEND_COOLDOWN_SECONDS;
+      tickCooldown();
+    }
+
+    function providerButton(p) {
+      var label = interpolate(s.confirm_with_provider, { provider: p.pretty_name });
+      return (
+        '<button aria-label="' +
+        escape(label) +
+        '" class="btn btn-social ' +
+        escape(p.name) +
+        ' confirm-session__provider-btn" type="button" data-provider="' +
+        escape(p.name) +
+        '">' +
+        p.icon_html +
+        '<span class="btn-social-title">' +
+        escape(label) +
+        "</span></button>"
+      );
+    }
+
+    function codeStep() {
+      var instructions = codeEmail
+        ? interpolate(s.code_instructions, { email: escape(codeEmail) })
+        : escape(s.code_instructions_generic);
+      return (
+        '<div class="confirm-session__code-step"><div class="confirm-session__code-instructions">' +
+        instructions +
+        "</div>" +
+        otpMarkup(s.confirm_code).replace(" second-factor-token-input", "") +
+        (codeNotice
+          ? '<p class="confirm-session__notice" role="status">' + escape(codeNotice) + "</p>"
+          : "") +
+        '<div class="confirm-session__code-actions">' +
+        button("btn-primary confirm-session__confirm-code", s.confirm_code) +
+        button("btn-flat confirm-session__resend-code", resendLabel()) +
+        (hasAlternativeMethods ? button("btn-flat confirm-session__another-method", s.use_another_method) : "") +
+        "</div></div>"
+      );
+    }
+
+    function methodsStep() {
+      var html = "";
+      if (canUsePassword) {
+        html +=
+          '<form><label class="control-label" for="password">' +
+          escape(s.password_label) +
+          '</label><div class="controls"><div class="inline-form"><input id="password" class="ember-text-field ember-view input-large" autofocus="autofocus" type="password">' +
+          button("btn-primary", s.password_confirm, null, "submit") +
+          '</div><div class="confirm-session__reset">' +
+          button("btn-link btn-flat confirm-session__reset-btn", s.forgot_password) +
+          (resetEmailSent
+            ? '<span class="confirm-session__reset-email-sent">' + escape(resetEmailSent) + "</span>"
+            : "") +
+          "</div></div></form>";
+      }
+      if (showAdditionalMethods) {
+        html += '<div class="confirm-session__methods">';
+        if (canUsePasskeys) {
+          html +=
+            '<div class="confirm-session__passkey">' +
+            button(isPasskeyPrimary ? "btn-primary" : "btn-default", s.passkey_confirm, "user") +
+            "</div>";
+        }
+        if (canUseEmailCode) {
+          html +=
+            '<div class="confirm-session__email-code">' +
+            button(
+              isEmailCodePrimary ? "btn-primary" : "btn-default",
+              isEmailCodePrimary ? s.send_email_code : s.use_email_code,
+              "envelope"
+            ) +
+            "</div>";
+        }
+        if (providers.length) {
+          html += '<div class="confirm-session__external-providers">' + providers.map(providerButton).join("") + "</div>";
+        }
+        html += "</div>";
+      }
+      return html;
+    }
+
+    function render() {
+      body.innerHTML =
+        '<div class="control-group confirm-session"><div class="confirm-session__instructions">' +
+        escape(s.instructions) +
+        '</div><div class="confirm-session__instructions"><span>' +
+        escape(s.logged_in_as) +
+        ' </span><a aria-label="' +
+        escape(s.viewer_profile) +
+        '" data-user-card="' +
+        escape(s.viewer_username) +
+        '" href="' +
+        escape(s.viewer_path) +
+        '" tabindex="0">' +
+        escape(s.viewer_username) +
+        "</a></div>" +
+        (mode === "email-code" ? codeStep() : methodsStep()) +
+        '<div class="confirm-session__fine-print">' +
+        escape(s.fine_print) +
+        "</div></div>";
+      setError(errorMessage);
+      bind();
+    }
+
+    function requestEmailCode(resend) {
+      if (sending || loading || (resend && resendCooldown > 0)) {
+        return;
+      }
+      sending = true;
+      setError(null);
+      var trigger = body.querySelector(
+        resend ? ".confirm-session__resend-code" : ".confirm-session__email-code .btn"
+      );
+      if (trigger) {
+        trigger.disabled = true;
+        trigger.classList.add("is-loading");
+      }
+      ajax("POST", "/u/confirm-session/email-code.json")
         .then(function (result) {
           if (result && result.success) {
-            Discourse.dialog.close();
-            didConfirm();
+            codeEmail = result.email || (resend ? codeEmail : null);
+            codeNotice = resend ? s.code_resent : null;
+            emailCode = "";
+            mode = "email-code";
+            startCooldown();
           } else {
-            error(s.incorrect_password);
-          }
-        })
-        .catch(popupAjaxError)
-        .finally(function () {
-          button.disabled = false;
-          button.classList.remove("is-loading");
-        });
-    });
-    root.querySelector(".confirm-session__reset-btn").addEventListener("click", function () {
-      var sent = root.querySelector(".confirm-session__reset-email-sent");
-      ajax("POST", "/session/forgot_password.json", { login: s.viewer_username })
-        .then(function (result) {
-          if (result && result.email_code) {
-            Discourse.dialog.close();
-            forgotPasswordCode(s.viewer_username);
-          } else if (result && result.success) {
-            error(null);
-            if (!sent) {
-              sent = document.createElement("span");
-              sent.className = "confirm-session__reset-email-sent";
-              root.querySelector(".confirm-session__reset").appendChild(sent);
-            }
-            sent.textContent = s.password_reset_email_sent;
-          } else {
-            error(s.cannot_send_password_reset_email);
+            errorMessage = (result && result.error) || s.cannot_send_email_code;
           }
         })
         .catch(function (e) {
-          error(e.message || s.cannot_send_password_reset_email);
+          errorMessage = (e.json && e.json.errors && e.json.errors[0]) || s.cannot_send_email_code;
+        })
+        .finally(function () {
+          sending = false;
+          render();
         });
-    });
-    var passkey = root.querySelector(".confirm-session__passkey .btn");
-    if (passkey) {
-      passkey.addEventListener("click", function () {
-        // ConfirmSession#confirmWithPasskey
-        if (!webauthnSupported()) {
-          Discourse.dialog.alert(escape(s.security_key_support_missing_error));
-          return;
-        }
-        passkeyCredential()
-          .then(function (publicKeyCredential) {
-            return ajax("POST", "/u/confirm-session.json", { publicKeyCredential: publicKeyCredential }).then(
-              function (result) {
-                if (result && result.success) {
-                  Discourse.dialog.close();
-                  didConfirm();
-                } else {
-                  error(s.incorrect_passkey);
-                }
-              }
-            );
-          })
-          .catch(function (e) {
-            if (e.name === "NotAllowedError" || e.name === "AbortError") {
-              return;
-            }
-            popupAjaxError(e);
+    }
+
+    function confirmWithEmailCode(code) {
+      if (typeof code === "string") {
+        emailCode = code;
+      }
+      if (loading) {
+        return;
+      }
+      if (emailCode.length < 6) {
+        setError(s.incorrect_code);
+        return;
+      }
+      loading = true;
+      codeNotice = null;
+      setError(null);
+      var confirm = body.querySelector(".confirm-session__confirm-code");
+      confirm.classList.add("is-loading");
+      confirm.disabled = true;
+      ajax("POST", "/u/confirm-session.json", {
+        email_code: emailCode,
+        origin: location.pathname + location.search,
+      })
+        .then(function (result) {
+          if (result && result.success) {
+            confirmed();
+            return;
+          }
+          errorMessage = (result && result.error) || s.incorrect_code;
+          emailCode = "";
+          loading = false;
+          render();
+        })
+        .catch(function (e) {
+          var nonce = e.json && e.json.second_factor_challenge_nonce;
+          if (nonce) {
+            // The second factor first: /session/2fa, back here after.
+            clearTimeout(cooldownTimer);
+            Discourse.dialog.close();
+            window.location.href = base() + "/session/2fa?nonce=" + encodeURIComponent(nonce);
+            return;
+          }
+          errorMessage = (e.json && e.json.errors && e.json.errors[0]) || s.incorrect_code;
+          loading = false;
+          render();
+        });
+    }
+
+    function bind() {
+      var otp = body.querySelector(".d-otp");
+      if (otp) {
+        var input = otp.querySelector(".d-otp-input");
+        bindOtp(otp, function (code) {
+          emailCode = code;
+          setError(null);
+          if (code.length === 6) {
+            confirmWithEmailCode(code);
+          }
+        });
+        input.focus();
+        body.querySelector(".confirm-session__confirm-code").addEventListener("click", function () {
+          confirmWithEmailCode();
+        });
+        body.querySelector(".confirm-session__resend-code").addEventListener("click", function () {
+          requestEmailCode(true);
+        });
+        syncResend();
+        var another = body.querySelector(".confirm-session__another-method");
+        if (another) {
+          another.addEventListener("click", function () {
+            clearTimeout(cooldownTimer);
+            resendCooldown = 0;
+            mode = "default";
+            errorMessage = null;
+            codeNotice = null;
+            emailCode = "";
+            render();
           });
+        }
+        return;
+      }
+      var form = body.querySelector("form");
+      if (form) {
+        var password = form.querySelector("#password");
+        password.focus();
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var submit = form.querySelector(".inline-form .btn-primary");
+          submit.disabled = true;
+          submit.classList.add("is-loading");
+          setError(password.value ? null : s.incorrect_password);
+          ajax("POST", "/u/confirm-session.json", { password: password.value })
+            .then(function (result) {
+              if (result && result.success) {
+                confirmed();
+              } else {
+                setError(s.incorrect_password);
+              }
+            })
+            .catch(popupAjaxError)
+            .finally(function () {
+              submit.disabled = false;
+              submit.classList.remove("is-loading");
+            });
+        });
+        form.querySelector(".confirm-session__reset-btn").addEventListener("click", function () {
+          ajax("POST", "/session/forgot_password.json", { login: s.viewer_username })
+            .then(function (result) {
+              if (result && result.email_code) {
+                Discourse.dialog.close();
+                forgotPasswordCode(s.viewer_username);
+              } else if (result && result.success) {
+                errorMessage = null;
+                resetEmailSent = s.password_reset_email_sent;
+                render();
+              } else {
+                setError(s.cannot_send_password_reset_email);
+              }
+            })
+            .catch(function (e) {
+              setError(e.message || s.cannot_send_password_reset_email);
+            });
+        });
+      }
+      var passkey = body.querySelector(".confirm-session__passkey .btn");
+      if (passkey) {
+        passkey.addEventListener("click", function () {
+          // ConfirmSession#confirmWithPasskey
+          if (!webauthnSupported()) {
+            Discourse.dialog.alert(escape(s.security_key_support_missing_error));
+            return;
+          }
+          passkeyCredential()
+            .then(function (publicKeyCredential) {
+              return ajax("POST", "/u/confirm-session.json", { publicKeyCredential: publicKeyCredential }).then(
+                function (result) {
+                  if (result && result.success) {
+                    confirmed();
+                  } else {
+                    setError(s.incorrect_passkey);
+                  }
+                }
+              );
+            })
+            .catch(function (e) {
+              if (e.name === "NotAllowedError" || e.name === "AbortError") {
+                return;
+              }
+              popupAjaxError(e);
+            });
+        });
+      }
+      var emailButton = body.querySelector(".confirm-session__email-code .btn");
+      if (emailButton) {
+        emailButton.addEventListener("click", function () {
+          requestEmailCode(false);
+        });
+      }
+      body.querySelectorAll(".confirm-session__provider-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          confirmWithProvider(b.dataset.provider);
+        });
       });
     }
+
+    render();
   }
 
   // The ForgotPassword modal a reset code opens, at its code step
@@ -245,14 +582,18 @@
     Discourse.login.forgotPassword("", { codeSent: true, emailOrUsername: emailOrUsername });
   }
 
-  // model.trustedSession(), then the action or ConfirmSession first.
-  function withTrustedSession(action) {
-    ajax("GET", "/u/trusted-session.json")
+  // model.trustedSession(), then the action, ConfirmSession first, or
+  // the way back in when nothing here can confirm the session.
+  function withTrustedSession(action, externalMessage) {
+    var s = strings();
+    ajax("GET", "/u/trusted-session.json?webauthn_supported=" + (webauthnSupported() ? "true" : "false"))
       .then(function (result) {
         if (result && result.success) {
           action();
+        } else if (result && result.methods && !hasConfirmSessionMethod(result.methods)) {
+          promptExternalRelogin(externalMessage || s.external_login_required);
         } else {
-          confirmSession(action);
+          confirmSession(action, result && result.methods);
         }
       })
       .catch(popupAjaxError);
@@ -1362,7 +1703,7 @@
       if (value === "delete") {
         withTrustedSession(function () {
           confirmDeletePasskey(id);
-        });
+        }, strings().passkeys_external_login_required);
       } else {
         renamePasskey(id, chooser.dataset.passkeyName);
       }
@@ -1401,11 +1742,11 @@
     } else if (target.closest(".pref-second-factor .btn-second-factor")) {
       withTrustedSession(function () {
         window.location.href = userPath() + "/preferences/second-factor";
-      });
+      }, strings().second_factor_external_login_required);
     } else if (target.closest(".pref-passkeys__add .btn")) {
       withTrustedSession(function () {
         createPasskey();
-      });
+      }, strings().passkeys_external_login_required);
     } else if ((el = target.closest(".pref-auth-tokens .auth-tokens-toggle"))) {
       event.preventDefault();
       toggleAuthTokens(el);
@@ -1452,9 +1793,9 @@
         }, 2000);
       });
     } else if (target.closest(".second-factor .new-totp")) {
-      withTrustedSession(addTotpModal);
+      withTrustedSession(addTotpModal, strings().second_factor_external_login_required);
     } else if (target.closest(".second-factor .new-security-key")) {
-      withTrustedSession(addSecurityKeyModal);
+      withTrustedSession(addSecurityKeyModal, strings().second_factor_external_login_required);
     } else if (target.closest(".second-factor .new-second-factor-backup")) {
       backupModal();
     } else if (target.closest(".second-factor .second-factor-disable-all")) {

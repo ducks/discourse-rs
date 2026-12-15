@@ -2826,6 +2826,14 @@ pub fn router(state: &AppState) -> Router<AppState> {
             get(admin::users::confirm_admin).post(admin::users::confirm_admin),
         )
         .route(
+            "/auth/confirm-session/second-factor",
+            post(omniauth::complete_confirm_session_second_factor),
+        )
+        .route(
+            "/auth/confirm-session/second-factor.json",
+            post(omniauth::complete_confirm_session_second_factor),
+        )
+        .route(
             "/auth/{provider}",
             get(omniauth::request).post(omniauth::request),
         )
@@ -3405,6 +3413,14 @@ pub fn router(state: &AppState) -> Router<AppState> {
                 .route(
                     &format!("{root}/confirm-session{ext}"),
                     post(user_security::confirm_session),
+                )
+                .route(
+                    &format!("{root}/confirm-session/email-code{ext}"),
+                    post(user_security::send_confirm_session_email_code),
+                )
+                .route(
+                    &format!("{root}/confirm-session/second-factor{ext}"),
+                    post(user_security::complete_confirm_session_second_factor),
                 )
                 .route(
                     &format!("{root}/second_factors{ext}"),

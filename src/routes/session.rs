@@ -588,7 +588,7 @@ pub(super) async fn complete_login(
         .get(header::USER_AGENT)
         .and_then(|v| v.to_str().ok())
         .map(str::to_string);
-    let (_, unhashed) = token::generate(
+    let (token, unhashed) = token::generate(
         &mut conn,
         user.id,
         &state.keys.secret_key_base,
@@ -598,6 +598,20 @@ pub(super) async fn complete_login(
         Some(uri.path()),
     )
     .await?;
+    // Auth::SessionConfirmation.mark_fresh_login!: the new token trusted
+    // for the security actions for five minutes.
+    let mut forum = crate::session::forum::load_forum_session(state, headers);
+    let forum_session_id = forum.server_session_id();
+    crate::auth::session_confirmation::mark_fresh_login(
+        &mut conn,
+        headers,
+        &forum_session_id,
+        user.id,
+        token.id,
+        None,
+    )
+    .await?;
+    let forum_cookie = forum.set_cookie(state, settings)?;
     if user.staged {
         sqlx::query("UPDATE users SET staged = false WHERE id = $1")
             .bind(user.id)
@@ -647,13 +661,14 @@ pub(super) async fn complete_login(
             .unwrap_or_default();
         drop(conn);
         let base_path = state.config.globals.relative_url_root();
-        let cookies = vec![
+        let mut cookies = vec![
             cookie,
             format!(
                 "sso_payload=; path={}; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT",
                 if base_path.is_empty() { "/" } else { base_path }
             ),
         ];
+        cookies.extend(forum_cookie);
         let mut response = super::discourse_connect::provider_after_login(
             state,
             settings,
@@ -704,6 +719,11 @@ pub(super) async fn complete_login(
     response
         .headers_mut()
         .append(header::SET_COOKIE, HeaderValue::from_str(&cookie)?);
+    if let Some(forum_cookie) = forum_cookie {
+        response
+            .headers_mut()
+            .append(header::SET_COOKIE, HeaderValue::from_str(&forum_cookie)?);
+    }
     Ok(response)
 }
 

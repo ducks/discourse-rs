@@ -1,0 +1,35 @@
+{
+  "user": "user1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/u/trusted-session.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u/second_factors.json"
+    },
+    {
+      "method": "GET",
+      "path": "/u/trusted-session.json",
+      "travel": 290
+    },
+    {
+      "method": "GET",
+      "path": "/u/trusted-session.json?webauthn_supported=false",
+      "travel": 15
+    },
+    {
+      "method": "POST",
+      "path": "/u/second_factors.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/u/second_factors_backup.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/u/user1/remove-password.json"
+    }
+  ]
+}

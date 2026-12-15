@@ -114,6 +114,7 @@ mod review_pages;
 mod review_penalties;
 mod schema;
 mod search;
+mod session_confirmation;
 mod sessions;
 mod sidebar;
 mod signup_user_fields;

@@ -22,6 +22,32 @@ pub async fn log_on_user(
     user_id: i32,
     authenticated_with_oauth: bool,
 ) -> Result<String, AppError> {
+    let (_, cookie) = log_on_user_with_token(
+        state,
+        settings,
+        conn,
+        headers,
+        peer,
+        path,
+        user_id,
+        authenticated_with_oauth,
+    )
+    .await?;
+    Ok(cookie)
+}
+
+/// [`log_on_user`], with the new token's id (for the fresh login mark).
+#[allow(clippy::too_many_arguments)]
+pub async fn log_on_user_with_token(
+    state: &AppState,
+    settings: &SiteSettings,
+    conn: &mut PgConnection,
+    headers: &HeaderMap,
+    peer: Option<std::net::SocketAddr>,
+    path: &str,
+    user_id: i32,
+    authenticated_with_oauth: bool,
+) -> Result<(i32, String), AppError> {
     // AnonymousAction.consume: not ported.
     if crate::session::current::cookie(headers, "anonymous_action").is_some() {
         return Err(Unsupported("replaying an anonymous action after a login").into());
@@ -31,7 +57,7 @@ pub async fn log_on_user(
         .get(header::USER_AGENT)
         .and_then(|v| v.to_str().ok())
         .map(str::to_string);
-    let (_, unhashed) = crate::session::token::generate_with(
+    let (token, unhashed) = crate::session::token::generate_with(
         &mut *conn,
         user_id,
         &state.keys.secret_key_base,
@@ -79,5 +105,6 @@ pub async fn log_on_user(
     let user = crate::session::current::SessionUser::load(&mut *conn, user_id)
         .await?
         .ok_or(Unsupported("logging on a user that vanished"))?;
-    crate::session::current::auth_cookie(&state.keys, settings, &user, &unhashed)
+    let cookie = crate::session::current::auth_cookie(&state.keys, settings, &user, &unhashed)?;
+    Ok((token.id, cookie))
 }
