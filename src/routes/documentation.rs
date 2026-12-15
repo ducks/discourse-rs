@@ -208,7 +208,7 @@ pub async fn docs_legacy(
     if let Some(topic) = topic {
         let id = crate::ruby::to_i(&topic);
         let row: Option<(i32, Option<String>)> =
-            sqlx::query_as("SELECT id, slug FROM topics WHERE id = $1 AND deleted_at IS NULL")
+            sqlx::query_as("SELECT id, slug FROM topics WHERE id = $1::bigint AND deleted_at IS NULL")
                 .bind(id)
                 .fetch_optional(&mut *conn)
                 .await?;

@@ -11,6 +11,14 @@ async function enable(admin) {
   });
 }
 
+// Off again after each test: the plugin is off by default for the other specs.
+test.afterEach(async ({ session }) => {
+  const admin = await session("admin");
+  await api(admin, "PUT", "/admin/site_settings/documentation_enabled", {
+    documentation_enabled: "false",
+  });
+});
+
 // A category of its own with two topics, so other specs never see its
 // docs panel.
 async function docsCategory(admin) {

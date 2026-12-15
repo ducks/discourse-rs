@@ -962,7 +962,7 @@ pub async fn publish_sidebar_changes(
     };
     let (state_bus, settings) = (ctx.bus, ctx.settings);
     let ids: Vec<i32> =
-        sqlx::query_scalar("SELECT id FROM categories WHERE id = ANY($1) ORDER BY id")
+        sqlx::query_scalar("SELECT id FROM categories WHERE id = ANY($1::bigint[]) ORDER BY id")
             .bind(category_ids)
             .fetch_all(&mut *conn)
             .await?;

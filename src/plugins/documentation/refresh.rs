@@ -146,7 +146,7 @@ pub async fn refresh_index(
     }
     let topic_id = index.row.index_topic_id.unwrap_or(0);
     let cooked: Option<String> = sqlx::query_scalar(
-        "SELECT cooked FROM posts WHERE topic_id = $1 AND post_number = 1 AND deleted_at IS NULL",
+        "SELECT cooked FROM posts WHERE topic_id = $1::bigint AND post_number = 1 AND deleted_at IS NULL",
     )
     .bind(topic_id)
     .fetch_optional(&mut *conn)
@@ -262,7 +262,7 @@ pub async fn post_edited(
         return Ok(());
     }
     let current: Option<i64> =
-        sqlx::query_scalar::<_, Option<i32>>("SELECT category_id FROM topics WHERE id = $1")
+        sqlx::query_scalar::<_, Option<i32>>("SELECT category_id FROM topics WHERE id = $1::bigint")
             .bind(topic_id)
             .fetch_optional(&mut *conn)
             .await?

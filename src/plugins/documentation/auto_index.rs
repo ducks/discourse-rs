@@ -240,7 +240,7 @@ async fn has_auto_index_for(
         return Ok(true);
     }
     let mut ancestor: Option<i64> = sqlx::query_scalar::<_, Option<i32>>(
-        "SELECT parent_category_id FROM categories WHERE id = $1",
+        "SELECT parent_category_id FROM categories WHERE id = $1::bigint",
     )
     .bind(category_id)
     .fetch_optional(&mut *conn)
@@ -261,7 +261,7 @@ async fn has_auto_index_for(
             return Ok(true);
         }
         ancestor = sqlx::query_scalar::<_, Option<i32>>(
-            "SELECT parent_category_id FROM categories WHERE id = $1",
+            "SELECT parent_category_id FROM categories WHERE id = $1::bigint",
         )
         .bind(id)
         .fetch_optional(&mut *conn)
