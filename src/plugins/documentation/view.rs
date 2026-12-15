@@ -216,6 +216,90 @@ pub fn no_results_attrs(
     )
 }
 
+/// The category editor's Documentation tab (DocCategoryIndexSettings with
+/// DocCategoryIndexTab): the sidebar structure's mode (disabled, an index
+/// topic or the editor) and, in the editor, its sections and links.
+/// static/js/doc-index-editor.js draws and edits it from the data here
+/// and category-edit.js sends it with the category.
+pub fn editor_tab(i18n: &I18n, category: &Value, admin: bool, editor_enabled: bool) -> String {
+    if !admin {
+        return format!(
+            "<div class=\"doc-category-index-tab\"><p>{}</p></div>",
+            t(i18n, "documentation.setup.admin_only")
+        );
+    }
+    let sections = if category["doc_index_editor_sections"].is_null() {
+        category["doc_category_index"].clone()
+    } else {
+        category["doc_index_editor_sections"].clone()
+    };
+    let key = "documentation.category_settings.sidebar_structure_editor";
+    let s = |k: &str| i18n.t(&format!("js.{key}.{k}")).unwrap_or(k).to_string();
+    let strings = serde_json::json!({
+        "select_mode": s("select_mode"),
+        "mode_none": s("mode_none"),
+        "mode_none_description": s("mode_none_description"),
+        "mode_topic": s("mode_topic"),
+        "mode_topic_description": s("mode_topic_description"),
+        "mode_direct": s("mode_direct"),
+        "mode_direct_description": s("mode_direct_description"),
+        "none_mode_help": s("none_mode_help"),
+        "topic_mode_help": s("topic_mode_help"),
+        "switch_to_direct_warning": s("switch_to_direct_warning"),
+        "add_section": s("add_section"),
+        "add_topic": s("add_menu.topic"),
+        "add_subsection": s("add_menu.subsection"),
+        "add_link": s("add_menu.link"),
+        "remove_section": s("remove_section"),
+        "optional_section_title": s("optional_section_title"),
+        "section_title_placeholder": s("section_title_placeholder"),
+        "select_topic": s("select_topic"),
+        "link_title_placeholder": s("link_title_placeholder"),
+        "link_url_placeholder": s("link_url_placeholder"),
+        "add_missing_topics": s("add_missing_topics"),
+        "confirm_remove_section": s("confirm_remove_section"),
+        "empty": s("empty"),
+        "all_topics_section": s("all_topics_section"),
+        "section_depth_limit": s("section_depth_limit"),
+        "section_limit": s("section_limit"),
+        "link_limit": s("link_limit"),
+        "validation_empty_section": s("validation_empty_section"),
+        "validation_empty_section_title": s("validation_empty_section_title"),
+        "validation_empty_link_title": s("validation_empty_link_title"),
+        "validation_empty_link_url": s("validation_empty_link_url"),
+        "unindexed_none_found": s("unindexed_topics.none_found"),
+        "unindexed_topics_title": s("unindexed_topics.topics_title"),
+        "unindexed_add_none": s("unindexed_topics.add_none"),
+        "unindexed_section_field": s("unindexed_topics.section_field"),
+        "move_up": i18n.t("js.up").unwrap_or("Up").to_string(),
+        "move_down": i18n.t("js.down").unwrap_or("Down").to_string(),
+        "remove": i18n.t("js.remove").unwrap_or("Remove").to_string(),
+        "index_topic_label": i18n
+            .t("js.documentation.category_settings.index_topic.label")
+            .unwrap_or("Index Topic")
+            .to_string(),
+        "topic_not_found": i18n
+            .t("js.documentation.category_settings.index_topic.errors.topic_not_found")
+            .unwrap_or("")
+            .to_string(),
+    });
+    let data = serde_json::json!({
+        "category_id": category["id"],
+        "has_children": category["has_children"],
+        "index_topic_id": category["doc_index_topic_id"],
+        "revision": category["doc_index_revision"],
+        "auto_section_id": category["doc_index_auto_section_id"],
+        "hidden_link_counts": category["doc_index_hidden_link_counts"],
+        "sections": sections,
+        "editor_enabled": editor_enabled,
+        "strings": strings,
+    });
+    format!(
+        "<div class=\"doc-category-index-tab\" data-doc-index=\"{}\"><h3>{}</h3><div class=\"doc-category-index-tab__body\"></div></div>",
+        escape(&data.to_string()),
+        t(i18n, "documentation.category_settings.tab_title")
+    )
+}
 
 #[cfg(test)]
 mod tests {

@@ -960,7 +960,7 @@ pub(super) async fn editor_page(
         return Ok(super::login_required::not_logged_in(state));
     }
     let tab = match tab.unwrap_or("general") {
-        t @ ("general" | "security" | "settings" | "chat") => t,
+        t @ ("general" | "security" | "settings" | "chat" | "documentation") => t,
         "setup" => "general",
         _ => return Err(Unsupported("this category editor tab").into()),
     };
@@ -1059,6 +1059,24 @@ pub(super) async fn editor_page(
     if tab == "chat" && chat_tab.is_none() {
         return Ok(not_found(state));
     }
+    // documentation: the Documentation type's tab (DocCategoryIndexSettings'
+    // shouldRender), on a saved category of that type.
+    let doc_tab = (own_id.is_some()
+        && crate::plugins::documentation::enabled(&s)?
+        && crate::plugins::documentation::index_editor(&s)?
+        && (category["category_types"].get("documentation").is_some()
+            || category["custom_fields"][crate::plugins::documentation::CUSTOM_FIELD] == true))
+        .then(|| {
+            crate::plugins::documentation::view::editor_tab(
+                &state.i18n,
+                &category,
+                guardian.is_admin(),
+                true,
+            )
+        });
+    if tab == "documentation" && doc_tab.is_none() {
+        return Ok(not_found(state));
+    }
     let editor = crate::category_edit_view::Editor {
         i18n: &state.i18n,
         base_path: &base_path,
@@ -1070,6 +1088,7 @@ pub(super) async fn editor_page(
         groups,
         types: &types,
         chat_tab,
+        doc_tab,
     };
     let main = editor.html();
     let frame = super::groups::frame(

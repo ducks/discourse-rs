@@ -69,3 +69,74 @@
 .docs-sidebar-no-results {
   padding: 0 var(--d-sidebar-row-horizontal-padding);
 }
+
+/* The category editor's sidebar structure tab (doc-index-editor.js). */
+.doc-category-index-tab .doc-index-mode-selector {
+  margin-bottom: var(--space-2);
+}
+
+.doc-category-index-tab .doc-index-mode-help {
+  color: var(--primary-medium);
+}
+
+.doc-category-index-editor__section {
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius);
+  padding: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.doc-category-index-editor__section.--auto-index {
+  border-style: dashed;
+}
+
+.doc-category-index-editor__section-header,
+.doc-category-index-editor__link,
+.doc-category-index-editor__add,
+.doc-category-index-editor__actions {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.doc-category-index-editor__section-header input {
+  flex: 1 1 auto;
+  margin: 0;
+  font-weight: bold;
+}
+
+.doc-category-index-editor__items {
+  list-style: none;
+  margin: var(--space-2) 0;
+  padding-inline-start: var(--space-4);
+}
+
+.doc-category-index-editor__link {
+  margin-bottom: var(--space-1);
+}
+
+.doc-category-index-editor__link input {
+  flex: 1 1 12em;
+  margin: 0;
+}
+
+.doc-category-index-editor__add input {
+  margin: 0;
+}
+
+.doc-category-index-editor__errors {
+  margin-top: var(--space-2);
+}
+
+.doc-category-unindexed-topics {
+  margin-top: var(--space-2);
+}
+
+.doc-category-unindexed-topics__list {
+  list-style: none;
+  margin: var(--space-1) 0;
+  padding: 0;
+  max-height: 20em;
+  overflow-y: auto;
+}

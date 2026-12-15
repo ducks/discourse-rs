@@ -37,6 +37,9 @@ pub struct Editor<'a> {
     /// Chat's tab (registerEditCategoryTab), drawn, when chat is on and
     /// the category exists.
     pub chat_tab: Option<String>,
+    /// The documentation plugin's tab (the Documentation type's), for a
+    /// saved Documentation category while its index editor is on.
+    pub doc_tab: Option<String>,
 }
 
 fn t(i18n: &I18n, key: &str) -> String {
@@ -423,6 +426,17 @@ impl Editor<'_> {
                 t(i18n, "chat.edit_category.tab_title")
             ));
         }
+        if self.doc_tab.is_some() {
+            nav.push_str(&format!(
+                "<li class=\"edit-category-documentation\"><a href=\"{tab_base}/documentation\"{}>{}</a></li>",
+                if self.tab == "documentation" {
+                    " class=\"active\""
+                } else {
+                    ""
+                },
+                escape(i18n.t("category_types.documentation.name").unwrap_or("Documentation"))
+            ));
+        }
         nav.push_str("</ul>");
         let mut sections = String::new();
         let mut tabs = vec![
@@ -432,6 +446,9 @@ impl Editor<'_> {
         ];
         if let Some(chat) = &self.chat_tab {
             tabs.push(("chat", chat.clone()));
+        }
+        if let Some(doc) = &self.doc_tab {
+            tabs.push(("documentation", doc.clone()));
         }
         for (tab, body) in tabs {
             sections.push_str(&format!(
