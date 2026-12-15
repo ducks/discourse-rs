@@ -1026,6 +1026,15 @@ pub async fn revise_with(
     if category_changed {
         crate::plugins::topic_category_revised(&mut tx, s, post.topic_id).await?;
     }
+    crate::plugins::post_edited(
+        &mut tx,
+        s,
+        post.topic_id,
+        post.post_number,
+        cooked != post.cooked,
+        &topic_diff,
+    )
+    .await?;
     // ... and to discourse-assign: auto assigning by mention.
     crate::plugins::assign::lifecycle::post_saved(&mut tx, ctx, post.id).await?;
     // ... and to discourse-narrative-bot: the author's edit.

@@ -425,6 +425,9 @@ pub struct Chrome {
     /// The translations the templates' client strings come from (site
     /// texts included); the vendored files when the page loaded no chrome.
     pub i18n: Option<std::sync::Arc<I18n>>,
+    /// The documentation plugin's docs panel replaced the sidebar's
+    /// sections (use_docs_panel): docs-sidebar.js runs.
+    pub docs_sidebar: bool,
     /// Rails' admin stylesheet, which staff are served on every page.
     pub admin_stylesheet: bool,
     /// The wizard stylesheet's fonts (/assets/wizard_fonts.css), which
@@ -489,6 +492,56 @@ impl Chrome {
         self.body_classes = self.body_classes.trim().to_string();
         self.html_classes.push_str(" admin-area");
         self.show_footer = false;
+    }
+}
+
+impl Chrome {
+    /// The documentation plugin's docs panel in place of the forum's
+    /// sections (DocCategorySidebarService#maybeForceDocsSidebar), on a page
+    /// of `category_id` (its list, or one of its topics: `topic` is the
+    /// topic's slug and id) when it or its nearest indexed ancestor has
+    /// sidebar links. Live updates of the forum's sidebar stop: its links
+    /// are not on the page.
+    pub fn use_docs_panel(
+        &mut self,
+        base_path: &str,
+        category_id: i64,
+        topic: Option<(&str, i64)>,
+    ) {
+        if self.sidebar.is_empty() && self.hamburger.is_empty() {
+            return;
+        }
+        let Some(i18n) = self.i18n.clone() else {
+            return;
+        };
+        let Some(owner) =
+            crate::plugins::documentation::active_index(&self.site_categories, category_id)
+        else {
+            return;
+        };
+        let parent = owner["parent_category_id"].as_i64().and_then(|id| {
+            self.site_categories
+                .iter()
+                .find(|c| c["id"].as_i64() == Some(id))
+        });
+        let attrs =
+            crate::plugins::documentation::view::no_results_attrs(&i18n, base_path, owner, parent);
+        let panel = crate::plugins::documentation::view::panel(
+            &i18n,
+            base_path,
+            &owner["doc_category_index"],
+            topic,
+            &self.color_head.footer_button,
+            &attrs,
+        );
+        if !self.sidebar.is_empty() {
+            self.sidebar = crate::sidebar::wrap_sidebar(&i18n, &panel);
+        }
+        if !self.hamburger.is_empty() {
+            self.hamburger = crate::sidebar::wrap_hamburger(&panel);
+        }
+        self.live_params = remove_param(&self.live_params, "sidebar");
+        self.docs_sidebar = true;
     }
 }
 
@@ -1129,6 +1182,17 @@ impl Site {
                 .await?
             }
         };
+        let mut site_categories = site_categories;
+        if inputs.is_none() {
+            let doc_urls = crate::plugins::documentation::UrlCx::new(&state.config, settings)?;
+            crate::plugins::documentation::add_basic_keys(
+                &mut *conn,
+                settings,
+                &doc_urls,
+                &mut site_categories,
+            )
+            .await?;
+        }
         self.chrome.hashtag_css = crate::hashtags::generator_css(&site_categories);
         self.chrome.hashtag_category_ids = site_categories
             .iter()

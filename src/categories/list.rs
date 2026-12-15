@@ -201,6 +201,10 @@ impl CategoryList<'_> {
         for e in &entries {
             categories.push(self.serialize(e).await?);
         }
+        // documentation: BasicCategorySerializer's keys, on the subcategories too.
+        let doc_urls = crate::plugins::documentation::UrlCx::new(self.urls.config, self.settings)
+            .map_err(CategoriesError::Url)?;
+        add_documentation_keys(&mut *self.conn, self.settings, &doc_urls, &mut categories).await?;
         Ok(json!({
             "category_list": {
                 "can_create_category": self.guardian.is_admin()
@@ -603,4 +607,21 @@ impl From<crate::topic_list::TopicListError> for CategoriesError {
             crate::topic_list::TopicListError::Unsupported(e) => CategoriesError::Unsupported(e),
         }
     }
+}
+
+/// The documentation plugin's keys on listed categories and their
+/// subcategory lists.
+async fn add_documentation_keys(
+    conn: &mut sqlx::PgConnection,
+    settings: &crate::site_settings::SiteSettings,
+    urls: &crate::plugins::documentation::UrlCx,
+    categories: &mut [Value],
+) -> Result<(), CategoriesError> {
+    crate::plugins::documentation::add_basic_keys(&mut *conn, settings, urls, categories).await?;
+    for c in categories.iter_mut() {
+        if let Some(Value::Array(children)) = c.get_mut("subcategory_list") {
+            Box::pin(add_documentation_keys(&mut *conn, settings, urls, children)).await?;
+        }
+    }
+    Ok(())
 }

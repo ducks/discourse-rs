@@ -530,6 +530,18 @@ impl Search<'_> {
                 Filter::InAssigned | Filter::InUnassigned | Filter::Assigned => {
                     self.assigned_filter(q, filter, &capture).await?
                 }
+                // documentation: `posts.where("category_id IN (?)", ids)`.
+                Filter::InDocs => {
+                    if self.settings.get("documentation_enabled")?.truthy() {
+                        q.and(
+                            "topics.category_id IN (WITH RECURSIVE docs AS ( \
+                       SELECT category_id::int AS id, 1 AS depth FROM doc_categories_indexes \
+                       UNION SELECT c.id, docs.depth + 1 FROM categories c \
+                       JOIN docs ON c.parent_category_id = docs.id WHERE docs.depth < 3) \
+                     SELECT id FROM docs)",
+                        );
+                    }
+                }
                 Filter::Polls => {
                     if self.settings.get("poll_enabled")?.truthy() {
                         q.join("INNER JOIN polls ON polls.post_id = posts.id");

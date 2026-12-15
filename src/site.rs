@@ -307,6 +307,7 @@ impl Site<'_> {
         .for_site()
         .await?;
         self.fill_category_types(&mut categories).await?;
+        self.fill_documentation(&mut categories).await?;
         if !categories.is_empty() {
             out.insert("categories".into(), Value::Array(categories));
         }
@@ -447,6 +448,7 @@ impl Site<'_> {
         .for_site()
         .await?;
         self.fill_category_types(&mut categories).await?;
+        self.fill_documentation(&mut categories).await?;
         if !categories.is_empty() {
             out.insert("categories".into(), Value::Array(categories));
         }
@@ -463,6 +465,15 @@ impl Site<'_> {
         );
         out.insert("hashtag_configurations".into(), hashtag_configurations);
         out.insert("hashtag_icons".into(), self.hashtag_icons(tagging)?);
+        // documentation: `docs_legacy_path` (GlobalSetting.docs_path).
+        if crate::plugins::documentation::enabled(self.settings)?
+            && crate::plugins::documentation::legacy_mode(self.settings)?
+        {
+            out.insert(
+                "docs_legacy_path".into(),
+                json!(self.config.globals.get("docs_path").unwrap_or("docs")),
+            );
+        }
         if self.guardian.is_anonymous() {
             if let Some(tags) = self.anonymous_default_navigation_menu_tags(tagging).await? {
                 out.insert("anonymous_default_navigation_menu_tags".into(), tags);
@@ -615,6 +626,14 @@ impl Site<'_> {
 
     /// SiteCategorySerializer#category_types: each category's matching
     /// types when enable_simplified_category_creation is on.
+    /// The documentation plugin's BasicCategorySerializer keys.
+    async fn fill_documentation(&mut self, categories: &mut [Value]) -> Result<(), SiteError> {
+        let urls = crate::plugins::documentation::UrlCx::new(self.config, self.settings)?;
+        crate::plugins::documentation::add_basic_keys(self.conn, self.settings, &urls, categories)
+            .await?;
+        Ok(())
+    }
+
     async fn fill_category_types(&mut self, categories: &mut [Value]) -> Result<(), SiteError> {
         if !self.truthy("enable_simplified_category_creation")? {
             return Ok(());

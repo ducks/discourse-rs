@@ -1679,6 +1679,19 @@ async fn after_events(
             None,
         )
         .await?;
+        // documentation's HandleAutoIndex.
+        let category_id: Option<i32> =
+            sqlx::query_scalar("SELECT category_id FROM topics WHERE id = $1")
+                .bind(topic_id)
+                .fetch_one(&mut *conn)
+                .await?;
+        crate::plugins::documentation::auto_index::topic_added(
+            &mut *conn,
+            ctx.settings,
+            i64::from(topic_id),
+            category_id.map(i64::from),
+        )
+        .await?;
     }
     crate::web_hooks::enqueue_post_hooks(
         conn,

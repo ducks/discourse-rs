@@ -70,6 +70,7 @@
         "css/chat.css",
         "css/checklist.css",
         "css/cakeday.css",
+        "css/documentation.css",
         "css/gamification.css",
         "css/discourse-details.css",
         "css/discourse-local-dates.css",
@@ -849,6 +850,13 @@
       "content_type": "js",
       "files": [
         "js/cakeday.js"
+      ]
+    },
+    {
+      "name": "docs-sidebar.js",
+      "content_type": "js",
+      "files": [
+        "js/docs-sidebar.js"
       ]
     },
     {

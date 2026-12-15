@@ -1,0 +1,38 @@
+{
+  "user": "admin",
+  "settings": {
+    "documentation_enabled": true,
+    "documentation_index_editor": true
+  },
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/documentation/indexes/34.json",
+      "params": {
+        "sections": [
+          {
+            "title": "",
+            "links": [
+              {
+                "href": "/t/parity-fixture-tagged-in-a-subcategory/38"
+              }
+            ]
+          },
+          {
+            "title": "More",
+            "links": [
+              {
+                "title": "Ext",
+                "href": "https://example.com"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/c/34/show.json"
+    }
+  ]
+}

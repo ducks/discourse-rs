@@ -847,6 +847,17 @@ async fn show(
     )
     .await?;
     site.bus_position = bus_position;
+    // documentation: the docs panel for a topic of an indexed category.
+    if let Some(category_id) = rendered.json["category_id"].as_i64() {
+        site.chrome.use_docs_panel(
+            &base_path,
+            category_id,
+            Some((
+                rendered.json["slug"].as_str().unwrap_or(""),
+                rendered.json["id"].as_i64().unwrap_or(0),
+            )),
+        );
+    }
     // TopicRoute#setupController: the topic's searchContext.
     site.chrome
         .set_search_context("topic", &rendered.json["id"].to_string());

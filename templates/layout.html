@@ -323,6 +323,7 @@
                   {#- The open menu, put in the panel by sidebar.js. -#}
                   <template id="hamburger-dropdown">{{ chrome.hamburger|safe }}</template>
                   <script src="{{ crate::assets::url(base_path, "sidebar.js") }}"></script>
+                  {%- if chrome.docs_sidebar %}<script src="{{ crate::assets::url(base_path, "docs-sidebar.js") }}" defer></script>{% endif %}
                   {%- endif %}
                 </div>
               </div>
@@ -356,6 +357,7 @@
           {#- Applies the stored hidden and collapsed state before the page
               paints, then handles the toggles. -#}
           <script src="{{ crate::assets::url(base_path, "sidebar.js") }}"></script>
+          {%- if chrome.docs_sidebar %}<script src="{{ crate::assets::url(base_path, "docs-sidebar.js") }}" defer></script>{% endif %}
           {%- endif %}
           <div id="main-outlet"{% block main_outlet_attrs %}{% endblock %}>
             {#- The application template's main container on every page:

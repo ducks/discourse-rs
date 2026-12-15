@@ -1,0 +1,71 @@
+/* plugins/documentation/assets/stylesheets/common.scss: the docs sidebar
+   panel and the category editor's Sidebar structure tab. */
+
+.category-type-cards__card.--category-type-documentation {
+  --category-type-accent: light-dark(#7040b8, #c6a5f3);
+}
+
+.discourse-docs-sidebar-panel .sidebar-section-wrapper {
+  border-block-end: 0;
+}
+
+.discourse-docs-sidebar-panel
+  .sidebar-section-header-wrapper:has(.sidebar-section-header-caret)
+  + .sidebar-section-content {
+  --docs-sidebar-heading-offset: calc(
+    var(--d-sidebar-section-link-prefix-width) +
+      var(--d-sidebar-section-link-prefix-margin-right)
+  );
+  position: relative;
+}
+
+.discourse-docs-sidebar-panel
+  .sidebar-section-header-wrapper:has(.sidebar-section-header-caret)
+  + .sidebar-section-content:has(> li)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(
+    var(--d-sidebar-row-horizontal-padding) +
+      var(--d-sidebar-section-link-prefix-width) / 2 - 0.5px
+  );
+  inset-block: var(--space-1) var(--space-2);
+  border-inline-start: 1px solid var(--d-sidebar-section-border-color);
+  pointer-events: none;
+}
+
+.discourse-docs-sidebar-panel
+  .sidebar-section-header-wrapper:has(.sidebar-section-header-caret)
+  + .sidebar-section-content
+  > .sidebar-section-link-wrapper
+  > .docs-sidebar-nav-link {
+  padding-inline-start: calc(
+    var(--d-sidebar-row-horizontal-padding) + var(--docs-sidebar-heading-offset)
+  );
+}
+
+.discourse-docs-sidebar-panel
+  .sidebar-section-header-wrapper:has(.sidebar-section-header-caret)
+  + .sidebar-section-content
+  > .sidebar-section-nested {
+  padding-inline-start: var(--docs-sidebar-heading-offset);
+}
+
+.discourse-docs-sidebar-panel .sidebar-section-nested > .sidebar-section-wrapper {
+  --d-sidebar-section-link-prefix-width: var(--space-3);
+  --d-sidebar-section-link-prefix-margin-right: var(--space-1);
+}
+
+.discourse-docs-sidebar-panel
+  .sidebar-section-nested
+  > .sidebar-section-wrapper
+  .sidebar-section-header-caret {
+  justify-content: flex-start;
+}
+
+.discourse-docs-sidebar-panel .sidebar-section-nested {
+  list-style: none;
+}
+
+.docs-sidebar-no-results {
+  padding: 0 var(--d-sidebar-row-horizontal-padding);
+}
