@@ -1146,6 +1146,7 @@ async fn perform_delete(
             topic.archived,
         )
         .await?;
+        crate::plugins::documentation::topic_trashed(&mut *conn, ctx, topic.id).await?;
     }
 
     // TopicLink.where(link_post_id:).destroy_all

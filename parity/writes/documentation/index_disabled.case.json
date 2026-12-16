@@ -1,0 +1,17 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/documentation/indexes/4.json",
+      "params": {
+        "sections": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/doc-categories/indexes/4/unindexed_topics.json",
+      "params": {}
+    }
+  ]
+}

@@ -10,9 +10,9 @@ are in the script's header.
 - **Rails request-spec scenarios covered by a parity case: 890 of ~12113 (7.3%)**
   (510 request-spec files in core and bundled plugins; 1830 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1809 distinct `Unsupported` messages** at 2128 sites
+- **Refusals: 1812 distinct `Unsupported` messages** at 2133 sites
   (plus 33 sites with a computed message)
-- Write cases: 3874, 18 not_yet, 294 with ignored fields
+- Write cases: 3904, 18 not_yet, 298 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 938 covered, 381 recordable,
   264 needs-harness, 345 unported (1928 in 93 sections)
@@ -21,7 +21,7 @@ are in the script's header.
 
 | Area | Sites | Messages |
 |---|---|---|
-| src/routes | 479 | 407 |
+| src/routes | 481 | 407 |
 | src/admin | 153 | 136 |
 | src/email | 122 | 112 |
 | src/users | 105 | 98 |
@@ -33,7 +33,7 @@ are in the script's header.
 | src/topics | 66 | 54 |
 | src/posts | 62 | 56 |
 | src/themes | 61 | 54 |
-| src/categories | 52 | 40 |
+| src/categories | 51 | 39 |
 | src/auth | 32 | 29 |
 | src/signup | 23 | 18 |
 | src/site_setting_update | 23 | 23 |
@@ -81,6 +81,7 @@ are in the script's header.
 | src/bookmarks | 4 | 4 |
 | src/design_wizard | 4 | 3 |
 | src/likes | 4 | 4 |
+| src/plugins/documentation | 4 | 4 |
 | src/plugins/oauth2_basic | 4 | 4 |
 | src/roles | 4 | 4 |
 | src/second_factor | 4 | 4 |
@@ -132,7 +133,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2128** | **1809** |
+| **All** | **2133** | **1812** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -152,8 +153,8 @@ Messages are distinct within an area; the total counts each text once.
 | src/routes/site_texts.rs | 13 |
 | src/routes/tags.rs | 13 |
 | src/routes/login_required.rs | 12 |
+| src/routes/categories.rs | 11 |
 | src/routes/new_topic.rs | 11 |
-| src/routes/categories.rs | 9 |
 | src/routes/drafts.rs | 9 |
 | src/routes/gamification.rs | 9 |
 | src/routes/invites.rs | 9 |
@@ -197,6 +198,7 @@ Messages are distinct within an area; the total counts each text once.
 | digest | 24 | 0 | 0 | 0 |
 | directory | 9 | 0 | 0 | 0 |
 | discourse_connect | 28 | 0 | 18 | 4 |
+| documentation | 25 | 0 | 4 | 0 |
 | do_not_disturb | 30 | 0 | 0 | 0 |
 | drafts | 25 | 0 | 0 | 1 |
 | email | 32 | 0 | 0 | 0 |
@@ -260,7 +262,7 @@ Messages are distinct within an area; the total counts each text once.
 | topic_timers | 95 | 0 | 11 | 0 |
 | topic_voting | 63 | 0 | 2 | 4 |
 | uploads | 18 | 0 | 0 | 0 |
-| user_api_keys | 86 | 0 | 0 | 5 |
+| user_api_keys | 91 | 0 | 0 | 5 |
 | user_fields | 17 | 1 | 3 | 1 |
 | users | 177 | 0 | 14 | 0 |
 | user_search | 49 | 0 | 0 | 0 |
@@ -268,7 +270,7 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 1 | 5 | 0 |
-| **All** | **3874** | **18** | **294** | **130** |
+| **All** | **3904** | **18** | **298** | **130** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 

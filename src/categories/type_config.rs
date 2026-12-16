@@ -189,6 +189,7 @@ pub(crate) async fn configure(
     id: &str,
     category_values: &Map<String, Value>,
     site_setting_values: &Map<String, Value>,
+    outer_transaction: bool,
 ) -> Result<Result<(), String>, AppError> {
     // An unknown type fails the contract, which nothing answers.
     let Some(t) = parse(id) else {
@@ -208,10 +209,6 @@ pub(crate) async fn configure(
     }
     if t == Type::Events {
         return Err(Unsupported("configuring a category as an Events category").into());
-    }
-    if t == Type::Documentation {
-        // CategoryIndexManager / IndexSaver: the sidebar index tables.
-        return Err(Unsupported("configuring a category as a Documentation category").into());
     }
     enable_plugin(conn, cx, t).await?;
     configure_site_settings(conn, cx, r, guardian, t, site_setting_values).await?;
@@ -271,7 +268,32 @@ pub(crate) async fn configure(
             }
             crate::category_writes::write_custom_fields(&mut *conn, category_id, &fields).await?;
         }
-        Type::Discussion | Type::Events | Type::Documentation => {}
+        Type::Documentation => {
+            // The plugin was just enabled: the settings as they are now.
+            let settings = crate::site_settings::SiteSettings::load(
+                &mut *conn,
+                &cx.host.site_setting_defs,
+                &cx.host.config.globals,
+            )
+            .await?;
+            let wcx = Cx {
+                host: cx.host,
+                bus: cx.bus,
+                settings: &settings,
+            };
+            let ctx = crate::plugins::documentation::Ctx::from_writes(&wcx)?;
+            crate::plugins::documentation::writes::configure_category(
+                &mut *conn,
+                &ctx,
+                &wcx,
+                guardian,
+                i64::from(category_id),
+                category_values,
+                !outer_transaction,
+            )
+            .await?;
+        }
+        Type::Discussion | Type::Events => {}
     }
     log(conn, guardian, "configure_category_type", category_id, id).await?;
     Ok(Ok(()))
@@ -319,6 +341,7 @@ pub(crate) async fn unconfigure(
                 category_id,
                 "enable_accepted_answers",
                 json!("false"),
+                true,
             )
             .await?
         }
@@ -331,6 +354,7 @@ pub(crate) async fn unconfigure(
                 category_id,
                 crate::category_types::DOCUMENTATION_FIELD,
                 json!(false),
+                true,
             )
             .await?
         }
@@ -345,12 +369,13 @@ pub(crate) async fn unconfigure(
 
 /// `category.custom_fields[name] = value; category.save!`, with the
 /// category's after-save effects.
-async fn save_custom_field(
+pub(crate) async fn save_custom_field(
     conn: &mut PgConnection,
     cx: &Cx<'_>,
     category_id: i32,
     name: &str,
     value: Value,
+    commit_callbacks: bool,
 ) -> Result<(), AppError> {
     let mut record = crate::category_writes::Record::load(&mut *conn, category_id)
         .await?
@@ -369,15 +394,19 @@ async fn save_custom_field(
         }
         crate::category_writes::Saved::Done(_) => {}
     }
-    crate::category_writes::after_commit(
-        &mut *conn,
-        cx,
-        category_id,
-        "category_updated",
-        Some(record.saved_changes.as_slice()),
-        true,
-    )
-    .await?;
+    // Inside an outer transaction the category's first saved instance has
+    // already run them (Rails runs commit callbacks once per record).
+    if commit_callbacks {
+        crate::category_writes::after_commit(
+            &mut *conn,
+            cx,
+            category_id,
+            "category_updated",
+            Some(record.saved_changes.as_slice()),
+            true,
+        )
+        .await?;
+    }
     record.run_deferred(&mut *conn).await?;
     Ok(())
 }

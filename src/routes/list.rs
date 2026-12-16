@@ -1476,6 +1476,8 @@ pub async fn category(
     )
     .await?;
     site.bus_position = bus_position;
+    site.chrome
+        .use_docs_panel(&base_path, i64::from(category.id), None);
     let hide_category = hide_uniform_category(&mut conn, &settings, &guardian, category.id).await?;
     let mut page = crate::html::latest_page(
         &mut conn,

@@ -1985,3 +1985,82 @@ tests/plugin_math.rs.
 - The exact cooked bytes: the spec compares with match_html and the reference has the
   plugin off, so no recorded corpus entry has math. The port's sanitizer writes the rule's
   single-quoted class double quoted, as it does every attribute.
+
+## documentation (`plugins/documentation`)
+
+Verdict: started. Discourse b64927e043c moved discourse-doc-categories into core as this
+plugin; ported on `feat/doc-categories` (the category type, PR #182) and
+`feat/doc-categories-full` (2026-12-15), against b1d5c67eba8 (vendor/discourse). Write cases
+in parity/writes/documentation, recorded from the reference; browser spec
+tests/browser/documentation.spec.js.
+
+### What the port has
+- The Documentation category type (PR #182) with its configure_category now ported: the
+  custom field set, the index started in the editor's mode (CategoryIndexManager) or from
+  `doc_initial_index` (IndexSaver), and `doc_include_topics` adding the category's missing
+  topics into "All topics" sections (Sidebar::AddMissingCategoryTopics,
+  Action::AddAllTopicsSections), on create, on adding the type and from
+  `category_type_settings` on update: src/plugins/documentation/writes.rs,
+  src/categories/type_config.rs, src/routes/categories.rs.
+- Documentation::Index with its sections and links, the eligibility rules (TopicEligibility,
+  hidden links, href topics through Documentation::Url) and IndexSerializer,
+  SidebarSectionSerializer and SidebarLinkSerializer: src/plugins/documentation/mod.rs.
+- The serializer keys: BasicCategorySerializer's `doc_index_topic_id`, `doc_category_index`,
+  `doc_sidebar_placement_enabled`, `doc_index_section_limit_reached` (site, category lists,
+  categories#show), CategorySerializer's `doc_index_sections` and the admin-only
+  `doc_index_auto_section_id`, `doc_index_editor_sections`, `doc_index_hidden_link_counts`
+  and `doc_index_revision`; the site's `docs_legacy_path`: src/site.rs,
+  src/categories/serializer.rs, src/categories/list.rs.
+- IndexesController (PUT /documentation/indexes/:category_id, POST
+  .../unindexed_topics, and the standalone plugin's /doc-categories/ paths) with
+  IndexSaver, Action::WriteSidebarSections, UnindexedTopicsList and TopicCandidatesQuery;
+  DocsLegacyController (/docs, /docs.json, /knowledge-explorer): src/routes/documentation.rs.
+- categories#update's AddCategoryExtensions: authorize_documentation_index_params, the
+  sidebar transaction with its revision check (409), and the `doc_index_topic_id` and
+  `doc_index_sections` after_update callbacks.
+- Topic mode: DocIndexTopicParser, IndexStructureRefresher and the
+  documentation_refresh_index job; HandlePostChanges (a first post's cooked change, a topic
+  moved between categories) and HandleTopicChanges (an index topic trashed):
+  src/plugins/documentation/refresh.rs, src/posting/revise.rs, src/posts/destroyer.rs.
+- The automatic section: AutoIndexer::AddTopic, RemoveTopic and Sync behind the
+  documentation_auto_index job, enqueued on topic creation, trashing and listing changes
+  (HandleAutoIndex): src/plugins/documentation/auto_index.rs. The old job names
+  (doc_categories_*) run the same code.
+- `in:docs` (AddAdvancedSearchTrigger): src/search/advanced.rs, src/search/posts_query.rs.
+- The docs sidebar panel (DocCategorySidebarPanel and the doc-category-sidebar service): on
+  a category's list and its topics, the index of the category or its nearest indexed
+  ancestor in place of the forum's sections, with Back to Forum, the toggle for every
+  section, nested sections, the current topic's link and the links' filter with its no
+  results searches: src/plugins/documentation/view.rs, src/html.rs, static/js/docs-sidebar.js.
+- The category editor's Documentation tab: the mode (disabled, index topic, editor), the
+  editor's sections, subsections and links (renamed, moved up and down, removed), topics
+  added by id or URL, URL links, the unindexed topics added in a batch, validation, sent with
+  the category as registerCategorySaveProperty sends it: static/js/doc-index-editor.js.
+- The plugin's stylesheet, in the core bundle: static/css/documentation.css.
+
+### Gaps
+- Composer sidebar placement: posts#create's `doc_sidebar_section_id` and
+  `doc_sidebar_new_section` (PlaceNewTopic, FindOrCreateSection, IndexPatcher's
+  add_topic_links) and posts#update's `doc_sidebar_placement` (EditTopicPlacement,
+  PlaceTopic), with the composer's section chooser (composer-sidebar-placement.gjs). The
+  params are ignored, not refused.
+- IndexPatcher's other operations and the MCP tools (register_mcp_tools.rb, mcp_tools.rb).
+- The reports doc_categories_missing_topics and doc_categories_extraneous_items.
+- Simple mode (documentation_simple_mode, experimental): the collapsed post stream, the
+  topic list columns and the comments toggle.
+- HandleIndexVisibility's broadcasts (categories republished when a linked topic changes
+  category, visibility, archetype or deletion, or a category's read restriction changes) and
+  its auto-index sync on those changes; HandleAutoIndex on topic_recovered, topic_destroyed
+  and archetype changes; HandleTopicBump's should_bump_topic modifier.
+- The editor's drag and drop, bulk selection, keyboard moves, move-selection modal, live
+  sidebar preview, the topic chooser's search (topics are added by id or URL), the
+  conversion dialog offering to add all topics, and the legacy settings form
+  (doc-category-settings-form.gjs, only while the index editor is off).
+- The docs panel in the mobile view's header menu follows the desktop markup; live updates of
+  an open docs panel (the /categories broadcast) need a page load.
+- The site cache clear on enabling the plugin (no site cache in the port).
+- Non-English client strings. [item 167]
+
+### Couldn't determine
+- Sidebar section and link names (`data-section-name`, `data-link-name`) follow
+  unicodeSlugify; non-Latin titles were not compared with a running Ember.

@@ -1,0 +1,30 @@
+{
+  "user": null,
+  "redis": {
+    "otp_0123456789abcdef0123456789abcdef": "user1"
+  },
+  "keep_headers": [
+    "Location"
+  ],
+  "extract": [
+    "class=\"alert alert-error\">([^<]*)<",
+    "<span>(Logging in as [^<]*)</span>",
+    "<input type=\"submit\" name=\"commit\" value=\"([^\"]*)\""
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/session/otp/0123456789abcdef0123456789abcdef",
+      "headers": {
+        "Accept": "text/html"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/session/otp/0123456789abcdef0123456789abcdef",
+      "headers": {
+        "Accept": "text/html"
+      }
+    }
+  ]
+}

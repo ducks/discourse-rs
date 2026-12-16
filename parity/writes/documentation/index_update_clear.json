@@ -1,0 +1,256 @@
+{
+  "name": "index_update_clear",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/documentation/indexes/4.json",
+      "params": {
+        "sections": []
+      }
+    }
+  ],
+  "started_at": "2026-12-15T20:06:12.487344",
+  "transaction_started_at": "2026-12-15T20:06:11.364779",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "index_structure": null
+      }
+    }
+  ],
+  "changes": {
+    "doc_categories_indexes": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 1,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "category_id": 4,
+          "index_topic_id": -1,
+          "auto_index_include_subcategories": false
+        }
+      ],
+      "updated": []
+    },
+    "doc_categories_sidebar_links": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 1,
+          "href": "/t/parity-fixture-replies-and-posters/35",
+          "icon": null,
+          "title": null,
+          "position": 0,
+          "topic_id": 35,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "auto_indexed": false,
+          "sidebar_section_id": 1
+        },
+        {
+          "id": 2,
+          "href": "/t/welcome-to-discourse/5",
+          "icon": null,
+          "title": "Welcome!",
+          "position": 0,
+          "topic_id": 5,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "auto_indexed": false,
+          "sidebar_section_id": 2
+        },
+        {
+          "id": 3,
+          "href": "https://example.com/docs",
+          "icon": null,
+          "title": "Example",
+          "position": 1,
+          "topic_id": null,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "auto_indexed": false,
+          "sidebar_section_id": 2
+        },
+        {
+          "id": 4,
+          "href": "/t/parity-fixture-liked-and-archived/41",
+          "icon": null,
+          "title": null,
+          "position": 0,
+          "topic_id": 41,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "auto_indexed": false,
+          "sidebar_section_id": 3
+        },
+        {
+          "id": 5,
+          "href": "/t/parity-fixture-unlisted-topic/39",
+          "icon": null,
+          "title": null,
+          "position": 0,
+          "topic_id": 39,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "auto_indexed": false,
+          "sidebar_section_id": 4
+        },
+        {
+          "id": 6,
+          "href": "/t/about-the-general-category/3",
+          "icon": null,
+          "title": "By href",
+          "position": 3,
+          "topic_id": null,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "auto_indexed": false,
+          "sidebar_section_id": 2
+        },
+        {
+          "id": 7,
+          "href": "/t/parity-fixture-pinned-and-closed/37",
+          "icon": null,
+          "title": null,
+          "position": 0,
+          "topic_id": 37,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "auto_indexed": true,
+          "sidebar_section_id": 6
+        }
+      ],
+      "updated": []
+    },
+    "doc_categories_sidebar_sections": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 1,
+          "title": "",
+          "index_id": 1,
+          "position": 0,
+          "auto_index": false,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "parent_section_id": null
+        },
+        {
+          "id": 2,
+          "title": "Guides",
+          "index_id": 1,
+          "position": 1,
+          "auto_index": false,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "parent_section_id": null
+        },
+        {
+          "id": 3,
+          "title": "Advanced",
+          "index_id": 1,
+          "position": 2,
+          "auto_index": false,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "parent_section_id": 2
+        },
+        {
+          "id": 4,
+          "title": "Hidden only",
+          "index_id": 1,
+          "position": 2,
+          "auto_index": false,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "parent_section_id": null
+        },
+        {
+          "id": 5,
+          "title": "Planned",
+          "index_id": 1,
+          "position": 3,
+          "auto_index": false,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "parent_section_id": null
+        },
+        {
+          "id": 6,
+          "title": "Auto",
+          "index_id": 1,
+          "position": 4,
+          "auto_index": true,
+          "created_at": "2026-12-01T00:00:00",
+          "updated_at": "2026-12-01T00:00:00",
+          "parent_section_id": null
+        }
+      ],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "2JlY5VUQSPUnS+0hRwpkWIkn0eU=",
+            "created_at": "2026-12-15T20:06:11.806155",
+            "rotated_at": "2026-12-15T20:06:11.803437",
+            "updated_at": "2026-12-15T20:06:11.806155",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "2JlY5VUQSPUnS+0hRwpkWIkn0eU=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-15T20:06:12.498585",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "2JlY5VUQSPUnS+0hRwpkWIkn0eU=",
+            "created_at": "2026-12-15T20:06:11.806155",
+            "rotated_at": "2026-12-15T20:06:11.803437",
+            "updated_at": "2026-12-15T20:06:11.806155",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "2JlY5VUQSPUnS+0hRwpkWIkn0eU=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "documentation_enabled": true,
+    "documentation_index_editor": true
+  },
+  "setup": [
+    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'doc_categories_documentation', 't', now(), now())",
+    "INSERT INTO doc_categories_indexes (id, category_id, index_topic_id, created_at, updated_at) VALUES (1, 4, -1, '2026-12-01 00:00:00', '2026-12-01 00:00:00')",
+    "INSERT INTO doc_categories_sidebar_sections (id, index_id, title, position, created_at, updated_at, auto_index, parent_section_id) VALUES (1, 1, '', 0, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (2, 1, 'Guides', 1, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (3, 1, 'Advanced', 2, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, 2), (4, 1, 'Hidden only', 2, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (5, 1, 'Planned', 3, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (6, 1, 'Auto', 4, '2026-12-01 00:00:00', '2026-12-01 00:00:00', true, NULL)",
+    "INSERT INTO doc_categories_sidebar_links (id, sidebar_section_id, title, href, position, topic_id, created_at, updated_at, auto_indexed) VALUES (1, 1, NULL, '/t/parity-fixture-replies-and-posters/35', 0, 35, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (2, 2, 'Welcome!', '/t/welcome-to-discourse/5', 0, 5, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (3, 2, 'Example', 'https://example.com/docs', 1, NULL, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (4, 3, NULL, '/t/parity-fixture-liked-and-archived/41', 0, 41, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (5, 4, NULL, '/t/parity-fixture-unlisted-topic/39', 0, 39, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (6, 2, 'By href', '/t/about-the-general-category/3', 3, NULL, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (7, 6, NULL, '/t/parity-fixture-pinned-and-closed/37', 0, 37, '2026-12-01 00:00:00', '2026-12-01 00:00:00', true)",
+    "SELECT setval('doc_categories_indexes_id_seq', 1)",
+    "SELECT setval('doc_categories_sidebar_sections_id_seq', 6)",
+    "SELECT setval('doc_categories_sidebar_links_id_seq', 7)"
+  ],
+  "recorded_from": {
+    "case": "9d63314b0d2c0bd11a31da3df5ee55a6c1310bf54f1ba739be850ceba08bb6a8",
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+  }
+}

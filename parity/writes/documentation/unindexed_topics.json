@@ -1,0 +1,182 @@
+{
+  "name": "unindexed_topics",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/documentation/indexes/4/unindexed_topics.json",
+      "params": {}
+    },
+    {
+      "method": "POST",
+      "path": "/documentation/indexes/4/unindexed_topics.json",
+      "params": {
+        "include_subcategories": true,
+        "exclude_topic_ids": [
+          35,
+          5
+        ],
+        "exclude_hrefs": [
+          "/t/parity-fixture-liked-and-archived/41"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/documentation/indexes/4/unindexed_topics.json",
+      "params": {
+        "search": "fixture",
+        "limit": "0"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/documentation/indexes/4/unindexed_topics.json",
+      "params": {
+        "limit": "10"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/documentation/indexes/999/unindexed_topics.json",
+      "params": {}
+    }
+  ],
+  "started_at": "2026-12-15T20:07:12.528812",
+  "transaction_started_at": "2026-12-15T20:07:07.182933",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "topics": [
+          {
+            "id": 41,
+            "title": "Parity fixture: liked and archived",
+            "slug": "parity-fixture-liked-and-archived",
+            "category_id": 4
+          },
+          {
+            "id": 35,
+            "title": "Parity fixture: replies and posters",
+            "slug": "parity-fixture-replies-and-posters",
+            "category_id": 4
+          },
+          {
+            "id": 5,
+            "title": "Welcome to Discourse! :wave:",
+            "slug": "welcome-to-discourse",
+            "category_id": 4
+          }
+        ],
+        "total_count": 3,
+        "page": 0,
+        "per_page": 50
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "topics": [
+          {
+            "id": 38,
+            "title": "Parity fixture: tagged in a subcategory",
+            "slug": "parity-fixture-tagged-in-a-subcategory",
+            "category_id": 34
+          }
+        ],
+        "total_count": 1,
+        "page": 0,
+        "per_page": 50
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "topics": [],
+        "total_count": 2,
+        "page": 0,
+        "per_page": 50
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: limit"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "ArUFjqxO7WfilJoxtrebKzjM6Sg=",
+            "created_at": "2026-12-15T20:07:09.053497",
+            "rotated_at": "2026-12-15T20:07:09.044516",
+            "updated_at": "2026-12-15T20:07:09.053497",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "ArUFjqxO7WfilJoxtrebKzjM6Sg=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-15T20:07:12.560007",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "ArUFjqxO7WfilJoxtrebKzjM6Sg=",
+            "created_at": "2026-12-15T20:07:09.053497",
+            "rotated_at": "2026-12-15T20:07:09.044516",
+            "updated_at": "2026-12-15T20:07:09.053497",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "ArUFjqxO7WfilJoxtrebKzjM6Sg=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "documentation_enabled": true,
+    "documentation_index_editor": true
+  },
+  "setup": [
+    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'doc_categories_documentation', 't', now(), now())",
+    "INSERT INTO doc_categories_indexes (id, category_id, index_topic_id, created_at, updated_at) VALUES (1, 4, -1, '2026-12-01 00:00:00', '2026-12-01 00:00:00')",
+    "INSERT INTO doc_categories_sidebar_sections (id, index_id, title, position, created_at, updated_at, auto_index, parent_section_id) VALUES (1, 1, '', 0, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (2, 1, 'Guides', 1, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (3, 1, 'Advanced', 2, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, 2), (4, 1, 'Hidden only', 2, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (5, 1, 'Planned', 3, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (6, 1, 'Auto', 4, '2026-12-01 00:00:00', '2026-12-01 00:00:00', true, NULL)",
+    "INSERT INTO doc_categories_sidebar_links (id, sidebar_section_id, title, href, position, topic_id, created_at, updated_at, auto_indexed) VALUES (1, 1, NULL, '/t/parity-fixture-replies-and-posters/35', 0, 35, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (2, 2, 'Welcome!', '/t/welcome-to-discourse/5', 0, 5, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (3, 2, 'Example', 'https://example.com/docs', 1, NULL, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (4, 3, NULL, '/t/parity-fixture-liked-and-archived/41', 0, 41, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (5, 4, NULL, '/t/parity-fixture-unlisted-topic/39', 0, 39, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (6, 2, 'By href', '/t/about-the-general-category/3', 3, NULL, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (7, 6, NULL, '/t/parity-fixture-pinned-and-closed/37', 0, 37, '2026-12-01 00:00:00', '2026-12-01 00:00:00', true)",
+    "SELECT setval('doc_categories_indexes_id_seq', 1)",
+    "SELECT setval('doc_categories_sidebar_sections_id_seq', 6)",
+    "SELECT setval('doc_categories_sidebar_links_id_seq', 7)"
+  ],
+  "recorded_from": {
+    "case": "d45264394c64dfc562da96d40f3f60e24b4fff594ee916381922eaa77920cd11",
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+  }
+}

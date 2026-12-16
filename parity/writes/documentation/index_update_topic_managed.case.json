@@ -1,0 +1,30 @@
+{
+  "user": "admin",
+  "settings": {
+    "documentation_enabled": true,
+    "documentation_index_editor": true
+  },
+  "setup": [
+    "INSERT INTO doc_categories_indexes (id, category_id, index_topic_id, created_at, updated_at) VALUES (1, 4, 35, now(), now())",
+    "SELECT setval('doc_categories_indexes_id_seq', 1)"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/documentation/indexes/4.json",
+      "params": {
+        "sections": [
+          {
+            "title": "A",
+            "links": [
+              {
+                "href": "https://e.com",
+                "title": "e"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

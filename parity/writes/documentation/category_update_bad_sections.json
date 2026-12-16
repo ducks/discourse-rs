@@ -1,0 +1,123 @@
+{
+  "name": "category_update_bad_sections",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/categories/4.json",
+      "params": {
+        "name": "General",
+        "doc_index_sections": "not json"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/categories/4.json",
+      "params": {
+        "name": "General",
+        "doc_index_sections": "{\"sections\":7}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/categories/4.json",
+      "params": {
+        "name": "General",
+        "doc_index_sections": "[{\"title\":\"Staff\",\"links\":[{\"href\":\"/t/guidelines/4\",\"topic_id\":4}]}]"
+      }
+    }
+  ],
+  "started_at": "2026-12-15T20:05:59.450618",
+  "transaction_started_at": "2026-12-15T20:05:58.506501",
+  "responses": [
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: doc_index_sections"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: doc_index_sections"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Topics in other private categories cannot be included in this index."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "NOn8oVrjWQ1CbdDTs4lz6B0YA5E=",
+            "created_at": "2026-12-15T20:05:58.895723",
+            "rotated_at": "2026-12-15T20:05:58.894894",
+            "updated_at": "2026-12-15T20:05:58.895723",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "NOn8oVrjWQ1CbdDTs4lz6B0YA5E=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-15T20:05:59.4582",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "NOn8oVrjWQ1CbdDTs4lz6B0YA5E=",
+            "created_at": "2026-12-15T20:05:58.895723",
+            "rotated_at": "2026-12-15T20:05:58.894894",
+            "updated_at": "2026-12-15T20:05:58.895723",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "NOn8oVrjWQ1CbdDTs4lz6B0YA5E=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "documentation_enabled": true,
+    "documentation_index_editor": true
+  },
+  "setup": [
+    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'doc_categories_documentation', 't', now(), now())",
+    "INSERT INTO doc_categories_indexes (id, category_id, index_topic_id, created_at, updated_at) VALUES (1, 4, -1, '2026-12-01 00:00:00', '2026-12-01 00:00:00')",
+    "INSERT INTO doc_categories_sidebar_sections (id, index_id, title, position, created_at, updated_at, auto_index, parent_section_id) VALUES (1, 1, '', 0, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (2, 1, 'Guides', 1, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (3, 1, 'Advanced', 2, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, 2), (4, 1, 'Hidden only', 2, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (5, 1, 'Planned', 3, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (6, 1, 'Auto', 4, '2026-12-01 00:00:00', '2026-12-01 00:00:00', true, NULL)",
+    "INSERT INTO doc_categories_sidebar_links (id, sidebar_section_id, title, href, position, topic_id, created_at, updated_at, auto_indexed) VALUES (1, 1, NULL, '/t/parity-fixture-replies-and-posters/35', 0, 35, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (2, 2, 'Welcome!', '/t/welcome-to-discourse/5', 0, 5, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (3, 2, 'Example', 'https://example.com/docs', 1, NULL, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (4, 3, NULL, '/t/parity-fixture-liked-and-archived/41', 0, 41, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (5, 4, NULL, '/t/parity-fixture-unlisted-topic/39', 0, 39, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (6, 2, 'By href', '/t/about-the-general-category/3', 3, NULL, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (7, 6, NULL, '/t/parity-fixture-pinned-and-closed/37', 0, 37, '2026-12-01 00:00:00', '2026-12-01 00:00:00', true)",
+    "SELECT setval('doc_categories_indexes_id_seq', 1)",
+    "SELECT setval('doc_categories_sidebar_sections_id_seq', 6)",
+    "SELECT setval('doc_categories_sidebar_links_id_seq', 7)"
+  ],
+  "recorded_from": {
+    "case": "4e31cd93af1d0ba1c1c64f8a2811f61363b8c991135355fd56e419c0b4492ed9",
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+  }
+}

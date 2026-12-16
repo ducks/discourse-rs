@@ -240,6 +240,7 @@ async fn configure_type(
     category_type: &str,
     category_values: &serde_json::Map<String, serde_json::Value>,
     site_setting_values: &serde_json::Map<String, serde_json::Value>,
+    outer_transaction: bool,
 ) -> Result<Result<(), String>, AppError> {
     cs::with_registry(&cs::Cx::of(state), cx.settings, async |r| {
         crate::category_type_config::configure(
@@ -251,6 +252,7 @@ async fn configure_type(
             category_type,
             category_values,
             site_setting_values,
+            outer_transaction,
         )
         .await
     })
@@ -371,9 +373,19 @@ pub async fn create(
     }
     if let Some(t) = &category_type {
         // [custom_fields, category_type_settings (Events' keys only)]
-        let values = params.custom_fields.clone().unwrap_or_default();
+        let mut values = params.custom_fields.clone().unwrap_or_default();
+        // The type's own category settings (Documentation's).
+        if t == "documentation"
+            && let Some(serde_json::Value::Object(settings)) = p.get("category_type_settings")
+        {
+            for (k, v) in settings {
+                if super::documentation::TYPE_SETTING_KEYS.contains(&k.as_str()) {
+                    values.insert(k.clone(), v.clone());
+                }
+            }
+        }
         let site_values = param_map(&p, "category_type_site_settings");
-        if let Err(message) = configure_type(
+        let configured = match configure_type(
             &mut tx,
             &state,
             &cx,
@@ -382,9 +394,14 @@ pub async fn create(
             t,
             &values,
             &site_values,
+            true,
         )
-        .await?
+        .await
         {
+            Ok(configured) => configured,
+            Err(e) => return documentation_refusal(&state, tx, e).await,
+        };
+        if let Err(message) = configured {
             tx.rollback().await?;
             return Ok(unprocessable(vec![message]));
         }
@@ -396,7 +413,7 @@ pub async fn create(
     let none = serde_json::Map::new();
     for t in &additional {
         if let Err(message) =
-            configure_type(&mut tx, &state, &cx, &guardian, id, t, &none, &none).await?
+            configure_type(&mut tx, &state, &cx, &guardian, id, t, &none, &none, true).await?
         {
             tx.rollback().await?;
             return Ok(unprocessable(vec![message]));
@@ -529,13 +546,32 @@ async fn manage_category_types(
     }
     let none = serde_json::Map::new();
     for t in &added {
-        if let Err(message) = configure_type(conn, state, cx, guardian, id, t, &none, &none).await?
+        if let Err(message) = configure_type(
+            conn,
+            state,
+            cx,
+            guardian,
+            id,
+            t,
+            &none,
+            &none,
+            super::documentation::including_topics(p),
+        )
+        .await?
         {
             return Ok(Err(message));
         }
     }
+    // Only the Documentation type's settings are configured again (update).
+    if let Some(serde_json::Value::Object(settings)) = p.get("category_type_settings")
+        && settings
+            .keys()
+            .any(|k| !super::documentation::TYPE_SETTING_KEYS.contains(&k.as_str()))
+    {
+        return Err(Unsupported("a category type's category settings").into());
+    }
     if p.get("category_type_settings")
-        .is_some_and(|v| !crate::category_writes::blank_param(v))
+        .is_some_and(|v| !v.is_object() && !crate::category_writes::blank_param(v))
     {
         return Err(Unsupported("a category type's category settings").into());
     }
@@ -556,7 +592,7 @@ pub async fn update(
     uri: Uri,
     body: Bytes,
 ) -> Result<Response, AppError> {
-    let p = crate::params::parse(uri.query(), &headers, &body);
+    let mut p = crate::params::parse(uri.query(), &headers, &body);
     if !super::session::csrf_ok(&state, &headers, &form_pairs(&p), uri.path(), "PUT") {
         return Ok(super::session::bad_csrf());
     }
@@ -571,6 +607,10 @@ pub async fn update(
     if !cs::can_edit(&mut conn, &s, &guardian, &c).await? {
         return Ok(super::search::invalid_access(&state));
     }
+    // documentation: authorize_documentation_index_params.
+    let doc_guarded = GuardedCategory::load(&mut conn, c.id)
+        .await?
+        .ok_or(Unsupported("a category that vanished during its update"))?;
     let mut params = crate::category_writes::permit(&p, &s)?;
     let mut old_params = params.clone();
     drop(conn);
@@ -581,16 +621,42 @@ pub async fn update(
         settings: &s,
     };
     let mut tx = state.pool.begin().await?;
+    // documentation: its around action's lock and revision check, and the
+    // params its after_update callbacks take.
+    let mut doc_update = match super::documentation::before_category_update(
+        &mut tx,
+        &state,
+        &s,
+        &guardian,
+        &doc_guarded,
+        &mut p,
+    )
+    .await?
+    {
+        Ok(update) => update,
+        Err(response) => {
+            tx.rollback().await?;
+            return Ok(response);
+        }
+    };
     // move_to(category_params[:position].to_i) if category_params[:position]
     if let Some(position) = params.remove("position").filter(|p| !p.is_null()) {
         crate::category_writes::move_to(&mut tx, c.id, position_to_i(&position)).await?;
     }
     let old_custom_fields = crate::category_serializer::custom_fields(&mut tx, c.id).await?;
     let mut pending = params.custom_fields.take();
-    match manage_category_types(&mut tx, &state, &cx, &guardian, &p, c.id).await? {
+    let managed = match manage_category_types(&mut tx, &state, &cx, &guardian, &p, c.id).await {
+        Ok(managed) => managed,
+        Err(e) => return documentation_refusal(&state, tx, e).await,
+    };
+    match managed {
         Err(message) => {
             // Rendered from inside json_result: the move stays.
-            tx.commit().await?;
+            if doc_update.sidebar_transaction {
+                tx.rollback().await?;
+            } else {
+                tx.commit().await?;
+            }
             return Ok(unprocessable(vec![message]));
         }
         Ok(dropped) => {
@@ -604,6 +670,27 @@ pub async fn update(
                     fields.remove(key);
                 }
             }
+        }
+    }
+    // The types' category_type_settings, configured again (Documentation's).
+    if let Some(serde_json::Value::Object(type_settings)) = p.get("category_type_settings")
+        && !type_settings.is_empty()
+    {
+        let is_documentation = current_types(&mut tx, &state, &s, c.id)
+            .await?
+            .iter()
+            .any(|t| t == "documentation");
+        if let Err(e) = super::documentation::reconfigure_type(
+            &mut tx,
+            &state,
+            &guardian,
+            c.id,
+            type_settings,
+            is_documentation,
+        )
+        .await
+        {
+            return documentation_refusal(&state, tx, e).await;
         }
     }
     // cat.reload
@@ -639,10 +726,20 @@ pub async fn update(
     match crate::category_writes::save(&mut tx, &cx, &mut record).await? {
         crate::category_writes::Saved::Invalid(errors) => {
             // The move (and nothing else) was written outside the save.
-            tx.commit().await?;
+            if doc_update.sidebar_transaction {
+                tx.rollback().await?;
+            } else {
+                tx.commit().await?;
+            }
             return Ok(unprocessable(errors));
         }
         crate::category_writes::Saved::Done(_) => {}
+    }
+    // documentation: its update params' after_update callbacks.
+    if let Err(e) =
+        super::documentation::category_updated(&mut tx, &cx, c.id, &mut doc_update).await
+    {
+        return documentation_refusal(&state, tx, e).await;
     }
     // CategoryUpdater logs inside the save's transaction, before its
     // after_commit callbacks.
@@ -666,6 +763,10 @@ pub async fn update(
         true,
     )
     .await?;
+    // documentation: the index refreshes scheduled after the commit.
+    for category_id in &doc_update.refresh {
+        crate::plugins::documentation::writes::enqueue_refresh(&mut tx, *category_id).await?;
+    }
     record.run_deferred(&mut tx).await?;
     let mut pre = cs::preload_user_fields(&mut tx, &s, &state.i18n, &guardian, c.id).await?;
     pre.category_setting = true;
@@ -859,7 +960,7 @@ pub(super) async fn editor_page(
         return Ok(super::login_required::not_logged_in(state));
     }
     let tab = match tab.unwrap_or("general") {
-        t @ ("general" | "security" | "settings" | "chat") => t,
+        t @ ("general" | "security" | "settings" | "chat" | "documentation") => t,
         "setup" => "general",
         _ => return Err(Unsupported("this category editor tab").into()),
     };
@@ -958,6 +1059,24 @@ pub(super) async fn editor_page(
     if tab == "chat" && chat_tab.is_none() {
         return Ok(not_found(state));
     }
+    // documentation: the Documentation type's tab (DocCategoryIndexSettings'
+    // shouldRender), on a saved category of that type.
+    let doc_tab = (own_id.is_some()
+        && crate::plugins::documentation::enabled(&s)?
+        && crate::plugins::documentation::index_editor(&s)?
+        && (category["category_types"].get("documentation").is_some()
+            || category["custom_fields"][crate::plugins::documentation::CUSTOM_FIELD] == true))
+        .then(|| {
+            crate::plugins::documentation::view::editor_tab(
+                &state.i18n,
+                &category,
+                guardian.is_admin(),
+                true,
+            )
+        });
+    if tab == "documentation" && doc_tab.is_none() {
+        return Ok(not_found(state));
+    }
     let editor = crate::category_edit_view::Editor {
         i18n: &state.i18n,
         base_path: &base_path,
@@ -969,6 +1088,7 @@ pub(super) async fn editor_page(
         groups,
         types: &types,
         chat_tab,
+        doc_tab,
     };
     let main = editor.html();
     let frame = super::groups::frame(
@@ -1013,4 +1133,19 @@ pub async fn new_category_page(
 ) -> Result<Response, AppError> {
     let tab = tab.map(|axum::extract::Path(t)| t);
     editor_page(&state, &guardian, &headers, &uri, None, tab.as_deref()).await
+}
+
+/// A documentation refusal raised during an update (Discourse's
+/// exceptions through ApplicationController's rescue): the transaction
+/// rolls back. Anything else stays the error it is.
+async fn documentation_refusal(
+    state: &AppState,
+    tx: sqlx::Transaction<'_, sqlx::Postgres>,
+    e: AppError,
+) -> Result<Response, AppError> {
+    tx.rollback().await?;
+    match e.downcast_ref::<crate::plugins::documentation::Raise>() {
+        Some(raise) => Ok(super::documentation::raised(state, raise)),
+        None => Err(e),
+    }
 }

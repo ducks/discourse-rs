@@ -4,4 +4,5 @@
 {{ main|safe }}
 <script src="{{ crate::assets::url(base_path, "dialog.js") }}"></script>
 <script src="{{ crate::assets::url(base_path, "category-edit.js") }}"></script>
+{% if main.contains("doc-category-index-tab") %}<script src="{{ crate::assets::url(base_path, "doc-index-editor.js") }}"></script>{% endif %}
 {% endblock %}

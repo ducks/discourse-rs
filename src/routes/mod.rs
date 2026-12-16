@@ -20,6 +20,7 @@ mod directory_columns;
 mod discourse_connect;
 mod discourse_templates;
 mod do_not_disturb;
+mod documentation;
 mod drafts;
 pub(crate) mod email;
 mod emojis;
@@ -649,6 +650,34 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .route("/slugs", post(slugs::generate))
         .route("/slugs.json", post(slugs::generate))
         // discourse-solved's AnswerController.
+        // The documentation plugin's IndexesController and DocsLegacyController.
+        .route(
+            "/documentation/indexes/{category_id}",
+            put(documentation::update),
+        )
+        .route(
+            "/documentation/indexes/{category_id}/unindexed_topics",
+            post(documentation::unindexed_topics),
+        )
+        .route(
+            "/documentation/indexes/{category_id}/unindexed_topics.json",
+            post(documentation::unindexed_topics),
+        )
+        .route(
+            "/doc-categories/indexes/{category_id}",
+            put(documentation::update),
+        )
+        .route(
+            "/doc-categories/indexes/{category_id}/unindexed_topics",
+            post(documentation::unindexed_topics),
+        )
+        .route(
+            "/doc-categories/indexes/{category_id}/unindexed_topics.json",
+            post(documentation::unindexed_topics),
+        )
+        .route("/docs", get(documentation::docs_legacy))
+        .route("/docs.json", get(documentation::docs_legacy))
+        .route("/knowledge-explorer", get(documentation::docs_legacy))
         .route("/solution/accept", post(solved::accept))
         .route("/solution/accept.json", post(solved::accept))
         .route("/solution/unaccept", post(solved::unaccept))
