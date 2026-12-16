@@ -17,8 +17,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T23:17:28.498412",
-  "transaction_started_at": "2026-12-11T23:17:27.481343",
+  "started_at": "2026-12-16T18:03:21.790884",
+  "transaction_started_at": "2026-12-16T18:03:20.67345",
   "responses": [
     {
       "status": 204,
@@ -30,6 +30,20 @@
     }
   ],
   "changes": {
+    "post_custom_fields": {
+      "inserted": [
+        {
+          "id": 5,
+          "name": "rendering_user_id",
+          "value": "-1",
+          "post_id": 6,
+          "created_at": "2026-12-16T18:03:23.117916",
+          "updated_at": "2026-12-16T18:03:23.117916"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
     "post_revisions": {
       "inserted": [
         {
@@ -39,8 +53,8 @@
           "post_id": 6,
           "user_id": -1,
           "unlisted": false,
-          "created_at": "2026-12-11T23:17:29.697981",
-          "updated_at": "2026-12-11T23:17:29.857481",
+          "created_at": "2026-12-16T18:03:22.938401",
+          "updated_at": "2026-12-16T18:03:23.135048",
           "modifications": "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\ntitle:\n- 'Welcome to Discourse! :wave:'\n- 'Welcome to Duck Pond! :wave:'\nraw:\n- |-\n  We are so glad you joined us.\n\n\n\n  Here are some things you can do to get started:\n\n  :speaking_head: **Introduce yourself** by adding your picture and information about yourself and your interests to [your profile](/my/preferences/account). What is one thing you’d like to be asked about?\n\n  :open_book: **Get to know the community** by [browsing discussions](/latest) that are already happening here. When you find a post interesting, informative, or entertaining, use the :heart: to show your appreciation or support!\n\n  :handshake: **Contribute** by commenting, sharing your own perspective, asking questions, or offering feedback in the discussion. Before replying or starting new topics, please review the [Community Guidelines](/faq).\n\n  > If you need help or have a suggestion, feel free to ask in #site-feedback or [contact the admins](/about).\n- |-\n  We are so glad you joined us.\n\n  > ## Duck Pond\n  >\n  > Quack\n\n\n  Here are some things you can do to get started:\n\n  :speaking_head: **Introduce yourself** by adding your picture and information about yourself and your interests to [your profile](/my/preferences/account). What is one thing you’d like to be asked about?\n\n  :open_book: **Get to know the community** by [browsing discussions](/latest) that are already happening here. When you find a post interesting, informative, or entertaining, use the :heart: to show your appreciation or support!\n\n  :handshake: **Contribute** by commenting, sharing your own perspective, asking questions, or offering feedback in the discussion. Before replying or starting new topics, please review the [Community Guidelines](/faq).\n\n  > If you need help or have a suggestion, feel free to ask in #site-feedback or [contact the admins](/about).\ncooked:\n- |-\n  <p>We are so glad you joined us.</p>\n  <p>Here are some things you can do to get started:</p>\n  <p><img src=\"/images/emoji/twitter/speaking_head.png?v=16\" title=\":speaking_head:\" class=\"emoji\" alt=\":speaking_head:\" loading=\"lazy\" width=\"20\" height=\"20\"> <strong>Introduce yourself</strong> by adding your picture and information about yourself and your interests to <a href=\"/my/preferences/account\">your profile</a>. What is one thing you’d like to be asked about?</p>\n  <p><img src=\"/images/emoji/twitter/open_book.png?v=16\" title=\":open_book:\" class=\"emoji\" alt=\":open_book:\" loading=\"lazy\" width=\"20\" height=\"20\"> <strong>Get to know the community</strong> by <a href=\"/latest\">browsing discussions</a> that are already happening here. When you find a post interesting, informative, or entertaining, use the <img src=\"/images/emoji/twitter/heart.png?v=16\" title=\":heart:\" class=\"emoji\" alt=\":heart:\" loading=\"lazy\" width=\"20\" height=\"20\"> to show your appreciation or support!</p>\n  <p><img src=\"/images/emoji/twitter/handshake.png?v=16\" title=\":handshake:\" class=\"emoji\" alt=\":handshake:\" loading=\"lazy\" width=\"20\" height=\"20\"> <strong>Contribute</strong> by commenting, sharing your own perspective, asking questions, or offering feedback in the discussion. Before replying or starting new topics, please review the <a href=\"/faq\">Community Guidelines</a>.</p>\n  <blockquote>\n  <p>If you need help or have a suggestion, feel free to ask in <a class=\"hashtag-cooked\" href=\"/c/site-feedback/2\" data-type=\"category\" data-slug=\"site-feedback\" data-id=\"2\" data-style-type=\"emoji\" data-emoji=\"thought_balloon\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>Site Feedback</span></a> or <a href=\"/about\">contact the admins</a>.</p>\n  </blockquote>\n- |-\n  <p>We are so glad you joined us.</p>\n  <blockquote>\n  <h2>Duck Pond</h2>\n  <p>Quack</p>\n  </blockquote>\n  <p>Here are some things you can do to get started:</p>\n  <p><img src=\"/images/emoji/twitter/speaking_head.png?v=16\" title=\":speaking_head:\" class=\"emoji\" alt=\":speaking_head:\" loading=\"lazy\" width=\"20\" height=\"20\"> <strong>Introduce yourself</strong> by adding your picture and information about yourself and your interests to <a href=\"/my/preferences/account\">your profile</a>. What is one thing you’d like to be asked about?</p>\n  <p><img src=\"/images/emoji/twitter/open_book.png?v=16\" title=\":open_book:\" class=\"emoji\" alt=\":open_book:\" loading=\"lazy\" width=\"20\" height=\"20\"> <strong>Get to know the community</strong> by <a href=\"/latest\">browsing discussions</a> that are already happening here. When you find a post interesting, informative, or entertaining, use the <img src=\"/images/emoji/twitter/heart.png?v=16\" title=\":heart:\" class=\"emoji\" alt=\":heart:\" loading=\"lazy\" width=\"20\" height=\"20\"> to show your appreciation or support!</p>\n  <p><img src=\"/images/emoji/twitter/handshake.png?v=16\" title=\":handshake:\" class=\"emoji\" alt=\":handshake:\" loading=\"lazy\" width=\"20\" height=\"20\"> <strong>Contribute</strong> by commenting, sharing your own perspective, asking questions, or offering feedback in the discussion. Before replying or starting new topics, please review the <a href=\"/faq\">Community Guidelines</a>.</p>\n  <blockquote>\n  <p>If you need help or have a suggestion, feel free to ask in <a class=\"hashtag-cooked\" href=\"/c/site-feedback/2\" data-type=\"category\" data-slug=\"site-feedback\" data-id=\"2\" data-style-type=\"emoji\" data-emoji=\"thought_balloon\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>Site Feedback</span></a> or <a href=\"/about\">contact the admins</a>.</p>\n  </blockquote>\n"
         }
       ],
@@ -142,7 +156,7 @@
             "locale": null,
             "user_id": -1,
             "version": 2,
-            "baked_at": "2026-12-11T23:17:29.841536",
+            "baked_at": "2026-12-16T18:03:23.113142",
             "topic_id": 5,
             "hidden_at": null,
             "post_type": 1,
@@ -155,7 +169,7 @@
             "self_edits": 2,
             "sort_order": 1,
             "spam_count": 0,
-            "updated_at": "2026-12-11T23:17:29.841691",
+            "updated_at": "2026-12-16T18:03:23.113311",
             "word_count": 132,
             "action_code": null,
             "cook_method": 1,
@@ -175,7 +189,7 @@
             "last_editor_id": -1,
             "public_version": 2,
             "image_upload_id": null,
-            "last_version_at": "2026-12-11T23:17:28.601491",
+            "last_version_at": "2026-12-16T18:03:21.824038",
             "off_topic_count": 0,
             "hidden_reason_id": null,
             "reply_to_user_id": null,
@@ -196,16 +210,16 @@
           "name": "title",
           "value": "Duck Pond",
           "data_type": 1,
-          "created_at": "2026-12-11T23:17:28.53465",
-          "updated_at": "2026-12-11T23:17:28.53465"
+          "created_at": "2026-12-16T18:03:21.803394",
+          "updated_at": "2026-12-16T18:03:21.803394"
         },
         {
           "id": 40,
           "name": "site_description",
           "value": "Quack",
           "data_type": 1,
-          "created_at": "2026-12-11T23:17:29.771212",
-          "updated_at": "2026-12-11T23:17:29.771212"
+          "created_at": "2026-12-16T18:03:23.035125",
+          "updated_at": "2026-12-16T18:03:23.035125"
         }
       ],
       "deleted": [],
@@ -310,7 +324,7 @@
             "deleted_at": null,
             "like_count": 0,
             "spam_count": 0,
-            "updated_at": "2026-12-11T23:17:29.84624",
+            "updated_at": "2026-12-16T18:03:23.122878",
             "word_count": 132,
             "category_id": 4,
             "external_id": null,
@@ -355,29 +369,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "aJgrFGp3kvndAAaAyCx4DjD2fls=",
-            "created_at": "2026-12-11T23:17:27.863677",
-            "rotated_at": "2026-12-11T23:17:27.862804",
-            "updated_at": "2026-12-11T23:17:27.863677",
+            "auth_token": "ctnJBv2eud8BfsfmF/Oc/cWStxc=",
+            "created_at": "2026-12-16T18:03:21.093526",
+            "rotated_at": "2026-12-16T18:03:21.092301",
+            "updated_at": "2026-12-16T18:03:21.093526",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "aJgrFGp3kvndAAaAyCx4DjD2fls=",
+            "prev_auth_token": "ctnJBv2eud8BfsfmF/Oc/cWStxc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T23:17:28.511827",
+            "seen_at": "2026-12-16T18:03:21.796329",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "aJgrFGp3kvndAAaAyCx4DjD2fls=",
-            "created_at": "2026-12-11T23:17:27.863677",
-            "rotated_at": "2026-12-11T23:17:27.862804",
-            "updated_at": "2026-12-11T23:17:27.863677",
+            "auth_token": "ctnJBv2eud8BfsfmF/Oc/cWStxc=",
+            "created_at": "2026-12-16T18:03:21.093526",
+            "rotated_at": "2026-12-16T18:03:21.092301",
+            "updated_at": "2026-12-16T18:03:21.093526",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "aJgrFGp3kvndAAaAyCx4DjD2fls=",
+            "prev_auth_token": "ctnJBv2eud8BfsfmF/Oc/cWStxc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -388,7 +402,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 3,
           "context": null,
@@ -398,10 +412,10 @@
           "topic_id": null,
           "new_value": "Duck Pond",
           "admin_only": true,
-          "created_at": "2026-12-11T23:17:29.747891",
+          "created_at": "2026-12-16T18:03:23.00232",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T23:17:29.747891",
+          "updated_at": "2026-12-16T18:03:23.00232",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -410,7 +424,7 @@
           "target_user_id": null
         },
         {
-          "id": 77,
+          "id": 68,
           "email": null,
           "action": 3,
           "context": null,
@@ -420,10 +434,10 @@
           "topic_id": null,
           "new_value": "Quack",
           "admin_only": true,
-          "created_at": "2026-12-11T23:17:29.886333",
+          "created_at": "2026-12-16T18:03:23.163693",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T23:17:29.886333",
+          "updated_at": "2026-12-16T18:03:23.163693",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -442,6 +456,7 @@
       {
         "bypass_bump": false,
         "cooking_options": null,
+        "rendering_user_id": null,
         "new_post": false,
         "post_id": 6,
         "skip_pull_hotlinked_images": false,
@@ -453,6 +468,7 @@
       {
         "bypass_bump": false,
         "cooking_options": null,
+        "rendering_user_id": -1,
         "new_post": false,
         "post_id": 6,
         "skip_pull_hotlinked_images": false,
@@ -461,13 +477,14 @@
     ]
   ],
   "next_ids": {
+    "post_custom_fields": 5,
     "post_revisions": 1,
     "site_settings": 39,
-    "user_histories": 76
+    "user_histories": 67
   },
   "recorded_from": {
     "case": "1e882b6d8897b9b1f393c742a2973f647a23b7492fd85716253341044232e3a7",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

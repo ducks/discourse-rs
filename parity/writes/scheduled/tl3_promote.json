@@ -2,8 +2,8 @@
   "name": "tl3_promote",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-11T23:08:37.262399",
-  "transaction_started_at": "2026-12-11T23:08:36.519219",
+  "started_at": "2026-12-16T17:54:37.494095",
+  "transaction_started_at": "2026-12-16T17:54:36.736167",
   "responses": [],
   "changes": {
     "group_users": {
@@ -13,9 +13,9 @@
           "owner": false,
           "user_id": 3,
           "group_id": 13,
-          "created_at": "2026-12-11T23:08:37.292082",
-          "updated_at": "2026-12-11T23:08:37.292082",
-          "first_unread_pm_at": "2026-12-11T23:08:36.519219",
+          "created_at": "2026-12-16T17:54:37.524797",
+          "updated_at": "2026-12-16T17:54:37.524797",
+          "first_unread_pm_at": "2026-12-16T17:54:36.736167",
           "notification_level": 3
         }
       ],
@@ -141,7 +141,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 15,
           "context": null,
@@ -151,10 +151,10 @@
           "topic_id": null,
           "new_value": "3",
           "admin_only": false,
-          "created_at": "2026-12-11T23:08:37.275352",
+          "created_at": "2026-12-16T17:54:37.509666",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T23:08:37.275352",
+          "updated_at": "2026-12-16T17:54:37.509666",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -186,17 +186,17 @@
             "created_at": "2026-11-03T05:08:00.404788",
             "flag_level": 0,
             "ip_address": "172.17.0.1",
-            "updated_at": "2026-12-11T21:29:10.224195",
+            "updated_at": "2026-12-16T15:12:43.29825",
             "approved_at": null,
             "trust_level": 2,
-            "last_seen_at": "2026-12-11T21:29:38.693989",
+            "last_seen_at": "2026-12-16T15:15:54.872835",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-12-11T21:29:38.693989",
+            "first_seen_at": "2026-12-16T15:15:54.872835",
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-11T21:29:10.193691",
+            "last_posted_at": "2026-12-16T15:12:43.097248",
             "suspended_till": null,
             "username_lower": "user1",
             "interactive_bot": false,
@@ -227,17 +227,17 @@
             "created_at": "2026-11-03T05:08:00.404788",
             "flag_level": 0,
             "ip_address": "172.17.0.1",
-            "updated_at": "2026-12-11T23:08:37.277767",
+            "updated_at": "2026-12-16T17:54:37.512812",
             "approved_at": null,
             "trust_level": 3,
-            "last_seen_at": "2026-12-11T21:29:38.693989",
+            "last_seen_at": "2026-12-16T15:15:54.872835",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-12-11T21:29:38.693989",
+            "first_seen_at": "2026-12-16T15:15:54.872835",
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-11T21:29:10.193691",
+            "last_posted_at": "2026-12-16T15:12:43.097248",
             "suspended_till": null,
             "username_lower": "user1",
             "interactive_bot": false,
@@ -260,7 +260,7 @@
   "jobs": [],
   "next_ids": {
     "group_users": 37,
-    "user_histories": 76
+    "user_histories": 67
   },
   "settings": {
     "tl3_requires_days_visited": 1,
@@ -291,7 +291,7 @@
   ],
   "recorded_from": {
     "case": "322707d517d02d3bb0ea1c19ba3a6e043fc07188c58b56efdfe259ad7d3e0dbe",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

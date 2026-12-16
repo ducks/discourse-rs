@@ -2,8 +2,8 @@
   "name": "api_keys_max_life",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-11T23:04:16.451295",
-  "transaction_started_at": "2026-12-11T23:04:15.686392",
+  "started_at": "2026-12-16T17:51:15.309754",
+  "transaction_started_at": "2026-12-16T17:51:14.576713",
   "responses": [],
   "changes": {
     "api_keys": {
@@ -16,30 +16,34 @@
             "hidden": false,
             "user_id": null,
             "key_hash": "h9501",
-            "created_at": "2026-10-12T23:04:15.686392",
+            "created_at": "2026-10-17T17:51:14.576713",
+            "expires_at": null,
             "revoked_at": null,
             "scope_mode": 0,
-            "updated_at": "2026-10-12T23:04:15.686392",
+            "updated_at": "2026-10-17T17:51:14.576713",
             "allowed_ips": null,
             "description": "old",
-            "last_used_at": "2026-11-01T23:04:15.686392",
+            "last_used_at": "2026-11-06T17:51:14.576713",
             "created_by_id": 1,
-            "truncated_key": "aaaa"
+            "truncated_key": "aaaa",
+            "allowed_ips_include_default": true
           },
           "after": {
             "id": 9501,
             "hidden": false,
             "user_id": null,
             "key_hash": "h9501",
-            "created_at": "2026-10-12T23:04:15.686392",
-            "revoked_at": "2026-12-11T23:04:16.460193",
+            "created_at": "2026-10-17T17:51:14.576713",
+            "expires_at": null,
+            "revoked_at": "2026-12-16T17:51:15.322325",
             "scope_mode": 0,
-            "updated_at": "2026-12-11T23:04:16.460537",
+            "updated_at": "2026-12-16T17:51:15.322801",
             "allowed_ips": null,
             "description": "old",
-            "last_used_at": "2026-11-01T23:04:15.686392",
+            "last_used_at": "2026-11-06T17:51:14.576713",
             "created_by_id": 1,
-            "truncated_key": "aaaa"
+            "truncated_key": "aaaa",
+            "allowed_ips_include_default": true
           }
         },
         {
@@ -48,30 +52,34 @@
             "hidden": false,
             "user_id": null,
             "key_hash": "h9502",
-            "created_at": "2026-10-12T23:04:15.686392",
+            "created_at": "2026-10-17T17:51:14.576713",
+            "expires_at": null,
             "revoked_at": null,
             "scope_mode": 0,
-            "updated_at": "2026-10-12T23:04:15.686392",
+            "updated_at": "2026-10-17T17:51:14.576713",
             "allowed_ips": null,
             "description": "used",
-            "last_used_at": "2026-12-01T23:04:15.686392",
+            "last_used_at": "2026-12-06T17:51:14.576713",
             "created_by_id": 1,
-            "truncated_key": "bbbb"
+            "truncated_key": "bbbb",
+            "allowed_ips_include_default": true
           },
           "after": {
             "id": 9502,
             "hidden": false,
             "user_id": null,
             "key_hash": "h9502",
-            "created_at": "2026-10-12T23:04:15.686392",
-            "revoked_at": "2026-12-11T23:04:16.471444",
+            "created_at": "2026-10-17T17:51:14.576713",
+            "expires_at": null,
+            "revoked_at": "2026-12-16T17:51:15.336395",
             "scope_mode": 0,
-            "updated_at": "2026-12-11T23:04:16.471651",
+            "updated_at": "2026-12-16T17:51:15.336659",
             "allowed_ips": null,
             "description": "used",
-            "last_used_at": "2026-12-01T23:04:15.686392",
+            "last_used_at": "2026-12-06T17:51:14.576713",
             "created_by_id": 1,
-            "truncated_key": "bbbb"
+            "truncated_key": "bbbb",
+            "allowed_ips_include_default": true
           }
         }
       ]
@@ -79,7 +87,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 81,
           "context": "Automatically revoked, created at more than 30 days ago",
@@ -87,12 +95,12 @@
           "post_id": null,
           "subject": "aaaa",
           "topic_id": null,
-          "new_value": "revoked_at: 2026-12-11 23:04:16 UTC",
+          "new_value": "revoked_at: 2026-12-16 17:51:15 UTC",
           "admin_only": true,
-          "created_at": "2026-12-11T23:04:16.469497",
+          "created_at": "2026-12-16T17:51:15.333619",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T23:04:16.469497",
+          "updated_at": "2026-12-16T17:51:15.333619",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -101,7 +109,7 @@
           "target_user_id": null
         },
         {
-          "id": 77,
+          "id": 68,
           "email": null,
           "action": 81,
           "context": "Automatically revoked, created at more than 30 days ago",
@@ -109,12 +117,12 @@
           "post_id": null,
           "subject": "bbbb",
           "topic_id": null,
-          "new_value": "revoked_at: 2026-12-11 23:04:16 UTC",
+          "new_value": "revoked_at: 2026-12-16 17:51:15 UTC",
           "admin_only": true,
-          "created_at": "2026-12-11T23:04:16.472665",
+          "created_at": "2026-12-16T17:51:15.338111",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T23:04:16.472665",
+          "updated_at": "2026-12-16T17:51:15.338111",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -129,7 +137,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 76
+    "user_histories": 67
   },
   "settings": {
     "revoke_api_keys_maxlife_days": 30
@@ -147,7 +155,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "ef00740012c9b9f679632a45f57b820e0684c75ca7a082f826ffb63bbc843d65",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

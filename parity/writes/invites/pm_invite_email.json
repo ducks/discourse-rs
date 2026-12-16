@@ -11,8 +11,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T22:27:42.943557",
-  "transaction_started_at": "2026-12-11T22:27:42.044315",
+  "started_at": "2026-12-16T16:55:42.41377",
+  "transaction_started_at": "2026-12-16T16:55:41.270862",
   "responses": [
     {
       "status": 200,
@@ -32,11 +32,11 @@
           "user_id": null,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-12-11T22:27:43.019317",
+          "created_at": "2026-12-16T16:55:42.514331",
           "email_type": "invite",
-          "message_id": "a0fbf84a-9e63-471d-97df-cd61f5eb9bd3@localhost",
+          "message_id": "02c01bfe-bfd9-471b-b6fe-ceb258723bfc@localhost",
           "to_address": "outsider@example.com",
-          "updated_at": "2026-12-11T22:27:43.019317",
+          "updated_at": "2026-12-16T16:55:42.514331",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -56,13 +56,13 @@
           "email": "outsider@example.com",
           "domain": null,
           "moderator": false,
-          "created_at": "2026-12-11T22:27:42.963677",
+          "created_at": "2026-12-16T16:55:42.443177",
           "deleted_at": null,
-          "expires_at": "2027-03-11T22:27:42.961018",
-          "invite_key": "cpZ6a8HYvv",
-          "updated_at": "2026-12-11T22:27:42.963677",
+          "expires_at": "2027-03-16T16:55:42.439312",
+          "invite_key": "qmr25hdk6W",
+          "updated_at": "2026-12-16T16:55:42.443177",
           "description": null,
-          "email_token": "176c6b6018f0a105d026fc979c16edb2",
+          "email_token": "fa101d6389cabafd63d3eb80578a17f6",
           "deleted_by_id": null,
           "invited_by_id": 1,
           "custom_message": "Have a look",
@@ -81,8 +81,8 @@
           "id": 1,
           "topic_id": 43,
           "invite_id": 1,
-          "created_at": "2026-12-11T22:27:42.968928",
-          "updated_at": "2026-12-11T22:27:42.968928"
+          "created_at": "2026-12-16T16:55:42.448948",
+          "updated_at": "2026-12-16T16:55:42.448948"
         }
       ],
       "deleted": [],
@@ -98,29 +98,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "2xQtWfKzBXMnFh560Q/sh/sIS1w=",
-            "created_at": "2026-12-11T22:27:42.414207",
-            "rotated_at": "2026-12-11T22:27:42.413313",
-            "updated_at": "2026-12-11T22:27:42.414207",
+            "auth_token": "E7DSU9NT2xxHZ6bncxFF8TykwtQ=",
+            "created_at": "2026-12-16T16:55:41.84522",
+            "rotated_at": "2026-12-16T16:55:41.844367",
+            "updated_at": "2026-12-16T16:55:41.84522",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "2xQtWfKzBXMnFh560Q/sh/sIS1w=",
+            "prev_auth_token": "E7DSU9NT2xxHZ6bncxFF8TykwtQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T22:27:42.951508",
+            "seen_at": "2026-12-16T16:55:42.425436",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "2xQtWfKzBXMnFh560Q/sh/sIS1w=",
-            "created_at": "2026-12-11T22:27:42.414207",
-            "rotated_at": "2026-12-11T22:27:42.413313",
-            "updated_at": "2026-12-11T22:27:42.414207",
+            "auth_token": "E7DSU9NT2xxHZ6bncxFF8TykwtQ=",
+            "created_at": "2026-12-16T16:55:41.84522",
+            "rotated_at": "2026-12-16T16:55:41.844367",
+            "updated_at": "2026-12-16T16:55:41.84522",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "2xQtWfKzBXMnFh560Q/sh/sIS1w=",
+            "prev_auth_token": "E7DSU9NT2xxHZ6bncxFF8TykwtQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -161,7 +161,7 @@
         ],
         [
           "Message-ID",
-          "<a0fbf84a-9e63-471d-97df-cd61f5eb9bd3@localhost>"
+          "<02c01bfe-bfd9-471b-b6fe-ceb258723bfc@localhost>"
         ],
         [
           "Subject",
@@ -173,7 +173,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b1c78df3a70_7914f60885df"
+          "multipart/alternative; boundary=--==_mimepart_6b22c28e7c823_845df5891136"
         ],
         [
           "Content-Transfer-Encoding",
@@ -192,13 +192,13 @@
           "auto-generated"
         ]
       ],
-      "text": "Admin (admin) invited you to a discussion\n\n> **Parity fixture: PM admin to user1 and user2**\n>\n> A private message from admin to two users, so the list shows three participants.\n\nat\n\n> Discourse -- \n\nWith this note\n\n> Have a look\n\nIf you're interested, click the link below:\n\nhttp://localhost:3042/invites/cpZ6a8HYvv\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <p>Admin (admin) invited you to a discussion</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-top:0\"><strong>Parity fixture: PM admin to user1 and user2</strong></p>\n<p style=\"padding:0;margin-bottom:0\">A private message from admin to two users, so the list shows three participants.</p>\n</blockquote>\n<p>at</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-bottom:0;margin-top:0\">Discourse –</p>\n</blockquote>\n<p>With this note</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-bottom:0;margin-top:0\">Have a look</p>\n</blockquote>\n<p>If you’re interested, click the link below:</p>\n<p><a href=\"http://localhost:3042/invites/cpZ6a8HYvv\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/invites/cpZ6a8HYvv</a></p>\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
+      "text": "Admin (admin) invited you to a discussion\n\n> **Parity fixture: PM admin to user1 and user2**\n>\n> A private message from admin to two users, so the list shows three participants.\n\nat\n\n> Discourse -- \n\nWith this note\n\n> Have a look\n\nIf you're interested, click the link below:\n\nhttp://localhost:3042/invites/qmr25hdk6W\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Admin (admin) invited you to a discussion</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-top:0\"><strong>Parity fixture: PM admin to user1 and user2</strong></p>\n<p style=\"padding:0;margin-bottom:0\">A private message from admin to two users, so the list shows three participants.</p>\n</blockquote>\n<p>at</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-bottom:0;margin-top:0\">Discourse –</p>\n</blockquote>\n<p>With this note</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-bottom:0;margin-top:0\">Have a look</p>\n</blockquote>\n<p>If you’re interested, click the link below:</p>\n<p><a href=\"http://localhost:3042/invites/qmr25hdk6W\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/invites/qmr25hdk6W</a></p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
     }
   ],
   "recorded_from": {
     "case": "d21dcc0465278a2abfd56f43d25aefb806391db662fee74d7b84539344ecb7f1",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

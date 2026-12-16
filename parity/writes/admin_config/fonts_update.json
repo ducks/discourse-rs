@@ -17,8 +17,8 @@
       "path": "/admin/config/fonts.json"
     }
   ],
-  "started_at": "2026-12-11T21:38:08.196657",
-  "transaction_started_at": "2026-12-11T21:38:07.372397",
+  "started_at": "2026-12-16T16:00:44.69304",
+  "transaction_started_at": "2026-12-16T16:00:43.521041",
   "responses": [
     {
       "status": 200,
@@ -39,24 +39,24 @@
           "name": "base_font",
           "value": "roboto",
           "data_type": 8,
-          "created_at": "2026-12-11T21:38:08.214898",
-          "updated_at": "2026-12-11T21:38:08.214898"
+          "created_at": "2026-12-16T16:00:44.732247",
+          "updated_at": "2026-12-16T16:00:44.732247"
         },
         {
           "id": 40,
           "name": "heading_font",
           "value": "lato",
           "data_type": 8,
-          "created_at": "2026-12-11T21:38:08.220298",
-          "updated_at": "2026-12-11T21:38:08.220298"
+          "created_at": "2026-12-16T16:00:44.7481",
+          "updated_at": "2026-12-16T16:00:44.7481"
         },
         {
           "id": 41,
           "name": "default_text_size",
           "value": "larger",
           "data_type": 7,
-          "created_at": "2026-12-11T21:38:08.226537",
-          "updated_at": "2026-12-11T21:38:08.226537"
+          "created_at": "2026-12-16T16:00:44.771355",
+          "updated_at": "2026-12-16T16:00:44.771355"
         }
       ],
       "deleted": [],
@@ -72,29 +72,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "UwDkn7rqpg5ziQxgeUCQquxeOq0=",
-            "created_at": "2026-12-11T21:38:07.69296",
-            "rotated_at": "2026-12-11T21:38:07.692209",
-            "updated_at": "2026-12-11T21:38:07.69296",
+            "auth_token": "SNcpjCjrQHwLf8uEsHeiz6/IXz4=",
+            "created_at": "2026-12-16T16:00:43.926785",
+            "rotated_at": "2026-12-16T16:00:43.925753",
+            "updated_at": "2026-12-16T16:00:43.926785",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "UwDkn7rqpg5ziQxgeUCQquxeOq0=",
+            "prev_auth_token": "SNcpjCjrQHwLf8uEsHeiz6/IXz4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:38:08.205819",
+            "seen_at": "2026-12-16T16:00:44.702565",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "UwDkn7rqpg5ziQxgeUCQquxeOq0=",
-            "created_at": "2026-12-11T21:38:07.69296",
-            "rotated_at": "2026-12-11T21:38:07.692209",
-            "updated_at": "2026-12-11T21:38:07.69296",
+            "auth_token": "SNcpjCjrQHwLf8uEsHeiz6/IXz4=",
+            "created_at": "2026-12-16T16:00:43.926785",
+            "rotated_at": "2026-12-16T16:00:43.925753",
+            "updated_at": "2026-12-16T16:00:43.926785",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "UwDkn7rqpg5ziQxgeUCQquxeOq0=",
+            "prev_auth_token": "SNcpjCjrQHwLf8uEsHeiz6/IXz4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -105,7 +105,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 3,
           "context": null,
@@ -115,10 +115,10 @@
           "topic_id": null,
           "new_value": "roboto",
           "admin_only": true,
-          "created_at": "2026-12-11T21:38:08.21725",
+          "created_at": "2026-12-16T16:00:44.738801",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:38:08.21725",
+          "updated_at": "2026-12-16T16:00:44.738801",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -127,7 +127,7 @@
           "target_user_id": null
         },
         {
-          "id": 77,
+          "id": 68,
           "email": null,
           "action": 3,
           "context": null,
@@ -137,10 +137,10 @@
           "topic_id": null,
           "new_value": "lato",
           "admin_only": true,
-          "created_at": "2026-12-11T21:38:08.223012",
+          "created_at": "2026-12-16T16:00:44.758004",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:38:08.223012",
+          "updated_at": "2026-12-16T16:00:44.758004",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -149,7 +149,7 @@
           "target_user_id": null
         },
         {
-          "id": 78,
+          "id": 69,
           "email": null,
           "action": 3,
           "context": null,
@@ -159,10 +159,10 @@
           "topic_id": null,
           "new_value": "larger",
           "admin_only": true,
-          "created_at": "2026-12-11T21:38:08.228639",
+          "created_at": "2026-12-16T16:00:44.776338",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:38:08.228639",
+          "updated_at": "2026-12-16T16:00:44.776338",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1055,11 +1055,11 @@
   "jobs": [],
   "next_ids": {
     "site_settings": 39,
-    "user_histories": 76
+    "user_histories": 67
   },
   "recorded_from": {
     "case": "23d37b9e83eda6ddeffe1c997aa98a7e82a4837b3ff25fefa5b085bdc6351ae7",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

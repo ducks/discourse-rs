@@ -15,8 +15,8 @@
       "path": "/admin/mcp/capabilities.json"
     }
   ],
-  "started_at": "2026-12-11T21:43:47.534516",
-  "transaction_started_at": "2026-12-11T21:43:46.557887",
+  "started_at": "2026-12-16T16:07:02.680041",
+  "transaction_started_at": "2026-12-16T16:07:01.829087",
   "responses": [
     {
       "status": 200,
@@ -1357,6 +1357,22 @@
             "kind": "tool",
             "title": "Read post",
             "description": "Reads one visible post.",
+            "provider": "core",
+            "risk": "read",
+            "required_scopes": [
+              "mcp:content:read"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": true
+          },
+          {
+            "id": "tool:discourse_read_post_upload",
+            "field_name": "primitive_tool_b601b1aeb8e282d3",
+            "identifier": "discourse_read_post_upload",
+            "kind": "tool",
+            "title": "Read post upload",
+            "description": "Reads one file attached to a visible post, using a short_url from discourse_read_post. Images are returned as image content (resized when large), videos as their thumbnail when available, and every file as a link.",
             "provider": "core",
             "risk": "read",
             "required_scopes": [
@@ -3427,6 +3443,22 @@
             "available": true
           },
           {
+            "id": "tool:discourse_read_post_upload",
+            "field_name": "primitive_tool_b601b1aeb8e282d3",
+            "identifier": "discourse_read_post_upload",
+            "kind": "tool",
+            "title": "Read post upload",
+            "description": "Reads one file attached to a visible post, using a short_url from discourse_read_post. Images are returned as image content (resized when large), videos as their thumbnail when available, and every file as a link.",
+            "provider": "core",
+            "risk": "read",
+            "required_scopes": [
+              "mcp:content:read"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": true
+          },
+          {
             "id": "tool:discourse_read_private_message",
             "field_name": "primitive_tool_7e7565b380bb50c9",
             "identifier": "discourse_read_private_message",
@@ -4141,253 +4173,253 @@
           "id": 1,
           "scope": "chat:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 2,
           "scope": "chat:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 3,
           "scope": "discourse-calendar:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 4,
           "scope": "discourse-doc-categories:read_index",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 5,
           "scope": "discourse-doc-categories:write_index",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 6,
           "scope": "discourse-reactions:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 7,
           "scope": "discourse-solved:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 8,
           "scope": "discourse-topic-voting:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 9,
           "scope": "mcp:categories:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 10,
           "scope": "mcp:categories:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 11,
           "scope": "mcp:content:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 12,
           "scope": "mcp:content:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 13,
           "scope": "mcp:data-explorer:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 14,
           "scope": "mcp:data-explorer:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 15,
           "scope": "mcp:drafts:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 16,
           "scope": "mcp:drafts:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 17,
           "scope": "mcp:groups:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 18,
           "scope": "mcp:groups:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 19,
           "scope": "mcp:moderation:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 20,
           "scope": "mcp:moderation:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 21,
           "scope": "mcp:private-messages:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 22,
           "scope": "mcp:private-messages:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 23,
           "scope": "mcp:profile:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 24,
           "scope": "mcp:profile:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 25,
           "scope": "mcp:reports:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 26,
           "scope": "mcp:repository:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 27,
           "scope": "mcp:site-settings:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 28,
           "scope": "mcp:site-settings:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 29,
           "scope": "mcp:tag-groups:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 30,
           "scope": "mcp:tag-groups:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 31,
           "scope": "mcp:themes:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 32,
           "scope": "mcp:themes:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 33,
           "scope": "mcp:users:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 34,
           "scope": "mcp:users:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 35,
           "scope": "mcp:webhooks:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         },
         {
           "id": 36,
           "scope": "mcp:webhooks:write",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:47.56782",
-          "updated_at": "2026-12-11T21:43:47.56782"
+          "created_at": "2026-12-16T16:07:02.755344",
+          "updated_at": "2026-12-16T16:07:02.755344"
         }
       ],
       "deleted": [],
@@ -4403,29 +4435,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "p9xKFgNFx6cr3KBZ6YmxVswkxtM=",
-            "created_at": "2026-12-11T21:43:46.852983",
-            "rotated_at": "2026-12-11T21:43:46.852134",
-            "updated_at": "2026-12-11T21:43:46.852983",
+            "auth_token": "IcWBNyIVuVzm5daGm0c2xEkomXM=",
+            "created_at": "2026-12-16T16:07:02.123408",
+            "rotated_at": "2026-12-16T16:07:02.122545",
+            "updated_at": "2026-12-16T16:07:02.123408",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "p9xKFgNFx6cr3KBZ6YmxVswkxtM=",
+            "prev_auth_token": "IcWBNyIVuVzm5daGm0c2xEkomXM=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:43:47.541631",
+            "seen_at": "2026-12-16T16:07:02.690536",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "p9xKFgNFx6cr3KBZ6YmxVswkxtM=",
-            "created_at": "2026-12-11T21:43:46.852983",
-            "rotated_at": "2026-12-11T21:43:46.852134",
-            "updated_at": "2026-12-11T21:43:46.852983",
+            "auth_token": "IcWBNyIVuVzm5daGm0c2xEkomXM=",
+            "created_at": "2026-12-16T16:07:02.123408",
+            "rotated_at": "2026-12-16T16:07:02.122545",
+            "updated_at": "2026-12-16T16:07:02.123408",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "p9xKFgNFx6cr3KBZ6YmxVswkxtM=",
+            "prev_auth_token": "IcWBNyIVuVzm5daGm0c2xEkomXM=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -4440,7 +4472,7 @@
   },
   "recorded_from": {
     "case": "e229e7dc20f35871af5ee2d9a32ca96d4c1786c25223d860c6e11af34625fa56",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

@@ -72,8 +72,8 @@
       "path": "/admin/mcp/access.json"
     }
   ],
-  "started_at": "2026-12-11T21:43:30.504371",
-  "transaction_started_at": "2026-12-11T21:43:28.212544",
+  "started_at": "2026-12-16T16:06:45.278157",
+  "transaction_started_at": "2026-12-16T16:06:43.102305",
   "responses": [
     {
       "status": 200,
@@ -1373,6 +1373,22 @@
             "kind": "tool",
             "title": "Read post",
             "description": "Reads one visible post.",
+            "provider": "core",
+            "risk": "read",
+            "required_scopes": [
+              "mcp:content:read"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": true
+          },
+          {
+            "id": "tool:discourse_read_post_upload",
+            "field_name": "primitive_tool_b601b1aeb8e282d3",
+            "identifier": "discourse_read_post_upload",
+            "kind": "tool",
+            "title": "Read post upload",
+            "description": "Reads one file attached to a visible post, using a short_url from discourse_read_post. Images are returned as image content (resized when large), videos as their thumbnail when available, and every file as a link.",
             "provider": "core",
             "risk": "read",
             "required_scopes": [
@@ -3444,6 +3460,22 @@
             "kind": "tool",
             "title": "Read post",
             "description": "Reads one visible post.",
+            "provider": "core",
+            "risk": "read",
+            "required_scopes": [
+              "mcp:content:read"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": true
+          },
+          {
+            "id": "tool:discourse_read_post_upload",
+            "field_name": "primitive_tool_b601b1aeb8e282d3",
+            "identifier": "discourse_read_post_upload",
+            "kind": "tool",
+            "title": "Read post upload",
+            "description": "Reads one file attached to a visible post, using a short_url from discourse_read_post. Images are returned as image content (resized when large), videos as their thumbnail when available, and every file as a link.",
             "provider": "core",
             "risk": "read",
             "required_scopes": [
@@ -5572,6 +5604,22 @@
             "available": true
           },
           {
+            "id": "tool:discourse_read_post_upload",
+            "field_name": "primitive_tool_b601b1aeb8e282d3",
+            "identifier": "discourse_read_post_upload",
+            "kind": "tool",
+            "title": "Read post upload",
+            "description": "Reads one file attached to a visible post, using a short_url from discourse_read_post. Images are returned as image content (resized when large), videos as their thumbnail when available, and every file as a link.",
+            "provider": "core",
+            "risk": "read",
+            "required_scopes": [
+              "mcp:content:read"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": true
+          },
+          {
             "id": "tool:discourse_read_private_message",
             "field_name": "primitive_tool_7e7565b380bb50c9",
             "identifier": "discourse_read_private_message",
@@ -7598,6 +7646,22 @@
             "available": true
           },
           {
+            "id": "tool:discourse_read_post_upload",
+            "field_name": "primitive_tool_b601b1aeb8e282d3",
+            "identifier": "discourse_read_post_upload",
+            "kind": "tool",
+            "title": "Read post upload",
+            "description": "Reads one file attached to a visible post, using a short_url from discourse_read_post. Images are returned as image content (resized when large), videos as their thumbnail when available, and every file as a link.",
+            "provider": "core",
+            "risk": "read",
+            "required_scopes": [
+              "mcp:content:read"
+            ],
+            "enabled": false,
+            "emergency_blocked": false,
+            "available": true
+          },
+          {
             "id": "tool:discourse_read_private_message",
             "field_name": "primitive_tool_7e7565b380bb50c9",
             "identifier": "discourse_read_private_message",
@@ -8324,15 +8388,15 @@
           "id": 42,
           "scope": "mcp:content:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:30.722277",
-          "updated_at": "2026-12-11T21:43:30.722277"
+          "created_at": "2026-12-16T16:06:45.445051",
+          "updated_at": "2026-12-16T16:06:45.445051"
         },
         {
           "id": 43,
           "scope": "mcp:profile:read",
           "group_id": 1,
-          "created_at": "2026-12-11T21:43:30.724415",
-          "updated_at": "2026-12-11T21:43:30.724415"
+          "created_at": "2026-12-16T16:06:45.447442",
+          "updated_at": "2026-12-16T16:06:45.447442"
         }
       ],
       "deleted": [],
@@ -8348,29 +8412,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "GHflkOJAirNqTg6YTtp87kx7eBY=",
-            "created_at": "2026-12-11T21:43:29.253833",
-            "rotated_at": "2026-12-11T21:43:29.247753",
-            "updated_at": "2026-12-11T21:43:29.253833",
+            "auth_token": "USign6Um3uNkxqAUk1BD53YTzKY=",
+            "created_at": "2026-12-16T16:06:44.139008",
+            "rotated_at": "2026-12-16T16:06:44.13523",
+            "updated_at": "2026-12-16T16:06:44.139008",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "GHflkOJAirNqTg6YTtp87kx7eBY=",
+            "prev_auth_token": "USign6Um3uNkxqAUk1BD53YTzKY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:43:30.532269",
+            "seen_at": "2026-12-16T16:06:45.290617",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "GHflkOJAirNqTg6YTtp87kx7eBY=",
-            "created_at": "2026-12-11T21:43:29.253833",
-            "rotated_at": "2026-12-11T21:43:29.247753",
-            "updated_at": "2026-12-11T21:43:29.253833",
+            "auth_token": "USign6Um3uNkxqAUk1BD53YTzKY=",
+            "created_at": "2026-12-16T16:06:44.139008",
+            "rotated_at": "2026-12-16T16:06:44.13523",
+            "updated_at": "2026-12-16T16:06:44.139008",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "GHflkOJAirNqTg6YTtp87kx7eBY=",
+            "prev_auth_token": "USign6Um3uNkxqAUk1BD53YTzKY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -8381,7 +8445,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 23,
           "context": null,
@@ -8391,10 +8455,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-11T21:43:30.575871",
+          "created_at": "2026-12-16T16:06:45.317885",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:43:30.575871",
+          "updated_at": "2026-12-16T16:06:45.317885",
           "category_id": null,
           "custom_type": "mcp_access_rule_updated",
           "reviewable_id": null,
@@ -8403,7 +8467,7 @@
           "target_user_id": null
         },
         {
-          "id": 77,
+          "id": 68,
           "email": null,
           "action": 23,
           "context": null,
@@ -8413,10 +8477,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-11T21:43:30.617363",
+          "created_at": "2026-12-16T16:06:45.350985",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:43:30.617363",
+          "updated_at": "2026-12-16T16:06:45.350985",
           "category_id": null,
           "custom_type": "mcp_access_rule_updated",
           "reviewable_id": null,
@@ -8425,7 +8489,7 @@
           "target_user_id": null
         },
         {
-          "id": 78,
+          "id": 69,
           "email": null,
           "action": 23,
           "context": null,
@@ -8435,10 +8499,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-11T21:43:30.684762",
+          "created_at": "2026-12-16T16:06:45.408824",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:43:30.684762",
+          "updated_at": "2026-12-16T16:06:45.408824",
           "category_id": null,
           "custom_type": "mcp_access_rule_deleted",
           "reviewable_id": null,
@@ -8447,7 +8511,7 @@
           "target_user_id": null
         },
         {
-          "id": 79,
+          "id": 70,
           "email": null,
           "action": 23,
           "context": null,
@@ -8457,10 +8521,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-11T21:43:30.725498",
+          "created_at": "2026-12-16T16:06:45.448717",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:43:30.725498",
+          "updated_at": "2026-12-16T16:06:45.448717",
           "category_id": null,
           "custom_type": "mcp_access_rule_updated",
           "reviewable_id": null,
@@ -8476,11 +8540,11 @@
   "jobs": [],
   "next_ids": {
     "mcp_group_scopes": 1,
-    "user_histories": 76
+    "user_histories": 67
   },
   "recorded_from": {
     "case": "16b6206591365425c2d30afe6d519bae7e416ebac721bc0e47a2a11b61b14111",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

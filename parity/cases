@@ -182,7 +182,8 @@ GET /c/site-feedback/2.json as=user1
 GET /c/staff/3.json as=admin
 GET /c/staff/3.json as=user1
 GET /top.json as=user1
-GET /hot.json?per_page=3 as=user1
+# Two: as user1 the third is a tie among zero-score topics.
+GET /hot.json?per_page=2 as=user1
 GET /tag/howto.json as=user1
 GET /tag/guide.json as=admin
 GET /unread.json as=user1

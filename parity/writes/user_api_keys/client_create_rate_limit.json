@@ -47,8 +47,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T23:44:48.951884",
-  "transaction_started_at": "2026-12-11T23:44:48.223254",
+  "started_at": "2026-12-16T18:29:10.48012",
+  "transaction_started_at": "2026-12-16T18:29:09.772565",
   "responses": [
     {
       "status": 200,
@@ -72,16 +72,16 @@
       "status": 429,
       "body": {
         "errors": [
-          "You’ve performed this action too many times. Please wait 23 hours before trying again."
+          "You’ve performed this action too many times. Please wait 24 hours before trying again."
         ],
         "error_type": "rate_limit",
         "extras": {
-          "wait_seconds": 86399,
-          "time_left": "23 hours"
+          "wait_seconds": 86400,
+          "time_left": "24 hours"
         }
       },
       "headers": {
-        "Retry-After": "86399"
+        "Retry-After": "86400"
       }
     }
   ],
@@ -91,43 +91,43 @@
         {
           "id": 1,
           "name": "read",
-          "created_at": "2026-12-11T23:44:48.966477",
-          "updated_at": "2026-12-11T23:44:48.966477",
+          "created_at": "2026-12-16T18:29:10.492006",
+          "updated_at": "2026-12-16T18:29:10.492006",
           "user_api_key_client_id": 1
         },
         {
           "id": 2,
           "name": "write",
-          "created_at": "2026-12-11T23:44:48.968284",
-          "updated_at": "2026-12-11T23:44:48.968284",
+          "created_at": "2026-12-16T18:29:10.493221",
+          "updated_at": "2026-12-16T18:29:10.493221",
           "user_api_key_client_id": 1
         },
         {
           "id": 3,
           "name": "read",
-          "created_at": "2026-12-11T23:44:49.007876",
-          "updated_at": "2026-12-11T23:44:49.007876",
+          "created_at": "2026-12-16T18:29:10.531125",
+          "updated_at": "2026-12-16T18:29:10.531125",
           "user_api_key_client_id": 2
         },
         {
           "id": 4,
           "name": "write",
-          "created_at": "2026-12-11T23:44:49.008973",
-          "updated_at": "2026-12-11T23:44:49.008973",
+          "created_at": "2026-12-16T18:29:10.532453",
+          "updated_at": "2026-12-16T18:29:10.532453",
           "user_api_key_client_id": 2
         },
         {
           "id": 5,
           "name": "read",
-          "created_at": "2026-12-11T23:44:49.041905",
-          "updated_at": "2026-12-11T23:44:49.041905",
+          "created_at": "2026-12-16T18:29:10.569822",
+          "updated_at": "2026-12-16T18:29:10.569822",
           "user_api_key_client_id": 3
         },
         {
           "id": 6,
           "name": "write",
-          "created_at": "2026-12-11T23:44:49.042967",
-          "updated_at": "2026-12-11T23:44:49.042967",
+          "created_at": "2026-12-16T18:29:10.571253",
+          "updated_at": "2026-12-16T18:29:10.571253",
           "user_api_key_client_id": 3
         }
       ],
@@ -139,27 +139,27 @@
         {
           "id": 1,
           "client_id": "app-0",
-          "created_at": "2026-12-11T23:44:48.964701",
+          "created_at": "2026-12-16T18:29:10.490384",
           "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqwmoi0ReR8abVU8G09ok\n3v/02ZaCQStHEzr8b4Wx6vTbOutpe7EoVL2O8OEeo49fpUJbTmmRsgJV7rm1rQVP\nVBQNGKHkpYLI+N24IyPyocJjZCsDdif7Fl2uVB8c1ASrI3PLb7PFV4Se1T3sgE7X\nB0ToQHK5gr/+1VCi0yW07GnZhXdmXZFuZNyGasalwxIcxwQtIVmWGriU80qNSsIV\nHI+phkrECrIa7V+qlqAUNb/XfGYQiiJYHSxkWsq29ZrSElF6P7+HwP5fVFBgnTQA\n9CspTQ6y6FmB4XqHeeFw1Nw2S4UGwEVCztVWdw2M0xOAYS//J9QES++Bkp3NDfMA\newIDAQAB\n-----END PUBLIC KEY-----\n",
-          "updated_at": "2026-12-11T23:44:48.964701",
+          "updated_at": "2026-12-16T18:29:10.490384",
           "auth_redirect": "https://app.example.com/auth",
           "application_name": "Registered App"
         },
         {
           "id": 2,
           "client_id": "app-1",
-          "created_at": "2026-12-11T23:44:49.006057",
+          "created_at": "2026-12-16T18:29:10.529276",
           "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqwmoi0ReR8abVU8G09ok\n3v/02ZaCQStHEzr8b4Wx6vTbOutpe7EoVL2O8OEeo49fpUJbTmmRsgJV7rm1rQVP\nVBQNGKHkpYLI+N24IyPyocJjZCsDdif7Fl2uVB8c1ASrI3PLb7PFV4Se1T3sgE7X\nB0ToQHK5gr/+1VCi0yW07GnZhXdmXZFuZNyGasalwxIcxwQtIVmWGriU80qNSsIV\nHI+phkrECrIa7V+qlqAUNb/XfGYQiiJYHSxkWsq29ZrSElF6P7+HwP5fVFBgnTQA\n9CspTQ6y6FmB4XqHeeFw1Nw2S4UGwEVCztVWdw2M0xOAYS//J9QES++Bkp3NDfMA\newIDAQAB\n-----END PUBLIC KEY-----\n",
-          "updated_at": "2026-12-11T23:44:49.006057",
+          "updated_at": "2026-12-16T18:29:10.529276",
           "auth_redirect": "https://app.example.com/auth",
           "application_name": "Registered App"
         },
         {
           "id": 3,
           "client_id": "app-2",
-          "created_at": "2026-12-11T23:44:49.040411",
+          "created_at": "2026-12-16T18:29:10.567978",
           "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqwmoi0ReR8abVU8G09ok\n3v/02ZaCQStHEzr8b4Wx6vTbOutpe7EoVL2O8OEeo49fpUJbTmmRsgJV7rm1rQVP\nVBQNGKHkpYLI+N24IyPyocJjZCsDdif7Fl2uVB8c1ASrI3PLb7PFV4Se1T3sgE7X\nB0ToQHK5gr/+1VCi0yW07GnZhXdmXZFuZNyGasalwxIcxwQtIVmWGriU80qNSsIV\nHI+phkrECrIa7V+qlqAUNb/XfGYQiiJYHSxkWsq29ZrSElF6P7+HwP5fVFBgnTQA\n9CspTQ6y6FmB4XqHeeFw1Nw2S4UGwEVCztVWdw2M0xOAYS//J9QES++Bkp3NDfMA\newIDAQAB\n-----END PUBLIC KEY-----\n",
-          "updated_at": "2026-12-11T23:44:49.040411",
+          "updated_at": "2026-12-16T18:29:10.567978",
           "auth_redirect": "https://app.example.com/auth",
           "application_name": "Registered App"
         }
@@ -179,7 +179,7 @@
   "rate_limits": true,
   "recorded_from": {
     "case": "80596664ec041cad7c5c98a10d4702da72d90d1a56941d455f4bee33541ba9bb",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

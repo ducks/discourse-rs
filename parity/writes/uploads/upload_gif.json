@@ -13,13 +13,13 @@
       }
     }
   ],
-  "started_at": "2026-12-11T23:44:04.537672",
-  "transaction_started_at": "2026-12-11T23:44:03.628412",
+  "started_at": "2026-12-16T18:28:24.927103",
+  "transaction_started_at": "2026-12-16T18:28:23.991368",
   "responses": [
     {
       "status": 200,
       "body": {
-        "id": 38,
+        "id": 40,
         "url": "//localhost:3042/uploads/default/original/1X/f5cebe42706fcad01568026c8db70c8ec640d4a2.gif",
         "original_filename": "static.gif",
         "filesize": 44,
@@ -41,7 +41,7 @@
     "uploads": {
       "inserted": [
         {
-          "id": 38,
+          "id": 40,
           "url": "/uploads/default/original/1X/f5cebe42706fcad01568026c8db70c8ec640d4a2.gif",
           "etag": null,
           "sha1": "f5cebe42706fcad01568026c8db70c8ec640d4a2",
@@ -53,8 +53,8 @@
           "animated": false,
           "filesize": 44,
           "extension": "gif",
-          "created_at": "2026-12-11T23:44:04.580523",
-          "updated_at": "2026-12-11T23:44:04.583988",
+          "created_at": "2026-12-16T18:28:24.966651",
+          "updated_at": "2026-12-16T18:28:24.970206",
           "retain_hours": null,
           "original_sha1": null,
           "dominant_color": "3366CC",
@@ -80,29 +80,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "A/qAuZM8smnbqAd2IysMdhgcMBI=",
-            "created_at": "2026-12-11T23:44:04.027713",
-            "rotated_at": "2026-12-11T23:44:04.026855",
-            "updated_at": "2026-12-11T23:44:04.027713",
+            "auth_token": "gJB3jExqfud6IR9hRQCwW14L9pY=",
+            "created_at": "2026-12-16T18:28:24.408564",
+            "rotated_at": "2026-12-16T18:28:24.407771",
+            "updated_at": "2026-12-16T18:28:24.408564",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "A/qAuZM8smnbqAd2IysMdhgcMBI=",
+            "prev_auth_token": "gJB3jExqfud6IR9hRQCwW14L9pY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T23:44:04.548425",
+            "seen_at": "2026-12-16T18:28:24.936596",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "A/qAuZM8smnbqAd2IysMdhgcMBI=",
-            "created_at": "2026-12-11T23:44:04.027713",
-            "rotated_at": "2026-12-11T23:44:04.026855",
-            "updated_at": "2026-12-11T23:44:04.027713",
+            "auth_token": "gJB3jExqfud6IR9hRQCwW14L9pY=",
+            "created_at": "2026-12-16T18:28:24.408564",
+            "rotated_at": "2026-12-16T18:28:24.407771",
+            "updated_at": "2026-12-16T18:28:24.408564",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "A/qAuZM8smnbqAd2IysMdhgcMBI=",
+            "prev_auth_token": "gJB3jExqfud6IR9hRQCwW14L9pY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -113,10 +113,10 @@
     "user_uploads": {
       "inserted": [
         {
-          "id": 38,
+          "id": 40,
           "user_id": 3,
-          "upload_id": 38,
-          "created_at": "2026-12-11T23:44:04.587982"
+          "upload_id": 40,
+          "created_at": "2026-12-16T18:28:24.974385"
         }
       ],
       "deleted": [],
@@ -125,12 +125,12 @@
   },
   "jobs": [],
   "next_ids": {
-    "uploads": 38,
-    "user_uploads": 38
+    "uploads": 40,
+    "user_uploads": 40
   },
   "recorded_from": {
     "case": "f54cb8d4da436bd8f4b8725374d88e177f22fe5706f941dc58059636687cef54",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

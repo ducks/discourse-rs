@@ -8,8 +8,8 @@
       "params": {}
     }
   ],
-  "started_at": "2026-12-11T21:58:51.285159",
-  "transaction_started_at": "2026-12-11T21:58:50.659151",
+  "started_at": "2026-12-16T22:39:18.787952",
+  "transaction_started_at": "2026-12-16T22:39:18.096173",
   "responses": [
     {
       "status": 200,
@@ -522,6 +522,7 @@
             "post_count": 1,
             "position": 1,
             "description": "<p>Discussion about this site, its organization, how it works, and how we can improve it.</p>",
+            "description_mode": "topic",
             "description_text": "Discussion about this site, its organization, how it works, and how we can improve it.",
             "description_excerpt": "Discussion about this site, its organization, how it works, and how we can improve it.",
             "topic_url": "/t/about-the-site-feedback-category/1",
@@ -568,7 +569,7 @@
                 "title": "discussion",
                 "description": "A standard category with all the essentials for conversation.",
                 "icon": "memo",
-                "svg_icon": "comment",
+                "svg_icon": "paragraph",
                 "available": true,
                 "visible": true,
                 "configuration_schema": {}
@@ -577,7 +578,7 @@
                 "id": "support",
                 "name": "Support",
                 "title": "support",
-                "description": "Where members can ask questions and mark replies as solutions.",
+                "description": "Ask questions and mark replies as solutions.",
                 "icon": "person_raising_hand",
                 "svg_icon": "circle-question",
                 "available": true,
@@ -749,6 +750,7 @@
             "post_count": 7,
             "position": 3,
             "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+            "description_mode": "topic",
             "description_text": "Create topics here that don’t fit into any other existing category.",
             "description_excerpt": "Create topics here that don’t fit into any other existing category.",
             "topic_url": "/t/about-the-general-category/3",
@@ -795,7 +797,7 @@
                 "title": "discussion",
                 "description": "A standard category with all the essentials for conversation.",
                 "icon": "memo",
-                "svg_icon": "comment",
+                "svg_icon": "paragraph",
                 "available": true,
                 "visible": true,
                 "configuration_schema": {}
@@ -804,7 +806,7 @@
                 "id": "ideas",
                 "name": "Ideas",
                 "title": "ideas",
-                "description": "Where members can submit ideas and vote on the ones they want most.",
+                "description": "Collect ideas and let members vote for their favorites.",
                 "icon": "bulb",
                 "svg_icon": "lightbulb",
                 "available": true,
@@ -995,6 +997,7 @@
             "post_count": 1,
             "position": 3,
             "description": null,
+            "description_mode": "topic",
             "description_text": null,
             "description_excerpt": null,
             "topic_url": "/t/about-the-sub-general-category/34",
@@ -1042,7 +1045,7 @@
                 "title": "discussion",
                 "description": "A standard category with all the essentials for conversation.",
                 "icon": "memo",
-                "svg_icon": "comment",
+                "svg_icon": "paragraph",
                 "available": true,
                 "visible": true,
                 "configuration_schema": {}
@@ -1051,7 +1054,7 @@
                 "id": "events",
                 "name": "Events",
                 "title": "events",
-                "description": "Where members can find and discuss upcoming events on a shared calendar.",
+                "description": "Schedule and host events with a shared calendar.",
                 "icon": "spiral_calendar",
                 "svg_icon": "calendar-days",
                 "available": true,
@@ -1416,8 +1419,6 @@
         "upcoming_changes_with_css": [
           "enable_composer_redesign",
           "enable_main_outlet_grid_layout_change",
-          "enable_new_checkbox_style",
-          "floating_dismiss_topics_on_mobile",
           "modernize_foundation_theme",
           "user_profile_redesign"
         ],
@@ -1491,7 +1492,7 @@
   ],
   "recorded_from": {
     "case": "7b9d939abfbef323c6a1fa27ee83f5713a3ff31a70aa2947d6fdfaa6ac04111e",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

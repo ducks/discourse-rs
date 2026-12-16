@@ -27,8 +27,8 @@
       "path": "/u/second_factors.json"
     }
   ],
-  "started_at": "2026-12-12T23:29:49.6773",
-  "transaction_started_at": "2026-12-12T23:29:48.896153",
+  "started_at": "2026-12-16T21:27:59.067311",
+  "transaction_started_at": "2026-12-16T21:27:57.990193",
   "responses": [
     {
       "status": 200,
@@ -48,7 +48,7 @@
       "status": 302,
       "body": "",
       "headers": {
-        "Location": "/gh/login/oauth/authorize?client_id=ghclient1&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fgithub%2Fcallback&response_type=code&scope=user%3Aemail&state=124ba2bfdccd4c58d09606c20bcf7edf914fe31f10735236"
+        "Location": "/gh/login/oauth/authorize?client_id=ghclient1&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fgithub%2Fcallback&response_type=code&scope=user%3Aemail&state=d8954230cafd494aa4b4dab8d54726f7fa2eb78749f1ee4e"
       }
     },
     {
@@ -96,29 +96,29 @@
             "seen_at": null,
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "jUd2/tID80Tipc/AFD/ImidqWzM=",
-            "created_at": "2026-12-12T23:29:49.215947",
-            "rotated_at": "2026-12-12T23:29:49.215115",
-            "updated_at": "2026-12-12T23:29:49.215947",
+            "auth_token": "R8mppb+04Qf4oqt3OA/AsndwVaY=",
+            "created_at": "2026-12-16T21:27:58.399629",
+            "rotated_at": "2026-12-16T21:27:58.398336",
+            "updated_at": "2026-12-16T21:27:58.399629",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "jUd2/tID80Tipc/AFD/ImidqWzM=",
+            "prev_auth_token": "R8mppb+04Qf4oqt3OA/AsndwVaY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 6,
-            "seen_at": "2026-12-12T23:34:50",
+            "seen_at": "2026-12-16T21:33:00",
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "jUd2/tID80Tipc/AFD/ImidqWzM=",
-            "created_at": "2026-12-12T23:29:49.215947",
-            "rotated_at": "2026-12-12T23:29:49.215115",
-            "updated_at": "2026-12-12T23:29:49.215947",
+            "auth_token": "R8mppb+04Qf4oqt3OA/AsndwVaY=",
+            "created_at": "2026-12-16T21:27:58.399629",
+            "rotated_at": "2026-12-16T21:27:58.398336",
+            "updated_at": "2026-12-16T21:27:58.399629",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "jUd2/tID80Tipc/AFD/ImidqWzM=",
+            "prev_auth_token": "R8mppb+04Qf4oqt3OA/AsndwVaY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -130,6 +130,7 @@
   "jobs": [],
   "next_ids": {},
   "settings": {
+    "allowed_internal_hosts": "fixtures.localhost",
     "auth_require_interaction": false,
     "github_client_id": "ghclient1",
     "github_client_secret": "abc123",
@@ -172,8 +173,8 @@
     "alert alert-error'>\\s*([^<]*?)\\s*</div>"
   ],
   "recorded_from": {
-    "case": "bb5620a1c4943e7e3c32cec80ee6c315fee25eee9cb97a7d19aa878c6c936428",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "case": "fb3d4d666105fc92e146dc94d064036cce1ad4ae408f078e6fad7ecddda41e8e",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

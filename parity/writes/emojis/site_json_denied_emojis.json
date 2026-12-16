@@ -8,8 +8,8 @@
       "params": {}
     }
   ],
-  "started_at": "2026-12-11T22:16:44.757585",
-  "transaction_started_at": "2026-12-11T22:16:43.946653",
+  "started_at": "2026-12-16T16:44:04.296401",
+  "transaction_started_at": "2026-12-16T16:44:03.611983",
   "responses": [
     {
       "status": 200,
@@ -522,6 +522,7 @@
             "post_count": 1,
             "position": 1,
             "description": "<p>Discussion about this site, its organization, how it works, and how we can improve it.</p>",
+            "description_mode": "topic",
             "description_text": "Discussion about this site, its organization, how it works, and how we can improve it.",
             "description_excerpt": "Discussion about this site, its organization, how it works, and how we can improve it.",
             "topic_url": "/t/about-the-site-feedback-category/1",
@@ -568,7 +569,7 @@
                 "title": "discussion",
                 "description": "A standard category with all the essentials for conversation.",
                 "icon": "memo",
-                "svg_icon": "comment",
+                "svg_icon": "paragraph",
                 "available": true,
                 "visible": true,
                 "configuration_schema": {}
@@ -593,6 +594,7 @@
             "post_count": 7,
             "position": 3,
             "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+            "description_mode": "topic",
             "description_text": "Create topics here that don’t fit into any other existing category.",
             "description_excerpt": "Create topics here that don’t fit into any other existing category.",
             "topic_url": "/t/about-the-general-category/3",
@@ -639,7 +641,7 @@
                 "title": "discussion",
                 "description": "A standard category with all the essentials for conversation.",
                 "icon": "memo",
-                "svg_icon": "comment",
+                "svg_icon": "paragraph",
                 "available": true,
                 "visible": true,
                 "configuration_schema": {}
@@ -664,6 +666,7 @@
             "post_count": 1,
             "position": 3,
             "description": null,
+            "description_mode": "topic",
             "description_text": null,
             "description_excerpt": null,
             "topic_url": "/t/about-the-sub-general-category/34",
@@ -711,7 +714,7 @@
                 "title": "discussion",
                 "description": "A standard category with all the essentials for conversation.",
                 "icon": "memo",
-                "svg_icon": "comment",
+                "svg_icon": "paragraph",
                 "available": true,
                 "visible": true,
                 "configuration_schema": {}
@@ -935,8 +938,6 @@
         "upcoming_changes_with_css": [
           "enable_composer_redesign",
           "enable_main_outlet_grid_layout_change",
-          "enable_new_checkbox_style",
-          "floating_dismiss_topics_on_mobile",
           "modernize_foundation_theme",
           "user_profile_redesign"
         ],
@@ -1005,7 +1006,7 @@
   },
   "recorded_from": {
     "case": "e9332925ecfb4562ea0ecc966d1c7dd211b8bb38830f03175c1162cce2196989",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

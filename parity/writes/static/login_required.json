@@ -19,8 +19,8 @@
       "path": "/tos"
     }
   ],
-  "started_at": "2026-12-11T23:20:42.447062",
-  "transaction_started_at": "2026-12-11T23:20:41.607725",
+  "started_at": "2026-12-16T18:06:46.255108",
+  "transaction_started_at": "2026-12-16T18:06:45.469042",
   "responses": [
     {
       "status": 302,
@@ -45,7 +45,7 @@
     },
     {
       "status": 200,
-      "body": "<div itemscope itemtype='http://schema.org/WebPage'>\n  <meta itemprop='lastReviewed' content='2026-12-11'>\n  <ul class='nav-pills' role='navigation' itemscope itemtype='http://schema.org/SiteNavigationElement'>\n      <li class='nav-item-tos'><a href='/tos' class='active'>Terms of Service</a></li>\n  </ul>\n\n\n  <div itemprop='mainContentOfPage'>\n    <p>First post of a topic with several repliers, long enough to be a real post body for the excerpt.</p>\n  </div>\n</div>\n\n  \n"
+      "body": "<div itemscope itemtype='http://schema.org/WebPage'>\n  <meta itemprop='lastReviewed' content='2026-12-16'>\n  <ul class='nav-pills' role='navigation' itemscope itemtype='http://schema.org/SiteNavigationElement'>\n      <li class='nav-item-tos'><a href='/tos' class='active'>Terms of Service</a></li>\n  </ul>\n\n\n  <div class='cooked' itemprop='mainContentOfPage'>\n    <p>First post of a topic with several repliers, long enough to be a real post body for the excerpt.</p>\n  </div>\n</div>\n\n  \n"
     }
   ],
   "changes": {},
@@ -60,7 +60,7 @@
   ],
   "recorded_from": {
     "case": "ea60e6ccba3410524a54298444ce3588d78d0d97c73807118f3e6822e199c413",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

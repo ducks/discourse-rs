@@ -21,8 +21,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T22:36:55.919769",
-  "transaction_started_at": "2026-12-11T22:36:54.816497",
+  "started_at": "2026-12-16T17:04:26.945181",
+  "transaction_started_at": "2026-12-16T17:04:25.847389",
   "responses": [
     {
       "status": 422,
@@ -40,12 +40,12 @@
           "name": "User1",
           "username": "user1",
           "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-          "created_at": "2026-12-11T21:29:09.450Z",
+          "created_at": "2026-12-16T15:12:37.751Z",
           "cooked": "<p>Edited with a named poll.</p>\n<div class=\"poll\" data-poll-name=\"named\" data-poll-status=\"open\">\n<div class=\"poll-container\">\n<ul>\n<li data-poll-option-id=\"277962ea3b8227e06ed3eb378fbdba0d\">Yes</li>\n<li data-poll-option-id=\"720aa6324194f0ccd395b3cd0ed76f0e\">No</li>\n</ul>\n</div>\n<div class=\"poll-info\">\n<div class=\"poll-info_counts\">\n<div class=\"poll-info_counts-count\">\n<span class=\"info-number\">0</span>\n<span class=\"info-label\">voters</span>\n</div>\n</div>\n</div>\n</div>",
           "post_number": 2,
           "post_type": 1,
           "posts_count": 5,
-          "updated_at": "2026-12-11T22:36:56.134Z",
+          "updated_at": "2026-12-16T17:04:27.158Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
@@ -181,8 +181,8 @@
           "html": "Yes",
           "digest": "277962ea3b8227e06ed3eb378fbdba0d",
           "poll_id": 1,
-          "created_at": "2026-12-11T22:36:56.106199",
-          "updated_at": "2026-12-11T22:36:56.106199",
+          "created_at": "2026-12-16T17:04:27.124225",
+          "updated_at": "2026-12-16T17:04:27.124225",
           "anonymous_votes": null
         },
         {
@@ -190,8 +190,8 @@
           "html": "No",
           "digest": "720aa6324194f0ccd395b3cd0ed76f0e",
           "poll_id": 1,
-          "created_at": "2026-12-11T22:36:56.107342",
-          "updated_at": "2026-12-11T22:36:56.107342",
+          "created_at": "2026-12-16T17:04:27.126067",
+          "updated_at": "2026-12-16T17:04:27.126067",
           "anonymous_votes": null
         }
       ],
@@ -249,8 +249,8 @@
           "close_at": null,
           "closed_at": null,
           "chart_type": 0,
-          "created_at": "2026-12-11T22:36:56.104413",
-          "updated_at": "2026-12-11T22:36:56.104413",
+          "created_at": "2026-12-16T17:04:27.122153",
+          "updated_at": "2026-12-16T17:04:27.122153",
           "visibility": 0,
           "closed_by_id": null,
           "anonymous_voters": null
@@ -282,6 +282,20 @@
       ],
       "updated": []
     },
+    "post_custom_fields": {
+      "inserted": [
+        {
+          "id": 6,
+          "name": "rendering_user_id",
+          "value": "3",
+          "post_id": 36,
+          "created_at": "2026-12-16T17:04:27.137833",
+          "updated_at": "2026-12-16T17:04:27.137833"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
     "post_revisions": {
       "inserted": [
         {
@@ -291,8 +305,8 @@
           "post_id": 36,
           "user_id": 3,
           "unlisted": false,
-          "created_at": "2026-12-11T22:36:56.142612",
-          "updated_at": "2026-12-11T22:36:56.142612",
+          "created_at": "2026-12-16T17:04:27.167555",
+          "updated_at": "2026-12-16T17:04:27.167555",
           "modifications": "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\nraw:\n- Reply one from user1, also long enough to pass the minimum length check.\n- |-\n  Edited with a named poll.\n\n  [poll name=named]\n  * Yes\n  * No\n  [/poll]\ncooked:\n- \"<p>Reply one from user1, also long enough to pass the minimum length check.</p>\"\n- |-\n  <p>Edited with a named poll.</p>\n  <div class=\"poll\" data-poll-name=\"named\" data-poll-status=\"open\">\n  <div class=\"poll-container\">\n  <ul>\n  <li data-poll-option-id=\"277962ea3b8227e06ed3eb378fbdba0d\">Yes</li>\n  <li data-poll-option-id=\"720aa6324194f0ccd395b3cd0ed76f0e\">No</li>\n  </ul>\n  </div>\n  <div class=\"poll-info\">\n  <div class=\"poll-info_counts\">\n  <div class=\"poll-info_counts-count\">\n  <span class=\"info-number\">0</span>\n  <span class=\"info-label\">voters</span>\n  </div>\n  </div>\n  </div>\n  </div>\n"
         }
       ],
@@ -339,20 +353,20 @@
             "locale": null,
             "user_id": 3,
             "version": 1,
-            "baked_at": "2026-12-11T21:29:09.450152",
+            "baked_at": "2026-12-16T15:12:37.751084",
             "topic_id": 35,
             "hidden_at": null,
             "post_type": 1,
             "raw_email": null,
             "via_email": false,
-            "created_at": "2026-12-11T21:29:09.450212",
+            "created_at": "2026-12-16T15:12:37.751316",
             "deleted_at": null,
             "like_count": 1,
             "like_score": 1,
             "self_edits": 0,
             "sort_order": 2,
             "spam_count": 0,
-            "updated_at": "2026-12-11T21:29:09.450212",
+            "updated_at": "2026-12-16T15:12:37.751316",
             "word_count": 13,
             "action_code": null,
             "cook_method": 1,
@@ -372,7 +386,7 @@
             "last_editor_id": 3,
             "public_version": 1,
             "image_upload_id": null,
-            "last_version_at": "2026-12-11T21:29:09.463148",
+            "last_version_at": "2026-12-16T15:12:37.853786",
             "off_topic_count": 0,
             "hidden_reason_id": null,
             "reply_to_user_id": null,
@@ -394,20 +408,20 @@
             "locale": null,
             "user_id": 3,
             "version": 2,
-            "baked_at": "2026-12-11T22:36:56.134668",
+            "baked_at": "2026-12-16T17:04:27.158413",
             "topic_id": 35,
             "hidden_at": null,
             "post_type": 1,
             "raw_email": null,
             "via_email": false,
-            "created_at": "2026-12-11T21:29:09.450212",
+            "created_at": "2026-12-16T15:12:37.751316",
             "deleted_at": null,
             "like_count": 1,
             "like_score": 1,
             "self_edits": 1,
             "sort_order": 2,
             "spam_count": 0,
-            "updated_at": "2026-12-11T22:36:56.134849",
+            "updated_at": "2026-12-16T17:04:27.158609",
             "word_count": 11,
             "action_code": null,
             "cook_method": 1,
@@ -427,7 +441,7 @@
             "last_editor_id": 3,
             "public_version": 2,
             "image_upload_id": null,
-            "last_version_at": "2026-12-11T22:36:56.052139",
+            "last_version_at": "2026-12-16T17:04:27.064701",
             "off_topic_count": 0,
             "hidden_reason_id": null,
             "reply_to_user_id": null,
@@ -460,13 +474,13 @@
             "visible": true,
             "archived": false,
             "archetype": "regular",
-            "bumped_at": "2026-12-11T21:29:22.62749",
+            "bumped_at": "2026-12-16T15:14:10.333759",
             "pinned_at": null,
-            "created_at": "2026-12-11T21:29:09.261862",
+            "created_at": "2026-12-16T15:12:36.262788",
             "deleted_at": null,
             "like_count": 1,
             "spam_count": 0,
-            "updated_at": "2026-12-11T21:29:22.698842",
+            "updated_at": "2026-12-16T15:14:11.05563",
             "word_count": 68,
             "category_id": 4,
             "external_id": null,
@@ -479,7 +493,7 @@
             "deleted_by_id": null,
             "featured_link": null,
             "bannered_until": null,
-            "last_posted_at": "2026-12-11T21:29:22.62749",
+            "last_posted_at": "2026-12-16T15:14:10.333759",
             "image_upload_id": null,
             "pinned_globally": false,
             "reviewable_score": 0,
@@ -512,13 +526,13 @@
             "visible": true,
             "archived": false,
             "archetype": "regular",
-            "bumped_at": "2026-12-11T21:29:22.62749",
+            "bumped_at": "2026-12-16T15:14:10.333759",
             "pinned_at": null,
-            "created_at": "2026-12-11T21:29:09.261862",
+            "created_at": "2026-12-16T15:12:36.262788",
             "deleted_at": null,
             "like_count": 1,
             "spam_count": 0,
-            "updated_at": "2026-12-11T21:29:22.698842",
+            "updated_at": "2026-12-16T15:14:11.05563",
             "word_count": 66,
             "category_id": 4,
             "external_id": null,
@@ -531,7 +545,7 @@
             "deleted_by_id": null,
             "featured_link": null,
             "bannered_until": null,
-            "last_posted_at": "2026-12-11T21:29:22.62749",
+            "last_posted_at": "2026-12-16T15:14:10.333759",
             "image_upload_id": null,
             "pinned_globally": false,
             "reviewable_score": 0,
@@ -563,29 +577,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "/54PgHWVEAIyoYQMsuFQT/VyI6k=",
-            "created_at": "2026-12-11T22:36:55.198212",
-            "rotated_at": "2026-12-11T22:36:55.196953",
-            "updated_at": "2026-12-11T22:36:55.198212",
+            "auth_token": "Vr0PYzBOh3k7UZMvBSUWBD+RoNQ=",
+            "created_at": "2026-12-16T17:04:26.219189",
+            "rotated_at": "2026-12-16T17:04:26.218193",
+            "updated_at": "2026-12-16T17:04:26.219189",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "/54PgHWVEAIyoYQMsuFQT/VyI6k=",
+            "prev_auth_token": "Vr0PYzBOh3k7UZMvBSUWBD+RoNQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T22:36:55.929645",
+            "seen_at": "2026-12-16T17:04:26.953523",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "/54PgHWVEAIyoYQMsuFQT/VyI6k=",
-            "created_at": "2026-12-11T22:36:55.198212",
-            "rotated_at": "2026-12-11T22:36:55.196953",
-            "updated_at": "2026-12-11T22:36:55.198212",
+            "auth_token": "Vr0PYzBOh3k7UZMvBSUWBD+RoNQ=",
+            "created_at": "2026-12-16T17:04:26.219189",
+            "rotated_at": "2026-12-16T17:04:26.218193",
+            "updated_at": "2026-12-16T17:04:26.219189",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "/54PgHWVEAIyoYQMsuFQT/VyI6k=",
+            "prev_auth_token": "Vr0PYzBOh3k7UZMvBSUWBD+RoNQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -621,7 +635,7 @@
             "digest_attempted_at": null,
             "pending_posts_count": 0,
             "distinct_badge_count": 2,
-            "first_post_created_at": "2026-12-11T21:29:09.450212",
+            "first_post_created_at": "2026-12-16T15:12:37.751316",
             "reset_bounce_score_after": null
           },
           "after": {
@@ -647,7 +661,7 @@
             "digest_attempted_at": null,
             "pending_posts_count": 0,
             "distinct_badge_count": 2,
-            "first_post_created_at": "2026-12-11T21:29:09.450212",
+            "first_post_created_at": "2026-12-16T15:12:37.751316",
             "reset_bounce_score_after": null
           }
         }
@@ -660,6 +674,7 @@
       {
         "bypass_bump": false,
         "cooking_options": null,
+        "rendering_user_id": 3,
         "new_post": false,
         "post_id": 36,
         "skip_pull_hotlinked_images": false,
@@ -687,6 +702,7 @@
     "draft_sequences": 1,
     "poll_options": 1,
     "polls": 1,
+    "post_custom_fields": 6,
     "post_revisions": 1
   },
   "setup": [
@@ -697,7 +713,7 @@
   ],
   "recorded_from": {
     "case": "1d50bff8e74f4dda0269ca678ed7d7bf0750472265d0735b91b661f559d7871e",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

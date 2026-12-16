@@ -17,8 +17,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T22:24:59.911782",
-  "transaction_started_at": "2026-12-11T22:24:59.034002",
+  "started_at": "2026-12-16T16:53:06.457828",
+  "transaction_started_at": "2026-12-16T16:53:05.342215",
   "responses": [
     {
       "status": 200,
@@ -39,12 +39,12 @@
           "post_id": null,
           "user_id": null,
           "topic_id": null,
-          "bounce_key": "c80ff5c8-4d43-3724-8719-660b1773efac",
-          "created_at": "2026-12-11T22:25:00.138679",
+          "bounce_key": "1675865b-d637-de23-b735-0555f4140fc8",
+          "created_at": "2026-12-16T16:53:06.567754",
           "email_type": "email_reject_post_too_short",
-          "message_id": "6dcd7743-d10e-4d76-b345-1fc134a0454b@localhost",
+          "message_id": "2f02b1e5-64eb-440c-9904-2c228ff0d4e1@localhost",
           "to_address": "user0@example.com",
-          "updated_at": "2026-12-11T22:25:00.138679",
+          "updated_at": "2026-12-16T16:53:06.567754",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -69,9 +69,9 @@
           "topic_id": null,
           "imap_sync": null,
           "is_bounce": false,
-          "created_at": "2026-12-11T22:25:00.161732",
+          "created_at": "2026-12-16T16:53:06.574617",
           "message_id": "reject-twice-2@mail.example.com",
-          "updated_at": "2026-12-11T22:25:00.21877",
+          "updated_at": "2026-12-16T16:53:06.605027",
           "created_via": 1,
           "cc_addresses": "",
           "from_address": "user0@example.com",
@@ -93,9 +93,9 @@
           "topic_id": null,
           "imap_sync": null,
           "is_bounce": false,
-          "created_at": "2026-12-11T22:24:59.950556",
+          "created_at": "2026-12-16T16:53:06.482598",
           "message_id": "reject-twice-1@mail.example.com",
-          "updated_at": "2026-12-11T22:25:00.145634",
+          "updated_at": "2026-12-16T16:53:06.570303",
           "created_via": 1,
           "cc_addresses": "",
           "from_address": "user0@example.com",
@@ -120,29 +120,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "lnS3xRlA+eXEX+1fCpWPHOHGxDk=",
-            "created_at": "2026-12-11T22:24:59.387322",
-            "rotated_at": "2026-12-11T22:24:59.386569",
-            "updated_at": "2026-12-11T22:24:59.387322",
+            "auth_token": "6c4p33zG+8NMA0bmAFWyjAHeSHg=",
+            "created_at": "2026-12-16T16:53:05.72162",
+            "rotated_at": "2026-12-16T16:53:05.720837",
+            "updated_at": "2026-12-16T16:53:05.72162",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "lnS3xRlA+eXEX+1fCpWPHOHGxDk=",
+            "prev_auth_token": "6c4p33zG+8NMA0bmAFWyjAHeSHg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T22:24:59.918774",
+            "seen_at": "2026-12-16T16:53:06.463914",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "lnS3xRlA+eXEX+1fCpWPHOHGxDk=",
-            "created_at": "2026-12-11T22:24:59.387322",
-            "rotated_at": "2026-12-11T22:24:59.386569",
-            "updated_at": "2026-12-11T22:24:59.387322",
+            "auth_token": "6c4p33zG+8NMA0bmAFWyjAHeSHg=",
+            "created_at": "2026-12-16T16:53:05.72162",
+            "rotated_at": "2026-12-16T16:53:05.720837",
+            "updated_at": "2026-12-16T16:53:05.72162",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "lnS3xRlA+eXEX+1fCpWPHOHGxDk=",
+            "prev_auth_token": "6c4p33zG+8NMA0bmAFWyjAHeSHg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -187,7 +187,7 @@
       "headers": [
         [
           "Return-Path",
-          "replies+verp-c80ff5c84d4337248719660b1773efac@example.com"
+          "replies+verp-1675865bd637de23b7350555f4140fc8@example.com"
         ],
         [
           "From",
@@ -203,7 +203,7 @@
         ],
         [
           "Message-ID",
-          "<6dcd7743-d10e-4d76-b345-1fc134a0454b@localhost>"
+          "<2f02b1e5-64eb-440c-9904-2c228ff0d4e1@localhost>"
         ],
         [
           "Subject",
@@ -215,7 +215,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b1c783c202a8_7753f6078097"
+          "multipart/alternative; boundary=--==_mimepart_6b22c1f289dad_82a0f5868826"
         ],
         [
           "Content-Transfer-Encoding",
@@ -235,12 +235,12 @@
         ]
       ],
       "text": "We're sorry, but your email message to [\"replies+0123456789abcdef0123456789abcdef@example.com\"] (titled Re: [Discourse] [General] Parity fixture: replies and posters) didn't work.\n\nTo promote more in depth conversations, very short replies are not allowed. Can you please reply with at least 20 characters? Alternatively, you can like a post via email by replying with \"+1\".\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <p>We’re sorry, but your email message to [“<a href=\"mailto:replies+0123456789abcdef0123456789abcdef@example.com\" style=\"text-decoration:none;font-weight:bold;color:#006699\">replies+0123456789abcdef0123456789abcdef@example.com</a>”] (titled Re: [Discourse] [General] Parity fixture: replies and posters) didn’t work.</p>\n<p>To promote more in depth conversations, very short replies are not allowed. Can you please reply with at least 20 characters? Alternatively, you can like a post via email by replying with “+1”.</p>\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>We’re sorry, but your email message to [“<a href=\"mailto:replies+0123456789abcdef0123456789abcdef@example.com\" style=\"text-decoration:none;font-weight:bold;color:#006699\">replies+0123456789abcdef0123456789abcdef@example.com</a>”] (titled Re: [Discourse] [General] Parity fixture: replies and posters) didn’t work.</p>\n<p>To promote more in depth conversations, very short replies are not allowed. Can you please reply with at least 20 characters? Alternatively, you can like a post via email by replying with “+1”.</p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
     }
   ],
   "recorded_from": {
     "case": "8caebf808130c83c747fb136e2f3447bfff55cf59a138c9724c937d9078f08db",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

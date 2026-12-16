@@ -30,8 +30,8 @@
       }
     }
   ],
-  "started_at": "2026-12-15T20:06:50.912435",
-  "transaction_started_at": "2026-12-15T20:06:46.229364",
+  "started_at": "2026-12-16T22:41:30.188752",
+  "transaction_started_at": "2026-12-16T22:41:29.054097",
   "responses": [
     {
       "status": 200,
@@ -49,6 +49,7 @@
           "post_count": 0,
           "position": 4,
           "description": null,
+          "description_mode": "topic",
           "description_text": null,
           "description_excerpt": null,
           "topic_url": "/t/about-the-docs-category/45",
@@ -84,7 +85,7 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
@@ -93,7 +94,7 @@
               "id": "documentation",
               "name": "Documentation",
               "title": "Documentation",
-              "description": "Organize documentation topics with a sidebar editor.",
+              "description": "Organize documentation using a custom sidebar index.",
               "icon": "book",
               "svg_icon": "book",
               "available": true,
@@ -148,6 +149,7 @@
             }
           },
           "locale": null,
+          "simple_description": null,
           "available_groups": [
             "admins",
             "anonymous_users",
@@ -233,7 +235,7 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
@@ -242,7 +244,7 @@
               "id": "events",
               "name": "Events",
               "title": "events",
-              "description": "Where members can find and discuss upcoming events on a shared calendar.",
+              "description": "Schedule and host events with a shared calendar.",
               "icon": "spiral_calendar",
               "svg_icon": "calendar-days",
               "available": true,
@@ -399,7 +401,7 @@
               "id": "support",
               "name": "Support",
               "title": "support",
-              "description": "Where members can ask questions and mark replies as solutions.",
+              "description": "Ask questions and mark replies as solutions.",
               "icon": "person_raising_hand",
               "svg_icon": "circle-question",
               "available": true,
@@ -555,7 +557,7 @@
               "id": "ideas",
               "name": "Ideas",
               "title": "ideas",
-              "description": "Where members can submit ideas and vote on the ones they want most.",
+              "description": "Collect ideas and let members vote for their favorites.",
               "icon": "bulb",
               "svg_icon": "lightbulb",
               "available": true,
@@ -729,7 +731,7 @@
               "id": "documentation",
               "name": "Documentation",
               "title": "Documentation",
-              "description": "Organize documentation topics with a sidebar editor.",
+              "description": "Organize documentation using a custom sidebar index.",
               "icon": "book",
               "svg_icon": "book",
               "available": true,
@@ -784,8 +786,6 @@
             }
           ],
           "has_chat_channels": false,
-          "doc_index_topic_id": -1,
-          "doc_index_sections": null,
           "doc_category_index": [
             {
               "id": 1,
@@ -807,6 +807,8 @@
           "doc_index_editor_sections": null,
           "doc_index_hidden_link_counts": {},
           "doc_index_revision": "d10a69354d6881619fc6f84c22c02dc9140c4b04da8e1b71142745f708ba52de",
+          "doc_index_topic_id": -1,
+          "doc_index_sections": null,
           "uploaded_logo": null,
           "uploaded_logo_dark": null,
           "uploaded_background": null,
@@ -832,7 +834,7 @@
           "position": 4,
           "topic_id": 45,
           "posts_day": 0,
-          "created_at": "2026-12-15T20:06:50.991554",
+          "created_at": "2026-12-16T22:41:30.250251",
           "name_lower": "docs",
           "post_count": 0,
           "posts_week": 0,
@@ -841,7 +843,7 @@
           "style_type": 0,
           "text_color": "FFFFFF",
           "topics_day": 0,
-          "updated_at": "2026-12-15T20:06:50.991554",
+          "updated_at": "2026-12-16T22:41:30.250251",
           "description": null,
           "posts_month": 0,
           "topic_count": 0,
@@ -858,6 +860,7 @@
           "read_restricted": false,
           "search_priority": 0,
           "auto_close_hours": null,
+          "description_mode": 0,
           "read_only_banner": null,
           "uploaded_logo_id": null,
           "allow_global_tags": false,
@@ -865,6 +868,7 @@
           "default_top_period": "all",
           "mailinglist_mirror": false,
           "parent_category_id": null,
+          "simple_description": null,
           "default_list_filter": "all",
           "num_featured_topics": 3,
           "minimum_required_tags": 0,
@@ -892,8 +896,8 @@
           "id": 3,
           "name": "doc_categories_documentation",
           "value": "t",
-          "created_at": "2026-12-15T20:06:56.480099",
-          "updated_at": "2026-12-15T20:06:56.480099",
+          "created_at": "2026-12-16T22:41:31.500013",
+          "updated_at": "2026-12-16T22:41:31.500013",
           "category_id": 35
         }
       ],
@@ -904,8 +908,8 @@
       "inserted": [
         {
           "id": 35,
-          "created_at": "2026-12-15T20:06:51.002374",
-          "updated_at": "2026-12-15T20:06:51.002374",
+          "created_at": "2026-12-16T22:41:30.254995",
+          "updated_at": "2026-12-16T22:41:30.254995",
           "category_id": 35,
           "num_auto_bump_daily": 0,
           "nested_replies_default": false,
@@ -923,8 +927,8 @@
       "inserted": [
         {
           "id": 1,
-          "created_at": "2026-12-15T20:06:56.668118",
-          "updated_at": "2026-12-15T20:06:56.777014",
+          "created_at": "2026-12-16T22:41:31.543379",
+          "updated_at": "2026-12-16T22:41:31.565633",
           "category_id": 35,
           "index_topic_id": -1,
           "auto_index_include_subcategories": false
@@ -942,8 +946,8 @@
           "title": "Welcome",
           "position": 0,
           "topic_id": 5,
-          "created_at": "2026-12-15T20:06:56.760022",
-          "updated_at": "2026-12-15T20:06:56.760022",
+          "created_at": "2026-12-16T22:41:31.561769",
+          "updated_at": "2026-12-16T22:41:31.561769",
           "auto_indexed": false,
           "sidebar_section_id": 1
         }
@@ -959,9 +963,23 @@
           "index_id": 1,
           "position": 0,
           "auto_index": false,
-          "created_at": "2026-12-15T20:06:56.729116",
-          "updated_at": "2026-12-15T20:06:56.729116",
+          "created_at": "2026-12-16T22:41:31.555384",
+          "updated_at": "2026-12-16T22:41:31.555384",
           "parent_section_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_custom_fields": {
+      "inserted": [
+        {
+          "id": 5,
+          "name": "category_description_prompt_prefix",
+          "value": "Replace this text with a brief description of your ",
+          "post_id": 53,
+          "created_at": "2026-12-16T22:41:31.458582",
+          "updated_at": "2026-12-16T22:41:31.458582"
         }
       ],
       "deleted": [],
@@ -973,8 +991,8 @@
           "locale": "en",
           "post_id": 53,
           "version": 5,
-          "raw_data": "(Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.) Use the following paragraphs for a longer description, or to establish category guidelines or rules: Why should people use this category? What is it for? How exactly is this different than the other categories we already have? What should topics in this category generally contain? Do we need this category? Can we merge with another category, or subcategory?",
-          "search_data": "'200':33 'alreadi':70 'anoth':89 'appear':21 'area':26 'brief':12 'categori':4A,17,24,46,55,68,77 'charact':34 'contain':79 'descript':13,42 'differ':64 'doc':3A,5B 'establish':45 'exact':61 'first':8 'follow':37 'general':78 'guidanc':19 'guidelin':47 'keep':30 'longer':41 'merg':87 'need':82 'new':16 'paragraph':9,38 'peopl':52 'replac':6 'rule':49 'select':25 'subcategori':92 'topic':74 'tri':28 'use':35,53",
+          "raw_data": "Replace this text with a brief description of your category and any guidelines for how to use it. The description will appear in the category selection area.",
+          "search_data": "'appear':27 'area':32 'brief':11 'categori':4A,15,30 'descript':12,25 'doc':3A,5B 'guidelin':18 'replac':6 'select':31 'text':8 'use':22",
           "private_message": false
         }
       ],
@@ -985,30 +1003,30 @@
       "inserted": [
         {
           "id": 53,
-          "raw": "(Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.)\n\nUse the following paragraphs for a longer description, or to establish category guidelines or rules:\n\n- Why should people use this category? What is it for?\n\n- How exactly is this different than the other categories we already have?\n\n- What should topics in this category generally contain?\n\n- Do we need this category? Can we merge with another category, or subcategory?\n",
+          "raw": "Replace this text with a brief description of your category and any guidelines for how to use it. The description will appear in the category selection area.",
           "wiki": false,
           "reads": 0,
           "score": null,
-          "cooked": "<p>(Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.)</p>\n<p>Use the following paragraphs for a longer description, or to establish category guidelines or rules:</p>\n<ul>\n<li>\n<p>Why should people use this category? What is it for?</p>\n</li>\n<li>\n<p>How exactly is this different than the other categories we already have?</p>\n</li>\n<li>\n<p>What should topics in this category generally contain?</p>\n</li>\n<li>\n<p>Do we need this category? Can we merge with another category, or subcategory?</p>\n</li>\n</ul>",
+          "cooked": "<p>Replace this text with a brief description of your category and any guidelines for how to use it. The description will appear in the category selection area.</p>",
           "hidden": false,
           "locale": null,
           "user_id": 1,
           "version": 1,
-          "baked_at": "2026-12-15T20:06:56.15068",
+          "baked_at": "2026-12-16T22:41:31.405688",
           "topic_id": 45,
           "hidden_at": null,
           "post_type": 1,
           "raw_email": null,
           "via_email": false,
-          "created_at": "2026-12-15T20:06:56.15084",
+          "created_at": "2026-12-16T22:41:31.405749",
           "deleted_at": null,
           "like_count": 0,
           "like_score": 0,
           "self_edits": 0,
           "sort_order": 1,
           "spam_count": 0,
-          "updated_at": "2026-12-15T20:06:56.15084",
-          "word_count": 87,
+          "updated_at": "2026-12-16T22:41:31.405749",
+          "word_count": 27,
           "action_code": null,
           "cook_method": 1,
           "edit_reason": null,
@@ -1027,7 +1045,7 @@
           "last_editor_id": 1,
           "public_version": 1,
           "image_upload_id": null,
-          "last_version_at": "2026-12-15T20:06:56.304981",
+          "last_version_at": "2026-12-16T22:41:31.453753",
           "off_topic_count": 0,
           "hidden_reason_id": null,
           "reply_to_user_id": null,
@@ -1047,9 +1065,9 @@
         {
           "locale": "en",
           "version": 4,
-          "raw_data": "About the Docs category (Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.) Use the following paragr",
+          "raw_data": "About the Docs category Replace this text with a brief description of your category and any guidelines for how to use it. The description will appear in the category selection area.",
           "topic_id": 45,
-          "search_data": "'200':32B 'appear':20B 'area':25B 'brief':11B 'categori':4A,16B,23B 'charact':33B 'descript':12B 'doc':3A 'first':7B 'follow':36B 'guidanc':18B 'keep':29B 'new':15B 'paragr':37B 'paragraph':8B 'replac':5B 'select':24B 'tri':27B 'use':34B"
+          "search_data": "'appear':26B 'area':31B 'brief':10B 'categori':4A,14B,29B 'descript':11B,24B 'doc':3A 'guidelin':17B 'replac':5B 'select':30B 'text':7B 'use':21B"
         }
       ],
       "deleted": [],
@@ -1071,13 +1089,13 @@
           "visible": true,
           "archived": false,
           "archetype": "regular",
-          "bumped_at": "2026-12-15T20:06:56.1048",
-          "pinned_at": "2026-12-15T20:06:51.023117",
-          "created_at": "2026-12-15T20:06:56.104617",
+          "bumped_at": "2026-12-16T22:41:31.387081",
+          "pinned_at": "2026-12-16T22:41:30.264994",
+          "created_at": "2026-12-16T22:41:31.386965",
           "deleted_at": null,
           "like_count": 0,
           "spam_count": 0,
-          "updated_at": "2026-12-15T20:06:56.104617",
+          "updated_at": "2026-12-16T22:41:31.386965",
           "word_count": null,
           "category_id": 35,
           "external_id": null,
@@ -1123,29 +1141,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "8AaBUGzzKKXikdXbtJIMPsvMyYo=",
-            "created_at": "2026-12-15T20:06:47.921291",
-            "rotated_at": "2026-12-15T20:06:47.917278",
-            "updated_at": "2026-12-15T20:06:47.921291",
+            "auth_token": "EDQPaDB0XBFKoJISDXdN7Omix4o=",
+            "created_at": "2026-12-16T22:41:29.388416",
+            "rotated_at": "2026-12-16T22:41:29.387477",
+            "updated_at": "2026-12-16T22:41:29.388416",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "8AaBUGzzKKXikdXbtJIMPsvMyYo=",
+            "prev_auth_token": "EDQPaDB0XBFKoJISDXdN7Omix4o=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 6,
-            "seen_at": "2026-12-15T20:06:50.935186",
+            "seen_at": "2026-12-16T22:41:30.210255",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "8AaBUGzzKKXikdXbtJIMPsvMyYo=",
-            "created_at": "2026-12-15T20:06:47.921291",
-            "rotated_at": "2026-12-15T20:06:47.917278",
-            "updated_at": "2026-12-15T20:06:47.921291",
+            "auth_token": "EDQPaDB0XBFKoJISDXdN7Omix4o=",
+            "created_at": "2026-12-16T22:41:29.388416",
+            "rotated_at": "2026-12-16T22:41:29.387477",
+            "updated_at": "2026-12-16T22:41:29.388416",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "8AaBUGzzKKXikdXbtJIMPsvMyYo=",
+            "prev_auth_token": "EDQPaDB0XBFKoJISDXdN7Omix4o=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1156,20 +1174,20 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 28,
           "context": "/c/docs/35",
-          "details": "created_at: 2026-12-15 20:06:50 UTC\nname: Docs",
+          "details": "created_at: 2026-12-16 22:41:30 UTC\nname: Docs",
           "post_id": null,
           "subject": null,
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-15T20:06:56.392309",
+          "created_at": "2026-12-16T22:41:31.48122",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-15T20:06:56.392309",
+          "updated_at": "2026-12-16T22:41:31.48122",
           "category_id": 35,
           "custom_type": null,
           "reviewable_id": null,
@@ -1178,7 +1196,7 @@
           "target_user_id": null
         },
         {
-          "id": 77,
+          "id": 68,
           "email": null,
           "action": 23,
           "context": null,
@@ -1188,10 +1206,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-15T20:06:56.821891",
+          "created_at": "2026-12-16T22:41:31.580753",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-15T20:06:56.821891",
+          "updated_at": "2026-12-16T22:41:31.580753",
           "category_id": 35,
           "custom_type": "configure_category_type",
           "reviewable_id": null,
@@ -1220,9 +1238,10 @@
     "doc_categories_indexes": 1,
     "doc_categories_sidebar_links": 1,
     "doc_categories_sidebar_sections": 1,
+    "post_custom_fields": 5,
     "posts": 53,
     "topics": 45,
-    "user_histories": 76
+    "user_histories": 67
   },
   "settings": {
     "documentation_enabled": true,
@@ -1231,7 +1250,7 @@
   },
   "recorded_from": {
     "case": "6b63678575661998c8207eca8cd6f9bffdf31521af5beaff70dd82655d1f8eaf",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

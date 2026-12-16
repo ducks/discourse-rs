@@ -196,7 +196,7 @@
     "required_scopes": [
       "mcp:themes:write"
     ],
-    "schema_bytes": 1442,
+    "schema_bytes": 1457,
     "consent_relevant": true,
     "plugin": null,
     "enabled_setting": null,
@@ -1262,7 +1262,7 @@
     "required_scopes": [
       "mcp:repository:read"
     ],
-    "schema_bytes": 238,
+    "schema_bytes": 434,
     "consent_relevant": false,
     "plugin": null,
     "enabled_setting": null,
@@ -1279,6 +1279,22 @@
       "mcp:content:read"
     ],
     "schema_bytes": 125,
+    "consent_relevant": false,
+    "plugin": null,
+    "enabled_setting": null,
+    "available_when": []
+  },
+  {
+    "kind": "tool",
+    "identifier": "discourse_read_post_upload",
+    "title": "Read post upload",
+    "description": "Reads one file attached to a visible post, using a short_url from discourse_read_post. Images are returned as image content (resized when large), videos as their thumbnail when available, and every file as a link.",
+    "provider": "core",
+    "risk": "read",
+    "required_scopes": [
+      "mcp:content:read"
+    ],
+    "schema_bytes": 191,
     "consent_relevant": false,
     "plugin": null,
     "enabled_setting": null,
@@ -1310,7 +1326,7 @@
     "required_scopes": [
       "mcp:repository:read"
     ],
-    "schema_bytes": 452,
+    "schema_bytes": 633,
     "consent_relevant": false,
     "plugin": null,
     "enabled_setting": null,
@@ -1456,7 +1472,7 @@
     "required_scopes": [
       "mcp:repository:read"
     ],
-    "schema_bytes": 410,
+    "schema_bytes": 535,
     "consent_relevant": false,
     "plugin": null,
     "enabled_setting": null,
@@ -1802,7 +1818,7 @@
     "required_scopes": [
       "mcp:themes:write"
     ],
-    "schema_bytes": 1810,
+    "schema_bytes": 1825,
     "consent_relevant": true,
     "plugin": null,
     "enabled_setting": null,

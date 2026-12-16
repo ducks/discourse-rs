@@ -7,8 +7,8 @@
       "path": "/chat/api/channels.json?status=nope&limit=0"
     }
   ],
-  "started_at": "2026-12-11T22:00:06.017941",
-  "transaction_started_at": "2026-12-11T22:00:05.149501",
+  "started_at": "2026-12-16T16:25:47.837506",
+  "transaction_started_at": "2026-12-16T16:25:46.912695",
   "responses": [
     {
       "status": 200,
@@ -30,6 +30,7 @@
               "post_count": 1,
               "position": 1,
               "description": "<p>Discussion about this site, its organization, how it works, and how we can improve it.</p>",
+              "description_mode": "topic",
               "description_text": "Discussion about this site, its organization, how it works, and how we can improve it.",
               "description_excerpt": "Discussion about this site, its organization, how it works, and how we can improve it.",
               "topic_url": "/t/about-the-site-feedback-category/1",
@@ -100,7 +101,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-12-11T22:00:06+00:00",
+              "created_at": "2026-12-16T16:25:47+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -127,29 +128,29 @@
             "seen_at": null,
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "21IXBGg/LwXiAGTG5qXw6s+H8Hw=",
-            "created_at": "2026-12-11T22:00:05.482974",
-            "rotated_at": "2026-12-11T22:00:05.481971",
-            "updated_at": "2026-12-11T22:00:05.482974",
+            "auth_token": "mPgeRK/xjvqhFnP6CIFvEyrMZiI=",
+            "created_at": "2026-12-16T16:25:47.262805",
+            "rotated_at": "2026-12-16T16:25:47.26135",
+            "updated_at": "2026-12-16T16:25:47.262805",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "21IXBGg/LwXiAGTG5qXw6s+H8Hw=",
+            "prev_auth_token": "mPgeRK/xjvqhFnP6CIFvEyrMZiI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T22:00:06.026905",
+            "seen_at": "2026-12-16T16:25:47.8472",
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "21IXBGg/LwXiAGTG5qXw6s+H8Hw=",
-            "created_at": "2026-12-11T22:00:05.482974",
-            "rotated_at": "2026-12-11T22:00:05.481971",
-            "updated_at": "2026-12-11T22:00:05.482974",
+            "auth_token": "mPgeRK/xjvqhFnP6CIFvEyrMZiI=",
+            "created_at": "2026-12-16T16:25:47.262805",
+            "rotated_at": "2026-12-16T16:25:47.26135",
+            "updated_at": "2026-12-16T16:25:47.262805",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "21IXBGg/LwXiAGTG5qXw6s+H8Hw=",
+            "prev_auth_token": "mPgeRK/xjvqhFnP6CIFvEyrMZiI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -167,7 +168,7 @@
   ],
   "recorded_from": {
     "case": "c2e4bb02ec38ae5ab739db11c432443866d8f3cf63da22808c5a47c545ad72ec",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

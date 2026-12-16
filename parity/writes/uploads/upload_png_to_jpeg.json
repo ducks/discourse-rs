@@ -13,13 +13,13 @@
       }
     }
   ],
-  "started_at": "2026-12-11T23:44:08.483098",
-  "transaction_started_at": "2026-12-11T23:44:07.553777",
+  "started_at": "2026-12-16T18:28:29.190098",
+  "transaction_started_at": "2026-12-16T18:28:28.204015",
   "responses": [
     {
       "status": 200,
       "body": {
-        "id": 38,
+        "id": 40,
         "url": "//localhost:3042/uploads/default/original/1X/89e04cdd172d7c1ff65efeb8675b2ab2c48df01f.jpeg",
         "original_filename": "photo.jpg",
         "filesize": 82068,
@@ -41,7 +41,7 @@
     "uploads": {
       "inserted": [
         {
-          "id": 38,
+          "id": 40,
           "url": "/uploads/default/original/1X/89e04cdd172d7c1ff65efeb8675b2ab2c48df01f.jpeg",
           "etag": null,
           "sha1": "89e04cdd172d7c1ff65efeb8675b2ab2c48df01f",
@@ -53,8 +53,8 @@
           "animated": false,
           "filesize": 82068,
           "extension": "jpeg",
-          "created_at": "2026-12-11T23:44:08.570427",
-          "updated_at": "2026-12-11T23:44:08.574546",
+          "created_at": "2026-12-16T18:28:29.267928",
+          "updated_at": "2026-12-16T18:28:29.271614",
           "retain_hours": null,
           "original_sha1": null,
           "dominant_color": "4E5045",
@@ -80,29 +80,29 @@
             "seen_at": null,
             "user_id": 5,
             "client_ip": "127.0.0.1",
-            "auth_token": "q41QuefZOwQdcRm/KK/dd38rObE=",
-            "created_at": "2026-12-11T23:44:07.965666",
-            "rotated_at": "2026-12-11T23:44:07.964756",
-            "updated_at": "2026-12-11T23:44:07.965666",
+            "auth_token": "wr5oXJZLncn4fDe1VQ//edhotH0=",
+            "created_at": "2026-12-16T18:28:28.668169",
+            "rotated_at": "2026-12-16T18:28:28.666745",
+            "updated_at": "2026-12-16T18:28:28.668169",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "q41QuefZOwQdcRm/KK/dd38rObE=",
+            "prev_auth_token": "wr5oXJZLncn4fDe1VQ//edhotH0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T23:44:08.49489",
+            "seen_at": "2026-12-16T18:28:29.199856",
             "user_id": 5,
             "client_ip": "127.0.0.1",
-            "auth_token": "q41QuefZOwQdcRm/KK/dd38rObE=",
-            "created_at": "2026-12-11T23:44:07.965666",
-            "rotated_at": "2026-12-11T23:44:07.964756",
-            "updated_at": "2026-12-11T23:44:07.965666",
+            "auth_token": "wr5oXJZLncn4fDe1VQ//edhotH0=",
+            "created_at": "2026-12-16T18:28:28.668169",
+            "rotated_at": "2026-12-16T18:28:28.666745",
+            "updated_at": "2026-12-16T18:28:28.668169",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "q41QuefZOwQdcRm/KK/dd38rObE=",
+            "prev_auth_token": "wr5oXJZLncn4fDe1VQ//edhotH0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -113,10 +113,10 @@
     "user_uploads": {
       "inserted": [
         {
-          "id": 38,
+          "id": 40,
           "user_id": 5,
-          "upload_id": 38,
-          "created_at": "2026-12-11T23:44:08.578603"
+          "upload_id": 40,
+          "created_at": "2026-12-16T18:28:29.275472"
         }
       ],
       "deleted": [],
@@ -125,12 +125,12 @@
   },
   "jobs": [],
   "next_ids": {
-    "uploads": 38,
-    "user_uploads": 38
+    "uploads": 40,
+    "user_uploads": 40
   },
   "recorded_from": {
     "case": "ccbaaa0b829845f01846655b788c617834d95a3f09dc2cb5a9552a5d17b39905",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

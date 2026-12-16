@@ -29,8 +29,8 @@
       "params": {}
     }
   ],
-  "started_at": "2026-12-11T23:49:53.889751",
-  "transaction_started_at": "2026-12-11T23:49:52.736534",
+  "started_at": "2026-12-16T18:34:37.251575",
+  "transaction_started_at": "2026-12-16T18:34:36.261337",
   "responses": [
     {
       "status": 400,
@@ -72,26 +72,26 @@
           "seen_at": null,
           "user_id": 3,
           "client_ip": "127.0.0.1",
-          "auth_token": "UMFd3fDpokDq7h6II4Bgu6ITDu8=",
-          "created_at": "2026-12-11T23:49:53.14194",
-          "rotated_at": "2026-12-11T23:49:53.141043",
-          "updated_at": "2026-12-11T23:49:53.14194",
+          "auth_token": "1h/IAywGl8w8XXUFhD72uvIIzhc=",
+          "created_at": "2026-12-16T18:34:36.71452",
+          "rotated_at": "2026-12-16T18:34:36.713514",
+          "updated_at": "2026-12-16T18:34:36.71452",
           "user_agent": null,
           "auth_token_seen": false,
-          "prev_auth_token": "UMFd3fDpokDq7h6II4Bgu6ITDu8=",
+          "prev_auth_token": "1h/IAywGl8w8XXUFhD72uvIIzhc=",
           "impersonated_user_id": null,
           "authenticated_with_oauth": false,
           "impersonation_expires_at": null
         },
         {
           "id": 9701,
-          "seen_at": "2026-12-11T23:49:52.736534",
+          "seen_at": "2026-12-16T18:34:36.261337",
           "user_id": 3,
           "client_ip": "10.0.0.7",
           "auth_token": "other-device-token-193e",
-          "created_at": "2026-12-11T23:49:52.736534",
-          "rotated_at": "2026-12-11T23:49:52.736534",
-          "updated_at": "2026-12-11T23:49:52.736534",
+          "created_at": "2026-12-16T18:34:36.261337",
+          "rotated_at": "2026-12-16T18:34:36.261337",
+          "updated_at": "2026-12-16T18:34:36.261337",
           "user_agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/130.0.0.0",
           "auth_token_seen": true,
           "prev_auth_token": "other-device-token-193e",
@@ -111,7 +111,7 @@
   ],
   "recorded_from": {
     "case": "4b2dcf86ed98d265c463ef4ddb2f2c9cce6017d17cd4433f6ce62412fae41e6f",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

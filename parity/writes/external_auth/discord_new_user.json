@@ -15,14 +15,14 @@
       "path": "/session/current.json"
     }
   ],
-  "started_at": "2026-12-11T22:17:20.965879",
-  "transaction_started_at": "2026-12-11T22:17:20.236285",
+  "started_at": "2026-12-16T21:27:45.452996",
+  "transaction_started_at": "2026-12-16T21:27:44.591787",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to http://fixtures.localhost:8099/discord/oauth2/authorize?client_id=discord-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fdiscord%2Fcallback&amp;response_type=code&amp;scope=identify%20email%20guilds&amp;state=586da40436f7eedb614a161dd766eafa5761810ae93b653f...",
+      "body": "Redirecting to http://fixtures.localhost:8099/discord/oauth2/authorize?client_id=discord-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fdiscord%2Fcallback&amp;response_type=code&amp;scope=identify%20email%20guilds&amp;state=962f2498a0a240981316c13508cba563a15bba90d74c1372...",
       "headers": {
-        "Location": "/discord/oauth2/authorize?client_id=discord-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fdiscord%2Fcallback&response_type=code&scope=identify%20email%20guilds&state=586da40436f7eedb614a161dd766eafa5761810ae93b653f"
+        "Location": "/discord/oauth2/authorize?client_id=discord-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fdiscord%2Fcallback&response_type=code&scope=identify%20email%20guilds&state=962f2498a0a240981316c13508cba563a15bba90d74c1372"
       }
     },
     {
@@ -67,9 +67,9 @@
             }
           },
           "user_id": null,
-          "last_used": "2026-12-11T22:17:21.051441",
-          "created_at": "2026-12-11T22:17:21.052531",
-          "updated_at": "2026-12-11T22:17:21.052531",
+          "last_used": "2026-12-16T21:27:45.549115",
+          "created_at": "2026-12-16T21:27:45.552461",
+          "updated_at": "2026-12-16T21:27:45.552461",
           "credentials": {
             "token": "discord-token",
             "expires": false
@@ -88,6 +88,7 @@
     "user_associated_accounts": 1
   },
   "settings": {
+    "allowed_internal_hosts": "fixtures.localhost",
     "auth_require_interaction": false,
     "discord_client_id": "discord-client",
     "discord_secret": "discord-secret",
@@ -124,8 +125,8 @@
     "Location"
   ],
   "recorded_from": {
-    "case": "05d39929e337f0622e12d8998b115a02e8fa9e14744f1ea85a001b112ca6eda1",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "case": "a74a099a7730f4597a71760986a53aaf70f92785cd7c14adebe72dd9226acbad",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

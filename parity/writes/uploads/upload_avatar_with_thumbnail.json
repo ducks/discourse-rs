@@ -13,13 +13,13 @@
       }
     }
   ],
-  "started_at": "2026-12-11T23:44:00.134438",
-  "transaction_started_at": "2026-12-11T23:43:59.07494",
+  "started_at": "2026-12-16T18:28:20.381868",
+  "transaction_started_at": "2026-12-16T18:28:19.275047",
   "responses": [
     {
       "status": 200,
       "body": {
-        "id": 38,
+        "id": 40,
         "url": "//localhost:3042/uploads/default/original/1X/fc0fb5da9fe7e6045901b911b0b3072efdcb82ae.png",
         "original_filename": "small.png",
         "filesize": 38869,
@@ -35,7 +35,7 @@
         "dominant_color": "365152",
         "thumbnail": {
           "id": 9501,
-          "upload_id": 38,
+          "upload_id": 40,
           "width": 288,
           "height": 288,
           "url": "/uploads/default/optimized/1X/aaaa_2_288x288.png",
@@ -49,7 +49,7 @@
     "uploads": {
       "inserted": [
         {
-          "id": 38,
+          "id": 40,
           "url": "/uploads/default/original/1X/fc0fb5da9fe7e6045901b911b0b3072efdcb82ae.png",
           "etag": null,
           "sha1": "fc0fb5da9fe7e6045901b911b0b3072efdcb82ae",
@@ -61,8 +61,8 @@
           "animated": false,
           "filesize": 38869,
           "extension": "png",
-          "created_at": "2026-12-11T23:44:00.868292",
-          "updated_at": "2026-12-11T23:44:00.87298",
+          "created_at": "2026-12-16T18:28:21.125756",
+          "updated_at": "2026-12-16T18:28:21.130311",
           "retain_hours": null,
           "original_sha1": null,
           "dominant_color": "365152",
@@ -88,29 +88,29 @@
             "seen_at": null,
             "user_id": 5,
             "client_ip": "127.0.0.1",
-            "auth_token": "NUjpPWzREaALyvMeiGFhDslMjc0=",
-            "created_at": "2026-12-11T23:43:59.492349",
-            "rotated_at": "2026-12-11T23:43:59.491422",
-            "updated_at": "2026-12-11T23:43:59.492349",
+            "auth_token": "GWVzsaSR15TWcwFZTgtdXA07w5Q=",
+            "created_at": "2026-12-16T18:28:19.681006",
+            "rotated_at": "2026-12-16T18:28:19.68006",
+            "updated_at": "2026-12-16T18:28:19.681006",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "NUjpPWzREaALyvMeiGFhDslMjc0=",
+            "prev_auth_token": "GWVzsaSR15TWcwFZTgtdXA07w5Q=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T23:44:00.143436",
+            "seen_at": "2026-12-16T18:28:20.390298",
             "user_id": 5,
             "client_ip": "127.0.0.1",
-            "auth_token": "NUjpPWzREaALyvMeiGFhDslMjc0=",
-            "created_at": "2026-12-11T23:43:59.492349",
-            "rotated_at": "2026-12-11T23:43:59.491422",
-            "updated_at": "2026-12-11T23:43:59.492349",
+            "auth_token": "GWVzsaSR15TWcwFZTgtdXA07w5Q=",
+            "created_at": "2026-12-16T18:28:19.681006",
+            "rotated_at": "2026-12-16T18:28:19.68006",
+            "updated_at": "2026-12-16T18:28:19.681006",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "NUjpPWzREaALyvMeiGFhDslMjc0=",
+            "prev_auth_token": "GWVzsaSR15TWcwFZTgtdXA07w5Q=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -121,10 +121,10 @@
     "user_uploads": {
       "inserted": [
         {
-          "id": 38,
+          "id": 40,
           "user_id": 5,
-          "upload_id": 38,
-          "created_at": "2026-12-11T23:44:00.877214"
+          "upload_id": 40,
+          "created_at": "2026-12-16T18:28:21.134285"
         }
       ],
       "deleted": [],
@@ -135,20 +135,20 @@
     [
       "create_avatar_thumbnails",
       {
-        "upload_id": 38
+        "upload_id": 40
       }
     ]
   ],
   "next_ids": {
-    "uploads": 38,
-    "user_uploads": 38
+    "uploads": 40,
+    "user_uploads": 40
   },
   "setup": [
-    "INSERT INTO optimized_images (id, sha1, extension, width, height, upload_id, url, filesize, version, created_at, updated_at) VALUES (9501, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '.png', 288, 288, 38, '/uploads/default/optimized/1X/aaaa_2_288x288.png', 100, 2, now(), now())"
+    "INSERT INTO optimized_images (id, sha1, extension, width, height, upload_id, url, filesize, version, created_at, updated_at) VALUES (9501, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '.png', 288, 288, 40, '/uploads/default/optimized/1X/aaaa_2_288x288.png', 100, 2, now(), now())"
   ],
   "recorded_from": {
-    "case": "c7ed561c6b7ebedf697d85894125ebc130a784316d3f1434620a1f4e8ff30106",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "case": "36dc7368c71fc307f21e530ac77a7aca5a3866a6795055ed212bbe785ba89ce5",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

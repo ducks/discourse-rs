@@ -7,8 +7,8 @@
       "path": "/chat/api/me/channels.json"
     }
   ],
-  "started_at": "2026-12-11T22:01:57.736451",
-  "transaction_started_at": "2026-12-11T22:01:56.610507",
+  "started_at": "2026-12-16T16:27:41.4809",
+  "transaction_started_at": "2026-12-16T16:27:40.536335",
   "responses": [
     {
       "status": 200,
@@ -31,6 +31,7 @@
               "post_count": 7,
               "position": 3,
               "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+              "description_mode": "topic",
               "description_text": "Create topics here that don’t fit into any other existing category.",
               "description_excerpt": "Create topics here that don’t fit into any other existing category.",
               "topic_url": "/t/about-the-general-category/3",
@@ -86,7 +87,7 @@
               "notification_level": "mention",
               "chat_channel_id": 2,
               "last_read_message_id": null,
-              "last_viewed_at": "2026-12-11T21:29:38.721Z",
+              "last_viewed_at": "2026-12-16T15:15:55.188Z",
               "last_viewed_pins_at": null,
               "starred": false,
               "has_unseen_pins": false
@@ -113,7 +114,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-12-11T22:01:57+00:00",
+              "created_at": "2026-12-16T16:27:41+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -139,6 +140,7 @@
               "post_count": 3,
               "position": 2,
               "description": "<p>Private category for staff discussions. Topics are only visible to admins and moderators.</p>",
+              "description_mode": "topic",
               "description_text": "Private category for staff discussions. Topics are only visible to admins and moderators.",
               "description_excerpt": "Private category for staff discussions. Topics are only visible to admins and moderators.",
               "topic_url": "/t/about-the-staff-category/2",
@@ -194,7 +196,7 @@
               "notification_level": "mention",
               "chat_channel_id": 1,
               "last_read_message_id": null,
-              "last_viewed_at": "2026-12-11T21:29:38.721Z",
+              "last_viewed_at": "2026-12-16T15:15:55.188Z",
               "last_viewed_pins_at": null,
               "starred": false,
               "has_unseen_pins": false
@@ -221,7 +223,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-12-11T22:01:57+00:00",
+              "created_at": "2026-12-16T16:27:41+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -264,7 +266,7 @@
               "notification_level": "always",
               "chat_channel_id": 3,
               "last_read_message_id": null,
-              "last_viewed_at": "2026-12-11T20:01:56.610Z",
+              "last_viewed_at": "2026-12-16T14:27:40.536Z",
               "last_viewed_pins_at": null,
               "starred": false,
               "has_unseen_pins": false
@@ -290,7 +292,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-12-11T22:01:57+00:00",
+              "created_at": "2026-12-16T16:27:41+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -353,29 +355,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "K1/R1B0ldHbveno9vHAjIdCR8vE=",
-            "created_at": "2026-12-11T22:01:56.938791",
-            "rotated_at": "2026-12-11T22:01:56.937854",
-            "updated_at": "2026-12-11T22:01:56.938791",
+            "auth_token": "lRhfUFbxSGlBLYYkylWQHi6s0Qs=",
+            "created_at": "2026-12-16T16:27:40.944025",
+            "rotated_at": "2026-12-16T16:27:40.943114",
+            "updated_at": "2026-12-16T16:27:40.944025",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "K1/R1B0ldHbveno9vHAjIdCR8vE=",
+            "prev_auth_token": "lRhfUFbxSGlBLYYkylWQHi6s0Qs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T22:01:57.746353",
+            "seen_at": "2026-12-16T16:27:41.489797",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "K1/R1B0ldHbveno9vHAjIdCR8vE=",
-            "created_at": "2026-12-11T22:01:56.938791",
-            "rotated_at": "2026-12-11T22:01:56.937854",
-            "updated_at": "2026-12-11T22:01:56.938791",
+            "auth_token": "lRhfUFbxSGlBLYYkylWQHi6s0Qs=",
+            "created_at": "2026-12-16T16:27:40.944025",
+            "rotated_at": "2026-12-16T16:27:40.943114",
+            "updated_at": "2026-12-16T16:27:40.944025",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "K1/R1B0ldHbveno9vHAjIdCR8vE=",
+            "prev_auth_token": "lRhfUFbxSGlBLYYkylWQHi6s0Qs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -397,7 +399,7 @@
   ],
   "recorded_from": {
     "case": "0d78d16606e77b379c082fab1ed661a9a365e5728f6135353bdb9a00b704cf0e",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

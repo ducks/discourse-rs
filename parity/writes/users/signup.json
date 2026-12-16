@@ -19,14 +19,14 @@
       }
     }
   ],
-  "started_at": "2026-12-11T23:50:01.41511",
-  "transaction_started_at": "2026-12-11T23:50:00.490753",
+  "started_at": "2026-12-16T18:34:45.166719",
+  "transaction_started_at": "2026-12-16T18:34:44.474408",
   "responses": [
     {
       "status": 200,
       "body": {
-        "value": "2202cec93bd8014de38667ca0f7d2677",
-        "challenge": "d2901274b1b857501d6f5d9d4ada3776",
+        "value": "a52258639cdb441a0082bd9b4c98f0c6",
+        "challenge": "d6b2858049e770959a060899f66fd6f3",
         "expires_in": 3600
       }
     },
@@ -50,11 +50,11 @@
           "user_id": 6,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-12-11T23:50:01.667463",
+          "created_at": "2026-12-16T18:34:45.443718",
           "email_type": "signup",
-          "message_id": "defd153c-b28c-4baa-9a76-fd1cc160e95c@localhost",
+          "message_id": "564b2fab-b053-4530-8fb1-dba84bceca20@localhost",
           "to_address": "new.person@example.com",
-          "updated_at": "2026-12-11T23:50:01.667463",
+          "updated_at": "2026-12-16T18:34:45.443718",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -75,9 +75,9 @@
           "expired": false,
           "user_id": 6,
           "confirmed": false,
-          "created_at": "2026-12-11T23:50:01.597106",
-          "token_hash": "3e2f5b9e7c55cfbf01fcc6a88a5b7a5b2765314cbf61d2666b3aae63234e8095",
-          "updated_at": "2026-12-11T23:50:01.597106"
+          "created_at": "2026-12-16T18:34:45.367513",
+          "token_hash": "6b926533d82cd17076d4753748ef44c59650bc87ff766ff7c014d4637c84dbb8",
+          "updated_at": "2026-12-16T18:34:45.367513"
         },
         {
           "id": 13,
@@ -86,9 +86,9 @@
           "expired": true,
           "user_id": 6,
           "confirmed": false,
-          "created_at": "2026-12-11T23:50:01.555838",
-          "token_hash": "cd55caa1f4c2371846a1d4e51c94dd140cfb1db5f7015293d4aebe64e251e4a7",
-          "updated_at": "2026-12-11T23:50:01.555838"
+          "created_at": "2026-12-16T18:34:45.316645",
+          "token_hash": "29562b200db3ff71c70e4dbf01b4270f92c39b109cdf0298fbad7ea8866f4a1f",
+          "updated_at": "2026-12-16T18:34:45.316645"
         }
       ],
       "deleted": [],
@@ -101,9 +101,9 @@
           "owner": false,
           "user_id": 6,
           "group_id": 10,
-          "created_at": "2026-12-11T23:50:01.571636",
-          "updated_at": "2026-12-11T23:50:01.571636",
-          "first_unread_pm_at": "2026-12-11T23:50:00.490753",
+          "created_at": "2026-12-16T18:34:45.333364",
+          "updated_at": "2026-12-16T18:34:45.333364",
+          "first_unread_pm_at": "2026-12-16T18:34:44.474408",
           "notification_level": 3
         }
       ],
@@ -232,8 +232,8 @@
           "id": 28,
           "user_id": 6,
           "position": 0,
-          "created_at": "2026-12-11T23:50:00.490753",
-          "updated_at": "2026-12-11T23:50:00.490753",
+          "created_at": "2026-12-16T18:34:44.474408",
+          "updated_at": "2026-12-16T18:34:44.474408",
           "linkable_id": 3,
           "linkable_type": "Category",
           "sidebar_section_id": null
@@ -242,8 +242,8 @@
           "id": 29,
           "user_id": 6,
           "position": 0,
-          "created_at": "2026-12-11T23:50:00.490753",
-          "updated_at": "2026-12-11T23:50:00.490753",
+          "created_at": "2026-12-16T18:34:44.474408",
+          "updated_at": "2026-12-16T18:34:44.474408",
           "linkable_id": 2,
           "linkable_type": "Category",
           "sidebar_section_id": null
@@ -252,8 +252,8 @@
           "id": 30,
           "user_id": 6,
           "position": 0,
-          "created_at": "2026-12-11T23:50:00.490753",
-          "updated_at": "2026-12-11T23:50:00.490753",
+          "created_at": "2026-12-16T18:34:44.474408",
+          "updated_at": "2026-12-16T18:34:44.474408",
           "linkable_id": 4,
           "linkable_type": "Category",
           "sidebar_section_id": null
@@ -267,8 +267,8 @@
         {
           "id": 8,
           "user_id": 6,
-          "created_at": "2026-12-11T23:50:01.58548",
-          "updated_at": "2026-12-11T23:50:01.58548",
+          "created_at": "2026-12-16T18:34:45.349228",
+          "updated_at": "2026-12-16T18:34:45.349228",
           "custom_upload_id": null,
           "gravatar_upload_id": null,
           "last_gravatar_download_attempt": null,
@@ -285,8 +285,8 @@
           "email": "new.person@example.com",
           "primary": true,
           "user_id": 6,
-          "created_at": "2026-12-11T23:50:01.485305",
-          "updated_at": "2026-12-11T23:50:01.485305",
+          "created_at": "2026-12-16T18:34:45.242394",
+          "updated_at": "2026-12-16T18:34:45.242394",
           "normalized_email": "newperson@example.com"
         }
       ],
@@ -391,10 +391,10 @@
         {
           "id": 8,
           "user_id": 6,
-          "created_at": "2026-12-11T23:50:01.552986",
-          "updated_at": "2026-12-11T23:50:01.552986",
-          "password_hash": "1c7adc088b6508cc012e13588fa098a13258b5255f3dbefdb1beec9283699c61",
-          "password_salt": "ad46d6f421db366acc3029edbced69e7",
+          "created_at": "2026-12-16T18:34:45.313624",
+          "updated_at": "2026-12-16T18:34:45.313624",
+          "password_hash": "c98ecc7529cf73bc696b1eace1a27e5bb3d71326e81b1ed5fa8e54da0483a60a",
+          "password_salt": "79a9f228f3ff7a001835db1efcea3573",
           "password_algorithm": "$pbkdf2-sha256$i=600000,l=32$",
           "password_expired_at": null
         }
@@ -440,7 +440,7 @@
         {
           "user_id": 6,
           "read_faq": null,
-          "new_since": "2026-12-11T23:50:01.558517",
+          "new_since": "2026-12-16T18:34:45.319427",
           "time_read": 0,
           "post_count": 0,
           "draft_count": 0,
@@ -452,11 +452,11 @@
           "flags_ignored": 0,
           "likes_received": 0,
           "topics_entered": 0,
-          "first_unread_at": "2026-12-11T23:50:00.490753",
+          "first_unread_at": "2026-12-16T18:34:44.474408",
           "flags_disagreed": 0,
           "post_edits_count": null,
           "posts_read_count": 0,
-          "first_unread_pm_at": "2026-12-11T23:50:00.490753",
+          "first_unread_pm_at": "2026-12-16T18:34:44.474408",
           "digest_attempted_at": null,
           "pending_posts_count": 0,
           "distinct_badge_count": 0,
@@ -481,10 +481,10 @@
           "approved": false,
           "username": "newperson",
           "moderator": false,
-          "created_at": "2026-12-11T23:50:01.481616",
+          "created_at": "2026-12-16T18:34:45.239556",
           "flag_level": 0,
           "ip_address": "127.0.0.1",
-          "updated_at": "2026-12-11T23:50:01.481616",
+          "updated_at": "2026-12-16T18:34:45.239556",
           "approved_at": null,
           "trust_level": 0,
           "last_seen_at": null,
@@ -498,7 +498,7 @@
           "suspended_till": null,
           "username_lower": "newperson",
           "interactive_bot": false,
-          "last_emailed_at": "2026-12-11T23:50:00.490753",
+          "last_emailed_at": "2026-12-16T18:34:44.474408",
           "primary_group_id": null,
           "previous_visit_at": null,
           "secure_identifier": null,
@@ -528,7 +528,7 @@
       {
         "type": "signup",
         "user_id": 6,
-        "email_token": "ccabc163f76c7951aaa4c31179903f30",
+        "email_token": "dbc13c8adfbd1bfed116ffa16d9bfb5d",
         "to_address": null
       }
     ]
@@ -561,7 +561,7 @@
         ],
         [
           "Message-ID",
-          "<defd153c-b28c-4baa-9a76-fd1cc160e95c@localhost>"
+          "<564b2fab-b053-4530-8fb1-dba84bceca20@localhost>"
         ],
         [
           "Subject",
@@ -573,7 +573,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b1c8c29a22a7_e59cf601349"
+          "multipart/alternative; boundary=--==_mimepart_6b22d9c56b867_f1a1f58883da"
         ],
         [
           "Content-Transfer-Encoding",
@@ -596,13 +596,13 @@
           "auto-generated"
         ]
       ],
-      "text": "Welcome to Discourse!\n\nClick the following link to confirm and activate your new account:\nhttp://localhost:3042/u/activate-account/ccabc163f76c7951aaa4c31179903f30\n\nIf the above link is not clickable, try copying and pasting it into the address bar of your web browser.\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"><p>Confirm your account.</p></div>\n\n    \n    \n    <p>Welcome to Discourse!</p>\n<p>Click the following link to confirm and activate your new account:<br>\n<a href=\"http://localhost:3042/u/activate-account/ccabc163f76c7951aaa4c31179903f30\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/u/activate-account/ccabc163f76c7951aaa4c31179903f30</a></p>\n<p>If the above link is not clickable, try copying and pasting it into the address bar of your web browser.</p>\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
+      "text": "Welcome to Discourse!\n\nClick the following link to confirm and activate your new account:\nhttp://localhost:3042/u/activate-account/dbc13c8adfbd1bfed116ffa16d9bfb5d\n\nIf the above link is not clickable, try copying and pasting it into the address bar of your web browser.\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"><p>Confirm your account.</p></div>\n\n    \n    \n      \n  <p>Welcome to Discourse!</p>\n<p>Click the following link to confirm and activate your new account:<br>\n<a href=\"http://localhost:3042/u/activate-account/dbc13c8adfbd1bfed116ffa16d9bfb5d\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/u/activate-account/dbc13c8adfbd1bfed116ffa16d9bfb5d</a></p>\n<p>If the above link is not clickable, try copying and pasting it into the address bar of your web browser.</p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
     }
   ],
   "recorded_from": {
     "case": "ddac6039eca78bd55a730edacd9d1c9a58ea3622c3b51e8866efb8eede78dc1f",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

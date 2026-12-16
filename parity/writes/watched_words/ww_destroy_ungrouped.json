@@ -7,8 +7,8 @@
       "path": "/admin/customize/watched_words/903.json"
     }
   ],
-  "started_at": "2026-12-11T23:57:01.514823",
-  "transaction_started_at": "2026-12-11T23:57:00.515347",
+  "started_at": "2026-12-16T18:43:03.595889",
+  "transaction_started_at": "2026-12-16T18:43:02.586891",
   "responses": [
     {
       "status": 200,
@@ -28,29 +28,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "hzplos7CLekAeE7oHl58UPgUOGo=",
-            "created_at": "2026-12-11T23:57:00.97216",
-            "rotated_at": "2026-12-11T23:57:00.971177",
-            "updated_at": "2026-12-11T23:57:00.97216",
+            "auth_token": "N9J2+dopQYKzchSjnHv+Tz/2hYc=",
+            "created_at": "2026-12-16T18:43:03.036242",
+            "rotated_at": "2026-12-16T18:43:03.035269",
+            "updated_at": "2026-12-16T18:43:03.036242",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "hzplos7CLekAeE7oHl58UPgUOGo=",
+            "prev_auth_token": "N9J2+dopQYKzchSjnHv+Tz/2hYc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T23:57:01.521532",
+            "seen_at": "2026-12-16T18:43:03.603248",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "hzplos7CLekAeE7oHl58UPgUOGo=",
-            "created_at": "2026-12-11T23:57:00.97216",
-            "rotated_at": "2026-12-11T23:57:00.971177",
-            "updated_at": "2026-12-11T23:57:00.97216",
+            "auth_token": "N9J2+dopQYKzchSjnHv+Tz/2hYc=",
+            "created_at": "2026-12-16T18:43:03.036242",
+            "rotated_at": "2026-12-16T18:43:03.035269",
+            "updated_at": "2026-12-16T18:43:03.036242",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "hzplos7CLekAeE7oHl58UPgUOGo=",
+            "prev_auth_token": "N9J2+dopQYKzchSjnHv+Tz/2hYc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -61,7 +61,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 98,
           "context": "replace",
@@ -71,10 +71,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": false,
-          "created_at": "2026-12-11T23:57:01.533428",
+          "created_at": "2026-12-16T18:43:03.61444",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T23:57:01.533428",
+          "updated_at": "2026-12-16T18:43:03.61444",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -94,8 +94,8 @@
           "html": false,
           "word": "cat",
           "action": 5,
-          "created_at": "2026-12-11T23:57:00.515347",
-          "updated_at": "2026-12-11T23:57:00.515347",
+          "created_at": "2026-12-16T18:43:02.586891",
+          "updated_at": "2026-12-16T18:43:02.586891",
           "replacement": "dog",
           "case_sensitive": false,
           "watched_word_group_id": null
@@ -106,7 +106,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 76
+    "user_histories": 67
   },
   "setup": [
     "INSERT INTO watched_words (id, word, action, replacement, case_sensitive, html, watched_word_group_id, created_at, updated_at) VALUES (901, 'bad', 2, NULL, FALSE, FALSE, NULL, now(), now())",
@@ -118,7 +118,7 @@
   ],
   "recorded_from": {
     "case": "78446dbe9d8f8466dde9c9f97ba3d31a110bf48e8c1b773eb6f7017525e1ac3c",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

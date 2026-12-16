@@ -2553,6 +2553,19 @@
     ],
     "translate_names": true
   },
+  "discourse_post_event_recurring_topic_mode": {
+    "valid_values": [
+      {
+        "name": "discourse_events.recurring_topic_mode.reuse_topic",
+        "value": "reuse_topic"
+      },
+      {
+        "name": "discourse_events.recurring_topic_mode.create_next_topic",
+        "value": "create_next_topic"
+      }
+    ],
+    "translate_names": true
+  },
   "discourse_subscriptions_campaign_banner_location": {
     "valid_values": [
       {
@@ -4653,25 +4666,10 @@
       806,
       730
     ],
-    "enable_new_checkbox_style": [
-      "images/upcoming_changes/enable_new_checkbox_style.png",
-      758,
-      396
-    ],
-    "enable_new_post_reply_count_position": [
-      "plugins/discourse-reactions/images/upcoming_changes/enable_new_post_reply_count_position.png",
-      319,
-      132
-    ],
     "enable_simplified_category_creation": [
       "images/upcoming_changes/enable_simplified_category_creation.png",
       1113,
       653
-    ],
-    "enable_support_category_type_setup": [
-      "plugins/discourse-solved/images/upcoming_changes/enable_support_category_type_setup.png",
-      1031,
-      467
     ],
     "enable_unified_new": [
       "images/upcoming_changes/enable_unified_new.png",
@@ -4682,11 +4680,6 @@
       "images/upcoming_changes/enable_user_menu_mentions_tab.png",
       391,
       442
-    ],
-    "floating_dismiss_topics_on_mobile": [
-      "images/upcoming_changes/floating_dismiss_topics_on_mobile.png",
-      486,
-      1077
     ],
     "live_enabled": [
       "plugins/live/images/upcoming_changes/live_enabled.png",

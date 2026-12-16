@@ -34,13 +34,13 @@
       }
     }
   ],
-  "started_at": "2026-12-11T23:48:47.792684",
-  "transaction_started_at": "2026-12-11T23:48:46.744447",
+  "started_at": "2026-12-16T18:33:31.387228",
+  "transaction_started_at": "2026-12-16T18:33:30.256109",
   "responses": [
     {
       "status": 403,
       "body": {
-        "second_factor_challenge_nonce": "o0MSvbh6GKTyn2WSBfx6tSDK9cgWvuG9"
+        "second_factor_challenge_nonce": "Fg7TGJxEowmpaFiplzYILzrhzG8aXoEy"
       }
     },
     {
@@ -90,8 +90,8 @@
             "user_id": 3,
             "new_email": "user1-new@example.com",
             "old_email": "user1@example.com",
-            "created_at": "2026-12-11T23:48:46.744447",
-            "updated_at": "2026-12-11T23:48:46.744447",
+            "created_at": "2026-12-16T18:33:30.256109",
+            "updated_at": "2026-12-16T18:33:30.256109",
             "change_state": 2,
             "new_email_token_id": 9601,
             "old_email_token_id": null,
@@ -102,8 +102,8 @@
             "user_id": 3,
             "new_email": "user1-new@example.com",
             "old_email": "user1@example.com",
-            "created_at": "2026-12-11T23:48:46.744447",
-            "updated_at": "2026-12-11T23:48:47.915492",
+            "created_at": "2026-12-16T18:33:30.256109",
+            "updated_at": "2026-12-16T18:33:31.503853",
             "change_state": 3,
             "new_email_token_id": 9601,
             "old_email_token_id": null,
@@ -122,11 +122,11 @@
           "user_id": 3,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-12-11T23:48:48.004918",
+          "created_at": "2026-12-16T18:33:31.580549",
           "email_type": "notify_old_email",
-          "message_id": "942e0ddb-0428-43f7-aa70-101902515f5d@localhost",
+          "message_id": "28783a43-1545-4861-83d3-e8f1e1fec0cc@localhost",
           "to_address": "user1@example.com",
-          "updated_at": "2026-12-11T23:48:48.004918",
+          "updated_at": "2026-12-16T18:33:31.580549",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -173,9 +173,9 @@
             "expired": false,
             "user_id": 3,
             "confirmed": false,
-            "created_at": "2026-12-11T23:48:46.744447",
+            "created_at": "2026-12-16T18:33:30.256109",
             "token_hash": "c351f96f39d5ae3328d96a8e325d0cb426475009121f75c932d9aef4104096b9",
-            "updated_at": "2026-12-11T23:48:46.744447"
+            "updated_at": "2026-12-16T18:33:30.256109"
           },
           "after": {
             "id": 9601,
@@ -184,9 +184,9 @@
             "expired": false,
             "user_id": 3,
             "confirmed": true,
-            "created_at": "2026-12-11T23:48:46.744447",
+            "created_at": "2026-12-16T18:33:30.256109",
             "token_hash": "c351f96f39d5ae3328d96a8e325d0cb426475009121f75c932d9aef4104096b9",
-            "updated_at": "2026-12-11T23:48:47.911623"
+            "updated_at": "2026-12-16T18:33:31.500374"
           }
         }
       ]
@@ -201,29 +201,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "PqoVXB6DSuTbdD9t4JC6FjZyC0g=",
-            "created_at": "2026-12-11T23:48:47.235377",
-            "rotated_at": "2026-12-11T23:48:47.234118",
-            "updated_at": "2026-12-11T23:48:47.235377",
+            "auth_token": "OqC06mzOtxQFpKsRQ4G8z1u7r6U=",
+            "created_at": "2026-12-16T18:33:30.677696",
+            "rotated_at": "2026-12-16T18:33:30.676876",
+            "updated_at": "2026-12-16T18:33:30.677696",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "PqoVXB6DSuTbdD9t4JC6FjZyC0g=",
+            "prev_auth_token": "OqC06mzOtxQFpKsRQ4G8z1u7r6U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T23:48:47.801321",
+            "seen_at": "2026-12-16T18:33:31.400434",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "PqoVXB6DSuTbdD9t4JC6FjZyC0g=",
-            "created_at": "2026-12-11T23:48:47.235377",
-            "rotated_at": "2026-12-11T23:48:47.234118",
-            "updated_at": "2026-12-11T23:48:47.235377",
+            "auth_token": "OqC06mzOtxQFpKsRQ4G8z1u7r6U=",
+            "created_at": "2026-12-16T18:33:30.677696",
+            "rotated_at": "2026-12-16T18:33:30.676876",
+            "updated_at": "2026-12-16T18:33:30.677696",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "PqoVXB6DSuTbdD9t4JC6FjZyC0g=",
+            "prev_auth_token": "OqC06mzOtxQFpKsRQ4G8z1u7r6U=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -251,7 +251,7 @@
             "primary": true,
             "user_id": 3,
             "created_at": "2026-11-03T05:08:00.408089",
-            "updated_at": "2026-12-11T23:48:47.928542",
+            "updated_at": "2026-12-16T18:33:31.515824",
             "normalized_email": "user1-new@example.com"
           }
         }
@@ -270,8 +270,8 @@
             "enabled": true,
             "user_id": 3,
             "last_used": null,
-            "created_at": "2026-12-11T23:48:46.744447",
-            "updated_at": "2026-12-11T23:48:46.744447"
+            "created_at": "2026-12-16T18:33:30.256109",
+            "updated_at": "2026-12-16T18:33:30.256109"
           },
           "after": {
             "id": 9301,
@@ -280,9 +280,9 @@
             "method": 1,
             "enabled": true,
             "user_id": 3,
-            "last_used": "2026-12-11T23:48:47.879804",
-            "created_at": "2026-12-11T23:48:46.744447",
-            "updated_at": "2026-12-11T23:48:47.881853"
+            "last_used": "2026-12-16T18:33:31.476641",
+            "created_at": "2026-12-16T18:33:30.256109",
+            "updated_at": "2026-12-16T18:33:31.478143"
           }
         }
       ]
@@ -307,17 +307,17 @@
             "created_at": "2026-11-03T05:08:00.404788",
             "flag_level": 0,
             "ip_address": "172.17.0.1",
-            "updated_at": "2026-12-11T21:29:10.224195",
+            "updated_at": "2026-12-16T15:12:43.29825",
             "approved_at": null,
             "trust_level": 2,
-            "last_seen_at": "2026-12-11T21:29:38.693989",
+            "last_seen_at": "2026-12-16T15:15:54.872835",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-12-11T21:29:38.693989",
+            "first_seen_at": "2026-12-16T15:15:54.872835",
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-11T21:29:10.193691",
+            "last_posted_at": "2026-12-16T15:12:43.097248",
             "suspended_till": null,
             "username_lower": "user1",
             "interactive_bot": false,
@@ -348,21 +348,21 @@
             "created_at": "2026-11-03T05:08:00.404788",
             "flag_level": 0,
             "ip_address": "172.17.0.1",
-            "updated_at": "2026-12-11T21:29:10.224195",
+            "updated_at": "2026-12-16T15:12:43.29825",
             "approved_at": null,
             "trust_level": 2,
-            "last_seen_at": "2026-12-11T21:29:38.693989",
+            "last_seen_at": "2026-12-16T15:15:54.872835",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-12-11T21:29:38.693989",
+            "first_seen_at": "2026-12-16T15:15:54.872835",
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-11T21:29:10.193691",
+            "last_posted_at": "2026-12-16T15:12:43.097248",
             "suspended_till": null,
             "username_lower": "user1",
             "interactive_bot": false,
-            "last_emailed_at": "2026-12-11T23:48:46.744447",
+            "last_emailed_at": "2026-12-16T18:33:30.256109",
             "primary_group_id": null,
             "previous_visit_at": null,
             "secure_identifier": null,
@@ -415,7 +415,7 @@
         ],
         [
           "Message-ID",
-          "<942e0ddb-0428-43f7-aa70-101902515f5d@localhost>"
+          "<28783a43-1545-4861-83d3-e8f1e1fec0cc@localhost>"
         ],
         [
           "Subject",
@@ -427,7 +427,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b1c8be029c_e59cf60119a"
+          "multipart/alternative; boundary=--==_mimepart_6b22d97b8cde9_f1a1f58881e9"
         ],
         [
           "Content-Transfer-Encoding",
@@ -451,12 +451,12 @@
         ]
       ],
       "text": "This is an automated message to let you know that your email address for\nDiscourse has been changed. If this was done in error, please contact\na site administrator.\n\nYour email address has been changed to:\n\nuser1-new@example.com\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"><p>Email address updated.</p></div>\n\n    \n    \n    <p>This is an automated message to let you know that your email address for<br>\nDiscourse has been changed. If this was done in error, please contact<br>\na site administrator.</p>\n<p>Your email address has been changed to:</p>\n<p><a href=\"mailto:user1-new@example.com\" style=\"text-decoration:none;font-weight:bold;color:#006699\">user1-new@example.com</a></p>\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"><p>Email address updated.</p></div>\n\n    \n    \n      \n  <p>This is an automated message to let you know that your email address for<br>\nDiscourse has been changed. If this was done in error, please contact<br>\na site administrator.</p>\n<p>Your email address has been changed to:</p>\n<p><a href=\"mailto:user1-new@example.com\" style=\"text-decoration:none;font-weight:bold;color:#006699\">user1-new@example.com</a></p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
     }
   ],
   "recorded_from": {
     "case": "2fb93ae99ff42707dd2d5a8e7377cc4a536cfa625129647cd28efc1bb9161df5",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

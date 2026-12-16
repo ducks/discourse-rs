@@ -15,14 +15,14 @@
       "path": "/session/current.json"
     }
   ],
-  "started_at": "2026-12-11T22:17:58.900277",
-  "transaction_started_at": "2026-12-11T22:17:58.198237",
+  "started_at": "2026-12-16T16:45:14.32112",
+  "transaction_started_at": "2026-12-16T16:45:13.572839",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to http://fixtures.localhost:8099/authorize?client_id=basic-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&amp;response_type=code&amp;scope=read&amp;state=cf8f95faa5982393d9b5414af3170bb016698ffe66104365...",
+      "body": "Redirecting to http://fixtures.localhost:8099/authorize?client_id=basic-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&amp;response_type=code&amp;scope=read&amp;state=85cbd7c13dd41ec57535c03974e31a5049146e8df97fa2c1...",
       "headers": {
-        "Location": "/authorize?client_id=basic-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&response_type=code&scope=read&state=cf8f95faa5982393d9b5414af3170bb016698ffe66104365"
+        "Location": "/authorize?client_id=basic-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&response_type=code&scope=read&state=85cbd7c13dd41ec57535c03974e31a5049146e8df97fa2c1"
       }
     },
     {
@@ -51,13 +51,13 @@
           },
           "extra": {},
           "user_id": 3,
-          "last_used": "2026-12-11T22:17:58.977049",
-          "created_at": "2026-12-11T22:17:58.978475",
-          "updated_at": "2026-12-11T22:17:58.978475",
+          "last_used": "2026-12-16T16:45:14.400116",
+          "created_at": "2026-12-16T16:45:14.401242",
+          "updated_at": "2026-12-16T16:45:14.401242",
           "credentials": {
             "token": "access-1",
             "expires": true,
-            "expires_at": 1797031078,
+            "expires_at": 1797443114,
             "refresh_token": "refresh-1"
           },
           "provider_uid": "4242",
@@ -115,7 +115,7 @@
   ],
   "recorded_from": {
     "case": "c9bc5afb63f5c39b77fdeeee79a3e05bba3b75634457b0407416a39383ed07b5",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

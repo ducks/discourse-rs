@@ -2,8 +2,8 @@
   "name": "run_problem_check_twitter_login",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-11T23:08:08.292576",
-  "transaction_started_at": "2026-12-11T23:08:03.17278",
+  "started_at": "2026-12-16T21:27:56.226013",
+  "transaction_started_at": "2026-12-16T21:27:55.50107",
   "responses": [],
   "changes": {
     "admin_notices": {
@@ -16,9 +16,9 @@
           },
           "subject": 0,
           "priority": 1,
-          "created_at": "2026-12-11T23:08:08.403731",
+          "created_at": "2026-12-16T21:27:56.319938",
           "identifier": "twitter_login",
-          "updated_at": "2026-12-11T23:08:08.403731"
+          "updated_at": "2026-12-16T21:27:56.319938"
         }
       ],
       "deleted": [],
@@ -27,7 +27,7 @@
     "problem_check_trackers": {
       "inserted": [
         {
-          "id": 82,
+          "id": 73,
           "blips": 1,
           "target": "__NULL__",
           "details": {
@@ -35,9 +35,9 @@
           },
           "identifier": "twitter_login",
           "ignored_at": null,
-          "last_run_at": "2026-12-11T23:08:08.392668",
-          "next_run_at": "2026-12-12T23:08:08.383986",
-          "last_problem_at": "2026-12-11T23:08:08.392668",
+          "last_run_at": "2026-12-16T21:27:56.310779",
+          "next_run_at": "2026-12-17T21:27:56.301308",
+          "last_problem_at": "2026-12-16T21:27:56.310779",
           "last_success_at": null
         }
       ],
@@ -48,9 +48,10 @@
   "jobs": [],
   "next_ids": {
     "admin_notices": 4,
-    "problem_check_trackers": 82
+    "problem_check_trackers": 73
   },
   "settings": {
+    "allowed_internal_hosts": "fixtures.localhost",
     "twitter_consumer_key": "tw-key",
     "twitter_consumer_secret": "tw-secret",
     "enable_twitter_logins": true
@@ -98,8 +99,8 @@
     ]
   ],
   "recorded_from": {
-    "case": "cb21672560b0ae9d01084219b99242703de3ea0b1b43c0fb15fb4f50e7f2ad01",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "case": "0fec28067883136c095edb197aae98e6d0dcfecbc30fa62c16dbdf0d33d68d42",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

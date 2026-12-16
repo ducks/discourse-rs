@@ -11,8 +11,8 @@
       "path": "/chat/api/channels/2.json"
     }
   ],
-  "started_at": "2026-12-11T22:02:53.478208",
-  "transaction_started_at": "2026-12-11T22:02:52.584688",
+  "started_at": "2026-12-16T16:28:39.1601",
+  "transaction_started_at": "2026-12-16T16:28:38.272732",
   "responses": [
     {
       "status": 200,
@@ -34,6 +34,7 @@
               "post_count": 7,
               "position": 3,
               "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+              "description_mode": "topic",
               "description_text": "Create topics here that don’t fit into any other existing category.",
               "description_excerpt": "Create topics here that don’t fit into any other existing category.",
               "topic_url": "/t/about-the-general-category/3",
@@ -89,7 +90,7 @@
               "notification_level": "mention",
               "chat_channel_id": 2,
               "last_read_message_id": 2,
-              "last_viewed_at": "2026-12-11T21:29:38.699Z",
+              "last_viewed_at": "2026-12-16T15:15:54.947Z",
               "last_viewed_pins_at": null,
               "starred": false,
               "has_unseen_pins": false
@@ -116,7 +117,7 @@
               "id": 6,
               "message": "https://example.com",
               "cooked": "<p><a href=\"https://example.com\" rel=\"noopener nofollow ugc\">https://example.com</a></p>",
-              "created_at": "2026-12-11T21:57:52Z",
+              "created_at": "2026-12-16T16:23:38Z",
               "excerpt": "https://example.com",
               "deleted_at": null,
               "deleted_by_id": null,
@@ -177,6 +178,7 @@
             "post_count": 7,
             "position": 3,
             "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+            "description_mode": "topic",
             "description_text": "Create topics here that don’t fit into any other existing category.",
             "description_excerpt": "Create topics here that don’t fit into any other existing category.",
             "topic_url": "/t/about-the-general-category/3",
@@ -217,7 +219,7 @@
             "notification_level": "mention",
             "chat_channel_id": 2,
             "last_read_message_id": 2,
-            "last_viewed_at": "2026-12-11T21:29:38.699Z",
+            "last_viewed_at": "2026-12-16T15:15:54.947Z",
             "last_viewed_pins_at": null,
             "starred": false,
             "has_unseen_pins": false
@@ -244,7 +246,7 @@
             "id": 6,
             "message": "https://example.com",
             "cooked": "<p><a href=\"https://example.com\" rel=\"noopener nofollow ugc\">https://example.com</a></p>",
-            "created_at": "2026-12-11T21:57:52Z",
+            "created_at": "2026-12-16T16:23:38Z",
             "excerpt": "https://example.com",
             "deleted_at": null,
             "deleted_by_id": null,
@@ -267,29 +269,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "HNcoWPSuP4Bu9R8ZppxTn8VqP/4=",
-            "created_at": "2026-12-11T22:02:52.932347",
-            "rotated_at": "2026-12-11T22:02:52.931359",
-            "updated_at": "2026-12-11T22:02:52.932347",
+            "auth_token": "j9TCfYcIleytjCfdjoWzBOlN6sg=",
+            "created_at": "2026-12-16T16:28:38.604093",
+            "rotated_at": "2026-12-16T16:28:38.602779",
+            "updated_at": "2026-12-16T16:28:38.604093",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "HNcoWPSuP4Bu9R8ZppxTn8VqP/4=",
+            "prev_auth_token": "j9TCfYcIleytjCfdjoWzBOlN6sg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T22:02:53.489295",
+            "seen_at": "2026-12-16T16:28:39.168344",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "HNcoWPSuP4Bu9R8ZppxTn8VqP/4=",
-            "created_at": "2026-12-11T22:02:52.932347",
-            "rotated_at": "2026-12-11T22:02:52.931359",
-            "updated_at": "2026-12-11T22:02:52.932347",
+            "auth_token": "j9TCfYcIleytjCfdjoWzBOlN6sg=",
+            "created_at": "2026-12-16T16:28:38.604093",
+            "rotated_at": "2026-12-16T16:28:38.602779",
+            "updated_at": "2026-12-16T16:28:38.604093",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "HNcoWPSuP4Bu9R8ZppxTn8VqP/4=",
+            "prev_auth_token": "j9TCfYcIleytjCfdjoWzBOlN6sg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -317,7 +319,7 @@
   ],
   "recorded_from": {
     "case": "27fe9d8129f4e2e5c643b9b337ba43385ff558bf91521435064283f4022d6da0",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

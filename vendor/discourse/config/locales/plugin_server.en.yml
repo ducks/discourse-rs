@@ -249,11 +249,12 @@ en:
     footer: Written in Discourse. Open for conversation.
     from_the_blog: Notes from the community
     tagged: Filed under %{tag}
+    tags: Tags
     author: Author
     author_separator: ", "
     last_author_separator: " and "
     search: Search
-    search_placeholder: Search article titles and excerpts
+    search_placeholder: "Search…"
     featured: Featured
     reading_time:
       one: "%{count} min read"
@@ -266,10 +267,11 @@ en:
     pagination: Article pages
     newer: Newer articles
     older: Older articles
+    more_articles: More articles
     all_articles: All articles
+    blog: Blog
     updated: Updated %{date}
     view_topic: View in the community
-    discussion: The conversation
     open_discussion: Open in the community
     discussion_closed:
       This conversation is closed to new replies. You can still read
@@ -319,6 +321,7 @@ en:
         it on the blog.
       path_taken: is reserved or already belongs to another article
       co_authors_invalid: "must be up to %{count} different active users, not including the article's author"
+      author_invalid: The author must be a user, or a group made on this site that you can see.
       canonical_url_invalid: must be a full http or https address
       path_format: "Start the format with / and include {slug} or {id}. Only {year}, {month}, {day}, {slug} and {id} can be used, and the first segment cannot be a reserved blog address such as /tag."
       future_date:
@@ -350,6 +353,10 @@ en:
       archive_invalid: "The ZIP file is invalid, has too many files, or contains oversized theme files."
       manifest_invalid: The theme must contain a valid blog-theme.json manifest (version 1 or 2).
       file_too_large: "%{file} exceeds the allowed file size."
+      asset_invalid: "%{file} can't be used as a theme asset. Assets are font and image files, in folders up to three deep, with names made of letters, numbers, dots, dashes and underscores."
+      asset_rejected: "%{file} couldn't be stored: %{error}"
+      too_many_assets: The theme has too many files in its assets folder.
+      assets_too_large: The files in the theme's assets folder are too large in total.
       preview: "Theme preview: %{name}"
       preview_notice: This preview is visible only through this temporary preview link. The live blog has not changed.
       exit_preview: Exit preview
@@ -470,6 +477,25 @@ en:
       chat_upload_not_allowed_secure_uploads: "Chat uploads are not allowed when secure uploads site setting is enabled."
       allow_chat_in_anonymous_mode_invalid: "This setting requires the 'allow anonymous mode' setting to be enabled first."
   system_messages:
+    flagged_chat_message_removed:
+      title: "Flagged chat message removed by staff"
+      subject_template: "Flagged chat message removed by staff"
+      message_reference: "your chat message"
+      text_body_template: |
+        Hello,
+
+        This is an automated message from %{site_name} to let you know that %{message_reference} was removed.
+
+        %{flag_reason}
+
+        This chat message was flagged by the community and a staff member opted to remove it.
+
+        ``` markdown
+        %{flagged_post_raw_content}
+        ```
+
+        Please review our [community guidelines](%{base_url}/guidelines) for details.
+
     private_channel_title: "Channel %{id}"
     chat_channel_archive_complete:
       title: "Chat Channel Archive Complete"
@@ -668,7 +694,8 @@ en:
     personal_chat: "personal chat"
 
     onebox:
-      inline_to_message: "Message #%{message_id} by %{username} – #%{chat_channel}"
+      inline_to_message: "%{username} in #%{chat_channel}"
+      inline_to_direct_message: "%{username} in a direct message"
       inline_to_channel: "Chat #%{chat_channel}"
       inline_to_topic_channel: "Chat for Topic %{topic_title}"
       inline_to_thread: "%{thread_title} - #%{chat_channel}"
@@ -1047,6 +1074,10 @@ en:
         max_prompt_tokens: "Context window"
     errors:
       models:
+        ai_tool:
+          attributes:
+            tool_name:
+              reserved: "is reserved for a built-in tool. Enter a different tool name."
         ai_agent:
           attributes:
             tools:
@@ -1118,7 +1149,6 @@ en:
     ai_ask_ai_report_max_asks: "Maximum number of asks analysed per report. Uses all asks in the selected period or the latest asks up to this limit, whichever is fewer. Larger reports need more model context and may cost more."
     ai_ask_ai_report_recipient_groups: "Groups that receive automatic weekly report PMs and can be included in manual report PMs. Reports include users’ questions. Leave empty to keep automatic reports on the dashboard only."
     discourse_ai_enabled: "Enable the discourse AI plugin."
-    enable_ai_bot_starred_conversations: "Allow users to star AI bot conversations and show them in a Starred sidebar section."
     ai_default_llm_model: "The default language model for AI features and agents that don't specify their own"
     ai_artifact_security: "The AI artifact system generates IFRAMEs with runnable code. Strict mode forces an extra click to run code. Lax mode runs code immediately. Hybrid mode allows user to supply data-ai-artifact-autorun to show right away. Disabled mode disables the artifact system."
     ai_artifact_authoring_allowed_groups: "Trusted groups that can create and revise AI artifacts on their own editable posts. With no groups selected, only admins can author directly. Artifact code can identify signed-in viewers and use artifact storage as them. This does not grant standalone sharing rights. Set {{setting:ai_artifact_security}} to strict to require a click for in-post previews."
@@ -1253,8 +1283,9 @@ en:
 
     ai_translation_enabled: "Enable the AI translation feature"
     ai_reviewable_action_suggestions_enabled: "Generate action suggestions for pending review queue items."
-    ai_reviewable_action_decision_model: "Send pending review items, including flagged private content, to this decision model for action suggestions. Leave blank to disable."
-    ai_reviewable_action_min_confidence: "Minimum confidence required to show a suggested review action, from 0 to 1."
+    ai_reviewable_action_decision_model: "The model receives pending items, including flagged private content. For replies, it may also receive public excerpts from the same topic. AI audit logs can retain these excerpts. Leave blank to disable."
+    ai_reviewable_action_min_confidence: "At 0.90, either verdict needs 90% confidence. A penalty must independently meet the same minimum."
+    ai_reviewable_action_custom_instructions: "For future scans. Example: Members often paste translated drafts. Fast typing alone is not spam."
     ai_dsa_classification_decision_model: "Choose the model used to suggest community rules and categories during DSA classification. Leave blank to disable suggestions."
     ai_translation_locale_detector_decision_model: "Decision model that detects the language of content before it is translated. Content in a language it cannot place confidently is left to the locale detector agent. Leave blank to detect every language with the agent."
     ai_translation_category_scope: "Choose which categories AI translation can use. Include and exclude options use {{setting:ai_translation_categories}}. Personal messages are controlled by {{setting:ai_translation_personal_messages}}."
@@ -1312,6 +1343,9 @@ en:
       flagged_by_nsfw: The AI plugin flagged this after classifying at least one of the attached images as NSFW.
 
   reports:
+    concept_activity:
+      title: "Concept activity"
+      description: "Which inferred concepts people viewed and posted about in the period, with post sentiment, neighbor concepts and top participants."
     sentiment_analysis:
       title: "Sentiment analysis"
       description: "This report provides sentiment analysis for posts, grouped by category, with positive, negative, and neutral scores for each post and category."
@@ -1406,6 +1440,25 @@ en:
       description: "Posts classified with the emotion surprise using the selected emotion classification backend."
 
   discourse_ai:
+    review_queue:
+      approve_user: "Approve user"
+      fast_typing_time: "Fast typing (%{seconds}s)"
+      reasons:
+        fast_typer: "Fast typing"
+        suspect_user: "Suspect profile"
+        auto_silence_regex: "First-post pattern"
+        watched_word: "Watched word"
+        email_spam: "Email spam header"
+        email_auth_res_enqueue: "Email authentication"
+        post_count: "First posts"
+        group: "Group approval"
+        new_topics_unless_allowed_groups: "New topic approval"
+        category: "Category approval"
+        staged: "Staged user"
+        must_approve_users: "Account approval"
+        invite_only: "Invite only"
+        contains_media: "Embedded media"
+        queued_by_staff: "Queued by staff"
     ask_ai_reports:
       no_model: "Configure a default AI language model before generating reports."
       no_asks: "There are no questions matching the report settings in this period."
@@ -1477,6 +1530,11 @@ en:
         edit_tag: "Update tag"
         find_category: "Find categories"
         get_category: "Get category settings"
+        get_source_version: "Get source version"
+        read_source: "Read source"
+        search_source: "Search source"
+        list_authoring_guides: "List authoring guides"
+        read_authoring_guide: "Read authoring guide"
         list_categories: "List categories"
         list_tags: "List tags"
         set_category_permissions: "Set category permissions"
@@ -1499,8 +1557,6 @@ en:
           name: "Nano Banana 2.1"
         image_generation_gemini_pro:
           name: "Nano Banana Pro"
-        image_generation_flux:
-          name: "FLUX 1.1 Pro"
         image_generation_flux2:
           name: "FLUX 2 Pro"
         empty_tool:
@@ -1861,6 +1917,7 @@ en:
       agents:
         forced_default_llm_required: "Select a default language model before requiring this agent to always use it."
         interactive_bot_required: "Choose an active interactive bot without staff permissions"
+        connected_bot_required: "The linked account must be an active interactive bot with no unmanaged staff roles"
         bot_already_connected: "This bot is already connected to an agent"
         api_key_description: "External AI agent: %{name}"
         bot_user_unsupported: "This agent is used internally by a feature and cannot have a bot user"
@@ -2042,21 +2099,29 @@ en:
           base_query:
             name: "Base Search Query"
             description: "Base query to use when searching. Examples: 'site:example.com' will only include results from example.com, before:2022-01-01 will only includes results from 2021 and earlier. This text is prepended to the search query."
+        categories:
+          read_private:
+            name: "Read private"
+            description: "Include categories the requester can see. The agent can use private results in shared conversations."
+        tags:
+          read_private:
+            name: "Read private"
+            description: "Include tags and topic counts from categories the requester can see. The agent can use private results in shared conversations."
         read:
           read_private:
             name: "Read Private"
-            description: "Allow access to all topics user has access to (by default only public topics are included)"
+            description: "Include topics the requester can see. The agent can use private results in shared conversations."
         read_post:
           read_private:
             name: "Read private"
-            description: "Allow access to posts the requesting user can see (by default only public posts are included)"
+            description: "Include posts the requester can see. The agent can use private results in shared conversations."
           max_invocations:
             name: "Maximum invocations"
             description: "Maximum number of times this tool can run during one agent turn; leave blank for no limit"
         search:
           search_private:
             name: "Search Private"
-            description: "Include all topics user has access to in search results (by default only public topics are included)"
+            description: "Search topics the requester can see. The agent can use private results in shared conversations."
           max_results:
             name: "Maximum number of results"
             description: "Maximum number of results to include in the search - if empty default rules will be used and count will be scaled depending on model used. Highest value is 100."
@@ -2153,6 +2218,11 @@ en:
         read_site_setting: "Read site setting"
         list_upcoming_changes: "List upcoming changes"
         list_mcp_activity: "List your AI agent activity"
+        discourse_source_version: "Get source version"
+        discourse_read_source: "Read source"
+        discourse_search_source: "Search source"
+        discourse_list_authoring_guides: "List authoring guides"
+        discourse_read_authoring_guide: "Read authoring guide"
         change_site_setting: "Change site setting"
         generate_appearance_change: "Building palettes"
         save_appearance_change: "Save appearance change"
@@ -2232,6 +2302,11 @@ en:
         read_site_setting: "Read the current value of a site setting"
         list_upcoming_changes: "List available upcoming changes and their rollout state"
         list_mcp_activity: "List the AI agents you connected over MCP and what they did recently"
+        discourse_source_version: "Report this site's Discourse version and Git revision"
+        discourse_read_source: "Read a source file in this site's Discourse checkout"
+        discourse_search_source: "Find text in this site's Discourse source files"
+        discourse_list_authoring_guides: "List the site's authoring skills and developer guides"
+        discourse_read_authoring_guide: "Read an authoring skill or developer guide"
         change_site_setting: "Change the value of a site setting"
         generate_appearance_change: "Build readable palettes and pick fonts from brand colors or a website"
         save_appearance_change: "Save palettes or a new theme without making them live"
@@ -2330,6 +2405,11 @@ en:
           one: "Found %{count} destination"
           other: "Found %{count} destinations"
         read_site_setting: "Reading site setting %{setting_name}"
+        discourse_source_version: "Checked the site's Discourse version"
+        discourse_read_source: "Read the source file %{path}"
+        discourse_search_source: "Searched the source for '%{query}'"
+        discourse_list_authoring_guides: "Listed the authoring guides"
+        discourse_read_authoring_guide: "Read the authoring guide %{path}"
         list_upcoming_changes: "Listing upcoming changes"
         list_mcp_activity:
           one: "Listing your AI agent activity from the last day"
@@ -2610,6 +2690,15 @@ en:
       list_mcp_activity:
         errors:
           not_allowed: "Only administrators can view AI agent activity."
+      get_source_version:
+        errors:
+          not_allowed: "Only administrators can check the site's source version."
+      source:
+        errors:
+          not_allowed: "Only administrators can read the site's source code."
+      authoring_guides:
+        errors:
+          not_allowed: "Only administrators can read the site's authoring guides."
       list_upcoming_changes:
         errors:
           not_allowed: "Only administrators can view upcoming changes."
@@ -2854,6 +2943,11 @@ en:
       delete_failed:
         one: "We couldn't delete this model because %{settings} is using it. Update the setting and try again."
         other: "We couldn't delete this model because %{settings} are using it. Update the settings and try again."
+      delete_site_default: "This is your site’s default model. Confirm that you want to clear the default and delete this model."
+      delete_site_default_in_use: "This is your site’s default model and it’s still needed. Choose another default model before deleting it."
+      delete_site_default_changed: "The site default model changed. Open the delete dialog again to review what will change."
+      delete_agent_update_failed: "We couldn't switch %{agent} to the site default model. %{errors}"
+      cannot_delete_builtin: "You can't delete a built-in model."
       cannot_edit_builtin: "You can't edit a built-in model."
 
     agents:
@@ -2917,6 +3011,11 @@ en:
         all_posts_translated: "All posts in this topic are already translated."
 
     concepts:
+      activity_report:
+        dashboard_label: "Concepts"
+        metrics:
+          views: "Views"
+          posts: "Posts"
       filter:
         description: "Filter topics by inferred concept"
         concepts_any: "Include topics matching any of these concepts"
@@ -3618,7 +3717,7 @@ en:
     events:
       name: "Events"
       title: "events"
-      description: "Where members can find and discuss upcoming events on a shared calendar."
+      description: "Schedule and host events with a shared calendar."
 
   user_api_key:
     scopes:
@@ -3680,6 +3779,7 @@ en:
     discourse_post_event_enabled: "Enables the Event features. Note: also needs {{setting:discourse_events_enabled}} to be enabled."
     displayed_invitees_limit: "Limits the numbers of invitees displayed on an event."
     display_post_event_date_on_topic_title: "Displays the date of the event after the topic title."
+    discourse_post_event_recurring_topic_mode: "Choose how recurring events use topics. Creating a new topic preserves the completed occurrence in its original topic. This setting applies to existing and newly established recurring events."
     use_local_event_date: "Use local date after topic title instead of relative time."
     discourse_post_event_allowed_on_groups: "Groups that are allowed to create events."
     discourse_post_event_allowed_custom_fields: "Allows to let each event to set the value of custom fields."
@@ -3708,7 +3808,6 @@ en:
     sidebar_show_upcoming_events: "Show upcoming events link in the sidebar under 'More'."
     calendar_first_day_of_week: "Set the first day of the week for calendar display. Options are Saturday, Sunday, or Monday."
     calendar_upcoming_events_default_category: "Category for new events created from the upcoming events calendar. If empty or the member cannot create topics in this category, uses {{setting:default_composer_category}}."
-    enable_events_category_type_setup: "Enables the Events category type option during category creation setup."
     enable_improved_event_reminders: "Lets members choose whether event reminders are sent as personal messages, notifications, or not at all."
     livestream_allowed_hosts: "Hosts that can be used as an event livestream."
     livestream_allowed_hosts_invalid: "These entries are not hosts: %{hosts}. Enter the host on its own (for example zoom.us), which allows every URL on it and its subdomains."
@@ -3840,6 +3939,7 @@ en:
           invalid_url: "URL must be a valid web address."
           invalid_recording_url: "Recording must be a valid web address."
           acting_user_not_allowed_to_create_event: "Current user is not allowed to create events."
+          acting_user_not_allowed_to_establish_recurring_topic: "You must be allowed to create topics in this category to establish a recurring event that creates new topics."
           acting_user_not_allowed_to_act_on_this_event: "Current user is not allowed to act on this event."
           invalid_allowed_groups: "Invalid allowed groups."
           invalid_hosts: "One or more hosts can't be added to this event."
@@ -4635,6 +4735,26 @@ en:
 
 --- # plugins/discourse-post-voting/config/locales/server.en.yml
 en:
+  system_messages:
+    flagged_voting_comment_removed:
+      title: "Flagged comment removed by staff"
+      subject_template: "Flagged comment removed by staff"
+      comment_reference: "your comment"
+      text_body_template: |
+        Hello,
+
+        This is an automated message from %{site_name} to let you know that %{comment_reference} was removed.
+
+        %{flag_reason}
+
+        This comment was flagged by the community and a staff member opted to remove it.
+
+        ``` markdown
+        %{flagged_post_raw_content}
+        ```
+
+        Please review our [community guidelines](%{base_url}/guidelines) for details.
+
   post:
     post_voting:
       errors:
@@ -4790,13 +4910,11 @@ en:
     discourse_reactions_like_icon: "Defines the icon used for the main reaction button. This should be a <a href='https://fontawesome.com/v6/search?o=r&m=free' target='_blank'>Font Awesome</a> icon name, not an emoji name."
     discourse_reactions_reaction_for_like: "Defines the reaction associated to the Like action. Historical Like records will not be changed if this setting changes, it is <strong>strongly recommended</strong> that this setting is never changed."
     discourse_reactions_enabled: "Enable the discourse-reactions plugin."
-    enable_new_post_reply_count_position: "Move the post reactions summary before the reply count in the post controls."
     discourse_reactions_enabled_reactions: "Defines a list of enabled reactions, any emoji is allowed here."
     discourse_reactions_desaturated_reaction_panel: "Reduces visual noise of reactions by displaying them desaturated until hover."
     discourse_reactions_excluded_from_like: "Reactions that do not count as a Like. Any reactions that are not on this list will count as a Like for badges, reporting, and other purposes."
     discourse_reactions_like_sync_enabled: "If this is enabled, historical reactions will have their matching Like records created, except those reactions defined in {{setting:discourse_reactions_excluded_from_like}}. This sync will happen daily in the background, and also when you change {{setting:discourse_reactions_excluded_from_like}} or enable this setting."
     discourse_reactions_allow_any_emoji: "If this is enabled, will add a button allowing users to select any emoji in the reactions picker. Members will be allowed to choose any emoji, including custom emoji, for reactions. To limit available reactions, use the {{setting:emoji_deny_list}} site setting."
-    enable_discourse_reactions_by_default: "Changes the default value for the {{setting:discourse_reactions_enabled}} setting from disabled to enabled when this upcoming change is enabled."
     errors:
       invalid_excluded_emoji: "You cannot exclude emojis that are not in 'discourse reactions enabled reactions' (except built-in default exclusions), and you cannot exclude the emoji used for 'discourse reactions reaction for like'."
   badges:
@@ -4848,7 +4966,7 @@ en:
     support:
       name: "Support"
       title: "support"
-      description: "Where members can ask questions and mark replies as solutions."
+      description: "Ask questions and mark replies as solutions."
 
   discourse_solved:
     category_type:
@@ -4888,7 +5006,6 @@ en:
     solved_add_schema_markup: "Add QAPage schema markup to HTML."
     enable_solved_tags: "Tags that will allow users to select solutions."
     prioritize_solved_topics_in_search: "Prioritize solved topics in search results."
-    enable_support_category_type_setup: "Enables the Support category type option during category creation setup."
     enable_solved_shared_issues: "Adds a “Me too” button to unsolved topics in support categories, letting members signal they’re experiencing the same issue and opt-in to notifications about the topic's solution."
     show_who_marked_solved: "Show who marked the topic as solved. This is indicated in the topic's first post, and the answer post in a tooltip."
 
@@ -4984,10 +5101,9 @@ en:
     ideas:
       name: "Ideas"
       title: "ideas"
-      description: "Where members can submit ideas and vote on the ones they want most."
+      description: "Collect ideas and let members vote for their favorites."
 
   site_settings:
-    enable_ideas_category_type_setup: "Enables the Ideas category type option during category creation setup."
     topic_voting_enabled: 'Allow users to vote on topics?'
     topic_voting_enable_vote_limits: 'Limit the number of votes per user based on trust level'
     topic_voting_tl0_vote_limit: 'How many active votes are TL0 users allowed?'
@@ -5449,7 +5565,7 @@ en:
   category_types:
     documentation:
       name: "Documentation"
-      description: "Organize documentation topics with a sidebar editor."
+      description: "Organize documentation using a custom sidebar index."
   reports:
     doc_categories_missing_topics:
       title: "Docs - Topics not indexed"

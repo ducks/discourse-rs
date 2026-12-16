@@ -11,14 +11,14 @@
       "path": "/auth/microsoft_office365/callback?code=good-code&state={{responses.0.headers.Location|state_param}}"
     }
   ],
-  "started_at": "2026-12-11T22:17:45.034808",
-  "transaction_started_at": "2026-12-11T22:17:44.32836",
+  "started_at": "2026-12-16T21:27:51.940555",
+  "transaction_started_at": "2026-12-16T21:27:51.159397",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to http://fixtures.localhost:8099/ms-login/common/oauth2/v2.0/authorize?client_id=ms-client&amp;display=page&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fmicrosoft_office365%2Fcallback&amp;response_type=code&amp;scope=openid%20email%20profile%20https%3A%2F%2Fgraph.microsoft.com%2FUser.Read&amp;state=6422ccfd03370fab64cf4468f55ecc049aefa7f4eeaf9dfd...",
+      "body": "Redirecting to http://fixtures.localhost:8099/ms-login/common/oauth2/v2.0/authorize?client_id=ms-client&amp;display=page&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fmicrosoft_office365%2Fcallback&amp;response_type=code&amp;scope=openid%20email%20profile%20https%3A%2F%2Fgraph.microsoft.com%2FUser.Read&amp;state=2fd7e7c74e357139384b55826259a25d6bf2b79adeb0017e...",
       "headers": {
-        "Location": "/ms-login/common/oauth2/v2.0/authorize?client_id=ms-client&display=page&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fmicrosoft_office365%2Fcallback&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fgraph.microsoft.com%2FUser.Read&state=6422ccfd03370fab64cf4468f55ecc049aefa7f4eeaf9dfd"
+        "Location": "/ms-login/common/oauth2/v2.0/authorize?client_id=ms-client&display=page&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fmicrosoft_office365%2Fcallback&response_type=code&scope=openid%20email%20profile%20https%3A%2F%2Fgraph.microsoft.com%2FUser.Read&state=2fd7e7c74e357139384b55826259a25d6bf2b79adeb0017e"
       }
     },
     {
@@ -48,9 +48,9 @@
             }
           },
           "user_id": 2,
-          "last_used": "2026-12-11T22:17:45.116383",
-          "created_at": "2026-12-11T22:17:45.117615",
-          "updated_at": "2026-12-11T22:17:45.117615",
+          "last_used": "2026-12-16T21:27:52.005578",
+          "created_at": "2026-12-16T21:27:52.006884",
+          "updated_at": "2026-12-16T21:27:52.006884",
           "credentials": {
             "token": "ms-token",
             "expires": false
@@ -71,10 +71,10 @@
           "action": "generate",
           "user_id": 2,
           "client_ip": "127.0.0.1",
-          "auth_token": "KtXSosKlAG0TzYypx2GMKrIyzws=",
-          "created_at": "2026-12-11T22:17:45.153063",
+          "auth_token": "Wu7QHP0yJu+ZIAiKxb/cE/vL+AI=",
+          "created_at": "2026-12-16T21:27:52.049748",
           "user_agent": null,
-          "user_auth_token_id": 1
+          "user_auth_token_id": 6
         }
       ],
       "deleted": [],
@@ -83,17 +83,17 @@
     "user_auth_tokens": {
       "inserted": [
         {
-          "id": 1,
+          "id": 6,
           "seen_at": null,
           "user_id": 2,
           "client_ip": "127.0.0.1",
-          "auth_token": "KtXSosKlAG0TzYypx2GMKrIyzws=",
-          "created_at": "2026-12-11T22:17:45.150309",
-          "rotated_at": "2026-12-11T22:17:45.149578",
-          "updated_at": "2026-12-11T22:17:45.150309",
+          "auth_token": "Wu7QHP0yJu+ZIAiKxb/cE/vL+AI=",
+          "created_at": "2026-12-16T21:27:52.046323",
+          "rotated_at": "2026-12-16T21:27:52.045241",
+          "updated_at": "2026-12-16T21:27:52.046323",
           "user_agent": null,
           "auth_token_seen": false,
-          "prev_auth_token": "KtXSosKlAG0TzYypx2GMKrIyzws=",
+          "prev_auth_token": "Wu7QHP0yJu+ZIAiKxb/cE/vL+AI=",
           "impersonated_user_id": null,
           "authenticated_with_oauth": true,
           "impersonation_expires_at": null
@@ -122,17 +122,17 @@
             "created_at": "2026-11-03T05:08:00.105147",
             "flag_level": 0,
             "ip_address": "172.17.0.1",
-            "updated_at": "2026-12-11T21:29:22.702864",
+            "updated_at": "2026-12-16T15:14:11.109763",
             "approved_at": null,
             "trust_level": 1,
-            "last_seen_at": "2026-12-11T21:29:38.58678",
+            "last_seen_at": "2026-12-16T15:15:53.681403",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-12-11T21:29:38.58678",
+            "first_seen_at": "2026-12-16T15:15:53.681403",
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-11T21:29:22.62749",
+            "last_posted_at": "2026-12-16T15:14:10.333759",
             "suspended_till": null,
             "username_lower": "user0",
             "interactive_bot": false,
@@ -163,17 +163,17 @@
             "created_at": "2026-11-03T05:08:00.105147",
             "flag_level": 0,
             "ip_address": "172.17.0.1",
-            "updated_at": "2026-12-11T22:17:45.138136",
+            "updated_at": "2026-12-16T21:27:52.029167",
             "approved_at": null,
             "trust_level": 1,
-            "last_seen_at": "2026-12-11T21:29:38.58678",
+            "last_seen_at": "2026-12-16T15:15:53.681403",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-12-11T21:29:38.58678",
+            "first_seen_at": "2026-12-16T15:15:53.681403",
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-11T21:29:22.62749",
+            "last_posted_at": "2026-12-16T15:14:10.333759",
             "suspended_till": null,
             "username_lower": "user0",
             "interactive_bot": false,
@@ -197,9 +197,10 @@
   "next_ids": {
     "user_associated_accounts": 1,
     "user_auth_token_logs": 1,
-    "user_auth_tokens": 1
+    "user_auth_tokens": 6
   },
   "settings": {
+    "allowed_internal_hosts": "fixtures.localhost",
     "auth_require_interaction": false,
     "microsoft_auth_client_id": "ms-client",
     "microsoft_auth_client_secret": "ms-secret",
@@ -231,8 +232,8 @@
     "Location"
   ],
   "recorded_from": {
-    "case": "d95a73ff43a23a7b5b1bfdb25c84b2c8ad1c5b421de7acc1a1cd6fdb02f51ae9",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "case": "d6576e518c9f12232825d6d4bad095aa54546c60d141557c6414c10396a0bfc3",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }
