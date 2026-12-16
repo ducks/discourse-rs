@@ -21,8 +21,9 @@ use crate::{AppError, AppState, Unsupported};
 
 /// `Admin::EmailTemplatesController.email_keys` (no restricted key is in
 /// the list, and no plugin on the reference adds any).
-pub const EMAIL_KEYS: [&str; 124] = [
+pub const EMAIL_KEYS: [&str; 125] = [
     "admin_confirmation_mailer",
+    "bot_admin_confirmation_mailer",
     "custom_invite_forum_mailer",
     "custom_invite_mailer",
     "download_backup_mailer",

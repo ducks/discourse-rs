@@ -848,56 +848,40 @@ async fn google_drive<F: Fetch>(e: &mut Embed<'_>, fetch: &mut F) -> Result<Opti
     Ok(Some(layout("googledrive", GOOGLE_DRIVE, &data)))
 }
 
-/// InstagramOnebox#data
-async fn instagram_data<F: Fetch>(e: &mut Embed<'_>, fetch: &mut F) -> Result<Value, Fail> {
-    static CLEAN: LazyLock<regex::Regex> = LazyLock::new(|| {
-        regex::Regex::new(r"(?m)^https?://(?:www\.)?(?:instagram\.com|instagr\.am)/?(?:.*)/(?:p|tv)/[a-zA-Z\d_-]+")
-            .unwrap()
-    });
-    let o = e.oembed(fetch).await?;
-    if o.data.is_empty() {
-        return Err(Fail::Raised(
-            "No oEmbed data found. Ensure 'facebook_app_access_token' is valid".into(),
-        ));
+/// InstagramOnebox#embeddable?: its oEmbed has data (a response that
+/// isn't JSON counts as none).
+async fn instagram_embeddable<F: Fetch>(e: &mut Embed<'_>, fetch: &mut F) -> Result<bool, Fail> {
+    match e.oembed(fetch).await {
+        Ok(o) => Ok(!o.data.is_empty()),
+        Err(Fail::Raised(m)) if m.starts_with("MultiJson::ParseError") => Ok(false),
+        Err(f) => Err(f),
     }
-    let clean = CLEAN
-        .find(&e.url)
-        .map(|m| m.as_str().to_string())
-        .ok_or_else(|| nil_raised("clean_url"))?;
-    let author = rs(&o.value("author_name")?)?;
-    let title = o.value("title")?;
-    Ok(json!({
-        "link": clean.replace(&format!("/{author}/"), "/") + "/embed",
-        "title": format!("@{author}"),
-        "image": o.value("thumbnail_url")?,
-        "image_width": o.data.get("thumbnail_width").cloned().unwrap_or(Value::Null),
-        "image_height": o.data.get("thumbnail_height").cloned().unwrap_or(Value::Null),
-        "description": match title {
-            Value::String(t) => json!(helpers_truncate(&t, 250)),
-            v => v,
-        },
-    }))
 }
 
+/// InstagramOnebox#to_html: Instagram no longer reports media dimensions,
+/// so the embed is a fixed 540 by 883.
 async fn instagram_html<F: Fetch>(
     e: &mut Embed<'_>,
     fetch: &mut F,
 ) -> Result<Option<String>, Fail> {
-    let data = instagram_data(e, fetch).await?;
-    let height = match &data["image_height"] {
-        Value::Null => 0,
-        Value::Number(n) => n
-            .as_i64()
-            .ok_or(Unsupported("instagram heights that aren't integers"))?,
-        Value::String(s) => crate::ruby::to_i(s),
-        _ => return Err(Unsupported("instagram heights that aren't integers").into()),
-    };
+    if !instagram_embeddable(e, fetch).await? {
+        return Err(Unsupported("Instagram posts without oEmbed data (the generic onebox)").into());
+    }
     Ok(Some(format!(
-        "          <iframe\n            src=\"{}\"\n            width=\"{}\"\n            height=\"{}\"\n            frameborder=\"0\"\n          ></iframe>\n",
-        rs(&data["link"])?,
-        rs(&data["image_width"])?,
-        height + 98
+        "          <iframe\n            src=\"{}/embed\"\n            width=\"540\"\n            height=\"883\"\n            frameborder=\"0\"\n          ></iframe>\n",
+        instagram_clean(&e.url)?
     )))
+}
+
+/// InstagramOnebox#placeholder_html
+async fn instagram_placeholder<F: Fetch>(
+    e: &mut Embed<'_>,
+    fetch: &mut F,
+) -> Result<Option<String>, Fail> {
+    if !instagram_embeddable(e, fetch).await? {
+        return Err(Unsupported("Instagram posts without oEmbed data (the generic onebox)").into());
+    }
+    Ok(Some(placeholder("image")))
 }
 
 /// DiscourseTopicOnebox#data
@@ -1672,7 +1656,8 @@ pub async fn preview<F: Fetch>(
         }
         "InstagramOnebox" => {
             let h = instagram_html(e, fetch).await;
-            rendered(h, Ok(Some(placeholder("image"))))
+            let p = instagram_placeholder(e, fetch).await;
+            rendered(h, p)
         }
         "DiscourseTopicOnebox" => {
             let data = discourse_topic_data(e, fetch).await;
@@ -1715,14 +1700,16 @@ pub async fn preview<F: Fetch>(
     }
 }
 
+/// InstagramOnebox#clean_url: the post's type and id from PATH_REGEX.
 fn instagram_clean(url: &str) -> Result<String, Fail> {
-    static CLEAN: LazyLock<regex::Regex> = LazyLock::new(|| {
-        regex::Regex::new(r"(?m)^https?://(?:www\.)?(?:instagram\.com|instagr\.am)/?(?:.*)/(?:p|tv)/[a-zA-Z\d_-]+")
-            .unwrap()
+    static PATH: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(r"^/(?:[\w\-.]+/)?(p|tv|reel)/([a-zA-Z\d_-]+)/?(?:\?.*)?$").unwrap()
     });
-    CLEAN
-        .find(url)
-        .map(|m| m.as_str().to_string())
+    let path = url::Url::parse(url)
+        .map(|u| u.path().to_string())
+        .map_err(|_| nil_raised("uri"))?;
+    PATH.captures(&path)
+        .map(|c| format!("https://www.instagram.com/{}/{}", &c[1], &c[2]))
         .ok_or_else(|| nil_raised("clean_url"))
 }
 
