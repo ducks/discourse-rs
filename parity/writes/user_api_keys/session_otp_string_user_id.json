@@ -1,0 +1,43 @@
+{
+  "name": "session_otp_string_user_id",
+  "user": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/session/otp/0123456789abcdef0123456789abcdef",
+      "headers": {
+        "Accept": "text/html"
+      }
+    }
+  ],
+  "started_at": "2026-12-15T18:44:44.609827",
+  "transaction_started_at": "2026-12-15T18:44:30.130255",
+  "responses": [
+    {
+      "status": 200,
+      "body": "Missing, invalid or expired token."
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE user_passwords SET password_salt = 'f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0' WHERE user_id = 3"
+  ],
+  "redis": {
+    "otp_0123456789abcdef0123456789abcdef": "{\"user_id\":\"3\",\"password_salt\":\"f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0\"}"
+  },
+  "keep_headers": [
+    "Location"
+  ],
+  "extract": [
+    "class=\"alert alert-error\">([^<]*)<",
+    "<span>(Logging in as [^<]*)</span>",
+    "<input type=\"submit\" name=\"commit\" value=\"([^\"]*)\""
+  ],
+  "recorded_from": {
+    "case": "0a20795649a109314f2ea51267a7b681a34f10ec1c23c4066b9a87c6fde57f50",
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+  }
+}

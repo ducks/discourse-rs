@@ -3536,6 +3536,26 @@ async fn user_api_key_authorization_and_one_time_password() {
     let key = payload["key"].as_str().unwrap().to_string();
     let otp = decrypt_with_case_key(&params["oneTimePassword"]);
 
+    // `otp_<token>` holds User#one_time_password_payload for 10 minutes.
+    let (stored, ttl): (String, f64) = sqlx::query_as(
+        "SELECT value, extract(epoch FROM expires_at - clock_timestamp())::float8 \
+         FROM discourse_rs.cached_values WHERE key = $1",
+    )
+    .bind(format!("otp_{otp}"))
+    .fetch_one(&db.pool)
+    .await
+    .unwrap();
+    let salt: Option<String> =
+        sqlx::query_scalar("SELECT password_salt FROM user_passwords WHERE user_id = 3")
+            .fetch_one(&db.pool)
+            .await
+            .unwrap();
+    assert_eq!(
+        stored,
+        serde_json::json!({"user_id": 3, "password_salt": salt}).to_string()
+    );
+    assert!((590.0..=600.0).contains(&ttl), "{ttl}");
+
     // The key reads as its member.
     let mut app = Client::new(app_state.clone());
     let reply = app
@@ -3571,6 +3591,94 @@ async fn user_api_key_authorization_and_one_time_password() {
     let mut again = Client::new(app_state);
     let reply = again.get(&format!("/session/otp/{otp}")).await;
     assert!(reply.body.contains("alert-error"), "{}", reply.body);
+}
+
+/// `otp_<token>` read as Rails reads it: JSON naming the user by id and
+/// bound to the password salt. A bare username (the old shape) or a salt
+/// from before a password change is an invalid token, and logs no one in.
+#[tokio::test]
+async fn one_time_password_token_shapes() {
+    let db = TestDb::new().await;
+    let app_state = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    let salt: Option<String> =
+        sqlx::query_scalar("SELECT password_salt FROM user_passwords WHERE user_id = 3")
+            .fetch_one(&db.pool)
+            .await
+            .unwrap();
+    let seed = |token: &'static str, value: String| {
+        let pool = db.pool.clone();
+        async move {
+            let mut conn = pool.acquire().await.unwrap();
+            discourse_rs::owned_schema::cached_setex(
+                &mut conn,
+                &format!("otp_{token}"),
+                600,
+                &value,
+            )
+            .await
+            .unwrap();
+        }
+    };
+    let rails_shape = serde_json::json!({"user_id": 3, "password_salt": salt}).to_string();
+
+    async fn refused(app_state: &discourse_rs::AppState, token: &str) {
+        let mut browser = Client::new(app_state.clone());
+        let reply = browser.get(&format!("/session/otp/{token}")).await;
+        assert_eq!(reply.status, StatusCode::OK);
+        assert!(reply.body.contains("alert-error"), "{}", reply.body);
+        assert!(!reply.body.contains("Logging in as"), "{}", reply.body);
+        browser.fetch_csrf().await;
+        let reply = browser
+            .send(
+                Method::POST,
+                &format!("/session/otp/{token}"),
+                &[],
+                "commit=1",
+            )
+            .await;
+        assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+        assert!(reply.body.contains("alert-error"), "{}", reply.body);
+        assert!(!reply.set_cookies().iter().any(|c| c.starts_with("_t=")));
+    }
+
+    // The plain-username value an older port wrote.
+    seed("aa01", "user1".into()).await;
+    refused(&app_state, "aa01").await;
+    // A string id fails Ruby's ==.
+    seed(
+        "aa02",
+        serde_json::json!({"user_id": "3", "password_salt": salt}).to_string(),
+    )
+    .await;
+    refused(&app_state, "aa02").await;
+
+    // The Rails shape logs in, once.
+    seed("aa03", rails_shape.clone()).await;
+    let mut browser = Client::new(app_state.clone());
+    let reply = browser.get("/session/otp/aa03").await;
+    assert!(reply.body.contains("Logging in as user1"), "{}", reply.body);
+    browser.fetch_csrf().await;
+    let reply = browser
+        .send(Method::POST, "/session/otp/aa03", &[], "commit=1")
+        .await;
+    assert_eq!(reply.status, StatusCode::FOUND, "{}", reply.body);
+    assert!(reply.set_cookies().iter().any(|c| c.starts_with("_t=")));
+    let reply = browser.get("/session/current.json").await;
+    assert_eq!(reply.json()["current_user"]["username"], "user1");
+    let left: Option<String> =
+        sqlx::query_scalar("SELECT value FROM discourse_rs.cached_values WHERE key = 'otp_aa03'")
+            .fetch_optional(&db.pool)
+            .await
+            .unwrap();
+    assert_eq!(left, None);
+
+    // A password change since the token was issued invalidates it.
+    seed("aa04", rails_shape).await;
+    sqlx::query("UPDATE user_passwords SET password_salt = 'changed' WHERE user_id = 3")
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    refused(&app_state, "aa04").await;
 }
 
 /// The device flow through the activation page's HTML: the request link
