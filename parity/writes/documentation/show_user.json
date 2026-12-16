@@ -1,0 +1,287 @@
+{
+  "name": "show_user",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/c/4/show.json"
+    }
+  ],
+  "started_at": "2026-12-15T20:06:26.976391",
+  "transaction_started_at": "2026-12-15T20:06:25.843698",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "category": {
+          "id": 4,
+          "name": "General",
+          "color": "25AAE2",
+          "text_color": "FFFFFF",
+          "style_type": "emoji",
+          "icon": null,
+          "emoji": "blue_book",
+          "slug": "general",
+          "topic_count": 3,
+          "post_count": 7,
+          "position": 3,
+          "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+          "description_text": "Create topics here that don’t fit into any other existing category.",
+          "description_excerpt": "Create topics here that don’t fit into any other existing category.",
+          "topic_url": "/t/about-the-general-category/3",
+          "read_restricted": false,
+          "permission": 1,
+          "notification_level": 1,
+          "topic_template": null,
+          "topic_title_placeholder": null,
+          "has_children": null,
+          "subcategory_count": null,
+          "sort_order": null,
+          "sort_ascending": null,
+          "show_subcategory_list": false,
+          "num_featured_topics": 3,
+          "default_view": null,
+          "subcategory_list_style": "rows_with_featured_topics",
+          "default_top_period": "all",
+          "default_list_filter": "all",
+          "minimum_required_tags": 0,
+          "navigate_to_first_post_after_read": false,
+          "custom_fields": {
+            "has_chat_enabled": true,
+            "doc_categories_documentation": true
+          },
+          "allow_global_tags": false,
+          "read_only_banner": null,
+          "form_template_ids": [],
+          "required_tag_groups": [],
+          "category_types": {
+            "discussion": {
+              "id": "discussion",
+              "name": "Discussion",
+              "title": "discussion",
+              "description": "A standard category with all the essentials for conversation.",
+              "icon": "memo",
+              "svg_icon": "comment",
+              "available": true,
+              "visible": true,
+              "configuration_schema": {}
+            },
+            "documentation": {
+              "id": "documentation",
+              "name": "Documentation",
+              "title": "Documentation",
+              "description": "Organize documentation topics with a sidebar editor.",
+              "icon": "book",
+              "svg_icon": "book",
+              "available": true,
+              "visible": true,
+              "configuration_schema": {
+                "general_category_settings": [],
+                "site_settings": [],
+                "category_settings": [
+                  {
+                    "key": "doc_initial_index",
+                    "default": null,
+                    "type": "json",
+                    "label": "Initial sidebar sections",
+                    "subtype": null,
+                    "choices": null,
+                    "description": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  },
+                  {
+                    "key": "doc_include_topics",
+                    "default": false,
+                    "type": "bool",
+                    "label": "Include existing topics",
+                    "subtype": null,
+                    "choices": null,
+                    "description": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  }
+                ],
+                "category_custom_fields": [
+                  {
+                    "key": "doc_categories_documentation",
+                    "default": true,
+                    "type": "bool",
+                    "subtype": null,
+                    "label": "Documentation",
+                    "description": null,
+                    "choices": null,
+                    "required": null,
+                    "show_on_create": false,
+                    "show_on_edit": false
+                  }
+                ],
+                "site_texts": []
+              },
+              "required_plugin": "Documentation",
+              "can_enable_plugin": true
+            }
+          },
+          "locale": null,
+          "allowed_tag_groups": [],
+          "auto_close_hours": null,
+          "auto_close_based_on_last_post": false,
+          "mailinglist_mirror": false,
+          "all_topics_wiki": false,
+          "allow_unlimited_owner_edits_on_first_post": false,
+          "allow_badges": true,
+          "topic_featured_link_allowed": true,
+          "search_priority": 0,
+          "topic_posting_review_group_ids": [],
+          "reply_posting_review_group_ids": [],
+          "default_slow_mode_seconds": null,
+          "has_chat_channels": false,
+          "doc_index_topic_id": -1,
+          "doc_index_sections": null,
+          "doc_category_index": [
+            {
+              "id": 1,
+              "text": "",
+              "links": [
+                {
+                  "text": "Parity fixture: replies and posters",
+                  "href": "/t/parity-fixture-replies-and-posters/35",
+                  "topic_id": 35,
+                  "topic_title": "Parity fixture: replies and posters",
+                  "custom_title": false
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "text": "Guides",
+              "items": [
+                {
+                  "text": "Welcome!",
+                  "href": "/t/welcome-to-discourse/5",
+                  "topic_id": 5,
+                  "topic_title": "Welcome to Discourse! :wave:",
+                  "custom_title": true,
+                  "type": "link"
+                },
+                {
+                  "text": "Example",
+                  "href": "https://example.com/docs",
+                  "type": "link"
+                },
+                {
+                  "id": 3,
+                  "text": "Advanced",
+                  "type": "section",
+                  "links": [
+                    {
+                      "text": "Parity fixture: liked and archived",
+                      "href": "/t/parity-fixture-liked-and-archived/41",
+                      "topic_id": 41,
+                      "topic_title": "Parity fixture: liked and archived",
+                      "custom_title": false
+                    }
+                  ]
+                },
+                {
+                  "text": "By href",
+                  "href": "/t/about-the-general-category/3",
+                  "type": "link"
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "text": "Planned",
+              "links": []
+            },
+            {
+              "id": 6,
+              "text": "Auto",
+              "links": [
+                {
+                  "text": "Parity fixture: pinned and closed",
+                  "href": "/t/parity-fixture-pinned-and-closed/37",
+                  "topic_id": 37,
+                  "topic_title": "Parity fixture: pinned and closed",
+                  "custom_title": false
+                }
+              ]
+            }
+          ],
+          "doc_sidebar_placement_enabled": true,
+          "doc_index_section_limit_reached": false,
+          "uploaded_logo": null,
+          "uploaded_logo_dark": null,
+          "uploaded_background": null,
+          "uploaded_background_dark": null,
+          "category_localizations": []
+        }
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "RXZ7sxAW5tzUqAkCjtkcpsBo1g4=",
+            "created_at": "2026-12-15T20:06:26.204944",
+            "rotated_at": "2026-12-15T20:06:26.204135",
+            "updated_at": "2026-12-15T20:06:26.204944",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "RXZ7sxAW5tzUqAkCjtkcpsBo1g4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-15T20:06:26.985822",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "RXZ7sxAW5tzUqAkCjtkcpsBo1g4=",
+            "created_at": "2026-12-15T20:06:26.204944",
+            "rotated_at": "2026-12-15T20:06:26.204135",
+            "updated_at": "2026-12-15T20:06:26.204944",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "RXZ7sxAW5tzUqAkCjtkcpsBo1g4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "documentation_enabled": true,
+    "documentation_index_editor": true
+  },
+  "setup": [
+    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'doc_categories_documentation', 't', now(), now())",
+    "INSERT INTO doc_categories_indexes (id, category_id, index_topic_id, created_at, updated_at) VALUES (1, 4, -1, '2026-12-01 00:00:00', '2026-12-01 00:00:00')",
+    "INSERT INTO doc_categories_sidebar_sections (id, index_id, title, position, created_at, updated_at, auto_index, parent_section_id) VALUES (1, 1, '', 0, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (2, 1, 'Guides', 1, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (3, 1, 'Advanced', 2, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, 2), (4, 1, 'Hidden only', 2, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (5, 1, 'Planned', 3, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false, NULL), (6, 1, 'Auto', 4, '2026-12-01 00:00:00', '2026-12-01 00:00:00', true, NULL)",
+    "INSERT INTO doc_categories_sidebar_links (id, sidebar_section_id, title, href, position, topic_id, created_at, updated_at, auto_indexed) VALUES (1, 1, NULL, '/t/parity-fixture-replies-and-posters/35', 0, 35, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (2, 2, 'Welcome!', '/t/welcome-to-discourse/5', 0, 5, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (3, 2, 'Example', 'https://example.com/docs', 1, NULL, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (4, 3, NULL, '/t/parity-fixture-liked-and-archived/41', 0, 41, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (5, 4, NULL, '/t/parity-fixture-unlisted-topic/39', 0, 39, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (6, 2, 'By href', '/t/about-the-general-category/3', 3, NULL, '2026-12-01 00:00:00', '2026-12-01 00:00:00', false), (7, 6, NULL, '/t/parity-fixture-pinned-and-closed/37', 0, 37, '2026-12-01 00:00:00', '2026-12-01 00:00:00', true)",
+    "SELECT setval('doc_categories_indexes_id_seq', 1)",
+    "SELECT setval('doc_categories_sidebar_sections_id_seq', 6)",
+    "SELECT setval('doc_categories_sidebar_links_id_seq', 7)"
+  ],
+  "recorded_from": {
+    "case": "de54fbd0e9fd20448a719bfd308f219acee06e8d544db1ce402df7fc18e33303",
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+  }
+}

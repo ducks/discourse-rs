@@ -97,9 +97,18 @@
     return out;
   }
 
+  // The documentation plugin's registerCategorySaveProperty values, from its
+  // tab (doc-index-editor.js) when the page has one.
+  function withDocIndex(out) {
+    if (Discourse.docIndexEditor) {
+      Object.assign(out, Discourse.docIndexEditor.payload());
+    }
+    return out;
+  }
+
   function payload(form, d) {
     var parent = value(form, "parent_category_id");
-    return {
+    return withDocIndex({
       custom_fields: customFields(form, d),
       name: value(form, "name"),
       slug: value(form, "slug"),
@@ -129,7 +138,7 @@
       emoji: text(form, "emoji"),
       icon: text(form, "icon"),
       category_types: categoryTypes(form),
-    };
+    });
   }
 
   function showErrors(form, errors) {
@@ -169,6 +178,11 @@
     event.preventDefault();
     var d = data();
     var url = d.id ? base() + "/categories/" + d.id + ".json" : base() + "/categories.json";
+    var docErrors = Discourse.docIndexEditor ? Discourse.docIndexEditor.errors() : [];
+    if (docErrors.length) {
+      showErrors(form, docErrors);
+      return;
+    }
     var button = form.querySelector("#save-category");
     button.disabled = true;
     request(d.id ? "PUT" : "POST", url, payload(form, d))
@@ -187,7 +201,11 @@
           window.location.href = base() + "/c/" + slug + "/" + category.id;
           return;
         }
-        if (parent || slug !== (d.url || "").split("/").slice(-2)[0]) {
+        if (
+          parent ||
+          slug !== (d.url || "").split("/").slice(-2)[0] ||
+          (Discourse.docIndexEditor && Discourse.docIndexEditor.changed())
+        ) {
           window.location.reload();
           return;
         }

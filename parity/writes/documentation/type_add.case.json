@@ -1,0 +1,20 @@
+{
+  "user": "admin",
+  "settings": {
+    "documentation_enabled": true,
+    "documentation_index_editor": true,
+    "enable_simplified_category_creation": true
+  },
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/categories/4.json",
+      "params": {
+        "category_types": [
+          "discussion",
+          "documentation"
+        ]
+      }
+    }
+  ]
+}

@@ -796,6 +796,15 @@ pub async fn serialize(
             },
         );
     }
+    // documentation: BasicCategorySerializer's keys, then
+    // CategorySerializer's.
+    let doc_urls = crate::plugins::documentation::UrlCx::new(cx.config, s)?;
+    if let Some(doc) =
+        crate::plugins::documentation::category_state(conn, s, &doc_urls, i64::from(id)).await?
+    {
+        doc.basic_keys(&mut out);
+        doc.category_keys(guardian.is_admin(), &mut out);
+    }
     let localizations: Vec<(i64, String, String, Option<String>)> = sqlx::query_as(
         "SELECT id::bigint, locale, name, description FROM category_localizations \
          WHERE category_id = $1 ORDER BY id",

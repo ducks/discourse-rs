@@ -1,0 +1,37 @@
+{
+  "user": "admin",
+  "settings": {
+    "documentation_enabled": true,
+    "documentation_index_editor": true,
+    "enable_simplified_category_creation": true
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/categories.json",
+      "params": {
+        "name": "Docs",
+        "color": "0088CC",
+        "text_color": "FFFFFF",
+        "category_type": "documentation",
+        "category_types": [
+          "documentation"
+        ],
+        "category_type_settings": {
+          "doc_initial_index": [
+            {
+              "title": "Start here",
+              "links": [
+                {
+                  "title": "Welcome",
+                  "href": "/t/welcome-to-discourse/5",
+                  "topic_id": 5
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

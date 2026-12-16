@@ -71,6 +71,9 @@ pub enum Filter {
     Unsolved,
     /// discourse-topic-voting's `min_vote_count:`
     MinVoteCount,
+    /// documentation's `in:docs`: the documentation categories and their
+    /// subcategories.
+    InDocs,
 }
 
 /// The plugin a filter or order comes from, on when its setting is.
@@ -199,6 +202,8 @@ const FILTERS: &[(Filter, Plugin, &str)] = &[
         Plugin::TopicVoting,
         r"^min_vote_count:([0-9]+)$",
     ),
+    // Registered whether or not the plugin is enabled; its block checks.
+    (Filter::InDocs, Plugin::Core, r"in:docs"),
 ];
 
 /// A keyword of the chain after the filters, tested on the raw word.

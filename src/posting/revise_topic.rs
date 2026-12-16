@@ -979,6 +979,7 @@ pub async fn finish(
     if revised.diff.iter().any(|(k, _)| *k == "category_id") {
         crate::plugins::topic_category_revised(&mut *conn, s, topic_id).await?;
     }
+    crate::plugins::post_edited(&mut *conn, s, topic_id, 1, false, &revised.diff).await?;
     // ... and to discourse-narrative-bot: the first post's author's edit.
     crate::plugins::narrative_bot::post_edited(&mut *conn, s, post.id).await?;
     if p.editor_id != -1 {

@@ -25,6 +25,7 @@ pub mod cakeday;
 pub mod captcha;
 pub mod chat;
 pub mod checklist;
+pub mod documentation;
 pub mod footnote;
 pub mod gamification;
 pub mod graphviz;
@@ -233,6 +234,27 @@ pub async fn topic_status_updated(
     if topic_voting::enabled(settings)? {
         topic_voting::lifecycle::topic_status_updated(conn, topic_id, status, enabled).await?;
     }
+    // documentation: a listed or unlisted topic's auto-indexed links.
+    if status == "visible" {
+        let category_id: Option<i32> =
+            sqlx::query_scalar("SELECT category_id FROM topics WHERE id = $1")
+                .bind(topic_id)
+                .fetch_optional(&mut *conn)
+                .await?
+                .flatten();
+        let result = if enabled {
+            documentation::auto_index::topic_added(
+                conn,
+                settings,
+                i64::from(topic_id),
+                category_id.map(i64::from),
+            )
+            .await
+        } else {
+            documentation::auto_index::topic_removed(conn, settings, i64::from(topic_id)).await
+        };
+        result?;
+    }
     Ok(())
 }
 
@@ -247,6 +269,31 @@ pub async fn topic_category_revised(
         topic_voting::lifecycle::topic_category_changed(conn, topic_id).await?;
     }
     Ok(())
+}
+
+/// DiscourseEvent `:post_edited`, to the documentation plugin: whether the
+/// post's cooked changed, and the topic diff's category_id change.
+pub async fn post_edited(
+    conn: &mut sqlx::PgConnection,
+    settings: &SiteSettings,
+    topic_id: i32,
+    post_number: i32,
+    cooked_changed: bool,
+    topic_diff: &[(&str, [serde_json::Value; 2])],
+) -> Result<(), crate::AppError> {
+    let category_change = topic_diff
+        .iter()
+        .find(|(k, _)| *k == "category_id")
+        .map(|(_, [old, new])| (old.as_i64(), new.as_i64()));
+    documentation::refresh::post_edited(
+        conn,
+        settings,
+        i64::from(topic_id),
+        post_number,
+        cooked_changed,
+        category_change,
+    )
+    .await
 }
 
 /// DiscourseEvent `:topic_trashed` (Topic#trash! on a topic not yet
@@ -412,6 +459,7 @@ pub const STARTED: &[&str] = &[
     "discourse-templates",
     "discourse-topic-voting",
     "discourse-user-notes",
+    "documentation",
     "footnote",
     "poll",
     "spoiler-alert",

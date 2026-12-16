@@ -233,6 +233,11 @@ fn handler<'a>(
         "download_avatar_from_url" => {
             Box::pin(async move { download_avatar_from_url(state, &job.args).await })
         }
+        name if crate::plugins::documentation::refresh::JOBS.contains(&name) => {
+            Box::pin(async move {
+                crate::plugins::documentation::refresh::run_job(state, name, &job.args).await
+            })
+        }
         name if crate::plugins::gamification::jobs::REGULAR.contains(&name) => {
             Box::pin(async move {
                 crate::plugins::gamification::jobs::run(state, name, &job.args).await
