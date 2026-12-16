@@ -46,7 +46,7 @@
 #      cases that raised, files changed.
 #
 # Before running it, the reference agent (by hand; the last one was
-# rs-parity-20261211, see parity/environment):
+# rs-parity-20261216, see parity/environment):
 #
 #   1. Stop the previous reference agent: the recordings' DISCOURSE_PORT is
 #      host port 3042 and only one agent can hold it. Keep it until the
@@ -81,7 +81,11 @@
 # Then run this with the agent's commit as --ref (the default origin/main
 # has usually moved on by then; the check says how far). Afterwards: `make
 # db-test`, run the suites, and for each new difference port the Rails
-# change or mark the case not_yet with its commit.
+# change or mark the case not_yet with its commit. Write cases recorded
+# again after this run need `DELETE FROM search_logs` in the agent first:
+# the goldens leave search logs, and reset-reference keeps that table
+# (a user merge then recorded their user_id moving). Record them one area
+# per run, as this does: some state outlives a case within a run.
 set -uo pipefail
 
 RECORDERS=(

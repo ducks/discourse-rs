@@ -440,6 +440,15 @@ end
 cases = JSON.parse(File.read(cases_file))
 pool = ActiveRecord::Base.connection_pool
 
+# UserHistory.admin_only_action_ids is memoized for the process with the
+# moderators_* settings of its first call, as a running site has it from
+# the settings it booted with. Fill it now, from the seed's: otherwise the
+# first case that logs a staff action fixes it with its own settings for
+# the rest of the run (documentation/category_update_moderator's
+# moderators_manage_categories made change_category_settings moderator
+# visible for every later case of its area).
+UserHistory.admin_only_action_ids
+
 # DB.after_commit defers to the open transaction, and the pinned one never
 # commits, so callbacks like Topic.reset_highest would never run. Discourse's
 # test environment compares against its test transaction instead
@@ -521,6 +530,22 @@ module RecordRemoteOAuthHosts
   end
 end
 OAuth::Consumer.prepend(RecordRemoteOAuthHosts)
+# What reaches a provider through FinalDestination::HTTP.get_response, as
+# Apple's JWKS does since Discourse 2ae8b007726 (it was Faraday).
+module RecordRemoteFinalDestinationHosts
+  def get_response(uri_or_host, *args, **kwargs, &block)
+    if uri_or_host.is_a?(URI::Generic)
+      s = uri_or_host.to_s
+      REMOTE_HOSTS.each do |from, to|
+        next unless s.start_with?(from)
+        uri_or_host = URI.parse("http://fixtures.localhost:8099#{to}#{s.delete_prefix(from)}")
+        break
+      end
+    end
+    super
+  end
+end
+FinalDestination::HTTP.singleton_class.prepend(RecordRemoteFinalDestinationHosts)
 
 cases.each do |c|
   ENQUEUED.clear
