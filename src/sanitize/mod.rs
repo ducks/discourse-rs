@@ -10,7 +10,7 @@
 
 pub mod config;
 pub mod css;
-mod dom;
+pub mod dom;
 mod onebox;
 mod relaxed_properties;
 mod transformers;

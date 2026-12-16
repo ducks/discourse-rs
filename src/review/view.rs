@@ -459,10 +459,6 @@ fn strings(p: &Page) -> Value {
         "mentions_not_notified": t(cx, "review.notes.mentions_not_notified.other"),
         "editing_post": t(cx, "review.editing_post"),
         "category_choose": t(cx, "category.choose").replace("&hellip;", "…"),
-        "raw_email_title": t(cx, "raw_email.title"),
-        "raw_email_not_available": t(cx, "raw_email.not_available"),
-        "raw_email_raw_button": t(cx, "post.raw_email.displays.raw.button"),
-        "raw_email_raw_title": t(cx, "post.raw_email.displays.raw.title"),
     })
 }
 

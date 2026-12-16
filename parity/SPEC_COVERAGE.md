@@ -47,6 +47,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | PostsController#recover | 1 | 2 | 0 | 1 |
 | PostsController#revisions (and #latest_revision) | 2 | 14 | 6 | 9 |
 | PostsController#markdown_num | 2 | 3 | 0 | 6 |
+| PostsController#raw_email, #raw_email_preview | 12 | 0 | 0 | 0 |
 | TopicsController#status | 14 | 4 | 0 | 11 |
 | TopicsController#destroy | 5 | 1 | 0 | 6 |
 | TopicsController#timings | 5 | 1 | 1 | 0 |
@@ -134,7 +135,7 @@ Scenarios per action (an `it` marked (xN) counts N).
 | PresenceController#get | 2 | 0 | 1 | 0 |
 | Quotes (QuotedPost, PostAlerter, CookedPostProcessor) | 12 | 21 | 1 | 0 |
 | PostAlerter (links, mentions, the job's options) | 36 | 12 | 2 | 13 |
-| **All (93 sections)** | **926** | **381** | **264** | **345** |
+| **All (94 sections)** | **938** | **381** | **264** | **345** |
 
 ## Cases added from this inventory
 
@@ -337,6 +338,24 @@ illegal flag while dsa_reporting_enabled) was fixed on the same branch.
 | 1321 | links without permission | covered | edit_links_require_trust (new, matches) |
 | 1349 | plugin_permitted_update_params | needs-harness | plugin registration |
 | 1382, 1397, 1412 | reply_to_post_number reparent / clear / invalid (x3) | unported | reply_to_post_number refused ("fields beyond raw and edit_reason") |
+
+## PostsController#raw_email, #raw_email_preview
+
+`spec/requests/posts_controller_spec.rb`
+
+| Line | Scenario | Class | Case / note |
+|---|---|---|---|
+| 5651 | #raw_email > action requires login | covered | raw_email_anonymous (new, matches) |
+| 5663, 5670 | #raw_email > 403 for the post's creator and for a normal user (x2) | covered | raw_email_forbidden (new, matches: user1, the author of post 36) |
+| 5677 | #raw_email > blocks raw email for unseen private messages | covered | raw_email_hidden_post (new, matches) |
+| 5694 | #raw_email > blocks deleted raw email for allowed non-staff users | covered | raw_email_deleted_post (new, matches) |
+| 5704 | #raw_email > can view raw email in the allowed group | covered | raw_email_hidden_post (new, matches: view_raw_email_allowed_groups trust_level_0) |
+| 5716 | #raw_email > can view raw email | covered | raw_email (new, matches) |
+| 5732 | #raw_email_preview > serves the decoded HTML as an isolated printable document | covered | raw_email_preview (new, matches: its headers kept, the dev mini-profiler tag extracted away) |
+| 5755 | #raw_email_preview > 404 for an email without an HTML part | covered | raw_email_preview_text_only (new, matches) |
+| 5764 | #raw_email_preview > expands embedded images only in the preview, the source kept | covered | raw_email, raw_email_preview (new, matches) |
+| 5793 | #raw_email_preview > requires permission to view raw email | covered | raw_email_forbidden (new, matches) |
+| 5803 | #raw_email_preview > requires access to the post | covered | raw_email_hidden_post (new, matches) |
 
 ## PostsController#destroy
 

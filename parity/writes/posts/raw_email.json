@@ -1,0 +1,86 @@
+{
+  "name": "raw_email",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/posts/36/raw-email.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/35/raw-email.json"
+    }
+  ],
+  "started_at": "2026-12-15T18:52:35.770355",
+  "transaction_started_at": "2026-12-15T18:52:30.880221",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "raw_email": "From: Sender <sender@example.com>\r\nTo: team@example.com\r\nSubject: Incoming\r\nMessage-ID: <incoming@example.com>\r\nContent-Type: multipart/related; boundary=\"b1\"\r\n\r\n--b1\r\nContent-Type: multipart/alternative; boundary=\"b2\"\r\n\r\n--b2\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\nReceived by email. caf=C3=A9\r\n--b2\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n<p>Received by email.</p><img src=3D\"CID:map%40example.test\"><img src=3D\"cid=\r\n:missing\"><table background=3D\" cid:map@example.test \"></table><pre>\r\n--b2--\r\n--b1\r\nContent-Type: image/png\r\nContent-ID: <map@example.test>\r\nContent-Transfer-Encoding: base64\r\n\r\niVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==\r\n--b1--\r",
+        "text_part": "Received by email. café",
+        "html_part": "<p>Received by email.</p><img src=\"CID:map%40example.test\"><img src=\"cid:missing\"><table background=\" cid:map@example.test \"></table><pre>"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "raw_email": null,
+        "text_part": "",
+        "html_part": null
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "OoWUkw/CCtqdTJG0Tye+tXCCLrU=",
+            "created_at": "2026-12-15T18:52:33.028635",
+            "rotated_at": "2026-12-15T18:52:33.020154",
+            "updated_at": "2026-12-15T18:52:33.028635",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "OoWUkw/CCtqdTJG0Tye+tXCCLrU=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-15T18:52:35.798537",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "OoWUkw/CCtqdTJG0Tye+tXCCLrU=",
+            "created_at": "2026-12-15T18:52:33.028635",
+            "rotated_at": "2026-12-15T18:52:33.020154",
+            "updated_at": "2026-12-15T18:52:33.028635",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "OoWUkw/CCtqdTJG0Tye+tXCCLrU=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE posts SET raw_email = convert_from(decode('RnJvbTogU2VuZGVyIDxzZW5kZXJAZXhhbXBsZS5jb20+DQpUbzogdGVhbUBleGFtcGxlLmNvbQ0KU3ViamVjdDogSW5jb21pbmcNCk1lc3NhZ2UtSUQ6IDxpbmNvbWluZ0BleGFtcGxlLmNvbT4NCkNvbnRlbnQtVHlwZTogbXVsdGlwYXJ0L3JlbGF0ZWQ7IGJvdW5kYXJ5PSJiMSINCg0KLS1iMQ0KQ29udGVudC1UeXBlOiBtdWx0aXBhcnQvYWx0ZXJuYXRpdmU7IGJvdW5kYXJ5PSJiMiINCg0KLS1iMg0KQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04DQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiBxdW90ZWQtcHJpbnRhYmxlDQoNClJlY2VpdmVkIGJ5IGVtYWlsLiBjYWY9QzM9QTkNCi0tYjINCkNvbnRlbnQtVHlwZTogdGV4dC9odG1sOyBjaGFyc2V0PVVURi04DQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiBxdW90ZWQtcHJpbnRhYmxlDQoNCjxwPlJlY2VpdmVkIGJ5IGVtYWlsLjwvcD48aW1nIHNyYz0zRCJDSUQ6bWFwJTQwZXhhbXBsZS50ZXN0Ij48aW1nIHNyYz0zRCJjaWQ9DQo6bWlzc2luZyI+PHRhYmxlIGJhY2tncm91bmQ9M0QiIGNpZDptYXBAZXhhbXBsZS50ZXN0ICI+PC90YWJsZT48cHJlPg0KLS1iMi0tDQotLWIxDQpDb250ZW50LVR5cGU6IGltYWdlL3BuZw0KQ29udGVudC1JRDogPG1hcEBleGFtcGxlLnRlc3Q+DQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiBiYXNlNjQNCg0KaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQUFFQUFBQUJDQVlBQUFBZkZjU0pBQUFBRFVsRVFWUjQybU5rK005UUR3QURoZ0dBV2pSOWF3QUFBQUJKUlU1RXJrSmdnZz09DQotLWIxLS0N', 'base64'), 'UTF8'), via_email = TRUE WHERE id IN (36, 48)"
+  ],
+  "recorded_from": {
+    "case": "250a3de71a7beb41e2d65e0dd23d87447c357c366558e41b13b3e3849424fac6",
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+  }
+}

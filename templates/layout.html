@@ -145,6 +145,9 @@
     {%- if !chrome.create_invite_attrs.is_empty() %}
     <script src="{{ crate::assets::url(base_path, "create-invite-modal.js") }}"{{ chrome.create_invite_attrs|safe }} defer></script>
     {%- endif %}
+    {%- if !chrome.raw_email_attrs.is_empty() %}
+    <script src="{{ crate::assets::url(base_path, "raw-email.js") }}"{{ chrome.raw_email_attrs|safe }} defer></script>
+    {%- endif %}
     {%- if !chrome.bookmark_modal_attrs.is_empty() %}
     <script src="{{ crate::assets::url(base_path, "bookmark-modal.js") }}"{{ chrome.bookmark_modal_attrs|safe }} defer></script>
     {%- endif %}

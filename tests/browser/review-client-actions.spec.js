@@ -274,6 +274,30 @@ test("a queued post by email shows its raw email", async ({ page, context, sessi
   await item.locator("a.show-raw-email").click();
   const modal = page.locator(".d-modal.incoming-email-modal");
   await expect(modal.locator(".d-modal__title")).toContainText("Incoming email");
-  await expect(modal.locator(".incoming-email-tabs button.active")).toHaveText("Raw");
-  await expect(modal.locator("pre.incoming-email-raw")).toHaveText(rawEmail);
+  await expect(modal.locator('[role="tab"]')).toHaveText(["Raw"]);
+  await expect(modal.locator('[role="tab"][aria-selected="true"]')).toHaveText("Raw");
+  await expect(modal.locator("textarea.incoming-email-raw[readonly]")).toHaveValue(rawEmail);
+  // A queued message has no post: its download has no post id, and there
+  // is no HTML preview.
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    modal.locator('button[data-email-action="download"]').click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("incoming-email.eml");
+  await expect(modal.locator("a[target='_blank']")).toHaveCount(0);
+});
+
+test("a queued post by email without its source says so", async ({ page, context, session }) => {
+  await login(context, "admin");
+  const queued = await queuedTopic(context, session);
+  sql(
+    "UPDATE reviewables SET payload = payload::jsonb || jsonb_build_object('via_email', true) WHERE id = :'p1'",
+    queued.id,
+  );
+  await page.goto("/review");
+  const item = page.locator(`.review-item[data-reviewable-id="${queued.id}"]`);
+  await item.locator("a.show-raw-email").click();
+  const modal = page.locator(".d-modal.incoming-email-modal");
+  await expect(modal.locator(".d-modal__body")).toHaveText("Not available!");
+  await expect(modal.locator(".incoming-email-modal__toolbar")).toHaveCount(0);
 });

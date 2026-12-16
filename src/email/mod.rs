@@ -12,6 +12,7 @@ pub mod digest;
 pub mod html_to_markdown;
 pub mod incoming;
 pub mod notification;
+pub mod raw_preview;
 pub mod receiver;
 pub mod reply_trimmer;
 pub mod sender;

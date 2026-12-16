@@ -1350,6 +1350,8 @@ async fn render_post(
         topic: &topic,
         viewer: guardian.user().map(|u| u.username.as_str()),
         staff: guardian.is_staff(),
+        can_view_raw_email: guardian.is_authenticated()
+            && guardian.in_setting_groups(settings, "view_raw_email_allowed_groups")?,
         can_send_pms: guardian.is_authenticated()
             && guardian.can_send_private_messages(settings)?,
         ignored_users: &ignored_users,
@@ -1620,6 +1622,8 @@ pub async fn timeline(
         topic: &topic,
         viewer: guardian.user().map(|u| u.username.as_str()),
         staff: guardian.is_staff(),
+        can_view_raw_email: guardian.is_authenticated()
+            && guardian.in_setting_groups(&settings, "view_raw_email_allowed_groups")?,
         can_send_pms: false,
         ignored_users: &[],
     };
@@ -1751,6 +1755,8 @@ pub async fn gap(
         topic: &topic,
         viewer: guardian.user().map(|u| u.username.as_str()),
         staff: guardian.is_staff(),
+        can_view_raw_email: guardian.is_authenticated()
+            && guardian.in_setting_groups(&settings, "view_raw_email_allowed_groups")?,
         can_send_pms: guardian.is_authenticated()
             && guardian.can_send_private_messages(&settings)?,
         ignored_users: &ignored_users,

@@ -1259,40 +1259,11 @@
 
   // ---- Raw email --------------------------------------------------------
 
-  // RawEmailModal for a queued post: the payload's raw email (with no
-  // post to load its text and HTML parts from), or that there is none.
+  // RawEmailModal for a queued post (static/js/raw-email.js): the
+  // payload's raw email, with no post to load its text and HTML parts
+  // from, or that there is none.
   function rawEmailModal(item) {
-    var strings = pageData().strings || {};
-    var raw = (reviewableData(item).payload || {}).raw_email || "";
-    Discourse.modal.show({
-      className: "incoming-email-modal",
-      title: strings.raw_email_title || "",
-      body: function (body) {
-        var tabs = document.createElement("div");
-        tabs.className = "incoming-email-tabs";
-        var tab = document.createElement("button");
-        tab.className = "btn btn-text active";
-        tab.title = strings.raw_email_raw_title || "";
-        tab.type = "button";
-        var label = document.createElement("span");
-        label.className = "d-button-label";
-        label.textContent = strings.raw_email_raw_button || "";
-        tab.appendChild(label);
-        tabs.appendChild(tab);
-        var content = document.createElement("div");
-        content.className = "incoming-email-content";
-        if (raw) {
-          var pre = document.createElement("pre");
-          pre.className = "incoming-email-raw";
-          pre.textContent = raw;
-          content.appendChild(pre);
-        } else {
-          content.textContent = strings.raw_email_not_available || "";
-        }
-        body.appendChild(tabs);
-        body.appendChild(content);
-      },
-    });
+    Discourse.rawEmail.show({ rawEmail: (reviewableData(item).payload || {}).raw_email || null });
   }
   // ---- Clicks -----------------------------------------------------------
 

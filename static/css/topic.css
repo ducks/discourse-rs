@@ -1602,9 +1602,9 @@ aside.quote aside aside.quote>.title {
 .post-info.via-email {
   color: var(--primary-low-mid-or-secondary-high);
 }
-/* topic-post.scss:1198 */
+/* topic-post.scss:1247 */
 .post-info.raw-email {
-  cursor: pointer;
+  padding: 0;
 }
 /* topic-post.scss:1203 */
 .post-info.edits .btn {

@@ -2803,6 +2803,12 @@ pub fn router(state: &AppState) -> Router<AppState> {
                 .put(post_merge::merge_posts)
                 .delete(post_destroy::destroy_named),
         )
+        .route("/posts/{id}/raw-email", get(posts::raw_email))
+        .route("/posts/{id}/raw-email.json", get(posts::raw_email))
+        .route(
+            "/posts/{id}/raw-email/preview",
+            get(posts::raw_email_preview),
+        )
         .route("/posts/{id}/reply-ids", get(posts::reply_ids))
         .route("/posts/{id}/reply-ids.json", get(posts::reply_ids))
         .route("/posts/{id}/replies", get(posts::replies))

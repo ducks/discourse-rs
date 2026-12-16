@@ -1,0 +1,19 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE posts SET raw_email = convert_from(decode('RnJvbTogU2VuZGVyIDxzZW5kZXJAZXhhbXBsZS5jb20+DQpUbzogdGVhbUBleGFtcGxlLmNvbQ0KU3ViamVjdDogSW5jb21pbmcNCk1lc3NhZ2UtSUQ6IDxpbmNvbWluZ0BleGFtcGxlLmNvbT4NCkNvbnRlbnQtVHlwZTogbXVsdGlwYXJ0L3JlbGF0ZWQ7IGJvdW5kYXJ5PSJiMSINCg0KLS1iMQ0KQ29udGVudC1UeXBlOiBtdWx0aXBhcnQvYWx0ZXJuYXRpdmU7IGJvdW5kYXJ5PSJiMiINCg0KLS1iMg0KQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04DQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiBxdW90ZWQtcHJpbnRhYmxlDQoNClJlY2VpdmVkIGJ5IGVtYWlsLiBjYWY9QzM9QTkNCi0tYjINCkNvbnRlbnQtVHlwZTogdGV4dC9odG1sOyBjaGFyc2V0PVVURi04DQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiBxdW90ZWQtcHJpbnRhYmxlDQoNCjxwPlJlY2VpdmVkIGJ5IGVtYWlsLjwvcD48aW1nIHNyYz0zRCJDSUQ6bWFwJTQwZXhhbXBsZS50ZXN0Ij48aW1nIHNyYz0zRCJjaWQ9DQo6bWlzc2luZyI+PHRhYmxlIGJhY2tncm91bmQ9M0QiIGNpZDptYXBAZXhhbXBsZS50ZXN0ICI+PC90YWJsZT48cHJlPg0KLS1iMi0tDQotLWIxDQpDb250ZW50LVR5cGU6IGltYWdlL3BuZw0KQ29udGVudC1JRDogPG1hcEBleGFtcGxlLnRlc3Q+DQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiBiYXNlNjQNCg0KaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQUFFQUFBQUJDQVlBQUFBZkZjU0pBQUFBRFVsRVFWUjQybU5rK005UUR3QURoZ0dBV2pSOWF3QUFBQUJKUlU1RXJrSmdnZz09DQotLWIxLS0N', 'base64'), 'UTF8'), via_email = TRUE WHERE id IN (36, 48)"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/posts/36/raw-email.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/36/raw-email/preview",
+      "headers": {
+        "Accept": "application/json"
+      }
+    }
+  ]
+}

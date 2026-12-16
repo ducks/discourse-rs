@@ -77,7 +77,7 @@ pub(super) fn parse_fragment(html: &str, options: &ParserOptions) -> Result<Hand
 }
 
 /// `Nokogiri::HTML5.parse(html)`
-pub(super) fn parse_document(html: &str, options: &ParserOptions) -> Result<Handle, Error> {
+pub fn parse_document(html: &str, options: &ParserOptions) -> Result<Handle, Error> {
     let dom = html5ever::parse_document(RcDom::default(), opts())
         .from_utf8()
         .read_from(&mut html.as_bytes())
@@ -180,7 +180,7 @@ pub fn unlink(node: &Handle) {
     node.parent.set(None);
 }
 
-pub(super) fn append(parent: &Handle, child: Handle) {
+pub fn append(parent: &Handle, child: Handle) {
     unlink(&child);
     child.parent.set(Some(Rc::downgrade(parent)));
     parent.children.borrow_mut().push(child);
@@ -308,7 +308,16 @@ fn escape(out: &mut String, s: &str, attr: bool) {
 /// Nokogiri's `html_standard_serialize(preserve_newline: true)`.
 pub(super) fn serialize(node: &Handle) -> String {
     let mut out = String::new();
-    output_node(&mut out, node);
+    output_node(&mut out, node, true);
+    out
+}
+
+/// `node.to_html`: `html_standard_serialize(preserve_newline: false)`, so
+/// a pre, textarea or listing whose text starts with a newline does not
+/// get one written before it.
+pub fn to_html(node: &Handle) -> String {
+    let mut out = String::new();
+    output_node(&mut out, node, false);
     out
 }
 
@@ -325,7 +334,7 @@ fn should_prepend_newline(node: &Handle) -> bool {
     }
 }
 
-fn output_node(out: &mut String, node: &Handle) {
+fn output_node(out: &mut String, node: &Handle, preserve_newline: bool) {
     match &node.data {
         NodeData::Element { name, attrs, .. } => {
             out.push('<');
@@ -352,11 +361,11 @@ fn output_node(out: &mut String, node: &Handle) {
             }
             out.push('>');
             if !is_one_of(node, &VOID_ELEMENTS) {
-                if should_prepend_newline(node) {
+                if preserve_newline && should_prepend_newline(node) {
                     out.push('\n');
                 }
                 for child in node.children.borrow().iter() {
-                    output_node(out, child);
+                    output_node(out, child, preserve_newline);
                 }
                 out.push_str("</");
                 out.push_str(&name.local);
@@ -388,7 +397,7 @@ fn output_node(out: &mut String, node: &Handle) {
         }
         NodeData::Document => {
             for child in node.children.borrow().iter() {
-                output_node(out, child);
+                output_node(out, child, preserve_newline);
             }
         }
     }
