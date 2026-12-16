@@ -1,4 +1,5 @@
 {
+  "not_yet": "b5731a0dad9 (Discourse): posts carry a rendering_user_id (a post custom field, passed to ProcessPost and bounding cooking) since recurring event successor topics; a947a56659c (Discourse): theme-rendered email branding: the email layout gains theme header and footer slots (its whitespace changed) and admin email previews moved to /admin/email/preview; not ported",
   "user": "user1",
   "setup": [
     "INSERT INTO translation_overrides (locale, translation_key, value, original_translation, status, created_at, updated_at) VALUES ('en', 'user_notifications.user_posted_pm.subject_template', '[%{site_name}] %{optional_pm}%{topic_title} from %{username}', NULL, 0, now(), now())",

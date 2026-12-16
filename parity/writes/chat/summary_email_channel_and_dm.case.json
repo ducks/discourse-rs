@@ -1,4 +1,5 @@
 {
+  "not_yet": "a947a56659c (Discourse): theme-rendered email branding: the email layout gains theme header and footer slots (its whitespace changed) and admin email previews moved to /admin/email/preview; not ported",
   "user": null,
   "setup": [
     "INSERT INTO chat_messages (id, chat_channel_id, user_id, created_at, updated_at, message, cooked, cooked_version, last_editor_id, excerpt) VALUES (1, 2, 3, now() - interval '2 hours', now() - interval '2 hours', 'hey @user0 lunch?', '<p>hey <a class=\"mention\" href=\"/u/user0\">@user0</a> lunch?</p>', 1, 3, 'hey @user0 lunch?')",

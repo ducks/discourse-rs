@@ -1,4 +1,5 @@
 {
+  "not_yet": "e64fae23784 (Discourse): a queued post is saved and scored in one transaction, so NotifyReviewable is enqueued once and pending_posts_count is no longer recomputed on enqueue; not ported",
   "user": "user1",
   "setup": [
     "INSERT INTO watched_words (id, word, action, replacement, case_sensitive, html, created_at, updated_at) VALUES (941, 'pending', 3, NULL, FALSE, FALSE, now(), now())"

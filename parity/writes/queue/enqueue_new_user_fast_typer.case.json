@@ -1,4 +1,5 @@
 {
+  "not_yet": "e64fae23784 (Discourse): a queued post is saved and scored in one transaction, so NotifyReviewable is enqueued once and pending_posts_count is no longer recomputed on enqueue; not ported",
   "user": "user0",
   "setup": [
     "UPDATE users SET trust_level = 0 WHERE id = 2",
