@@ -12,7 +12,8 @@
 //   Discourse.float.menu(trigger, options) -> instance
 //       the menu service's show(trigger, options): a DMenu content
 //       (div.fk-d-menu) in #d-menu-portals, closed on a click outside or
-//       Escape. options.content is an element or HTML. With
+//       Escape. options.content is an element or HTML. options.outlet, when
+//       given, holds the content instead (a modal's .d-modal__float-outlet). With
 //       options.modalForMobile in the mobile view, a bottom sheet instead
 //       (renderInModal: a DModal.fk-d-menu-modal, static/js/modal.js).
 //   Discourse.float.tooltip(trigger, options) -> instance
@@ -102,6 +103,7 @@
     onClose: null,
     onShow: null,
     inline: null,
+    outlet: null,
   };
 
   function merge(defaults, options) {
@@ -570,7 +572,9 @@
       el.classList.add("-expanded");
     }
     var content = (this.content = this.render());
-    portal(this.kind === "menu" ? "d-menu-portals" : "d-tooltip-portals").appendChild(content);
+    // o.outlet: a DModal's float outlet, for a menu opened from inside
+    // the dialog, which renders there (data-float-outlet).
+    (o.outlet || portal(this.kind === "menu" ? "d-menu-portals" : "d-tooltip-portals")).appendChild(content);
     var placement = this.kind === "menu" ? Object.assign({}, o, { strategy: menuStrategy(this.trigger, o) }) : o;
     this.cleanups.push(attach(this.trigger, content, placement));
 

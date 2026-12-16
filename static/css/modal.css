@@ -988,3 +988,207 @@ html.keyboard-visible:not(.ios-device) .d-modal .d-modal__container {
     max-height:var(--expanding-text-area-max-height, none);
   }
 }
+
+/* d-modal.scss: the dialog's float outlet, where menus opened from it render */
+.d-modal__float-outlet {
+  display: contents;
+  pointer-events: auto;
+}
+
+/* d-tabs.scss:3 (DTabs, the incoming email viewer's formats; the
+   scroll strip's fades are in composer.css) */
+.d-tabs {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* d-tabs.scss:8 */
+.d-tabs__strip {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+/* d-tabs.scss:14 */
+.d-tabs__strip-controls {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* d-tabs.scss:19 */
+.d-tabs__tablist {
+  --scroll-strip-fade-start: min(var(--fade-inset, 0px), 15%);
+  --scroll-strip-fade-end: min( calc(var(--fade-inset, 0px) + var(--fade-width, 2em)), 40% );
+  min-width: 0;
+  min-height: 0;
+  scrollbar-width: none;
+  scroll-padding: calc(var(--fade-inset, 0px) + var(--fade-width, 2em));
+}
+.d-tabs__tablist::-webkit-scrollbar {
+  display: none;
+}
+.d-tabs__tablist {
+  overflow-x: auto;
+  display: flex;
+  gap: .5em;
+}
+/* d-tabs.scss:24 */
+.d-tabs__tablist[aria-orientation=vertical] {
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden auto;
+}
+/* d-tabs.scss:32 */
+.d-tabs__tablist[aria-orientation=vertical] .d-tabs__tab {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  flex-shrink: 0;
+}
+/* d-tabs.scss:44 */
+.d-tabs__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  padding: .65em .75em;
+  color: var(--d-nav-color);
+  background: var(--d-nav-bg-color);
+  border: 0;
+  border-radius: var(--d-nav-pill-border-radius);
+  line-height: var(--line-height-small);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--d-button-transition);
+}
+/* d-tabs.scss:59 */
+@media(40rem <= width < 64rem) {
+  .d-tabs__tab {
+    font-size: var(--font-0);
+    padding: var(--space-2) var(--space-3);
+  }
+}
+/* d-tabs.scss:64 */
+.d-tabs__tab .d-icon {
+  margin-right: 5px;
+  color: var(--primary-high);
+  transition: color .2s;
+}
+/* d-tabs.scss:70 */
+.d-tabs__tab:hover {
+  color: var(--d-nav-color--hover);
+  background: var(--d-nav-bg-color--hover);
+}
+.d-tabs__tab:hover .d-icon {
+  color: var(--d-nav-color--active);
+}
+/* d-tabs.scss:74 */
+.d-tabs__tab[aria-selected=true] {
+  color: var(--d-nav-color--active);
+  background: var(--d-nav-bg-color--active);
+}
+.d-tabs__tab[aria-selected=true] .d-icon {
+  color: var(--d-nav-color--active);
+}
+.d-tabs__tab[aria-selected=true]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  height: var(--d-nav-underline-height);
+  background: var(--d-nav-color--active);
+}
+@media(forced-colors: active) {
+  .d-tabs__tab[aria-selected=true]::after {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+/* d-tabs.scss:78 */
+.d-tabs__tab[aria-disabled=true] {
+  color: var(--primary-low-mid);
+  background: var(--d-nav-bg-color);
+  cursor: not-allowed;
+}
+/* d-tabs.scss:83 */
+.d-tabs__tab[aria-disabled=true] .d-icon {
+  color: var(--primary-low-mid);
+}
+/* d-tabs.scss:88 */
+@media(forced-colors: active) {
+  .d-tabs__tab[aria-disabled=true] {
+    color: GrayText;
+  }
+}
+/* d-tabs.scss:93 */
+.d-tabs__tab:focus-visible {
+  border-color: var(--d-input-focused-color);
+  outline: 2px solid var(--d-input-focused-color);
+  outline-offset: -2px;
+  outline-offset: -2px;
+}
+/* d-tabs.scss:99 */
+.d-tabs__panel {
+  min-width: 0;
+}
+
+/* modal-overrides.scss:752 */
+.incoming-email-modal .d-modal__container {
+  height: min(36rem, 85dvh);
+}
+/* modal-overrides.scss:755 */
+@media(width >= 40rem) {
+  .incoming-email-modal .d-modal__container {
+    --modal-max-height: calc(100dvh - 2rem);
+    --modal-max-width: calc(100% - 2rem);
+    --modal-min-height: min(18rem, var(--modal-max-height));
+    width: 48rem;
+    resize: both;
+    overflow: hidden;
+  }
+}
+/* modal-overrides.scss:765 */
+.incoming-email-modal__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+/* modal-overrides.scss:771 */
+.incoming-email-modal__tabs {
+  flex: 1;
+  min-height: 0;
+  gap: var(--space-3);
+}
+/* modal-overrides.scss:776 */
+.incoming-email-modal__tabs .d-tabs__panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+/* modal-overrides.scss:783 */
+.incoming-email-modal__toolbar,
+.incoming-email-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+/* modal-overrides.scss:790 */
+.incoming-email-modal .incoming-email-html-part,
+.incoming-email-modal .incoming-email-raw {
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 4rem;
+  width: 100%;
+  margin: 0;
+}
+/* modal-overrides.scss:799 */
+.incoming-email-modal .incoming-email-html-part {
+  border: 0;
+}
+/* modal-overrides.scss:803 */
+.incoming-email-modal .incoming-email-raw {
+  color: var(--d-input-text-color);
+  background: var(--d-input-bg-color);
+  border: var(--d-input-border);
+  cursor: text;
+  font-family: var(--d-font-family--monospace);
+  resize: none;
+}

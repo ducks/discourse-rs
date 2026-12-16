@@ -233,6 +233,18 @@ fn parse_params(value: &str) -> Vec<(String, String)> {
 
 /// Splits a raw entity into its unfolded fields and its body.
 fn parse_entity(raw: &[u8]) -> Result<Entity, Unsupported> {
+    parse_entity_with(raw, true)
+}
+
+/// `Mail.new(raw)` for reading a stored message back: the structure only,
+/// with a multipart preamble or epilogue, and a missing closing boundary,
+/// tolerated as the gem tolerates them (the cleaner, which has to write
+/// the gem's output back byte for byte, refuses them).
+pub fn parse_mime(raw: &str) -> Result<Entity, Unsupported> {
+    parse_entity_with(raw.as_bytes(), false)
+}
+
+fn parse_entity_with(raw: &[u8], strict: bool) -> Result<Entity, Unsupported> {
     let (head, body) = split_head(raw);
     let head = std::str::from_utf8(head).map_err(|_| Unsupported("non-UTF-8 email headers"))?;
     let mut fields: Vec<Field> = Vec::new();
@@ -272,9 +284,9 @@ fn parse_entity(raw: &[u8]) -> Result<Entity, Unsupported> {
             .find(|(k, _)| k == "boundary")
             .map(|(_, v)| v)
             .ok_or(Unsupported("a multipart email without a boundary"))?;
-        entity.parts = split_parts(&entity.body, &boundary)?
+        entity.parts = split_parts(&entity.body, &boundary, strict)?
             .iter()
-            .map(|p| parse_entity(p))
+            .map(|p| parse_entity_with(p, strict))
             .collect::<Result<_, _>>()?;
         entity.boundary = Some(boundary);
     }
@@ -301,8 +313,9 @@ fn split_head(raw: &[u8]) -> (&[u8], &[u8]) {
 
 /// The parts between `--boundary` lines, each without the line break that
 /// belongs to the delimiter after it. The preamble and epilogue must be
-/// empty.
-fn split_parts(body: &[u8], boundary: &str) -> Result<Vec<Vec<u8>>, Unsupported> {
+/// empty when `strict`; otherwise they are dropped, and an unclosed last
+/// part ends with the body.
+fn split_parts(body: &[u8], boundary: &str, strict: bool) -> Result<Vec<Vec<u8>>, Unsupported> {
     let open = format!("--{boundary}");
     let close = format!("--{boundary}--");
     let mut parts: Vec<Vec<u8>> = Vec::new();
@@ -317,7 +330,7 @@ fn split_parts(body: &[u8], boundary: &str) -> Result<Vec<Vec<u8>>, Unsupported>
         let text = String::from_utf8_lossy(bare);
         let text = text.trim_end();
         if closed {
-            if !text.is_empty() {
+            if strict && !text.is_empty() {
                 return Err(Unsupported("a multipart email with an epilogue"));
             }
             continue;
@@ -344,12 +357,18 @@ fn split_parts(body: &[u8], boundary: &str) -> Result<Vec<Vec<u8>>, Unsupported>
             None => preamble.extend_from_slice(line),
         }
     }
+    if !closed && !strict {
+        if let Some(part) = current.take() {
+            parts.push(part);
+        }
+        return Ok(parts);
+    }
     if !closed {
         return Err(Unsupported(
             "a multipart email without its closing boundary",
         ));
     }
-    if preamble.iter().any(|b| !b.is_ascii_whitespace()) {
+    if strict && preamble.iter().any(|b| !b.is_ascii_whitespace()) {
         return Err(Unsupported("a multipart email with a preamble"));
     }
     Ok(parts)

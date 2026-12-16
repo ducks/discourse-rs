@@ -1062,13 +1062,6 @@
   }
 }
 
-/* modal-overrides.scss:801 */
-@media screen and (width <= 760px) {
-  .incoming-email-modal .incoming-email-content .incoming-email-html-part {
-    width: calc(100% - 10px);
-  }
-}
-
 /* discourse-reactions-popup.scss:18 */
 @media (width < 40rem) {
   .users-popup {

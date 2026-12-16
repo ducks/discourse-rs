@@ -293,6 +293,7 @@ mod tests {
             topic: &topic,
             viewer: Some("me"),
             staff: false,
+            can_view_raw_email: false,
             can_send_pms: true,
             ignored_users: &[],
         };

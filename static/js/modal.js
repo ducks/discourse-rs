@@ -18,7 +18,11 @@
 //       header's .d-modal__primary-action (<:headerPrimaryAction>), which
 //       DModal draws only in the mobile view, its cancel button then in
 //       the close button's stead. headerBelowTitle's element goes after
-//       the title (<:headerBelowTitle>, PollBreakdownModal's tabs).
+//       the title (<:headerBelowTitle>, PollBreakdownModal's tabs). bodyClass
+//       joins .d-modal__body's class (@bodyClass); autofocus "close"
+//       focuses the close button on open (@autofocus="close") instead of
+//       an [autofocus] element or the body. Menus opened from the dialog
+//       render in its .d-modal__float-outlet (pass it as float.js's outlet).
 //
 // Dismissable as DModal is when given @closeModal: the close button,
 // Escape and a click on the backdrop close it, after the exit animation.
@@ -93,7 +97,12 @@
           '<button class="btn no-text btn-icon btn-transparent modal-close" type="button">' +
           icon("xmark") +
           '<span aria-hidden="true">&#8203;</span></button></div>') +
-      '<div class="d-modal__body" tabindex="-1"></div></div>';
+      '<div class="d-modal__body" tabindex="-1"></div>' +
+      '<span class="d-modal__focus-end sr-only" tabindex="0"></span></div>' +
+      '<div class="d-modal__float-outlet" data-float-outlet></div>';
+    if (opts.bodyClass) {
+      modal.querySelector(".d-modal__body").className += " " + opts.bodyClass;
+    }
     var closeButton = modal.querySelector(".modal-close");
     if (closeButton) {
       modal.querySelector(".d-modal__title-text").textContent = opts.title || "";
@@ -177,6 +186,23 @@
       Promise.all([animationEnd(modalContainer), animationEnd(backdrop)]).then(remove);
     }
 
+    // dTrapTab's tab stops: frames and tabindexed elements count, the
+    // end guard does not.
+    var focusEnd = modal.querySelector(".d-modal__focus-end");
+    var wrappingBackwards = false;
+    function tabStops() {
+      return Array.prototype.filter.call(modal.querySelectorAll(FOCUSABLE + ", iframe"), function (el) {
+        return el !== focusEnd && el.tabIndex >= 0 && el.offsetParent !== null;
+      });
+    }
+    // Leaving a frame forward reaches the end guard (key events inside a
+    // frame never reach the dialog): it sends focus round to the start.
+    focusEnd.addEventListener("focus", function () {
+      if (!wrappingBackwards) {
+        (tabStops()[0] || body).focus({ preventScroll: true });
+      }
+    });
+
     function onKeydown(event) {
       // Keys go no further than the modal (handleDocumentKeydown).
       if (!modal.contains(document.activeElement)) {
@@ -203,9 +229,7 @@
       }
       // dTrapTab: Tab cycles through the modal's focusable elements.
       if (event.key === "Tab") {
-        var focusable = Array.prototype.filter.call(modal.querySelectorAll(FOCUSABLE), function (el) {
-          return el.offsetParent !== null;
-        });
+        var focusable = tabStops();
         if (!focusable.length) {
           event.preventDefault();
           return;
@@ -213,6 +237,14 @@
         var first = focusable[0];
         var last = focusable[focusable.length - 1];
         if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+          if (last.tagName === "IFRAME" && document.activeElement === first) {
+            // Let the browser enter the frame at its last tab stop, even
+            // across origins: Shift+Tab from the end guard lands there.
+            wrappingBackwards = true;
+            focusEnd.focus({ preventScroll: true });
+            wrappingBackwards = false;
+            return;
+          }
           last.focus();
           event.preventDefault();
         } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
@@ -244,7 +276,7 @@
     if (opts.footer) {
       var footer = document.createElement("div");
       footer.className = "d-modal__footer";
-      modalContainer.appendChild(footer);
+      modalContainer.insertBefore(footer, focusEnd);
       opts.footer(footer, close);
     }
 
@@ -254,8 +286,10 @@
     document.documentElement.classList.add("modal-open");
     document.documentElement.addEventListener("keydown", onKeydown, { capture: true });
 
-    // dTrapTab's autofocus: an [autofocus] element, else the body.
-    var autofocus = modal.querySelector("[autofocus]");
+    // dTrapTab's autofocus: an [autofocus] element, else the body;
+    // @autofocus="close" focuses the close button.
+    var autofocus =
+      opts.autofocus === "close" && closeButton ? closeButton : modal.querySelector("[autofocus]");
     (autofocus || body).focus({ preventScroll: true });
 
     // setupModal: the entering animation.

@@ -1,0 +1,79 @@
+{
+  "name": "raw_email_deleted_post",
+  "user": "user2",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/posts/37/raw-email.json"
+    }
+  ],
+  "started_at": "2026-12-15T20:00:33.163418",
+  "transaction_started_at": "2026-12-15T20:00:27.461543",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 4,
+            "client_ip": "127.0.0.1",
+            "auth_token": "VGUV9TII6A+RclWHipiV4a+QMUI=",
+            "created_at": "2026-12-15T20:00:28.791298",
+            "rotated_at": "2026-12-15T20:00:28.785726",
+            "updated_at": "2026-12-15T20:00:28.791298",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "VGUV9TII6A+RclWHipiV4a+QMUI=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-15T20:00:33.326277",
+            "user_id": 4,
+            "client_ip": "127.0.0.1",
+            "auth_token": "VGUV9TII6A+RclWHipiV4a+QMUI=",
+            "created_at": "2026-12-15T20:00:28.791298",
+            "rotated_at": "2026-12-15T20:00:28.785726",
+            "updated_at": "2026-12-15T20:00:28.791298",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "VGUV9TII6A+RclWHipiV4a+QMUI=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "view_raw_email_allowed_groups": "10"
+  },
+  "setup": [
+    "UPDATE posts SET raw_email = convert_from(decode('RnJvbTogU2VuZGVyIDxzZW5kZXJAZXhhbXBsZS5jb20+DQpUbzogdGVhbUBleGFtcGxlLmNvbQ0KU3ViamVjdDogSW5jb21pbmcNCk1lc3NhZ2UtSUQ6IDxpbmNvbWluZ0BleGFtcGxlLmNvbT4NCkNvbnRlbnQtVHlwZTogbXVsdGlwYXJ0L3JlbGF0ZWQ7IGJvdW5kYXJ5PSJiMSINCg0KLS1iMQ0KQ29udGVudC1UeXBlOiBtdWx0aXBhcnQvYWx0ZXJuYXRpdmU7IGJvdW5kYXJ5PSJiMiINCg0KLS1iMg0KQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04DQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiBxdW90ZWQtcHJpbnRhYmxlDQoNClJlY2VpdmVkIGJ5IGVtYWlsLiBjYWY9QzM9QTkNCi0tYjINCkNvbnRlbnQtVHlwZTogdGV4dC9odG1sOyBjaGFyc2V0PVVURi04DQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiBxdW90ZWQtcHJpbnRhYmxlDQoNCjxwPlJlY2VpdmVkIGJ5IGVtYWlsLjwvcD48aW1nIHNyYz0zRCJDSUQ6bWFwJTQwZXhhbXBsZS50ZXN0Ij48aW1nIHNyYz0zRCJjaWQ9DQo6bWlzc2luZyI+PHRhYmxlIGJhY2tncm91bmQ9M0QiIGNpZDptYXBAZXhhbXBsZS50ZXN0ICI+PC90YWJsZT48cHJlPg0KLS1iMi0tDQotLWIxDQpDb250ZW50LVR5cGU6IGltYWdlL3BuZw0KQ29udGVudC1JRDogPG1hcEBleGFtcGxlLnRlc3Q+DQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiBiYXNlNjQNCg0KaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQUFFQUFBQUJDQVlBQUFBZkZjU0pBQUFBRFVsRVFWUjQybU5rK005UUR3QURoZ0dBV2pSOWF3QUFBQUJKUlU1RXJrSmdnZz09DQotLWIxLS0N', 'base64'), 'UTF8'), via_email = TRUE WHERE id IN (36, 37, 48)",
+    "UPDATE posts SET deleted_at = now() WHERE id = 37"
+  ],
+  "recorded_from": {
+    "case": "6db67014b078412fea32c8da94912033b01aee9a013541480119bcd782644cde",
+    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
+    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+  }
+}

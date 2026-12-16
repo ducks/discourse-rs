@@ -1,0 +1,20 @@
+{
+  "user": "admin",
+  "setup": [
+    "UPDATE posts SET raw_email = E'Content-Type: text/plain\\r\\n\\r\\nPlain text only' WHERE id = 36"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/posts/36/raw-email/preview",
+      "headers": {
+        "Accept": "text/html",
+        "X-Requested-With": ""
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/posts/36/raw-email.json"
+    }
+  ]
+}

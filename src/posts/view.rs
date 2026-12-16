@@ -395,6 +395,8 @@ pub struct PostContext<'a> {
     pub viewer: Option<&'a str>,
     /// The viewer is staff.
     pub staff: bool,
+    /// `currentUser.can_view_raw_email`
+    pub can_view_raw_email: bool,
     /// The viewer can send private messages (canSendPms).
     pub can_send_pms: bool,
     /// `currentUser.ignored_users`: the usernames the viewer ignores.
@@ -1111,18 +1113,27 @@ fn meta_data(cx: &PostContext, p: &Value, reply_tab: &str) -> String {
     }
     if p["via_email"] == true {
         let auto = p["is_auto_generated"] == true;
-        infos.push_str(&format!(
-            "<div class=\"post-info via-email\" title=\"{}\">{}</div>",
-            escape(&t(
-                l,
-                if auto {
-                    "post.via_auto_generated_email"
-                } else {
-                    "post.via_email"
-                }
-            )),
-            icon(if auto { "envelope" } else { "far-envelope" }, None)
+        let title = escape(&t(
+            l,
+            if auto {
+                "post.via_auto_generated_email"
+            } else {
+                "post.via_email"
+            },
         ));
+        let envelope = icon(if auto { "envelope" } else { "far-envelope" }, None);
+        // PostMetaDataEmailIndicator: a button opening the incoming email
+        // viewer for those who may read raw emails, else the bare icon.
+        if cx.can_view_raw_email {
+            infos.push_str(&format!(
+                "<button aria-label=\"{}\" class=\"btn no-text btn-icon post-info via-email raw-email btn-flat\" title=\"{title}\" type=\"button\" aria-haspopup=\"dialog\">{envelope}<span aria-hidden=\"true\">&#8203;</span></button>",
+                escape(&t(l, "raw_email.view")),
+            ));
+        } else {
+            infos.push_str(&format!(
+                "<span class=\"post-info via-email\" title=\"{title}\">{envelope}</span>"
+            ));
+        }
     }
     if p["locked"] == true {
         infos.push_str(&format!(
@@ -4897,6 +4908,7 @@ mod tests {
             topic: &topic,
             viewer,
             staff,
+            can_view_raw_email: false,
             can_send_pms: false,
             ignored_users: &[],
         };
@@ -5183,6 +5195,7 @@ mod tests {
             topic: &topic,
             viewer: None,
             staff: false,
+            can_view_raw_email: false,
             can_send_pms: false,
             ignored_users: &[],
         };

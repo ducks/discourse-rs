@@ -106,6 +106,9 @@ pub struct Viewer {
     pub text_size_cookie: Option<String>,
     /// `currentUser.can_delete_all_posts_and_topics`
     pub can_delete_all_posts_and_topics: bool,
+    /// `currentUser.can_view_raw_email`: the via-email icon opens the
+    /// incoming email viewer.
+    pub can_view_raw_email: bool,
     /// `site.can_tag_topics`
     pub can_tag_topics: bool,
 }
@@ -270,6 +273,9 @@ pub struct Chrome {
     /// static/js/bookmark-modal.js's script attributes
     /// (crate::bookmarks::modal_script_attrs), for a member.
     pub bookmark_modal_attrs: String,
+    /// static/js/raw-email.js's script attributes (raw_email_attrs), for a
+    /// member in view_raw_email_allowed_groups.
+    pub raw_email_attrs: String,
     /// static/js/create-invite-modal.js's script attributes
     /// (crate::invites::modal::script_attrs), for a member who can invite
     /// to the forum.
@@ -850,6 +856,41 @@ impl Chrome {
     }
 }
 
+/// static/js/raw-email.js's script tag attributes: the strings
+/// RawEmailModal and its error and download paths read, and the base path.
+fn raw_email_attrs(i18n: &I18n, base_path: &str) -> String {
+    const KEYS: &[&str] = &[
+        "raw_email.title",
+        "raw_email.formats",
+        "raw_email.download",
+        "raw_email.open_html",
+        "raw_email.not_available",
+        "post.raw_email.displays.raw.button",
+        "post.raw_email.displays.raw.title",
+        "post.raw_email.displays.text_part.button",
+        "post.raw_email.displays.text_part.title",
+        "post.raw_email.displays.html_part.button",
+        "post.raw_email.displays.html_part.title",
+        "loading",
+        "more_options",
+        "generic_error",
+        "generic_error_with_reason",
+        "multiple_errors",
+    ];
+    let strings: serde_json::Map<String, Value> = KEYS
+        .iter()
+        .map(|key| {
+            let text = i18n.t(&format!("js.{key}")).unwrap_or(key);
+            ((*key).to_string(), Value::String(text.to_string()))
+        })
+        .collect();
+    let config = serde_json::json!({ "strings": strings, "base_path": base_path });
+    format!(
+        " data-config=\"{}\"",
+        crate::topic_list_view::escape(&config.to_string())
+    )
+}
+
 /// lightbox.js's script tag attributes: whether the viewer may download
 /// (`!prevent_anons_from_downloading_files || currentUser`) and the
 /// `lightbox.*` titles its buttons and messages take.
@@ -1418,6 +1459,9 @@ impl Site {
                 timezone.as_deref().unwrap_or_default(),
                 settings.get("suggest_weekends_in_date_pickers")?.truthy(),
             );
+            if guardian.in_setting_groups(settings, "view_raw_email_allowed_groups")? {
+                self.chrome.raw_email_attrs = raw_email_attrs(&state.i18n, &self.base_path);
+            }
             if guardian.can_invite_to_forum(settings)? {
                 self.chrome.create_invite_attrs = crate::invites::modal::script_attrs(
                     &mut *conn,
@@ -3566,6 +3610,7 @@ pub async fn topic_page(
     let mut post_settings = crate::post_view::PostSettings::load(settings)?;
     let viewer = site.viewer.as_ref().map(|v| v.username.as_str());
     let staff = site.viewer.as_ref().is_some_and(|v| v.staff);
+    let can_view_raw_email = site.viewer.as_ref().is_some_and(|v| v.can_view_raw_email);
     let can_send_pms = site
         .viewer
         .as_ref()
@@ -3661,6 +3706,7 @@ pub async fn topic_page(
             topic: &topic,
             viewer,
             staff,
+            can_view_raw_email,
             can_send_pms,
             ignored_users: &ignored_users,
         };
@@ -3672,6 +3718,7 @@ pub async fn topic_page(
         topic: &topic,
         viewer,
         staff,
+        can_view_raw_email,
         can_send_pms,
         ignored_users: &ignored_users,
     };

@@ -696,6 +696,123 @@ async fn display_post(
     Ok(Json(post).into_response())
 }
 
+/// `raw_email_for_post`: `Post.unscoped.find` (deleted posts too), then
+/// `ensure_can_see!` and `ensure_can_view_raw_email!`; the stored raw
+/// email, or the response that refuses it.
+async fn raw_email_for_post(
+    state: &AppState,
+    guardian: &crate::guardian::Guardian,
+    id: &str,
+) -> Result<Result<Option<String>, Response>, AppError> {
+    // requires_login
+    if !guardian.is_authenticated() {
+        return Ok(Err(super::login_required::not_logged_in(state)));
+    }
+    let Ok(post_id) = i32::try_from(crate::ruby::to_i(id)) else {
+        return Ok(Err(super::topics::not_found_response(state)));
+    };
+    let mut conn = state.pool.acquire().await?;
+    let settings =
+        SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
+    let row: Option<(i32, Option<String>)> =
+        sqlx::query_as("SELECT topic_id, raw_email FROM posts WHERE id = $1")
+            .bind(post_id)
+            .fetch_optional(&mut *conn)
+            .await?;
+    let Some((topic_id, raw_email)) = row else {
+        return Ok(Err(super::topics::not_found_response(state)));
+    };
+    let Some(post) = crate::topic_guardian::PostCtx::load(&mut conn, post_id).await? else {
+        return Ok(Err(super::topics::not_found_response(state)));
+    };
+    // can_see_post?: an admin sees any; else the topic (deleted ones
+    // included, as post_topic_including_deleted finds them) first.
+    let can_see = guardian.is_admin() || {
+        let topic_can_see =
+            match crate::topic_guardian::TopicCtx::load(&mut conn, &settings, guardian, topic_id)
+                .await?
+            {
+                Some(ctx) => {
+                    let secure = guardian.secure_category_ids(&mut conn, &settings).await?;
+                    guardian.can_see_topic(&settings, &ctx, true, &secure)?
+                }
+                None => false,
+            };
+        guardian.can_see_post(&settings, &post, topic_can_see)?
+    };
+    if !can_see || !guardian.in_setting_groups(&settings, "view_raw_email_allowed_groups")? {
+        let mut response = super::search::invalid_access(state);
+        response
+            .extensions_mut()
+            .insert(super::not_found::ErrorPage {
+                status: StatusCode::FORBIDDEN,
+                forbidden: true,
+                custom_message: None,
+            });
+        return Ok(Err(response));
+    }
+    Ok(Ok(raw_email))
+}
+
+/// GET /posts/:id/raw-email(.json) (posts#raw_email): the stored raw email
+/// with its decoded text and HTML parts (`Email.extract_parts`).
+pub async fn raw_email(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    headers: HeaderMap,
+    uri: Uri,
+    Path(id): Path<String>,
+) -> Result<Response, AppError> {
+    // check_xhr: a page load gets the app.
+    if !super::session::is_xhr_or_json(&headers, uri.path()) {
+        return Ok(super::session::render_empty());
+    }
+    let raw = match raw_email_for_post(&state, &guardian, &id).await? {
+        Ok(raw) => raw,
+        Err(response) => return Ok(response),
+    };
+    let (text, html) = crate::email::raw_preview::extract_parts(raw.as_deref(), false)?;
+    Ok(Json(json!({ "raw_email": raw, "text_part": text, "html_part": html })).into_response())
+}
+
+/// `raw_email_preview`'s Content-Security-Policy: the document may show
+/// its embedded images and print, and nothing else.
+const RAW_EMAIL_PREVIEW_CSP: &str = "sandbox allow-modals; default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
+
+/// GET /posts/:id/raw-email/preview (posts#raw_email_preview): the HTML
+/// part as a standalone document (`Email::HtmlPreview`), for the viewer's
+/// frame and its "Open HTML" tab, isolated by its response headers; not
+/// found when the message has no HTML part.
+pub async fn raw_email_preview(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    Path(id): Path<String>,
+) -> Result<Response, AppError> {
+    let raw = match raw_email_for_post(&state, &guardian, &id).await? {
+        Ok(raw) => raw,
+        Err(response) => return Ok(response),
+    };
+    let (_, html) = crate::email::raw_preview::extract_parts(raw.as_deref(), true)?;
+    let Some(html) = html.filter(|h| !h.trim().is_empty()) else {
+        return Ok(StatusCode::NOT_FOUND.into_response());
+    };
+    Ok((
+        [
+            (header::CONTENT_SECURITY_POLICY, RAW_EMAIL_PREVIEW_CSP),
+            (header::REFERRER_POLICY, "no-referrer"),
+            (header::X_DNS_PREFETCH_CONTROL, "off"),
+            // no_store, under the private, revalidating header Discourse sends.
+            (
+                header::CACHE_CONTROL,
+                "no-store, must-revalidate, private, max-age=0",
+            ),
+            (header::CONTENT_TYPE, "text/html; charset=utf-8"),
+        ],
+        html,
+    )
+        .into_response())
+}
+
 /// GET /p/:post_id(/:user_id) (posts#short_link): a 302 to the post's
 /// URL (Post#url, /t/:slug/:topic_id/:post_number), where the topic page
 /// jumps to it. A trashed post is not found (Trashable's default scope);
