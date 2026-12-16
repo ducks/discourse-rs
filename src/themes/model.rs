@@ -116,6 +116,8 @@ pub struct Field {
 }
 
 /// `theme.theme_fields`, in the table's order (the association has none).
+/// Not `ORDER BY id`: the seeded system themes' rows sit in the template
+/// database in an order the recordings captured, and it is not id order.
 pub async fn fields(conn: &mut PgConnection, theme_id: i32) -> Result<Vec<Field>, sqlx::Error> {
     sqlx::query_as(
         "SELECT id, name, target_id, type_id, value, error, upload_id FROM theme_fields \
@@ -1270,7 +1272,15 @@ pub async fn serialize(
             themeable_site_settings(conn, cx, t.id).await?,
         );
     }
-    let errors: Vec<&str> = fields.iter().filter_map(|f| f.error.as_deref()).collect();
+    // Rails lists errors in heap order, which for fields saved together is
+    // the order they were inserted. Here the compile's UPDATEs that write
+    // `error` move rows around the heap, so pin that insertion order by id.
+    let mut errors: Vec<(i32, &str)> = fields
+        .iter()
+        .filter_map(|f| f.error.as_deref().map(|e| (f.id, e)))
+        .collect();
+    errors.sort_by_key(|&(id, _)| id);
+    let errors: Vec<&str> = errors.into_iter().map(|(_, e)| e).collect();
     if !errors.is_empty() {
         out.insert("errors".into(), json!(errors));
     }
