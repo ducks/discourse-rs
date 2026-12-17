@@ -133,7 +133,7 @@ mod user_status;
 mod user_update;
 mod users;
 mod users_email;
-mod wizard;
+pub(crate) mod wizard;
 
 use axum::Router;
 use axum::routing::{delete, get, post, put};
@@ -2511,6 +2511,24 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .route(
             "/admin/email/send-digest.json",
             post(admin::email::send_digest),
+        )
+        .route("/admin/email/preview", get(admin::email::preview))
+        .route("/admin/email/preview.json", get(admin::email::preview))
+        .route(
+            "/admin/email/preview-types",
+            get(admin::email::preview_types),
+        )
+        .route(
+            "/admin/email/preview-types.json",
+            get(admin::email::preview_types),
+        )
+        .route(
+            "/admin/email/send-preview",
+            post(admin::email::send_preview),
+        )
+        .route(
+            "/admin/email/send-preview.json",
+            post(admin::email::send_preview),
         )
         .route(
             "/admin/email/handle_mail.json",

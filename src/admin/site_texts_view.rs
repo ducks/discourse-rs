@@ -418,6 +418,16 @@ pub fn email_template(cx: &AdminCx, template: &Value) -> String {
         template["subject"].as_str().unwrap_or_default(),
         template["body"].as_str().unwrap_or_default()
     );
+    // DButton with @href: the saved template's email preview, in a new tab.
+    let preview_type: String = form_urlencoded::byte_serialize(format!("template:{id}").as_bytes())
+        .collect::<String>()
+        .replace('+', "%20");
+    let preview = format!(
+        "<a class=\"btn btn-text btn-default email-template__preview\" href=\"{}/admin/email/preview?email_type={}\" rel=\"noopener noreferrer\" target=\"_blank\"><span class=\"d-button-label\">{}</span></a>",
+        cx.base_path,
+        escape(&preview_type),
+        tr("admin.email.preview_saved_template")
+    );
     let revert = if template["can_revert"].as_bool() == Some(true) {
         crate::admin::ui::Button {
             class: "revert-email-template",
@@ -428,6 +438,7 @@ pub fn email_template(cx: &AdminCx, template: &Value) -> String {
     } else {
         String::new()
     };
+    let revert = format!("{preview}{revert}");
     format!(
         "<div class=\"email-template\"><div class=\"back-to-email-templates\"><a class=\"active\" href=\"{}/admin/email/templates\">{} {}</a></div><label>{}</label>{subject}<br><label>{}</label>{body}{}{}</div>",
         cx.base_path,

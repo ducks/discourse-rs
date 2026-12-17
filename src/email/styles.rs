@@ -40,6 +40,40 @@ fn set_xml_lang(node: &Handle, value: &str) {
     }
 }
 
+/// Email::ThemeRenderer#text_fragment's HTML before HtmlToMarkdown: the
+/// branding fragment with its sectioning elements as divs and its links
+/// and images joined onto the site's base (an address that does not
+/// join dropped).
+pub fn branding_text_html(html: &str, base: &str) -> String {
+    let dom = parse(html);
+    let root = fragment_root(&dom);
+    for node in select(
+        &root,
+        "header, footer, section, nav, main, article, address, figure, figcaption, hgroup",
+    ) {
+        rename(&node, "div");
+    }
+    let base = url::Url::parse(base).ok();
+    for node in select(&root, "[href], [src]") {
+        let NodeData::Element { attrs, .. } = &node.data else {
+            continue;
+        };
+        attrs.borrow_mut().retain_mut(|a| {
+            if !matches!(&*a.name.local, "href" | "src") || is_blank(&a.value) {
+                return true;
+            }
+            match base.as_ref().map(|b| b.join(&a.value)) {
+                Some(Ok(joined)) => {
+                    a.value = joined.as_str().into();
+                    true
+                }
+                _ => false,
+            }
+        });
+    }
+    inner_html(&root)
+}
+
 /// `ONEBOX_IMAGE_BASE_STYLE`
 const ONEBOX_IMAGE_BASE_STYLE: &str =
     "max-height: 80%; max-width: 20%; height: auto; float: left; margin-right: 10px;";
@@ -378,6 +412,15 @@ impl Styles {
             &[("cellspacing", "0"), ("cellpadding", "0"), ("border", "0")],
         );
         let html_lang = locale.replace('_', "-");
+        // The template's own xml:lang, a plain attribute as the parser
+        // reads it, goes before the namespaced one is written.
+        for html in self.select("html") {
+            if let NodeData::Element { attrs, .. } = &html.data {
+                attrs
+                    .borrow_mut()
+                    .retain(|a| !(a.name.ns.is_empty() && &*a.name.local == "xml:lang"));
+            }
+        }
         self.style(
             "html",
             None,

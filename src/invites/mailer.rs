@@ -132,8 +132,9 @@ pub async fn invite_email(state: &AppState, args: &Value) -> Result<(), AppError
         extra.push(("user_custom_message", custom));
     }
     let extra: Vec<(&str, &str)> = extra.iter().map(|(k, v)| (*k, v.as_str())).collect();
-    let built = crate::email::account::build_template(&ctx, template, &to, &extra, None).await?;
     let mut tx = state.pool.begin().await?;
+    let built =
+        crate::email::account::build_template(&mut tx, &ctx, template, &to, &extra, None).await?;
     crate::email::sender::send(&mut tx, &ctx, built, "invite", None).await?;
     if invite.emailed_status != Some(emailed_status::NOT_REQUIRED) {
         sqlx::query("UPDATE invites SET emailed_status = $2 WHERE id = $1")
@@ -198,6 +199,7 @@ pub async fn invite_password_instructions_email(
     )
     .await?;
     let built = crate::email::account::build_template(
+        &mut tx,
         &ctx,
         "invite_password_instructions",
         &email,

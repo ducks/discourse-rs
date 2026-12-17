@@ -123,7 +123,7 @@ fn tab_path(link: &NavLink) -> Option<String> {
             "adminConfig.customize.themeSiteSettings" => {
                 "/admin/config/customize/theme-site-settings"
             }
-            "adminEmail.previewDigest" => "/admin/email/preview-digest",
+            "adminEmail.previewDigest" => "/admin/email/preview",
             "adminEmail.advancedTest" => "/admin/email/advanced-test",
             "adminEmailTemplates" => "/admin/email/templates",
             "adminEmailLogs.sent" => "/admin/email-logs",

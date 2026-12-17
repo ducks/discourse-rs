@@ -175,6 +175,15 @@ pub fn renderer_html(ctx: &Ctx<'_>, html_part: &str) -> Result<String, AppError>
     Ok(style.to_html(&base_url, &base_url_no_prefix))
 }
 
+/// What became of a send: Email::Sender#send's EmailLog, its
+/// SkippedEmailLog (by reason type), or nothing (email disabled).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Outcome {
+    Sent,
+    Skipped(i32),
+    Disabled,
+}
+
 /// `Email::Sender.new(message, type, user).send`
 pub async fn send(
     conn: &mut PgConnection,
@@ -183,13 +192,28 @@ pub async fn send(
     email_type: &str,
     user_id: Option<i32>,
 ) -> Result<(), AppError> {
+    send_outcome(conn, ctx, built, email_type, user_id, false)
+        .await
+        .map(|_| ())
+}
+
+/// `Email::Sender.new(message, type, user, digest:).send`: `digest` is
+/// whether the message is a digest (its email type, unless a preview).
+pub async fn send_outcome(
+    conn: &mut PgConnection,
+    ctx: &Ctx<'_>,
+    built: super::notification::Built,
+    email_type: &str,
+    user_id: Option<i32>,
+    digest: bool,
+) -> Result<Outcome, AppError> {
     let s = ctx.settings;
     let mut message = built.message;
     let view_rendered = built.view_rendered;
     let bypass_disable = BYPASS_DISABLE_TYPES.contains(&email_type);
     let disable_emails = s.get("disable_emails")?.to_s();
     if disable_emails == "yes" && !bypass_disable {
-        return Ok(());
+        return Ok(Outcome::Disabled);
     }
     let to_address = message.header("To").unwrap_or("").to_string();
     if to_address.is_empty() {
@@ -201,7 +225,8 @@ pub async fn send(
             None,
             skip_reasons::SENDER_MESSAGE_TO_BLANK,
         )
-        .await;
+        .await
+        .map(|()| Outcome::Skipped(skip_reasons::SENDER_MESSAGE_TO_BLANK));
     }
     if disable_emails == "non-staff" && !bypass_disable {
         // find_user: the sender's user, else whoever has the address.
@@ -216,7 +241,7 @@ pub async fn send(
         .fetch_one(&mut *conn)
         .await?;
         if !staff {
-            return Ok(());
+            return Ok(Outcome::Disabled);
         }
     }
     if to_address.ends_with(".invalid") {
@@ -228,7 +253,8 @@ pub async fn send(
             None,
             skip_reasons::SENDER_MESSAGE_TO_INVALID,
         )
-        .await;
+        .await
+        .map(|()| Outcome::Skipped(skip_reasons::SENDER_MESSAGE_TO_INVALID));
     }
     if message.text.trim().is_empty() {
         return skip(
@@ -239,7 +265,8 @@ pub async fn send(
             None,
             skip_reasons::SENDER_TEXT_PART_BODY_BLANK,
         )
-        .await;
+        .await
+        .map(|()| Outcome::Skipped(skip_reasons::SENDER_TEXT_PART_BODY_BLANK));
     }
     let urls = Urls {
         config: ctx.config,
@@ -248,6 +275,8 @@ pub async fn send(
     let base_url = urls.base_url()?;
 
     let rendered = renderer_html(ctx, &built.html_part)?;
+    // Email::Renderer#text: the theme's text header and footer around it.
+    message.text = built.branding.text(&message.text);
     // Upload links and images written as HTML in the markdown, made
     // absolute markdown for the text part (the default store's path, as
     // Rails matches it whatever the store).
@@ -324,7 +353,8 @@ pub async fn send(
                 None,
                 skip_reasons::SENDER_POST_DELETED,
             )
-            .await;
+            .await
+            .map(|()| Outcome::Skipped(skip_reasons::SENDER_POST_DELETED));
         };
         if topic.is_none() {
             return skip(
@@ -335,7 +365,8 @@ pub async fn send(
                 None,
                 skip_reasons::SENDER_TOPIC_DELETED,
             )
-            .await;
+            .await
+            .map(|()| Outcome::Skipped(skip_reasons::SENDER_TOPIC_DELETED));
         }
         // add_identification_field_headers
         let own = message_ids(&mut *conn, &[post_id], &host).await?;
@@ -448,7 +479,7 @@ pub async fn send(
         }
     }
     // A digest attaches its first posts' images (digest_posts).
-    if post_id.is_none() && email_type == "digest" {
+    if post_id.is_none() && (digest || email_type == "digest") {
         let digest_posts: Vec<i32> = message
             .header("X-Discourse-Post-Ids")
             .unwrap_or("")
@@ -521,7 +552,8 @@ pub async fn send(
         if short {
             style.strip_avatars_and_emojis();
         }
-        style.to_s()
+        // The last MIME line ends before the multipart boundary.
+        format!("{}\n", style.to_s())
     });
     message.headers.push(("MIME-Version".into(), "1.0".into()));
     message.headers.push((
@@ -563,7 +595,7 @@ pub async fn send(
         .bind(user_id)
         .execute(&mut *conn)
         .await?;
-    Ok(())
+    Ok(Outcome::Sent)
 }
 
 /// `SecureRandom.uuid`

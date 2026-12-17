@@ -265,12 +265,18 @@ impl Text {
     }
 }
 
-/// AdminEmailTemplateSerializer over the locale's overrides.
-fn serialize(i18n: &I18n, overrides: &Overrides, key: &str) -> Result<Value, AppError> {
-    let title = match i18n.t(&format!("{key}.title")) {
+/// AdminEmailTemplateSerializer#title: the template's own title, else its
+/// last key part titleized.
+pub(crate) fn title(i18n: &I18n, key: &str) -> Result<String, AppError> {
+    Ok(match i18n.t(&format!("{key}.title")) {
         Some(t) => t.to_string(),
         None => crate::plugins::poll::vote::titleize(key.rsplit('.').next().unwrap_or(key))?,
-    };
+    })
+}
+
+/// AdminEmailTemplateSerializer over the locale's overrides.
+fn serialize(i18n: &I18n, overrides: &Overrides, key: &str) -> Result<Value, AppError> {
+    let title = title(i18n, key)?;
     let subject_key = format!("{key}.subject_template");
     let body_key = format!("{key}.text_body_template");
     let subject = if i18n.t_default(&format!("{subject_key}.other")).is_some() {

@@ -12,11 +12,13 @@ pub mod digest;
 pub mod html_to_markdown;
 pub mod incoming;
 pub mod notification;
+pub mod preview;
 pub mod raw_preview;
 pub mod receiver;
 pub mod reply_trimmer;
 pub mod sender;
 pub mod styles;
+pub mod theme_renderer;
 pub mod unsubscribe;
 
 use std::sync::{Arc, Mutex};

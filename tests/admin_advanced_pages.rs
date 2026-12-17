@@ -564,10 +564,18 @@ async fn the_email_pages() {
         html.contains("<table class=\"table\"><tbody><tr><th>Delivery method</th><td></td></tr>")
     );
     assert!(html.contains("<input placeholder=\"email address to test\" type=\"text\">"));
-    // The summary preview: a week back, for the viewer, its html shown.
-    let (status, html) = admin.page("/admin/email/preview-digest").await;
+    // The old preview address moves to the email preview, query and all.
+    let (status, _) = admin
+        .page("/admin/email/preview-digest?email_type=signup")
+        .await;
+    assert_eq!(status, StatusCode::MOVED_PERMANENTLY);
+    // The email preview: a summary a week back, for the viewer, its html
+    // shown sandboxed, with its subject and the message types.
+    let (status, html) = admin.page("/admin/email/preview").await;
     assert_eq!(status, StatusCode::OK, "{html}");
-    assert!(html.contains(&tabs("/admin/email/preview-digest")));
+    assert!(html.contains(&tabs("/admin/email/preview")));
+    assert!(html.contains("<p class=\"email-preview__subject\"><strong>Subject:</strong> <span>"));
+    assert!(html.contains("data-value=\"password_reset\""), "{html}");
     let week_ago = (discourse_rs::clock::now() - chrono::Duration::days(7))
         .format("%Y-%m-%d")
         .to_string();
@@ -577,7 +585,9 @@ async fn the_email_pages() {
     );
     assert!(html.contains("<span class=\"formatted-selection\">admin</span>"));
     assert!(
-        html.contains("<iframe srcdoc=\"&lt;!DOCTYPE html&gt;"),
+        html.contains(
+            "<iframe referrerpolicy=\"no-referrer\" sandbox=\"\" srcdoc=\"&lt;!DOCTYPE html&gt;"
+        ),
         "{html}"
     );
     assert!(html.contains("<span>html</span> | <a class=\"show-text-link\" href>text</a>"));
@@ -627,10 +637,99 @@ async fn the_email_pages() {
         .await;
     assert_eq!(status, StatusCode::OK);
     assert!(body.contains("\"html_content\""), "{body}");
+    // A draft theme's email header and footer, its translation filled
+    // and escaped, in the html and (as markdown) the text.
+    let theme_id: i32 = sqlx::query_scalar(
+        "INSERT INTO themes (name, user_id, created_at, updated_at, compiler_version, component, enabled) \
+         VALUES ('Brand', -1, now(), now(), 0, FALSE, TRUE) RETURNING id",
+    )
+    .fetch_one(&db.pool)
+    .await
+    .unwrap();
+    for (target, name, type_id, value) in [
+        (10, "header", 0, "<p class=\"brand\">%{greeting}</p>"),
+        (
+            10,
+            "footer",
+            0,
+            "<a href=\"%{unsubscribe_url}\">%{missing_key}</a>",
+        ),
+        (4, "en", 5, "en:\n  greeting: \"Hi & bye\"\n"),
+    ] {
+        sqlx::query(
+            "INSERT INTO theme_fields (theme_id, target_id, name, type_id, value, created_at, updated_at) \
+             VALUES ($1, $2, $3, $4, $5, now(), now())",
+        )
+        .bind(theme_id)
+        .bind(target)
+        .bind(name)
+        .bind(type_id)
+        .bind(value)
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    }
+    let (status, body) = admin
+        .send(
+            Method::GET,
+            &format!(
+                "/admin/email/preview.json?email_type=test_email&username=admin&theme_id={theme_id}"
+            ),
+            "",
+            true,
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let doc: serde_json::Value = serde_json::from_str(&body).unwrap();
+    let html = doc["html_content"].as_str().unwrap();
+    assert!(
+        html.contains("<p class=\"brand\">Hi &amp; bye</p>"),
+        "{html}"
+    );
+    assert!(html.contains("%{missing_key}"), "{html}");
+    assert!(
+        doc["text_content"]
+            .as_str()
+            .unwrap()
+            .starts_with("Hi & bye\n\n"),
+        "{body}"
+    );
+    assert_eq!(
+        doc["missing_translations"],
+        serde_json::json!(["missing_key"])
+    );
+    let (status, _) = admin
+        .send(
+            Method::GET,
+            "/admin/email/preview.json?email_type=test_email&username=admin&theme_id=99999",
+            "",
+            true,
+        )
+        .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    // Another message type, its credentials inert.
+    let (status, body) = admin
+        .send(
+            Method::GET,
+            "/admin/email/preview.json?email_type=signup&username=admin",
+            "",
+            true,
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert!(body.contains("preview-email-token"), "{body}");
+    let (status, body) = admin
+        .send(Method::GET, "/admin/email/preview-types.json", "", true)
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(
+        body.starts_with("{\"message_types\":[{\"id\":\"digest\""),
+        "{body}"
+    );
     // Not for members.
     let (status, _) = Client::logged_in(st, "user1")
         .await
-        .page("/admin/email/preview-digest")
+        .page("/admin/email/preview")
         .await;
     assert_eq!(status, StatusCode::NOT_FOUND);
 }
