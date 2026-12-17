@@ -21,8 +21,8 @@
       "path": "/admin/customize/email_style/html.json"
     }
   ],
-  "started_at": "2026-12-11T21:41:15.032236",
-  "transaction_started_at": "2026-12-11T21:41:14.235458",
+  "started_at": "2026-12-16T16:04:27.223147",
+  "transaction_started_at": "2026-12-16T16:04:26.38469",
   "responses": [
     {
       "status": 400,
@@ -37,9 +37,9 @@
       "body": {
         "email_style": {
           "id": "email-style",
-          "html": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html\n  xmlns=\"http://www.w3.org/1999/xhtml\"\n  lang=\"%{html_lang}\"\n  xml:lang=\"%{html_lang}\"\n>\n  <head>\n    <meta\n      http-equiv=\"Content-type\"\n      name=\"viewport\"\n      content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\"\n    />\n    %{dark_mode_meta_tags}\n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\" />\n    <title></title>\n  </head>\n\n  <body>\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style='display: none'>%{email_preview}</div>\n\n    %{email_content}\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div\n      style=\"\n        display: none;\n        white-space: nowrap;\n        font: 15px courier;\n        line-height: 0;\n      \"\n    >\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    %{dark_mode_styles}\n  </body>\n</html>\n",
+          "html": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html\n  xmlns=\"http://www.w3.org/1999/xhtml\"\n  lang=\"%{html_lang}\"\n  xml:lang=\"%{html_lang}\"\n>\n  <head>\n    <meta\n      http-equiv=\"Content-type\"\n      name=\"viewport\"\n      content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\"\n    />\n    %{dark_mode_meta_tags}\n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\" />\n    <title></title>\n  </head>\n\n  <body>\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style='display: none'>%{email_preview}</div>\n\n    %{theme_email_header}\n    %{email_content}\n    %{theme_email_footer}\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div\n      style=\"\n        display: none;\n        white-space: nowrap;\n        font: 15px courier;\n        line-height: 0;\n      \"\n    >\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    %{dark_mode_styles}\n  </body>\n</html>\n",
           "css": "",
-          "default_html": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html\n  xmlns=\"http://www.w3.org/1999/xhtml\"\n  lang=\"%{html_lang}\"\n  xml:lang=\"%{html_lang}\"\n>\n  <head>\n    <meta\n      http-equiv=\"Content-type\"\n      name=\"viewport\"\n      content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\"\n    />\n    %{dark_mode_meta_tags}\n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\" />\n    <title></title>\n  </head>\n\n  <body>\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style='display: none'>%{email_preview}</div>\n\n    %{email_content}\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div\n      style=\"\n        display: none;\n        white-space: nowrap;\n        font: 15px courier;\n        line-height: 0;\n      \"\n    >\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    %{dark_mode_styles}\n  </body>\n</html>\n",
+          "default_html": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html\n  xmlns=\"http://www.w3.org/1999/xhtml\"\n  lang=\"%{html_lang}\"\n  xml:lang=\"%{html_lang}\"\n>\n  <head>\n    <meta\n      http-equiv=\"Content-type\"\n      name=\"viewport\"\n      content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\"\n    />\n    %{dark_mode_meta_tags}\n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\" />\n    <title></title>\n  </head>\n\n  <body>\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style='display: none'>%{email_preview}</div>\n\n    %{theme_email_header}\n    %{email_content}\n    %{theme_email_footer}\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div\n      style=\"\n        display: none;\n        white-space: nowrap;\n        font: 15px courier;\n        line-height: 0;\n      \"\n    >\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    %{dark_mode_styles}\n  </body>\n</html>\n",
           "default_css": ""
         }
       }
@@ -49,9 +49,9 @@
       "body": {
         "email_style": {
           "id": "email-style",
-          "html": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html\n  xmlns=\"http://www.w3.org/1999/xhtml\"\n  lang=\"%{html_lang}\"\n  xml:lang=\"%{html_lang}\"\n>\n  <head>\n    <meta\n      http-equiv=\"Content-type\"\n      name=\"viewport\"\n      content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\"\n    />\n    %{dark_mode_meta_tags}\n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\" />\n    <title></title>\n  </head>\n\n  <body>\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style='display: none'>%{email_preview}</div>\n\n    %{email_content}\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div\n      style=\"\n        display: none;\n        white-space: nowrap;\n        font: 15px courier;\n        line-height: 0;\n      \"\n    >\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    %{dark_mode_styles}\n  </body>\n</html>\n",
+          "html": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html\n  xmlns=\"http://www.w3.org/1999/xhtml\"\n  lang=\"%{html_lang}\"\n  xml:lang=\"%{html_lang}\"\n>\n  <head>\n    <meta\n      http-equiv=\"Content-type\"\n      name=\"viewport\"\n      content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\"\n    />\n    %{dark_mode_meta_tags}\n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\" />\n    <title></title>\n  </head>\n\n  <body>\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style='display: none'>%{email_preview}</div>\n\n    %{theme_email_header}\n    %{email_content}\n    %{theme_email_footer}\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div\n      style=\"\n        display: none;\n        white-space: nowrap;\n        font: 15px courier;\n        line-height: 0;\n      \"\n    >\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    %{dark_mode_styles}\n  </body>\n</html>\n",
           "css": "",
-          "default_html": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html\n  xmlns=\"http://www.w3.org/1999/xhtml\"\n  lang=\"%{html_lang}\"\n  xml:lang=\"%{html_lang}\"\n>\n  <head>\n    <meta\n      http-equiv=\"Content-type\"\n      name=\"viewport\"\n      content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\"\n    />\n    %{dark_mode_meta_tags}\n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\" />\n    <title></title>\n  </head>\n\n  <body>\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style='display: none'>%{email_preview}</div>\n\n    %{email_content}\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div\n      style=\"\n        display: none;\n        white-space: nowrap;\n        font: 15px courier;\n        line-height: 0;\n      \"\n    >\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    %{dark_mode_styles}\n  </body>\n</html>\n",
+          "default_html": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html\n  xmlns=\"http://www.w3.org/1999/xhtml\"\n  lang=\"%{html_lang}\"\n  xml:lang=\"%{html_lang}\"\n>\n  <head>\n    <meta\n      http-equiv=\"Content-type\"\n      name=\"viewport\"\n      content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\"\n    />\n    %{dark_mode_meta_tags}\n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\" />\n    <title></title>\n  </head>\n\n  <body>\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style='display: none'>%{email_preview}</div>\n\n    %{theme_email_header}\n    %{email_content}\n    %{theme_email_footer}\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div\n      style=\"\n        display: none;\n        white-space: nowrap;\n        font: 15px courier;\n        line-height: 0;\n      \"\n    >\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    %{dark_mode_styles}\n  </body>\n</html>\n",
           "default_css": ""
         }
       }
@@ -68,29 +68,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "LpcwE5FF3HjZkaZsWdY/2iruR10=",
-            "created_at": "2026-12-11T21:41:14.536414",
-            "rotated_at": "2026-12-11T21:41:14.535471",
-            "updated_at": "2026-12-11T21:41:14.536414",
+            "auth_token": "fCMx4Wt8pZkI3afcwNHFWZj86XY=",
+            "created_at": "2026-12-16T16:04:26.68434",
+            "rotated_at": "2026-12-16T16:04:26.683488",
+            "updated_at": "2026-12-16T16:04:26.68434",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "LpcwE5FF3HjZkaZsWdY/2iruR10=",
+            "prev_auth_token": "fCMx4Wt8pZkI3afcwNHFWZj86XY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:41:15.040904",
+            "seen_at": "2026-12-16T16:04:27.229868",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "LpcwE5FF3HjZkaZsWdY/2iruR10=",
-            "created_at": "2026-12-11T21:41:14.536414",
-            "rotated_at": "2026-12-11T21:41:14.535471",
-            "updated_at": "2026-12-11T21:41:14.536414",
+            "auth_token": "fCMx4Wt8pZkI3afcwNHFWZj86XY=",
+            "created_at": "2026-12-16T16:04:26.68434",
+            "rotated_at": "2026-12-16T16:04:26.683488",
+            "updated_at": "2026-12-16T16:04:26.68434",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "LpcwE5FF3HjZkaZsWdY/2iruR10=",
+            "prev_auth_token": "fCMx4Wt8pZkI3afcwNHFWZj86XY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -103,7 +103,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "3da3b3d2e7d14b31339934c01ab526e43017d2e4d6450505056dbeed25d33616",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

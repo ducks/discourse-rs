@@ -27,8 +27,8 @@
       "path": "/u/second_factors.json"
     }
   ],
-  "started_at": "2026-12-12T23:29:48.360901",
-  "transaction_started_at": "2026-12-12T23:29:46.063906",
+  "started_at": "2026-12-16T21:27:57.427638",
+  "transaction_started_at": "2026-12-16T21:27:56.516287",
   "responses": [
     {
       "status": 200,
@@ -48,7 +48,7 @@
       "status": 302,
       "body": "",
       "headers": {
-        "Location": "/gh/login/oauth/authorize?client_id=ghclient1&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fgithub%2Fcallback&response_type=code&scope=user%3Aemail&state=65e942d9ad62e40cf3afabd9eaf19b6e17e0ec6b73b1b66e"
+        "Location": "/gh/login/oauth/authorize?client_id=ghclient1&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Fgithub%2Fcallback&response_type=code&scope=user%3Aemail&state=a3943ee4ccb07033e1c307a9c560425d6d4e07d5b9307203"
       }
     },
     {
@@ -86,9 +86,9 @@
             },
             "extra": {},
             "user_id": 4,
-            "last_used": "2026-12-11T23:29:46.063906",
-            "created_at": "2026-12-11T23:29:46.063906",
-            "updated_at": "2026-12-11T23:29:46.063906",
+            "last_used": "2026-12-15T21:27:56.516287",
+            "created_at": "2026-12-15T21:27:56.516287",
+            "updated_at": "2026-12-15T21:27:56.516287",
             "credentials": {},
             "provider_uid": "1002",
             "provider_name": "github",
@@ -125,9 +125,9 @@
               ]
             },
             "user_id": 4,
-            "last_used": "2026-12-12T23:34:49",
-            "created_at": "2026-12-11T23:29:46.063906",
-            "updated_at": "2026-12-12T23:34:49",
+            "last_used": "2026-12-16T21:32:58",
+            "created_at": "2026-12-15T21:27:56.516287",
+            "updated_at": "2026-12-16T21:32:58",
             "credentials": {
               "token": "gh-token-2",
               "expires": false
@@ -149,29 +149,29 @@
             "seen_at": null,
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "9iX5/0vtdoaudx83RNOwItVGcjY=",
-            "created_at": "2026-12-12T23:29:47.174624",
-            "rotated_at": "2026-12-12T23:29:47.170439",
-            "updated_at": "2026-12-12T23:29:47.174624",
+            "auth_token": "ynWw8lUsFGhV0cvPv/uHGtH/L4k=",
+            "created_at": "2026-12-16T21:27:56.825566",
+            "rotated_at": "2026-12-16T21:27:56.824774",
+            "updated_at": "2026-12-16T21:27:56.825566",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "9iX5/0vtdoaudx83RNOwItVGcjY=",
+            "prev_auth_token": "ynWw8lUsFGhV0cvPv/uHGtH/L4k=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 6,
-            "seen_at": "2026-12-12T23:34:49",
+            "seen_at": "2026-12-16T21:32:58",
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "9iX5/0vtdoaudx83RNOwItVGcjY=",
-            "created_at": "2026-12-12T23:29:47.174624",
-            "rotated_at": "2026-12-12T23:29:47.170439",
-            "updated_at": "2026-12-12T23:29:47.174624",
+            "auth_token": "ynWw8lUsFGhV0cvPv/uHGtH/L4k=",
+            "created_at": "2026-12-16T21:27:56.825566",
+            "rotated_at": "2026-12-16T21:27:56.824774",
+            "updated_at": "2026-12-16T21:27:56.825566",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "9iX5/0vtdoaudx83RNOwItVGcjY=",
+            "prev_auth_token": "ynWw8lUsFGhV0cvPv/uHGtH/L4k=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -183,6 +183,7 @@
   "jobs": [],
   "next_ids": {},
   "settings": {
+    "allowed_internal_hosts": "fixtures.localhost",
     "auth_require_interaction": false,
     "github_client_id": "ghclient1",
     "github_client_secret": "abc123",
@@ -225,8 +226,8 @@
     "alert alert-error'>\\s*([^<]*?)\\s*</div>"
   ],
   "recorded_from": {
-    "case": "ee137c58fb983724efe91779b167a922e584ee00a98e67d43b89696ff5d8337d",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "case": "4a575e53ecb56be4752db1021ed3afdc469aa86154bcaf2d728935cedda1d939",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

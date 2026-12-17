@@ -637,7 +637,7 @@ async fn the_upcoming_changes_page() {
     assert!(html.contains("<div class=\"admin-contents admin-config upcoming-changes\">"));
     // The page lists the statuses short of permanent.
     assert!(html.contains("data-upcoming-change=\"enable_unified_new\""));
-    assert!(!html.contains("data-upcoming-change=\"enable_new_checkbox_style\""));
+    assert!(!html.contains("data-upcoming-change=\"rename_faq_to_guidelines\""));
     assert!(html.contains("/admin-upcoming-changes.js"));
     // The JSON, with the given statuses only; the visit is remembered.
     let (status, body) = admin
@@ -837,7 +837,7 @@ async fn the_whats_new_page() {
     // calendar plugin's entries left out (the site has no such plugin).
     assert!(html.contains("id=\"what-users-are-asking-with-ask-ai\""));
     assert!(html.contains("<a href=\"https://meta.discourse.org/t/search-better-in-your-community-with-ask-ai/411346\">Ask AI</a>"));
-    assert!(html.contains("id=\"upcoming-change-enable_new_checkbox_style\""));
+    assert!(html.contains("id=\"upcoming-change-rename_faq_to_guidelines\""));
     assert!(!html.contains("Run Zoom webinars in your community"));
     assert!(html.contains("data-new-features-group=\"September 2026\""));
     assert!(html.contains("/admin-whats-new.js"));

@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T21:58:02.846394",
-  "transaction_started_at": "2026-12-11T21:58:02.006921",
+  "started_at": "2026-12-16T22:37:31.453906",
+  "transaction_started_at": "2026-12-16T22:37:30.218929",
   "responses": [
     {
       "status": 200,
@@ -30,6 +30,7 @@
           "post_count": 1,
           "position": 1,
           "description": "All about *this* site.",
+          "description_mode": "topic",
           "description_text": "All about *this* site.",
           "description_excerpt": "All about *this* site.",
           "topic_url": "/t/about-the-site-feedback-category/1",
@@ -63,13 +64,14 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
             }
           },
           "locale": null,
+          "simple_description": null,
           "available_groups": [
             "admins",
             "anonymous_users",
@@ -156,7 +158,7 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
@@ -165,7 +167,7 @@
               "id": "events",
               "name": "Events",
               "title": "events",
-              "description": "Where members can find and discuss upcoming events on a shared calendar.",
+              "description": "Schedule and host events with a shared calendar.",
               "icon": "spiral_calendar",
               "svg_icon": "calendar-days",
               "available": true,
@@ -322,7 +324,7 @@
               "id": "support",
               "name": "Support",
               "title": "support",
-              "description": "Where members can ask questions and mark replies as solutions.",
+              "description": "Ask questions and mark replies as solutions.",
               "icon": "person_raising_hand",
               "svg_icon": "circle-question",
               "available": true,
@@ -478,7 +480,7 @@
               "id": "ideas",
               "name": "Ideas",
               "title": "ideas",
-              "description": "Where members can submit ideas and vote on the ones they want most.",
+              "description": "Collect ideas and let members vote for their favorites.",
               "icon": "bulb",
               "svg_icon": "lightbulb",
               "available": true,
@@ -652,7 +654,7 @@
               "id": "documentation",
               "name": "Documentation",
               "title": "Documentation",
-              "description": "Organize documentation topics with a sidebar editor.",
+              "description": "Organize documentation using a custom sidebar index.",
               "icon": "book",
               "svg_icon": "book",
               "available": true,
@@ -753,7 +755,7 @@
             "style_type": 2,
             "text_color": "FFFFFF",
             "topics_day": 1,
-            "updated_at": "2026-12-11T21:29:41.043617",
+            "updated_at": "2026-12-16T15:16:13.238075",
             "description": "<p>Discussion about this site, its organization, how it works, and how we can improve it.</p>",
             "posts_month": 1,
             "topic_count": 1,
@@ -770,6 +772,7 @@
             "read_restricted": false,
             "search_priority": 0,
             "auto_close_hours": null,
+            "description_mode": 0,
             "read_only_banner": null,
             "uploaded_logo_id": null,
             "allow_global_tags": false,
@@ -777,6 +780,7 @@
             "default_top_period": "all",
             "mailinglist_mirror": false,
             "parent_category_id": null,
+            "simple_description": null,
             "default_list_filter": "all",
             "num_featured_topics": 3,
             "minimum_required_tags": 0,
@@ -816,7 +820,7 @@
             "style_type": 2,
             "text_color": "FFFFFF",
             "topics_day": 1,
-            "updated_at": "2026-12-11T21:58:02.881661",
+            "updated_at": "2026-12-16T22:37:31.506834",
             "description": "All about <em>this</em> site.",
             "posts_month": 1,
             "topic_count": 1,
@@ -833,6 +837,7 @@
             "read_restricted": false,
             "search_priority": 0,
             "auto_close_hours": null,
+            "description_mode": 0,
             "read_only_banner": null,
             "uploaded_logo_id": null,
             "allow_global_tags": false,
@@ -840,6 +845,7 @@
             "default_top_period": "all",
             "mailinglist_mirror": false,
             "parent_category_id": null,
+            "simple_description": null,
             "default_list_filter": "all",
             "num_featured_topics": 3,
             "minimum_required_tags": 0,
@@ -860,6 +866,20 @@
         }
       ]
     },
+    "post_custom_fields": {
+      "inserted": [
+        {
+          "id": 5,
+          "name": "rendering_user_id",
+          "value": "-1",
+          "post_id": 1,
+          "created_at": "2026-12-16T22:37:31.562232",
+          "updated_at": "2026-12-16T22:37:31.562232"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
     "post_revisions": {
       "inserted": [
         {
@@ -869,8 +889,8 @@
           "post_id": 1,
           "user_id": -1,
           "unlisted": false,
-          "created_at": "2026-12-11T21:58:02.925859",
-          "updated_at": "2026-12-11T21:58:02.925859",
+          "created_at": "2026-12-16T22:37:31.571522",
+          "updated_at": "2026-12-16T22:37:31.571522",
           "modifications": "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\nraw:\n- Discussion about this site, its organization, how it works, and how we can improve\n  it.\n- All about *this* site.\ncooked:\n- \"<p>Discussion about this site, its organization, how it works, and how we can improve\n  it.</p>\"\n- \"<p>All about <em>this</em> site.</p>\"\n"
         }
       ],
@@ -972,7 +992,7 @@
             "locale": null,
             "user_id": -1,
             "version": 2,
-            "baked_at": "2026-12-11T21:58:02.918878",
+            "baked_at": "2026-12-16T22:37:31.557372",
             "topic_id": 1,
             "hidden_at": null,
             "post_type": 1,
@@ -985,7 +1005,7 @@
             "self_edits": 1,
             "sort_order": 1,
             "spam_count": 0,
-            "updated_at": "2026-12-11T21:58:02.919049",
+            "updated_at": "2026-12-16T22:37:31.557559",
             "word_count": 4,
             "action_code": null,
             "cook_method": 1,
@@ -1005,7 +1025,7 @@
             "last_editor_id": -1,
             "public_version": 2,
             "image_upload_id": null,
-            "last_version_at": "2026-12-11T21:58:02.888797",
+            "last_version_at": "2026-12-16T22:37:31.519333",
             "off_topic_count": 0,
             "hidden_reason_id": null,
             "reply_to_user_id": null,
@@ -1159,33 +1179,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "ZfUqmxx6H6oIGmaV7MM04Rb1fnY=",
-            "created_at": "2026-12-11T21:58:02.317036",
-            "rotated_at": "2026-12-11T21:58:02.316274",
-            "updated_at": "2026-12-11T21:58:02.317036",
+            "auth_token": "BTfkdlU29GYCx2RqV10HJSnxzHc=",
+            "created_at": "2026-12-16T22:37:30.616577",
+            "rotated_at": "2026-12-16T22:37:30.615684",
+            "updated_at": "2026-12-16T22:37:30.616577",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "ZfUqmxx6H6oIGmaV7MM04Rb1fnY=",
+            "prev_auth_token": "BTfkdlU29GYCx2RqV10HJSnxzHc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-11T21:58:02.854672",
+            "id": 6,
+            "seen_at": "2026-12-16T22:37:31.466743",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "ZfUqmxx6H6oIGmaV7MM04Rb1fnY=",
-            "created_at": "2026-12-11T21:58:02.317036",
-            "rotated_at": "2026-12-11T21:58:02.316274",
-            "updated_at": "2026-12-11T21:58:02.317036",
+            "auth_token": "BTfkdlU29GYCx2RqV10HJSnxzHc=",
+            "created_at": "2026-12-16T22:37:30.616577",
+            "rotated_at": "2026-12-16T22:37:30.615684",
+            "updated_at": "2026-12-16T22:37:30.616577",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "ZfUqmxx6H6oIGmaV7MM04Rb1fnY=",
+            "prev_auth_token": "BTfkdlU29GYCx2RqV10HJSnxzHc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1196,7 +1216,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 26,
           "context": "/c/site-feedback/2",
@@ -1206,10 +1226,10 @@
           "topic_id": null,
           "new_value": "All about *this* site.",
           "admin_only": true,
-          "created_at": "2026-12-11T21:58:02.983072",
+          "created_at": "2026-12-16T22:37:31.686646",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:58:02.983072",
+          "updated_at": "2026-12-16T22:37:31.686646",
           "category_id": 2,
           "custom_type": null,
           "reviewable_id": null,
@@ -1218,7 +1238,7 @@
           "target_user_id": null
         },
         {
-          "id": 77,
+          "id": 68,
           "email": null,
           "action": 26,
           "context": "/c/site-feedback/2",
@@ -1228,10 +1248,10 @@
           "topic_id": null,
           "new_value": "null",
           "admin_only": true,
-          "created_at": "2026-12-11T21:58:02.984339",
+          "created_at": "2026-12-16T22:37:31.688845",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:58:02.984339",
+          "updated_at": "2026-12-16T22:37:31.688845",
           "category_id": 2,
           "custom_type": null,
           "reviewable_id": null,
@@ -1250,6 +1270,7 @@
       {
         "bypass_bump": false,
         "cooking_options": null,
+        "rendering_user_id": -1,
         "new_post": false,
         "post_id": 1,
         "skip_pull_hotlinked_images": false,
@@ -1265,12 +1286,13 @@
     ]
   ],
   "next_ids": {
+    "post_custom_fields": 5,
     "post_revisions": 1,
-    "user_histories": 76
+    "user_histories": 67
   },
   "recorded_from": {
     "case": "52f173fb754f605880324fc0564aed87786bbf536bdb1e0c3dc37989a9adf963",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

@@ -189,15 +189,16 @@ async fn does_not_log_when_disabled() {
 async fn secures_and_ranks_results() {
     let db = TestDb::new().await;
     // Topic 38 lives in Sub General; moving it to Staff hides its post.
-    // Post 34 is Sub General's own About topic and matches too.
+    // (Sub General's About post stopped matching when a9aa461c25e
+    // shortened the category definition template.)
     let (_, _, body) = get(&db.pool, "/search.json?q=subcategory").await;
-    assert_eq!(post_ids(&body), vec![42, 34]);
+    assert_eq!(post_ids(&body), vec![42]);
     sqlx::query("UPDATE topics SET category_id = 3 WHERE id = 38")
         .execute(&db.pool)
         .await
         .unwrap();
     let (_, _, body) = get(&db.pool, "/search.json?q=subcategory").await;
-    assert_eq!(post_ids(&body), vec![34]);
+    assert_eq!(post_ids(&body), Vec::<i64>::new());
 
     // Closed and archived topics rank below open ones with the same match.
     let (_, _, body) = get(&db.pool, "/search.json?q=fixture").await;

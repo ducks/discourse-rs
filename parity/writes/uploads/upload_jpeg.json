@@ -13,13 +13,13 @@
       }
     }
   ],
-  "started_at": "2026-12-11T23:44:05.804273",
-  "transaction_started_at": "2026-12-11T23:44:04.900644",
+  "started_at": "2026-12-16T18:28:26.396431",
+  "transaction_started_at": "2026-12-16T18:28:25.322541",
   "responses": [
     {
       "status": 200,
       "body": {
-        "id": 38,
+        "id": 40,
         "url": "//localhost:3042/uploads/default/original/1X/76afee66318e9ae2747b4de6e6503422bdc30247.jpeg",
         "original_filename": "photo.jpg",
         "filesize": 456037,
@@ -41,7 +41,7 @@
     "uploads": {
       "inserted": [
         {
-          "id": 38,
+          "id": 40,
           "url": "/uploads/default/original/1X/76afee66318e9ae2747b4de6e6503422bdc30247.jpeg",
           "etag": null,
           "sha1": "76afee66318e9ae2747b4de6e6503422bdc30247",
@@ -53,8 +53,8 @@
           "animated": false,
           "filesize": 456037,
           "extension": "jpeg",
-          "created_at": "2026-12-11T23:44:05.870259",
-          "updated_at": "2026-12-11T23:44:05.874109",
+          "created_at": "2026-12-16T18:28:26.457028",
+          "updated_at": "2026-12-16T18:28:26.460649",
           "retain_hours": null,
           "original_sha1": null,
           "dominant_color": "3B4D5E",
@@ -80,29 +80,29 @@
             "seen_at": null,
             "user_id": 5,
             "client_ip": "127.0.0.1",
-            "auth_token": "LW78HAso9E8RF0pEaENbdMAQJNQ=",
-            "created_at": "2026-12-11T23:44:05.283389",
-            "rotated_at": "2026-12-11T23:44:05.282622",
-            "updated_at": "2026-12-11T23:44:05.283389",
+            "auth_token": "M5YoNv1BhfvgtEV0X9/NbGA8Y4g=",
+            "created_at": "2026-12-16T18:28:25.744549",
+            "rotated_at": "2026-12-16T18:28:25.743725",
+            "updated_at": "2026-12-16T18:28:25.744549",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "LW78HAso9E8RF0pEaENbdMAQJNQ=",
+            "prev_auth_token": "M5YoNv1BhfvgtEV0X9/NbGA8Y4g=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T23:44:05.81811",
+            "seen_at": "2026-12-16T18:28:26.406673",
             "user_id": 5,
             "client_ip": "127.0.0.1",
-            "auth_token": "LW78HAso9E8RF0pEaENbdMAQJNQ=",
-            "created_at": "2026-12-11T23:44:05.283389",
-            "rotated_at": "2026-12-11T23:44:05.282622",
-            "updated_at": "2026-12-11T23:44:05.283389",
+            "auth_token": "M5YoNv1BhfvgtEV0X9/NbGA8Y4g=",
+            "created_at": "2026-12-16T18:28:25.744549",
+            "rotated_at": "2026-12-16T18:28:25.743725",
+            "updated_at": "2026-12-16T18:28:25.744549",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "LW78HAso9E8RF0pEaENbdMAQJNQ=",
+            "prev_auth_token": "M5YoNv1BhfvgtEV0X9/NbGA8Y4g=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -113,10 +113,10 @@
     "user_uploads": {
       "inserted": [
         {
-          "id": 38,
+          "id": 40,
           "user_id": 5,
-          "upload_id": 38,
-          "created_at": "2026-12-11T23:44:05.878057"
+          "upload_id": 40,
+          "created_at": "2026-12-16T18:28:26.464381"
         }
       ],
       "deleted": [],
@@ -125,12 +125,12 @@
   },
   "jobs": [],
   "next_ids": {
-    "uploads": 38,
-    "user_uploads": 38
+    "uploads": 40,
+    "user_uploads": 40
   },
   "recorded_from": {
     "case": "fb6ca3a4dff66a4c4572947e940d74a61153e72efff738491300d15f82a021ef",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

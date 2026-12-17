@@ -1490,14 +1490,6 @@ settings:
       default: true
       client: true
       area: "ai-features/bot"
-    enable_ai_bot_starred_conversations:
-      default: false
-      hidden: true
-      client: true
-      upcoming_change:
-        status: "permanent"
-        impact: "feature,all_members"
-        learn_more_url: "https://meta.discourse.org/t/-/403285"
     ai_bot_enabled_llms:
       default: ""
       client: true
@@ -1756,6 +1748,11 @@ settings:
       default: 0.9
       min: 0
       max: 1
+    ai_reviewable_action_custom_instructions:
+      area: "ai-features/review_queue"
+      default: ""
+      textarea: true
+      max: 2000
     ai_dsa_classification_decision_model:
       type: enum
       default: ""
@@ -2417,6 +2414,10 @@ settings:
     display_post_event_date_on_topic_title:
       default: true
       client: true
+    discourse_post_event_recurring_topic_mode:
+      type: enum
+      enum: "DiscourseEvents::Configuration::RecurringTopicMode"
+      default: reuse_topic
     use_local_event_date:
       default: false
       client: true
@@ -2471,21 +2472,12 @@ settings:
       type: category
       default: ""
       client: true
-    enable_events_category_type_setup:
-      default: false
-      hidden: true
-      client: true
-      upcoming_change:
-        status: "permanent"
-        impact: "feature,staff"
-        learn_more_url: "https://meta.discourse.org/t/-/401309"
-        requires_plugin_enabled: false
     enable_improved_event_reminders:
       default: false
       hidden: true
       client: true
       upcoming_change:
-        status: "beta"
+        status: "stable"
         impact: "feature,all_members"
         learn_more_url: "https://meta.discourse.org/t/-/412427"
     livestream_allowed_hosts:
@@ -3195,25 +3187,6 @@ settings:
       default: false
       client: true
       area: "emojis"
-    enable_discourse_reactions_by_default:
-      default: false
-      hidden: true
-      client: true
-      upcoming_change:
-        status: "permanent"
-        impact: "site_setting_default,all_members"
-        learn_more_url: "https://meta.discourse.org/t/-/403795"
-        permanent_warning: false
-        requires_plugin_enabled: false
-    enable_new_post_reply_count_position:
-      default: false
-      client: true
-      hidden: true
-      area: "experimental"
-      upcoming_change:
-        status: "permanent"
-        impact: "feature,all_members"
-        learn_more_url: "https://meta.discourse.org/t/-/403390"
   
 ---
 plugin: discourse-rewind
@@ -3333,17 +3306,6 @@ settings:
       type: tag_list
       default: ""
       client: true
-    enable_support_category_type_setup:
-      default: false
-      hidden: true
-      client: true
-      upcoming_change:
-        status: "permanent"
-        impact: "feature,staff"
-        learn_more_url: "https://meta.discourse.org/t/-/398338"
-        # Offers a category type that enables the plugin when chosen, so it must stay
-        # usable while the plugin is disabled.
-        requires_plugin_enabled: false
     enable_solved_shared_issues:
       default: true
       client: true
@@ -3527,15 +3489,6 @@ settings:
       depends_on:
         - "topic_voting_enable_vote_limits"
       depends_behavior: "hidden"
-    enable_ideas_category_type_setup:
-      default: false
-      hidden: true
-      client: true
-      upcoming_change:
-        status: "permanent"
-        impact: "feature,staff"
-        learn_more_url: "https://meta.discourse.org/t/-/399365"
-        requires_plugin_enabled: false
   
 ---
 plugin: discourse-user-notes

@@ -1,4 +1,5 @@
 {
+  "not_yet": "b5731a0dad9 (Discourse): posts carry a rendering_user_id (a post custom field, passed to ProcessPost and bounding cooking) since recurring event successor topics; not ported",
   "user": "admin",
   "setup": [
     "INSERT INTO groups (id, name, full_name, created_at, updated_at) VALUES (9001, 'testers', 'Test Team', '2026-10-01 10:00:00', '2026-10-01 10:00:00')"

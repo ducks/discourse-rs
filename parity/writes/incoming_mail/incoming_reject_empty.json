@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T22:24:56.042694",
-  "transaction_started_at": "2026-12-11T22:24:55.075688",
+  "started_at": "2026-12-16T16:53:02.526884",
+  "transaction_started_at": "2026-12-16T16:53:01.596849",
   "responses": [
     {
       "status": 200,
@@ -28,12 +28,12 @@
           "post_id": null,
           "user_id": null,
           "topic_id": null,
-          "bounce_key": "a5ce3c7c-6a9c-78e2-7a3a-2f02512b1390",
-          "created_at": "2026-12-11T22:24:56.129897",
+          "bounce_key": "c59fc805-c753-db3e-890d-6e4c6cc09ed7",
+          "created_at": "2026-12-16T16:53:02.616692",
           "email_type": "email_reject_empty",
-          "message_id": "ad5c8bfd-ac20-444c-9512-da07dd4dcfa0@localhost",
+          "message_id": "8f905db0-4ac0-4eed-baa9-0dd1701319b6@localhost",
           "to_address": "user0@example.com",
-          "updated_at": "2026-12-11T22:24:56.129897",
+          "updated_at": "2026-12-16T16:53:02.616692",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -58,9 +58,9 @@
           "topic_id": null,
           "imap_sync": null,
           "is_bounce": false,
-          "created_at": "2026-12-11T22:24:56.063264",
+          "created_at": "2026-12-16T16:53:02.547403",
           "message_id": "reject-empty@mail.example.com",
-          "updated_at": "2026-12-11T22:24:56.132855",
+          "updated_at": "2026-12-16T16:53:02.619099",
           "created_via": 1,
           "cc_addresses": "",
           "from_address": "user0@example.com",
@@ -85,29 +85,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "MZllRNJKJcbsQ697y4OdEOtJDvQ=",
-            "created_at": "2026-12-11T22:24:55.450164",
-            "rotated_at": "2026-12-11T22:24:55.449154",
-            "updated_at": "2026-12-11T22:24:55.450164",
+            "auth_token": "dFXiVX9ou7O2pmdSB48fP7fDTlQ=",
+            "created_at": "2026-12-16T16:53:01.959626",
+            "rotated_at": "2026-12-16T16:53:01.958385",
+            "updated_at": "2026-12-16T16:53:01.959626",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "MZllRNJKJcbsQ697y4OdEOtJDvQ=",
+            "prev_auth_token": "dFXiVX9ou7O2pmdSB48fP7fDTlQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T22:24:56.050391",
+            "seen_at": "2026-12-16T16:53:02.534472",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "MZllRNJKJcbsQ697y4OdEOtJDvQ=",
-            "created_at": "2026-12-11T22:24:55.450164",
-            "rotated_at": "2026-12-11T22:24:55.449154",
-            "updated_at": "2026-12-11T22:24:55.450164",
+            "auth_token": "dFXiVX9ou7O2pmdSB48fP7fDTlQ=",
+            "created_at": "2026-12-16T16:53:01.959626",
+            "rotated_at": "2026-12-16T16:53:01.958385",
+            "updated_at": "2026-12-16T16:53:01.959626",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "MZllRNJKJcbsQ697y4OdEOtJDvQ=",
+            "prev_auth_token": "dFXiVX9ou7O2pmdSB48fP7fDTlQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -144,7 +144,7 @@
       "headers": [
         [
           "Return-Path",
-          "replies+verp-a5ce3c7c6a9c78e27a3a2f02512b1390@example.com"
+          "replies+verp-c59fc805c753db3e890d6e4c6cc09ed7@example.com"
         ],
         [
           "From",
@@ -160,7 +160,7 @@
         ],
         [
           "Message-ID",
-          "<ad5c8bfd-ac20-444c-9512-da07dd4dcfa0@localhost>"
+          "<8f905db0-4ac0-4eed-baa9-0dd1701319b6@localhost>"
         ],
         [
           "Subject",
@@ -172,7 +172,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b1c78381ed69_7753f60777a"
+          "multipart/alternative; boundary=--==_mimepart_6b22c1ee95c67_82a0f5868510"
         ],
         [
           "Content-Transfer-Encoding",
@@ -192,12 +192,12 @@
         ]
       ],
       "text": "We're sorry, but your email message to [\"replies+0123456789abcdef0123456789abcdef@example.com\"] (titled Re: [Discourse] [General] Parity fixture: replies and posters) didn't work.\n\nWe couldn't find any reply content in your email.\n\nIf you're getting this and you _did_ include a reply, try again with simpler formatting.\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <p>We’re sorry, but your email message to [“<a href=\"mailto:replies+0123456789abcdef0123456789abcdef@example.com\" style=\"text-decoration:none;font-weight:bold;color:#006699\">replies+0123456789abcdef0123456789abcdef@example.com</a>”] (titled Re: [Discourse] [General] Parity fixture: replies and posters) didn’t work.</p>\n<p>We couldn’t find any reply content in your email.</p>\n<p>If you’re getting this and you <em>did</em> include a reply, try again with simpler formatting.</p>\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>We’re sorry, but your email message to [“<a href=\"mailto:replies+0123456789abcdef0123456789abcdef@example.com\" style=\"text-decoration:none;font-weight:bold;color:#006699\">replies+0123456789abcdef0123456789abcdef@example.com</a>”] (titled Re: [Discourse] [General] Parity fixture: replies and posters) didn’t work.</p>\n<p>We couldn’t find any reply content in your email.</p>\n<p>If you’re getting this and you <em>did</em> include a reply, try again with simpler formatting.</p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
     }
   ],
   "recorded_from": {
     "case": "32abea541fb2765419f8eb79237d6cb9aa3c72432cc802cb2e591cb6bfc087aa",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

@@ -39,8 +39,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T21:37:55.776488",
-  "transaction_started_at": "2026-12-11T21:37:54.961728",
+  "started_at": "2026-12-16T16:00:29.380473",
+  "transaction_started_at": "2026-12-16T16:00:28.440882",
   "responses": [
     {
       "status": 204,
@@ -67,7 +67,7 @@
               "post_number": 1,
               "post_type": 1,
               "posts_count": 1,
-              "updated_at": "2026-12-11T21:37:57.064Z",
+              "updated_at": "2026-12-16T16:00:30.757Z",
               "reply_count": 0,
               "reply_to_post_number": null,
               "quote_count": 0,
@@ -163,7 +163,7 @@
         "timeline_lookup": [
           [
             1,
-            39
+            43
           ]
         ],
         "suggested_topics": [
@@ -176,10 +176,10 @@
             "reply_count": 0,
             "highest_post_number": 5,
             "image_url": null,
-            "created_at": "2026-12-11T21:29:09.261Z",
-            "last_posted_at": "2026-12-11T21:29:22.627Z",
+            "created_at": "2026-12-16T15:12:36.262Z",
+            "last_posted_at": "2026-12-16T15:14:10.333Z",
             "bumped": true,
-            "bumped_at": "2026-12-11T21:29:22.627Z",
+            "bumped_at": "2026-12-16T15:14:10.333Z",
             "archetype": "regular",
             "unseen": false,
             "last_read_post_number": 4,
@@ -266,10 +266,10 @@
             "reply_count": 0,
             "highest_post_number": 1,
             "image_url": null,
-            "created_at": "2026-12-11T21:29:10.117Z",
-            "last_posted_at": "2026-12-11T21:29:10.193Z",
+            "created_at": "2026-12-16T15:12:42.868Z",
+            "last_posted_at": "2026-12-16T15:12:43.097Z",
             "bumped": true,
-            "bumped_at": "2026-12-11T21:29:10.193Z",
+            "bumped_at": "2026-12-16T15:12:43.097Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -422,7 +422,7 @@
               "id": -1,
               "username": "system",
               "name": "system",
-              "avatar_template": "/user_avatar/localhost/system/{size}/37_2.png",
+              "avatar_template": "/user_avatar/localhost/system/{size}/39_2.png",
               "post_count": 1,
               "primary_group_name": null,
               "flair_name": null,
@@ -460,6 +460,20 @@
     }
   ],
   "changes": {
+    "post_custom_fields": {
+      "inserted": [
+        {
+          "id": 5,
+          "name": "rendering_user_id",
+          "value": "-1",
+          "post_id": 6,
+          "created_at": "2026-12-16T16:00:30.761604",
+          "updated_at": "2026-12-16T16:00:30.761604"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
     "post_revisions": {
       "inserted": [
         {
@@ -469,8 +483,8 @@
           "post_id": 6,
           "user_id": -1,
           "unlisted": false,
-          "created_at": "2026-12-11T21:37:56.954424",
-          "updated_at": "2026-12-11T21:37:57.641712",
+          "created_at": "2026-12-16T16:00:30.623857",
+          "updated_at": "2026-12-16T16:00:31.36717",
           "modifications": "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\ntitle:\n- 'Welcome to Discourse! :wave:'\n- 'Welcome to Ducks Forum! :wave:'\n"
         }
       ],
@@ -572,7 +586,7 @@
             "locale": null,
             "user_id": -1,
             "version": 2,
-            "baked_at": "2026-12-11T21:37:57.624959",
+            "baked_at": "2026-12-16T16:00:31.345141",
             "topic_id": 5,
             "hidden_at": null,
             "post_type": 1,
@@ -585,7 +599,7 @@
             "self_edits": 3,
             "sort_order": 1,
             "spam_count": 0,
-            "updated_at": "2026-12-11T21:37:57.625105",
+            "updated_at": "2026-12-16T16:00:31.345314",
             "word_count": 129,
             "action_code": null,
             "cook_method": 1,
@@ -605,7 +619,7 @@
             "last_editor_id": -1,
             "public_version": 2,
             "image_upload_id": null,
-            "last_version_at": "2026-12-11T21:37:56.911586",
+            "last_version_at": "2026-12-16T16:00:30.565451",
             "off_topic_count": 0,
             "hidden_reason_id": null,
             "reply_to_user_id": null,
@@ -626,48 +640,48 @@
           "name": "title",
           "value": "Ducks Forum",
           "data_type": 1,
-          "created_at": "2026-12-11T21:37:56.841742",
-          "updated_at": "2026-12-11T21:37:56.841742"
+          "created_at": "2026-12-16T16:00:30.508204",
+          "updated_at": "2026-12-16T16:00:30.508204"
         },
         {
           "id": 40,
           "name": "site_description",
           "value": "",
           "data_type": 1,
-          "created_at": "2026-12-11T21:37:57.007398",
-          "updated_at": "2026-12-11T21:37:57.576719"
+          "created_at": "2026-12-16T16:00:30.690687",
+          "updated_at": "2026-12-16T16:00:31.275075"
         },
         {
           "id": 41,
           "name": "short_site_description",
           "value": "",
           "data_type": 1,
-          "created_at": "2026-12-11T21:37:57.139423",
-          "updated_at": "2026-12-11T21:37:57.674902"
+          "created_at": "2026-12-16T16:00:30.811866",
+          "updated_at": "2026-12-16T16:00:31.414419"
         },
         {
           "id": 42,
           "name": "extended_site_description",
           "value": "",
           "data_type": 1,
-          "created_at": "2026-12-11T21:37:57.144698",
-          "updated_at": "2026-12-11T21:37:57.67956"
+          "created_at": "2026-12-16T16:00:30.816057",
+          "updated_at": "2026-12-16T16:00:31.420969"
         },
         {
           "id": 43,
           "name": "extended_site_description_cooked",
           "value": "",
           "data_type": 1,
-          "created_at": "2026-12-11T21:37:57.147694",
-          "updated_at": "2026-12-11T21:37:57.682217"
+          "created_at": "2026-12-16T16:00:30.818607",
+          "updated_at": "2026-12-16T16:00:31.424185"
         },
         {
           "id": 44,
           "name": "about_banner_image",
           "value": "",
           "data_type": 18,
-          "created_at": "2026-12-11T21:37:57.150686",
-          "updated_at": "2026-12-11T21:37:57.684604"
+          "created_at": "2026-12-16T16:00:30.82094",
+          "updated_at": "2026-12-16T16:00:31.428613"
         }
       ],
       "deleted": [],
@@ -772,7 +786,7 @@
             "deleted_at": null,
             "like_count": 0,
             "spam_count": 0,
-            "updated_at": "2026-12-11T21:37:57.629853",
+            "updated_at": "2026-12-16T16:00:31.350164",
             "word_count": 129,
             "category_id": 4,
             "external_id": null,
@@ -817,29 +831,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "piq3UIWnFr6jcTWVf/7bNkpi2A4=",
-            "created_at": "2026-12-11T21:37:55.275964",
-            "rotated_at": "2026-12-11T21:37:55.275011",
-            "updated_at": "2026-12-11T21:37:55.275964",
+            "auth_token": "SBWB7qC3t+3fJoLBIHVmTN+xBJU=",
+            "created_at": "2026-12-16T16:00:28.778047",
+            "rotated_at": "2026-12-16T16:00:28.777023",
+            "updated_at": "2026-12-16T16:00:28.778047",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "piq3UIWnFr6jcTWVf/7bNkpi2A4=",
+            "prev_auth_token": "SBWB7qC3t+3fJoLBIHVmTN+xBJU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:37:55.784243",
+            "seen_at": "2026-12-16T16:00:29.387767",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "piq3UIWnFr6jcTWVf/7bNkpi2A4=",
-            "created_at": "2026-12-11T21:37:55.275964",
-            "rotated_at": "2026-12-11T21:37:55.275011",
-            "updated_at": "2026-12-11T21:37:55.275964",
+            "auth_token": "SBWB7qC3t+3fJoLBIHVmTN+xBJU=",
+            "created_at": "2026-12-16T16:00:28.778047",
+            "rotated_at": "2026-12-16T16:00:28.777023",
+            "updated_at": "2026-12-16T16:00:28.778047",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "piq3UIWnFr6jcTWVf/7bNkpi2A4=",
+            "prev_auth_token": "SBWB7qC3t+3fJoLBIHVmTN+xBJU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -850,7 +864,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 3,
           "context": null,
@@ -860,10 +874,10 @@
           "topic_id": null,
           "new_value": "Ducks Forum",
           "admin_only": true,
-          "created_at": "2026-12-11T21:37:57.003416",
+          "created_at": "2026-12-16T16:00:30.68688",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:37:57.003416",
+          "updated_at": "2026-12-16T16:00:30.68688",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -872,7 +886,7 @@
           "target_user_id": null
         },
         {
-          "id": 77,
+          "id": 68,
           "email": null,
           "action": 3,
           "context": null,
@@ -882,10 +896,10 @@
           "topic_id": null,
           "new_value": "All about ducks",
           "admin_only": true,
-          "created_at": "2026-12-11T21:37:57.13616",
+          "created_at": "2026-12-16T16:00:30.808984",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:37:57.13616",
+          "updated_at": "2026-12-16T16:00:30.808984",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -894,7 +908,7 @@
           "target_user_id": null
         },
         {
-          "id": 78,
+          "id": 69,
           "email": null,
           "action": 3,
           "context": null,
@@ -904,10 +918,10 @@
           "topic_id": null,
           "new_value": "Ducks!",
           "admin_only": true,
-          "created_at": "2026-12-11T21:37:57.141968",
+          "created_at": "2026-12-16T16:00:30.813991",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:37:57.141968",
+          "updated_at": "2026-12-16T16:00:30.813991",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -916,7 +930,7 @@
           "target_user_id": null
         },
         {
-          "id": 79,
+          "id": 70,
           "email": null,
           "action": 3,
           "context": null,
@@ -926,10 +940,10 @@
           "topic_id": null,
           "new_value": "",
           "admin_only": true,
-          "created_at": "2026-12-11T21:37:57.67218",
+          "created_at": "2026-12-16T16:00:31.409975",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:37:57.67218",
+          "updated_at": "2026-12-16T16:00:31.409975",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -938,7 +952,7 @@
           "target_user_id": null
         },
         {
-          "id": 80,
+          "id": 71,
           "email": null,
           "action": 3,
           "context": null,
@@ -948,10 +962,10 @@
           "topic_id": null,
           "new_value": "",
           "admin_only": true,
-          "created_at": "2026-12-11T21:37:57.677075",
+          "created_at": "2026-12-16T16:00:31.417563",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:37:57.677075",
+          "updated_at": "2026-12-16T16:00:31.417563",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -970,6 +984,7 @@
       {
         "bypass_bump": false,
         "cooking_options": null,
+        "rendering_user_id": null,
         "new_post": false,
         "post_id": 6,
         "skip_pull_hotlinked_images": false,
@@ -981,6 +996,7 @@
       {
         "bypass_bump": false,
         "cooking_options": null,
+        "rendering_user_id": -1,
         "new_post": false,
         "post_id": 6,
         "skip_pull_hotlinked_images": false,
@@ -992,6 +1008,7 @@
       {
         "bypass_bump": false,
         "cooking_options": null,
+        "rendering_user_id": -1,
         "new_post": false,
         "post_id": 6,
         "skip_pull_hotlinked_images": false,
@@ -1000,13 +1017,14 @@
     ]
   ],
   "next_ids": {
+    "post_custom_fields": 5,
     "post_revisions": 1,
     "site_settings": 39,
-    "user_histories": 76
+    "user_histories": 67
   },
   "recorded_from": {
     "case": "cb49f1f599b27dde49c57c990314ff9834ec5bdfbc2218e49bbc274a3a73c41e",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

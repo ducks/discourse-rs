@@ -15,14 +15,14 @@
       "path": "/session/current.json"
     }
   ],
-  "started_at": "2026-12-11T22:17:53.757462",
-  "transaction_started_at": "2026-12-11T22:17:52.787514",
+  "started_at": "2026-12-16T16:45:09.27708",
+  "transaction_started_at": "2026-12-16T16:45:08.550261",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to http://fixtures.localhost:8099/authorize?client_id=basic-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&amp;response_type=code&amp;state=16916a6a9dc356db33f9d92ad2a97bbf181c903fe44f7123...",
+      "body": "Redirecting to http://fixtures.localhost:8099/authorize?client_id=basic-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&amp;response_type=code&amp;state=81c7f17c9c22f9f398275853de16a4c3b057e61d0f024e19...",
       "headers": {
-        "Location": "/authorize?client_id=basic-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&response_type=code&state=16916a6a9dc356db33f9d92ad2a97bbf181c903fe44f7123"
+        "Location": "/authorize?client_id=basic-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&response_type=code&state=81c7f17c9c22f9f398275853de16a4c3b057e61d0f024e19"
       }
     },
     {
@@ -49,9 +49,9 @@
           },
           "extra": {},
           "user_id": null,
-          "last_used": "2026-12-11T22:17:53.88943",
-          "created_at": "2026-12-11T22:17:53.891263",
-          "updated_at": "2026-12-11T22:17:53.891263",
+          "last_used": "2026-12-16T16:45:09.336627",
+          "created_at": "2026-12-16T16:45:09.337763",
+          "updated_at": "2026-12-16T16:45:09.337763",
           "credentials": {
             "token": "access-2",
             "expires": false
@@ -105,7 +105,7 @@
   ],
   "recorded_from": {
     "case": "bb92b427ed7eae469fc12a56dea048f12a74d2d2119e22d8f6ec29f9a52feaff",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

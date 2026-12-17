@@ -7,8 +7,8 @@
       "path": "/admin/backups.json"
     }
   ],
-  "started_at": "2026-12-11T21:35:26.695836",
-  "transaction_started_at": "2026-12-11T21:35:25.721499",
+  "started_at": "2026-12-16T15:50:48.265424",
+  "transaction_started_at": "2026-12-16T15:50:42.604878",
   "responses": [
     {
       "status": 200,
@@ -16,7 +16,7 @@
         {
           "filename": "discourse-2026-10-01-033000-v20260925054715.tar.gz",
           "size": 51,
-          "last_modified": "2026-12-11T21:35:26.321Z"
+          "last_modified": "2026-12-16T15:50:45.521Z"
         }
       ]
     }
@@ -32,29 +32,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "MtnLBo1Fi8f0FhzZemDi+rEmOXQ=",
-            "created_at": "2026-12-11T21:35:26.189305",
-            "rotated_at": "2026-12-11T21:35:26.188348",
-            "updated_at": "2026-12-11T21:35:26.189305",
+            "auth_token": "pDb3Q/OxHn3IQjvqAJp2AEMmlPE=",
+            "created_at": "2026-12-16T15:50:44.782464",
+            "rotated_at": "2026-12-16T15:50:44.774433",
+            "updated_at": "2026-12-16T15:50:44.782464",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "MtnLBo1Fi8f0FhzZemDi+rEmOXQ=",
+            "prev_auth_token": "pDb3Q/OxHn3IQjvqAJp2AEMmlPE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:35:26.70198",
+            "seen_at": "2026-12-16T15:50:48.296008",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "MtnLBo1Fi8f0FhzZemDi+rEmOXQ=",
-            "created_at": "2026-12-11T21:35:26.189305",
-            "rotated_at": "2026-12-11T21:35:26.188348",
-            "updated_at": "2026-12-11T21:35:26.189305",
+            "auth_token": "pDb3Q/OxHn3IQjvqAJp2AEMmlPE=",
+            "created_at": "2026-12-16T15:50:44.782464",
+            "rotated_at": "2026-12-16T15:50:44.774433",
+            "updated_at": "2026-12-16T15:50:44.782464",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "MtnLBo1Fi8f0FhzZemDi+rEmOXQ=",
+            "prev_auth_token": "pDb3Q/OxHn3IQjvqAJp2AEMmlPE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -70,7 +70,7 @@
   },
   "recorded_from": {
     "case": "0dd743687ab79a4d72222952de3ebdadd51857a6ad7f55c8a93d56f9760455be",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

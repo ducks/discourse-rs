@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T22:39:50.669175",
-  "transaction_started_at": "2026-12-11T22:39:49.698206",
+  "started_at": "2026-12-16T17:07:18.25228",
+  "transaction_started_at": "2026-12-16T17:07:17.373404",
   "responses": [
     {
       "status": 200,
@@ -25,21 +25,21 @@
     "post_custom_fields": {
       "inserted": [
         {
-          "id": 4,
+          "id": 5,
           "name": "notice",
           "value": "{\"type\":\"custom\",\"raw\":\"New note\",\"cooked\":\"\\u003cp\\u003eNew note\\u003c/p\\u003e\",\"created_by_user_id\":1}",
           "post_id": 36,
-          "created_at": "2026-12-11T22:39:51.8223",
-          "updated_at": "2026-12-11T22:39:51.8223"
+          "created_at": "2026-12-16T17:07:19.28577",
+          "updated_at": "2026-12-16T17:07:19.28577"
         }
       ],
       "deleted": [
         {
-          "id": 2,
+          "id": 3,
           "name": "notice",
           "value": "{\"type\":\"custom\",\"raw\":\"Old note\",\"cooked\":\"<p>Old note</p>\",\"created_by_user_id\":1}",
           "post_id": 36,
-          "created_at": "2026-12-11T21:29:09.467357",
+          "created_at": "2026-12-16T15:12:37.874897",
           "updated_at": "2026-10-05T10:00:00"
         }
       ],
@@ -55,29 +55,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "jeEbdxrl6Qc2S7L3/wqz3BKAV3U=",
-            "created_at": "2026-12-11T22:39:50.069008",
-            "rotated_at": "2026-12-11T22:39:50.068097",
-            "updated_at": "2026-12-11T22:39:50.069008",
+            "auth_token": "4GkHUj6EUbX5PRgl1gkSFTuL+Vs=",
+            "created_at": "2026-12-16T17:07:17.717915",
+            "rotated_at": "2026-12-16T17:07:17.716545",
+            "updated_at": "2026-12-16T17:07:17.717915",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "jeEbdxrl6Qc2S7L3/wqz3BKAV3U=",
+            "prev_auth_token": "4GkHUj6EUbX5PRgl1gkSFTuL+Vs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T22:39:50.677671",
+            "seen_at": "2026-12-16T17:07:18.261332",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "jeEbdxrl6Qc2S7L3/wqz3BKAV3U=",
-            "created_at": "2026-12-11T22:39:50.069008",
-            "rotated_at": "2026-12-11T22:39:50.068097",
-            "updated_at": "2026-12-11T22:39:50.069008",
+            "auth_token": "4GkHUj6EUbX5PRgl1gkSFTuL+Vs=",
+            "created_at": "2026-12-16T17:07:17.717915",
+            "rotated_at": "2026-12-16T17:07:17.716545",
+            "updated_at": "2026-12-16T17:07:17.717915",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "jeEbdxrl6Qc2S7L3/wqz3BKAV3U=",
+            "prev_auth_token": "4GkHUj6EUbX5PRgl1gkSFTuL+Vs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -88,7 +88,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 95,
           "context": null,
@@ -98,10 +98,10 @@
           "topic_id": null,
           "new_value": "New note",
           "admin_only": false,
-          "created_at": "2026-12-11T22:39:51.827168",
+          "created_at": "2026-12-16T17:07:19.289686",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T22:39:51.827168",
+          "updated_at": "2026-12-16T17:07:19.289686",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -116,15 +116,15 @@
   },
   "jobs": [],
   "next_ids": {
-    "post_custom_fields": 4,
-    "user_histories": 76
+    "post_custom_fields": 5,
+    "user_histories": 67
   },
   "setup": [
     "UPDATE post_custom_fields SET value = '{\"type\":\"custom\",\"raw\":\"Old note\",\"cooked\":\"<p>Old note</p>\",\"created_by_user_id\":1}', updated_at = '2026-10-05 10:00:00' WHERE post_id = 36 AND name = 'notice'"
   ],
   "recorded_from": {
     "case": "967aa7880ad623d16af8b242545ce69047d7ffb680d11aa047dc026834854db9",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

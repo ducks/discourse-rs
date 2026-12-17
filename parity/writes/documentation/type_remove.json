@@ -16,8 +16,8 @@
       "path": "/c/4/show.json"
     }
   ],
-  "started_at": "2026-12-15T20:07:04.314636",
-  "transaction_started_at": "2026-12-15T20:06:57.953705",
+  "started_at": "2026-12-16T22:41:32.832631",
+  "transaction_started_at": "2026-12-16T22:41:31.930046",
   "responses": [
     {
       "status": 200,
@@ -36,6 +36,7 @@
           "post_count": 7,
           "position": 3,
           "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+          "description_mode": "topic",
           "description_text": "Create topics here that don’t fit into any other existing category.",
           "description_excerpt": "Create topics here that don’t fit into any other existing category.",
           "topic_url": "/t/about-the-general-category/3",
@@ -72,13 +73,14 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
             }
           },
           "locale": null,
+          "simple_description": null,
           "available_groups": [
             "admins",
             "anonymous_users",
@@ -164,7 +166,7 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
@@ -173,7 +175,7 @@
               "id": "events",
               "name": "Events",
               "title": "events",
-              "description": "Where members can find and discuss upcoming events on a shared calendar.",
+              "description": "Schedule and host events with a shared calendar.",
               "icon": "spiral_calendar",
               "svg_icon": "calendar-days",
               "available": true,
@@ -330,7 +332,7 @@
               "id": "support",
               "name": "Support",
               "title": "support",
-              "description": "Where members can ask questions and mark replies as solutions.",
+              "description": "Ask questions and mark replies as solutions.",
               "icon": "person_raising_hand",
               "svg_icon": "circle-question",
               "available": true,
@@ -486,7 +488,7 @@
               "id": "ideas",
               "name": "Ideas",
               "title": "ideas",
-              "description": "Where members can submit ideas and vote on the ones they want most.",
+              "description": "Collect ideas and let members vote for their favorites.",
               "icon": "bulb",
               "svg_icon": "lightbulb",
               "available": true,
@@ -660,7 +662,7 @@
               "id": "documentation",
               "name": "Documentation",
               "title": "Documentation",
-              "description": "Organize documentation topics with a sidebar editor.",
+              "description": "Organize documentation using a custom sidebar index.",
               "icon": "book",
               "svg_icon": "book",
               "available": true,
@@ -715,14 +717,14 @@
             }
           ],
           "has_chat_channels": false,
-          "doc_index_topic_id": -1,
-          "doc_index_sections": null,
           "doc_category_index": [],
           "doc_sidebar_placement_enabled": false,
           "doc_index_section_limit_reached": false,
           "doc_index_auto_section_id": 6,
           "doc_index_editor_sections": null,
           "doc_index_revision": "acc31de24e7e033bbca5fb9fcb123c9278db5b8fbfd72aac756f010d914899f0",
+          "doc_index_topic_id": -1,
+          "doc_index_sections": null,
           "uploaded_logo": null,
           "uploaded_logo_dark": null,
           "uploaded_background": null,
@@ -756,6 +758,7 @@
           "post_count": 7,
           "position": 3,
           "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+          "description_mode": "topic",
           "description_text": "Create topics here that don’t fit into any other existing category.",
           "description_excerpt": "Create topics here that don’t fit into any other existing category.",
           "topic_url": "/t/about-the-general-category/3",
@@ -792,13 +795,14 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
             }
           },
           "locale": null,
+          "simple_description": null,
           "available_groups": [
             "admins",
             "anonymous_users",
@@ -884,7 +888,7 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
@@ -893,7 +897,7 @@
               "id": "events",
               "name": "Events",
               "title": "events",
-              "description": "Where members can find and discuss upcoming events on a shared calendar.",
+              "description": "Schedule and host events with a shared calendar.",
               "icon": "spiral_calendar",
               "svg_icon": "calendar-days",
               "available": true,
@@ -1050,7 +1054,7 @@
               "id": "support",
               "name": "Support",
               "title": "support",
-              "description": "Where members can ask questions and mark replies as solutions.",
+              "description": "Ask questions and mark replies as solutions.",
               "icon": "person_raising_hand",
               "svg_icon": "circle-question",
               "available": true,
@@ -1206,7 +1210,7 @@
               "id": "ideas",
               "name": "Ideas",
               "title": "ideas",
-              "description": "Where members can submit ideas and vote on the ones they want most.",
+              "description": "Collect ideas and let members vote for their favorites.",
               "icon": "bulb",
               "svg_icon": "lightbulb",
               "available": true,
@@ -1380,7 +1384,7 @@
               "id": "documentation",
               "name": "Documentation",
               "title": "Documentation",
-              "description": "Organize documentation topics with a sidebar editor.",
+              "description": "Organize documentation using a custom sidebar index.",
               "icon": "book",
               "svg_icon": "book",
               "available": true,
@@ -1435,14 +1439,14 @@
             }
           ],
           "has_chat_channels": false,
-          "doc_index_topic_id": -1,
-          "doc_index_sections": null,
           "doc_category_index": [],
           "doc_sidebar_placement_enabled": false,
           "doc_index_section_limit_reached": false,
           "doc_index_auto_section_id": 6,
           "doc_index_editor_sections": null,
           "doc_index_revision": "acc31de24e7e033bbca5fb9fcb123c9278db5b8fbfd72aac756f010d914899f0",
+          "doc_index_topic_id": -1,
+          "doc_index_sections": null,
           "uploaded_logo": null,
           "uploaded_logo_dark": null,
           "uploaded_background": null,
@@ -1459,8 +1463,8 @@
           "id": 4,
           "name": "doc_categories_documentation",
           "value": "f",
-          "created_at": "2026-12-15T20:07:04.737274",
-          "updated_at": "2026-12-15T20:07:04.737274",
+          "created_at": "2026-12-16T22:41:32.933765",
+          "updated_at": "2026-12-16T22:41:32.933765",
           "category_id": 4
         }
       ],
@@ -1469,8 +1473,8 @@
           "id": 3,
           "name": "doc_categories_documentation",
           "value": "t",
-          "created_at": "2026-12-15T20:06:57.953705",
-          "updated_at": "2026-12-15T20:06:57.953705",
+          "created_at": "2026-12-16T22:41:31.930046",
+          "updated_at": "2026-12-16T22:41:31.930046",
           "category_id": 4
         }
       ],
@@ -1486,29 +1490,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "81l5vYI5mvxBCba2LY0lswARBQY=",
-            "created_at": "2026-12-15T20:07:00.29714",
-            "rotated_at": "2026-12-15T20:07:00.292995",
-            "updated_at": "2026-12-15T20:07:00.29714",
+            "auth_token": "vMfCehAZcE3K0wBLn4Ova/UXyz4=",
+            "created_at": "2026-12-16T22:41:32.275896",
+            "rotated_at": "2026-12-16T22:41:32.274614",
+            "updated_at": "2026-12-16T22:41:32.275896",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "81l5vYI5mvxBCba2LY0lswARBQY=",
+            "prev_auth_token": "vMfCehAZcE3K0wBLn4Ova/UXyz4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 6,
-            "seen_at": "2026-12-15T20:07:04.35184",
+            "seen_at": "2026-12-16T22:41:32.845301",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "81l5vYI5mvxBCba2LY0lswARBQY=",
-            "created_at": "2026-12-15T20:07:00.29714",
-            "rotated_at": "2026-12-15T20:07:00.292995",
-            "updated_at": "2026-12-15T20:07:00.29714",
+            "auth_token": "vMfCehAZcE3K0wBLn4Ova/UXyz4=",
+            "created_at": "2026-12-16T22:41:32.275896",
+            "rotated_at": "2026-12-16T22:41:32.274614",
+            "updated_at": "2026-12-16T22:41:32.275896",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "81l5vYI5mvxBCba2LY0lswARBQY=",
+            "prev_auth_token": "vMfCehAZcE3K0wBLn4Ova/UXyz4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1519,7 +1523,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 23,
           "context": null,
@@ -1529,10 +1533,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-15T20:07:04.949431",
+          "created_at": "2026-12-16T22:41:33.029664",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-15T20:07:04.949431",
+          "updated_at": "2026-12-16T22:41:33.029664",
           "category_id": 4,
           "custom_type": "unconfigure_category_type",
           "reviewable_id": null,
@@ -1541,7 +1545,7 @@
           "target_user_id": null
         },
         {
-          "id": 77,
+          "id": 68,
           "email": null,
           "action": 26,
           "context": "/c/general/4",
@@ -1551,10 +1555,10 @@
           "topic_id": null,
           "new_value": "null",
           "admin_only": true,
-          "created_at": "2026-12-15T20:07:05.21415",
+          "created_at": "2026-12-16T22:41:33.102823",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-15T20:07:05.21415",
+          "updated_at": "2026-12-16T22:41:33.102823",
           "category_id": 4,
           "custom_type": null,
           "reviewable_id": null,
@@ -1585,7 +1589,7 @@
   ],
   "next_ids": {
     "category_custom_fields": 4,
-    "user_histories": 76
+    "user_histories": 67
   },
   "settings": {
     "documentation_enabled": true,
@@ -1603,7 +1607,7 @@
   ],
   "recorded_from": {
     "case": "c991a781b2a8322d454c80603cc3c886ac8c283ff6b71d44f1b1535e3edd830a",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

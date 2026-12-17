@@ -32,8 +32,8 @@
       "path": "/c/34/show.json"
     }
   ],
-  "started_at": "2026-12-15T20:06:19.840515",
-  "transaction_started_at": "2026-12-15T20:06:18.875245",
+  "started_at": "2026-12-16T22:41:16.856427",
+  "transaction_started_at": "2026-12-16T22:41:15.958062",
   "responses": [
     {
       "status": 200,
@@ -82,6 +82,7 @@
           "post_count": 1,
           "position": 3,
           "description": null,
+          "description_mode": "topic",
           "description_text": null,
           "description_excerpt": null,
           "topic_url": "/t/about-the-sub-general-category/34",
@@ -116,13 +117,14 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
             }
           },
           "locale": null,
+          "simple_description": null,
           "available_groups": [
             "admins",
             "anonymous_users",
@@ -208,7 +210,7 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
@@ -217,7 +219,7 @@
               "id": "events",
               "name": "Events",
               "title": "events",
-              "description": "Where members can find and discuss upcoming events on a shared calendar.",
+              "description": "Schedule and host events with a shared calendar.",
               "icon": "spiral_calendar",
               "svg_icon": "calendar-days",
               "available": true,
@@ -374,7 +376,7 @@
               "id": "support",
               "name": "Support",
               "title": "support",
-              "description": "Where members can ask questions and mark replies as solutions.",
+              "description": "Ask questions and mark replies as solutions.",
               "icon": "person_raising_hand",
               "svg_icon": "circle-question",
               "available": true,
@@ -530,7 +532,7 @@
               "id": "ideas",
               "name": "Ideas",
               "title": "ideas",
-              "description": "Where members can submit ideas and vote on the ones they want most.",
+              "description": "Collect ideas and let members vote for their favorites.",
               "icon": "bulb",
               "svg_icon": "lightbulb",
               "available": true,
@@ -704,7 +706,7 @@
               "id": "documentation",
               "name": "Documentation",
               "title": "Documentation",
-              "description": "Organize documentation topics with a sidebar editor.",
+              "description": "Organize documentation using a custom sidebar index.",
               "icon": "book",
               "svg_icon": "book",
               "available": true,
@@ -759,8 +761,6 @@
             }
           ],
           "has_chat_channels": false,
-          "doc_index_topic_id": -1,
-          "doc_index_sections": null,
           "doc_category_index": [
             {
               "id": 1,
@@ -792,6 +792,8 @@
           "doc_index_editor_sections": null,
           "doc_index_hidden_link_counts": {},
           "doc_index_revision": "d3466625e3a086011a7f30e0c6ea2335c2093d9c0553c7b67ec039e01f11f2e8",
+          "doc_index_topic_id": -1,
+          "doc_index_sections": null,
           "uploaded_logo": null,
           "uploaded_logo_dark": null,
           "uploaded_background": null,
@@ -806,8 +808,8 @@
       "inserted": [
         {
           "id": 1,
-          "created_at": "2026-12-15T20:06:19.865569",
-          "updated_at": "2026-12-15T20:06:19.892082",
+          "created_at": "2026-12-16T22:41:16.880484",
+          "updated_at": "2026-12-16T22:41:16.906385",
           "category_id": 34,
           "index_topic_id": -1,
           "auto_index_include_subcategories": false
@@ -825,8 +827,8 @@
           "title": null,
           "position": 0,
           "topic_id": 38,
-          "created_at": "2026-12-15T20:06:19.880159",
-          "updated_at": "2026-12-15T20:06:19.880159",
+          "created_at": "2026-12-16T22:41:16.896978",
+          "updated_at": "2026-12-16T22:41:16.896978",
           "auto_indexed": false,
           "sidebar_section_id": 1
         },
@@ -837,8 +839,8 @@
           "title": "Ext",
           "position": 0,
           "topic_id": null,
-          "created_at": "2026-12-15T20:06:19.888272",
-          "updated_at": "2026-12-15T20:06:19.888272",
+          "created_at": "2026-12-16T22:41:16.903597",
+          "updated_at": "2026-12-16T22:41:16.903597",
           "auto_indexed": false,
           "sidebar_section_id": 2
         }
@@ -854,8 +856,8 @@
           "index_id": 1,
           "position": 0,
           "auto_index": false,
-          "created_at": "2026-12-15T20:06:19.874986",
-          "updated_at": "2026-12-15T20:06:19.874986",
+          "created_at": "2026-12-16T22:41:16.891672",
+          "updated_at": "2026-12-16T22:41:16.891672",
           "parent_section_id": null
         },
         {
@@ -864,8 +866,8 @@
           "index_id": 1,
           "position": 1,
           "auto_index": false,
-          "created_at": "2026-12-15T20:06:19.884157",
-          "updated_at": "2026-12-15T20:06:19.884157",
+          "created_at": "2026-12-16T22:41:16.900368",
+          "updated_at": "2026-12-16T22:41:16.900368",
           "parent_section_id": null
         }
       ],
@@ -882,29 +884,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "B9WIgaFDOqSRREAlt4QPGyNAgC4=",
-            "created_at": "2026-12-15T20:06:19.286425",
-            "rotated_at": "2026-12-15T20:06:19.285464",
-            "updated_at": "2026-12-15T20:06:19.286425",
+            "auth_token": "GlFVl/njvns/KZ9eo2rUPM5O+PE=",
+            "created_at": "2026-12-16T22:41:16.310239",
+            "rotated_at": "2026-12-16T22:41:16.309002",
+            "updated_at": "2026-12-16T22:41:16.310239",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "B9WIgaFDOqSRREAlt4QPGyNAgC4=",
+            "prev_auth_token": "GlFVl/njvns/KZ9eo2rUPM5O+PE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 6,
-            "seen_at": "2026-12-15T20:06:19.848868",
+            "seen_at": "2026-12-16T22:41:16.864647",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "B9WIgaFDOqSRREAlt4QPGyNAgC4=",
-            "created_at": "2026-12-15T20:06:19.286425",
-            "rotated_at": "2026-12-15T20:06:19.285464",
-            "updated_at": "2026-12-15T20:06:19.286425",
+            "auth_token": "GlFVl/njvns/KZ9eo2rUPM5O+PE=",
+            "created_at": "2026-12-16T22:41:16.310239",
+            "rotated_at": "2026-12-16T22:41:16.309002",
+            "updated_at": "2026-12-16T22:41:16.310239",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "B9WIgaFDOqSRREAlt4QPGyNAgC4=",
+            "prev_auth_token": "GlFVl/njvns/KZ9eo2rUPM5O+PE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -925,7 +927,7 @@
   },
   "recorded_from": {
     "case": "4e914e1b1529c510a1fa3f8b152667dc3729766e98844fc3d02b9dc30b5f8498",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

@@ -30,8 +30,8 @@
       "path": "/admin/customize/watched_words.json"
     }
   ],
-  "started_at": "2026-12-11T23:56:51.870842",
-  "transaction_started_at": "2026-12-11T23:56:50.719174",
+  "started_at": "2026-12-16T18:42:53.187036",
+  "transaction_started_at": "2026-12-16T18:42:52.100967",
   "responses": [
     {
       "status": 200,
@@ -157,8 +157,8 @@
           "name": "pets-corner",
           "slug": "pets-corner",
           "locale": null,
-          "created_at": "2026-12-11T23:56:51.895017",
-          "updated_at": "2026-12-11T23:56:51.895017",
+          "created_at": "2026-12-16T18:42:53.216415",
+          "updated_at": "2026-12-16T18:42:53.216415",
           "description": null,
           "target_tag_id": null,
           "pm_topic_count": 0,
@@ -181,29 +181,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "1d5b76pW6oLWvPzNIiDgWmf/3Lg=",
-            "created_at": "2026-12-11T23:56:51.302675",
-            "rotated_at": "2026-12-11T23:56:51.300394",
-            "updated_at": "2026-12-11T23:56:51.302675",
+            "auth_token": "Xpp5O44jZq0Z16R2eZHSpab/5No=",
+            "created_at": "2026-12-16T18:42:52.604426",
+            "rotated_at": "2026-12-16T18:42:52.603545",
+            "updated_at": "2026-12-16T18:42:52.604426",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "1d5b76pW6oLWvPzNIiDgWmf/3Lg=",
+            "prev_auth_token": "Xpp5O44jZq0Z16R2eZHSpab/5No=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T23:56:51.877559",
+            "seen_at": "2026-12-16T18:42:53.195774",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "1d5b76pW6oLWvPzNIiDgWmf/3Lg=",
-            "created_at": "2026-12-11T23:56:51.302675",
-            "rotated_at": "2026-12-11T23:56:51.300394",
-            "updated_at": "2026-12-11T23:56:51.302675",
+            "auth_token": "Xpp5O44jZq0Z16R2eZHSpab/5No=",
+            "created_at": "2026-12-16T18:42:52.604426",
+            "rotated_at": "2026-12-16T18:42:52.603545",
+            "updated_at": "2026-12-16T18:42:52.604426",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "1d5b76pW6oLWvPzNIiDgWmf/3Lg=",
+            "prev_auth_token": "Xpp5O44jZq0Z16R2eZHSpab/5No=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -214,7 +214,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 105,
           "context": "tag",
@@ -224,10 +224,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": false,
-          "created_at": "2026-12-11T23:56:51.965904",
+          "created_at": "2026-12-16T18:42:53.293187",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T23:56:51.965904",
+          "updated_at": "2026-12-16T18:42:53.293187",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -244,8 +244,8 @@
         {
           "id": 1,
           "action": 6,
-          "created_at": "2026-12-11T23:56:51.93901",
-          "updated_at": "2026-12-11T23:56:51.93901"
+          "created_at": "2026-12-16T18:42:53.265528",
+          "updated_at": "2026-12-16T18:42:53.265528"
         }
       ],
       "deleted": [],
@@ -258,8 +258,8 @@
           "html": false,
           "word": "kitten",
           "action": 6,
-          "created_at": "2026-12-11T23:56:51.915221",
-          "updated_at": "2026-12-11T23:56:51.948048",
+          "created_at": "2026-12-16T18:42:53.242571",
+          "updated_at": "2026-12-16T18:42:53.276477",
           "replacement": "howto,guide,pets-corner",
           "case_sensitive": false,
           "watched_word_group_id": 1
@@ -269,8 +269,8 @@
           "html": false,
           "word": "puppy",
           "action": 6,
-          "created_at": "2026-12-11T23:56:51.924174",
-          "updated_at": "2026-12-11T23:56:51.956387",
+          "created_at": "2026-12-16T18:42:53.252989",
+          "updated_at": "2026-12-16T18:42:53.28559",
           "replacement": "howto,guide,pets-corner",
           "case_sensitive": false,
           "watched_word_group_id": 1
@@ -294,7 +294,7 @@
   ],
   "next_ids": {
     "tags": 3,
-    "user_histories": 76,
+    "user_histories": 67,
     "watched_word_groups": 1,
     "watched_words": 1
   },
@@ -304,7 +304,7 @@
   ],
   "recorded_from": {
     "case": "3e4d6d371bf115edeaf2610e84b3d3975aa76e29d498b74c3547c75e4ae94297",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

@@ -7,8 +7,8 @@
       "path": "/c/4/show.json"
     }
   ],
-  "started_at": "2026-12-11T21:57:43.951354",
-  "transaction_started_at": "2026-12-11T21:57:42.928292",
+  "started_at": "2026-12-16T22:37:11.905045",
+  "transaction_started_at": "2026-12-16T22:37:10.858425",
   "responses": [
     {
       "status": 200,
@@ -26,6 +26,7 @@
           "post_count": 7,
           "position": 3,
           "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+          "description_mode": "topic",
           "description_text": "Create topics here that don’t fit into any other existing category.",
           "description_excerpt": "Create topics here that don’t fit into any other existing category.",
           "topic_url": "/t/about-the-general-category/3",
@@ -60,7 +61,7 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
@@ -96,33 +97,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "hA59LV//Gux1s3tWlEp8pgXVVrc=",
-            "created_at": "2026-12-11T21:57:43.261561",
-            "rotated_at": "2026-12-11T21:57:43.260397",
-            "updated_at": "2026-12-11T21:57:43.261561",
+            "auth_token": "D+zlYtLR5WgwnPyfHaEicFZ80Gs=",
+            "created_at": "2026-12-16T22:37:11.17596",
+            "rotated_at": "2026-12-16T22:37:11.174495",
+            "updated_at": "2026-12-16T22:37:11.17596",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "hA59LV//Gux1s3tWlEp8pgXVVrc=",
+            "prev_auth_token": "D+zlYtLR5WgwnPyfHaEicFZ80Gs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-11T21:57:43.958018",
+            "id": 6,
+            "seen_at": "2026-12-16T22:37:11.913249",
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "hA59LV//Gux1s3tWlEp8pgXVVrc=",
-            "created_at": "2026-12-11T21:57:43.261561",
-            "rotated_at": "2026-12-11T21:57:43.260397",
-            "updated_at": "2026-12-11T21:57:43.261561",
+            "auth_token": "D+zlYtLR5WgwnPyfHaEicFZ80Gs=",
+            "created_at": "2026-12-16T22:37:11.17596",
+            "rotated_at": "2026-12-16T22:37:11.174495",
+            "updated_at": "2026-12-16T22:37:11.17596",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "hA59LV//Gux1s3tWlEp8pgXVVrc=",
+            "prev_auth_token": "D+zlYtLR5WgwnPyfHaEicFZ80Gs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -138,7 +139,7 @@
   ],
   "recorded_from": {
     "case": "20dcdf3e625baa92c2ff1e95d646bbd0930b933ed804a32492ab5920196998f6",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

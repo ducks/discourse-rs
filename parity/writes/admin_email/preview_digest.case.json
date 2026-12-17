@@ -1,4 +1,5 @@
 {
+  "not_yet": "a947a56659c (Discourse): theme-rendered email branding: the email layout gains theme header and footer slots (its whitespace changed) and admin email previews moved to /admin/email/preview; not ported",
   "user": "admin",
   "setup": [
     "UPDATE topics SET created_at = now() - interval '3 hours', bumped_at = now() - interval '3 hours' WHERE id = 38",

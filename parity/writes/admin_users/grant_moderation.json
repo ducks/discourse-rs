@@ -7,8 +7,8 @@
       "path": "/admin/users/2/grant_moderation.json"
     }
   ],
-  "started_at": "2026-12-11T21:49:48.257064",
-  "transaction_started_at": "2026-12-11T21:49:47.412593",
+  "started_at": "2026-12-16T16:13:10.868709",
+  "transaction_started_at": "2026-12-16T16:13:09.994654",
   "responses": [
     {
       "status": 200,
@@ -20,12 +20,12 @@
         "active": true,
         "admin": false,
         "moderator": true,
-        "last_seen_at": "2026-12-11T21:29:38.586Z",
+        "last_seen_at": "2026-12-16T15:15:53.681Z",
         "last_emailed_at": null,
         "created_at": "2026-11-03T05:08:00.105Z",
-        "last_seen_age": 1209.733540124,
+        "last_seen_age": 3437.27227852,
         "last_emailed_age": null,
-        "created_at_age": 3343308.215183233,
+        "created_at_age": 3755110.848544428,
         "trust_level": 1,
         "manual_locked_trust_level": null,
         "title": null,
@@ -64,7 +64,7 @@
           "silenced": 0,
           "suspended": 0
         },
-        "next_penalty": "2026-12-12T21:49:48.334Z",
+        "next_penalty": "2026-12-17T16:13:10.987Z",
         "primary_group_id": null,
         "badge_count": 1,
         "warnings_received_count": 0,
@@ -144,14 +144,6 @@
             "reason": "enabled_for_no_one"
           },
           {
-            "name": "enable_ai_bot_starred_conversations",
-            "humanized_name": "Enable AI bot starred conversations",
-            "description": "Allow users to star AI bot conversations and show them in a Starred sidebar section.",
-            "enabled": false,
-            "specific_groups": [],
-            "reason": "enabled_for_no_one"
-          },
-          {
             "name": "enable_ai_combined_search",
             "humanized_name": "Enable AI combined search",
             "description": "Pressing enter in the header search answers with AI and shows keyword results together as tabs, opening on the one the search most likely wants. Follow-up questions continue on a full page.",
@@ -192,25 +184,9 @@
             "reason": "enabled_for_no_one"
           },
           {
-            "name": "enable_discourse_reactions_by_default",
-            "humanized_name": "Enable Discourse reactions by default",
-            "description": "Changes the default value for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=discourse_reactions_enabled\" data-setting-name=\"discourse_reactions_enabled\" data-setting-category=\"discourse_reactions\" data-setting-plugin=\"discourse-reactions\">Discourse reactions enabled</a> setting from disabled to enabled when this upcoming change is enabled.",
-            "enabled": true,
-            "specific_groups": [],
-            "reason": "enabled_for_everyone"
-          },
-          {
             "name": "enable_discourse_workflows",
             "humanized_name": "Enable Discourse workflows",
             "description": "Enable the discourse-workflows plugin.",
-            "enabled": true,
-            "specific_groups": [],
-            "reason": "enabled_for_everyone"
-          },
-          {
-            "name": "enable_events_category_type_setup",
-            "humanized_name": "Enable events category type setup",
-            "description": "Enables the Events category type option during category creation setup.",
             "enabled": true,
             "specific_groups": [],
             "reason": "enabled_for_everyone"
@@ -227,14 +203,6 @@
             "name": "enable_horizon_high_context_topic_cards",
             "humanized_name": "Enable Horizon high context topic cards",
             "description": "Shows richer topic cards in the Horizon theme, including topic excerpts, tags, and plugin extended information.",
-            "enabled": true,
-            "specific_groups": [],
-            "reason": "enabled_for_everyone"
-          },
-          {
-            "name": "enable_ideas_category_type_setup",
-            "humanized_name": "Enable ideas category type setup",
-            "description": "Enables the Ideas category type option during category creation setup.",
             "enabled": true,
             "specific_groups": [],
             "reason": "enabled_for_everyone"
@@ -280,33 +248,9 @@
             "reason": "enabled_for_everyone"
           },
           {
-            "name": "enable_new_checkbox_style",
-            "humanized_name": "Enable new checkbox style",
-            "description": "Enable the redesigned checkbox style for FormKit checkboxes.",
-            "enabled": true,
-            "specific_groups": [],
-            "reason": "enabled_for_everyone"
-          },
-          {
             "name": "enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons",
             "humanized_name": "Enable new default for hide suspension reasons and hide silencing reasons",
             "description": "We are updating the defaults for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_suspension_reasons\" data-setting-name=\"hide_suspension_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide suspension reasons</a> and <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_silencing_reasons\" data-setting-name=\"hide_silencing_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide silencing reasons</a> settings to hide these reasons from public view. If you have previously changed either setting, this change will have no effect on that setting.",
-            "enabled": true,
-            "specific_groups": [],
-            "reason": "enabled_for_everyone"
-          },
-          {
-            "name": "enable_new_defaults_for_trust_level_3_requirements",
-            "humanized_name": "Enable new defaults for trust level 3 requirements",
-            "description": "We have updated the TL3 default requirements so they’re more reasonable for members of large, active communities. If you have previously overridden these settings, this upcoming change will have no effect.",
-            "enabled": true,
-            "specific_groups": [],
-            "reason": "enabled_for_everyone"
-          },
-          {
-            "name": "enable_new_post_reply_count_position",
-            "humanized_name": "Enable new post reply count position",
-            "description": "Move the post reactions summary before the reply count in the post controls.",
             "enabled": true,
             "specific_groups": [],
             "reason": "enabled_for_everyone"
@@ -323,14 +267,6 @@
             "name": "enable_simplified_category_creation",
             "humanized_name": "Enable simplified category creation",
             "description": "Enables a simplified category creation flow with fewer options and a cleaner interface.",
-            "enabled": true,
-            "specific_groups": [],
-            "reason": "enabled_for_everyone"
-          },
-          {
-            "name": "enable_support_category_type_setup",
-            "humanized_name": "Enable support category type setup",
-            "description": "Enables the Support category type option during category creation setup.",
             "enabled": true,
             "specific_groups": [],
             "reason": "enabled_for_everyone"
@@ -358,14 +294,6 @@
             "enabled": false,
             "specific_groups": [],
             "reason": "enabled_for_no_one"
-          },
-          {
-            "name": "floating_dismiss_topics_on_mobile",
-            "humanized_name": "Floating dismiss topics on mobile",
-            "description": "Shows a floating 'Dismiss...' button on mobile for the topic list for easier access and to free up space in the top of the topic list",
-            "enabled": true,
-            "specific_groups": [],
-            "reason": "enabled_for_everyone"
           },
           {
             "name": "granular_anonymous_and_logged_in_groups_permissions",
@@ -429,14 +357,6 @@
             "name": "rename_faq_to_guidelines",
             "humanized_name": "Rename FAQ to guidelines",
             "description": "This change renames the FAQ page to Guidelines. The FAQ page will still be available at /faq. The <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=faq_url\" data-setting-name=\"faq_url\" data-setting-area=\"legal\" data-setting-category=\"legal\">FAQ URL</a> setting works as before.",
-            "enabled": true,
-            "specific_groups": [],
-            "reason": "enabled_for_everyone"
-          },
-          {
-            "name": "reporting_improvements",
-            "humanized_name": "Reporting improvements",
-            "description": "Improvements to navigation, design, and usability for Discourse's admin reports.",
             "enabled": true,
             "specific_groups": [],
             "reason": "enabled_for_everyone"
@@ -656,9 +576,9 @@
           "owner": false,
           "user_id": 2,
           "group_id": 2,
-          "created_at": "2026-12-11T21:49:47.412593",
-          "updated_at": "2026-12-11T21:49:47.412593",
-          "first_unread_pm_at": "2026-12-11T21:49:47.412593",
+          "created_at": "2026-12-16T16:13:09.994654",
+          "updated_at": "2026-12-16T16:13:09.994654",
+          "first_unread_pm_at": "2026-12-16T16:13:09.994654",
           "notification_level": 2
         },
         {
@@ -666,9 +586,9 @@
           "owner": false,
           "user_id": 2,
           "group_id": 3,
-          "created_at": "2026-12-11T21:49:47.412593",
-          "updated_at": "2026-12-11T21:49:47.412593",
-          "first_unread_pm_at": "2026-12-11T21:49:47.412593",
+          "created_at": "2026-12-16T16:13:09.994654",
+          "updated_at": "2026-12-16T16:13:09.994654",
+          "first_unread_pm_at": "2026-12-16T16:13:09.994654",
           "notification_level": 2
         }
       ],
@@ -920,8 +840,8 @@
         {
           "id": 52,
           "post_id": 53,
-          "created_at": "2026-12-11T21:49:48.452237",
-          "updated_at": "2026-12-11T21:49:48.452237",
+          "created_at": "2026-12-16T16:13:11.205008",
+          "updated_at": "2026-12-16T16:13:11.205008",
           "drafts_saved": 0,
           "writing_device": null,
           "composer_version": null,
@@ -958,20 +878,20 @@
           "locale": null,
           "user_id": -1,
           "version": 1,
-          "baked_at": "2026-12-11T21:49:48.421523",
+          "baked_at": "2026-12-16T16:13:11.163077",
           "topic_id": 45,
           "hidden_at": null,
           "post_type": 1,
           "raw_email": null,
           "via_email": false,
-          "created_at": "2026-12-11T21:49:48.421557",
+          "created_at": "2026-12-16T16:13:11.163123",
           "deleted_at": null,
           "like_count": 0,
           "like_score": 0,
           "self_edits": 0,
           "sort_order": 1,
           "spam_count": 0,
-          "updated_at": "2026-12-11T21:49:48.421557",
+          "updated_at": "2026-12-16T16:13:11.163123",
           "word_count": 58,
           "action_code": null,
           "cook_method": 1,
@@ -991,7 +911,7 @@
           "last_editor_id": -1,
           "public_version": 1,
           "image_upload_id": null,
-          "last_version_at": "2026-12-11T21:49:48.450674",
+          "last_version_at": "2026-12-16T16:13:11.202524",
           "off_topic_count": 0,
           "hidden_reason_id": null,
           "reply_to_user_id": null,
@@ -1012,15 +932,15 @@
           "id": 9,
           "user_id": 2,
           "topic_id": 45,
-          "created_at": "2026-12-11T21:49:48.395551",
-          "updated_at": "2026-12-11T21:49:48.395551"
+          "created_at": "2026-12-16T16:13:11.120047",
+          "updated_at": "2026-12-16T16:13:11.120047"
         },
         {
           "id": 10,
           "user_id": -1,
           "topic_id": 45,
-          "created_at": "2026-12-11T21:49:48.396562",
-          "updated_at": "2026-12-11T21:49:48.396562"
+          "created_at": "2026-12-16T16:13:11.123178",
+          "updated_at": "2026-12-16T16:13:11.123178"
         }
       ],
       "deleted": [],
@@ -1041,9 +961,9 @@
           "topic_id": 45,
           "extension": null,
           "crawled_at": null,
-          "created_at": "2026-12-11T21:49:48.456955",
+          "created_at": "2026-12-16T16:13:11.217169",
           "reflection": false,
-          "updated_at": "2026-12-11T21:49:48.456955",
+          "updated_at": "2026-12-16T16:13:11.217169",
           "link_post_id": null,
           "link_topic_id": null
         },
@@ -1060,9 +980,9 @@
           "topic_id": 45,
           "extension": null,
           "crawled_at": null,
-          "created_at": "2026-12-11T21:49:48.458142",
+          "created_at": "2026-12-16T16:13:11.220056",
           "reflection": false,
-          "updated_at": "2026-12-11T21:49:48.458142",
+          "updated_at": "2026-12-16T16:13:11.220056",
           "link_post_id": null,
           "link_topic_id": null
         }
@@ -1093,15 +1013,15 @@
           "topic_id": 45,
           "bookmarked": false,
           "last_posted_at": null,
-          "last_visited_at": "2026-12-11T21:49:48.41079",
-          "first_visited_at": "2026-12-11T21:49:48.41079",
+          "last_visited_at": "2026-12-16T16:13:11.146988",
+          "first_visited_at": "2026-12-16T16:13:11.146988",
           "cleared_pinned_at": null,
           "notification_level": 3,
           "total_msecs_viewed": 0,
           "last_read_post_number": null,
           "notifications_reason_id": 2,
           "last_emailed_post_number": null,
-          "notifications_changed_at": "2026-12-11T21:49:48.410332"
+          "notifications_changed_at": "2026-12-16T16:13:11.146227"
         },
         {
           "id": 55,
@@ -1110,16 +1030,16 @@
           "user_id": -1,
           "topic_id": 45,
           "bookmarked": false,
-          "last_posted_at": "2026-12-11T21:49:48.460372",
-          "last_visited_at": "2026-12-11T21:49:48.402675",
-          "first_visited_at": "2026-12-11T21:49:48.402675",
+          "last_posted_at": "2026-12-16T16:13:11.225757",
+          "last_visited_at": "2026-12-16T16:13:11.135891",
+          "first_visited_at": "2026-12-16T16:13:11.135891",
           "cleared_pinned_at": null,
           "notification_level": 3,
           "total_msecs_viewed": 0,
           "last_read_post_number": 1,
           "notifications_reason_id": 1,
           "last_emailed_post_number": null,
-          "notifications_changed_at": "2026-12-11T21:49:48.402204"
+          "notifications_changed_at": "2026-12-16T16:13:11.134648"
         }
       ],
       "deleted": [],
@@ -1141,13 +1061,13 @@
           "visible": true,
           "archived": false,
           "archetype": "private_message",
-          "bumped_at": "2026-12-11T21:49:48.421557",
+          "bumped_at": "2026-12-16T16:13:11.163123",
           "pinned_at": null,
-          "created_at": "2026-12-11T21:49:48.392441",
+          "created_at": "2026-12-16T16:13:11.114301",
           "deleted_at": null,
           "like_count": 0,
           "spam_count": 0,
-          "updated_at": "2026-12-11T21:49:48.463018",
+          "updated_at": "2026-12-16T16:13:11.231563",
           "word_count": 58,
           "category_id": null,
           "external_id": null,
@@ -1160,7 +1080,7 @@
           "deleted_by_id": null,
           "featured_link": null,
           "bannered_until": null,
-          "last_posted_at": "2026-12-11T21:49:48.421557",
+          "last_posted_at": "2026-12-16T16:13:11.163123",
           "image_upload_id": null,
           "pinned_globally": false,
           "reviewable_score": 0,
@@ -1188,8 +1108,8 @@
         {
           "id": 65,
           "user_id": -1,
-          "created_at": "2026-12-11T21:49:48.392441",
-          "updated_at": "2026-12-11T21:49:48.414936",
+          "created_at": "2026-12-16T16:13:11.114301",
+          "updated_at": "2026-12-16T16:13:11.152175",
           "action_type": 12,
           "acting_user_id": -1,
           "target_post_id": -1,
@@ -1199,8 +1119,8 @@
         {
           "id": 66,
           "user_id": 2,
-          "created_at": "2026-12-11T21:49:48.392441",
-          "updated_at": "2026-12-11T21:49:48.418377",
+          "created_at": "2026-12-16T16:13:11.114301",
+          "updated_at": "2026-12-16T16:13:11.158314",
           "action_type": 13,
           "acting_user_id": -1,
           "target_post_id": -1,
@@ -1217,8 +1137,8 @@
           "id": 2,
           "user_id": -1,
           "topic_id": 45,
-          "created_at": "2026-12-11T21:49:48.484627",
-          "updated_at": "2026-12-11T21:49:48.484627"
+          "created_at": "2026-12-16T16:13:11.285197",
+          "updated_at": "2026-12-16T16:13:11.285197"
         }
       ],
       "deleted": [],
@@ -1234,29 +1154,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Z/s+VgcsIFx6P/mJbFMy2rDWvBg=",
-            "created_at": "2026-12-11T21:49:47.739834",
-            "rotated_at": "2026-12-11T21:49:47.73903",
-            "updated_at": "2026-12-11T21:49:47.739834",
+            "auth_token": "XVL/UTNbswNbcf4RCEW0YPRh258=",
+            "created_at": "2026-12-16T16:13:10.330364",
+            "rotated_at": "2026-12-16T16:13:10.329465",
+            "updated_at": "2026-12-16T16:13:10.330364",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Z/s+VgcsIFx6P/mJbFMy2rDWvBg=",
+            "prev_auth_token": "XVL/UTNbswNbcf4RCEW0YPRh258=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:49:48.264613",
+            "seen_at": "2026-12-16T16:13:10.875843",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Z/s+VgcsIFx6P/mJbFMy2rDWvBg=",
-            "created_at": "2026-12-11T21:49:47.739834",
-            "rotated_at": "2026-12-11T21:49:47.73903",
-            "updated_at": "2026-12-11T21:49:47.739834",
+            "auth_token": "XVL/UTNbswNbcf4RCEW0YPRh258=",
+            "created_at": "2026-12-16T16:13:10.330364",
+            "rotated_at": "2026-12-16T16:13:10.329465",
+            "updated_at": "2026-12-16T16:13:10.330364",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Z/s+VgcsIFx6P/mJbFMy2rDWvBg=",
+            "prev_auth_token": "XVL/UTNbswNbcf4RCEW0YPRh258=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1267,7 +1187,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 34,
           "context": null,
@@ -1277,10 +1197,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-11T21:49:48.318",
+          "created_at": "2026-12-16T16:13:10.949068",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:49:48.318",
+          "updated_at": "2026-12-16T16:13:10.949068",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1312,17 +1232,17 @@
             "created_at": "2026-11-03T05:08:00.105147",
             "flag_level": 0,
             "ip_address": "172.17.0.1",
-            "updated_at": "2026-12-11T21:29:22.702864",
+            "updated_at": "2026-12-16T15:14:11.109763",
             "approved_at": null,
             "trust_level": 1,
-            "last_seen_at": "2026-12-11T21:29:38.58678",
+            "last_seen_at": "2026-12-16T15:15:53.681403",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-12-11T21:29:38.58678",
+            "first_seen_at": "2026-12-16T15:15:53.681403",
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-11T21:29:22.62749",
+            "last_posted_at": "2026-12-16T15:14:10.333759",
             "suspended_till": null,
             "username_lower": "user0",
             "interactive_bot": false,
@@ -1353,17 +1273,17 @@
             "created_at": "2026-11-03T05:08:00.105147",
             "flag_level": 0,
             "ip_address": "172.17.0.1",
-            "updated_at": "2026-12-11T21:49:48.304244",
-            "approved_at": "2026-12-11T21:49:48.301963",
+            "updated_at": "2026-12-16T16:13:10.915787",
+            "approved_at": "2026-12-16T16:13:10.913325",
             "trust_level": 1,
-            "last_seen_at": "2026-12-11T21:29:38.58678",
+            "last_seen_at": "2026-12-16T15:15:53.681403",
             "suspended_at": null,
             "date_of_birth": null,
-            "first_seen_at": "2026-12-11T21:29:38.58678",
+            "first_seen_at": "2026-12-16T15:15:53.681403",
             "silenced_till": null,
             "approved_by_id": -1,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-11T21:29:22.62749",
+            "last_posted_at": "2026-12-16T15:14:10.333759",
             "suspended_till": null,
             "username_lower": "user0",
             "interactive_bot": false,
@@ -1425,7 +1345,7 @@
     "topics": 45,
     "user_actions": 65,
     "user_archived_messages": 2,
-    "user_histories": 76
+    "user_histories": 67
   },
   "jobs_from_jobs": [
     [
@@ -1467,6 +1387,7 @@
       {
         "bypass_bump": false,
         "cooking_options": null,
+        "rendering_user_id": null,
         "new_post": true,
         "post_id": 53,
         "skip_pull_hotlinked_images": false
@@ -1481,7 +1402,7 @@
   ],
   "recorded_from": {
     "case": "6dc8490cbf4a3a34436d728441d5c12fe6821abada1bceff34dbd99ee141d6a9",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

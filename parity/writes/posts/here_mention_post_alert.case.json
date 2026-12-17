@@ -1,4 +1,5 @@
 {
+  "not_yet": "b5731a0dad9 (Discourse): posts carry a rendering_user_id (a post custom field, passed to ProcessPost and bounding cooking) since recurring event successor topics; not ported",
   "user": "user1",
   "setup": [
     "INSERT INTO posts (id, topic_id, user_id, post_number, raw, cooked, created_at, updated_at, last_version_at, sort_order, post_type) VALUES (950, 35, 5, 6, 'A whisper from user3 about this topic.', '<p>A whisper from user3 about this topic.</p>', now() - interval '1 hour', now() - interval '1 hour', now() - interval '1 hour', 6, 4)",

@@ -7,8 +7,8 @@
       "path": "/c/4/show.json"
     }
   ],
-  "started_at": "2026-12-15T20:06:26.976391",
-  "transaction_started_at": "2026-12-15T20:06:25.843698",
+  "started_at": "2026-12-16T22:41:23.325047",
+  "transaction_started_at": "2026-12-16T22:41:22.179175",
   "responses": [
     {
       "status": 200,
@@ -26,6 +26,7 @@
           "post_count": 7,
           "position": 3,
           "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+          "description_mode": "topic",
           "description_text": "Create topics here that don’t fit into any other existing category.",
           "description_excerpt": "Create topics here that don’t fit into any other existing category.",
           "topic_url": "/t/about-the-general-category/3",
@@ -61,7 +62,7 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
@@ -70,7 +71,7 @@
               "id": "documentation",
               "name": "Documentation",
               "title": "Documentation",
-              "description": "Organize documentation topics with a sidebar editor.",
+              "description": "Organize documentation using a custom sidebar index.",
               "icon": "book",
               "svg_icon": "book",
               "available": true,
@@ -138,8 +139,6 @@
           "reply_posting_review_group_ids": [],
           "default_slow_mode_seconds": null,
           "has_chat_channels": false,
-          "doc_index_topic_id": -1,
-          "doc_index_sections": null,
           "doc_category_index": [
             {
               "id": 1,
@@ -213,6 +212,8 @@
           ],
           "doc_sidebar_placement_enabled": true,
           "doc_index_section_limit_reached": false,
+          "doc_index_topic_id": -1,
+          "doc_index_sections": null,
           "uploaded_logo": null,
           "uploaded_logo_dark": null,
           "uploaded_background": null,
@@ -233,29 +234,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "RXZ7sxAW5tzUqAkCjtkcpsBo1g4=",
-            "created_at": "2026-12-15T20:06:26.204944",
-            "rotated_at": "2026-12-15T20:06:26.204135",
-            "updated_at": "2026-12-15T20:06:26.204944",
+            "auth_token": "u8/zletTGXdAiAg8vDesej36hpE=",
+            "created_at": "2026-12-16T22:41:22.724973",
+            "rotated_at": "2026-12-16T22:41:22.724055",
+            "updated_at": "2026-12-16T22:41:22.724973",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "RXZ7sxAW5tzUqAkCjtkcpsBo1g4=",
+            "prev_auth_token": "u8/zletTGXdAiAg8vDesej36hpE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 6,
-            "seen_at": "2026-12-15T20:06:26.985822",
+            "seen_at": "2026-12-16T22:41:23.334201",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "RXZ7sxAW5tzUqAkCjtkcpsBo1g4=",
-            "created_at": "2026-12-15T20:06:26.204944",
-            "rotated_at": "2026-12-15T20:06:26.204135",
-            "updated_at": "2026-12-15T20:06:26.204944",
+            "auth_token": "u8/zletTGXdAiAg8vDesej36hpE=",
+            "created_at": "2026-12-16T22:41:22.724973",
+            "rotated_at": "2026-12-16T22:41:22.724055",
+            "updated_at": "2026-12-16T22:41:22.724973",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "RXZ7sxAW5tzUqAkCjtkcpsBo1g4=",
+            "prev_auth_token": "u8/zletTGXdAiAg8vDesej36hpE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -281,7 +282,7 @@
   ],
   "recorded_from": {
     "case": "de54fbd0e9fd20448a719bfd308f219acee06e8d544db1ce402df7fc18e33303",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

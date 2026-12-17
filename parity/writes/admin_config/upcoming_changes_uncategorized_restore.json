@@ -26,8 +26,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T21:38:25.16497",
-  "transaction_started_at": "2026-12-11T21:38:24.142181",
+  "started_at": "2026-12-16T16:01:25.78271",
+  "transaction_started_at": "2026-12-16T16:01:24.605303",
   "responses": [
     {
       "status": 200,
@@ -69,7 +69,7 @@
                 "height": 851
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-11T21:28:55.201Z"
+              "status_changed_at": "2026-12-16T15:10:54.458Z"
             },
             "plugin": "Boards",
             "depends_on": [],
@@ -99,32 +99,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-11T21:28:55.294Z"
-            },
-            "depends_on": [],
-            "depends_on_humanized_names": [],
-            "dependents": [],
-            "depends_on_met": true,
-            "overriding_defaults": false,
-            "groups": null
-          },
-          {
-            "setting": "enable_new_reordering_controls",
-            "humanized_name": "Enable new reordering controls",
-            "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
-            "value": true,
-            "upcoming_change": {
-              "status": "stable",
-              "learn_more_url": "https://meta.discourse.org/t/-/414613",
-              "group_setting": null,
-              "impact_type": "feature",
-              "impact_role": "all_members",
-              "allow_enabled_for": null,
-              "body_class": null,
-              "permanent_warning": true,
-              "hide_settings": null,
-              "enabled_for": "everyone",
-              "status_changed_at": "2026-12-11T21:28:55.302Z"
+              "status_changed_at": "2026-12-16T15:10:55.138Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -154,7 +129,7 @@
                 "height": 436
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-11T21:28:55.307Z"
+              "status_changed_at": "2026-12-16T15:10:55.246Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -175,8 +150,8 @@
           "name": "remove_and_replace_uncategorized",
           "value": "f",
           "data_type": 5,
-          "created_at": "2026-12-11T21:38:25.18208",
-          "updated_at": "2026-12-11T21:38:25.212586"
+          "created_at": "2026-12-16T16:01:25.800455",
+          "updated_at": "2026-12-16T16:01:25.835419"
         }
       ],
       "deleted": [],
@@ -185,20 +160,20 @@
     "upcoming_change_events": {
       "inserted": [
         {
-          "id": 206,
-          "created_at": "2026-12-11T21:38:25.193222",
+          "id": 197,
+          "created_at": "2026-12-16T16:01:25.815204",
           "event_data": null,
           "event_type": 3,
-          "updated_at": "2026-12-11T21:38:25.193222",
+          "updated_at": "2026-12-16T16:01:25.815204",
           "acting_user_id": 1,
           "upcoming_change_name": "remove_and_replace_uncategorized"
         },
         {
-          "id": 207,
-          "created_at": "2026-12-11T21:38:25.223007",
+          "id": 198,
+          "created_at": "2026-12-16T16:01:25.855032",
           "event_data": null,
           "event_type": 4,
-          "updated_at": "2026-12-11T21:38:25.223007",
+          "updated_at": "2026-12-16T16:01:25.855032",
           "acting_user_id": 1,
           "upcoming_change_name": "remove_and_replace_uncategorized"
         }
@@ -216,29 +191,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "n1aVa9nmqLmuzODm3QpRpXp54Ys=",
-            "created_at": "2026-12-11T21:38:24.446544",
-            "rotated_at": "2026-12-11T21:38:24.445657",
-            "updated_at": "2026-12-11T21:38:24.446544",
+            "auth_token": "uL5zt8rqYY1HJxNGUn4SRHBNvA8=",
+            "created_at": "2026-12-16T16:01:25.16482",
+            "rotated_at": "2026-12-16T16:01:25.163638",
+            "updated_at": "2026-12-16T16:01:25.16482",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "n1aVa9nmqLmuzODm3QpRpXp54Ys=",
+            "prev_auth_token": "uL5zt8rqYY1HJxNGUn4SRHBNvA8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:38:25.172854",
+            "seen_at": "2026-12-16T16:01:25.790584",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "n1aVa9nmqLmuzODm3QpRpXp54Ys=",
-            "created_at": "2026-12-11T21:38:24.446544",
-            "rotated_at": "2026-12-11T21:38:24.445657",
-            "updated_at": "2026-12-11T21:38:24.446544",
+            "auth_token": "uL5zt8rqYY1HJxNGUn4SRHBNvA8=",
+            "created_at": "2026-12-16T16:01:25.16482",
+            "rotated_at": "2026-12-16T16:01:25.163638",
+            "updated_at": "2026-12-16T16:01:25.16482",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "n1aVa9nmqLmuzODm3QpRpXp54Ys=",
+            "prev_auth_token": "uL5zt8rqYY1HJxNGUn4SRHBNvA8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -251,10 +226,10 @@
         {
           "id": 1,
           "name": "last_visited_upcoming_changes_at",
-          "value": "2026-12-11T21:38:25Z",
+          "value": "2026-12-16T16:01:25Z",
           "user_id": 1,
-          "created_at": "2026-12-11T21:38:25.248212",
-          "updated_at": "2026-12-11T21:38:25.248212"
+          "created_at": "2026-12-16T16:01:25.886507",
+          "updated_at": "2026-12-16T16:01:25.886507"
         }
       ],
       "deleted": [],
@@ -263,7 +238,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 122,
           "context": "Manually toggled by user",
@@ -273,10 +248,10 @@
           "topic_id": null,
           "new_value": "true",
           "admin_only": true,
-          "created_at": "2026-12-11T21:38:25.188375",
+          "created_at": "2026-12-16T16:01:25.808837",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:38:25.188375",
+          "updated_at": "2026-12-16T16:01:25.808837",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -285,7 +260,7 @@
           "target_user_id": null
         },
         {
-          "id": 77,
+          "id": 68,
           "email": null,
           "action": 122,
           "context": "Manually toggled by user",
@@ -295,10 +270,10 @@
           "topic_id": null,
           "new_value": "false",
           "admin_only": true,
-          "created_at": "2026-12-11T21:38:25.218041",
+          "created_at": "2026-12-16T16:01:25.846719",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:38:25.218041",
+          "updated_at": "2026-12-16T16:01:25.846719",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -314,9 +289,9 @@
   "jobs": [],
   "next_ids": {
     "site_settings": 40,
-    "upcoming_change_events": 206,
+    "upcoming_change_events": 197,
     "user_custom_fields": 1,
-    "user_histories": 76
+    "user_histories": 67
   },
   "setup": [
     "INSERT INTO categories (id, name, name_lower, slug, color, text_color, user_id, created_at, updated_at) VALUES (1, 'Uncategorized', 'uncategorized', 'uncategorized', '0088CC', 'FFFFFF', -1, now(), now())",
@@ -325,7 +300,7 @@
   ],
   "recorded_from": {
     "case": "4b0ac2616c18c55c4b6f291dbe4d886293795732093539b5194428460cec866b",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

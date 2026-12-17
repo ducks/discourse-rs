@@ -15,15 +15,16 @@
       "path": "/admin/email/preview-digest.json?last_seen_at=2026-10-01&username=nobody"
     }
   ],
-  "started_at": "2026-12-11T21:41:31.978986",
-  "transaction_started_at": "2026-12-11T21:41:31.131368",
+  "started_at": "2026-12-16T16:04:44.460349",
+  "transaction_started_at": "2026-12-16T16:04:43.5598",
   "responses": [
     {
       "status": 400,
       "body": {
         "errors": [
-          "param is missing or the value is empty or invalid: last_seen_at"
-        ]
+          "You supplied invalid parameters to the request: last_seen_at"
+        ],
+        "error_type": "invalid_parameters"
       }
     },
     {
@@ -38,7 +39,7 @@
       "status": 400,
       "body": {
         "errors": [
-          "You supplied invalid parameters to the request: Discourse::InvalidParameters"
+          "You supplied invalid parameters to the request: That user is unavailable. Choose another user and refresh the preview."
         ],
         "error_type": "invalid_parameters"
       }
@@ -55,29 +56,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "6iS8V8t0UeGDuBD4flcloZhRr/M=",
-            "created_at": "2026-12-11T21:41:31.459324",
-            "rotated_at": "2026-12-11T21:41:31.458057",
-            "updated_at": "2026-12-11T21:41:31.459324",
+            "auth_token": "uYLFxfHyYX/9C8Xk8vqervE+Nks=",
+            "created_at": "2026-12-16T16:04:43.87035",
+            "rotated_at": "2026-12-16T16:04:43.86946",
+            "updated_at": "2026-12-16T16:04:43.87035",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "6iS8V8t0UeGDuBD4flcloZhRr/M=",
+            "prev_auth_token": "uYLFxfHyYX/9C8Xk8vqervE+Nks=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:41:31.988703",
+            "seen_at": "2026-12-16T16:04:44.47053",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "6iS8V8t0UeGDuBD4flcloZhRr/M=",
-            "created_at": "2026-12-11T21:41:31.459324",
-            "rotated_at": "2026-12-11T21:41:31.458057",
-            "updated_at": "2026-12-11T21:41:31.459324",
+            "auth_token": "uYLFxfHyYX/9C8Xk8vqervE+Nks=",
+            "created_at": "2026-12-16T16:04:43.87035",
+            "rotated_at": "2026-12-16T16:04:43.86946",
+            "updated_at": "2026-12-16T16:04:43.87035",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "6iS8V8t0UeGDuBD4flcloZhRr/M=",
+            "prev_auth_token": "uYLFxfHyYX/9C8Xk8vqervE+Nks=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -90,7 +91,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "aadc088ebb344d43fe3bef1625740f7267f8cefaa5e18542d2a0b682e0f1971c",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

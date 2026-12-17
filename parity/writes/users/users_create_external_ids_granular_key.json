@@ -17,8 +17,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T23:50:50.820024",
-  "transaction_started_at": "2026-12-11T23:50:49.843362",
+  "started_at": "2026-12-16T18:35:38.780408",
+  "transaction_started_at": "2026-12-16T18:35:38.096616",
   "responses": [
     {
       "status": 403,
@@ -41,30 +41,34 @@
             "hidden": false,
             "user_id": 1,
             "key_hash": "41e83b159d7641ef8b19e543f8094f8f5178b62e89aa3359200c305b973ef3bb",
-            "created_at": "2026-12-06T23:50:49.843362",
+            "created_at": "2026-12-11T18:35:38.096616",
+            "expires_at": null,
             "revoked_at": null,
             "scope_mode": 2,
-            "updated_at": "2026-12-06T23:50:49.843362",
+            "updated_at": "2026-12-11T18:35:38.096616",
             "allowed_ips": null,
             "description": "granular",
             "last_used_at": null,
             "created_by_id": 1,
-            "truncated_key": "gran"
+            "truncated_key": "gran",
+            "allowed_ips_include_default": true
           },
           "after": {
             "id": 9604,
             "hidden": false,
             "user_id": 1,
             "key_hash": "41e83b159d7641ef8b19e543f8094f8f5178b62e89aa3359200c305b973ef3bb",
-            "created_at": "2026-12-06T23:50:49.843362",
+            "created_at": "2026-12-11T18:35:38.096616",
+            "expires_at": null,
             "revoked_at": null,
             "scope_mode": 2,
-            "updated_at": "2026-12-06T23:50:49.843362",
+            "updated_at": "2026-12-11T18:35:38.096616",
             "allowed_ips": null,
             "description": "granular",
-            "last_used_at": "2026-12-11T23:50:51.15493",
+            "last_used_at": "2026-12-16T18:35:39.124227",
             "created_by_id": 1,
-            "truncated_key": "gran"
+            "truncated_key": "gran",
+            "allowed_ips_include_default": true
           }
         }
       ]
@@ -79,7 +83,7 @@
   ],
   "recorded_from": {
     "case": "a44ea5ccceaed9c59ead1c3c4414df98d721d021b8a80c9c780c9783d9064308",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

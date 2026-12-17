@@ -2,15 +2,15 @@
   "name": "category_activity_rollups_initial",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-11T23:05:14.955306",
-  "transaction_started_at": "2026-12-11T23:05:14.224456",
+  "started_at": "2026-12-16T17:51:50.390643",
+  "transaction_started_at": "2026-12-16T17:51:49.704689",
   "responses": [],
   "changes": {
     "category_activity_daily_rollups": {
       "inserted": [
         {
           "id": 4,
-          "date": "2026-12-11",
+          "date": "2026-12-16",
           "posts": 7,
           "topics": 3,
           "page_views": 0,
@@ -19,24 +19,6 @@
         },
         {
           "id": 5,
-          "date": "2026-12-11",
-          "posts": 1,
-          "topics": 1,
-          "page_views": 0,
-          "category_id": 2,
-          "likely_crawler_page_views": 0
-        },
-        {
-          "id": 6,
-          "date": "2026-12-11",
-          "posts": 2,
-          "topics": 2,
-          "page_views": 0,
-          "category_id": 34,
-          "likely_crawler_page_views": 0
-        },
-        {
-          "id": 7,
           "date": "2026-11-03",
           "posts": 4,
           "topics": 3,
@@ -45,7 +27,7 @@
           "likely_crawler_page_views": 0
         },
         {
-          "id": 8,
+          "id": 6,
           "date": "2026-11-03",
           "posts": 1,
           "topics": 1,
@@ -54,12 +36,30 @@
           "likely_crawler_page_views": 0
         },
         {
-          "id": 9,
+          "id": 7,
+          "date": "2026-12-16",
+          "posts": 2,
+          "topics": 2,
+          "page_views": 0,
+          "category_id": 34,
+          "likely_crawler_page_views": 0
+        },
+        {
+          "id": 8,
           "date": "2026-11-03",
           "posts": 2,
           "topics": 2,
           "page_views": 0,
           "category_id": 4,
+          "likely_crawler_page_views": 0
+        },
+        {
+          "id": 9,
+          "date": "2026-12-16",
+          "posts": 1,
+          "topics": 1,
+          "page_views": 0,
+          "category_id": 2,
           "likely_crawler_page_views": 0
         }
       ],
@@ -83,7 +83,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "c8ee989baff3cbb777d7eed29e77d789eb446387a34531cb567542089306cc51",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

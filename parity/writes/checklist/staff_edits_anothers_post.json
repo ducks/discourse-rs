@@ -20,8 +20,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T22:06:59.969028",
-  "transaction_started_at": "2026-12-11T22:06:59.108517",
+  "started_at": "2026-12-16T16:32:53.49949",
+  "transaction_started_at": "2026-12-16T16:32:52.445403",
   "responses": [
     {
       "status": 200,
@@ -30,7 +30,7 @@
         "last_editor_id": 1,
         "raw": "Checklist to toggle:\n\n- [x] first\n- [x] second\n\n[X] fixed and [] legacy",
         "revised": true,
-        "updated_at": "2026-12-11T22:07:00.028Z",
+        "updated_at": "2026-12-16T16:32:53.572Z",
         "version": 2
       }
     }
@@ -48,6 +48,20 @@
       "deleted": [],
       "updated": []
     },
+    "post_custom_fields": {
+      "inserted": [
+        {
+          "id": 5,
+          "name": "rendering_user_id",
+          "value": "1",
+          "post_id": 36,
+          "created_at": "2026-12-16T16:32:53.577708",
+          "updated_at": "2026-12-16T16:32:53.577708"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
     "post_revisions": {
       "inserted": [
         {
@@ -57,8 +71,8 @@
           "post_id": 36,
           "user_id": 1,
           "unlisted": false,
-          "created_at": "2026-12-11T22:07:00.03657",
-          "updated_at": "2026-12-11T22:07:00.03657",
+          "created_at": "2026-12-16T16:32:53.587165",
+          "updated_at": "2026-12-16T16:32:53.587165",
           "modifications": "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\nraw:\n- |-\n  Checklist to toggle:\n\n  - [ ] first\n  - [x] second\n\n  [X] fixed and [] legacy\n- |-\n  Checklist to toggle:\n\n  - [x] first\n  - [x] second\n\n  [X] fixed and [] legacy\ncooked:\n- |-\n  <p>Checklist to toggle:</p>\n  <ul>\n  <li><span class=\"chcklst-box fa fa-square-o\" data-chk-src=\"2:0\"></span> first</li>\n  <li><span class=\"chcklst-box checked fa fa-square-check-o\" data-chk-src=\"3:0\"></span> second</li>\n  </ul>\n  <p><span class=\"chcklst-box checked permanent fa fa-square-check\"></span> fixed and <span class=\"chcklst-box fa fa-square-o\" data-chk-src=\"5:1\"></span> legacy</p>\n- |-\n  <p>Checklist to toggle:</p>\n  <ul>\n  <li><span class=\"chcklst-box checked fa fa-square-check-o\" data-chk-src=\"2:0\"></span> first</li>\n  <li><span class=\"chcklst-box checked fa fa-square-check-o\" data-chk-src=\"3:0\"></span> second</li>\n  </ul>\n  <p><span class=\"chcklst-box checked permanent fa fa-square-check\"></span> fixed and <span class=\"chcklst-box fa fa-square-o\" data-chk-src=\"5:1\"></span> legacy</p>\n"
         }
       ],
@@ -105,13 +119,13 @@
             "locale": null,
             "user_id": 3,
             "version": 1,
-            "baked_at": "2026-12-11T21:29:09.450152",
+            "baked_at": "2026-12-16T15:12:37.751084",
             "topic_id": 35,
             "hidden_at": null,
             "post_type": 1,
             "raw_email": null,
             "via_email": false,
-            "created_at": "2026-12-11T21:29:09.450212",
+            "created_at": "2026-12-16T15:12:37.751316",
             "deleted_at": null,
             "like_count": 1,
             "like_score": 1,
@@ -138,7 +152,7 @@
             "last_editor_id": 3,
             "public_version": 1,
             "image_upload_id": null,
-            "last_version_at": "2026-12-11T21:29:09.463148",
+            "last_version_at": "2026-12-16T15:12:37.853786",
             "off_topic_count": 0,
             "hidden_reason_id": null,
             "reply_to_user_id": null,
@@ -160,20 +174,20 @@
             "locale": null,
             "user_id": 3,
             "version": 2,
-            "baked_at": "2026-12-11T22:07:00.028111",
+            "baked_at": "2026-12-16T16:32:53.57234",
             "topic_id": 35,
             "hidden_at": null,
             "post_type": 1,
             "raw_email": null,
             "via_email": false,
-            "created_at": "2026-12-11T21:29:09.450212",
+            "created_at": "2026-12-16T15:12:37.751316",
             "deleted_at": null,
             "like_count": 1,
             "like_score": 1,
             "self_edits": 0,
             "sort_order": 2,
             "spam_count": 0,
-            "updated_at": "2026-12-11T22:07:00.028258",
+            "updated_at": "2026-12-16T16:32:53.572498",
             "word_count": 11,
             "action_code": null,
             "cook_method": 1,
@@ -193,7 +207,7 @@
             "last_editor_id": 1,
             "public_version": 2,
             "image_upload_id": null,
-            "last_version_at": "2026-12-11T22:06:59.983825",
+            "last_version_at": "2026-12-16T16:32:53.5203",
             "off_topic_count": 0,
             "hidden_reason_id": null,
             "reply_to_user_id": null,
@@ -226,13 +240,13 @@
             "visible": true,
             "archived": false,
             "archetype": "regular",
-            "bumped_at": "2026-12-11T21:29:22.62749",
+            "bumped_at": "2026-12-16T15:14:10.333759",
             "pinned_at": null,
-            "created_at": "2026-12-11T21:29:09.261862",
+            "created_at": "2026-12-16T15:12:36.262788",
             "deleted_at": null,
             "like_count": 1,
             "spam_count": 0,
-            "updated_at": "2026-12-11T21:29:22.698842",
+            "updated_at": "2026-12-16T15:14:11.05563",
             "word_count": 68,
             "category_id": 4,
             "external_id": null,
@@ -245,7 +259,7 @@
             "deleted_by_id": null,
             "featured_link": null,
             "bannered_until": null,
-            "last_posted_at": "2026-12-11T21:29:22.62749",
+            "last_posted_at": "2026-12-16T15:14:10.333759",
             "image_upload_id": null,
             "pinned_globally": false,
             "reviewable_score": 0,
@@ -278,13 +292,13 @@
             "visible": true,
             "archived": false,
             "archetype": "regular",
-            "bumped_at": "2026-12-11T21:29:22.62749",
+            "bumped_at": "2026-12-16T15:14:10.333759",
             "pinned_at": null,
-            "created_at": "2026-12-11T21:29:09.261862",
+            "created_at": "2026-12-16T15:12:36.262788",
             "deleted_at": null,
             "like_count": 1,
             "spam_count": 0,
-            "updated_at": "2026-12-11T21:29:22.698842",
+            "updated_at": "2026-12-16T15:14:11.05563",
             "word_count": 66,
             "category_id": 4,
             "external_id": null,
@@ -297,7 +311,7 @@
             "deleted_by_id": null,
             "featured_link": null,
             "bannered_until": null,
-            "last_posted_at": "2026-12-11T21:29:22.62749",
+            "last_posted_at": "2026-12-16T15:14:10.333759",
             "image_upload_id": null,
             "pinned_globally": false,
             "reviewable_score": 0,
@@ -329,29 +343,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "KkY64ssaUetV1Ww+a+zcOERvYus=",
-            "created_at": "2026-12-11T22:06:59.471115",
-            "rotated_at": "2026-12-11T22:06:59.470222",
-            "updated_at": "2026-12-11T22:06:59.471115",
+            "auth_token": "+fGzIKBlk2kSlAQ8jleV5sIKF5o=",
+            "created_at": "2026-12-16T16:32:52.79553",
+            "rotated_at": "2026-12-16T16:32:52.794683",
+            "updated_at": "2026-12-16T16:32:52.79553",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "KkY64ssaUetV1Ww+a+zcOERvYus=",
+            "prev_auth_token": "+fGzIKBlk2kSlAQ8jleV5sIKF5o=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T22:06:59.976251",
+            "seen_at": "2026-12-16T16:32:53.510587",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "KkY64ssaUetV1Ww+a+zcOERvYus=",
-            "created_at": "2026-12-11T22:06:59.471115",
-            "rotated_at": "2026-12-11T22:06:59.470222",
-            "updated_at": "2026-12-11T22:06:59.471115",
+            "auth_token": "+fGzIKBlk2kSlAQ8jleV5sIKF5o=",
+            "created_at": "2026-12-16T16:32:52.79553",
+            "rotated_at": "2026-12-16T16:32:52.794683",
+            "updated_at": "2026-12-16T16:32:52.79553",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "KkY64ssaUetV1Ww+a+zcOERvYus=",
+            "prev_auth_token": "+fGzIKBlk2kSlAQ8jleV5sIKF5o=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -362,7 +376,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 53,
           "context": null,
@@ -372,10 +386,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": false,
-          "created_at": "2026-12-11T22:07:00.055056",
+          "created_at": "2026-12-16T16:32:53.606897",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T22:07:00.055056",
+          "updated_at": "2026-12-16T16:32:53.606897",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -415,7 +429,7 @@
             "digest_attempted_at": null,
             "pending_posts_count": 0,
             "distinct_badge_count": 4,
-            "first_post_created_at": "2026-12-11T21:29:09.755256",
+            "first_post_created_at": "2026-12-16T15:12:38.942137",
             "reset_bounce_score_after": null
           },
           "after": {
@@ -441,7 +455,7 @@
             "digest_attempted_at": null,
             "pending_posts_count": 0,
             "distinct_badge_count": 4,
-            "first_post_created_at": "2026-12-11T21:29:09.755256",
+            "first_post_created_at": "2026-12-16T15:12:38.942137",
             "reset_bounce_score_after": null
           }
         }
@@ -463,6 +477,7 @@
       {
         "bypass_bump": false,
         "cooking_options": null,
+        "rendering_user_id": 1,
         "new_post": false,
         "post_id": 36,
         "skip_pull_hotlinked_images": false,
@@ -488,15 +503,16 @@
   ],
   "next_ids": {
     "draft_sequences": 1,
+    "post_custom_fields": 5,
     "post_revisions": 1,
-    "user_histories": 76
+    "user_histories": 67
   },
   "setup": [
     "UPDATE posts SET raw = $raw$Checklist to toggle:\n\n- [ ] first\n- [x] second\n\n[X] fixed and [] legacy$raw$, cooked = $cooked$<p>Checklist to toggle:</p>\n<ul>\n<li><span class=\"chcklst-box fa fa-square-o\" data-chk-src=\"2:0\"></span> first</li>\n<li><span class=\"chcklst-box checked fa fa-square-check-o\" data-chk-src=\"3:0\"></span> second</li>\n</ul>\n<p><span class=\"chcklst-box checked permanent fa fa-square-check\"></span> fixed and <span class=\"chcklst-box fa fa-square-o\" data-chk-src=\"5:1\"></span> legacy</p>$cooked$, updated_at = '2026-10-05 10:00:00.123456' WHERE id = 36"
   ],
   "recorded_from": {
     "case": "8440cecdf9261e914e03c83dd1dc3df1885dd6f93a949c4241211c1c89434323",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

@@ -19,8 +19,8 @@
       "path": "/admin/customize/site_texts.json?q=new%20topic&locale=en&only_selected_locale=true"
     }
   ],
-  "started_at": "2026-12-11T23:18:09.419693",
-  "transaction_started_at": "2026-12-11T23:18:08.538471",
+  "started_at": "2026-12-16T18:04:05.653681",
+  "transaction_started_at": "2026-12-16T18:04:04.517379",
   "responses": [
     {
       "status": 200,
@@ -252,6 +252,17 @@
           {
             "id": "admin_js.admin.dashboard.sections.support.outcomes.resolved.tooltip",
             "value": "The number of topics that were marked solved.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "admin_js.admin.email.template_preview_notice",
+            "value": "Template previews leave substitution tokens unresolved. Links, dynamic content, and specialized HTML may differ from sent messages.",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -773,17 +784,6 @@
           {
             "id": "js.admin.web_hooks.solved_event.group_name",
             "value": "Solved Event",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.admin.web_hooks.solved_event.unaccepted_solution",
-            "value": "When an user marks a post as the unaccepted answer",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -1359,6 +1359,28 @@
             "can_revert": false
           },
           {
+            "id": "discourse_ai.review_queue.reasons.new_topics_unless_allowed_groups",
+            "value": "New topic approval",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
+            "id": "discourse_post_event.errors.models.event.acting_user_not_allowed_to_establish_recurring_topic",
+            "value": "You must be allowed to create topics in this category to establish a recurring event that creates new topics.",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
             "id": "discourse_push_notifications.popup.watching_first_post",
             "value": "%{username} created a new topic \"%{topic}\" - %{site_title}",
             "override_value": null,
@@ -1785,6 +1807,17 @@
             "can_revert": false
           },
           {
+            "id": "js.discourse_events.recurring_topic_mode.create_next_topic",
+            "value": "Create a new topic for each occurrence",
+            "override_value": null,
+            "status": "up_to_date",
+            "old_default": null,
+            "new_default": null,
+            "interpolation_keys": [],
+            "overridden": false,
+            "can_revert": false
+          },
+          {
             "id": "js.discourse_workflows.composer_paused.composer_actions_create_topic",
             "value": "New topic",
             "override_value": null,
@@ -1809,44 +1842,6 @@
           {
             "id": "js.discovery.headings.all.new",
             "value": "All new topics",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.discovery.headings.category.new",
-            "value": "New topics in %{category}",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "category"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.discovery.headings.category_tag.new",
-            "value": "New topics in %{category} tagged %{tag}",
-            "override_value": null,
-            "status": "up_to_date",
-            "old_default": null,
-            "new_default": null,
-            "interpolation_keys": [
-              "category",
-              "tag"
-            ],
-            "overridden": false,
-            "can_revert": false
-          },
-          {
-            "id": "js.discovery.headings.no_tags.all.new",
-            "value": "New topics without tags",
             "override_value": null,
             "status": "up_to_date",
             "old_default": null,
@@ -1892,29 +1887,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Fx2C6slYVuGZEqY4k9Nw6tqML2w=",
-            "created_at": "2026-12-11T23:18:08.920264",
-            "rotated_at": "2026-12-11T23:18:08.919387",
-            "updated_at": "2026-12-11T23:18:08.920264",
+            "auth_token": "abLQYqNEeqtsmj3CeRWxdAwHBP8=",
+            "created_at": "2026-12-16T18:04:05.064652",
+            "rotated_at": "2026-12-16T18:04:05.063813",
+            "updated_at": "2026-12-16T18:04:05.064652",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Fx2C6slYVuGZEqY4k9Nw6tqML2w=",
+            "prev_auth_token": "abLQYqNEeqtsmj3CeRWxdAwHBP8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T23:18:09.431652",
+            "seen_at": "2026-12-16T18:04:05.664347",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Fx2C6slYVuGZEqY4k9Nw6tqML2w=",
-            "created_at": "2026-12-11T23:18:08.920264",
-            "rotated_at": "2026-12-11T23:18:08.919387",
-            "updated_at": "2026-12-11T23:18:08.920264",
+            "auth_token": "abLQYqNEeqtsmj3CeRWxdAwHBP8=",
+            "created_at": "2026-12-16T18:04:05.064652",
+            "rotated_at": "2026-12-16T18:04:05.063813",
+            "updated_at": "2026-12-16T18:04:05.064652",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Fx2C6slYVuGZEqY4k9Nw6tqML2w=",
+            "prev_auth_token": "abLQYqNEeqtsmj3CeRWxdAwHBP8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1927,7 +1922,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "5182380a51c6733278c8743f2d717fbb561b45a27782c6beaed27c66175b0e2f",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

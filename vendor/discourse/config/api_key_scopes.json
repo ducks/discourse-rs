@@ -2746,6 +2746,32 @@
       ]
     },
     {
+      "verb": "PUT",
+      "path": "/admin/users/:user_id/bot_roles/:role(.:format)",
+      "requirements": {
+        "format": "json|html",
+        "role": "admin|moderator",
+        "user_id": "-?\\d+"
+      },
+      "action": "admin/bot_roles#update",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "DELETE",
+      "path": "/admin/users/:user_id/bot_roles/:role(.:format)",
+      "requirements": {
+        "format": "json|html",
+        "role": "admin|moderator",
+        "user_id": "-?\\d+"
+      },
+      "action": "admin/bot_roles#destroy",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
       "verb": "GET",
       "path": "/admin/users/list(.:format)",
       "requirements": {
@@ -3346,11 +3372,58 @@
     },
     {
       "verb": "GET",
+      "path": "/admin/email/preview(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "admin/email#preview",
+      "constraints": [
+        "StaffConstraint",
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
       "path": "/admin/email/preview-digest(.:format)",
       "requirements": {
         "format": "json|html"
       },
-      "action": "admin/email#preview_digest",
+      "action": "admin/email#preview",
+      "constraints": [
+        "proc"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/email/preview-digest(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "admin/email#preview_redirect",
+      "constraints": [
+        "StaffConstraint",
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/email/preview-types(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "admin/email#preview_types",
+      "constraints": [
+        "StaffConstraint",
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "POST",
+      "path": "/admin/email/send-preview(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "admin/email#send_preview",
       "constraints": [
         "StaffConstraint",
         "AdminConstraint"
@@ -3362,7 +3435,7 @@
       "requirements": {
         "format": "json|html"
       },
-      "action": "admin/email#send_digest",
+      "action": "admin/email#send_preview",
       "constraints": [
         "StaffConstraint",
         "AdminConstraint"
@@ -4004,6 +4077,45 @@
         "format": "json|html"
       },
       "action": "admin/form_templates#preview",
+      "constraints": [
+        "StaffConstraint",
+        "AdminConstraint",
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/customize/form-templates/:id/translations(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "admin/form_template_translations#show",
+      "constraints": [
+        "StaffConstraint",
+        "AdminConstraint",
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "PUT",
+      "path": "/admin/customize/form-templates/:id/translations/:locale(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "admin/form_template_translations#update",
+      "constraints": [
+        "StaffConstraint",
+        "AdminConstraint",
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "DELETE",
+      "path": "/admin/customize/form-templates/:id/translations/:locale(.:format)",
+      "requirements": {
+        "format": "json|html"
+      },
+      "action": "admin/form_template_translations#destroy",
       "constraints": [
         "StaffConstraint",
         "AdminConstraint",
@@ -8810,6 +8922,16 @@
         "token": "[0-9a-f]+"
       },
       "action": "users#confirm_admin",
+      "constraints": []
+    },
+    {
+      "verb": "GET|POST",
+      "path": "/u/confirm-bot-admin/:token(.:format)",
+      "requirements": {
+        "format": "json|html",
+        "token": "[0-9a-f]{32}"
+      },
+      "action": "bot_admin_confirmations#show",
       "constraints": []
     },
     {
@@ -18134,6 +18256,20 @@
     },
     {
       "verb": "GET",
+      "path": "/review/bulk/summary(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/ai_moderation/reviewable_suggestions#summary",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/review/bulk/scan(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/ai_moderation/reviewable_suggestions#scan",
+      "constraints": []
+    },
+    {
+      "verb": "GET",
       "path": "/admin/plugins/discourse-ai/ask-ai-reports/:report_id/subjects/:subject_id/asks(.:format)",
       "requirements": {},
       "action": "discourse_ai/admin/ask_ai_reports#asks",
@@ -18344,6 +18480,15 @@
       "path": "/admin/plugins/discourse-ai/ai-agents/:id/api-key(.:format)",
       "requirements": {},
       "action": "discourse_ai/admin/ai_agents#generate_api_key",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/:id/instructions-copied(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_agents#mark_instructions_copied",
       "constraints": [
         "AdminConstraint"
       ]
@@ -18815,6 +18960,15 @@
     },
     {
       "verb": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/:id/deletion(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_llms#deletion",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
       "path": "/admin/plugins/discourse-ai/ai-llms(.:format)",
       "requirements": {},
       "action": "discourse_ai/admin/ai_llms#index",
@@ -19178,6 +19332,15 @@
       "path": "/admin/plugins/discourse-ai/ai-concepts/tree(.:format)",
       "requirements": {},
       "action": "discourse_ai/admin/ai_concepts#tree",
+      "constraints": [
+        "AdminConstraint"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-concepts/activity(.:format)",
+      "requirements": {},
+      "action": "discourse_ai/admin/ai_concepts#activity",
       "constraints": [
         "AdminConstraint"
       ]
@@ -19913,6 +20076,14 @@
       "path": "/chat/api/search(.:format)",
       "requirements": {},
       "action": "chat/api/search#index",
+      "format": "json",
+      "constraints": []
+    },
+    {
+      "verb": "GET",
+      "path": "/chat/api/message-oneboxes(.:format)",
+      "requirements": {},
+      "action": "chat/api/message_oneboxes#index",
       "format": "json",
       "constraints": []
     },
@@ -20840,13 +21011,6 @@
     },
     {
       "verb": "POST",
-      "path": "/chat-integration/telegram/command/:token(.:format)",
-      "requirements": {},
-      "action": "discourse_chat_integration/provider/telegram_provider/telegram_command#command",
-      "constraints": []
-    },
-    {
-      "verb": "POST",
       "path": "/chat-integration/slack/command(.:format)",
       "requirements": {},
       "action": "discourse_chat_integration/provider/slack_provider/slack_command#command",
@@ -20857,6 +21021,13 @@
       "path": "/chat-integration/slack/interactive(.:format)",
       "requirements": {},
       "action": "discourse_chat_integration/provider/slack_provider/slack_command#interactive",
+      "constraints": []
+    },
+    {
+      "verb": "POST",
+      "path": "/chat-integration/telegram/command/:token(.:format)",
+      "requirements": {},
+      "action": "discourse_chat_integration/provider/telegram_provider/telegram_command#command",
       "constraints": []
     },
     {

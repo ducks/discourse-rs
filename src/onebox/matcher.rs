@@ -270,7 +270,7 @@ pub static ENGINES: &[Engine] = &[
         matcher: Match::Domains {
             domains: &["www.instagram.com", "instagram.com", "instagr.am"],
             subdomains: false,
-            path: Some(r#"^/(?:[\w\-]+/)?(?:p|tv)/[a-zA-Z\d_-]+/?(?:\?.*)?$"#),
+            path: Some(r#"^/(?:[\w\-.]+/)?(p|tv|reel)/([a-zA-Z\d_-]+)/?(?:\?.*)?$"#),
         },
         content_type: None,
         iframe_origins: &["https://www.instagram.com"],
@@ -723,7 +723,9 @@ pub static ENGINES: &[Engine] = &[
                 "goo.gl",
             ],
             subdomains: false,
-            path: Some(r#"^/calendar/.*$"#),
+            // ^/calendar/.*$ but not APPOINTMENT_PATH (booking pages go to
+            // the generic onebox).
+            path: Some(r#"^/calendar/(?!(?:u/\d+/)?appointments/).*$"#),
         },
         content_type: None,
         iframe_origins: &["https://calendar.google.com"],

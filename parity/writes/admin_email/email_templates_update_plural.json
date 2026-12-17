@@ -21,8 +21,8 @@
       "path": "/admin/email/templates/system_messages.pending_users_reminder"
     }
   ],
-  "started_at": "2026-12-11T21:41:26.554107",
-  "transaction_started_at": "2026-12-11T21:41:25.70738",
+  "started_at": "2026-12-16T16:04:38.965856",
+  "transaction_started_at": "2026-12-16T16:04:38.134795",
   "responses": [
     {
       "status": 200,
@@ -39,6 +39,20 @@
               "email_prefix",
               "target_email",
               "target_username"
+            ]
+          },
+          {
+            "id": "bot_admin_confirmation_mailer",
+            "title": "Confirm bot admin access",
+            "subject": "[%{email_prefix}] Confirm admin access for a bot",
+            "body": "Please confirm that you'd like to give the bot **%{username}** admin access for **%{timeframe}**.\n\n%{timing}\n\n[Confirm admin access](%{confirm_url})\n",
+            "can_revert": false,
+            "interpolation_keys": [
+              "confirm_url",
+              "email_prefix",
+              "timeframe",
+              "timing",
+              "username"
             ]
           },
           {
@@ -1368,6 +1382,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1401,6 +1416,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1434,6 +1450,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1467,6 +1484,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1500,6 +1518,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1533,6 +1552,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1566,6 +1586,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1599,6 +1620,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1632,6 +1654,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1665,6 +1688,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1698,6 +1722,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1731,6 +1756,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1764,6 +1790,7 @@
             "body": "\n%{message}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "group_name",
               "message",
@@ -1795,6 +1822,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1828,6 +1856,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1861,6 +1890,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1894,6 +1924,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -1927,6 +1958,7 @@
             "body": "%{header_instructions}\n\n%{message}\n\n%{context}\n\n%{respond_instructions}\n",
             "can_revert": false,
             "interpolation_keys": [
+              "base_url",
               "context",
               "email_prefix",
               "group_name",
@@ -2001,29 +2033,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "zXZMcIIpKugxwjQMTGPQQwaMLj0=",
-            "created_at": "2026-12-11T21:41:26.002769",
-            "rotated_at": "2026-12-11T21:41:26.001778",
-            "updated_at": "2026-12-11T21:41:26.002769",
+            "auth_token": "/1yt7UFHLI7rpFMz7266iU4tcFc=",
+            "created_at": "2026-12-16T16:04:38.463738",
+            "rotated_at": "2026-12-16T16:04:38.462922",
+            "updated_at": "2026-12-16T16:04:38.463738",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "zXZMcIIpKugxwjQMTGPQQwaMLj0=",
+            "prev_auth_token": "/1yt7UFHLI7rpFMz7266iU4tcFc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:41:26.562519",
+            "seen_at": "2026-12-16T16:04:38.976907",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "zXZMcIIpKugxwjQMTGPQQwaMLj0=",
-            "created_at": "2026-12-11T21:41:26.002769",
-            "rotated_at": "2026-12-11T21:41:26.001778",
-            "updated_at": "2026-12-11T21:41:26.002769",
+            "auth_token": "/1yt7UFHLI7rpFMz7266iU4tcFc=",
+            "created_at": "2026-12-16T16:04:38.463738",
+            "rotated_at": "2026-12-16T16:04:38.462922",
+            "updated_at": "2026-12-16T16:04:38.463738",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "zXZMcIIpKugxwjQMTGPQQwaMLj0=",
+            "prev_auth_token": "/1yt7UFHLI7rpFMz7266iU4tcFc=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -2034,7 +2066,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 29,
           "context": null,
@@ -2044,10 +2076,10 @@
           "topic_id": null,
           "new_value": "{one: \"%{count} user waiting for approval\", other: \"%{count} users waiting for approval\"}",
           "admin_only": true,
-          "created_at": "2026-12-11T21:41:26.670626",
+          "created_at": "2026-12-16T16:04:39.091654",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:41:26.670626",
+          "updated_at": "2026-12-16T16:04:39.091654",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2056,7 +2088,7 @@
           "target_user_id": null
         },
         {
-          "id": 77,
+          "id": 68,
           "email": null,
           "action": 29,
           "context": null,
@@ -2066,10 +2098,10 @@
           "topic_id": null,
           "new_value": "A body",
           "admin_only": true,
-          "created_at": "2026-12-11T21:41:26.67393",
+          "created_at": "2026-12-16T16:04:39.095234",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:41:26.67393",
+          "updated_at": "2026-12-16T16:04:39.095234",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2078,7 +2110,7 @@
           "target_user_id": null
         },
         {
-          "id": 78,
+          "id": 69,
           "email": null,
           "action": 29,
           "context": null,
@@ -2088,10 +2120,10 @@
           "topic_id": null,
           "new_value": "{one: \"%{count} user waiting for approval\", other: \"%{count} users waiting for approval\"}",
           "admin_only": true,
-          "created_at": "2026-12-11T21:41:26.749882",
+          "created_at": "2026-12-16T16:04:39.179525",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:41:26.749882",
+          "updated_at": "2026-12-16T16:04:39.179525",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2100,7 +2132,7 @@
           "target_user_id": null
         },
         {
-          "id": 79,
+          "id": 70,
           "email": null,
           "action": 29,
           "context": null,
@@ -2110,10 +2142,10 @@
           "topic_id": null,
           "new_value": "There are new user signups waiting to be approved (or rejected) before they can access this forum.\n\n[Please review them](%{base_url}/review).\n",
           "admin_only": true,
-          "created_at": "2026-12-11T21:41:26.75296",
+          "created_at": "2026-12-16T16:04:39.183194",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:41:26.75296",
+          "updated_at": "2026-12-16T16:04:39.183194",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2128,11 +2160,11 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 76
+    "user_histories": 67
   },
   "recorded_from": {
     "case": "45a55f1a82768e33ce5f41b84f4e983b60ef7a83fb8de21531470dff110f3e6a",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

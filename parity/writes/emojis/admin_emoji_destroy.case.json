@@ -1,8 +1,8 @@
 {
   "user": "admin",
   "setup": [
-    "INSERT INTO custom_emojis (id, name, upload_id, created_at, updated_at, \"group\", user_id) VALUES (900, 'party_parrot', 34, now(), now(), 'party', 1), (901, 'blob', 35, now(), now(), NULL, 2)",
-    "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (34, 'CustomEmoji', 900, now(), now()), (35, 'CustomEmoji', 901, now(), now())"
+    "INSERT INTO custom_emojis (id, name, upload_id, created_at, updated_at, \"group\", user_id) VALUES (900, 'party_parrot', 36, now(), now(), 'party', 1), (901, 'blob', 37, now(), now(), NULL, 2)",
+    "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (36, 'CustomEmoji', 900, now(), now()), (37, 'CustomEmoji', 901, now(), now())"
   ],
   "requests": [
     {

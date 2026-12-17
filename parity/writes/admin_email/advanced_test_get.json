@@ -7,8 +7,8 @@
       "path": "/admin/email/advanced-test.json"
     }
   ],
-  "started_at": "2026-12-11T21:40:51.043164",
-  "transaction_started_at": "2026-12-11T21:40:48.924264",
+  "started_at": "2026-12-16T16:04:03.060954",
+  "transaction_started_at": "2026-12-16T16:04:00.666954",
   "responses": [
     {
       "status": 400,
@@ -30,29 +30,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "M6Ict7TaSda/Vxzdpe25/y9owbQ=",
-            "created_at": "2026-12-11T21:40:49.947627",
-            "rotated_at": "2026-12-11T21:40:49.942462",
-            "updated_at": "2026-12-11T21:40:49.947627",
+            "auth_token": "b5n/6sMSnvBJA0kBsX1C1y5qO6Y=",
+            "created_at": "2026-12-16T16:04:01.75403",
+            "rotated_at": "2026-12-16T16:04:01.749493",
+            "updated_at": "2026-12-16T16:04:01.75403",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "M6Ict7TaSda/Vxzdpe25/y9owbQ=",
+            "prev_auth_token": "b5n/6sMSnvBJA0kBsX1C1y5qO6Y=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:40:51.055681",
+            "seen_at": "2026-12-16T16:04:03.076724",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "M6Ict7TaSda/Vxzdpe25/y9owbQ=",
-            "created_at": "2026-12-11T21:40:49.947627",
-            "rotated_at": "2026-12-11T21:40:49.942462",
-            "updated_at": "2026-12-11T21:40:49.947627",
+            "auth_token": "b5n/6sMSnvBJA0kBsX1C1y5qO6Y=",
+            "created_at": "2026-12-16T16:04:01.75403",
+            "rotated_at": "2026-12-16T16:04:01.749493",
+            "updated_at": "2026-12-16T16:04:01.75403",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "M6Ict7TaSda/Vxzdpe25/y9owbQ=",
+            "prev_auth_token": "b5n/6sMSnvBJA0kBsX1C1y5qO6Y=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -65,7 +65,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "72234a248576fab7094417abb70f77f56049a257b0c526b7aa58d726ea492a41",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

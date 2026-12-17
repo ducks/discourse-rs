@@ -12,8 +12,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T21:57:15.344965",
-  "transaction_started_at": "2026-12-11T21:57:14.307822",
+  "started_at": "2026-12-16T22:36:43.321703",
+  "transaction_started_at": "2026-12-16T22:36:42.438898",
   "responses": [
     {
       "status": 200,
@@ -31,6 +31,7 @@
           "post_count": 0,
           "position": 4,
           "description": null,
+          "description_mode": "topic",
           "description_text": null,
           "description_excerpt": null,
           "topic_url": "/t/about-the-mod-made-category/45",
@@ -64,13 +65,14 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
             }
           },
           "locale": null,
+          "simple_description": null,
           "available_groups": [
             "admins",
             "anonymous_users",
@@ -156,7 +158,7 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
@@ -165,7 +167,7 @@
               "id": "events",
               "name": "Events",
               "title": "events",
-              "description": "Where members can find and discuss upcoming events on a shared calendar.",
+              "description": "Schedule and host events with a shared calendar.",
               "icon": "spiral_calendar",
               "svg_icon": "calendar-days",
               "available": true,
@@ -323,7 +325,7 @@
               "id": "support",
               "name": "Support",
               "title": "support",
-              "description": "Where members can ask questions and mark replies as solutions.",
+              "description": "Ask questions and mark replies as solutions.",
               "icon": "person_raising_hand",
               "svg_icon": "circle-question",
               "available": true,
@@ -479,7 +481,7 @@
               "id": "ideas",
               "name": "Ideas",
               "title": "ideas",
-              "description": "Where members can submit ideas and vote on the ones they want most.",
+              "description": "Collect ideas and let members vote for their favorites.",
               "icon": "bulb",
               "svg_icon": "lightbulb",
               "available": true,
@@ -653,7 +655,7 @@
               "id": "documentation",
               "name": "Documentation",
               "title": "Documentation",
-              "description": "Organize documentation topics with a sidebar editor.",
+              "description": "Organize documentation using a custom sidebar index.",
               "icon": "book",
               "svg_icon": "book",
               "available": true,
@@ -743,7 +745,7 @@
           "position": 4,
           "topic_id": 45,
           "posts_day": 0,
-          "created_at": "2026-12-11T21:57:15.361737",
+          "created_at": "2026-12-16T22:36:43.342086",
           "name_lower": "mod made",
           "post_count": 0,
           "posts_week": 0,
@@ -752,7 +754,7 @@
           "style_type": 0,
           "text_color": "FFFFFF",
           "topics_day": 0,
-          "updated_at": "2026-12-11T21:57:15.361737",
+          "updated_at": "2026-12-16T22:36:43.342086",
           "description": null,
           "posts_month": 0,
           "topic_count": 0,
@@ -769,6 +771,7 @@
           "read_restricted": false,
           "search_priority": 0,
           "auto_close_hours": null,
+          "description_mode": 0,
           "read_only_banner": null,
           "uploaded_logo_id": null,
           "allow_global_tags": false,
@@ -776,6 +779,7 @@
           "default_top_period": "all",
           "mailinglist_mirror": false,
           "parent_category_id": null,
+          "simple_description": null,
           "default_list_filter": "all",
           "num_featured_topics": 3,
           "minimum_required_tags": 0,
@@ -801,8 +805,8 @@
       "inserted": [
         {
           "id": 35,
-          "created_at": "2026-12-11T21:57:15.363759",
-          "updated_at": "2026-12-11T21:57:15.363759",
+          "created_at": "2026-12-16T22:36:43.343829",
+          "updated_at": "2026-12-16T22:36:43.343829",
           "category_id": 35,
           "num_auto_bump_daily": 0,
           "nested_replies_default": false,
@@ -816,14 +820,28 @@
       "deleted": [],
       "updated": []
     },
+    "post_custom_fields": {
+      "inserted": [
+        {
+          "id": 5,
+          "name": "category_description_prompt_prefix",
+          "value": "Replace this text with a brief description of your ",
+          "post_id": 53,
+          "created_at": "2026-12-16T22:36:43.402652",
+          "updated_at": "2026-12-16T22:36:43.402652"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
     "post_search_data": {
       "inserted": [
         {
           "locale": "en",
           "post_id": 53,
           "version": 5,
-          "raw_data": "(Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.) Use the following paragraphs for a longer description, or to establish category guidelines or rules: Why should people use this category? What is it for? How exactly is this different than the other categories we already have? What should topics in this category generally contain? Do we need this category? Can we merge with another category, or subcategory?",
-          "search_data": "'200':35 'alreadi':72 'anoth':91 'appear':23 'area':28 'brief':14 'categori':5A,19,26,48,57,70,79 'charact':36 'contain':81 'descript':15,44 'differ':66 'establish':47 'exact':63 'first':10 'follow':39 'general':80 'guidanc':21 'guidelin':49 'keep':32 'longer':43 'made':4A,7B 'merg':89 'mod':3A,6B 'need':84 'new':18 'paragraph':11,40 'peopl':54 'replac':8 'rule':51 'select':27 'subcategori':94 'topic':76 'tri':30 'use':37,55",
+          "raw_data": "Replace this text with a brief description of your category and any guidelines for how to use it. The description will appear in the category selection area.",
+          "search_data": "'appear':29 'area':34 'brief':13 'categori':5A,17,32 'descript':14,27 'guidelin':20 'made':4A,7B 'mod':3A,6B 'replac':8 'select':33 'text':10 'use':24",
           "private_message": false
         }
       ],
@@ -834,30 +852,30 @@
       "inserted": [
         {
           "id": 53,
-          "raw": "(Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.)\n\nUse the following paragraphs for a longer description, or to establish category guidelines or rules:\n\n- Why should people use this category? What is it for?\n\n- How exactly is this different than the other categories we already have?\n\n- What should topics in this category generally contain?\n\n- Do we need this category? Can we merge with another category, or subcategory?\n",
+          "raw": "Replace this text with a brief description of your category and any guidelines for how to use it. The description will appear in the category selection area.",
           "wiki": false,
           "reads": 0,
           "score": null,
-          "cooked": "<p>(Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.)</p>\n<p>Use the following paragraphs for a longer description, or to establish category guidelines or rules:</p>\n<ul>\n<li>\n<p>Why should people use this category? What is it for?</p>\n</li>\n<li>\n<p>How exactly is this different than the other categories we already have?</p>\n</li>\n<li>\n<p>What should topics in this category generally contain?</p>\n</li>\n<li>\n<p>Do we need this category? Can we merge with another category, or subcategory?</p>\n</li>\n</ul>",
+          "cooked": "<p>Replace this text with a brief description of your category and any guidelines for how to use it. The description will appear in the category selection area.</p>",
           "hidden": false,
           "locale": null,
           "user_id": 4,
           "version": 1,
-          "baked_at": "2026-12-11T21:57:15.392168",
+          "baked_at": "2026-12-16T22:36:43.372035",
           "topic_id": 45,
           "hidden_at": null,
           "post_type": 1,
           "raw_email": null,
           "via_email": false,
-          "created_at": "2026-12-11T21:57:15.392219",
+          "created_at": "2026-12-16T22:36:43.372091",
           "deleted_at": null,
           "like_count": 0,
           "like_score": 0,
           "self_edits": 0,
           "sort_order": 1,
           "spam_count": 0,
-          "updated_at": "2026-12-11T21:57:15.392219",
-          "word_count": 87,
+          "updated_at": "2026-12-16T22:36:43.372091",
+          "word_count": 27,
           "action_code": null,
           "cook_method": 1,
           "edit_reason": null,
@@ -876,7 +894,7 @@
           "last_editor_id": 4,
           "public_version": 1,
           "image_upload_id": null,
-          "last_version_at": "2026-12-11T21:57:15.423816",
+          "last_version_at": "2026-12-16T22:36:43.399207",
           "off_topic_count": 0,
           "hidden_reason_id": null,
           "reply_to_user_id": null,
@@ -896,9 +914,9 @@
         {
           "locale": "en",
           "version": 4,
-          "raw_data": "About the Mod Made category (Replace this first paragraph with a brief description of your new category. This guidance will appear in the category selection area, so try to keep it below 200 characters.) Use the following paragr",
+          "raw_data": "About the Mod Made category Replace this text with a brief description of your category and any guidelines for how to use it. The description will appear in the category selection area.",
           "topic_id": 45,
-          "search_data": "'200':33B 'appear':21B 'area':26B 'brief':12B 'categori':5A,17B,24B 'charact':34B 'descript':13B 'first':8B 'follow':37B 'guidanc':19B 'keep':30B 'made':4A 'mod':3A 'new':16B 'paragr':38B 'paragraph':9B 'replac':6B 'select':25B 'tri':28B 'use':35B"
+          "search_data": "'appear':27B 'area':32B 'brief':11B 'categori':5A,15B,30B 'descript':12B,25B 'guidelin':18B 'made':4A 'mod':3A 'replac':6B 'select':31B 'text':8B 'use':22B"
         }
       ],
       "deleted": [],
@@ -920,13 +938,13 @@
           "visible": true,
           "archived": false,
           "archetype": "regular",
-          "bumped_at": "2026-12-11T21:57:15.38092",
-          "pinned_at": "2026-12-11T21:57:15.368162",
-          "created_at": "2026-12-11T21:57:15.380884",
+          "bumped_at": "2026-12-16T22:36:43.357808",
+          "pinned_at": "2026-12-16T22:36:43.348335",
+          "created_at": "2026-12-16T22:36:43.357773",
           "deleted_at": null,
           "like_count": 0,
           "spam_count": 0,
-          "updated_at": "2026-12-11T21:57:15.380884",
+          "updated_at": "2026-12-16T22:36:43.357773",
           "word_count": null,
           "category_id": 35,
           "external_id": null,
@@ -968,33 +986,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "R/wa5UxYu+u1zv9iNhuicDsNndA=",
-            "created_at": "2026-12-11T21:57:14.622123",
-            "rotated_at": "2026-12-11T21:57:14.621296",
-            "updated_at": "2026-12-11T21:57:14.622123",
+            "auth_token": "AFHsfrdolmUUcPNs2ar9VGSsJIY=",
+            "created_at": "2026-12-16T22:36:42.774024",
+            "rotated_at": "2026-12-16T22:36:42.773226",
+            "updated_at": "2026-12-16T22:36:42.774024",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "R/wa5UxYu+u1zv9iNhuicDsNndA=",
+            "prev_auth_token": "AFHsfrdolmUUcPNs2ar9VGSsJIY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-11T21:57:15.352193",
+            "id": 6,
+            "seen_at": "2026-12-16T22:36:43.331054",
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "R/wa5UxYu+u1zv9iNhuicDsNndA=",
-            "created_at": "2026-12-11T21:57:14.622123",
-            "rotated_at": "2026-12-11T21:57:14.621296",
-            "updated_at": "2026-12-11T21:57:14.622123",
+            "auth_token": "AFHsfrdolmUUcPNs2ar9VGSsJIY=",
+            "created_at": "2026-12-16T22:36:42.774024",
+            "rotated_at": "2026-12-16T22:36:42.773226",
+            "updated_at": "2026-12-16T22:36:42.774024",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "R/wa5UxYu+u1zv9iNhuicDsNndA=",
+            "prev_auth_token": "AFHsfrdolmUUcPNs2ar9VGSsJIY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1005,20 +1023,20 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 28,
           "context": "/c/fresh-ideas/35",
-          "details": "created_at: 2026-12-11 21:57:15 UTC\nname: Mod Made",
+          "details": "created_at: 2026-12-16 22:36:43 UTC\nname: Mod Made",
           "post_id": null,
           "subject": null,
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-11T21:57:15.464676",
+          "created_at": "2026-12-16T22:36:43.419999",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:57:15.464676",
+          "updated_at": "2026-12-16T22:36:43.419999",
           "category_id": 35,
           "custom_type": null,
           "reviewable_id": null,
@@ -1043,9 +1061,10 @@
   "next_ids": {
     "categories": 35,
     "category_settings": 35,
+    "post_custom_fields": 5,
     "posts": 53,
     "topics": 45,
-    "user_histories": 76
+    "user_histories": 67
   },
   "settings": {
     "moderators_manage_categories": "true"
@@ -1055,7 +1074,7 @@
   ],
   "recorded_from": {
     "case": "5e3bbe0a800ef20dfd2055ade801720f94557ab2d662db2a77fa3d92e9bf71d0",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

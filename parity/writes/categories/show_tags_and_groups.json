@@ -7,8 +7,8 @@
       "path": "/c/2/show.json"
     }
   ],
-  "started_at": "2026-12-11T21:57:55.665649",
-  "transaction_started_at": "2026-12-11T21:57:54.590741",
+  "started_at": "2026-12-16T22:37:23.766244",
+  "transaction_started_at": "2026-12-16T22:37:22.802685",
   "responses": [
     {
       "status": 200,
@@ -26,6 +26,7 @@
           "post_count": 1,
           "position": 1,
           "description": "<p>Discussion about this site, its organization, how it works, and how we can improve it.</p>",
+          "description_mode": "topic",
           "description_text": "Discussion about this site, its organization, how it works, and how we can improve it.",
           "description_excerpt": "Discussion about this site, its organization, how it works, and how we can improve it.",
           "topic_url": "/t/about-the-site-feedback-category/1",
@@ -64,13 +65,14 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
             }
           },
           "locale": null,
+          "simple_description": null,
           "available_groups": [
             "anonymous_users",
             "everyone",
@@ -169,7 +171,7 @@
               "title": "discussion",
               "description": "A standard category with all the essentials for conversation.",
               "icon": "memo",
-              "svg_icon": "comment",
+              "svg_icon": "paragraph",
               "available": true,
               "visible": true,
               "configuration_schema": {}
@@ -178,7 +180,7 @@
               "id": "events",
               "name": "Events",
               "title": "events",
-              "description": "Where members can find and discuss upcoming events on a shared calendar.",
+              "description": "Schedule and host events with a shared calendar.",
               "icon": "spiral_calendar",
               "svg_icon": "calendar-days",
               "available": true,
@@ -335,7 +337,7 @@
               "id": "support",
               "name": "Support",
               "title": "support",
-              "description": "Where members can ask questions and mark replies as solutions.",
+              "description": "Ask questions and mark replies as solutions.",
               "icon": "person_raising_hand",
               "svg_icon": "circle-question",
               "available": true,
@@ -491,7 +493,7 @@
               "id": "ideas",
               "name": "Ideas",
               "title": "ideas",
-              "description": "Where members can submit ideas and vote on the ones they want most.",
+              "description": "Collect ideas and let members vote for their favorites.",
               "icon": "bulb",
               "svg_icon": "lightbulb",
               "available": true,
@@ -665,7 +667,7 @@
               "id": "documentation",
               "name": "Documentation",
               "title": "Documentation",
-              "description": "Organize documentation topics with a sidebar editor.",
+              "description": "Organize documentation using a custom sidebar index.",
               "icon": "book",
               "svg_icon": "book",
               "available": true,
@@ -736,33 +738,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Bn6JRLagaAYkmLBvpCPSYQ281gE=",
-            "created_at": "2026-12-11T21:57:55.054106",
-            "rotated_at": "2026-12-11T21:57:55.052027",
-            "updated_at": "2026-12-11T21:57:55.054106",
+            "auth_token": "hrJ3VXF2X+zRAWpKZe7zOI7gMaQ=",
+            "created_at": "2026-12-16T22:37:23.203323",
+            "rotated_at": "2026-12-16T22:37:23.202511",
+            "updated_at": "2026-12-16T22:37:23.203323",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Bn6JRLagaAYkmLBvpCPSYQ281gE=",
+            "prev_auth_token": "hrJ3VXF2X+zRAWpKZe7zOI7gMaQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-11T21:57:55.674101",
+            "id": 6,
+            "seen_at": "2026-12-16T22:37:23.776438",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Bn6JRLagaAYkmLBvpCPSYQ281gE=",
-            "created_at": "2026-12-11T21:57:55.054106",
-            "rotated_at": "2026-12-11T21:57:55.052027",
-            "updated_at": "2026-12-11T21:57:55.054106",
+            "auth_token": "hrJ3VXF2X+zRAWpKZe7zOI7gMaQ=",
+            "created_at": "2026-12-16T22:37:23.203323",
+            "rotated_at": "2026-12-16T22:37:23.202511",
+            "updated_at": "2026-12-16T22:37:23.203323",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Bn6JRLagaAYkmLBvpCPSYQ281gE=",
+            "prev_auth_token": "hrJ3VXF2X+zRAWpKZe7zOI7gMaQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -785,7 +787,7 @@
   ],
   "recorded_from": {
     "case": "80b39841b9364b521e130a6d4480d7b039171779c7b678305c430e985c65f8ab",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

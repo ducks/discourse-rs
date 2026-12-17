@@ -43,8 +43,8 @@
       }
     }
   ],
-  "started_at": "2026-12-11T21:52:12.259148",
-  "transaction_started_at": "2026-12-11T21:52:11.413551",
+  "started_at": "2026-12-16T16:15:39.487627",
+  "transaction_started_at": "2026-12-16T16:15:38.487701",
   "responses": [
     {
       "status": 400,
@@ -60,14 +60,24 @@
       "body": {
         "key": {
           "id": 1,
-          "key": "89599c3b15da9327e9b0bc982f2aadcbc5b100ab09ed662fddd0564499ee0111",
-          "truncated_key": "8959",
+          "key": "4c56907d16c46dd9532d7a8a95cf0c59cd9a1e10e9cc52049d5bc2e030b6bc21",
+          "truncated_key": "4c56",
           "description": "ro",
           "scope_mode": "read_only",
           "last_used_at": null,
-          "created_at": "2026-12-11T21:52:12.310Z",
-          "updated_at": "2026-12-11T21:52:12.310Z",
+          "created_at": "2026-12-16T16:15:39.541Z",
+          "updated_at": "2026-12-16T16:15:39.541Z",
           "revoked_at": null,
+          "expires_at": null,
+          "allowed_ips": [
+            "default"
+          ],
+          "default_allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ],
+          "allowed_ips_invalid": false,
+          "default_allowed_ips_invalid": false,
           "user": null,
           "created_by": {
             "id": 1,
@@ -107,8 +117,8 @@
           "action": "read",
           "resource": "global",
           "api_key_id": 1,
-          "created_at": "2026-12-11T21:52:12.311599",
-          "updated_at": "2026-12-11T21:52:12.311599",
+          "created_at": "2026-12-16T16:15:39.542697",
+          "updated_at": "2026-12-16T16:15:39.542697",
           "allowed_parameters": null
         }
       ],
@@ -121,16 +131,18 @@
           "id": 1,
           "hidden": false,
           "user_id": null,
-          "key_hash": "3666511e427198d7d78649ee7f02661b037ff8f9ce1b2b60ee31acef8a2475db",
-          "created_at": "2026-12-11T21:52:12.31005",
+          "key_hash": "2e9cfd5b416cf8f5754f81e3739b7375d40e5d7c64575cb24f7c02a67aa8f88d",
+          "created_at": "2026-12-16T16:15:39.541333",
+          "expires_at": null,
           "revoked_at": null,
           "scope_mode": 1,
-          "updated_at": "2026-12-11T21:52:12.31005",
+          "updated_at": "2026-12-16T16:15:39.541333",
           "allowed_ips": null,
           "description": "ro",
           "last_used_at": null,
           "created_by_id": 1,
-          "truncated_key": "8959"
+          "truncated_key": "4c56",
+          "allowed_ips_include_default": true
         }
       ],
       "deleted": [],
@@ -146,29 +158,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "an5tdHmaZsFMz5Mvd7WWHX8dAuc=",
-            "created_at": "2026-12-11T21:52:11.74929",
-            "rotated_at": "2026-12-11T21:52:11.748482",
-            "updated_at": "2026-12-11T21:52:11.74929",
+            "auth_token": "vimqmJ8asN62LTP0h0TX7B8NEvQ=",
+            "created_at": "2026-12-16T16:15:38.991842",
+            "rotated_at": "2026-12-16T16:15:38.99088",
+            "updated_at": "2026-12-16T16:15:38.991842",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "an5tdHmaZsFMz5Mvd7WWHX8dAuc=",
+            "prev_auth_token": "vimqmJ8asN62LTP0h0TX7B8NEvQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:52:12.264922",
+            "seen_at": "2026-12-16T16:15:39.495128",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "an5tdHmaZsFMz5Mvd7WWHX8dAuc=",
-            "created_at": "2026-12-11T21:52:11.74929",
-            "rotated_at": "2026-12-11T21:52:11.748482",
-            "updated_at": "2026-12-11T21:52:11.74929",
+            "auth_token": "vimqmJ8asN62LTP0h0TX7B8NEvQ=",
+            "created_at": "2026-12-16T16:15:38.991842",
+            "rotated_at": "2026-12-16T16:15:38.99088",
+            "updated_at": "2026-12-16T16:15:38.991842",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "an5tdHmaZsFMz5Mvd7WWHX8dAuc=",
+            "prev_auth_token": "vimqmJ8asN62LTP0h0TX7B8NEvQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -179,20 +191,20 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 80,
           "context": null,
           "details": null,
           "post_id": null,
-          "subject": "8959",
+          "subject": "4c56",
           "topic_id": null,
-          "new_value": "created_at: 2026-12-11 21:52:12 UTC, created_by_id: 1, description: ro, id: 1, key_hash: 3666511e427198d7d78649ee7f02661b037ff8f9ce1b2b60ee31acef8a2475db, scope_mode: read_only, truncated_key: 8959",
+          "new_value": "created_at: 2026-12-16 16:15:39 UTC, created_by_id: 1, description: ro, id: 1, key_hash: 2e9cfd5b416cf8f5754f81e3739b7375d40e5d7c64575cb24f7c02a67aa8f88d, scope_mode: read_only, truncated_key: 4c56",
           "admin_only": true,
-          "created_at": "2026-12-11T21:52:12.313103",
+          "created_at": "2026-12-16T16:15:39.54411",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T21:52:12.313103",
+          "updated_at": "2026-12-16T16:15:39.54411",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -209,11 +221,11 @@
   "next_ids": {
     "api_key_scopes": 1,
     "api_keys": 1,
-    "user_histories": 76
+    "user_histories": 67
   },
   "recorded_from": {
     "case": "8031e0d8da97cd681eea4fa696e1311c62861a0521737e93affdb239586fe83f",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

@@ -134,7 +134,7 @@ impl Registry<'_> {
     /// `svg_icon`: the type chooser's sprite icon, preferred over the emoji.
     fn svg_icon(t: Type) -> &'static str {
         match t {
-            Type::Discussion => "comment",
+            Type::Discussion => "paragraph",
             Type::Events => "calendar-days",
             Type::Support => "circle-question",
             Type::Ideas => "lightbulb",

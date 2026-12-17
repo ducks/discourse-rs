@@ -148,8 +148,11 @@ FixtureHttp = Struct.new(:scheme, :host, :port) do
 end
 FinalDestination::HTTP.singleton_class.prepend(
   Module.new do
+    # Block form as Net::HTTP.start: yields and returns the block's value
+    # (GoogleMapsOnebox#follow_redirect! since Discourse 2ae8b007726).
     def start(host, port, use_ssl: false, **_opts)
-      FixtureHttp.new(use_ssl ? "https" : "http", host, port)
+      http = FixtureHttp.new(use_ssl ? "https" : "http", host, port)
+      block_given? ? yield(http) : http
     end
   end,
 )

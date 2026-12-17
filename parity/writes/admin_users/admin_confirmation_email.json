@@ -7,8 +7,8 @@
       "path": "/admin/users/3/grant_admin.json"
     }
   ],
-  "started_at": "2026-12-11T21:48:23.192938",
-  "transaction_started_at": "2026-12-11T21:48:22.378649",
+  "started_at": "2026-12-16T16:11:42.943805",
+  "transaction_started_at": "2026-12-16T16:11:42.082773",
   "responses": [
     {
       "status": 200,
@@ -29,11 +29,11 @@
           "user_id": null,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-12-11T21:48:24.264792",
+          "created_at": "2026-12-16T16:11:44.020977",
           "email_type": "admin_confirmation_message",
-          "message_id": "36c72416-adb0-49f8-93b1-311fe4b4310a@localhost",
+          "message_id": "51ea143e-8b26-4c89-9032-e9097fd30b65@localhost",
           "to_address": "admin@example.com",
-          "updated_at": "2026-12-11T21:48:24.264792",
+          "updated_at": "2026-12-16T16:11:44.020977",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -55,29 +55,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "nvC8rnSDIIfgqiDFmoJyxHVY1VQ=",
-            "created_at": "2026-12-11T21:48:22.684991",
-            "rotated_at": "2026-12-11T21:48:22.684154",
-            "updated_at": "2026-12-11T21:48:22.684991",
+            "auth_token": "24OIgYrdzipOxeCuDGAQHOOLGwA=",
+            "created_at": "2026-12-16T16:11:42.404009",
+            "rotated_at": "2026-12-16T16:11:42.402743",
+            "updated_at": "2026-12-16T16:11:42.404009",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "nvC8rnSDIIfgqiDFmoJyxHVY1VQ=",
+            "prev_auth_token": "24OIgYrdzipOxeCuDGAQHOOLGwA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-11T21:48:23.199649",
+            "seen_at": "2026-12-16T16:11:42.950576",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "nvC8rnSDIIfgqiDFmoJyxHVY1VQ=",
-            "created_at": "2026-12-11T21:48:22.684991",
-            "rotated_at": "2026-12-11T21:48:22.684154",
-            "updated_at": "2026-12-11T21:48:22.684991",
+            "auth_token": "24OIgYrdzipOxeCuDGAQHOOLGwA=",
+            "created_at": "2026-12-16T16:11:42.404009",
+            "rotated_at": "2026-12-16T16:11:42.402743",
+            "updated_at": "2026-12-16T16:11:42.404009",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "nvC8rnSDIIfgqiDFmoJyxHVY1VQ=",
+            "prev_auth_token": "24OIgYrdzipOxeCuDGAQHOOLGwA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -93,7 +93,7 @@
         "to_address": "admin@example.com",
         "target_email": "user1@example.com",
         "target_username": "user1",
-        "token": "8a6d367e9653fe54d1235c727e093672"
+        "token": "cb44b084185d0f82de8f67fb6203a7d8"
       }
     ]
   ],
@@ -118,7 +118,7 @@
         ],
         [
           "Message-ID",
-          "<36c72416-adb0-49f8-93b1-311fe4b4310a@localhost>"
+          "<51ea143e-8b26-4c89-9032-e9097fd30b65@localhost>"
         ],
         [
           "Subject",
@@ -130,7 +130,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b1c6fa83dc6b_406ff60755e2"
+          "multipart/alternative; boundary=--==_mimepart_6b22b840cc5_468df586491e"
         ],
         [
           "Content-Transfer-Encoding",
@@ -149,13 +149,13 @@
           "auto-generated"
         ]
       ],
-      "text": "Please confirm that you'd like to add **user1 (user1@example.com)** as an administrator for your forum.\n\n[Confirm Administrator Account](http://localhost:3042/u/confirm-admin/8a6d367e9653fe54d1235c727e093672)\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n    <p>Please confirm that you’d like to add <strong>user1 (<a href=\"mailto:user1@example.com\" style=\"text-decoration:none;font-weight:bold;color:#006699\">user1@example.com</a>)</strong> as an administrator for your forum.</p>\n<p><a href=\"http://localhost:3042/u/confirm-admin/8a6d367e9653fe54d1235c727e093672\" style=\"text-decoration:none;font-weight:bold;color:#006699\">Confirm Administrator Account</a></p>\n\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>"
+      "text": "Please confirm that you'd like to add **user1 (user1@example.com)** as an administrator for your forum.\n\n[Confirm Administrator Account](http://localhost:3042/u/confirm-admin/cb44b084185d0f82de8f67fb6203a7d8)\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Please confirm that you’d like to add <strong>user1 (<a href=\"mailto:user1@example.com\" style=\"text-decoration:none;font-weight:bold;color:#006699\">user1@example.com</a>)</strong> as an administrator for your forum.</p>\n<p><a href=\"http://localhost:3042/u/confirm-admin/cb44b084185d0f82de8f67fb6203a7d8\" style=\"text-decoration:none;font-weight:bold;color:#006699\">Confirm Administrator Account</a></p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
     }
   ],
   "recorded_from": {
     "case": "47a2c7915066a8a3611b084ac2c5d83c494083ad6768d3e90fb19a67901bbf2d",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }

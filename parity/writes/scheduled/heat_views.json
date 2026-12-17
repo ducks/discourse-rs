@@ -2,8 +2,8 @@
   "name": "heat_views",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-11T23:06:28.448137",
-  "transaction_started_at": "2026-12-11T23:06:25.235063",
+  "started_at": "2026-12-16T17:52:55.790147",
+  "transaction_started_at": "2026-12-16T17:52:55.09108",
   "responses": [],
   "changes": {
     "site_settings": {
@@ -13,24 +13,24 @@
           "name": "topic_views_heat_high",
           "value": "5600",
           "data_type": 3,
-          "created_at": "2026-12-11T23:06:28.461141",
-          "updated_at": "2026-12-11T23:06:28.461141"
+          "created_at": "2026-12-16T17:52:55.791757",
+          "updated_at": "2026-12-16T17:52:55.791757"
         },
         {
           "id": 40,
           "name": "topic_views_heat_medium",
           "value": "2300",
           "data_type": 3,
-          "created_at": "2026-12-11T23:06:28.509127",
-          "updated_at": "2026-12-11T23:06:28.509127"
+          "created_at": "2026-12-16T17:52:55.798876",
+          "updated_at": "2026-12-16T17:52:55.798876"
         },
         {
           "id": 41,
           "name": "topic_views_heat_low",
           "value": "1200",
           "data_type": 3,
-          "created_at": "2026-12-11T23:06:28.586327",
-          "updated_at": "2026-12-11T23:06:28.586327"
+          "created_at": "2026-12-16T17:52:55.804571",
+          "updated_at": "2026-12-16T17:52:55.804571"
         }
       ],
       "deleted": [],
@@ -39,7 +39,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 76,
+          "id": 67,
           "email": null,
           "action": 3,
           "context": null,
@@ -49,10 +49,10 @@
           "topic_id": null,
           "new_value": "5600",
           "admin_only": true,
-          "created_at": "2026-12-11T23:06:28.483644",
+          "created_at": "2026-12-16T17:52:55.794772",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T23:06:28.483644",
+          "updated_at": "2026-12-16T17:52:55.794772",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -61,7 +61,7 @@
           "target_user_id": null
         },
         {
-          "id": 77,
+          "id": 68,
           "email": null,
           "action": 3,
           "context": null,
@@ -71,10 +71,10 @@
           "topic_id": null,
           "new_value": "2300",
           "admin_only": true,
-          "created_at": "2026-12-11T23:06:28.545896",
+          "created_at": "2026-12-16T17:52:55.801871",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T23:06:28.545896",
+          "updated_at": "2026-12-16T17:52:55.801871",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -83,7 +83,7 @@
           "target_user_id": null
         },
         {
-          "id": 78,
+          "id": 69,
           "email": null,
           "action": 3,
           "context": null,
@@ -93,10 +93,10 @@
           "topic_id": null,
           "new_value": "1200",
           "admin_only": true,
-          "created_at": "2026-12-11T23:06:28.618277",
+          "created_at": "2026-12-16T17:52:55.808704",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-11T23:06:28.618277",
+          "updated_at": "2026-12-16T17:52:55.808704",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -112,7 +112,7 @@
   "jobs": [],
   "next_ids": {
     "site_settings": 39,
-    "user_histories": 76
+    "user_histories": 67
   },
   "setup": [
     "UPDATE topics SET views = x.v FROM (VALUES (35,9000),(37,5678),(38,4000),(41,3500),(34,2345),(1,2000),(2,1500),(3,1300),(4,1234),(5,10),(6,5)) AS x(id,v) WHERE topics.id = x.id"
@@ -126,7 +126,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "8a3bee198eaa71361a84c267d109fb6060d3b7df84454d0274b6eb38a98c0dfb",
-    "seed": "28da2c7ddc00b57469d2fa00b7ed4608b247c8bdf52dc49e29876200cf4f81ea",
-    "discourse": "b1d5c67eba888e3345b71af67caf73be31c045eb"
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
   }
 }
