@@ -323,12 +323,12 @@ async fn a_downloaded_gravatar_becomes_the_avatar_it_replaces() {
     let dir = scratch("gravatar");
     let config = proxy_config("http://127.0.0.1:1", &dir);
     let app = state(db.pool.clone(), config.clone()).await;
-    // user3 (id 5) shows its gravatar, upload 34.
-    sqlx::query("UPDATE users SET uploaded_avatar_id = 34 WHERE id = 5")
+    // user3 (id 5) shows its gravatar, upload 36.
+    sqlx::query("UPDATE users SET uploaded_avatar_id = 36 WHERE id = 5")
         .execute(&db.pool)
         .await
         .unwrap();
-    sqlx::query("UPDATE user_avatars SET gravatar_upload_id = 34 WHERE user_id = 5")
+    sqlx::query("UPDATE user_avatars SET gravatar_upload_id = 36 WHERE user_id = 5")
         .execute(&db.pool)
         .await
         .unwrap();
@@ -647,7 +647,7 @@ async fn uploaded_avatars_are_served_at_each_size() {
     let db = TestDb::new().await;
     let dir = scratch("uploaded");
     let config = proxy_config("http://127.0.0.1:1", &dir);
-    // discobot's avatar, upload 36 (its gravatar) in the seed.
+    // discobot's avatar, upload 38 (its gravatar) in the seed.
     let original =
         dir.join("public/uploads/default/original/1X/fefde1dafd8c529f488f2e7671a631f59823fd89.png");
     std::fs::create_dir_all(original.parent().unwrap()).unwrap();
@@ -658,7 +658,7 @@ async fn uploaded_avatars_are_served_at_each_size() {
     .unwrap();
 
     // 48 is in the seed, its file only on the reference: another size.
-    let path = "/user_avatar/test.localhost/discobot/50/36_2.png";
+    let path = "/user_avatar/test.localhost/discobot/50/38_2.png";
     let (status, headers, body) = get_avatar(&db, &config, path).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(dimensions(&body), (50, 50));
@@ -667,7 +667,7 @@ async fn uploaded_avatars_are_served_at_each_size() {
         "max-age=31556952, public, immutable"
     );
     let made: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM optimized_images WHERE upload_id = 36 AND width = 50 AND height = 50",
+        "SELECT COUNT(*) FROM optimized_images WHERE upload_id = 38 AND width = 50 AND height = 50",
     )
     .fetch_one(&db.pool)
     .await
@@ -678,7 +678,7 @@ async fn uploaded_avatars_are_served_at_each_size() {
     let (status, _, body) = get_avatar(
         &db,
         &config,
-        "/user_avatar/test.localhost/discobot/120/36.png",
+        "/user_avatar/test.localhost/discobot/120/38.png",
     )
     .await;
     assert_eq!(status, StatusCode::OK);
@@ -687,7 +687,7 @@ async fn uploaded_avatars_are_served_at_each_size() {
     // Another upload id: the current avatar.
     let response = discourse_rs::app(state(db.pool.clone(), config.clone()).await)
         .oneshot(
-            Request::get("/user_avatar/test.localhost/discobot/48/37_2.png")
+            Request::get("/user_avatar/test.localhost/discobot/48/39_2.png")
                 .header(header::HOST, "test.localhost")
                 .body(Body::empty())
                 .unwrap(),
@@ -697,17 +697,17 @@ async fn uploaded_avatars_are_served_at_each_size() {
     assert_eq!(response.status(), StatusCode::FOUND);
     assert_eq!(
         response.headers()[header::LOCATION],
-        "http://test.localhost/user_avatar/test.localhost/discobot/48/36_2.png"
+        "http://test.localhost/user_avatar/test.localhost/discobot/48/38_2.png"
     );
 
     for blank in [
-        "/user_avatar/test.localhost/discobot/48/36_3.png",
-        "/user_avatar/test.localhost/discobot/7/36_2.png",
-        "/user_avatar/test.localhost/discobot/1001/36_2.png",
-        "/user_avatar/test.localhost/nobody/48/36_2.png",
+        "/user_avatar/test.localhost/discobot/48/38_3.png",
+        "/user_avatar/test.localhost/discobot/7/38_2.png",
+        "/user_avatar/test.localhost/discobot/1001/38_2.png",
+        "/user_avatar/test.localhost/nobody/48/38_2.png",
         "/user_avatar/test.localhost/discobot/48/0_2.png",
         // The system user's gravatar has no file here.
-        "/user_avatar/test.localhost/system/48/37_2.png",
+        "/user_avatar/test.localhost/system/48/39_2.png",
     ] {
         let (status, headers, body) = get_avatar(&db, &config, blank).await;
         assert_eq!(status, StatusCode::OK, "{blank}");
@@ -717,7 +717,7 @@ async fn uploaded_avatars_are_served_at_each_size() {
     let (status, _, _) = get_avatar(
         &db,
         &config,
-        "/user_avatar/test.localhost/discobot/4x8/36_2.png",
+        "/user_avatar/test.localhost/discobot/4x8/38_2.png",
     )
     .await;
     assert_eq!(status, StatusCode::NOT_FOUND);

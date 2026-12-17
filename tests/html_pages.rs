@@ -2526,7 +2526,7 @@ async fn discovery_lists_carry_embers_body_classes() {
     let db = TestDb::new().await;
     // enable_composer_redesign went beta and enable_main_outlet_grid_layout_change
     // came in as beta after bf55a44: the reference (promoting beta) has them on.
-    let uc = "uc-enable-composer-redesign uc-enable-main-outlet-grid-layout-change uc-enable-new-checkbox-style uc-floating-dismiss-topics-on-mobile uc-modernize-foundation-theme";
+    let uc = "uc-enable-composer-redesign uc-enable-main-outlet-grid-layout-change uc-modernize-foundation-theme";
     for (path, classes) in [
         (
             "/latest",
