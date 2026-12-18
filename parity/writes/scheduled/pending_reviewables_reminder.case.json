@@ -1,5 +1,4 @@
 {
-  "not_yet": "b5731a0dad9 (Discourse): posts carry a rendering_user_id (a post custom field, passed to ProcessPost and bounding cooking) since recurring event successor topics; not ported",
   "user": null,
   "setup": [
     "INSERT INTO reviewables (id, type, type_source, status, created_by_id, reviewable_by_moderator, category_id, topic_id, score, potential_spam, target_id, target_type, target_created_by_id, payload, version, latest_score, force_review, potentially_illegal, created_at, updated_at) VALUES (9301, 'ReviewableFlaggedPost', 'core', 0, 3, TRUE, 4, 35, 10, FALSE, 52, 'Post', 2, '{\"targets_topic\":false}', 0, now() - interval '3 days', FALSE, FALSE, now() - interval '3 days', now() - interval '3 days')"

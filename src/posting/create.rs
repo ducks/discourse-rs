@@ -1538,7 +1538,7 @@ pub async fn create_with(
         crate::jobs::enqueue(
         &mut tx,
         "process_post",
-        json!({"bypass_bump": false, "cooking_options": null, "new_post": true, "post_id": post_id, "skip_pull_hotlinked_images": false}),
+        json!({"bypass_bump": false, "cooking_options": null, "rendering_user_id": null, "new_post": true, "post_id": post_id, "skip_pull_hotlinked_images": false}),
     )
     .await?;
     }

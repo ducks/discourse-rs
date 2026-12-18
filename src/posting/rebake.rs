@@ -83,8 +83,10 @@ pub async fn rebake_with(
     if s.get("content_localization_enabled")?.truthy() {
         return Err(Unsupported("rebaking post localizations").into());
     }
+    let rendering_user_id = super::rendering_user::get(&mut conn, post_id).await?;
     // cook: raw HTML kept, email cooked by EmailCook (not ported), else
-    // PrettyText with markdown_options (the last editor as the user).
+    // PrettyText with markdown_options (the rendering user, else the last
+    // editor as the user).
     let cooked = match post.cook_method {
         COOK_RAW_HTML => post.raw.clone(),
         COOK_REGULAR => {
@@ -99,7 +101,7 @@ pub async fn rebake_with(
                 &crate::pretty_text::MarkdownOptions {
                     topic_id: Some(i64::from(post.topic_id)),
                     post_id: Some(i64::from(post_id)),
-                    user_id: post.last_editor_id.map(i64::from),
+                    user_id: rendering_user_id.or(post.last_editor_id).map(i64::from),
                     omit_nofollow: omit,
                     ..Default::default()
                 },
@@ -198,6 +200,7 @@ pub async fn rebake_with(
     let mut args = serde_json::json!({
         "bypass_bump": true,
         "cooking_options": null,
+        "rendering_user_id": rendering_user_id,
         "new_post": false,
         "post_id": post_id,
         "skip_pull_hotlinked_images": false,

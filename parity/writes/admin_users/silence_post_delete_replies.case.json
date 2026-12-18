@@ -1,5 +1,4 @@
 {
-  "not_yet": "b5731a0dad9 (Discourse): posts carry a rendering_user_id (a post custom field, passed to ProcessPost and bounding cooking) since recurring event successor topics; not ported",
   "user": "admin",
   "setup": [
     "UPDATE posts SET reply_to_post_number = 2, reply_to_user_id = 3 WHERE id = 37",

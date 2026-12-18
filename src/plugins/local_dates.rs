@@ -66,7 +66,7 @@ pub fn dates(dom: &RcDom) -> Vec<Map<String, Value>> {
 /// `to_json` as ActiveSupport writes it: `<`, `>`, `&` and the line and
 /// paragraph separators escaped (escape_html_entities_in_json). They only
 /// occur inside strings, so escaping the whole text is the same.
-fn active_support_json(value: &Value) -> String {
+pub(crate) fn active_support_json(value: &Value) -> String {
     let mut out = String::new();
     for c in value.to_string().chars() {
         match c {

@@ -1,5 +1,5 @@
 {
-  "not_yet": "b5731a0dad9 (Discourse): posts carry a rendering_user_id (a post custom field, passed to ProcessPost and bounding cooking) since recurring event successor topics; a947a56659c (Discourse): theme-rendered email branding: the email layout gains theme header and footer slots (its whitespace changed) and admin email previews moved to /admin/email/preview; not ported",
+  "not_yet": "a947a56659c (Discourse): theme-rendered email branding: the email layout gains theme header and footer slots (its whitespace changed) and admin email previews moved to /admin/email/preview; not ported",
   "user": "user1",
   "setup": [
     "INSERT INTO group_users (group_id, user_id, notification_level, created_at, updated_at) VALUES (2, 4, 3, now(), now()), (2, 5, 4, now(), now()), (2, 2, 1, now(), now())",
