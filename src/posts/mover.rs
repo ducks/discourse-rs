@@ -1446,9 +1446,12 @@ impl Mover<'_, '_> {
         ));
         self.creator_jobs
             .push(("feature_topic_users", json!({"topic_id": topic_id}), None));
+        // The new post's rendering_user_id is the one its custom fields
+        // take from the moved post below, as the jobs go after the copy.
+        let rendering_user_id = crate::posting::rendering_user::get(&mut *conn, post.id).await?;
         self.creator_jobs.push((
             "process_post",
-            json!({"bypass_bump": false, "cooking_options": null, "new_post": true, "post_id": new_id, "skip_pull_hotlinked_images": false}),
+            json!({"bypass_bump": false, "cooking_options": null, "rendering_user_id": rendering_user_id, "new_post": true, "post_id": new_id, "skip_pull_hotlinked_images": false}),
             None,
         ));
         self.creator_jobs.push((

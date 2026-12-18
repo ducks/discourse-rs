@@ -15,7 +15,7 @@ use crate::topic_list_view::{escape, icon};
 pub enum Tab {
     Settings,
     ServerSettings,
-    PreviewDigest,
+    Preview,
     AdvancedTest,
     Templates,
 }
@@ -27,7 +27,7 @@ impl Tab {
         match self {
             Tab::Settings => "admin-email settings",
             Tab::ServerSettings => "admin-email server-settings",
-            Tab::PreviewDigest => "admin-email preview-digest",
+            Tab::Preview => "admin-email preview-digest",
             Tab::AdvancedTest => "admin-email advanced-test",
             Tab::Templates => "admin-email admin-email-templates",
         }
@@ -50,9 +50,9 @@ pub fn render(cx: &AdminCx, tab: Tab, content: &str) -> String {
             ),
             (
                 "",
-                "/admin/email/preview-digest",
+                "/admin/email/preview",
                 "admin.config.email.sub_pages.preview_summary.title",
-                tab == Tab::PreviewDigest,
+                tab == Tab::Preview,
             ),
             (
                 "",
@@ -169,27 +169,85 @@ pub fn advanced_test(cx: &AdminCx) -> String {
     )
 }
 
-/// What the summary preview shows as the route loads it.
+/// What the email preview shows as the route loads it: the selections
+/// (the URL's, else the viewer and a week back), what they can be, and
+/// the preview, if it loaded.
 pub struct Preview<'a> {
     pub username: &'a str,
-    /// `oneWeekAgo()`, YYYY-MM-DD.
+    /// The viewer's username, chosen when no one is.
+    pub current: &'a str,
+    /// The URL's `last_seen_at`, else `oneWeekAgo()`, YYYY-MM-DD.
     pub last_seen: &'a str,
-    pub html_content: &'a str,
-    pub text_content: &'a str,
+    pub email_type: &'a str,
+    pub locale: &'a str,
+    pub theme_id: &'a str,
+    /// /admin/email/preview-types' document.
+    pub types: &'a Value,
+    /// siteSettings.available_locales: (value, name).
+    pub locales: &'a [(String, String)],
+    /// The preview's document, None when it failed (the page still opens).
+    pub doc: Option<&'a Value>,
     pub mobile: bool,
 }
 
-/// preview-digest.gjs: the date, the user and Refresh, the html and text
-/// toggle, the send form and the preview (html first).
-pub fn preview_digest(cx: &AdminCx, p: &Preview) -> String {
+/// `emailTypes`: the message types, and the saved template being
+/// previewed.
+fn email_types(cx: &AdminCx, p: &Preview) -> Vec<(String, String)> {
+    let mut rows: Vec<(String, String)> = p.types["message_types"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|t| {
+            (
+                t["id"].as_str().unwrap_or_default().to_string(),
+                t["title"].as_str().unwrap_or_default().to_string(),
+            )
+        })
+        .collect();
+    if let Some(key) = p.email_type.strip_prefix("template:")
+        && let Some(template) = p.types["email_templates"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .find(|t| t["id"].as_str() == Some(key))
+    {
+        rows.push((
+            p.email_type.to_string(),
+            crate::admin::view::t_with(
+                cx.i18n,
+                "admin.email.preview_types.template",
+                &[("name", template["title"].as_str().unwrap_or_default())],
+            ),
+        ));
+    }
+    rows
+}
+
+/// preview-digest.gjs: the message type, the date for a summary, the
+/// user, the language and the branding theme, Refresh and the html and
+/// text toggle; then the notices, the subject, the send form and the
+/// preview (html first).
+pub fn preview(cx: &AdminCx, p: &Preview) -> String {
     let mut out = description(
         cx,
         "admin.config.email.sub_pages.preview_summary.header_description",
     );
-    // DatePickerPast: Pikaday on the desktop (admin-email.js sets the
-    // date), the browser's date input in the mobile view.
     out.push_str(&format!(
-        "<div class=\"admin-controls email-preview\"><div class=\"controls\"><div class=\"inline-form\"><label for=\"last-seen\">{}</label><div class=\"date-picker-wrapper\"><input autocomplete=\"off\" class=\"date-picker\" id=\"last-seen\" placeholder=\"{}\" type=\"{}\" data-value=\"{}\" data-pikaday=\"{}\"></div><label>{}:</label>",
+        "<div class=\"admin-controls email-preview\"><div class=\"controls\"><div class=\"inline-form\"><label for=\"email-preview-type-selector\">{}</label>{}",
+        escape(&t(cx.i18n, "admin.email.preview_type")),
+        crate::admin::ui::combo_box(
+            cx,
+            "email-preview__type-selector",
+            &email_types(cx, p),
+            Some(p.email_type),
+            None,
+        )
+    ));
+    // DatePickerPast: Pikaday on the desktop (admin-email.js sets the
+    // date), the browser's date input in the mobile view; a summary's only.
+    out.push_str(&format!(
+        "<span class=\"email-preview__last-seen\"{}><label for=\"last-seen\">{}</label><div class=\"date-picker-wrapper\"><input autocomplete=\"off\" class=\"date-picker\" id=\"last-seen\" placeholder=\"{}\" type=\"{}\" data-value=\"{}\" data-pikaday=\"{}\"></div></span><label>{}:</label>",
+        if p.email_type == "digest" { "" } else { " hidden" },
         escape(&t(cx.i18n, "admin.email.last_seen_user")),
         escape(&t(cx.i18n, "dates.placeholder")),
         if p.mobile { "date" } else { "text" },
@@ -197,13 +255,50 @@ pub fn preview_digest(cx: &AdminCx, p: &Preview) -> String {
         crate::assets::url(cx.base_path, "pikaday.js"),
         escape(&t(cx.i18n, "admin.email.user"))
     ));
-    // EmailGroupUserChooser, maximum one, the viewer chosen.
+    // EmailGroupUserChooser, maximum one.
     out.push_str(&format!(
-        "<details class=\"select-kit multi-select user-chooser email-group-user-chooser has-selection\" data-value=\"{u}\" data-current=\"{u}\" data-placeholder=\"{}\" data-caret=\"angle-down\"{}><summary class=\"select-kit-header multi-select-header\" data-name=\"{u}\" tabindex=\"0\"><div class=\"select-kit-header-wrapper\"><span class=\"formatted-selection\">{u}</span>{}</div></summary><div class=\"select-kit-body\"></div></details>",
+        "<details class=\"select-kit multi-select user-chooser email-group-user-chooser{}\" data-value=\"{u}\" data-current=\"{}\" data-placeholder=\"{}\" data-caret=\"angle-down\"{}><summary class=\"select-kit-header multi-select-header\" data-name=\"{u}\" tabindex=\"0\"><div class=\"select-kit-header-wrapper\"><span class=\"formatted-selection\">{u}</span>{}</div></summary><div class=\"select-kit-body\"></div></details>",
+        if p.username.is_empty() { "" } else { " has-selection" },
+        escape(p.current),
         escape(&t(cx.i18n, "select_kit.filter_placeholder")),
         crate::admin::ui::chooser_labels(cx),
         icon("angle-down", Some("angle-icon")),
         u = escape(p.username)
+    ));
+    let none_locale = t(cx.i18n, "admin.email.preview_user_locale");
+    out.push_str(&format!(
+        "<label for=\"digest-locale-selector\">{}</label>{}",
+        escape(&t(cx.i18n, "admin.email.preview_locale")),
+        crate::admin::ui::combo_box(
+            cx,
+            "email-preview__locale-selector",
+            p.locales,
+            Some(p.locale).filter(|l| !l.is_empty()),
+            Some(&none_locale),
+        )
+    ));
+    let themes: Vec<(String, String)> = p.types["branding_themes"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|t| {
+            (
+                t["id"].to_string(),
+                t["title"].as_str().unwrap_or_default().to_string(),
+            )
+        })
+        .collect();
+    let none_theme = t(cx.i18n, "admin.email.preview_default_theme");
+    out.push_str(&format!(
+        "<label for=\"email-preview-theme-selector\">{}</label>{}",
+        escape(&t(cx.i18n, "admin.email.preview_theme")),
+        crate::admin::ui::combo_box(
+            cx,
+            "email-preview__theme-selector",
+            &themes,
+            Some(p.theme_id).filter(|id| !id.is_empty()),
+            Some(&none_theme),
+        )
     ));
     out.push_str(
         &Button {
@@ -218,18 +313,66 @@ pub fn preview_digest(cx: &AdminCx, p: &Preview) -> String {
         escape(&t(cx.i18n, "admin.email.format")),
         toggle(cx, true)
     ));
+    let empty = Value::Null;
+    let doc = p.doc.unwrap_or(&empty);
+    let html = doc["html_content"].as_str().unwrap_or_default();
+    let text = doc["text_content"].as_str().unwrap_or_default();
     out.push_str("<div class=\"loading-container\"><div class=\"email-preview-digest\">");
-    if !p.html_content.is_empty() {
+    if p.doc.is_none() {
+        out.push_str(&format!(
+            "<p class=\"email-preview__stale alert alert-info\">{}</p>",
+            escape(&t(cx.i18n, "admin.email.preview_stale"))
+        ));
+    }
+    out.push_str(&notices(cx, p.email_type, doc));
+    if !html.is_empty() {
         out.push_str(&send_form(cx));
     }
     out.push_str(&format!(
         "<div class=\"preview-output\">{}</div></div></div>",
-        output(cx, true, p.html_content, p.text_content)
+        output(cx, true, html, text)
     ));
     out.push_str(&format!(
         "<template class=\"email-preview-text\"><pre>{}</pre></template>",
-        escape(p.text_content)
+        escape(text)
     ));
+    out
+}
+
+/// The template notice, the missing translations warning and the subject
+/// a preview shows above its send form.
+fn notices(cx: &AdminCx, email_type: &str, doc: &Value) -> String {
+    let mut out = String::new();
+    if email_type.starts_with("template:") {
+        out.push_str(&format!(
+            "<div class=\"email-preview__template-notice alert alert-info\">{}</div>",
+            escape(&t(cx.i18n, "admin.email.template_preview_notice"))
+        ));
+    }
+    let missing: Vec<&str> = doc["missing_translations"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .collect();
+    if !missing.is_empty() {
+        out.push_str(&format!(
+            "<div class=\"email-preview__missing-translations alert alert-warning\">{}</div>",
+            escape(&crate::admin::view::t_count(
+                cx.i18n,
+                "admin.email.preview_missing_translations",
+                missing.len() as i64,
+                &[("keys", &missing.join(", "))]
+            ))
+        ));
+    }
+    if let Some(subject) = doc["subject"].as_str().filter(|s| !s.is_empty()) {
+        out.push_str(&format!(
+            "<p class=\"email-preview__subject\"><strong>{}:</strong> <span>{}</span></p>",
+            escape(&t(cx.i18n, "admin.email.preview_subject")),
+            escape(subject)
+        ));
+    }
     out
 }
 
@@ -270,7 +413,7 @@ fn output(cx: &AdminCx, show_html: bool, html: &str, text: &str) -> String {
         return format!("<p>{}</p>", escape(&t(cx.i18n, "admin.email.no_result")));
     }
     format!(
-        "<iframe srcdoc=\"{}\" title=\"{}\"></iframe>",
+        "<iframe referrerpolicy=\"no-referrer\" sandbox=\"\" srcdoc=\"{}\" title=\"{}\"></iframe>",
         escape(html),
         escape(&t(cx.i18n, "admin.email.html_preview"))
     )
@@ -411,6 +554,12 @@ pub fn strings(cx: &AdminCx) -> String {
             "admin.email.no_result",
             "admin.email.html_preview",
             "admin.email.sent_test",
+            "admin.email.preview_stale",
+            "admin.email.preview_subject",
+            "admin.email.template_preview_notice",
+            "admin.email.preview_missing_translations.one",
+            "admin.email.preview_missing_translations.other",
+            "admin.email.preview_types.template",
             "admin.customize.email_templates.no_templates_found",
             "filter_controls.reset",
             "dates.previous_month",

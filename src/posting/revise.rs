@@ -17,6 +17,7 @@ use sqlx::PgPool;
 
 use super::create::omit_nofollow;
 use super::links::{self, LinkPost};
+use super::post_custom_fields::{Change, Field};
 use super::search_index::{self, BaseUrls, PostIndex};
 use super::text::{normalize_whitespaces, word_count};
 use super::validate::{self, PostInput};
@@ -441,6 +442,19 @@ pub async fn revise_with(
     // before_save: cooked for a changed raw, cooked as the author's post
     // with the editor as last editor.
     let raw_changed = new_raw != post.raw;
+    // update_post's rendering_user_id: on a raw change, the user whose
+    // permissions bound the cook (markdown_options' user_id).
+    let current_rendering = super::rendering_user::get(&mut conn, post.id).await?;
+    let rendering_user_id = if raw_changed {
+        super::rendering_user::for_revision(
+            editor_user.id,
+            current_rendering,
+            post.last_editor_id,
+            post.user_id,
+        )
+    } else {
+        current_rendering
+    };
     // The old raw cooked as PostAnalyzer cooks it, for alert_users(old_raw).
     let (cooked, old_cooked) = if raw_changed {
         let omit = match post.user_id {
@@ -454,7 +468,7 @@ pub async fn revise_with(
             &MarkdownOptions {
                 topic_id: Some(i64::from(post.topic_id)),
                 post_id: Some(i64::from(post.id)),
-                user_id: Some(i64::from(editor_user.id)),
+                user_id: rendering_user_id.or(Some(editor_user.id)).map(i64::from),
                 force_quote_link: false,
                 omit_nofollow: omit,
                 chat: false,
@@ -637,9 +651,19 @@ pub async fn revise_with(
         crate::owned_schema::cached_setex(&mut tx, &raw_key, ttl, &post.raw).await?;
         crate::owned_schema::cached_setex(&mut tx, &cooked_key, ttl, &post.cooked).await?;
     }
+    // update_post's custom field change, unsaved until the post's
+    // save_custom_fields (or PollsUpdater's forced one before it).
+    let rendering_change = [(
+        "rendering_user_id",
+        match rendering_user_id {
+            Some(id) => Change::Set(Field::Int(i64::from(id))),
+            None => Change::Delete,
+        },
+    )];
+    let pending: &[(&str, Change)] = if raw_changed { &rendering_change } else { &[] };
     // The post's validation, where PollsUpdater writes.
     if let Some(plan) = poll_plan {
-        crate::plugins::poll::updater::apply(&mut tx, ctx, post.id, plan).await?;
+        crate::plugins::poll::updater::apply(&mut tx, ctx, post.id, plan, pending).await?;
     }
     let version = post.version + i32::from(new_version);
     let public_version = post.public_version + i32::from(new_version);
@@ -674,6 +698,9 @@ pub async fn revise_with(
     .fetch_one(&mut *tx)
     .await?;
     let _ = updated_at;
+    // save_custom_fields after the save (nothing left when PollsUpdater
+    // saved them).
+    super::post_custom_fields::save(&mut tx, post.id, pending, false).await?;
     // @post.link_post_uploads
     let hostname = Urls {
         config: ctx.config,
@@ -999,7 +1026,7 @@ pub async fn revise_with(
     crate::jobs::enqueue(
         &mut tx,
         "process_post",
-        json!({"bypass_bump": false, "cooking_options": null, "new_post": false, "post_id": post.id, "skip_pull_hotlinked_images": false, "invalidate_oneboxes": true}),
+        json!({"bypass_bump": false, "cooking_options": null, "rendering_user_id": rendering_user_id, "new_post": false, "post_id": post.id, "skip_pull_hotlinked_images": false, "invalidate_oneboxes": true}),
     )
     .await?;
     // DiscourseEvent :post_edited: post_edited's web hooks (`post.topic&.

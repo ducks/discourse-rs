@@ -232,6 +232,8 @@ fn guess_type(name: &str, target: &str) -> Option<i32> {
         Some(1)
     } else if matches!(target, "migrations" | "extra_js") {
         Some(6)
+    } else if target == "email" {
+        Some(if name.ends_with("_text") { 9 } else { 0 })
     } else if matches!(target, "settings" | "translations") {
         Some(5)
     } else {

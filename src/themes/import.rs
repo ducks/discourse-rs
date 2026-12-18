@@ -1184,6 +1184,13 @@ pub fn opts_from_file_path(path: &str) -> Option<(&'static str, String, i32)> {
         }
     }
     match path {
+        "email/header.html" => return Some(("email", "header".into(), 0)),
+        "email/footer.html" => return Some(("email", "footer".into(), 0)),
+        "email/header.txt" => return Some(("email", "header_text".into(), 9)),
+        "email/footer.txt" => return Some(("email", "footer_text".into(), 9)),
+        _ => {}
+    }
+    match path {
         "common/embedded.scss" => return Some(("common", "embedded_scss".into(), 1)),
         "common/color_definitions.scss" => {
             return Some(("common", "color_definitions".into(), 1));

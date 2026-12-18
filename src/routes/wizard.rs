@@ -200,7 +200,7 @@ async fn page(
 
 /// siteSettings.available_locales: LocaleSiteSetting.values (value,
 /// name).
-fn available_locales() -> Vec<(String, String)> {
+pub(crate) fn available_locales() -> Vec<(String, String)> {
     crate::setting_enums::recorded("default_locale")
         .and_then(|r| r.get("valid_values"))
         .and_then(Value::as_array)

@@ -318,6 +318,8 @@ struct PostRow {
     topic_id: i32,
     user_id: Option<i32>,
     last_editor_id: Option<i32>,
+    /// The rendering_user_id custom field as stored.
+    rendering_user_id: Option<String>,
     raw: String,
     cooked: String,
     cook_method: i32,
@@ -353,7 +355,12 @@ async fn locate(
                 &crate::pretty_text::MarkdownOptions {
                     topic_id: Some(i64::from(post.topic_id)),
                     post_id: Some(i64::from(post.id)),
-                    user_id: post.last_editor_id.map(i64::from),
+                    user_id: post
+                        .rendering_user_id
+                        .as_deref()
+                        .map(crate::posting::rendering_user::ruby_to_i)
+                        .or(post.last_editor_id)
+                        .map(i64::from),
                     omit_nofollow: omit,
                     ..Default::default()
                 },
@@ -708,7 +715,9 @@ pub enum Answer {
 
 async fn load_post(pool: &PgPool, post_id: i32) -> Result<Option<PostRow>, AppError> {
     Ok(sqlx::query_as(
-        "SELECT id, topic_id, user_id, last_editor_id, raw, cooked, cook_method, version, updated_at \
+        "SELECT id, topic_id, user_id, last_editor_id, raw, cooked, cook_method, version, updated_at, \
+                (SELECT f.value FROM post_custom_fields f WHERE f.post_id = posts.id \
+                   AND f.name = 'rendering_user_id' ORDER BY f.id LIMIT 1) AS rendering_user_id \
          FROM posts WHERE id = $1 AND deleted_at IS NULL",
     )
     .bind(post_id)

@@ -10,9 +10,9 @@ are in the script's header.
 - **Rails request-spec scenarios covered by a parity case: 890 of ~12341 (7.2%)**
   (520 request-spec files in core and bundled plugins; 1830 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1812 distinct `Unsupported` messages** at 2132 sites
+- **Refusals: 1813 distinct `Unsupported` messages** at 2133 sites
   (plus 33 sites with a computed message)
-- Write cases: 3910, 679 not_yet, 298 with ignored fields
+- Write cases: 3910, 74 not_yet, 298 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 938 covered, 381 recordable,
   264 needs-harness, 345 unported (1928 in 93 sections)
@@ -22,8 +22,8 @@ are in the script's header.
 | Area | Sites | Messages |
 |---|---|---|
 | src/routes | 481 | 407 |
-| src/admin | 153 | 136 |
-| src/email | 122 | 112 |
+| src/admin | 151 | 134 |
+| src/email | 125 | 115 |
 | src/users | 105 | 98 |
 | src/plugins/chat | 99 | 83 |
 | src/review | 96 | 85 |
@@ -133,7 +133,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2132** | **1812** |
+| **All** | **2133** | **1813** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -172,105 +172,105 @@ Messages are distinct within an area; the total counts each text once.
 | Area | Cases | not_yet | ignore | unordered |
 |---|---|---|---|---|
 | about | 8 | 0 | 0 | 0 |
-| admin_backups | 30 | 1 | 0 | 0 |
+| admin_backups | 30 | 0 | 0 | 0 |
 | admin_badges | 66 | 0 | 0 | 2 |
-| admin_config | 26 | 1 | 2 | 0 |
+| admin_config | 26 | 0 | 2 | 0 |
 | admin_dashboard | 35 | 11 | 10 | 4 |
 | admin_discourse_id | 9 | 0 | 1 | 0 |
-| admin_email | 43 | 19 | 0 | 0 |
+| admin_email | 43 | 0 | 0 | 0 |
 | admin_email_logs | 2 | 0 | 0 | 0 |
 | admin_logs | 16 | 0 | 0 | 0 |
 | admin_mcp | 14 | 0 | 0 | 0 |
-| admin_page_loads | 21 | 1 | 21 | 0 |
+| admin_page_loads | 21 | 0 | 21 | 0 |
 | admin_reports | 24 | 1 | 2 | 1 |
 | admin_search | 4 | 0 | 1 | 0 |
-| admin_users | 147 | 19 | 10 | 5 |
-| api | 22 | 11 | 0 | 1 |
-| avatars | 17 | 2 | 2 | 0 |
-| badges | 71 | 5 | 3 | 2 |
+| admin_users | 147 | 2 | 10 | 5 |
+| api | 22 | 10 | 0 | 1 |
+| avatars | 17 | 1 | 2 | 0 |
+| badges | 71 | 0 | 3 | 2 |
 | bookmarks | 39 | 0 | 0 | 0 |
-| categories | 60 | 3 | 7 | 0 |
+| categories | 60 | 0 | 7 | 0 |
 | category_types | 10 | 0 | 5 | 0 |
-| chat | 308 | 11 | 43 | 13 |
-| checklist | 21 | 13 | 0 | 0 |
+| chat | 308 | 1 | 43 | 13 |
+| checklist | 21 | 0 | 0 | 0 |
 | color_modes | 21 | 0 | 0 | 0 |
 | color_schemes | 8 | 0 | 1 | 0 |
-| digest | 24 | 16 | 0 | 0 |
+| digest | 24 | 0 | 0 | 0 |
 | directory | 9 | 0 | 0 | 0 |
 | discourse_connect | 28 | 0 | 18 | 4 |
 | documentation | 25 | 0 | 4 | 0 |
-| do_not_disturb | 30 | 6 | 0 | 0 |
+| do_not_disturb | 30 | 0 | 0 | 0 |
 | drafts | 25 | 0 | 0 | 1 |
 | email | 32 | 0 | 0 | 0 |
 | embedding | 4 | 0 | 0 | 0 |
-| emojis | 22 | 1 | 4 | 0 |
-| external_auth | 39 | 5 | 35 | 5 |
+| emojis | 22 | 0 | 4 | 0 |
+| external_auth | 39 | 3 | 35 | 5 |
 | flags | 6 | 0 | 1 | 0 |
-| footnote | 1 | 1 | 0 | 0 |
+| footnote | 1 | 0 | 0 | 0 |
 | form_templates | 9 | 1 | 2 | 0 |
-| groups | 67 | 3 | 1 | 3 |
+| groups | 67 | 0 | 1 | 3 |
 | hashtags | 24 | 0 | 0 | 1 |
 | highlight_js | 3 | 0 | 0 | 0 |
-| hotlinked_media | 5 | 1 | 0 | 0 |
-| incoming_mail | 16 | 16 | 8 | 0 |
-| invites | 138 | 18 | 1 | 0 |
+| hotlinked_media | 5 | 0 | 0 | 0 |
+| incoming_mail | 16 | 0 | 8 | 0 |
+| invites | 138 | 0 | 1 | 0 |
 | lists | 25 | 0 | 1 | 1 |
-| local_dates | 5 | 5 | 0 | 0 |
-| messages | 48 | 19 | 0 | 0 |
+| local_dates | 5 | 0 | 0 | 0 |
+| messages | 48 | 1 | 0 | 0 |
 | notifications | 15 | 0 | 0 | 0 |
-| oneboxes | 23 | 13 | 0 | 0 |
+| oneboxes | 23 | 1 | 0 | 0 |
 | pages | 17 | 0 | 0 | 0 |
 | permalinks | 11 | 0 | 0 | 0 |
-| polls | 30 | 10 | 0 | 6 |
-| post_actions | 55 | 10 | 1 | 0 |
-| post_admin | 38 | 14 | 0 | 1 |
+| polls | 30 | 0 | 0 | 6 |
+| post_actions | 55 | 0 | 1 | 0 |
+| post_admin | 38 | 0 | 0 | 1 |
 | post_replies | 4 | 0 | 0 | 0 |
-| posts | 227 | 146 | 2 | 0 |
+| posts | 227 | 5 | 2 | 0 |
 | posts_by_number | 4 | 0 | 0 | 0 |
 | presence | 50 | 0 | 0 | 0 |
-| queue | 28 | 21 | 0 | 0 |
-| rate_limits | 32 | 12 | 1 | 0 |
+| queue | 28 | 15 | 0 | 0 |
+| rate_limits | 32 | 0 | 1 | 0 |
 | reactions | 56 | 0 | 10 | 7 |
 | readonly | 15 | 0 | 0 | 0 |
-| review | 115 | 14 | 1 | 0 |
+| review | 115 | 0 | 1 | 0 |
 | robots | 3 | 0 | 0 | 0 |
 | routing | 1 | 0 | 1 | 0 |
 | s3_backups | 4 | 0 | 2 | 0 |
 | s3_direct_uploads | 6 | 0 | 2 | 0 |
 | s3_uploads | 7 | 0 | 0 | 0 |
-| scheduled | 214 | 14 | 3 | 5 |
+| scheduled | 214 | 1 | 3 | 5 |
 | search | 15 | 0 | 0 | 0 |
 | search_advanced | 25 | 0 | 0 | 0 |
 | search_menu | 5 | 0 | 1 | 0 |
-| session | 56 | 2 | 10 | 0 |
-| sidebar_sections | 8 | 1 | 1 | 0 |
+| session | 56 | 0 | 10 | 0 |
+| sidebar_sections | 8 | 0 | 1 | 0 |
 | similar_topics | 4 | 0 | 0 | 0 |
-| site_banner | 10 | 1 | 0 | 2 |
-| site_settings | 62 | 1 | 0 | 0 |
-| site_texts | 21 | 4 | 0 | 0 |
+| site_banner | 10 | 0 | 0 | 2 |
+| site_settings | 62 | 0 | 0 | 0 |
+| site_texts | 21 | 0 | 0 | 0 |
 | solved | 45 | 0 | 0 | 3 |
 | static | 11 | 10 | 0 | 0 |
 | stylesheets | 10 | 0 | 1 | 7 |
-| tags | 77 | 19 | 3 | 0 |
+| tags | 77 | 3 | 3 | 0 |
 | theme_html | 1 | 0 | 0 | 1 |
 | themes | 27 | 0 | 0 | 21 |
-| topic_admin | 28 | 9 | 0 | 0 |
-| topic_links | 2 | 1 | 0 | 0 |
-| topic_og_image | 4 | 3 | 1 | 0 |
+| topic_admin | 28 | 0 | 0 | 0 |
+| topic_links | 2 | 0 | 0 | 0 |
+| topic_og_image | 4 | 0 | 1 | 0 |
 | topic_print | 5 | 0 | 0 | 0 |
-| topics | 239 | 99 | 16 | 17 |
-| topic_timers | 95 | 32 | 11 | 0 |
-| topic_voting | 63 | 4 | 2 | 4 |
+| topics | 239 | 1 | 16 | 19 |
+| topic_timers | 95 | 0 | 11 | 0 |
+| topic_voting | 63 | 0 | 2 | 4 |
 | uploads | 18 | 0 | 0 | 0 |
-| user_api_keys | 91 | 2 | 0 | 5 |
-| user_fields | 17 | 2 | 3 | 1 |
-| users | 177 | 11 | 14 | 0 |
+| user_api_keys | 91 | 0 | 0 | 5 |
+| user_fields | 17 | 1 | 3 | 1 |
+| users | 177 | 0 | 14 | 0 |
 | user_search | 49 | 0 | 0 | 0 |
 | user_status | 40 | 0 | 16 | 3 |
-| watched_words | 59 | 15 | 4 | 0 |
-| web_hooks | 76 | 16 | 4 | 4 |
-| wizard | 8 | 3 | 5 | 0 |
-| **All** | **3910** | **679** | **298** | **130** |
+| watched_words | 59 | 3 | 4 | 0 |
+| web_hooks | 76 | 1 | 4 | 4 |
+| wizard | 8 | 2 | 5 | 0 |
+| **All** | **3910** | **74** | **298** | **132** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 

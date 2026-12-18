@@ -74,6 +74,7 @@ pub fn field_names(target: &str) -> Option<&'static [&'static str]> {
     match target {
         "common" => Some(COMMON),
         "desktop" | "mobile" => Some(OTHER),
+        "email" => Some(&["header", "footer", "header_text", "footer_text"]),
         _ => None,
     }
 }
@@ -94,7 +95,7 @@ fn theme_field<'a>(theme: &'a Value, target: &str, name: &str) -> Option<&'a Val
             && s(&f["name"]) == name
             && f["type_id"]
                 .as_i64()
-                .is_none_or(|id| [0, 1, 5, 6].contains(&id))
+                .is_none_or(|id| [0, 1, 5, 6, 9].contains(&id))
     })
 }
 
@@ -1095,7 +1096,12 @@ pub fn edit(cx: &AdminCx, theme: &Value, type_path: &str, target: &str, field: &
             escape(&error)
         ));
     }
-    let title = t(i18n, &format!("admin.customize.theme.{field}.title"));
+    let title_key = if target == "email" {
+        format!("email_{field}")
+    } else {
+        field.to_string()
+    };
+    let title = t(i18n, &format!("admin.customize.theme.{title_key}.title"));
     out.push_str(&format!(
         "<div class=\"field-info\">{}</div>",
         escape(&title)
@@ -1104,7 +1110,9 @@ pub fn edit(cx: &AdminCx, theme: &Value, type_path: &str, target: &str, field: &
     if content.is_empty() && field == "js" {
         content = JS_DEFAULT_VALUE.to_string();
     }
-    let mode = if field == "color_definitions" {
+    let mode = if target == "email" && field.ends_with("_text") {
+        "text"
+    } else if field == "color_definitions" {
         "scss"
     } else if field == "js" {
         "javascript"
@@ -1115,8 +1123,16 @@ pub fn edit(cx: &AdminCx, theme: &Value, type_path: &str, target: &str, field: &
     };
     out.push_str(&crate::admin::code_view::ace_editor(cx, &content, mode, ""));
     out.push_str(&format!(
-        "</div><div class=\"admin-footer\"><div class=\"status-actions\"><a class=\"preview-link\" href=\"{}/admin/themes/{id}/preview\" rel=\"noopener noreferrer\" target=\"_blank\" title=\"{}\">{}</a></div><div class=\"buttons\">{}</div></div></div></div></div>",
-        cx.base_path,
+        "</div><div class=\"admin-footer\"><div class=\"status-actions\"><a class=\"preview-link\" href=\"{}\" rel=\"noopener noreferrer\" target=\"_blank\" title=\"{}\">{}</a></div><div class=\"buttons\">{}</div></div></div></div></div>",
+        // The email target previews a test email branded by the theme.
+        if target == "email" {
+            format!(
+                "{}/admin/email/preview?theme_id={id}&amp;email_type=test_email",
+                cx.base_path
+            )
+        } else {
+            format!("{}/admin/themes/{id}/preview", cx.base_path)
+        },
         tr("admin.customize.explain_preview"),
         tr("admin.customize.preview"),
         Button {
@@ -1128,6 +1144,16 @@ pub fn edit(cx: &AdminCx, theme: &Value, type_path: &str, target: &str, field: &
         .render()
     ));
     out
+}
+
+/// The email target: a custom theme (not a component) once
+/// `enable_email_theme_header_and_footer` is on.
+pub fn email_target_visible(cx: &AdminCx, theme: &Value) -> bool {
+    cx.settings
+        .get("enable_email_theme_header_and_footer")
+        .is_ok_and(|v| v.truthy())
+        && theme["id"].as_i64().unwrap_or_default() > 0
+        && theme["component"] != true
 }
 
 /// The editor's target and field navs (DHorizontalOverflowNav), the
@@ -1157,9 +1183,14 @@ pub fn editor_navs(
         )
     };
     let mut out = String::new();
-    let targets: Vec<&str> = ["common", "desktop", "mobile"]
+    let targets: Vec<&str> = ["common", "desktop", "mobile", "email"]
         .into_iter()
-        .filter(|t| advanced || has_edited(theme, t, None) || !ADVANCED_TARGETS.contains(t))
+        .filter(|t| {
+            if *t == "email" {
+                return email_target_visible(cx, theme);
+            }
+            advanced || has_edited(theme, t, None) || !ADVANCED_TARGETS.contains(t)
+        })
         .collect();
     if targets.len() > 1 {
         let mut items = String::new();
@@ -1188,7 +1219,14 @@ pub fn editor_navs(
             items.push_str(&link(
                 &class,
                 None,
-                &format!("{base}/{t_name}/{field}/edit"),
+                &format!(
+                    "{base}/{t_name}/{}/edit",
+                    match (*t_name, target) {
+                        ("email", _) => "header",
+                        (_, "email") => "scss",
+                        _ => field,
+                    }
+                ),
                 &inner,
             ));
         }
@@ -1200,7 +1238,7 @@ pub fn editor_navs(
     let mut items = String::new();
     for name in field_names(target).unwrap_or_default() {
         let edited = has_edited(theme, target, Some(name));
-        if !(advanced || edited || !ADVANCED_FIELDS.contains(name)) {
+        if !(advanced || target == "email" || edited || !ADVANCED_FIELDS.contains(name)) {
             continue;
         }
         let mut class = if edited {
@@ -1218,11 +1256,17 @@ pub fn editor_navs(
         if name.contains("_tag") {
             inner.push_str(&icon("far-file-lines", None));
         }
+        // The email target's fields are labelled as email_<name>.
+        let key = if target == "email" {
+            format!("email_{name}")
+        } else {
+            name.to_string()
+        };
         inner.push_str(&escape(&t(
             i18n,
-            &format!("admin.customize.theme.{name}.text"),
+            &format!("admin.customize.theme.{key}.text"),
         )));
-        let title = t(i18n, &format!("admin.customize.theme.{name}.title"));
+        let title = t(i18n, &format!("admin.customize.theme.{key}.title"));
         items.push_str(&link(
             &class,
             Some(&title),
@@ -1231,7 +1275,7 @@ pub fn editor_navs(
         ));
     }
     out.push_str(&format!(
-        "<div class=\"admin-controls\">{}</div>",
+        "<div class=\"admin-controls theme-editor__fields\">{}</div>",
         nav("fields", &items)
     ));
     out

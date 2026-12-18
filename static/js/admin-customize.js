@@ -4184,7 +4184,7 @@
     var found = null;
     for (var i = fields.length - 1; i >= 0; i--) {
       var f = fields[i];
-      if (f.target === key[0] && f.name === key[1] && (!f.type_id || [0, 1, 5, 6].indexOf(f.type_id) !== -1)) {
+      if (f.target === key[0] && f.name === key[1] && (!f.type_id || [0, 1, 5, 6, 9].indexOf(f.type_id) !== -1)) {
         found = f;
         break;
       }
@@ -4201,7 +4201,7 @@
     var fields = theme.theme_fields || [];
     for (var i = fields.length - 1; i >= 0; i--) {
       var f = fields[i];
-      if (f.target === key[0] && f.name === key[1] && (!f.type_id || [0, 1, 5, 6].indexOf(f.type_id) !== -1)) {
+      if (f.target === key[0] && f.name === key[1] && (!f.type_id || [0, 1, 5, 6, 9].indexOf(f.type_id) !== -1)) {
         return f;
       }
     }
@@ -4337,7 +4337,7 @@
         var visibleTarget = state.advanced || data.target === "common" || root.querySelector(".edit-main-nav a.active");
         showNavs(root, data, state);
         var visibleField = root.querySelector(".admin-controls:not(.edit-main-nav) a.active");
-        if (!state.advanced && (!visibleTarget || !visibleField)) {
+        if (!state.advanced && data.target !== "email" && (!visibleTarget || !visibleField)) {
           var first = root.querySelector(".admin-controls:not(.edit-main-nav) a");
           var firstTarget = root.querySelector(".edit-main-nav a");
           var targetName = firstTarget ? firstTarget.getAttribute("href").split("/").slice(-3)[0] : targets[0];

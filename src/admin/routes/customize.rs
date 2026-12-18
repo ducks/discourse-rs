@@ -168,6 +168,12 @@ pub(crate) async fn email_style_page(
 ) -> Result<Response, AppError> {
     let mut conn = state.pool.acquire().await?;
     let shell = Shell::load(&mut conn, state, guardian, headers, "admin_appearance").await?;
+    // site.user_themes' default, for the theme fields notice.
+    let default_theme: Option<(i32, String)> =
+        sqlx::query_as("SELECT id, name FROM themes WHERE id = $1")
+            .bind(i32::try_from(shell.settings.get("default_theme_id")?.to_i()).unwrap_or(0))
+            .fetch_optional(&mut *conn)
+            .await?;
     drop(conn);
     let cx = shell.cx(state);
     let strings = crate::admin::ui::strings(
@@ -195,7 +201,12 @@ pub(crate) async fn email_style_page(
     let content = format!(
         "{}{data}{strings}",
         crate::admin::customize_view::customize_page(&crate::admin::code_view::email_style(
-            &cx, doc, field
+            &cx,
+            doc,
+            field,
+            default_theme
+                .as_ref()
+                .map(|(id, name)| (*id, name.as_str())),
         ))
     );
     let main =
@@ -1373,7 +1384,7 @@ pub async fn theme_edit_page(
     };
     let Some(fields) = crate::admin::theme_view::field_names(&target) else {
         return Err(crate::Unsupported(
-            "a theme editor target other than common, desktop or mobile",
+            "a theme editor target other than common, desktop, mobile or email",
         )
         .into());
     };
@@ -1381,6 +1392,26 @@ pub async fn theme_edit_page(
         return Ok(to_themes(&state));
     }
     let id = theme["id"].as_i64().unwrap_or_default();
+    // The email target only for a custom theme with email branding on.
+    if target == "email" {
+        let mut conn = state.pool.acquire().await?;
+        let s = crate::site_settings::SiteSettings::load(
+            &mut conn,
+            &state.site_setting_defs,
+            &state.config.globals,
+        )
+        .await?;
+        if !s.get("enable_email_theme_header_and_footer")?.truthy()
+            || id <= 0
+            || theme["component"] == true
+        {
+            return Ok(axum::response::Redirect::to(&format!(
+                "{}/admin/customize/{kind}/{id}",
+                state.config.globals.relative_url_root()
+            ))
+            .into_response());
+        }
+    }
     if !fields.contains(&field.as_str()) {
         return Ok(axum::response::Redirect::to(&format!(
             "{}/admin/customize/{kind}/{id}/{target}/{}/edit",
@@ -1405,6 +1436,7 @@ pub async fn theme_edit_page(
                 "common": crate::admin::theme_view::field_names("common"),
                 "desktop": crate::admin::theme_view::field_names("desktop"),
                 "mobile": crate::admin::theme_view::field_names("mobile"),
+                "email": crate::admin::theme_view::field_names("email"),
             },
             "js_default": crate::admin::theme_view::JS_DEFAULT_VALUE,
             "navs": crate::admin::theme_view::editor_navs(&cx, &theme, &kind, &target, &field, true),
