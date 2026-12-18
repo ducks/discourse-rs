@@ -697,6 +697,8 @@ pub async fn update(
     let mut record = crate::category_writes::Record::load(&mut tx, c.id)
         .await?
         .ok_or(Unsupported("a category that vanished during its update"))?;
+    // CategoryUpdater: update(attributes.merge(acting_user: guardian.user)).
+    record.acting_user = Some(user_id);
     if let Some(pending) = &pending {
         let merged = crate::category_writes::merge_pending_custom_fields(
             record.custom_fields_loaded(),
@@ -1089,6 +1091,7 @@ pub(super) async fn editor_page(
         types: &types,
         chat_tab,
         doc_tab,
+        uncategorized: own_id.map(i64::from) == Some(s.get("uncategorized_category_id")?.to_i()),
     };
     let main = editor.html();
     let frame = super::groups::frame(

@@ -750,7 +750,6 @@ impl Context<'_> {
             i18n: self.i18n,
             guardian: g,
             base_path: self.base_path,
-            topic_url_via_slug: false,
         };
         let mut chatable = cats.basic_fields(&category).await?;
         cats.uploads(&mut chatable, &category).await?;

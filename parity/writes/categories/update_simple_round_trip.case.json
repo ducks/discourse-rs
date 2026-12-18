@@ -1,0 +1,20 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/categories/2.json",
+      "params": {
+        "description_mode": "simple",
+        "simple_description": "For a while, *simple*."
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/categories/2.json",
+      "params": {
+        "description_mode": "topic"
+      }
+    }
+  ]
+}

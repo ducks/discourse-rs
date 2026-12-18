@@ -343,7 +343,6 @@ pub async fn categories(
         i18n: cx.i18n,
         guardian: cx.guardian,
         base_path: cx.base_path,
-        topic_url_via_slug: false,
     };
     // can_edit?(category): admins, or moderators who manage categories.
     let can_edit = cx.guardian.is_admin()

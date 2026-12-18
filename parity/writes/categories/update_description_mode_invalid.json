@@ -1,0 +1,93 @@
+{
+  "name": "update_description_mode_invalid",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/categories/2.json",
+      "params": {
+        "description_mode": "fancy"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/categories.json",
+      "params": {
+        "name": "Too Long Simple",
+        "color": "AB9364",
+        "text_color": "FFFFFF",
+        "description_mode": "simple",
+        "simple_description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    }
+  ],
+  "started_at": "2026-12-17T17:28:51.179661",
+  "transaction_started_at": "2026-12-17T17:28:40.489336",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Description mode is not included in the list"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Simple description is too long (maximum is 1000 characters)"
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "eKUbHQjzXDzZ9TWcQciu4j4f/Fk=",
+            "created_at": "2026-12-17T17:28:46.032666",
+            "rotated_at": "2026-12-17T17:28:46.018866",
+            "updated_at": "2026-12-17T17:28:46.032666",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "eKUbHQjzXDzZ9TWcQciu4j4f/Fk=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-17T17:28:51.253825",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "eKUbHQjzXDzZ9TWcQciu4j4f/Fk=",
+            "created_at": "2026-12-17T17:28:46.032666",
+            "rotated_at": "2026-12-17T17:28:46.018866",
+            "updated_at": "2026-12-17T17:28:46.032666",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "eKUbHQjzXDzZ9TWcQciu4j4f/Fk=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "b1e1c4b22556136b7786e5e0afb287799def324b731d07601f6f8664385a33f5",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

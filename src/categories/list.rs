@@ -289,7 +289,6 @@ impl CategoryList<'_> {
             i18n: self.i18n,
             guardian: self.guardian,
             base_path: self.urls.config.globals.relative_url_root(),
-            topic_url_via_slug: false,
         }
         .notification_levels()
         .await?;
@@ -483,7 +482,6 @@ impl CategoryList<'_> {
             i18n: self.i18n,
             guardian: self.guardian,
             base_path,
-            topic_url_via_slug: false,
         };
         let mut out = cats.basic_fields(&e.row).await?;
         out.insert("permission".into(), json!(e.permission));
@@ -532,7 +530,6 @@ impl CategoryList<'_> {
             i18n: self.i18n,
             guardian: self.guardian,
             base_path,
-            topic_url_via_slug: false,
         };
         cats.uploads(&mut out, &e.row).await?;
 

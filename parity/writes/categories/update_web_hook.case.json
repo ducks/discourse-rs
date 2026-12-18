@@ -1,5 +1,4 @@
 {
-  "not_yet": "a9aa461c25e (Discourse): categories gained description_mode and simple_description (topic and simple description modes), and a new category's definition post stores category_description_prompt_prefix; not ported",
   "user": "admin",
   "setup": [
     "INSERT INTO web_hooks (id, payload_url, content_type, last_delivery_status, status, secret, wildcard_web_hook, verify_certificate, active, created_at, updated_at) VALUES (9001, 'http://fixtures.localhost:8099/hook', 1, 2, 1, '', false, true, true, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",

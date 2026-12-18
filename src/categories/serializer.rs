@@ -291,7 +291,6 @@ pub async fn preload_user_fields(
         i18n,
         guardian,
         base_path,
-        topic_url_via_slug: false,
     };
     let levels = categories.notification_levels().await.map_err(map_err)?;
     let level = levels
@@ -393,6 +392,7 @@ pub async fn set_permission(
 #[derive(sqlx::FromRow)]
 struct Extra {
     locale: Option<String>,
+    simple_description: Option<String>,
     auto_close_hours: Option<f64>,
     auto_close_based_on_last_post: Option<bool>,
     email_in: Option<String>,
@@ -460,7 +460,7 @@ pub async fn serialize(
         }
     }
     let extra: Extra = sqlx::query_as(
-        "SELECT locale, auto_close_hours, auto_close_based_on_last_post, email_in, \
+        "SELECT locale, simple_description, auto_close_hours, auto_close_based_on_last_post, email_in, \
                 email_in_allow_strangers, mailinglist_mirror, all_topics_wiki, \
                 allow_unlimited_owner_edits_on_first_post, allow_badges, \
                 topic_featured_link_allowed, search_priority, default_slow_mode_seconds, topic_count \
@@ -488,7 +488,6 @@ pub async fn serialize(
             i18n: cx.i18n,
             guardian,
             base_path: &base_path,
-            topic_url_via_slug: false,
         };
         let mut out = categories.basic_fields(&row).await.map_err(map_err)?;
         let mut uploads = Map::new();
@@ -610,6 +609,9 @@ pub async fn serialize(
 
     // CategorySerializer
     out.insert("locale".into(), json!(extra.locale));
+    if can_edit_category {
+        out.insert("simple_description".into(), json!(extra.simple_description));
+    }
     let group_permissions = if can_edit_category {
         Some(group_permissions(conn, guardian, id, row.read_restricted).await?)
     } else {

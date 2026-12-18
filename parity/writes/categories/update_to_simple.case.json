@@ -1,0 +1,17 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/categories/2.json",
+      "params": {
+        "description_mode": "simple",
+        "simple_description": "Feedback, **briefly**."
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/c/2/show.json"
+    }
+  ]
+}

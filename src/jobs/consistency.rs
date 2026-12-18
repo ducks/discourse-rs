@@ -490,8 +490,9 @@ async fn user_email(conn: &mut PgConnection, s: &SiteSettings) -> Result<(), App
 /// `Category.ensure_consistency!`: categories whose definition topic is
 /// gone lose the link, then every category but uncategorized without one
 /// gets it created (create_category_definition, which skips those marked
-/// skip_category_definition). First a definition without its first post,
-/// trashed or not, is destroyed (`Topic.with_deleted.find_by(id:).destroy!`).
+/// skip_category_definition; simple descriptions need none). First a
+/// definition without its first post, trashed or not, is destroyed
+/// (`Topic.with_deleted.find_by(id:).destroy!`).
 async fn category(
     conn: &mut PgConnection,
     state: &AppState,
@@ -515,7 +516,7 @@ async fn category(
     let ids: Vec<i32> = sqlx::query_scalar(
         "SELECT c.id FROM categories c \
          LEFT JOIN topics t ON t.id = c.topic_id AND t.deleted_at IS NULL \
-         WHERE t.id IS NULL AND c.id <> $1 ORDER BY c.id",
+         WHERE c.description_mode = 0 AND t.id IS NULL AND c.id <> $1 ORDER BY c.id",
     )
     .bind(s.get("uncategorized_category_id")?.to_i() as i32)
     .fetch_all(&mut *conn)

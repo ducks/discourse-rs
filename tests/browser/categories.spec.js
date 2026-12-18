@@ -309,3 +309,34 @@ test("categories_boxes draws a subcategory with children as a box", async ({ pag
     });
   });
 });
+
+// The editor's description (a9aa461c25e): a new category starts in simple
+// mode with its editor; topic mode shows the About topic's note instead,
+// and a simple description is saved cooked onto the category.
+test("the category editor's description modes", async ({ page, context }) => {
+  await login(context, "admin");
+  await page.goto("/new-category");
+  const form = page.locator(".edit-category-form");
+  await expect(form.locator("input[name=description_mode][value=simple]")).toBeChecked();
+  const textarea = form.locator("textarea[name=simple_description]");
+  await expect(textarea).toBeVisible();
+  await form.locator("input[name=description_mode][value=topic]").check();
+  await expect(textarea).toBeHidden();
+  await expect(form.locator(".category-description-mode.--topic .form-kit__alert-message")).toHaveText(
+    "After creating this category, you'll be taken to the About topic to write your description."
+  );
+  await form.locator("input[name=description_mode][value=simple]").check();
+  const name = label("Simple");
+  await form.locator("input[name=name]").fill(name);
+  await textarea.fill("A **simple** description.");
+  await form.locator("#save-category").click();
+  await expect(page).toHaveURL(/\/c\/[^/]+\/\d+$/);
+  const [[mode, simple, description, topicId]] = sql(
+    "SELECT description_mode, simple_description, description, coalesce(topic_id::text, '') FROM categories WHERE name = :'p1'",
+    name
+  );
+  expect(mode).toBe("1");
+  expect(simple).toBe("A **simple** description.");
+  expect(description).toBe("<p>A <strong>simple</strong> description.</p>");
+  expect(topicId).toBe("");
+});

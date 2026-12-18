@@ -71,6 +71,11 @@ pub fn strip(s: &str) -> &str {
     s.trim_matches(|c| matches!(c, ' ' | '\t' | '\n' | '\x0b' | '\x0c' | '\r' | '\0'))
 }
 
+/// `String#lstrip`: [`strip`]'s whitespace, leading only.
+pub fn lstrip(s: &str) -> &str {
+    s.trim_start_matches([' ', '\t', '\n', '\x0b', '\x0c', '\r', '\0'])
+}
+
 /// `String#split(sep)` with a non-empty string separator: trailing empty
 /// fields dropped, leading and inner ones kept.
 pub fn split<'a>(s: &'a str, sep: &str) -> Vec<&'a str> {

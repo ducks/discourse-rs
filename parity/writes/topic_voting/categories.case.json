@@ -1,5 +1,4 @@
 {
-  "not_yet": "a9aa461c25e (Discourse): categories gained description_mode and simple_description (topic and simple description modes), and a new category's definition post stores category_description_prompt_prefix; not ported",
   "setup": [
     "INSERT INTO topic_voting_category_settings (category_id, created_at, updated_at) VALUES (4, now(), now())",
     "INSERT INTO topic_voting_votes (topic_id, user_id, archive, created_at, updated_at) VALUES (35, 3, false, now(), now()), (35, 4, false, now(), now()), (39, 4, false, now(), now()), (41, 3, true, now(), now())",

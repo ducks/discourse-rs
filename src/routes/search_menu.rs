@@ -327,7 +327,6 @@ pub(crate) async fn sorted_site_categories(
         i18n: &state.i18n,
         guardian,
         base_path: state.config.globals.relative_url_root(),
-        topic_url_via_slug: true,
     }
     .for_site()
     .await?;
