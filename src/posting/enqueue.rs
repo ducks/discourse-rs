@@ -297,7 +297,6 @@ pub(super) async fn enqueue(
     .bind(SYSTEM_USER_ID)
     .execute(&mut *tx)
     .await?;
-    crate::jobs::enqueue(&mut tx, "notify_reviewable", json!({ "reviewable_id": id })).await?;
 
     // add_score(system, :needs_approval, reason:, force_review: true): the
     // system user scores as staff (1 + 5), with no accuracy or type bonus.
@@ -326,20 +325,16 @@ pub(super) async fn enqueue(
     .bind(score_at)
     .execute(&mut *tx)
     .await?;
-    crate::jobs::enqueue(&mut tx, "notify_reviewable", json!({ "reviewable_id": id })).await?;
     if let Some(topic_id) = args.topic_id {
         crate::reviewables::update_topic_reviewable_score(&mut tx, s, topic_id, score).await?;
     }
+    // The save and add_score share one transaction, so the reviewable's
+    // after_commit runs once: one notify_reviewable. compute_user_stats
+    // checks saved_changes, which by then hold add_score's update rather
+    // than the create, so pending_posts_count is left as it was.
+    crate::jobs::enqueue(&mut tx, "notify_reviewable", json!({ "reviewable_id": id })).await?;
     let count = pending_count(&mut tx, user.id).await?;
     tx.commit().await?;
-    // after_commit compute_user_stats
-    crate::review_posts::update_pending_posts_count(
-        &mut conn,
-        ctx,
-        user.id,
-        &user.username.to_lowercase(),
-    )
-    .await?;
     drop(conn);
 
     // In the default locale: the first post typed too fast, or matching
