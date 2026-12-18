@@ -287,6 +287,59 @@ pub fn sanitize_sql_like(s: &str) -> String {
     out
 }
 
+/// `Time.iso8601` (Time.xmlschema): a date and time with optional
+/// fraction and zone, a time without a zone being the server's (UTC). Out
+/// of range days, an hour of 24 and a 60th second roll over as Time.utc
+/// does; None where Ruby raises ArgumentError.
+pub fn time_iso8601(s: &str) -> Option<chrono::DateTime<chrono::Utc>> {
+    static PATTERN: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(
+            r"(?i)^[ \t\r\n\f\x0b]*(-?[0-9]+)-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})(\.[0-9]+)?(Z|[+-][0-9]{2}(?::?[0-9]{2})?)?[ \t\r\n\f\x0b]*$",
+        )
+        .unwrap()
+    });
+    let c = PATTERN.captures(s)?;
+    let year: i32 = c[1].parse().ok()?;
+    let num = |i: usize| c[i].parse::<i64>().ok();
+    let (mon, day, hour, min, sec) = (num(2)?, num(3)?, num(4)?, num(5)?, num(6)?);
+    if !(1..=12).contains(&mon)
+        || !(1..=31).contains(&day)
+        || !(0..=24).contains(&hour)
+        || !(0..=59).contains(&min)
+        || !(0..=60).contains(&sec)
+        || (hour == 24 && (min > 0 || sec > 0))
+    {
+        return None;
+    }
+    // The fraction to the nanosecond; the comparison floors milliseconds.
+    let nanos = c.get(7).map_or(0, |f| {
+        let digits: String = f.as_str()[1..]
+            .chars()
+            .chain("000000000".chars())
+            .take(9)
+            .collect();
+        digits.parse::<i64>().unwrap_or(0)
+    });
+    let offset = match c.get(8).map(|z| z.as_str()) {
+        None => 0,
+        Some(z) if z.eq_ignore_ascii_case("z") => 0,
+        Some(z) => {
+            let sign = if z.starts_with('-') { -1 } else { 1 };
+            let digits: String = z[1..].chars().filter(char::is_ascii_digit).collect();
+            let hours: i64 = digits[..2].parse().ok()?;
+            let minutes: i64 = digits.get(2..4).map_or(Some(0), |m| m.parse().ok())?;
+            sign * (hours * 3600 + minutes * 60)
+        }
+    };
+    let first = chrono::NaiveDate::from_ymd_opt(year, mon as u32, 1)?.and_hms_opt(0, 0, 0)?;
+    let at = first
+        .checked_add_signed(chrono::Duration::days(day - 1))?
+        .checked_add_signed(chrono::Duration::seconds(
+            hour * 3600 + min * 60 + sec - offset,
+        ))?
+        .checked_add_signed(chrono::Duration::nanoseconds(nanos))?;
+    Some(at.and_utc())
+}
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -278,6 +278,9 @@ async fn page(
             "redirect_after_success": t("second_factor_auth.redirect_after_success"),
             "not_allowed": t("login.security_key_not_allowed_error"),
             "generic_error": t("generic_error"),
+            "api_key_not_shown_again": t("admin.api.not_shown_again"),
+            "api_key_copy": t("admin.api_keys.copy_key"),
+            "api_key_continue": t("admin.api_keys.continue"),
         },
     });
     let urls = crate::url::Urls {

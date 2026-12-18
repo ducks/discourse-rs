@@ -3,7 +3,9 @@
 //! ApiKey#request_allowed?.
 //!
 //! The key's own user, or for an all-users key the one `Api-Username` or
-//! `Api-User-Id` names. Granular scopes are matched as ApiKeyScope does
+//! `Api-User-Id` names, from an address its allowlist admits (its own
+//! entries, and the site default when it includes it: crate::api_key_ips)
+//! and before it expires. Granular scopes are matched as ApiKeyScope does
 //! (crate::api_key_scopes, against Rails' route table). User API keys
 //! are crate::session::user_api_key; keys in query parameters and
 //! external ids are not ported. The admin API rate limit is the session
@@ -82,12 +84,34 @@ pub async fn full_access(conn: &mut PgConnection, headers: &HeaderMap) -> Result
     let hash = format!("{:x}", Sha256::digest(key.as_bytes()));
     let unscoped: Option<bool> = sqlx::query_scalar(
         "SELECT NOT EXISTS (SELECT 1 FROM api_key_scopes s WHERE s.api_key_id = k.id) \
-         FROM api_keys k WHERE k.revoked_at IS NULL AND k.key_hash = $1 ORDER BY k.id LIMIT 1",
+         FROM api_keys k WHERE k.revoked_at IS NULL \
+           AND (k.expires_at IS NULL OR k.expires_at > now()) AND k.key_hash = $1 ORDER BY k.id LIMIT 1",
     )
     .bind(&hash)
     .fetch_optional(&mut *conn)
     .await?;
     Ok(unscoped == Some(true))
+}
+
+/// `ApiKey.warn_invalid_default`: at most once every five minutes
+/// (`INVALID_DEFAULT_WARNING_INTERVAL`) per process.
+fn warn_invalid_default() {
+    use std::sync::atomic::{AtomicI64, Ordering};
+    static WARNED_AT: AtomicI64 = AtomicI64::new(i64::MIN);
+    let now = crate::clock::now().timestamp();
+    let last = WARNED_AT.load(Ordering::Relaxed);
+    if last != i64::MIN && last > now - 300 {
+        return;
+    }
+    if WARNED_AT
+        .compare_exchange(last, now, Ordering::Relaxed, Ordering::Relaxed)
+        .is_ok()
+    {
+        tracing::warn!(
+            "ApiKey: api_key_default_allowed_ips contains no valid entries, so it contributes \
+             no addresses to keys that include it"
+        );
+    }
 }
 
 /// `lookup_api_user`, then the suspended and inactive check.
@@ -102,20 +126,34 @@ pub async fn resolve(
         return Ok(Resolved::Invalid);
     };
     let hash = format!("{:x}", Sha256::digest(key.as_bytes()));
-    let found: Option<(i32, Option<i32>, bool, Option<chrono::NaiveDateTime>)> = sqlx::query_as(
-        "SELECT id, user_id, \
-                (allowed_ips IS NULL OR cardinality(allowed_ips) = 0 OR $2::inet <<= ANY(allowed_ips)), \
-                last_used_at \
-         FROM api_keys WHERE revoked_at IS NULL AND key_hash = $1 ORDER BY id LIMIT 1",
+    // ApiKey.active: neither revoked nor expired (157bde306cf).
+    // id, user_id, allowed_ips, allowed_ips_include_default
+    type Found = (i32, Option<i32>, Option<Vec<String>>, bool);
+    let found: Option<Found> = sqlx::query_as(
+        "SELECT id, user_id, allowed_ips::text[], allowed_ips_include_default \
+         FROM api_keys WHERE revoked_at IS NULL \
+           AND (expires_at IS NULL OR expires_at > now()) AND key_hash = $1 ORDER BY id LIMIT 1",
     )
     .bind(&hash)
-    .bind(ip)
     .fetch_optional(&mut *conn)
     .await?;
-    let Some((key_id, key_user_id, ip_allowed, _)) = found else {
+    let Some((key_id, key_user_id, allowed_ips, include_default)) = found else {
         return Ok(Resolved::Invalid);
     };
-    if !ip_allowed {
+    let settings = crate::site_settings::SiteSettings::load(
+        &mut *conn,
+        &state.site_setting_defs,
+        &state.config.globals,
+    )
+    .await?;
+    // ip_allowed? (b5847f48434): the key's own entries, plus the site
+    // default when it includes it, before the scopes.
+    let default = crate::api_key_ips::DefaultAllowed::load(&settings)?;
+    if default.invalid && include_default {
+        warn_invalid_default();
+    }
+    let ips = crate::api_key_ips::from_column(allowed_ips.as_deref());
+    if !crate::api_key_ips::ip_allowed(&ips, include_default, &default, ip) {
         return Ok(Resolved::Invalid);
     }
     let scopes: Vec<(String, String, Option<String>)> = sqlx::query_as(
@@ -124,12 +162,6 @@ pub async fn resolve(
     )
     .bind(key_id)
     .fetch_all(&mut *conn)
-    .await?;
-    let settings = crate::site_settings::SiteSettings::load(
-        &mut *conn,
-        &state.site_setting_defs,
-        &state.config.globals,
-    )
     .await?;
     if !scopes_permit(&scopes, request, &settings)? {
         return Ok(Resolved::Invalid);

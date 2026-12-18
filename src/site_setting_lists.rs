@@ -95,6 +95,7 @@ pub const VALIDATORS: &[&str] = &[
     "TopMenuValidator",
     "Chat::DirectMessageEnabledGroupsValidator",
     "ReactionsExcludedFromLikeSiteSettingValidator",
+    "IpListSettingValidator",
 ];
 
 /// `HostListSettingValidator#valid_value?`
@@ -245,6 +246,12 @@ pub async fn validate(
                         .all(|e| enabled.contains(e) || default.contains(e))
             };
             (!valid).then(|| t("site_settings.errors.invalid_excluded_emoji"))
+        }
+        "IpListSettingValidator" => {
+            crate::api_key_ips::validate_setting(value).map(|(key, max)| {
+                let max = max.map(|m| m.to_string()).unwrap_or_default();
+                i18n.t_with(key, &[("max", &max)]).unwrap_or_default()
+            })
         }
         _ => return Err(crate::Unsupported("site settings with this validator class").into()),
     };

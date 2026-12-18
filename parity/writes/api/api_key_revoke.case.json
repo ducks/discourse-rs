@@ -1,5 +1,4 @@
 {
-  "not_yet": "157bde306cf (Discourse): API keys have expires_at (bot roles and secure API keys); b5847f48434 (Discourse): API keys have source IP allowlists (allowed_ips, default_allowed_ips, ip_access, the api_key_default_allowed_ips_empty problem check); not ported",
   "user": "admin",
   "setup": [
     "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9201, NULL, 1, now() - interval '5 days', now() - interval '5 days', NULL, 'all users', encode(sha256(convert_to('k9201aaaa', 'UTF8')), 'hex'), 'k920', NULL, NULL, false)",
