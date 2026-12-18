@@ -50,6 +50,7 @@ pub mod email_updater;
 pub mod embedding;
 pub mod emojis;
 pub use discourse_markdown::emoji;
+pub mod api_key_ips;
 pub mod api_key_scopes;
 pub mod auth;
 pub mod crass;

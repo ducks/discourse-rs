@@ -4463,3 +4463,64 @@ async fn a_messages_browse_more_line_follows_the_readers_tracking_state() {
     common::next_sse_event(&mut body, &mut buffer, "post").await;
     assert!(!buffer.contains("more-topics"), "{buffer}");
 }
+
+/// An admin API key's source IP allowlist (b5847f48434): its own entries,
+/// the site default when it includes it, then its expiry (157bde306cf).
+#[tokio::test]
+async fn admin_api_keys_check_source_ip_and_expiry() {
+    use sha2::{Digest, Sha256};
+    let db = TestDb::new().await;
+    let app_state = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    sqlx::query(
+        "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) \
+         VALUES ('api_key_default_allowed_ips', 8, '198.51.100.0/24', now(), now())",
+    )
+    .execute(&db.pool)
+    .await
+    .unwrap();
+    let keys: [(i32, &str, Option<&str>, bool, &str); 5] = [
+        (9611, "own-match", Some("{203.0.113.0/24}"), false, "NULL"),
+        (9612, "own-miss", Some("{198.51.100.0/24}"), false, "NULL"),
+        (9613, "default-miss", None, true, "NULL"),
+        (9614, "blocked", Some("{}"), false, "NULL"),
+        (
+            9615,
+            "expired",
+            Some("{203.0.113.0/24}"),
+            false,
+            "now() - interval '1 minute'",
+        ),
+    ];
+    for (id, key, ips, include_default, expires) in keys {
+        sqlx::query(&format!(
+            "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, key_hash, \
+                                   truncated_key, scope_mode, allowed_ips, allowed_ips_include_default, expires_at) \
+             VALUES ($1, 1, 1, now(), now(), $2, 'abcd', 0, $3::inet[], $4, {expires})"
+        ))
+        .bind(id)
+        .bind(format!("{:x}", Sha256::digest(key.as_bytes())))
+        .bind(ips)
+        .bind(include_default)
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    }
+    let mut client = Client::new(app_state.clone());
+    for (key, ok) in [
+        ("own-match", true),
+        ("own-miss", false),
+        ("default-miss", false),
+        ("blocked", false),
+        ("expired", false),
+    ] {
+        let headers = [
+            ("api-key", key),
+            ("api-username", "admin"),
+            ("x-forwarded-for", "203.0.113.7"),
+        ];
+        let reply = client
+            .send(Method::GET, "/session/current.json", &headers, "")
+            .await;
+        assert_eq!(reply.status == StatusCode::OK, ok, "{key}: {}", reply.body);
+    }
+}

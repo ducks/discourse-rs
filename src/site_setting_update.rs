@@ -1225,6 +1225,13 @@ pub(crate) async fn after_change(
         };
         crate::seed_topics::update_welcome_topic(&state.pool, &ctx).await?;
     }
+    // 014-track-setting-changes: a changed default API key allowlist
+    // reruns its problem check after the commit (b5847f48434).
+    if *before.get("api_key_default_allowed_ips")? != *now.get("api_key_default_allowed_ips")? {
+        let mut conn = state.pool.acquire().await?;
+        crate::problem_checks::run_now(&mut conn, state, "api_key_default_allowed_ips_empty")
+            .await?;
+    }
     // 014-track-setting-changes: a registered site sends Discourse ID its
     // new name, logos or description, after the response
     // (Scheduler::Defer, its failure logged).

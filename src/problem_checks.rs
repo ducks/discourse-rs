@@ -89,7 +89,8 @@ impl Check {
 }
 
 /// `ProblemCheck::CORE_PROBLEM_CHECKS`, in order.
-pub const CHECKS: [Check; 34] = [
+pub const CHECKS: [Check; 35] = [
+    Check::new("api_key_default_allowed_ips_empty", "high"),
     Check::new("bad_favicon_url", "low").inline(),
     Check::new("content_security_policy_disabled", "low"),
     Check::new("email_sending_failures", "low").every(3600),
@@ -230,6 +231,31 @@ pub async fn call(
 ) -> Result<Option<Problem>, AppError> {
     let none = Ok(None);
     match check.identifier {
+        "api_key_default_allowed_ips_empty" => {
+            if !crate::api_key_ips::DefaultAllowed::load(env.settings)?
+                .ips
+                .is_empty()
+            {
+                return none;
+            }
+            let (total, visible) = crate::api_key_ips::default_ip_key_counts(conn).await?;
+            if total == 0 {
+                return none;
+            }
+            let mut details = vec![("count", json!(total))];
+            if visible == 0 {
+                details.push((
+                    TRANSLATION_KEY_DETAIL,
+                    json!("dashboard.problem.api_key_default_allowed_ips_empty_hidden"),
+                ));
+            } else if visible < total {
+                details.push((
+                    TRANSLATION_KEY_DETAIL,
+                    json!("dashboard.problem.api_key_default_allowed_ips_empty_mixed"),
+                ));
+            }
+            Ok(problem(&details))
+        }
         "content_security_policy_disabled" => {
             if env.on("content_security_policy")? {
                 return none;
@@ -920,6 +946,26 @@ pub async fn run(
         }
     }
     Ok(Ran::Done)
+}
+
+/// `ProblemCheck::<Name>.new.run` from application code: one untargeted
+/// check, with the site as it now is.
+pub async fn run_now(
+    conn: &mut PgConnection,
+    state: &crate::AppState,
+    identifier: &str,
+) -> Result<(), AppError> {
+    let settings =
+        SiteSettings::load(&mut *conn, &state.site_setting_defs, &state.config.globals).await?;
+    let env = Env {
+        settings: &settings,
+        defs: &state.site_setting_defs,
+        config: &state.config,
+        i18n: &state.i18n,
+    };
+    let check = find(identifier).ok_or(Unsupported("an unknown problem check"))?;
+    run(conn, &env, check, NO_TARGET, None).await?;
+    Ok(())
 }
 
 /// `ProblemCheck.realtime.run_all`: every enabled realtime check, for

@@ -395,9 +395,12 @@ pub async fn show(
     u.insert(
         "api_key_count".into(),
         json!(
-            count("SELECT COUNT(*) FROM api_keys WHERE user_id = $1 AND revoked_at IS NULL")
-                .fetch_one(&mut *conn)
-                .await?
+            count(
+                "SELECT COUNT(*) FROM api_keys WHERE user_id = $1 AND revoked_at IS NULL \
+                 AND (expires_at IS NULL OR expires_at > now())"
+            )
+            .fetch_one(&mut *conn)
+            .await?
         ),
     );
     if guardian.is_admin() {
