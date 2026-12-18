@@ -793,8 +793,10 @@ async fn update_post(
                 .execute(&mut *conn)
                 .await?;
         }
-        crate::posting::revise_topic::sync_category_description(&mut *conn, ctx, topic_id, &cooked)
-            .await?;
+        crate::posting::revise_topic::sync_category_description(
+            &mut *conn, ctx, topic_id, &cooked, true,
+        )
+        .await?;
     }
     // SearchIndexer.index(post, force: true) if post.topic, for raw present.
     if live_topic && !crate::ruby::is_blank(&raw) {

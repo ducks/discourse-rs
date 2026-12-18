@@ -1130,7 +1130,6 @@ impl Search<'_> {
                 i18n: self.i18n,
                 guardian: self.guardian,
                 base_path: self.base_path,
-                topic_url_via_slug: false,
             };
             for id in &results.category_ids {
                 let Some(row) = rows.iter().find(|r| r.id == *id) else {

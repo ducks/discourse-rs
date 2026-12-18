@@ -718,7 +718,6 @@ async fn categories_side(
         i18n: &state.i18n,
         guardian,
         base_path: &base_path,
-        topic_url_via_slug: false,
     };
     let levels = cats.notification_levels().await?;
     let default_level = if s.get("mute_all_categories_by_default")?.truthy() {

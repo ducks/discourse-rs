@@ -94,6 +94,8 @@ pub(crate) struct CategoryRow {
     pub(crate) post_count: i32,
     pub(crate) position: Option<i32>,
     pub(crate) description: Option<String>,
+    /// `Category.description_modes`: 0 topic, 1 simple.
+    pub(crate) description_mode: i32,
     pub(crate) topic_id: Option<i32>,
     pub(crate) topic_slug: Option<String>,
     pub(crate) read_restricted: bool,
@@ -129,9 +131,6 @@ pub struct Categories<'a> {
     pub guardian: &'a Guardian,
     /// `Discourse.base_path`
     pub base_path: &'a str,
-    /// Whether topic_url is built from the selected topic_slug (Site cache)
-    /// rather than the association (CategoryList).
-    pub topic_url_via_slug: bool,
 }
 
 impl Categories<'_> {
@@ -463,9 +462,9 @@ impl Categories<'_> {
         };
 
         // Topic.relative_url(topic_id, topic_slug) when the row carries
-        // `topic_slug` (the site cache query), even with no topic ("/t/");
-        // the plain association path gives nil without a topic.
-        let topic_url: Option<String> = if c.topic_id.is_none() && !self.topic_url_via_slug {
+        // `topic_slug` (the site cache query), else the association's
+        // path; nil without a topic either way.
+        let topic_url: Option<String> = if c.topic_id.is_none() {
             None
         } else {
             let mut url = format!("{}/t/", self.base_path);
@@ -492,6 +491,10 @@ impl Categories<'_> {
         out.insert("post_count".into(), json!(c.post_count));
         out.insert("position".into(), json!(c.position));
         out.insert("description".into(), json!(description));
+        out.insert(
+            "description_mode".into(),
+            json!(description_mode_name(c.description_mode)),
+        );
         out.insert("description_text".into(), json!(description_text));
         out.insert("description_excerpt".into(), json!(description_excerpt));
         out.insert("topic_url".into(), json!(topic_url));
@@ -564,6 +567,11 @@ fn upload_ids(c: &CategoryRow) -> impl Iterator<Item = (&'static str, Option<i32
     .into_iter()
 }
 
+/// `Category.description_modes` by value.
+pub(crate) fn description_mode_name(mode: i32) -> &'static str {
+    if mode == 1 { "simple" } else { "topic" }
+}
+
 /// `ERB::Util.html_escape`
 fn html_escape(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
@@ -603,7 +611,7 @@ pub(crate) fn description_excerpt(
 pub(crate) const CATEGORY_SQL: &str = "SELECT categories.id, categories.name, categories.color, categories.text_color, \
     categories.style_type, categories.icon, categories.emoji, categories.slug, \
     categories.topic_count, categories.post_count, categories.position, \
-    categories.description, categories.topic_id, t.slug AS topic_slug, \
+    categories.description, categories.description_mode, categories.topic_id, t.slug AS topic_slug, \
     categories.read_restricted, categories.parent_category_id, \
     categories.topic_template, categories.topic_title_placeholder, \
     categories.sort_order, categories.sort_ascending, \

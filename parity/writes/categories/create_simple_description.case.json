@@ -1,0 +1,16 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/categories.json",
+      "params": {
+        "name": "Simple Ideas",
+        "color": "AB9364",
+        "text_color": "FFFFFF",
+        "description_mode": "simple",
+        "simple_description": "**Short** ideas live here.\n\nA second paragraph with a [link](https://example.com)."
+      }
+    }
+  ]
+}

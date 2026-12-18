@@ -1,0 +1,16 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/categories.json",
+      "params": {
+        "name": "Plain Simple",
+        "color": "AB9364",
+        "text_color": "FFFFFF",
+        "description_mode": "simple",
+        "description": "Given as *description* only."
+      }
+    }
+  ]
+}

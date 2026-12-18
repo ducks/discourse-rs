@@ -1,0 +1,23 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/categories.json",
+      "params": {
+        "name": "Starts Simple",
+        "color": "AB9364",
+        "text_color": "FFFFFF",
+        "description_mode": "simple",
+        "simple_description": "Simple for now."
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/categories/{{responses.0.body.category.id}}.json",
+      "params": {
+        "description_mode": "topic"
+      }
+    }
+  ]
+}

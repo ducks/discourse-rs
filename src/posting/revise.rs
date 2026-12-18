@@ -922,8 +922,14 @@ pub async fn revise_with(
         // update_category_description: a definition without a paragraph
         // is the post's error, and the revision rolls back.
         if category_definition
-            && !revise_topic::sync_category_description(&mut tx, ctx, post.topic_id, &cooked)
-                .await?
+            && !revise_topic::sync_category_description(
+                &mut tx,
+                ctx,
+                post.topic_id,
+                &cooked,
+                !changes.from_category,
+            )
+            .await?
         {
             tx.rollback().await?;
             if editor_user.id > 0 {

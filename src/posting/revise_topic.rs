@@ -672,7 +672,7 @@ pub async fn apply(
         .bind(excerpt)
         .execute(&mut *conn)
         .await?;
-    if !sync_category_description(&mut *conn, ctx, topic_id, &post.cooked).await? {
+    if !sync_category_description(&mut *conn, ctx, topic_id, &post.cooked, true).await? {
         return Ok(Applied::Invalid(vec![
             ctx.t("category.errors.description_incomplete"),
         ]));
@@ -1804,40 +1804,61 @@ pub(crate) async fn sync_category_description(
     ctx: &Ctx<'_>,
     topic_id: i32,
     cooked: &str,
+    notify: bool,
 ) -> Result<bool, AppError> {
-    let category: Option<(i32, Option<String>)> = sqlx::query_as(
-        "SELECT id, description FROM categories WHERE topic_id = $1 ORDER BY id LIMIT 1",
+    let category: Option<(i32, Option<String>, i32)> = sqlx::query_as(
+        "SELECT id, description, description_mode FROM categories WHERE topic_id = $1 \
+         ORDER BY id LIMIT 1",
     )
     .bind(topic_id)
     .fetch_optional(&mut *conn)
     .await?;
-    let Some((category_id, description)) = category else {
+    let Some((category_id, description, mode)) = category else {
         return Ok(true);
     };
+    // A simple description is the category's own, not the topic's.
+    if mode == crate::category_writes::DESCRIPTION_MODE_SIMPLE {
+        return Ok(true);
+    }
     let Some(html) = crate::username_changer::first_paragraph_description(cooked) else {
         return Ok(false);
     };
-    let template = ctx
-        .i18n
-        .t_with(
-            "category.post_template",
-            &[(
-                "replace_paragraph",
-                ctx.i18n.t("category.replace_paragraph").unwrap_or(""),
-            )],
-        )
-        .ok_or(Unsupported("category.post_template"))?;
-    let prefix: String = template.chars().take(51).collect();
-    let new_description = (!html.starts_with(&prefix)).then_some(html);
+    let post_id: Option<i32> = sqlx::query_scalar(
+        "SELECT id FROM posts WHERE topic_id = $1 AND post_number = 1 AND deleted_at IS NULL",
+    )
+    .bind(topic_id)
+    .fetch_optional(&mut *conn)
+    .await?;
+    let new_description = match post_id {
+        Some(post_id) => {
+            crate::category_writes::description_from_cooked(
+                &mut *conn,
+                ctx.i18n,
+                ctx.settings,
+                post_id,
+                html,
+            )
+            .await?
+        }
+        None => Some(html),
+    };
     if description == new_description {
         return Ok(true);
     }
-    // update_column (no updated_at), then publish_category.
-    sqlx::query("UPDATE categories SET description = $2 WHERE id = $1")
-        .bind(category_id)
-        .bind(&new_description)
-        .execute(&mut *conn)
-        .await?;
+    // update_all scoped to topic mode (no updated_at), then
+    // publish_category and, after the commit, the site's category cache
+    // (clear_anon_cache!).
+    let updated = sqlx::query(
+        "UPDATE categories SET description = $2 WHERE id = $1 AND description_mode = 0",
+    )
+    .bind(category_id)
+    .bind(&new_description)
+    .execute(&mut *conn)
+    .await?
+    .rows_affected();
+    if updated == 0 {
+        return Ok(true);
+    }
     let cx = crate::category_serializer::Cx {
         config: ctx.config,
         i18n: ctx.i18n,
@@ -1852,6 +1873,9 @@ pub(crate) async fn sync_category_description(
         &Default::default(),
     )
     .await?;
+    if notify {
+        crate::bus::clear_anon_cache(ctx.bus, &mut *conn).await?;
+    }
     Ok(true)
 }
 

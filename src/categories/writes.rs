@@ -62,6 +62,8 @@ const PERMITTED: &[(&str, Kind)] = &[
     ("topic_template", Kind::Str),
     ("topic_title_placeholder", Kind::Str),
     ("description", Kind::Str),
+    ("description_mode", Kind::Str),
+    ("simple_description", Kind::Str),
     ("sort_order", Kind::Str),
     ("sort_ascending", Kind::Bool),
     ("topic_featured_link_allowed", Kind::Bool),
@@ -120,6 +122,7 @@ fn defaults() -> Map<String, Value> {
         ("topic_featured_link_allowed", json!(true)),
         ("allow_badges", json!(true)),
         ("all_topics_wiki", json!(false)),
+        ("description_mode", json!(DESCRIPTION_MODE_TOPIC)),
     ] {
         m.insert(k.into(), v);
     }
@@ -134,6 +137,13 @@ const SEARCH_PRIORITIES: [i64; 6] = [1, 2, 3, 0, 4, 5];
 const RESERVED_SLUGS: [&str; 1] = ["none"];
 /// `CategoriesController::MAX_DESCRIPTION_PARAM_LENGTH`
 pub const MAX_DESCRIPTION_PARAM_LENGTH: usize = 1000;
+/// `Category.description_modes`
+pub const DESCRIPTION_MODE_TOPIC: i32 = 0;
+pub const DESCRIPTION_MODE_SIMPLE: i32 = 1;
+/// `Post::CATEGORY_DESCRIPTION_PROMPT_PREFIX`
+pub const CATEGORY_DESCRIPTION_PROMPT_PREFIX: &str = "category_description_prompt_prefix";
+/// `Topic.visibility_reasons[:unknown]`
+const VISIBILITY_REASON_UNKNOWN: i32 = 99;
 /// `HasCustomFields::CUSTOM_FIELDS_MAX_ITEMS`
 const CUSTOM_FIELDS_MAX_ITEMS: usize = 100;
 /// `Group::AUTO_GROUPS`
@@ -450,6 +460,25 @@ fn style_type(v: &Value) -> Result<Value, Rejected> {
     }
 }
 
+/// `Category.description_modes` cast from a param: its name or value,
+/// none for anything else (nil included), which the enum's inclusion
+/// validation then refuses.
+fn description_mode(v: &Value) -> Option<i32> {
+    match v {
+        Value::String(s) => match s.as_str() {
+            "topic" | "0" => Some(DESCRIPTION_MODE_TOPIC),
+            "simple" | "1" => Some(DESCRIPTION_MODE_SIMPLE),
+            _ => None,
+        },
+        Value::Number(n) => match n.as_i64() {
+            Some(0) => Some(DESCRIPTION_MODE_TOPIC),
+            Some(1) => Some(DESCRIPTION_MODE_SIMPLE),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
 /// A category being saved: its columns as JSON, as loaded and as
 /// assigned, and the raw values the numericality validations read.
 #[derive(Debug, Clone)]
@@ -473,6 +502,12 @@ pub struct Record {
     required_tag_groups: Option<Vec<(String, i64)>>,
     /// `saved_changes` after a save: each changed column, before and after.
     pub saved_changes: Vec<(String, Value, Value)>,
+    /// A description_mode assigned that is not one of the enum's (the
+    /// enum validates it rather than raising).
+    invalid_description_mode: bool,
+    /// `acting_user`: who CategoryUpdater saves as, for the definition
+    /// topic's status changes (the system user without one).
+    pub acting_user: Option<i32>,
     /// Jobs enqueued with DB.after_commit, after the model's own
     /// after_commit callbacks (`run_deferred`).
     deferred: Vec<(&'static str, Value)>,
@@ -500,6 +535,8 @@ impl Record {
             required_tag_groups: None,
             saved_changes: Vec::new(),
             deferred: Vec::new(),
+            invalid_description_mode: false,
+            acting_user: None,
         }
     }
 
@@ -545,6 +582,12 @@ impl Record {
         self.id.is_none()
     }
 
+    /// `description_mode_simple?`
+    pub fn is_simple(&self) -> bool {
+        !self.invalid_description_mode
+            && self.int("description_mode") == Some(i64::from(DESCRIPTION_MODE_SIMPLE))
+    }
+
     /// The columns whose values differ from the loaded ones, as
     /// `[before, after]`.
     pub fn changes(&self) -> Vec<(String, Value, Value)> {
@@ -581,6 +624,18 @@ impl Record {
                 match style_type(v) {
                     Ok(v) => v,
                     Err(e) => return Ok(Err(e)),
+                }
+            } else if *key == "description_mode" {
+                match description_mode(v) {
+                    Some(mode) => {
+                        self.invalid_description_mode = false;
+                        json!(mode)
+                    }
+                    None => {
+                        self.invalid_description_mode = true;
+                        self.raw.insert((*key).to_string(), v.clone());
+                        continue;
+                    }
                 }
             } else {
                 cast(kind, v)
@@ -1146,6 +1201,12 @@ async fn validate(
     {
         r.values.insert("minimum_required_tags".into(), json!(0));
     }
+    // normalize_simple_description: a description given in simple mode
+    // without a simple one becomes it.
+    if r.is_simple() && r.changed("description") && !r.changed("simple_description") {
+        let description = r.values.get("description").cloned().unwrap_or(Value::Null);
+        r.values.insert("simple_description".into(), description);
+    }
     let i18n = cx.i18n();
     let mut errors = Errors {
         i18n,
@@ -1399,6 +1460,17 @@ async fn validate(
         let m = errors.message("invalid", &[]);
         errors.add("text_color", m);
     }
+    if r.str("simple_description")
+        .is_some_and(|d| d.chars().count() > MAX_DESCRIPTION_PARAM_LENGTH)
+    {
+        let m = errors.message_count("too_long", MAX_DESCRIPTION_PARAM_LENGTH as i64);
+        errors.add("simple_description", m);
+    }
+    // The enum's own validation (`validate: true`).
+    if r.invalid_description_mode {
+        let m = errors.message("inclusion", &[]);
+        errors.add("description_mode", m);
+    }
     // The autosaved category_setting's own validations.
     if let Some(attrs) = &r.setting {
         for key in ["num_auto_bump_daily", "auto_bump_cooldown_days"] {
@@ -1511,6 +1583,36 @@ pub async fn save(conn: &mut PgConnection, cx: &Cx<'_>, r: &mut Record) -> Resul
             r.review_groups[slot] = Some(Vec::new());
         }
     }
+    // cook_simple_description: in simple mode the description is the
+    // simple one cooked (none when blank).
+    if r.is_simple()
+        && (r.changed("simple_description")
+            || r.changed("description_mode")
+            || r.changed("description"))
+    {
+        let cooked = match r
+            .str("simple_description")
+            .filter(|d| !crate::ruby::is_blank(d))
+        {
+            Some(raw) => Some(
+                crate::pretty_text::cook(
+                    cx.host,
+                    raw,
+                    &crate::pretty_text::MarkdownOptions {
+                        topic_id: None,
+                        post_id: None,
+                        user_id: None,
+                        force_quote_link: false,
+                        omit_nofollow: false,
+                        chat: false,
+                    },
+                )
+                .await?,
+            ),
+            None => None,
+        };
+        r.values.insert("description".into(), json!(cooked));
+    }
     let changes = r.changes();
     let id = if is_new {
         let cols: Vec<String> = r.values.keys().cloned().collect();
@@ -1614,7 +1716,7 @@ pub async fn save(conn: &mut PgConnection, cx: &Cx<'_>, r: &mut Record) -> Resul
         create_category_definition(conn, cx, id).await?;
         delete_category_permalink(conn, id).await?;
     } else {
-        after_update(conn, cx, id, &changes, &mut r.deferred).await?;
+        after_update(conn, cx, id, &changes, r.acting_user, &mut r.deferred).await?;
     }
     // The has_many :through writers (autosaved after the callbacks).
     save_tags(conn, cx, r, id).await?;
@@ -2014,6 +2116,11 @@ async fn delete_category_permalink(conn: &mut PgConnection, id: i32) -> Result<(
 
 /// `Category.post_template`
 fn post_template(i18n: &I18n) -> Result<String, AppError> {
+    post_template_in(&i18n.locale("en"))
+}
+
+/// `Category.post_template(locale:)`
+fn post_template_in(i18n: &crate::i18n::Localized<'_>) -> Result<String, AppError> {
     Ok(i18n
         .t_with(
             "category.post_template",
@@ -2023,6 +2130,74 @@ fn post_template(i18n: &I18n) -> Result<String, AppError> {
             )],
         )
         .ok_or(Unsupported("category.post_template"))?)
+}
+
+/// `Post#category_description_from_cooked(html)`: the definition's first
+/// paragraph as the category's description, none while the post still
+/// starts with the prompt it was created with (its stored prefix), the
+/// old bundled placeholder, or a post template in a locale that could
+/// have written it.
+pub async fn description_from_cooked(
+    conn: &mut PgConnection,
+    i18n: &I18n,
+    settings: &SiteSettings,
+    post_id: i32,
+    html: String,
+) -> Result<Option<String>, AppError> {
+    let (raw, prefix): (String, Option<String>) = sqlx::query_as(
+        "SELECT p.raw, (SELECT value FROM post_custom_fields f WHERE f.post_id = p.id \
+           AND f.name = $2 ORDER BY f.id LIMIT 1) FROM posts p WHERE p.id = $1",
+    )
+    .bind(post_id)
+    .bind(CATEGORY_DESCRIPTION_PROMPT_PREFIX)
+    .fetch_one(&mut *conn)
+    .await?;
+    let source = crate::ruby::lstrip(&raw);
+    if prefix
+        .as_deref()
+        .is_some_and(|p| !p.is_empty() && source.starts_with(p))
+    {
+        return Ok(None);
+    }
+    if source.starts_with("(Replace this first paragraph with a brief description") {
+        return Ok(None);
+    }
+    // Older bundled placeholders start with a parenthesis: every locale
+    // then, else only those with the template overridden.
+    let others: Vec<String> = if source.starts_with('(') || source.starts_with('（') {
+        i18n.available_locales()
+            .into_iter()
+            .map(str::to_string)
+            .collect()
+    } else {
+        let overridden: Vec<String> = sqlx::query_scalar(
+            "SELECT DISTINCT locale FROM translation_overrides \
+             WHERE translation_key IN ('category.post_template', 'category.replace_paragraph')",
+        )
+        .fetch_all(&mut *conn)
+        .await?;
+        i18n.available_locales()
+            .into_iter()
+            .filter(|l| overridden.iter().any(|o| o == l))
+            .map(str::to_string)
+            .collect()
+    };
+    let default_locale = settings.get("default_locale")?.to_s();
+    // I18n.locale is the default locale here (no per-request locale).
+    let mut locales: Vec<String> = vec![default_locale];
+    for l in std::iter::once("en".to_string()).chain(others) {
+        if !locales.contains(&l) {
+            locales.push(l);
+        }
+    }
+    for locale in &locales {
+        let template = post_template_in(&i18n.locale(locale))?;
+        let start: String = template.chars().take(51).collect();
+        if source.starts_with(&start) {
+            return Ok(None);
+        }
+    }
+    Ok(Some(html))
 }
 
 /// `Category#create_category_definition`: unless the category skips it,
@@ -2035,6 +2210,14 @@ pub async fn create_category_definition(
     cx: &Cx<'_>,
     id: i32,
 ) -> Result<(), AppError> {
+    // Only a topic-mode description lives in a topic.
+    let mode: i32 = sqlx::query_scalar("SELECT description_mode FROM categories WHERE id = $1")
+        .bind(id)
+        .fetch_one(&mut *conn)
+        .await?;
+    if mode != DESCRIPTION_MODE_TOPIC {
+        return Ok(());
+    }
     let skip: bool = sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM category_custom_fields WHERE category_id = $1 \
            AND name = 'skip_category_definition' AND value IN ('1', 't', 'true', 'T', 'True', 'TRUE'))",
@@ -2128,6 +2311,19 @@ pub async fn create_category_definition(
     .bind(crate::posting::BAKED_VERSION)
     .fetch_one(&mut *conn)
     .await?;
+    // The prompt's start, so the post reads as unwritten until edited.
+    if description.is_none() {
+        let prefix: String = crate::ruby::lstrip(&raw).chars().take(51).collect();
+        sqlx::query(
+            "INSERT INTO post_custom_fields (post_id, name, value, created_at, updated_at) \
+             VALUES ($1, $2, $3, clock_timestamp(), clock_timestamp())",
+        )
+        .bind(post_id)
+        .bind(CATEGORY_DESCRIPTION_PROMPT_PREFIX)
+        .bind(&prefix)
+        .execute(&mut *conn)
+        .await?;
+    }
     if description.as_deref().is_some_and(|d| !d.is_empty()) {
         sqlx::query("UPDATE categories SET description = $2 WHERE id = $1")
             .bind(id)
@@ -2508,6 +2704,118 @@ async fn revise_category_definition(
     Ok(())
 }
 
+/// `update_category_definition`: a change of description mode shows (or
+/// unlists and unpins) the definition topic, silently, as the acting user;
+/// back in topic mode the description is the topic's first paragraph
+/// again, or a new definition when there is none. In topic mode a new
+/// description revises the definition.
+async fn update_category_definition(
+    conn: &mut PgConnection,
+    cx: &Cx<'_>,
+    id: i32,
+    changes: &[(String, Value, Value)],
+    acting_user: Option<i32>,
+) -> Result<(), AppError> {
+    let mode: i32 = sqlx::query_scalar("SELECT description_mode FROM categories WHERE id = $1")
+        .bind(id)
+        .fetch_one(&mut *conn)
+        .await?;
+    let topic_mode = mode == DESCRIPTION_MODE_TOPIC;
+    if change(changes, "description_mode").is_none() {
+        if topic_mode && change(changes, "description").is_some() {
+            revise_category_definition(conn, cx, id).await?;
+        }
+        return Ok(());
+    }
+    // The topic association: a live definition only.
+    let definition: Option<(i32, bool, bool)> = sqlx::query_as(
+        "SELECT t.id, t.visible, t.pinned_at IS NOT NULL FROM categories c \
+         JOIN topics t ON t.id = c.topic_id AND t.deleted_at IS NULL WHERE c.id = $1",
+    )
+    .bind(id)
+    .fetch_optional(&mut *conn)
+    .await?;
+    if let Some((topic_id, visible, pinned)) = definition {
+        let actor = acting_user.unwrap_or(crate::avatar::SYSTEM_USER_ID);
+        let ctx = crate::posting::Ctx {
+            host: cx.host,
+            settings: cx.settings,
+            config: &cx.host.config,
+            i18n: &cx.host.i18n,
+            bus: cx.bus,
+        };
+        // No reason given: TopicStatusUpdater's `unknown`.
+        let opts = crate::topics::status::StatusOpts {
+            silent: true,
+            visibility_reason_id: Some(VISIBILITY_REASON_UNKNOWN),
+            ..Default::default()
+        };
+        use crate::topics::status::{Status, apply};
+        if visible != topic_mode {
+            apply(
+                conn,
+                &ctx,
+                topic_id,
+                actor,
+                Status::Visible,
+                topic_mode,
+                &opts,
+            )
+            .await?;
+        }
+        if pinned != topic_mode {
+            apply(
+                conn,
+                &ctx,
+                topic_id,
+                actor,
+                Status::Pinned,
+                topic_mode,
+                &opts,
+            )
+            .await?;
+        }
+    }
+    if !topic_mode {
+        return Ok(());
+    }
+    let first_post: Option<(i32, String)> = match definition {
+        Some((topic_id, _, _)) => {
+            sqlx::query_as(
+                "SELECT id, cooked FROM posts WHERE topic_id = $1 AND post_number = 1 \
+                 AND deleted_at IS NULL ORDER BY id LIMIT 1",
+            )
+            .bind(topic_id)
+            .fetch_optional(&mut *conn)
+            .await?
+        }
+        None => None,
+    };
+    match first_post {
+        Some((post_id, cooked)) => {
+            let description = match crate::username_changer::first_paragraph_description(&cooked) {
+                Some(html) => {
+                    description_from_cooked(conn, cx.i18n(), cx.settings, post_id, html).await?
+                }
+                None => None,
+            };
+            sqlx::query("UPDATE categories SET description = $2 WHERE id = $1")
+                .bind(id)
+                .bind(&description)
+                .execute(&mut *conn)
+                .await?;
+        }
+        None => {
+            sqlx::query("UPDATE categories SET description = NULL WHERE id = $1")
+                .bind(id)
+                .execute(&mut *conn)
+                .await?;
+            create_category_definition(conn, cx, id).await?;
+        }
+    }
+    Ok(())
+}
+
 fn change<'a>(changes: &'a [(String, Value, Value)], key: &str) -> Option<(&'a Value, &'a Value)> {
     changes
         .iter()
@@ -2523,6 +2831,7 @@ async fn after_update(
     cx: &Cx<'_>,
     id: i32,
     changes: &[(String, Value, Value)],
+    acting_user: Option<i32>,
     deferred: &mut Vec<(&'static str, Value)>,
 ) -> Result<(), AppError> {
     if let Some((old, new)) = change(changes, "name") {
@@ -2538,9 +2847,7 @@ async fn after_update(
     if let Some((old, _)) = change(changes, "slug") {
         create_category_permalink(conn, id, old.as_str().unwrap_or("")).await?;
     }
-    if change(changes, "description").is_some() {
-        revise_category_definition(conn, cx, id).await?;
-    }
+    update_category_definition(conn, cx, id, changes, acting_user).await?;
     let slug_change = change(changes, "slug");
     let parent_change = change(changes, "parent_category_id");
     if (slug_change.is_some() || parent_change.is_some())
@@ -2817,7 +3124,22 @@ pub async fn log_settings_change(
     let mut rows: Vec<(String, Option<String>, Option<String>)> = Vec::new();
     for key in params.keys() {
         if let Some((before, after)) = change(saved_changes, key) {
-            rows.push((key.to_string(), history_value(before), history_value(after)));
+            // The enum reads back as its name.
+            let (before, after) = if key == "description_mode" {
+                let name = |v: &Value| {
+                    json!(crate::categories::description_mode_name(
+                        v.as_i64().unwrap_or(0) as i32
+                    ))
+                };
+                (name(before), name(after))
+            } else {
+                (before.clone(), after.clone())
+            };
+            rows.push((
+                key.to_string(),
+                history_value(&before),
+                history_value(&after),
+            ));
         }
     }
     let given = params.permissions_given_json();

@@ -106,6 +106,12 @@
     return out;
   }
 
+  // The description mode's radio, none for uncategorized (not drawn).
+  function descriptionMode(form) {
+    var checked = form.querySelector('input[name="description_mode"]:checked');
+    return checked ? checked.value : undefined;
+  }
+
   function payload(form, d) {
     var parent = value(form, "parent_category_id");
     return withDocIndex({
@@ -114,6 +120,8 @@
       slug: value(form, "slug"),
       color: value(form, "color"),
       text_color: value(form, "text_color"),
+      description_mode: descriptionMode(form),
+      simple_description: value(form, "simple_description"),
       permissions: permissions(form),
       auto_close_hours: number(form, "auto_close_hours"),
       default_slow_mode_seconds: number(form, "default_slow_mode_seconds"),
@@ -197,8 +205,12 @@
         var parent = category.parent_category_id;
         var slug = category.slug || category.id + "-category";
         if (!d.id) {
-          // A new category: its page.
-          window.location.href = base() + "/c/" + slug + "/" + category.id;
+          // A new category: its About topic to write the description in
+          // topic mode, else its page.
+          window.location.href =
+            category.description_mode === "topic" && category.topic_url
+              ? category.topic_url
+              : base() + "/c/" + slug + "/" + category.id;
           return;
         }
         if (
@@ -303,6 +315,19 @@
     }
   }
 
+  // The description mode shows its editor, or the About topic's part.
+  function descriptionModeChange(event) {
+    var radio = event.target.closest('input[name="description_mode"]');
+    if (!radio) {
+      return;
+    }
+    page()
+      .querySelectorAll(".category-description-mode")
+      .forEach(function (part) {
+        part.hidden = !part.classList.contains("--" + radio.value);
+      });
+  }
+
   function swatch(event) {
     var input = event.target.closest('input[name="color"], input[name="text_color"]');
     if (!input) {
@@ -330,6 +355,7 @@
   document.addEventListener("change", function (event) {
     if (page()) {
       permissionsChange(event);
+      descriptionModeChange(event);
     }
   });
   document.addEventListener("input", function (event) {

@@ -1,5 +1,4 @@
 {
-  "not_yet": "a9aa461c25e (Discourse): categories gained description_mode and simple_description (topic and simple description modes), and a new category's definition post stores category_description_prompt_prefix; not ported",
   "user": "user1",
   "setup": [
     "INSERT INTO flags (id, name, name_key, description, notify_type, auto_action_type, applies_to, position, enabled, require_message, score_type, created_at, updated_at) VALUES (1001, 'Too loud', 'custom_too_loud', 'Shouting', true, false, '{Post,Topic}', 9, true, false, false, now() - interval '1 day', now() - interval '1 day')",

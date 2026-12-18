@@ -420,7 +420,6 @@ async fn find_category(
         i18n: &state.i18n,
         guardian,
         base_path,
-        topic_url_via_slug: true,
     }
     .for_site()
     .await?;

@@ -7,8 +7,8 @@
 //! them: topic voting's toggle.
 //!
 //! Not drawn: the Images, Topic template, Tags and Localizations tabs,
-//! the emoji and icon pickers (plain inputs here) and the colour
-//! palette.
+//! the emoji and icon pickers (plain inputs here), the simple
+//! description's rich editor (a textarea here) and the colour palette.
 
 use serde_json::{Value, json};
 
@@ -40,6 +40,9 @@ pub struct Editor<'a> {
     /// The documentation plugin's tab (the Documentation type's), for a
     /// saved Documentation category while its index editor is on.
     pub doc_tab: Option<String>,
+    /// Whether this is the uncategorized category, which has no
+    /// description to edit.
+    pub uncategorized: bool,
 }
 
 fn t(i18n: &I18n, key: &str) -> String {
@@ -129,6 +132,9 @@ impl Editor<'_> {
                 &t(i18n, "category.slug_placeholder"),
             ),
         ));
+        if !self.uncategorized {
+            out.push_str(&self.description());
+        }
         let mut parents = vec![(
             String::new(),
             self.i18n
@@ -229,6 +235,77 @@ impl Editor<'_> {
                 ),
             ));
         }
+        out
+    }
+
+    /// The description's mode (a radio group), then in simple mode its
+    /// editor; in topic mode the About topic's edit button, or a note that
+    /// saving creates one. static/js/category-edit.js shows the part the
+    /// chosen mode needs.
+    fn description(&self) -> String {
+        let i18n = self.i18n;
+        let c = self.category;
+        let mode = c["description_mode"].as_str().unwrap_or("topic");
+        let radio = |value: &str| {
+            format!(
+                "<div class=\"form-kit__field form-kit__field-radio\"><label for=\"control-description_mode-{value}\" class=\"form-kit__control-radio-label\">\
+                 <input class=\"form-kit__control-radio\" id=\"control-description_mode-{value}\" name=\"description_mode\" type=\"radio\" value=\"{value}\"{}>\
+                 <span class=\"form-kit__control-radio-content\"><span class=\"form-kit__control-radio-title\">{}</span> \
+                 <span class=\"form-kit__control-radio-description\">{}</span></span></label></div>",
+                if value == mode { " checked" } else { "" },
+                t(i18n, &format!("category.description_mode.{value}")),
+                t(i18n, &format!("category.description_mode.{value}_help")),
+            )
+        };
+        let mut out = field(
+            "description_mode",
+            "radio-group",
+            &t(i18n, "category.description"),
+            &format!(
+                "<fieldset class=\"form-kit__fieldset form-kit__control-radio-group\" name=\"description_mode\">{}{}</fieldset>",
+                radio("topic"),
+                radio("simple")
+            ),
+        );
+        let simple = mode == "simple";
+        out.push_str(&format!(
+            "<div class=\"category-description-mode --simple\"{}>{}</div>",
+            if simple { "" } else { " hidden" },
+            field(
+                "simple_description",
+                "composer",
+                &t(i18n, "category.description_mode.editor_label"),
+                &format!(
+                    "<textarea class=\"form-kit__control-textarea\" name=\"simple_description\" placeholder=\"{}\">{}</textarea>",
+                    t(i18n, "category.description_mode.placeholder"),
+                    escape(&s(&c["simple_description"]))
+                ),
+            )
+        ));
+        let topic = match c["topic_url"].as_str().filter(|u| !u.is_empty()) {
+            Some(url) => format!(
+                "<a class=\"btn btn-default btn-small edit-category-description\" href=\"{}\">{}<span class=\"d-button-label\">{}</span></a>",
+                escape(url),
+                icon("pencil", None),
+                t(i18n, "category.description_mode.edit_topic")
+            ),
+            None => format!(
+                "<div class=\"form-kit__alert alert alert-info\">{}<span class=\"form-kit__alert-message\">{}</span></div>",
+                icon("circle-info", None),
+                t(
+                    i18n,
+                    if self.url.is_some() {
+                        "category.description_mode.topic_after_save"
+                    } else {
+                        "category.description_mode.topic_after_create"
+                    }
+                )
+            ),
+        };
+        out.push_str(&format!(
+            "<div class=\"category-description-mode --topic\"{}>{topic}</div>",
+            if simple { " hidden" } else { "" }
+        ));
         out
     }
 
@@ -510,6 +587,8 @@ pub fn new_category() -> Value {
         "color": "0088CC",
         "text_color": "FFFFFF",
         "style_type": "square",
+        "description_mode": "simple",
+        "simple_description": null,
         "emoji": null,
         "icon": null,
         "parent_category_id": null,

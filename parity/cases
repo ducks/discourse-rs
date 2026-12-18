@@ -14,7 +14,7 @@ GET /site/basic-info.json
 # site#site (anonymous). Ignored until ported:
 #   access_control: boards plugin ACLs
 #   categories/*/custom_fields: plugin-registered category custom fields
-GET /site.json ignore=/access_control,/categories/*/custom_fields not_yet=a9aa461c25e
+GET /site.json ignore=/access_control,/categories/*/custom_fields
 
 # list#latest (anonymous).
 GET /latest.json
@@ -42,7 +42,7 @@ GET /c/site-feedback/2.json?page=1&per_page=1
 GET /c/staff/3.json
 
 # categories#index (anonymous). Ignored: custom_fields (plugins)
-GET /categories.json ignore=/category_list/categories/*/custom_fields not_yet=a9aa461c25e
+GET /categories.json ignore=/category_list/categories/*/custom_fields
 GET /c/general/4/none.json
 GET /c/general/4/none/l/latest.json?per_page=1
 
@@ -84,7 +84,7 @@ GET /search.json?q=ba
 GET /search.json?q=fixture&page=11
 GET /search.json?q=fixture&page=%203
 GET /search/query.json?term=fixture ignore=/grouped_search_result/search_log_id
-GET /search/query.json?term=general ignore=/grouped_search_result/search_log_id not_yet=a9aa461c25e
+GET /search/query.json?term=general ignore=/grouped_search_result/search_log_id
 GET /search/query.json?term=user ignore=/grouped_search_result/search_log_id
 GET /search/query.json?term=howto ignore=/grouped_search_result/search_log_id
 GET /search/query.json?term=user&type_filter=user ignore=/grouped_search_result/search_log_id
@@ -204,7 +204,7 @@ GET /bookmarks
 # request.format from the Accept header (the harness sends an XHR with a
 # JSON Accept): extensionless pages answer as their .json twins.
 GET /latest
-GET /categories ignore=/category_list/categories/*/custom_fields not_yet=a9aa461c25e
+GET /categories ignore=/category_list/categories/*/custom_fields
 GET /u/user1/summary ignore=/user_summary/top_categories
 
 # topics#show for a logged-in user. pending_posts/queued_posts_count are
@@ -225,11 +225,9 @@ GET /t/about-the-staff-category/2.json as=user1 ignore=/timeline_lookup
 GET /t/parity-fixture-deleted-topic/40.json as=user1 ignore=/timeline_lookup
 
 # site#site for a logged-in user. Plugin-shaped keys ignored: the flag
-GET /site.json as=user1 ignore=/access_control,/categories/*/custom_fields,/valid_flag_applies_to_types,/admin_config_login_routes,/permanent_upcoming_change_names,/topic_admin_button_workflows,/post_button_workflows,/users_on_holiday not_yet=a9aa461c25e
-GET /site.json as=user0 ignore=/access_control,/categories/*/custom_fields,/valid_flag_applies_to_types,/admin_config_login_routes,/permanent_upcoming_change_names,/topic_admin_button_workflows,/post_button_workflows,/users_on_holiday not_yet=a9aa461c25e
-# The documentation plugin (discourse-doc-categories moved into core) is not
-# ported, so its Documentation category type is missing from category_types.
-GET /site.json as=admin ignore=/access_control,/categories/*/custom_fields,/valid_flag_applies_to_types,/admin_config_login_routes,/permanent_upcoming_change_names,/topic_admin_button_workflows,/post_button_workflows,/users_on_holiday not_yet=a9aa461c25e
+GET /site.json as=user1 ignore=/access_control,/categories/*/custom_fields,/valid_flag_applies_to_types,/admin_config_login_routes,/permanent_upcoming_change_names,/topic_admin_button_workflows,/post_button_workflows,/users_on_holiday
+GET /site.json as=user0 ignore=/access_control,/categories/*/custom_fields,/valid_flag_applies_to_types,/admin_config_login_routes,/permanent_upcoming_change_names,/topic_admin_button_workflows,/post_button_workflows,/users_on_holiday
+GET /site.json as=admin ignore=/access_control,/categories/*/custom_fields,/valid_flag_applies_to_types,/admin_config_login_routes,/permanent_upcoming_change_names,/topic_admin_button_workflows,/post_button_workflows,/users_on_holiday
 
 # search for a logged-in user: user data on /search.json topics only,
 # secure categories and staff group visibility, the log keyed by user.
@@ -237,9 +235,9 @@ GET /search.json?q=fixture as=user1 ignore=/grouped_search_result/search_log_id
 GET /search.json?q=fixture as=admin ignore=/grouped_search_result/search_log_id
 GET /search.json?q=Parity&page=1 as=user0 ignore=/grouped_search_result/search_log_id
 GET /search/query.json?term=fixture as=user1 ignore=/grouped_search_result/search_log_id
-GET /search/query.json?term=staff as=admin ignore=/grouped_search_result/search_log_id not_yet=a9aa461c25e
+GET /search/query.json?term=staff as=admin ignore=/grouped_search_result/search_log_id
 GET /search/query.json?term=staff as=user1 ignore=/grouped_search_result/search_log_id
-GET /search/query.json?term=general as=user1 ignore=/grouped_search_result/search_log_id not_yet=a9aa461c25e
+GET /search/query.json?term=general as=user1 ignore=/grouped_search_result/search_log_id
 
 # tags for a logged-in user: counts and the admin's unused tags.
 GET /tags.json as=user1
@@ -247,8 +245,8 @@ GET /tags.json as=admin
 
 # categories#index for a logged-in user: permission, can_edit, muted
 # topics, secure categories.
-GET /categories.json as=user1 ignore=/category_list/categories/*/custom_fields not_yet=a9aa461c25e
-GET /categories.json as=admin ignore=/category_list/categories/*/custom_fields not_yet=a9aa461c25e
+GET /categories.json as=user1 ignore=/category_list/categories/*/custom_fields
+GET /categories.json as=admin ignore=/category_list/categories/*/custom_fields
 
 # users#show for another logged-in user: mute/ignore/PM flags, visible
 # groups, the new-profile gate relaxed for TL2 viewers.
