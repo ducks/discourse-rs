@@ -6,27 +6,34 @@ with 1 vCPU and 2 GiB RAM. Nix supplies the tested runtime dependencies
 and PostgreSQL 16 with pgvector; systemd manages the services. Caddy and
 image/video tools are installed through Ubuntu packages.
 
-The deployed release is `cb850410`, binary and frontend package alike.
-Since the previous release (`1318ea47`) it adds the rich editor
-(ProseMirror, with its extensions, plugins and toolbar) as the
-composer's default, composer autocomplete for mentions, hashtags and
-emoji, the composer messages with the similar topics popup, Esc to
-minimize the composer, and the ShareTopic modal. It also fixes member
-pages failing with a 500 for a category with a form template. The
-binary's SHA-256 is
-`48d6b2b755690bc5b1232b1ce90875678927cb9906b7cce2bdd9cd05dc82e97c`
+The deployed release is v20261218.0.0 (`9d451c36`), binary and frontend
+package alike, deployed on December 18. Since the previous deploy
+(`cb850410`, November 10) main took 156 merges, among them the vendor
+bumps to Discourse `a7a6e294b06` (December 16). The binary's SHA-256 is
+`f85de465702a56e782e896d3a99dcaf928a5992996a21abfa561cbf114f51685`
 and the package's manifest's is
-`7edc78ad704c0183ad74188b212bff460bcb04ceea1aeb4a59150d7b8b6f7117`.
-The November 10 local optimized build took 13 minutes, 7 seconds. The
-CI gate was not green on `cb850410` at activation: one browser test
-(chat-pane-rest's navbar filter) failed in its run. `cb850410` differs
-from `2408987c`, whose gate passed, by one browser spec file only.
-After activation the loopback health check passed, and a browser check
-over HTTPS passed login as `jake`, the topic list, a topic, the share
-modal, the composer opening in the rich editor and minimizing on Esc,
-chat and admin, with no page errors and no 5xx responses. The previous
-`1318ea47` binary and its `frontend-1318ea47` package are retained for
-rollback.
+`0368bd1d7a12e04740383215f63e91ce81951a1ec7d11ec984803c2690bc66a0`
+(packaged with `--previous` the `cb850410` one). The local optimized
+build took 24 minutes, 36 seconds. Main's CI was green on `2ac1d7ef6`,
+the release's parent. `DISCOURSE_SRC` is
+`discourse-assets-1.0.48-0.0.20-a7a6e294b06`, GC-rooted under
+`/opt/discourse-rs/`.
+
+The database was upgraded with the procedure in "Upgrading the
+database" below: 165 migrations, the result matching the vendored
+structure.sql's 2,703 exactly. It is created with the libc
+`en_US.UTF-8` locale; the one before it collated as `C.UTF-8`.
+After activation the loopback health check passed, `/login` returned
+200 and anonymous `/latest.json` 403 over HTTPS, and a browser check
+passed login as `jake`, the topic list, a topic, opening the composer,
+chat and admin, with no page errors and no 5xx responses.
+
+Rollback: the `cb850410` binary, its `frontend-cb850410` package, the
+previous database (`discourse_pre_20261218`), the previous env file
+(`/etc/discourse-rs/env.pre-20261218`) and the bf55a44c287 assets are
+retained. Stop the service, rename `discourse` aside and
+`discourse_pre_20261218` back to `discourse`, restore the env file and
+the two links, and start it.
 
 ## Access
 
@@ -59,7 +66,7 @@ systemctl restart discourse-rs
 ```
 
 All three services are enabled at boot. The binary is
-`/opt/discourse-rs/discourse-rs-cb850410`, selected by
+`/opt/discourse-rs/discourse-rs-9d451c36`, selected by
 `/usr/local/bin/discourse-rs`; its frontend package is the one
 `/opt/discourse-rs/frontend-current` points at (`DISCOURSE_FRONTEND_DIR`
 in the env file). Nix GC roots under `/opt/discourse-rs/`
@@ -79,6 +86,34 @@ with the separate asset burst limit set to 2,000 per 10 seconds.
 The defaults rejected ordinary page loads because static asset and avatar
 requests count toward the limit. Asset handling deserves a separate
 production follow-up; staging retains forum login requirements and rate limiting.
+
+## Upgrading the database
+
+A release refuses a database behind its vendored schema and discourse-rs
+runs no migrations, so a release that moves `vendor/discourse/DISCOURSE_REF`
+needs the database migrated by Rails first. On December 18 (`bf55a44c287`
+to `a7a6e294b06`):
+
+1. `pg_dump -Fc` of `discourse` on the server, kept as
+   `/root/discourse-rs-pre-<date>.dump`.
+2. `pg_restore --no-owner --no-privileges` into a scratch database on the
+   reference dv agent at the new commit (`createdb --template=template0
+   --locale-provider=libc --locale=en_US.UTF-8`).
+3. There, `DISCOURSE_DEV_DB=<scratch> DISCOURSE_HOSTNAME=discourse.gnarlyvoid.com
+   bin/rake db:migrate` with `DISCOURSE_DEVELOPER_EMAILS` and
+   `DISCOURSE_PORT` unset, under `.record-lock`. Check its
+   `schema_migrations` against the versions in the vendored structure.sql.
+4. A plain `pg_dump --no-owner --no-privileges`, dropping PostgreSQL 17+'s
+   `\restrict` and `SET transaction_timeout` lines for the server's 16.
+5. On the server, as postgres: create `discourse_new` owned by
+   `discourse-rs` and the four extensions; load the dump without its
+   `COMMENT ON EXTENSION` lines as `discourse-rs`, `--single-transaction`,
+   `ON_ERROR_STOP`.
+6. Stop the service, rename `discourse` to `discourse_pre_<date>` and
+   `discourse_new` to `discourse`, switch the links, start.
+
+Writes between step 1 and step 6 are lost. The scripts used are on the
+server as `/root/discourse-rs-{load,cutover}-20261218.sh`.
 
 ## Data
 
