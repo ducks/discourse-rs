@@ -115,7 +115,8 @@ async fn the_guidelines_page_draws_embers_static_route() {
         // faq.gjs around the preloaded show.html.erb.
         "<section class=\"container\"><div class=\"contents clearfix body-page\"><div itemscope itemtype='http://schema.org/WebPage'>",
         "<li class='nav-item-guidelines'><a class='active' href='/guidelines'>Guidelines</a></li>",
-        "<div itemprop='mainContentOfPage'>",
+        // Post formatting: the cooked decorators and typography (65909b5c110).
+        "<div class='cooked' itemprop='mainContentOfPage'>",
         "This is a Civilized Place for Public Discussion",
         // The sidebar's FAQ link, renamed, on its route.
         "<a class=\"active sidebar-section-link sidebar-row\" title=\"Guidelines for using this site\" data-link-name=\"guidelines\" href=\"/guidelines\">",
@@ -210,6 +211,63 @@ async fn terms_and_privacy_pages_from_their_topics() {
         .await
         .unwrap();
     assert_eq!(page(&st, "/tos", None).await.status, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn category_mentions_are_decorated_as_in_a_post() {
+    let db = TestDb::new().await;
+    let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    set_setting(&db.pool, "tos_topic_id", INTEGER, "4").await;
+    sqlx::query("UPDATE posts SET cooked = $1 WHERE topic_id = 4 AND post_number = 1")
+        .bind(
+            "<p><a class=\"hashtag-cooked\" href=\"/c/site-feedback/2\" data-type=\"category\" \
+         data-id=\"2\" data-slug=\"site-feedback\" data-style-type=\"emoji\" \
+         data-emoji=\"thought_balloon\"><span class=\"hashtag-icon-placeholder\"></span>\
+         <span>Site Feedback</span></a></p>",
+        )
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    // Topic 4 is the guidelines topic, here the terms' too.
+    for path in ["/guidelines", "/tos"] {
+        let html = page(&st, path, None).await.body;
+        assert!(
+            html.contains("<a class=\"hashtag-cooked\" href=\"/c/site-feedback/2\""),
+            "{path}\n{html}"
+        );
+        assert!(
+            html.contains("aria-label=\"Site Feedback\""),
+            "{path}\n{html}"
+        );
+        assert!(
+            html.contains("<span class=\"hashtag-category-emoji hashtag-color--category-2\"><img"),
+            "{path}\n{html}"
+        );
+        assert!(html.contains("alt=\"thought_balloon\""), "{path}\n{html}");
+    }
+
+    // The XHR fragment stays as Rails renders it, undecorated.
+    let reply = send(
+        &st,
+        Request::get("/tos")
+            .header(header::HOST, "test.localhost")
+            .header("x-requested-with", "XMLHttpRequest")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert!(
+        reply
+            .body
+            .contains("<div class='cooked' itemprop='mainContentOfPage'>"),
+        "{}",
+        reply.body
+    );
+    assert!(
+        reply.body.contains("hashtag-icon-placeholder"),
+        "{}",
+        reply.body
+    );
 }
 
 #[tokio::test]

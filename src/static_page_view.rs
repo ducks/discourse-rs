@@ -111,7 +111,7 @@ pub fn fragment(p: &StaticPage) -> String {
         ));
     }
     out.push_str(&format!(
-        "\n  <div itemprop='mainContentOfPage'>\n    {}\n  </div>\n</div>\n\n  \n",
+        "\n  <div class='cooked' itemprop='mainContentOfPage'>\n    {}\n  </div>\n</div>\n\n  \n",
         p.body
     ));
     out
@@ -148,7 +148,7 @@ mod tests {
     fn guidelines_as_rails_renders_them() {
         assert_eq!(
             fragment(&page()),
-            "<div itemscope itemtype='http://schema.org/WebPage'>\n  <meta itemprop='lastReviewed' content='2026-07-25'>\n  <ul class='nav-pills' role='navigation' itemscope itemtype='http://schema.org/SiteNavigationElement'>\n      <li class=\"nav-item-about\"><a href=\"/about\">About</a></a></li>\n        <li class='nav-item-guidelines'><a class='active' href='/guidelines'>Guidelines</a></li>\n  </ul>\n\n\n  <div itemprop='mainContentOfPage'>\n    <p>Hi</p>\n  </div>\n</div>\n\n  \n"
+            "<div itemscope itemtype='http://schema.org/WebPage'>\n  <meta itemprop='lastReviewed' content='2026-07-25'>\n  <ul class='nav-pills' role='navigation' itemscope itemtype='http://schema.org/SiteNavigationElement'>\n      <li class=\"nav-item-about\"><a href=\"/about\">About</a></a></li>\n        <li class='nav-item-guidelines'><a class='active' href='/guidelines'>Guidelines</a></li>\n  </ul>\n\n\n  <div class='cooked' itemprop='mainContentOfPage'>\n    <p>Hi</p>\n  </div>\n</div>\n\n  \n"
         );
     }
 
