@@ -1,5 +1,4 @@
 {
-  "not_yet": "b5731a0dad9 (Discourse): posts carry a rendering_user_id (a post custom field, passed to ProcessPost and bounding cooking) since recurring event successor topics; not ported",
   "user": null,
   "setup": ["UPDATE posts SET baked_version = 1, raw = E'[quote=\"user0, post:1, topic:38\"]\\nquoted text\\n[/quote]\\n\\nAnd my reply.' WHERE id = 52"],
   "requests": [],

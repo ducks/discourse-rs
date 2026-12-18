@@ -13,6 +13,7 @@ use super::{DEFAULT_POLL_NAME, Extracted, NewPoll};
 use crate::AppError;
 use crate::guardian::Guardian;
 use crate::posting::Ctx;
+use crate::posting::post_custom_fields::{Change, Field};
 use crate::url::Urls;
 
 #[derive(sqlx::FromRow)]
@@ -222,11 +223,14 @@ async fn create_option(
 
 /// `PollsUpdater.update`'s writes, then the post's `has_polls` and, when
 /// anything changed, the polls on `/polls/<topic_id>` as anyone sees them.
+/// `pending` are the post's custom field changes not saved yet (the
+/// revisor's rendering_user_id), which the forced save writes too.
 pub async fn apply(
     conn: &mut PgConnection,
     ctx: &Ctx<'_>,
     post_id: i32,
     plan: Plan,
+    pending: &[(&str, Change)],
 ) -> Result<(), AppError> {
     for poll_id in &plan.deleted {
         destroy_options(conn, *poll_id, None).await?;
@@ -289,34 +293,19 @@ pub async fn apply(
         .bind(i64::from(post_id))
         .fetch_one(&mut *conn)
         .await?;
-    if any {
-        // save_custom_fields: a changed value's row is replaced.
-        let value: Option<Option<String>> = sqlx::query_scalar(
-            "SELECT value FROM post_custom_fields WHERE post_id = $1 AND name = 'has_polls' \
-             ORDER BY id LIMIT 1",
-        )
-        .bind(post_id)
-        .fetch_optional(&mut *conn)
-        .await?;
-        if value.as_ref().is_none_or(|v| v.as_deref() != Some("t")) {
-            sqlx::query("DELETE FROM post_custom_fields WHERE post_id = $1 AND name = 'has_polls'")
-                .bind(post_id)
-                .execute(&mut *conn)
-                .await?;
-            sqlx::query(
-                "INSERT INTO post_custom_fields (post_id, name, value, created_at, updated_at) \
-                 VALUES ($1, 'has_polls', 't', clock_timestamp(), clock_timestamp())",
-            )
-            .bind(post_id)
-            .execute(&mut *conn)
-            .await?;
-        }
-    } else {
-        sqlx::query("DELETE FROM post_custom_fields WHERE post_id = $1 AND name = 'has_polls'")
-            .bind(post_id)
-            .execute(&mut *conn)
-            .await?;
-    }
+    // custom_fields[HAS_POLLS] set or deleted, then save_custom_fields(true)
+    // with the post's other unsaved changes.
+    let has_polls = (
+        "has_polls",
+        if any {
+            Change::Set(Field::Bool(true))
+        } else {
+            Change::Delete
+        },
+    );
+    let mut changes = pending.to_vec();
+    changes.push(has_polls);
+    crate::posting::post_custom_fields::save(conn, post_id, &changes, true).await?;
     if changed {
         let urls = Urls {
             config: ctx.config,

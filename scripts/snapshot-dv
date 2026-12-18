@@ -96,6 +96,8 @@ if [ "$clean" -eq 0 ]; then
 fi
 
 out="$root/seed/clean_install.sql"
+tmp="$out.new"
+trap 'rm -f "$tmp"' EXIT
 db=discourse_clean
 snapshot=discourse_clean_snapshot
 # Discourse.current_hostname while seeding: the admin guide topic links to
@@ -122,6 +124,17 @@ dv run --name "$agent" -- bash -c "
   env -u DISCOURSE_DEVELOPER_EMAILS -u DISCOURSE_PORT DISCOURSE_HOSTNAME=$host DISCOURSE_DEV_DB=$db \
     bin/rake db:migrate > /tmp/clean-migrate.log 2>&1 \
     || { cat /tmp/clean-migrate.log >&2; exit 1; }
+  # db:seed can lose a fixture without failing the rake task: under load,
+  # a MiniRacer timeout while seeding once dropped discobot silently.
+  if grep -E 'MiniRacer::|ScriptTerminatedError' /tmp/clean-migrate.log >&2; then
+    echo 'db:seed hit a JavaScript error (above); re-run on an idle machine' >&2
+    exit 1
+  fi
+  seeded=\$(psql -X -At -d $db -c 'SELECT count(*) FROM users WHERE id IN (-1, -2)')
+  if [ \"\$seeded\" != 2 ]; then
+    echo \"db:seed left \$seeded of the system (-1) and discobot (-2) users; see /tmp/clean-migrate.log\" >&2
+    exit 1
+  fi
   createdb --template=$db $snapshot
   psql -X -q -v ON_ERROR_STOP=1 -d $snapshot -c \"$scrub\"
 "
@@ -133,7 +146,20 @@ dv run --name "$agent" -- bash -c "
     --exclude-table=user_passwords \
     --exclude-table=email_tokens \
     "$snapshot" | grep -vE '^(\\(un)?restrict |SET transaction_timeout = 0;$)'
-} > "$out"
+} > "$tmp"
 dv run --name "$agent" -- bash -c "dropdb $snapshot && dropdb $db"
+
+# A dump with fewer tables than the committed one lost seed data; keep the
+# committed file and say so (FORCE=1 accepts it, e.g. after upstream drops
+# a seeded table).
+old_tables=0
+[ -f "$out" ] && old_tables=$(grep -c '^COPY ' "$out" || true)
+new_tables=$(grep -c '^COPY ' "$tmp" || true)
+if [ "$new_tables" -lt "$old_tables" ] && [ "${FORCE:-0}" != 1 ]; then
+  echo "new snapshot has $new_tables tables, $out has $old_tables; left $out unchanged" >&2
+  echo "check the seed, or re-run with FORCE=1 if upstream dropped a table" >&2
+  exit 1
+fi
+mv "$tmp" "$out"
 
 echo "wrote $out ($(wc -c < "$out") bytes, $(grep -c '^COPY ' "$out") tables)"

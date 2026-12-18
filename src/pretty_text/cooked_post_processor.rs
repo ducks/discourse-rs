@@ -962,6 +962,13 @@ pub(crate) async fn post_process(
         .fetch_optional(&mut *conn)
         .await?;
         let (editor_id, author_id, category_id) = row.unwrap_or_default();
+        // effective_rendering_user_id: the post's persisted rendering user
+        // bounds both kinds of onebox (ProcessPost's rendering_user_id
+        // argument is only a fallback, and every writer here persists it).
+        let rendering = crate::posting::rendering_user::get(conn, post_id)
+            .await
+            .map_err(CookError::App)?;
+        let (editor_id, author_id) = (rendering.or(editor_id), rendering.or(author_id));
         let site = crate::onebox::Site {
             settings,
             i18n,
@@ -1097,6 +1104,8 @@ struct PostRow {
     raw: String,
     topic_id: i32,
     last_editor_id: Option<i32>,
+    /// The rendering_user_id custom field as stored.
+    rendering_user_id: Option<String>,
     cook_method: i32,
     /// The topic exists and is not deleted.
     topic_present: bool,
@@ -1115,6 +1124,8 @@ pub async fn cooked_column(host: &Host, post_id: i64) -> Result<String, CookErro
     // tl3_links_no_follow, or below trust level 3 (staged counts as 3).
     let post: Option<PostRow> = sqlx::query_as(
         "SELECT p.raw, p.topic_id, p.last_editor_id, p.cook_method, \
+                (SELECT f.value FROM post_custom_fields f WHERE f.post_id = p.id \
+                   AND f.name = 'rendering_user_id' ORDER BY f.id LIMIT 1) AS rendering_user_id, \
                 (t.id IS NOT NULL) AS topic_present, \
                 COALESCE(u.admin OR u.moderator \
                     OR (NOT $2 AND (u.staged OR u.trust_level >= 3)), FALSE) AS omit_nofollow \
@@ -1140,7 +1151,13 @@ pub async fn cooked_column(host: &Host, post_id: i64) -> Result<String, CookErro
     let opts = MarkdownOptions {
         topic_id: Some(i64::from(post.topic_id)),
         post_id: Some(post_id),
-        user_id: post.last_editor_id.map(i64::from),
+        // markdown_options: the rendering user, else the last editor.
+        user_id: post
+            .rendering_user_id
+            .as_deref()
+            .map(crate::posting::rendering_user::ruby_to_i)
+            .or(post.last_editor_id)
+            .map(i64::from),
         force_quote_link: false,
         omit_nofollow: post.omit_nofollow,
         chat: false,
