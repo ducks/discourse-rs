@@ -1,6 +1,7 @@
 // The admin email pages in the browser (src/admin/email_view.rs draws
-// them): the server settings' test email, the summary preview (the date
-// picker, the user, Refresh, the html and text toggle, sending it), the
+// them): the server settings' test email, the email preview (its type,
+// date, user, language and theme kept in the URL, Refresh, the html and
+// text toggle, sending it), the
 // advanced test's run, and the templates' filter and overridden toggle.
 (function () {
   "use strict";
@@ -83,9 +84,11 @@
     true
   );
 
-  // --- Summary preview.
+  // --- Email preview: the selections (kept in the URL), Refresh, the
+  // html and text toggle, and sending it. A preview whose selections have
+  // changed since it loaded is stale: the send waits for a refresh.
 
-  var preview = { showHtml: true, html: null, text: null };
+  var preview = { showHtml: true, html: null, text: null, renderedKey: null, sentKey: null, requestId: 0 };
 
   function previewState(root) {
     if (preview.html === null) {
@@ -93,8 +96,105 @@
       var text = root.querySelector("template.email-preview-text");
       preview.html = iframe ? iframe.getAttribute("srcdoc") : "";
       preview.text = text ? text.content.textContent : "";
+      preview.renderedKey = root.querySelector(".email-preview__stale") ? null : previewKey(root);
     }
     return preview;
+  }
+
+  function comboValue(root, cls) {
+    var details = root.querySelector(".email-preview ." + cls);
+    return (details && details.dataset.value) || "";
+  }
+
+  function previewParams(root) {
+    return {
+      username: username(root),
+      last_seen_at: lastSeen(root),
+      email_type: comboValue(root, "email-preview__type-selector") || "digest",
+      locale: comboValue(root, "email-preview__locale-selector"),
+      theme_id: comboValue(root, "email-preview__theme-selector"),
+    };
+  }
+
+  function previewKey(root) {
+    return JSON.stringify(previewParams(root));
+  }
+
+  function query(params) {
+    return Object.keys(params)
+      .filter(function (k) {
+        return params[k];
+      })
+      .map(function (k) {
+        return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
+      })
+      .join("&");
+  }
+
+  // The controller's queryParams: the selections in the URL.
+  function syncUrl(root) {
+    var params = previewParams(root);
+    var url = new URL(window.location.href);
+    ["username", "last_seen_at", "email_type", "locale", "theme_id"].forEach(function (k) {
+      if (params[k]) {
+        url.searchParams.set(k, params[k]);
+      } else {
+        url.searchParams.delete(k);
+      }
+    });
+    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+  }
+
+  function isStale(root) {
+    return preview.renderedKey !== previewKey(root);
+  }
+
+  function drawNotices(root, result) {
+    var digest = root.querySelector(".email-preview-digest");
+    digest
+      .querySelectorAll(".email-preview__stale, .email-preview__template-notice, .email-preview__missing-translations, .email-preview__subject")
+      .forEach(function (el) {
+        el.remove();
+      });
+    var html = "";
+    if (isStale(root)) {
+      html += '<p class="email-preview__stale alert alert-info">' + escapeHtml(t("admin.email.preview_stale")) + "</p>";
+    }
+    if (previewParams(root).email_type.indexOf("template:") === 0) {
+      html +=
+        '<div class="email-preview__template-notice alert alert-info">' +
+        escapeHtml(t("admin.email.template_preview_notice")) +
+        "</div>";
+    }
+    var missing = (result && result.missing_translations) || [];
+    if (missing.length) {
+      html +=
+        '<div class="email-preview__missing-translations alert alert-warning">' +
+        escapeHtml(
+          t("admin.email.preview_missing_translations." + (missing.length === 1 ? "one" : "other"), {
+            count: missing.length,
+            keys: missing.join(", "),
+          })
+        ) +
+        "</div>";
+    }
+    if (result && result.subject) {
+      html +=
+        '<p class="email-preview__subject"><strong>' +
+        escapeHtml(t("admin.email.preview_subject")) +
+        ":</strong> <span>" +
+        escapeHtml(result.subject) +
+        "</span></p>";
+    }
+    digest.insertAdjacentHTML("afterbegin", html);
+  }
+
+  function updateSendButton(root) {
+    var button = root.querySelector(".email-preview-digest > .controls .inline-form button");
+    var input = root.querySelector(".email-preview-digest > .controls .inline-form input");
+    if (button && input) {
+      button.disabled = input.value.trim() === "" || isStale(root);
+    }
   }
 
   function drawPreview(root) {
@@ -104,50 +204,68 @@
     var text = escapeHtml(t("admin.email.text"));
     toggle.innerHTML =
       "<label>" +
-      escapeHtml(t_format()) +
+      escapeHtml(formatLabel) +
       "</label>" +
       (p.showHtml
         ? "<span>" + html + '</span> | <a class="show-text-link" href>' + text + "</a>"
         : '<a class="show-html-link" href>' + html + "</a> | <span>" + text + "</span>");
     var digest = root.querySelector(".email-preview-digest");
     var send = digest.querySelector(":scope > .controls");
+    var output = digest.querySelector(".preview-output");
     if (p.html && !send) {
-      digest.insertAdjacentHTML("afterbegin", sendFormHtml(root));
+      output.insertAdjacentHTML("beforebegin", sendForm);
     } else if (!p.html && send) {
       send.remove();
     }
-    var output = digest.querySelector(".preview-output");
     if (!p.showHtml) {
       output.innerHTML = "<pre>" + escapeHtml(p.text) + "</pre>";
     } else if (!p.html) {
       output.innerHTML = "<p>" + escapeHtml(t("admin.email.no_result")) + "</p>";
     } else {
-      output.innerHTML = '<iframe title="' + escapeHtml(t("admin.email.html_preview")) + '"></iframe>';
+      output.innerHTML =
+        '<iframe referrerpolicy="no-referrer" sandbox="" title="' + escapeHtml(t("admin.email.html_preview")) + '"></iframe>';
       output.querySelector("iframe").setAttribute("srcdoc", p.html);
     }
+    updateSendButton(root);
   }
 
-  var formatLabel = null;
-  function t_format() {
-    return formatLabel;
-  }
-
-  var sendForm = null;
-  function sendFormHtml(root) {
-    if (sendForm === null) {
-      var existing = root.querySelector(".email-preview-digest > .controls");
-      sendForm = existing ? existing.outerHTML : "";
-    }
-    return sendForm;
-  }
+  var formatLabel = "";
+  var sendForm = "";
 
   function lastSeen(root) {
     var input = root.querySelector(".email-preview .date-picker");
-    return input.dataset.value || "";
+    return (input && input.dataset.value) || "";
   }
 
   function username(root) {
     return root.querySelector(".email-preview .email-group-user-chooser").dataset.value || "";
+  }
+
+  // A selection changed: the URL follows, and the preview goes stale.
+  function selectionChanged(root) {
+    var type = previewParams(root).email_type;
+    var lastSeenField = root.querySelector(".email-preview__last-seen");
+    if (lastSeenField) {
+      lastSeenField.hidden = type !== "digest";
+    }
+    syncUrl(root);
+    preview.sentKey = null;
+    var sent = root.querySelector(".email-preview-digest .result-message");
+    if (sent) {
+      sent.remove();
+    }
+    var stale = root.querySelector(".email-preview__stale");
+    if (isStale(root) && !stale) {
+      root
+        .querySelector(".email-preview-digest")
+        .insertAdjacentHTML(
+          "afterbegin",
+          '<p class="email-preview__stale alert alert-info">' + escapeHtml(t("admin.email.preview_stale")) + "</p>"
+        );
+    } else if (!isStale(root) && stale) {
+      stale.remove();
+    }
+    updateSendButton(root);
   }
 
   function refresh(root) {
@@ -160,33 +278,52 @@
       chooser.classList.add("has-selection");
       chooser.querySelector(".formatted-selection").textContent = chooser.dataset.current;
       chooser.querySelector("summary").dataset.name = chooser.dataset.current;
+      syncUrl(root);
     }
+    var requestId = ++p.requestId;
+    var key = previewKey(root);
+    var params = previewParams(root);
     loading(container, true);
-    ui.ajax(
-      "GET",
-      "/admin/email/preview-digest.json?last_seen_at=" +
-        encodeURIComponent(lastSeen(root)) +
-        "&username=" +
-        encodeURIComponent(username(root))
-    )
-      .then(function (result) {
-        p.html = (result && result.html_content) || "";
-        p.text = (result && result.text_content) || "";
+    var result = null;
+    ui.ajax("GET", "/admin/email/preview.json?" + query(params))
+      .then(function (data) {
+        if (requestId !== p.requestId) {
+          return;
+        }
+        result = data || {};
+        p.html = result.html_content || "";
+        p.text = result.text_content || "";
+        p.renderedKey = key;
       })
-      .catch(function () {})
+      .catch(function (error) {
+        if (requestId === p.requestId) {
+          p.renderedKey = null;
+          ui.failed(error);
+        }
+      })
       .then(function () {
+        if (requestId !== p.requestId) {
+          return;
+        }
         loading(container, false);
         var sent = container.querySelector(".result-message");
         if (sent) {
           sent.remove();
         }
         drawPreview(root);
+        drawNotices(root, result);
       });
   }
 
-  function sendDigest(root, button) {
+  function sendPreview(root, button) {
+    if (isStale(root)) {
+      return;
+    }
     var inline = button.closest(".inline-form");
     var input = inline.querySelector("input");
+    var params = previewParams(root);
+    params.email = input.value;
+    var sendKey = JSON.stringify(params);
     var kept = Array.prototype.slice.call(inline.childNodes).filter(function (node) {
       return !(node.classList && node.classList.contains("result-message"));
     });
@@ -203,16 +340,13 @@
         inline.appendChild(span);
       }
     }
-    ui.ajax("POST", "/admin/email/send-digest.json", {
-      last_seen_at: lastSeen(root),
-      username: username(root),
-      email: input.value,
-    })
+    ui.ajax("POST", "/admin/email/send-preview.json", params)
       .then(function (result) {
         if (result && result.errors) {
           restore(false);
           Discourse.dialog.alert(String(result.errors));
         } else {
+          preview.sentKey = sendKey;
           restore(true);
         }
       })
@@ -242,6 +376,7 @@
       input.value = input.dataset.value;
       input.addEventListener("change", function () {
         input.dataset.value = input.value;
+        selectionChanged(root);
       });
       return;
     }
@@ -280,6 +415,7 @@
           },
           onSelect: function (date) {
             input.dataset.value = m(date).format("YYYY-MM-DD");
+            selectionChanged(root);
           },
         });
         picker.setDate(m(input.dataset.value).toDate(), true);
@@ -399,9 +535,21 @@
     var inline = field.closest(".inline-form");
     var button = inline.querySelector("button");
     button.disabled = field.value.trim() === "";
+    var previewRoot = field.closest(".admin-email.preview-digest");
+    if (previewRoot) {
+      updateSendButton(previewRoot);
+    }
     var sent = inline.querySelector(".result-message");
     if (sent && inline.closest(".server-settings")) {
       sent.remove();
+    }
+  });
+
+  // The type, user, language and theme choosers.
+  document.addEventListener("change", function (event) {
+    var root = page("preview-digest");
+    if (root && event.target.closest(".email-preview details")) {
+      selectionChanged(root);
     }
   });
 
@@ -418,7 +566,7 @@
       } else if (event.target.closest(".digest-refresh-button")) {
         refresh(root);
       } else if (event.target.closest(".email-preview-digest .inline-form button")) {
-        sendDigest(root, event.target.closest("button"));
+        sendPreview(root, event.target.closest("button"));
       }
     } else if (root.classList.contains("advanced-test")) {
       if (event.target.closest(".email-advanced-test button")) {
@@ -439,14 +587,16 @@
       return;
     }
     ui.strings("admin-email-strings");
-    preview = { showHtml: true, html: null, text: null };
-    sendForm = null;
+    preview = { showHtml: true, html: null, text: null, renderedKey: null, sentKey: null, requestId: 0 };
+    sendForm = "";
     var root = page("preview-digest");
     if (root) {
       var label = root.querySelector(".email-preview .toggle label");
       formatLabel = label ? label.textContent : "";
       previewState(root);
-      sendFormHtml(root);
+      var form = root.querySelector(".email-preview-digest > .controls");
+      sendForm = form ? form.outerHTML : "";
+      updateSendButton(root);
       setUpDatePicker(root);
     }
   });

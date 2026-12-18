@@ -325,6 +325,29 @@ const REASON_TYPES: [&str; 27] = [
     "group_smtp_disabled_for_group",
 ];
 
+/// `SkippedEmailLog#reason` of a reason type that is not custom.
+pub(crate) fn skipped_reason(
+    i18n: &crate::i18n::I18n,
+    reason_type: i32,
+    user_id: Option<i32>,
+    post_id: Option<i32>,
+) -> String {
+    let name = usize::try_from(reason_type - 1)
+        .ok()
+        .and_then(|i| REASON_TYPES.get(i))
+        .copied()
+        .unwrap_or_default();
+    let (user, post) = (
+        user_id.map(|u| u.to_string()).unwrap_or_default(),
+        post_id.map(|p| p.to_string()).unwrap_or_default(),
+    );
+    i18n.t_with(
+        &format!("skipped_email_log.{name}"),
+        &[("user_id", &user), ("post_id", &post)],
+    )
+    .unwrap_or_default()
+}
+
 async fn skipped_item(
     conn: &mut PgConnection,
     cx: &Context<'_>,

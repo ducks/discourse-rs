@@ -19,14 +19,14 @@ const POPULAR_POST_SCORE: f64 = 75.0;
 /// `Notification.types[:liked]`
 const LIKED: i32 = 5;
 
-/// What the caller asks of the mailer: the admin's preview gives a date
-/// (as the time it means and the text it was given in, which the digest
-/// shows and keys its new users count by) and leaves the unsubscribe links
-/// out.
+/// What the caller asks of the mailer: the admin's preview gives the time
+/// to summarize from and leaves the unsubscribe links out.
 #[derive(Default)]
 pub struct Options {
-    pub since: Option<(NaiveDateTime, String)>,
+    pub since: Option<NaiveDateTime>,
     pub skip_unsubscribe_links: bool,
+    /// The theme the admin's preview brands the email with.
+    pub preview_theme_id: Option<i32>,
 }
 
 /// The recipient as the digest reads them.
@@ -535,7 +535,7 @@ pub async fn build(
 
     let now = crate::clock::now_naive();
     let since = match &opts.since {
-        Some((since, _)) => *since,
+        Some(since) => *since,
         None => [
             user.last_seen_at,
             user.digest_attempted_at,
@@ -783,10 +783,7 @@ pub async fn build(
         }
     }
     if counts.len() < 3 && user.digest_after_minutes.unwrap_or(0) >= 1440 {
-        let date = match &opts.since {
-            Some((_, text)) => text.clone(),
-            None => since.format("%Y-%m-%d").to_string(),
-        };
+        let date = since.format("%Y-%m-%d").to_string();
         let value = summary_new_users_count(&mut *conn, &date).await?;
         if value > 0 {
             counts.push(Count {
@@ -799,10 +796,7 @@ pub async fn build(
     }
 
     // Ruby's Time#to_s.
-    let since_text = match &opts.since {
-        Some((_, text)) => text.clone(),
-        None => since.format("%Y-%m-%d %H:%M:%S UTC").to_string(),
-    };
+    let since_text = since.format("%Y-%m-%d %H:%M:%S UTC").to_string();
     let preheader = t("preheader", &[("since", &since_text)])?;
     let subject_key = if s.get("simple_email_subject")?.truthy() {
         "subject_template_improved"
@@ -1139,15 +1133,27 @@ pub async fn build(
         "<div class=\"summary-email\">\n  <span class=\"preheader\" style=\"display:none!important;color:#f3f3f3;font-size:1px;line-height:1px;max-height:0;max-width:0;mso-hide:all!important;opacity:0;overflow:hidden;visibility:hidden\">\n    {}\n  </span>\n  <table border=\"0\" cellspacing=\"0\" width=\"100%\">\n    <tr>\n      <td>\n        {header}\n        <table width=\"100%\" class=\"body digest-content with-dir\" style=\"background:#f3f3f3;padding:0;border-spacing:0;font-family:Arial,sans-serif;font-size:14px;font-weight:200;line-height:1.3;vertical-align:top;\">\n          <tr>\n            <td class=\"side-spacer\" style=\"vertical-align:top;padding:0;\">\n              <div class=\"with-accent-colors\">\n                <table class=\"spacer with-accent-colors\" style=\"border-spacing:0;padding:0;width:100%\">\n                  <tbody>\n                    <tr>\n                      <td height=\"400px\" style=\"height:400px;border-collapse:collapse!important;margin:0;mso-line-height-rule:exactly;padding:0;\">&nbsp;</td>\n                    </tr>\n                  </tbody>\n                </table>\n              </div>\n            </td>\n            <td  width=\"650\" style=\"vertical-align:top;padding:0;font-family:Arial,sans-serif;\">\n              {stats}\n              {popular_topics_html}\n            </td>\n            <td class=\"side-spacer\" style=\"vertical-align:top;padding:0;\">\n              <!-- Background that goes down part-way behind content -->\n              <div class=\"with-accent-colors\">\n                <table class=\"spacer with-dir with-accent-colors\" style=\"border-spacing:0;padding:0;width:100%\">\n                  <tbody>\n                    <tr>\n                      <td height=\"400px\" style=\"height:400px;border-collapse:collapse!important;margin:0;mso-line-height-rule:exactly;padding:0;\">&nbsp;</td>\n                    </tr>\n                  </tbody>\n                </table>\n              </div>\n            </td>\n          </tr>\n        </table>\n\n        {popular_posts_html}\n\n        {new_topics_html}\n\n        {STYLES}\n\n        \n        {footer_html}\n        \n      </td>\n      <!-- Empty cells pad either side of the email content -->\n      <td></td>\n    </tr>\n  </table>\n</div>\n",
         html_escape(&preheader)
     );
+    let unsubscribe_url = unsubscribe_key
+        .as_ref()
+        .map(|key| format!("{base_url}/email/unsubscribe/{key}"));
+    let branding = super::theme_renderer::ThemeRenderer::load(
+        &mut *conn,
+        s,
+        &base_url,
+        unsubscribe_url.as_deref(),
+        Some(&locale),
+        opts.preview_theme_id,
+    )
+    .await?;
     let html_part = if disable_custom_styles {
-        // email_template's bare branch.
-        format!("  {view}\n  \n")
+        super::notification::layout_bare(&view, &branding)
     } else {
         layout_view(
             &super::notification::email_template(ctx.settings)?,
             &view,
             &locale.replacen('_', "-", 1),
             "",
+            &branding,
         )
     };
 
@@ -1328,6 +1334,7 @@ pub async fn build(
         },
         html_part,
         view_rendered: true,
+        branding,
     }))
 }
 

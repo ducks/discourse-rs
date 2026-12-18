@@ -533,11 +533,16 @@ pub async fn build(
             ],
         )
     ));
+    let branding = crate::email::theme_renderer::ThemeRenderer::load(
+        &mut *conn, s, &base_url, None, None, None,
+    )
+    .await?;
     let html_part = layout_view(
         &crate::email::notification::email_template(s)?,
         &html,
         &s.get("default_locale")?.to_s().replacen('_', "-", 1),
         "",
+        &branding,
     );
 
     // Email::MessageBuilder's headers, with the chat_summary.from alias.
@@ -572,6 +577,7 @@ pub async fn build(
         },
         html_part,
         view_rendered: true,
+        branding,
     }))
 }
 

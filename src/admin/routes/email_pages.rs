@@ -43,25 +43,60 @@ pub(crate) async fn page(
             view::server_settings(&cx, &super::email::server_settings_document(state))
         }
         Tab::AdvancedTest => view::advanced_test(&cx),
-        Tab::PreviewDigest => {
-            // EmailPreview.findDigest for the viewer, a week back.
-            let username = guardian
+        Tab::Preview => {
+            // The route's model: the URL's selections (the viewer and a
+            // week back when it has none), the preview and the types.
+            let query: Vec<(String, String)> =
+                form_urlencoded::parse(uri.query().unwrap_or("").as_bytes())
+                    .into_owned()
+                    .collect();
+            let param = |k: &str| {
+                query
+                    .iter()
+                    .find(|(name, _)| name == k)
+                    .map(|(_, v)| v.clone())
+                    .filter(|v| !v.is_empty())
+            };
+            let current = guardian
                 .user()
                 .map(|u| u.username.clone())
                 .unwrap_or_default();
-            let last_seen = (crate::clock::now() - chrono::Duration::days(7))
-                .format("%Y-%m-%d")
-                .to_string();
-            let preview = super::email::digest_preview(state, &last_seen, &username)
+            let username = param("username").unwrap_or_else(|| current.clone());
+            let last_seen = param("last_seen_at").unwrap_or_else(|| {
+                (crate::clock::now() - chrono::Duration::days(7))
+                    .format("%Y-%m-%d")
+                    .to_string()
+            });
+            let email_type = param("email_type").unwrap_or_else(|| "digest".into());
+            let locale = param("locale").unwrap_or_default();
+            let theme_id = param("theme_id").unwrap_or_default();
+            let mut preview_query: Vec<(&str, &str)> =
+                vec![("last_seen_at", &last_seen), ("email_type", &email_type)];
+            if !locale.is_empty() {
+                preview_query.push(("locale", &locale));
+            }
+            if !theme_id.is_empty() {
+                preview_query.push(("theme_id", &theme_id));
+            }
+            let encoded = form_urlencoded::Serializer::new(String::new())
+                .extend_pairs(preview_query)
+                .finish();
+            let doc = super::email::page_preview(state, &encoded, &username)
                 .await?
-                .unwrap_or_default();
-            view::preview_digest(
+                .ok();
+            let types = super::email::preview_types_document(state, &mut conn).await?;
+            view::preview(
                 &cx,
                 &view::Preview {
                     username: &username,
+                    current: &current,
                     last_seen: &last_seen,
-                    html_content: preview["html_content"].as_str().unwrap_or_default(),
-                    text_content: preview["text_content"].as_str().unwrap_or_default(),
+                    email_type: &email_type,
+                    locale: &locale,
+                    theme_id: &theme_id,
+                    types: &types,
+                    locales: &crate::routes::wizard::available_locales(),
+                    doc: doc.as_ref(),
                     mobile: crate::mobile::mobile_view(),
                 },
             )

@@ -35,6 +35,22 @@ pub struct Built {
     /// A view rendered the body (ActionMailer's templates, not
     /// html_override): the multipart type carries the charset.
     pub view_rendered: bool,
+    /// The theme branding the layout had: the sender brands the text
+    /// part with it too.
+    pub branding: super::theme_renderer::ThemeRenderer,
+}
+
+/// `topic_title.gsub(/[!"\#$%&'()*+,\-.\/:;<=>?@\[\]\\^_`{|}~]/) { "\\#{char}" }`:
+/// ASCII punctuation escaped for Markdown.
+pub fn escape_markdown_punctuation(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        if c.is_ascii_punctuation() {
+            out.push('\\');
+        }
+        out.push(c);
+    }
+    out
 }
 
 /// `ERB::Util.html_escape`
@@ -418,19 +434,21 @@ pub async fn build(
         .await?,
         _ => None,
     };
-    let message = if invite {
-        // use_invite_template: the first post's excerpt and the topic.
-        let excerpt = if post.post_number == 1 {
-            crate::excerpt::excerpt(
-                &post.cooked,
-                s.get("post_excerpt_maxlength")?.to_i().max(0) as usize,
-                &crate::excerpt::Options::default(),
-                crate::excerpt::Plugins::from_settings(s)?,
-            )
-            .replace('\n', " ")
-        } else {
-            String::new()
-        };
+    // use_invite_template: the first post's excerpt and the topic, its
+    // title as given.
+    let invite_excerpt = if invite && post.post_number == 1 {
+        crate::excerpt::excerpt(
+            &post.cooked,
+            s.get("post_excerpt_maxlength")?.to_i().max(0) as usize,
+            &crate::excerpt::Options::default(),
+            crate::excerpt::Plugins::from_settings(s)?,
+        )
+        .replace('\n', " ")
+    } else {
+        String::new()
+    };
+    let site_description = s.get("site_description")?.to_s();
+    let invite_message = |title: &str| -> Result<String, AppError> {
         let topic_url = format!(
             "{base_url}/t/{}/{}",
             post.slug.as_deref().unwrap_or_default(),
@@ -447,13 +465,16 @@ pub async fn build(
             &[
                 ("username", &original_username),
                 ("group_name", group_name.as_deref().unwrap_or_default()),
-                ("topic_title", &s.emojis().gsub_to_unicode(&topic_title)),
-                ("topic_excerpt", &excerpt),
+                ("topic_title", title),
+                ("topic_excerpt", &invite_excerpt),
                 ("site_title", &site_title),
-                ("site_description", &s.get("site_description")?.to_s()),
+                ("site_description", &site_description),
                 ("topic_url", &topic_url),
             ],
-        )?
+        )
+    };
+    let message = if invite {
+        invite_message(&s.emojis().gsub_to_unicode(&topic_title))?
     } else {
         // email_post_markdown(post), then the daily limit notice.
         match &reached_limit_text {
@@ -751,22 +772,43 @@ pub async fn build(
     };
 
     // body: the text template, then the unsubscribe instructions.
-    // MessageBuilder#body: topic_title escaped twice, the optional parts
-    // of the subject blank but the category.
-    let escaped_title = html_escape(&html_escape(&topic_title_unicode));
-    let mut body_args: Vec<(&str, &str)> = vec![
-        ("site_name", &site_title),
-        ("topic_title", &escaped_title),
-        ("optional_re", ""),
-        ("optional_pm", ""),
-        ("optional_cat", &format_category),
-    ];
-    body_args.extend(template_args.iter().copied());
-    let mut text = t(ctx, &format!("{template}.text_body_template"), &body_args)?;
-    if !unsubscribe_instructions.is_empty() {
-        text.push('\n');
-        text.push_str(&unsubscribe_instructions);
+    // MessageBuilder#body: the optional parts of the subject blank but the
+    // category. The text keeps the title as it is; the copy an overridden
+    // body is cooked from (no html_override) has it escaped twice, or, for
+    // the invite, escaped for Markdown and once for HTML, its message too.
+    let body_text = |title: &str, message: Option<&str>| -> Result<String, AppError> {
+        let mut body_args: Vec<(&str, &str)> = vec![
+            ("site_name", &site_title),
+            ("topic_title", title),
+            ("optional_re", ""),
+            ("optional_pm", ""),
+            ("optional_cat", &format_category),
+        ];
+        if let Some(message) = message {
+            body_args.push(("message", message));
+        }
+        body_args.extend(template_args.iter().copied());
+        let mut text = t(ctx, &format!("{template}.text_body_template"), &body_args)?;
+        if !unsubscribe_instructions.is_empty() {
+            text.push('\n');
+            text.push_str(&unsubscribe_instructions);
+        }
+        Ok(text)
+    };
+    let text = body_text(&topic_title_unicode, None)?;
+    let html_body_source = if !body_overridden {
+        None
+    } else if invite {
+        let title = html_escape(&escape_markdown_punctuation(&topic_title_unicode));
+        let html_message = invite_message(&title)?;
+        Some(body_text(&title, Some(&html_message))?)
+    } else {
+        Some(body_text(
+            &html_escape(&html_escape(&topic_title_unicode)),
+            None,
+        )?)
     }
+    .filter(|source| *source != text);
 
     // html_part: the instructions cooked into the notification view, then
     // the layout around it.
@@ -805,10 +847,20 @@ pub async fn build(
     };
     html = html.replace("%{respond_instructions}", &respond_html);
     let html_lang = s.get("default_locale")?.to_s().replacen('_', "-", 1);
+    let branding = super::theme_renderer::ThemeRenderer::load(
+        &mut *conn,
+        s,
+        &base_url,
+        Some(&unsubscribe_url),
+        Some(&reading_locale),
+        None,
+    )
+    .await?;
     let html_part = if body_overridden {
         // Email::Renderer#html without an HTML part: the text, unescaped
         // and cooked for the recipient, in the layout with the preview.
-        let unescaped = html_escape::decode_html_entities(&text).into_owned();
+        let source = html_body_source.as_deref().unwrap_or(&text);
+        let unescaped = html_escape::decode_html_entities(source).into_owned();
         let cooked = pretty_text::cook(
             ctx.host,
             &unescaped,
@@ -818,9 +870,15 @@ pub async fn build(
             },
         )
         .await?;
-        layout(&email_template(s)?, &cooked, &html_lang, &preview_html)
+        layout(
+            &email_template(s)?,
+            &cooked,
+            &html_lang,
+            &preview_html,
+            &branding,
+        )
     } else {
-        layout(&email_template(s)?, &html, &html_lang, "")
+        layout(&email_template(s)?, &html, &html_lang, "", &branding)
     };
 
     // header_args, in MessageBuilder's order.
@@ -888,6 +946,7 @@ pub async fn build(
         },
         html_part,
         view_rendered: false,
+        branding,
     })
 }
 
@@ -1173,31 +1232,63 @@ pub fn email_template(s: &crate::site_settings::SiteSettings) -> Result<String, 
         .unwrap_or_else(|| DEFAULT_TEMPLATE.to_string()))
 }
 
-/// `email_html_template`: the template with the content in place.
-fn fill_template(template: &str, content: &str, html_lang: &str, preview_html: &str) -> String {
-    template
-        .replacen("%{email_content}", content, 1)
-        .replace("%{email_preview}", preview_html)
-        .replace("%{html_lang}", html_lang)
-        .replace("%{dark_mode_meta_tags}", DARK_MODE_META_TAGS)
-        .replace("%{dark_mode_styles}", DARK_MODE_STYLES)
+/// `email_html_template`: the template with the content and the theme's
+/// email header and footer in place, in one pass, so placeholders in what
+/// is inserted stay as written. A template without the theme slots gets
+/// the header and footer around the content.
+fn fill_template(
+    template: &str,
+    content: &str,
+    html_lang: &str,
+    preview_html: &str,
+    branding: &super::theme_renderer::ThemeRenderer,
+) -> String {
+    static SLOT: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(r"%\{[a-zA-Z0-9_]+\}").expect("a valid regex")
+    });
+    let header = branding.html_header();
+    let footer = branding.html_footer();
+    let mut content = Some(
+        if !template.contains("%{theme_email_header}")
+            && !template.contains("%{theme_email_footer}")
+        {
+            format!("{header}{content}{footer}")
+        } else {
+            content.to_string()
+        },
+    );
+    SLOT.replace_all(template, |c: &regex::Captures| match &c[0] {
+        // Only the first takes the body.
+        "%{email_content}" => content.take().unwrap_or_else(|| c[0].to_string()),
+        "%{theme_email_header}" => header.clone(),
+        "%{theme_email_footer}" => footer.clone(),
+        "%{email_preview}" => preview_html.to_string(),
+        "%{html_lang}" => html_lang.to_string(),
+        "%{dark_mode_meta_tags}" => DARK_MODE_META_TAGS.to_string(),
+        "%{dark_mode_styles}" => DARK_MODE_STYLES.to_string(),
+        other => other.to_string(),
+    })
+    .into_owned()
 }
 
-/// layouts/email_template with EmailStyle's template around the body.
+/// layouts/email_template with EmailStyle's template around the body
+/// (the `html_body` local, nothing yielded).
 pub(crate) fn layout(
     template: &str,
     html_body: &str,
     html_lang: &str,
     preview_html: &str,
+    branding: &super::theme_renderer::ThemeRenderer,
 ) -> String {
-    // `capture { yield }`: a block that wrote only whitespace gives its
-    // value instead, the "\n" its last line appended.
-    let content = if html_body.trim().is_empty() {
+    // The layout captures "  <yield>\n  <html_body>\n", then writes it into
+    // email_html_template's block. `capture` of a block that wrote only
+    // whitespace gives its value instead, the "\n" its last line appended.
+    let content = if crate::ruby::is_blank(html_body) {
         "\n".to_string()
     } else {
-        format!("\n    \n    {html_body}\n")
+        format!("\n      \n  {html_body}\n\n")
     };
-    fill_template(template, &content, html_lang, preview_html)
+    fill_template(template, &content, html_lang, preview_html, branding)
 }
 
 /// layouts/email_template around a mailer's own view (ActionMailer's
@@ -1208,13 +1299,21 @@ pub(crate) fn layout_view(
     view: &str,
     html_lang: &str,
     preview_html: &str,
+    branding: &super::theme_renderer::ThemeRenderer,
 ) -> String {
     fill_template(
         template,
-        &format!("\n    {view}\n    \n"),
+        &format!("\n      {view}\n  \n\n"),
         html_lang,
         preview_html,
+        branding,
     )
+}
+
+/// layouts/email_template's bare branch (`@disable_email_custom_styles`):
+/// the captured view with the theme's header and footer, no template.
+pub(crate) fn layout_bare(view: &str, branding: &super::theme_renderer::ThemeRenderer) -> String {
+    format!("  {}\n", branding.html(&format!("  {view}\n  \n")))
 }
 
 /// app/views/email/default_template.html, as Discourse ships it.
@@ -1312,4 +1411,53 @@ async fn pm_participants(
         );
     }
     Ok(participants)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::email::theme_renderer::ThemeRenderer;
+
+    #[test]
+    fn the_layout_fills_its_slots_once() {
+        let template = "<p>%{email_preview}</p>\n    %{theme_email_header}\n    %{email_content}\n    %{theme_email_footer}\n%{email_content}%{other}";
+        let out = layout(
+            template,
+            "<b>%{email_preview}</b>",
+            "en",
+            "P",
+            &ThemeRenderer::default(),
+        );
+        assert_eq!(
+            out,
+            "<p>P</p>\n    \n    \n      \n  <b>%{email_preview}</b>\n\n\n    \n%{email_content}%{other}"
+        );
+        // Whitespace alone captures as its last line's newline.
+        assert_eq!(
+            layout(
+                "[%{email_content}]",
+                "  ",
+                "en",
+                "",
+                &ThemeRenderer::default()
+            ),
+            "[\n]"
+        );
+        assert_eq!(
+            layout_view(
+                "[%{email_content}]",
+                "V",
+                "en",
+                "",
+                &ThemeRenderer::default()
+            ),
+            "[\n      V\n  \n\n]"
+        );
+        assert_eq!(layout_bare("V", &ThemeRenderer::default()), "    V\n  \n\n");
+    }
+
+    #[test]
+    fn markdown_punctuation_is_escaped() {
+        assert_eq!(escape_markdown_punctuation("a_b* [c]"), "a\\_b\\* \\[c\\]");
+    }
 }

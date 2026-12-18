@@ -85,73 +85,6 @@ fn required(p: &serde_json::Map<String, serde_json::Value>, name: &str) -> Optio
     params::string(p, name).filter(|v| !crate::ruby::is_blank(v))
 }
 
-/// `CGI.unescapeHTML`: the five named entities and numeric references.
-fn unescape_html(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    let mut rest = s;
-    while let Some(i) = rest.find('&') {
-        out.push_str(&rest[..i]);
-        let after = &rest[i + 1..];
-        let decoded = after.find(';').and_then(|end| {
-            let name = &after[..end];
-            let c = match name {
-                "amp" => Some('&'),
-                "quot" => Some('"'),
-                "apos" => Some('\''),
-                "lt" => Some('<'),
-                "gt" => Some('>'),
-                _ => {
-                    let num = name.strip_prefix('#')?;
-                    let code = match num.strip_prefix(['x', 'X']) {
-                        Some(hex) => u32::from_str_radix(hex, 16).ok()?,
-                        None => num.parse().ok()?,
-                    };
-                    char::from_u32(code)
-                }
-            }?;
-            Some((c, end))
-        });
-        match decoded {
-            Some((c, end)) => {
-                out.push(c);
-                rest = &after[end + 1..];
-            }
-            None => {
-                out.push('&');
-                rest = after;
-            }
-        }
-    }
-    out.push_str(rest);
-    out
-}
-
-/// The digest's user (`User.find_by_username`) with their address, and
-/// the date the admin asked about as the time it means.
-async fn digest_target(
-    conn: &mut sqlx::PgConnection,
-    last_seen_at: &str,
-    username: &str,
-) -> Result<Option<(i32, String, chrono::NaiveDateTime)>, AppError> {
-    let user: Option<(i32, Option<String>)> = sqlx::query_as(
-        "SELECT u.id, (SELECT email FROM user_emails e WHERE e.user_id = u.id AND e.primary) \
-         FROM users u WHERE u.username_lower = lower($1)",
-    )
-    .bind(username)
-    .fetch_optional(&mut *conn)
-    .await?;
-    let Some((id, email)) = user else {
-        return Ok(None);
-    };
-    // Rails compares the string with times and hands it to SQL as is.
-    let at: chrono::NaiveDateTime = sqlx::query_scalar("SELECT $1::timestamp")
-        .bind(last_seen_at)
-        .fetch_one(&mut *conn)
-        .await
-        .map_err(|_| Unsupported("a digest date Postgres cannot read"))?;
-    Ok(Some((id, email.unwrap_or_default(), at)))
-}
-
 fn sender_ctx<'a>(
     state: &'a AppState,
     host: &'a crate::pretty_text::Host,
@@ -166,10 +99,186 @@ fn sender_ctx<'a>(
     }
 }
 
-/// GET /admin/email/preview-digest(.json): the digest the user would get
-/// since `last_seen_at`, as Email::Renderer renders it (its unsubscribe
-/// key made all the same).
-pub async fn preview_digest(
+/// `render_json_error(message)`: a 422 with the message.
+fn json_error(message: &str) -> Response {
+    (
+        axum::http::StatusCode::UNPROCESSABLE_ENTITY,
+        axum::Json(json!({"errors": [message]})),
+    )
+        .into_response()
+}
+
+/// `rate_limit_test_send!(key)`: ten sends a minute for each admin.
+async fn rate_limit_test_send(
+    state: &AppState,
+    guardian: &crate::guardian::Guardian,
+    key: &str,
+) -> Result<Option<Response>, AppError> {
+    let limiter = crate::rate_limiter::RateLimiter::new(
+        guardian
+            .user_id()
+            .map(|id| crate::rate_limiter::LimitUser { id, staff: true }),
+        key,
+        10,
+        60,
+    )
+    .apply_limit_to_staff();
+    Ok(
+        match limiter
+            .performed(&state.pool, state.config.rate_limits)
+            .await?
+        {
+            Ok(()) => None,
+            Err(limit) => Some(limit.into_response(&state.i18n)),
+        },
+    )
+}
+
+/// `test_email_recipient!(parameter)`: the one address a test send goes
+/// to, stripped; with `restrict_admin_email_test_sends_to_self` one of the
+/// admin's own.
+async fn test_email_recipient(
+    state: &AppState,
+    conn: &mut sqlx::PgConnection,
+    s: &crate::site_settings::SiteSettings,
+    guardian: &crate::guardian::Guardian,
+    p: &serde_json::Map<String, serde_json::Value>,
+    headers: &HeaderMap,
+    parameter: &str,
+) -> Result<Result<String, Response>, AppError> {
+    let invalid = |message: &str| crate::routes::search::invalid_parameters(state, message);
+    // A JSON body without the parameter is wrapped into params[:email]
+    // (ParamsWrapper, by the controller's name), a hash.
+    let json_body = headers
+        .get(axum::http::header::CONTENT_TYPE)
+        .and_then(|v| v.to_str().ok())
+        .is_some_and(|v| v.contains("json"));
+    let value = p.get(parameter);
+    let wrapped = parameter == "email" && json_body && value.is_none();
+    let recipient = match value {
+        _ if wrapped => return Ok(Err(invalid("Discourse::InvalidParameters"))),
+        Some(serde_json::Value::String(v)) if !crate::ruby::is_blank(v) => v.trim().to_string(),
+        None | Some(serde_json::Value::Null | serde_json::Value::String(_)) => {
+            return Ok(Err(crate::routes::accounts::param_missing(parameter)));
+        }
+        Some(serde_json::Value::Array(a)) if a.is_empty() => {
+            return Ok(Err(crate::routes::accounts::param_missing(parameter)));
+        }
+        Some(serde_json::Value::Object(o)) if o.is_empty() => {
+            return Ok(Err(crate::routes::accounts::param_missing(parameter)));
+        }
+        Some(_) => return Ok(Err(invalid("Discourse::InvalidParameters"))),
+    };
+    if s.get("restrict_admin_email_test_sends_to_self")?.truthy() {
+        let own: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM user_emails WHERE user_id = $1 AND lower(email) = lower($2))",
+        )
+        .bind(guardian.user_id())
+        .bind(&recipient)
+        .fetch_one(&mut *conn)
+        .await?;
+        if !own {
+            let message = state
+                .i18n
+                .t("email_settings.test_email_restricted")
+                .unwrap_or("email_settings.test_email_restricted")
+                .to_string();
+            return Ok(Err(invalid(&message)));
+        }
+    }
+    if !crate::accounts::valid_email(&recipient) {
+        return Ok(Err(invalid("Discourse::InvalidParameters")));
+    }
+    Ok(Ok(recipient))
+}
+
+/// `email_preview`: the parameters checked (each a string, the theme id
+/// maybe a number), the user found, then Email::Preview's own checks.
+async fn email_preview(
+    state: &AppState,
+    conn: &mut sqlx::PgConnection,
+    ctx: &crate::email::sender::Ctx<'_>,
+    p: &serde_json::Map<String, serde_json::Value>,
+    forced_type: Option<&str>,
+) -> Result<Result<crate::email::preview::Preview, Response>, AppError> {
+    use serde_json::Value;
+    let invalid = |message: &str| crate::routes::search::invalid_parameters(state, message);
+    let mut values: Vec<Option<String>> = Vec::new();
+    for key in [
+        "username",
+        "email_type",
+        "locale",
+        "theme_id",
+        "last_seen_at",
+    ] {
+        let value = match (key, p.get(key)) {
+            (_, None | Some(Value::Null)) => None,
+            (_, Some(Value::String(v))) => Some(v.clone()),
+            ("theme_id", Some(Value::Number(n))) if n.is_i64() || n.is_u64() => Some(n.to_string()),
+            _ => return Ok(Err(invalid(key))),
+        };
+        values.push(value);
+    }
+    let [username, email_type, locale, theme_id, last_seen_at] =
+        <[Option<String>; 5]>::try_from(values).expect("five parameters");
+    let Some(username) = username.filter(|u| !crate::ruby::is_blank(u)) else {
+        return Ok(Err(crate::routes::accounts::param_missing("username")));
+    };
+    let user: Option<(i32, Option<String>, bool)> = sqlx::query_as(
+        "SELECT u.id, (SELECT email FROM user_emails e WHERE e.user_id = u.id AND e.primary), \
+                EXISTS (SELECT 1 FROM user_passwords p WHERE p.user_id = u.id) \
+         FROM users u WHERE u.username_lower = lower($1)",
+    )
+    .bind(&username)
+    .fetch_optional(&mut *conn)
+    .await?;
+    let Some((id, email, has_password)) = user else {
+        let message = state
+            .i18n
+            .t("email_settings.invalid_preview_user")
+            .unwrap_or("email_settings.invalid_preview_user")
+            .to_string();
+        return Ok(Err(invalid(&message)));
+    };
+    let user = crate::email::preview::User {
+        id,
+        email: email.unwrap_or_default(),
+        has_password,
+    };
+    let email_type = forced_type.map(str::to_string).or(email_type);
+    Ok(
+        match crate::email::preview::Preview::new(
+            conn,
+            ctx,
+            user,
+            email_type.as_deref(),
+            locale.as_deref(),
+            last_seen_at.as_deref(),
+            theme_id.as_deref(),
+        )
+        .await?
+        {
+            Ok(preview) => Ok(preview),
+            Err(crate::email::preview::Invalid(message)) => Err(invalid(&message)),
+        },
+    )
+}
+
+async fn load_settings(
+    state: &AppState,
+    conn: &mut sqlx::PgConnection,
+) -> Result<crate::site_settings::SiteSettings, AppError> {
+    Ok(crate::site_settings::SiteSettings::load(
+        &mut *conn,
+        &state.site_setting_defs,
+        &state.config.globals,
+    )
+    .await?)
+}
+
+/// GET /admin/email/preview(.json): the chosen message for the user as
+/// Email::Renderer renders it; a page load is the preview page.
+pub async fn preview(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
     headers: HeaderMap,
@@ -184,149 +293,226 @@ pub async fn preview_digest(
             &guardian,
             &headers,
             &uri,
-            crate::admin::email_view::Tab::PreviewDigest,
+            crate::admin::email_view::Tab::Preview,
         )
         .await;
     }
-    let p = params::parse_query(uri.query().unwrap_or(""));
-    let Some(last_seen_at) = required(&p, "last_seen_at") else {
-        return Ok(crate::routes::accounts::param_missing("last_seen_at"));
-    };
-    let Some(username) = required(&p, "username") else {
-        return Ok(crate::routes::accounts::param_missing("username"));
-    };
-    match digest_preview(&state, &last_seen_at, &username).await? {
-        Some(preview) => Ok(axum::Json(preview).into_response()),
-        None => Ok(crate::routes::search::invalid_parameters(
-            &state,
-            "Discourse::InvalidParameters",
-        )),
-    }
+    render_preview(&state, &uri, None).await
 }
 
-/// The preview-digest document for the user (None for no such user).
-pub(crate) async fn digest_preview(
+async fn render_preview(
     state: &AppState,
-    last_seen_at: &str,
-    username: &str,
-) -> Result<Option<serde_json::Value>, AppError> {
+    uri: &Uri,
+    forced_type: Option<&str>,
+) -> Result<Response, AppError> {
+    let p = params::parse_query(uri.query().unwrap_or(""));
     let mut tx = state.pool.begin().await?;
-    let s = crate::site_settings::SiteSettings::load(
-        &mut tx,
-        &state.site_setting_defs,
-        &state.config.globals,
-    )
-    .await?;
-    let Some((user_id, email, at)) = digest_target(&mut tx, last_seen_at, username).await? else {
-        return Ok(None);
-    };
-    let last_seen_at = last_seen_at.to_string();
+    let s = load_settings(state, &mut tx).await?;
     let host = crate::pretty_text::Host::from_state(state);
     let ctx = sender_ctx(state, &host, &s);
-    let built = crate::email::digest::build(
-        &mut tx,
-        &ctx,
-        user_id,
-        &email,
-        &crate::email::digest::Options {
-            since: Some((at, last_seen_at)),
-            skip_unsubscribe_links: false,
-        },
-    )
-    .await?;
-    // Email::Renderer: a message the mailer never built has no parts, so
-    // its (empty) text is cooked into the email layout.
-    let (html_part, text) = match built {
-        Some(built) => (built.html_part, built.message.text),
-        None => (
-            crate::email::notification::layout(
-                &crate::email::notification::email_template(&s)?,
-                "",
-                &s.get("default_locale")?.to_s().replacen('_', "-", 1),
-                "",
-            ),
-            String::new(),
-        ),
+    let preview = match email_preview(state, &mut tx, &ctx, &p, forced_type).await? {
+        Ok(preview) => preview,
+        Err(response) => return Ok(response),
     };
-    let html = crate::email::sender::renderer_html(&ctx, &html_part)?;
-    tx.commit().await?;
-    Ok(Some(json!({
-        "html_content": html,
-        "text_content": unescape_html(&text),
-    })))
+    let doc = preview.render(&mut tx, &ctx).await?;
+    // The preview's writes (none are meant to be kept) roll back.
+    tx.rollback().await?;
+    Ok(axum::Json(doc).into_response())
 }
 
-/// POST /admin/email/send-digest(.json): that digest, without its
-/// unsubscribe links, sent to `email`.
+/// The preview of the viewer's own digest a week back, for the page.
+pub(crate) async fn page_preview(
+    state: &AppState,
+    query: &str,
+    username: &str,
+) -> Result<Result<serde_json::Value, String>, AppError> {
+    let mut p = params::parse_query(query);
+    p.entry("username")
+        .or_insert_with(|| serde_json::Value::String(username.to_string()));
+    let mut tx = state.pool.begin().await?;
+    let s = load_settings(state, &mut tx).await?;
+    let host = crate::pretty_text::Host::from_state(state);
+    let ctx = sender_ctx(state, &host, &s);
+    let preview = match email_preview(state, &mut tx, &ctx, &p, None).await? {
+        Ok(preview) => preview,
+        Err(response) => {
+            let body = axum::body::to_bytes(response.into_body(), usize::MAX)
+                .await
+                .unwrap_or_default();
+            let message = serde_json::from_slice::<serde_json::Value>(&body)
+                .ok()
+                .and_then(|v| v["errors"][0].as_str().map(str::to_string))
+                .unwrap_or_default();
+            return Ok(Err(message));
+        }
+    };
+    let doc = preview.render(&mut tx, &ctx).await?;
+    tx.rollback().await?;
+    Ok(Ok(doc))
+}
+
+/// GET /admin/email/preview-digest(.json): for JSON, the digest preview
+/// (its route carries no AdminConstraint, so others reach the action and
+/// its admin check); a page load moves to /admin/email/preview, query and
+/// all.
+pub async fn preview_digest(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    headers: HeaderMap,
+    uri: Uri,
+) -> Result<Response, AppError> {
+    if html_request(&uri, &headers) {
+        if !guardian.is_admin() {
+            return Ok(crate::routes::topics::not_found_response(&state));
+        }
+        let mut url = format!(
+            "{}/admin/email/preview",
+            state.config.globals.relative_url_root()
+        );
+        if let Some(q) = uri.query().filter(|q| !q.is_empty()) {
+            url.push('?');
+            url.push_str(q);
+        }
+        return Ok((
+            axum::http::StatusCode::MOVED_PERMANENTLY,
+            [(axum::http::header::LOCATION, url)],
+        )
+            .into_response());
+    }
+    if !guardian.is_admin() {
+        return Ok(if guardian.user().is_some() {
+            crate::routes::search::invalid_access(&state)
+        } else {
+            crate::routes::login_required::not_logged_in(&state)
+        });
+    }
+    render_preview(&state, &uri, Some("digest")).await
+}
+
+/// GET /admin/email/preview-types(.json): the message types, the saved
+/// templates and the themes a preview can pick.
+pub async fn preview_types(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    headers: HeaderMap,
+    uri: Uri,
+) -> Result<Response, AppError> {
+    if !guardian.is_admin() {
+        return Ok(crate::routes::topics::not_found_response(&state));
+    }
+    if html_request(&uri, &headers) {
+        return super::email_pages::page(
+            &state,
+            &guardian,
+            &headers,
+            &uri,
+            crate::admin::email_view::Tab::Preview,
+        )
+        .await;
+    }
+    let mut conn = state.pool.acquire().await?;
+    Ok(axum::Json(preview_types_document(&state, &mut conn).await?).into_response())
+}
+
+pub(crate) async fn preview_types_document(
+    state: &AppState,
+    conn: &mut sqlx::PgConnection,
+) -> Result<serde_json::Value, AppError> {
+    Ok(json!({
+        "message_types": crate::email::preview::message_types(&state.i18n),
+        "email_templates": crate::email::preview::email_templates(&state.i18n)?,
+        "branding_themes": crate::email::preview::branding_themes(conn).await?,
+    }))
+}
+
+/// POST /admin/email/send-preview(.json) (and send-digest, a digest):
+/// the preview sent to `email` as an `email_preview`.
+pub async fn send_preview(
+    state: State<AppState>,
+    guardian: AuthGuardian,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    send(state, guardian, headers, uri, body, None).await
+}
+
+/// POST /admin/email/send-digest(.json): send-preview of a digest.
 pub async fn send_digest(
+    state: State<AppState>,
+    guardian: AuthGuardian,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    send(state, guardian, headers, uri, body, Some("digest")).await
+}
+
+async fn send(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
     headers: HeaderMap,
     uri: Uri,
     body: Bytes,
+    forced_type: Option<&str>,
 ) -> Result<Response, AppError> {
     let p = params::parse(uri.query(), &headers, &body);
-    let pairs: Vec<(String, String)> = p
-        .iter()
-        .filter_map(|(k, v)| params::scalar(v).map(|v| (k.clone(), v)))
-        .collect();
-    if !csrf_ok(&state, &headers, &pairs, uri.path(), "POST") {
+    if !csrf_ok(&state, &headers, &post_pairs(&p), uri.path(), "POST") {
         return Ok(bad_csrf());
     }
     if !guardian.is_admin() {
         return Ok(crate::routes::topics::not_found_response(&state));
     }
-    let Some(last_seen_at) = required(&p, "last_seen_at") else {
-        return Ok(crate::routes::accounts::param_missing("last_seen_at"));
-    };
-    let Some(username) = required(&p, "username") else {
-        return Ok(crate::routes::accounts::param_missing("username"));
-    };
-    // A JSON body without `email` is wrapped into params[:email]
-    // (ParamsWrapper, by the controller's name), which passes require.
-    let json_body = headers
-        .get(axum::http::header::CONTENT_TYPE)
-        .and_then(|v| v.to_str().ok())
-        .is_some_and(|v| v.contains("json"));
-    let email = required(&p, "email");
-    if email.is_none() && !json_body {
-        return Ok(crate::routes::accounts::param_missing("email"));
-    }
     let mut tx = state.pool.begin().await?;
-    let s = crate::site_settings::SiteSettings::load(
-        &mut tx,
-        &state.site_setting_defs,
-        &state.config.globals,
-    )
-    .await?;
-    let Some((user_id, _, at)) = digest_target(&mut tx, &last_seen_at, &username).await? else {
-        return Ok(crate::routes::search::invalid_parameters(
-            &state,
-            "Discourse::InvalidParameters",
-        ));
-    };
+    let s = load_settings(&state, &mut tx).await?;
+    let recipient =
+        match test_email_recipient(&state, &mut tx, &s, &guardian, &p, &headers, "email").await? {
+            Ok(r) => r,
+            Err(response) => return Ok(response),
+        };
     let host = crate::pretty_text::Host::from_state(&state);
     let ctx = sender_ctx(&state, &host, &s);
-    let built = crate::email::digest::build(
+    let preview = match email_preview(&state, &mut tx, &ctx, &p, forced_type).await? {
+        Ok(preview) => preview,
+        Err(response) => return Ok(response),
+    };
+    if let Some(limited) =
+        rate_limit_test_send(&state, &guardian, "admin-email-preview-send").await?
+    {
+        return Ok(limited);
+    }
+    let Some(built) = preview.build(&mut tx, &ctx, &recipient).await? else {
+        let message = state
+            .i18n
+            .t("email_settings.preview_empty")
+            .unwrap_or("email_settings.preview_empty")
+            .to_string();
+        return Ok(json_error(&message));
+    };
+    let outcome = crate::email::sender::send_outcome(
         &mut tx,
         &ctx,
-        user_id,
-        email.as_deref().unwrap_or(""),
-        &crate::email::digest::Options {
-            since: Some((at, last_seen_at)),
-            skip_unsubscribe_links: true,
-        },
+        built,
+        "email_preview",
+        None,
+        preview.is_digest(),
     )
     .await?;
-    // Nothing built sends nothing, and still succeeds.
-    if let Some(built) = built {
-        if email.is_none() {
-            return Err(Unsupported("send-digest to the wrapped JSON params").into());
-        }
-        crate::email::sender::send(&mut tx, &ctx, built, "digest", None).await?;
-    }
     tx.commit().await?;
-    Ok(axum::Json(json!({"success": "OK"})).into_response())
+    Ok(match outcome {
+        crate::email::sender::Outcome::Sent => axum::Json(json!({"success": "OK"})).into_response(),
+        crate::email::sender::Outcome::Skipped(reason_type) => json_error(
+            &crate::email_logs::skipped_reason(&state.i18n, reason_type, None, None),
+        ),
+        crate::email::sender::Outcome::Disabled => {
+            let message = state
+                .i18n
+                .t("email_settings.preview_sends_disabled")
+                .unwrap_or("email_settings.preview_sends_disabled")
+                .to_string();
+            json_error(&message)
+        }
+    })
 }
 
 /// A page load rather than the page's script asking for JSON: the
@@ -502,20 +688,30 @@ pub async fn test(
     if !csrf_ok(&state, &headers, &post_pairs(&p), uri.path(), "POST") {
         return Ok(bad_csrf());
     }
-    let Some(address) = required(&p, "email_address") else {
-        return Ok(crate::routes::accounts::param_missing("email_address"));
-    };
     let mut tx = state.pool.begin().await?;
-    let s = crate::site_settings::SiteSettings::load(
+    let s = load_settings(&state, &mut tx).await?;
+    let address = match test_email_recipient(
+        &state,
         &mut tx,
-        &state.site_setting_defs,
-        &state.config.globals,
+        &s,
+        &guardian,
+        &p,
+        &headers,
+        "email_address",
     )
-    .await?;
+    .await?
+    {
+        Ok(address) => address,
+        Err(response) => return Ok(response),
+    };
+    if let Some(limited) = rate_limit_test_send(&state, &guardian, "admin-email-test-send").await? {
+        return Ok(limited);
+    }
     let host = crate::pretty_text::Host::from_state(&state);
     let ctx = sender_ctx(&state, &host, &s);
     let built =
-        crate::email::account::build_template(&ctx, "test_mailer", &address, &[], None).await?;
+        crate::email::account::build_template(&mut tx, &ctx, "test_mailer", &address, &[], None)
+            .await?;
     // Rails answers any error with a 422 and Ruby's message, which only
     // an SMTP server's refusal would give the same: the port's errors
     // stay errors.

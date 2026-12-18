@@ -20,7 +20,7 @@ use crate::site_settings::SiteSettings;
 use crate::{AppError, Unsupported};
 
 /// `Theme.targets`
-pub const TARGETS: [(i32, &str); 10] = [
+pub const TARGETS: [(i32, &str); 11] = [
     (0, "common"),
     (1, "desktop"),
     (2, "mobile"),
@@ -31,10 +31,11 @@ pub const TARGETS: [(i32, &str); 10] = [
     (7, "tests_js"),
     (8, "migrations"),
     (9, "about"),
+    (10, "email"),
 ];
 
 /// `ThemeField.types`
-pub const FIELD_TYPES: [(i32, &str); 7] = [
+pub const FIELD_TYPES: [(i32, &str); 8] = [
     (0, "html"),
     (1, "scss"),
     (2, "theme_upload_var"),
@@ -42,6 +43,7 @@ pub const FIELD_TYPES: [(i32, &str); 7] = [
     (6, "js"),
     (7, "theme_screenshot_upload_var"),
     (8, "json"),
+    (9, "text"),
 ];
 
 /// `SiteSetting.themeable_site_settings`, sorted.
@@ -153,6 +155,11 @@ fn file_path(f: &Field, upload_filename: Option<&str>) -> Option<String> {
         ("js", "extra_js") => Some(format!("javascripts/{name}")),
         ("js", "tests_js") => Some(format!("test/{name}")),
         ("json", "about") if name == "about" => Some("about.json".into()),
+        ("html", "email") if matches!(name, "header" | "footer") => {
+            Some(format!("email/{name}.html"))
+        }
+        ("text", "email") if name == "header_text" => Some("email/header.txt".into()),
+        ("text", "email") if name == "footer_text" => Some("email/footer.txt".into()),
         ("yaml", "settings") if name == "yaml" => Some("settings.yml".into()),
         ("yaml", "translations") => locale_available(name).then(|| format!("locales/{name}.yml")),
         ("theme_upload_var", "common") => {

@@ -75,14 +75,29 @@ pub async fn build_with(
     arg: &str,
     value: &str,
 ) -> Result<Built, AppError> {
+    build_with_previewed(conn, ctx, template, user_id, arg, value, None).await
+}
+
+/// build_with, branded by the theme an admin's email preview picked.
+pub async fn build_with_previewed(
+    conn: &mut PgConnection,
+    ctx: &Ctx<'_>,
+    template: &str,
+    user_id: i32,
+    arg: &str,
+    value: &str,
+    preview_theme_id: Option<i32>,
+) -> Result<Built, AppError> {
     let (to, username) = recipient(conn, ctx, user_id).await?;
     let value = if value.is_empty() { to.as_str() } else { value };
-    build_template(
+    build_template_previewed(
+        conn,
         ctx,
         template,
         &to,
         &[(arg, value), ("recipient_username", &username)],
         Some(user_id),
+        preview_theme_id,
     )
     .await
 }
@@ -98,7 +113,7 @@ pub async fn build_with_args(
     let (to, username) = recipient(conn, ctx, user_id).await?;
     let mut extra = args.to_vec();
     extra.push(("recipient_username", &username));
-    build_template(ctx, template, &to, &extra, Some(user_id)).await
+    build_template(conn, ctx, template, &to, &extra, Some(user_id)).await
 }
 
 /// The user's email and username; a locale of their own is refused.
@@ -126,11 +141,25 @@ async fn recipient(
 /// override: `extra` are the template's own arguments, `user_id` the user
 /// the text is cooked for (Email::Sender's user).
 pub async fn build_template(
+    conn: &mut PgConnection,
     ctx: &Ctx<'_>,
     template: &str,
     to: &str,
     extra: &[(&str, &str)],
     user_id: Option<i32>,
+) -> Result<Built, AppError> {
+    build_template_previewed(conn, ctx, template, to, extra, user_id, None).await
+}
+
+/// build_template branded by a theme the admin's email preview picked.
+pub async fn build_template_previewed(
+    conn: &mut PgConnection,
+    ctx: &Ctx<'_>,
+    template: &str,
+    to: &str,
+    extra: &[(&str, &str)],
+    user_id: Option<i32>,
+    preview_theme_id: Option<i32>,
 ) -> Result<Built, AppError> {
     let s = ctx.settings;
     let default_locale = s.get("default_locale")?.to_s();
@@ -193,10 +222,36 @@ pub async fn build_template(
         t(ctx, &subject_key, &args)?
     };
     let text = t(ctx, &format!("{template}.text_body_template"), &args)?;
+    // MessageBuilder#body: the copy cooked as Markdown has the inviter's
+    // name and the topic title escaped twice (the text keeps them).
+    let escaped: Vec<(&str, String)> = args
+        .iter()
+        .filter(|(k, _)| matches!(*k, "inviter_name" | "topic_title"))
+        .map(|(k, v)| {
+            (
+                *k,
+                super::notification::html_escape(&super::notification::html_escape(v)),
+            )
+        })
+        .collect();
+    let html_source = if escaped.is_empty() {
+        None
+    } else {
+        let mut html_args: Vec<(&str, &str)> =
+            escaped.iter().map(|(k, v)| (*k, v.as_str())).collect();
+        html_args.extend(args.iter().copied());
+        Some(t(
+            ctx,
+            &format!("{template}.text_body_template"),
+            &html_args,
+        )?)
+        .filter(|source| *source != text)
+    };
 
-    // Email::Renderer#html without an HTML part: the text, unescaped and
-    // cooked, in the layout with the preview.
-    let unescaped = html_escape::decode_html_entities(&text).into_owned();
+    // Email::Renderer#html without an HTML part: the text (or its escaped
+    // copy), unescaped and cooked, in the layout with the preview.
+    let unescaped =
+        html_escape::decode_html_entities(html_source.as_deref().unwrap_or(&text)).into_owned();
     let cooked = pretty_text::cook(
         ctx.host,
         &unescaped,
@@ -212,11 +267,21 @@ pub async fn build_template(
         }
         _ => String::new(),
     };
+    let branding = super::theme_renderer::ThemeRenderer::load(
+        &mut *conn,
+        s,
+        &base_url,
+        None,
+        Some(&default_locale),
+        preview_theme_id,
+    )
+    .await?;
     let html_part = layout(
         &super::notification::email_template(s)?,
         &cooked,
         &default_locale.replacen('_', "-", 1),
         &preview_html,
+        &branding,
     );
 
     // header_args: no unsubscribe, post or topic; Reply-To is the From.
@@ -251,6 +316,78 @@ pub async fn build_template(
         },
         html_part,
         view_rendered: false,
+        branding,
+    })
+}
+
+/// `TestMailer.send_template_preview(to, subject:, body:, locale:)`: an
+/// email of the subject and body as given (no template, so no preview
+/// line), the body cooked into the layout.
+pub async fn build_body(
+    conn: &mut PgConnection,
+    ctx: &Ctx<'_>,
+    to: &str,
+    subject: &str,
+    body: &str,
+    preview_theme_id: Option<i32>,
+) -> Result<Built, AppError> {
+    let s = ctx.settings;
+    let default_locale = s.get("default_locale")?.to_s();
+    let base_url = Urls {
+        config: ctx.config,
+        settings: s,
+    }
+    .base_url()?;
+    let unescaped = html_escape::decode_html_entities(body).into_owned();
+    let cooked = pretty_text::cook(ctx.host, &unescaped, &MarkdownOptions::default()).await?;
+    let branding = super::theme_renderer::ThemeRenderer::load(
+        &mut *conn,
+        s,
+        &base_url,
+        None,
+        Some(&default_locale),
+        preview_theme_id,
+    )
+    .await?;
+    let html_part = layout(
+        &super::notification::email_template(s)?,
+        &cooked,
+        &default_locale.replacen('_', "-", 1),
+        "",
+        &branding,
+    );
+    let notification_email = s.get("notification_email")?.to_s();
+    let site_title = s
+        .get("email_site_title")?
+        .presence()
+        .unwrap_or(s.get("title")?.to_s());
+    let cleanup = |name: &str| name.replace([':', '<', '>', ',', '"'], "");
+    let from = format!("\"{}\" <{notification_email}>", cleanup(&site_title));
+    let mut headers = vec![
+        ("To".to_string(), to.to_string()),
+        ("Subject".to_string(), subject.to_string()),
+        ("From".to_string(), from.clone()),
+        ("X-Auto-Response-Suppress".to_string(), "All".to_string()),
+        ("x-ms-reactions".to_string(), "disallow".to_string()),
+        ("Reply-To".to_string(), from),
+    ];
+    for item in s.get("email_custom_headers")?.to_s().split('|') {
+        if let Some((name, value)) = item.split_once(':') {
+            let (name, value) = (name.trim(), value.trim());
+            if !name.is_empty() && !value.is_empty() {
+                headers.push((name.to_string(), value.to_string()));
+            }
+        }
+    }
+    Ok(Built {
+        message: Message {
+            headers,
+            text: body.to_string(),
+            html: None,
+        },
+        html_part,
+        view_rendered: false,
+        branding,
     })
 }
 

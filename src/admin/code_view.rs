@@ -19,7 +19,12 @@ pub fn ace_editor(cx: &AdminCx, content: &str, mode: &str, attrs: &str) -> Strin
 }
 
 /// templates/admin-customize-email-style.gjs with the field's editor.
-pub fn email_style(cx: &AdminCx, doc: &Value, field: &str) -> String {
+pub fn email_style(
+    cx: &AdminCx,
+    doc: &Value,
+    field: &str,
+    default_theme: Option<(i32, &str)>,
+) -> String {
     let style = &doc["email_style"];
     let header = PageHeader {
         crumbs: vec![
@@ -76,8 +81,40 @@ pub fn email_style(cx: &AdminCx, doc: &Value, field: &str) -> String {
         ..Default::default()
     }
     .render();
+    // EmailStylesEditor's notice: the default theme's email header and
+    // footer go in this template's placeholders.
+    let theme_fields = match default_theme {
+        Some((id, name))
+            if field == "html"
+                && id > 0
+                && cx
+                    .settings
+                    .get("enable_email_theme_header_and_footer")
+                    .is_ok_and(|v| v.truthy()) =>
+        {
+            format!(
+                "<div class=\"email-styles-editor__theme-fields alert alert-info\">{}<div class=\"email-styles-editor__theme-fields-copy\"><p>{}</p><p>{}</p><a class=\"email-styles-editor__theme-fields-link\" href=\"{}/admin/customize/themes/{id}\">{}</a></div></div>",
+                crate::topic_list_view::icon("circle-info", None),
+                escape(&t(
+                    cx.i18n,
+                    "admin.customize.email_style.theme_fields_description"
+                )),
+                escape(&t(
+                    cx.i18n,
+                    "admin.customize.email_style.theme_fields_git_guidance"
+                )),
+                cx.base_path,
+                escape(&crate::admin::view::t_with(
+                    cx.i18n,
+                    "admin.customize.email_style.theme_fields_edit",
+                    &[("themeName", name)]
+                ))
+            )
+        }
+        _ => String::new(),
+    };
     format!(
-        "{header}<div class=\"admin-container\"><div>{}<div class=\"admin-footer\"><div class=\"buttons\">{reset}</div></div></div><div class=\"admin-footer\"><div class=\"buttons\">{save}</div></div></div>",
+        "{header}<div class=\"admin-container\"><div class=\"email-styles-editor\">{theme_fields}{}<div class=\"admin-footer\"><div class=\"buttons\">{reset}</div></div></div><div class=\"admin-footer\"><div class=\"buttons\">{save}</div></div></div>",
         ace_editor(cx, value, if field == "css" { "scss" } else { field }, "")
     )
 }
