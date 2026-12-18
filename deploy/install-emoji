@@ -8,8 +8,8 @@ if [ "$#" -ne 1 ] || [ -z "$1" ]; then
   exit 64
 fi
 
-version=1.0.46
-checksum=e986526ec835eb8de1640da6a853767272a3fc15b756666f072ab95103f3c93c
+version=1.0.48
+checksum=43599e626c490eebfb30c0de75604070fdc97beb3edf7e2148b0030c07077708
 public="$1"
 umask 022
 work="$(mktemp -d)"

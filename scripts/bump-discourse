@@ -30,7 +30,8 @@
 #      or upgrading the reference agent is by hand (below).
 #   2. scripts/vendor-discourse at the commit (the emoji gem's dist/ from
 #      the agent when the checkout's bundle lacks that version),
-#      scripts/build-icon-sprite, parity/environment's agent name.
+#      scripts/build-icon-sprite, a build of nix/assets.nix (its pinned
+#      hashes), parity/environment's agent name.
 #   3. scripts/reference-env, scripts/snapshot-dv and --clean,
 #      scripts/reset-reference. A failure here stops the run: everything
 #      after records against that seed.
@@ -280,6 +281,10 @@ fi
 step vendor-discourse "${emoji_env[@]}" scripts/vendor-discourse "$src" "$commit" \
   || die "vendoring failed; nothing after it can run"
 step build-icon-sprite scripts/build-icon-sprite
+# nix/assets.nix pins the images' and the gems' hashes, which a new commit
+# can change: a failure prints the new hash (check the gems' against the
+# commit's Gemfile.lock, and deploy/install-emoji's too).
+step discourse-assets nix build --no-link --print-out-paths .#discourse-assets
 # The comment naming the agent the goldens come from.
 step parity-environment sed -i -E \
   "s/^# [A-Za-z0-9_.-]+, whose database is seed/# $agent, whose database is seed/" parity/environment

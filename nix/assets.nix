@@ -32,7 +32,7 @@ let
   emojisVersion = field "discourse_emojis";
   emojisGem = fetchurl {
     url = "https://rubygems.org/downloads/discourse-emojis-${emojisVersion}.gem";
-    sha256 = "e986526ec835eb8de1640da6a853767272a3fc15b756666f072ab95103f3c93c";
+    sha256 = "43599e626c490eebfb30c0de75604070fdc97beb3edf7e2148b0030c07077708";
   };
 
   # discourse-fonts: src/stylesheet/fonts.rs's VERSION, the font urls'.
@@ -45,7 +45,7 @@ let
     builtins.head m;
   fontsGem = fetchurl {
     url = "https://rubygems.org/downloads/discourse-fonts-${fontsVersion}.gem";
-    sha256 = "78d4ddd671615908303a675427039d8d787c935e6deae184c6e143c18c6e0033";
+    sha256 = "4be0ab6cdb01431c054d44b2c439930490e67f2accadbdaafbc5a2251f7b67b7";
   };
 
   discourse = fetchFromGitHub {
@@ -56,7 +56,7 @@ let
       "public/images"
       "app/assets/images/push-notifications"
     ];
-    hash = "sha256-AdRlEpuRbQK5wNgJAjMsxilCsp2m2ccs/Q3pleu8RHY=";
+    hash = "sha256-Lg9MJ3+eceE4rw9TlQ7KewuQaEHwMEky+DEtQFGhCJM=";
   };
 in
 stdenvNoCC.mkDerivation {
