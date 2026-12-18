@@ -263,8 +263,10 @@ pub async fn index(
     }
     // additional_filters: the JSON's custom filter keys (sliced in the
     // order the filters registered), blank values dropped. Only
-    // discourse-workflows' filters are ported.
+    // discourse-workflows' filters are ported. `sliced` keeps the blanks
+    // for the next page's link.
     let mut additional = Map::new();
+    let mut sliced = Map::new();
     if let Some(filters) = text("additional_filters") {
         let Some(sent) = serde_json::from_str::<Value>(&filters)
             .ok()
@@ -275,14 +277,21 @@ pub async fn index(
         if sent.keys().any(|k| {
             matches!(
                 k.as_str(),
-                "ai_triage_automation_id" | "assigned_to" | "ai_spam_false_negative"
+                "ai_triage_automation_id"
+                    | "assigned_to"
+                    | "ai_spam_false_negative"
+                    | "ai_outcome"
+                    | "ai_reason"
             )
         }) {
             return Err(Unsupported("discourse-ai's and discourse-assign's review filters").into());
         }
         for key in workflows::FILTER_KEYS {
-            if let Some(v) = sent.get(key).filter(|v| !json_blank(v)) {
-                additional.insert(key.into(), v.clone());
+            if let Some(v) = sent.get(key) {
+                sliced.insert(key.into(), v.clone());
+                if !json_blank(v) {
+                    additional.insert(key.into(), v.clone());
+                }
             }
         }
     }
@@ -547,7 +556,7 @@ pub async fn index(
     if offset + PER_PAGE < total {
         meta.insert(
             "load_more_reviewables".into(),
-            json!(load_more_path(ctx, &meta, offset + PER_PAGE)),
+            json!(load_more_path(ctx, &meta, &sliced, offset + PER_PAGE)),
         );
     }
 
@@ -594,9 +603,21 @@ fn json_blank(v: &Value) -> bool {
 }
 
 /// `review_path(filters.merge(offset:))`: the filters that hold a value,
-/// sorted as `to_query` sorts them.
-fn load_more_path(ctx: &Ctx<'_>, meta: &Map<String, Value>, offset: i64) -> String {
+/// sorted as `to_query` sorts them. Sent additional filters (blanks
+/// included) ride along as their `to_json`, not as a hash.
+fn load_more_path(
+    ctx: &Ctx<'_>,
+    meta: &Map<String, Value>,
+    sliced: &Map<String, Value>,
+    offset: i64,
+) -> String {
     let mut pairs: Vec<(String, String)> = vec![("offset".into(), offset.to_string())];
+    if !sliced.is_empty() {
+        pairs.push((
+            "additional_filters".into(),
+            crate::plugins::local_dates::active_support_json(&Value::Object(sliced.clone())),
+        ));
+    }
     for key in [
         "ids",
         "status",
@@ -607,6 +628,9 @@ fn load_more_path(ctx: &Ctx<'_>, meta: &Map<String, Value>, offset: i64) -> Stri
     .into_iter()
     .chain(ECHOED)
     {
+        if key == "additional_filters" && !sliced.is_empty() {
+            continue;
+        }
         match meta.get(key) {
             // A hash's: key[name]=value for each.
             Some(Value::Object(values)) => {

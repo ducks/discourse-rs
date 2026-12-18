@@ -92,3 +92,27 @@ test("a post a watched word held is approved from /review", async ({ page, conte
     .poll(() => sql("SELECT t.title, p.post_number FROM topics t JOIN posts p ON p.topic_id = t.id WHERE t.title = :'p1'", title))
     .toEqual([[title, "1"]]);
 });
+
+// e64fae23784: the Reason filter keeps the score type the URL sent, and
+// its combo box is filterable.
+test("the Reason filter shows the score type sent and filters its rows", async ({ page, context }) => {
+  await login(context, "admin");
+  const spam = sql("SELECT id FROM post_action_types WHERE name_key = 'spam'")[0][0];
+  await page.goto(`/review?score_type=${spam}`);
+  await page.locator(".reviewable-filters .expand-secondary-filters").click();
+  const reason = page.locator(".reviewable-filter", { has: page.locator(".filter-label", { hasText: /^Reason$/ }) });
+  const combo = reason.locator("details.combo-box");
+  await expect(combo.locator("summary")).toHaveAttribute("data-value", spam);
+  await expect(combo.locator(".select-kit-selected-name .name")).toHaveText("Spam");
+
+  await combo.locator("summary").click();
+  const input = combo.locator(".select-kit-filter .filter-input");
+  await expect(input).toBeFocused();
+  await input.fill("spa");
+  const visible = combo.locator(".select-kit-row:not([hidden])");
+  await expect(visible.filter({ hasText: /^Spam$/ })).toHaveCount(1);
+  await expect(visible.filter({ hasText: /^Off-Topic$/ })).toHaveCount(0);
+  await expect(combo.locator(".results-count")).toBeVisible();
+  await input.fill("zzzz-no-such-reason");
+  await expect(combo.locator(".no-content")).toHaveText("No matches found");
+});
