@@ -805,10 +805,11 @@ async fn revise_owner(
     .await?;
     // Only the owner changed: no Topic.reset_highest. post_process_post,
     // alert_users, publish_changes, grant_badge.
+    let rendering_user_id = crate::posting::rendering_user::get(&mut *conn, post.id).await?;
     crate::jobs::enqueue(
         &mut *conn,
         "process_post",
-        json!({"bypass_bump": false, "cooking_options": null, "new_post": false, "post_id": post.id, "skip_pull_hotlinked_images": false, "invalidate_oneboxes": true}),
+        json!({"bypass_bump": false, "cooking_options": null, "rendering_user_id": rendering_user_id, "new_post": false, "post_id": post.id, "skip_pull_hotlinked_images": false, "invalidate_oneboxes": true}),
     )
     .await?;
     if editor_user.id != SYSTEM_USER_ID {

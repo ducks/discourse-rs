@@ -1,5 +1,4 @@
 {
-  "not_yet": "b5731a0dad9 (Discourse): posts carry a rendering_user_id (a post custom field, passed to ProcessPost and bounding cooking) since recurring event successor topics; not ported",
   "user": "user1",
   "setup": [
     "INSERT INTO categories (id, name, name_lower, slug, color, text_color, user_id, position, created_at, updated_at) VALUES (9401, 'Uncategorized', 'uncategorized', 'uncategorized', '0088CC', 'FFFFFF', -1, 0, now(), now())",
