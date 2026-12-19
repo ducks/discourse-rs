@@ -235,7 +235,7 @@ pub async fn show(
         js("privacy"),
     );
     let last_reviewed = reviewed.date().format("%Y-%m-%d").to_string();
-    let html = fragment(&StaticPage {
+    let mut static_page = StaticPage {
         base_path,
         page,
         last_reviewed: &last_reviewed,
@@ -254,7 +254,8 @@ pub async fn show(
             privacy: &labels.4,
             edit_this_page: &edit_this_page,
         },
-    });
+    };
+    let html = fragment(&static_page);
     if xhr {
         return Ok((
             [(
@@ -327,8 +328,22 @@ pub async fn show(
         image,
     );
     crawler.description = description;
-    // templates/faq.gjs and tos.gjs: the above-static and below-static
-    // outlets draw nothing.
+    // StaticPageContent decorates the page's .cooked as a post's: the
+    // hashtags here (posts come decorated from the server), the rest by
+    // cooked.js. Its above-static and below-static outlets draw nothing.
+    let decorated = crate::hashtag_decorator::decorate(
+        &body,
+        &crate::hashtag_decorator::Icons {
+            tag: settings
+                .get("tagging_enabled")?
+                .truthy()
+                .then(|| "tag".to_string()),
+            emojis: settings.emojis().clone(),
+            base_path: base_path.to_string(),
+        },
+    );
+    static_page.body = &decorated;
+    let html = fragment(&static_page);
     let main = format!(
         "<section class=\"container\"><div class=\"contents clearfix body-page\">{html}</div></section>"
     );
