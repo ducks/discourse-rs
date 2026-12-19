@@ -57,6 +57,7 @@ mod finish_installation;
 mod flag_modal_rest;
 mod form_template_pages;
 mod groups_pages;
+mod headless;
 mod html_pages;
 mod html_to_markdown;
 mod i18n_locales;
