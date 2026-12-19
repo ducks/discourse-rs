@@ -302,12 +302,76 @@
         body.removeAttribute("style");
         return;
       }
+      var filterable = details.dataset.filterPlaceholder !== undefined;
       body.innerHTML =
-        '<ul aria-live="polite" class="select-kit-collection" role="menu">' + template.innerHTML + "</ul>";
+        (filterable
+          ? '<div class="select-kit-filter is-expanded"><input autocapitalize="off" autocomplete="off" autocorrect="off" class="filter-input" name="filter-input-search" placeholder="' +
+            escapeHtml(details.dataset.filterPlaceholder) +
+            '" spellcheck="false" tabindex="0" type="search">' +
+            icon("magnifying-glass").replace("svg-icon", "filter-icon svg-icon") +
+            "</div>"
+          : "") +
+        '<ul aria-live="polite" class="select-kit-collection" role="menu">' +
+        template.innerHTML +
+        "</ul>";
       floatBody(details);
+      if (filterable) {
+        body.querySelector(".filter-input").focus();
+      }
     },
     true
   );
+
+  // select-kit's input-utils normalize: lowercased, diacritics dropped.
+  function normalizeFilter(s) {
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "");
+  }
+
+  // A filterable ComboBox's search: rows whose name holds the filter (the
+  // none row stays), then the results count or no-content line.
+  document.addEventListener("input", function (event) {
+    var input = event.target.closest(":is(.admin-contents, .reviewable-filters) details.combo-box .filter-input");
+    if (!input) {
+      return;
+    }
+    var details = input.closest("details.combo-box");
+    var body = details.querySelector(".select-kit-body");
+    var filter = normalizeFilter(input.value);
+    var matches = 0;
+    var shown = 0;
+    body.querySelectorAll(".select-kit-row").forEach(function (row) {
+      var none = row.classList.contains("none");
+      var show = none || !filter || normalizeFilter(row.dataset.name).indexOf(filter) !== -1;
+      row.hidden = !show;
+      if (show) {
+        shown++;
+        if (!none) {
+          matches++;
+        }
+      }
+    });
+    var status = body.querySelector(":scope > .no-content, :scope > .results-count");
+    if (status) {
+      status.remove();
+    }
+    if (!input.value) {
+      return;
+    }
+    var span = document.createElement("span");
+    span.setAttribute("role", "alert");
+    if (matches === 0) {
+      span.className = "no-content";
+      span.textContent = details.dataset.noContent || "";
+    } else {
+      span.className = "results-count";
+      var key = shown === 1 ? "resultsOne" : "resultsOther";
+      span.textContent = (details.dataset[key] || "").split("%{count}").join(String(shown));
+    }
+    body.appendChild(span);
+  });
 
   document.addEventListener("click", function (event) {
     var row = event.target.closest(":is(.admin-contents, .reviewable-filters) details.combo-box .select-kit-row");

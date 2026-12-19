@@ -223,7 +223,8 @@
       from_date: dateValue(".d-date-time-input.from .date-picker"),
       to_date: dateValue(".d-date-time-input.to .date-picker"),
       sort_order: nextOrder,
-      additional_filters: "{}",
+      // No filters are added on this page: null, not "{}".
+      additional_filters: null,
     });
   }
 
