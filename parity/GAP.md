@@ -12,7 +12,7 @@ are in the script's header.
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
 - **Refusals: 1813 distinct `Unsupported` messages** at 2133 sites
   (plus 33 sites with a computed message)
-- Write cases: 3910, 64 not_yet, 298 with ignored fields
+- Write cases: 3910, 44 not_yet, 298 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 938 covered, 381 recordable,
   264 needs-harness, 345 unported (1928 in 93 sections)
@@ -225,10 +225,10 @@ Messages are distinct within an area; the total counts each text once.
 | post_actions | 55 | 0 | 1 | 0 |
 | post_admin | 38 | 0 | 0 | 1 |
 | post_replies | 4 | 0 | 0 | 0 |
-| posts | 227 | 5 | 2 | 0 |
+| posts | 227 | 4 | 2 | 0 |
 | posts_by_number | 4 | 0 | 0 | 0 |
 | presence | 50 | 0 | 0 | 0 |
-| queue | 28 | 15 | 0 | 0 |
+| queue | 28 | 0 | 0 | 0 |
 | rate_limits | 32 | 0 | 1 | 0 |
 | reactions | 56 | 0 | 10 | 7 |
 | readonly | 15 | 0 | 0 | 0 |
@@ -251,7 +251,7 @@ Messages are distinct within an area; the total counts each text once.
 | solved | 45 | 0 | 0 | 3 |
 | static | 11 | 0 | 0 | 0 |
 | stylesheets | 10 | 0 | 1 | 7 |
-| tags | 77 | 3 | 3 | 0 |
+| tags | 77 | 2 | 3 | 0 |
 | theme_html | 1 | 0 | 0 | 1 |
 | themes | 27 | 0 | 0 | 21 |
 | topic_admin | 28 | 0 | 0 | 0 |
@@ -267,10 +267,10 @@ Messages are distinct within an area; the total counts each text once.
 | users | 177 | 0 | 14 | 0 |
 | user_search | 49 | 0 | 0 | 0 |
 | user_status | 40 | 0 | 16 | 3 |
-| watched_words | 59 | 3 | 4 | 0 |
+| watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 2 | 5 | 0 |
-| **All** | **3910** | **64** | **298** | **132** |
+| **All** | **3910** | **44** | **298** | **132** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 

@@ -1,5 +1,4 @@
 {
-  "not_yet": "e64fae23784 (Discourse): a queued post is saved and scored in one transaction, so NotifyReviewable is enqueued once and pending_posts_count is no longer recomputed on enqueue; not ported",
   "user": "user1",
   "setup": [
     "UPDATE category_settings SET reply_posting_review_mode = 3 WHERE category_id = 4",
