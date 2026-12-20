@@ -636,17 +636,32 @@ fn expanded_filters_template(p: &Page) -> String {
                 .collect()
         })
         .unwrap_or_default();
-    // filterScoreType: setupController leaves it unset.
+    // filterScoreType: setupController takes the meta's score_type. The
+    // combo is filterable; admin-ui.js draws its filter from these data
+    // attributes.
+    let score_type = meta_value(p, "score_type");
+    let score_combo = combo(
+        p,
+        "",
+        &score_types,
+        score_type.as_deref(),
+        Some(&t(cx, "review.filters.score_type.all")),
+    )
+    .replacen(
+        "<details class=",
+        &format!(
+            "<details data-filter-placeholder=\"{}\" data-results-one=\"{}\" data-results-other=\"{}\" data-no-content=\"{}\" class=",
+            escape(&t(cx, "select_kit.filter_placeholder")),
+            escape(&t(cx, "select_kit.results_count.one")),
+            escape(&t(cx, "select_kit.results_count.other")),
+            escape(&t(cx, "select_kit.no_content")),
+        ),
+        1,
+    );
     out.push_str(&filter(
         &t(cx, "review.filters.score_type.title"),
         "",
-        &combo(
-            p,
-            "",
-            &score_types,
-            None,
-            Some(&t(cx, "review.filters.score_type.all")),
-        ),
+        &score_combo,
     ));
     let priorities: Vec<(String, String)> = ["any", "low", "medium", "high"]
         .iter()

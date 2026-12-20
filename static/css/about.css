@@ -131,7 +131,7 @@
   font-size: var(--font-0);
 }
 /* faqs.scss:27 */
-.body-page li {
+.body-page li:not(:where(.cooked *)) {
   margin-bottom: 8px;
 }
 /* faqs.scss:31 */
@@ -141,7 +141,6 @@
   overflow: auto;
 }
 /* faqs.scss:37 */
-.body-page ul:not(.nav-pills),
-.body-page ol:not(.nav-pills) {
+.body-page :is(ul, ol):not(.nav-pills, .cooked *) {
   margin-left: 40px;
 }

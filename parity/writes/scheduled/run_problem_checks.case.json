@@ -1,5 +1,4 @@
 {
-  "not_yet": "19bccc61bf8 (Discourse): no stable opt-out admin notice for upcoming changes without a permanent warning; b5847f48434 (Discourse): API keys have source IP allowlists (allowed_ips, default_allowed_ips, ip_access, the api_key_default_allowed_ips_empty problem check); not ported",
   "user": null,
   "setup": [
     "DELETE FROM problem_check_trackers",

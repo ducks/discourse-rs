@@ -163,6 +163,75 @@ pub async fn initiate(
     Ok(nonce)
 }
 
+/// `start!` for an action with a `challenge_scope`: the challenge staged
+/// with the action's class name and scope, which `complete_action`
+/// checks; its nonce.
+pub async fn initiate_action(
+    conn: &mut PgConnection,
+    session_id: &str,
+    required: Required<'_>,
+    action: &str,
+    scope: &str,
+) -> Result<String, sqlx::Error> {
+    let nonce = initiate(&mut *conn, session_id, required).await?;
+    let stored = crate::session::server::get(&mut *conn, session_id, CHALLENGE_KEY).await?;
+    if let Some(Value::String(text)) = stored
+        && let Ok(Value::Object(mut challenge)) = serde_json::from_str::<Value>(&text)
+    {
+        challenge.insert("action".into(), json!(action));
+        challenge.insert("scope".into(), json!(scope));
+        store(&mut *conn, session_id, &challenge).await?;
+    }
+    Ok(nonce)
+}
+
+/// `run!` with a nonce, through `complete!`: the challenge of this
+/// action and scope for the current user, completed, taken out of the
+/// session; its callback params.
+pub async fn complete_action(
+    conn: &mut PgConnection,
+    session_id: &str,
+    nonce: &str,
+    current_user_id: i32,
+    action: &str,
+    scope: &str,
+) -> Result<Result<Map<String, Value>, BadChallenge>, AppError> {
+    let challenge = match find(&mut *conn, session_id, nonce, Some(current_user_id)).await? {
+        Ok(c) => c,
+        Err(bad) => return Ok(Err(bad)),
+    };
+    if challenge.get("action").and_then(Value::as_str) != Some(action)
+        || challenge.get("scope").and_then(Value::as_str) != Some(scope)
+    {
+        return Ok(Err(BadChallenge::not_found()));
+    }
+    if challenge.get("successful") != Some(&Value::Bool(true)) {
+        return Ok(Err(BadChallenge {
+            key: "second_factor_auth.challenge_not_completed",
+            status: StatusCode::UNAUTHORIZED,
+        }));
+    }
+    delete(&mut *conn, session_id).await?;
+    Ok(Ok(match challenge.get("callback_params") {
+        Some(Value::Object(p)) => p.clone(),
+        _ => Map::new(),
+    }))
+}
+
+/// Whether the user has a second factor the default AuthManager allows
+/// (else `no_second_factors_enabled!`).
+pub async fn any_method(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    user_id: i32,
+) -> Result<bool, AppError> {
+    let mut any = false;
+    for method in DEFAULT_ALLOWED_METHODS {
+        any |= valid_method_for_user(&mut *conn, settings, user_id, method).await?;
+    }
+    Ok(any)
+}
+
 /// `SecondFactor::Actions::Login`'s class name, kept as the challenge's
 /// action.
 const LOGIN_ACTION: &str = "SecondFactor::Actions::Login";

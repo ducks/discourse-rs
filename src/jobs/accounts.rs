@@ -236,7 +236,7 @@ pub async fn clean_up_api_keys_max_life(state: &AppState) -> Result<(), AppError
     );
     let ids: Vec<i32> = sqlx::query_scalar(
         "SELECT id FROM api_keys WHERE revoked_at IS NULL \
-           AND created_at < now() - make_interval(days => $1) ORDER BY id",
+           AND (expires_at IS NULL OR expires_at > now()) AND created_at < now() - make_interval(days => $1) ORDER BY id",
     )
     .bind(days as i32)
     .fetch_all(&state.pool)
@@ -259,6 +259,7 @@ pub async fn clean_up_unused_api_keys(state: &AppState) -> Result<(), AppError> 
     let context = t_count(state, "staff_action_logs.api_key.automatic_revoked", days);
     let ids: Vec<i32> = sqlx::query_scalar(
         "SELECT id FROM api_keys WHERE revoked_at IS NULL \
+           AND (expires_at IS NULL OR expires_at > now()) \
            AND GREATEST(last_used_at, created_at, updated_at, $2::timestamp) \
                  < now() - make_interval(days => $1) \
          ORDER BY id",

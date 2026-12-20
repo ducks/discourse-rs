@@ -182,6 +182,12 @@
             params[k] = response.callback_params[k];
           });
           return request(response.callback_method, response.callback_path, params).then(function (callback) {
+            if (callback.generated_api_key) {
+              // A confirmed API key is only in this response: shown here
+              // once, kept out of the URL and browser storage.
+              showGeneratedKey(callback.generated_api_key, response.redirect_url);
+              return;
+            }
             message = { text: S.redirect_after_success, error: false };
             render();
             window.location.href = callback.redirect_url || response.redirect_url || data.base_path + "/";
@@ -192,6 +198,26 @@
           message = { text: err.message, error: true };
           render();
         });
+    }
+    // GeneratedApiKey: the key with its copy button and the way on.
+    function showGeneratedKey(key, destination) {
+      root.innerHTML =
+        '<div class="container"><div class="generated-api-key-container"><div class="alert alert-warning"><span>' +
+        escape(S.api_key_not_shown_again) +
+        '</span></div><div class="generated-api-key__key-row"><code class="generated-api-key">' +
+        escape(key) +
+        '</code><button class="btn btn-default generated-api-key__copy-btn" type="button"><span class="d-button-label">' +
+        escape(S.api_key_copy) +
+        '</span></button></div><a class="btn btn-default continue" href="' +
+        escape(destination || data.base_path + "/admin/api/keys") +
+        '"><span class="d-button-label">' +
+        escape(S.api_key_continue) +
+        "</span></a></div></div>";
+      root.querySelector(".generated-api-key__copy-btn").addEventListener("click", function () {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(key);
+        }
+      });
     }
     function toBuffer(s) {
       return Uint8Array.from(s, function (c) { return c.charCodeAt(0); });

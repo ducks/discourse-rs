@@ -505,10 +505,14 @@ pub(crate) async fn create_bot(
             super::api_keys::insert(
                 &mut tx,
                 actor,
-                Some(user_id),
-                Some(&description),
-                mode,
-                &scopes,
+                &super::api_keys::NewKey {
+                    user_id: Some(user_id),
+                    description: Some(description),
+                    mode,
+                    expires_at: None,
+                    acl: None,
+                    scopes,
+                },
             )
             .await?,
         ),
