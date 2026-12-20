@@ -488,6 +488,10 @@ if cases.any? { |c| c["remote"] }
         # A target given without a query answers whatever query is sent
         # (a date the request computes).
         page = REMOTE[target] || REMOTE[target.to_s.split("?", 2).first] || {}
+        # A page's `streamed` answer, for a request whose JSON body asks to
+        # stream: an LLM provider's stub answers the whole and the streamed
+        # completion at one URL.
+        page = page["streamed"] if page["streamed"] && rest.include?('"stream":true')
         body = page["body"].to_s
         s.write "HTTP/1.1 #{page["status"] || 404} X\r\nConnection: close\r\nContent-Length: #{body.bytesize}\r\n"
         (page["headers"] || {}).each { |k, v| s.write "#{k}: #{v}\r\n" }

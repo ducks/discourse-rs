@@ -1,0 +1,38 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "ai_default_llm_model": "900",
+    "ai_helper_enabled": true
+  },
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_default_llm_model.json",
+      "params": {
+        "ai_default_llm_model": ""
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_spam_detection_enabled.json",
+      "params": {
+        "ai_spam_detection_enabled": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_discover_enabled.json",
+      "params": {
+        "ai_discover_enabled": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_summaries_for_crawlers.json",
+      "params": {
+        "ai_summaries_for_crawlers": "true"
+      }
+    }
+  ]
+}

@@ -292,6 +292,17 @@ pub enum Posted {
     Failed(String),
 }
 
+/// What `Fetcher::http_client` made of a URL.
+pub enum HttpClient {
+    Ready(reqwest::Client),
+    /// Not an absolute http(s) URL.
+    BadUri,
+    /// SSRFDetector::DisallowedIpError
+    Disallowed,
+    /// SSRFDetector::LookupFailedError
+    LookupFailed,
+}
+
 /// The host and port of an absolute http(s) URL.
 fn post_target(url: &str) -> Option<(String, u16)> {
     let parsed = reqwest::Url::parse(url).ok()?;
@@ -440,6 +451,36 @@ impl Fetcher<'_> {
         } else {
             Lookup::Allowed(allowed)
         })
+    }
+
+    /// `FinalDestination::HTTP.start(host, port, ...)`: a client that
+    /// connects only to the addresses the SSRF check allows for the URL's
+    /// host, follows no redirects, gives up connecting after `OPEN_TIMEOUT`
+    /// (5 seconds), waiting on a read after `read_timeout` and on the
+    /// whole exchange after `total_timeout`.
+    pub async fn http_client(
+        &self,
+        url: &str,
+        read_timeout: Duration,
+        total_timeout: Duration,
+    ) -> Result<HttpClient, AppError> {
+        let Some((host, port)) = post_target(url) else {
+            return Ok(HttpClient::BadUri);
+        };
+        let addrs = match self.lookup_and_filter_ips(&host).await? {
+            Lookup::Allowed(addrs) => addrs,
+            Lookup::Disallowed => return Ok(HttpClient::Disallowed),
+            Lookup::Failed => return Ok(HttpClient::LookupFailed),
+        };
+        let addrs: Vec<SocketAddr> = addrs.iter().map(|ip| SocketAddr::new(*ip, port)).collect();
+        let client = reqwest::Client::builder()
+            .redirect(reqwest::redirect::Policy::none())
+            .connect_timeout(Duration::from_secs(5))
+            .read_timeout(read_timeout)
+            .timeout(total_timeout)
+            .resolve_to_addrs(&host, &addrs)
+            .build()?;
+        Ok(HttpClient::Ready(client))
     }
 
     /// A POST through `FinalDestination::FaradayAdapter` (WebHookEmitter):

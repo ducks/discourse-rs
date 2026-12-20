@@ -34,6 +34,8 @@ html-escape = "0.2"
 html5ever = "0.29"
 markup5ever_rcdom = "0.5.0-unofficial"
 fancy-regex = "0.14"
+# discourse-ai's OpenAiTokenizer: o200k_base, as tiktoken_ruby wraps it.
+tiktoken-rs = "0.9"
 markdown-it = { version = "0.6", default-features = false }
 mdurl = "0.3"
 md5 = "0.7"

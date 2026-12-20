@@ -1,0 +1,321 @@
+{
+  "name": "test_open_ai",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gpt-5-mini",
+          "provider": "open_ai",
+          "url": "http://fixtures.localhost:8099/v1/chat/completions",
+          "api_key": "sk-test",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 16000,
+          "max_output_tokens": 2000,
+          "provider_params": {
+            "organization": "Discourse",
+            "reasoning_effort": "minimal",
+            "service_tier": "flex"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gpt-4.1",
+          "provider": "open_ai",
+          "url": "http://fixtures.localhost:8099/v1/chat/completions",
+          "api_key": "sk-test",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 16000
+        }
+      }
+    }
+  ],
+  "started_at": "2026-12-20T04:02:25.89992",
+  "transaction_started_at": "2026-12-20T04:02:24.986655",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": true
+      }
+    }
+  ],
+  "changes": {
+    "ai_api_audit_logs": {
+      "inserted": [
+        {
+          "id": 1,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-20T04:02:25.914255",
+          "updated_at": "2026-12-20T04:02:25.935807",
+          "provider_id": 1,
+          "stop_reason": "stop",
+          "feature_name": "llm_validator",
+          "duration_msecs": 21,
+          "estimated_cost": null,
+          "language_model": "gpt-5-mini",
+          "request_tokens": 20,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 30,
+          "completion_state": 1,
+          "reasoning_tokens": 22,
+          "request_attempts": null,
+          "cache_read_tokens": 4,
+          "cache_write_tokens": 0,
+          "raw_request_payload": "{\"model\":\"gpt-5-mini\",\"max_completion_tokens\":2000,\"messages\":[{\"role\":\"developer\",\"content\":\"You are a helpful bot\"},{\"role\":\"user\",\"content\":\"How much is 1 + 1?\"}],\"reasoning_effort\":\"low\",\"service_tier\":\"flex\"}",
+          "raw_response_payload": "{\"id\":\"chatcmpl-1\",\"object\":\"chat.completion\",\"created\":1700000000,\"model\":\"gpt-5-mini\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"1 + 1 = 2\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":24,\"completion_tokens\":30,\"total_tokens\":54,\"prompt_tokens_details\":{\"cached_tokens\":4},\"completion_tokens_details\":{\"reasoning_tokens\":22}}}",
+          "time_to_first_token_msecs": 21
+        },
+        {
+          "id": 2,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-20T04:02:25.946894",
+          "updated_at": "2026-12-20T04:02:25.973381",
+          "provider_id": 1,
+          "stop_reason": "stop",
+          "feature_name": "llm_validator",
+          "duration_msecs": 26,
+          "estimated_cost": null,
+          "language_model": "gpt-5-mini",
+          "request_tokens": 24,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 9,
+          "completion_state": 1,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "raw_request_payload": "{\"model\":\"gpt-5-mini\",\"max_completion_tokens\":2000,\"messages\":[{\"role\":\"developer\",\"content\":\"You are a helpful bot\"},{\"role\":\"user\",\"content\":\"How much is 1 + 1?\"}],\"reasoning_effort\":\"low\",\"service_tier\":\"flex\",\"stream\":true,\"stream_options\":{\"include_usage\":true}}",
+          "raw_response_payload": "data: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1 + 1\"}}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" = 2\"}}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[],\"usage\":{\"prompt_tokens\":24,\"completion_tokens\":9,\"total_tokens\":33}}\n\ndata: [DONE]",
+          "time_to_first_token_msecs": 26
+        },
+        {
+          "id": 3,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-20T04:02:26.001343",
+          "updated_at": "2026-12-20T04:02:26.016167",
+          "provider_id": 1,
+          "stop_reason": "stop",
+          "feature_name": "llm_validator",
+          "duration_msecs": 14,
+          "estimated_cost": null,
+          "language_model": "gpt-4.1",
+          "request_tokens": 20,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 30,
+          "completion_state": 1,
+          "reasoning_tokens": 22,
+          "request_attempts": null,
+          "cache_read_tokens": 4,
+          "cache_write_tokens": 0,
+          "raw_request_payload": "{\"model\":\"gpt-4.1\",\"top_p\":0.9,\"messages\":[{\"role\":\"system\",\"content\":\"You are a helpful bot\"},{\"role\":\"user\",\"content\":\"How much is 1 + 1?\"}]}",
+          "raw_response_payload": "{\"id\":\"chatcmpl-1\",\"object\":\"chat.completion\",\"created\":1700000000,\"model\":\"gpt-5-mini\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"1 + 1 = 2\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":24,\"completion_tokens\":30,\"total_tokens\":54,\"prompt_tokens_details\":{\"cached_tokens\":4},\"completion_tokens_details\":{\"reasoning_tokens\":22}}}",
+          "time_to_first_token_msecs": 15
+        },
+        {
+          "id": 4,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-20T04:02:26.030242",
+          "updated_at": "2026-12-20T04:02:26.066902",
+          "provider_id": 1,
+          "stop_reason": "stop",
+          "feature_name": "llm_validator",
+          "duration_msecs": 36,
+          "estimated_cost": null,
+          "language_model": "gpt-4.1",
+          "request_tokens": 24,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 9,
+          "completion_state": 1,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "raw_request_payload": "{\"model\":\"gpt-4.1\",\"top_p\":0.9,\"messages\":[{\"role\":\"system\",\"content\":\"You are a helpful bot\"},{\"role\":\"user\",\"content\":\"How much is 1 + 1?\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}",
+          "raw_response_payload": "data: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1 + 1\"}}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" = 2\"}}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[],\"usage\":{\"prompt_tokens\":24,\"completion_tokens\":9,\"total_tokens\":33}}\n\ndata: [DONE]",
+          "time_to_first_token_msecs": 36
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "ai_api_request_stats": {
+      "inserted": [
+        {
+          "id": 1,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-20T04:02:25.914255",
+          "updated_at": "2026-12-20T04:02:25.939838",
+          "bucket_date": "2026-12-20T04:02:25.914255",
+          "provider_id": 1,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "gpt-5-mini",
+          "request_tokens": 20,
+          "response_tokens": 30,
+          "cache_read_tokens": 4,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 2,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-20T04:02:25.946894",
+          "updated_at": "2026-12-20T04:02:25.978133",
+          "bucket_date": "2026-12-20T04:02:25.946894",
+          "provider_id": 1,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "gpt-5-mini",
+          "request_tokens": 24,
+          "response_tokens": 9,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 3,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-20T04:02:26.001343",
+          "updated_at": "2026-12-20T04:02:26.021138",
+          "bucket_date": "2026-12-20T04:02:26.001343",
+          "provider_id": 1,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "gpt-4.1",
+          "request_tokens": 20,
+          "response_tokens": 30,
+          "cache_read_tokens": 4,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 4,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-20T04:02:26.030242",
+          "updated_at": "2026-12-20T04:02:26.071095",
+          "bucket_date": "2026-12-20T04:02:26.030242",
+          "provider_id": 1,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "gpt-4.1",
+          "request_tokens": 24,
+          "response_tokens": 9,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "CoS0FTmoo3e4bFljieutlYciD/Q=",
+            "created_at": "2026-12-20T04:02:25.331635",
+            "rotated_at": "2026-12-20T04:02:25.330506",
+            "updated_at": "2026-12-20T04:02:25.331635",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "CoS0FTmoo3e4bFljieutlYciD/Q=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-20T04:02:25.906837",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "CoS0FTmoo3e4bFljieutlYciD/Q=",
+            "created_at": "2026-12-20T04:02:25.331635",
+            "rotated_at": "2026-12-20T04:02:25.330506",
+            "updated_at": "2026-12-20T04:02:25.331635",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "CoS0FTmoo3e4bFljieutlYciD/Q=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "ai_api_audit_logs": 1,
+    "ai_api_request_stats": 1
+  },
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost",
+    "ai_llm_temperature_top_p_enabled": true
+  },
+  "remote": {
+    "/v1/chat/completions": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"id\":\"chatcmpl-1\",\"object\":\"chat.completion\",\"created\":1700000000,\"model\":\"gpt-5-mini\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"1 + 1 = 2\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":24,\"completion_tokens\":30,\"total_tokens\":54,\"prompt_tokens_details\":{\"cached_tokens\":4},\"completion_tokens_details\":{\"reasoning_tokens\":22}}}",
+      "streamed": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/event-stream"
+        },
+        "body": "data: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1 + 1\"}}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" = 2\"}}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[],\"usage\":{\"prompt_tokens\":24,\"completion_tokens\":9,\"total_tokens\":33}}\n\ndata: [DONE]"
+      }
+    }
+  },
+  "recorded_from": {
+    "case": "e499f5a36dcd78ee3a18299ef930a94e193b92bf3c691e692672eb9d2b51d727",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

@@ -5,25 +5,58 @@
 //! Endpoint and dialect pick themselves from the model the way Rails'
 //! `endpoint_for` and `dialect_for` do, in their order, so a model is
 //! known (or UNKNOWN_MODEL) exactly as in Rails. Ported so far: Rails' own
-//! Fake endpoint, which never leaves the process (what tests and
-//! recordings use). A completion through any provider's endpoint is
-//! refused until its endpoint is ported (OpenAI's and Anthropic's next,
-//! ROADMAP item 202).
+//! Fake endpoint, which never leaves the process, and the OpenAI (Chat
+//! Completions: open_ai, azure, groq) and Anthropic endpoints with their
+//! ChatGpt and Claude dialects. A completion through any other provider's
+//! endpoint is refused (ROADMAP item 202a3).
 
+pub mod anthropic_message_processor;
 pub mod dialects;
 pub mod endpoints;
+pub mod json_stream_decoder;
+pub mod open_ai_message_processor;
+pub mod partials;
 pub mod prompt;
+pub mod thinking_config;
+pub mod tool_arguments;
 
 use std::sync::LazyLock;
 
-use serde_json::Value;
+use serde_json::{Value, json};
+use sqlx::PgPool;
 
-use crate::config::RailsEnv;
+use crate::config::{Config, RailsEnv};
+use crate::i18n::I18n;
+use crate::site_settings::SiteSettings;
 use crate::{AppError, Unsupported};
 
+pub use partials::{Output, Partial};
 pub use prompt::Prompt;
 
 use super::llm_model::LlmModel;
+use super::tokenizer::Tokenizer;
+
+/// What a completion needs of the site: its database (the audit logs,
+/// quotas and credits are written as the call goes, not in a request's
+/// transaction), configuration and settings.
+pub struct Cx<'a> {
+    pub pool: &'a PgPool,
+    pub config: &'a Config,
+    pub settings: &'a SiteSettings,
+    pub i18n: &'a I18n,
+}
+
+/// `Llm#generate`'s options, those ported.
+#[derive(Debug, Clone, Default)]
+pub struct GenerateOptions<'a> {
+    /// `user:`, its id (the system user's is -1).
+    pub user_id: Option<i64>,
+    pub feature_name: Option<&'a str>,
+    pub temperature: Option<f64>,
+    pub top_p: Option<f64>,
+    pub max_tokens: Option<i64>,
+    pub stop_sequences: Option<Vec<String>>,
+}
 
 /// `Endpoints::Base::CompletionFailed`: the provider refused or failed,
 /// with the message an admin sees.
@@ -185,20 +218,101 @@ impl<'a> Llm<'a> {
         })
     }
 
-    /// `Llm#generate`: the prompt's completion as text, streamed to
-    /// `partial` as it arrives when one is given (Rails' block). A provider
-    /// failure is the inner error, as Rails raises CompletionFailed. The
-    /// model params (temperature, top_p, max_tokens, the feature's name)
-    /// arrive with the provider endpoints that send them.
+    /// `Llm#generate`: the prompt's completion, streamed to `partial` as it
+    /// arrives when one is given (Rails' block). A provider failure is the
+    /// inner error, as Rails raises CompletionFailed; an exceeded quota or
+    /// credit limit is an outer one, as Rails leaves those to the caller.
     pub async fn generate(
         &self,
-        _prompt: &Prompt,
-        partial: Option<&mut (dyn FnMut(&str) + Send)>,
-    ) -> Result<Result<String, CompletionFailed>, AppError> {
-        match self.endpoint {
-            EndpointKind::Fake => Ok(Ok(endpoints::fake::perform_completion(partial))),
-            _ => Err(Unsupported("completions through a provider's endpoint").into()),
+        cx: &Cx<'_>,
+        prompt: &Prompt,
+        opts: &GenerateOptions<'_>,
+        partial: Option<endpoints::base::PartialFn<'_>>,
+    ) -> Result<Result<Output, CompletionFailed>, AppError> {
+        let mut params = endpoints::Params::new();
+        if let Some(max_tokens) = opts.max_tokens {
+            params.insert("max_tokens".into(), json!(max_tokens));
         }
+        if let Some(stop) = &opts.stop_sequences {
+            params.insert("stop_sequences".into(), json!(stop));
+        }
+        params.insert("max_tokens_is_total".into(), json!(false));
+        if cx
+            .settings
+            .get("ai_llm_temperature_top_p_enabled")?
+            .truthy()
+        {
+            if let Some(t) = opts.temperature {
+                params.insert("temperature".into(), json!(t));
+            }
+            if let Some(p) = opts.top_p {
+                params.insert("top_p".into(), json!(p));
+            }
+        }
+        match (self.endpoint, self.dialect) {
+            (EndpointKind::Fake, _) => {
+                return Ok(Ok(endpoints::fake::perform_completion(partial)));
+            }
+            (EndpointKind::OpenAi, dialects::DialectKind::ChatGpt)
+            | (EndpointKind::Anthropic, dialects::DialectKind::Claude) => {}
+            _ => {
+                return Err(Unsupported(
+                    "completions through providers other than OpenAI and Anthropic",
+                )
+                .into());
+            }
+        }
+        let tokenizer = Tokenizer::for_class(&self.model.tokenizer)?;
+        let (custom, api_key) = {
+            let mut conn = cx.pool.acquire().await?;
+            let mut custom = serde_json::Map::new();
+            for key in endpoints::CUSTOM_PARAMS {
+                if let Some(v) = self
+                    .model
+                    .lookup_custom_param(&mut conn, cx.settings, key)
+                    .await?
+                {
+                    custom.insert(key.to_string(), v);
+                }
+            }
+            (
+                endpoints::CustomParams(custom),
+                self.model.resolved_api_key(&mut conn).await?,
+            )
+        };
+        let mut provider: Box<dyn endpoints::Provider + '_> = match self.endpoint {
+            EndpointKind::OpenAi => Box::new(endpoints::open_ai::OpenAi::new(
+                self.model, &custom, api_key, tokenizer,
+            )),
+            _ => Box::new(endpoints::anthropic::Anthropic::new(
+                self.model, &custom, api_key, tokenizer, false,
+            )),
+        };
+        let params = provider.prepare_model_params(&params);
+        let dialect = dialects::Dialect {
+            kind: self.dialect,
+            prompt,
+            model: self.model,
+            opts: &params,
+            tokenizer,
+            strict: cx.settings.get("ai_strict_token_counting")?.truthy(),
+            disable_native_tools: custom.truthy("disable_native_tools"),
+        };
+        let call = endpoints::base::Call {
+            cx,
+            model: self.model,
+            user_id: opts.user_id,
+            feature_name: opts.feature_name,
+            tokenizer,
+        };
+        endpoints::base::perform_completion(
+            &call,
+            provider.as_mut(),
+            &dialect,
+            params.clone(),
+            partial,
+        )
+        .await
     }
 }
 

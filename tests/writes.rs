@@ -1847,9 +1847,17 @@ async fn answer_remote(
     let method = line.next().unwrap_or("");
     let target = line.next().unwrap_or("");
     // A target given without a query answers whatever query is sent.
-    let page = pages
+    let mut page = pages
         .get(target)
         .or_else(|| pages.get(target.split('?').next().unwrap_or(target)));
+    // A page's `streamed` answer, for a request whose JSON body asks to
+    // stream: an LLM provider's stub answers the whole and the streamed
+    // completion at one URL.
+    if let Some(streamed) = page.and_then(|p| p.get("streamed"))
+        && request[end.min(request.len())..].contains("\"stream\":true")
+    {
+        page = Some(streamed);
+    }
     let status = page.and_then(|p| p["status"].as_u64()).unwrap_or(404);
     let body: Vec<u8> = match page.map(|p| &p["body"]) {
         Some(Value::String(s)) => s.as_bytes().to_vec(),

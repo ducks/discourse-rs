@@ -1,0 +1,85 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost"
+  },
+  "remote": {
+    "/azure/chat/completions": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"The answer is 2.\"},\"finish_reason\":\"stop\"}]}",
+      "streamed": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/event-stream"
+        },
+        "body": "data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"The answer\"}}]}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\" is 2.\"},\"finish_reason\":\"length\"}]}\n\ndata: [DONE]"
+      }
+    },
+    "/claude/messages": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"content\":[{\"type\":\"text\",\"text\":\"The answer is 2.\"}],\"stop_reason\":\"end_turn\"}",
+      "streamed": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/event-stream"
+        },
+        "body": "data: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"The answer\"}}\n\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" is 2.\"}}\n\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"}}\n\ndata: {\"type\":\"message_stop\"}"
+      }
+    }
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gpt-4o",
+          "provider": "azure",
+          "url": "http://fixtures.localhost:8099/azure/chat/completions",
+          "api_key": "az-key",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 16000
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "claude-3-haiku",
+          "provider": "anthropic",
+          "url": "http://fixtures.localhost:8099/claude/messages",
+          "api_key": "sk-ant",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "max_prompt_tokens": 200000
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gpt-4o",
+          "provider": "open_ai",
+          "url": "http://fixtures.localhost:8099/azure/chat/completions",
+          "api_key": "sk-test",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "max_prompt_tokens": 16000
+        }
+      }
+    }
+  ],
+  "ignore": [
+    "/changes/ai_api_audit_logs/inserted/*/duration_msecs",
+    "/changes/ai_api_audit_logs/inserted/*/time_to_first_token_msecs"
+  ]
+}
