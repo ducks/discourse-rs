@@ -1,0 +1,185 @@
+//! `AiApiAuditLog` (app/models/ai_api_audit_log.rb), the row every call to
+//! a provider leaves, and `AiApiRequestStat.record_from_audit_log`
+//! (app/models/ai_api_request_stat.rb), the usage stat made from it.
+
+use chrono::NaiveDateTime;
+use serde_json::Value;
+use sqlx::PgConnection;
+
+use super::llm_model::LlmModel;
+use crate::AppError;
+
+/// `AiApiAuditLog::Provider`
+pub mod provider {
+    pub const OPEN_AI: i32 = 1;
+    pub const ANTHROPIC: i32 = 2;
+}
+
+/// `AiApiAuditLog::CompletionState`
+pub mod completion_state {
+    pub const COMPLETE: i32 = 1;
+    pub const TRUNCATED: i32 = 2;
+    pub const EMPTY: i32 = 3;
+}
+
+/// An audit log being written (`AiApiAuditLog.new`, filled in as the call
+/// goes).
+#[derive(Debug, Clone, Default)]
+pub struct AuditLog {
+    pub provider_id: i32,
+    pub user_id: Option<i64>,
+    pub raw_request_payload: String,
+    pub raw_response_payload: String,
+    pub request_tokens: Option<i64>,
+    pub response_tokens: Option<i64>,
+    pub cache_read_tokens: Option<i64>,
+    pub cache_write_tokens: Option<i64>,
+    pub reasoning_tokens: Option<i64>,
+    pub feature_name: Option<String>,
+    pub llm_id: Option<i64>,
+    pub language_model: String,
+    pub response_status: Option<i32>,
+    pub request_attempts: Option<Value>,
+    pub completion_state: Option<i32>,
+    pub stop_reason: Option<String>,
+    /// `estimated_cost`, as the decimal's text.
+    pub estimated_cost: Option<String>,
+    pub created_at: Option<NaiveDateTime>,
+    pub updated_at: Option<NaiveDateTime>,
+    pub duration_msecs: Option<i64>,
+    pub time_to_first_token_msecs: Option<i64>,
+}
+
+/// `llm_model.estimated_cost_for_tokens(...)`: the cost of the tokens at
+/// the model's per-million prices, as BigDecimal sums it, or nil when the
+/// model has no costs configured (`costs_configured?`).
+pub async fn estimated_cost(
+    conn: &mut PgConnection,
+    model: &LlmModel,
+    request_tokens: Option<i64>,
+    response_tokens: Option<i64>,
+    cache_read_tokens: Option<i64>,
+    cache_write_tokens: Option<i64>,
+) -> Result<Option<String>, AppError> {
+    let configured = model.input_cost.is_some()
+        || model.output_cost.is_some()
+        || model.cached_input_cost.is_some()
+        || model.cache_write_cost.unwrap_or(0.0) != 0.0;
+    if !configured {
+        return Ok(None);
+    }
+    // `BigDecimal((cost || 0).to_s)`: the float as Ruby prints it.
+    let cost = |c: Option<f64>| super::float_to_s(c.unwrap_or(0.0));
+    let sum: String = sqlx::query_scalar(
+        "SELECT (($1::numeric * $2::numeric) / 1000000 + ($3::numeric * $4::numeric) / 1000000 \
+               + ($5::numeric * $6::numeric) / 1000000 + ($7::numeric * $8::numeric) / 1000000)::text",
+    )
+    .bind(request_tokens.unwrap_or(0).to_string())
+    .bind(cost(model.input_cost))
+    .bind(response_tokens.unwrap_or(0).to_string())
+    .bind(cost(model.output_cost))
+    .bind(cache_read_tokens.unwrap_or(0).to_string())
+    .bind(cost(model.cached_input_cost))
+    .bind(cache_write_tokens.unwrap_or(0).to_string())
+    .bind(cost(model.cache_write_cost))
+    .fetch_one(conn)
+    .await?;
+    Ok(Some(sum))
+}
+
+impl AuditLog {
+    /// `log.save!`: the row inserted, its id.
+    pub async fn insert(&self, conn: &mut PgConnection) -> Result<i64, AppError> {
+        let id: i64 = sqlx::query_scalar(
+            "INSERT INTO ai_api_audit_logs (provider_id, user_id, raw_request_payload, \
+                raw_response_payload, request_tokens, response_tokens, cache_read_tokens, \
+                cache_write_tokens, reasoning_tokens, feature_name, llm_id, language_model, \
+                response_status, request_attempts, completion_state, stop_reason, \
+                estimated_cost, created_at, updated_at, duration_msecs, \
+                time_to_first_token_msecs, topic_id, post_id, feature_context) \
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14::jsonb, $15, \
+                $16, $17::numeric, $18, $19, $20, $21, NULL, NULL, NULL) RETURNING id",
+        )
+        .bind(self.provider_id)
+        .bind(self.user_id.map(|u| u as i32))
+        .bind(&self.raw_request_payload)
+        .bind(&self.raw_response_payload)
+        .bind(self.request_tokens.map(|v| v as i32))
+        .bind(self.response_tokens.map(|v| v as i32))
+        .bind(self.cache_read_tokens.map(|v| v as i32))
+        .bind(self.cache_write_tokens.map(|v| v as i32))
+        .bind(self.reasoning_tokens.map(|v| v as i32))
+        .bind(&self.feature_name)
+        .bind(self.llm_id)
+        .bind(&self.language_model)
+        .bind(self.response_status)
+        .bind(self.request_attempts.as_ref().map(Value::to_string))
+        .bind(self.completion_state.map(|v| v as i16))
+        .bind(&self.stop_reason)
+        .bind(&self.estimated_cost)
+        .bind(self.created_at)
+        .bind(self.updated_at)
+        .bind(self.duration_msecs.map(|v| v as i32))
+        .bind(self.time_to_first_token_msecs.map(|v| v as i32))
+        .fetch_one(conn)
+        .await?;
+        Ok(id)
+    }
+
+    /// `AiApiRequestStat.record_from_audit_log(log, llm_model:)`: the
+    /// stat row, bucketed at the log's creation. Rails only warns when it
+    /// fails.
+    pub async fn record_request_stat(
+        &self,
+        conn: &mut PgConnection,
+        model: &LlmModel,
+    ) -> Result<(), AppError> {
+        let timestamp = self.created_at.unwrap_or_else(crate::clock::now_naive);
+        // `estimated_cost_for`: the log's, else the model's for its tokens
+        // (nil again when the model has no costs).
+        let cost = match &self.estimated_cost {
+            Some(c) => Some(c.clone()),
+            None => {
+                estimated_cost(
+                    conn,
+                    model,
+                    self.request_tokens,
+                    self.response_tokens,
+                    self.cache_read_tokens,
+                    self.cache_write_tokens,
+                )
+                .await?
+            }
+        };
+        let llm_id = self.llm_id.or((model.id != 0).then_some(model.id));
+        let inserted = sqlx::query(
+            "INSERT INTO ai_api_request_stats (bucket_date, user_id, provider_id, llm_id, \
+                language_model, feature_name, request_tokens, response_tokens, \
+                cache_read_tokens, cache_write_tokens, estimated_cost, usage_count, rolled_up, \
+                created_at, updated_at) \
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11::numeric, 1, FALSE, $1, $12)",
+        )
+        .bind(timestamp)
+        .bind(self.user_id)
+        .bind(self.provider_id)
+        .bind(llm_id)
+        .bind(&self.language_model)
+        .bind(
+            self.feature_name
+                .as_deref()
+                .filter(|f| !crate::ruby::is_blank(f)),
+        )
+        .bind(self.request_tokens.unwrap_or(0) as i32)
+        .bind(self.response_tokens.unwrap_or(0) as i32)
+        .bind(self.cache_read_tokens.unwrap_or(0) as i32)
+        .bind(self.cache_write_tokens.unwrap_or(0) as i32)
+        .bind(cost)
+        .bind(crate::clock::now_naive())
+        .execute(conn)
+        .await;
+        if let Err(e) = inserted {
+            tracing::warn!("Failed to persist AiApiRequestStat: {e}");
+        }
+        Ok(())
+    }
+}

@@ -11,11 +11,15 @@
 //! the composer helper, embeddings and the rest of the features
 //! (`Configuration::Module`), each a submodule here.
 
+pub mod audit_log;
 pub mod completions;
 pub mod deletion;
 pub mod llm_model;
 pub mod llm_validator;
+pub mod quotas;
+pub mod setting_validators;
 pub mod staff_log;
+pub mod tokenizer;
 pub mod usage;
 
 use serde_json::{Value, json};
@@ -137,6 +141,109 @@ pub(crate) fn float_to_s(f: f64) -> String {
     let exp: i32 = exp.parse().unwrap_or(0);
     let sign = if exp < 0 { '-' } else { '+' };
     format!("{mantissa}e{sign}{:02}", exp.abs())
+}
+
+/// Ruby 3.4's `inspect` of a value parsed from JSON with string keys
+/// (`{"a" => 1}`).
+pub(crate) fn ruby_inspect(v: &Value) -> String {
+    inspect(v, false)
+}
+
+/// Ruby 3.4's `inspect` of a hash whose keys (and its nested hashes')
+/// are symbols (`{role: "user"}`).
+pub(crate) fn ruby_inspect_symbol_hash(m: &serde_json::Map<String, Value>) -> String {
+    inspect(&Value::Object(m.clone()), true)
+}
+
+/// Ruby 3.4's `inspect` of a value whose hashes have symbol keys.
+pub(crate) fn ruby_inspect_symbol(v: &Value) -> String {
+    inspect(v, true)
+}
+
+/// Ruby 3.4's `inspect` of an array of symbol-keyed hashes, as a
+/// translated prompt's messages print (`to_s`).
+pub(crate) fn ruby_inspect_symbol_list(list: &[Value]) -> String {
+    inspect(&Value::Array(list.to_vec()), true)
+}
+
+fn inspect(v: &Value, symbol_keys: bool) -> String {
+    match v {
+        Value::Null => "nil".into(),
+        Value::Bool(b) => b.to_string(),
+        Value::Number(n) => match n.as_i64().or_else(|| n.as_u64().map(|u| u as i64)) {
+            Some(i) if !n.is_f64() => i.to_string(),
+            _ => float_to_s(n.as_f64().unwrap_or(0.0)),
+        },
+        Value::String(s) => inspect_str(s),
+        Value::Array(items) => format!(
+            "[{}]",
+            items
+                .iter()
+                .map(|i| inspect(i, symbol_keys))
+                .collect::<Vec<_>>()
+                .join(", ")
+        ),
+        Value::Object(m) if m.is_empty() => "{}".into(),
+        Value::Object(m) => format!(
+            "{{{}}}",
+            m.iter()
+                .map(|(k, v)| {
+                    let v = inspect(v, symbol_keys);
+                    if !symbol_keys {
+                        format!("{} => {v}", inspect_str(k))
+                    } else if simple_symbol(k) {
+                        format!("{k}: {v}")
+                    } else {
+                        format!("{}: {v}", inspect_str(k))
+                    }
+                })
+                .collect::<Vec<_>>()
+                .join(", ")
+        ),
+    }
+}
+
+/// A symbol Ruby prints bare as a hash key.
+fn simple_symbol(k: &str) -> bool {
+    let mut chars = k.chars();
+    let Some(first) = chars.next() else {
+        return false;
+    };
+    if !(first.is_alphabetic() || first == '_') {
+        return false;
+    }
+    let rest: Vec<char> = chars.collect();
+    let body = match rest.last() {
+        Some('?' | '!') => &rest[..rest.len() - 1],
+        _ => &rest[..],
+    };
+    body.iter().all(|c| c.is_alphanumeric() || *c == '_')
+}
+
+/// `String#inspect` of a UTF-8 string.
+fn inspect_str(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 2);
+    out.push('"');
+    let mut chars = s.chars().peekable();
+    while let Some(c) = chars.next() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\t' => out.push_str("\\t"),
+            '\r' => out.push_str("\\r"),
+            '\u{c}' => out.push_str("\\f"),
+            '\u{b}' => out.push_str("\\v"),
+            '\u{8}' => out.push_str("\\b"),
+            '\u{7}' => out.push_str("\\a"),
+            '\u{1b}' => out.push_str("\\e"),
+            '#' if matches!(chars.peek(), Some('{' | '$' | '@')) => out.push_str("\\#"),
+            c if c.is_control() => out.push_str(&format!("\\u{:04X}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
 }
 
 /// `BigDecimal#to_s("F")` of a numeric column's text: the digits without

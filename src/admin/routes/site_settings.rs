@@ -85,6 +85,7 @@ pub async fn update(
     for (name, raw, backfill) in &updates {
         let outcome = site_setting_update::update(
             &mut tx,
+            &state.pool,
             &state.bus,
             &state.config,
             &state.site_setting_defs,

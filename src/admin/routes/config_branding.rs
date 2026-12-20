@@ -36,6 +36,7 @@ pub(crate) async fn update_settings(
     for (name, raw, backfill) in &updates {
         let outcome = site_setting_update::update(
             &mut tx,
+            &state.pool,
             &state.bus,
             &state.config,
             defs,

@@ -1,0 +1,22 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_summarization_enabled.json",
+      "params": {
+        "ai_summarization_enabled": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_translation_enabled.json",
+      "params": {
+        "ai_translation_enabled": "true"
+      }
+    }
+  ]
+}

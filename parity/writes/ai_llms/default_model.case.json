@@ -1,0 +1,60 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost"
+  },
+  "remote": {
+    "/v1/chat/completions": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"id\":\"chatcmpl-1\",\"object\":\"chat.completion\",\"created\":1700000000,\"model\":\"gpt-5-mini\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"1 + 1 = 2\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":24,\"completion_tokens\":30,\"total_tokens\":54,\"prompt_tokens_details\":{\"cached_tokens\":4},\"completion_tokens_details\":{\"reasoning_tokens\":22}}}",
+      "streamed": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/event-stream"
+        },
+        "body": "data: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1 + 1\"}}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" = 2\"}}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"chatcmpl-2\",\"choices\":[],\"usage\":{\"prompt_tokens\":24,\"completion_tokens\":9,\"total_tokens\":33}}\n\ndata: [DONE]"
+      }
+    }
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (900, 'Stub', 'gpt-4.1', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 16000, 'http://fixtures.localhost:8099/v1/chat/completions', 'sk-test', '{}', FALSE, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_default_llm_model.json",
+      "params": {
+        "ai_default_llm_model": "900"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_default_llm_model.json",
+      "params": {
+        "ai_default_llm_model": "901"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_default_llm_model.json",
+      "params": {
+        "ai_default_llm_model": ""
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_helper_proofreader_agent.json",
+      "params": {
+        "ai_helper_proofreader_agent": "-22"
+      }
+    }
+  ],
+  "ignore": [
+    "/changes/ai_api_audit_logs/inserted/*/duration_msecs",
+    "/changes/ai_api_audit_logs/inserted/*/time_to_first_token_msecs"
+  ]
+}

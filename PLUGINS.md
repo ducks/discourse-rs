@@ -351,5 +351,7 @@ need the network (chat-integration, rss-polling...) are hosted.
 discourse-ai is the exception (2026-12-19): it was to be hosted, and is
 ported as a bundled plugin in Rust instead (src/plugins/ai), in the
 slices of ROADMAP item 202a-f. Its completions go through Rails'
-endpoints ported one provider at a time, with Rails' Fake provider for
-tests and recordings.
+endpoints ported one provider at a time (OpenAI and Anthropic so far),
+with Rails' Fake provider and stubs of the providers' APIs on the
+fixtures server for tests and recordings; no test reaches a real
+provider.

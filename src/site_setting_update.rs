@@ -10,7 +10,8 @@
 //! every list_type but those of an enum class, url_list, host_list,
 //! value_list, simple_list, emoji_list, category_list, group_list,
 //! tag_list: their choices, mandatory values, disallowed groups and
-//! validator classes, crate::site_setting_lists), a plugin
+//! validator classes, crate::site_setting_lists), discourse-ai's validator
+//! and enum classes (crate::plugins::ai::setting_validators), a plugin
 //! setting's change running the handlers of the plugins the port
 //! has started (crate::plugins::site_setting_changed), and the default
 //! user preferences that are user options with their backfill
@@ -253,6 +254,8 @@ fn delimited(n: i64) -> String {
 #[allow(clippy::too_many_arguments)]
 pub async fn update(
     conn: &mut PgConnection,
+    // For what a validator writes outside the update (an LLM test's audit logs).
+    pool: &sqlx::PgPool,
     bus: &pg_bus::Bus,
     config: &crate::config::Config,
     defs: &Definitions,
@@ -267,6 +270,7 @@ pub async fn update(
 ) -> Result<Outcome, AppError> {
     update_inner(
         conn,
+        pool,
         bus,
         config,
         defs,
@@ -288,6 +292,7 @@ pub async fn update(
 #[allow(clippy::too_many_arguments)]
 pub async fn update_as_given(
     conn: &mut PgConnection,
+    pool: &sqlx::PgPool,
     bus: &pg_bus::Bus,
     config: &crate::config::Config,
     defs: &Definitions,
@@ -299,6 +304,7 @@ pub async fn update_as_given(
 ) -> Result<Outcome, AppError> {
     update_inner(
         conn,
+        pool,
         bus,
         config,
         defs,
@@ -317,6 +323,7 @@ pub async fn update_as_given(
 #[allow(clippy::too_many_arguments)]
 async fn update_inner(
     conn: &mut PgConnection,
+    pool: &sqlx::PgPool,
     bus: &pg_bus::Bus,
     config: &crate::config::Config,
     defs: &Definitions,
@@ -385,7 +392,13 @@ async fn update_inner(
     }
     let discourse_id_validator = validator == Some("EnableDiscourseIdValidator");
     let list_validator = validator.filter(|v| crate::site_setting_lists::VALIDATORS.contains(v));
-    if validator.is_some() && !css_validator && !discourse_id_validator && list_validator.is_none()
+    let ai_validator =
+        validator.filter(|v| crate::plugins::ai::setting_validators::VALIDATORS.contains(v));
+    if validator.is_some()
+        && !css_validator
+        && !discourse_id_validator
+        && list_validator.is_none()
+        && ai_validator.is_none()
     {
         return Err(Unsupported("site settings with a validator class not ported").into());
     }
@@ -530,10 +543,13 @@ async fn update_inner(
     // its own message.
     if def.data_type == DataType::Enum && opt(def, "enum").is_some() {
         let wanted = new_value.to_s();
-        let valid = if opt(def, "enum").and_then(Yaml::as_str)
-            == Some("Chat::HomepageChannelSiteSetting")
-        {
+        let class = opt(def, "enum").and_then(Yaml::as_str).unwrap_or_default();
+        let ai_valid =
+            crate::plugins::ai::setting_validators::enum_valid(&mut *conn, class, &wanted).await?;
+        let valid = if class == "Chat::HomepageChannelSiteSetting" {
             crate::plugins::chat::homepage::valid_setting_value(&mut *conn, &wanted).await?
+        } else if let Some(valid) = ai_valid {
+            valid
         } else {
             let choices = choice_values(def);
             if choices.is_empty() {
@@ -548,6 +564,26 @@ async fn update_inner(
         }
     } else if let Some(message) = invalid(def, &new_value, i18n)? {
         return Ok(Outcome::Invalid(format!("{name}: {message}")));
+    }
+    // discourse-ai's validator classes, given the value as TypeSupervisor
+    // has it (a bool as "t" or "f").
+    if let Some(class) = ai_validator {
+        let val = match &new_value {
+            Value::Bool(b) => if *b { "t" } else { "f" }.to_string(),
+            other => other.to_s().to_string(),
+        };
+        let cx = crate::plugins::ai::completions::Cx {
+            pool,
+            config,
+            settings,
+            i18n,
+        };
+        if let Some(message) =
+            crate::plugins::ai::setting_validators::validate(&cx, &mut *conn, class, name, &val)
+                .await?
+        {
+            return Ok(Outcome::Invalid(format!("{name}: {message}")));
+        }
     }
     // The type supervisor's validator: CssColorValidator (blank allowed
     // by CssColorWithBlankValidator).

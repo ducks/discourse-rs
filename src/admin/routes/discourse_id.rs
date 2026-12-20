@@ -166,6 +166,7 @@ pub async fn update_settings(
             SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals).await?;
         let outcome = site_setting_update::update_as_given(
             &mut tx,
+            &state.pool,
             &state.bus,
             &state.config,
             &state.site_setting_defs,

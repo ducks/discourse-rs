@@ -11,6 +11,8 @@
 
 use rand::seq::SliceRandom;
 
+use super::super::partials::{Output, Partial};
+
 /// `Fake::STOCK_CONTENT`
 pub const STOCK_CONTENT: &str = r#"# Discourse Markdown Styles Showcase
 
@@ -73,14 +75,14 @@ const CHUNK_COUNT: usize = 10;
 
 /// `Fake#perform_completion!` for a text prompt: the stock content,
 /// handed to `partial` in chunks when the caller streams.
-pub fn perform_completion(partial: Option<&mut (dyn FnMut(&str) + Send)>) -> String {
+pub fn perform_completion(partial: Option<&mut (dyn FnMut(&Partial) + Send)>) -> Output {
     let content = STOCK_CONTENT;
     if let Some(partial) = partial {
         for chunk in chunks(content, &mut rand::thread_rng()) {
-            partial(chunk);
+            partial(&Partial::Text(chunk.to_string()));
         }
     }
-    content.to_string()
+    Output(vec![Partial::Text(content.to_string())])
 }
 
 /// `(1...content.length).to_a.sample(chunk_count - 1).sort`: the content
@@ -108,8 +110,8 @@ mod tests {
     #[test]
     fn streams_the_stock_content_in_ten_chunks() {
         let mut parts = Vec::new();
-        let full = perform_completion(Some(&mut |p: &str| parts.push(p.to_string())));
-        assert_eq!(full, STOCK_CONTENT);
+        let full = perform_completion(Some(&mut |p: &Partial| parts.push(p.to_s())));
+        assert_eq!(full.text(), STOCK_CONTENT);
         assert_eq!(parts.len(), CHUNK_COUNT);
         assert!(parts.iter().all(|p| !p.is_empty()));
         assert_eq!(parts.concat(), STOCK_CONTENT);
@@ -117,6 +119,6 @@ mod tests {
 
     #[test]
     fn answers_at_once_without_a_block() {
-        assert_eq!(perform_completion(None), STOCK_CONTENT);
+        assert_eq!(perform_completion(None).text(), STOCK_CONTENT);
     }
 }

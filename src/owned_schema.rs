@@ -167,6 +167,28 @@ pub async fn cached_setex(
     Ok(())
 }
 
+/// Redis's `INCR key` then `EXPIRE key seconds`: the count after this
+/// one, from 1 again once the key expired.
+pub async fn cached_incr(
+    conn: &mut sqlx::PgConnection,
+    key: &str,
+    seconds: i64,
+) -> Result<i64, sqlx::Error> {
+    sqlx::query_scalar(
+        "INSERT INTO discourse_rs.cached_values (key, value, expires_at) \
+         VALUES ($1, '1', clock_timestamp() + make_interval(secs => $2)) \
+         ON CONFLICT (key) DO UPDATE SET \
+           value = CASE WHEN discourse_rs.cached_values.expires_at > clock_timestamp() \
+                        THEN (discourse_rs.cached_values.value::bigint + 1)::text ELSE '1' END, \
+           expires_at = EXCLUDED.expires_at \
+         RETURNING value::bigint",
+    )
+    .bind(key)
+    .bind(seconds as f64)
+    .fetch_one(conn)
+    .await
+}
+
 /// Redis's `DEL key` for a value set with `setex`.
 pub async fn cached_del(conn: &mut sqlx::PgConnection, key: &str) -> Result<(), sqlx::Error> {
     sqlx::query("DELETE FROM discourse_rs.cached_values WHERE key = $1")

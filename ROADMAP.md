@@ -4342,13 +4342,43 @@ route table has been made, so this list may be short.
     the completions layer (endpoint and dialect selection, the Fake
     endpoint). Measured: parity/writes/ai_llms. The rest of the slice is
     202a2
-202a2. `feat/ai-provider-endpoints` L: the OpenAI and Anthropic dialects
-    and endpoints with Endpoints::Base (retries, AiApiAuditLog, quotas
-    and credits, failure tracking) and the tokenizers they count and
-    trim with, so `test` reaches a real provider (refused until then);
-    LlmValidator as ai_default_llm_model's setting validator and the
-    other Configuration validators and enumerators (AiToolEnumerator);
-    clearing the default while features are on; seeded models' credits
+202a2. `feat/ai-provider-endpoints` L: the OpenAI (Chat Completions:
+    open_ai, azure) and Anthropic endpoints with the ChatGpt and Claude
+    dialects for text prompts (trimmed to the context window), their
+    thinking and reasoning params, and Endpoints::Base's request loop
+    (retries and backoff, AiApiAuditLog rows, AiApiRequestStat, quota
+    checks and usage, seeded models' credit checks and deductions,
+    failure counting), streamed and whole, tool calls and thinking
+    parsed; the OpenAI (o200k_base) and Anthropic tokenizers;
+    LlmValidator as ai_default_llm_model's setting validator (clearing
+    the default while features are on refused),
+    LlmDependencyValidator, SummariesForCrawlersValidator,
+    DiscoverEnabledValidator, SpamDetectionValidator and the enum
+    classes' valid_value? (AgentEnumerator, AiToolEnumerator and the
+    rest). Measured: parity/writes/ai_llms (test_open_ai,
+    test_anthropic, test_token_counts, test_failures, default_model,
+    default_model_invalid, llm_dependency) against provider stubs on the
+    fixtures server (a page's `streamed` answer). The rest is 202a3
+202a3. `feat/ai-provider-endpoints-rest` M: what 202a2 left: seeded
+    models' credit admin (LlmCreditAllocationSerializer and
+    LlmFeatureCreditCostSerializer in LlmModelSerializer, the update's
+    handle_credit_allocation_update and
+    handle_feature_credit_costs_update, refused in llm_model.rs and
+    routes/ai_llms.rs); ProblemCheck::AiLlmStatus (its fast track after
+    five failures in a row is refused in endpoints/base.rs); the Groq
+    model's OpenAiCompatible dialect and the other providers' endpoints
+    (Gemini, Bedrock, Vertex, Cohere, Mistral, Ollama, vLLM,
+    OpenRouter, SambaNova, Hugging Face, OpenAI's Responses API, DNS SRV
+    URLs); the Gemini, Llama 3, Mistral and Qwen tokenizers (9 to 33 MB
+    vocabularies, not vendored); cancel managers (a deadline drops the
+    request, so a cancelled call with output leaves no audit log);
+    structured output, tools in the dialects (XmlTools, native tools,
+    the XML tool processor and tag stripper) and partial tool calls,
+    with the features that send them (202b); the validators that need
+    agents, embeddings or image captions (AskAiFollowUpAgentValidator,
+    DiscordSearchAgentValidator, ImageCaptionAgentValidator,
+    ImageCaptionEnabledValidator, EmbeddingsModuleValidator,
+    EmbeddingDefsValidator, EmbeddingsDependencyValidator)
 202b. `feat/ai-agents` L: the agents admin (AiAgentsController, tools,
     the agent validations, with them moving a deleted model's agents to
     the site default), the AI bot's PM conversations and its tools

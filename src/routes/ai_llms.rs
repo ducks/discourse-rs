@@ -744,17 +744,21 @@ pub async fn test(
     }
     let model = model.ok_or(Unsupported("a model to test"))?;
     drop(conn);
-    Ok(
-        match llm_validator::run_test(state.config.rails_env, &state.i18n, &model).await? {
-            Ok(()) => Json(json!({ "success": true })).into_response(),
-            Err((error, mode)) => Json(json!({
-                "success": false,
-                "error": error.0,
-                "failed_mode": mode.as_str(),
-            }))
-            .into_response(),
-        },
-    )
+    let cx = crate::plugins::ai::completions::Cx {
+        pool: &state.pool,
+        config: &state.config,
+        settings: &settings,
+        i18n: &state.i18n,
+    };
+    Ok(match llm_validator::run_test(&cx, &model).await? {
+        Ok(()) => Json(json!({ "success": true })).into_response(),
+        Err((error, mode)) => Json(json!({
+            "success": false,
+            "error": error.0,
+            "failed_mode": mode.as_str(),
+        }))
+        .into_response(),
+    })
 }
 
 /// No route: GET of the test action (so a link cannot run it) and of a
