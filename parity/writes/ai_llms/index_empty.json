@@ -1,0 +1,828 @@
+{
+  "name": "index_empty",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json"
+    }
+  ],
+  "started_at": "2026-12-20T00:49:45.86495",
+  "transaction_started_at": "2026-12-20T00:49:44.926863",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "ai_llms": [],
+        "meta": {
+          "provider_params": {
+            "aws_bedrock": {
+              "access_key_id": "secret",
+              "role_arn": "text",
+              "region": "text",
+              "inference_profile_arn": "text",
+              "enable_reasoning": "checkbox",
+              "adaptive_thinking": {
+                "type": "checkbox",
+                "depends_on": "enable_reasoning"
+              },
+              "reasoning_tokens": {
+                "type": "number",
+                "depends_on": "enable_reasoning",
+                "hidden_if": "adaptive_thinking"
+              },
+              "effort": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "default": "default"
+              },
+              "disable_native_tools": "checkbox",
+              "disable_native_structured_output": "checkbox",
+              "prompt_caching": {
+                "type": "enum",
+                "values": [
+                  "never",
+                  "tool_results",
+                  "always"
+                ],
+                "default": "tool_results"
+              }
+            },
+            "aws_bedrock_converse": {
+              "access_key_id": "secret",
+              "role_arn": "text",
+              "region": "text",
+              "enable_reasoning": "checkbox",
+              "adaptive_thinking": {
+                "type": "checkbox",
+                "depends_on": "enable_reasoning"
+              },
+              "reasoning_tokens": {
+                "type": "number",
+                "depends_on": "enable_reasoning",
+                "hidden_if": "adaptive_thinking"
+              },
+              "effort": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "default": "default"
+              },
+              "prompt_caching": {
+                "type": "enum",
+                "values": [
+                  "never",
+                  "tool_results",
+                  "always"
+                ],
+                "default": "tool_results"
+              },
+              "extra_model_fields": "text"
+            },
+            "anthropic": {
+              "enable_reasoning": "checkbox",
+              "adaptive_thinking": {
+                "type": "checkbox",
+                "depends_on": "enable_reasoning"
+              },
+              "reasoning_tokens": {
+                "type": "number",
+                "depends_on": "enable_reasoning",
+                "hidden_if": "adaptive_thinking"
+              },
+              "effort": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "default": "default"
+              },
+              "disable_native_tools": "checkbox",
+              "disable_native_structured_output": "checkbox",
+              "prompt_caching": {
+                "type": "enum",
+                "values": [
+                  "never",
+                  "tool_results",
+                  "always"
+                ],
+                "default": "tool_results"
+              }
+            },
+            "open_ai": {
+              "organization": "text",
+              "disable_native_tools": "checkbox",
+              "reasoning_effort": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "none",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "default": "default"
+              },
+              "reasoning_mode": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "standard",
+                  "pro"
+                ],
+                "default": "default",
+                "tooltip": "discourse_ai.llms.provider_field_hints.reasoning_mode"
+              },
+              "disable_streaming": "checkbox",
+              "service_tier": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "auto",
+                  "flex",
+                  "priority"
+                ],
+                "default": "default"
+              }
+            },
+            "groq": {
+              "disable_native_tools": "checkbox",
+              "reasoning_effort": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "none",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "default": "default"
+              },
+              "disable_streaming": "checkbox"
+            },
+            "mistral": {
+              "disable_native_tools": "checkbox"
+            },
+            "gemini_interactions": {
+              "disable_native_tools": "checkbox",
+              "thinking_level": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "default": "default",
+                "label": "discourse_ai.llms.provider_fields.gemini_interactions_thinking_level"
+              },
+              "service_tier": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "standard",
+                  "flex",
+                  "priority"
+                ],
+                "default": "default"
+              }
+            },
+            "google": {
+              "disable_native_tools": "checkbox",
+              "enable_thinking": "checkbox",
+              "thinking_level": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "default": "default",
+                "depends_on": "enable_thinking"
+              },
+              "thinking_tokens": {
+                "type": "number",
+                "depends_on": "enable_thinking",
+                "hidden_if": "thinking_level"
+              },
+              "service_tier": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "standard",
+                  "flex",
+                  "priority"
+                ],
+                "default": "default"
+              }
+            },
+            "google_vertex_ai": {
+              "project_id": "text",
+              "region": "text",
+              "disable_native_tools": "checkbox",
+              "enable_thinking": "checkbox",
+              "thinking_level": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "default": "default",
+                "depends_on": "enable_thinking"
+              },
+              "thinking_tokens": {
+                "type": "number",
+                "depends_on": "enable_thinking",
+                "hidden_if": "thinking_level"
+              }
+            },
+            "azure": {
+              "disable_native_tools": "checkbox",
+              "reasoning_effort": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "none",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "default": "default",
+                "tooltip": "discourse_ai.llms.provider_field_hints.azure_reasoning_effort"
+              },
+              "disable_streaming": "checkbox",
+              "service_tier": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "auto",
+                  "flex",
+                  "priority"
+                ],
+                "default": "default"
+              }
+            },
+            "hugging_face": {
+              "disable_system_prompt": "checkbox",
+              "disable_native_tools": "checkbox"
+            },
+            "vllm": {
+              "disable_system_prompt": "checkbox",
+              "disable_native_tools": "checkbox",
+              "reasoning_parser": {
+                "type": "enum",
+                "values": [
+                  {
+                    "id": "default",
+                    "name": "Server default"
+                  },
+                  {
+                    "id": "deepseek_r1",
+                    "name": "deepseek_r1"
+                  },
+                  {
+                    "id": "qwen3",
+                    "name": "qwen3"
+                  },
+                  {
+                    "id": "deepseek_v3",
+                    "name": "deepseek_v3"
+                  },
+                  {
+                    "id": "deepseek_v4",
+                    "name": "deepseek_v4"
+                  },
+                  {
+                    "id": "gemma4",
+                    "name": "gemma4"
+                  },
+                  {
+                    "id": "granite",
+                    "name": "granite"
+                  },
+                  {
+                    "id": "glm45",
+                    "name": "glm45"
+                  },
+                  {
+                    "id": "hunyuan_a13b",
+                    "name": "hunyuan_a13b"
+                  },
+                  {
+                    "id": "cohere_command3",
+                    "name": "cohere_command3"
+                  },
+                  {
+                    "id": "ernie45",
+                    "name": "ernie45"
+                  },
+                  {
+                    "id": "holo2",
+                    "name": "holo2"
+                  },
+                  {
+                    "id": "minimax_m2_append_think",
+                    "name": "minimax_m2_append_think"
+                  }
+                ],
+                "default": "default",
+                "tooltip": "discourse_ai.llms.provider_field_hints.reasoning_parser"
+              },
+              "thinking_override": {
+                "type": "enum",
+                "values": [
+                  {
+                    "id": "default",
+                    "name": "Server default"
+                  },
+                  {
+                    "id": "on",
+                    "name": "Force on"
+                  },
+                  {
+                    "id": "off",
+                    "name": "Force off"
+                  }
+                ],
+                "default": "default",
+                "depends_on": "reasoning_parser",
+                "tooltip": "discourse_ai.llms.provider_field_hints.thinking_override"
+              },
+              "reasoning_effort": {
+                "type": "enum",
+                "values": [
+                  {
+                    "id": "default",
+                    "name": "Server default"
+                  },
+                  {
+                    "id": "none",
+                    "name": "None"
+                  },
+                  {
+                    "id": "low",
+                    "name": "Low"
+                  },
+                  {
+                    "id": "medium",
+                    "name": "Medium"
+                  },
+                  {
+                    "id": "high",
+                    "name": "High"
+                  }
+                ],
+                "default": "default",
+                "depends_on": "reasoning_parser",
+                "tooltip": "discourse_ai.llms.provider_field_hints.reasoning_effort"
+              },
+              "thinking_token_budget": {
+                "type": "number",
+                "depends_on": "reasoning_parser",
+                "tooltip": "discourse_ai.llms.provider_field_hints.thinking_token_budget"
+              },
+              "disable_streaming": "checkbox"
+            },
+            "ollama": {
+              "disable_system_prompt": "checkbox",
+              "enable_native_tool": "checkbox",
+              "disable_streaming": "checkbox"
+            },
+            "open_router": {
+              "disable_native_tools": "checkbox",
+              "provider_order": "text",
+              "provider_quantizations": "text",
+              "disable_streaming": "checkbox"
+            }
+          },
+          "provider_capabilities": {
+            "aws_bedrock": {
+              "requires_configured_url": false
+            },
+            "aws_bedrock_converse": {
+              "requires_configured_url": false
+            },
+            "anthropic": {
+              "requires_configured_url": true
+            },
+            "vllm": {
+              "requires_configured_url": true
+            },
+            "hugging_face": {
+              "requires_configured_url": true
+            },
+            "cohere": {
+              "requires_configured_url": true
+            },
+            "open_ai": {
+              "requires_configured_url": true
+            },
+            "google": {
+              "requires_configured_url": true
+            },
+            "gemini_interactions": {
+              "requires_configured_url": true
+            },
+            "google_vertex_ai": {
+              "requires_configured_url": false
+            },
+            "azure": {
+              "requires_configured_url": true
+            },
+            "samba_nova": {
+              "requires_configured_url": true
+            },
+            "mistral": {
+              "requires_configured_url": true
+            },
+            "open_router": {
+              "requires_configured_url": true
+            },
+            "groq": {
+              "requires_configured_url": true
+            },
+            "fake": {
+              "requires_configured_url": true
+            },
+            "ollama": {
+              "requires_configured_url": true
+            }
+          },
+          "presets": [
+            {
+              "id": "anthropic",
+              "models": [
+                {
+                  "name": "claude-sonnet-5-5",
+                  "tokens": 1000000,
+                  "display_name": "Claude Sonnet 5.5",
+                  "max_output_tokens": 128000,
+                  "input_cost": 2.0,
+                  "cached_input_cost": 0.1,
+                  "cache_write_cost": 2.5,
+                  "output_cost": 10.0,
+                  "vision_enabled": true,
+                  "provider_params": {
+                    "enable_reasoning": true,
+                    "adaptive_thinking": true
+                  }
+                },
+                {
+                  "name": "claude-haiku-5-5",
+                  "tokens": 1000000,
+                  "display_name": "Claude Haiku 5.5",
+                  "max_output_tokens": 128000,
+                  "input_cost": 0.1,
+                  "cached_input_cost": 0.01,
+                  "cache_write_cost": 0.125,
+                  "output_cost": 0.5,
+                  "vision_enabled": true,
+                  "provider_params": {
+                    "enable_reasoning": true,
+                    "adaptive_thinking": true
+                  }
+                },
+                {
+                  "name": "claude-opus-5-5",
+                  "tokens": 1000000,
+                  "display_name": "Claude Opus 5.5",
+                  "max_output_tokens": 128000,
+                  "input_cost": 4.0,
+                  "cached_input_cost": 0.2,
+                  "cache_write_cost": 5.0,
+                  "output_cost": 20.0,
+                  "vision_enabled": true,
+                  "provider_params": {
+                    "enable_reasoning": true,
+                    "adaptive_thinking": true
+                  }
+                },
+                {
+                  "name": "claude-fable-5-2",
+                  "tokens": 1000000,
+                  "display_name": "Claude Fable 5.2",
+                  "max_output_tokens": 128000,
+                  "input_cost": 8.0,
+                  "cached_input_cost": 0.2,
+                  "cache_write_cost": 10.0,
+                  "output_cost": 40.0,
+                  "vision_enabled": true,
+                  "provider_params": {
+                    "enable_reasoning": true,
+                    "adaptive_thinking": true
+                  }
+                }
+              ],
+              "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+              "endpoint": "https://api.anthropic.com/v1/messages",
+              "provider": "anthropic"
+            },
+            {
+              "id": "google",
+              "models": [
+                {
+                  "name": "gemini-4-hydrogen",
+                  "tokens": 1048576,
+                  "display_name": "Gemini 4 Hydrogen",
+                  "max_output_tokens": 65536,
+                  "input_cost": 1.5,
+                  "cached_input_cost": 0.075,
+                  "output_cost": 7.5,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "gemini-3.5-flash-lite",
+                  "tokens": 1048576,
+                  "display_name": "Gemini 3.5 Flash-Lite",
+                  "max_output_tokens": 65536,
+                  "input_cost": 0.3,
+                  "cached_input_cost": 0.03,
+                  "output_cost": 2.5,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "gemini-4-neon",
+                  "tokens": 1048576,
+                  "display_name": "Gemini 4 Neon",
+                  "max_output_tokens": 65536,
+                  "input_cost": 3.0,
+                  "cached_input_cost": 0.15,
+                  "output_cost": 15.0,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "gemini-4-carbon",
+                  "tokens": 1048576,
+                  "display_name": "Gemini 4 Carbon",
+                  "max_output_tokens": 65536,
+                  "input_cost": 4.0,
+                  "cached_input_cost": 0.2,
+                  "output_cost": 20.0,
+                  "vision_enabled": true
+                }
+              ],
+              "tokenizer": "DiscourseAi::Tokenizer::GeminiTokenizer",
+              "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+              "provider": "gemini_interactions"
+            },
+            {
+              "id": "google_vertex_ai",
+              "models": [
+                {
+                  "name": "google/gemini-4-hydrogen",
+                  "tokens": 1048576,
+                  "display_name": "Gemini 4 Hydrogen (Vertex)",
+                  "max_output_tokens": 65536,
+                  "input_cost": 1.5,
+                  "cached_input_cost": 0.075,
+                  "output_cost": 7.5,
+                  "vision_enabled": true,
+                  "provider_params": {
+                    "region": "global"
+                  }
+                }
+              ],
+              "tokenizer": "DiscourseAi::Tokenizer::GeminiTokenizer",
+              "provider": "google_vertex_ai"
+            },
+            {
+              "id": "open_ai",
+              "models": [
+                {
+                  "name": "gpt-6.2-sol",
+                  "tokens": 1050000,
+                  "display_name": "GPT-6.2 Sol",
+                  "max_output_tokens": 128000,
+                  "input_cost": 2.0,
+                  "cached_input_cost": 0.1,
+                  "cache_write_cost": 2.5,
+                  "output_cost": 10.0,
+                  "vision_enabled": true,
+                  "endpoint": "https://api.openai.com/v1/responses"
+                },
+                {
+                  "name": "gpt-6-luna",
+                  "tokens": 1050000,
+                  "display_name": "GPT-6 Luna",
+                  "max_output_tokens": 128000,
+                  "input_cost": 0.1,
+                  "cached_input_cost": 0.01,
+                  "cache_write_cost": 0.125,
+                  "output_cost": 0.5,
+                  "vision_enabled": true,
+                  "endpoint": "https://api.openai.com/v1/responses"
+                },
+                {
+                  "name": "gpt-6.3-astra",
+                  "tokens": 1050000,
+                  "display_name": "GPT-6.3 Astra",
+                  "max_output_tokens": 128000,
+                  "input_cost": 8.0,
+                  "cached_input_cost": 0.4,
+                  "cache_write_cost": 10.0,
+                  "output_cost": 40.0,
+                  "vision_enabled": true,
+                  "endpoint": "https://api.openai.com/v1/responses"
+                }
+              ],
+              "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+              "endpoint": "https://api.openai.com/v1/chat/completions",
+              "provider": "open_ai"
+            },
+            {
+              "id": "open_router",
+              "models": [
+                {
+                  "name": "z-ai/glm-5.3-flash",
+                  "tokens": 1048576,
+                  "display_name": "Z.AI GLM 5.3 Flash",
+                  "max_output_tokens": 131072,
+                  "input_cost": 0.074,
+                  "cached_input_cost": 0.02,
+                  "output_cost": 0.24,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "deepseek/deepseek-v4.1-flash-1214",
+                  "tokens": 1048576,
+                  "display_name": "DeepSeek V4.1 Flash 1214",
+                  "max_output_tokens": 393216,
+                  "input_cost": 0.15,
+                  "cached_input_cost": 0.003,
+                  "output_cost": 0.6,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "moonshotai/kimi-k3.1-pro",
+                  "tokens": 770000,
+                  "display_name": "Moonshot Kimi K3.1 Pro",
+                  "max_output_tokens": 693000,
+                  "input_cost": 0.21,
+                  "cached_input_cost": 0.18,
+                  "output_cost": 8.1,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "tencent/hy4-flash",
+                  "tokens": 1048576,
+                  "display_name": "Tencent Hy4 Flash",
+                  "max_output_tokens": 65536,
+                  "input_cost": 0.07,
+                  "cached_input_cost": 0.003,
+                  "output_cost": 0.281,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "minimax/minimax-m3.1-flash",
+                  "tokens": 1048576,
+                  "display_name": "MiniMax M3.1 Flash",
+                  "max_output_tokens": 524288,
+                  "input_cost": 0.075,
+                  "cached_input_cost": 0.0075,
+                  "output_cost": 0.3,
+                  "vision_enabled": true
+                }
+              ],
+              "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+              "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+              "provider": "open_router"
+            }
+          ],
+          "providers": [
+            "aws_bedrock",
+            "aws_bedrock_converse",
+            "anthropic",
+            "vllm",
+            "hugging_face",
+            "cohere",
+            "open_ai",
+            "google",
+            "gemini_interactions",
+            "google_vertex_ai",
+            "azure",
+            "samba_nova",
+            "mistral",
+            "open_router",
+            "groq",
+            "fake",
+            "ollama"
+          ],
+          "tokenizers": [
+            {
+              "id": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+              "name": "AnthropicTokenizer"
+            },
+            {
+              "id": "DiscourseAi::Tokenizer::GeminiTokenizer",
+              "name": "GeminiTokenizer"
+            },
+            {
+              "id": "DiscourseAi::Tokenizer::Llama3Tokenizer",
+              "name": "Llama3Tokenizer"
+            },
+            {
+              "id": "DiscourseAi::Tokenizer::MistralTokenizer",
+              "name": "MistralTokenizer"
+            },
+            {
+              "id": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+              "name": "OpenAiTokenizer"
+            },
+            {
+              "id": "DiscourseAi::Tokenizer::QwenTokenizer",
+              "name": "QwenTokenizer"
+            }
+          ],
+          "ai_secrets": []
+        }
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "saX+1oM9twRqx5AN9otA40/sEos=",
+            "created_at": "2026-12-20T00:49:45.255794",
+            "rotated_at": "2026-12-20T00:49:45.254892",
+            "updated_at": "2026-12-20T00:49:45.255794",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "saX+1oM9twRqx5AN9otA40/sEos=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-20T00:49:45.88095",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "saX+1oM9twRqx5AN9otA40/sEos=",
+            "created_at": "2026-12-20T00:49:45.255794",
+            "rotated_at": "2026-12-20T00:49:45.254892",
+            "updated_at": "2026-12-20T00:49:45.255794",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "saX+1oM9twRqx5AN9otA40/sEos=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "recorded_from": {
+    "case": "6991adf7ff976f926e72065cd8c6748d8dd401ea534ec434ccb89f2414831c54",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

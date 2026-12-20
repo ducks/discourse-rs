@@ -346,5 +346,10 @@ own tables, columns and custom fields written directly, everything else
 through the API plus a plugin-only part of it (notify, publish, cook,
 enqueue, act as its bot user), and core's permission checks as a read
 function. Auth providers belong in core as configuration; plugins that
-need the network (discourse-ai, chat-integration, rss-polling...) are
-hosted.
+need the network (chat-integration, rss-polling...) are hosted.
+
+discourse-ai is the exception (2026-12-19): it was to be hosted, and is
+ported as a bundled plugin in Rust instead (src/plugins/ai), in the
+slices of ROADMAP item 202a-f. Its completions go through Rails'
+endpoints ported one provider at a time, with Rails' Fake provider for
+tests and recordings.

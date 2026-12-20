@@ -1,0 +1,32 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (-200, 'Seeded model', 'seeded', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 64000, 'https://seeded.test', 'seeded-key', '{}', TRUE, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": { "ai_llm": { "name": "fake", "provider": "fake", "url": "https://fake.test", "api_key": "x", "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer", "max_prompt_tokens": 2000 } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": { "ai_llm": { "name": "llama3", "provider": "hugging_face", "url": "https://test.test/v1/chat/completions", "api_key": "test", "tokenizer": "DiscourseAi::Tokenizer::Llama3Tokenizer" } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": { "ai_llm": { "id": -200 } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": { "ai_llm": { "id": 999, "name": "fake", "provider": "fake", "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer", "max_prompt_tokens": 10 } }
+    },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-llms/test.json" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "user": "admin",
+  "requests": [
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-llms.json" },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-llms.json", "params": { "ai_llm": { "display_name": "X", "name": "x", "provider": "fake", "url": "https://fake.test", "api_key": "x", "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer", "max_prompt_tokens": 1000 } } },
+    { "method": "DELETE", "path": "/admin/plugins/discourse-ai/ai-llms/1.json" }
+  ]
+}

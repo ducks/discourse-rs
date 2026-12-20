@@ -1,0 +1,151 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, input_cost, output_cost, created_at, updated_at) VALUES (101, 'Alpha GPT', 'gpt-4o', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{\"reasoning_effort\": \"default\", \"organization\": \"Acme\"}', FALSE, 2.5, 10, now() - interval '1 day', now() - interval '1 day'), (102, 'Vision target', 'gpt-4o-mini', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', TRUE, NULL, NULL, now() - interval '1 day', now() - interval '1 day'), (-200, 'Seeded model', 'seeded', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 64000, 'https://seeded.test', 'seeded-key', '{}', TRUE, NULL, NULL, now() - interval '1 day', now() - interval '1 day')",
+    "INSERT INTO llm_quotas (id, group_id, llm_model_id, max_tokens, max_usages, max_cost, duration_seconds, created_at, updated_at) VALUES (301, 10, 101, 1000, 10, 1.5, 86400, now() - interval '1 day', now() - interval '1 day'), (302, 11, 101, 2000, 20, NULL, 86400, now() - interval '1 day', now() - interval '1 day')"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "Renamed GPT",
+          "api_key": "sk-new",
+          "input_cost": 1.5,
+          "max_prompt_tokens": "128000",
+          "provider_params": {
+            "organization": "Discourse",
+            "disable_streaming": "true",
+            "reasoning_effort": "default"
+          },
+          "llm_quotas": [
+            {
+              "group_id": 10,
+              "max_tokens": 1500,
+              "max_usages": "",
+              "max_cost": "1.50",
+              "duration_seconds": 43200
+            },
+            {
+              "group_id": 12,
+              "max_usages": 30,
+              "duration_seconds": 86400
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json",
+      "params": {
+        "ai_llm": {
+          "llm_quotas": [
+            {
+              "group_id": 10,
+              "max_tokens": 0,
+              "duration_seconds": 86400
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json",
+      "params": {
+        "ai_llm": {
+          "url": ""
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "Renamed GPT"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json",
+      "params": {
+        "ai_llm": {
+          "vision_llm_model_id": 102
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json",
+      "params": {
+        "ai_llm": {
+          "vision_enabled": true
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/102.json",
+      "params": {
+        "ai_llm": {
+          "vision_mode": "disabled"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json",
+      "params": {
+        "ai_llm": {
+          "vision_mode": "native",
+          "vision_llm_model_id": 102,
+          "provider": "anthropic",
+          "api_key": "",
+          "llm_quotas": ""
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/-200.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "Hijacked",
+          "llm_quotas": [
+            {
+              "group_id": 10,
+              "max_usages": 3,
+              "duration_seconds": 60
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/999.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "x"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json"
+    }
+  ],
+  "unordered_responses": [
+    "/responses/*/body/ai_llm/llm_quotas",
+    "/responses/*/body/ai_llms/*/llm_quotas",
+    "/responses/*/body/ai_llm/used_by",
+    "/responses/*/body/ai_llms/*/used_by"
+  ]
+}

@@ -95,6 +95,35 @@ pub async fn log_custom(
     Ok(())
 }
 
+/// `log_custom` with `subject:` among the details, which goes to its
+/// column (one of `StaffActionLogger.base_attrs`) instead of the text.
+pub async fn log_custom_subject(
+    conn: &mut PgConnection,
+    acting_user_id: i32,
+    custom_type: &str,
+    details: &[(&str, String)],
+    subject: Option<&str>,
+) -> Result<(), sqlx::Error> {
+    let details = details
+        .iter()
+        .map(|(k, v)| format!("{k}: {}", truncate(v)))
+        .collect::<Vec<_>>()
+        .join("\n");
+    sqlx::query(
+        "INSERT INTO user_histories (action, acting_user_id, custom_type, details, subject, \
+                                     admin_only, created_at, updated_at) \
+         VALUES ($1, $2, $3, $4, $5, TRUE, clock_timestamp(), clock_timestamp())",
+    )
+    .bind(action_id("custom_staff"))
+    .bind(acting_user_id)
+    .bind(custom_type)
+    .bind(details)
+    .bind(subject)
+    .execute(conn)
+    .await?;
+    Ok(())
+}
+
 /// `UserHistory.staff_action_ids`: the actions `only_staff_actions` keeps.
 pub fn staff_action_ids() -> Vec<i32> {
     ENUMS

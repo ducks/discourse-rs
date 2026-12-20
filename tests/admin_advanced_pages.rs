@@ -337,13 +337,25 @@ async fn a_plugins_enabled_setting() {
     let (status, _) = admin
         .send(
             Method::PUT,
+            "/admin/site_settings/discourse_events_enabled",
+            "discourse_events_enabled=true",
+            true,
+        )
+        .await;
+    assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
+    assert_eq!(setting("discourse_events_enabled").await, None);
+    // Started (src/plugins/ai): on, its bot users left alone while the
+    // bot is off.
+    let (status, body) = admin
+        .send(
+            Method::PUT,
             "/admin/site_settings/discourse_ai_enabled",
             "discourse_ai_enabled=true",
             true,
         )
         .await;
-    assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
-    assert_eq!(setting("discourse_ai_enabled").await, None);
+    assert_eq!(status, StatusCode::NO_CONTENT, "{body}");
+    assert_eq!(setting("discourse_ai_enabled").await.as_deref(), Some("t"));
 }
 
 #[tokio::test]

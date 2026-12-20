@@ -18,6 +18,7 @@
 //! functions here, called where Rails triggers them.
 
 pub mod affiliate;
+pub mod ai;
 pub mod apple;
 pub mod assign;
 pub mod auth_providers;
@@ -435,6 +436,7 @@ pub const STARTED: &[&str] = &[
     "chat",
     "checklist",
     "discourse-affiliate",
+    "discourse-ai",
     "discourse-apple-auth",
     "discourse-assign",
     "discourse-cakeday",
@@ -598,6 +600,7 @@ pub async fn site_setting_changed(
         )
         .await?;
     }
+    ai::site_setting_changed(defs, settings, name, new)?;
     Ok(())
 }
 

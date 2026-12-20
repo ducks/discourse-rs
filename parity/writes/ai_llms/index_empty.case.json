@@ -1,0 +1,9 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "requests": [
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-llms.json" }
+  ]
+}

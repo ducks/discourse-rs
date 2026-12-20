@@ -4323,8 +4323,8 @@ route table has been made, so this list may be short.
     perf/topic-page-chrome, BENCH.md 2026-10-16) M: the topic view's
     per-post queries (milestone 2)
 202. `feat/plugins-unported` L: the plugins the reference runs that the
-    port doesn't: discourse-ai, gamification, calendar and events, data
-    explorer (admin_dashboard.rs:1060), automation and
+    port doesn't (discourse-ai is 202a-f): gamification, calendar and
+    events, data explorer (admin_dashboard.rs:1060), automation and
     discourse-workflows (username_changer.rs:314,323;
     user_anonymizer.rs:149,159; plugins/topic_voting/votes.rs:275;
     badge_granter.rs:1132), post-voting, voice, templates,
@@ -4334,6 +4334,35 @@ route table has been made, so this list may be short.
     directory columns (routes/directory.rs:200), unsubscribe keys
     (email/unsubscribe.rs:108) and the keys parity ignores. One branch
     per plugin when started
+202a. `feat/ai-foundation` L: discourse-ai, ported in Rust (src/plugins/ai,
+    PLUGINS.md 2026-12-19), first slice: its settings (vendored with the
+    other bundled plugins'), the LLM admin (AiLlmsController: index,
+    edit, new, create, update, deletion, destroy, test, with
+    LlmModelSerializer, the quotas, LlmDeletion and the staff log) and
+    the completions layer (endpoint and dialect selection, the Fake
+    endpoint). Measured: parity/writes/ai_llms. The rest of the slice is
+    202a2
+202a2. `feat/ai-provider-endpoints` L: the OpenAI and Anthropic dialects
+    and endpoints with Endpoints::Base (retries, AiApiAuditLog, quotas
+    and credits, failure tracking) and the tokenizers they count and
+    trim with, so `test` reaches a real provider (refused until then);
+    LlmValidator as ai_default_llm_model's setting validator and the
+    other Configuration validators and enumerators (AiToolEnumerator);
+    clearing the default while features are on; seeded models' credits
+202b. `feat/ai-agents` L: the agents admin (AiAgentsController, tools,
+    the agent validations, with them moving a deleted model's agents to
+    the site default), the AI bot's PM conversations and its tools
+202c. `feat/ai-summaries` M: topic and chat summaries and gists
+202d. `feat/ai-helper` M: the composer's AI helper, and the
+    discourse-ai side of review queue assessments the core port
+    (feat/ai-review-assessments) left: the assessment jobs and the
+    before_reviewable_action listener
+202e. `feat/ai-embeddings` L: embeddings, semantic search and related
+    topics (pgvector is in structure.sql and on staging)
+202f. `feat/ai-features-rest` L: translation and localization
+    backfill, sentiment, AI moderation (spam), discoveries, inferred
+    concepts, MCP, the admin dashboards. Automation stays skipped:
+    its workflows are ported instead
 203. `feat/plugin-tier0` M: `plugin.toml` with settings, preloaded custom
     fields, assets, i18n, the tables the plugin owns; `discourse-rs
     plugins` (PLUGINS.md, tier 0)
