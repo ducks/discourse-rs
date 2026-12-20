@@ -71,6 +71,7 @@ pub mod hashtag_decorator;
 pub mod hashtags;
 pub mod header_badge;
 pub mod header_topic_view;
+pub mod headless;
 pub mod highlight_js;
 pub mod homepage;
 pub mod hotlinked_media;
@@ -279,6 +280,10 @@ pub fn app(state: AppState) -> Router {
         .layer(axum::middleware::from_fn(plugins::chat::list_bypass::layer))
         .layer(axum::middleware::from_fn(routes::method_override))
         .layer(axum::middleware::from_fn(routes::request_format))
+        .layer(axum::middleware::from_fn_with_state(
+            state.clone(),
+            headless::layer,
+        ))
         .layer(axum::middleware::from_fn_with_state(
             state.clone(),
             session::current::layer,
