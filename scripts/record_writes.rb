@@ -554,6 +554,22 @@ module RecordRemoteFinalDestinationHosts
   end
 end
 FinalDestination::HTTP.singleton_class.prepend(RecordRemoteFinalDestinationHosts)
+# discourse-ai's endpoints that build their URL from the model (Bedrock's
+# region, Vertex AI's project): the host moved the same way.
+if defined?(DiscourseAi::Completions::Endpoints::AwsBedrock)
+  module RecordRemoteLlmHosts
+    def model_uri
+      uri = super
+      s = uri.to_s
+      REMOTE_HOSTS.each do |from, to|
+        return URI.parse("http://fixtures.localhost:8099#{to}#{s.delete_prefix(from)}") if s.start_with?(from)
+      end
+      uri
+    end
+  end
+  DiscourseAi::Completions::Endpoints::AwsBedrock.prepend(RecordRemoteLlmHosts)
+  DiscourseAi::Completions::Endpoints::GoogleVertexAi.prepend(RecordRemoteLlmHosts)
+end
 
 cases.each do |c|
   ENQUEUED.clear

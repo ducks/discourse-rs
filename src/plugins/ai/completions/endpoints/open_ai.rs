@@ -5,6 +5,12 @@
 //! reserved; `max_tokens` becomes `max_completion_tokens` for the models
 //! that require it; streamed calls ask OpenAI for the usage.
 //!
+//! The endpoints built on it are flavors here: OpenRouter (open_router.rb:
+//! its own reasoning param and provider routing, no max_completion_tokens),
+//! Mistral (mistral.rb, its own provider id) and vLLM (vllm.rb: its
+//! reasoning efforts, chat template thinking flags and budget, a Referer
+//! and an optional key).
+//!
 //! An `srv://` URL (a DNS SRV record naming the host) is refused.
 
 use std::sync::LazyLock;
@@ -48,6 +54,24 @@ const LOW_EFFORT_FLOOR_MODELS: [&str; 5] = [
 ];
 /// `OPEN_AI_REASONING_OUTPUT_RESERVATION`
 const REASONING_OUTPUT_RESERVATION: i64 = 25_000;
+/// OpenRouter's `OPEN_ROUTER_REASONING_EFFORTS`
+const OPEN_ROUTER_REASONING_EFFORTS: [&str; 7] = REASONING_EFFORTS;
+/// vLLM's `VLLM_REASONING_EFFORTS`
+const VLLM_REASONING_EFFORTS: [&str; 4] = ["none", "low", "medium", "high"];
+/// vLLM's `ENABLE_THINKING_PARSERS`
+const VLLM_ENABLE_THINKING_PARSERS: [&str; 3] = ["qwen3", "gemma4", "deepseek_v4"];
+/// vLLM's `THINKING_PARSERS`
+const VLLM_THINKING_PARSERS: [&str; 3] = ["granite", "deepseek_v3", "holo2"];
+
+/// The endpoint classes built on OpenAi.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Flavor {
+    /// open_ai, azure and groq
+    OpenAi,
+    OpenRouter,
+    Mistral,
+    Vllm,
+}
 
 pub struct OpenAi<'a> {
     model: &'a LlmModel,
@@ -57,6 +81,9 @@ pub struct OpenAi<'a> {
     thinking: Option<ThinkingConfig>,
     processor: OpenAiMessageProcessor,
     decoder: JsonStreamDecoder,
+    flavor: Flavor,
+    /// `Discourse.base_url`, vLLM's Referer.
+    base_url: String,
 }
 
 impl<'a> OpenAi<'a> {
@@ -74,6 +101,128 @@ impl<'a> OpenAi<'a> {
             thinking: None,
             processor: OpenAiMessageProcessor::default(),
             decoder: JsonStreamDecoder::default(),
+            flavor: Flavor::OpenAi,
+            base_url: String::new(),
+        }
+    }
+
+    /// One of the endpoints built on this one.
+    pub fn flavored(mut self, flavor: Flavor, base_url: String) -> Self {
+        self.flavor = flavor;
+        self.base_url = base_url;
+        self
+    }
+
+    /// OpenRouter's `resolve_thinking_config`: the effort (or the
+    /// model's reasoning_effort) as it is, nothing reserved or stripped.
+    fn open_router_thinking(&self, params: &Params) -> ThinkingConfig {
+        let effort =
+            ThinkingConfig::normalize_effort(params.get("thinking_effort").and_then(Value::as_str))
+                .or_else(|| {
+                    self.custom
+                        .str("reasoning_effort")
+                        .filter(|e| OPEN_ROUTER_REASONING_EFFORTS.contains(e))
+                        .map(str::to_string)
+                });
+        let Some(effort) = effort.filter(|e| !crate::ruby::is_blank(e)) else {
+            return ThinkingConfig::disabled();
+        };
+        let none = effort == "none";
+        ThinkingConfig {
+            canonical_effort: Some(effort.clone()),
+            provider_effort: Some(effort),
+            enabled: !none,
+            explicit_none: none,
+            ..ThinkingConfig::default()
+        }
+    }
+
+    /// vLLM's `raw_custom_param(key)`: the model's own param, stripped,
+    /// none when blank or "default".
+    fn vllm_raw_param(&self, key: &str) -> Option<String> {
+        let v = self.model.provider_params.as_ref()?.get(key)?;
+        let s = match v {
+            Value::String(s) => crate::ruby::strip(s).to_string(),
+            Value::Null | Value::Bool(false) => return None,
+            other => other.to_string(),
+        };
+        (!crate::ruby::is_blank(&s) && s != "default").then_some(s)
+    }
+
+    /// vLLM's `active_custom_param(key)`
+    fn vllm_active_param(&self, key: &str) -> Option<String> {
+        let v = self.custom.get(key)?;
+        let s = match v {
+            Value::String(s) => crate::ruby::strip(s).to_string(),
+            Value::Bool(false) => return None,
+            other => other.to_string(),
+        };
+        (!crate::ruby::is_blank(&s) && s != "default").then_some(s)
+    }
+
+    /// vLLM's `resolve_thinking_config`: the effort mapped to vLLM's four,
+    /// or the model's reasoning_effort.
+    fn vllm_thinking(&self, params: &Params) -> ThinkingConfig {
+        let asked =
+            ThinkingConfig::normalize_effort(params.get("thinking_effort").and_then(Value::as_str));
+        let (effort, provider_effort) = match asked {
+            Some(effort) => {
+                let mapped = match effort.as_str() {
+                    "none" => "none",
+                    "minimal" | "low" => "low",
+                    "medium" => "medium",
+                    _ => "high",
+                };
+                (Some(effort), Some(mapped.to_string()))
+            }
+            None => {
+                let raw = self.vllm_raw_param("reasoning_effort");
+                (raw.clone(), raw)
+            }
+        };
+        let Some(effort) = effort else {
+            return ThinkingConfig::disabled();
+        };
+        let Some(provider_effort) =
+            provider_effort.filter(|p| VLLM_REASONING_EFFORTS.contains(&p.as_str()))
+        else {
+            return ThinkingConfig::unsupported(Some(effort));
+        };
+        let none = provider_effort == "none";
+        ThinkingConfig {
+            canonical_effort: Some(effort),
+            provider_effort: Some(provider_effort),
+            enabled: !none,
+            explicit_none: none,
+            strip_temperature: !none,
+            strip_top_p: !none,
+            ..ThinkingConfig::default()
+        }
+    }
+
+    /// vLLM's `thinking_template_flag(enabled)`: the reasoning parser's
+    /// chat template kwarg.
+    fn vllm_template_flag(&self, enabled: bool) -> Option<(&'static str, bool)> {
+        let parser = self.vllm_active_param("reasoning_parser")?;
+        if VLLM_ENABLE_THINKING_PARSERS.contains(&parser.as_str()) {
+            Some(("enable_thinking", enabled))
+        } else if VLLM_THINKING_PARSERS.contains(&parser.as_str()) {
+            Some(("thinking", enabled))
+        } else {
+            None
+        }
+    }
+
+    /// vLLM's `thinking_template_kwargs`
+    fn vllm_template_kwargs(&self) -> Option<(&'static str, bool)> {
+        if self.thinking.as_ref().is_some_and(|t| t.explicit_none) {
+            return self.vllm_template_flag(false);
+        }
+        match self.vllm_active_param("thinking_override") {
+            Some(o) if o == "on" || o == "off" => self.vllm_template_flag(o == "on"),
+            Some(_) => None,
+            None if self.custom.truthy("enable_thinking") => Some(("enable_thinking", true)),
+            None => None,
         }
     }
 
@@ -128,6 +277,11 @@ impl<'a> OpenAi<'a> {
 
     /// `resolve_thinking_config(model_params)`
     fn resolve_thinking_config(&self, params: &Params) -> ThinkingConfig {
+        match self.flavor {
+            Flavor::OpenRouter => return self.open_router_thinking(params),
+            Flavor::Vllm => return self.vllm_thinking(params),
+            Flavor::OpenAi | Flavor::Mistral => {}
+        }
         let mut effort =
             ThinkingConfig::normalize_effort(params.get("thinking_effort").and_then(Value::as_str));
         // Models that cannot reason (and compatible hosts) refuse it.
@@ -210,25 +364,28 @@ impl<'a> OpenAi<'a> {
 
 impl Provider for OpenAi<'_> {
     fn provider_id(&self) -> i32 {
-        provider::OPEN_AI
+        match self.flavor {
+            Flavor::OpenAi | Flavor::OpenRouter => provider::OPEN_AI,
+            Flavor::Mistral => provider::MISTRAL,
+            Flavor::Vllm => provider::VLLM,
+        }
+    }
+
+    fn model(&self) -> &LlmModel {
+        self.model
+    }
+
+    fn custom(&self) -> &CustomParams {
+        self.custom
+    }
+
+    fn tokenizer(&self) -> Tokenizer {
+        self.tokenizer
     }
 
     fn prepare_model_params(&mut self, params: &Params) -> Params {
         self.thinking = Some(self.resolve_thinking_config(params));
         self.apply_thinking_config(params.clone())
-    }
-
-    /// Base's: a model with an output limit caps the call at it, and
-    /// fills it in when the call gives none.
-    fn enforce_max_output_tokens(&self, value: Option<&Value>) -> Option<Value> {
-        let limit = i64::from(self.model.max_output_tokens.unwrap_or(0));
-        if limit > 0 {
-            let asked = super::super::open_ai_message_processor::rb_to_i(value);
-            if asked > limit || asked <= 0 {
-                return Some(json!(limit));
-            }
-        }
-        value.filter(|v| !v.is_null()).cloned()
     }
 
     fn apply_thinking(&mut self, params: Params) -> Params {
@@ -241,6 +398,17 @@ impl Provider for OpenAi<'_> {
     fn normalize_model_params(&self, mut params: Params) -> Params {
         if let Some(stop) = delete(&mut params, "stop_sequences") {
             params.insert("stop".into(), stop);
+        }
+        // OpenRouter's own: the sampling params the model refuses, nothing
+        // renamed.
+        if self.flavor == Flavor::OpenRouter {
+            if self.custom.truthy("disable_top_p") {
+                delete(&mut params, "top_p");
+            }
+            if self.custom.truthy("disable_temperature") {
+                delete(&mut params, "temperature");
+            }
+            return params;
         }
         if self.thinking_configured() {
             strip_sampling_params(self.thinking.as_ref(), &mut params);
@@ -264,33 +432,6 @@ impl Provider for OpenAi<'_> {
         params
     }
 
-    fn disable_streaming(&self) -> bool {
-        self.custom.truthy("disable_streaming")
-    }
-
-    /// Base's: the messages' contents, one a line.
-    fn prompt_size(&self, prompt: &Translated) -> usize {
-        let Translated::Messages(messages) = prompt else {
-            return 0;
-        };
-        let text: Vec<String> = messages
-            .iter()
-            .map(|m| match &m["content"] {
-                Value::String(s) => s.clone(),
-                Value::Array(parts) => parts
-                    .iter()
-                    .map(|p| match p {
-                        Value::String(s) => s.clone(),
-                        other => crate::plugins::ai::ruby_inspect_symbol(other),
-                    })
-                    .collect::<Vec<_>>()
-                    .join("\n"),
-                _ => String::new(),
-            })
-            .collect();
-        self.tokenizer.size(&text.join("\n"))
-    }
-
     fn prepare_payload(
         &mut self,
         prompt: &Translated,
@@ -298,9 +439,7 @@ impl Provider for OpenAi<'_> {
         _native_tool_support: bool,
         streaming: bool,
     ) -> Result<Value, AppError> {
-        let Translated::Messages(messages) = prompt else {
-            return Err(Unsupported("a Claude prompt sent to OpenAI").into());
-        };
+        let messages = super::messages(prompt)?;
         let mut payload = Params::new();
         payload.insert("model".into(), json!(self.model.name));
         for (k, v) in params {
@@ -324,6 +463,64 @@ impl Provider for OpenAi<'_> {
                 payload.insert("stream_options".into(), json!({ "include_usage": true }));
             }
         }
+        match self.flavor {
+            Flavor::OpenRouter => {
+                delete(&mut payload, "reasoning_effort");
+                if self.thinking_configured()
+                    && let Some(effort) = self
+                        .thinking
+                        .as_ref()
+                        .and_then(|t| t.provider_effort.clone())
+                {
+                    payload.insert("reasoning".into(), json!({ "effort": effort }));
+                }
+                // `provider_params["provider_quantizations"]` and
+                // `["provider_order"]`, comma separated.
+                let list = |key: &str| -> Option<Vec<String>> {
+                    let raw = self.model.provider_params.as_ref()?.get(key)?;
+                    let s = raw.as_str()?;
+                    (!crate::ruby::is_blank(s)).then(|| {
+                        s.split(',')
+                            .map(|p| crate::ruby::strip(p).to_string())
+                            .collect()
+                    })
+                };
+                let mut routing = Params::new();
+                if let Some(q) = list("provider_quantizations") {
+                    routing.insert("quantizations".into(), json!(q));
+                }
+                if let Some(o) = list("provider_order") {
+                    routing.insert("order".into(), json!(o));
+                }
+                if !routing.is_empty() {
+                    payload.insert("provider".into(), Value::Object(routing));
+                }
+            }
+            Flavor::Vllm => {
+                if streaming && !payload.contains_key("stream_options") {
+                    payload.insert("stream_options".into(), json!({ "include_usage": true }));
+                }
+                if let Some((key, on)) = self.vllm_template_kwargs() {
+                    let mut kwargs = Params::new();
+                    kwargs.insert(key.into(), json!(on));
+                    payload.insert("chat_template_kwargs".into(), Value::Object(kwargs));
+                }
+                // `apply_thinking_token_budget`
+                let effort = self
+                    .thinking
+                    .as_ref()
+                    .and_then(|t| t.provider_effort.as_deref());
+                if self.vllm_active_param("reasoning_parser").is_some() && effort != Some("none") {
+                    let budget = super::super::open_ai_message_processor::rb_to_i(
+                        self.custom.get("thinking_token_budget"),
+                    );
+                    if budget > 0 {
+                        payload.insert("thinking_token_budget".into(), json!(budget));
+                    }
+                }
+            }
+            Flavor::OpenAi | Flavor::Mistral => {}
+        }
         Ok(Value::Object(payload))
     }
 
@@ -338,6 +535,22 @@ impl Provider for OpenAi<'_> {
     fn headers(&self) -> Vec<(String, String)> {
         let mut headers = vec![("Content-Type".to_string(), "application/json".to_string())];
         let key = self.api_key.clone().unwrap_or_default();
+        match self.flavor {
+            Flavor::OpenRouter => {
+                headers.push(("Authorization".into(), format!("Bearer {key}")));
+                headers.push(("X-Title".into(), "Discourse AI".into()));
+                headers.push(("HTTP-Referer".into(), "https://www.discourse.org/ai".into()));
+                return headers;
+            }
+            Flavor::Vllm => {
+                headers.push(("Referer".into(), self.base_url.clone()));
+                if !crate::ruby::is_blank(&key) {
+                    headers.push(("Authorization".into(), format!("Bearer {key}")));
+                }
+                return headers;
+            }
+            Flavor::OpenAi | Flavor::Mistral => {}
+        }
         if self.model.provider == "azure" {
             headers.push(("api-key".into(), key));
         } else {

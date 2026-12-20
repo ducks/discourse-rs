@@ -7,6 +7,7 @@
 
 use std::time::Duration;
 
+use super::completions::cancel_manager::CancelManager;
 use super::completions::{CompletionFailed, Cx, GenerateOptions, Llm, Partial, Prompt};
 use super::llm_model::LlmModel;
 use crate::i18n::I18n;
@@ -40,8 +41,9 @@ impl FailedMode {
 /// `probe(llm, cancel_manager, &blk)`: the test prompt as the system
 /// user, for the "llm_validator" feature, top_p 0.9 (sent only while
 /// ai_llm_temperature_top_p_enabled).
-fn probe_options() -> GenerateOptions<'static> {
+fn probe_options(cancel: &CancelManager) -> GenerateOptions<'_> {
     GenerateOptions {
+        cancel_manager: Some(cancel),
         user_id: Some(SYSTEM_USER_ID),
         feature_name: Some("llm_validator"),
         top_p: Some(0.9),
@@ -60,9 +62,9 @@ pub async fn run_test(
         // Llm::UNKNOWN_MODEL, which the controller does not rescue.
         return Err(Unsupported("testing a model no endpoint takes (UNKNOWN_MODEL)").into());
     };
-    let deadline = tokio::time::Instant::now() + Duration::from_secs(TEST_TIMEOUT_SECONDS);
+    let cancel = CancelManager::new(Some(Duration::from_secs(TEST_TIMEOUT_SECONDS)));
     let prompt = Prompt::from_text(TEST_PROMPT);
-    let options = probe_options();
+    let options = probe_options(&cancel);
     let timeout = || {
         CompletionFailed(super::t_count(
             i18n,
@@ -79,11 +81,13 @@ pub async fn run_test(
         ))
     };
 
-    let whole =
-        match tokio::time::timeout_at(deadline, llm.generate(cx, &prompt, &options, None)).await {
-            Err(_) => return Ok(Err((timeout(), FailedMode::NonStreaming))),
-            Ok(result) => result?,
-        };
+    // `within_deadline`: a call the deadline cancelled, or that failed
+    // once it had passed, is the timeout.
+    let whole = within_deadline(&cancel, llm.generate(cx, &prompt, &options, None).await)?;
+    let whole = match whole {
+        Deadline::Passed => return Ok(Err((timeout(), FailedMode::NonStreaming))),
+        Deadline::Met(r) => r,
+    };
     match whole {
         Err(e) => return Ok(Err((e, FailedMode::NonStreaming))),
         Ok(output) if output.is_blank() => {
@@ -98,23 +102,42 @@ pub async fn run_test(
             streamed.push_str(s);
         }
     };
-    let stream = tokio::time::timeout_at(
-        deadline,
-        llm.generate(cx, &prompt, &options, Some(&mut collect)),
-    )
-    .await;
+    let stream = within_deadline(
+        &cancel,
+        llm.generate(cx, &prompt, &options, Some(&mut collect))
+            .await,
+    )?;
     match stream {
-        Err(_) => return Ok(Err((timeout(), FailedMode::Streaming))),
-        Ok(result) => {
-            if let Err(e) = result? {
-                return Ok(Err((e, FailedMode::Streaming)));
-            }
-        }
+        Deadline::Passed => return Ok(Err((timeout(), FailedMode::Streaming))),
+        Deadline::Met(Err(e)) => return Ok(Err((e, FailedMode::Streaming))),
+        Deadline::Met(Ok(_)) => {}
     }
     if crate::ruby::is_blank(&streamed) {
         return Ok(Err((empty(), FailedMode::Streaming)));
     }
     Ok(Ok(()))
+}
+
+/// How a probe ended against the test's deadline.
+enum Deadline<T> {
+    Met(T),
+    Passed,
+}
+
+/// `within_deadline(cancel_manager)`: a cancelled call is the timeout, and
+/// so is any failure once the deadline has passed (a transport timeout
+/// can beat the cancel), except what the port refuses.
+fn within_deadline<T>(
+    cancel: &CancelManager,
+    result: Result<Result<T, CompletionFailed>, AppError>,
+) -> Result<Deadline<Result<T, CompletionFailed>>, AppError> {
+    match result {
+        Err(e) if e.is_unsupported() => Err(e),
+        Err(_) | Ok(Err(_)) if cancel.expired() => Ok(Deadline::Passed),
+        Err(e) => Err(e),
+        Ok(_) if cancel.cancelled() => Ok(Deadline::Passed),
+        Ok(r) => Ok(Deadline::Met(r)),
+    }
 }
 
 /// `enabled_settings`: the features that need a default model.

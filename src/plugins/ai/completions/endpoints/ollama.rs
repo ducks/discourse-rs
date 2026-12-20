@@ -1,0 +1,127 @@
+//! `DiscourseAi::Completions::Endpoints::Ollama` (endpoints/ollama.rb):
+//! Ollama's chat API, outside production only. Its stream is bare JSON
+//! lines; a model with native tools never streams (Ollama refuses tool
+//! calls in a stream), so `stream: false` goes with those requests.
+
+use serde_json::{Value, json};
+
+use super::super::dialects::Translated;
+use super::super::json_stream_decoder::JsonStreamDecoder;
+use super::super::partials::Partial;
+use super::{CustomParams, Params, Provider, delete};
+use crate::plugins::ai::audit_log::{AuditLog, provider};
+use crate::plugins::ai::llm_model::LlmModel;
+use crate::plugins::ai::tokenizer::Tokenizer;
+use crate::{AppError, Unsupported};
+
+pub struct Ollama<'a> {
+    model: &'a LlmModel,
+    custom: &'a CustomParams,
+    tokenizer: Tokenizer,
+    decoder: JsonStreamDecoder,
+}
+
+impl<'a> Ollama<'a> {
+    pub fn new(model: &'a LlmModel, custom: &'a CustomParams, tokenizer: Tokenizer) -> Self {
+        Ollama {
+            model,
+            custom,
+            tokenizer,
+            decoder: JsonStreamDecoder::json_lines(),
+        }
+    }
+}
+
+impl Provider for Ollama<'_> {
+    fn provider_id(&self) -> i32 {
+        provider::OLLAMA
+    }
+
+    fn model(&self) -> &LlmModel {
+        self.model
+    }
+
+    fn custom(&self) -> &CustomParams {
+        self.custom
+    }
+
+    fn tokenizer(&self) -> Tokenizer {
+        self.tokenizer
+    }
+
+    fn normalize_model_params(&self, mut params: Params) -> Params {
+        if let Some(stop) = delete(&mut params, "stop_sequences") {
+            params.insert("stop".into(), stop);
+        }
+        params
+    }
+
+    fn prepare_payload(
+        &mut self,
+        prompt: &Translated,
+        params: &Params,
+        native_tool_support: bool,
+        streaming: bool,
+    ) -> Result<Value, AppError> {
+        let messages = super::messages(prompt)?;
+        let mut payload = Params::new();
+        payload.insert("model".into(), json!(self.model.name));
+        for (k, v) in params {
+            payload.insert(k.clone(), v.clone());
+        }
+        payload.insert("messages".into(), json!(messages));
+        if native_tool_support || !streaming {
+            payload.insert("stream".into(), json!(false));
+        }
+        Ok(Value::Object(payload))
+    }
+
+    /// `use_ssl?` is false, whatever the URL's scheme: an https URL is
+    /// spoken to in plain HTTP on its port.
+    fn url(&self) -> Result<String, AppError> {
+        let url = self.model.url.clone().unwrap_or_default();
+        if url.starts_with("https://") {
+            return Err(
+                Unsupported("an Ollama URL over https (Rails speaks plain HTTP to it)").into(),
+            );
+        }
+        Ok(url)
+    }
+
+    fn headers(&self) -> Vec<(String, String)> {
+        vec![("Content-Type".into(), "application/json".into())]
+    }
+
+    fn reset_attempt(&mut self, _streaming: bool) {
+        self.decoder = JsonStreamDecoder::json_lines();
+    }
+
+    fn decode(&mut self, raw: &str) -> Result<Vec<Partial>, AppError> {
+        let json: Value = serde_json::from_str(raw)?;
+        let mut out = Vec::new();
+        match &json["message"]["content"] {
+            Value::String(s) if !s.is_empty() => out.push(Partial::Text(s.clone())),
+            Value::String(_) | Value::Null => {}
+            other => out.push(Partial::Text(other.to_string())),
+        }
+        if json["message"]["tool_calls"]
+            .as_array()
+            .is_some_and(|c| !c.is_empty())
+        {
+            return Err(Unsupported("Ollama's native tool calls (tools, ROADMAP 202b)").into());
+        }
+        Ok(out)
+    }
+
+    fn decode_chunk(&mut self, chunk: &str) -> Result<Vec<Partial>, AppError> {
+        Ok(self
+            .decoder
+            .push(chunk)?
+            .iter()
+            .filter_map(|json| json["message"]["content"].as_str())
+            .map(|s| Partial::Text(s.to_string()))
+            .collect())
+    }
+
+    fn final_log_update(&self, _log: &mut AuditLog) {}
+}

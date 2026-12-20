@@ -84,6 +84,9 @@ pub struct Anthropic<'a> {
     output_thinking: bool,
     processor: AnthropicMessageProcessor,
     decoder: JsonStreamDecoder,
+    /// AwsBedrock's Claude payload: Bedrock's version instead of the
+    /// model, which the URL names, and no `stream`.
+    bedrock: bool,
 }
 
 impl<'a> Anthropic<'a> {
@@ -103,6 +106,40 @@ impl<'a> Anthropic<'a> {
             output_thinking,
             processor: AnthropicMessageProcessor::new(output_thinking),
             decoder: JsonStreamDecoder::default(),
+            bedrock: false,
+        }
+    }
+
+    /// AwsBedrock's Claude endpoint.
+    pub fn bedrock(mut self) -> Self {
+        self.bedrock = true;
+        self
+    }
+
+    /// `processor.process_streamed_message(parsed_json)`
+    pub fn process_streamed_json(&mut self, json: &Value) -> Result<Option<Partial>, AppError> {
+        self.processor.process_streamed_message(json)
+    }
+
+    /// `bedrock_model_id`: the id Bedrock knows the model by; qualified
+    /// ids, inference profiles and ARNs as they are.
+    pub fn bedrock_model_id(&self) -> String {
+        static QUALIFIED: LazyLock<regex::Regex> =
+            LazyLock::new(|| re(r"(?i)\A(?:[a-z]{2,}\.)?anthropic\."));
+        static DATED: LazyLock<regex::Regex> = LazyLock::new(|| re(r"\Aclaude-.+-\d{8}\z"));
+        let raw = crate::ruby::strip(&self.model.name).to_string();
+        if raw.starts_with("arn:") || QUALIFIED.is_match(&raw) {
+            return raw;
+        }
+        let canonical = self.canonical_claude_model_name();
+        match canonical.as_str() {
+            "claude-2.1" => "anthropic.claude-v2:1".into(),
+            "claude-instant-1.2" => "anthropic.claude-instant-v1".into(),
+            "claude-3-5-sonnet-20241022" => "anthropic.claude-3-5-sonnet-20241022-v2:0".into(),
+            "claude-opus-4-6" => "anthropic.claude-opus-4-6-v1".into(),
+            c if DATED.is_match(c) => format!("anthropic.{c}-v1:0"),
+            c if c.starts_with("claude-") => format!("anthropic.{c}"),
+            _ => raw,
         }
     }
 
@@ -399,7 +436,11 @@ impl<'a> Anthropic<'a> {
     /// `default_options(dialect)`
     fn default_options(&mut self, native_tool_support: bool, has_tools: bool) -> Params {
         let mut options = Params::new();
-        options.insert("model".into(), json!(self.canonical_claude_model_name()));
+        if self.bedrock {
+            options.insert("anthropic_version".into(), json!("bedrock-2023-05-31"));
+        } else {
+            options.insert("model".into(), json!(self.canonical_claude_model_name()));
+        }
         options.insert(
             "max_tokens".into(),
             json!(self.effective_max_output_tokens()),
@@ -463,6 +504,18 @@ impl<'a> Anthropic<'a> {
 impl Provider for Anthropic<'_> {
     fn provider_id(&self) -> i32 {
         provider::ANTHROPIC
+    }
+
+    fn model(&self) -> &LlmModel {
+        self.model
+    }
+
+    fn custom(&self) -> &CustomParams {
+        self.custom
+    }
+
+    fn tokenizer(&self) -> Tokenizer {
+        self.tokenizer
     }
 
     fn prepare_model_params(&mut self, params: &Params) -> Params {
@@ -575,7 +628,7 @@ impl Provider for Anthropic<'_> {
         {
             payload.insert("system".into(), json!(system));
         }
-        if streaming {
+        if streaming && !self.bedrock {
             payload.insert("stream".into(), json!(true));
         }
         Ok(Value::Object(payload))

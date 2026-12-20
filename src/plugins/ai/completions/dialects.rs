@@ -3,9 +3,13 @@
 //! model, Fake first in development and test; OpenAiCompatible takes
 //! whatever is left.
 //!
-//! Translated so far: ChatGpt (OpenAI's Chat Completions, Azure, OpenRouter)
-//! and Claude (Anthropic's Messages API), for prompts of text messages,
-//! trimmed to the model's context window as `Dialect#trim_messages` does.
+//! Translated so far, for prompts of text messages trimmed to the model's
+//! context window as `Dialect#trim_messages` does: ChatGpt (OpenAI's Chat
+//! Completions, Azure, OpenRouter) and the dialects built on it
+//! (OpenAiCompatible, Mistral, Vllm), Claude (Anthropic's Messages API, and
+//! Bedrock's Claude models), Gemini, Ollama and Command (Cohere). Nova,
+//! Converse, OpenAiResponses and GeminiInteractions are not (ROADMAP
+//! 202a3).
 //! Tools (their XML or native definitions and messages) and uploads come
 //! with the features that send them.
 
@@ -97,6 +101,14 @@ pub enum Translated {
     /// The OpenAI-shaped list of role messages.
     Messages(Vec<Value>),
     Claude(ClaudePrompt),
+    /// Gemini's `{messages:, system_instruction:}`.
+    Gemini {
+        messages: Vec<Value>,
+        system_instruction: Option<String>,
+    },
+    /// Command's `{preamble:, chat_history:, message:}`, as its keys
+    /// go into the payload.
+    Command(Map<String, Value>),
 }
 
 /// A dialect bound to its prompt and model (`dialect_klass.new(prompt,
@@ -112,6 +124,10 @@ pub struct Dialect<'a> {
     pub strict: bool,
     /// `lookup_custom_param("disable_native_tools")`, truthy.
     pub disable_native_tools: bool,
+    /// Ollama's `enable_native_tool` param, truthy.
+    pub enable_native_tool: bool,
+    /// OpenAiCompatible's `disable_system_prompt` param, truthy.
+    pub disable_system_prompt: bool,
 }
 
 /// An option's integer value (`opts[:x]`), when set.
@@ -125,7 +141,14 @@ impl Dialect<'_> {
     /// `native_tool_support?`
     pub fn native_tool_support(&self) -> bool {
         match self.kind {
-            DialectKind::ChatGpt | DialectKind::Claude => !self.disable_native_tools,
+            DialectKind::ChatGpt
+            | DialectKind::Claude
+            | DialectKind::OpenAiCompatible
+            | DialectKind::Mistral
+            | DialectKind::Vllm
+            | DialectKind::Gemini => !self.disable_native_tools,
+            DialectKind::Ollama => self.enable_native_tool,
+            DialectKind::Command => true,
             _ => false,
         }
     }
@@ -136,13 +159,18 @@ impl Dialect<'_> {
         match self.kind {
             // A buffer for the output and for counting that is never
             // exact (tools add their own size, when there are tools).
-            DialectKind::ChatGpt => {
+            DialectKind::ChatGpt | DialectKind::Mistral => {
                 let buffer = opt_i(self.opts, "reserved_output_tokens")
                     .or_else(|| opt_i(self.opts, "max_tokens"))
                     .unwrap_or(2500)
                     + 50;
                 model_max - buffer
             }
+            // The model's window, 32k when it has none.
+            DialectKind::OpenAiCompatible | DialectKind::Vllm => {
+                self.model.max_prompt_tokens.map_or(32_000, i64::from)
+            }
+            DialectKind::Ollama | DialectKind::Command => model_max,
             // `max_prompt_tokens_with_reserved_output`
             _ => {
                 let reserved = opt_i(self.opts, "reserved_output_tokens").unwrap_or(0);
@@ -158,7 +186,10 @@ impl Dialect<'_> {
     /// `per_message_overhead`: OpenAI counts about 4 tokens a message.
     fn per_message_overhead(&self) -> i64 {
         match self.kind {
-            DialectKind::ChatGpt => 4,
+            DialectKind::ChatGpt
+            | DialectKind::Mistral
+            | DialectKind::OpenAiCompatible
+            | DialectKind::Vllm => 4,
             _ => 0,
         }
     }
@@ -253,6 +284,28 @@ impl Dialect<'_> {
                     tools: Vec::new(),
                 })
             }
+            DialectKind::Gemini => self.gemini(&messages),
+            DialectKind::Ollama => {
+                Translated::Messages(messages.iter().map(|m| self.ollama_message(m)).collect())
+            }
+            DialectKind::Command => self.command(&messages),
+            DialectKind::OpenAiCompatible | DialectKind::Vllm => {
+                let mut translated: Vec<Value> =
+                    messages.iter().map(|m| self.chat_gpt_message(m)).collect();
+                // `disable_system_prompt`: the system prompt joined to the
+                // first user message.
+                if self.disable_system_prompt && translated.len() >= 2 {
+                    let mut user = translated.remove(1);
+                    let system = translated.remove(0);
+                    user["content"] = json!(format!(
+                        "{}\n{}",
+                        system["content"].as_str().unwrap_or_default(),
+                        user["content"].as_str().unwrap_or_default()
+                    ));
+                    translated.insert(0, user);
+                }
+                Translated::Messages(translated)
+            }
             _ => Translated::Messages(messages.iter().map(|m| self.chat_gpt_message(m)).collect()),
         }
     }
@@ -278,6 +331,13 @@ impl Dialect<'_> {
     /// `embed_user_ids?`: a speaker's id not valid as a `name` goes into
     /// the text instead, for every message.
     fn embed_user_ids(&self) -> bool {
+        // OpenAiCompatible always does; Mistral moves the name into the text.
+        if matches!(
+            self.kind,
+            DialectKind::OpenAiCompatible | DialectKind::Vllm | DialectKind::Mistral
+        ) {
+            return true;
+        }
         self.prompt.messages.iter().any(|m| {
             m.kind == MessageType::User
                 && m.id.as_deref().is_some_and(|id| {
@@ -325,6 +385,114 @@ impl Dialect<'_> {
                 Value::Object(out)
             }
         }
+    }
+
+    /// The speaker's id prefix and the text (`user_id_prefix` then the
+    /// content), as one string.
+    fn prefixed(&self, msg: &Message) -> String {
+        let mut text = String::new();
+        if let Some(id) = self.user_id(msg) {
+            text.push_str(&format!("{id}: "));
+        }
+        text.push_str(&msg.content);
+        text
+    }
+
+    /// Gemini's `beta_api?`: every model but Gemini 1.0.
+    fn gemini_beta_api(&self) -> bool {
+        !self.model.name.starts_with("gemini-1.0")
+    }
+
+    /// Gemini's `translate`: the system message out as the instruction,
+    /// a model turn ("Ok.") between two user turns.
+    fn gemini(&self, messages: &[Message]) -> Translated {
+        let beta = self.gemini_beta_api();
+        let mut out: Vec<Value> = Vec::new();
+        let mut system_instruction = None;
+        let mut previous_role: Option<String> = None;
+        for msg in messages {
+            let message = match msg.kind {
+                MessageType::System if beta => {
+                    system_instruction = Some(msg.content.clone());
+                    continue;
+                }
+                MessageType::System => json!({ "role": "user", "parts": { "text": msg.content } }),
+                MessageType::User | MessageType::Model => {
+                    let role = if msg.kind == MessageType::User {
+                        "user"
+                    } else {
+                        "model"
+                    };
+                    let text = self.prefixed(msg);
+                    let parts: Vec<Value> = if text.is_empty() {
+                        Vec::new()
+                    } else {
+                        vec![json!({ "text": text })]
+                    };
+                    if beta {
+                        json!({ "role": role, "parts": parts })
+                    } else {
+                        json!({ "role": role, "parts": parts.into_iter().next() })
+                    }
+                }
+            };
+            let role = message["role"].as_str().unwrap_or_default().to_string();
+            if matches!(previous_role.as_deref(), Some("user" | "function")) && role == "user" {
+                out.push(json!({ "role": "model", "parts": { "text": "Ok." } }));
+            }
+            out.push(message);
+            previous_role = Some(role);
+        }
+        Translated::Gemini {
+            messages: out,
+            system_instruction,
+        }
+    }
+
+    /// Ollama's messages: plain text content.
+    fn ollama_message(&self, msg: &Message) -> Value {
+        match msg.kind {
+            MessageType::System => json!({ "role": "system", "content": msg.content }),
+            MessageType::User => json!({ "role": "user", "content": self.prefixed(msg) }),
+            MessageType::Model => json!({ "role": "assistant", "content": msg.content }),
+        }
+    }
+
+    /// Command's `translate`: the system message as the preamble, the
+    /// last user message as `message` and the rest as `chat_history`.
+    fn command(&self, messages: &[Message]) -> Translated {
+        let mut translated: Vec<Value> = messages
+            .iter()
+            .map(|msg| match msg.kind {
+                MessageType::System => json!({ "role": "SYSTEM", "message": msg.content }),
+                MessageType::User => json!({ "role": "USER", "message": self.prefixed(msg) }),
+                MessageType::Model => json!({ "role": "CHATBOT", "message": msg.content }),
+            })
+            .collect();
+        let mut prompt = Map::new();
+        let mut preamble = String::new();
+        if translated.first().is_some_and(|m| m["role"] == "SYSTEM") {
+            let system = translated.remove(0);
+            preamble = system["message"].as_str().unwrap_or_default().to_string();
+        }
+        prompt.insert("preamble".into(), json!(preamble));
+        if !translated.is_empty() {
+            // `messages.delete(msg)`: every message equal to the last user
+            // one leaves the history.
+            if let Some(last) = translated
+                .iter()
+                .rev()
+                .find(|m| m["role"] == "USER")
+                .cloned()
+            {
+                translated.retain(|m| *m != last);
+                prompt.insert("chat_history".into(), json!(translated));
+                prompt.insert("message".into(), last["message"].clone());
+            } else {
+                prompt.insert("chat_history".into(), json!(translated));
+            }
+        }
+        Translated::Command(prompt)
     }
 
     fn claude_message(&self, msg: &Message) -> Value {
@@ -382,6 +550,8 @@ mod tests {
             tokenizer: Tokenizer::OpenAi,
             strict: false,
             disable_native_tools: false,
+            enable_native_tool: false,
+            disable_system_prompt: false,
         }
     }
 

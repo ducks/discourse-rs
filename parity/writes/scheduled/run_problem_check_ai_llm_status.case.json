@@ -1,0 +1,21 @@
+{
+  "user": null,
+  "settings": {"discourse_ai_enabled": true},
+  "setup": [
+    "DELETE FROM problem_check_trackers",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, vision_llm_model_id, created_at, updated_at) VALUES (101, 'Alpha GPT', 'gpt-4o', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, NULL, now() - interval '1 day', now() - interval '1 day'), (102, 'Idle GPT', 'gpt-4o-mini', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, NULL, now() - interval '1 day', now() - interval '1 day'), (103, 'Quiet GPT', 'gpt-4.1', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, NULL, now() - interval '1 day', now() - interval '1 day'), (104, 'Delegating GPT', 'gpt-4.1-mini', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, 102, now() - interval '1 day', now() - interval '1 day'), (-200, 'Seeded model', 'seeded', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 64000, 'https://seeded.test', 'seeded-key', '{}', FALSE, NULL, now() - interval '1 day', now() - interval '1 day')",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_bot_enabled', 5, 't', now(), now()), ('ai_bot_enabled_llms', 8, '101|103|-200', now(), now())",
+    "INSERT INTO ai_api_audit_logs (provider_id, raw_request_payload, raw_response_payload, response_status, response_tokens, llm_id, created_at, updated_at) VALUES (1, '{}', '{}', 200, 5, 101, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, 101, now() - interval '2 hours', now() - interval '2 hours'), (1, '{}', '', 502, NULL, 101, now() - interval '3 hours', now() - interval '3 hours'), (1, '{}', '', 429, NULL, 101, now() - interval '4 hours', now() - interval '4 hours'), (1, '{}', '', NULL, 0, 101, now() - interval '5 hours', now() - interval '5 hours'), (1, '{}', '', 500, NULL, 101, now() - interval '7 hours', now() - interval '7 hours'), (1, '{}', '', 500, NULL, 103, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, 103, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, -200, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, -200, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, -200, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, -200, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, -200, now() - interval '1 hour', now() - interval '1 hour')"
+  ],
+  "requests": [],
+  "enqueue": [
+    ["run_problem_check", {"check_identifier": "ai_llm_status", "target": "101", "retry_count": 2}],
+    ["run_problem_check", {"check_identifier": "ai_llm_status", "target": "102", "retry_count": 2}],
+    ["run_problem_check", {"check_identifier": "ai_llm_status", "target": "103", "retry_count": 2}],
+    ["run_problem_check", {"check_identifier": "ai_llm_status", "target": "-200", "retry_count": 2}],
+    ["run_problem_check", {"check_identifier": "ai_llm_status", "target": "__NULL__"}],
+    ["run_problem_check", {"check_identifier": "ai_llm_vision_delegation", "target": "104", "retry_count": 2}],
+    ["run_problem_check", {"check_identifier": "ai_llm_vision_delegation", "target": "101"}]
+  ],
+  "run_jobs": ["run_problem_check"]
+}

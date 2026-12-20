@@ -1,0 +1,1276 @@
+{
+  "name": "run_problem_checks_ai",
+  "user": null,
+  "requests": [],
+  "started_at": "2026-12-20T19:08:48.113352",
+  "transaction_started_at": "2026-12-20T19:08:47.507011",
+  "responses": [],
+  "changes": {
+    "problem_check_trackers": {
+      "inserted": [
+        {
+          "id": 110,
+          "blips": 0,
+          "target": "modernize_foundation_theme",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 111,
+          "blips": 0,
+          "target": "prioritize_recently_used_tags",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 112,
+          "blips": 0,
+          "target": "remove_and_replace_uncategorized",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 113,
+          "blips": 0,
+          "target": "rename_faq_to_guidelines",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 73,
+          "blips": 0,
+          "target": "101",
+          "details": {},
+          "identifier": "ai_llm_status",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 74,
+          "blips": 0,
+          "target": "104",
+          "details": {},
+          "identifier": "ai_llm_vision_delegation",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 75,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "email_sending_failures",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 76,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "github_onebox_backoff",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 77,
+          "blips": 0,
+          "target": "ai_bot_enable_docked_composer",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 78,
+          "blips": 0,
+          "target": "blog_enabled",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 79,
+          "blips": 0,
+          "target": "boards_enabled",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 80,
+          "blips": 0,
+          "target": "chat_pinned_messages",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 81,
+          "blips": 0,
+          "target": "chat_thread_improvements",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 82,
+          "blips": 0,
+          "target": "dashboard_improvements",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 83,
+          "blips": 0,
+          "target": "discourse_rewind_enabled",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 84,
+          "blips": 0,
+          "target": "documentation_index_editor",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 85,
+          "blips": 0,
+          "target": "documentation_simple_mode",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 86,
+          "blips": 0,
+          "target": "enable_ai_combined_search",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 87,
+          "blips": 0,
+          "target": "enable_category_hashtag_cards",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 88,
+          "blips": 0,
+          "target": "enable_command_center",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 114,
+          "blips": 0,
+          "target": "review_queue_consistent_answers",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 89,
+          "blips": 0,
+          "target": "enable_composer_picker_and_rich_chat",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 90,
+          "blips": 0,
+          "target": "enable_composer_redesign",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 91,
+          "blips": 0,
+          "target": "enable_composer_toolbar_customization",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 92,
+          "blips": 0,
+          "target": "enable_discourse_workflows",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 93,
+          "blips": 0,
+          "target": "enable_generated_llms_txt",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 94,
+          "blips": 0,
+          "target": "enable_horizon_high_context_topic_cards",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 95,
+          "blips": 0,
+          "target": "enable_improved_event_reminders",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 96,
+          "blips": 0,
+          "target": "enable_invite_modal_with_roles",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 97,
+          "blips": 0,
+          "target": "enable_local_logins_via_code",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 98,
+          "blips": 0,
+          "target": "enable_main_outlet_grid_layout_change",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 99,
+          "blips": 0,
+          "target": "enable_markdown_endpoints",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 100,
+          "blips": 0,
+          "target": "enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 101,
+          "blips": 0,
+          "target": "enable_new_reordering_controls",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 102,
+          "blips": 0,
+          "target": "enable_simplified_category_creation",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 103,
+          "blips": 0,
+          "target": "enable_unified_new",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 104,
+          "blips": 0,
+          "target": "enable_user_menu_mentions_tab",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 105,
+          "blips": 0,
+          "target": "flaggable_user_profiles",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 106,
+          "blips": 0,
+          "target": "granular_anonymous_and_logged_in_groups_permissions",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 107,
+          "blips": 0,
+          "target": "improved_crawler_detection",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 108,
+          "blips": 0,
+          "target": "live_enabled",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 109,
+          "blips": 0,
+          "target": "mobile_footer_navigation",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 115,
+          "blips": 0,
+          "target": "sidebar_user_navigation",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 116,
+          "blips": 0,
+          "target": "update_pending_users_reminder_default",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 117,
+          "blips": 0,
+          "target": "update_whispers_allowed_groups_default",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 118,
+          "blips": 0,
+          "target": "user_profile_redesign",
+          "details": {},
+          "identifier": "upcoming_change_stable_opted_out",
+          "ignored_at": null,
+          "last_run_at": null,
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": null
+        },
+        {
+          "id": 119,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "ai_image_caption_agent",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.207192",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.207192"
+        },
+        {
+          "id": 120,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "api_key_default_allowed_ips_empty",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.211222",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.211222"
+        },
+        {
+          "id": 121,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "content_security_policy_disabled",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.214843",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.214843"
+        },
+        {
+          "id": 122,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "email_polling_errored_recently",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.219378",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.219378"
+        },
+        {
+          "id": 123,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "facebook_config",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.222927",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.222927"
+        },
+        {
+          "id": 124,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "failing_emails",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.227998",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.227998"
+        },
+        {
+          "id": 125,
+          "blips": 1,
+          "target": "__NULL__",
+          "details": {
+            "base_path": ""
+          },
+          "identifier": "force_https",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.232016",
+          "next_run_at": null,
+          "last_problem_at": "2026-12-20T19:08:48.232016",
+          "last_success_at": null
+        },
+        {
+          "id": 126,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "github_config",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.236477",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.236477"
+        },
+        {
+          "id": 127,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "google_analytics_version",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.241677",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.241677"
+        },
+        {
+          "id": 128,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "google_oauth2_config",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.246756",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.246756"
+        },
+        {
+          "id": 129,
+          "blips": 1,
+          "target": "__NULL__",
+          "details": {
+            "base_path": ""
+          },
+          "identifier": "host_names",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.250443",
+          "next_run_at": null,
+          "last_problem_at": "2026-12-20T19:08:48.250443",
+          "last_success_at": null
+        },
+        {
+          "id": 130,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "landlock",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.254374",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.254374"
+        },
+        {
+          "id": 131,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "missing_aws_sns_topic_arn",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.260064",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.260064"
+        },
+        {
+          "id": 132,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "missing_mailgun_api_key",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.265035",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.265035"
+        },
+        {
+          "id": 133,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "out_of_date_themes",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.27007",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.27007"
+        },
+        {
+          "id": 134,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "qq_mail_smtp",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.273385",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.273385"
+        },
+        {
+          "id": 135,
+          "blips": 1,
+          "target": "__NULL__",
+          "details": {
+            "env": "development",
+            "base_path": ""
+          },
+          "identifier": "rails_env",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.277329",
+          "next_run_at": null,
+          "last_problem_at": "2026-12-20T19:08:48.277329",
+          "last_success_at": null
+        },
+        {
+          "id": 136,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "ram",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.293923",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.293923"
+        },
+        {
+          "id": 137,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "s3_backup_config",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.299347",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.299347"
+        },
+        {
+          "id": 138,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "s3_cdn",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.305658",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.305658"
+        },
+        {
+          "id": 139,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "s3_upload_config",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.311092",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.311092"
+        },
+        {
+          "id": 140,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "sidekiq_check",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.316951",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.316951"
+        },
+        {
+          "id": 141,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "subfolder_ends_in_slash",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.322124",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.322124"
+        },
+        {
+          "id": 142,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "starttls_disabled",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.328135",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.328135"
+        },
+        {
+          "id": 143,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "translation_overrides",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.334677",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.334677"
+        },
+        {
+          "id": 144,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "twitter_config",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.34023",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.34023"
+        },
+        {
+          "id": 145,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "unreachable_themes",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.344758",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.344758"
+        },
+        {
+          "id": 146,
+          "blips": 0,
+          "target": "__NULL__",
+          "details": {},
+          "identifier": "watched_words",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:48.356171",
+          "next_run_at": null,
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:48.356171"
+        }
+      ],
+      "deleted": [
+        {
+          "id": 9002,
+          "blips": 0,
+          "target": "999",
+          "details": {},
+          "identifier": "ai_llm_status",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T18:08:47.507011",
+          "next_run_at": "2026-12-21T00:08:47.507011",
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T18:08:47.507011"
+        }
+      ],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "problem_check_trackers": 73
+  },
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "DELETE FROM problem_check_trackers",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, vision_llm_model_id, created_at, updated_at) VALUES (101, 'Alpha GPT', 'gpt-4o', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, NULL, now() - interval '1 day', now() - interval '1 day'), (104, 'Delegating GPT', 'gpt-4.1-mini', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, 101, now() - interval '1 day', now() - interval '1 day')",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_bot_enabled', 5, 't', now(), now()), ('ai_bot_enabled_llms', 8, '101', now(), now())",
+    "INSERT INTO problem_check_trackers (id, identifier, target, blips, last_run_at, next_run_at, last_success_at, last_problem_at, details, ignored_at) VALUES (9001, 'twitter_login', '__NULL__', 0, now() - interval '1 hour', now() + interval '23 hours', now() - interval '1 hour', NULL, '{}', NULL), (9002, 'ai_llm_status', '999', 0, now() - interval '1 hour', now() + interval '5 hours', now() - interval '1 hour', NULL, '{}', NULL)"
+  ],
+  "enqueue": [
+    [
+      "run_problem_checks",
+      {}
+    ],
+    [
+      "cleanup_problem_check_trackers",
+      {}
+    ]
+  ],
+  "jobs_from_jobs": [
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "ai_llm_status",
+        "target": "101"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "ai_llm_vision_delegation",
+        "target": "104"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "email_sending_failures",
+        "target": "__NULL__"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "github_onebox_backoff",
+        "target": "__NULL__"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "ai_bot_enable_docked_composer"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "blog_enabled"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "boards_enabled"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "chat_pinned_messages"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "chat_thread_improvements"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "dashboard_improvements"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "discourse_rewind_enabled"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "documentation_index_editor"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "documentation_simple_mode"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_ai_combined_search"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_category_hashtag_cards"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_command_center"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_composer_picker_and_rich_chat"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_composer_redesign"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_composer_toolbar_customization"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_discourse_workflows"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_generated_llms_txt"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_horizon_high_context_topic_cards"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_improved_event_reminders"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_invite_modal_with_roles"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_local_logins_via_code"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_main_outlet_grid_layout_change"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_markdown_endpoints"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_new_reordering_controls"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_simplified_category_creation"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_unified_new"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "enable_user_menu_mentions_tab"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "flaggable_user_profiles"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "granular_anonymous_and_logged_in_groups_permissions"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "improved_crawler_detection"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "live_enabled"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "mobile_footer_navigation"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "modernize_foundation_theme"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "prioritize_recently_used_tags"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "remove_and_replace_uncategorized"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "rename_faq_to_guidelines"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "review_queue_consistent_answers"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "sidebar_user_navigation"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "update_pending_users_reminder_default"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "update_whispers_allowed_groups_default"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "upcoming_change_stable_opted_out",
+        "target": "user_profile_redesign"
+      }
+    ]
+  ],
+  "recorded_from": {
+    "case": "fcab6d74c037fa41ea8c2fa4900d5f3ced0406b9d4f3e4cbe45f70c697bdd4e3",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

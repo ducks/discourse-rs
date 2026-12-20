@@ -1,0 +1,135 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (-200, 'Seeded model', 'seeded', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 64000, 'https://seeded.test', 'seeded-key', '{}', FALSE, now() - interval '1 day', now() - interval '1 day'), (-201, 'Other seeded', 'seeded-2', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 64000, 'https://seeded.test', 'seeded-key', '{}', FALSE, now() - interval '1 day', now() - interval '1 day'), (101, 'Alpha GPT', 'gpt-4o', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, now() - interval '1 day', now() - interval '1 day')",
+    "INSERT INTO llm_credit_allocations (id, llm_model_id, daily_credits, soft_limit_percentage, created_at, updated_at) VALUES (401, -200, 1000, 80, now() - interval '1 day', now() - interval '1 day')",
+    "INSERT INTO llm_credit_daily_usages (llm_model_id, usage_date, credits_used, created_at, updated_at) VALUES (-200, (now() AT TIME ZONE 'UTC')::date, 850, now(), now()), (-200, (now() AT TIME ZONE 'UTC')::date - 1, 999, now(), now())",
+    "INSERT INTO llm_feature_credit_costs (id, llm_model_id, feature_name, credits_per_token, created_at, updated_at) VALUES (501, -200, 'default', 1.0, now() - interval '1 day', now() - interval '1 day'), (502, -200, 'summarize', 0.25, now() - interval '1 day', now() - interval '1 day'), (503, -200, 'translation', 2, now() - interval '1 day', now() - interval '1 day')"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/-200.json",
+      "params": {
+        "ai_llm": {
+          "llm_credit_allocation": {
+            "daily_credits": "3000",
+            "soft_limit_percentage": 90
+          },
+          "llm_feature_credit_costs": [
+            {
+              "feature_name": "summarize",
+              "credits_per_token": "0.12345"
+            },
+            {
+              "feature_name": "spam_detection",
+              "credits_per_token": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/-200.json",
+      "params": {
+        "ai_llm": {
+          "llm_credit_allocation": {
+            "daily_credits": 0,
+            "soft_limit_percentage": 101
+          }
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/-200.json",
+      "params": {
+        "ai_llm": {
+          "llm_feature_credit_costs": [
+            {
+              "feature_name": "helper",
+              "credits_per_token": 1
+            },
+            {
+              "feature_name": "helper",
+              "credits_per_token": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/-200.json",
+      "params": {
+        "ai_llm": {
+          "llm_feature_credit_costs": [
+            {
+              "feature_name": "",
+              "credits_per_token": -1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/-200.json",
+      "params": {
+        "ai_llm": {
+          "llm_credit_allocation": "",
+          "llm_feature_credit_costs": ""
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/-201.json",
+      "params": {
+        "ai_llm": {
+          "llm_credit_allocation": {
+            "daily_credits": 50
+          },
+          "llm_feature_credit_costs": [
+            {
+              "feature_name": "default",
+              "credits_per_token": "1.5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json",
+      "params": {
+        "ai_llm": {
+          "llm_credit_allocation": {
+            "daily_credits": 50
+          },
+          "llm_feature_credit_costs": [
+            {
+              "feature_name": "default",
+              "credits_per_token": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json"
+    }
+  ],
+  "unordered_responses": [
+    "/responses/*/body/ai_llms/*/used_by"
+  ]
+}

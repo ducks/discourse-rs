@@ -13,6 +13,13 @@ use crate::AppError;
 pub mod provider {
     pub const OPEN_AI: i32 = 1;
     pub const ANTHROPIC: i32 = 2;
+    pub const HUGGING_FACE: i32 = 3;
+    pub const GEMINI: i32 = 4;
+    pub const VLLM: i32 = 5;
+    pub const COHERE: i32 = 6;
+    pub const OLLAMA: i32 = 7;
+    pub const SAMBA_NOVA: i32 = 8;
+    pub const MISTRAL: i32 = 9;
 }
 
 /// `AiApiAuditLog::CompletionState`

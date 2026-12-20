@@ -1,9 +1,11 @@
-//! discourse-ai's completions through the OpenAI and Anthropic endpoints
-//! (spec/lib/completions/endpoints/{open_ai,anthropic}_spec.rb and
-//! endpoint_compliance.rb's shared examples), against a provider stub on
-//! loopback: what the write cases cannot see (the request's headers, a
-//! rate limit's Retry-After, a model that does not stream, the quota and
-//! credit rows of a saved model, the failure count).
+//! discourse-ai's completions through its endpoints
+//! (spec/lib/completions/endpoints/*_spec.rb and endpoint_compliance.rb's
+//! shared examples), against a provider stub on loopback: what the write
+//! cases cannot see (the request's headers and Bedrock's signature,
+//! Vertex AI's machine token, a rate limit's Retry-After, a model that
+//! does not stream, a cancel mid-stream and a deadline, the quota and
+//! credit rows of a saved model, the failure count and its fast-tracked
+//! problem).
 
 use crate::common;
 
@@ -24,7 +26,7 @@ use serde_json::{Value, json};
 /// What the stub answers, in turn (the last one again once they run
 /// out), and the requests it saw.
 /// A status, headers and body.
-type Answer = (u16, Vec<(String, String)>, String);
+type Answer = (u16, Vec<(String, String)>, Vec<u8>);
 /// The same, borrowed, as a test writes it.
 type Canned<'a> = (u16, &'a [(&'a str, &'a str)], &'a str);
 
@@ -32,16 +34,21 @@ type Canned<'a> = (u16, &'a [(&'a str, &'a str)], &'a str);
 struct Stub {
     answers: Vec<Answer>,
     seen: Vec<(HeaderMap, String)>,
+    /// The requests' methods and targets.
+    targets: Vec<String>,
 }
 
 type Shared = Arc<Mutex<Stub>>;
 
 async fn answer(
     State(stub): State<Shared>,
+    method: axum::http::Method,
+    uri: axum::http::Uri,
     headers: HeaderMap,
     body: Bytes,
 ) -> axum::response::Response {
     let mut stub = stub.lock().unwrap();
+    stub.targets.push(format!("{method} {uri}"));
     stub.seen
         .push((headers, String::from_utf8_lossy(&body).into_owned()));
     let (status, headers, body) = if stub.answers.len() > 1 {
@@ -66,7 +73,7 @@ async fn set(state: &AppState, name: &str, value: &str) {
 async fn site(db: &TestDb) -> (AppState, Shared, String) {
     let shared: Shared = Arc::default();
     let app = Router::new()
-        .fallback(axum::routing::post(answer))
+        .fallback(axum::routing::any(answer))
         .with_state(shared.clone());
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
@@ -88,11 +95,12 @@ fn reply(stub: &Shared, answers: Vec<Canned<'_>>) {
                     .iter()
                     .map(|(k, v)| (k.to_string(), v.to_string()))
                     .collect(),
-                body.to_string(),
+                body.as_bytes().to_vec(),
             )
         })
         .collect();
     s.seen.clear();
+    s.targets.clear();
 }
 
 /// A saved model.
@@ -373,9 +381,28 @@ async fn a_failing_saved_model_is_counted_until_it_answers() {
         }
     };
     assert_eq!(count(&state).await.as_deref(), Some("4"));
-    // The fifth raises the admin problem, which is not ported.
-    let fifth = generate(&state, &m, None, false).await;
-    assert!(fifth.is_err_and(|e| e.is_unsupported()));
+    // The fifth raises the admin problem at once (fast_track_problem!).
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Err("bad".into())
+    );
+    let notice: Value = sqlx::query_scalar(
+        "SELECT details::jsonb FROM admin_notices WHERE identifier = 'ai_llm_status'",
+    )
+    .fetch_one(&state.pool)
+    .await
+    .unwrap();
+    assert_eq!(
+        notice,
+        json!({"target": "904", "model_name": "gpt-4.1", "failed_calls": 5, "total_calls": 5, "count": 1})
+    );
+    let tracker: (i32, Option<chrono::NaiveDateTime>) = sqlx::query_as(
+        "SELECT blips, next_run_at FROM problem_check_trackers WHERE identifier = 'ai_llm_status' AND target = '904'",
+    )
+    .fetch_one(&state.pool)
+    .await
+    .unwrap();
+    assert_eq!(tracker, (1, None));
     reply(
         &stub,
         vec![(200, &[("Content-Type", "application/json")], OPEN_AI_OK)],
@@ -434,4 +461,422 @@ async fn a_seeded_model_spends_its_daily_credits() {
     let refused = generate(&state, &m, None, false).await;
     assert!(refused.is_err_and(|e| e.to_string() == "Credit limit exceeded"));
     assert_eq!(stub.lock().unwrap().seen.len(), 1);
+}
+
+/// A site whose fixed provider hosts (Bedrock's, Vertex AI's, the
+/// metadata server) are reached on the stub (`Config::auth_provider_hosts`).
+async fn site_mapped(db: &TestDb, hosts: &[&str]) -> (AppState, Shared, String) {
+    let shared: Shared = Arc::default();
+    let app = Router::new()
+        .fallback(axum::routing::any(answer))
+        .with_state(shared.clone());
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let mut config = config(RailsEnv::Development, &[]);
+    config.auth_provider_hosts = hosts
+        .iter()
+        .map(|h| (h.to_string(), base.clone()))
+        .collect();
+    let state = state(db.pool.clone(), config).await;
+    set(&state, "discourse_ai_enabled", "t").await;
+    set(&state, "allowed_internal_hosts", "127.0.0.1").await;
+    (state, shared, base)
+}
+
+/// A saved model, every column given.
+#[allow(clippy::too_many_arguments)]
+async fn model_with(
+    state: &AppState,
+    id: i64,
+    provider: &str,
+    name: &str,
+    url: Option<&str>,
+    api_key: Option<&str>,
+    tokenizer: &str,
+    params: Value,
+) -> LlmModel {
+    sqlx::query(
+        "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, \
+         url, api_key, provider_params, vision_enabled, created_at, updated_at) \
+         VALUES ($1, $3, $3, $2, $4, 100000, $5, $6, $7, FALSE, now(), now())",
+    )
+    .bind(id)
+    .bind(provider)
+    .bind(name)
+    .bind(tokenizer)
+    .bind(url)
+    .bind(api_key)
+    .bind(params)
+    .execute(&state.pool)
+    .await
+    .unwrap();
+    let mut conn = state.pool.acquire().await.unwrap();
+    LlmModel::find(&mut conn, id).await.unwrap().unwrap()
+}
+
+const OPEN_AI_TOKENIZER: &str = "DiscourseAi::Tokenizer::OpenAiTokenizer";
+
+#[tokio::test]
+async fn bedrock_signs_its_request_and_reads_event_frames() {
+    let db = TestDb::new().await;
+    let (state, stub, _) =
+        site_mapped(&db, &["https://bedrock-runtime.us-east-1.amazonaws.com"]).await;
+    let m = model_with(
+        &state,
+        910,
+        "aws_bedrock",
+        "claude-sonnet-4-5",
+        None,
+        Some("secret-key"),
+        "DiscourseAi::Tokenizer::AnthropicTokenizer",
+        json!({"access_key_id": "AKIDEXAMPLE", "region": "us-east-1"}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![(
+            200,
+            &[("Content-Type", "application/json")],
+            r#"{"id":"m","type":"message","role":"assistant","content":[{"type":"text","text":"2"}],"stop_reason":"end_turn","usage":{"input_tokens":19,"output_tokens":1}}"#,
+        )],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    let (headers, body) = stub.lock().unwrap().seen[0].clone();
+    assert_eq!(
+        stub.lock().unwrap().targets[0],
+        "POST /model/anthropic.claude-sonnet-4-5-20250929-v1:0/invoke"
+    );
+    let auth = headers["authorization"].to_str().unwrap();
+    let date = headers["x-amz-date"].to_str().unwrap();
+    assert!(auth.starts_with(&format!(
+        "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/{}/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=",
+        &date[..8]
+    )));
+    use sha2::Digest as _;
+    let digest: String = sha2::Sha256::digest(body.as_bytes())
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
+    assert_eq!(headers["x-amz-content-sha256"], digest.as_str());
+    let body: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(body["anthropic_version"], "bedrock-2023-05-31");
+    assert!(body.get("model").is_none());
+
+    // The stream: AWS event stream frames, Claude's events inside.
+    let frames = std::fs::read(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("parity/writes/files/bedrock_claude_stream.bin"),
+    )
+    .unwrap();
+    {
+        let mut s = stub.lock().unwrap();
+        s.answers = vec![(
+            200,
+            vec![(
+                "Content-Type".into(),
+                "application/vnd.amazon.eventstream".into(),
+            )],
+            frames,
+        )];
+        s.targets.clear();
+    }
+    assert_eq!(
+        generate(&state, &m, None, true).await.unwrap(),
+        Ok("1 + 1 = 2|1 + 1 = 2".into())
+    );
+    assert!(stub.lock().unwrap().targets[0].ends_with("/invoke-with-response-stream"));
+    let raw: String = sqlx::query_scalar(
+        "SELECT raw_response_payload FROM ai_api_audit_logs ORDER BY id DESC LIMIT 1",
+    )
+    .fetch_one(&state.pool)
+    .await
+    .unwrap();
+    assert!(raw.starts_with("{\"type\":\"message_start\""));
+    assert_eq!(raw.lines().count(), 7);
+}
+
+#[tokio::test]
+async fn vertex_takes_the_machine_token_without_a_key() {
+    let db = TestDb::new().await;
+    let (state, stub, _) = site_mapped(
+        &db,
+        &[
+            "http://metadata.google.internal",
+            "https://us-central1-aiplatform.googleapis.com",
+        ],
+    )
+    .await;
+    let m = model_with(
+        &state,
+        911,
+        "google_vertex_ai",
+        "google/gemini-2.5-flash",
+        None,
+        None,
+        OPEN_AI_TOKENIZER,
+        json!({"project_id": "my-project-1", "region": "us-central1"}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![
+            (
+                200,
+                &[("Content-Type", "application/json")],
+                r#"{"access_token":"ya29.machine","expires_in":3599,"token_type":"Bearer"}"#,
+            ),
+            (
+                200,
+                &[("Content-Type", "application/json")],
+                r#"{"candidates":[{"content":{"parts":[{"text":"2"}],"role":"model"},"finishReason":"STOP"}],"usageMetadata":{"promptTokenCount":9,"candidatesTokenCount":1}}"#,
+            ),
+        ],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    let s = stub.lock().unwrap();
+    assert_eq!(
+        s.targets[0],
+        "GET /computeMetadata/v1/instance/service-accounts/default/token"
+    );
+    assert_eq!(s.seen[0].0["metadata-flavor"], "Google");
+    assert_eq!(
+        s.targets[1],
+        "POST /v1/projects/my-project-1/locations/us-central1/publishers/google/models/gemini-2.5-flash:generateContent"
+    );
+    assert_eq!(s.seen[1].0["authorization"], "Bearer ya29.machine");
+}
+
+#[tokio::test]
+async fn open_router_and_vllm_send_their_headers() {
+    let db = TestDb::new().await;
+    let (state, stub, base) = site(&db).await;
+    let router = model_with(
+        &state,
+        912,
+        "open_router",
+        "anthropic/claude-sonnet-4.5",
+        Some(&format!("{base}/v1/chat/completions")),
+        Some("sk-or"),
+        OPEN_AI_TOKENIZER,
+        json!({}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![(200, &[("Content-Type", "application/json")], OPEN_AI_OK)],
+    );
+    assert_eq!(
+        generate(&state, &router, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    let headers = stub.lock().unwrap().seen[0].0.clone();
+    assert_eq!(headers["authorization"], "Bearer sk-or");
+    assert_eq!(headers["x-title"], "Discourse AI");
+    assert_eq!(headers["http-referer"], "https://www.discourse.org/ai");
+
+    // vLLM: the site as the Referer, a blank key no Authorization.
+    let vllm = model_with(
+        &state,
+        913,
+        "vllm",
+        "Qwen/Qwen3-8B",
+        Some(&format!("{base}/v1/chat/completions")),
+        Some(""),
+        OPEN_AI_TOKENIZER,
+        json!({}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![(200, &[("Content-Type", "application/json")], OPEN_AI_OK)],
+    );
+    assert_eq!(
+        generate(&state, &vllm, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    let headers = stub.lock().unwrap().seen[0].0.clone();
+    assert!(headers.get("authorization").is_none());
+    assert!(headers["referer"].to_str().unwrap().starts_with("http"));
+    // No key at all: Rails falls back to a setting the plugin no longer
+    // has, and raises.
+    let keyless = model_with(
+        &state,
+        917,
+        "vllm",
+        "Qwen/Qwen3-8B",
+        Some(&format!("{base}/v1/chat/completions")),
+        None,
+        OPEN_AI_TOKENIZER,
+        json!({}),
+    )
+    .await;
+    let err = generate(&state, &keyless, None, false).await.unwrap_err();
+    assert!(err.is_unsupported());
+}
+
+#[tokio::test]
+async fn a_tokenizer_not_vendored_is_named() {
+    let db = TestDb::new().await;
+    let (state, _stub, base) = site(&db).await;
+    let m = model_with(
+        &state,
+        914,
+        "google",
+        "gemini-2.5-flash",
+        Some(&format!("{base}/v1beta/models/gemini-2.5-flash")),
+        Some("AIza"),
+        "DiscourseAi::Tokenizer::GeminiTokenizer",
+        json!({}),
+    )
+    .await;
+    let err = generate(&state, &m, None, false).await.unwrap_err();
+    assert!(err.is_unsupported());
+    assert!(err.to_string().contains("GeminiTokenizer"), "{err}");
+}
+
+/// A provider that streams its first chunk and then nothing more.
+async fn stalling_stub(first: &'static str) -> String {
+    use futures_util::StreamExt as _;
+    let app = Router::new().fallback(axum::routing::any(move || async move {
+        let stream = futures_util::stream::once(async move {
+            Ok::<_, std::convert::Infallible>(Bytes::from_static(first.as_bytes()))
+        })
+        .chain(futures_util::stream::pending());
+        axum::response::Response::builder()
+            .status(200)
+            .header("Content-Type", "text/event-stream")
+            .body(axum::body::Body::from_stream(stream))
+            .unwrap()
+    }));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    base
+}
+
+/// A streamed completion under a cancel manager: with a deadline, or
+/// cancelled by the caller once output has come (None), as a user stopping
+/// a reply cancels it.
+async fn generate_until(
+    state: &AppState,
+    model: &LlmModel,
+    deadline: Option<std::time::Duration>,
+) -> (String, bool) {
+    use discourse_rs::plugins::ai::completions::cancel_manager::CancelManager;
+    let mut conn = state.pool.acquire().await.unwrap();
+    let settings = SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals)
+        .await
+        .unwrap();
+    drop(conn);
+    let cx = Cx {
+        pool: &state.pool,
+        config: &state.config,
+        settings: &settings,
+        i18n: &state.i18n,
+    };
+    let cancel = CancelManager::new(deadline);
+    let opts = GenerateOptions {
+        feature_name: Some("summarize"),
+        cancel_manager: Some(&cancel),
+        ..Default::default()
+    };
+    let llm = Llm::proxy(model, RailsEnv::Development).unwrap();
+    let mut streamed = String::new();
+    let stop = cancel.clone();
+    let mut collect = |p: &Partial| {
+        streamed.push_str(&p.to_s());
+        if deadline.is_none() {
+            stop.cancel();
+        }
+    };
+    let result = llm
+        .generate(
+            &cx,
+            &Prompt::from_text("How much is 1 + 1?"),
+            &opts,
+            Some(&mut collect),
+        )
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(result.is_blank());
+    (streamed, cancel.cancelled())
+}
+
+#[tokio::test]
+async fn a_cancelled_stream_keeps_what_came_and_its_log() {
+    let db = TestDb::new().await;
+    let (state, _stub, _) = site(&db).await;
+    let base =
+        stalling_stub("data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1 + 1\"}}]}\n\n")
+            .await;
+    let m = model_with(
+        &state,
+        915,
+        "open_ai",
+        "gpt-4.1",
+        Some(&format!("{base}/v1/chat/completions")),
+        Some("sk"),
+        OPEN_AI_TOKENIZER,
+        json!({}),
+    )
+    .await;
+    let (streamed, cancelled) = generate_until(&state, &m, None).await;
+    assert_eq!(streamed, "1 + 1");
+    assert!(cancelled);
+    let log: (Option<i32>, Option<i32>, i32, String) = sqlx::query_as(
+        "SELECT response_status, completion_state, response_tokens, raw_response_payload \
+         FROM ai_api_audit_logs WHERE llm_id = 915",
+    )
+    .fetch_one(&state.pool)
+    .await
+    .unwrap();
+    // A cancelled call is no failed one: no completion state, counted
+    // output, and no failure toward the admin problem.
+    assert_eq!(log.0, Some(200));
+    assert_eq!(log.1, None);
+    assert!(log.2 > 0);
+    assert!(log.3.contains("1 + 1"));
+    let failures: Option<String> = sqlx::query_scalar(
+        "SELECT value FROM discourse_rs.cached_values WHERE key = 'ai_llm_status_fast_fail:915'",
+    )
+    .fetch_optional(&state.pool)
+    .await
+    .unwrap();
+    assert_eq!(failures, None);
+}
+
+#[tokio::test]
+async fn a_deadline_before_any_output_leaves_no_log() {
+    let db = TestDb::new().await;
+    let (state, _stub, _) = site(&db).await;
+    // An SSE comment: no event, so no output.
+    let base = stalling_stub(": keep-alive\n\n").await;
+    let m = model_with(
+        &state,
+        916,
+        "open_ai",
+        "gpt-4.1",
+        Some(&format!("{base}/v1/chat/completions")),
+        Some("sk"),
+        OPEN_AI_TOKENIZER,
+        json!({}),
+    )
+    .await;
+    let (streamed, cancelled) =
+        generate_until(&state, &m, Some(std::time::Duration::from_millis(800))).await;
+    assert_eq!(streamed, "");
+    assert!(cancelled);
+    let logs: i64 = sqlx::query_scalar("SELECT count(*) FROM ai_api_audit_logs WHERE llm_id = 916")
+        .fetch_one(&state.pool)
+        .await
+        .unwrap();
+    assert_eq!(logs, 0);
 }

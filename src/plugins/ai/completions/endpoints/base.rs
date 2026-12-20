@@ -8,10 +8,8 @@
 //! problem.
 //!
 //! Not ported here: the XML tool processor and tag stripper (tools come
-//! with the AI bot), structured output (`response_format`), cancel
-//! managers (a caller's deadline drops the request, and with it the
-//! audit log Rails would write for a cancelled call that had output),
-//! execution contexts and their loggers, and `LlmMetric`, which reports
+//! with the AI bot), structured output (`response_format`), execution
+//! contexts and their loggers, and `LlmMetric`, which reports
 //! to Prometheus only where discourse-prometheus runs.
 
 use std::time::{Duration, Instant};
@@ -19,6 +17,7 @@ use std::time::{Duration, Instant};
 use serde_json::{Value, json};
 use sqlx::PgPool;
 
+use super::super::cancel_manager::{CancelManager, within};
 use super::super::dialects::Dialect;
 use super::super::partials::{Output, Partial};
 use super::super::{CompletionFailed, Cx};
@@ -56,6 +55,8 @@ pub struct Call<'a> {
     pub user_id: Option<i64>,
     pub feature_name: Option<&'a str>,
     pub tokenizer: Tokenizer,
+    /// `cancel_manager:`
+    pub cancel: Option<&'a CancelManager>,
 }
 
 impl Call<'_> {
@@ -98,6 +99,9 @@ pub async fn perform_completion(
     partial: Option<PartialFn<'_>>,
 ) -> Result<Result<Output, CompletionFailed>, AppError> {
     let mut params = prepare(call, provider, params).await?;
+    if call.cancel.is_some_and(CancelManager::cancelled) {
+        return Ok(Ok(Output::default()));
+    }
     if let Some(blk) = partial {
         if provider.disable_streaming() {
             // `replay_non_streaming_as_streaming!`: perform_completion!
@@ -107,6 +111,9 @@ pub async fn perform_completion(
             if let Ok(output) = &result {
                 for p in &output.0 {
                     blk(p);
+                    if call.cancel.is_some_and(CancelManager::cancelled) {
+                        break;
+                    }
                 }
             }
             return Ok(result);
@@ -127,6 +134,9 @@ enum Attempt {
         retry_status: Option<i32>,
         retry_delay: Option<f64>,
     },
+    /// The caller cancelled (or its deadline passed): logged when output
+    /// had come, and the call answers nil.
+    Cancelled,
     /// An error Rails does not rescue (the SSRF check, a response that is
     /// not JSON): the call is logged, then it is raised.
     Raised(AppError),
@@ -178,12 +188,19 @@ async fn request_with_retries(
         ..AuditLog::default()
     };
     loop {
+        if call.cancel.is_some_and(CancelManager::cancelled) {
+            return Ok(Ok(Output::default()));
+        }
         provider.reset_attempt(streaming);
         let current_attempt_delay_ms = next_attempt_delay_ms;
+        // `model_uri`'s CompletionFailed, before the request: nothing logged.
+        if let Some(message) = provider.url_failure() {
+            return Ok(Err(CompletionFailed(message)));
+        }
         // `prepare_request`: a URL that does not parse raises before the
         // request, and nothing is logged.
-        let url = provider.url()?;
-        let headers = provider.headers();
+        let url = remap_host(call.cx.config, &provider.url()?);
+        let headers = provider.signed_headers(&url, &request_body);
         let mut state = AttemptState::default();
         let outcome = attempt(
             call,
@@ -215,7 +232,11 @@ async fn request_with_retries(
                     retry_count_transient += 1;
                 }
                 if delay > 0.0 {
-                    tokio::time::sleep(Duration::from_secs_f64(delay)).await;
+                    within(
+                        call.cancel,
+                        tokio::time::sleep(Duration::from_secs_f64(delay)),
+                    )
+                    .await;
                 }
                 continue;
             }
@@ -223,8 +244,13 @@ async fn request_with_retries(
                 let (success, retry_status) = match &outcome {
                     Attempt::Success(_) => (true, None),
                     Attempt::Failed { retry_status, .. } => (false, *retry_status),
-                    Attempt::Raised(_) => (false, None),
+                    Attempt::Raised(_) | Attempt::Cancelled => (false, None),
                 };
+                let cancelled = matches!(outcome, Attempt::Cancelled);
+                // `should_log`: a cancelled call only with output.
+                if cancelled && state.partials_raw.is_empty() {
+                    return Ok(Ok(Output::default()));
+                }
                 if retried && let Some(status) = retry_status.or(log.response_status) {
                     request_attempts.push(request_attempt(status, current_attempt_delay_ms));
                 }
@@ -240,15 +266,30 @@ async fn request_with_retries(
                     ttft,
                 )
                 .await?;
-                track_failures(call, success).await?;
+                if !cancelled {
+                    track_failures(call, success).await?;
+                }
                 return match outcome {
                     Attempt::Success(output) => Ok(Ok(output)),
+                    Attempt::Cancelled => Ok(Ok(Output::default())),
                     Attempt::Failed { message, .. } => Ok(Err(CompletionFailed(message))),
                     Attempt::Raised(e) => Err(e),
                 };
             }
         }
     }
+}
+
+/// A provider's fixed host where the config says it is reached
+/// (`Config::auth_provider_hosts`, set by tests only): Bedrock's and
+/// Vertex AI's on a stub.
+pub fn remap_host(config: &crate::config::Config, url: &str) -> String {
+    for (from, to) in &config.auth_provider_hosts {
+        if let Some(rest) = url.strip_prefix(from.as_str()) {
+            return format!("{to}{rest}");
+        }
+    }
+    url.to_string()
 }
 
 /// `request_attempt(status, delay_ms)`
@@ -280,7 +321,15 @@ async fn attempt<'b>(
         settings: call.cx.settings,
         urls,
     };
-    let client = match fetcher.http_client(url, TIMEOUT, STREAM_DEADLINE).await {
+    let Some(client) = within(
+        call.cancel,
+        fetcher.http_client(url, TIMEOUT, STREAM_DEADLINE),
+    )
+    .await
+    else {
+        return Attempt::Cancelled;
+    };
+    let client = match client {
         Ok(crate::final_destination::HttpClient::Ready(c)) => c,
         // SSRFDetector's errors are SocketErrors, retried as the network's.
         Ok(crate::final_destination::HttpClient::Disallowed) => {
@@ -311,7 +360,10 @@ async fn attempt<'b>(
     for (name, value) in headers {
         request = request.header(name.as_str(), value.as_str());
     }
-    let mut response = match request.send().await {
+    let Some(sent) = within(call.cancel, request.send()).await else {
+        return Attempt::Cancelled;
+    };
+    let mut response = match sent {
         Ok(r) => r,
         Err(e) => {
             let message = network_message(&e, url);
@@ -326,7 +378,10 @@ async fn attempt<'b>(
             .get("retry-after")
             .and_then(|v| v.to_str().ok())
             .map(str::to_string);
-        let body = match response.bytes().await {
+        let Some(read) = within(call.cancel, response.bytes()).await else {
+            return Attempt::Cancelled;
+        };
+        let body = match read {
             Ok(b) => b.to_vec(),
             Err(e) => {
                 let message = network_message(&e, url);
@@ -337,6 +392,7 @@ async fn attempt<'b>(
         let delay = retry_delay_for_response(
             status,
             retry_after.as_deref(),
+            provider.retry_delay_from_body(&body_text),
             retry_count_429,
             retry_count_transient,
         );
@@ -364,7 +420,10 @@ async fn attempt<'b>(
 
     let Some(blk) = partial else {
         // `non_streaming_response`
-        let raw = match response.bytes().await {
+        let Some(read) = within(call.cancel, response.bytes()).await else {
+            return Attempt::Cancelled;
+        };
+        let raw = match read {
             Ok(b) => b.to_vec(),
             Err(e) => {
                 let message = network_message(&e, url);
@@ -377,6 +436,13 @@ async fn attempt<'b>(
             Ok(d) => d,
             Err(e) => return Attempt::Raised(e),
         };
+        if let Some(message) = provider.take_failure() {
+            return Attempt::Failed {
+                message,
+                retry_status: None,
+                retry_delay: None,
+            };
+        }
         for p in &data {
             state.partials_raw.push_str(&p.to_s());
         }
@@ -390,7 +456,10 @@ async fn attempt<'b>(
     let mut response_data = String::new();
     let mut carry: Vec<u8> = Vec::new();
     loop {
-        let chunk = match response.chunk().await {
+        let Some(read) = within(call.cancel, response.chunk()).await else {
+            return Attempt::Cancelled;
+        };
+        let chunk = match read {
             Ok(Some(c)) => c,
             Ok(None) => break,
             Err(e) => {
@@ -399,12 +468,18 @@ async fn attempt<'b>(
             }
         };
         state.response_raw.extend_from_slice(&chunk);
-        carry.extend_from_slice(&chunk);
-        let text = take_utf8(&mut carry);
-        let partials = match provider.decode_chunk(&text) {
+        let decoded = if provider.binary_stream() {
+            provider.decode_chunk_bytes(&chunk)
+        } else {
+            carry.extend_from_slice(&chunk);
+            let text = take_utf8(&mut carry);
+            provider.decode_chunk(&text)
+        };
+        let partials = match decoded {
             Ok(p) => p,
             Err(e) => return Attempt::Raised(e),
         };
+        let failure = provider.take_failure();
         for p in partials {
             state.output_started = true;
             state.partials_raw.push_str(&p.to_s());
@@ -412,6 +487,13 @@ async fn attempt<'b>(
                 response_data.push_str(s);
             }
             handle_partial(&p, state, &mut record_first_token, blk);
+        }
+        if let Some(message) = failure {
+            return Attempt::Failed {
+                message,
+                retry_status: None,
+                retry_delay: None,
+            };
         }
     }
     for p in provider.decode_chunk_finish() {
@@ -529,6 +611,7 @@ fn retry_jitter() -> f64 {
 fn retry_delay_for_response(
     status: i32,
     retry_after: Option<&str>,
+    body_delay: Option<f64>,
     retry_count_429: usize,
     retry_count_transient: usize,
 ) -> Option<f64> {
@@ -539,7 +622,11 @@ fn retry_delay_for_response(
     } else {
         None
     }?;
-    let delay = match retry_after_delay(retry_after) {
+    let asked = match (retry_after_delay(retry_after), body_delay) {
+        (Some(a), Some(b)) => Some(a.max(b)),
+        (a, b) => a.or(b),
+    };
+    let delay = match asked {
         Some(asked) => base.max(asked),
         None => *base,
     };
@@ -657,8 +744,13 @@ async fn track_failures(call: &Call<'_>, success: bool) -> Result<(), AppError> 
     if failures < FAIL_THRESHOLD {
         return Ok(());
     }
-    // `ProblemCheck::AiLlmStatus.fast_track_problem!`
-    Err(Unsupported("discourse-ai's ai_llm_status problem check (a failing model)").into())
+    crate::plugins::ai::problem_checks::fast_track(
+        &mut conn,
+        model,
+        failures,
+        FAIL_TTL_SECONDS / 3600,
+    )
+    .await
 }
 
 #[cfg(test)]
@@ -667,16 +759,16 @@ mod tests {
 
     #[test]
     fn retry_delays_follow_the_status() {
-        let d = retry_delay_for_response(429, None, 0, 0).unwrap();
+        let d = retry_delay_for_response(429, None, None, 0, 0).unwrap();
         assert!((2.0..3.0).contains(&d));
-        let d = retry_delay_for_response(429, Some("30"), 0, 0).unwrap();
+        let d = retry_delay_for_response(429, Some("30"), None, 0, 0).unwrap();
         assert!((30.0..31.0).contains(&d));
-        let d = retry_delay_for_response(503, None, 0, 1).unwrap();
+        let d = retry_delay_for_response(503, None, None, 0, 1).unwrap();
         assert!((1.0..2.0).contains(&d));
-        assert!(retry_delay_for_response(503, None, 0, 2).is_none());
-        assert!(retry_delay_for_response(429, None, 3, 0).is_none());
-        assert!(retry_delay_for_response(400, None, 0, 0).is_none());
-        let d = retry_delay_for_response(429, Some("600"), 2, 0).unwrap();
+        assert!(retry_delay_for_response(503, None, None, 0, 2).is_none());
+        assert!(retry_delay_for_response(429, None, None, 3, 0).is_none());
+        assert!(retry_delay_for_response(400, None, None, 0, 0).is_none());
+        let d = retry_delay_for_response(429, Some("600"), None, 2, 0).unwrap();
         assert_eq!(d, 60.0);
     }
 

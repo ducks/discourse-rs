@@ -19,7 +19,7 @@ use crate::guardian::Guardian;
 use crate::params;
 use crate::plugins::ai::completions::{self, TOKENIZER_NAMES};
 use crate::plugins::ai::llm_model::{self, LlmModel, Quota, QuotaValues};
-use crate::plugins::ai::{self as plugin, deletion, llm_validator, staff_log, usage};
+use crate::plugins::ai::{self as plugin, credits, deletion, llm_validator, staff_log, usage};
 use crate::session::current::AuthGuardian;
 use crate::site_settings::SiteSettings;
 use crate::url::Urls;
@@ -101,11 +101,24 @@ async fn model_response(
     model: &LlmModel,
     status: StatusCode,
 ) -> Result<Response, AppError> {
+    model_response_with(state, conn, settings, model, status, None).await
+}
+
+/// The same, with the credit associations an update left loaded.
+async fn model_response_with(
+    state: &AppState,
+    conn: &mut sqlx::PgConnection,
+    settings: &SiteSettings,
+    model: &LlmModel,
+    status: StatusCode,
+    credits: Option<&credits::Loaded>,
+) -> Result<Response, AppError> {
     let usage = usage::global_usage(conn, settings, &state.i18n).await?;
     let urls = urls(state, settings);
     let cx = llm_model::SerializeContext {
         urls: &urls,
         usage: &usage,
+        credits,
     };
     let json = llm_model::model_json(conn, &cx, model).await?;
     Ok((status, Json(json!({ "ai_llm": json }))).into_response())
@@ -127,6 +140,7 @@ pub async fn index(
     let cx = llm_model::SerializeContext {
         urls: &urls,
         usage: &usage,
+        credits: None,
     };
     let mut llms = Vec::new();
     for model in LlmModel::all_by_display_name(&mut conn).await? {
@@ -494,12 +508,31 @@ pub async fn update(
         tx.commit().await?;
         return Ok(unprocessable(errors));
     }
-    // handle_credit_allocation_update / handle_feature_credit_costs_update
+    // handle_credit_allocation_update, then
+    // handle_feature_credit_costs_update: a seeded model's, each saved on
+    // its own (a RecordInvalid leaves what came before it).
+    let mut loaded = credits::Loaded::default();
     if model.seeded()
-        && (ai_llm.get("llm_credit_allocation").is_some()
-            || ai_llm.get("llm_feature_credit_costs").is_some())
+        && let Some(given) = ai_llm.get("llm_credit_allocation")
     {
-        return Err(Unsupported("LLM credit allocations (CDCK's hosted models)").into());
+        match credits::update_allocation(&mut tx, &state.i18n, model.id, given).await? {
+            Ok(a) => loaded.allocation = a,
+            Err(errors) => {
+                tx.commit().await?;
+                return Ok(unprocessable(errors));
+            }
+        }
+    }
+    if model.seeded()
+        && let Some(given) = ai_llm.get("llm_feature_credit_costs")
+    {
+        match credits::update_costs(&mut tx, &state.i18n, model.id, given).await? {
+            Ok(costs) => loaded.costs = Some(costs),
+            Err(errors) => {
+                tx.commit().await?;
+                return Ok(unprocessable(errors));
+            }
+        }
     }
     let current_quotas = Quota::in_table_order(&mut tx, model.id).await?;
     let quotas_changed = (initial_quotas != current_quotas).then(|| {
@@ -519,7 +552,15 @@ pub async fn update(
             quotas_changed,
         )
         .await?;
-        let response = model_response(&state, &mut tx, &settings, &model, StatusCode::OK).await?;
+        let response = model_response_with(
+            &state,
+            &mut tx,
+            &settings,
+            &model,
+            StatusCode::OK,
+            Some(&loaded),
+        )
+        .await?;
         tx.commit().await?;
         return Ok(response);
     }
