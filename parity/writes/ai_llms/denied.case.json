@@ -1,0 +1,11 @@
+{
+  "user": "user1",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "requests": [
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-llms.json" },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-llms.json", "params": { "ai_llm": { "display_name": "X", "name": "x", "provider": "fake", "url": "https://fake.test", "api_key": "x", "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer", "max_prompt_tokens": 1000 } } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-llms/test.json", "params": { "ai_llm": { "name": "x", "provider": "fake" } } }
+  ]
+}

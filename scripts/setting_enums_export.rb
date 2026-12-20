@@ -15,6 +15,8 @@ RUNTIME_CLASSES = %w[
   DiscourseAi::Configuration::AgentEnumerator
   DiscourseAi::Configuration::LlmEnumerator
   DiscourseAi::Configuration::EmbeddingDefsEnumerator
+  DiscourseAi::Configuration::AiToolEnumerator
+  DiscourseAi::Configuration::DecisionModelEnumerator
   ReactionForLikeSiteSettingEnum
   HomepageSiteSetting
   Chat::HomepageChannelSiteSetting

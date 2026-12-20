@@ -1,0 +1,109 @@
+{
+  "name": "disabled",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "X",
+          "name": "x",
+          "provider": "fake",
+          "url": "https://fake.test",
+          "api_key": "x",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 1000
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/1.json"
+    }
+  ],
+  "started_at": "2026-12-20T00:49:43.117762",
+  "transaction_started_at": "2026-12-20T00:49:42.229206",
+  "responses": [
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "OF+mUGTUj3vFg1KtR8RX0h3peD4=",
+            "created_at": "2026-12-20T00:49:42.554591",
+            "rotated_at": "2026-12-20T00:49:42.553584",
+            "updated_at": "2026-12-20T00:49:42.554591",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "OF+mUGTUj3vFg1KtR8RX0h3peD4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-20T00:49:43.125941",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "OF+mUGTUj3vFg1KtR8RX0h3peD4=",
+            "created_at": "2026-12-20T00:49:42.554591",
+            "rotated_at": "2026-12-20T00:49:42.553584",
+            "updated_at": "2026-12-20T00:49:42.554591",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "OF+mUGTUj3vFg1KtR8RX0h3peD4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "4f224060c5d59feb344a54ed6f671b760d6aeaf4e3249c9faaaf736ff526c3a4",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

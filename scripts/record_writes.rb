@@ -72,6 +72,10 @@ ActionController::Base.allow_forgery_protection = false
 ActionMailer::Base.delivery_method = :test
 ActionMailer::Base.perform_deliveries = true
 RateLimiter.disable
+# discourse-ai's Fake LLM endpoint sleeps 0 to 5 s between the chunks it
+# streams outside tests, which can outlast the LLM test probe's deadline:
+# no pauses, as in Rails' tests (the port's Fake streams at once).
+DiscourseAi::Completions::Endpoints::Fake.delays = [] if defined?(DiscourseAi::Completions::Endpoints::Fake)
 # Scheduler::Defer runs its blocks on a thread of its own after the
 # response, racing the case's snapshot: held here, and run after each
 # request (and after the login and the jobs), so what they write lands in

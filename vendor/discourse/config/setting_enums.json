@@ -372,14 +372,6 @@
       "strict"
     ]
   },
-  "ai_ask_ai_external_sources": {
-    "valid_values": [],
-    "translate_names": false
-  },
-  "ai_ask_ai_search_intent_decision_model": {
-    "valid_values": [],
-    "translate_names": false
-  },
   "ai_ask_ai_summary_detail": {
     "valid_values": [
       {
@@ -413,10 +405,6 @@
       "search",
       "agent"
     ]
-  },
-  "ai_dsa_classification_decision_model": {
-    "valid_values": [],
-    "translate_names": false
   },
   "ai_embeddings_model": {
     "valid_values": [
@@ -471,10 +459,6 @@
       "context_menu"
     ]
   },
-  "ai_reviewable_action_decision_model": {
-    "valid_values": [],
-    "translate_names": false
-  },
   "ai_sentiment_emotion_classification_strategy": {
     "valid_values": [
       {
@@ -496,10 +480,6 @@
       "agent",
       "decision_model"
     ]
-  },
-  "ai_sentiment_emotion_decision_model": {
-    "valid_values": [],
-    "translate_names": false
   },
   "ai_sentiment_model_configs": {
     "json_schema": {
@@ -556,10 +536,6 @@
       "agent",
       "decision_model"
     ]
-  },
-  "ai_sentiment_sentiment_decision_model": {
-    "valid_values": [],
-    "translate_names": false
   },
   "ai_spam_detection_max_trust_level": {
     "valid_values": [
@@ -621,10 +597,6 @@
       }
     ],
     "translate_names": true
-  },
-  "ai_translation_locale_detector_decision_model": {
-    "valid_values": [],
-    "translate_names": false
   },
   "ai_translation_personal_messages": {
     "valid_values": [
@@ -3244,10 +3216,6 @@
         "value": 50
       }
     ],
-    "translate_names": false
-  },
-  "inferred_concepts_match_decision_model": {
-    "valid_values": [],
     "translate_names": false
   },
   "interface_color_selector": {

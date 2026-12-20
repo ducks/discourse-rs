@@ -1,0 +1,1276 @@
+{
+  "name": "index",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/102/edit.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/-200/edit.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/999/edit.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/new.json"
+    }
+  ],
+  "started_at": "2026-12-20T00:49:44.402137",
+  "transaction_started_at": "2026-12-20T00:49:43.373295",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "ai_llms": [
+          {
+            "id": 101,
+            "display_name": "Alpha GPT",
+            "name": "gpt-4o",
+            "provider": "open_ai",
+            "max_prompt_tokens": 128000,
+            "max_output_tokens": 16000,
+            "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+            "api_key": "sk-test",
+            "ai_secret_id": null,
+            "url": "https://api.openai.com/v1/chat/completions",
+            "provider_params": {
+              "organization": "Acme",
+              "reasoning_effort": "default"
+            },
+            "vision_enabled": true,
+            "vision_mode": "native",
+            "vision_llm_model_id": null,
+            "input_cost": 2.5,
+            "output_cost": 10.0,
+            "cached_input_cost": 1.25,
+            "cache_write_cost": 0.0,
+            "used_by": [
+              {
+                "type": "ai_bot",
+                "id": 7
+              },
+              {
+                "type": "ai_agent",
+                "name": "Proofreader",
+                "id": -22
+              },
+              {
+                "type": "ai_helper",
+                "name": "Proofread text",
+                "id": 5
+              },
+              {
+                "type": "vision_delegate",
+                "name": "Beta Claude",
+                "id": 102
+              }
+            ],
+            "seeded": false,
+            "allowed_attachment_types": [],
+            "user": null,
+            "llm_quotas": [
+              {
+                "id": 301,
+                "group_id": 10,
+                "llm_model_id": 101,
+                "max_tokens": 1000,
+                "max_usages": null,
+                "max_cost": "1.25",
+                "duration_seconds": 86400,
+                "group_name": "trust_level_0"
+              },
+              {
+                "id": 302,
+                "group_id": 11,
+                "llm_model_id": 101,
+                "max_tokens": null,
+                "max_usages": 5,
+                "max_cost": null,
+                "duration_seconds": 3600,
+                "group_name": "trust_level_1"
+              }
+            ],
+            "llm_credit_allocation": null,
+            "llm_feature_credit_costs": []
+          },
+          {
+            "id": 102,
+            "display_name": "Beta Claude",
+            "name": "claude-sonnet",
+            "provider": "anthropic",
+            "max_prompt_tokens": 200000,
+            "max_output_tokens": null,
+            "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+            "api_key": "sk-secret-201",
+            "ai_secret_id": 201,
+            "url": "https://api.anthropic.com/v1/messages",
+            "provider_params": {
+              "enable_reasoning": true,
+              "reasoning_tokens": 2000
+            },
+            "vision_enabled": false,
+            "vision_mode": "delegated",
+            "vision_llm_model_id": 101,
+            "input_cost": null,
+            "output_cost": null,
+            "cached_input_cost": null,
+            "cache_write_cost": 0.5,
+            "used_by": [
+              {
+                "type": "ai_agent",
+                "name": "Forum Helper",
+                "id": -1
+              }
+            ],
+            "seeded": false,
+            "allowed_attachment_types": [
+              "pdf",
+              "md"
+            ],
+            "user": null,
+            "llm_quotas": [],
+            "llm_credit_allocation": null,
+            "llm_feature_credit_costs": []
+          },
+          {
+            "id": 104,
+            "display_name": "Delta Bedrock",
+            "name": "anthropic.claude",
+            "provider": "aws_bedrock",
+            "max_prompt_tokens": 100000,
+            "max_output_tokens": null,
+            "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+            "api_key": null,
+            "ai_secret_id": null,
+            "url": null,
+            "provider_params": {
+              "region": "us-east-1",
+              "access_key_id": "201"
+            },
+            "vision_enabled": false,
+            "vision_mode": "disabled",
+            "vision_llm_model_id": null,
+            "input_cost": null,
+            "output_cost": null,
+            "cached_input_cost": null,
+            "cache_write_cost": 0.0,
+            "used_by": [],
+            "seeded": false,
+            "allowed_attachment_types": [],
+            "user": null,
+            "llm_quotas": [],
+            "llm_credit_allocation": null,
+            "llm_feature_credit_costs": []
+          },
+          {
+            "id": 103,
+            "display_name": "Gamma Fake",
+            "name": "fake",
+            "provider": "fake",
+            "max_prompt_tokens": 32000,
+            "max_output_tokens": null,
+            "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+            "api_key": "x",
+            "ai_secret_id": null,
+            "url": "https://fake.test",
+            "provider_params": {},
+            "vision_enabled": false,
+            "vision_mode": "disabled",
+            "vision_llm_model_id": null,
+            "input_cost": null,
+            "output_cost": null,
+            "cached_input_cost": null,
+            "cache_write_cost": 0.0,
+            "used_by": [
+              {
+                "type": "ai_bot",
+                "id": 7
+              },
+              {
+                "type": "ai_agent",
+                "name": "Summarizer",
+                "id": -11
+              },
+              {
+                "type": "ai_summarization",
+                "id": 1
+              }
+            ],
+            "seeded": false,
+            "allowed_attachment_types": [],
+            "user": {
+              "id": 3,
+              "username": "user1",
+              "name": "User1",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png"
+            },
+            "llm_quotas": [],
+            "llm_credit_allocation": null,
+            "llm_feature_credit_costs": []
+          },
+          {
+            "id": -200,
+            "display_name": "Seeded model",
+            "name": "seeded",
+            "provider": "CDCK",
+            "max_prompt_tokens": 64000,
+            "max_output_tokens": null,
+            "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+            "api_key": "********",
+            "ai_secret_id": null,
+            "url": "********",
+            "provider_params": {},
+            "vision_enabled": true,
+            "vision_mode": "native",
+            "vision_llm_model_id": null,
+            "input_cost": null,
+            "output_cost": null,
+            "cached_input_cost": null,
+            "cache_write_cost": 0.0,
+            "used_by": [],
+            "seeded": true,
+            "allowed_attachment_types": [],
+            "user": null,
+            "llm_quotas": [],
+            "llm_credit_allocation": null,
+            "llm_feature_credit_costs": []
+          }
+        ],
+        "meta": {
+          "provider_params": {
+            "aws_bedrock": {
+              "access_key_id": "secret",
+              "role_arn": "text",
+              "region": "text",
+              "inference_profile_arn": "text",
+              "enable_reasoning": "checkbox",
+              "adaptive_thinking": {
+                "type": "checkbox",
+                "depends_on": "enable_reasoning"
+              },
+              "reasoning_tokens": {
+                "type": "number",
+                "depends_on": "enable_reasoning",
+                "hidden_if": "adaptive_thinking"
+              },
+              "effort": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "default": "default"
+              },
+              "disable_native_tools": "checkbox",
+              "disable_native_structured_output": "checkbox",
+              "disable_temperature": {
+                "type": "checkbox",
+                "hidden_if": [
+                  "enable_reasoning",
+                  "adaptive_thinking"
+                ]
+              },
+              "disable_top_p": {
+                "type": "checkbox",
+                "hidden_if": [
+                  "enable_reasoning",
+                  "adaptive_thinking"
+                ]
+              },
+              "prompt_caching": {
+                "type": "enum",
+                "values": [
+                  "never",
+                  "tool_results",
+                  "always"
+                ],
+                "default": "tool_results"
+              }
+            },
+            "aws_bedrock_converse": {
+              "access_key_id": "secret",
+              "role_arn": "text",
+              "region": "text",
+              "enable_reasoning": "checkbox",
+              "adaptive_thinking": {
+                "type": "checkbox",
+                "depends_on": "enable_reasoning"
+              },
+              "reasoning_tokens": {
+                "type": "number",
+                "depends_on": "enable_reasoning",
+                "hidden_if": "adaptive_thinking"
+              },
+              "effort": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "default": "default"
+              },
+              "disable_temperature": {
+                "type": "checkbox",
+                "hidden_if": [
+                  "enable_reasoning",
+                  "adaptive_thinking"
+                ]
+              },
+              "disable_top_p": {
+                "type": "checkbox",
+                "hidden_if": [
+                  "enable_reasoning",
+                  "adaptive_thinking"
+                ]
+              },
+              "prompt_caching": {
+                "type": "enum",
+                "values": [
+                  "never",
+                  "tool_results",
+                  "always"
+                ],
+                "default": "tool_results"
+              },
+              "extra_model_fields": "text"
+            },
+            "anthropic": {
+              "enable_reasoning": "checkbox",
+              "adaptive_thinking": {
+                "type": "checkbox",
+                "depends_on": "enable_reasoning"
+              },
+              "reasoning_tokens": {
+                "type": "number",
+                "depends_on": "enable_reasoning",
+                "hidden_if": "adaptive_thinking"
+              },
+              "effort": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "default": "default"
+              },
+              "disable_native_tools": "checkbox",
+              "disable_native_structured_output": "checkbox",
+              "disable_temperature": {
+                "type": "checkbox",
+                "hidden_if": [
+                  "enable_reasoning",
+                  "adaptive_thinking"
+                ]
+              },
+              "disable_top_p": {
+                "type": "checkbox",
+                "hidden_if": [
+                  "enable_reasoning",
+                  "adaptive_thinking"
+                ]
+              },
+              "prompt_caching": {
+                "type": "enum",
+                "values": [
+                  "never",
+                  "tool_results",
+                  "always"
+                ],
+                "default": "tool_results"
+              }
+            },
+            "open_ai": {
+              "organization": "text",
+              "disable_native_tools": "checkbox",
+              "reasoning_effort": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "none",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "default": "default"
+              },
+              "reasoning_mode": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "standard",
+                  "pro"
+                ],
+                "default": "default",
+                "tooltip": "discourse_ai.llms.provider_field_hints.reasoning_mode"
+              },
+              "disable_temperature": {
+                "type": "checkbox",
+                "hidden_if": [
+                  "reasoning_effort",
+                  "reasoning_mode"
+                ]
+              },
+              "disable_top_p": {
+                "type": "checkbox",
+                "hidden_if": [
+                  "reasoning_effort",
+                  "reasoning_mode"
+                ]
+              },
+              "disable_streaming": "checkbox",
+              "service_tier": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "auto",
+                  "flex",
+                  "priority"
+                ],
+                "default": "default"
+              }
+            },
+            "groq": {
+              "disable_native_tools": "checkbox",
+              "reasoning_effort": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "none",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "default": "default"
+              },
+              "disable_temperature": {
+                "type": "checkbox",
+                "hidden_if": "reasoning_effort"
+              },
+              "disable_top_p": {
+                "type": "checkbox",
+                "hidden_if": "reasoning_effort"
+              },
+              "disable_streaming": "checkbox"
+            },
+            "mistral": {
+              "disable_native_tools": "checkbox"
+            },
+            "gemini_interactions": {
+              "disable_native_tools": "checkbox",
+              "thinking_level": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "default": "default",
+                "label": "discourse_ai.llms.provider_fields.gemini_interactions_thinking_level"
+              },
+              "disable_temperature": {
+                "type": "checkbox",
+                "hidden_if": "thinking_level"
+              },
+              "disable_top_p": "checkbox",
+              "service_tier": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "standard",
+                  "flex",
+                  "priority"
+                ],
+                "default": "default"
+              }
+            },
+            "google": {
+              "disable_native_tools": "checkbox",
+              "enable_thinking": "checkbox",
+              "thinking_level": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "default": "default",
+                "depends_on": "enable_thinking"
+              },
+              "thinking_tokens": {
+                "type": "number",
+                "depends_on": "enable_thinking",
+                "hidden_if": "thinking_level"
+              },
+              "disable_temperature": {
+                "type": "checkbox",
+                "hidden_if": "enable_thinking"
+              },
+              "disable_top_p": "checkbox",
+              "service_tier": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "standard",
+                  "flex",
+                  "priority"
+                ],
+                "default": "default"
+              }
+            },
+            "google_vertex_ai": {
+              "project_id": "text",
+              "region": "text",
+              "disable_native_tools": "checkbox",
+              "enable_thinking": "checkbox",
+              "thinking_level": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "default": "default",
+                "depends_on": "enable_thinking"
+              },
+              "thinking_tokens": {
+                "type": "number",
+                "depends_on": "enable_thinking",
+                "hidden_if": "thinking_level"
+              },
+              "disable_temperature": {
+                "type": "checkbox",
+                "hidden_if": "enable_thinking"
+              },
+              "disable_top_p": "checkbox"
+            },
+            "azure": {
+              "disable_native_tools": "checkbox",
+              "reasoning_effort": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "none",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "default": "default",
+                "tooltip": "discourse_ai.llms.provider_field_hints.azure_reasoning_effort"
+              },
+              "disable_temperature": {
+                "type": "checkbox",
+                "hidden_if": "reasoning_effort"
+              },
+              "disable_top_p": {
+                "type": "checkbox",
+                "hidden_if": "reasoning_effort"
+              },
+              "disable_streaming": "checkbox",
+              "service_tier": {
+                "type": "enum",
+                "values": [
+                  "default",
+                  "auto",
+                  "flex",
+                  "priority"
+                ],
+                "default": "default"
+              }
+            },
+            "hugging_face": {
+              "disable_system_prompt": "checkbox",
+              "disable_native_tools": "checkbox"
+            },
+            "vllm": {
+              "disable_system_prompt": "checkbox",
+              "disable_native_tools": "checkbox",
+              "reasoning_parser": {
+                "type": "enum",
+                "values": [
+                  {
+                    "id": "default",
+                    "name": "Server default"
+                  },
+                  {
+                    "id": "deepseek_r1",
+                    "name": "deepseek_r1"
+                  },
+                  {
+                    "id": "qwen3",
+                    "name": "qwen3"
+                  },
+                  {
+                    "id": "deepseek_v3",
+                    "name": "deepseek_v3"
+                  },
+                  {
+                    "id": "deepseek_v4",
+                    "name": "deepseek_v4"
+                  },
+                  {
+                    "id": "gemma4",
+                    "name": "gemma4"
+                  },
+                  {
+                    "id": "granite",
+                    "name": "granite"
+                  },
+                  {
+                    "id": "glm45",
+                    "name": "glm45"
+                  },
+                  {
+                    "id": "hunyuan_a13b",
+                    "name": "hunyuan_a13b"
+                  },
+                  {
+                    "id": "cohere_command3",
+                    "name": "cohere_command3"
+                  },
+                  {
+                    "id": "ernie45",
+                    "name": "ernie45"
+                  },
+                  {
+                    "id": "holo2",
+                    "name": "holo2"
+                  },
+                  {
+                    "id": "minimax_m2_append_think",
+                    "name": "minimax_m2_append_think"
+                  }
+                ],
+                "default": "default",
+                "tooltip": "discourse_ai.llms.provider_field_hints.reasoning_parser"
+              },
+              "thinking_override": {
+                "type": "enum",
+                "values": [
+                  {
+                    "id": "default",
+                    "name": "Server default"
+                  },
+                  {
+                    "id": "on",
+                    "name": "Force on"
+                  },
+                  {
+                    "id": "off",
+                    "name": "Force off"
+                  }
+                ],
+                "default": "default",
+                "depends_on": "reasoning_parser",
+                "tooltip": "discourse_ai.llms.provider_field_hints.thinking_override"
+              },
+              "reasoning_effort": {
+                "type": "enum",
+                "values": [
+                  {
+                    "id": "default",
+                    "name": "Server default"
+                  },
+                  {
+                    "id": "none",
+                    "name": "None"
+                  },
+                  {
+                    "id": "low",
+                    "name": "Low"
+                  },
+                  {
+                    "id": "medium",
+                    "name": "Medium"
+                  },
+                  {
+                    "id": "high",
+                    "name": "High"
+                  }
+                ],
+                "default": "default",
+                "depends_on": "reasoning_parser",
+                "tooltip": "discourse_ai.llms.provider_field_hints.reasoning_effort"
+              },
+              "thinking_token_budget": {
+                "type": "number",
+                "depends_on": "reasoning_parser",
+                "tooltip": "discourse_ai.llms.provider_field_hints.thinking_token_budget"
+              },
+              "disable_temperature": {
+                "type": "checkbox",
+                "hidden_if": "reasoning_effort"
+              },
+              "disable_top_p": {
+                "type": "checkbox",
+                "hidden_if": "reasoning_effort"
+              },
+              "disable_streaming": "checkbox"
+            },
+            "ollama": {
+              "disable_system_prompt": "checkbox",
+              "enable_native_tool": "checkbox",
+              "disable_streaming": "checkbox"
+            },
+            "open_router": {
+              "disable_native_tools": "checkbox",
+              "provider_order": "text",
+              "provider_quantizations": "text",
+              "disable_streaming": "checkbox",
+              "disable_temperature": "checkbox",
+              "disable_top_p": "checkbox"
+            }
+          },
+          "provider_capabilities": {
+            "aws_bedrock": {
+              "requires_configured_url": false
+            },
+            "aws_bedrock_converse": {
+              "requires_configured_url": false
+            },
+            "anthropic": {
+              "requires_configured_url": true
+            },
+            "vllm": {
+              "requires_configured_url": true
+            },
+            "hugging_face": {
+              "requires_configured_url": true
+            },
+            "cohere": {
+              "requires_configured_url": true
+            },
+            "open_ai": {
+              "requires_configured_url": true
+            },
+            "google": {
+              "requires_configured_url": true
+            },
+            "gemini_interactions": {
+              "requires_configured_url": true
+            },
+            "google_vertex_ai": {
+              "requires_configured_url": false
+            },
+            "azure": {
+              "requires_configured_url": true
+            },
+            "samba_nova": {
+              "requires_configured_url": true
+            },
+            "mistral": {
+              "requires_configured_url": true
+            },
+            "open_router": {
+              "requires_configured_url": true
+            },
+            "groq": {
+              "requires_configured_url": true
+            },
+            "fake": {
+              "requires_configured_url": true
+            },
+            "ollama": {
+              "requires_configured_url": true
+            }
+          },
+          "presets": [
+            {
+              "id": "anthropic",
+              "models": [
+                {
+                  "name": "claude-sonnet-5-5",
+                  "tokens": 1000000,
+                  "display_name": "Claude Sonnet 5.5",
+                  "max_output_tokens": 128000,
+                  "input_cost": 2.0,
+                  "cached_input_cost": 0.1,
+                  "cache_write_cost": 2.5,
+                  "output_cost": 10.0,
+                  "vision_enabled": true,
+                  "provider_params": {
+                    "enable_reasoning": true,
+                    "adaptive_thinking": true
+                  }
+                },
+                {
+                  "name": "claude-haiku-5-5",
+                  "tokens": 1000000,
+                  "display_name": "Claude Haiku 5.5",
+                  "max_output_tokens": 128000,
+                  "input_cost": 0.1,
+                  "cached_input_cost": 0.01,
+                  "cache_write_cost": 0.125,
+                  "output_cost": 0.5,
+                  "vision_enabled": true,
+                  "provider_params": {
+                    "enable_reasoning": true,
+                    "adaptive_thinking": true
+                  }
+                },
+                {
+                  "name": "claude-opus-5-5",
+                  "tokens": 1000000,
+                  "display_name": "Claude Opus 5.5",
+                  "max_output_tokens": 128000,
+                  "input_cost": 4.0,
+                  "cached_input_cost": 0.2,
+                  "cache_write_cost": 5.0,
+                  "output_cost": 20.0,
+                  "vision_enabled": true,
+                  "provider_params": {
+                    "enable_reasoning": true,
+                    "adaptive_thinking": true
+                  }
+                },
+                {
+                  "name": "claude-fable-5-2",
+                  "tokens": 1000000,
+                  "display_name": "Claude Fable 5.2",
+                  "max_output_tokens": 128000,
+                  "input_cost": 8.0,
+                  "cached_input_cost": 0.2,
+                  "cache_write_cost": 10.0,
+                  "output_cost": 40.0,
+                  "vision_enabled": true,
+                  "provider_params": {
+                    "enable_reasoning": true,
+                    "adaptive_thinking": true
+                  }
+                }
+              ],
+              "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+              "endpoint": "https://api.anthropic.com/v1/messages",
+              "provider": "anthropic"
+            },
+            {
+              "id": "google",
+              "models": [
+                {
+                  "name": "gemini-4-hydrogen",
+                  "tokens": 1048576,
+                  "display_name": "Gemini 4 Hydrogen",
+                  "max_output_tokens": 65536,
+                  "input_cost": 1.5,
+                  "cached_input_cost": 0.075,
+                  "output_cost": 7.5,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "gemini-3.5-flash-lite",
+                  "tokens": 1048576,
+                  "display_name": "Gemini 3.5 Flash-Lite",
+                  "max_output_tokens": 65536,
+                  "input_cost": 0.3,
+                  "cached_input_cost": 0.03,
+                  "output_cost": 2.5,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "gemini-4-neon",
+                  "tokens": 1048576,
+                  "display_name": "Gemini 4 Neon",
+                  "max_output_tokens": 65536,
+                  "input_cost": 3.0,
+                  "cached_input_cost": 0.15,
+                  "output_cost": 15.0,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "gemini-4-carbon",
+                  "tokens": 1048576,
+                  "display_name": "Gemini 4 Carbon",
+                  "max_output_tokens": 65536,
+                  "input_cost": 4.0,
+                  "cached_input_cost": 0.2,
+                  "output_cost": 20.0,
+                  "vision_enabled": true
+                }
+              ],
+              "tokenizer": "DiscourseAi::Tokenizer::GeminiTokenizer",
+              "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+              "provider": "gemini_interactions"
+            },
+            {
+              "id": "google_vertex_ai",
+              "models": [
+                {
+                  "name": "google/gemini-4-hydrogen",
+                  "tokens": 1048576,
+                  "display_name": "Gemini 4 Hydrogen (Vertex)",
+                  "max_output_tokens": 65536,
+                  "input_cost": 1.5,
+                  "cached_input_cost": 0.075,
+                  "output_cost": 7.5,
+                  "vision_enabled": true,
+                  "provider_params": {
+                    "region": "global"
+                  }
+                }
+              ],
+              "tokenizer": "DiscourseAi::Tokenizer::GeminiTokenizer",
+              "provider": "google_vertex_ai"
+            },
+            {
+              "id": "open_ai",
+              "models": [
+                {
+                  "name": "gpt-6.2-sol",
+                  "tokens": 1050000,
+                  "display_name": "GPT-6.2 Sol",
+                  "max_output_tokens": 128000,
+                  "input_cost": 2.0,
+                  "cached_input_cost": 0.1,
+                  "cache_write_cost": 2.5,
+                  "output_cost": 10.0,
+                  "vision_enabled": true,
+                  "endpoint": "https://api.openai.com/v1/responses"
+                },
+                {
+                  "name": "gpt-6-luna",
+                  "tokens": 1050000,
+                  "display_name": "GPT-6 Luna",
+                  "max_output_tokens": 128000,
+                  "input_cost": 0.1,
+                  "cached_input_cost": 0.01,
+                  "cache_write_cost": 0.125,
+                  "output_cost": 0.5,
+                  "vision_enabled": true,
+                  "endpoint": "https://api.openai.com/v1/responses"
+                },
+                {
+                  "name": "gpt-6.3-astra",
+                  "tokens": 1050000,
+                  "display_name": "GPT-6.3 Astra",
+                  "max_output_tokens": 128000,
+                  "input_cost": 8.0,
+                  "cached_input_cost": 0.4,
+                  "cache_write_cost": 10.0,
+                  "output_cost": 40.0,
+                  "vision_enabled": true,
+                  "endpoint": "https://api.openai.com/v1/responses"
+                }
+              ],
+              "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+              "endpoint": "https://api.openai.com/v1/chat/completions",
+              "provider": "open_ai"
+            },
+            {
+              "id": "open_router",
+              "models": [
+                {
+                  "name": "z-ai/glm-5.3-flash",
+                  "tokens": 1048576,
+                  "display_name": "Z.AI GLM 5.3 Flash",
+                  "max_output_tokens": 131072,
+                  "input_cost": 0.074,
+                  "cached_input_cost": 0.02,
+                  "output_cost": 0.24,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "deepseek/deepseek-v4.1-flash-1214",
+                  "tokens": 1048576,
+                  "display_name": "DeepSeek V4.1 Flash 1214",
+                  "max_output_tokens": 393216,
+                  "input_cost": 0.15,
+                  "cached_input_cost": 0.003,
+                  "output_cost": 0.6,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "moonshotai/kimi-k3.1-pro",
+                  "tokens": 770000,
+                  "display_name": "Moonshot Kimi K3.1 Pro",
+                  "max_output_tokens": 693000,
+                  "input_cost": 0.21,
+                  "cached_input_cost": 0.18,
+                  "output_cost": 8.1,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "tencent/hy4-flash",
+                  "tokens": 1048576,
+                  "display_name": "Tencent Hy4 Flash",
+                  "max_output_tokens": 65536,
+                  "input_cost": 0.07,
+                  "cached_input_cost": 0.003,
+                  "output_cost": 0.281,
+                  "vision_enabled": true
+                },
+                {
+                  "name": "minimax/minimax-m3.1-flash",
+                  "tokens": 1048576,
+                  "display_name": "MiniMax M3.1 Flash",
+                  "max_output_tokens": 524288,
+                  "input_cost": 0.075,
+                  "cached_input_cost": 0.0075,
+                  "output_cost": 0.3,
+                  "vision_enabled": true
+                }
+              ],
+              "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+              "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+              "provider": "open_router"
+            }
+          ],
+          "providers": [
+            "aws_bedrock",
+            "aws_bedrock_converse",
+            "anthropic",
+            "vllm",
+            "hugging_face",
+            "cohere",
+            "open_ai",
+            "google",
+            "gemini_interactions",
+            "google_vertex_ai",
+            "azure",
+            "samba_nova",
+            "mistral",
+            "open_router",
+            "groq",
+            "fake",
+            "ollama"
+          ],
+          "tokenizers": [
+            {
+              "id": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+              "name": "AnthropicTokenizer"
+            },
+            {
+              "id": "DiscourseAi::Tokenizer::GeminiTokenizer",
+              "name": "GeminiTokenizer"
+            },
+            {
+              "id": "DiscourseAi::Tokenizer::Llama3Tokenizer",
+              "name": "Llama3Tokenizer"
+            },
+            {
+              "id": "DiscourseAi::Tokenizer::MistralTokenizer",
+              "name": "MistralTokenizer"
+            },
+            {
+              "id": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+              "name": "OpenAiTokenizer"
+            },
+            {
+              "id": "DiscourseAi::Tokenizer::QwenTokenizer",
+              "name": "QwenTokenizer"
+            }
+          ],
+          "ai_secrets": [
+            {
+              "id": 201,
+              "name": "Provider key",
+              "secret": "********",
+              "created_at": "2026-12-19T00:49:43.373Z",
+              "updated_at": "2026-12-19T00:49:43.373Z",
+              "used_by": [
+                {
+                  "type": "llm",
+                  "name": "Beta Claude",
+                  "id": 102
+                },
+                {
+                  "type": "llm_provider_param",
+                  "name": "Delta Bedrock",
+                  "id": 104
+                }
+              ]
+            },
+            {
+              "id": 202,
+              "name": "Unused key",
+              "secret": "********",
+              "created_at": "2026-12-20T00:49:43.373Z",
+              "updated_at": "2026-12-20T00:49:43.373Z",
+              "used_by": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "ai_llm": {
+          "id": 102,
+          "display_name": "Beta Claude",
+          "name": "claude-sonnet",
+          "provider": "anthropic",
+          "max_prompt_tokens": 200000,
+          "max_output_tokens": null,
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "api_key": "sk-secret-201",
+          "ai_secret_id": 201,
+          "url": "https://api.anthropic.com/v1/messages",
+          "provider_params": {
+            "enable_reasoning": true,
+            "reasoning_tokens": 2000
+          },
+          "vision_enabled": false,
+          "vision_mode": "delegated",
+          "vision_llm_model_id": 101,
+          "input_cost": null,
+          "output_cost": null,
+          "cached_input_cost": null,
+          "cache_write_cost": 0.5,
+          "used_by": [
+            {
+              "type": "ai_agent",
+              "name": "Forum Helper",
+              "id": -1
+            }
+          ],
+          "seeded": false,
+          "allowed_attachment_types": [
+            "pdf",
+            "md"
+          ],
+          "user": null,
+          "llm_quotas": [],
+          "llm_credit_allocation": null,
+          "llm_feature_credit_costs": []
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "ai_llm": {
+          "id": -200,
+          "display_name": "Seeded model",
+          "name": "seeded",
+          "provider": "CDCK",
+          "max_prompt_tokens": 64000,
+          "max_output_tokens": null,
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "api_key": "********",
+          "ai_secret_id": null,
+          "url": "********",
+          "provider_params": {},
+          "vision_enabled": true,
+          "vision_mode": "native",
+          "vision_llm_model_id": null,
+          "input_cost": null,
+          "output_cost": null,
+          "cached_input_cost": null,
+          "cache_write_cost": 0.0,
+          "used_by": [],
+          "seeded": true,
+          "allowed_attachment_types": [],
+          "user": null,
+          "llm_quotas": [],
+          "llm_credit_allocation": null,
+          "llm_feature_credit_costs": []
+        }
+      }
+    },
+    {
+      "status": 404,
+      "body": "ActiveRecord::RecordNotFound in DiscourseAi::Admin::AiLlmsController#edit\n\nCouldn't find LlmModel with 'id'=\"999\"\nExtracted source (around line #279):\n\n#277 \n#278         cached_find_by([primary_key], [id]) ||\n*279 [\"          \", \"raise\", \"(RecordNotFound.new(\\\"Couldn't find \\#{name} with '\\#{primary_key}'=\\#{id.inspect}\\\", name, primary_key, id))\\n\"]#280       end\n#281 \n#282       def find_by(*args) # :nodoc:\n\nExtracted source (around line #50):\n\n#48 \n#49       def edit\n*50 [\"        llm_model = LlmModel\", \".find\", \"(params[:id])\\n\"]#51         render json: LlmModelSerializer.new(llm_model)\n#52       end\n#53 \n\nExtracted source (around line #8):\n\n#6   module BasicImplicitRender # :nodoc:\n#7     def send_action(method, *args)\n*8       ret = super\n#9       default_render unless performed?\n#10       ret\n#11     end\n\n\nRails.root: /var/www/discourse\n\nApplication Trace\n/var/www/discourse/app/controllers/application_controller.rb:489:in 'block in ApplicationController#with_resolved_locale'\n/var/www/discourse/app/controllers/application_controller.rb:489:in 'ApplicationController#with_resolved_locale'\n/var/www/discourse/app/controllers/application_controller.rb:1266:in 'ApplicationController#ensure_dont_cache_page'\n/var/www/discourse/lib/middleware/omniauth_bypass_middleware.rb:35:in 'Middleware::OmniauthBypassMiddleware#call'\n/var/www/discourse/lib/middleware/crawler_hooks.rb:15:in 'Middleware::CrawlerHooks#call'\n/var/www/discourse/lib/content_security_policy/middleware.rb:12:in 'ContentSecurityPolicy::Middleware#call'\n/var/www/discourse/lib/middleware/csp_script_nonce_injector.rb:13:in 'Middleware::CspScriptNonceInjector#call'\n/var/www/discourse/lib/middleware/track_view_session_id_injector.rb:12:in 'Middleware::TrackViewSessionIdInjector#call'\n/var/www/discourse/config/initializers/008-rack-cors.rb:14:in 'Discourse::Cors#call'\n/var/www/discourse/lib/middleware/default_headers.rb:13:in 'Middleware::DefaultHeaders#call'\n/var/www/discourse/config/initializers/100-quiet_logger.rb:20:in 'DiscourseRackQuietAssetsLogger#call'\n/var/www/discourse/config/initializers/100-silence_logger.rb:29:in 'SilenceLogger#call'\n/var/www/discourse/lib/middleware/missing_avatars.rb:22:in 'Middleware::MissingAvatars#call'\n/var/www/discourse/lib/middleware/overload_protections.rb:18:in 'Middleware::OverloadProtections#call'\n/var/www/discourse/lib/middleware/processing_request.rb:14:in 'Middleware::ProcessingRequest#call'\n/var/www/discourse/lib/markdown_endpoint/vary_middleware.rb:10:in 'MarkdownEndpoint::VaryMiddleware#call'\n\nFramework Trace\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/core.rb:279:in 'ActiveRecord::Core::ClassMethods#find'\n/var/www/discourse/plugins/discourse-ai/app/controllers/discourse_ai/admin/ai_llms_controller.rb:50:in 'DiscourseAi::Admin::AiLlmsController#edit'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/basic_implicit_render.rb:8:in 'ActionController::BasicImplicitRender#send_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:221:in 'AbstractController::Base#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rendering.rb:199:in 'ActionController::Rendering#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:267:in 'block in AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:121:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/i18n-1.14.8/lib/i18n.rb:354:in 'I18n::Base#with_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionview-8.1.4.1/lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler/profiling_methods.rb:116:in 'block in ActionController::Base#profile_method'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:32:in 'block in <class:Constraints>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:62:in 'ActionDispatch::Routing::Mapper::Constraints#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/tempfile_reaper.rb:15:in 'Rack::TempfileReaper#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/conditional_get.rb:27:in 'Rack::ConditionalGet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/head.rb:12:in 'Rack::Head#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:266:in 'Rack::Session::Abstract::Persisted#context'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:260:in 'Rack::Session::Abstract::Persisted#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/logster-3.0.1/lib/logster/middleware/reporter.rb:50:in 'Logster::Middleware::Reporter#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/method_override.rb:24:in 'Rack::MethodOverride#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/propshaft-1.3.2/lib/propshaft/server.rb:37:in 'Propshaft::Server#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/sendfile.rb:127:in 'Rack::Sendfile#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler.rb:342:in 'Rack::MiniProfiler#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/message_bus-5.1.0/lib/message_bus/rack/middleware.rb:60:in 'MessageBus::Rack::Middleware#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/engine.rb:534:in 'Rails::Engine#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:375:in 'Rack::Test::Session#process_request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:153:in 'Rack::Test::Session#request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:298:in 'ActionDispatch::Integration::Session#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:19:in 'ActionDispatch::Integration::RequestHelpers#get'\n/tmp/record_writes.rb:652:in 'Kernel#public_send'\n/tmp/record_writes.rb:652:in 'block (2 levels) in <main>'\n/tmp/record_writes.rb:632:in 'Array#each'\n/tmp/record_writes.rb:632:in 'block in <main>'\n/tmp/record_writes.rb:554:in 'Array#each'\n/tmp/record_writes.rb:554:in '<main>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'Kernel.load'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'block in Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/execution_wrapper.rb:91:in 'ActiveSupport::ExecutionWrapper.wrap'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:70:in 'Rails::Command::RunnerCommand#conditional_executor'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:43:in 'Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/command.rb:28:in 'Thor::Command#run'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/invocation.rb:127:in 'Thor::Invocation#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:176:in 'Rails::Command::Base#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor.rb:538:in 'Thor.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:71:in 'Rails::Command::Base.perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:65:in 'block in Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:143:in 'Rails::Command.with_argv'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:63:in 'Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands.rb:18:in '<main>'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/bootsnap-1.26.2/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'\nbin/rails:18:in '<main>'\n\nFull Trace\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/core.rb:279:in 'ActiveRecord::Core::ClassMethods#find'\n/var/www/discourse/plugins/discourse-ai/app/controllers/discourse_ai/admin/ai_llms_controller.rb:50:in 'DiscourseAi::Admin::AiLlmsController#edit'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/basic_implicit_render.rb:8:in 'ActionController::BasicImplicitRender#send_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:221:in 'AbstractController::Base#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rendering.rb:199:in 'ActionController::Rendering#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:267:in 'block in AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:121:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/var/www/discourse/app/controllers/application_controller.rb:489:in 'block in ApplicationController#with_resolved_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/i18n-1.14.8/lib/i18n.rb:354:in 'I18n::Base#with_locale'\n/var/www/discourse/app/controllers/application_controller.rb:489:in 'ApplicationController#with_resolved_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/var/www/discourse/app/controllers/application_controller.rb:1266:in 'ApplicationController#ensure_dont_cache_page'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionview-8.1.4.1/lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler/profiling_methods.rb:116:in 'block in ActionController::Base#profile_method'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:32:in 'block in <class:Constraints>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:62:in 'ActionDispatch::Routing::Mapper::Constraints#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'\n/var/www/discourse/lib/middleware/omniauth_bypass_middleware.rb:35:in 'Middleware::OmniauthBypassMiddleware#call'\n/var/www/discourse/lib/middleware/crawler_hooks.rb:15:in 'Middleware::CrawlerHooks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/tempfile_reaper.rb:15:in 'Rack::TempfileReaper#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/conditional_get.rb:27:in 'Rack::ConditionalGet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/head.rb:12:in 'Rack::Head#call'\n/var/www/discourse/lib/content_security_policy/middleware.rb:12:in 'ContentSecurityPolicy::Middleware#call'\n/var/www/discourse/lib/middleware/csp_script_nonce_injector.rb:13:in 'Middleware::CspScriptNonceInjector#call'\n/var/www/discourse/lib/middleware/track_view_session_id_injector.rb:12:in 'Middleware::TrackViewSessionIdInjector#call'\n/var/www/discourse/config/initializers/008-rack-cors.rb:14:in 'Discourse::Cors#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:266:in 'Rack::Session::Abstract::Persisted#context'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:260:in 'Rack::Session::Abstract::Persisted#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/logster-3.0.1/lib/logster/middleware/reporter.rb:50:in 'Logster::Middleware::Reporter#call'\n/var/www/discourse/lib/middleware/default_headers.rb:13:in 'Middleware::DefaultHeaders#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'\n/var/www/discourse/config/initializers/100-quiet_logger.rb:20:in 'DiscourseRackQuietAssetsLogger#call'\n/var/www/discourse/config/initializers/100-silence_logger.rb:29:in 'SilenceLogger#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/method_override.rb:24:in 'Rack::MethodOverride#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/propshaft-1.3.2/lib/propshaft/server.rb:37:in 'Propshaft::Server#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/sendfile.rb:127:in 'Rack::Sendfile#call'\n/var/www/discourse/lib/middleware/missing_avatars.rb:22:in 'Middleware::MissingAvatars#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler.rb:342:in 'Rack::MiniProfiler#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/message_bus-5.1.0/lib/message_bus/rack/middleware.rb:60:in 'MessageBus::Rack::Middleware#call'\n/var/www/discourse/lib/middleware/overload_protections.rb:18:in 'Middleware::OverloadProtections#call'\n/var/www/discourse/lib/middleware/processing_request.rb:14:in 'Middleware::ProcessingRequest#call'\n/var/www/discourse/lib/markdown_endpoint/vary_middleware.rb:10:in 'MarkdownEndpoint::VaryMiddleware#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/engine.rb:534:in 'Rails::Engine#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:375:in 'Rack::Test::Session#process_request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:153:in 'Rack::Test::Session#request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:298:in 'ActionDispatch::Integration::Session#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:19:in 'ActionDispatch::Integration::RequestHelpers#get'\n/tmp/record_writes.rb:652:in 'Kernel#public_send'\n/tmp/record_writes.rb:652:in 'block (2 levels) in <main>'\n/tmp/record_writes.rb:632:in 'Array#each'\n/tmp/record_writes.rb:632:in 'block in <main>'\n/tmp/record_writes.rb:554:in 'Array#each'\n/tmp/record_writes.rb:554:in '<main>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'Kernel.load'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'block in Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/execution_wrapper.rb:91:in 'ActiveSupport::ExecutionWrapper.wrap'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:70:in 'Rails::Command::RunnerCommand#conditional_executor'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:43:in 'Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/command.rb:28:in 'Thor::Command#run'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/invocation.rb:127:in 'Thor::Invocation#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:176:in 'Rails::Command::Base#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor.rb:538:in 'Thor.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:71:in 'Rails::Command::Base.perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:65:in 'block in Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:143:in 'Rails::Command.with_argv'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:63:in 'Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands.rb:18:in '<main>'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/bootsnap-1.26.2/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'\nbin/rails:18:in '<main>'\n\n\n\nRequest parameters\n{\"id\" => \"999\",\n \"format\" => \"json\"}\n\nSession dump\nserver_session_id: \"bd604e009b473b4622765c5a32e1547f\"\nsession_id: \"290dcb43c1e4fb4ed15e88a2a1d4d1aa\"\n\nEnv dump\nHTTP_ACCEPT: \"application/json\"\nHTTP_VERSION: \"HTTP/1.0\"\nORIGINAL_SCRIPT_NAME: \"\"\nREMOTE_ADDR: \"127.0.0.1\"\nSERVER_NAME: \"localhost\"\nSERVER_PROTOCOL: \"HTTP/1.0\"\n\nResponse headers\nNone\n\n"
+    },
+    {
+      "status": 204,
+      "body": ""
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "OzaYFsxR2zFJYDZ9Ku65yNPj0Yc=",
+            "created_at": "2026-12-20T00:49:43.707547",
+            "rotated_at": "2026-12-20T00:49:43.704792",
+            "updated_at": "2026-12-20T00:49:43.707547",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "OzaYFsxR2zFJYDZ9Ku65yNPj0Yc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-20T00:49:44.413121",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "OzaYFsxR2zFJYDZ9Ku65yNPj0Yc=",
+            "created_at": "2026-12-20T00:49:43.707547",
+            "rotated_at": "2026-12-20T00:49:43.704792",
+            "updated_at": "2026-12-20T00:49:43.707547",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "OzaYFsxR2zFJYDZ9Ku65yNPj0Yc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_secrets (id, name, secret, created_by_id, created_at, updated_at) VALUES (201, 'Provider key', 'sk-secret-201', 1, now() - interval '1 day', now() - interval '1 day'), (202, 'Unused key', 'sk-unused', NULL, now(), now())",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, input_cost, cached_input_cost, output_cost, max_output_tokens, cache_write_cost, allowed_attachment_types, ai_secret_id, vision_llm_model_id, user_id, created_at, updated_at) VALUES (101, 'Alpha GPT', 'gpt-4o', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{\"organization\": \"Acme\", \"reasoning_effort\": \"default\"}', TRUE, 2.5, 1.25, 10, 16000, 0, '{}', NULL, NULL, NULL, now(), now()), (102, 'Beta Claude', 'claude-sonnet', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', NULL, '{\"enable_reasoning\": true, \"reasoning_tokens\": 2000}', FALSE, NULL, NULL, NULL, NULL, 0.5, '{pdf,md}', 201, 101, NULL, now(), now()), (103, 'Gamma Fake', 'fake', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'https://fake.test', 'x', '{}', FALSE, NULL, NULL, NULL, NULL, 0, '{}', NULL, NULL, 3, now(), now()), (104, 'Delta Bedrock', 'anthropic.claude', 'aws_bedrock', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 100000, NULL, NULL, '{\"region\": \"us-east-1\", \"access_key_id\": \"201\"}', FALSE, NULL, NULL, NULL, NULL, 0, '{}', NULL, NULL, NULL, now(), now()), (-200, 'Seeded model', 'seeded', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 64000, 'https://seeded.test', 'seeded-key', '{}', TRUE, NULL, NULL, NULL, NULL, 0, '{}', NULL, NULL, NULL, now(), now())",
+    "INSERT INTO llm_quotas (id, group_id, llm_model_id, max_tokens, max_usages, max_cost, duration_seconds, created_at, updated_at) VALUES (301, 10, 101, 1000, NULL, 1.25, 86400, now(), now()), (302, 11, 101, NULL, 5, NULL, 3600, now(), now())",
+    "UPDATE ai_agents SET default_llm_id = 102 WHERE id = -1",
+    "UPDATE ai_agents SET default_llm_id = 101 WHERE id = -22",
+    "UPDATE ai_agents SET default_llm_id = 103 WHERE id = -11",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_bot_enabled', 5, 't', now(), now()), ('ai_bot_enabled_llms', 8, '101|103', now(), now()), ('ai_helper_enabled', 5, 't', now(), now()), ('ai_summarization_enabled', 5, 't', now(), now()), ('ai_llm_temperature_top_p_enabled', 5, 't', now(), now())"
+  ],
+  "recorded_from": {
+    "case": "85639f8a79bfe6dc8147ea49c027022273f281072018dd4c25b7c86a154ed3d3",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

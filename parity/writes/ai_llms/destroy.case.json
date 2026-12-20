@@ -1,0 +1,71 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, vision_llm_model_id, user_id, created_at, updated_at) VALUES (101, 'Vision target', 'gpt-4o', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', TRUE, NULL, NULL, now(), now()), (102, 'Dependent model', 'gpt-4o-mini', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, 101, NULL, now(), now()), (103, 'Agent model', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk-ant', '{}', FALSE, NULL, NULL, now(), now()), (104, 'Site default', 'fake', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'https://fake.test', 'x', '{}', FALSE, NULL, 3, now(), now()), (-200, 'Seeded model', 'seeded', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 64000, 'https://seeded.test', 'seeded-key', '{}', TRUE, NULL, NULL, now(), now())",
+    "INSERT INTO llm_quotas (id, group_id, llm_model_id, max_tokens, max_usages, max_cost, duration_seconds, created_at, updated_at) VALUES (301, 10, 102, 1000, NULL, NULL, 86400, now(), now())",
+    "UPDATE ai_agents SET default_llm_id = 103 WHERE id = -1",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_default_llm_model', 7, '104', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101/deletion.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/103/deletion.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/103.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/102.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/104/deletion.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/104.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/104.json",
+      "params": {
+        "clear_site_default": "true"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/999.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/-200.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/-200/deletion.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json"
+    }
+  ],
+  "unordered_responses": [
+    "/responses/*/body/ai_llm/llm_quotas",
+    "/responses/*/body/ai_llms/*/llm_quotas",
+    "/responses/*/body/ai_llm/used_by",
+    "/responses/*/body/ai_llms/*/used_by"
+  ]
+}

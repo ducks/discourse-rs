@@ -1,0 +1,216 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "My cool LLM",
+          "name": "gpt-4.1",
+          "provider": "open_ai",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "api_key": "sk-test",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 16000,
+          "max_output_tokens": "4000",
+          "input_cost": 0.5,
+          "output_cost": "2",
+          "cache_write_cost": 0.25,
+          "vision_enabled": true,
+          "allowed_attachment_types": [
+            "PDF",
+            "markdown",
+            "",
+            "pdf"
+          ],
+          "provider_params": {
+            "organization": "Discourse",
+            "access_key_id": "ignored",
+            "reasoning_effort": "high",
+            "disable_streaming": "true",
+            "service_tier": {
+              "nested": "dropped"
+            }
+          },
+          "llm_quotas": [
+            {
+              "group_id": 10,
+              "max_tokens": 1000,
+              "max_usages": 10,
+              "max_cost": "1.25",
+              "duration_seconds": 86400
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "Delegated",
+          "name": "claude-sonnet",
+          "provider": "anthropic",
+          "url": "https://api.anthropic.com/v1/messages",
+          "api_key": "sk-ant",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "max_prompt_tokens": "200000",
+          "vision_mode": "delegated",
+          "vision_llm_model_id": "{{responses.0.body.ai_llm.id}}",
+          "provider_params": {
+            "enable_reasoning": false,
+            "adaptive_thinking": "true",
+            "reasoning_tokens": 10000,
+            "effort": "high",
+            "prompt_caching": "always"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "",
+          "name": "x",
+          "provider": "nope",
+          "tokenizer": "Bad",
+          "max_prompt_tokens": "abc",
+          "input_cost": -1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "Bedrock",
+          "name": "anthropic.claude",
+          "provider": "aws_bedrock",
+          "url": "https://ignored.example.com",
+          "api_key": "k",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "max_prompt_tokens": 100000,
+          "provider_params": {
+            "region": "us-east-1"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "Bedrock",
+          "name": "anthropic.claude",
+          "provider": "aws_bedrock",
+          "url": "https://ignored.example.com",
+          "api_key": "k",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "max_prompt_tokens": 100000,
+          "provider_params": {
+            "region": "us-east-1",
+            "access_key_id": "AKIA",
+            "enable_reasoning": "1",
+            "reasoning_tokens": "4096"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "Pro",
+          "name": "o3-pro",
+          "provider": "open_ai",
+          "url": "https://api.openai.com/v1/chat/completions",
+          "ai_secret_id": 999,
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 1000,
+          "provider_params": {
+            "reasoning_mode": "pro"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "Bad vision",
+          "name": "v",
+          "provider": "fake",
+          "url": "https://fake.test",
+          "api_key": "x",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 1000,
+          "vision_mode": "delegated",
+          "vision_llm_model_id": "{{responses.1.body.ai_llm.id}}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "No secret",
+          "name": "v",
+          "provider": "fake",
+          "url": "https://fake.test",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 1000,
+          "vision_mode": "delegated",
+          "llm_quotas": [
+            {
+              "group_id": 10,
+              "duration_seconds": 86400
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json",
+      "params": {
+        "ai_llm": {
+          "display_name": "Quota without limits",
+          "name": "q",
+          "provider": "fake",
+          "url": "https://fake.test",
+          "api_key": "x",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 1000,
+          "llm_quotas": [
+            {
+              "group_id": 10,
+              "duration_seconds": 86400
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms.json"
+    }
+  ],
+  "unordered_responses": [
+    "/responses/*/body/ai_llm/llm_quotas",
+    "/responses/*/body/ai_llms/*/llm_quotas",
+    "/responses/*/body/ai_llm/used_by",
+    "/responses/*/body/ai_llms/*/used_by"
+  ]
+}

@@ -79,6 +79,21 @@ pub async fn runtime(
                     .await?;
             (named(rows), false)
         }
+        "DiscourseAi::Configuration::AiToolEnumerator" => {
+            let rows: Vec<(String, i64)> =
+                sqlx::query_as("SELECT name, id::bigint FROM ai_tools ORDER BY name, id")
+                    .fetch_all(&mut *conn)
+                    .await?;
+            (named(rows), false)
+        }
+        "DiscourseAi::Configuration::DecisionModelEnumerator" => {
+            let rows: Vec<(String, i64)> = sqlx::query_as(
+                "SELECT display_name, id::bigint FROM decision_models ORDER BY display_name, id",
+            )
+            .fetch_all(&mut *conn)
+            .await?;
+            (named(rows), false)
+        }
         "DiscourseAi::Configuration::EmbeddingDefsEnumerator" => {
             let rows: Vec<(String, i64)> =
                 sqlx::query_as("SELECT display_name, id::bigint FROM embedding_definitions")
