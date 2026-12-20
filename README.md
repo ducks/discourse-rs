@@ -531,6 +531,31 @@ MessageBus's `/message-bus/:client_id/poll` is not served: clients
 subscribe through /bus instead, see
 [docs/live-updates.md](docs/live-updates.md).
 
+## Headless
+
+`DISCOURSE_HEADLESS=true` runs discourse-rs as a backend only, for a client
+of your own (src/headless.rs):
+
+- Every page Rails also answers as JSON (`/`, the topic lists, `/c/...`,
+  `/tags`, `/t/...`, `/u/...`, drafts, notifications, review, about)
+  answers with its JSON document, whatever the Accept header says.
+- Any other HTML is replaced by Rails' JSON not-found (404), as are the
+  pages' live stream (`/live`) and their htmx fragments. Server errors
+  keep their status, with a JSON body.
+- Unchanged: the JSON API, `/bus/events` and `/bus/poll` for live updates,
+  presence, uploads, images and `/assets`.
+- Kept as HTML, the steps a backend owns: the login protocols (`/auth/`
+  OAuth callbacks, `/session/` SSO, one-time password and second factor,
+  `/user-api-key` authorization), `/finish-installation` for the first
+  admin, and `/embed/` comments on other sites.
+
+Emails, notifications and the JSON's own urls still point at Discourse's
+paths on the forum's hostname (`/t/slug/id`, `/u/username`,
+`/u/password-reset/token`), so the client should answer those paths on
+that hostname, with this server behind it for the API. Sharing the origin
+is also what makes the API usable from the client's pages for now:
+Discourse::Cors (`enable_cors`, `cors_origins`) is not ported yet.
+
 ## Serving a backup
 
 ```bash

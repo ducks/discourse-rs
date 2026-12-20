@@ -40,6 +40,9 @@ pub struct Config {
     /// Middleware::RequestTracker's logging and beacons, which Rails loads
     /// outside development or with TRACK_REQUESTS.
     pub track_requests: bool,
+    /// DISCOURSE_HEADLESS ("true" or "1"): a backend only, the JSON API
+    /// without the pages (crate::headless).
+    pub headless: bool,
     /// The fixed endpoints of external login providers (GitHub, Google,
     /// ...) reached elsewhere: (prefix, replacement) pairs applied to
     /// each request URL, so tests can stand in for the providers. Empty
@@ -271,6 +274,7 @@ impl Config {
             globals,
             rate_limits: var("DISCOURSE_RS_RATE_LIMITS") != Some("off"),
             track_requests: rails_env != RailsEnv::Development || var("TRACK_REQUESTS").is_some(),
+            headless: matches!(var("DISCOURSE_HEADLESS"), Some("true" | "1")),
             auth_provider_hosts: Vec::new(),
             new_features_endpoint: if rails_env == RailsEnv::Production {
                 crate::new_features::META_ENDPOINT.to_string()

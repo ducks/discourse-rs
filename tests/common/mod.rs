@@ -232,6 +232,7 @@ pub fn config(env: RailsEnv, globals: &[(&str, &str)]) -> Config {
             .into(),
         rate_limits: false,
         track_requests: false,
+        headless: false,
         auth_provider_hosts: Vec::new(),
         new_features_endpoint: "http://localhost:3000/new-features.json".into(),
         object_storage_endpoints: Vec::new(),

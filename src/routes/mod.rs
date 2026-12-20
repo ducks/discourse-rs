@@ -3734,7 +3734,7 @@ pub(crate) fn fullpath_of(requested: Option<&RequestedUri>, uri: &axum::http::Ur
 /// The pages Rails answers as JSON when asked to: the topic lists, the
 /// categories and tags, topics, user pages, drafts, notifications, the
 /// review queue and the about page.
-fn json_twin_page(path: &str) -> bool {
+pub(crate) fn json_twin_page(path: &str) -> bool {
     let Some(rest) = path.strip_prefix('/') else {
         return false;
     };
@@ -3769,7 +3769,7 @@ fn json_twin_page(path: &str) -> bool {
 /// ActionDispatch's `formats`: the format param first, then the Accept
 /// header when valid (`valid_accept_header`), its types by q, the first
 /// kept on ties.
-pub(super) fn wants_json(query: Option<&str>, headers: &axum::http::HeaderMap) -> bool {
+pub(crate) fn wants_json(query: Option<&str>, headers: &axum::http::HeaderMap) -> bool {
     if let Some(format) = query
         .into_iter()
         .flat_map(|q| q.split('&'))
