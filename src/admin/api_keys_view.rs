@@ -122,28 +122,97 @@ fn user_link(cx: &AdminCx, user: &Value, with_name: bool) -> String {
     )
 }
 
-/// ApiKeysList: the keys' table, or AdminConfigAreaEmptyList.
-pub fn list(cx: &AdminCx, keys: &[Value]) -> String {
+/// `formatApiKeyExpiry`: the time in moment's format, drawn in the
+/// viewer's zone, or Never.
+fn expiry(cx: &AdminCx, expires_at: &Value, format: &str) -> String {
+    match crate::admin::ui::time(expires_at) {
+        Some(at) => {
+            let (attr, text) =
+                crate::viewer_dates::text(cx, &format!("%{{{}:{format}}}", at.timestamp_millis()));
+            format!("<span{attr}>{text}</span>")
+        }
+        None => escape(&t(cx.i18n, "admin.api.never_expires")),
+    }
+}
+
+/// ApiKey's `expired`: an expiry that has passed.
+fn expired(key: &Value) -> bool {
+    crate::admin::ui::time(&key["expires_at"]).is_some_and(|at| at <= crate::clock::now())
+}
+
+fn filter<'a>(filters: &'a [(&'static str, String)], name: &str) -> Option<&'a str> {
+    filters
+        .iter()
+        .find(|(n, _)| *n == name)
+        .map(|(_, v)| v.as_str())
+}
+
+/// ApiKeysList: the filters it is narrowed by (with Show all), then the
+/// keys' table, or AdminConfigAreaEmptyList.
+pub fn list(cx: &AdminCx, keys: &[Value], filters: &[(&'static str, String)]) -> String {
     let mut out = String::from("<div class=\"container admin-api_keys\">");
-    if keys.is_empty() {
-        out.push_str(&crate::admin::ui::empty_list(
-            cx,
-            "admin-api_keys__add-api_key",
-            "admin.api_keys.add",
-            "/admin/api/keys/new",
-            "admin.api_keys.no_api_keys",
+    let created_by = filter(filters, "created_by_id");
+    let username = filter(filters, "username");
+    let uses_default = filter(filters, "uses_default");
+    if created_by.is_some() || username.is_some() || uses_default.is_some() {
+        out.push_str("<div class=\"admin-api_keys__filter\">");
+        if created_by.is_some() {
+            out.push_str(&format!(
+                "<div>{}</div>",
+                escape(&t(cx.i18n, "admin.bot_roles.key_filter"))
+            ));
+        }
+        if let Some(u) = username {
+            out.push_str(&format!(
+                "<div>{}</div>",
+                escape(
+                    &cx.i18n
+                        .t_with("admin.api_keys.filtered_by_username", &[("username", u)])
+                        .unwrap_or_default()
+                )
+            ));
+        }
+        if uses_default.is_some() {
+            out.push_str(&format!(
+                "<div>{}</div>",
+                escape(&t(cx.i18n, "admin.api_keys.filtered_by_uses_default"))
+            ));
+        }
+        out.push_str(&format!(
+            "<a class=\"btn btn-transparent btn-small\" href=\"{}/admin/api/keys\">{}{}</a></div>",
+            cx.base_path,
+            icon("xmark", None),
+            escape(&t(cx.i18n, "admin.api_keys.show_all"))
         ));
+    }
+    if keys.is_empty() {
+        if created_by.is_some() {
+            out.push_str(&empty_label(cx, "admin.bot_roles.no_created_keys"));
+        } else if username.is_some() {
+            out.push_str(&empty_label(cx, "admin.api_keys.no_keys_for_user"));
+        } else if uses_default.is_some() {
+            out.push_str(&empty_label(cx, "admin.api_keys.no_keys_using_default"));
+        } else {
+            out.push_str(&crate::admin::ui::empty_list(
+                cx,
+                "admin-api_keys__add-api_key",
+                "admin.api_keys.add",
+                "/admin/api/keys/new",
+                "admin.api_keys.no_api_keys",
+            ));
+        }
         out.push_str("</div>");
         return out;
     }
     out.push_str("<table class=\"d-table admin-api_keys__items\"><thead class=\"d-table__header\"><tr class=\"d-table__row\">");
     for key in [
         "admin.api.key",
-        "admin.api.description",
         "admin.api.user",
-        "admin.api.created",
         "admin.api.scope",
+        "admin.api_keys.ip_access.title",
+        "admin.api.created",
         "admin.api.last_used",
+        "admin.api.expires",
     ] {
         out.push_str(&format!(
             "<th class=\"d-table__header-cell\">{}</th>",
@@ -160,10 +229,35 @@ pub fn list(cx: &AdminCx, keys: &[Value]) -> String {
     out
 }
 
+/// AdminConfigAreaEmptyList with only its label.
+fn empty_label(cx: &AdminCx, key: &str) -> String {
+    format!(
+        "<div class=\"admin-config-area-empty-list\"><span class=\"admin-config-area-empty-list__title\">{}</span></div>",
+        t(cx.i18n, key)
+    )
+}
+
 fn mobile_label(cx: &AdminCx, key: &str) -> String {
     format!(
         "<div class=\"d-table__mobile-label\">{}</div>",
         escape(&t(cx.i18n, key))
+    )
+}
+
+/// ApiKeyItem's IP_ACCESS_ICONS
+fn ip_access_icon(access: &str) -> Option<&'static str> {
+    match access {
+        "blocked" => Some("ban"),
+        "any" => Some("globe"),
+        "restricted" => Some("shield-halved"),
+        _ => None,
+    }
+}
+
+fn status_label(class: &str, text: &str) -> String {
+    format!(
+        "<div class=\"status-label {class}\"><div class=\"status-label-indicator\"></div><div class=\"status-label-text\">{}</div></div>",
+        escape(text)
     )
 }
 
@@ -173,16 +267,8 @@ fn item(cx: &AdminCx, key: &Value) -> String {
     let mode = s(&key["scope_mode"]);
     let revoked = !key["revoked_at"].is_null();
     let mut out = format!(
-        "<tr class=\"d-table__row\" data-api-key-id=\"{id}\"><td class=\"d-table__cell --overview key\"><div class=\"d-table__value-wrapper\">{}",
-        escape(&truncated(key))
+        "<tr class=\"d-table__row\" data-api-key-id=\"{id}\"><td class=\"d-table__cell --overview key\">"
     );
-    if revoked {
-        out.push_str(&format!(
-            "<div class=\"status-label --inactive\"><div class=\"status-label-indicator\"></div><div class=\"status-label-text\">{}</div></div>",
-            escape(&t(cx.i18n, "admin.api.revoked"))
-        ));
-    }
-    out.push_str("</div></td>");
     // shortDescription: past 39 characters, the first 40 and an ellipsis.
     let full = s(&key["description"]);
     let description = if full.encode_utf16().count() < 40 {
@@ -193,11 +279,29 @@ fn item(cx: &AdminCx, key: &Value) -> String {
             String::from_utf16_lossy(&full.encode_utf16().take(40).collect::<Vec<_>>())
         )
     };
+    if !description.is_empty() {
+        out.push_str(&format!(
+            "<a class=\"d-table__overview-name key-description\" href=\"{}/admin/api/keys/{id}\">{}</a>",
+            cx.base_path,
+            escape(&description)
+        ));
+    }
     out.push_str(&format!(
-        "<td class=\"d-table__cell --detail key-description\">{}{}</td>",
-        mobile_label(cx, "admin.api.description"),
-        escape(&description)
+        "<div class=\"d-table__value-wrapper\">{}",
+        escape(&truncated(key))
     ));
+    if revoked {
+        out.push_str(&status_label(
+            "--inactive",
+            &t(cx.i18n, "admin.api.revoked"),
+        ));
+    } else if expired(key) {
+        out.push_str(&status_label(
+            "--inactive",
+            &t(cx.i18n, "admin.api.expired"),
+        ));
+    }
+    out.push_str("</div></td>");
     out.push_str(&format!(
         "<td class=\"d-table__cell --detail key-user\">{}{}</td>",
         mobile_label(cx, "admin.api.user"),
@@ -206,6 +310,29 @@ fn item(cx: &AdminCx, key: &Value) -> String {
         } else {
             escape(&t(cx.i18n, "admin.api.all_users"))
         }
+    ));
+    out.push_str(&format!(
+        "<td class=\"d-table__cell --detail key-scope\">{}<div class=\"d-table__value-wrapper\">{}{}</div></td>",
+        mobile_label(cx, "admin.api.scope"),
+        icon(scope_icon(mode), None),
+        escape(&t(cx.i18n, &format!("admin.api.scopes.{mode}")))
+    ));
+    let access = s(&key["ip_access"]);
+    let access_html = match ip_access_icon(access) {
+        None => String::new(),
+        Some(_) if access == "blocked" => status_label(
+            "--critical",
+            &t(cx.i18n, "admin.api_keys.ip_access.blocked"),
+        ),
+        Some(name) => format!(
+            "<div class=\"d-table__value-wrapper\">{}{}</div>",
+            icon(name, None),
+            escape(&t(cx.i18n, &format!("admin.api_keys.ip_access.{access}")))
+        ),
+    };
+    out.push_str(&format!(
+        "<td class=\"d-table__cell --detail key-ip-access\">{}{access_html}</td>",
+        mobile_label(cx, "admin.api_keys.ip_access.title"),
     ));
     out.push_str(&format!(
         "<td class=\"d-table__cell --detail key-created\">{}<div class=\"d-table__value-wrapper\">{}{}</div></td>",
@@ -220,18 +347,17 @@ fn item(cx: &AdminCx, key: &Value) -> String {
             .unwrap_or_default()
     ));
     out.push_str(&format!(
-        "<td class=\"d-table__cell --detail key-scope\">{}<div class=\"d-table__value-wrapper\">{}{}</div></td>",
-        mobile_label(cx, "admin.api.scope"),
-        icon(scope_icon(mode), None),
-        escape(&t(cx.i18n, &format!("admin.api.scopes.{mode}")))
-    ));
-    out.push_str(&format!(
         "<td class=\"d-table__cell --detail key-last-used\">{}{}</td>",
         mobile_label(cx, "admin.api.last_used"),
         match crate::admin::ui::time(&key["last_used_at"]) {
             Some(at) => crate::admin::ui::format_date(cx, at, false),
             None => escape(&t(cx.i18n, "admin.api.never_used")),
         }
+    ));
+    out.push_str(&format!(
+        "<td class=\"d-table__cell --detail key-expires\">{}{}</td>",
+        mobile_label(cx, "admin.api.expires"),
+        expiry(cx, &key["expires_at"], "ll")
     ));
     let menu_item = if revoked {
         Button {
@@ -286,9 +412,13 @@ fn form_row(cx: &AdminCx, label: &str, inner: &str) -> String {
 pub fn show(cx: &AdminCx, key: &Value) -> String {
     let mut out = crate::admin::ui::back_button(cx, "/admin/api/keys", "admin.api_keys.back");
     out.push_str(&format!(
-        "<div class=\"api-key api-key-show\" data-api-key-id=\"{}\" data-description=\"{}\">",
+        "<div class=\"api-key api-key-show\" data-api-key-id=\"{}\" data-description=\"{}\" data-allowed-ips=\"{}\" data-default-allowed-ips=\"{}\" data-allowed-ips-invalid=\"{}\" data-default-allowed-ips-invalid=\"{}\">",
         key["id"].as_i64().unwrap_or(0),
-        escape(s(&key["description"]))
+        escape(s(&key["description"])),
+        escape(&key["allowed_ips"].to_string()),
+        escape(&key["default_allowed_ips"].to_string()),
+        key["allowed_ips_invalid"].as_bool().unwrap_or(false),
+        key["default_allowed_ips_invalid"].as_bool().unwrap_or(false),
     ));
     out.push_str(&form_row(cx, "admin.api.key", &escape(&truncated(key))));
     let description = match s(&key["description"]) {
@@ -333,6 +463,22 @@ pub fn show(cx: &AdminCx, key: &Value) -> String {
         } else {
             date("last_used_at")
         },
+    ));
+    let mut expires = expiry(cx, &key["expires_at"], "lll");
+    if expired(key) {
+        expires.push_str(&format!(" ({})", escape(&t(cx.i18n, "admin.api.expired"))));
+    }
+    out.push_str(&form_row(cx, "admin.api.expires", &expires));
+    out.push_str(&format!(
+        "<div class=\"row api-key-show__allowed-ips-row\"><div class=\"form-element label-area\"><label>{}</label></div><div class=\"form-element input-area\"><div class=\"api-key-show__ip-access\">{}{}</div></div></div>",
+        escape(&t(cx.i18n, "admin.api.ip.title")),
+        ip_summary(cx, &IpSummary::of_key(key), false),
+        Button {
+            class: "btn-default api-key-show__edit-ips",
+            label: tr(cx, "admin.api_keys.edit"),
+            ..Default::default()
+        }
+        .render()
     ));
     let revoked = if key["revoked_at"].is_null() {
         format!(
@@ -440,7 +586,7 @@ fn urls_button(urls: &Value) -> String {
 /// ApiKeysNew: the form (description, user level, scope; the user
 /// chooser and the granular scopes' table shown by the script when their
 /// mode is picked), the scopes in a template for it.
-pub fn new(cx: &AdminCx, scopes: &Value) -> String {
+pub fn new(cx: &AdminCx, scopes: &Value, defaults: &[String], default_invalid: bool) -> String {
     let mut form = fk::Field {
         name: "description",
         control: "input",
@@ -506,6 +652,8 @@ pub fn new(cx: &AdminCx, scopes: &Value) -> String {
         "<template class=\"api-keys-new__scopes\">{}</template>",
         scopes_table(cx, scopes)
     ));
+    form.push_str(&expiry_fields(cx));
+    form.push_str(&ip_fields(cx, defaults, default_invalid));
     form.push_str(&fk::actions(&format!(
         "{}{}",
         fk::submit("save", &t(cx.i18n, "admin.api_keys.save")),
@@ -628,6 +776,333 @@ pub fn strings(cx: &AdminCx) -> String {
             "admin.api_keys.key_copied_to_clipboard",
             "form_kit.errors.required",
             "generic_error",
+            "admin.api.allowed_ips",
+            "admin.api.expires",
+            "admin.api.never_expires",
+            "admin.api.expiry.until",
+            "admin.api.expiry.timezone",
+            "admin.api.expiry.future",
+            "admin.api.ip.title",
+            "admin.api.ip.site",
+            "admin.api.ip.only",
+            "admin.api.ip.extend",
+            "admin.api.ip.block",
+            "admin.api.ip.required",
+            "admin.api.ip.any",
+            "admin.api.ip.entries.one",
+            "admin.api.ip.entries.other",
+            "admin.api.ip.invalid",
+            "admin.api.ip.blocked",
+            "admin.api.ip.repair",
+            "admin.api.ip.default_label",
+            "admin.api.ip.edit_default",
+            "admin.api.ip.unrestricted_default",
+            "admin.api.ip.unrestricted_entries",
+            "admin.api.ip.combined_any",
+            "admin.api.ip.default_empty_blocked",
+            "admin.api.ip.default_invalid_blocked",
+            "admin.api.ip.default_empty_own_only",
+            "admin.api.ip.default_invalid_own_only",
+            "admin.api.ip.confirm_site",
+            "admin.api.ip.save_site",
+            "admin.api.ip.confirm_blocked",
+            "admin.api.ip.save_blocked",
+            "admin.api.ip.confirm_any",
+            "admin.api.ip.save_any",
+            "admin.api.ip.confirm_create_blocked",
+            "admin.api.ip.create_blocked",
+            "admin.api.ip.saved",
+            "admin.site_settings.ip_address_list.too_many",
+            "admin.site_settings.ip_address_list.invalid_entry",
         ],
     )
+}
+
+/// ApiKeyIpSummary's arguments for a saved key: its entries (`default`
+/// among them when it includes the site default) and the site default.
+pub struct IpSummary {
+    entries: Vec<String>,
+    defaults: Vec<String>,
+    invalid: bool,
+    default_invalid: bool,
+}
+
+fn strings_of(v: &Value) -> Vec<String> {
+    v.as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|e| e.as_str().map(str::to_string))
+        .collect()
+}
+
+impl IpSummary {
+    pub fn of_key(key: &Value) -> IpSummary {
+        IpSummary {
+            entries: strings_of(&key["allowed_ips"]),
+            defaults: strings_of(&key["default_allowed_ips"]),
+            invalid: key["allowed_ips_invalid"].as_bool().unwrap_or(false),
+            default_invalid: key["default_allowed_ips_invalid"]
+                .as_bool()
+                .unwrap_or(false),
+        }
+    }
+}
+
+/// `allowsAnyIp`: an IPv4 and an IPv6 entry ending in /0.
+fn allows_any(entries: &[String]) -> bool {
+    let all: Vec<&String> = entries.iter().filter(|e| e.ends_with("/0")).collect();
+    all.iter().any(|e| e.contains(':')) && all.iter().any(|e| !e.contains(':'))
+}
+
+/// IpRanges
+fn ip_ranges(cx: &AdminCx, ips: &[String]) -> String {
+    let ranges = escape(&ips.join(", "));
+    if allows_any(ips) {
+        format!(
+            "{}<span class=\"fk-d-tooltip__trigger\" aria-expanded=\"false\" data-trigger=\"\" role=\"button\"><span class=\"fk-d-tooltip__trigger-container\"><span class=\"fk-d-tooltip__icon\">{}</span></span><template class=\"d-tooltip-content\">{ranges}</template></span>",
+            escape(&t(cx.i18n, "admin.api.ip.any")),
+            icon("circle-info", None)
+        )
+    } else if ips.len() > 3 {
+        format!(
+            "<details><summary>{}</summary>{ranges}</details>",
+            escape(
+                &cx.i18n
+                    .t_count("admin.api.ip.entries", ips.len() as i64, &[])
+                    .unwrap_or_default()
+            )
+        )
+    } else {
+        ranges
+    }
+}
+
+fn ip_warning(icon_name: &str, text: &str) -> String {
+    format!(
+        "<span class=\"api-key-ip-summary__warning\">{}{}</span>",
+        icon(icon_name, None),
+        escape(text)
+    )
+}
+
+/// ApiKeyIpSummary for a saved key (`@generated` on the generated key's
+/// details, without the Edit default link).
+pub fn ip_summary(cx: &AdminCx, summary: &IpSummary, generated: bool) -> String {
+    ip_summary_with(cx, summary, generated, false)
+}
+
+/// ApiKeyIpSummary, as a saved key's or (`@draft`) the form's: a draft
+/// hides its own entries, and the default's label in Site default mode.
+fn ip_summary_with(cx: &AdminCx, summary: &IpSummary, generated: bool, draft: bool) -> String {
+    let own: Vec<String> = summary
+        .entries
+        .iter()
+        .filter(|e| *e != "default")
+        .cloned()
+        .collect();
+    let inherits = summary.entries.iter().any(|e| e == "default");
+    // ipFormData
+    let mode = match (!own.is_empty() || summary.invalid, inherits) {
+        (true, true) => "extend",
+        (true, false) => "only",
+        (false, true) => "site",
+        (false, false) => "block",
+    };
+    let mut out = String::from("<div class=\"api-key-ip-summary\">");
+    if summary.invalid {
+        out.push_str(&ip_warning(
+            "triangle-exclamation",
+            &t(cx.i18n, "admin.api.ip.invalid"),
+        ));
+    } else if mode == "block" {
+        out.push_str(&ip_warning("ban", &t(cx.i18n, "admin.api.ip.blocked")));
+    } else {
+        if !draft && !own.is_empty() {
+            out.push_str(&format!(
+                "<div class=\"api-key-ip-summary__own\">{}</div>",
+                ip_ranges(cx, &own)
+            ));
+        }
+        if inherits {
+            out.push_str("<div class=\"api-key-ip-summary__default\">");
+            if mode == "extend" && allows_any(&summary.defaults) {
+                out.push_str(&ip_warning(
+                    "triangle-exclamation",
+                    &t(cx.i18n, "admin.api.ip.unrestricted_default"),
+                ));
+            } else if !summary.defaults.is_empty() {
+                if !(draft && mode == "site") {
+                    out.push_str(&escape(&t(cx.i18n, "admin.api.ip.default_label")));
+                    out.push(' ');
+                }
+                out.push_str(&ip_ranges(cx, &summary.defaults));
+            } else {
+                let reason = if summary.default_invalid {
+                    "invalid"
+                } else {
+                    "empty"
+                };
+                let effect = if mode == "extend" {
+                    "own_only"
+                } else {
+                    "blocked"
+                };
+                out.push_str(&ip_warning(
+                    "triangle-exclamation",
+                    &t(cx.i18n, &format!("admin.api.ip.default_{reason}_{effect}")),
+                ));
+            }
+            if !generated {
+                out.push_str(&format!(
+                    "<a class=\"api-key-ip-summary__link\" href=\"{}/admin/api/keys/settings?filter=api_key_default_allowed_ips\">{}</a>",
+                    cx.base_path,
+                    escape(&t(cx.i18n, "admin.api.ip.edit_default"))
+                ));
+            }
+            out.push_str("</div>");
+            // combinedAny
+            if mode == "extend" && !allows_any(&summary.defaults) && !allows_any(&own) {
+                let mut all = own.clone();
+                all.extend(summary.defaults.iter().cloned());
+                if allows_any(&all) {
+                    out.push_str(&ip_warning(
+                        "triangle-exclamation",
+                        &t(cx.i18n, "admin.api.ip.combined_any"),
+                    ));
+                }
+            }
+        }
+    }
+    out.push_str("</div>");
+    out
+}
+
+/// ApiKeysNew's EXPIRY_OPTIONS, `six_months` the default.
+const EXPIRY_OPTIONS: [&str; 6] = [
+    "one_month",
+    "three_months",
+    "six_months",
+    "one_year",
+    "custom",
+    "never",
+];
+
+/// ApiKeysNew's Expires select (its help text the preset's date, which
+/// admin-api-keys.js draws in the browser's zone), the custom date's
+/// field and the never warning in templates for the script.
+fn expiry_fields(cx: &AdminCx) -> String {
+    let placeholder = "\u{0}expiry-help\u{0}";
+    let field = fk::Field {
+        name: "expiry",
+        control: "select",
+        title: Some(t(cx.i18n, "admin.api.expiry.title")),
+        format: Some("large"),
+        help_text: Some(placeholder.to_string()),
+        inner: fk::select(
+            "expiry",
+            &EXPIRY_OPTIONS
+                .iter()
+                .map(|o| (o.to_string(), t(cx.i18n, &format!("admin.api.expiry.{o}"))))
+                .collect::<Vec<_>>(),
+            "six_months",
+            None,
+            false,
+        ),
+        ..Default::default()
+    }
+    .render();
+    // moment().add(6, "months").format("lll")
+    let until = crate::clock::now()
+        .checked_add_months(chrono::Months::new(6))
+        .unwrap_or_else(crate::clock::now);
+    let (attr, text) = crate::viewer_dates::text(
+        cx,
+        &cx.i18n
+            .t_with(
+                "admin.api.expiry.until",
+                &[("date", &format!("%{{{}:lll}}", until.timestamp_millis()))],
+            )
+            .unwrap_or_default(),
+    );
+    let field = field.replace(
+        &format!(
+            "<p class=\"form-kit-text form-kit__container-help-text\">{}</p>",
+            escape(placeholder)
+        ),
+        &format!("<p class=\"form-kit-text form-kit__container-help-text\"{attr}>{text}</p>"),
+    );
+    let custom = fk::Field {
+        name: "expires_at",
+        control: "input",
+        title: Some(t(cx.i18n, "admin.api.expiry.expires_at")),
+        format: Some("large"),
+        description: Some(t(cx.i18n, "admin.api.expiry.timezone")),
+        inner: fk::input("expires_at", "", "datetime-local", None, false),
+        ..Default::default()
+    }
+    .render();
+    format!(
+        "{field}<template class=\"api-keys-new__expires-at\">{custom}</template><template class=\"api-keys-new__never-warning\"><div class=\"form-kit__alert alert alert-warning\">{} <span class=\"form-kit__alert-message\">{}</span></div></template>",
+        icon("triangle-exclamation", None),
+        escape(&t(cx.i18n, "admin.api.expiry.never_warning"))
+    )
+}
+
+/// ApiKeyIpFields on the new key's form: the IP access mode (the site
+/// default to begin with) and its summary; the addresses' field in a
+/// template for the modes with their own entries.
+fn ip_fields(cx: &AdminCx, defaults: &[String], default_invalid: bool) -> String {
+    let modes: Vec<(String, String)> = ["site", "only", "extend"]
+        .iter()
+        .map(|m| (m.to_string(), t(cx.i18n, &format!("admin.api.ip.{m}"))))
+        .collect();
+    let select = fk::select("ipMode", &modes, "site", None, false).replacen(
+        "<select ",
+        &format!(
+            "<select aria-label=\"{}\" ",
+            escape(&t(cx.i18n, "admin.api.ip.title"))
+        ),
+        1,
+    );
+    let mode = fk::Field {
+        name: "ipMode",
+        control: "select",
+        title: Some(t(cx.i18n, "admin.api.ip.title")),
+        format: Some("large"),
+        inner: select,
+        ..Default::default()
+    }
+    .render();
+    let summary = ip_summary_with(
+        cx,
+        &IpSummary {
+            entries: vec!["default".to_string()],
+            defaults: defaults.to_vec(),
+            invalid: false,
+            default_invalid,
+        },
+        false,
+        true,
+    );
+    let addresses = ip_addresses_field(cx, &[]);
+    format!(
+        "<div class=\"api-key-ip-fields\" data-default-allowed-ips=\"{}\" data-default-allowed-ips-invalid=\"{default_invalid}\">{mode}{summary}<template class=\"api-key-ip-fields__addresses\">{addresses}</template></div>",
+        escape(&serde_json::to_string(defaults).unwrap_or_default())
+    )
+}
+
+/// The Allowed IPs field: IpAddressList as a textarea, an entry a line.
+pub fn ip_addresses_field(cx: &AdminCx, entries: &[String]) -> String {
+    fk::Field {
+        name: "ipAddresses",
+        control: "custom",
+        title: Some(t(cx.i18n, "admin.api.allowed_ips")),
+        format: Some("full"),
+        inner: format!(
+            "<div class=\"form-kit__control-custom\"><div class=\"ip-address-list\">{}</div></div>",
+            fk::textarea("ipAddresses", &entries.join("\n"), false)
+        ),
+        ..Default::default()
+    }
+    .render()
 }

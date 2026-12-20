@@ -10,9 +10,9 @@ are in the script's header.
 - **Rails request-spec scenarios covered by a parity case: 890 of ~12341 (7.2%)**
   (520 request-spec files in core and bundled plugins; 1830 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1813 distinct `Unsupported` messages** at 2133 sites
+- **Refusals: 1814 distinct `Unsupported` messages** at 2136 sites
   (plus 33 sites with a computed message)
-- Write cases: 3910, 44 not_yet, 298 with ignored fields
+- Write cases: 3910, 26 not_yet, 298 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 938 covered, 381 recordable,
   264 needs-harness, 345 unported (1928 in 93 sections)
@@ -22,7 +22,7 @@ are in the script's header.
 | Area | Sites | Messages |
 |---|---|---|
 | src/routes | 481 | 407 |
-| src/admin | 151 | 134 |
+| src/admin | 153 | 135 |
 | src/email | 125 | 115 |
 | src/users | 105 | 98 |
 | src/plugins/chat | 99 | 83 |
@@ -40,8 +40,8 @@ are in the script's header.
 | src/plugins/assign | 19 | 19 |
 | src/pretty_text | 19 | 19 |
 | src/tags | 18 | 18 |
+| src/problem_checks | 17 | 16 |
 | src/discourse_connect | 16 | 12 |
-| src/problem_checks | 16 | 16 |
 | src/search | 15 | 14 |
 | src/notifications | 14 | 14 |
 | src/reports | 14 | 13 |
@@ -133,7 +133,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2133** | **1813** |
+| **All** | **2136** | **1814** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -175,7 +175,7 @@ Messages are distinct within an area; the total counts each text once.
 | admin_backups | 30 | 0 | 0 | 0 |
 | admin_badges | 66 | 0 | 0 | 2 |
 | admin_config | 26 | 0 | 2 | 0 |
-| admin_dashboard | 35 | 11 | 10 | 4 |
+| admin_dashboard | 35 | 5 | 10 | 4 |
 | admin_discourse_id | 9 | 0 | 1 | 0 |
 | admin_email | 43 | 0 | 0 | 0 |
 | admin_email_logs | 2 | 0 | 0 | 0 |
@@ -184,8 +184,8 @@ Messages are distinct within an area; the total counts each text once.
 | admin_page_loads | 21 | 0 | 21 | 0 |
 | admin_reports | 24 | 1 | 2 | 1 |
 | admin_search | 4 | 0 | 1 | 0 |
-| admin_users | 147 | 2 | 10 | 5 |
-| api | 22 | 10 | 0 | 1 |
+| admin_users | 147 | 1 | 10 | 5 |
+| api | 22 | 0 | 0 | 1 |
 | avatars | 17 | 1 | 2 | 0 |
 | badges | 71 | 0 | 3 | 2 |
 | bookmarks | 39 | 0 | 0 | 0 |
@@ -238,7 +238,7 @@ Messages are distinct within an area; the total counts each text once.
 | s3_backups | 4 | 0 | 2 | 0 |
 | s3_direct_uploads | 6 | 0 | 2 | 0 |
 | s3_uploads | 7 | 0 | 0 | 0 |
-| scheduled | 214 | 1 | 3 | 5 |
+| scheduled | 214 | 0 | 3 | 5 |
 | search | 15 | 0 | 0 | 0 |
 | search_advanced | 25 | 0 | 0 | 0 |
 | search_menu | 5 | 0 | 1 | 0 |
@@ -270,7 +270,7 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 2 | 5 | 0 |
-| **All** | **3910** | **44** | **298** | **132** |
+| **All** | **3910** | **26** | **298** | **132** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 

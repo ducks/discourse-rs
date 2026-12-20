@@ -11,7 +11,7 @@ use std::cell::OnceCell;
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
-use chrono::{DateTime, Duration, NaiveDate, NaiveDateTime, Utc};
+use chrono::NaiveDateTime;
 use markup5ever_rcdom::Handle;
 use regex::Regex;
 use serde_json::{Map, Value, json};
@@ -622,63 +622,11 @@ fn contract(
     }))
 }
 
-/// `Time.iso8601` (Time.xmlschema): a date and time with optional
-/// fraction and zone, a time without a zone being the server's (UTC). Out
-/// of range days, an hour of 24 and a 60th second roll over as Time.utc
-/// does; None where Ruby raises ArgumentError.
-fn parse_iso8601(s: &str) -> Option<DateTime<Utc>> {
-    static PATTERN: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(
-            r"(?i)^[ \t\r\n\f\x0b]*(-?[0-9]+)-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})(\.[0-9]+)?(Z|[+-][0-9]{2}(?::?[0-9]{2})?)?[ \t\r\n\f\x0b]*$",
-        )
-        .unwrap()
-    });
-    let c = PATTERN.captures(s)?;
-    let year: i32 = c[1].parse().ok()?;
-    let num = |i: usize| c[i].parse::<i64>().ok();
-    let (mon, day, hour, min, sec) = (num(2)?, num(3)?, num(4)?, num(5)?, num(6)?);
-    if !(1..=12).contains(&mon)
-        || !(1..=31).contains(&day)
-        || !(0..=24).contains(&hour)
-        || !(0..=59).contains(&min)
-        || !(0..=60).contains(&sec)
-        || (hour == 24 && (min > 0 || sec > 0))
-    {
-        return None;
-    }
-    // The fraction to the nanosecond; the comparison floors milliseconds.
-    let nanos = c.get(7).map_or(0, |f| {
-        let digits: String = f.as_str()[1..]
-            .chars()
-            .chain("000000000".chars())
-            .take(9)
-            .collect();
-        digits.parse::<i64>().unwrap_or(0)
-    });
-    let offset = match c.get(8).map(|z| z.as_str()) {
-        None => 0,
-        Some(z) if z.eq_ignore_ascii_case("z") => 0,
-        Some(z) => {
-            let sign = if z.starts_with('-') { -1 } else { 1 };
-            let digits: String = z[1..].chars().filter(char::is_ascii_digit).collect();
-            let hours: i64 = digits[..2].parse().ok()?;
-            let minutes: i64 = digits.get(2..4).map_or(Some(0), |m| m.parse().ok())?;
-            sign * (hours * 3600 + minutes * 60)
-        }
-    };
-    let first = NaiveDate::from_ymd_opt(year, mon as u32, 1)?.and_hms_opt(0, 0, 0)?;
-    let at = first
-        .checked_add_signed(Duration::days(day - 1))?
-        .checked_add_signed(Duration::seconds(hour * 3600 + min * 60 + sec - offset))?
-        .checked_add_signed(Duration::nanoseconds(nanos))?;
-    Some(at.and_utc())
-}
-
 /// `post_unchanged`: the raw and the update time (to the millisecond)
 /// the client saw.
 fn post_unchanged(post: &PostRow, params: &Params) -> bool {
     post.raw == params.expected_raw
-        && parse_iso8601(&params.expected_updated_at)
+        && crate::ruby::time_iso8601(&params.expected_updated_at)
             .is_some_and(|t| t.timestamp_millis() == post.updated_at.and_utc().timestamp_millis())
 }
 
@@ -1222,7 +1170,7 @@ mod tests {
 
     #[test]
     fn iso8601_times_parse_as_ruby_does() {
-        let ms = |s: &str| parse_iso8601(s).map(|t| t.timestamp_millis());
+        let ms = |s: &str| crate::ruby::time_iso8601(s).map(|t| t.timestamp_millis());
         let at = |s: &str| {
             NaiveDateTime::parse_from_str(s, "%Y-%m-%d %H:%M:%S%.f")
                 .unwrap()
