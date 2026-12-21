@@ -1,0 +1,204 @@
+{
+  "name": "test_ollama_https",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "llama3.2",
+          "provider": "ollama",
+          "url": "https://fixtures.localhost:8099/ollama/api/chat",
+          "api_key": "unused",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 8000
+        }
+      }
+    }
+  ],
+  "started_at": "2026-12-21T02:34:56.799846",
+  "transaction_started_at": "2026-12-21T02:34:55.913379",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": true
+      }
+    }
+  ],
+  "changes": {
+    "ai_api_audit_logs": {
+      "inserted": [
+        {
+          "id": 1,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-21T02:34:56.815273",
+          "updated_at": "2026-12-21T02:34:56.848974",
+          "provider_id": 7,
+          "stop_reason": null,
+          "feature_name": "llm_validator",
+          "duration_msecs": 33,
+          "estimated_cost": null,
+          "language_model": "llama3.2",
+          "request_tokens": 15,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 7,
+          "completion_state": 1,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"model\":\"llama3.2\",\"messages\":[{\"role\":\"system\",\"content\":\"You are a helpful bot\"},{\"role\":\"user\",\"content\":\"How much is 1 + 1?\"}],\"stream\":false}",
+          "raw_response_payload": "{\"model\":\"llama3.2\",\"message\":{\"role\":\"assistant\",\"content\":\"1 + 1 = 2\"},\"done\":true,\"prompt_eval_count\":20,\"eval_count\":9}",
+          "time_to_first_token_msecs": 33
+        },
+        {
+          "id": 2,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-21T02:34:56.858903",
+          "updated_at": "2026-12-21T02:34:56.889625",
+          "provider_id": 7,
+          "stop_reason": null,
+          "feature_name": "llm_validator",
+          "duration_msecs": 30,
+          "estimated_cost": null,
+          "language_model": "llama3.2",
+          "request_tokens": 15,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 7,
+          "completion_state": 1,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"model\":\"llama3.2\",\"messages\":[{\"role\":\"system\",\"content\":\"You are a helpful bot\"},{\"role\":\"user\",\"content\":\"How much is 1 + 1?\"}]}",
+          "raw_response_payload": "{\"model\":\"llama3.2\",\"message\":{\"role\":\"assistant\",\"content\":\"1 + 1 = 2\"},\"done\":true,\"prompt_eval_count\":20,\"eval_count\":9}",
+          "time_to_first_token_msecs": 31
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "ai_api_request_stats": {
+      "inserted": [
+        {
+          "id": 1,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-21T02:34:56.815273",
+          "updated_at": "2026-12-21T02:34:56.853033",
+          "bucket_date": "2026-12-21T02:34:56.815273",
+          "provider_id": 7,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "llama3.2",
+          "request_tokens": 15,
+          "response_tokens": 7,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 2,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-21T02:34:56.858903",
+          "updated_at": "2026-12-21T02:34:56.893748",
+          "bucket_date": "2026-12-21T02:34:56.858903",
+          "provider_id": 7,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "llama3.2",
+          "request_tokens": 15,
+          "response_tokens": 7,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "9Obesv+nyIeUgchKh2yUUer1VFc=",
+            "created_at": "2026-12-21T02:34:56.261197",
+            "rotated_at": "2026-12-21T02:34:56.260431",
+            "updated_at": "2026-12-21T02:34:56.261197",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "9Obesv+nyIeUgchKh2yUUer1VFc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-21T02:34:56.80754",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "9Obesv+nyIeUgchKh2yUUer1VFc=",
+            "created_at": "2026-12-21T02:34:56.261197",
+            "rotated_at": "2026-12-21T02:34:56.260431",
+            "updated_at": "2026-12-21T02:34:56.261197",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "9Obesv+nyIeUgchKh2yUUer1VFc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "ai_api_audit_logs": 1,
+    "ai_api_request_stats": 1
+  },
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost"
+  },
+  "remote": {
+    "/ollama/api/chat": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"model\":\"llama3.2\",\"message\":{\"role\":\"assistant\",\"content\":\"1 + 1 = 2\"},\"done\":true,\"prompt_eval_count\":20,\"eval_count\":9}",
+      "streamed": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/x-ndjson"
+        },
+        "body": "{\"model\":\"llama3.2\",\"message\":{\"role\":\"assistant\",\"content\":\"1 + 1\"},\"done\":false}\n{\"model\":\"llama3.2\",\"message\":{\"role\":\"assistant\",\"content\":\" = 2\"},\"done\":false}\n{\"model\":\"llama3.2\",\"message\":{\"role\":\"assistant\",\"content\":\"\"},\"done\":true}\n"
+      }
+    }
+  },
+  "recorded_from": {
+    "case": "8f2deae80ec08a6f26ce4d3c2d1969c3ac0c278a66c1052327d11dd8f4d6cf4c",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

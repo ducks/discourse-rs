@@ -20,6 +20,7 @@ pub mod provider {
     pub const OLLAMA: i32 = 7;
     pub const SAMBA_NOVA: i32 = 8;
     pub const MISTRAL: i32 = 9;
+    pub const BEDROCK_CONVERSE: i32 = 11;
 }
 
 /// `AiApiAuditLog::CompletionState`
@@ -36,7 +37,7 @@ pub struct AuditLog {
     pub provider_id: i32,
     pub user_id: Option<i64>,
     pub raw_request_payload: String,
-    pub raw_response_payload: String,
+    pub raw_response_payload: Option<String>,
     pub request_tokens: Option<i64>,
     pub response_tokens: Option<i64>,
     pub cache_read_tokens: Option<i64>,

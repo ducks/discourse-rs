@@ -12,9 +12,11 @@
 //! (`Configuration::Module`), each a submodule here.
 
 pub mod audit_log;
+pub mod aws;
 pub mod completions;
 pub mod credits;
 pub mod deletion;
+pub mod dns_srv;
 pub mod llm_model;
 pub mod llm_validator;
 pub mod problem_checks;

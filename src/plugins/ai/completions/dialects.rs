@@ -6,12 +6,14 @@
 //! Translated so far, for prompts of text messages trimmed to the model's
 //! context window as `Dialect#trim_messages` does: ChatGpt (OpenAI's Chat
 //! Completions, Azure, OpenRouter) and the dialects built on it
-//! (OpenAiCompatible, Mistral, Vllm), Claude (Anthropic's Messages API, and
-//! Bedrock's Claude models), Gemini, Ollama and Command (Cohere). Nova,
-//! Converse, OpenAiResponses and GeminiInteractions are not (ROADMAP
-//! 202a3).
+//! (OpenAiCompatible, Mistral, Vllm), OpenAiResponses (OpenAI's Responses
+//! API), Claude (Anthropic's Messages API, and Bedrock's Claude models),
+//! Nova (Bedrock's Nova models) and Converse (Bedrock's Converse API),
+//! Gemini and GeminiInteractions, Ollama and Command (Cohere).
 //! Tools (their XML or native definitions and messages) and uploads come
 //! with the features that send them.
+
+use std::sync::LazyLock;
 
 use serde_json::{Map, Value, json};
 
@@ -109,6 +111,18 @@ pub enum Translated {
     /// Command's `{preamble:, chat_history:, message:}`, as its keys
     /// go into the payload.
     Command(Map<String, Value>),
+    /// Nova's NovaPrompt and Converse's ConversePrompt: the system prompt
+    /// as text blocks (none when blank) and the messages, their content
+    /// blocks. Their tool configs come with tools.
+    Bedrock {
+        system: Option<Vec<Value>>,
+        messages: Vec<Value>,
+    },
+    /// GeminiInteractions' `{input:, system_instruction:}`.
+    Interactions {
+        input: Vec<Value>,
+        system_instruction: Option<String>,
+    },
 }
 
 /// A dialect bound to its prompt and model (`dialect_klass.new(prompt,
@@ -146,7 +160,11 @@ impl Dialect<'_> {
             | DialectKind::OpenAiCompatible
             | DialectKind::Mistral
             | DialectKind::Vllm
-            | DialectKind::Gemini => !self.disable_native_tools,
+            | DialectKind::Gemini
+            | DialectKind::OpenAiResponses
+            | DialectKind::GeminiInteractions
+            | DialectKind::Nova => !self.disable_native_tools,
+            DialectKind::Converse => true,
             DialectKind::Ollama => self.enable_native_tool,
             DialectKind::Command => true,
             _ => false,
@@ -170,6 +188,22 @@ impl Dialect<'_> {
             DialectKind::OpenAiCompatible | DialectKind::Vllm => {
                 self.model.max_prompt_tokens.map_or(32_000, i64::from)
             }
+            // The output it reserves; these models' input has a ceiling of
+            // its own that short answers do not raise.
+            DialectKind::OpenAiResponses => {
+                static CAPPED: LazyLock<regex::Regex> = LazyLock::new(|| {
+                    regex::Regex::new(r"Agpt-6(?:.2-sol|.3-astra|-luna)(?:-d{4}-d{2}-d{2})?z")
+                        .expect("capped models")
+                });
+                let output = opt_i(self.opts, "reserved_output_tokens")
+                    .or_else(|| opt_i(self.opts, "max_tokens"))
+                    .unwrap_or(2500);
+                let mut limit = model_max - output;
+                if CAPPED.is_match(&self.model.name) {
+                    limit = limit.min(922_000);
+                }
+                limit - 50
+            }
             DialectKind::Ollama | DialectKind::Command => model_max,
             // `max_prompt_tokens_with_reserved_output`
             _ => {
@@ -187,6 +221,7 @@ impl Dialect<'_> {
     fn per_message_overhead(&self) -> i64 {
         match self.kind {
             DialectKind::ChatGpt
+            | DialectKind::OpenAiResponses
             | DialectKind::Mistral
             | DialectKind::OpenAiCompatible
             | DialectKind::Vllm => 4,
@@ -289,6 +324,14 @@ impl Dialect<'_> {
                 Translated::Messages(messages.iter().map(|m| self.ollama_message(m)).collect())
             }
             DialectKind::Command => self.command(&messages),
+            DialectKind::OpenAiResponses => Translated::Messages(
+                messages
+                    .iter()
+                    .map(|m| self.open_ai_responses_message(m))
+                    .collect(),
+            ),
+            DialectKind::Nova | DialectKind::Converse => self.bedrock(&messages),
+            DialectKind::GeminiInteractions => self.gemini_interactions(&messages),
             DialectKind::OpenAiCompatible | DialectKind::Vllm => {
                 let mut translated: Vec<Value> =
                     messages.iter().map(|m| self.chat_gpt_message(m)).collect();
@@ -449,6 +492,104 @@ impl Dialect<'_> {
         }
     }
 
+    /// OpenAiResponses' input items: the system prompt as a developer
+    /// message, the turns' text as input_text or output_text parts (never
+    /// a bare string, as `no_array_if_only_text` looks for a "text" part
+    /// these never are), the speaker's id in the text. Reasoning to replay
+    /// and uploads come with the features that send them.
+    fn open_ai_responses_message(&self, msg: &Message) -> Value {
+        match msg.kind {
+            MessageType::System => json!({ "role": "developer", "content": msg.content }),
+            MessageType::User => {
+                let text = self.prefixed(msg);
+                json!({ "role": "user", "content": text_parts(text, "input_text") })
+            }
+            MessageType::Model => json!({
+                "role": "assistant",
+                "content": text_parts(msg.content.clone(), "output_text"),
+            }),
+        }
+    }
+
+    /// Nova's and Converse's `translate`: the system message out as text
+    /// blocks, each turn's content as blocks. Converse puts an "OK" turn
+    /// between two of one role, as its API wants them alternating.
+    fn bedrock(&self, messages: &[Message]) -> Translated {
+        let converse = self.kind == DialectKind::Converse;
+        let mut system = None;
+        let mut out: Vec<Value> = Vec::new();
+        for (i, msg) in messages.iter().enumerate() {
+            let (role, content) = match msg.kind {
+                MessageType::System if i == 0 => {
+                    system = Some(msg.content.clone());
+                    continue;
+                }
+                // A system message further down keeps its role (Nova's
+                // `build_content` of its text, Converse's the same).
+                MessageType::System => ("system", vec![json!({ "text": msg.content })]),
+                MessageType::User => {
+                    let text = self.prefixed(msg);
+                    // Converse's `to_encoded_content_array` drops empty
+                    // text; Nova's `build_content` keeps any string.
+                    let blocks = if converse && text.is_empty() {
+                        Vec::new()
+                    } else {
+                        vec![json!({ "text": text })]
+                    };
+                    ("user", blocks)
+                }
+                MessageType::Model => ("assistant", vec![json!({ "text": msg.content })]),
+            };
+            if converse && let Some(previous) = out.last() {
+                if previous["role"] == "user" && role == "user" {
+                    out.push(json!({ "role": "assistant", "content": [{ "text": "OK" }] }));
+                } else if previous["role"] == "assistant" && role == "assistant" {
+                    out.push(json!({ "role": "user", "content": [{ "text": "OK" }] }));
+                }
+            }
+            out.push(json!({ "role": role, "content": content }));
+        }
+        Translated::Bedrock {
+            system: system
+                .filter(|s| !crate::ruby::is_blank(s))
+                .map(|s| vec![json!({ "text": s })]),
+            messages: out,
+        }
+    }
+
+    /// GeminiInteractions' `translate`: the system message out as the
+    /// instruction, each turn a step of text content, any message's id
+    /// before its text.
+    fn gemini_interactions(&self, messages: &[Message]) -> Translated {
+        let mut system_instruction = None;
+        let mut input = Vec::new();
+        for msg in messages {
+            let kind = match msg.kind {
+                MessageType::System => {
+                    system_instruction = Some(msg.content.clone());
+                    continue;
+                }
+                MessageType::User => "user_input",
+                MessageType::Model => "model_output",
+            };
+            let mut text = String::new();
+            if let Some(id) = &msg.id {
+                text.push_str(&format!("{id}: "));
+            }
+            text.push_str(&msg.content);
+            let content: Vec<Value> = if text.is_empty() {
+                Vec::new()
+            } else {
+                vec![json!({ "type": "text", "text": text })]
+            };
+            input.push(json!({ "type": kind, "content": content }));
+        }
+        Translated::Interactions {
+            input,
+            system_instruction,
+        }
+    }
+
     /// Ollama's messages: plain text content.
     fn ollama_message(&self, msg: &Message) -> Value {
         match msg.kind {
@@ -510,6 +651,16 @@ impl Dialect<'_> {
                 json!({ "role": "assistant", "content": text_content(msg.content.clone()) })
             }
         }
+    }
+}
+
+/// `to_encoded_content_array` of text as one part of that type, none for
+/// no text.
+fn text_parts(text: String, kind: &str) -> Value {
+    if text.is_empty() {
+        json!([])
+    } else {
+        json!([{ "type": kind, "text": text }])
     }
 }
 

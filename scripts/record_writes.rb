@@ -569,11 +569,44 @@ if defined?(DiscourseAi::Completions::Endpoints::AwsBedrock)
   end
   DiscourseAi::Completions::Endpoints::AwsBedrock.prepend(RecordRemoteLlmHosts)
   DiscourseAi::Completions::Endpoints::GoogleVertexAi.prepend(RecordRemoteLlmHosts)
+  # OpenAiShared's model_uri: an srv:// URL's elected server.
+  DiscourseAi::Completions::Endpoints::OpenAi.prepend(RecordRemoteLlmHosts)
+  DiscourseAi::Completions::Endpoints::OpenAiResponses.prepend(RecordRemoteLlmHosts)
+
+  # The AWS SDK's clients (Bedrock Converse, STS for a role) build their
+  # endpoint from the region: moved the same way, with the endpoint option.
+  require "aws-sdk-bedrockruntime"
+  require "aws-sdk-sts" unless defined?(Aws::STS)
+  module RecordRemoteAwsClients
+    def new(options = {})
+      prefix = name == "Aws::STS::Client" ? "sts" : "bedrock-runtime"
+      host = "https://#{prefix}.#{options[:region]}.amazonaws.com"
+      if (to = REMOTE_HOSTS[host])
+        options = options.merge(endpoint: "http://fixtures.localhost:8099#{to}")
+      end
+      super(options)
+    end
+  end
+  Aws::BedrockRuntime::Client.singleton_class.prepend(RecordRemoteAwsClients)
+  Aws::STS::Client.singleton_class.prepend(RecordRemoteAwsClients)
+
+  # `dns_srv`: a domain's SRV records ([priority, weight, port, target]
+  # each) instead of DNS; tests/writes.rs sets Config::dns_srv_records.
+  DNS_SRV = {}
+  module RecordDnsSrv
+    def dns_srv_lookup_for_domain(domain)
+      records = DNS_SRV[domain]
+      return super if !records
+      records.map { |p, w, port, target| Resolv::DNS::Resource::IN::SRV.new(p, w, port, target) }
+    end
+  end
+  DiscourseAi::Utils::DnsSrv.singleton_class.prepend(RecordDnsSrv)
 end
 
 cases.each do |c|
   ENQUEUED.clear
   REMOTE_HOSTS.replace(c["remote_hosts"] || {})
+  DNS_SRV.replace(c["dns_srv"] || {}) if defined?(DNS_SRV)
   backups_before = backup_files
   pool.pin_connection!(true)
   PINNED.replace([ActiveRecord::Base.connection.current_transaction])
@@ -764,6 +797,7 @@ cases.each do |c|
     record[:remote] = c["remote"] if c["remote"]
     record[:env] = c["env"] if c["env"]
     record[:remote_hosts] = c["remote_hosts"] if c["remote_hosts"]
+    record[:dns_srv] = c["dns_srv"] if c["dns_srv"]
     record[:rate_limits] = c["rate_limits"] if c["rate_limits"]
     record[:keep_headers] = c["keep_headers"] if c["keep_headers"]
     record[:fragment] = c["fragment"] if c["fragment"]

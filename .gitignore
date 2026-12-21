@@ -16,3 +16,6 @@ bench/
 # Plugin guests' builds (plugins/Cargo.toml)
 /plugins/target/
 /plugins/*/plugin.wasm
+# AI_TOKENIZERS_DIR's default: the vocabularies deploy/fetch-ai-tokenizers
+# extracts (9 to 33 MB each).
+/ai-tokenizers/

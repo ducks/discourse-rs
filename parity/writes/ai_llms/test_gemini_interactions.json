@@ -1,0 +1,283 @@
+{
+  "name": "test_gemini_interactions",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gemini-3-flash-preview",
+          "provider": "gemini_interactions",
+          "url": "http://fixtures.localhost:8099/gemini/v1beta/interactions",
+          "api_key": "AIza-test",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 1000000,
+          "max_output_tokens": 8000,
+          "provider_params": {
+            "thinking_level": "low",
+            "service_tier": "flex"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gemini-2.5-flash",
+          "provider": "gemini_interactions",
+          "url": "http://fixtures.localhost:8099/gemini-failed/v1beta/interactions",
+          "api_key": "AIza-test",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 1000000
+        }
+      }
+    }
+  ],
+  "started_at": "2026-12-21T02:34:55.428584",
+  "transaction_started_at": "2026-12-21T02:34:54.48438",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": false,
+        "error": "Quota exceeded for the model.",
+        "failed_mode": "non_streaming"
+      }
+    }
+  ],
+  "changes": {
+    "ai_api_audit_logs": {
+      "inserted": [
+        {
+          "id": 1,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-21T02:34:55.448434",
+          "updated_at": "2026-12-21T02:34:55.476253",
+          "provider_id": 4,
+          "stop_reason": null,
+          "feature_name": "llm_validator",
+          "duration_msecs": 27,
+          "estimated_cost": null,
+          "language_model": "gemini-3-flash-preview",
+          "request_tokens": 12,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 27,
+          "completion_state": 1,
+          "reasoning_tokens": 20,
+          "request_attempts": null,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"store\":false,\"model\":\"gemini-3-flash-preview\",\"input\":[{\"type\":\"user_input\",\"content\":[{\"type\":\"text\",\"text\":\"How much is 1 + 1?\"}]}],\"system_instruction\":\"You are a helpful bot\",\"generation_config\":{\"max_output_tokens\":8000,\"thinking_level\":\"low\"},\"service_tier\":\"flex\"}",
+          "raw_response_payload": "{\"id\":\"int_1\",\"status\":\"completed\",\"model\":\"gemini-3-flash-preview\",\"steps\":[{\"type\":\"thought\",\"signature\":\"c2lnbmF0dXJl\"},{\"type\":\"model_output\",\"content\":[{\"type\":\"text\",\"text\":\"1 + 1 = 2\"}]}],\"usage\":{\"total_input_tokens\":12,\"total_output_tokens\":7,\"total_thought_tokens\":20,\"total_tokens\":39}}",
+          "time_to_first_token_msecs": 28
+        },
+        {
+          "id": 2,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-21T02:34:55.491393",
+          "updated_at": "2026-12-21T02:34:55.620382",
+          "provider_id": 4,
+          "stop_reason": null,
+          "feature_name": "llm_validator",
+          "duration_msecs": 128,
+          "estimated_cost": null,
+          "language_model": "gemini-3-flash-preview",
+          "request_tokens": 12,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 27,
+          "completion_state": 1,
+          "reasoning_tokens": 20,
+          "request_attempts": null,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"store\":false,\"model\":\"gemini-3-flash-preview\",\"input\":[{\"type\":\"user_input\",\"content\":[{\"type\":\"text\",\"text\":\"How much is 1 + 1?\"}]}],\"system_instruction\":\"You are a helpful bot\",\"stream\":true,\"generation_config\":{\"max_output_tokens\":8000,\"thinking_level\":\"low\"},\"service_tier\":\"flex\"}",
+          "raw_response_payload": "event: interaction.start\ndata: {\"event_type\":\"interaction.start\",\"interaction\":{\"id\":\"int_2\",\"status\":\"in_progress\"}}\n\nevent: step.start\ndata: {\"event_type\":\"step.start\",\"index\":0,\"step\":{\"type\":\"thought\"}}\n\nevent: step.delta\ndata: {\"event_type\":\"step.delta\",\"index\":0,\"delta\":{\"type\":\"thought_signature\",\"signature\":\"c2ln\"}}\n\nevent: step.stop\ndata: {\"event_type\":\"step.stop\",\"index\":0}\n\nevent: step.start\ndata: {\"event_type\":\"step.start\",\"index\":1,\"step\":{\"type\":\"model_output\"}}\n\nevent: step.delta\ndata: {\"event_type\":\"step.delta\",\"index\":1,\"delta\":{\"type\":\"text\",\"text\":\"1 + 1\"}}\n\nevent: step.delta\ndata: {\"event_type\":\"step.delta\",\"index\":1,\"delta\":{\"type\":\"text\",\"text\":\" = 2\"}}\n\nevent: step.stop\ndata: {\"event_type\":\"step.stop\",\"index\":1}\n\nevent: interaction.completed\ndata: {\"event_type\":\"interaction.completed\",\"interaction\":{\"id\":\"int_2\",\"status\":\"completed\",\"usage\":{\"total_input_tokens\":12,\"total_output_tokens\":7,\"total_thought_tokens\":20}}}\n\n",
+          "time_to_first_token_msecs": 129
+        },
+        {
+          "id": 3,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-21T02:34:55.648407",
+          "updated_at": "2026-12-21T02:34:55.665506",
+          "provider_id": 4,
+          "stop_reason": null,
+          "feature_name": "llm_validator",
+          "duration_msecs": 17,
+          "estimated_cost": null,
+          "language_model": "gemini-2.5-flash",
+          "request_tokens": 39,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 0,
+          "completion_state": null,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"store\":false,\"model\":\"gemini-2.5-flash\",\"input\":[{\"type\":\"user_input\",\"content\":[{\"type\":\"text\",\"text\":\"How much is 1 + 1?\"}]}],\"system_instruction\":\"You are a helpful bot\"}",
+          "raw_response_payload": "{\"id\":\"int_3\",\"status\":\"failed\",\"error\":{\"code\":\"resource_exhausted\",\"message\":\"Quota exceeded for the model.\"}}",
+          "time_to_first_token_msecs": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "ai_api_request_stats": {
+      "inserted": [
+        {
+          "id": 1,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-21T02:34:55.448434",
+          "updated_at": "2026-12-21T02:34:55.481585",
+          "bucket_date": "2026-12-21T02:34:55.448434",
+          "provider_id": 4,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "gemini-3-flash-preview",
+          "request_tokens": 12,
+          "response_tokens": 27,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 2,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-21T02:34:55.491393",
+          "updated_at": "2026-12-21T02:34:55.623982",
+          "bucket_date": "2026-12-21T02:34:55.491393",
+          "provider_id": 4,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "gemini-3-flash-preview",
+          "request_tokens": 12,
+          "response_tokens": 27,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 3,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-21T02:34:55.648407",
+          "updated_at": "2026-12-21T02:34:55.670328",
+          "bucket_date": "2026-12-21T02:34:55.648407",
+          "provider_id": 4,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "gemini-2.5-flash",
+          "request_tokens": 39,
+          "response_tokens": 0,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "gYzqvxoKmrHmBS+u27zKTeQQsK0=",
+            "created_at": "2026-12-21T02:34:54.839861",
+            "rotated_at": "2026-12-21T02:34:54.838995",
+            "updated_at": "2026-12-21T02:34:54.839861",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "gYzqvxoKmrHmBS+u27zKTeQQsK0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-21T02:34:55.43805",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "gYzqvxoKmrHmBS+u27zKTeQQsK0=",
+            "created_at": "2026-12-21T02:34:54.839861",
+            "rotated_at": "2026-12-21T02:34:54.838995",
+            "updated_at": "2026-12-21T02:34:54.839861",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "gYzqvxoKmrHmBS+u27zKTeQQsK0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "ai_api_audit_logs": 1,
+    "ai_api_request_stats": 1
+  },
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost"
+  },
+  "remote": {
+    "/gemini/v1beta/interactions": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"id\":\"int_1\",\"status\":\"completed\",\"model\":\"gemini-3-flash-preview\",\"steps\":[{\"type\":\"thought\",\"signature\":\"c2lnbmF0dXJl\"},{\"type\":\"model_output\",\"content\":[{\"type\":\"text\",\"text\":\"1 + 1 = 2\"}]}],\"usage\":{\"total_input_tokens\":12,\"total_output_tokens\":7,\"total_thought_tokens\":20,\"total_tokens\":39}}",
+      "streamed": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/event-stream"
+        },
+        "body": "event: interaction.start\ndata: {\"event_type\":\"interaction.start\",\"interaction\":{\"id\":\"int_2\",\"status\":\"in_progress\"}}\n\nevent: step.start\ndata: {\"event_type\":\"step.start\",\"index\":0,\"step\":{\"type\":\"thought\"}}\n\nevent: step.delta\ndata: {\"event_type\":\"step.delta\",\"index\":0,\"delta\":{\"type\":\"thought_signature\",\"signature\":\"c2ln\"}}\n\nevent: step.stop\ndata: {\"event_type\":\"step.stop\",\"index\":0}\n\nevent: step.start\ndata: {\"event_type\":\"step.start\",\"index\":1,\"step\":{\"type\":\"model_output\"}}\n\nevent: step.delta\ndata: {\"event_type\":\"step.delta\",\"index\":1,\"delta\":{\"type\":\"text\",\"text\":\"1 + 1\"}}\n\nevent: step.delta\ndata: {\"event_type\":\"step.delta\",\"index\":1,\"delta\":{\"type\":\"text\",\"text\":\" = 2\"}}\n\nevent: step.stop\ndata: {\"event_type\":\"step.stop\",\"index\":1}\n\nevent: interaction.completed\ndata: {\"event_type\":\"interaction.completed\",\"interaction\":{\"id\":\"int_2\",\"status\":\"completed\",\"usage\":{\"total_input_tokens\":12,\"total_output_tokens\":7,\"total_thought_tokens\":20}}}\n\n"
+      }
+    },
+    "/gemini-failed/v1beta/interactions": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"id\":\"int_3\",\"status\":\"failed\",\"error\":{\"code\":\"resource_exhausted\",\"message\":\"Quota exceeded for the model.\"}}"
+    }
+  },
+  "recorded_from": {
+    "case": "697e0f07d5d8d064dfe31682173529c02fbeece059cfa48953b5f5df33920ebc",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost"
+  },
+  "remote": {
+    "/ollama/api/chat": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"model\":\"llama3.2\",\"message\":{\"role\":\"assistant\",\"content\":\"1 + 1 = 2\"},\"done\":true,\"prompt_eval_count\":20,\"eval_count\":9}",
+      "streamed": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/x-ndjson"
+        },
+        "body": "{\"model\":\"llama3.2\",\"message\":{\"role\":\"assistant\",\"content\":\"1 + 1\"},\"done\":false}\n{\"model\":\"llama3.2\",\"message\":{\"role\":\"assistant\",\"content\":\" = 2\"},\"done\":false}\n{\"model\":\"llama3.2\",\"message\":{\"role\":\"assistant\",\"content\":\"\"},\"done\":true}\n"
+      }
+    }
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "llama3.2",
+          "provider": "ollama",
+          "url": "https://fixtures.localhost:8099/ollama/api/chat",
+          "api_key": "unused",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 8000
+        }
+      }
+    }
+  ],
+  "ignore": [
+    "/changes/ai_api_audit_logs/inserted/*/duration_msecs",
+    "/changes/ai_api_audit_logs/inserted/*/time_to_first_token_msecs"
+  ]
+}

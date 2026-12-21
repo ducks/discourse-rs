@@ -71,7 +71,7 @@ pub type PartialFn<'p> = &'p mut (dyn FnMut(&Partial) + Send);
 /// `perform_completion!` up to the request: the quotas and credits
 /// checked, the output ceiling and thinking applied, the params put in
 /// the provider's terms.
-async fn prepare(
+pub(super) async fn prepare(
     call: &Call<'_>,
     provider: &mut dyn Provider,
     mut params: Params,
@@ -144,11 +144,11 @@ enum Attempt {
 
 /// What an attempt read, for the log.
 #[derive(Default)]
-struct AttemptState {
-    response_raw: Vec<u8>,
-    partials_raw: String,
-    visible_output: bool,
-    output_started: bool,
+pub(super) struct AttemptState {
+    pub(super) response_raw: Vec<u8>,
+    pub(super) partials_raw: String,
+    pub(super) visible_output: bool,
+    pub(super) output_started: bool,
 }
 
 /// `perform_completion_request_with_retries`
@@ -653,7 +653,7 @@ fn retry_after_delay(header: Option<&str>) -> Option<f64> {
 /// `persist_completion_log!`: the log's last details and row, the usage
 /// stat, the quota usage and the credits.
 #[allow(clippy::too_many_arguments)]
-async fn persist_completion_log(
+pub(super) async fn persist_completion_log(
     call: &Call<'_>,
     provider: &dyn Provider,
     log: &mut AuditLog,
@@ -664,7 +664,7 @@ async fn persist_completion_log(
     started: Instant,
     ttft: Option<i64>,
 ) -> Result<(), AppError> {
-    log.raw_response_payload = String::from_utf8_lossy(&state.response_raw).into_owned();
+    log.raw_response_payload = Some(String::from_utf8_lossy(&state.response_raw).into_owned());
     log.request_attempts = request_attempts;
     provider.final_log_update(log);
     // `update_completion_state`
@@ -729,7 +729,7 @@ async fn persist_completion_log(
 
 /// `track_failures(call_status)`: a saved model's failures in a row,
 /// counted for an hour; the fifth raises the ai_llm_status problem.
-async fn track_failures(call: &Call<'_>, success: bool) -> Result<(), AppError> {
+pub(super) async fn track_failures(call: &Call<'_>, success: bool) -> Result<(), AppError> {
     let model = call.model;
     if model.seeded() || model.id == 0 {
         return Ok(());

@@ -4378,26 +4378,36 @@ route table has been made, so this list may be short.
     test_open_ai_compatible, test_ollama_cohere),
     scheduled/run_problem_check_ai_llm_status, run_problem_checks_ai and
     admin_dashboard/problems_ai. The rest is 202a4
-202a4. `feat/ai-provider-endpoints-more` M: what 202a3 left: OpenAI's
-    Responses API (the OpenAiResponses dialect, endpoint and message
-    processor, refused in completions/mod.rs); DNS SRV URLs (`srv://`,
-    DnsSrv, refused in endpoints/open_ai.rs); the Bedrock Converse API
-    (aws_bedrock_converse: the Converse dialect and processor) and
-    Bedrock's Nova models (the Nova dialect and NovaMessageProcessor,
-    refused in endpoints/aws_bedrock.rs) and role credentials (role_arn,
-    STS AssumeRole); Gemini's Interactions API (gemini_interactions);
-    Ollama over https (Rails speaks plain HTTP to any Ollama URL); the
-    Gemini, Llama 3, Mistral and Qwen tokenizers (9 to 33 MB
-    vocabularies, not vendored: a model set to one is refused, naming
-    it; with OpenAI's or Claude's tokenizer it works with any provider);
-    structured output, tools in the dialects (XmlTools, native tools,
-    the XML tool processor and tag stripper), Gemini's grounding, thought
-    summaries and partial tool calls, with the features that send them
-    (202b); the validators that need agents, embeddings or image
-    captions (AskAiFollowUpAgentValidator, DiscordSearchAgentValidator,
-    ImageCaptionAgentValidator, ImageCaptionEnabledValidator,
-    EmbeddingsModuleValidator, EmbeddingDefsValidator,
-    EmbeddingsDependencyValidator)
+202a4. `feat/ai-provider-endpoints-more` M: what 202a3 left of the
+    provider layer: OpenAI's Responses API (the OpenAiResponses dialect,
+    endpoint and message processor, its reasoning mode); DNS SRV URLs
+    (`srv://`, DnsSrv's election, health checks and five minute cache;
+    Config::dns_srv_records answers in tests); Bedrock's Nova models (the
+    Nova dialect, NovaMessageProcessor) and role credentials (role_arn,
+    STS AssumeRole signed with the environment's AWS credentials); the
+    Bedrock Converse API (aws_bedrock_converse: the Converse dialect and
+    processor, the AWS SDK's request, retries, errors and logging ported);
+    Gemini's Interactions API (gemini_interactions); Ollama over https
+    (plain HTTP to the URL's host and port, as Rails' `use_ssl?` false
+    does); the Gemini, Llama 3, Mistral and Qwen tokenizers (Hugging Face
+    vocabularies read with the `tokenizers` crate from AI_TOKENIZERS_DIR,
+    which deploy/fetch-ai-tokenizers fills from the checksum-pinned gem;
+    a missing one refused, naming it). Measured: parity/writes/ai_llms
+    (test_open_ai_responses, test_srv, test_ollama_https,
+    test_bedrock_nova_role, test_gemini_interactions,
+    test_bedrock_converse). The rest is 202a5, and with the features that
+    send them (202b): structured output, tools in the dialects (XmlTools,
+    native tools, the XML tool processor and tag stripper), Gemini's
+    grounding, thought summaries, thinking output and partial tool calls,
+    media in answers, and the validators that need agents, embeddings or
+    image captions (AskAiFollowUpAgentValidator,
+    DiscordSearchAgentValidator, ImageCaptionAgentValidator,
+    ImageCaptionEnabledValidator, EmbeddingsModuleValidator,
+    EmbeddingDefsValidator, EmbeddingsDependencyValidator)
+202a5. `feat/ai-aws-credentials` S: the AWS SDK's other credential
+    providers, which a Bedrock role or a keyless Converse model reaches
+    after the environment's: the shared credentials file, web identity,
+    ECS and the EC2 instance metadata service (refused now, naming them)
 202b. `feat/ai-agents` L: the agents admin (AiAgentsController, tools,
     the agent validations, with them moving a deleted model's agents to
     the site default), the AI bot's PM conversations and its tools

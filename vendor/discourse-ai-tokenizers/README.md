@@ -13,5 +13,7 @@ here. OpenAI's o200k_base comes with the tiktoken-rs crate, the library
 tiktoken_ruby wraps.
 
 The gem's other vocabularies (Gemini, Llama 3, Mistral, Qwen and the
-embedding models', 9 to 33 MB each) are not vendored: a model configured
-with one of them is refused where it would count tokens.
+embedding models', 9 to 33 MB each) are not vendored: the LLM ones are
+fetched, checksum-verified, by deploy/fetch-ai-tokenizers into
+AI_TOKENIZERS_DIR (src/plugins/ai/tokenizer/vocabulary.rs), and a model
+configured with one that is missing is refused where it would count tokens.

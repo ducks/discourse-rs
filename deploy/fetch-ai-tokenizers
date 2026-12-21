@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# discourse-ai's large tokenizer vocabularies (Gemini, Llama 3, Mistral,
+# Qwen; 9 to 33 MB each, not in the repository), extracted from the
+# discourse_ai-tokenizers gem at the version the vendored Discourse pins
+# (vendor/discourse/DISCOURSE_REF), into the directory the server reads
+# them from (AI_TOKENIZERS_DIR, default ai-tokenizers).
+#
+# The gem comes from rubygems.org and must match the sha256 Discourse's
+# Gemfile.lock records for it; each file taken from it must match its own
+# pinned sha256 too. Nothing is installed unless all of it checks out.
+# AI_TOKENIZERS_GEM permits an offline install from a downloaded gem.
+#
+# The files are the gem's, under their own licenses (the gem's
+# vendor/README.md): Gemma Terms of Use (gemma3), the Meta Llama 3
+# Community License, Apache 2.0 (Mistral Small 3.1, Qwen 3).
+set -euo pipefail
+
+if [ "$#" -ne 1 ] || [ -z "$1" ]; then
+  echo "usage: $0 <directory>" >&2
+  exit 64
+fi
+
+version=0.4.2
+gem_checksum=61c2f254582a3ae69255115b2b072904361003612b5b0f52aa64773817aae413
+files=(
+  "gemma3.json 4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+  "Meta-Llama-3-70B-Instruct.json e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7"
+  "mistral-small-3.1-24b-2503.json b76085f9923309d873994d444989f7eb6ec074b06f25b58f1e8d7b7741070949"
+  "qwen3.json aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+)
+dir="$1"
+umask 022
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+if [ -n "${AI_TOKENIZERS_GEM:-}" ]; then
+  cp "$AI_TOKENIZERS_GEM" "$work/tokenizers.gem"
+else
+  curl --disable --fail --show-error --silent --location --proto '=https' --proto-redir '=https' \
+    --connect-timeout 10 --max-time 300 --retry 3 \
+    "https://rubygems.org/downloads/discourse_ai-tokenizers-$version.gem" -o "$work/tokenizers.gem"
+fi
+if ! printf '%s  %s\n' "$gem_checksum" "$work/tokenizers.gem" | sha256sum --check --status; then
+  echo "discourse_ai-tokenizers $version checksum mismatch; nothing installed" >&2
+  exit 1
+fi
+tar -xOf "$work/tokenizers.gem" data.tar.gz > "$work/data.tar.gz"
+mkdir "$work/data"
+names=()
+for entry in "${files[@]}"; do
+  names+=("vendor/${entry%% *}")
+done
+tar -xzf "$work/data.tar.gz" --no-same-owner --no-same-permissions -C "$work/data" "${names[@]}"
+for entry in "${files[@]}"; do
+  name="${entry%% *}"
+  checksum="${entry##* }"
+  if ! printf '%s  %s\n' "$checksum" "$work/data/vendor/$name" | sha256sum --check --status; then
+    echo "$name checksum mismatch; nothing installed" >&2
+    exit 1
+  fi
+done
+mkdir -p "$dir"
+for entry in "${files[@]}"; do
+  name="${entry%% *}"
+  # Moved into place whole, so a server reading the directory never sees
+  # half a file.
+  cp "$work/data/vendor/$name" "$dir/.$name.tmp"
+  mv -f "$dir/.$name.tmp" "$dir/$name"
+done
+echo "Installed discourse_ai-tokenizers $version vocabularies to $dir"

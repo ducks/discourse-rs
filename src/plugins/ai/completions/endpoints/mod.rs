@@ -1,16 +1,21 @@
 //! lib/completions/endpoints: the gateways completions go through, one
 //! per provider API, over Endpoints::Base's request loop (`base`). Ported:
-//! Rails' Fake; OpenAI's Chat Completions (`open_ai`: OpenAI, Azure and
-//! Groq, and the endpoints built on it, OpenRouter, Mistral and vLLM);
-//! Anthropic's Messages API; Gemini and Vertex AI; AWS Bedrock's invoke
-//! API for Claude models; SambaNova, Ollama, Hugging Face and Cohere.
+//! Rails' Fake; OpenAI's Chat Completions and Responses API (`open_ai`:
+//! OpenAI, Azure and Groq, and the endpoints built on it, OpenRouter,
+//! Mistral and vLLM), with `srv://` URLs; Anthropic's Messages API; Gemini,
+//! Vertex AI and Gemini's Interactions API; AWS Bedrock's InvokeModel API
+//! for Claude and Nova models, and its Converse API (`aws_bedrock_converse`,
+//! the AWS SDK's own request rather than Base's); SambaNova, Ollama,
+//! Hugging Face and Cohere.
 
 pub mod anthropic;
 pub mod aws_bedrock;
+pub mod aws_bedrock_converse;
 pub mod base;
 pub mod cohere;
 pub mod fake;
 pub mod gemini;
+pub mod gemini_interactions;
 pub mod hugging_face;
 pub mod ollama;
 pub mod open_ai;
@@ -51,6 +56,7 @@ pub const CUSTOM_PARAMS: &[&str] = &[
     "enable_native_tool",
     "enable_reasoning",
     "enable_thinking",
+    "extra_model_fields",
     "inference_profile_arn",
     "organization",
     "project_id",

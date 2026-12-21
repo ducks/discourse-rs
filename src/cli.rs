@@ -296,6 +296,7 @@ async fn serve() -> Result<(), Box<dyn Error>> {
     let site_setting_defs = Definitions::vendored()?;
     let i18n = I18n::vendored()?;
     tracing::info!(settings = site_setting_defs.len(), env = ?config.rails_env, "loaded site setting definitions");
+    crate::plugins::ai::tokenizer::vocabulary::log_available(&config.ai_tokenizers_dir);
 
     // multisite.yml, when DISCOURSE_MULTISITE_CONFIG_PATH names one.
     let specs = match config.globals.get("multisite_config_path") {

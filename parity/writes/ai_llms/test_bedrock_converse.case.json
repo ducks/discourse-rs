@@ -1,0 +1,79 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost"
+  },
+  "remote": {
+    "/bedrock/model/anthropic.claude-sonnet-4-5-20250929-v1%3A0/converse": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"metrics\":{\"latencyMs\":412},\"output\":{\"message\":{\"content\":[{\"text\":\"1 + 1 = 2\"}],\"role\":\"assistant\"}},\"stopReason\":\"end_turn\",\"usage\":{\"inputTokens\":19,\"outputTokens\":9,\"totalTokens\":28}}"
+    },
+    "/bedrock/model/anthropic.claude-sonnet-4-5-20250929-v1%3A0/converse-stream": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/vnd.amazon.eventstream"
+      },
+      "body": {
+        "fixture": "bedrock_converse_stream.bin"
+      }
+    },
+    "/bedrock/model/anthropic.claude-nope/converse": {
+      "status": 400,
+      "headers": {
+        "Content-Type": "application/json",
+        "x-amzn-ErrorType": "ValidationException:http://internal.amazon.com/coral/com.amazon.bedrock/"
+      },
+      "body": "{\"message\":\"The provided model identifier is invalid.\"}"
+    }
+  },
+  "remote_hosts": {
+    "https://bedrock-runtime.us-east-1.amazonaws.com": "/bedrock"
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "provider": "aws_bedrock_converse",
+          "api_key": "secret-key",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "max_prompt_tokens": 200000,
+          "max_output_tokens": 4000,
+          "provider_params": {
+            "access_key_id": "AKIDEXAMPLE",
+            "region": "us-east-1",
+            "enable_reasoning": true,
+            "reasoning_tokens": 2048
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "anthropic.claude-nope",
+          "provider": "aws_bedrock_converse",
+          "api_key": "secret-key",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "max_prompt_tokens": 200000,
+          "provider_params": {
+            "access_key_id": "AKIDEXAMPLE",
+            "region": "us-east-1"
+          }
+        }
+      }
+    }
+  ],
+  "ignore": [
+    "/changes/ai_api_audit_logs/inserted/*/duration_msecs",
+    "/changes/ai_api_audit_logs/inserted/*/time_to_first_token_msecs"
+  ]
+}

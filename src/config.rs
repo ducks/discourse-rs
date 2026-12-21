@@ -56,6 +56,18 @@ pub struct Config {
     /// the S3 server on a port of their own while urls keep the
     /// configured one. Empty outside tests.
     pub object_storage_endpoints: Vec<(String, String)>,
+    /// Where discourse-ai's large tokenizer vocabularies (Gemini, Llama 3,
+    /// Mistral, Qwen) are read from: AI_TOKENIZERS_DIR, default
+    /// `ai-tokenizers`, which deploy/fetch-ai-tokenizers fills from the
+    /// checksum-pinned discourse_ai-tokenizers gem.
+    pub ai_tokenizers_dir: std::path::PathBuf,
+    /// DNS SRV records answered without asking a resolver: (name,
+    /// records), so tests can stand in for DNS. Empty outside tests.
+    pub dns_srv_records: Vec<(String, Vec<crate::plugins::ai::dns_srv::SrvRecord>)>,
+    /// The AWS SDK's credentials from the environment (AWS_ACCESS_KEY_ID,
+    /// AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN): what signs the STS call
+    /// of a Bedrock model set to assume a role.
+    pub aws_environment_credentials: Option<crate::plugins::ai::aws::Credentials>,
 }
 
 /// A site's part of the Config (RailsMultisite's connection spec).
@@ -284,6 +296,12 @@ impl Config {
                     .to_string()
             },
             object_storage_endpoints: Vec::new(),
+            ai_tokenizers_dir: var("AI_TOKENIZERS_DIR")
+                .filter(|s| !s.is_empty())
+                .unwrap_or("ai-tokenizers")
+                .into(),
+            dns_srv_records: Vec::new(),
+            aws_environment_credentials: crate::plugins::ai::aws::Credentials::from_env(var),
         })
     }
 }

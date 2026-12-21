@@ -92,23 +92,23 @@ impl<'a> Gemini<'a> {
     }
 
     /// `gemini_model_id`: the name and the URL, for the version checks.
-    fn model_id(&self) -> String {
+    pub(super) fn model_id(&self) -> String {
         match &self.model.url {
             Some(url) => format!("{} {url}", self.model.name),
             None => self.model.name.clone(),
         }
     }
 
-    fn gemini_3(&self) -> bool {
+    pub(super) fn gemini_3(&self) -> bool {
         self.model_id().contains("gemini-3")
     }
 
-    fn gemini_4(&self) -> bool {
+    pub(super) fn gemini_4(&self) -> bool {
         self.model_id().contains("gemini-4-")
     }
 
     /// `requires_thinking_level?`
-    fn requires_thinking_level(&self) -> bool {
+    pub(super) fn requires_thinking_level(&self) -> bool {
         self.gemini_4() || self.model_id().contains("gemini-3.8-flash")
     }
 
@@ -118,7 +118,7 @@ impl<'a> Gemini<'a> {
     }
 
     /// `thinking_level_for_effort(effort)`: the model family's levels.
-    fn thinking_level_for_effort(&self, effort: &str) -> Option<&'static str> {
+    pub(super) fn thinking_level_for_effort(&self, effort: &str) -> Option<&'static str> {
         static HYDROGEN_NEON: LazyLock<regex::Regex> =
             LazyLock::new(|| regex::Regex::new(r"gemini-4-(?:hydrogen|neon)\b").expect("gemini 4"));
         let base = match effort {
@@ -216,7 +216,7 @@ impl<'a> Gemini<'a> {
 
     /// `apply_thinking_config_to_model_params`: Base's reservation, and
     /// Gemini 4's, whose window holds input, thinking and output.
-    fn apply_thinking_config(&self, mut params: Params) -> Params {
+    pub(super) fn apply_thinking_config(&self, mut params: Params) -> Params {
         if let Some(reserved) = self
             .thinking
             .as_ref()
@@ -234,7 +234,7 @@ impl<'a> Gemini<'a> {
     }
 
     /// `service_tier`
-    fn service_tier(&self) -> Option<String> {
+    pub(super) fn service_tier(&self) -> Option<String> {
         self.custom
             .str("service_tier")
             .filter(|t| ["standard", "flex", "priority"].contains(t))

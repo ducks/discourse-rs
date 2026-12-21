@@ -10,9 +10,9 @@ are in the script's header.
 - **Rails request-spec scenarios covered by a parity case: 890 of ~12341 (7.2%)**
   (520 request-spec files in core and bundled plugins; 1830 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1858 distinct `Unsupported` messages** at 2185 sites
-  (plus 34 sites with a computed message)
-- Write cases: 3933, 26 not_yet, 307 with ignored fields
+- **Refusals: 1856 distinct `Unsupported` messages** at 2185 sites
+  (plus 37 sites with a computed message)
+- Write cases: 3939, 26 not_yet, 313 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 938 covered, 381 recordable,
   264 needs-harness, 345 unported (1928 in 93 sections)
@@ -34,7 +34,7 @@ are in the script's header.
 | src/posts | 62 | 56 |
 | src/themes | 61 | 54 |
 | src/categories | 51 | 39 |
-| src/plugins/ai | 40 | 39 |
+| src/plugins/ai | 40 | 37 |
 | src/auth | 32 | 29 |
 | src/signup | 23 | 18 |
 | src/site_setting_update | 23 | 23 |
@@ -134,7 +134,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2185** | **1858** |
+| **All** | **2185** | **1856** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -186,7 +186,7 @@ Messages are distinct within an area; the total counts each text once.
 | admin_reports | 24 | 1 | 2 | 1 |
 | admin_search | 4 | 0 | 1 | 0 |
 | admin_users | 147 | 1 | 10 | 5 |
-| ai_llms | 20 | 0 | 9 | 5 |
+| ai_llms | 26 | 0 | 15 | 5 |
 | api | 22 | 0 | 0 | 1 |
 | avatars | 17 | 1 | 2 | 0 |
 | badges | 71 | 0 | 3 | 2 |
@@ -272,7 +272,7 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 2 | 5 | 0 |
-| **All** | **3933** | **26** | **307** | **137** |
+| **All** | **3939** | **26** | **313** | **137** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 
