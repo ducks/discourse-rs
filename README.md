@@ -146,6 +146,12 @@ site settings (`scripts/record-setting-enums <agent>`: enum values,
 choices, settings plugins register from Ruby) and reload the databases
 afterwards.
 
+Each bump records on a new reference agent named for its date
+(`rs-parity-YYYYMMDD`). Once the bump merges, remove the previous one with
+`dv remove rs-parity-<old date>`: only the newest matches the vendored
+commit, and each old one keeps about 2 GB. Leave off `--image`, since the
+agents share the `ai_agent` image.
+
 Bump to upstream main weekly: the nix shell warns once the vendored
 commit is over seven days old. A seven-week gap (bf55a44 to 9daeae2a745)
 left 150 write cases not_yet across 21 causes, too many to review in one
