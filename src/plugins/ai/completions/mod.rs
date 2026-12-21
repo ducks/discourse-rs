@@ -6,16 +6,19 @@
 //! `endpoint_for` and `dialect_for` do, in their order, so a model is
 //! known (or UNKNOWN_MODEL) exactly as in Rails. Ported: Rails' own Fake
 //! endpoint, which never leaves the process, and the endpoints of
-//! endpoints::* with their dialects, for text prompts. The Bedrock Converse,
-//! OpenAI Responses and Gemini Interactions APIs are refused (ROADMAP
-//! 202a3).
+//! endpoints::* with their dialects, for text prompts (tools, structured
+//! output and uploads come with the features that send them, ROADMAP 202b).
 
 pub mod anthropic_message_processor;
 pub mod cancel_manager;
+pub mod converse_message_processor;
 pub mod dialects;
 pub mod endpoints;
+pub mod gemini_interactions_message_processor;
 pub mod json_stream_decoder;
+pub mod nova_message_processor;
 pub mod open_ai_message_processor;
+pub mod open_ai_responses_message_processor;
 pub mod partials;
 pub mod prompt;
 pub mod thinking_config;
@@ -252,28 +255,10 @@ impl<'a> Llm<'a> {
                 params.insert("top_p".into(), json!(p));
             }
         }
-        match self.endpoint {
-            EndpointKind::Fake => {
-                return Ok(Ok(endpoints::fake::perform_completion(partial)));
-            }
-            EndpointKind::AwsBedrockConverse => {
-                return Err(Unsupported(
-                    "the Bedrock Converse API (aws_bedrock_converse, ROADMAP 202a3)",
-                )
-                .into());
-            }
-            EndpointKind::OpenAiResponses => {
-                return Err(Unsupported("OpenAI's Responses API (ROADMAP 202a3)").into());
-            }
-            EndpointKind::GeminiInteractions => {
-                return Err(Unsupported(
-                    "Gemini's Interactions API (gemini_interactions, ROADMAP 202a3)",
-                )
-                .into());
-            }
-            _ => {}
+        if self.endpoint == EndpointKind::Fake {
+            return Ok(Ok(endpoints::fake::perform_completion(partial)));
         }
-        let tokenizer = Tokenizer::for_class(&self.model.tokenizer)?;
+        let tokenizer = Tokenizer::for_class(&self.model.tokenizer, &cx.config.ai_tokenizers_dir)?;
         let (custom, api_key) = {
             let mut conn = cx.pool.acquire().await?;
             let mut custom = serde_json::Map::new();
@@ -292,75 +277,151 @@ impl<'a> Llm<'a> {
             )
         };
         use endpoints::open_ai::{Flavor, OpenAi};
-        let open_ai = |api_key, flavor, base_url| {
-            OpenAi::new(self.model, &custom, api_key, tokenizer).flavored(flavor, base_url)
-        };
-        let mut provider: Box<dyn endpoints::Provider + '_> = match self.endpoint {
-            EndpointKind::OpenAi => Box::new(open_ai(api_key, Flavor::OpenAi, String::new())),
-            EndpointKind::OpenRouter => {
-                Box::new(open_ai(api_key, Flavor::OpenRouter, String::new()))
+        // OpenAiShared's `model_uri`: an `srv://` URL resolved to the
+        // server its SRV records elect, for every endpoint built on OpenAi.
+        let srv_url = match (self.endpoint, self.model.url.as_deref()) {
+            (
+                EndpointKind::OpenAi
+                | EndpointKind::OpenAiResponses
+                | EndpointKind::OpenRouter
+                | EndpointKind::Mistral
+                | EndpointKind::Vllm,
+                Some(url),
+            ) if url.starts_with("srv://") => {
+                let flavor = if self.endpoint == EndpointKind::OpenAiResponses {
+                    Flavor::Responses
+                } else {
+                    Flavor::OpenAi
+                };
+                Some(
+                    super::dns_srv::endpoint_url(
+                        cx.pool,
+                        cx.config,
+                        cx.settings,
+                        url,
+                        OpenAi::srv_fallback_path(flavor),
+                    )
+                    .await?,
+                )
             }
-            EndpointKind::Mistral => Box::new(open_ai(api_key, Flavor::Mistral, String::new())),
-            EndpointKind::Vllm => {
-                // `llm_model&.api_key || SiteSetting.ai_vllm_api_key`: the
-                // setting is gone from the plugin, so Rails raises for a
-                // model without a key.
-                let Some(key) = api_key else {
-                    return Err(Unsupported(
+            _ => None,
+        };
+        let open_ai = |api_key, flavor, base_url| {
+            OpenAi::new(self.model, &custom, api_key, tokenizer)
+                .flavored(flavor, base_url)
+                .resolved_url(srv_url.clone())
+        };
+        // AwsBedrockConverse makes its request through its own perform_completion!
+        // (the AWS SDK's), the others through Base's.
+        let mut converse = None;
+        let mut provider: Option<Box<dyn endpoints::Provider + '_>> = if self.endpoint
+            == EndpointKind::AwsBedrockConverse
+        {
+            converse = Some(endpoints::aws_bedrock_converse::AwsBedrockConverse::new(
+                self.model, &custom, api_key, tokenizer,
+            ));
+            None
+        } else {
+            Some(match self.endpoint {
+                EndpointKind::OpenAi => Box::new(open_ai(api_key, Flavor::OpenAi, String::new())),
+                EndpointKind::OpenAiResponses => {
+                    Box::new(open_ai(api_key, Flavor::Responses, String::new()))
+                }
+                EndpointKind::OpenRouter => {
+                    Box::new(open_ai(api_key, Flavor::OpenRouter, String::new()))
+                }
+                EndpointKind::Mistral => Box::new(open_ai(api_key, Flavor::Mistral, String::new())),
+                EndpointKind::Vllm => {
+                    // `llm_model&.api_key || SiteSetting.ai_vllm_api_key`: the
+                    // setting is gone from the plugin, so Rails raises for a
+                    // model without a key.
+                    let Some(key) = api_key else {
+                        return Err(Unsupported(
                         "a vLLM model without an API key (Rails reads ai_vllm_api_key, a setting it no longer has)",
                     )
                     .into());
-                };
-                let key = Some(key);
-                let urls = crate::url::Urls {
-                    config: cx.config,
-                    settings: cx.settings,
-                };
-                let base_url = urls.base_url()?;
-                Box::new(open_ai(key, Flavor::Vllm, base_url))
-            }
-            EndpointKind::Anthropic => Box::new(endpoints::anthropic::Anthropic::new(
-                self.model, &custom, api_key, tokenizer, false,
-            )),
-            EndpointKind::AwsBedrock => Box::new(endpoints::aws_bedrock::AwsBedrock::new(
-                self.model,
-                &custom,
-                api_key,
-                tokenizer,
-                super::t(cx.i18n, "discourse_ai.llm_models.bedrock_invalid_url", &[]),
-            )),
-            EndpointKind::Gemini => Box::new(endpoints::gemini::Gemini::new(
-                self.model, &custom, api_key, tokenizer,
-            )),
-            EndpointKind::GoogleVertexAi => {
-                // `llm_model.api_key.presence || adc_token`
-                let token = match api_key.filter(|k| !crate::ruby::is_blank(k)) {
-                    Some(k) => Some(k),
-                    None => endpoints::gemini::adc_token(cx.config).await,
-                };
-                Box::new(
-                    endpoints::gemini::Gemini::new(self.model, &custom, None, tokenizer)
-                        .vertex(token.unwrap_or_default()),
-                )
-            }
-            EndpointKind::SambaNova => Box::new(endpoints::samba_nova::SambaNova::new(
-                self.model, &custom, api_key, tokenizer,
-            )),
-            EndpointKind::Ollama => Box::new(endpoints::ollama::Ollama::new(
-                self.model, &custom, tokenizer,
-            )),
-            EndpointKind::HuggingFace => Box::new(endpoints::hugging_face::HuggingFace::new(
-                self.model, &custom, api_key, tokenizer,
-            )),
-            EndpointKind::Cohere => Box::new(endpoints::cohere::Cohere::new(
-                self.model, &custom, api_key, tokenizer,
-            )),
-            EndpointKind::Fake
-            | EndpointKind::AwsBedrockConverse
-            | EndpointKind::OpenAiResponses
-            | EndpointKind::GeminiInteractions => unreachable!("refused above"),
+                    };
+                    let key = Some(key);
+                    let urls = crate::url::Urls {
+                        config: cx.config,
+                        settings: cx.settings,
+                    };
+                    let base_url = urls.base_url()?;
+                    Box::new(open_ai(key, Flavor::Vllm, base_url))
+                }
+                EndpointKind::Anthropic => Box::new(endpoints::anthropic::Anthropic::new(
+                    self.model, &custom, api_key, tokenizer, false,
+                )),
+                EndpointKind::AwsBedrock => {
+                    use endpoints::aws_bedrock::AwsBedrock;
+                    // `llm_model.aws_bedrock_credentials`: a role's, assumed
+                    // through STS, else the static key pair.
+                    let region = custom.to_s("region").unwrap_or_default();
+                    let credentials = match custom
+                        .to_s("role_arn")
+                        .filter(|a| !crate::ruby::is_blank(a))
+                    {
+                        Some(role_arn) => {
+                            super::aws::assume_role(
+                                cx.config,
+                                &role_arn,
+                                &format!("discourse-bedrock-{}", std::process::id()),
+                                &region,
+                            )
+                            .await?
+                        }
+                        None => AwsBedrock::static_credentials(&custom, api_key),
+                    };
+                    Box::new(AwsBedrock::new(
+                        self.model,
+                        &custom,
+                        credentials,
+                        tokenizer,
+                        super::t(cx.i18n, "discourse_ai.llm_models.bedrock_invalid_url", &[]),
+                        self.dialect,
+                    ))
+                }
+                EndpointKind::Gemini => Box::new(endpoints::gemini::Gemini::new(
+                    self.model, &custom, api_key, tokenizer,
+                )),
+                EndpointKind::GeminiInteractions => {
+                    Box::new(endpoints::gemini_interactions::GeminiInteractions::new(
+                        self.model, &custom, api_key, tokenizer,
+                    ))
+                }
+                EndpointKind::GoogleVertexAi => {
+                    // `llm_model.api_key.presence || adc_token`
+                    let token = match api_key.filter(|k| !crate::ruby::is_blank(k)) {
+                        Some(k) => Some(k),
+                        None => endpoints::gemini::adc_token(cx.config).await,
+                    };
+                    Box::new(
+                        endpoints::gemini::Gemini::new(self.model, &custom, None, tokenizer)
+                            .vertex(token.unwrap_or_default()),
+                    )
+                }
+                EndpointKind::SambaNova => Box::new(endpoints::samba_nova::SambaNova::new(
+                    self.model, &custom, api_key, tokenizer,
+                )),
+                EndpointKind::Ollama => Box::new(endpoints::ollama::Ollama::new(
+                    self.model, &custom, tokenizer,
+                )),
+                EndpointKind::HuggingFace => Box::new(endpoints::hugging_face::HuggingFace::new(
+                    self.model, &custom, api_key, tokenizer,
+                )),
+                EndpointKind::Cohere => Box::new(endpoints::cohere::Cohere::new(
+                    self.model, &custom, api_key, tokenizer,
+                )),
+                EndpointKind::Fake | EndpointKind::AwsBedrockConverse => {
+                    unreachable!("answered above")
+                }
+            })
         };
-        let params = provider.prepare_model_params(&params);
+        let params = match (converse.as_mut(), provider.as_mut()) {
+            (Some(c), _) => endpoints::Provider::prepare_model_params(c, &params),
+            (None, Some(p)) => p.prepare_model_params(&params),
+            (None, None) => unreachable!("one endpoint or the other"),
+        };
         let dialect = dialects::Dialect {
             kind: self.dialect,
             prompt,
@@ -379,6 +440,19 @@ impl<'a> Llm<'a> {
             feature_name: opts.feature_name,
             tokenizer,
             cancel: opts.cancel_manager,
+        };
+        if let Some(c) = converse.as_mut() {
+            return endpoints::aws_bedrock_converse::perform_completion(
+                &call,
+                c,
+                &dialect,
+                params.clone(),
+                partial,
+            )
+            .await;
+        }
+        let Some(provider) = provider.as_mut() else {
+            unreachable!("one endpoint or the other");
         };
         endpoints::base::perform_completion(
             &call,

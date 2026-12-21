@@ -1,0 +1,105 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost"
+  },
+  "env": {
+    "AWS_ACCESS_KEY_ID": "AKIDENVEXAMPLE",
+    "AWS_SECRET_ACCESS_KEY": "env-secret"
+  },
+  "remote": {
+    "/bedrock/model/amazon.nova-lite-v1:0/invoke": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"output\":{\"message\":{\"content\":[{\"text\":\"1 + 1 = 2\"}],\"role\":\"assistant\"}},\"stopReason\":\"end_turn\",\"usage\":{\"inputTokens\":14,\"outputTokens\":8,\"totalTokens\":22}}"
+    },
+    "/bedrock/model/amazon.nova-lite-v1:0/invoke-with-response-stream": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/vnd.amazon.eventstream"
+      },
+      "body": {
+        "fixture": "bedrock_nova_stream.bin"
+      }
+    },
+    "/bedrock/model/anthropic.claude-sonnet-4-5-20250929-v1:0/invoke": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"id\":\"msg_1\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-sonnet-4-5-20250929\",\"content\":[{\"type\":\"text\",\"text\":\"1 + 1 = 2\"}],\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"usage\":{\"input_tokens\":19,\"output_tokens\":9}}"
+    },
+    "/bedrock/model/anthropic.claude-sonnet-4-5-20250929-v1:0/invoke-with-response-stream": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/vnd.amazon.eventstream"
+      },
+      "body": {
+        "fixture": "bedrock_claude_stream.bin"
+      }
+    },
+    "/sts": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/xml"
+      },
+      "body": "<AssumeRoleResponse xmlns=\"https://sts.amazonaws.com/doc/2011-06-15/\"><AssumeRoleResult><AssumedRoleUser><AssumedRoleId>AROAEXAMPLE:discourse</AssumedRoleId><Arn>arn:aws:sts::123456789012:assumed-role/bedrock/discourse</Arn></AssumedRoleUser><Credentials><AccessKeyId>ASIAEXAMPLE</AccessKeyId><SecretAccessKey>role-secret</SecretAccessKey><SessionToken>role-session-token</SessionToken><Expiration>2099-01-01T00:00:00Z</Expiration></Credentials></AssumeRoleResult><ResponseMetadata><RequestId>req-1</RequestId></ResponseMetadata></AssumeRoleResponse>"
+    },
+    "/sts/": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/xml"
+      },
+      "body": "<AssumeRoleResponse xmlns=\"https://sts.amazonaws.com/doc/2011-06-15/\"><AssumeRoleResult><AssumedRoleUser><AssumedRoleId>AROAEXAMPLE:discourse</AssumedRoleId><Arn>arn:aws:sts::123456789012:assumed-role/bedrock/discourse</Arn></AssumedRoleUser><Credentials><AccessKeyId>ASIAEXAMPLE</AccessKeyId><SecretAccessKey>role-secret</SecretAccessKey><SessionToken>role-session-token</SessionToken><Expiration>2099-01-01T00:00:00Z</Expiration></Credentials></AssumeRoleResult><ResponseMetadata><RequestId>req-1</RequestId></ResponseMetadata></AssumeRoleResponse>"
+    }
+  },
+  "remote_hosts": {
+    "https://bedrock-runtime.us-east-1.amazonaws.com": "/bedrock",
+    "https://sts.us-east-1.amazonaws.com": "/sts"
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "amazon.nova-lite-v1:0",
+          "provider": "aws_bedrock",
+          "api_key": "secret-key",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 300000,
+          "max_output_tokens": 5000,
+          "provider_params": {
+            "access_key_id": "AKIDEXAMPLE",
+            "region": "us-east-1"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "claude-sonnet-4-5",
+          "provider": "aws_bedrock",
+          "api_key": "unused",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "max_prompt_tokens": 200000,
+          "max_output_tokens": 4000,
+          "provider_params": {
+            "role_arn": "arn:aws:iam::123456789012:role/bedrock",
+            "region": "us-east-1"
+          }
+        }
+      }
+    }
+  ],
+  "ignore": [
+    "/changes/ai_api_audit_logs/inserted/*/duration_msecs",
+    "/changes/ai_api_audit_logs/inserted/*/time_to_first_token_msecs"
+  ]
+}

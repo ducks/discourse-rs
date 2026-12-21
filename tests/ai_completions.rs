@@ -880,3 +880,672 @@ async fn a_deadline_before_any_output_leaves_no_log() {
         .unwrap();
     assert_eq!(logs, 0);
 }
+
+/// A site whose config the test adjusts, the given hosts mapped to the
+/// stub.
+async fn site_configured(
+    db: &TestDb,
+    hosts: &[&str],
+    tweak: impl FnOnce(&mut discourse_rs::config::Config),
+) -> (AppState, Shared, String) {
+    let shared: Shared = Arc::default();
+    let app = Router::new()
+        .fallback(axum::routing::any(answer))
+        .with_state(shared.clone());
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let mut config = config(RailsEnv::Development, &[]);
+    config.auth_provider_hosts = hosts
+        .iter()
+        .map(|h| (h.to_string(), base.clone()))
+        .collect();
+    tweak(&mut config);
+    let state = state(db.pool.clone(), config).await;
+    set(&state, "discourse_ai_enabled", "t").await;
+    set(&state, "allowed_internal_hosts", "127.0.0.1").await;
+    (state, shared, base)
+}
+
+fn reply_bytes(stub: &Shared, status: u16, content_type: &str, body: Vec<u8>) {
+    let mut s = stub.lock().unwrap();
+    s.answers = vec![(
+        status,
+        vec![("Content-Type".into(), content_type.into())],
+        body,
+    )];
+    s.seen.clear();
+    s.targets.clear();
+}
+
+fn fixture(name: &str) -> Vec<u8> {
+    std::fs::read(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("parity/writes/files")
+            .join(name),
+    )
+    .unwrap()
+}
+
+async fn last_log(state: &AppState) -> Value {
+    sqlx::query_scalar(
+        "SELECT jsonb_build_object('provider', provider_id, 'status', response_status, \
+           'request_tokens', request_tokens, 'response_tokens', response_tokens, \
+           'reasoning_tokens', reasoning_tokens, 'stop_reason', stop_reason, \
+           'request', raw_request_payload, 'response', raw_response_payload, \
+           'attempts', request_attempts) \
+         FROM ai_api_audit_logs ORDER BY id DESC LIMIT 1",
+    )
+    .fetch_one(&state.pool)
+    .await
+    .unwrap()
+}
+
+#[tokio::test]
+async fn the_responses_api_sends_input_and_reads_output_items() {
+    let db = TestDb::new().await;
+    let (state, stub, base) = site(&db).await;
+    let m = model_with(
+        &state,
+        920,
+        "open_ai",
+        "gpt-5-mini",
+        Some(&format!("{base}/v1/responses")),
+        Some("sk"),
+        OPEN_AI_TOKENIZER,
+        json!({"reasoning_effort": "low", "reasoning_mode": "standard"}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![(
+            200,
+            &[("Content-Type", "application/json")],
+            r#"{"id":"resp_1","status":"completed","output":[{"type":"reasoning","id":"rs_1","summary":[]},{"type":"message","id":"msg_1","role":"assistant","content":[{"type":"output_text","text":"2"}]}],"usage":{"input_tokens":20,"output_tokens":5,"input_tokens_details":{"cached_tokens":4},"output_tokens_details":{"reasoning_tokens":3}}}"#,
+        )],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    let (headers, body) = stub.lock().unwrap().seen[0].clone();
+    assert_eq!(headers["authorization"], "Bearer sk");
+    let body: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(
+        body["input"],
+        json!([
+            {"role": "developer", "content": "You are a helpful bot"},
+            {"role": "user", "content": [{"type": "input_text", "text": "How much is 1 + 1?"}]}
+        ])
+    );
+    assert_eq!(
+        body["reasoning"],
+        json!({"summary": "auto", "effort": "low", "mode": "standard"})
+    );
+    assert_eq!(body["include"], json!(["reasoning.encrypted_content"]));
+    assert!(body.get("messages").is_none());
+    assert!(body.get("max_output_tokens").is_none());
+    assert!(body.get("max_completion_tokens").is_none());
+    let log = last_log(&state).await;
+    assert_eq!(log["request_tokens"], 16);
+    assert_eq!(log["response_tokens"], 5);
+    assert_eq!(log["reasoning_tokens"], 3);
+    assert_eq!(log["stop_reason"], "completed");
+
+    let events = [
+        r#"{"type":"response.created","response":{"id":"resp_2","status":"in_progress"}}"#,
+        r#"{"type":"response.output_text.delta","item_id":"msg_1","delta":"1 + 1"}"#,
+        r#"{"type":"response.output_text.delta","item_id":"msg_1","delta":" = 2"}"#,
+        r#"{"type":"response.completed","response":{"id":"resp_2","status":"completed","usage":{"input_tokens":21,"output_tokens":6}}}"#,
+    ];
+    let sse: String = events
+        .iter()
+        .map(|e| {
+            let kind: Value = serde_json::from_str(e).unwrap();
+            format!("event: {}\ndata: {e}\n\n", kind["type"].as_str().unwrap())
+        })
+        .collect();
+    reply_bytes(&stub, 200, "text/event-stream", sse.into_bytes());
+    assert_eq!(
+        generate(&state, &m, None, true).await.unwrap(),
+        Ok("1 + 1 = 2|1 + 1 = 2".into())
+    );
+    let body: Value = serde_json::from_str(&stub.lock().unwrap().seen[0].1).unwrap();
+    assert_eq!(body["stream"], true);
+    assert!(body.get("stream_options").is_none());
+    let log = last_log(&state).await;
+    assert_eq!(log["request_tokens"], 21);
+    assert_eq!(log["response_tokens"], 6);
+}
+
+fn srv(priority: u16, weight: u16, target: &str) -> discourse_rs::plugins::ai::dns_srv::SrvRecord {
+    discourse_rs::plugins::ai::dns_srv::SrvRecord {
+        priority,
+        weight,
+        port: 443,
+        target: target.into(),
+    }
+}
+
+#[tokio::test]
+async fn an_srv_url_reaches_the_elected_healthy_server() {
+    let db = TestDb::new().await;
+    let (state, stub, _) =
+        site_configured(&db, &["https://a.llm.test", "https://b.llm.test"], |c| {
+            c.dns_srv_records = vec![(
+                "_vllm._tcp.llm.test".into(),
+                vec![
+                    srv(1, 5, "a.llm.test"),
+                    srv(1, 5, "b.llm.test"),
+                    srv(9, 5, "c.llm.test"),
+                ],
+            )]
+        })
+        .await;
+    let m = model_with(
+        &state,
+        921,
+        "open_ai",
+        "gpt-4.1",
+        Some("srv://_vllm._tcp.llm.test"),
+        Some("sk"),
+        OPEN_AI_TOKENIZER,
+        json!({}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![
+            (200, &[("Content-Type", "text/plain")], "ok"),
+            (200, &[("Content-Type", "application/json")], OPEN_AI_OK),
+        ],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    assert_eq!(
+        stub.lock().unwrap().targets,
+        vec!["GET /health", "POST /v1/chat/completions"]
+    );
+    // The election is cached: no health check the second time.
+    reply(
+        &stub,
+        vec![(200, &[("Content-Type", "application/json")], OPEN_AI_OK)],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    assert_eq!(
+        stub.lock().unwrap().targets,
+        vec!["POST /v1/chat/completions"]
+    );
+    // A domain without records: Rails' NoMethodError on nil, an error.
+    let none = model_with(
+        &state,
+        922,
+        "open_ai",
+        "gpt-4.1",
+        Some("srv://_none._tcp.llm.test/v1/chat/completions"),
+        Some("sk"),
+        OPEN_AI_TOKENIZER,
+        json!({}),
+    )
+    .await;
+    assert!(generate(&state, &none, None, false).await.is_err());
+}
+
+#[tokio::test]
+async fn ollama_over_https_is_spoken_to_in_plain_http() {
+    let db = TestDb::new().await;
+    let (state, stub, base) = site(&db).await;
+    let port = base.rsplit(':').next().unwrap();
+    let m = model_with(
+        &state,
+        923,
+        "ollama",
+        "llama3.2",
+        Some(&format!("https://127.0.0.1:{port}/api/chat")),
+        None,
+        OPEN_AI_TOKENIZER,
+        json!({}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![(
+            200,
+            &[("Content-Type", "application/json")],
+            r#"{"model":"llama3.2","message":{"role":"assistant","content":"2"},"done":true}"#,
+        )],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    assert_eq!(stub.lock().unwrap().targets, vec!["POST /api/chat"]);
+}
+
+#[tokio::test]
+async fn a_large_vocabulary_is_read_from_the_tokenizers_directory() {
+    let db = TestDb::new().await;
+    let (state, stub, base) = site(&db).await;
+    // The fixture directory has Llama 3's file (a tiny one of its format).
+    let m = model_with(
+        &state,
+        924,
+        "open_ai",
+        "gpt-4.1",
+        Some(&format!("{base}/v1/chat/completions")),
+        Some("sk"),
+        "DiscourseAi::Tokenizer::Llama3Tokenizer",
+        json!({}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![(
+            200,
+            &[("Content-Type", "application/json")],
+            r#"{"choices":[{"index":0,"message":{"role":"assistant","content":"2"},"finish_reason":"stop"}]}"#,
+        )],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    // No usage reported: the vocabulary counted both sides (its BOS each).
+    let log = last_log(&state).await;
+    assert_eq!(log["response_tokens"], 1);
+    assert!(log["request_tokens"].as_i64().unwrap() > 1);
+}
+
+#[tokio::test]
+async fn bedrock_nova_writes_its_payload_and_reads_its_events() {
+    let db = TestDb::new().await;
+    let (state, stub, _) =
+        site_mapped(&db, &["https://bedrock-runtime.us-east-1.amazonaws.com"]).await;
+    let m = model_with(
+        &state,
+        925,
+        "aws_bedrock",
+        "amazon.nova-lite-v1:0",
+        None,
+        Some("secret-key"),
+        OPEN_AI_TOKENIZER,
+        json!({"access_key_id": "AKIDEXAMPLE", "region": "us-east-1"}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![(
+            200,
+            &[("Content-Type", "application/json")],
+            r#"{"output":{"message":{"content":[{"text":"2"}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":14,"outputTokens":1,"totalTokens":15}}"#,
+        )],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    let (headers, body) = stub.lock().unwrap().seen[0].clone();
+    assert_eq!(
+        stub.lock().unwrap().targets[0],
+        "POST /model/amazon.nova-lite-v1:0/invoke"
+    );
+    assert!(
+        headers["authorization"]
+            .to_str()
+            .unwrap()
+            .contains("/bedrock/aws4_request")
+    );
+    assert_eq!(
+        serde_json::from_str::<Value>(&body).unwrap(),
+        json!({
+            "system": [{"text": "You are a helpful bot"}],
+            "messages": [{"role": "user", "content": [{"text": "How much is 1 + 1?"}]}]
+        })
+    );
+    let log = last_log(&state).await;
+    assert_eq!(log["provider"], 2);
+    assert_eq!(log["request_tokens"], 14);
+
+    reply_bytes(
+        &stub,
+        200,
+        "application/vnd.amazon.eventstream",
+        fixture("bedrock_nova_stream.bin"),
+    );
+    assert_eq!(
+        generate(&state, &m, None, true).await.unwrap(),
+        Ok("1 + 1 = 2|1 + 1 = 2".into())
+    );
+    assert!(stub.lock().unwrap().targets[0].ends_with("/invoke-with-response-stream"));
+    let log = last_log(&state).await;
+    assert_eq!(log["response_tokens"], 8);
+    assert_eq!(log["response"].as_str().unwrap().lines().count(), 6);
+}
+
+const STS_OK: &str = "<AssumeRoleResponse xmlns=\"https://sts.amazonaws.com/doc/2011-06-15/\"><AssumeRoleResult><Credentials><AccessKeyId>ASIAROLE</AccessKeyId><SecretAccessKey>role-secret</SecretAccessKey><SessionToken>role-session-token</SessionToken><Expiration>2099-01-01T00:00:00Z</Expiration></Credentials><AssumedRoleUser><AssumedRoleId>AROA:x</AssumedRoleId><Arn>arn:aws:sts::1:assumed-role/r/x</Arn></AssumedRoleUser></AssumeRoleResult></AssumeRoleResponse>";
+
+#[tokio::test]
+async fn a_bedrock_role_signs_with_the_credentials_sts_gives() {
+    let db = TestDb::new().await;
+    let (state, stub, _) = site_configured(
+        &db,
+        &[
+            "https://sts.us-east-1.amazonaws.com",
+            "https://bedrock-runtime.us-east-1.amazonaws.com",
+        ],
+        |c| {
+            c.aws_environment_credentials = Some(discourse_rs::plugins::ai::aws::Credentials {
+                access_key_id: "AKIDENV".into(),
+                secret_access_key: "env-secret".into(),
+                session_token: None,
+            })
+        },
+    )
+    .await;
+    let m = model_with(
+        &state,
+        926,
+        "aws_bedrock",
+        "claude-sonnet-4-5",
+        None,
+        None,
+        "DiscourseAi::Tokenizer::AnthropicTokenizer",
+        json!({"role_arn": "arn:aws:iam::123456789012:role/bedrock-926", "region": "us-east-1"}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![
+            (200, &[("Content-Type", "text/xml")], STS_OK),
+            (
+                200,
+                &[("Content-Type", "application/json")],
+                r#"{"id":"m","type":"message","role":"assistant","content":[{"type":"text","text":"2"}],"stop_reason":"end_turn","usage":{"input_tokens":19,"output_tokens":1}}"#,
+            ),
+        ],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    let s = stub.lock().unwrap().seen.clone();
+    let targets = stub.lock().unwrap().targets.clone();
+    assert_eq!(targets[0], "POST /");
+    assert!(s[0].1.starts_with("Action=AssumeRole&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Fbedrock-926&RoleSessionName=discourse-bedrock-"));
+    assert!(
+        s[0].0["authorization"]
+            .to_str()
+            .unwrap()
+            .contains("Credential=AKIDENV/")
+    );
+    assert!(
+        s[0].0["authorization"]
+            .to_str()
+            .unwrap()
+            .contains("/us-east-1/sts/aws4_request")
+    );
+    assert_eq!(s[1].0["x-amz-security-token"], "role-session-token");
+    assert!(
+        s[1].0["authorization"]
+            .to_str()
+            .unwrap()
+            .contains("Credential=ASIAROLE/")
+    );
+    assert!(
+        s[1].0["authorization"]
+            .to_str()
+            .unwrap()
+            .contains("SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-security-token,")
+    );
+    // The role's credentials are kept until they near their expiry.
+    reply(
+        &stub,
+        vec![(
+            200,
+            &[("Content-Type", "application/json")],
+            r#"{"id":"m","type":"message","role":"assistant","content":[{"type":"text","text":"2"}],"stop_reason":"end_turn","usage":{"input_tokens":19,"output_tokens":1}}"#,
+        )],
+    );
+    generate(&state, &m, None, false).await.unwrap().unwrap();
+    assert_eq!(stub.lock().unwrap().targets.len(), 1);
+}
+
+#[tokio::test]
+async fn a_bedrock_role_without_environment_credentials_is_refused() {
+    let db = TestDb::new().await;
+    let (state, _stub, _) = site_mapped(&db, &["https://sts.us-east-1.amazonaws.com"]).await;
+    let m = model_with(
+        &state,
+        927,
+        "aws_bedrock",
+        "claude-sonnet-4-5",
+        None,
+        None,
+        "DiscourseAi::Tokenizer::AnthropicTokenizer",
+        json!({"role_arn": "arn:aws:iam::123456789012:role/r", "region": "us-east-1"}),
+    )
+    .await;
+    let err = generate(&state, &m, None, false).await.unwrap_err();
+    assert!(err.is_unsupported());
+}
+
+#[tokio::test]
+async fn gemini_interactions_sends_its_steps_and_reads_them_back() {
+    let db = TestDb::new().await;
+    let (state, stub, base) = site(&db).await;
+    let m = model_with(
+        &state,
+        928,
+        "gemini_interactions",
+        "gemini-3-flash-preview",
+        Some(&format!("{base}/v1beta/interactions")),
+        Some("AIza"),
+        OPEN_AI_TOKENIZER,
+        json!({"thinking_level": "low"}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![(
+            200,
+            &[("Content-Type", "application/json")],
+            r#"{"id":"int_1","status":"completed","steps":[{"type":"thought","signature":"sig1"},{"type":"model_output","content":[{"type":"text","text":"2"}]}],"usage":{"total_input_tokens":12,"total_output_tokens":1,"total_thought_tokens":7}}"#,
+        )],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    let (headers, body) = stub.lock().unwrap().seen[0].clone();
+    assert_eq!(headers["x-goog-api-key"], "AIza");
+    assert_eq!(
+        serde_json::from_str::<Value>(&body).unwrap(),
+        json!({
+            "store": false,
+            "model": "gemini-3-flash-preview",
+            "input": [{"type": "user_input", "content": [{"type": "text", "text": "How much is 1 + 1?"}]}],
+            "system_instruction": "You are a helpful bot",
+            "generation_config": {"thinking_level": "low"}
+        })
+    );
+    let log = last_log(&state).await;
+    assert_eq!(log["request_tokens"], 12);
+    assert_eq!(log["response_tokens"], 8);
+    assert_eq!(log["reasoning_tokens"], 7);
+
+    let events = [
+        r#"{"event_type":"interaction.start","interaction":{"id":"int_2","status":"in_progress"}}"#,
+        r#"{"event_type":"step.start","index":0,"step":{"type":"model_output"}}"#,
+        r#"{"event_type":"step.delta","index":0,"delta":{"type":"text","text":"1 + 1"}}"#,
+        r#"{"event_type":"step.delta","index":0,"delta":{"type":"text","text":" = 2"}}"#,
+        r#"{"event_type":"step.stop","index":0}"#,
+        r#"{"event_type":"interaction.completed","interaction":{"id":"int_2","status":"completed","usage":{"total_input_tokens":12,"total_output_tokens":6}}}"#,
+    ];
+    let sse: String = events
+        .iter()
+        .map(|e| {
+            let kind: Value = serde_json::from_str(e).unwrap();
+            format!(
+                "event: {}\ndata: {e}\n\n",
+                kind["event_type"].as_str().unwrap()
+            )
+        })
+        .collect();
+    reply_bytes(&stub, 200, "text/event-stream", sse.into_bytes());
+    assert_eq!(
+        generate(&state, &m, None, true).await.unwrap(),
+        Ok("1 + 1 = 2|1 + 1 = 2".into())
+    );
+    assert_eq!(last_log(&state).await["response_tokens"], 6);
+
+    // A failed interaction inside a 200.
+    reply(
+        &stub,
+        vec![(
+            200,
+            &[("Content-Type", "application/json")],
+            r#"{"id":"int_3","status":"failed","error":{"message":"quota gone"}}"#,
+        )],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Err("quota gone".into())
+    );
+}
+
+#[tokio::test]
+async fn bedrock_converse_calls_the_api_as_the_sdk_does() {
+    let db = TestDb::new().await;
+    let (state, stub, _) =
+        site_mapped(&db, &["https://bedrock-runtime.us-east-1.amazonaws.com"]).await;
+    let m = model_with(
+        &state,
+        929,
+        "aws_bedrock_converse",
+        "anthropic.claude-sonnet-4-5-20250929-v1:0",
+        None,
+        Some("secret-key"),
+        "DiscourseAi::Tokenizer::AnthropicTokenizer",
+        json!({"access_key_id": "AKIDEXAMPLE", "region": "us-east-1"}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![(
+            200,
+            &[("Content-Type", "application/json")],
+            r#"{"metrics":{"latencyMs":321},"output":{"message":{"content":[{"text":"2"}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":19,"outputTokens":1,"totalTokens":20}}"#,
+        )],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    let (headers, body) = stub.lock().unwrap().seen[0].clone();
+    assert_eq!(
+        stub.lock().unwrap().targets[0],
+        "POST /model/anthropic.claude-sonnet-4-5-20250929-v1%3A0/converse"
+    );
+    assert!(
+        headers["authorization"]
+            .to_str()
+            .unwrap()
+            .starts_with("AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/")
+    );
+    assert_eq!(
+        serde_json::from_str::<Value>(&body).unwrap(),
+        json!({
+            "messages": [{"role": "user", "content": [{"text": "How much is 1 + 1?"}]}],
+            "system": [{"text": "You are a helpful bot"}],
+            "inferenceConfig": {"maxTokens": 64000}
+        })
+    );
+    let log = last_log(&state).await;
+    assert_eq!(log["provider"], 11);
+    assert_eq!(log["attempts"], Value::Null);
+    assert_eq!(
+        log["request"],
+        r#"{"model_id":"anthropic.claude-sonnet-4-5-20250929-v1:0","messages":[{"role":"user","content":[{"text":"How much is 1 + 1?"}]}],"system":[{"text":"You are a helpful bot"}],"inference_config":{"max_tokens":64000}}"#
+    );
+    assert_eq!(
+        log["response"],
+        r#"{"output":{"message":{"role":"assistant","content":[{"text":"2"}]}},"stop_reason":"end_turn","usage":{"input_tokens":19,"output_tokens":1,"total_tokens":20},"metrics":{"latency_ms":321}}"#
+    );
+    assert_eq!(log["stop_reason"], "end_turn");
+
+    reply_bytes(
+        &stub,
+        200,
+        "application/vnd.amazon.eventstream",
+        fixture("bedrock_converse_stream.bin"),
+    );
+    assert_eq!(
+        generate(&state, &m, None, true).await.unwrap(),
+        Ok("1 + 1 = 2|1 + 1 = 2".into())
+    );
+    assert!(stub.lock().unwrap().targets[0].ends_with("/converse-stream"));
+    let log = last_log(&state).await;
+    assert_eq!(log["response"], Value::Null);
+    assert_eq!(log["response_tokens"], 9);
+
+    // A service error: its message, its status, no retry for a 400.
+    reply(
+        &stub,
+        vec![(
+            400,
+            &[
+                ("Content-Type", "application/json"),
+                (
+                    "x-amzn-ErrorType",
+                    "ValidationException:http://internal.amazon.com/coral/com.amazon.bedrock/",
+                ),
+            ],
+            r#"{"message":"The provided model identifier is invalid."}"#,
+        )],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Err("The provided model identifier is invalid.".into())
+    );
+    assert_eq!(stub.lock().unwrap().targets.len(), 1);
+    assert_eq!(last_log(&state).await["status"], 400);
+
+    // A Bedrock API key alone: a bearer token, unsigned.
+    let keyed = model_with(
+        &state,
+        930,
+        "aws_bedrock_converse",
+        "amazon.nova-lite-v1:0",
+        None,
+        Some("bedrock-api-key"),
+        OPEN_AI_TOKENIZER,
+        json!({"region": "us-east-1"}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![(
+            200,
+            &[("Content-Type", "application/json")],
+            r#"{"output":{"message":{"content":[{"text":"2"}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":9,"outputTokens":1,"totalTokens":10}}"#,
+        )],
+    );
+    assert_eq!(
+        generate(&state, &keyed, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    let (headers, body) = stub.lock().unwrap().seen[0].clone();
+    assert_eq!(headers["authorization"], "Bearer bedrock-api-key");
+    // Not Claude: no ceiling of Anthropic's, no inference config.
+    assert!(
+        serde_json::from_str::<Value>(&body)
+            .unwrap()
+            .get("inferenceConfig")
+            .is_none()
+    );
+}

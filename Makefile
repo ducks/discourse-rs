@@ -1,7 +1,7 @@
 .PHONY: help version-bump release release-push build test parity-test browser-test clean clippy fmt fmt-check lint install-hooks \
 	db-load db-test parity parity-check parity-record vendor-discourse snapshot-dv snapshot-clean reset-reference \
 	record-pretty-text \
-	bench bench-startup release-build frontend install emoji-assets rehearsal wasm-plugins
+	bench bench-startup release-build frontend install emoji-assets ai-tokenizers rehearsal wasm-plugins
 
 # Auto-generate version from today's date with auto-incrementing patch
 # Format: YYYYMMDD.0.X where X increments if releasing multiple times per day
@@ -25,6 +25,7 @@ TEST_DB ?= discourse_rs_test
 DISCOURSE ?= $(HOME)/discourse/discourse
 RS_URL ?= http://127.0.0.1:8080
 PUBLIC_DIR ?= public
+AI_TOKENIZERS_DIR ?= ai-tokenizers
 
 help:
 	@echo "discourse-rs Makefile"
@@ -50,6 +51,7 @@ help:
 	@echo "  make db-load [FORCE=1]             - Load schema + seeds into $(DEV_DB)"
 	@echo "  make db-test                       - (Re)load schema + seeds into $(TEST_DB)"
 	@echo "  make emoji-assets [PUBLIC_DIR=path] - Install pinned emoji images (no Rails needed)"
+	@echo "  make ai-tokenizers [AI_TOKENIZERS_DIR=path] - Fetch the pinned AI tokenizer vocabularies"
 	@echo "  make wasm-plugins                  - Build the WebAssembly plugin guests in plugins/"
 	@echo "  make snapshot-dv AGENT=name        - Regenerate seed/fresh_install.sql from a dv agent"
 	@echo "  make snapshot-clean AGENT=name     - Regenerate seed/clean_install.sql (migrate + db:seed only)"
@@ -166,6 +168,12 @@ install:
 
 emoji-assets:
 	deploy/install-emoji "$(PUBLIC_DIR)"
+
+# discourse-ai's Gemini, Llama 3, Mistral and Qwen tokenizer vocabularies,
+# checksum-verified from the pinned discourse_ai-tokenizers gem, into the
+# directory the server reads them from (AI_TOKENIZERS_DIR).
+ai-tokenizers:
+	deploy/fetch-ai-tokenizers "$(AI_TOKENIZERS_DIR)"
 
 # Third-party plugin guests (plugins/, docs/plugin-wasm.md), each built
 # into its directory as plugin.wasm next to plugin.toml; PLUGINS_DIR=plugins

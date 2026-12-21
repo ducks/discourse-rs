@@ -1923,6 +1923,29 @@ async fn replay(case: &Value, run_jobs: &[String], comparison: &Comparison) -> V
     if let Some(endpoint) = case["env"]["DISCOURSE_NEW_FEATURES_ENDPOINT"].as_str() {
         config.new_features_endpoint = endpoint.to_string();
     }
+    // The AWS SDK's environment credentials (a Bedrock role's STS call).
+    config.aws_environment_credentials =
+        discourse_rs::plugins::ai::aws::Credentials::from_env(|k: &str| case["env"][k].as_str());
+    // `dns_srv`: a domain's SRV records ([priority, weight, port, target]).
+    config.dns_srv_records = case["dns_srv"]
+        .as_object()
+        .into_iter()
+        .flatten()
+        .map(|(domain, records)| {
+            let records = records
+                .as_array()
+                .into_iter()
+                .flatten()
+                .map(|r| discourse_rs::plugins::ai::dns_srv::SrvRecord {
+                    priority: r[0].as_u64().unwrap() as u16,
+                    weight: r[1].as_u64().unwrap() as u16,
+                    port: r[2].as_u64().unwrap() as u16,
+                    target: r[3].as_str().unwrap().to_string(),
+                })
+                .collect();
+            (domain.clone(), records)
+        })
+        .collect();
     // `remote_hosts`: login providers' fixed endpoints on the fixtures
     // server, as the recorder rewrites Faraday's URLs.
     config.auth_provider_hosts = case["remote_hosts"]

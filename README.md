@@ -63,6 +63,7 @@ db_start
 make db-load       # schema + seeds -> discourse_rs_development (FORCE=1 to replace)
 make db-test       # schema + seeds -> discourse_rs_test (template for tests)
 make emoji-assets  # pinned emoji image sets -> public/images/emoji
+make ai-tokenizers # optional: discourse-ai's large tokenizer vocabularies -> ai-tokenizers/
 cargo run          # http://127.0.0.1:8080  (BIND_ADDR to change)
 make test          # cargo nextest run: test binaries side by side
 ```
@@ -507,6 +508,17 @@ PUBLIC_DIR=/path/to/public` to install all image sets from the checksum-pinned
 Rails checkout. For an offline install, set `EMOJI_GEM=/path/to/discourse-emojis-1.0.46.gem`;
 the same checksum is required. Emoji uploads remain under `/uploads`.
 
+discourse-ai's Gemini, Llama 3, Mistral and Qwen tokenizers read Hugging Face
+vocabularies of 9 to 33 MB each, which are not in the repository: `make
+ai-tokenizers` (deploy/fetch-ai-tokenizers) extracts them from the
+`discourse_ai-tokenizers` gem at the version the vendored Gemfile.lock pins,
+downloaded from rubygems.org and checked against its sha256 and each file's,
+into `AI_TOKENIZERS_DIR` (default `ai-tokenizers`; `AI_TOKENIZERS_GEM` installs
+from a downloaded gem). The server lists them at startup and reads one the
+first time a model counts tokens with it (gemma3's is about 300 MB resident);
+a model set to one that is missing is refused, naming it. OpenAI's and
+Claude's tokenizers are built in.
+
 Letter avatars (`/letter_avatar_proxy/...`, the default
 `external_system_avatars_url`) are fetched once from the avatar CDN
 (`LETTER_AVATAR_CDN`, default `https://avatars.discourse-cdn.com`) and cached
@@ -592,6 +604,7 @@ tar xzf discourse-rs-v<version>-x86_64-linux.tar.gz
 cd discourse-rs-v<version>-x86_64-linux
 sudo deploy/install        # checkout: make build frontend && sudo make install
 sudo deploy/install-emoji /var/lib/discourse-rs/public
+sudo deploy/fetch-ai-tokenizers /var/lib/discourse-rs/ai-tokenizers  # optional
 ```
 
 That installs `/usr/local/bin/discourse-rs`, `discourse-rs.service`, the

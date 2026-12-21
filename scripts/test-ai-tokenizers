@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Exercise deploy/fetch-ai-tokenizers; set AI_TOKENIZERS_GEM to use a
+# downloaded gem offline.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+version="$(sed -n 's/^version=//p' "$root/deploy/fetch-ai-tokenizers")"
+grep -qx "discourse_ai_tokenizers=$version" "$root/vendor/discourse/DISCOURSE_REF"
+
+# A rejected package installs nothing.
+printf 'invalid package\n' > "$work/invalid.gem"
+if AI_TOKENIZERS_GEM="$work/invalid.gem" "$root/deploy/fetch-ai-tokenizers" "$work/rejected" > "$work/error" 2>&1; then
+  echo "fetch accepted a corrupt gem" >&2
+  exit 1
+fi
+grep -q 'checksum mismatch' "$work/error"
+test ! -e "$work/rejected"
+
+"$root/deploy/fetch-ai-tokenizers" "$work/tokenizers"
+for name in gemma3.json Meta-Llama-3-70B-Instruct.json mistral-small-3.1-24b-2503.json qwen3.json; do
+  test -s "$work/tokenizers/$name"
+  test "$(head -c 1 "$work/tokenizers/$name")" = '{'
+done
+test -z "$(find "$work/tokenizers" -name '.*.tmp')"
+echo "AI tokenizer version, checksum rejection and the four vocabularies passed"

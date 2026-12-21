@@ -87,6 +87,9 @@ pub struct Anthropic<'a> {
     /// AwsBedrock's Claude payload: Bedrock's version instead of the
     /// model, which the URL names, and no `stream`.
     bedrock: bool,
+    /// `supports_anthropic_thinking?`: false for the Converse models that
+    /// are not Claude, which take no thinking, effort or ceiling of its own.
+    supports_thinking: bool,
 }
 
 impl<'a> Anthropic<'a> {
@@ -107,12 +110,21 @@ impl<'a> Anthropic<'a> {
             processor: AnthropicMessageProcessor::new(output_thinking),
             decoder: JsonStreamDecoder::default(),
             bedrock: false,
+            supports_thinking: true,
         }
     }
 
     /// AwsBedrock's Claude endpoint.
     pub fn bedrock(mut self) -> Self {
         self.bedrock = true;
+        self
+    }
+
+    /// AwsBedrockConverse's, for a model whose name says it is Claude's or
+    /// not (`supports_anthropic_thinking?`).
+    pub fn converse(mut self, supports_thinking: bool) -> Self {
+        self.bedrock = true;
+        self.supports_thinking = supports_thinking;
         self
     }
 
@@ -234,7 +246,7 @@ impl<'a> Anthropic<'a> {
     /// `effective_max_output_tokens`: the configured limit, else the
     /// model's known cap, else a generous guess that an admin's test
     /// would show to be wrong.
-    fn effective_max_output_tokens(&self) -> i64 {
+    pub(super) fn effective_max_output_tokens(&self) -> i64 {
         let configured = i64::from(self.model.max_output_tokens.unwrap_or(0));
         if configured > 0 {
             return configured;
@@ -328,6 +340,9 @@ impl<'a> Anthropic<'a> {
     /// `provider_param_thinking_config`: adaptive thinking, or a budget
     /// from `enable_reasoning` and `reasoning_tokens`.
     fn provider_param_thinking_config(&self, params: &Params) -> Option<ThinkingConfig> {
+        if !self.supports_thinking {
+            return None;
+        }
         if self.requires_adaptive_thinking() {
             let total = self.adaptive_total_output_tokens(params);
             return Some(ThinkingConfig {
@@ -360,6 +375,9 @@ impl<'a> Anthropic<'a> {
                 .provider_param_thinking_config(params)
                 .unwrap_or_else(ThinkingConfig::disabled);
         };
+        if !self.supports_thinking {
+            return ThinkingConfig::unsupported(Some(effort));
+        }
         let mut thinking_type = None;
         if effort == "none" {
             thinking_type = self.messages_thinking_type_for_none();
@@ -400,7 +418,7 @@ impl<'a> Anthropic<'a> {
     }
 
     /// `apply_anthropic_thinking_config!(options)`
-    fn apply_thinking_to_options(&mut self, options: &mut Params) {
+    pub(super) fn apply_thinking_to_options(&mut self, options: &mut Params) {
         if self.thinking.is_none() {
             self.thinking = Some(
                 self.provider_param_thinking_config(&Params::new())
@@ -489,7 +507,7 @@ impl<'a> Anthropic<'a> {
             params.insert("reserved_output_tokens".into(), json!(reserved));
         }
         // Prompt admission reserves what the endpoint can send.
-        if present_i(params.get("reserved_output_tokens")).is_none() {
+        if self.supports_thinking && present_i(params.get("reserved_output_tokens")).is_none() {
             let reserved = params
                 .get("max_tokens")
                 .filter(|v| present_i(Some(v)).is_some())
@@ -526,6 +544,17 @@ impl Provider for Anthropic<'_> {
     /// The effective ceiling, sent whatever the call asked for when it
     /// asked for more or nothing.
     fn enforce_max_output_tokens(&self, value: Option<&Value>) -> Option<Value> {
+        if !self.supports_thinking {
+            // Base's: the model's own ceiling, when it has one.
+            let limit = i64::from(self.model.max_output_tokens.unwrap_or(0));
+            if limit > 0 {
+                let asked = rb_to_i(value);
+                if asked > limit || asked <= 0 {
+                    return Some(json!(limit));
+                }
+            }
+            return value.filter(|v| !v.is_null()).cloned();
+        }
         let limit = self.effective_max_output_tokens();
         let asked = rb_to_i(value);
         if asked > limit || asked <= 0 {

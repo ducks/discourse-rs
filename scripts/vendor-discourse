@@ -291,4 +291,9 @@ if [ -z "$image_version" ]; then
   exit 1
 fi
 echo "emoji_image_version=$image_version" >> "$dest/DISCOURSE_REF"
+# discourse-ai's large tokenizer vocabularies come from the
+# discourse_ai-tokenizers gem at this version (deploy/fetch-ai-tokenizers,
+# whose pinned version scripts/test-ai-tokenizers checks against it).
+ai_tokenizers_version="$(git -C "$src" show "$commit:Gemfile.lock" | sed -n 's/^    discourse_ai-tokenizers (\(.*\))$/\1/p' | head -1)"
+echo "discourse_ai_tokenizers=$ai_tokenizers_version" >> "$dest/DISCOURSE_REF"
 echo "vendored discourse-emojis $gem_version"

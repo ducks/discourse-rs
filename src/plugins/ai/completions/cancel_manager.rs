@@ -26,6 +26,11 @@ impl CancelManager {
         }
     }
 
+    /// `remaining_seconds`: whether the call has a deadline at all.
+    pub fn has_deadline(&self) -> bool {
+        self.deadline.is_some()
+    }
+
     /// `cancel!`
     pub fn cancel(&self) {
         self.cancelled.store(true, Ordering::SeqCst);

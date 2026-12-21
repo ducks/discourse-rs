@@ -1,14 +1,19 @@
 //! The tokenizers the completions count and trim with: a model's
 //! `tokenizer` names a class of the discourse_ai-tokenizers gem
-//! (`llm_model.tokenizer_class`). Ported: OpenAiTokenizer (o200k_base,
-//! through tiktoken-rs, the library tiktoken_ruby wraps) and
-//! AnthropicTokenizer (the gem's vendored Claude vocabulary,
-//! vendor/discourse-ai-tokenizers, read the way Hugging Face tokenizers
-//! reads it, `claude`). The Gemini, Llama 3, Mistral and Qwen vocabularies
-//! are 9 to 33 MB each and not vendored: a model naming one is refused
-//! where its tokens would be counted.
+//! (`llm_model.tokenizer_class`). OpenAiTokenizer is o200k_base, through
+//! tiktoken-rs, the library tiktoken_ruby wraps; AnthropicTokenizer is the
+//! gem's vendored Claude vocabulary (vendor/discourse-ai-tokenizers, read
+//! the way Hugging Face tokenizers reads it, `claude`). The Gemini, Llama 3,
+//! Mistral and Qwen vocabularies are 9 to 33 MB each and not in the
+//! repository: they are read from `Config::ai_tokenizers_dir`
+//! (`vocabulary`), where deploy/fetch-ai-tokenizers puts them, and a
+//! model naming one that is not there is refused where its tokens would
+//! be counted.
 
 mod claude;
+pub mod vocabulary;
+
+use std::path::Path;
 
 use crate::Unsupported;
 
@@ -17,30 +22,48 @@ use crate::Unsupported;
 pub enum Tokenizer {
     OpenAi,
     Anthropic,
+    /// One of the large vocabularies, read from the tokenizers directory.
+    Vocabulary(&'static vocabulary::Vocabulary),
+}
+
+/// The refusal for a large vocabulary not in the directory, naming the
+/// class and how to fetch it.
+fn missing(class: &str) -> Unsupported {
+    Unsupported(match class {
+        "DiscourseAi::Tokenizer::GeminiTokenizer" => {
+            "the GeminiTokenizer (gemma3.json is not in AI_TOKENIZERS_DIR: run `make ai-tokenizers`, or set the model to OpenAI's or Claude's tokenizer)"
+        }
+        "DiscourseAi::Tokenizer::Llama3Tokenizer" => {
+            "the Llama3Tokenizer (Meta-Llama-3-70B-Instruct.json is not in AI_TOKENIZERS_DIR: run `make ai-tokenizers`, or set the model to OpenAI's or Claude's tokenizer)"
+        }
+        "DiscourseAi::Tokenizer::MistralTokenizer" => {
+            "the MistralTokenizer (mistral-small-3.1-24b-2503.json is not in AI_TOKENIZERS_DIR: run `make ai-tokenizers`, or set the model to OpenAI's or Claude's tokenizer)"
+        }
+        _ => {
+            "the QwenTokenizer (qwen3.json is not in AI_TOKENIZERS_DIR: run `make ai-tokenizers`, or set the model to OpenAI's or Claude's tokenizer)"
+        }
+    })
 }
 
 impl Tokenizer {
-    /// `tokenizer.constantize`, for the classes ported.
-    pub fn for_class(name: &str) -> Result<Tokenizer, Unsupported> {
+    /// `tokenizer.constantize`: the large vocabularies read from `dir`.
+    pub fn for_class(name: &str, dir: &Path) -> Result<Tokenizer, Unsupported> {
         match name {
             "DiscourseAi::Tokenizer::OpenAiTokenizer"
             | "DiscourseAi::Tokenizer::OpenAiO200kTokenizer" => Ok(Tokenizer::OpenAi),
             "DiscourseAi::Tokenizer::AnthropicTokenizer" => Ok(Tokenizer::Anthropic),
-            // Their vocabularies are 9 to 33 MB each and not vendored; a model
-            // set to OpenAI's or Claude's tokenizer works with any provider.
-            "DiscourseAi::Tokenizer::GeminiTokenizer" => Err(Unsupported(
-                "the GeminiTokenizer (its vocabulary is not vendored; set the model to OpenAI's or Claude's tokenizer)",
-            )),
-            "DiscourseAi::Tokenizer::Llama3Tokenizer" => Err(Unsupported(
-                "the Llama3Tokenizer (its vocabulary is not vendored; set the model to OpenAI's or Claude's tokenizer)",
-            )),
-            "DiscourseAi::Tokenizer::MistralTokenizer" => Err(Unsupported(
-                "the MistralTokenizer (its vocabulary is not vendored; set the model to OpenAI's or Claude's tokenizer)",
-            )),
-            "DiscourseAi::Tokenizer::QwenTokenizer" => Err(Unsupported(
-                "the QwenTokenizer (its vocabulary is not vendored; set the model to OpenAI's or Claude's tokenizer)",
-            )),
-            _ => Err(Unsupported("a tokenizer class the gem does not have")),
+            _ => {
+                let Some((class, file)) = vocabulary::FILES.iter().find(|(c, _)| *c == name) else {
+                    return Err(Unsupported("a tokenizer class the gem does not have"));
+                };
+                match vocabulary::load(class, file, dir) {
+                    Ok(v) => Ok(Tokenizer::Vocabulary(v)),
+                    Err(vocabulary::Missing::Absent) => Err(missing(class)),
+                    Err(vocabulary::Missing::Unreadable(_)) => Err(Unsupported(
+                        "a tokenizer vocabulary in AI_TOKENIZERS_DIR that does not read (fetch it again with `make ai-tokenizers`)",
+                    )),
+                }
+            }
         }
     }
 
@@ -49,6 +72,7 @@ impl Tokenizer {
         match self {
             Tokenizer::OpenAi => open_ai_encode(text),
             Tokenizer::Anthropic => claude::encode(text),
+            Tokenizer::Vocabulary(v) => v.encode(text),
         }
     }
 
@@ -62,6 +86,7 @@ impl Tokenizer {
         match self {
             Tokenizer::OpenAi => open_ai_decode(ids),
             Tokenizer::Anthropic => claude::decode(ids),
+            Tokenizer::Vocabulary(v) => v.decode(ids),
         }
     }
 
@@ -188,12 +213,36 @@ mod tests {
     }
 
     #[test]
-    fn unvendored_tokenizers_are_refused() {
-        assert!(Tokenizer::for_class("DiscourseAi::Tokenizer::Llama3Tokenizer").is_err());
+    fn a_vocabulary_not_fetched_is_refused_by_name() {
+        let empty = Path::new("/nonexistent-ai-tokenizers");
+        let err = Tokenizer::for_class("DiscourseAi::Tokenizer::Llama3Tokenizer", empty)
+            .unwrap_err()
+            .0;
+        assert!(err.contains("Llama3Tokenizer"), "{err}");
+        assert!(err.contains("make ai-tokenizers"), "{err}");
         assert!(matches!(
-            Tokenizer::for_class("DiscourseAi::Tokenizer::AnthropicTokenizer"),
+            Tokenizer::for_class("DiscourseAi::Tokenizer::AnthropicTokenizer", empty),
             Ok(Tokenizer::Anthropic)
         ));
+        assert!(Tokenizer::for_class("DiscourseAi::Tokenizer::Nope", empty).is_err());
+    }
+
+    /// A tokenizer.json of the gem's format (a byte-level BPE with a BOS
+    /// post-processor, as Llama 3's), tiny: the real loading path, read
+    /// from the directory, the BOS added, special tokens skipped on decode.
+    #[test]
+    fn a_vocabulary_is_read_from_the_directory() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/ai-tokenizers");
+        let t = Tokenizer::for_class("DiscourseAi::Tokenizer::Llama3Tokenizer", &dir).unwrap();
+        assert!(matches!(t, Tokenizer::Vocabulary(v) if v.class.ends_with("Llama3Tokenizer")));
+        // <|begin_of_text|>, "ab", " ab", " c"
+        assert_eq!(t.encode("ab ab c"), vec![0, 9, 10, 4, 3]);
+        assert_eq!(t.size("ab ab c"), 5);
+        assert_eq!(t.decode(&t.encode("ab ab c")), "ab ab c");
+        // Kept for the process: the same vocabulary the second time.
+        let again = Tokenizer::for_class("DiscourseAi::Tokenizer::Llama3Tokenizer", &dir).unwrap();
+        assert_eq!(t, again);
+        assert_eq!(t.truncate("ab ab c", 3.0, true), "ab ab");
     }
 
     /// Recorded from the reference (`size` of each, then
@@ -271,5 +320,42 @@ mod tests {
                 anthropic_cut
             );
         }
+    }
+}
+
+/// Parity with the gem for the real vocabularies, which CI does not fetch:
+/// `make ai-tokenizers`, then `cargo nextest run --run-ignored only
+/// vocabularies_count_as_the_gem_does` (AI_TOKENIZERS_DIR, default
+/// `ai-tokenizers`). Recorded from the reference (`size` of each, then
+/// `truncate(text, 4, strict: true)`), tests/fixtures/ai-tokenizers-parity.jsonl.
+#[cfg(test)]
+mod vocabulary_parity {
+    use super::*;
+
+    #[test]
+    #[ignore = "needs the vocabularies deploy/fetch-ai-tokenizers fetches"]
+    fn vocabularies_count_as_the_gem_does() {
+        let dir = std::env::var("AI_TOKENIZERS_DIR")
+            .unwrap_or_else(|_| format!("{}/ai-tokenizers", env!("CARGO_MANIFEST_DIR")));
+        let cases = include_str!("../../../../tests/fixtures/ai-tokenizers-parity.jsonl");
+        let mut checked = 0;
+        for line in cases.lines() {
+            let v: serde_json::Value = serde_json::from_str(line).unwrap();
+            let class = format!("DiscourseAi::Tokenizer::{}", v[0].as_str().unwrap());
+            let t = Tokenizer::for_class(&class, Path::new(&dir)).unwrap();
+            let text = v[1].as_str().unwrap();
+            assert_eq!(
+                t.size(text),
+                v[2].as_u64().unwrap() as usize,
+                "{class}: {text:?}"
+            );
+            assert_eq!(
+                t.truncate(text, 4.0, true),
+                v[3].as_str().unwrap(),
+                "{class}: {text:?}"
+            );
+            checked += 1;
+        }
+        assert_eq!(checked, 52);
     }
 }

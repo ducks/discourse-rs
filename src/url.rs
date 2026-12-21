@@ -177,6 +177,9 @@ mod tests {
             auth_provider_hosts: Vec::new(),
             new_features_endpoint: "http://localhost:3000/new-features.json".into(),
             object_storage_endpoints: Vec::new(),
+            ai_tokenizers_dir: "ai-tokenizers".into(),
+            dns_srv_records: Vec::new(),
+            aws_environment_credentials: None,
             globals: GlobalSettings::from_vars(globals.iter().copied()),
         }
     }

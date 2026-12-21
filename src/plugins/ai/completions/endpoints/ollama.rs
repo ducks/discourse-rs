@@ -76,16 +76,13 @@ impl Provider for Ollama<'_> {
         Ok(Value::Object(payload))
     }
 
-    /// `use_ssl?` is false, whatever the URL's scheme: an https URL is
-    /// spoken to in plain HTTP on its port.
+    /// `use_ssl?` is false, whatever the URL's scheme: Base opens the
+    /// connection with `FinalDestination::HTTP.start(host, port, use_ssl:
+    /// false)`, so an https URL is spoken to in plain HTTP on its port
+    /// (443 when it names none), never over TLS.
     fn url(&self) -> Result<String, AppError> {
         let url = self.model.url.clone().unwrap_or_default();
-        if url.starts_with("https://") {
-            return Err(
-                Unsupported("an Ollama URL over https (Rails speaks plain HTTP to it)").into(),
-            );
-        }
-        Ok(url)
+        Ok(plain_http(&url))
     }
 
     fn headers(&self) -> Vec<(String, String)> {
@@ -124,4 +121,45 @@ impl Provider for Ollama<'_> {
     }
 
     fn final_log_update(&self, _log: &mut AuditLog) {}
+}
+
+/// An https URL as Rails reaches it with `use_ssl: false`: plain HTTP to
+/// the same host and port (443 when the URL names none). Other URLs as
+/// they are.
+fn plain_http(url: &str) -> String {
+    let Some(rest) = url.strip_prefix("https://") else {
+        return url.to_string();
+    };
+    let Ok(parsed) = reqwest::Url::parse(url) else {
+        return url.to_string();
+    };
+    let authority_end = rest.find(['/', '?', '#']).unwrap_or(rest.len());
+    let host = match parsed.host() {
+        Some(url::Host::Ipv6(ip)) => format!("[{ip}]"),
+        Some(h) => h.to_string(),
+        None => return url.to_string(),
+    };
+    let port = parsed.port().unwrap_or(443);
+    format!("http://{host}:{port}{}", &rest[authority_end..])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn https_is_spoken_to_in_plain_http_on_its_port() {
+        assert_eq!(
+            plain_http("https://ollama.example.com/api/chat"),
+            "http://ollama.example.com:443/api/chat"
+        );
+        assert_eq!(
+            plain_http("https://ollama.example.com:11434/api/chat"),
+            "http://ollama.example.com:11434/api/chat"
+        );
+        assert_eq!(
+            plain_http("http://localhost:11434/api/chat"),
+            "http://localhost:11434/api/chat"
+        );
+    }
 }

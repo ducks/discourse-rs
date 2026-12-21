@@ -1,0 +1,293 @@
+{
+  "name": "test_bedrock_converse",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "provider": "aws_bedrock_converse",
+          "api_key": "secret-key",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "max_prompt_tokens": 200000,
+          "max_output_tokens": 4000,
+          "provider_params": {
+            "access_key_id": "AKIDEXAMPLE",
+            "region": "us-east-1",
+            "enable_reasoning": true,
+            "reasoning_tokens": 2048
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "anthropic.claude-nope",
+          "provider": "aws_bedrock_converse",
+          "api_key": "secret-key",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "max_prompt_tokens": 200000,
+          "provider_params": {
+            "access_key_id": "AKIDEXAMPLE",
+            "region": "us-east-1"
+          }
+        }
+      }
+    }
+  ],
+  "started_at": "2026-12-21T02:34:52.34472",
+  "transaction_started_at": "2026-12-21T02:34:50.038837",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": false,
+        "error": "The provided model identifier is invalid.",
+        "failed_mode": "non_streaming"
+      }
+    }
+  ],
+  "changes": {
+    "ai_api_audit_logs": {
+      "inserted": [
+        {
+          "id": 1,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-21T02:34:52.397886",
+          "updated_at": "2026-12-21T02:34:52.548215",
+          "provider_id": 11,
+          "stop_reason": "end_turn",
+          "feature_name": "llm_validator",
+          "duration_msecs": 150,
+          "estimated_cost": null,
+          "language_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "request_tokens": 19,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 9,
+          "completion_state": 1,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"model_id\":\"anthropic.claude-sonnet-4-5-20250929-v1:0\",\"messages\":[{\"role\":\"user\",\"content\":[{\"text\":\"How much is 1 + 1?\"}]}],\"system\":[{\"text\":\"You are a helpful bot\"}],\"inference_config\":{\"max_tokens\":4000},\"additional_model_request_fields\":{\"thinking\":{\"type\":\"enabled\",\"budget_tokens\":2048}}}",
+          "raw_response_payload": "{\"output\":{\"message\":{\"role\":\"assistant\",\"content\":[{\"text\":\"1 + 1 = 2\"}]}},\"stop_reason\":\"end_turn\",\"usage\":{\"input_tokens\":19,\"output_tokens\":9,\"total_tokens\":28},\"metrics\":{\"latency_ms\":412}}",
+          "time_to_first_token_msecs": 150
+        },
+        {
+          "id": 2,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-21T02:34:52.566037",
+          "updated_at": "2026-12-21T02:34:52.590505",
+          "provider_id": 11,
+          "stop_reason": "end_turn",
+          "feature_name": "llm_validator",
+          "duration_msecs": 24,
+          "estimated_cost": null,
+          "language_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "request_tokens": 19,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 9,
+          "completion_state": 1,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"model_id\":\"anthropic.claude-sonnet-4-5-20250929-v1:0\",\"messages\":[{\"role\":\"user\",\"content\":[{\"text\":\"How much is 1 + 1?\"}]}],\"system\":[{\"text\":\"You are a helpful bot\"}],\"inference_config\":{\"max_tokens\":4000},\"additional_model_request_fields\":{\"thinking\":{\"type\":\"enabled\",\"budget_tokens\":2048}}}",
+          "raw_response_payload": null,
+          "time_to_first_token_msecs": 24
+        },
+        {
+          "id": 3,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-21T02:34:52.614984",
+          "updated_at": "2026-12-21T02:34:52.637379",
+          "provider_id": 11,
+          "stop_reason": null,
+          "feature_name": "llm_validator",
+          "duration_msecs": 22,
+          "estimated_cost": null,
+          "language_model": "anthropic.claude-nope",
+          "request_tokens": 32,
+          "feature_context": null,
+          "response_status": 400,
+          "response_tokens": 0,
+          "completion_state": null,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"model_id\":\"anthropic.claude-nope\",\"messages\":[{\"role\":\"user\",\"content\":[{\"text\":\"How much is 1 + 1?\"}]}],\"system\":[{\"text\":\"You are a helpful bot\"}],\"inference_config\":{\"max_tokens\":64000}}",
+          "raw_response_payload": null,
+          "time_to_first_token_msecs": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "ai_api_request_stats": {
+      "inserted": [
+        {
+          "id": 1,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-21T02:34:52.397886",
+          "updated_at": "2026-12-21T02:34:52.553994",
+          "bucket_date": "2026-12-21T02:34:52.397886",
+          "provider_id": 11,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "request_tokens": 19,
+          "response_tokens": 9,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 2,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-21T02:34:52.566037",
+          "updated_at": "2026-12-21T02:34:52.594145",
+          "bucket_date": "2026-12-21T02:34:52.566037",
+          "provider_id": 11,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "request_tokens": 19,
+          "response_tokens": 9,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 3,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-21T02:34:52.614984",
+          "updated_at": "2026-12-21T02:34:52.640925",
+          "bucket_date": "2026-12-21T02:34:52.614984",
+          "provider_id": 11,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "anthropic.claude-nope",
+          "request_tokens": 32,
+          "response_tokens": 0,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "L+0G6wNf+rh29+yQCggDOOliI1o=",
+            "created_at": "2026-12-21T02:34:51.060154",
+            "rotated_at": "2026-12-21T02:34:51.055534",
+            "updated_at": "2026-12-21T02:34:51.060154",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "L+0G6wNf+rh29+yQCggDOOliI1o=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-21T02:34:52.364676",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "L+0G6wNf+rh29+yQCggDOOliI1o=",
+            "created_at": "2026-12-21T02:34:51.060154",
+            "rotated_at": "2026-12-21T02:34:51.055534",
+            "updated_at": "2026-12-21T02:34:51.060154",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "L+0G6wNf+rh29+yQCggDOOliI1o=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "ai_api_audit_logs": 1,
+    "ai_api_request_stats": 1
+  },
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost"
+  },
+  "remote": {
+    "/bedrock/model/anthropic.claude-sonnet-4-5-20250929-v1%3A0/converse": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"metrics\":{\"latencyMs\":412},\"output\":{\"message\":{\"content\":[{\"text\":\"1 + 1 = 2\"}],\"role\":\"assistant\"}},\"stopReason\":\"end_turn\",\"usage\":{\"inputTokens\":19,\"outputTokens\":9,\"totalTokens\":28}}"
+    },
+    "/bedrock/model/anthropic.claude-sonnet-4-5-20250929-v1%3A0/converse-stream": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/vnd.amazon.eventstream"
+      },
+      "body": {
+        "fixture": "bedrock_converse_stream.bin"
+      }
+    },
+    "/bedrock/model/anthropic.claude-nope/converse": {
+      "status": 400,
+      "headers": {
+        "Content-Type": "application/json",
+        "x-amzn-ErrorType": "ValidationException:http://internal.amazon.com/coral/com.amazon.bedrock/"
+      },
+      "body": "{\"message\":\"The provided model identifier is invalid.\"}"
+    }
+  },
+  "remote_hosts": {
+    "https://bedrock-runtime.us-east-1.amazonaws.com": "/bedrock"
+  },
+  "recorded_from": {
+    "case": "f84b6cd9cccfc2dbf61683c3a54b8fa4b28655c9842b05871b8343a2b6fa9505",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost"
+  },
+  "remote": {
+    "/gemini/v1beta/interactions": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"id\":\"int_1\",\"status\":\"completed\",\"model\":\"gemini-3-flash-preview\",\"steps\":[{\"type\":\"thought\",\"signature\":\"c2lnbmF0dXJl\"},{\"type\":\"model_output\",\"content\":[{\"type\":\"text\",\"text\":\"1 + 1 = 2\"}]}],\"usage\":{\"total_input_tokens\":12,\"total_output_tokens\":7,\"total_thought_tokens\":20,\"total_tokens\":39}}",
+      "streamed": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/event-stream"
+        },
+        "body": "event: interaction.start\ndata: {\"event_type\":\"interaction.start\",\"interaction\":{\"id\":\"int_2\",\"status\":\"in_progress\"}}\n\nevent: step.start\ndata: {\"event_type\":\"step.start\",\"index\":0,\"step\":{\"type\":\"thought\"}}\n\nevent: step.delta\ndata: {\"event_type\":\"step.delta\",\"index\":0,\"delta\":{\"type\":\"thought_signature\",\"signature\":\"c2ln\"}}\n\nevent: step.stop\ndata: {\"event_type\":\"step.stop\",\"index\":0}\n\nevent: step.start\ndata: {\"event_type\":\"step.start\",\"index\":1,\"step\":{\"type\":\"model_output\"}}\n\nevent: step.delta\ndata: {\"event_type\":\"step.delta\",\"index\":1,\"delta\":{\"type\":\"text\",\"text\":\"1 + 1\"}}\n\nevent: step.delta\ndata: {\"event_type\":\"step.delta\",\"index\":1,\"delta\":{\"type\":\"text\",\"text\":\" = 2\"}}\n\nevent: step.stop\ndata: {\"event_type\":\"step.stop\",\"index\":1}\n\nevent: interaction.completed\ndata: {\"event_type\":\"interaction.completed\",\"interaction\":{\"id\":\"int_2\",\"status\":\"completed\",\"usage\":{\"total_input_tokens\":12,\"total_output_tokens\":7,\"total_thought_tokens\":20}}}\n\n"
+      }
+    },
+    "/gemini-failed/v1beta/interactions": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"id\":\"int_3\",\"status\":\"failed\",\"error\":{\"code\":\"resource_exhausted\",\"message\":\"Quota exceeded for the model.\"}}"
+    }
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gemini-3-flash-preview",
+          "provider": "gemini_interactions",
+          "url": "http://fixtures.localhost:8099/gemini/v1beta/interactions",
+          "api_key": "AIza-test",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 1000000,
+          "max_output_tokens": 8000,
+          "provider_params": {
+            "thinking_level": "low",
+            "service_tier": "flex"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gemini-2.5-flash",
+          "provider": "gemini_interactions",
+          "url": "http://fixtures.localhost:8099/gemini-failed/v1beta/interactions",
+          "api_key": "AIza-test",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 1000000
+        }
+      }
+    }
+  ],
+  "ignore": [
+    "/changes/ai_api_audit_logs/inserted/*/duration_msecs",
+    "/changes/ai_api_audit_logs/inserted/*/time_to_first_token_msecs"
+  ]
+}

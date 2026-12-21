@@ -89,6 +89,7 @@ p521 = { version = "0.13", default-features = false, features = ["ecdsa", "std"]
 ed25519-dalek = "2"
 ciborium = "0.2"
 qrcode = { version = "0.14", default-features = false }
+tokenizers = { version = "0.22", default-features = false, features = ["fancy-regex"] }
 
 # grass's compiler with the fixes theme SCSS needs (crates/grass_compiler/PATCHES.md).
 [patch.crates-io]

@@ -1,33 +1,38 @@
 //! `DiscourseAi::Completions::Endpoints::AwsBedrock` (endpoints/
-//! aws_bedrock.rb): Bedrock's InvokeModel API for Claude models, the
-//! Anthropic endpoint's payload with Bedrock's version, the URL built
+//! aws_bedrock.rb): Bedrock's InvokeModel API for Claude models (the
+//! Anthropic endpoint's payload with Bedrock's version) and Amazon Nova
+//! models (the Nova dialect's payload, NovaMessageProcessor), the URL built
 //! from the region and the model (or its inference profile), the request
-//! signed with AWS Signature Version 4 (aws-sigv4's Signer: the access key
-//! id param and the model's key as the secret), and the streamed answer
-//! read from AWS event stream frames.
+//! signed with AWS Signature Version 4 (aws-sigv4's Signer, crate::
+//! plugins::ai::aws) and the streamed answer read from AWS event stream
+//! frames.
 //!
-//! Not ported: Nova models (their dialect and processor) and role-based
-//! credentials (`role_arn`, STS AssumeRole); both are refused.
+//! The signing credentials are the access key id param with the model's
+//! key as the secret, or, with a `role_arn`, the role's temporary ones
+//! from STS (LlmModel#aws_bedrock_credentials), which Llm assumes before
+//! the request. Bedrock models of other families have no dialect here and
+//! raise, as in Rails.
 
-use hmac::{Hmac, Mac};
-use serde_json::Value;
-use sha2::{Digest, Sha256};
+use serde_json::{Value, json};
 
-use super::super::dialects::Translated;
+use super::super::dialects::{DialectKind, Translated};
+use super::super::nova_message_processor::NovaMessageProcessor;
+use super::super::open_ai_message_processor::{rb_to_i, truthy};
 use super::super::partials::Partial;
 use super::super::thinking_config::ThinkingConfig;
 use super::anthropic::Anthropic;
-use super::{CustomParams, Params, Provider};
+use super::{CustomParams, Params, Provider, delete};
+use crate::AppError;
 use crate::plugins::ai::audit_log::AuditLog;
+use crate::plugins::ai::aws::{Credentials, form_encode};
 use crate::plugins::ai::llm_model::LlmModel;
 use crate::plugins::ai::tokenizer::Tokenizer;
-use crate::{AppError, Unsupported};
-
-type HmacSha256 = Hmac<Sha256>;
 
 pub struct AwsBedrock<'a> {
     inner: Anthropic<'a>,
-    secret: Option<String>,
+    /// The Nova dialect's endpoint state, when the model is one.
+    nova: Option<Nova>,
+    credentials: Credentials,
     streaming: bool,
     /// The JSON events of a streamed answer, one a line (`@raw_response`).
     raw_response: Option<String>,
@@ -35,23 +40,45 @@ pub struct AwsBedrock<'a> {
     invalid_url: String,
 }
 
+/// What the endpoint keeps for a Nova model.
+struct Nova {
+    processor: NovaMessageProcessor,
+    thinking: Option<ThinkingConfig>,
+}
+
 impl<'a> AwsBedrock<'a> {
-    /// The Claude endpoint; `invalid_url` is
-    /// discourse_ai.llm_models.bedrock_invalid_url, translated.
+    /// The endpoint for a Claude or Nova model (`dialect`), signing with
+    /// `credentials`; `invalid_url` is discourse_ai.llm_models.
+    /// bedrock_invalid_url, translated.
     pub fn new(
         model: &'a LlmModel,
         custom: &'a CustomParams,
-        api_key: Option<String>,
+        credentials: Credentials,
         tokenizer: Tokenizer,
         invalid_url: String,
+        dialect: DialectKind,
     ) -> Self {
         AwsBedrock {
-            inner: Anthropic::new(model, custom, api_key.clone(), tokenizer, false).bedrock(),
-            secret: api_key,
+            inner: Anthropic::new(model, custom, None, tokenizer, false).bedrock(),
+            nova: (dialect == DialectKind::Nova).then(|| Nova {
+                processor: NovaMessageProcessor::default(),
+                thinking: None,
+            }),
+            credentials,
             streaming: false,
             raw_response: None,
             frames: Vec::new(),
             invalid_url,
+        }
+    }
+
+    /// The static credentials: the access key id param, the model's key as
+    /// the secret.
+    pub fn static_credentials(custom: &CustomParams, api_key: Option<String>) -> Credentials {
+        Credentials {
+            access_key_id: custom.to_s("access_key_id").unwrap_or_default(),
+            secret_access_key: api_key.unwrap_or_default(),
+            session_token: None,
         }
     }
 
@@ -76,133 +103,58 @@ impl<'a> AwsBedrock<'a> {
         }
     }
 
-    fn signed_headers(
-        &self,
-        url: &str,
-        body: &str,
-        now: chrono::DateTime<chrono::Utc>,
-    ) -> Vec<(String, String)> {
-        let access_key = self
-            .inner
-            .custom()
-            .to_s("access_key_id")
-            .unwrap_or_default();
-        let secret = self.secret.clone().unwrap_or_default();
-        let region = self.region().unwrap_or_default();
-        sign(url, body, &access_key, &secret, &region, "bedrock", now)
-    }
-}
-
-/// `URI.encode_www_form_component`
-fn form_encode(s: &str) -> String {
-    let mut out = String::new();
-    for b in s.bytes() {
-        match b {
-            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'*' | b'-' | b'.' | b'_' => {
-                out.push(b as char)
+    /// Nova's `prepare_payload`: `prompt.to_payload(default_options.merge(
+    /// model_params))`, the sampling params, stop sequences and output
+    /// ceiling as its inferenceConfig.
+    fn nova_payload(&self, prompt: &Translated, params: &Params) -> Result<Value, AppError> {
+        let Translated::Bedrock { system, messages } = prompt else {
+            return Err(std::io::Error::other("Unsupported dialect").into());
+        };
+        let mut inference = Params::new();
+        for key in ["temperature", "top_p", "top_k"] {
+            if let Some(v) = params.get(key) {
+                inference.insert(key.into(), v.clone());
             }
-            b' ' => out.push('+'),
-            _ => out.push_str(&format!("%{b:02X}")),
         }
+        if let Some(stop) = params
+            .get("stop_sequences")
+            .filter(|v| truthy(Some(v)) && v.as_array().is_none_or(|a| !a.is_empty()))
+        {
+            inference.insert("stopSequences".into(), stop.clone());
+        }
+        if let Some(max) = params.get("max_tokens").filter(|v| truthy(Some(v))) {
+            inference.insert("max_new_tokens".into(), max.clone());
+        }
+        let mut payload = Params::new();
+        payload.insert("system".into(), json!(system));
+        payload.insert("messages".into(), json!(messages));
+        if !inference.is_empty() {
+            payload.insert("inferenceConfig".into(), Value::Object(inference));
+        }
+        Ok(Value::Object(payload))
     }
-    out
-}
-
-/// aws-sigv4's `uri_escape`: CGI.escape with `%20` for spaces and `~`
-/// kept.
-fn uri_escape(s: &str) -> String {
-    form_encode(s).replace('+', "%20").replace("%7E", "~")
-}
-
-fn hex(bytes: &[u8]) -> String {
-    bytes.iter().map(|b| format!("{b:02x}")).collect()
-}
-
-fn hmac(key: &[u8], data: &str) -> Vec<u8> {
-    let mut mac = HmacSha256::new_from_slice(key).expect("HMAC takes any key");
-    mac.update(data.as_bytes());
-    mac.finalize().into_bytes().to_vec()
-}
-
-/// `Aws::Sigv4::Signer#sign_request` for a POST with no headers of its
-/// own: host, x-amz-date and x-amz-content-sha256 signed, the path's
-/// segments escaped as they are (an escaped ARN escaped again), the
-/// Authorization header made.
-pub fn sign(
-    url: &str,
-    body: &str,
-    access_key_id: &str,
-    secret: &str,
-    region: &str,
-    service: &str,
-    now: chrono::DateTime<chrono::Utc>,
-) -> Vec<(String, String)> {
-    let parsed = reqwest::Url::parse(url).ok();
-    let host = parsed
-        .as_ref()
-        .map(|u| {
-            let h = u.host_str().unwrap_or_default().to_string();
-            match (u.port(), u.scheme()) {
-                (None, _) | (Some(443), "https") | (Some(80), "http") => h,
-                (Some(p), _) => format!("{h}:{p}"),
-            }
-        })
-        .unwrap_or_default();
-    let raw_path = parsed
-        .as_ref()
-        .map(|u| u.path().to_string())
-        .filter(|p| !p.is_empty())
-        .unwrap_or_else(|| "/".into());
-    let path = raw_path
-        .split('/')
-        .map(uri_escape)
-        .collect::<Vec<_>>()
-        .join("/");
-    let query = parsed
-        .as_ref()
-        .and_then(|u| u.query().map(str::to_string))
-        .unwrap_or_default();
-    let datetime = now.format("%Y%m%dT%H%M%SZ").to_string();
-    let date = now.format("%Y%m%d").to_string();
-    let body_digest = hex(&Sha256::digest(body.as_bytes()));
-    let canonical_headers =
-        format!("host:{host}\nx-amz-content-sha256:{body_digest}\nx-amz-date:{datetime}\n");
-    let signed_headers = "host;x-amz-content-sha256;x-amz-date";
-    let canonical =
-        format!("POST\n{path}\n{query}\n{canonical_headers}\n{signed_headers}\n{body_digest}");
-    let scope = format!("{date}/{region}/{service}/aws4_request");
-    let string_to_sign = format!(
-        "AWS4-HMAC-SHA256\n{datetime}\n{scope}\n{}",
-        hex(&Sha256::digest(canonical.as_bytes()))
-    );
-    let k_date = hmac(format!("AWS4{secret}").as_bytes(), &date);
-    let k_region = hmac(&k_date, region);
-    let k_service = hmac(&k_region, service);
-    let k_signing = hmac(&k_service, "aws4_request");
-    let signature = hex(&hmac(&k_signing, &string_to_sign));
-    vec![
-        ("host".into(), host),
-        ("x-amz-date".into(), datetime),
-        ("x-amz-content-sha256".into(), body_digest),
-        (
-            "authorization".into(),
-            format!(
-                "AWS4-HMAC-SHA256 Credential={access_key_id}/{scope}, SignedHeaders={signed_headers}, Signature={signature}"
-            ),
-        ),
-    ]
 }
 
 /// One AWS event stream message (`Aws::EventStream::Decoder`).
-struct Frame {
-    exception_type: Option<String>,
-    payload: Vec<u8>,
+pub struct Frame {
+    pub headers: Vec<(String, String)>,
+    pub payload: Vec<u8>,
+}
+
+impl Frame {
+    /// A string header's value.
+    pub fn header(&self, name: &str) -> Option<&str> {
+        self.headers
+            .iter()
+            .find(|(k, _)| k == name)
+            .map(|(_, v)| v.as_str())
+    }
 }
 
 /// The messages complete in `buf`, taken from it; a frame whose CRCs do
 /// not match ends the stream's decoding (logged, as Rails logs the
 /// checksum errors).
-fn take_frames(buf: &mut Vec<u8>) -> Result<Vec<Frame>, String> {
+pub fn take_frames(buf: &mut Vec<u8>) -> Result<Vec<Frame>, String> {
     let mut out = Vec::new();
     loop {
         if buf.len() < 12 {
@@ -227,18 +179,24 @@ fn take_frames(buf: &mut Vec<u8>) -> Result<Vec<Frame>, String> {
         let headers = &frame[12..12 + headers_len];
         let payload = frame[12 + headers_len..total - 4].to_vec();
         out.push(Frame {
-            exception_type: header_string(headers, ":exception-type"),
+            headers: string_headers(headers),
             payload,
         });
     }
 }
 
-/// A string header's value among the frame's headers.
-fn header_string(mut h: &[u8], wanted: &str) -> Option<String> {
+/// The frame's string headers.
+fn string_headers(mut h: &[u8]) -> Vec<(String, String)> {
+    let mut out = Vec::new();
     while !h.is_empty() {
-        let name_len = *h.first()? as usize;
-        let name = h.get(1..1 + name_len)?;
-        let kind = *h.get(1 + name_len)?;
+        let Some(&name_len) = h.first() else {
+            break;
+        };
+        let name_len = name_len as usize;
+        let (Some(name), Some(&kind)) = (h.get(1..1 + name_len), h.get(1 + name_len)) else {
+            break;
+        };
+        let name = String::from_utf8_lossy(name).into_owned();
         h = &h[2 + name_len..];
         let len = match kind {
             0 | 1 => 0,
@@ -248,17 +206,25 @@ fn header_string(mut h: &[u8], wanted: &str) -> Option<String> {
             5 | 8 => 8,
             9 => 16,
             6 | 7 => {
-                let l = u16::from_be_bytes([*h.first()?, *h.get(1)?]) as usize;
-                if kind == 7 && name == wanted.as_bytes() {
-                    return String::from_utf8(h.get(2..2 + l)?.to_vec()).ok();
+                let (Some(&a), Some(&b)) = (h.first(), h.get(1)) else {
+                    break;
+                };
+                let l = u16::from_be_bytes([a, b]) as usize;
+                if kind == 7
+                    && let Some(v) = h.get(2..2 + l)
+                {
+                    out.push((name, String::from_utf8_lossy(v).into_owned()));
                 }
                 2 + l
             }
-            _ => return None,
+            _ => break,
         };
-        h = h.get(len..)?;
+        match h.get(len..) {
+            Some(rest) => h = rest,
+            None => break,
+        }
     }
-    None
+    out
 }
 
 impl Provider for AwsBedrock<'_> {
@@ -278,19 +244,55 @@ impl Provider for AwsBedrock<'_> {
         self.inner.tokenizer()
     }
 
+    /// Nova's thinking: AnthropicShared's for a model that is not Claude's
+    /// (`supports_anthropic_thinking?` false), so none, or unsupported
+    /// when the call asks for an effort.
     fn prepare_model_params(&mut self, params: &Params) -> Params {
+        if let Some(nova) = self.nova.as_mut() {
+            nova.thinking = Some(nova_thinking(params));
+            return params.clone();
+        }
         self.inner.prepare_model_params(params)
     }
 
     fn enforce_max_output_tokens(&self, value: Option<&Value>) -> Option<Value> {
+        if self.nova.is_some() {
+            // Base's: the model's ceiling, when it has one.
+            let limit = i64::from(self.model().max_output_tokens.unwrap_or(0));
+            if limit > 0 {
+                let asked = rb_to_i(value);
+                if asked > limit || asked <= 0 {
+                    return Some(json!(limit));
+                }
+            }
+            return value.filter(|v| !v.is_null()).cloned();
+        }
         self.inner.enforce_max_output_tokens(value)
     }
 
     fn apply_thinking(&mut self, params: Params) -> Params {
+        if let Some(nova) = self.nova.as_mut() {
+            if nova.thinking.is_none() {
+                nova.thinking = Some(nova_thinking(&params));
+            }
+            return params;
+        }
         self.inner.apply_thinking(params)
     }
 
-    fn normalize_model_params(&self, params: Params) -> Params {
+    /// AnthropicShared's: with no thinking (a Bedrock model is never one
+    /// of Anthropic's own that drop the sampling params), the sampling
+    /// params the model refuses dropped.
+    fn normalize_model_params(&self, mut params: Params) -> Params {
+        if self.nova.is_some() {
+            if self.custom().truthy("disable_top_p") {
+                delete(&mut params, "top_p");
+            }
+            if self.custom().truthy("disable_temperature") {
+                delete(&mut params, "temperature");
+            }
+            return params;
+        }
         self.inner.normalize_model_params(params)
     }
 
@@ -298,7 +300,20 @@ impl Provider for AwsBedrock<'_> {
         self.inner.disable_streaming()
     }
 
+    /// AnthropicShared's: the system prompt and the messages as Ruby
+    /// prints them (NovaPrompt's system prompt is its blocks' `to_s`).
     fn prompt_size(&self, prompt: &Translated) -> usize {
+        if let Translated::Bedrock { system, messages } = prompt {
+            let system = system
+                .as_ref()
+                .map(|s| crate::plugins::ai::ruby_inspect_symbol_list(s))
+                .unwrap_or_default();
+            let text = format!(
+                "{system} {}",
+                crate::plugins::ai::ruby_inspect_symbol_list(messages)
+            );
+            return self.tokenizer().size(&text);
+        }
         self.inner.prompt_size(prompt)
     }
 
@@ -309,21 +324,15 @@ impl Provider for AwsBedrock<'_> {
         native_tool_support: bool,
         streaming: bool,
     ) -> Result<Value, AppError> {
-        if !matches!(prompt, Translated::Claude(_)) {
-            return Err(Unsupported(
-                "Bedrock models other than Claude (Nova and the rest, ROADMAP 202a3)",
-            )
-            .into());
-        }
-        if self
-            .inner
-            .custom()
-            .to_s("role_arn")
-            .is_some_and(|a| !crate::ruby::is_blank(&a))
-        {
-            return Err(Unsupported("Bedrock role credentials (role_arn, STS AssumeRole)").into());
-        }
         self.streaming = streaming;
+        if self.nova.is_some() {
+            return self.nova_payload(prompt, params);
+        }
+        if !matches!(prompt, Translated::Claude(_)) {
+            // `raise "Unsupported dialect"`: a Bedrock model neither Claude
+            // nor Nova.
+            return Err(std::io::Error::other("Unsupported dialect").into());
+        }
         self.inner
             .prepare_payload(prompt, params, native_tool_support, streaming)
     }
@@ -356,21 +365,38 @@ impl Provider for AwsBedrock<'_> {
             ("content-type".to_string(), "application/json".to_string()),
             ("Accept".to_string(), "*/*".to_string()),
         ];
+        let region = self.region().unwrap_or_default();
         headers.extend(
-            AwsBedrock::signed_headers(self, url, body, chrono::Utc::now())
-                .into_iter()
-                .filter(|(k, _)| k != "host"),
+            crate::plugins::ai::aws::sign(
+                url,
+                body,
+                &[],
+                &self.credentials,
+                &region,
+                "bedrock",
+                true,
+                chrono::Utc::now(),
+            )
+            .into_iter()
+            .filter(|(k, _)| k != "host"),
         );
         headers
     }
 
     fn reset_attempt(&mut self, streaming: bool) {
         self.inner.reset_attempt(streaming);
+        if let Some(nova) = self.nova.as_mut() {
+            nova.processor = NovaMessageProcessor::default();
+        }
         self.raw_response = None;
         self.frames.clear();
     }
 
     fn decode(&mut self, raw: &str) -> Result<Vec<Partial>, AppError> {
+        if let Some(nova) = self.nova.as_mut() {
+            let json: Value = serde_json::from_str(raw)?;
+            return Ok(nova.processor.process_message(&json));
+        }
         self.inner.decode(raw)
     }
 
@@ -382,8 +408,8 @@ impl Provider for AwsBedrock<'_> {
         true
     }
 
-    /// `bedrock_decode`: each event's `bytes`, base64, is one of
-    /// Anthropic's stream events.
+    /// `bedrock_decode`: each event's `bytes`, base64, is one of the
+    /// model family's stream events.
     fn decode_chunk_bytes(&mut self, chunk: &[u8]) -> Result<Vec<Partial>, AppError> {
         use base64::Engine as _;
         self.frames.extend_from_slice(chunk);
@@ -403,7 +429,7 @@ impl Provider for AwsBedrock<'_> {
                 );
                 return Ok(out);
             };
-            if let Some(exception) = &frame.exception_type {
+            if let Some(exception) = frame.header(":exception-type") {
                 tracing::error!(
                     "DiscourseAi::Completions::Endpoints::AwsBedrock: {exception}: {parsed}"
                 );
@@ -419,7 +445,11 @@ impl Provider for AwsBedrock<'_> {
             raw.push_str(&text);
             raw.push('\n');
             let json: Value = serde_json::from_str(&text)?;
-            if let Some(p) = self.inner.process_streamed_json(&json)? {
+            let partial = match self.nova.as_mut() {
+                Some(nova) => nova.processor.process_streamed_message(&json),
+                None => self.inner.process_streamed_json(&json)?,
+            };
+            if let Some(p) = partial {
                 out.push(p);
             }
         }
@@ -427,62 +457,71 @@ impl Provider for AwsBedrock<'_> {
     }
 
     fn decode_chunk_finish(&mut self) -> Vec<Partial> {
+        if self.nova.is_some() {
+            return Vec::new();
+        }
         self.inner.decode_chunk_finish()
     }
 
     fn final_log_update(&self, log: &mut AuditLog) {
         if let Some(raw) = &self.raw_response {
-            log.raw_response_payload = raw.clone();
+            log.raw_response_payload = Some(raw.clone());
+        }
+        if let Some(nova) = &self.nova {
+            let set = |v: &Option<Value>| {
+                v.as_ref()
+                    .filter(|v| truthy(Some(v)))
+                    .map(|v| rb_to_i(Some(v)))
+            };
+            if let Some(t) = set(&nova.processor.input_tokens) {
+                log.request_tokens = Some(t);
+            }
+            if let Some(t) = set(&nova.processor.output_tokens) {
+                log.response_tokens = Some(t);
+            }
+            return;
         }
         self.inner.final_log_update(log);
     }
 
     fn stop_reason(&self) -> Option<String> {
+        if self.nova.is_some() {
+            return None;
+        }
         self.inner.stop_reason()
     }
 
     fn output_limit_reached(&self) -> bool {
-        self.inner.output_limit_reached()
+        self.nova.is_none() && self.inner.output_limit_reached()
     }
 
     fn reasoning_tokens(&self) -> Option<i64> {
+        if self.nova.is_some() {
+            return None;
+        }
         self.inner.reasoning_tokens()
     }
 
     fn thinking_config(&self) -> Option<&ThinkingConfig> {
-        self.inner.thinking_config()
+        match &self.nova {
+            Some(nova) => nova.thinking.as_ref(),
+            None => self.inner.thinking_config(),
+        }
+    }
+}
+
+/// AnthropicShared's `resolve_thinking_config` for a model that does not
+/// think Anthropic's way: disabled, or unsupported for an effort asked.
+fn nova_thinking(params: &Params) -> ThinkingConfig {
+    match ThinkingConfig::normalize_effort(params.get("thinking_effort").and_then(Value::as_str)) {
+        Some(effort) => ThinkingConfig::unsupported(Some(effort)),
+        None => ThinkingConfig::disabled(),
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    /// AWS's documented example (the sigv4 test suite's post-vanilla):
-    /// the same signature for the same request.
-    #[test]
-    fn signs_as_aws_documents() {
-        let now = chrono::DateTime::parse_from_rfc3339("2015-08-30T12:36:00Z")
-            .unwrap()
-            .with_timezone(&chrono::Utc);
-        let headers = sign(
-            "https://example.amazonaws.com/",
-            "",
-            "AKIDEXAMPLE",
-            "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
-            "us-east-1",
-            "service",
-            now,
-        );
-        let auth = &headers
-            .iter()
-            .find(|(k, _)| k == "authorization")
-            .unwrap()
-            .1;
-        assert!(auth.starts_with(
-            "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20150830/us-east-1/service/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature="
-        ));
-    }
 
     fn frame(payload: &[u8], headers: &[u8]) -> Vec<u8> {
         let total = (16 + headers.len() + payload.len()) as u32;
@@ -512,6 +551,7 @@ mod tests {
         let got = take_frames(&mut buf).unwrap();
         assert_eq!(got.len(), 1);
         assert_eq!(got[0].payload, b"{\"bytes\":\"e30=\"}");
+        assert_eq!(got[0].header(":event-type"), Some("chunk"));
         assert!(buf.is_empty());
     }
 }
