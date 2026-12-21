@@ -486,6 +486,9 @@ pub fn problem_checks(
     settings: &SiteSettings,
 ) -> Result<Vec<&'static crate::problem_checks::Check>, crate::AppError> {
     let mut out = Vec::new();
+    if ai::enabled(settings)? {
+        out.extend(ai::problem_checks::PROBLEM_CHECKS.iter());
+    }
     if captcha::enabled(settings)? {
         out.extend(captcha::PROBLEM_CHECKS.iter());
     }
@@ -505,6 +508,27 @@ pub fn problem_check(
         return Ok(Some(captcha::problem_check(settings, identifier)?));
     }
     Ok(None)
+}
+
+/// A plugin problem check's `targets`, for those with targets of their
+/// own; none otherwise.
+pub async fn problem_check_targets(
+    conn: &mut sqlx::PgConnection,
+    env: &crate::problem_checks::Env<'_>,
+    identifier: &str,
+) -> Result<Option<Vec<String>>, crate::AppError> {
+    ai::problem_checks::targets(conn, env, identifier).await
+}
+
+/// A plugin problem check's `call` that reads the database: the problem's
+/// details, if any; none for an identifier these checks do not know.
+pub async fn problem_check_call(
+    conn: &mut sqlx::PgConnection,
+    env: &crate::problem_checks::Env<'_>,
+    identifier: &str,
+    target: &str,
+) -> Result<Option<Option<crate::problem_checks::Problem>>, crate::AppError> {
+    ai::problem_checks::call(conn, env, identifier, target).await
 }
 
 /// `first_admin_bootstrap` callbacks, after the site's first admin is

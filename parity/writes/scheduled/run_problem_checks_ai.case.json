@@ -1,0 +1,13 @@
+{
+  "user": null,
+  "settings": {"discourse_ai_enabled": true},
+  "setup": [
+    "DELETE FROM problem_check_trackers",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, vision_llm_model_id, created_at, updated_at) VALUES (101, 'Alpha GPT', 'gpt-4o', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, NULL, now() - interval '1 day', now() - interval '1 day'), (104, 'Delegating GPT', 'gpt-4.1-mini', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, 101, now() - interval '1 day', now() - interval '1 day')",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_bot_enabled', 5, 't', now(), now()), ('ai_bot_enabled_llms', 8, '101', now(), now())",
+    "INSERT INTO problem_check_trackers (id, identifier, target, blips, last_run_at, next_run_at, last_success_at, last_problem_at, details, ignored_at) VALUES (9001, 'twitter_login', '__NULL__', 0, now() - interval '1 hour', now() + interval '23 hours', now() - interval '1 hour', NULL, '{}', NULL), (9002, 'ai_llm_status', '999', 0, now() - interval '1 hour', now() + interval '5 hours', now() - interval '1 hour', NULL, '{}', NULL)"
+  ],
+  "requests": [],
+  "enqueue": [["run_problem_checks", {}], ["cleanup_problem_check_trackers", {}]],
+  "run_jobs": ["run_problem_checks", "cleanup_problem_check_trackers"]
+}

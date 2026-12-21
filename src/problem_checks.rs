@@ -52,17 +52,17 @@ impl Check {
         }
     }
 
-    const fn every(mut self, seconds: i64) -> Check {
+    pub const fn every(mut self, seconds: i64) -> Check {
         self.perform_every = Some(seconds);
         self
     }
 
-    const fn inline(mut self) -> Check {
+    pub const fn inline(mut self) -> Check {
         self.inline = true;
         self
     }
 
-    const fn targeted(mut self) -> Check {
+    pub const fn targeted(mut self) -> Check {
         self.targeted = true;
         self
     }
@@ -133,7 +133,10 @@ pub const CHECKS: [Check; 35] = [
 
 /// `ProblemCheck[identifier]`
 pub fn find(identifier: &str) -> Option<&'static Check> {
-    CHECKS.iter().find(|c| c.identifier == identifier)
+    CHECKS
+        .iter()
+        .chain(crate::plugins::ai::problem_checks::PROBLEM_CHECKS.iter())
+        .find(|c| c.identifier == identifier)
 }
 
 /// `ProblemCheck.checks`: the enabled plugins' checks, then core's.
@@ -197,6 +200,9 @@ pub async fn targets(
             .into_iter()
             .map(str::to_string)
             .collect(),
+        id if let Some(found) = crate::plugins::problem_check_targets(conn, env, id).await? => {
+            found
+        }
         _ => vec![NO_TARGET.to_string()],
     })
 }
@@ -547,6 +553,11 @@ pub async fn call(
         "upcoming_change_stable_opted_out" => upcoming_change_opted_out(env, target),
         // InlineProblemCheck#call is no problem; they are never run.
         _ if check.inline => none,
+        id if let Some(found) =
+            crate::plugins::problem_check_call(conn, env, id, target).await? =>
+        {
+            Ok(found)
+        }
         id if let Some(found) = crate::plugins::problem_check(env.settings, id)? => {
             Ok(found.then(Problem::new))
         }
@@ -906,6 +917,19 @@ async fn record_problem(
         sound_the_alarm(conn, check, &t).await?;
     }
     Ok(())
+}
+
+/// `tracker.problem!(details:)` from application code, for a
+/// target's tracker (found or created): no next run, the details as
+/// given.
+pub async fn record_problem_now(
+    conn: &mut PgConnection,
+    check: &Check,
+    target: &str,
+    details: Map<String, Value>,
+) -> Result<(), AppError> {
+    let t = tracker(conn, check.identifier, target).await?;
+    record_problem(conn, check, t, None, details).await
 }
 
 /// How a run ended.

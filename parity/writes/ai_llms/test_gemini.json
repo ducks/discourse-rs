@@ -1,0 +1,541 @@
+{
+  "name": "test_gemini",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gemini-2.5-flash",
+          "provider": "google",
+          "url": "http://fixtures.localhost:8099/v1beta/models/gemini-2.5-flash",
+          "api_key": "AIza",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 100000,
+          "provider_params": {
+            "enable_thinking": true,
+            "thinking_tokens": 2048,
+            "service_tier": "flex"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gemini-3-pro-preview",
+          "provider": "google",
+          "url": "http://fixtures.localhost:8099/v1beta/models/gemini-3-pro-preview",
+          "api_key": "AIza",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 100000,
+          "max_output_tokens": 4000,
+          "provider_params": {
+            "thinking_level": "medium"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gemini-blocked",
+          "provider": "google",
+          "url": "http://fixtures.localhost:8099/v1beta/models/gemini-blocked",
+          "api_key": "AIza",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 100000
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "google/gemini-2.5-pro",
+          "provider": "google_vertex_ai",
+          "api_key": "ya29.token",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 100000,
+          "provider_params": {
+            "project_id": "my-project-1",
+            "region": "us-central1"
+          }
+        }
+      }
+    }
+  ],
+  "started_at": "2026-12-20T19:10:17.24987",
+  "transaction_started_at": "2026-12-20T19:10:16.307595",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": false,
+        "error": "API key not valid.",
+        "failed_mode": "non_streaming"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": true
+      }
+    }
+  ],
+  "changes": {
+    "ai_api_audit_logs": {
+      "inserted": [
+        {
+          "id": 1,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-20T19:10:17.35266",
+          "updated_at": "2026-12-20T19:10:17.382401",
+          "provider_id": 4,
+          "stop_reason": "STOP",
+          "feature_name": "llm_validator",
+          "duration_msecs": 29,
+          "estimated_cost": null,
+          "language_model": "gemini-2.5-flash",
+          "request_tokens": 12,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 27,
+          "completion_state": 1,
+          "reasoning_tokens": 20,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"generationConfig\":{\"thinkingConfig\":{\"thinkingBudget\":2048}},\"safetySettings\":[{\"category\":\"HARM_CATEGORY_HARASSMENT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_SEXUALLY_EXPLICIT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_HATE_SPEECH\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_DANGEROUS_CONTENT\",\"threshold\":\"BLOCK_NONE\"}],\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"How much is 1 + 1?\"}]}],\"systemInstruction\":{\"role\":\"system\",\"parts\":[{\"text\":\"You are a helpful bot\"}]},\"serviceTier\":\"flex\"}",
+          "raw_response_payload": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1 = 2\"}],\"role\":\"model\"},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7,\"thoughtsTokenCount\":20}}",
+          "time_to_first_token_msecs": 30
+        },
+        {
+          "id": 2,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-20T19:10:17.391409",
+          "updated_at": "2026-12-20T19:10:17.410026",
+          "provider_id": 4,
+          "stop_reason": "MAX_TOKENS",
+          "feature_name": "llm_validator",
+          "duration_msecs": 18,
+          "estimated_cost": null,
+          "language_model": "gemini-2.5-flash",
+          "request_tokens": 12,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 7,
+          "completion_state": 2,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"generationConfig\":{\"thinkingConfig\":{\"thinkingBudget\":2048}},\"safetySettings\":[{\"category\":\"HARM_CATEGORY_HARASSMENT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_SEXUALLY_EXPLICIT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_HATE_SPEECH\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_DANGEROUS_CONTENT\",\"threshold\":\"BLOCK_NONE\"}],\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"How much is 1 + 1?\"}]}],\"systemInstruction\":{\"role\":\"system\",\"parts\":[{\"text\":\"You are a helpful bot\"}]},\"serviceTier\":\"flex\"}",
+          "raw_response_payload": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1\"}],\"role\":\"model\"}}],\"usageMetadata\":{\"promptTokenCount\":12}}\r\n\r\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\" = 2\"}],\"role\":\"model\"},\"finishReason\":\"MAX_TOKENS\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7}}\r\n\r\n",
+          "time_to_first_token_msecs": 18
+        },
+        {
+          "id": 3,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-20T19:10:17.431599",
+          "updated_at": "2026-12-20T19:10:17.455171",
+          "provider_id": 4,
+          "stop_reason": "STOP",
+          "feature_name": "llm_validator",
+          "duration_msecs": 23,
+          "estimated_cost": null,
+          "language_model": "gemini-3-pro-preview",
+          "request_tokens": 12,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 27,
+          "completion_state": 1,
+          "reasoning_tokens": 20,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"generationConfig\":{\"maxOutputTokens\":4000},\"safetySettings\":[{\"category\":\"HARM_CATEGORY_HARASSMENT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_SEXUALLY_EXPLICIT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_HATE_SPEECH\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_DANGEROUS_CONTENT\",\"threshold\":\"BLOCK_NONE\"}],\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"How much is 1 + 1?\"}]}],\"systemInstruction\":{\"role\":\"system\",\"parts\":[{\"text\":\"You are a helpful bot\"}]}}",
+          "raw_response_payload": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1 = 2\"}],\"role\":\"model\"},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7,\"thoughtsTokenCount\":20}}",
+          "time_to_first_token_msecs": 23
+        },
+        {
+          "id": 4,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-20T19:10:17.466756",
+          "updated_at": "2026-12-20T19:10:17.495237",
+          "provider_id": 4,
+          "stop_reason": "MAX_TOKENS",
+          "feature_name": "llm_validator",
+          "duration_msecs": 28,
+          "estimated_cost": null,
+          "language_model": "gemini-3-pro-preview",
+          "request_tokens": 12,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 7,
+          "completion_state": 2,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"generationConfig\":{\"maxOutputTokens\":4000},\"safetySettings\":[{\"category\":\"HARM_CATEGORY_HARASSMENT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_SEXUALLY_EXPLICIT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_HATE_SPEECH\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_DANGEROUS_CONTENT\",\"threshold\":\"BLOCK_NONE\"}],\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"How much is 1 + 1?\"}]}],\"systemInstruction\":{\"role\":\"system\",\"parts\":[{\"text\":\"You are a helpful bot\"}]}}",
+          "raw_response_payload": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1\"}],\"role\":\"model\"}}],\"usageMetadata\":{\"promptTokenCount\":12}}\r\n\r\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\" = 2\"}],\"role\":\"model\"},\"finishReason\":\"MAX_TOKENS\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7}}\r\n\r\n",
+          "time_to_first_token_msecs": 28
+        },
+        {
+          "id": 5,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-20T19:10:17.522703",
+          "updated_at": "2026-12-20T19:10:17.541058",
+          "provider_id": 4,
+          "stop_reason": null,
+          "feature_name": "llm_validator",
+          "duration_msecs": 18,
+          "estimated_cost": null,
+          "language_model": "gemini-blocked",
+          "request_tokens": 37,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 0,
+          "completion_state": null,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"generationConfig\":{},\"safetySettings\":[{\"category\":\"HARM_CATEGORY_HARASSMENT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_SEXUALLY_EXPLICIT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_HATE_SPEECH\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_DANGEROUS_CONTENT\",\"threshold\":\"BLOCK_NONE\"}],\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"How much is 1 + 1?\"}]}],\"systemInstruction\":{\"role\":\"system\",\"parts\":[{\"text\":\"You are a helpful bot\"}]}}",
+          "raw_response_payload": "{\"error\":{\"code\":400,\"message\":\"API key not valid.\",\"status\":\"INVALID_ARGUMENT\"}}",
+          "time_to_first_token_msecs": null
+        },
+        {
+          "id": 6,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-20T19:10:17.569059",
+          "updated_at": "2026-12-20T19:10:17.58586",
+          "provider_id": 4,
+          "stop_reason": "STOP",
+          "feature_name": "llm_validator",
+          "duration_msecs": 16,
+          "estimated_cost": null,
+          "language_model": "google/gemini-2.5-pro",
+          "request_tokens": 12,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 27,
+          "completion_state": 1,
+          "reasoning_tokens": 20,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"generationConfig\":{},\"safetySettings\":[{\"category\":\"HARM_CATEGORY_HARASSMENT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_SEXUALLY_EXPLICIT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_HATE_SPEECH\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_DANGEROUS_CONTENT\",\"threshold\":\"BLOCK_NONE\"}],\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"How much is 1 + 1?\"}]}],\"systemInstruction\":{\"role\":\"system\",\"parts\":[{\"text\":\"You are a helpful bot\"}]}}",
+          "raw_response_payload": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1 = 2\"}],\"role\":\"model\"},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7,\"thoughtsTokenCount\":20}}",
+          "time_to_first_token_msecs": 17
+        },
+        {
+          "id": 7,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-20T19:10:17.597706",
+          "updated_at": "2026-12-20T19:10:17.621576",
+          "provider_id": 4,
+          "stop_reason": "MAX_TOKENS",
+          "feature_name": "llm_validator",
+          "duration_msecs": 23,
+          "estimated_cost": null,
+          "language_model": "google/gemini-2.5-pro",
+          "request_tokens": 12,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 7,
+          "completion_state": 2,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"generationConfig\":{},\"safetySettings\":[{\"category\":\"HARM_CATEGORY_HARASSMENT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_SEXUALLY_EXPLICIT\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_HATE_SPEECH\",\"threshold\":\"BLOCK_NONE\"},{\"category\":\"HARM_CATEGORY_DANGEROUS_CONTENT\",\"threshold\":\"BLOCK_NONE\"}],\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"How much is 1 + 1?\"}]}],\"systemInstruction\":{\"role\":\"system\",\"parts\":[{\"text\":\"You are a helpful bot\"}]}}",
+          "raw_response_payload": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1\"}],\"role\":\"model\"}}],\"usageMetadata\":{\"promptTokenCount\":12}}\r\n\r\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\" = 2\"}],\"role\":\"model\"},\"finishReason\":\"MAX_TOKENS\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7}}\r\n\r\n",
+          "time_to_first_token_msecs": 24
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "ai_api_request_stats": {
+      "inserted": [
+        {
+          "id": 1,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-20T19:10:17.35266",
+          "updated_at": "2026-12-20T19:10:17.385732",
+          "bucket_date": "2026-12-20T19:10:17.35266",
+          "provider_id": 4,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "gemini-2.5-flash",
+          "request_tokens": 12,
+          "response_tokens": 27,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 2,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-20T19:10:17.391409",
+          "updated_at": "2026-12-20T19:10:17.413358",
+          "bucket_date": "2026-12-20T19:10:17.391409",
+          "provider_id": 4,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "gemini-2.5-flash",
+          "request_tokens": 12,
+          "response_tokens": 7,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 3,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-20T19:10:17.431599",
+          "updated_at": "2026-12-20T19:10:17.459037",
+          "bucket_date": "2026-12-20T19:10:17.431599",
+          "provider_id": 4,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "gemini-3-pro-preview",
+          "request_tokens": 12,
+          "response_tokens": 27,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 4,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-20T19:10:17.466756",
+          "updated_at": "2026-12-20T19:10:17.50103",
+          "bucket_date": "2026-12-20T19:10:17.466756",
+          "provider_id": 4,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "gemini-3-pro-preview",
+          "request_tokens": 12,
+          "response_tokens": 7,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 5,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-20T19:10:17.522703",
+          "updated_at": "2026-12-20T19:10:17.547312",
+          "bucket_date": "2026-12-20T19:10:17.522703",
+          "provider_id": 4,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "gemini-blocked",
+          "request_tokens": 37,
+          "response_tokens": 0,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 6,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-20T19:10:17.569059",
+          "updated_at": "2026-12-20T19:10:17.58986",
+          "bucket_date": "2026-12-20T19:10:17.569059",
+          "provider_id": 4,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "google/gemini-2.5-pro",
+          "request_tokens": 12,
+          "response_tokens": 27,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 7,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-20T19:10:17.597706",
+          "updated_at": "2026-12-20T19:10:17.626039",
+          "bucket_date": "2026-12-20T19:10:17.597706",
+          "provider_id": 4,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "google/gemini-2.5-pro",
+          "request_tokens": 12,
+          "response_tokens": 7,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "qKq8Zu7D5cV92WZiHwxEQ7fTh9M=",
+            "created_at": "2026-12-20T19:10:16.623592",
+            "rotated_at": "2026-12-20T19:10:16.622676",
+            "updated_at": "2026-12-20T19:10:16.623592",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "qKq8Zu7D5cV92WZiHwxEQ7fTh9M=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-20T19:10:17.258225",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "qKq8Zu7D5cV92WZiHwxEQ7fTh9M=",
+            "created_at": "2026-12-20T19:10:16.623592",
+            "rotated_at": "2026-12-20T19:10:16.622676",
+            "updated_at": "2026-12-20T19:10:16.623592",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "qKq8Zu7D5cV92WZiHwxEQ7fTh9M=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "ai_api_audit_logs": 1,
+    "ai_api_request_stats": 1
+  },
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost"
+  },
+  "remote": {
+    "/v1beta/models/gemini-2.5-flash:generateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1 = 2\"}],\"role\":\"model\"},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7,\"thoughtsTokenCount\":20}}"
+    },
+    "/v1beta/models/gemini-2.5-flash:streamGenerateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/event-stream"
+      },
+      "body": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1\"}],\"role\":\"model\"}}],\"usageMetadata\":{\"promptTokenCount\":12}}\r\n\r\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\" = 2\"}],\"role\":\"model\"},\"finishReason\":\"MAX_TOKENS\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7}}\r\n\r\n"
+    },
+    "/v1beta/models/gemini-3-pro-preview:generateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1 = 2\"}],\"role\":\"model\"},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7,\"thoughtsTokenCount\":20}}"
+    },
+    "/v1beta/models/gemini-3-pro-preview:streamGenerateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/event-stream"
+      },
+      "body": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1\"}],\"role\":\"model\"}}],\"usageMetadata\":{\"promptTokenCount\":12}}\r\n\r\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\" = 2\"}],\"role\":\"model\"},\"finishReason\":\"MAX_TOKENS\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7}}\r\n\r\n"
+    },
+    "/v1beta/models/gemini-blocked:generateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"error\":{\"code\":400,\"message\":\"API key not valid.\",\"status\":\"INVALID_ARGUMENT\"}}"
+    },
+    "/vertex/v1/projects/my-project-1/locations/us-central1/publishers/google/models/gemini-2.5-pro:generateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1 = 2\"}],\"role\":\"model\"},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7,\"thoughtsTokenCount\":20}}"
+    },
+    "/vertex/v1/projects/my-project-1/locations/us-central1/publishers/google/models/gemini-2.5-pro:streamGenerateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/event-stream"
+      },
+      "body": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1\"}],\"role\":\"model\"}}],\"usageMetadata\":{\"promptTokenCount\":12}}\r\n\r\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\" = 2\"}],\"role\":\"model\"},\"finishReason\":\"MAX_TOKENS\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7}}\r\n\r\n"
+    }
+  },
+  "remote_hosts": {
+    "https://us-central1-aiplatform.googleapis.com": "/vertex"
+  },
+  "recorded_from": {
+    "case": "c13bbe0753f1a28143fc9260d3ad0d9007d82d6e17e14b290311d61893ea9d51",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

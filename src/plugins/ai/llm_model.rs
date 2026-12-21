@@ -5,9 +5,7 @@
 //!
 //! A model with a negative id is seeded (CDCK's hosted models): its
 //! provider, URL and key are hidden, it cannot be deleted, and only its
-//! quotas (and credits) change. Seeded models' credit allocations
-//! (LlmCreditAllocation, the hosted plan's daily credits) are refused for
-//! now: they are CDCK's billing, not a self-hosted site's.
+//! quotas and credits (super::credits) change.
 
 use std::collections::HashMap;
 use std::sync::LazyLock;
@@ -17,6 +15,7 @@ use serde_json::{Map, Value, json};
 use sqlx::PgConnection;
 
 use super::completions::{EndpointKind, TOKENIZER_NAMES, provider_names};
+use super::credits;
 use crate::config::RailsEnv;
 use crate::i18n::I18n;
 use crate::site_settings::SiteSettings;
@@ -645,6 +644,20 @@ impl<'a> Errors<'a> {
             None => super::t(self.i18n, &format!("errors.messages.{key}"), &[]),
         };
         self.add_message(attr, &message);
+    }
+
+    /// `errors.add(attr, key, count:)` on another model, its attribute's
+    /// human name given.
+    pub fn add_named(&mut self, human_name: &str, key: &str, count: Option<&str>) {
+        let message = match count {
+            Some(count) => super::t(
+                self.i18n,
+                &format!("errors.messages.{key}"),
+                &[("count", count)],
+            ),
+            None => super::t(self.i18n, &format!("errors.messages.{key}"), &[]),
+        };
+        self.messages.push(format!("{human_name} {message}"));
     }
 
     /// `errors.add(attr, message)` with a message of its own (`:base` has
@@ -1331,6 +1344,8 @@ pub struct SerializeContext<'a> {
     pub urls: &'a crate::url::Urls<'a>,
     /// `scope[:llm_usage]`: LlmEnumerator.global_usage.
     pub usage: &'a HashMap<i64, Vec<Value>>,
+    /// The credit associations an update left loaded.
+    pub credits: Option<&'a credits::Loaded>,
 }
 
 /// LlmModelSerializer (root `ai_llm` added by the caller).
@@ -1348,32 +1363,20 @@ pub async fn model_json(
     } else {
         model.resolved_api_key(conn).await?
     };
-    let allocation: bool = sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM llm_credit_allocations WHERE llm_model_id = $1)",
-    )
-    .bind(model.id)
-    .fetch_one(&mut *conn)
-    .await?;
-    if allocation {
-        return Err(Unsupported("LLM credit allocations (CDCK's hosted models)").into());
-    }
-    let costs: Vec<(i64, String, String)> = sqlx::query_as(
-        "SELECT id, feature_name, credits_per_token::text FROM llm_feature_credit_costs \
-         WHERE llm_model_id = $1 ORDER BY id",
-    )
-    .bind(model.id)
-    .fetch_all(&mut *conn)
-    .await?;
-    let costs: Vec<Value> = costs
-        .into_iter()
-        .map(|(id, feature_name, credits)| {
-            json!({
-                "id": id,
-                "feature_name": feature_name,
-                "credits_per_token": super::decimal_to_s(&credits),
-            })
-        })
-        .collect();
+    let loaded = cx.credits.cloned().unwrap_or_default();
+    let allocation = match loaded.allocation {
+        Some((a, _destroyed)) => Some(a),
+        None => credits::allocation(conn, model.id).await?,
+    };
+    let allocation = match allocation {
+        Some(a) => credits::allocation_json(conn, model.id, &a).await?,
+        None => Value::Null,
+    };
+    let costs = match loaded.costs {
+        Some(costs) => costs,
+        None => credits::costs(conn, model.id).await?,
+    };
+    let costs: Vec<Value> = costs.iter().map(credits::cost_json).collect();
     let mut quotas = Vec::new();
     for q in Quota::for_model(conn, model.id).await? {
         quotas.push(quota_json(conn, &q).await?);
@@ -1408,7 +1411,7 @@ pub async fn model_json(
         "llm_quotas": quotas,
         // `if: :include_credit_allocation?` is not an option AMS's has_one
         // and has_many take, so both keys are always there.
-        "llm_credit_allocation": null,
+        "llm_credit_allocation": allocation,
         "llm_feature_credit_costs": costs,
     }))
 }

@@ -1,0 +1,135 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost"
+  },
+  "remote": {
+    "/v1beta/models/gemini-2.5-flash:generateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1 = 2\"}],\"role\":\"model\"},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7,\"thoughtsTokenCount\":20}}"
+    },
+    "/v1beta/models/gemini-2.5-flash:streamGenerateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/event-stream"
+      },
+      "body": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1\"}],\"role\":\"model\"}}],\"usageMetadata\":{\"promptTokenCount\":12}}\r\n\r\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\" = 2\"}],\"role\":\"model\"},\"finishReason\":\"MAX_TOKENS\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7}}\r\n\r\n"
+    },
+    "/v1beta/models/gemini-3-pro-preview:generateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1 = 2\"}],\"role\":\"model\"},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7,\"thoughtsTokenCount\":20}}"
+    },
+    "/v1beta/models/gemini-3-pro-preview:streamGenerateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/event-stream"
+      },
+      "body": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1\"}],\"role\":\"model\"}}],\"usageMetadata\":{\"promptTokenCount\":12}}\r\n\r\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\" = 2\"}],\"role\":\"model\"},\"finishReason\":\"MAX_TOKENS\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7}}\r\n\r\n"
+    },
+    "/v1beta/models/gemini-blocked:generateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"error\":{\"code\":400,\"message\":\"API key not valid.\",\"status\":\"INVALID_ARGUMENT\"}}"
+    },
+    "/vertex/v1/projects/my-project-1/locations/us-central1/publishers/google/models/gemini-2.5-pro:generateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1 = 2\"}],\"role\":\"model\"},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7,\"thoughtsTokenCount\":20}}"
+    },
+    "/vertex/v1/projects/my-project-1/locations/us-central1/publishers/google/models/gemini-2.5-pro:streamGenerateContent": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/event-stream"
+      },
+      "body": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"1 + 1\"}],\"role\":\"model\"}}],\"usageMetadata\":{\"promptTokenCount\":12}}\r\n\r\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\" = 2\"}],\"role\":\"model\"},\"finishReason\":\"MAX_TOKENS\"}],\"usageMetadata\":{\"promptTokenCount\":12,\"candidatesTokenCount\":7}}\r\n\r\n"
+    }
+  },
+  "remote_hosts": {
+    "https://us-central1-aiplatform.googleapis.com": "/vertex"
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gemini-2.5-flash",
+          "provider": "google",
+          "url": "http://fixtures.localhost:8099/v1beta/models/gemini-2.5-flash",
+          "api_key": "AIza",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 100000,
+          "provider_params": {
+            "enable_thinking": true,
+            "thinking_tokens": 2048,
+            "service_tier": "flex"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gemini-3-pro-preview",
+          "provider": "google",
+          "url": "http://fixtures.localhost:8099/v1beta/models/gemini-3-pro-preview",
+          "api_key": "AIza",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 100000,
+          "max_output_tokens": 4000,
+          "provider_params": {
+            "thinking_level": "medium"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "gemini-blocked",
+          "provider": "google",
+          "url": "http://fixtures.localhost:8099/v1beta/models/gemini-blocked",
+          "api_key": "AIza",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 100000
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "google/gemini-2.5-pro",
+          "provider": "google_vertex_ai",
+          "api_key": "ya29.token",
+          "tokenizer": "DiscourseAi::Tokenizer::OpenAiTokenizer",
+          "max_prompt_tokens": 100000,
+          "provider_params": {
+            "project_id": "my-project-1",
+            "region": "us-central1"
+          }
+        }
+      }
+    }
+  ],
+  "ignore": [
+    "/changes/ai_api_audit_logs/inserted/*/duration_msecs",
+    "/changes/ai_api_audit_logs/inserted/*/time_to_first_token_msecs"
+  ]
+}

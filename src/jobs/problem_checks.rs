@@ -40,7 +40,10 @@ pub async fn run_problem_checks(state: &AppState) -> Result<(), AppError> {
     let settings =
         SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals).await?;
     let env = env(state, &settings);
-    for check in problem_checks::CHECKS.iter().filter(|c| c.scheduled()) {
+    for check in problem_checks::checks(&settings)?
+        .into_iter()
+        .filter(|c| c.scheduled())
+    {
         for target in problem_checks::targets(&mut tx, &env, check).await? {
             if target == NO_TARGET && check.targeted {
                 continue;
@@ -95,6 +98,17 @@ pub async fn run_problem_check(state: &AppState, args: &Value) -> Result<(), App
     let settings =
         SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals).await?;
     let env = env(state, &settings);
+    // `ProblemCheck[identifier]` knows a disabled plugin's checks not.
+    if !problem_checks::checks(&settings)?
+        .iter()
+        .any(|c| c.identifier == check.identifier)
+    {
+        tracing::warn!(
+            identifier,
+            "a scheduled admin dashboard problem check errored"
+        );
+        return Ok(());
+    }
     match problem_checks::run(&mut tx, &env, check, &target, Some(retry_count)).await {
         Ok(Ran::Done) => {}
         Ok(Ran::Retry) => {

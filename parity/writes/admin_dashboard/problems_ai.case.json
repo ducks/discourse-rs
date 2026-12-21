@@ -1,0 +1,13 @@
+{
+  "user": "admin",
+  "settings": {"discourse_ai_enabled": true},
+  "setup": [
+    "DELETE FROM problem_check_trackers",
+    "DELETE FROM admin_notices",
+    "INSERT INTO problem_check_trackers (id, identifier, target, blips, last_run_at, next_run_at, last_success_at, last_problem_at, details, ignored_at) VALUES (9001, 'ai_llm_status', '101', 1, now() - interval '10 minutes', now() + interval '6 hours', NULL, now() - interval '10 minutes', '{\"target\":101,\"model_name\":\"Alpha GPT\",\"failed_calls\":4,\"total_calls\":5,\"count\":6,\"base_path\":\"\"}', NULL), (9002, 'ai_llm_status', '102', 1, now() - interval '10 minutes', NULL, NULL, now() - interval '10 minutes', '{\"target\":102,\"model_name\":\"Beta GPT\",\"failed_calls\":5,\"total_calls\":5,\"count\":1}', NULL)",
+    "INSERT INTO admin_notices (subject, priority, identifier, details, created_at, updated_at) VALUES (0, 1, 'ai_llm_status', '{\"target\":\"101\",\"model_name\":\"Alpha GPT\",\"failed_calls\":4,\"total_calls\":5,\"count\":6,\"base_path\":\"\"}', now(), now()), (0, 1, 'ai_llm_status', '{\"target\":\"102\",\"model_name\":\"Beta GPT\",\"failed_calls\":5,\"total_calls\":5,\"count\":1}', now(), now()), (0, 1, 'ai_llm_vision_delegation', '{\"model_name\":\"Delegating GPT\",\"reason\":\"not_native\",\"url\":\"/admin/plugins/discourse-ai/ai-llms/104/edit\",\"model_id\":104,\"vision_llm_model_id\":102,\"base_path\":\"\",\"target\":\"104\"}', now(), now())"
+  ],
+  "requests": [
+    {"method": "POST", "path": "/admin/dashboard/problems.json"}
+  ]
+}

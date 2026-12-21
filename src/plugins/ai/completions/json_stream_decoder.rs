@@ -11,9 +11,15 @@ use serde_json::Value;
 static LINE: LazyLock<regex::Regex> =
     LazyLock::new(|| regex::Regex::new(r"data:\s*(\{.*\})\s*$").expect("LINE_REGEX"));
 
+/// `line_regex: /^\s*({.*})$/`: a stream of bare JSON lines (Ollama's,
+/// Cohere's).
+static JSON_LINE: LazyLock<regex::Regex> =
+    LazyLock::new(|| regex::Regex::new(r"^\s*(\{.*\})$").expect("json line"));
+
 #[derive(Default)]
 pub struct JsonStreamDecoder {
     buffer: String,
+    json_lines: bool,
 }
 
 /// A data line that was not JSON (`JSON::ParserError`), which Rails does
@@ -30,6 +36,18 @@ impl std::fmt::Display for ParseError {
 impl std::error::Error for ParseError {}
 
 impl JsonStreamDecoder {
+    /// `JsonStreamDecoder.new(line_regex: /^\s*({.*})$/)`
+    pub fn json_lines() -> JsonStreamDecoder {
+        JsonStreamDecoder {
+            buffer: String::new(),
+            json_lines: true,
+        }
+    }
+
+    fn regex(&self) -> &'static regex::Regex {
+        if self.json_lines { &JSON_LINE } else { &LINE }
+    }
+
     /// `<<`: the objects the chunk completes.
     pub fn push(&mut self, raw: &str) -> Result<Vec<Value>, ParseError> {
         self.buffer.push_str(raw);
@@ -56,12 +74,12 @@ impl JsonStreamDecoder {
         for line in &lines {
             // `.` stops at a newline, and `$` matches before it.
             let line = line.strip_suffix('\n').unwrap_or(line);
-            if let Some(m) = LINE.captures(line) {
+            if let Some(m) = self.regex().captures(line) {
                 out.push(parse(&m[1])?);
             }
         }
         if !crate::ruby::is_blank(&self.buffer)
-            && let Some(m) = LINE.captures(self.buffer.trim_end_matches('\n'))
+            && let Some(m) = self.regex().captures(self.buffer.trim_end_matches('\n'))
             && let Ok(v) = serde_json::from_str::<Value>(&m[1])
         {
             out.push(v);

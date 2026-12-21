@@ -1,0 +1,205 @@
+{
+  "name": "run_problem_check_ai_llm_status",
+  "user": null,
+  "requests": [],
+  "started_at": "2026-12-20T19:08:47.259151",
+  "transaction_started_at": "2026-12-20T19:08:46.517634",
+  "responses": [],
+  "changes": {
+    "admin_notices": {
+      "inserted": [
+        {
+          "id": 4,
+          "details": {
+            "count": 6,
+            "target": "101",
+            "base_path": "",
+            "model_name": "Alpha GPT",
+            "total_calls": 5,
+            "failed_calls": 4
+          },
+          "subject": 0,
+          "priority": 1,
+          "created_at": "2026-12-20T19:08:47.272669",
+          "identifier": "ai_llm_status",
+          "updated_at": "2026-12-20T19:08:47.272669"
+        },
+        {
+          "id": 5,
+          "details": {
+            "url": "/admin/plugins/discourse-ai/ai-llms/104/edit",
+            "reason": "not_native",
+            "target": "104",
+            "model_id": 104,
+            "base_path": "",
+            "model_name": "Delegating GPT",
+            "vision_llm_model_id": 102
+          },
+          "subject": 0,
+          "priority": 1,
+          "created_at": "2026-12-20T19:08:47.304488",
+          "identifier": "ai_llm_vision_delegation",
+          "updated_at": "2026-12-20T19:08:47.304488"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "problem_check_trackers": {
+      "inserted": [
+        {
+          "id": 74,
+          "blips": 0,
+          "target": "102",
+          "details": {},
+          "identifier": "ai_llm_status",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:47.278995",
+          "next_run_at": "2026-12-21T01:08:47.277092",
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:47.278995"
+        },
+        {
+          "id": 75,
+          "blips": 0,
+          "target": "103",
+          "details": {},
+          "identifier": "ai_llm_status",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:47.28558",
+          "next_run_at": "2026-12-21T01:08:47.283862",
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:47.28558"
+        },
+        {
+          "id": 76,
+          "blips": 0,
+          "target": "-200",
+          "details": {},
+          "identifier": "ai_llm_status",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:47.291876",
+          "next_run_at": "2026-12-21T01:08:47.289965",
+          "last_problem_at": null,
+          "last_success_at": "2026-12-20T19:08:47.291876"
+        },
+        {
+          "id": 78,
+          "blips": 1,
+          "target": "104",
+          "details": {
+            "url": "/admin/plugins/discourse-ai/ai-llms/104/edit",
+            "reason": "not_native",
+            "model_id": 104,
+            "base_path": "",
+            "model_name": "Delegating GPT",
+            "vision_llm_model_id": 102
+          },
+          "identifier": "ai_llm_vision_delegation",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:47.302025",
+          "next_run_at": "2026-12-21T01:08:47.300263",
+          "last_problem_at": "2026-12-20T19:08:47.302025",
+          "last_success_at": null
+        },
+        {
+          "id": 73,
+          "blips": 1,
+          "target": "101",
+          "details": {
+            "count": 6,
+            "target": 101,
+            "base_path": "",
+            "model_name": "Alpha GPT",
+            "total_calls": 5,
+            "failed_calls": 4
+          },
+          "identifier": "ai_llm_status",
+          "ignored_at": null,
+          "last_run_at": "2026-12-20T19:08:47.269991",
+          "next_run_at": "2026-12-21T01:08:47.267792",
+          "last_problem_at": "2026-12-20T19:08:47.269991",
+          "last_success_at": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "admin_notices": 4,
+    "problem_check_trackers": 73
+  },
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "DELETE FROM problem_check_trackers",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, vision_llm_model_id, created_at, updated_at) VALUES (101, 'Alpha GPT', 'gpt-4o', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, NULL, now() - interval '1 day', now() - interval '1 day'), (102, 'Idle GPT', 'gpt-4o-mini', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, NULL, now() - interval '1 day', now() - interval '1 day'), (103, 'Quiet GPT', 'gpt-4.1', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, NULL, now() - interval '1 day', now() - interval '1 day'), (104, 'Delegating GPT', 'gpt-4.1-mini', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/chat/completions', 'sk-test', '{}', FALSE, 102, now() - interval '1 day', now() - interval '1 day'), (-200, 'Seeded model', 'seeded', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 64000, 'https://seeded.test', 'seeded-key', '{}', FALSE, NULL, now() - interval '1 day', now() - interval '1 day')",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_bot_enabled', 5, 't', now(), now()), ('ai_bot_enabled_llms', 8, '101|103|-200', now(), now())",
+    "INSERT INTO ai_api_audit_logs (provider_id, raw_request_payload, raw_response_payload, response_status, response_tokens, llm_id, created_at, updated_at) VALUES (1, '{}', '{}', 200, 5, 101, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, 101, now() - interval '2 hours', now() - interval '2 hours'), (1, '{}', '', 502, NULL, 101, now() - interval '3 hours', now() - interval '3 hours'), (1, '{}', '', 429, NULL, 101, now() - interval '4 hours', now() - interval '4 hours'), (1, '{}', '', NULL, 0, 101, now() - interval '5 hours', now() - interval '5 hours'), (1, '{}', '', 500, NULL, 101, now() - interval '7 hours', now() - interval '7 hours'), (1, '{}', '', 500, NULL, 103, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, 103, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, -200, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, -200, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, -200, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, -200, now() - interval '1 hour', now() - interval '1 hour'), (1, '{}', '', 500, NULL, -200, now() - interval '1 hour', now() - interval '1 hour')"
+  ],
+  "enqueue": [
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "ai_llm_status",
+        "target": "101",
+        "retry_count": 2
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "ai_llm_status",
+        "target": "102",
+        "retry_count": 2
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "ai_llm_status",
+        "target": "103",
+        "retry_count": 2
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "ai_llm_status",
+        "target": "-200",
+        "retry_count": 2
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "ai_llm_status",
+        "target": "__NULL__"
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "ai_llm_vision_delegation",
+        "target": "104",
+        "retry_count": 2
+      }
+    ],
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "ai_llm_vision_delegation",
+        "target": "101"
+      }
+    ]
+  ],
+  "jobs_from_jobs": [],
+  "recorded_from": {
+    "case": "79e644c732214612ad80dff666b8fe8463b2276599064846e2f7846137f402b6",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

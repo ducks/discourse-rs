@@ -4359,26 +4359,45 @@ route table has been made, so this list may be short.
     test_anthropic, test_token_counts, test_failures, default_model,
     default_model_invalid, llm_dependency) against provider stubs on the
     fixtures server (a page's `streamed` answer). The rest is 202a3
-202a3. `feat/ai-provider-endpoints-rest` M: what 202a2 left: seeded
-    models' credit admin (LlmCreditAllocationSerializer and
-    LlmFeatureCreditCostSerializer in LlmModelSerializer, the update's
-    handle_credit_allocation_update and
-    handle_feature_credit_costs_update, refused in llm_model.rs and
-    routes/ai_llms.rs); ProblemCheck::AiLlmStatus (its fast track after
-    five failures in a row is refused in endpoints/base.rs); the Groq
-    model's OpenAiCompatible dialect and the other providers' endpoints
-    (Gemini, Bedrock, Vertex, Cohere, Mistral, Ollama, vLLM,
-    OpenRouter, SambaNova, Hugging Face, OpenAI's Responses API, DNS SRV
-    URLs); the Gemini, Llama 3, Mistral and Qwen tokenizers (9 to 33 MB
-    vocabularies, not vendored); cancel managers (a deadline drops the
-    request, so a cancelled call with output leaves no audit log);
+202a3. `feat/ai-provider-endpoints-rest` M: seeded models' credit admin
+    (LlmCreditAllocationSerializer and LlmFeatureCreditCostSerializer in
+    LlmModelSerializer, the update's handle_credit_allocation_update and
+    handle_feature_credit_costs_update, src/plugins/ai/credits.rs);
+    discourse-ai's problem checks (AiLlmStatus with its fast track after
+    five failures in a row, AiLlmVisionDelegation, AiSpamScanErrors as an
+    inline check; AiImageCaptionAgent and AiAskAiExternalSource answer
+    while their features are off and are refused past that, as they read
+    agents and AI tools: 202b); cancel managers (a deadline keeps what
+    streamed and its audit log); the Groq model's OpenAiCompatible
+    dialect and the Gemini, Vertex AI (the model's key or the metadata
+    server's token), Bedrock (InvokeModel for Claude, SigV4, AWS event
+    stream), Cohere, Mistral, Ollama, vLLM, OpenRouter, SambaNova and
+    Hugging Face endpoints with the Gemini, Command, Ollama, Mistral and
+    Vllm dialects, for text prompts, whole and streamed. Measured:
+    parity/writes/ai_llms (credits, test_gemini, test_bedrock,
+    test_open_ai_compatible, test_ollama_cohere),
+    scheduled/run_problem_check_ai_llm_status, run_problem_checks_ai and
+    admin_dashboard/problems_ai. The rest is 202a4
+202a4. `feat/ai-provider-endpoints-more` M: what 202a3 left: OpenAI's
+    Responses API (the OpenAiResponses dialect, endpoint and message
+    processor, refused in completions/mod.rs); DNS SRV URLs (`srv://`,
+    DnsSrv, refused in endpoints/open_ai.rs); the Bedrock Converse API
+    (aws_bedrock_converse: the Converse dialect and processor) and
+    Bedrock's Nova models (the Nova dialect and NovaMessageProcessor,
+    refused in endpoints/aws_bedrock.rs) and role credentials (role_arn,
+    STS AssumeRole); Gemini's Interactions API (gemini_interactions);
+    Ollama over https (Rails speaks plain HTTP to any Ollama URL); the
+    Gemini, Llama 3, Mistral and Qwen tokenizers (9 to 33 MB
+    vocabularies, not vendored: a model set to one is refused, naming
+    it; with OpenAI's or Claude's tokenizer it works with any provider);
     structured output, tools in the dialects (XmlTools, native tools,
-    the XML tool processor and tag stripper) and partial tool calls,
-    with the features that send them (202b); the validators that need
-    agents, embeddings or image captions (AskAiFollowUpAgentValidator,
-    DiscordSearchAgentValidator, ImageCaptionAgentValidator,
-    ImageCaptionEnabledValidator, EmbeddingsModuleValidator,
-    EmbeddingDefsValidator, EmbeddingsDependencyValidator)
+    the XML tool processor and tag stripper), Gemini's grounding, thought
+    summaries and partial tool calls, with the features that send them
+    (202b); the validators that need agents, embeddings or image
+    captions (AskAiFollowUpAgentValidator, DiscordSearchAgentValidator,
+    ImageCaptionAgentValidator, ImageCaptionEnabledValidator,
+    EmbeddingsModuleValidator, EmbeddingDefsValidator,
+    EmbeddingsDependencyValidator)
 202b. `feat/ai-agents` L: the agents admin (AiAgentsController, tools,
     the agent validations, with them moving a deleted model's agents to
     the site default), the AI bot's PM conversations and its tools

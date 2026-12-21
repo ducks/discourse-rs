@@ -13,9 +13,11 @@
 
 pub mod audit_log;
 pub mod completions;
+pub mod credits;
 pub mod deletion;
 pub mod llm_model;
 pub mod llm_validator;
+pub mod problem_checks;
 pub mod quotas;
 pub mod setting_validators;
 pub mod staff_log;

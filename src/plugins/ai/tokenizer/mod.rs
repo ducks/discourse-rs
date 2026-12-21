@@ -26,9 +26,21 @@ impl Tokenizer {
             "DiscourseAi::Tokenizer::OpenAiTokenizer"
             | "DiscourseAi::Tokenizer::OpenAiO200kTokenizer" => Ok(Tokenizer::OpenAi),
             "DiscourseAi::Tokenizer::AnthropicTokenizer" => Ok(Tokenizer::Anthropic),
-            _ => Err(Unsupported(
-                "the Gemini, Llama 3, Mistral and Qwen tokenizers (not vendored)",
+            // Their vocabularies are 9 to 33 MB each and not vendored; a model
+            // set to OpenAI's or Claude's tokenizer works with any provider.
+            "DiscourseAi::Tokenizer::GeminiTokenizer" => Err(Unsupported(
+                "the GeminiTokenizer (its vocabulary is not vendored; set the model to OpenAI's or Claude's tokenizer)",
             )),
+            "DiscourseAi::Tokenizer::Llama3Tokenizer" => Err(Unsupported(
+                "the Llama3Tokenizer (its vocabulary is not vendored; set the model to OpenAI's or Claude's tokenizer)",
+            )),
+            "DiscourseAi::Tokenizer::MistralTokenizer" => Err(Unsupported(
+                "the MistralTokenizer (its vocabulary is not vendored; set the model to OpenAI's or Claude's tokenizer)",
+            )),
+            "DiscourseAi::Tokenizer::QwenTokenizer" => Err(Unsupported(
+                "the QwenTokenizer (its vocabulary is not vendored; set the model to OpenAI's or Claude's tokenizer)",
+            )),
+            _ => Err(Unsupported("a tokenizer class the gem does not have")),
         }
     }
 
