@@ -179,7 +179,11 @@ mod tests {
             object_storage_endpoints: Vec::new(),
             ai_tokenizers_dir: "ai-tokenizers".into(),
             dns_srv_records: Vec::new(),
-            aws_environment_credentials: None,
+            // The instance metadata service is never asked in tests.
+            aws_environment: crate::plugins::ai::aws::AwsEnvironment::from_vars([(
+                "AWS_EC2_METADATA_DISABLED",
+                "true",
+            )]),
             globals: GlobalSettings::from_vars(globals.iter().copied()),
         }
     }

@@ -239,7 +239,11 @@ pub fn config(env: RailsEnv, globals: &[(&str, &str)]) -> Config {
         // The tiny vocabulary fixture, whatever a checkout has fetched.
         ai_tokenizers_dir: "tests/fixtures/ai-tokenizers".into(),
         dns_srv_records: Vec::new(),
-        aws_environment_credentials: None,
+        // The instance metadata service is never asked in tests.
+        aws_environment: discourse_rs::plugins::ai::aws::AwsEnvironment::from_vars([(
+            "AWS_EC2_METADATA_DISABLED",
+            "true",
+        )]),
         globals: GlobalSettings::from_vars(globals.iter().copied()),
     }
 }

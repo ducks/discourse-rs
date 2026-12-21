@@ -4404,10 +4404,36 @@ route table has been made, so this list may be short.
     DiscordSearchAgentValidator, ImageCaptionAgentValidator,
     ImageCaptionEnabledValidator, EmbeddingsModuleValidator,
     EmbeddingDefsValidator, EmbeddingsDependencyValidator)
-202a5. `feat/ai-aws-credentials` S: the AWS SDK's other credential
-    providers, which a Bedrock role or a keyless Converse model reaches
-    after the environment's: the shared credentials file, web identity,
-    ECS and the EC2 instance metadata service (refused now, naming them)
+202a5. `feat/ai-aws-credentials` S: the rest of the AWS SDK's default
+    credential chain (aws-sdk-core 3.269.0's CredentialProviderChain),
+    which a Bedrock role's STS client and a keyless Converse model reach
+    after the environment's, in the SDK's order and with its errors: web
+    identity (AWS_ROLE_ARN with AWS_WEB_IDENTITY_TOKEN_FILE, or a config
+    profile's; STS AssumeRoleWithWebIdentity, unsigned), a shared config
+    profile's role (source_profile chains, credential_source), the shared
+    credentials and config files' static keys (AWS_SHARED_CREDENTIALS_FILE,
+    AWS_CONFIG_FILE, AWS_PROFILE, AWS_DEFAULT_PROFILE,
+    AWS_SDK_CONFIG_OPT_OUT; the SDK's INI parser), credential_process,
+    ECS container credentials (the relative and full URIs, the
+    authorization token and token file, the loopback/ECS/EKS host check)
+    and the EC2 instance metadata service (IMDSv2 token, IMDSv1 fallback
+    and AWS_EC2_METADATA_V1_DISABLED, the endpoint and mode variables,
+    the chain's one second timeouts, keeping the last credentials through
+    an outage; AWS_EC2_METADATA_DISABLED); STS calls retried as the SDK's
+    legacy mode retries them; the chain's provider kept and refreshed five
+    minutes before expiry; no credentials at all raised as the signer's
+    MissingCredentialsError, as Rails raises it. Measured:
+    parity/writes/ai_llms (test_bedrock_role_ecs,
+    test_bedrock_role_imds); tests/ai_aws_credentials.rs. The rest is
+    202a6
+202a6. `feat/ai-aws-credentials-rest` S: what 202a5 left of the chain:
+    IAM Identity Center (SSO) profiles (sso_account_id, sso_role_name,
+    sso_session: the SSO token cache, SSO OIDC's token refresh and SSO's
+    GetRoleCredentials) and `aws login` sessions (login_session), refused
+    now, naming them; the SDK's background refresh ten minutes before an
+    assumed role's expiry (here only the synchronous one at five);
+    AWS_STS_REGIONAL_ENDPOINTS / sts_regional_endpoints = legacy (the
+    global STS endpoint; here always the region's)
 202b. `feat/ai-agents` L: the agents admin (AiAgentsController, tools,
     the agent validations, with them moving a deleted model's agents to
     the site default), the AI bot's PM conversations and its tools

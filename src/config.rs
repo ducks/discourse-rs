@@ -64,10 +64,11 @@ pub struct Config {
     /// DNS SRV records answered without asking a resolver: (name,
     /// records), so tests can stand in for DNS. Empty outside tests.
     pub dns_srv_records: Vec<(String, Vec<crate::plugins::ai::dns_srv::SrvRecord>)>,
-    /// The AWS SDK's credentials from the environment (AWS_ACCESS_KEY_ID,
-    /// AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN): what signs the STS call
-    /// of a Bedrock model set to assume a role.
-    pub aws_environment_credentials: Option<crate::plugins::ai::aws::Credentials>,
+    /// The environment the AWS SDK's default credential chain reads (its
+    /// AWS_ and AMAZON_ variables and HOME): what signs the STS call of a
+    /// Bedrock model set to assume a role, and a keyless Converse model's
+    /// requests (plugins::ai::aws_credentials).
+    pub aws_environment: crate::plugins::ai::aws::AwsEnvironment,
 }
 
 /// A site's part of the Config (RailsMultisite's connection spec).
@@ -301,7 +302,9 @@ impl Config {
                 .unwrap_or("ai-tokenizers")
                 .into(),
             dns_srv_records: Vec::new(),
-            aws_environment_credentials: crate::plugins::ai::aws::Credentials::from_env(var),
+            aws_environment: crate::plugins::ai::aws::AwsEnvironment::from_vars(
+                vars.iter().map(|(k, v)| (k.as_str(), v.as_str())),
+            ),
         })
     }
 }

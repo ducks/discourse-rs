@@ -1,0 +1,254 @@
+{
+  "name": "test_bedrock_role_imds",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-llms/test.json",
+      "params": {
+        "ai_llm": {
+          "name": "claude-sonnet-4-5",
+          "provider": "aws_bedrock",
+          "api_key": "unused",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "max_prompt_tokens": 200000,
+          "max_output_tokens": 4000,
+          "provider_params": {
+            "role_arn": "arn:aws:iam::123456789012:role/bedrock",
+            "region": "us-east-1"
+          }
+        }
+      }
+    }
+  ],
+  "started_at": "2026-12-21T18:01:19.007071",
+  "transaction_started_at": "2026-12-21T18:01:18.129374",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": true
+      }
+    }
+  ],
+  "changes": {
+    "ai_api_audit_logs": {
+      "inserted": [
+        {
+          "id": 1,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-21T18:01:19.023461",
+          "updated_at": "2026-12-21T18:01:19.060654",
+          "provider_id": 2,
+          "stop_reason": "end_turn",
+          "feature_name": "llm_validator",
+          "duration_msecs": 37,
+          "estimated_cost": null,
+          "language_model": "claude-sonnet-4-5",
+          "request_tokens": 19,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 9,
+          "completion_state": 1,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"anthropic_version\":\"bedrock-2023-05-31\",\"max_tokens\":4000,\"messages\":[{\"role\":\"user\",\"content\":\"How much is 1 + 1?\"}],\"system\":\"You are a helpful bot\"}",
+          "raw_response_payload": "{\"id\":\"msg_1\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-sonnet-4-5-20250929\",\"content\":[{\"type\":\"text\",\"text\":\"1 + 1 = 2\"}],\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"usage\":{\"input_tokens\":19,\"output_tokens\":9}}",
+          "time_to_first_token_msecs": 37
+        },
+        {
+          "id": 2,
+          "llm_id": null,
+          "post_id": null,
+          "user_id": -1,
+          "topic_id": null,
+          "created_at": "2026-12-21T18:01:19.071283",
+          "updated_at": "2026-12-21T18:01:19.086577",
+          "provider_id": 2,
+          "stop_reason": "end_turn",
+          "feature_name": "llm_validator",
+          "duration_msecs": 15,
+          "estimated_cost": null,
+          "language_model": "claude-sonnet-4-5",
+          "request_tokens": 19,
+          "feature_context": null,
+          "response_status": 200,
+          "response_tokens": 9,
+          "completion_state": 1,
+          "reasoning_tokens": null,
+          "request_attempts": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "raw_request_payload": "{\"anthropic_version\":\"bedrock-2023-05-31\",\"max_tokens\":4000,\"messages\":[{\"role\":\"user\",\"content\":\"How much is 1 + 1?\"}],\"system\":\"You are a helpful bot\"}",
+          "raw_response_payload": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_b\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-sonnet-4-5-20250929\",\"content\":[],\"usage\":{\"input_tokens\":19,\"output_tokens\":1}}}\n{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1 + 1\"}}\n{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" = 2\"}}\n{\"type\":\"content_block_stop\",\"index\":0}\n{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":9}}\n{\"type\":\"message_stop\",\"amazon-bedrock-invocationMetrics\":{\"inputTokenCount\":19,\"outputTokenCount\":9,\"invocationLatency\":400,\"firstByteLatency\":200}}\n",
+          "time_to_first_token_msecs": 15
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "ai_api_request_stats": {
+      "inserted": [
+        {
+          "id": 1,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-21T18:01:19.023461",
+          "updated_at": "2026-12-21T18:01:19.064511",
+          "bucket_date": "2026-12-21T18:01:19.023461",
+          "provider_id": 2,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "claude-sonnet-4-5",
+          "request_tokens": 19,
+          "response_tokens": 9,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        {
+          "id": 2,
+          "llm_id": null,
+          "user_id": -1,
+          "rolled_up": false,
+          "created_at": "2026-12-21T18:01:19.071283",
+          "updated_at": "2026-12-21T18:01:19.090539",
+          "bucket_date": "2026-12-21T18:01:19.071283",
+          "provider_id": 2,
+          "usage_count": 1,
+          "feature_name": "llm_validator",
+          "estimated_cost": null,
+          "language_model": "claude-sonnet-4-5",
+          "request_tokens": 19,
+          "response_tokens": 9,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "YfjKTcaAPf1PKL7D3TjI6M5onqY=",
+            "created_at": "2026-12-21T18:01:18.476355",
+            "rotated_at": "2026-12-21T18:01:18.475191",
+            "updated_at": "2026-12-21T18:01:18.476355",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "YfjKTcaAPf1PKL7D3TjI6M5onqY=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-21T18:01:19.014977",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "YfjKTcaAPf1PKL7D3TjI6M5onqY=",
+            "created_at": "2026-12-21T18:01:18.476355",
+            "rotated_at": "2026-12-21T18:01:18.475191",
+            "updated_at": "2026-12-21T18:01:18.476355",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "YfjKTcaAPf1PKL7D3TjI6M5onqY=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "ai_api_audit_logs": 1,
+    "ai_api_request_stats": 1
+  },
+  "settings": {
+    "discourse_ai_enabled": true,
+    "allowed_internal_hosts": "fixtures.localhost"
+  },
+  "remote": {
+    "/bedrock/model/anthropic.claude-sonnet-4-5-20250929-v1:0/invoke": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"id\":\"msg_1\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-sonnet-4-5-20250929\",\"content\":[{\"type\":\"text\",\"text\":\"1 + 1 = 2\"}],\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"usage\":{\"input_tokens\":19,\"output_tokens\":9}}"
+    },
+    "/bedrock/model/anthropic.claude-sonnet-4-5-20250929-v1:0/invoke-with-response-stream": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/vnd.amazon.eventstream"
+      },
+      "body": {
+        "fixture": "bedrock_claude_stream.bin"
+      }
+    },
+    "/sts": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/xml"
+      },
+      "body": "<AssumeRoleResponse xmlns=\"https://sts.amazonaws.com/doc/2011-06-15/\"><AssumeRoleResult><AssumedRoleUser><AssumedRoleId>AROAEXAMPLE:discourse</AssumedRoleId><Arn>arn:aws:sts::123456789012:assumed-role/bedrock/discourse</Arn></AssumedRoleUser><Credentials><AccessKeyId>ASIAEXAMPLE</AccessKeyId><SecretAccessKey>role-secret</SecretAccessKey><SessionToken>role-session-token</SessionToken><Expiration>2099-01-01T00:00:00Z</Expiration></Credentials></AssumeRoleResult><ResponseMetadata><RequestId>req-1</RequestId></ResponseMetadata></AssumeRoleResponse>"
+    },
+    "/sts/": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/xml"
+      },
+      "body": "<AssumeRoleResponse xmlns=\"https://sts.amazonaws.com/doc/2011-06-15/\"><AssumeRoleResult><AssumedRoleUser><AssumedRoleId>AROAEXAMPLE:discourse</AssumedRoleId><Arn>arn:aws:sts::123456789012:assumed-role/bedrock/discourse</Arn></AssumedRoleUser><Credentials><AccessKeyId>ASIAEXAMPLE</AccessKeyId><SecretAccessKey>role-secret</SecretAccessKey><SessionToken>role-session-token</SessionToken><Expiration>2099-01-01T00:00:00Z</Expiration></Credentials></AssumeRoleResult><ResponseMetadata><RequestId>req-1</RequestId></ResponseMetadata></AssumeRoleResponse>"
+    },
+    "/latest/api/token": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/plain",
+        "x-aws-ec2-metadata-token-ttl-seconds": "21600"
+      },
+      "body": "imds-session-token"
+    },
+    "/latest/meta-data/iam/security-credentials/": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "body": "bedrock-instance\n"
+    },
+    "/latest/meta-data/iam/security-credentials/bedrock-instance": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "body": "{\"Code\":\"Success\",\"LastUpdated\":\"2026-12-21T00:00:00Z\",\"Type\":\"AWS-HMAC\",\"AccessKeyId\":\"ASIAINSTANCEEXAMPLE\",\"SecretAccessKey\":\"instance-secret\",\"Token\":\"instance-session-token\",\"Expiration\":\"2099-01-01T00:00:00Z\"}"
+    }
+  },
+  "env": {
+    "AWS_EC2_METADATA_DISABLED": "false",
+    "AWS_EC2_METADATA_SERVICE_ENDPOINT": "http://127.0.0.1:8099"
+  },
+  "remote_hosts": {
+    "https://bedrock-runtime.us-east-1.amazonaws.com": "/bedrock",
+    "https://sts.us-east-1.amazonaws.com": "/sts"
+  },
+  "recorded_from": {
+    "case": "0ed11e1a9fcc51064136103d2dc513937d7468c472c538885fef88ecdfe2f01b",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}
