@@ -4522,8 +4522,9 @@ route table has been made, so this list may be short.
     tool_runner/ directory). The port has no JavaScript engine: embed one
     (V8 through rusty_v8, QuickJS, Boa), reuse the WASM plugin host
     (spike/wasm-host), or something else. AiToolsController#test and #run
-    and invoking a custom tool from the bot (202b5) wait on it.
-    The rest is 202b2..202b7
+    and invoking a custom tool from the bot wait on it, as 202b8, which
+    goes last so nothing else waits on the choice.
+    The rest is 202b2..202b8
 202b2. `feat/ai-agents-rest` M: what 202b left of the agents and tools
     admin: AgentExporter and AgentImporter (export, import with its
     conflicts, custom tools and MCP server names), create_user and bot
@@ -4558,8 +4559,8 @@ route table has been made, so this list may be short.
     ReplyLock, the create_ai_reply job, ConversationTitler,
     ConversationRoute, EntryPoint (the bot users, the modifiers),
     ConversationsController, BotController, shared conversations,
-    stream_reply (ResponseHttpStreamer, StreamReplyCustomToolsSession),
-    custom tools invoked (after 202b's open question)
+    stream_reply (ResponseHttpStreamer, StreamReplyCustomToolsSession);
+    a custom tool called here is refused, naming 202b8
 202b6. `feat/ai-bot-tools` L: the built-in tools' `invoke`, one branch
     per family when started: forum reading and search (Search, Read,
     ReadPost, ListCategories, ...), moderation and admin (CloseTopic,
@@ -4570,6 +4571,12 @@ route table has been made, so this list may be short.
     (ReviewableAiToolAction, resume_ai_tool_approval, chat approvals)
 202b7. `feat/ai-bot-chat` M: the bot in chat (create_ai_chat_reply,
     ChatStreamer, mentions and DMs) and the Discord bot
+202b8. `feat/ai-custom-tools-runtime` L: running custom AI tools, done
+    last in the discourse-ai port (after 202f): the JavaScript engine
+    202b's open question picks, Agents::ToolRunner's preamble, host APIs
+    (http, llm, index, upload, chain, discourse, secrets), timeouts and
+    memory limits, AiToolsController#test and #run, and the bot (202b5,
+    202b7) and stream_reply calling custom tools
 202c. `feat/ai-summaries` M: topic and chat summaries and gists
 202d. `feat/ai-helper` M: the composer's AI helper, and the
     discourse-ai side of review queue assessments the core port
