@@ -11,14 +11,15 @@
 //!    config file (`Aws::AssumeRoleWebIdentityCredentials`,
 //!    assume_role_web_identity_credentials.rb: STS's unsigned
 //!    AssumeRoleWithWebIdentity),
-//! 3. IAM Identity Center (SSO): refused when the profile has it,
+//! 3. IAM Identity Center (SSO): the profile's `sso_account_id` or
+//!    `sso_role_name` (`Aws::SSOCredentials`, aws_sso.rs),
 //! 4. the profile's role (`role_arn` with `source_profile` or
 //!    `credential_source`, `SharedConfig#assume_role_credentials_from_config`
 //!    in shared_config.rb, source profiles chained),
 //! 5. the profile's static keys (`Aws::SharedCredentials`,
 //!    shared_credentials.rb),
-//! 6. `aws login` sessions (`login_session`): refused when the profile has
-//!    one,
+//! 6. `aws login` sessions: the profile's `login_session`
+//!    (`Aws::LoginCredentials`, aws_login.rs),
 //! 7. the profile's `credential_process` (`Aws::ProcessCredentials`,
 //!    process_credentials.rb),
 //! 8. ECS container credentials when AWS_CONTAINER_CREDENTIALS_RELATIVE_URI
@@ -32,30 +33,40 @@
 //! the files are aws_shared_config.rs's. A provider is taken when it has
 //! credentials (`set?`); the errors the SDK raises while building one (a
 //! missing web identity token file, an STS error, a profile that names a
-//! missing source profile, a bad credential process) are raised here too,
-//! and no provider at all leaves the client without credentials, which
-//! its signer refuses (`Aws::Errors::MissingCredentialsError`).
+//! missing source profile, a bad credential process, an expired SSO
+//! token) are raised here too, and no provider at all leaves the client
+//! without credentials, which its signer refuses
+//! (`Aws::Errors::MissingCredentialsError`).
 //!
 //! Rails builds a client, and so a chain, for each request (for each
 //! LlmModel instance with a role). Here the provider the chain settles on
 //! is kept per environment and region and refreshes itself as the SDK's
-//! object does (`Aws::RefreshingCredentials`, refreshing_credentials.rb:
-//! five minutes before an expiration, every time when there is none), so
-//! the instance metadata service and STS are not asked on every request;
-//! a kept provider left without credentials is dropped and the chain
-//! resolved again, as Rails' next client would.
+//! object does (`Aws::RefreshingCredentials`, refreshing_credentials.rb):
+//! five minutes before an expiration (every time when there is none) the
+//! caller waits for the refresh; ten minutes before, a provider that
+//! refreshes in the background (web identity, an assumed role, SSO, aws
+//! login) hands out what it has while one refresh runs on its own task.
+//! So the instance metadata service and STS are not asked on every
+//! request; a kept provider left without credentials is dropped and the
+//! chain resolved again, as Rails' next client would.
 
 use std::collections::{HashMap, HashSet};
 use std::hash::{Hash, Hasher};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, LazyLock, Mutex};
 use std::time::{Duration, Instant};
 
 use serde_json::Value;
 
-use super::aws::{AwsEnvironment, Credentials, REFRESH_BEFORE, sts_call, sts_credentials};
+use super::aws::{
+    AwsEnvironment, Credentials, REFRESH_BEFORE, REFRESH_IN_BACKGROUND_BEFORE, near_expiration,
+    sts_call, sts_credentials,
+};
+use super::aws_login::{Login, login_from_profile};
 use super::aws_shared_config::{SharedConfig, shared_config, string};
+use super::aws_sso::{Sso, sso_from_profile};
+use crate::AppError;
 use crate::config::Config;
-use crate::{AppError, Unsupported};
 
 /// `CORE_GEM_VERSION`, in the metadata service's User-Agent.
 const CORE_GEM_VERSION: &str = "3.269.0";
@@ -64,7 +75,7 @@ const METADATA_TOKEN_PATH: &str = "/latest/api/token";
 const TOKEN_TTL: u64 = 21_600;
 
 /// An error the SDK raises, by its class.
-fn raised(class: &str, message: &str) -> AppError {
+pub(super) fn raised(class: &str, message: &str) -> AppError {
     AppError::from(std::io::Error::other(format!("{class}: {message}")))
 }
 
@@ -118,21 +129,7 @@ fn warn_expired_credentials() {
 /// name when none is given.
 fn session_name() -> String {
     use base64::Engine;
-    use rand::RngCore;
-    let mut b = [0u8; 16];
-    rand::thread_rng().fill_bytes(&mut b);
-    b[6] = (b[6] & 0x0f) | 0x40;
-    b[8] = (b[8] & 0x3f) | 0x80;
-    let h: String = b.iter().map(|x| format!("{x:02x}")).collect();
-    let uuid = format!(
-        "{}-{}-{}-{}-{}",
-        &h[0..8],
-        &h[8..12],
-        &h[12..16],
-        &h[16..20],
-        &h[20..32]
-    );
-    base64::engine::general_purpose::STANDARD.encode(uuid)
+    base64::engine::general_purpose::STANDARD.encode(super::aws::uuid_v4())
 }
 
 /// The profile the chain reads: AWS_PROFILE, AWS_DEFAULT_PROFILE or
@@ -147,7 +144,7 @@ fn profile_name(env: &AwsEnvironment) -> String {
 /// An STS client's region when none is given (`RegionalEndpoint`'s
 /// `resolve_region`): AWS_REGION, AMAZON_REGION, AWS_DEFAULT_REGION (the
 /// first set; empty is none), else the profile's `region`.
-fn default_region(
+pub(super) fn default_region(
     env: &AwsEnvironment,
     shared: &SharedConfig,
     profile: Option<&str>,
@@ -167,6 +164,8 @@ enum Provider {
     Static(Option<Credentials>),
     WebIdentity(WebIdentity),
     AssumeRole(Box<AssumeRole>),
+    Sso(Box<Sso>),
+    Login(Box<Login>),
     Process(Process),
     Ecs(Ecs),
     Imds(Imds),
@@ -179,6 +178,8 @@ impl Provider {
             Provider::Static(c) => c.clone(),
             Provider::WebIdentity(p) => p.credentials.clone(),
             Provider::AssumeRole(p) => p.credentials.clone(),
+            Provider::Sso(p) => p.credentials.clone(),
+            Provider::Login(p) => p.credentials.clone(),
             Provider::Process(p) => p.credentials.clone(),
             Provider::Ecs(p) => p.credentials.clone(),
             Provider::Imds(p) => p.credentials.clone(),
@@ -186,47 +187,127 @@ impl Provider {
         .filter(|c| !c.access_key_id.is_empty() && !c.secret_access_key.is_empty())
     }
 
+    fn expiration(&self) -> Option<i64> {
+        match self {
+            Provider::Static(_) => None,
+            Provider::WebIdentity(p) => p.expiration,
+            Provider::AssumeRole(p) => p.expiration,
+            Provider::Sso(p) => p.expiration,
+            Provider::Login(p) => p.expiration,
+            Provider::Process(p) => p.expiration,
+            Provider::Ecs(p) => p.expiration,
+            Provider::Imds(p) => p.expiration,
+        }
+    }
+
+    /// `@async_refresh`: the providers that refresh in the background
+    /// ten minutes before their expiration.
+    fn async_refresh(&self) -> bool {
+        matches!(
+            self,
+            Provider::WebIdentity(_)
+                | Provider::AssumeRole(_)
+                | Provider::Sso(_)
+                | Provider::Login(_)
+        )
+    }
+
+    /// Whether `#credentials` refreshes before handing them out: within
+    /// five minutes of the expiration, or always without one (a process's
+    /// never without one; static keys never).
+    fn sync_due(&self) -> bool {
+        match self {
+            Provider::Static(_) => false,
+            Provider::Process(p) => p
+                .expiration
+                .is_some_and(|e| now() + REFRESH_BEFORE.as_secs() as i64 > e),
+            p => near_expiration(p.expiration(), REFRESH_BEFORE),
+        }
+    }
+
+    /// Whether a background refresh is due: a provider that refreshes in
+    /// the background, within ten minutes of its expiration.
+    fn background_due(&self) -> bool {
+        self.async_refresh() && near_expiration(self.expiration(), REFRESH_IN_BACKGROUND_BEFORE)
+    }
+
+    /// `#refresh`
+    async fn refresh(&mut self, config: &Config) -> Result<(), AppError> {
+        match self {
+            Provider::Static(_) => Ok(()),
+            Provider::WebIdentity(p) => p.refresh(config).await,
+            Provider::AssumeRole(p) => Box::pin(p.refresh(config)).await,
+            Provider::Sso(p) => p.refresh(config).await,
+            Provider::Login(p) => p.refresh(config).await,
+            Provider::Process(p) => p.refresh().await,
+            Provider::Ecs(p) => p.refresh(config).await,
+            Provider::Imds(p) => p.refresh(config).await,
+        }
+    }
+
     /// `#credentials`: refreshed first when near its expiration.
     async fn credentials(&mut self, config: &Config) -> Result<Option<Credentials>, AppError> {
-        let sync = REFRESH_BEFORE.as_secs() as i64;
-        let near = |expiration: Option<i64>| expiration.is_none_or(|e| now() + sync > e);
-        match self {
-            Provider::Static(_) => {}
-            Provider::WebIdentity(p) => {
-                if near(p.expiration) {
-                    p.refresh(config).await?;
-                }
-            }
-            Provider::AssumeRole(p) => {
-                if near(p.expiration) {
-                    Box::pin(p.refresh(config)).await?;
-                }
-            }
-            // ProcessCredentials#near_expiration?: never without one.
-            Provider::Process(p) => {
-                if p.expiration.is_some_and(|e| now() + sync > e) {
-                    p.refresh().await?;
-                }
-            }
-            Provider::Ecs(p) => {
-                if near(p.expiration) {
-                    p.refresh(config).await?;
-                }
-            }
-            Provider::Imds(p) => {
-                if near(p.expiration) {
-                    p.refresh(config).await?;
-                }
-            }
+        if self.sync_due() {
+            self.refresh(config).await?;
         }
         Ok(self.current())
     }
 }
 
-type Slot = Arc<tokio::sync::Mutex<Option<Provider>>>;
+/// The provider kept for an environment and region.
+#[derive(Default)]
+struct Kept {
+    provider: tokio::sync::Mutex<Option<Provider>>,
+    /// A provider that refreshes in the background: its credentials and
+    /// expiration, handed out without waiting on a refresh under way.
+    handed_out: Mutex<Option<(Credentials, Option<i64>)>>,
+    /// A background refresh is under way (`@mutex.locked?`).
+    refreshing: AtomicBool,
+}
+
+type Slot = Arc<Kept>;
 /// The provider kept per environment and region.
-type Kept = HashMap<(u64, Option<String>), Slot>;
-static KEPT: LazyLock<Mutex<Kept>> = LazyLock::new(Mutex::default);
+type KeptBy = HashMap<(u64, Option<String>), Slot>;
+static KEPT: LazyLock<Mutex<KeptBy>> = LazyLock::new(Mutex::default);
+
+impl Kept {
+    /// What the provider holds now, for the callers that don't wait.
+    fn note(&self, provider: &Provider) {
+        let shown = provider
+            .async_refresh()
+            .then(|| provider.current().map(|c| (c, provider.expiration())))
+            .flatten();
+        if let Ok(mut h) = self.handed_out.lock() {
+            *h = shown;
+        }
+    }
+
+    /// `refresh_if_near_expiration!`'s background branch: one refresh on
+    /// its own task, the credentials handed out meanwhile; a failure
+    /// logged (Ruby's thread dies with it), the next call trying again.
+    fn refresh_in_background(self: &Arc<Self>, config: &Config) {
+        if self.refreshing.swap(true, Ordering::SeqCst) {
+            return;
+        }
+        let slot = self.clone();
+        let config = config.clone();
+        tokio::spawn(async move {
+            {
+                let mut held = slot.provider.lock().await;
+                if let Some(provider) = held.as_mut()
+                    && provider.background_due()
+                    && !provider.sync_due()
+                {
+                    match provider.refresh(&config).await {
+                        Ok(()) => slot.note(provider),
+                        Err(e) => tracing::warn!("background refresh of AWS credentials: {e}"),
+                    }
+                }
+            }
+            slot.refreshing.store(false, Ordering::SeqCst);
+        });
+    }
+}
 
 /// The credentials the SDK's default chain gives a client in `region`:
 /// None when no provider has any (the client's signer then raises
@@ -246,17 +327,38 @@ pub async fn resolve(
         .lock()
         .map(|mut kept| kept.entry(key).or_default().clone())
         .unwrap_or_default();
-    let mut held = slot.lock().await;
+    // Outside the five minute window, a background provider's credentials
+    // are handed out without waiting on its lock.
+    let handed_out = slot.handed_out.lock().ok().and_then(|h| h.clone());
+    if let Some((credentials, expiration)) = handed_out
+        && !near_expiration(expiration, REFRESH_BEFORE)
+    {
+        if near_expiration(expiration, REFRESH_IN_BACKGROUND_BEFORE) {
+            slot.refresh_in_background(config);
+        }
+        return Ok(Some(credentials));
+    }
+    let mut held = slot.provider.lock().await;
     if let Some(provider) = held.as_mut() {
-        if let Some(credentials) = provider.credentials(config).await? {
+        let credentials = provider.credentials(config).await?;
+        slot.note(provider);
+        if let Some(credentials) = credentials {
+            if provider.background_due() && !provider.sync_due() {
+                slot.refresh_in_background(config);
+            }
             return Ok(Some(credentials));
         }
         *held = None;
     }
     let Some(provider) = chain(config, region).await? else {
+        slot.note(&Provider::Static(None));
         return Ok(None);
     };
     let credentials = provider.current();
+    slot.note(&provider);
+    if provider.background_due() && !provider.sync_due() {
+        slot.refresh_in_background(config);
+    }
     *held = Some(provider);
     Ok(credentials)
 }
@@ -298,8 +400,11 @@ async fn chain(config: &Config, region: Option<&str>) -> Result<Option<Provider>
     }
 
     // sso_credentials
-    if shared.config_enabled {
-        refuse_sso(&shared, &profile)?;
+    if shared.config_enabled
+        && let Some(p) = sso_from_config(config, &shared, &profile).await?
+        && let Some(p) = take(p)
+    {
+        return Ok(Some(p));
     }
 
     // assume_role_credentials
@@ -321,8 +426,11 @@ async fn chain(config: &Config, region: Option<&str>) -> Result<Option<Provider>
     }
 
     // login_credentials
-    if shared.config_enabled {
-        refuse_login(&shared, &profile)?;
+    if shared.config_enabled
+        && let Some(p) = login_from_config(config, &shared, &profile, region).await?
+        && let Some(p) = take(p)
+    {
+        return Ok(Some(p));
     }
 
     // process_credentials
@@ -353,41 +461,46 @@ async fn chain(config: &Config, region: Option<&str>) -> Result<Option<Provider>
     Ok(None)
 }
 
-/// `sso_credentials_from_config`: IAM Identity Center credentials, which
-/// need the SSO token cache and the SSO and SSO OIDC services: refused
-/// when the profile asks for them.
-fn refuse_sso(shared: &SharedConfig, profile: &str) -> Result<(), AppError> {
-    if shared.parsed_config.is_none() {
-        return Ok(());
+/// `sso_credentials_from_config`: the credentials file's profile, then
+/// the config file's (a profile is only read for SSO when the config file
+/// was).
+async fn sso_from_config(
+    config: &Config,
+    shared: &SharedConfig,
+    profile: &str,
+) -> Result<Option<Provider>, AppError> {
+    let read = shared.parsed_config.is_some();
+    if let Some(p) = sso_from_profile(config, read, &shared.parsed_credentials, profile).await? {
+        return Ok(Some(Provider::Sso(Box::new(p))));
     }
-    let has = |p: Option<&super::aws_shared_config::Profile>| {
-        p.is_some_and(|p| p.contains_key("sso_account_id") || p.contains_key("sso_role_name"))
-    };
-    if has(shared.in_credentials(profile)) || has(shared.in_config(profile)) {
-        return Err(Unsupported(
-            "AWS credentials from IAM Identity Center (a shared config profile's sso_account_id or sso_role_name: Aws::SSOCredentials)",
-        )
-        .into());
+    if let Some(parsed) = &shared.parsed_config
+        && let Some(p) = sso_from_profile(config, read, parsed, profile).await?
+    {
+        return Ok(Some(Provider::Sso(Box::new(p))));
     }
-    Ok(())
+    Ok(None)
 }
 
-/// `login_credentials_from_config`: an `aws login` session, refused when
-/// the profile has one.
-fn refuse_login(shared: &SharedConfig, profile: &str) -> Result<(), AppError> {
-    if shared.parsed_config.is_none() {
-        return Ok(());
+/// `login_credentials_from_config`: the credentials file's profile, then
+/// the config file's, with the client's region (the Sign-In client's own
+/// default without one).
+async fn login_from_config(
+    config: &Config,
+    shared: &SharedConfig,
+    profile: &str,
+    region: Option<&str>,
+) -> Result<Option<Provider>, AppError> {
+    let read = shared.parsed_config.is_some();
+    let region = region
+        .map(str::to_string)
+        .or_else(|| default_region(&config.aws_environment, shared, None));
+    let files = std::iter::once(&shared.parsed_credentials).chain(shared.parsed_config.as_ref());
+    for parsed in files {
+        if let Some(p) = login_from_profile(config, read, parsed, profile, region.clone()).await? {
+            return Ok(Some(Provider::Login(Box::new(p))));
+        }
     }
-    let has = |p: Option<&super::aws_shared_config::Profile>| {
-        p.is_some_and(|p| p.contains_key("login_session"))
-    };
-    if has(shared.in_credentials(profile)) || has(shared.in_config(profile)) {
-        return Err(Unsupported(
-            "AWS credentials from an aws login session (a shared config profile's login_session: Aws::LoginCredentials)",
-        )
-        .into());
-    }
-    Ok(())
+    Ok(None)
 }
 
 /// `assume_role_web_identity_credentials_from_config`: the config file's
@@ -474,6 +587,7 @@ impl WebIdentity {
         let xml = sts_call(
             config,
             &self.region,
+            None,
             "AssumeRoleWithWebIdentity",
             &[
                 ("RoleArn", &self.role_arn),
@@ -620,6 +734,7 @@ async fn assume_role_from_profile(
         source,
         params,
         region,
+        sts_profile,
         credentials: None,
         expiration: None,
     };
@@ -628,7 +743,8 @@ async fn assume_role_from_profile(
 }
 
 /// `resolve_source_profile`: the source profile's static keys, its own
-/// role, its web identity, its credential process (SSO refused).
+/// role, its web identity, its credential process, its IAM Identity
+/// Center role.
 async fn resolve_source_profile(
     config: &Config,
     shared: &SharedConfig,
@@ -678,7 +794,9 @@ async fn resolve_source_profile(
         let p = Provider::Process(Process::new(command).await?);
         return Ok(p.current().is_some().then_some(p));
     }
-    refuse_sso(shared, profile)?;
+    if let Some(p) = Box::pin(sso_from_config(config, shared, profile)).await? {
+        return Ok(p.current().is_some().then_some(p));
+    }
     Ok(None)
 }
 
@@ -719,6 +837,8 @@ struct AssumeRole {
     source: Provider,
     params: Vec<(String, String)>,
     region: String,
+    /// The STS client's profile: the source profile, when there is one.
+    sts_profile: Option<String>,
     credentials: Option<Credentials>,
     expiration: Option<i64>,
 }
@@ -733,7 +853,15 @@ impl AssumeRole {
             .iter()
             .map(|(k, v)| (k.as_str(), v.as_str()))
             .collect();
-        let xml = sts_call(config, &self.region, "AssumeRole", &params, Some(&base)).await?;
+        let xml = sts_call(
+            config,
+            &self.region,
+            self.sts_profile.as_deref(),
+            "AssumeRole",
+            &params,
+            Some(&base),
+        )
+        .await?;
         let (credentials, expiration) = sts_credentials(&xml, "AssumeRole")?;
         self.credentials = Some(credentials);
         self.expiration = expiration;
