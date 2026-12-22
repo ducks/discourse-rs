@@ -10,7 +10,7 @@ are in the script's header.
 - **Rails request-spec scenarios covered by a parity case: 890 of ~12341 (7.2%)**
   (520 request-spec files in core and bundled plugins; 1830 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1856 distinct `Unsupported` messages** at 2185 sites
+- **Refusals: 1854 distinct `Unsupported` messages** at 2183 sites
   (plus 37 sites with a computed message)
 - Write cases: 3941, 26 not_yet, 315 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
@@ -34,7 +34,7 @@ are in the script's header.
 | src/posts | 62 | 56 |
 | src/themes | 61 | 54 |
 | src/categories | 51 | 39 |
-| src/plugins/ai | 40 | 37 |
+| src/plugins/ai | 38 | 35 |
 | src/auth | 32 | 29 |
 | src/signup | 23 | 18 |
 | src/site_setting_update | 23 | 23 |
@@ -134,7 +134,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2185** | **1856** |
+| **All** | **2183** | **1854** |
 
 Messages are distinct within an area; the total counts each text once.
 

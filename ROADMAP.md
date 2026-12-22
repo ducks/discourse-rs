@@ -4426,14 +4426,42 @@ route table has been made, so this list may be short.
     parity/writes/ai_llms (test_bedrock_role_ecs,
     test_bedrock_role_imds); tests/ai_aws_credentials.rs. The rest is
     202a6
-202a6. `feat/ai-aws-credentials-rest` S: what 202a5 left of the chain:
-    IAM Identity Center (SSO) profiles (sso_account_id, sso_role_name,
-    sso_session: the SSO token cache, SSO OIDC's token refresh and SSO's
-    GetRoleCredentials) and `aws login` sessions (login_session), refused
-    now, naming them; the SDK's background refresh ten minutes before an
-    assumed role's expiry (here only the synchronous one at five);
-    AWS_STS_REGIONAL_ENDPOINTS / sts_regional_endpoints = legacy (the
-    global STS endpoint; here always the region's)
+202a6. ~~`feat/ai-aws-credentials-rest`~~ (done) S: what 202a5 left of the
+    chain, from aws-sdk-core 3.269.0: IAM Identity Center (SSO) profiles
+    (sso_credentials.rb, sso_token_provider.rb, refreshing_token.rb,
+    SharedConfig#sso_credentials_from_profile: legacy sso_start_url
+    profiles and sso_session profiles with their [sso-session] section,
+    the ~/.aws/sso/cache token named by SHA-1, SSO OIDC's CreateToken
+    refresh within five minutes of the token's expiry written back at
+    0600, SSO's GetRoleCredentials; the SDK's ArgumentErrors,
+    InvalidSSOCredentials and InvalidSSOToken), also as a source
+    profile; `aws login` sessions (login_credentials.rb: the
+    AWS_LOGIN_CACHE_DIRECTORY or ~/.aws/login/cache token named by
+    SHA-256, Sign-In's CreateOAuth2Token with its ES256 DPoP proof in the
+    token's signInRegion, the warnings and InvalidLoginToken); the
+    background refresh ten minutes before expiry
+    (refreshing_credentials.rb ASYNC_EXPIRATION_LENGTH) for web identity,
+    assumed roles, SSO and aws login, and for a Bedrock role_arn's
+    credentials; AWS_STS_REGIONAL_ENDPOINTS / sts_regional_endpoints =
+    legacy (aws-sdk-sts's STSRegionalEndpoints and EndpointProvider: the
+    legacy regions to https://sts.amazonaws.com signed for us-east-1);
+    the rest-json error handling and the partition DNS suffixes (aws,
+    aws-cn, aws-us-gov) for these hosts. Measured:
+    tests/ai_aws_credentials.rs. No write case: the credentials used are
+    not visible through the API, Rails memoizes Aws.shared_config per
+    process (a case's AWS_CONFIG_FILE would not be read) and the SSO,
+    SSO OIDC and Sign-In hosts are not routable through the recorder;
+    the recorder pins the STS client's endpoint, so legacy's global host
+    is not observable there either.
+    The rest is 202a6a and 202a6b
+202a6a. `feat/ai-aws-source-background-refresh` S: the background refresh
+    of an assumed role's source provider
+    (the SDK starts one when the outer role refreshes and the source is
+    inside its ten minute window; here the source refreshes only
+    synchronously, at five)
+202a6b. `feat/ai-aws-partitions` S: the partitions beyond aws, aws-cn
+    and aws-us-gov (ISO, EUSC: their DNS suffixes and Sign-In hosts), and
+    FIPS/dual-stack endpoints for STS, SSO, SSO OIDC and Sign-In
 202b. `feat/ai-agents` L: the agents admin (AiAgentsController, tools,
     the agent validations, with them moving a deleted model's agents to
     the site default), the AI bot's PM conversations and its tools

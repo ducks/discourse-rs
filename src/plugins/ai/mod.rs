@@ -14,7 +14,9 @@
 pub mod audit_log;
 pub mod aws;
 pub mod aws_credentials;
+pub mod aws_login;
 pub mod aws_shared_config;
+pub mod aws_sso;
 pub mod completions;
 pub mod credits;
 pub mod deletion;

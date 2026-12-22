@@ -6,11 +6,12 @@
 //! which LlmModel#aws_bedrock_credentials and the Converse endpoint build
 //! from the `role_arn` param).
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::{LazyLock, Mutex};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use hmac::{Hmac, Mac};
+use serde_json::Value;
 use sha2::{Digest, Sha256};
 
 use crate::AppError;
@@ -83,6 +84,24 @@ impl AwsEnvironment {
     }
 }
 
+/// `SecureRandom.uuid`: a version 4 UUID.
+pub fn uuid_v4() -> String {
+    use rand::RngCore;
+    let mut b = [0u8; 16];
+    rand::thread_rng().fill_bytes(&mut b);
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    let h = hex(&b);
+    format!(
+        "{}-{}-{}-{}-{}",
+        &h[0..8],
+        &h[8..12],
+        &h[12..16],
+        &h[16..20],
+        &h[20..32]
+    )
+}
+
 /// `URI.encode_www_form_component`
 pub fn form_encode(s: &str) -> String {
     let mut out = String::new();
@@ -98,9 +117,9 @@ pub fn form_encode(s: &str) -> String {
     out
 }
 
-/// aws-sigv4's `uri_escape`: CGI.escape with `%20` for spaces and `~`
-/// kept.
-fn uri_escape(s: &str) -> String {
+/// aws-sigv4's `uri_escape` (and Seahorse::Util's): CGI.escape with `%20`
+/// for spaces and `~` kept.
+pub(crate) fn uri_escape(s: &str) -> String {
     form_encode(s).replace('+', "%20").replace("%7E", "~")
 }
 
@@ -209,8 +228,97 @@ pub fn sign(
 }
 
 /// `Aws::RefreshingCredentials::SYNC_EXPIRATION_LENGTH`: credentials
-/// with an expiration are refreshed five minutes before it.
+/// with an expiration are refreshed five minutes before it, the caller
+/// waiting.
 pub const REFRESH_BEFORE: Duration = Duration::from_secs(5 * 60);
+/// `ASYNC_EXPIRATION_LENGTH`: ten minutes before it, a provider that
+/// refreshes in the background (`@async_refresh`: assumed roles, web
+/// identity, SSO, aws login) starts a refresh and hands out what it has.
+pub const REFRESH_IN_BACKGROUND_BEFORE: Duration = Duration::from_secs(10 * 60);
+
+/// `near_expiration?(length)`: within `length` of the expiration (Unix
+/// seconds), or no expiration at all.
+pub fn near_expiration(expiration: Option<i64>, length: Duration) -> bool {
+    expiration.is_none_or(|e| chrono::Utc::now().timestamp() + length.as_secs() as i64 > e)
+}
+
+/// What `Aws::Endpoints::Matchers.aws_partition` gives a region: the
+/// partition's name and DNS suffix (aws-partitions' regex per partition;
+/// the commercial partition for a region no other one claims).
+pub fn partition(region: &str) -> (&'static str, &'static str) {
+    if region.starts_with("cn-") {
+        ("aws-cn", "amazonaws.com.cn")
+    } else if region.starts_with("us-gov-") {
+        ("aws-us-gov", "amazonaws.com")
+    } else {
+        ("aws", "amazonaws.com")
+    }
+}
+
+/// The regions `Aws::STS::EndpointProvider` sends to the global endpoint
+/// when `use_global_endpoint` (sts_regional_endpoints = legacy).
+const STS_LEGACY_GLOBAL_REGIONS: [&str; 16] = [
+    "ap-northeast-1",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "aws-global",
+    "ca-central-1",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-west-1",
+    "eu-west-2",
+    "eu-west-3",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-1",
+    "us-west-2",
+];
+
+/// An STS client's endpoint and signing region
+/// (aws-sdk-sts/plugins/sts_regional_endpoints.rb, endpoint_provider.rb):
+/// `sts_regional_endpoints` is AWS_STS_REGIONAL_ENDPOINTS (empty is
+/// unset), else the client profile's `sts_regional_endpoints` in the
+/// shared files (the SharedConfig profile when the client has none),
+/// else `regional`. `legacy` sends the regions STS had before regional
+/// endpoints to the global endpoint, signed for us-east-1; `aws-global`
+/// always goes there.
+pub fn sts_endpoint(
+    config: &crate::config::Config,
+    region: &str,
+    profile: Option<&str>,
+) -> (String, String) {
+    let env = &config.aws_environment;
+    let mode = match env
+        .var("AWS_STS_REGIONAL_ENDPOINTS")
+        .filter(|m| !m.is_empty())
+    {
+        Some(m) => Some(m.to_string()),
+        None => {
+            let shared = super::aws_shared_config::shared_config(env);
+            let profile = profile.unwrap_or(&shared.profile_name).to_string();
+            shared.config_value(&profile, "sts_regional_endpoints")
+        }
+    };
+    let global = || {
+        (
+            "https://sts.amazonaws.com/".to_string(),
+            "us-east-1".to_string(),
+        )
+    };
+    if mode.as_deref() == Some("legacy") && STS_LEGACY_GLOBAL_REGIONS.contains(&region) {
+        return global();
+    }
+    if region == "aws-global" {
+        return global();
+    }
+    let (_, suffix) = partition(region);
+    (
+        format!("https://sts.{region}.{suffix}/"),
+        region.to_string(),
+    )
+}
 
 /// The SDK's legacy retry mode, as its clients (STS here) retry: three
 /// retries, 0.3 s doubling, no jitter.
@@ -234,13 +342,15 @@ pub const THROTTLING_ERRORS: [&str; 11] = [
 
 /// An `Aws::STS::Client` call: the Query API (params sorted by name, as
 /// `Aws::Query::ParamList` sends them, with Action and Version) POSTed to
-/// the region's endpoint, signed with `signing` or, for an operation that
-/// takes no auth (AssumeRoleWithWebIdentity), unsigned; retried as the
-/// SDK's legacy mode retries (networking errors, 5xx, 429 and throttling
-/// codes). The answer's XML, or the error the SDK raises.
+/// the endpoint `sts_endpoint` gives the region and the client's profile,
+/// signed with `signing` or, for an operation that takes no auth
+/// (AssumeRoleWithWebIdentity), unsigned; retried as the SDK's legacy
+/// mode retries (networking errors, 5xx, 429 and throttling codes). The
+/// answer's XML, or the error the SDK raises.
 pub async fn sts_call(
     config: &crate::config::Config,
     region: &str,
+    profile: Option<&str>,
     action: &str,
     params: &[(&str, &str)],
     signing: Option<&Credentials>,
@@ -254,7 +364,7 @@ pub async fn sts_call(
         .map(|(k, v)| format!("{k}={}", form_encode(v)))
         .collect::<Vec<_>>()
         .join("&");
-    let url = format!("https://sts.{region}.amazonaws.com/");
+    let (url, signing_region) = sts_endpoint(config, region, profile);
     let content_type = "application/x-www-form-urlencoded; charset=utf-8";
     let target = crate::plugins::ai::completions::endpoints::base::remap_host(config, &url);
     let client = reqwest::Client::builder()
@@ -274,7 +384,7 @@ pub async fn sts_call(
                 &body,
                 &[("content-type", content_type)],
                 credentials,
-                region,
+                &signing_region,
                 "sts",
                 false,
                 chrono::Utc::now(),
@@ -328,6 +438,158 @@ async fn retry_wait(attempt: usize) {
     tokio::time::sleep(Duration::from_secs_f64(delay)).await;
 }
 
+/// An error a rest-json client (SSO, SSO OIDC, Sign-In) raises:
+/// `Aws::<service>::Errors::<code>` with its message and the error's
+/// modeled data (Sign-In's `error`), or a networking error.
+#[derive(Debug)]
+pub struct ServiceError {
+    pub class: String,
+    pub message: String,
+    pub data: serde_json::Value,
+}
+
+impl std::fmt::Display for ServiceError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}: {}", self.class, self.message)
+    }
+}
+
+impl From<ServiceError> for AppError {
+    fn from(e: ServiceError) -> AppError {
+        sts_error(e.to_string())
+    }
+}
+
+/// `Aws::ErrorHandler#http_status_error_code`
+fn http_status_error_code(status: u16) -> String {
+    match status {
+        302 => "MovedTemporarily".into(),
+        304 => "NotModified".into(),
+        400 => "BadRequest".into(),
+        403 => "Forbidden".into(),
+        404 => "NotFound".into(),
+        412 => "PreconditionFailed".into(),
+        413 => "RequestEntityTooLarge".into(),
+        _ => format!("Http{status}Error"),
+    }
+}
+
+/// `Aws::Json::ErrorHandler#extract_error`: the code from `__type`,
+/// `code` or the x-amzn-errortype header (namespace and suffix off), the
+/// message from `message`, `Message` or `error_description`; the status
+/// for an empty or unparsable body.
+fn json_error(status: u16, error_type: Option<&str>, body: &str) -> (String, String, Value) {
+    if body.is_empty() {
+        return (http_status_error_code(status), String::new(), Value::Null);
+    }
+    let Ok(json) = serde_json::from_str::<Value>(body) else {
+        return (http_status_error_code(status), String::new(), Value::Null);
+    };
+    let code = json["__type"]
+        .as_str()
+        .or_else(|| json["code"].as_str())
+        .or(error_type)
+        .map(|c| {
+            let c = c.rsplit('#').next().unwrap_or(c);
+            c.split(':').next().unwrap_or(c).to_string()
+        })
+        .unwrap_or_else(|| http_status_error_code(status));
+    let message = if code == "RequestEntityTooLarge" {
+        "Request body must be less than 1 MB".to_string()
+    } else {
+        ["message", "Message", "error_description"]
+            .iter()
+            .find_map(|k| json[k].as_str())
+            .unwrap_or_default()
+            .to_string()
+    };
+    (code, message, json)
+}
+
+/// A rest-json operation that takes no auth (SSO's GetRoleCredentials,
+/// SSO OIDC's CreateToken, Sign-In's CreateOAuth2Token): the request as
+/// built, with the client's default timeouts, retried as the SDK's legacy
+/// mode retries. The answer's JSON, or the error the client raises.
+pub async fn rest_json_call(
+    config: &crate::config::Config,
+    service: &str,
+    method: reqwest::Method,
+    url: &str,
+    headers: &[(&str, &str)],
+    body: Option<&str>,
+) -> Result<Value, ServiceError> {
+    let target = crate::plugins::ai::completions::endpoints::base::remap_host(config, url);
+    let networking = |e: String| ServiceError {
+        class: "Seahorse::Client::NetworkingError".into(),
+        message: e,
+        data: Value::Null,
+    };
+    let client = reqwest::Client::builder()
+        .connect_timeout(Duration::from_secs(15))
+        .read_timeout(Duration::from_secs(60))
+        .build()
+        .map_err(|e| networking(e.to_string()))?;
+    let mut attempt = 0;
+    loop {
+        let mut request = client.request(method.clone(), &target);
+        for (k, v) in headers {
+            request = request.header(*k, *v);
+        }
+        if let Some(body) = body {
+            request = request
+                .header("content-type", "application/json")
+                .body(body.to_string());
+        }
+        let response = match request.send().await {
+            Ok(r) => r,
+            Err(_) if attempt < RETRY_LIMIT => {
+                attempt += 1;
+                retry_wait(attempt).await;
+                continue;
+            }
+            Err(e) => return Err(networking(e.to_string())),
+        };
+        let status = response.status().as_u16();
+        let error_type = response
+            .headers()
+            .get("x-amzn-errortype")
+            .and_then(|v| v.to_str().ok())
+            .map(str::to_string);
+        let text = match response.text().await {
+            Ok(t) => t,
+            Err(_) if attempt < RETRY_LIMIT => {
+                attempt += 1;
+                retry_wait(attempt).await;
+                continue;
+            }
+            Err(e) => return Err(networking(e.to_string())),
+        };
+        if (200..300).contains(&status) {
+            if text.is_empty() {
+                return Ok(Value::Object(Default::default()));
+            }
+            return serde_json::from_str(&text).map_err(|e| ServiceError {
+                class: "Aws::Json::ParseError".into(),
+                message: e.to_string(),
+                data: Value::Null,
+            });
+        }
+        let (code, message, data) = json_error(status, error_type.as_deref(), &text);
+        let retryable =
+            status >= 500 || status == 429 || THROTTLING_ERRORS.contains(&code.as_str());
+        if retryable && attempt < RETRY_LIMIT {
+            attempt += 1;
+            retry_wait(attempt).await;
+            continue;
+        }
+        return Err(ServiceError {
+            class: format!("Aws::{service}::Errors::{code}"),
+            message,
+            data,
+        });
+    }
+}
+
 /// An AssumeRole or AssumeRoleWithWebIdentity answer's credentials and
 /// their expiration (Unix seconds).
 pub fn sts_credentials(xml: &str, action: &str) -> Result<(Credentials, Option<i64>), AppError> {
@@ -346,11 +608,38 @@ pub fn sts_credentials(xml: &str, action: &str) -> Result<(Credentials, Option<i
     Ok((credentials, expiration))
 }
 
-/// Assumed roles' credentials, by role, session name, region and the
-/// credentials that assumed it: what the SDK's credentials object keeps
-/// until it refreshes.
-type Assumed = HashMap<(String, String, String, String), (Credentials, Instant)>;
+/// An assumed role: its role, session name, region and the key that
+/// assumed it.
+type AssumedKey = (String, String, String, String);
+/// Assumed roles' credentials and their expiration: what the SDK's
+/// credentials object keeps until it refreshes.
+type Assumed = HashMap<AssumedKey, (Credentials, Option<i64>)>;
 static ASSUMED: LazyLock<Mutex<Assumed>> = LazyLock::new(Mutex::default);
+/// The roles a background refresh is under way for (`@mutex.locked?`).
+static ASSUMING: LazyLock<Mutex<HashSet<AssumedKey>>> = LazyLock::new(Mutex::default);
+
+/// STS's AssumeRole for `key`, signed with `base`, kept in ASSUMED.
+async fn assume(
+    config: &crate::config::Config,
+    key: &AssumedKey,
+    base: &Credentials,
+) -> Result<Credentials, AppError> {
+    let (role_arn, session_name, region, _) = key;
+    let xml = sts_call(
+        config,
+        region,
+        None,
+        "AssumeRole",
+        &[("RoleArn", role_arn), ("RoleSessionName", session_name)],
+        Some(base),
+    )
+    .await?;
+    let (credentials, expiration) = sts_credentials(&xml, "AssumeRole")?;
+    if let Ok(mut cache) = ASSUMED.lock() {
+        cache.insert(key.clone(), (credentials.clone(), expiration));
+    }
+    Ok(credentials)
+}
 
 /// `Aws::AssumeRoleCredentials.new(role_arn:, role_session_name:, client:
 /// Aws::STS::Client.new(region:))`: STS's AssumeRole at the region's
@@ -380,30 +669,29 @@ pub async fn assume_role(
         region.to_string(),
         base.access_key_id.clone(),
     );
-    if let Ok(cache) = ASSUMED.lock()
-        && let Some((credentials, refresh_at)) = cache.get(&key)
-        && Instant::now() < *refresh_at
+    let cached = ASSUMED.lock().ok().and_then(|c| c.get(&key).cloned());
+    // `refresh_if_near_expiration!`: waited for within five minutes of
+    // the expiration; within ten, the kept credentials handed out while
+    // a background refresh runs (one at a time).
+    if let Some((credentials, expiration)) = cached
+        && !near_expiration(expiration, REFRESH_BEFORE)
     {
-        return Ok(credentials.clone());
+        if near_expiration(expiration, REFRESH_IN_BACKGROUND_BEFORE)
+            && ASSUMING.lock().is_ok_and(|mut a| a.insert(key.clone()))
+        {
+            let config = config.clone();
+            tokio::spawn(async move {
+                if let Err(e) = assume(&config, &key, &base).await {
+                    tracing::warn!("background refresh of assumed role credentials: {e}");
+                }
+                if let Ok(mut a) = ASSUMING.lock() {
+                    a.remove(&key);
+                }
+            });
+        }
+        return Ok(credentials);
     }
-    let xml = sts_call(
-        config,
-        region,
-        "AssumeRole",
-        &[("RoleArn", role_arn), ("RoleSessionName", session_name)],
-        Some(&base),
-    )
-    .await?;
-    let (credentials, expiration) = sts_credentials(&xml, "AssumeRole")?;
-    let expires_in = expiration
-        .map(|at| (at - chrono::Utc::now().timestamp()).max(0) as u64)
-        .unwrap_or(0);
-    let refresh_at =
-        Instant::now() + Duration::from_secs(expires_in).saturating_sub(REFRESH_BEFORE);
-    if let Ok(mut cache) = ASSUMED.lock() {
-        cache.insert(key, (credentials.clone(), refresh_at));
-    }
-    Ok(credentials)
+    assume(config, &key, &base).await
 }
 
 /// An error the SDK raises, as an error the request fails with.
