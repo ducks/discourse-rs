@@ -11,8 +11,8 @@
 //! Here the SDK's part is ported: the REST JSON request at the region's
 //! endpoint (the params camelCased, the model id in the path), signed
 //! with SigV4 (a role's STS credentials, the access key id with the
-//! model's key, or the environment's), or a Bedrock API key as a bearer
-//! token; the answer's members snake_cased in the SDK's order; the stream's
+//! model's key, or the SDK's default credential chain's), or a Bedrock
+//! API key as a bearer token; the answer's members snake_cased in the SDK's order; the stream's
 //! AWS event stream frames turned into the handler's events.
 //!
 //! Claude models get AnthropicShared's thinking, effort and output ceiling
@@ -45,20 +45,7 @@ const TIMEOUT: Duration = Duration::from_secs(360);
 /// The SDK's legacy retry mode: three retries, 0.3 s doubling, no jitter.
 const RETRY_LIMIT: usize = 3;
 const RETRY_BASE_DELAY: f64 = 0.3;
-/// The error codes the SDK retries as throttling.
-const THROTTLING_ERRORS: [&str; 11] = [
-    "Throttling",
-    "ThrottlingException",
-    "ThrottledException",
-    "RequestThrottledException",
-    "TooManyRequestsException",
-    "ProvisionedThroughputExceededException",
-    "TransactionInProgressException",
-    "RequestLimitExceeded",
-    "BandwidthLimitExceeded",
-    "LimitExceededException",
-    "RequestThrottled",
-];
+use crate::plugins::ai::aws::THROTTLING_ERRORS;
 
 pub struct AwsBedrockConverse<'a> {
     /// AnthropicShared's thinking and output ceiling.
@@ -236,7 +223,7 @@ impl<'a> AwsBedrockConverse<'a> {
     }
 
     /// `build_sdk_client`'s credentials: a role's, the access key pair, a
-    /// Bedrock API key as a bearer token, else the environment's.
+    /// Bedrock API key as a bearer token, else the SDK's default chain's.
     async fn auth(&self, config: &crate::config::Config) -> Result<Auth, AppError> {
         let region = self.region().unwrap_or_default();
         if let Some(role_arn) = self
@@ -263,12 +250,14 @@ impl<'a> AwsBedrockConverse<'a> {
         if let Some(key) = self.api_key.clone().filter(|k| !crate::ruby::is_blank(k)) {
             return Ok(Auth::Bearer(key));
         }
-        match &config.aws_environment_credentials {
-            Some(c) => Ok(Auth::SigV4(c.clone())),
-            None => Err(Unsupported(
-                "a Converse model without credentials and none in the environment (the SDK's shared file, ECS and instance profile providers)",
-            )
-            .into()),
+        // The client's default credential chain, resolved as it is built;
+        // a missing region is raised then, before the signer finds no
+        // credentials.
+        let region = Some(region.as_str()).filter(|r| !r.is_empty());
+        match crate::plugins::ai::aws_credentials::resolve(config, region).await? {
+            Some(c) => Ok(Auth::SigV4(c)),
+            None if region.is_none() => Err(crate::plugins::ai::aws_credentials::missing_region()),
+            None => Err(crate::plugins::ai::aws_credentials::missing_credentials()),
         }
     }
 }

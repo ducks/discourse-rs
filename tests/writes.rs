@@ -1923,9 +1923,21 @@ async fn replay(case: &Value, run_jobs: &[String], comparison: &Comparison) -> V
     if let Some(endpoint) = case["env"]["DISCOURSE_NEW_FEATURES_ENDPOINT"].as_str() {
         config.new_features_endpoint = endpoint.to_string();
     }
-    // The AWS SDK's environment credentials (a Bedrock role's STS call).
-    config.aws_environment_credentials =
-        discourse_rs::plugins::ai::aws::Credentials::from_env(|k: &str| case["env"][k].as_str());
+    // The environment the AWS SDK's credential chain reads (a Bedrock
+    // role's STS call): the case's AWS variables over the tests' (the
+    // instance metadata service off unless the case turns it on).
+    config.aws_environment = discourse_rs::plugins::ai::aws::AwsEnvironment::from_vars(
+        [("AWS_EC2_METADATA_DISABLED".to_string(), "true".to_string())]
+            .into_iter()
+            .chain(
+                case["env"]
+                    .as_object()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|(k, v)| v.as_str().map(|v| (k.clone(), v.to_string()))),
+            )
+            .collect::<std::collections::BTreeMap<_, _>>(),
+    );
     // `dns_srv`: a domain's SRV records ([priority, weight, port, target]).
     config.dns_srv_records = case["dns_srv"]
         .as_object()

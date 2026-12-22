@@ -1239,11 +1239,10 @@ async fn a_bedrock_role_signs_with_the_credentials_sts_gives() {
             "https://bedrock-runtime.us-east-1.amazonaws.com",
         ],
         |c| {
-            c.aws_environment_credentials = Some(discourse_rs::plugins::ai::aws::Credentials {
-                access_key_id: "AKIDENV".into(),
-                secret_access_key: "env-secret".into(),
-                session_token: None,
-            })
+            c.aws_environment = discourse_rs::plugins::ai::aws::AwsEnvironment::from_vars([
+                ("AWS_ACCESS_KEY_ID", "AKIDENV"),
+                ("AWS_SECRET_ACCESS_KEY", "env-secret"),
+            ])
         },
     )
     .await;
@@ -1316,9 +1315,9 @@ async fn a_bedrock_role_signs_with_the_credentials_sts_gives() {
 }
 
 #[tokio::test]
-async fn a_bedrock_role_without_environment_credentials_is_refused() {
+async fn a_bedrock_role_with_no_credentials_anywhere_raises_the_signers_error() {
     let db = TestDb::new().await;
-    let (state, _stub, _) = site_mapped(&db, &["https://sts.us-east-1.amazonaws.com"]).await;
+    let (state, stub, _) = site_mapped(&db, &["https://sts.us-east-1.amazonaws.com"]).await;
     let m = model_with(
         &state,
         927,
@@ -1330,8 +1329,140 @@ async fn a_bedrock_role_without_environment_credentials_is_refused() {
         json!({"role_arn": "arn:aws:iam::123456789012:role/r", "region": "us-east-1"}),
     )
     .await;
+    reply(&stub, vec![(200, &[], "")]);
     let err = generate(&state, &m, None, false).await.unwrap_err();
-    assert!(err.is_unsupported());
+    assert!(!err.is_unsupported());
+    assert!(
+        err.to_string().contains(
+            "Aws::Errors::MissingCredentialsError: unable to sign request without credentials set"
+        ),
+        "{err}"
+    );
+    assert!(stub.lock().unwrap().targets.is_empty());
+}
+
+#[tokio::test]
+async fn a_bedrock_role_is_assumed_with_ecs_container_credentials() {
+    let db = TestDb::new().await;
+    let (state, stub, _) = site_configured(
+        &db,
+        &[
+            "http://169.254.170.2",
+            "https://sts.us-east-1.amazonaws.com",
+            "https://bedrock-runtime.us-east-1.amazonaws.com",
+        ],
+        |c| {
+            c.aws_environment = discourse_rs::plugins::ai::aws::AwsEnvironment::from_vars([(
+                "AWS_CONTAINER_CREDENTIALS_RELATIVE_URI",
+                "/v2/credentials/task",
+            )])
+        },
+    )
+    .await;
+    let m = model_with(
+        &state,
+        931,
+        "aws_bedrock",
+        "claude-sonnet-4-5",
+        None,
+        None,
+        "DiscourseAi::Tokenizer::AnthropicTokenizer",
+        json!({"role_arn": "arn:aws:iam::123456789012:role/bedrock-931", "region": "us-east-1"}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![
+            (
+                200,
+                &[("Content-Type", "application/json")],
+                r#"{"AccessKeyId":"ASIATASK","SecretAccessKey":"task-secret","Token":"task-token","Expiration":"2099-01-01T00:00:00Z"}"#,
+            ),
+            (200, &[("Content-Type", "text/xml")], STS_OK),
+            (
+                200,
+                &[("Content-Type", "application/json")],
+                r#"{"id":"m","type":"message","role":"assistant","content":[{"type":"text","text":"2"}],"stop_reason":"end_turn","usage":{"input_tokens":19,"output_tokens":1}}"#,
+            ),
+        ],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    let s = stub.lock().unwrap().seen.clone();
+    let targets = stub.lock().unwrap().targets.clone();
+    assert_eq!(targets[0], "GET /v2/credentials/task");
+    assert_eq!(targets[1], "POST /");
+    assert!(
+        s[1].0["authorization"]
+            .to_str()
+            .unwrap()
+            .contains("Credential=ASIATASK/")
+    );
+    assert_eq!(s[1].0["x-amz-security-token"], "task-token");
+    assert!(
+        s[2].0["authorization"]
+            .to_str()
+            .unwrap()
+            .contains("Credential=ASIAROLE/")
+    );
+}
+
+#[tokio::test]
+async fn a_keyless_converse_model_signs_with_the_shared_credentials_file() {
+    let db = TestDb::new().await;
+    let dir = std::env::temp_dir().join(format!("rs-converse-credentials-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("credentials");
+    std::fs::write(
+        &file,
+        "[bedrock]\naws_access_key_id = AKIDFILE\naws_secret_access_key = file-secret\n",
+    )
+    .unwrap();
+    let file = file.display().to_string();
+    let (state, stub, _) = site_configured(
+        &db,
+        &["https://bedrock-runtime.us-east-1.amazonaws.com"],
+        |c| {
+            c.aws_environment = discourse_rs::plugins::ai::aws::AwsEnvironment::from_vars([
+                ("AWS_SHARED_CREDENTIALS_FILE", file.as_str()),
+                ("AWS_PROFILE", "bedrock"),
+                ("AWS_EC2_METADATA_DISABLED", "true"),
+            ])
+        },
+    )
+    .await;
+    let m = model_with(
+        &state,
+        932,
+        "aws_bedrock_converse",
+        "amazon.nova-lite-v1:0",
+        None,
+        None,
+        OPEN_AI_TOKENIZER,
+        json!({"region": "us-east-1"}),
+    )
+    .await;
+    reply(
+        &stub,
+        vec![(
+            200,
+            &[("Content-Type", "application/json")],
+            r#"{"output":{"message":{"content":[{"text":"2"}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":9,"outputTokens":1,"totalTokens":10}}"#,
+        )],
+    );
+    assert_eq!(
+        generate(&state, &m, None, false).await.unwrap(),
+        Ok("2".into())
+    );
+    let (headers, _) = stub.lock().unwrap().seen[0].clone();
+    assert!(
+        headers["authorization"]
+            .to_str()
+            .unwrap()
+            .starts_with("AWS4-HMAC-SHA256 Credential=AKIDFILE/")
+    );
 }
 
 #[tokio::test]
