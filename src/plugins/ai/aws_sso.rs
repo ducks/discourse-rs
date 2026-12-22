@@ -19,7 +19,10 @@ use std::path::PathBuf;
 use serde_json::{Map, Value};
 use sha1::{Digest, Sha1};
 
-use super::aws::{Credentials, REFRESH_BEFORE, near_expiration, partition, rest_json_call};
+use super::aws::{
+    AwsService, Credentials, REFRESH_BEFORE, client_config, near_expiration, rest_json_call,
+    rest_url, service_endpoint,
+};
 use super::aws_credentials::raised;
 use super::aws_shared_config::{Parsed, Profile, string};
 use crate::AppError;
@@ -135,6 +138,8 @@ pub(super) struct SsoTokenProvider {
 
 impl SsoTokenProvider {
     async fn new(config: &Config, session: &str, region: &str) -> Result<Self, AppError> {
+        // The SSO OIDC client, built before the first refresh.
+        client_config(config, AwsService::SsoOidc, region, None)?;
         let mut p = SsoTokenProvider {
             session: session.to_string(),
             region: region.to_string(),
@@ -216,8 +221,8 @@ impl SsoTokenProvider {
         json: &mut Map<String, Value>,
     ) -> Result<(), AppError> {
         let current_time = chrono::Utc::now();
-        let (_, suffix) = partition(&self.region);
-        let url = format!("https://oidc.{}.{suffix}/token", self.region);
+        let endpoint = service_endpoint(config, AwsService::SsoOidc, &self.region, None)?;
+        let url = rest_url(&endpoint.url, "/token");
         let mut body = Map::new();
         body.insert("clientId".into(), json["clientId"].clone());
         body.insert("clientSecret".into(), json["clientSecret"].clone());
@@ -226,7 +231,7 @@ impl SsoTokenProvider {
         let body = Value::Object(body).to_string();
         let resp = rest_json_call(
             config,
-            "SSOOIDC",
+            AwsService::SsoOidc,
             reqwest::Method::POST,
             &url,
             &[],
@@ -340,6 +345,7 @@ impl Sso {
             }
             let region = o.region.clone().unwrap_or_default();
             let token_provider = SsoTokenProvider::new(config, session, &region).await?;
+            client_config(config, AwsService::Sso, &region, None)?;
             Sso {
                 account_id: o.account_id.unwrap_or_default(),
                 role_name: o.role_name.unwrap_or_default(),
@@ -370,6 +376,7 @@ impl Sso {
             };
             // Validates that the token file reads.
             p.read_legacy_token(config)?;
+            client_config(config, AwsService::Sso, &p.region, None)?;
             p
         };
         p.refresh(config).await?;
@@ -400,16 +407,16 @@ impl Sso {
             Some(t) => t.token(config).await?,
             None => self.read_legacy_token(config)?,
         };
-        let (_, suffix) = partition(&self.region);
+        let endpoint = service_endpoint(config, AwsService::Sso, &self.region, None)?;
         let url = format!(
-            "https://portal.sso.{}.{suffix}/federation/credentials?role_name={}&account_id={}",
-            self.region,
+            "{}?role_name={}&account_id={}",
+            rest_url(&endpoint.url, "/federation/credentials"),
             super::aws::uri_escape(&self.role_name),
             super::aws::uri_escape(&self.account_id),
         );
         let resp = rest_json_call(
             config,
-            "SSO",
+            AwsService::Sso,
             reqwest::Method::GET,
             &url,
             &[("x-amz-sso_bearer_token", &access_token)],

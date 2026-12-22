@@ -242,16 +242,281 @@ pub fn near_expiration(expiration: Option<i64>, length: Duration) -> bool {
     expiration.is_none_or(|e| chrono::Utc::now().timestamp() + length.as_secs() as i64 > e)
 }
 
-/// What `Aws::Endpoints::Matchers.aws_partition` gives a region: the
-/// partition's name and DNS suffix (aws-partitions' regex per partition;
-/// the commercial partition for a region no other one claims).
-pub fn partition(region: &str) -> (&'static str, &'static str) {
-    if region.starts_with("cn-") {
-        ("aws-cn", "amazonaws.com.cn")
-    } else if region.starts_with("us-gov-") {
-        ("aws-us-gov", "amazonaws.com")
-    } else {
-        ("aws", "amazonaws.com")
+/// A partition's outputs in aws-partitions 1.1312.0's
+/// partitions-metadata.json: what `Aws::Endpoints::Matchers.aws_partition`
+/// gives the endpoint rulesets.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Partition {
+    pub name: &'static str,
+    pub dns_suffix: &'static str,
+    pub dual_stack_dns_suffix: &'static str,
+    pub implicit_global_region: &'static str,
+    pub supports_fips: bool,
+    pub supports_dual_stack: bool,
+}
+
+/// A partition of partitions-metadata.json: the regions it names, its
+/// regionRegex and its outputs, in the file's order.
+struct PartitionEntry {
+    regions: &'static [&'static str],
+    region_regex: &'static str,
+    outputs: Partition,
+}
+
+const fn outputs(
+    name: &'static str,
+    dns_suffix: &'static str,
+    dual_stack_dns_suffix: &'static str,
+    implicit_global_region: &'static str,
+) -> Partition {
+    // Every partition in 1.1312.0 supports both.
+    Partition {
+        name,
+        dns_suffix,
+        dual_stack_dns_suffix,
+        implicit_global_region,
+        supports_fips: true,
+        supports_dual_stack: true,
+    }
+}
+
+const PARTITIONS: [PartitionEntry; 8] = [
+    PartitionEntry {
+        regions: &[
+            "af-south-1",
+            "ap-east-1",
+            "ap-east-2",
+            "ap-northeast-1",
+            "ap-northeast-2",
+            "ap-northeast-3",
+            "ap-south-1",
+            "ap-south-2",
+            "ap-southeast-1",
+            "ap-southeast-2",
+            "ap-southeast-3",
+            "ap-southeast-4",
+            "ap-southeast-5",
+            "ap-southeast-6",
+            "ap-southeast-7",
+            "aws-global",
+            "ca-central-1",
+            "ca-west-1",
+            "eu-central-1",
+            "eu-central-2",
+            "eu-north-1",
+            "eu-south-1",
+            "eu-south-2",
+            "eu-west-1",
+            "eu-west-2",
+            "eu-west-3",
+            "il-central-1",
+            "me-central-1",
+            "me-south-1",
+            "me-west-1",
+            "mx-central-1",
+            "sa-east-1",
+            "sa-west-1",
+            "us-east-1",
+            "us-east-2",
+            "us-west-1",
+            "us-west-2",
+        ],
+        region_regex: r"^(us|eu|ap|sa|ca|me|af|il|mx)\-\w+\-\d+$",
+        outputs: outputs("aws", "amazonaws.com", "api.aws", "us-east-1"),
+    },
+    PartitionEntry {
+        regions: &["aws-cn-global", "cn-north-1", "cn-northwest-1"],
+        region_regex: r"^cn\-\w+\-\d+$",
+        outputs: outputs(
+            "aws-cn",
+            "amazonaws.com.cn",
+            "api.amazonwebservices.com.cn",
+            "cn-northwest-1",
+        ),
+    },
+    PartitionEntry {
+        regions: &["eusc-de-east-1"],
+        region_regex: r"^eusc\-(de)\-\w+\-\d+$",
+        outputs: outputs(
+            "aws-eusc",
+            "amazonaws.eu",
+            "api.amazonwebservices.eu",
+            "eusc-de-east-1",
+        ),
+    },
+    PartitionEntry {
+        regions: &["aws-iso-global", "us-iso-east-1", "us-iso-west-1"],
+        region_regex: r"^us\-iso\-\w+\-\d+$",
+        outputs: outputs("aws-iso", "c2s.ic.gov", "api.aws.ic.gov", "us-iso-east-1"),
+    },
+    PartitionEntry {
+        regions: &["aws-iso-b-global", "us-isob-east-1", "us-isob-west-1"],
+        region_regex: r"^us\-isob\-\w+\-\d+$",
+        outputs: outputs(
+            "aws-iso-b",
+            "sc2s.sgov.gov",
+            "api.aws.scloud",
+            "us-isob-east-1",
+        ),
+    },
+    PartitionEntry {
+        regions: &["aws-iso-e-global", "eu-isoe-west-1"],
+        region_regex: r"^eu\-isoe\-\w+\-\d+$",
+        outputs: outputs(
+            "aws-iso-e",
+            "cloud.adc-e.uk",
+            "api.cloud-aws.adc-e.uk",
+            "eu-isoe-west-1",
+        ),
+    },
+    PartitionEntry {
+        regions: &["aws-iso-f-global", "us-isof-east-1", "us-isof-south-1"],
+        region_regex: r"^us\-isof\-\w+\-\d+$",
+        outputs: outputs(
+            "aws-iso-f",
+            "csp.hci.ic.gov",
+            "api.aws.hci.ic.gov",
+            "us-isof-south-1",
+        ),
+    },
+    PartitionEntry {
+        regions: &["aws-us-gov-global", "us-gov-east-1", "us-gov-west-1"],
+        region_regex: r"^us\-gov\-\w+\-\d+$",
+        outputs: outputs("aws-us-gov", "amazonaws.com", "api.aws", "us-gov-west-1"),
+    },
+];
+
+/// The regionRegexes as Ruby matches them: `\w` and `\d` ASCII, `^` and
+/// `$` at line boundaries.
+static PARTITION_REGEXES: LazyLock<Vec<regex::Regex>> = LazyLock::new(|| {
+    PARTITIONS
+        .iter()
+        .map(|p| {
+            regex::RegexBuilder::new(p.region_regex)
+                .unicode(false)
+                .multi_line(true)
+                .build()
+                .expect("partitions-metadata.json's regionRegex")
+        })
+        .collect()
+});
+
+/// `Aws::Endpoints::Matchers.aws_partition` (aws-partitions'
+/// `Aws::Partitions::Metadata.partition`): the partition that names the
+/// region, else the first whose regionRegex matches it, else `aws`.
+pub fn aws_partition(region: &str) -> Option<Partition> {
+    PARTITIONS
+        .iter()
+        .find(|p| p.regions.contains(&region))
+        .or_else(|| {
+            PARTITIONS
+                .iter()
+                .zip(PARTITION_REGEXES.iter())
+                .find(|(_, re)| re.is_match(region))
+                .map(|(p, _)| p)
+        })
+        .or_else(|| PARTITIONS.iter().find(|p| p.outputs.name == "aws"))
+        .map(|p| p.outputs)
+}
+
+/// The clients of aws-sdk-core 3.269.0 the credential chain calls.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AwsService {
+    Sts,
+    Sso,
+    SsoOidc,
+    Signin,
+}
+
+impl AwsService {
+    /// The API's `serviceId` (client_api.rb), which names its configured
+    /// endpoint.
+    pub fn service_id(self) -> &'static str {
+        match self {
+            AwsService::Sts => "STS",
+            AwsService::Sso => "SSO",
+            AwsService::SsoOidc => "SSO OIDC",
+            AwsService::Signin => "Signin",
+        }
+    }
+
+    /// The error namespace, `Aws::<module>::Errors`.
+    pub fn module(self) -> &'static str {
+        match self {
+            AwsService::Sts => "STS",
+            AwsService::Sso => "SSO",
+            AwsService::SsoOidc => "SSOOIDC",
+            AwsService::Signin => "Signin",
+        }
+    }
+}
+
+/// A client's `EndpointParameters` (each service's endpoint_parameters.rb;
+/// `use_global_endpoint` is STS's, the last two Sign-In's).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct EndpointParams {
+    pub region: Option<String>,
+    pub use_fips: bool,
+    pub use_dual_stack: bool,
+    pub endpoint: Option<String>,
+    pub use_global_endpoint: bool,
+    pub is_control_plane: Option<bool>,
+    pub is_o_auth_endpoint: Option<bool>,
+}
+
+/// What an endpoint ruleset gives: the URL and, when its authSchemes name
+/// one, the region to sign for (the client's region otherwise).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Endpoint {
+    pub url: String,
+    pub signing_region: Option<String>,
+}
+
+impl Endpoint {
+    fn plain(url: String) -> Endpoint {
+        Endpoint {
+            url,
+            signing_region: None,
+        }
+    }
+
+    fn signed(url: String, region: &str) -> Endpoint {
+        Endpoint {
+            url,
+            signing_region: Some(region.to_string()),
+        }
+    }
+}
+
+const FIPS_CUSTOM: &str = "Invalid Configuration: FIPS and custom endpoint are not supported";
+const DUAL_STACK_CUSTOM: &str =
+    "Invalid Configuration: Dualstack and custom endpoint are not supported";
+const FIPS_AND_DUAL_STACK_UNSUPPORTED: &str =
+    "FIPS and DualStack are enabled, but this partition does not support one or both";
+const FIPS_UNSUPPORTED: &str = "FIPS is enabled but this partition does not support FIPS";
+const DUAL_STACK_UNSUPPORTED: &str =
+    "DualStack is enabled but this partition does not support DualStack";
+const MISSING_REGION: &str = "Invalid Configuration: Missing Region";
+
+/// `<Service>::EndpointProvider#resolve_endpoint` (aws-sdk-sts, aws-sdk-sso,
+/// aws-sdk-ssooidc and aws-sdk-signin's endpoint_provider.rb in
+/// aws-sdk-core 3.269.0): the endpoint, or the ArgumentError's message.
+pub fn resolve_endpoint(service: AwsService, params: &EndpointParams) -> Result<Endpoint, String> {
+    resolve_endpoint_with(service, params, &aws_partition)
+}
+
+/// `resolve_endpoint` with its own partition lookup (tests give one that
+/// lacks FIPS or dual-stack, which no partition does today).
+pub fn resolve_endpoint_with(
+    service: AwsService,
+    params: &EndpointParams,
+    partition: &dyn Fn(&str) -> Option<Partition>,
+) -> Result<Endpoint, String> {
+    match service {
+        AwsService::Sts => sts_rules(params, partition),
+        AwsService::Sso => standard_rules(params, partition, "portal.sso", "portal.sso-fips"),
+        AwsService::SsoOidc => standard_rules(params, partition, "oidc", "oidc-fips"),
+        AwsService::Signin => signin_rules(params, partition),
     }
 }
 
@@ -276,48 +541,461 @@ const STS_LEGACY_GLOBAL_REGIONS: [&str; 16] = [
     "us-west-2",
 ];
 
-/// An STS client's endpoint and signing region
-/// (aws-sdk-sts/plugins/sts_regional_endpoints.rb, endpoint_provider.rb):
-/// `sts_regional_endpoints` is AWS_STS_REGIONAL_ENDPOINTS (empty is
-/// unset), else the client profile's `sts_regional_endpoints` in the
-/// shared files (the SharedConfig profile when the client has none),
-/// else `regional`. `legacy` sends the regions STS had before regional
-/// endpoints to the global endpoint, signed for us-east-1; `aws-global`
-/// always goes there.
-pub fn sts_endpoint(
+/// `Aws::STS::EndpointProvider`
+fn sts_rules(
+    params: &EndpointParams,
+    partition: &dyn Fn(&str) -> Option<Partition>,
+) -> Result<Endpoint, String> {
+    let global = || Endpoint::signed("https://sts.amazonaws.com".into(), "us-east-1");
+    if params.use_global_endpoint
+        && params.endpoint.is_none()
+        && let Some(region) = &params.region
+        && let Some(p) = partition(region)
+        && !params.use_fips
+        && !params.use_dual_stack
+    {
+        if STS_LEGACY_GLOBAL_REGIONS.contains(&region.as_str()) {
+            return Ok(global());
+        }
+        return Ok(Endpoint::signed(
+            format!("https://sts.{region}.{}", p.dns_suffix),
+            region,
+        ));
+    }
+    standard_rules(params, partition, "sts", "sts-fips")
+}
+
+/// The ruleset SSO and SSO OIDC have, and STS's after its global endpoint
+/// rules: a custom endpoint as it is (neither FIPS nor dual-stack with
+/// one), else the region's partition's FIPS, dual-stack or plain host
+/// (aws-us-gov's FIPS host is the plain name on amazonaws.com); STS sends
+/// `aws-global` to the global endpoint.
+fn standard_rules(
+    params: &EndpointParams,
+    partition: &dyn Fn(&str) -> Option<Partition>,
+    name: &str,
+    fips_name: &str,
+) -> Result<Endpoint, String> {
+    if let Some(endpoint) = &params.endpoint {
+        if params.use_fips {
+            return Err(FIPS_CUSTOM.into());
+        }
+        if params.use_dual_stack {
+            return Err(DUAL_STACK_CUSTOM.into());
+        }
+        return Ok(Endpoint::plain(endpoint.clone()));
+    }
+    if let Some(region) = &params.region
+        && let Some(p) = partition(region)
+    {
+        if params.use_fips && params.use_dual_stack {
+            if p.supports_fips && p.supports_dual_stack {
+                return Ok(Endpoint::plain(format!(
+                    "https://{fips_name}.{region}.{}",
+                    p.dual_stack_dns_suffix
+                )));
+            }
+            return Err(FIPS_AND_DUAL_STACK_UNSUPPORTED.into());
+        }
+        if params.use_fips {
+            if p.supports_fips {
+                if p.name == "aws-us-gov" {
+                    return Ok(Endpoint::plain(format!(
+                        "https://{name}.{region}.amazonaws.com"
+                    )));
+                }
+                return Ok(Endpoint::plain(format!(
+                    "https://{fips_name}.{region}.{}",
+                    p.dns_suffix
+                )));
+            }
+            return Err(FIPS_UNSUPPORTED.into());
+        }
+        if params.use_dual_stack {
+            if p.supports_dual_stack {
+                return Ok(Endpoint::plain(format!(
+                    "https://{name}.{region}.{}",
+                    p.dual_stack_dns_suffix
+                )));
+            }
+            return Err(DUAL_STACK_UNSUPPORTED.into());
+        }
+        if name == "sts" && region == "aws-global" {
+            return Ok(Endpoint::signed(
+                "https://sts.amazonaws.com".into(),
+                "us-east-1",
+            ));
+        }
+        return Ok(Endpoint::plain(format!(
+            "https://{name}.{region}.{}",
+            p.dns_suffix
+        )));
+    }
+    Err(MISSING_REGION.into())
+}
+
+/// The Sign-In hosts of a partition, without FIPS or dual-stack.
+const SIGNIN_HOSTS: [(&str, &str); 8] = [
+    ("aws", "signin.aws.amazon.com"),
+    ("aws-cn", "signin.amazonaws.cn"),
+    ("aws-us-gov", "signin.amazonaws-us-gov.com"),
+    ("aws-iso", "signin.c2shome.ic.gov"),
+    ("aws-iso-b", "signin.sc2shome.sgov.gov"),
+    ("aws-iso-f", "signin.csphome.hci.ic.gov"),
+    ("aws-iso-e", "signin.csphome.adc-e.uk"),
+    ("aws-eusc", "signin.amazonaws-eusc.eu"),
+];
+
+/// `Aws::Signin::EndpointProvider`
+fn signin_rules(
+    params: &EndpointParams,
+    partition: &dyn Fn(&str) -> Option<Partition>,
+) -> Result<Endpoint, String> {
+    let region = params.region.as_deref();
+    let custom = params.endpoint.is_some();
+    let (fips, dual_stack) = (params.use_fips, params.use_dual_stack);
+    if params.is_control_plane == Some(true)
+        && let Some(region) = region
+        && let Some(p) = partition(region)
+    {
+        let url = match p.name {
+            "aws" => format!("https://signin.{region}.api.aws"),
+            "aws-cn" => format!("https://signin.{region}.api.amazonwebservices.com.cn"),
+            _ => format!("https://signin.{region}.{}", p.dual_stack_dns_suffix),
+        };
+        return Ok(Endpoint::signed(url, region));
+    }
+    if params.is_o_auth_endpoint == Some(true) && fips {
+        return Err(
+            "FIPS endpoints are not supported for OAuth operations. Disable FIPS or use a non-OAuth operation."
+                .into(),
+        );
+    }
+    if params.is_o_auth_endpoint == Some(true)
+        && let Some(region) = region
+        && !custom
+        && let Some(p) = partition(region)
+        && p.name == "aws"
+    {
+        return Ok(Endpoint::signed(
+            format!("https://{region}.oauth.signin.aws"),
+            region,
+        ));
+    }
+    if let Some(region) = region
+        && !custom
+    {
+        if !fips
+            && !dual_stack
+            && let Some(p) = partition(region)
+            && let Some((_, host)) = SIGNIN_HOSTS.iter().find(|(n, _)| *n == p.name)
+        {
+            return Ok(Endpoint::plain(format!("https://{region}.{host}")));
+        }
+        if fips && !dual_stack && region == "us-gov-west-1" {
+            return Ok(Endpoint::plain(
+                "https://signin-fips.amazonaws-us-gov.com".into(),
+            ));
+        }
+        if fips
+            && !dual_stack
+            && let Some(p) = partition(region)
+            && p.name == "aws-us-gov"
+        {
+            return Ok(Endpoint::plain(format!(
+                "https://{region}.signin-fips.amazonaws-us-gov.com"
+            )));
+        }
+        if !fips
+            && !dual_stack
+            && let Some(p) = partition(region)
+        {
+            return Ok(Endpoint::plain(format!(
+                "https://{region}.signin.{}",
+                p.dns_suffix
+            )));
+        }
+    }
+    if let Some(endpoint) = &params.endpoint {
+        if fips {
+            return Err(FIPS_CUSTOM.into());
+        }
+        if dual_stack {
+            return Err(DUAL_STACK_CUSTOM.into());
+        }
+        return Ok(Endpoint::plain(endpoint.clone()));
+    }
+    if let Some(region) = region
+        && let Some(p) = partition(region)
+    {
+        // The plain hosts of aws, aws-cn and aws-us-gov again (unreachable
+        // after the rules above, kept as the ruleset has them).
+        if !fips && !dual_stack {
+            match p.name {
+                "aws" => {
+                    return Ok(Endpoint::plain(format!(
+                        "https://{region}.signin.aws.amazon.com"
+                    )));
+                }
+                "aws-cn" => {
+                    return Ok(Endpoint::plain(format!(
+                        "https://{region}.signin.amazonaws.cn"
+                    )));
+                }
+                "aws-us-gov" => {
+                    return Ok(Endpoint::plain(format!(
+                        "https://{region}.signin.amazonaws-us-gov.com"
+                    )));
+                }
+                _ => {}
+            }
+        }
+        if fips && dual_stack {
+            if p.supports_fips && p.supports_dual_stack {
+                return Ok(Endpoint::plain(format!(
+                    "https://signin-fips.{region}.{}",
+                    p.dual_stack_dns_suffix
+                )));
+            }
+            return Err(FIPS_AND_DUAL_STACK_UNSUPPORTED.into());
+        }
+        if fips {
+            if p.supports_fips {
+                return Ok(Endpoint::plain(format!(
+                    "https://signin-fips.{region}.{}",
+                    p.dns_suffix
+                )));
+            }
+            return Err(FIPS_UNSUPPORTED.into());
+        }
+        if dual_stack {
+            if p.supports_dual_stack {
+                return Ok(Endpoint::plain(format!(
+                    "https://signin.{region}.{}",
+                    p.dual_stack_dns_suffix
+                )));
+            }
+            return Err(DUAL_STACK_UNSUPPORTED.into());
+        }
+        return Ok(Endpoint::plain(format!(
+            "https://signin.{region}.{}",
+            p.dns_suffix
+        )));
+    }
+    Err(MISSING_REGION.into())
+}
+
+/// `Aws::Util.str_2_bool`: exactly `true` or `false`.
+fn str_2_bool(s: Option<&str>) -> Option<bool> {
+    match s {
+        Some("true") => Some(true),
+        Some("false") => Some(false),
+        _ => None,
+    }
+}
+
+/// `Seahorse::Util.host_label?`: `/^(?!-)[a-zA-Z0-9-]{1,63}(?<!-)$/`
+fn host_label(s: &str) -> bool {
+    (1..=63).contains(&s.len())
+        && !s.starts_with('-')
+        && !s.ends_with('-')
+        && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
+}
+
+/// `Aws::Errors::InvalidRegionError`'s message: `Aws.partitions`' region
+/// names, the partitions in partitions.json's order, each one's regions
+/// those of partitions-metadata.json (`PartitionList#merge_metadata`).
+fn invalid_region_message() -> String {
+    let order = [
+        "aws",
+        "aws-cn",
+        "aws-us-gov",
+        "aws-iso",
+        "aws-iso-b",
+        "aws-iso-e",
+        "aws-iso-f",
+        "aws-eusc",
+    ];
+    let regions: Vec<&str> = order
+        .iter()
+        .filter_map(|name| PARTITIONS.iter().find(|p| p.outputs.name == *name))
+        .flat_map(|p| p.regions.iter().copied())
+        .collect();
+    format!(
+        "Invalid `:region` option was provided.\n\n* Not every service is available in every region.\n\n* Never suffix region names with availability zones.\n  Use \"us-east-1\", not \"us-east-1a\"\n\nKnown AWS regions include (not specific to this service):\n\n{}\n",
+        regions.join("\n")
+    )
+}
+
+/// What a client's `Aws::Plugins::RegionalEndpoint` options come to.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ClientConfig {
+    pub region: String,
+    pub use_fips: bool,
+    pub use_dual_stack: bool,
+    /// A configured endpoint (`regional_endpoint` false).
+    pub endpoint: Option<String>,
+}
+
+/// The client config a client of `service` in `region` gets
+/// (lib/aws-sdk-core/plugins/regional_endpoint.rb), `profile` its
+/// `:profile` (the shared config's own when None):
+///
+/// - `use_fips_endpoint`: AWS_USE_FIPS_ENDPOINT, else the profile's
+///   `use_fips_endpoint`, `true` only when exactly that;
+///   `use_dualstack_endpoint` likewise from AWS_USE_DUALSTACK_ENDPOINT;
+/// - a configured endpoint unless AWS_IGNORE_CONFIGURED_ENDPOINT_URLS or
+///   `ignore_configured_endpoint_urls` is `true` (any case):
+///   AWS_ENDPOINT_URL_<SERVICE ID>, AWS_ENDPOINT_URL, the profile's
+///   `services` section's `endpoint_url` for the service, the profile's
+///   `endpoint_url`;
+/// - without one, the region must be a host label (InvalidRegionError)
+///   and a legacy FIPS pseudo region (`fips-` or `-fips`) is the region
+///   without it, with use_fips_endpoint true, warned about;
+/// - an empty region raises MissingRegionError (`after_initialize`).
+pub fn client_config(
     config: &crate::config::Config,
+    service: AwsService,
     region: &str,
     profile: Option<&str>,
-) -> (String, String) {
+) -> Result<ClientConfig, AppError> {
     let env = &config.aws_environment;
-    let mode = match env
-        .var("AWS_STS_REGIONAL_ENDPOINTS")
-        .filter(|m| !m.is_empty())
-    {
-        Some(m) => Some(m.to_string()),
-        None => {
-            let shared = super::aws_shared_config::shared_config(env);
-            let profile = profile.unwrap_or(&shared.profile_name).to_string();
-            shared.config_value(&profile, "sts_regional_endpoints")
+    let shared = super::aws_shared_config::shared_config(env);
+    let profile = profile.unwrap_or(&shared.profile_name).to_string();
+    let setting = |var: &str, key: &str| {
+        env.var(var)
+            .map(str::to_string)
+            .or_else(|| shared.config_value(&profile, key))
+    };
+    let mut use_fips =
+        str_2_bool(setting("AWS_USE_FIPS_ENDPOINT", "use_fips_endpoint").as_deref()) == Some(true);
+    let use_dual_stack =
+        str_2_bool(setting("AWS_USE_DUALSTACK_ENDPOINT", "use_dualstack_endpoint").as_deref())
+            == Some(true);
+    let ignore = setting(
+        "AWS_IGNORE_CONFIGURED_ENDPOINT_URLS",
+        "ignore_configured_endpoint_urls",
+    )
+    .map(|v| v.to_lowercase())
+    .as_deref()
+        == Some("true");
+    let endpoint = if ignore {
+        None
+    } else {
+        let env_id = service.service_id().replace(' ', "_").to_uppercase();
+        env.var(&format!("AWS_ENDPOINT_URL_{env_id}"))
+            .or_else(|| env.var("AWS_ENDPOINT_URL"))
+            .map(str::to_string)
+            .or_else(|| shared.configured_endpoint(&profile, service.service_id()))
+    };
+    let mut region = region.to_string();
+    if endpoint.is_none() && !region.is_empty() {
+        if !host_label(&region) {
+            return Err(sts_error(format!(
+                "Aws::Errors::InvalidRegionError: {}",
+                invalid_region_message()
+            )));
+        }
+        let normalized = region.replace("fips-", "").replace("-fips", "");
+        if normalized != region {
+            tracing::warn!(
+                "Legacy region {region} was transformed to {normalized}.`use_fips_endpoint` config was set to true."
+            );
+            use_fips = true;
+            region = normalized;
+        }
+    }
+    if region.is_empty() {
+        return Err(sts_error(
+            "Aws::Errors::MissingRegionError: No region was provided. Configure the `:region` option or export the region name to ENV['AWS_REGION']".into(),
+        ));
+    }
+    Ok(ClientConfig {
+        region,
+        use_fips,
+        use_dual_stack,
+        endpoint,
+    })
+}
+
+/// Where a client call goes: the endpoint's URL and the region it is
+/// signed for.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ResolvedEndpoint {
+    pub url: String,
+    pub signing_region: String,
+}
+
+/// The endpoint a call of `service` resolves to
+/// (`<Service>::Plugins::Endpoints::Handler`: `EndpointParameters.create`
+/// from the client config, the operation's own parameters, the ruleset),
+/// signed for the authSchemes' region or the client's. For STS,
+/// `use_global_endpoint` is `sts_regional_endpoints == 'legacy'`
+/// (aws-sdk-sts/plugins/sts_regional_endpoints.rb):
+/// AWS_STS_REGIONAL_ENDPOINTS (empty is unset), else the profile's.
+/// A ruleset's error is the ArgumentError the handler raises.
+pub fn service_endpoint(
+    config: &crate::config::Config,
+    service: AwsService,
+    region: &str,
+    profile: Option<&str>,
+) -> Result<ResolvedEndpoint, ServiceError> {
+    let as_service_error = |e: AppError| {
+        let text = e.to_string();
+        let (class, message) = text.split_once(": ").unwrap_or(("", text.as_str()));
+        ServiceError {
+            class: class.to_string(),
+            message: message.to_string(),
+            data: Value::Null,
         }
     };
-    let global = || {
-        (
-            "https://sts.amazonaws.com/".to_string(),
-            "us-east-1".to_string(),
-        )
+    let client = client_config(config, service, region, profile).map_err(as_service_error)?;
+    let use_global_endpoint = service == AwsService::Sts && {
+        let env = &config.aws_environment;
+        let mode = match env
+            .var("AWS_STS_REGIONAL_ENDPOINTS")
+            .filter(|m| !m.is_empty())
+        {
+            Some(m) => Some(m.to_string()),
+            None => {
+                let shared = super::aws_shared_config::shared_config(env);
+                let profile = profile.unwrap_or(&shared.profile_name).to_string();
+                shared.config_value(&profile, "sts_regional_endpoints")
+            }
+        };
+        mode.as_deref() == Some("legacy")
     };
-    if mode.as_deref() == Some("legacy") && STS_LEGACY_GLOBAL_REGIONS.contains(&region) {
-        return global();
+    let params = EndpointParams {
+        region: Some(client.region.clone()),
+        use_fips: client.use_fips,
+        use_dual_stack: client.use_dual_stack,
+        endpoint: client.endpoint.clone(),
+        use_global_endpoint,
+        ..EndpointParams::default()
+    };
+    let endpoint = resolve_endpoint(service, &params).map_err(|message| ServiceError {
+        class: "ArgumentError".into(),
+        message,
+        data: Value::Null,
+    })?;
+    Ok(ResolvedEndpoint {
+        url: endpoint.url,
+        signing_region: endpoint.signing_region.unwrap_or(client.region),
+    })
+}
+
+/// A rest-json operation's URL (`Aws::Rest::Request::Endpoint`): the
+/// endpoint's path without its trailing slash, the operation's path
+/// after it.
+pub fn rest_url(endpoint: &str, path: &str) -> String {
+    match reqwest::Url::parse(endpoint) {
+        Ok(mut u) => {
+            let base = u.path().strip_suffix('/').unwrap_or(u.path()).to_string();
+            u.set_path(&format!("{base}{path}"));
+            u.to_string()
+        }
+        Err(_) => format!("{}{path}", endpoint.strip_suffix('/').unwrap_or(endpoint)),
     }
-    if region == "aws-global" {
-        return global();
-    }
-    let (_, suffix) = partition(region);
-    (
-        format!("https://sts.{region}.{suffix}/"),
-        region.to_string(),
-    )
 }
 
 /// The SDK's legacy retry mode, as its clients (STS here) retry: three
@@ -342,7 +1020,8 @@ pub const THROTTLING_ERRORS: [&str; 11] = [
 
 /// An `Aws::STS::Client` call: the Query API (params sorted by name, as
 /// `Aws::Query::ParamList` sends them, with Action and Version) POSTed to
-/// the endpoint `sts_endpoint` gives the region and the client's profile,
+/// the endpoint `service_endpoint` gives the region and the client's
+/// profile,
 /// signed with `signing` or, for an operation that takes no auth
 /// (AssumeRoleWithWebIdentity), unsigned; retried as the SDK's legacy
 /// mode retries (networking errors, 5xx, 429 and throttling codes). The
@@ -364,7 +1043,12 @@ pub async fn sts_call(
         .map(|(k, v)| format!("{k}={}", form_encode(v)))
         .collect::<Vec<_>>()
         .join("&");
-    let (url, signing_region) = sts_endpoint(config, region, profile);
+    let endpoint = service_endpoint(config, AwsService::Sts, region, profile)?;
+    // Net::HTTP's request_uri: `/` for an endpoint without a path.
+    let url = reqwest::Url::parse(&endpoint.url)
+        .map(|u| u.to_string())
+        .unwrap_or(endpoint.url);
+    let signing_region = endpoint.signing_region;
     let content_type = "application/x-www-form-urlencoded; charset=utf-8";
     let target = crate::plugins::ai::completions::endpoints::base::remap_host(config, &url);
     let client = reqwest::Client::builder()
@@ -512,7 +1196,7 @@ fn json_error(status: u16, error_type: Option<&str>, body: &str) -> (String, Str
 /// mode retries. The answer's JSON, or the error the client raises.
 pub async fn rest_json_call(
     config: &crate::config::Config,
-    service: &str,
+    service: AwsService,
     method: reqwest::Method,
     url: &str,
     headers: &[(&str, &str)],
@@ -583,7 +1267,7 @@ pub async fn rest_json_call(
             continue;
         }
         return Err(ServiceError {
-            class: format!("Aws::{service}::Errors::{code}"),
+            class: format!("Aws::{}::Errors::{code}", service.module()),
             message,
             data,
         });
@@ -832,5 +1516,506 @@ mod tests {
         assert_eq!(xml_text(xml, "AccessKeyId").as_deref(), Some("ASIA1"));
         assert_eq!(xml_text(xml, "SecretAccessKey").as_deref(), Some("a&b"));
         assert_eq!(xml_text(xml, "SessionToken"), None);
+    }
+
+    #[test]
+    fn regions_find_their_partitions_as_aws_partitions_does() {
+        let name = |r: &str| aws_partition(r).unwrap().name;
+        // Named regions first.
+        assert_eq!(name("us-east-1"), "aws");
+        assert_eq!(name("aws-global"), "aws");
+        assert_eq!(name("cn-north-1"), "aws-cn");
+        assert_eq!(name("aws-cn-global"), "aws-cn");
+        assert_eq!(name("us-gov-west-1"), "aws-us-gov");
+        assert_eq!(name("us-iso-east-1"), "aws-iso");
+        assert_eq!(name("us-isob-east-1"), "aws-iso-b");
+        assert_eq!(name("eu-isoe-west-1"), "aws-iso-e");
+        assert_eq!(name("us-isof-south-1"), "aws-iso-f");
+        assert_eq!(name("eusc-de-east-1"), "aws-eusc");
+        // Then the regionRegexes, in the file's order.
+        assert_eq!(name("ap-future-9"), "aws");
+        assert_eq!(name("cn-future-9"), "aws-cn");
+        assert_eq!(name("us-gov-future-9"), "aws-us-gov");
+        assert_eq!(name("us-iso-future-9"), "aws-iso");
+        assert_eq!(name("us-isob-future-9"), "aws-iso-b");
+        assert_eq!(name("eu-isoe-future-9"), "aws-iso-e");
+        assert_eq!(name("us-isof-future-9"), "aws-iso-f");
+        assert_eq!(name("eusc-de-future-9"), "aws-eusc");
+        // `\w` is ASCII; a region none claims is aws's.
+        assert_eq!(name("cn-n\u{e9}-1"), "aws");
+        assert_eq!(name("mars-1"), "aws");
+        let iso_e = aws_partition("eu-isoe-west-1").unwrap();
+        assert_eq!(iso_e.dns_suffix, "cloud.adc-e.uk");
+        assert_eq!(iso_e.dual_stack_dns_suffix, "api.cloud-aws.adc-e.uk");
+        assert_eq!(iso_e.implicit_global_region, "eu-isoe-west-1");
+    }
+
+    fn params(region: &str, fips: bool, dual_stack: bool) -> EndpointParams {
+        EndpointParams {
+            region: Some(region.into()),
+            use_fips: fips,
+            use_dual_stack: dual_stack,
+            ..EndpointParams::default()
+        }
+    }
+
+    fn url(service: AwsService, p: &EndpointParams) -> String {
+        resolve_endpoint(service, p).unwrap().url
+    }
+
+    /// Each partition with FIPS and dual-stack off and on: the host each
+    /// service's ruleset gives (plain, FIPS, dual-stack, both).
+    #[test]
+    fn each_partitions_hosts_with_fips_and_dual_stack() {
+        use AwsService::*;
+        let table: &[(&str, AwsService, [&str; 4])] = &[
+            (
+                "us-east-1",
+                Sts,
+                [
+                    "https://sts.us-east-1.amazonaws.com",
+                    "https://sts-fips.us-east-1.amazonaws.com",
+                    "https://sts.us-east-1.api.aws",
+                    "https://sts-fips.us-east-1.api.aws",
+                ],
+            ),
+            (
+                "us-east-1",
+                Sso,
+                [
+                    "https://portal.sso.us-east-1.amazonaws.com",
+                    "https://portal.sso-fips.us-east-1.amazonaws.com",
+                    "https://portal.sso.us-east-1.api.aws",
+                    "https://portal.sso-fips.us-east-1.api.aws",
+                ],
+            ),
+            (
+                "us-east-1",
+                SsoOidc,
+                [
+                    "https://oidc.us-east-1.amazonaws.com",
+                    "https://oidc-fips.us-east-1.amazonaws.com",
+                    "https://oidc.us-east-1.api.aws",
+                    "https://oidc-fips.us-east-1.api.aws",
+                ],
+            ),
+            (
+                "us-east-1",
+                Signin,
+                [
+                    "https://us-east-1.signin.aws.amazon.com",
+                    "https://signin-fips.us-east-1.amazonaws.com",
+                    "https://signin.us-east-1.api.aws",
+                    "https://signin-fips.us-east-1.api.aws",
+                ],
+            ),
+            (
+                "cn-north-1",
+                Sts,
+                [
+                    "https://sts.cn-north-1.amazonaws.com.cn",
+                    "https://sts-fips.cn-north-1.amazonaws.com.cn",
+                    "https://sts.cn-north-1.api.amazonwebservices.com.cn",
+                    "https://sts-fips.cn-north-1.api.amazonwebservices.com.cn",
+                ],
+            ),
+            (
+                "cn-north-1",
+                Signin,
+                [
+                    "https://cn-north-1.signin.amazonaws.cn",
+                    "https://signin-fips.cn-north-1.amazonaws.com.cn",
+                    "https://signin.cn-north-1.api.amazonwebservices.com.cn",
+                    "https://signin-fips.cn-north-1.api.amazonwebservices.com.cn",
+                ],
+            ),
+            // aws-us-gov's FIPS hosts are the plain names (Sign-In's its own).
+            (
+                "us-gov-east-1",
+                Sts,
+                [
+                    "https://sts.us-gov-east-1.amazonaws.com",
+                    "https://sts.us-gov-east-1.amazonaws.com",
+                    "https://sts.us-gov-east-1.api.aws",
+                    "https://sts-fips.us-gov-east-1.api.aws",
+                ],
+            ),
+            (
+                "us-gov-east-1",
+                Sso,
+                [
+                    "https://portal.sso.us-gov-east-1.amazonaws.com",
+                    "https://portal.sso.us-gov-east-1.amazonaws.com",
+                    "https://portal.sso.us-gov-east-1.api.aws",
+                    "https://portal.sso-fips.us-gov-east-1.api.aws",
+                ],
+            ),
+            (
+                "us-gov-east-1",
+                SsoOidc,
+                [
+                    "https://oidc.us-gov-east-1.amazonaws.com",
+                    "https://oidc.us-gov-east-1.amazonaws.com",
+                    "https://oidc.us-gov-east-1.api.aws",
+                    "https://oidc-fips.us-gov-east-1.api.aws",
+                ],
+            ),
+            (
+                "us-gov-east-1",
+                Signin,
+                [
+                    "https://us-gov-east-1.signin.amazonaws-us-gov.com",
+                    "https://us-gov-east-1.signin-fips.amazonaws-us-gov.com",
+                    "https://signin.us-gov-east-1.api.aws",
+                    "https://signin-fips.us-gov-east-1.api.aws",
+                ],
+            ),
+            (
+                "us-gov-west-1",
+                Signin,
+                [
+                    "https://us-gov-west-1.signin.amazonaws-us-gov.com",
+                    "https://signin-fips.amazonaws-us-gov.com",
+                    "https://signin.us-gov-west-1.api.aws",
+                    "https://signin-fips.us-gov-west-1.api.aws",
+                ],
+            ),
+            (
+                "us-iso-east-1",
+                Sts,
+                [
+                    "https://sts.us-iso-east-1.c2s.ic.gov",
+                    "https://sts-fips.us-iso-east-1.c2s.ic.gov",
+                    "https://sts.us-iso-east-1.api.aws.ic.gov",
+                    "https://sts-fips.us-iso-east-1.api.aws.ic.gov",
+                ],
+            ),
+            (
+                "us-iso-east-1",
+                Signin,
+                [
+                    "https://us-iso-east-1.signin.c2shome.ic.gov",
+                    "https://signin-fips.us-iso-east-1.c2s.ic.gov",
+                    "https://signin.us-iso-east-1.api.aws.ic.gov",
+                    "https://signin-fips.us-iso-east-1.api.aws.ic.gov",
+                ],
+            ),
+            (
+                "us-isob-east-1",
+                Sso,
+                [
+                    "https://portal.sso.us-isob-east-1.sc2s.sgov.gov",
+                    "https://portal.sso-fips.us-isob-east-1.sc2s.sgov.gov",
+                    "https://portal.sso.us-isob-east-1.api.aws.scloud",
+                    "https://portal.sso-fips.us-isob-east-1.api.aws.scloud",
+                ],
+            ),
+            (
+                "us-isob-east-1",
+                Signin,
+                [
+                    "https://us-isob-east-1.signin.sc2shome.sgov.gov",
+                    "https://signin-fips.us-isob-east-1.sc2s.sgov.gov",
+                    "https://signin.us-isob-east-1.api.aws.scloud",
+                    "https://signin-fips.us-isob-east-1.api.aws.scloud",
+                ],
+            ),
+            (
+                "eu-isoe-west-1",
+                SsoOidc,
+                [
+                    "https://oidc.eu-isoe-west-1.cloud.adc-e.uk",
+                    "https://oidc-fips.eu-isoe-west-1.cloud.adc-e.uk",
+                    "https://oidc.eu-isoe-west-1.api.cloud-aws.adc-e.uk",
+                    "https://oidc-fips.eu-isoe-west-1.api.cloud-aws.adc-e.uk",
+                ],
+            ),
+            (
+                "eu-isoe-west-1",
+                Signin,
+                [
+                    "https://eu-isoe-west-1.signin.csphome.adc-e.uk",
+                    "https://signin-fips.eu-isoe-west-1.cloud.adc-e.uk",
+                    "https://signin.eu-isoe-west-1.api.cloud-aws.adc-e.uk",
+                    "https://signin-fips.eu-isoe-west-1.api.cloud-aws.adc-e.uk",
+                ],
+            ),
+            (
+                "us-isof-south-1",
+                Sts,
+                [
+                    "https://sts.us-isof-south-1.csp.hci.ic.gov",
+                    "https://sts-fips.us-isof-south-1.csp.hci.ic.gov",
+                    "https://sts.us-isof-south-1.api.aws.hci.ic.gov",
+                    "https://sts-fips.us-isof-south-1.api.aws.hci.ic.gov",
+                ],
+            ),
+            (
+                "us-isof-south-1",
+                Signin,
+                [
+                    "https://us-isof-south-1.signin.csphome.hci.ic.gov",
+                    "https://signin-fips.us-isof-south-1.csp.hci.ic.gov",
+                    "https://signin.us-isof-south-1.api.aws.hci.ic.gov",
+                    "https://signin-fips.us-isof-south-1.api.aws.hci.ic.gov",
+                ],
+            ),
+            (
+                "eusc-de-east-1",
+                Sts,
+                [
+                    "https://sts.eusc-de-east-1.amazonaws.eu",
+                    "https://sts-fips.eusc-de-east-1.amazonaws.eu",
+                    "https://sts.eusc-de-east-1.api.amazonwebservices.eu",
+                    "https://sts-fips.eusc-de-east-1.api.amazonwebservices.eu",
+                ],
+            ),
+            (
+                "eusc-de-east-1",
+                Sso,
+                [
+                    "https://portal.sso.eusc-de-east-1.amazonaws.eu",
+                    "https://portal.sso-fips.eusc-de-east-1.amazonaws.eu",
+                    "https://portal.sso.eusc-de-east-1.api.amazonwebservices.eu",
+                    "https://portal.sso-fips.eusc-de-east-1.api.amazonwebservices.eu",
+                ],
+            ),
+            (
+                "eusc-de-east-1",
+                Signin,
+                [
+                    "https://eusc-de-east-1.signin.amazonaws-eusc.eu",
+                    "https://signin-fips.eusc-de-east-1.amazonaws.eu",
+                    "https://signin.eusc-de-east-1.api.amazonwebservices.eu",
+                    "https://signin-fips.eusc-de-east-1.api.amazonwebservices.eu",
+                ],
+            ),
+        ];
+        for (region, service, expected) in table {
+            let got = [
+                url(*service, &params(region, false, false)),
+                url(*service, &params(region, true, false)),
+                url(*service, &params(region, false, true)),
+                url(*service, &params(region, true, true)),
+            ];
+            assert_eq!(&got, expected, "{service:?} in {region}");
+        }
+        // Only the rules with authSchemes name a signing region.
+        let e = resolve_endpoint(Sso, &params("us-isob-east-1", true, false)).unwrap();
+        assert_eq!(e.signing_region, None);
+    }
+
+    #[test]
+    fn sts_global_endpoint_rules() {
+        let legacy = |region: &str, fips: bool, dual_stack: bool| EndpointParams {
+            use_global_endpoint: true,
+            ..params(region, fips, dual_stack)
+        };
+        let global = Endpoint {
+            url: "https://sts.amazonaws.com".into(),
+            signing_region: Some("us-east-1".into()),
+        };
+        // Legacy: STS's original regions to the global endpoint.
+        for region in STS_LEGACY_GLOBAL_REGIONS {
+            assert_eq!(
+                resolve_endpoint(AwsService::Sts, &legacy(region, false, false)).unwrap(),
+                global
+            );
+        }
+        // Others to their own, signed for themselves.
+        assert_eq!(
+            resolve_endpoint(AwsService::Sts, &legacy("af-south-1", false, false)).unwrap(),
+            Endpoint {
+                url: "https://sts.af-south-1.amazonaws.com".into(),
+                signing_region: Some("af-south-1".into()),
+            }
+        );
+        assert_eq!(
+            url(AwsService::Sts, &legacy("cn-north-1", false, false)),
+            "https://sts.cn-north-1.amazonaws.com.cn"
+        );
+        // FIPS or dual-stack leave the legacy rules.
+        assert_eq!(
+            resolve_endpoint(AwsService::Sts, &legacy("us-east-1", true, false)).unwrap(),
+            Endpoint {
+                url: "https://sts-fips.us-east-1.amazonaws.com".into(),
+                signing_region: None,
+            }
+        );
+        assert_eq!(
+            url(AwsService::Sts, &legacy("eu-west-1", false, true)),
+            "https://sts.eu-west-1.api.aws"
+        );
+        // aws-global is global in regional mode too, but not with FIPS.
+        assert_eq!(
+            resolve_endpoint(AwsService::Sts, &params("aws-global", false, false)).unwrap(),
+            global
+        );
+        assert_eq!(
+            url(AwsService::Sts, &params("aws-global", true, false)),
+            "https://sts-fips.aws-global.amazonaws.com"
+        );
+        // A custom endpoint wins over legacy.
+        let custom = EndpointParams {
+            endpoint: Some("http://localhost:4566".into()),
+            ..legacy("us-east-1", false, false)
+        };
+        assert_eq!(
+            resolve_endpoint(AwsService::Sts, &custom).unwrap(),
+            Endpoint {
+                url: "http://localhost:4566".into(),
+                signing_region: None,
+            }
+        );
+    }
+
+    #[test]
+    fn signin_control_plane_and_oauth_rules() {
+        let with =
+            |region: &str, fips: bool, control: Option<bool>, oauth: Option<bool>| EndpointParams {
+                is_control_plane: control,
+                is_o_auth_endpoint: oauth,
+                ..params(region, fips, false)
+            };
+        let signin = |p: &EndpointParams| resolve_endpoint(AwsService::Signin, p);
+        assert_eq!(
+            signin(&with("us-east-1", false, Some(true), None)).unwrap(),
+            Endpoint {
+                url: "https://signin.us-east-1.api.aws".into(),
+                signing_region: Some("us-east-1".into()),
+            }
+        );
+        assert_eq!(
+            signin(&with("cn-north-1", true, Some(true), None))
+                .unwrap()
+                .url,
+            "https://signin.cn-north-1.api.amazonwebservices.com.cn"
+        );
+        assert_eq!(
+            signin(&with("us-iso-east-1", false, Some(true), None))
+                .unwrap()
+                .url,
+            "https://signin.us-iso-east-1.api.aws.ic.gov"
+        );
+        assert_eq!(
+            signin(&with("us-west-2", false, None, Some(true))).unwrap(),
+            Endpoint {
+                url: "https://us-west-2.oauth.signin.aws".into(),
+                signing_region: Some("us-west-2".into()),
+            }
+        );
+        // OAuth outside aws: the partition's plain host.
+        assert_eq!(
+            signin(&with("cn-north-1", false, None, Some(true)))
+                .unwrap()
+                .url,
+            "https://cn-north-1.signin.amazonaws.cn"
+        );
+        assert_eq!(
+            signin(&with("us-west-2", true, None, Some(true))).unwrap_err(),
+            "FIPS endpoints are not supported for OAuth operations. Disable FIPS or use a non-OAuth operation."
+        );
+        // false is not true.
+        assert_eq!(
+            signin(&with("us-west-2", false, Some(false), Some(false)))
+                .unwrap()
+                .url,
+            "https://us-west-2.signin.aws.amazon.com"
+        );
+    }
+
+    #[test]
+    fn the_rulesets_errors() {
+        use AwsService::*;
+        for service in [Sts, Sso, SsoOidc, Signin] {
+            let custom = |fips: bool, dual_stack: bool| EndpointParams {
+                endpoint: Some("https://example.test".into()),
+                ..params("us-east-1", fips, dual_stack)
+            };
+            assert_eq!(
+                resolve_endpoint(service, &custom(true, false)).unwrap_err(),
+                "Invalid Configuration: FIPS and custom endpoint are not supported"
+            );
+            assert_eq!(
+                resolve_endpoint(service, &custom(false, true)).unwrap_err(),
+                "Invalid Configuration: Dualstack and custom endpoint are not supported"
+            );
+            assert_eq!(
+                resolve_endpoint(service, &custom(true, true)).unwrap_err(),
+                "Invalid Configuration: FIPS and custom endpoint are not supported"
+            );
+            assert_eq!(url(service, &custom(false, false)), "https://example.test");
+            assert_eq!(
+                resolve_endpoint(service, &EndpointParams::default()).unwrap_err(),
+                "Invalid Configuration: Missing Region"
+            );
+
+            // A partition without FIPS or dual-stack (none today).
+            let lacking = |r: &str| {
+                aws_partition(r).map(|p| Partition {
+                    name: "aws-test",
+                    supports_fips: false,
+                    supports_dual_stack: false,
+                    ..p
+                })
+            };
+            let resolve = |fips, dual_stack| {
+                resolve_endpoint_with(service, &params("us-east-1", fips, dual_stack), &lacking)
+            };
+            assert_eq!(
+                resolve(true, true).unwrap_err(),
+                "FIPS and DualStack are enabled, but this partition does not support one or both"
+            );
+            assert_eq!(
+                resolve(true, false).unwrap_err(),
+                "FIPS is enabled but this partition does not support FIPS"
+            );
+            assert_eq!(
+                resolve(false, true).unwrap_err(),
+                "DualStack is enabled but this partition does not support DualStack"
+            );
+            // Without either, the partition's plain host.
+            assert!(
+                resolve(false, false)
+                    .unwrap()
+                    .url
+                    .ends_with(".amazonaws.com")
+            );
+        }
+        // No partition at all.
+        let none = |_: &str| None;
+        assert_eq!(
+            resolve_endpoint_with(Sso, &params("us-east-1", false, false), &none).unwrap_err(),
+            "Invalid Configuration: Missing Region"
+        );
+    }
+
+    #[test]
+    fn rest_paths_join_the_endpoints() {
+        assert_eq!(
+            rest_url("https://oidc.us-east-1.amazonaws.com", "/token"),
+            "https://oidc.us-east-1.amazonaws.com/token"
+        );
+        assert_eq!(
+            rest_url("http://localhost:4566/prefix/", "/v1/token"),
+            "http://localhost:4566/prefix/v1/token"
+        );
+    }
+
+    #[test]
+    fn region_host_labels() {
+        assert!(host_label("us-east-1"));
+        assert!(!host_label("-us-east-1"));
+        assert!(!host_label("us-east-1-"));
+        assert!(!host_label("us_east_1"));
+        assert!(!host_label(""));
+        assert!(!host_label(&"a".repeat(64)));
+        let message = invalid_region_message();
+        assert!(message.starts_with("Invalid `:region` option was provided.\n"));
+        assert!(message.contains("\nus-west-2\naws-cn-global\ncn-north-1\n"));
+        assert!(
+            message
+                .ends_with("aws-iso-f-global\nus-isof-east-1\nus-isof-south-1\neusc-de-east-1\n")
+        );
     }
 }
