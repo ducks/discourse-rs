@@ -1,0 +1,65 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (101, 'Claude', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, now(), now()), (102, 'Other', 'gpt', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 200000, 'https://api.openai.com/v1/chat/completions', 'sk', '{}', FALSE, now(), now())",
+    "INSERT INTO ai_moderation_settings (id, setting_type, data, llm_model_id, created_at, updated_at, ai_agent_id) VALUES (1, 'spam', '{}', 101, now(), now(), 201)",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, default_llm_id) VALUES (201, 'Custom one', 'A custom agent', 'Be helpful', '{10}', TRUE, now() - interval '1 day', now() - interval '1 day', '[[\"Search\", null, false]]', '{}', 101), (202, 'Second', 'Another', 'p', '{}', TRUE, now(), now(), '[]', '{201}', NULL)",
+    "INSERT INTO rag_document_fragments (id, fragment, upload_id, fragment_number, target_id, target_type, created_at, updated_at) VALUES (501, 'chunk', 1, 1, 201, 'AiAgent', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201.json",
+      "params": {
+        "ai_agent": {
+          "description": "Updated",
+          "default_llm_id": 102,
+          "temperature": 0.2,
+          "rag_chunk_tokens": 200,
+          "tools": [["Search", null, false], "Read"],
+          "allowed_group_ids": [10, 11],
+          "system_prompt": "a much longer system prompt that goes on and on past the hundred character limit the logger keeps for text"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201.json",
+      "params": { "ai_agent": { "name": "Second" } }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201.json",
+      "params": { "ai_agent": { "subagent_ids": [201] } }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201.json",
+      "params": { "ai_agent": { "description": "Updated" } }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/-1.json",
+      "params": { "ai_agent": { "name": "Renamed" } }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/-1.json",
+      "params": { "ai_agent": { "tools": [["Search", { "max_results": 3 }, true], "Google", "Read", "ListCategories", "ListTags"], "enabled": false, "priority": true } }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/-1.json",
+      "params": { "ai_agent": { "tools": ["Search"] } }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/999.json",
+      "params": { "ai_agent": { "name": "x" } }
+    },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-agents/201/edit.json" }
+  ]
+}

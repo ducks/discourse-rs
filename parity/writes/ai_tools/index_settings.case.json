@@ -1,0 +1,20 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "tagging_enabled": true,
+    "ai_artifact_security": "strict",
+    "ai_bot_github_access_token": "ghp-test",
+    "ai_google_custom_search_api_key": "key",
+    "ai_google_custom_search_cx": "cx",
+    "ai_rag_images_enabled": true,
+    "enable_discourse_workflows": false,
+    "data_explorer_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_tools (id, name, description, summary, parameters, script, created_by_id, enabled, created_at, updated_at, tool_name, is_image_generation_tool, secret_contracts) VALUES (301, 'Painter', 'Paints', 'Paints', '[{\"name\": \"prompt\", \"type\": \"string\"}]', 'upload.create chain.setCustomRaw', 1, TRUE, now(), now(), 'painter', TRUE, '[]')"
+  ],
+  "requests": [
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-tools.json" }
+  ]
+}

@@ -5,7 +5,7 @@
 //!
 //! Thinking output (reasoning summaries, the encrypted reasoning a later
 //! turn replays, web search steps) is only asked for by the AI bot
-//! (`output_thinking:`), and comes with it (ROADMAP 202b): with it off, as
+//! (`output_thinking:`), and comes with it (ROADMAP 202b4): with it off, as
 //! every caller has it here, Rails emits none of it. Partial tool calls
 //! likewise.
 

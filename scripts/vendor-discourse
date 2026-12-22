@@ -104,6 +104,17 @@ FILES=(
   plugins/discourse-narrative-bot/public/images/font-awesome-smile.png
   plugins/discourse-narrative-bot/public/images/font-awesome-trash.png
   plugins/discourse-narrative-bot/public/images/unicorn.png
+  # discourse-ai's custom tool scripts, the AI tools admin's presets
+  # (AiTool.presets, crate::plugins::ai::agents::ai_tool).
+  plugins/discourse-ai/lib/ai_tool_scripts/preamble.js
+  plugins/discourse-ai/lib/ai_tool_scripts/presets/browse_web_jina.js
+  plugins/discourse-ai/lib/ai_tool_scripts/presets/empty_tool.js
+  plugins/discourse-ai/lib/ai_tool_scripts/presets/exchange_rate.js
+  plugins/discourse-ai/lib/ai_tool_scripts/presets/image_generation/custom.js
+  plugins/discourse-ai/lib/ai_tool_scripts/presets/image_generation/flux_2_bfl.js
+  plugins/discourse-ai/lib/ai_tool_scripts/presets/image_generation/gemini.js
+  plugins/discourse-ai/lib/ai_tool_scripts/presets/image_generation/openai.js
+  plugins/discourse-ai/lib/ai_tool_scripts/presets/stock_quote.js
 )
 
 if [ $# -lt 1 ]; then

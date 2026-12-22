@@ -1,0 +1,153 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (101, 'Claude', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, now(), now()), (102, 'Chat', 'gpt', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 200000, 'https://api.openai.com/v1/chat/completions', 'sk', '{}', FALSE, now(), now())",
+    "INSERT INTO ai_tools (id, name, description, summary, parameters, script, created_by_id, enabled, created_at, updated_at, tool_name, is_image_generation_tool, secret_contracts) VALUES (301, 'my SEARCH', 'Searches', 'S', '[]', 'x', 1, TRUE, now(), now(), 'search', FALSE, '[]'), (302, 'spawner', 'Spawns', 'S', '[]', 'x', 1, TRUE, now(), now(), 'spawn_agent', FALSE, '[]')"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Helper",
+          "description": "Helps <out>",
+          "system_prompt": "You help.",
+          "enabled": true,
+          "priority": "true",
+          "temperature": "0.7",
+          "top_p": 1,
+          "thinking_effort": "low",
+          "default_llm_id": 101,
+          "force_default_llm": true,
+          "vision_enabled": true,
+          "vision_max_pixels": 5000000,
+          "max_turn_tokens": "2000",
+          "compression_threshold": 50,
+          "allow_topic_mentions": true,
+          "show_thinking": false,
+          "allowed_group_ids": [10, "11"],
+          "tools": ["Search", ["Read", { "read_private": true }, 1], ["native-web_search", null, false]],
+          "response_format": [{ "key": "answer", "type": "string" }, "bad"],
+          "examples": [["hi", "hello", "extra"], [1, 2]],
+          "subagent_ids": ["-1", -2],
+          "mcp_server_ids": [],
+          "rag_uploads": [],
+          "created_by_id": 2,
+          "system": true
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "",
+          "description": "",
+          "system_prompt": "",
+          "thinking_effort": "huge",
+          "force_default_llm": true,
+          "vision_max_pixels": 0,
+          "max_turn_tokens": "abc",
+          "compression_threshold": 10,
+          "rag_chunk_tokens": 0,
+          "rag_chunk_overlap_tokens": -1,
+          "rag_conversation_chunks": 0,
+          "forced_tool_count": -2,
+          "examples": [["only one"]],
+          "tools": ["Search", "Search"]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Forum Helper",
+          "description": "d",
+          "system_prompt": "p",
+          "tools": ["Search", "custom-301"],
+          "subagent_ids": [-1, 999]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Natives",
+          "description": "d",
+          "system_prompt": "p",
+          "tools": ["native-web_search"]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Natives 2",
+          "description": "d",
+          "system_prompt": "p",
+          "default_llm_id": 102,
+          "force_default_llm": true,
+          "tools": ["native-web_search", "native-bogus"]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Spawner",
+          "description": "d",
+          "system_prompt": "p",
+          "tools": ["custom-302", "custom-302"],
+          "subagent_ids": [-1]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Spawner 2",
+          "description": "d",
+          "system_prompt": "p",
+          "tools": ["custom-302"],
+          "subagent_ids": [-1]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": { "ai_agent": { "name": "Bad", "description": "d", "system_prompt": "p", "subagent_ids": ["x"] } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": { "ai_agent": { "name": "Bad", "description": "d", "system_prompt": "p", "subagent_ids": "1" } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": { "ai_agent": { "name": "Minimal", "description": "d", "system_prompt": "p" } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": { "other": 1 }
+    },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-agents.json" }
+  ]
+}

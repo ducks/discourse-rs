@@ -9,7 +9,7 @@
 //! later turn must replay them; Rails yields it whether or not thinking
 //! output was asked for. Thought summaries and the server-side tools'
 //! steps as text are thinking output, which only the AI bot asks for
-//! (ROADMAP 202b), as are partial tool calls. Images, audio, video and
+//! (ROADMAP 202b4), as are partial tool calls. Images, audio, video and
 //! documents in an answer are refused.
 
 use serde_json::{Map, Value, json};

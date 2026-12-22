@@ -8,7 +8,7 @@
 //! the machine's from the metadata server.
 //!
 //! Not ported: function calls, grounding and URL context thinking (tools,
-//! ROADMAP 202b), thought summaries (only the AI bot asks for thinking
+//! ROADMAP 202b4), thought summaries (only the AI bot asks for thinking
 //! output) and images in the answer.
 
 use std::sync::{LazyLock, Mutex};
@@ -297,7 +297,7 @@ impl<'a> Gemini<'a> {
                 continue;
             }
             if part.get("functionCall").is_some() {
-                return Err(Unsupported("Gemini's function calls (tools, ROADMAP 202b)").into());
+                return Err(Unsupported("Gemini's function calls (tools, ROADMAP 202b4)").into());
             }
             if part.get("inlineData").is_some() {
                 return Err(Unsupported("images in a Gemini answer").into());

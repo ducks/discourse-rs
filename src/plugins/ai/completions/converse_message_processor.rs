@@ -5,7 +5,7 @@
 //! calls, with its usage and stop reason.
 //!
 //! Thinking output (reasoning content, its signatures and redactions) is
-//! only asked for by the AI bot (`output_thinking:`, ROADMAP 202b): with
+//! only asked for by the AI bot (`output_thinking:`, ROADMAP 202b4): with
 //! it off, as every caller has it here, Rails yields none of it.
 
 use serde_json::Value;

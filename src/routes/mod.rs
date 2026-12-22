@@ -2,7 +2,9 @@ use crate::admin::routes as admin;
 
 mod about;
 pub(crate) mod accounts;
+mod ai_agents;
 mod ai_llms;
+mod ai_tools;
 mod archive_message;
 mod assign;
 mod backups;
@@ -3529,6 +3531,8 @@ pub fn router(state: &AppState) -> Router<AppState> {
     router = admin::mcp::routes(router);
     router = admin::mcp_clients::routes(router);
     router = ai_llms::routes(router);
+    router = ai_tools::routes(router);
+    router = ai_agents::routes(router);
     // The push notifications' icons (app/assets/images/push-notifications),
     // undigested.
     if let Some(src) = &config.discourse_src {

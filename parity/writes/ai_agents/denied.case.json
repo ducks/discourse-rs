@@ -1,0 +1,11 @@
+{
+  "user": "user1",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "requests": [
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-agents.json" },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents.json", "params": { "ai_agent": { "name": "X", "description": "d", "system_prompt": "p" } } },
+    { "method": "DELETE", "path": "/admin/plugins/discourse-ai/ai-agents/-1.json" }
+  ]
+}

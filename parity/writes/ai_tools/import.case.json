@@ -1,0 +1,37 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_tools (id, name, description, summary, parameters, script, created_by_id, enabled, created_at, updated_at, tool_name, is_image_generation_tool, secret_contracts) VALUES (301, 'Stock quote', 'Gets a quote', 'Quotes', '[]', 'x', 1, TRUE, now(), now(), 'stock_quote', FALSE, '[]')"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools/import.json",
+      "params": { "ai_tool": { "name": "Imported", "tool_name": "search", "description": "d", "summary": "s", "script": "x", "parameters": [{ "name": "q", "type": "array", "item_type": "string" }] } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools/import.json",
+      "params": { "ai_tool": { "name": "Stock quote 2", "tool_name": "stock_quote", "description": "d", "summary": "s", "script": "x" } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools/import.json",
+      "params": { "force": "TRUE", "ai_tool": { "name": "Stock quote", "tool_name": "stock_quote", "description": "Replaced", "summary": "s", "script": "y" } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools/import.json",
+      "params": { "ai_tool": { "name": "", "description": "d" } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools/import.json",
+      "params": { "force": "true" }
+    },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-tools/301/export.json" }
+  ]
+}

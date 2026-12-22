@@ -1,0 +1,115 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_secrets (id, name, secret, created_by_id, created_at, updated_at) VALUES (201, 'Quote key', 'sk-1', 1, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools.json",
+      "params": {
+        "ai_tool": {
+          "name": "Stock quote",
+          "tool_name": "stock_quote",
+          "description": "Gets a stock quote",
+          "summary": "Quotes",
+          "script": "function invoke(p) { return upload.create(1); }",
+          "enabled": false,
+          "rag_chunk_tokens": "200",
+          "rag_chunk_overlap_tokens": 5,
+          "parameters": [
+            { "enum": ["AAPL", "GOOG"], "required": true, "name": "symbol", "type": "string", "description": "The symbol", "item_type": "string", "extra": "dropped" },
+            { "name": "prompt", "type": "string" },
+            "not a hash"
+          ],
+          "secret_contracts": [{ "alias": "api_key", "other": 1 }, { "alias": "spare" }],
+          "secret_bindings": [{ "alias": "api_key", "ai_secret_id": 201 }, { "alias": "spare", "ai_secret_id": "" }],
+          "rag_uploads": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools.json",
+      "params": {
+        "ai_tool": {
+          "name": "",
+          "tool_name": "bad name!",
+          "description": "",
+          "summary": "",
+          "script": "",
+          "rag_chunk_tokens": 0,
+          "rag_chunk_overlap_tokens": "abc",
+          "parameters": [
+            { "name": "a", "type": "string", "enum": [] },
+            { "name": "b", "type": "string", "enum": ["x", "x"] }
+          ],
+          "secret_contracts": [{ "alias": "" }, { "alias": "bad-alias" }, { "alias": "dup" }, { "alias": "dup" }, { "other": 1 }]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools.json",
+      "params": { "ai_tool": { "name": "Searcher", "tool_name": "Search", "description": "d", "summary": "s", "script": "x" } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools.json",
+      "params": { "ai_tool": { "name": "Web", "tool_name": "web_search", "description": "d", "summary": "s", "script": "x" } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools.json",
+      "params": { "ai_tool": { "name": "Other quote", "tool_name": "STOCK_QUOTE", "description": "d", "summary": "s", "script": "x" } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools.json",
+      "params": { "ai_tool": { "name": "Stock quote", "tool_name": "another", "description": "d", "summary": "s", "script": "x" } }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools.json",
+      "params": {
+        "ai_tool": {
+          "name": "Bound",
+          "tool_name": "bound",
+          "description": "d",
+          "summary": "s",
+          "script": "x",
+          "secret_contracts": [{ "alias": "key" }],
+          "secret_bindings": [{ "alias": "key", "ai_secret_id": 999 }]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools.json",
+      "params": {
+        "ai_tool": {
+          "name": "Undeclared",
+          "tool_name": "undeclared",
+          "description": "d",
+          "summary": "s",
+          "script": "x",
+          "secret_bindings": [{ "alias": "nope", "ai_secret_id": 201 }]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools.json",
+      "params": { "other": 1 }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools.json",
+      "params": { "ai_tool": { "name": "Minimal", "tool_name": "minimal", "description": "d", "summary": "s", "script": "customContext" } }
+    },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-tools.json" }
+  ]
+}

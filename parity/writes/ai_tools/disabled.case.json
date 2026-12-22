@@ -1,0 +1,7 @@
+{
+  "user": "admin",
+  "requests": [
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-tools.json" },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-tools.json", "params": { "ai_tool": { "name": "X", "tool_name": "x", "description": "d", "summary": "s", "script": "x" } } }
+  ]
+}

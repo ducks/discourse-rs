@@ -174,7 +174,7 @@ impl Provider for Cohere<'_> {
                 out.push(Partial::Text(text));
             }
             if json["tool_calls"].as_array().is_some_and(|c| !c.is_empty()) {
-                return Err(Unsupported("Cohere's tool calls (tools, ROADMAP 202b)").into());
+                return Err(Unsupported("Cohere's tool calls (tools, ROADMAP 202b4)").into());
             }
         }
         Ok(out)

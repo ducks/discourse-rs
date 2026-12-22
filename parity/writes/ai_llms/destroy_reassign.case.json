@@ -1,0 +1,17 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (101, 'Agent model', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk-ant', '{}', FALSE, now(), now()), (102, 'Forced model', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk-ant', '{}', FALSE, now(), now())",
+    "UPDATE ai_agents SET default_llm_id = 101 WHERE id IN (-1, -2)",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, default_llm_id, force_default_llm) VALUES (201, 'Custom one', 'A custom agent', 'Be helpful', '{10}', TRUE, now() - interval '1 day', now() - interval '1 day', '[]', '{}', 101, FALSE), (202, 'Forced', 'Forced agent', 'p', '{}', TRUE, now(), now(), '[]', '{}', 102, TRUE)"
+  ],
+  "requests": [
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-llms/101/deletion.json" },
+    { "method": "DELETE", "path": "/admin/plugins/discourse-ai/ai-llms/101.json", "params": { "reassign_agents": "true" } },
+    { "method": "DELETE", "path": "/admin/plugins/discourse-ai/ai-llms/102.json", "params": { "reassign_agents": "true" } },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-agents/201/edit.json" }
+  ]
+}

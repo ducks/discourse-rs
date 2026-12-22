@@ -1,0 +1,19 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_secrets (id, name, secret, created_by_id, created_at, updated_at) VALUES (201, 'Quote key', 'sk-1', 1, now(), now())",
+    "INSERT INTO ai_tools (id, name, description, summary, parameters, script, created_by_id, enabled, created_at, updated_at, tool_name, is_image_generation_tool, secret_contracts) VALUES (301, 'Stock quote', 'Gets a quote', 'Quotes', '[]', 'x', 1, TRUE, now(), now(), 'stock_quote', FALSE, '[{\"alias\": \"api_key\"}]')",
+    "INSERT INTO ai_tool_secret_bindings (id, ai_tool_id, alias, ai_secret_id, created_by_id, created_at, updated_at) VALUES (401, 301, 'api_key', 201, 1, now(), now())",
+    "INSERT INTO rag_document_fragments (id, fragment, upload_id, fragment_number, target_id, target_type, created_at, updated_at) VALUES (501, 'chunk', 1, 1, 301, 'AiTool', now(), now())",
+    "INSERT INTO upload_references (id, upload_id, target_type, target_id, created_at, updated_at) VALUES (601, 38, 'AiTool', 301, now(), now())"
+  ],
+  "requests": [
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-tools/301/edit.json" },
+    { "method": "DELETE", "path": "/admin/plugins/discourse-ai/ai-tools/301.json" },
+    { "method": "DELETE", "path": "/admin/plugins/discourse-ai/ai-tools/301.json" },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-tools.json" }
+  ]
+}

@@ -18,7 +18,7 @@
 //! Claude models get AnthropicShared's thinking, effort and output ceiling
 //! (in `additional_model_request_fields`); other models none. Tools and
 //! structured output come with the features that send them (ROADMAP
-//! 202b), as does thinking output.
+//! 202b4), as does thinking output.
 
 use std::time::{Duration, Instant};
 

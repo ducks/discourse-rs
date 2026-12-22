@@ -27,7 +27,7 @@ use crate::{AppError, AppState, Unsupported};
 
 const BASE: &str = "/admin/plugins/discourse-ai/ai-llms";
 
-async fn load_settings(
+pub(super) async fn load_settings(
     state: &AppState,
     conn: &mut sqlx::PgConnection,
 ) -> Result<SiteSettings, AppError> {
@@ -36,7 +36,7 @@ async fn load_settings(
 
 /// AdminConstraint (no route for anyone but admins), then
 /// requires_plugin.
-fn gate(
+pub(super) fn gate(
     state: &AppState,
     guardian: &Guardian,
     settings: &SiteSettings,
@@ -48,7 +48,7 @@ fn gate(
 }
 
 /// A write's params, its CSRF token checked.
-fn write_params(
+pub(super) fn write_params(
     state: &AppState,
     method: &Method,
     headers: &HeaderMap,
@@ -78,7 +78,7 @@ async fn find(conn: &mut sqlx::PgConnection, raw: &str) -> Result<Option<LlmMode
 }
 
 /// `render_json_error(model)`: 422 with the full messages.
-fn unprocessable(errors: Vec<String>) -> Response {
+pub(super) fn unprocessable(errors: Vec<String>) -> Response {
     (
         StatusCode::UNPROCESSABLE_ENTITY,
         Json(json!({ "errors": errors })),
@@ -86,7 +86,7 @@ fn unprocessable(errors: Vec<String>) -> Response {
         .into_response()
 }
 
-fn urls<'a>(state: &'a AppState, settings: &'a SiteSettings) -> Urls<'a> {
+pub(super) fn urls<'a>(state: &'a AppState, settings: &'a SiteSettings) -> Urls<'a> {
     Urls {
         config: &state.config,
         settings,
