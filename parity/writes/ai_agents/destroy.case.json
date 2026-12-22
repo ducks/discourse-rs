@@ -1,0 +1,16 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids) VALUES (201, 'Custom one', 'A custom agent', 'Be helpful', '{10}', TRUE, now(), now(), '[]', '{}'), (202, 'Second', 'Another', 'p', '{}', TRUE, now(), now(), '[]', '{201,-1}')",
+    "INSERT INTO upload_references (id, upload_id, target_type, target_id, created_at, updated_at) VALUES (601, 1, 'AiAgent', 201, now(), now())"
+  ],
+  "requests": [
+    { "method": "DELETE", "path": "/admin/plugins/discourse-ai/ai-agents/201.json" },
+    { "method": "DELETE", "path": "/admin/plugins/discourse-ai/ai-agents/201.json" },
+    { "method": "DELETE", "path": "/admin/plugins/discourse-ai/ai-agents/-1.json" },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-agents/202/edit.json" }
+  ]
+}

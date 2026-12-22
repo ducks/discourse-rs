@@ -1,0 +1,333 @@
+{
+  "name": "destroy",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-agents/-1.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-agents/202/edit.json"
+    }
+  ],
+  "started_at": "2026-12-22T06:20:27.477182",
+  "transaction_started_at": "2026-12-22T06:20:26.670721",
+  "responses": [
+    {
+      "status": 204,
+      "body": ""
+    },
+    {
+      "status": 404,
+      "body": "ActiveRecord::RecordNotFound in DiscourseAi::Admin::AiAgentsController#destroy\n\nCouldn't find AiAgent with 'id'=\"201\"\nExtracted source (around line #279):\n\n#277 \n#278         cached_find_by([primary_key], [id]) ||\n*279 [\"          \", \"raise\", \"(RecordNotFound.new(\\\"Couldn't find \\#{name} with '\\#{primary_key}'=\\#{id.inspect}\\\", name, primary_key, id))\\n\"]#280       end\n#281 \n#282       def find_by(*args) # :nodoc:\n\nExtracted source (around line #668):\n\n#666 \n#667       def find_ai_agent\n*668 [\"        @ai_agent = AiAgent\", \".find\", \"(params[:id])\\n\"]#669       end\n#670 \n#671       def attached_upload_ids(agent)\n\nExtracted source (around line #362):\n\n#360           def make_lambda\n#361             lambda do |target, value, &block|\n*362 [\"              target\", \".send\", \"(@method_name, &block)\\n\"]#363             end\n#364           end\n#365 \n\n\nRails.root: /var/www/discourse\n\nApplication Trace\n/var/www/discourse/app/controllers/application_controller.rb:489:in 'block in ApplicationController#with_resolved_locale'\n/var/www/discourse/app/controllers/application_controller.rb:489:in 'ApplicationController#with_resolved_locale'\n/var/www/discourse/app/controllers/application_controller.rb:1266:in 'ApplicationController#ensure_dont_cache_page'\n/var/www/discourse/lib/middleware/omniauth_bypass_middleware.rb:35:in 'Middleware::OmniauthBypassMiddleware#call'\n/var/www/discourse/lib/middleware/crawler_hooks.rb:15:in 'Middleware::CrawlerHooks#call'\n/var/www/discourse/lib/content_security_policy/middleware.rb:12:in 'ContentSecurityPolicy::Middleware#call'\n/var/www/discourse/lib/middleware/csp_script_nonce_injector.rb:13:in 'Middleware::CspScriptNonceInjector#call'\n/var/www/discourse/lib/middleware/track_view_session_id_injector.rb:12:in 'Middleware::TrackViewSessionIdInjector#call'\n/var/www/discourse/config/initializers/008-rack-cors.rb:14:in 'Discourse::Cors#call'\n/var/www/discourse/lib/middleware/default_headers.rb:13:in 'Middleware::DefaultHeaders#call'\n/var/www/discourse/config/initializers/100-quiet_logger.rb:20:in 'DiscourseRackQuietAssetsLogger#call'\n/var/www/discourse/config/initializers/100-silence_logger.rb:29:in 'SilenceLogger#call'\n/var/www/discourse/lib/middleware/missing_avatars.rb:22:in 'Middleware::MissingAvatars#call'\n/var/www/discourse/lib/middleware/overload_protections.rb:18:in 'Middleware::OverloadProtections#call'\n/var/www/discourse/lib/middleware/processing_request.rb:14:in 'Middleware::ProcessingRequest#call'\n/var/www/discourse/lib/markdown_endpoint/vary_middleware.rb:10:in 'MarkdownEndpoint::VaryMiddleware#call'\n\nFramework Trace\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/core.rb:279:in 'ActiveRecord::Core::ClassMethods#find'\n/var/www/discourse/plugins/discourse-ai/app/controllers/discourse_ai/admin/ai_agents_controller.rb:668:in 'DiscourseAi::Admin::AiAgentsController#find_ai_agent'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:362:in 'block in ActiveSupport::Callbacks::CallTemplate::MethodCall#make_lambda'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:179:in 'block in ActiveSupport::Callbacks::Filters::Before#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:36:in 'block (2 levels) in <module:Callbacks>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:180:in 'ActiveSupport::Callbacks::Filters::Before#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:560:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/i18n-1.14.8/lib/i18n.rb:354:in 'I18n::Base#with_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionview-8.1.4.1/lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler/profiling_methods.rb:116:in 'block in ActionController::Base#profile_method'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:32:in 'block in <class:Constraints>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:62:in 'ActionDispatch::Routing::Mapper::Constraints#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/tempfile_reaper.rb:15:in 'Rack::TempfileReaper#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/conditional_get.rb:40:in 'Rack::ConditionalGet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/head.rb:12:in 'Rack::Head#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:266:in 'Rack::Session::Abstract::Persisted#context'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:260:in 'Rack::Session::Abstract::Persisted#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/logster-3.0.1/lib/logster/middleware/reporter.rb:50:in 'Logster::Middleware::Reporter#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/method_override.rb:24:in 'Rack::MethodOverride#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/propshaft-1.3.2/lib/propshaft/server.rb:37:in 'Propshaft::Server#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/sendfile.rb:127:in 'Rack::Sendfile#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler.rb:342:in 'Rack::MiniProfiler#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/message_bus-5.1.0/lib/message_bus/rack/middleware.rb:60:in 'MessageBus::Rack::Middleware#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/engine.rb:534:in 'Rails::Engine#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:375:in 'Rack::Test::Session#process_request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:153:in 'Rack::Test::Session#request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:298:in 'ActionDispatch::Integration::Session#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:43:in 'ActionDispatch::Integration::RequestHelpers#delete'\n/tmp/record_writes.rb:705:in 'Kernel#public_send'\n/tmp/record_writes.rb:705:in 'block (2 levels) in <main>'\n/tmp/record_writes.rb:685:in 'Array#each'\n/tmp/record_writes.rb:685:in 'block in <main>'\n/tmp/record_writes.rb:606:in 'Array#each'\n/tmp/record_writes.rb:606:in '<main>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'Kernel.load'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'block in Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/execution_wrapper.rb:91:in 'ActiveSupport::ExecutionWrapper.wrap'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:70:in 'Rails::Command::RunnerCommand#conditional_executor'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:43:in 'Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/command.rb:28:in 'Thor::Command#run'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/invocation.rb:127:in 'Thor::Invocation#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:176:in 'Rails::Command::Base#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor.rb:538:in 'Thor.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:71:in 'Rails::Command::Base.perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:65:in 'block in Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:143:in 'Rails::Command.with_argv'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:63:in 'Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands.rb:18:in '<main>'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/bootsnap-1.26.2/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'\nbin/rails:18:in '<main>'\n\nFull Trace\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/core.rb:279:in 'ActiveRecord::Core::ClassMethods#find'\n/var/www/discourse/plugins/discourse-ai/app/controllers/discourse_ai/admin/ai_agents_controller.rb:668:in 'DiscourseAi::Admin::AiAgentsController#find_ai_agent'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:362:in 'block in ActiveSupport::Callbacks::CallTemplate::MethodCall#make_lambda'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:179:in 'block in ActiveSupport::Callbacks::Filters::Before#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:36:in 'block (2 levels) in <module:Callbacks>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:180:in 'ActiveSupport::Callbacks::Filters::Before#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:560:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/var/www/discourse/app/controllers/application_controller.rb:489:in 'block in ApplicationController#with_resolved_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/i18n-1.14.8/lib/i18n.rb:354:in 'I18n::Base#with_locale'\n/var/www/discourse/app/controllers/application_controller.rb:489:in 'ApplicationController#with_resolved_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/var/www/discourse/app/controllers/application_controller.rb:1266:in 'ApplicationController#ensure_dont_cache_page'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionview-8.1.4.1/lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler/profiling_methods.rb:116:in 'block in ActionController::Base#profile_method'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:32:in 'block in <class:Constraints>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:62:in 'ActionDispatch::Routing::Mapper::Constraints#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'\n/var/www/discourse/lib/middleware/omniauth_bypass_middleware.rb:35:in 'Middleware::OmniauthBypassMiddleware#call'\n/var/www/discourse/lib/middleware/crawler_hooks.rb:15:in 'Middleware::CrawlerHooks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/tempfile_reaper.rb:15:in 'Rack::TempfileReaper#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/conditional_get.rb:40:in 'Rack::ConditionalGet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/head.rb:12:in 'Rack::Head#call'\n/var/www/discourse/lib/content_security_policy/middleware.rb:12:in 'ContentSecurityPolicy::Middleware#call'\n/var/www/discourse/lib/middleware/csp_script_nonce_injector.rb:13:in 'Middleware::CspScriptNonceInjector#call'\n/var/www/discourse/lib/middleware/track_view_session_id_injector.rb:12:in 'Middleware::TrackViewSessionIdInjector#call'\n/var/www/discourse/config/initializers/008-rack-cors.rb:14:in 'Discourse::Cors#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:266:in 'Rack::Session::Abstract::Persisted#context'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:260:in 'Rack::Session::Abstract::Persisted#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/logster-3.0.1/lib/logster/middleware/reporter.rb:50:in 'Logster::Middleware::Reporter#call'\n/var/www/discourse/lib/middleware/default_headers.rb:13:in 'Middleware::DefaultHeaders#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'\n/var/www/discourse/config/initializers/100-quiet_logger.rb:20:in 'DiscourseRackQuietAssetsLogger#call'\n/var/www/discourse/config/initializers/100-silence_logger.rb:29:in 'SilenceLogger#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/method_override.rb:24:in 'Rack::MethodOverride#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/propshaft-1.3.2/lib/propshaft/server.rb:37:in 'Propshaft::Server#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/sendfile.rb:127:in 'Rack::Sendfile#call'\n/var/www/discourse/lib/middleware/missing_avatars.rb:22:in 'Middleware::MissingAvatars#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-5.0.0/lib/mini_profiler.rb:342:in 'Rack::MiniProfiler#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/message_bus-5.1.0/lib/message_bus/rack/middleware.rb:60:in 'MessageBus::Rack::Middleware#call'\n/var/www/discourse/lib/middleware/overload_protections.rb:18:in 'Middleware::OverloadProtections#call'\n/var/www/discourse/lib/middleware/processing_request.rb:14:in 'Middleware::ProcessingRequest#call'\n/var/www/discourse/lib/markdown_endpoint/vary_middleware.rb:10:in 'MarkdownEndpoint::VaryMiddleware#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/engine.rb:534:in 'Rails::Engine#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:375:in 'Rack::Test::Session#process_request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:153:in 'Rack::Test::Session#request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:298:in 'ActionDispatch::Integration::Session#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:43:in 'ActionDispatch::Integration::RequestHelpers#delete'\n/tmp/record_writes.rb:705:in 'Kernel#public_send'\n/tmp/record_writes.rb:705:in 'block (2 levels) in <main>'\n/tmp/record_writes.rb:685:in 'Array#each'\n/tmp/record_writes.rb:685:in 'block in <main>'\n/tmp/record_writes.rb:606:in 'Array#each'\n/tmp/record_writes.rb:606:in '<main>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'Kernel.load'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'block in Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/execution_wrapper.rb:91:in 'ActiveSupport::ExecutionWrapper.wrap'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:70:in 'Rails::Command::RunnerCommand#conditional_executor'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:43:in 'Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/command.rb:28:in 'Thor::Command#run'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/invocation.rb:127:in 'Thor::Invocation#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:176:in 'Rails::Command::Base#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor.rb:538:in 'Thor.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:71:in 'Rails::Command::Base.perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:65:in 'block in Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:143:in 'Rails::Command.with_argv'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:63:in 'Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands.rb:18:in '<main>'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/bootsnap-1.26.2/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'\nbin/rails:18:in '<main>'\n\n\n\nRequest parameters\n{\"id\" => \"201\",\n \"format\" => \"json\",\n \"ai_agent\" => {}}\n\nSession dump\nserver_session_id: \"bb38b39a7a3f9c356070919f253632e5\"\nsession_id: \"d1b36db18c3149e8c4b370109c3b5804\"\n\nEnv dump\nHTTP_ACCEPT: \"application/json\"\nHTTP_VERSION: \"HTTP/1.0\"\nORIGINAL_SCRIPT_NAME: \"\"\nREMOTE_ADDR: \"127.0.0.1\"\nSERVER_NAME: \"localhost\"\nSERVER_PROTOCOL: \"HTTP/1.0\"\n\nResponse headers\nNone\n\n"
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "System agents cannot be deleted, please disable it instead"
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "ai_agent": {
+          "id": 202,
+          "name": "Second",
+          "description": "Another",
+          "enabled": true,
+          "system": false,
+          "priority": false,
+          "tools": [],
+          "system_prompt": "p",
+          "allowed_group_ids": [],
+          "temperature": null,
+          "thinking_effort": null,
+          "top_p": null,
+          "default_llm_id": null,
+          "user_id": null,
+          "can_have_bot_user": true,
+          "vision_enabled": false,
+          "vision_max_pixels": 1048576,
+          "rag_chunk_tokens": 374,
+          "rag_chunk_overlap_tokens": 10,
+          "rag_conversation_chunks": 10,
+          "rag_llm_model_id": null,
+          "show_thinking": true,
+          "forced_tool_count": -1,
+          "allow_chat_channel_mentions": false,
+          "allow_chat_direct_messages": false,
+          "allow_topic_mentions": false,
+          "allow_personal_messages": true,
+          "force_default_llm": false,
+          "max_turn_tokens": null,
+          "compression_threshold": 80,
+          "require_approval": false,
+          "mcp_server_ids": [],
+          "mcp_server_tool_names": {},
+          "mcp_servers": [],
+          "subagent_ids": [
+            -1
+          ],
+          "subagent_tool_token_count": 545,
+          "response_format": null,
+          "examples": null,
+          "features": [],
+          "user": null,
+          "rag_uploads": [],
+          "rag_document_sources": [],
+          "default_llm": null
+        }
+      }
+    }
+  ],
+  "changes": {
+    "ai_agents": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 201,
+          "name": "Custom one",
+          "tools": [],
+          "top_p": null,
+          "system": false,
+          "enabled": true,
+          "user_id": null,
+          "examples": null,
+          "priority": false,
+          "created_at": "2026-12-22T06:20:26.670721",
+          "updated_at": "2026-12-22T06:20:26.670721",
+          "description": "A custom agent",
+          "temperature": null,
+          "external_bot": false,
+          "subagent_ids": [],
+          "created_by_id": null,
+          "show_thinking": true,
+          "system_prompt": "Be helpful",
+          "default_llm_id": null,
+          "vision_enabled": false,
+          "max_turn_tokens": null,
+          "response_format": null,
+          "thinking_effort": null,
+          "rag_chunk_tokens": 374,
+          "rag_llm_model_id": null,
+          "require_approval": false,
+          "allowed_group_ids": [
+            10
+          ],
+          "force_default_llm": false,
+          "forced_tool_count": -1,
+          "vision_max_pixels": 1048576,
+          "title_llm_model_id": null,
+          "allow_topic_mentions": false,
+          "compression_threshold": 80,
+          "allow_personal_messages": true,
+          "rag_conversation_chunks": 10,
+          "rag_chunk_overlap_tokens": 10,
+          "allow_chat_direct_messages": false,
+          "allow_chat_channel_mentions": false,
+          "question_consolidator_llm_id": null
+        }
+      ],
+      "updated": [
+        {
+          "before": {
+            "id": 202,
+            "name": "Second",
+            "tools": [],
+            "top_p": null,
+            "system": false,
+            "enabled": true,
+            "user_id": null,
+            "examples": null,
+            "priority": false,
+            "created_at": "2026-12-22T06:20:26.670721",
+            "updated_at": "2026-12-22T06:20:26.670721",
+            "description": "Another",
+            "temperature": null,
+            "external_bot": false,
+            "subagent_ids": [
+              201,
+              -1
+            ],
+            "created_by_id": null,
+            "show_thinking": true,
+            "system_prompt": "p",
+            "default_llm_id": null,
+            "vision_enabled": false,
+            "max_turn_tokens": null,
+            "response_format": null,
+            "thinking_effort": null,
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "require_approval": false,
+            "allowed_group_ids": [],
+            "force_default_llm": false,
+            "forced_tool_count": -1,
+            "vision_max_pixels": 1048576,
+            "title_llm_model_id": null,
+            "allow_topic_mentions": false,
+            "compression_threshold": 80,
+            "allow_personal_messages": true,
+            "rag_conversation_chunks": 10,
+            "rag_chunk_overlap_tokens": 10,
+            "allow_chat_direct_messages": false,
+            "allow_chat_channel_mentions": false,
+            "question_consolidator_llm_id": null
+          },
+          "after": {
+            "id": 202,
+            "name": "Second",
+            "tools": [],
+            "top_p": null,
+            "system": false,
+            "enabled": true,
+            "user_id": null,
+            "examples": null,
+            "priority": false,
+            "created_at": "2026-12-22T06:20:26.670721",
+            "updated_at": "2026-12-22T06:20:26.670721",
+            "description": "Another",
+            "temperature": null,
+            "external_bot": false,
+            "subagent_ids": [
+              -1
+            ],
+            "created_by_id": null,
+            "show_thinking": true,
+            "system_prompt": "p",
+            "default_llm_id": null,
+            "vision_enabled": false,
+            "max_turn_tokens": null,
+            "response_format": null,
+            "thinking_effort": null,
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "require_approval": false,
+            "allowed_group_ids": [],
+            "force_default_llm": false,
+            "forced_tool_count": -1,
+            "vision_max_pixels": 1048576,
+            "title_llm_model_id": null,
+            "allow_topic_mentions": false,
+            "compression_threshold": 80,
+            "allow_personal_messages": true,
+            "rag_conversation_chunks": 10,
+            "rag_chunk_overlap_tokens": 10,
+            "allow_chat_direct_messages": false,
+            "allow_chat_channel_mentions": false,
+            "question_consolidator_llm_id": null
+          }
+        }
+      ]
+    },
+    "upload_references": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 601,
+          "target_id": 201,
+          "upload_id": 1,
+          "created_at": "2026-12-22T06:20:26.670721",
+          "updated_at": "2026-12-22T06:20:26.670721",
+          "target_type": "AiAgent"
+        }
+      ],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "We6hzdQ2HGY1QfNS4hCNCxl84u4=",
+            "created_at": "2026-12-22T06:20:26.976669",
+            "rotated_at": "2026-12-22T06:20:26.975785",
+            "updated_at": "2026-12-22T06:20:26.976669",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "We6hzdQ2HGY1QfNS4hCNCxl84u4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-22T06:20:27.483608",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "We6hzdQ2HGY1QfNS4hCNCxl84u4=",
+            "created_at": "2026-12-22T06:20:26.976669",
+            "rotated_at": "2026-12-22T06:20:26.975785",
+            "updated_at": "2026-12-22T06:20:26.976669",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "We6hzdQ2HGY1QfNS4hCNCxl84u4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 67,
+          "email": null,
+          "action": 23,
+          "context": null,
+          "details": "agent_id: 201\nname: Custom one\ndescription: A custom agent",
+          "post_id": null,
+          "subject": "Custom one",
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2026-12-22T06:20:27.507503",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-22T06:20:27.507503",
+          "category_id": null,
+          "custom_type": "delete_ai_agent",
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "user_histories": 67
+  },
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids) VALUES (201, 'Custom one', 'A custom agent', 'Be helpful', '{10}', TRUE, now(), now(), '[]', '{}'), (202, 'Second', 'Another', 'p', '{}', TRUE, now(), now(), '[]', '{201,-1}')",
+    "INSERT INTO upload_references (id, upload_id, target_type, target_id, created_at, updated_at) VALUES (601, 1, 'AiAgent', 201, now(), now())"
+  ],
+  "recorded_from": {
+    "case": "203a5fa8a6bca40e2643203bdb6bbf5db6b8a6f50aae0e2b756c28be27959f6f",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

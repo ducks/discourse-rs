@@ -1,0 +1,29 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "tagging_enabled": true,
+    "ai_artifact_security": "strict",
+    "ai_bot_github_access_token": "ghp-test",
+    "ai_google_custom_search_api_key": "key",
+    "ai_google_custom_search_cx": "cx",
+    "ai_rag_images_enabled": true,
+    "assign_enabled": true,
+    "data_explorer_enabled": true,
+    "enable_discourse_workflows": true,
+    "granular_anonymous_and_logged_in_groups_permissions": true,
+    "ai_sentiment_sentiment_classification_strategy": "agent",
+    "ai_sentiment_sentiment_agent": "-1",
+    "ai_ask_ai_agent": "-1"
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (101, 'Claude', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, now(), now())",
+    "INSERT INTO ai_tools (id, name, description, summary, parameters, script, created_by_id, enabled, created_at, updated_at, tool_name, is_image_generation_tool, secret_contracts) VALUES (301, 'painter tool', 'Paints <b>things</b>', 'Paints', '[{\"name\": \"prompt\", \"type\": \"string\", \"description\": \"What\"}]', 'upload.create chain.setCustomRaw', 1, TRUE, now(), now(), 'painter', TRUE, '[]'), (302, 'Off', 'Disabled', 'Off', '[]', 'x', 1, FALSE, now(), now(), 'off', FALSE, '[]')",
+    "UPDATE ai_agents SET allowed_group_ids = '{0,10,11}', default_llm_id = 101, user_id = -1 WHERE id = -1",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, examples, response_format, subagent_ids, temperature, thinking_effort) VALUES (201, 'Custom one', 'A custom agent', 'Be helpful', '{10}', TRUE, now(), now(), '[[\"custom-301\", null, true], [\"Search\", {\"max_results\": 5}, false]]', '[[\"hi\", \"hello\"]]', '[{\"key\": \"answer\", \"type\": \"string\"}]', '{-1,-2}', 0.5, 'high')"
+  ],
+  "requests": [
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-agents.json" },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-agents/-21/edit.json" }
+  ]
+}

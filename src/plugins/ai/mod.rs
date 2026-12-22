@@ -11,6 +11,7 @@
 //! the composer helper, embeddings and the rest of the features
 //! (`Configuration::Module`), each a submodule here.
 
+pub mod agents;
 pub mod audit_log;
 pub mod aws;
 pub mod aws_credentials;
@@ -60,7 +61,7 @@ pub const HISTORICAL_AI_USER_CUSTOM_FIELD: &str = "discourse_ai_historical_user"
 /// discourse-ai's `on_enabled_change` and `on(:site_setting_changed)`
 /// handlers, none ported yet: refused where they would act. Enabling the
 /// plugin or the bot gives the enabled agents their bot users
-/// (`AiAgent.ensure_users!`, the AI bot slice); the translation, spam and
+/// (`AiAgent.ensure_users!`, ROADMAP 202b2); the translation, spam and
 /// review queue handlers set settings, create the flagging user or queue
 /// backfills; a new embeddings model drops the RAG fragments.
 pub fn site_setting_changed(

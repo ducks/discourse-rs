@@ -1,13 +1,11 @@
 //! `DiscourseAi::LlmDeletion` (app/services/discourse_ai/llm_deletion.rb):
 //! what deleting a model would take (`preview`) and the deletion itself,
 //! blocked while something still uses the model, optionally clearing the
-//! site's default model.
+//! site's default model, or moving the model's agents to it
+//! (`reassign_agents`, each saved through AiAgent's validations).
 //!
-//! Refused: moving the model's agents to the site default
-//! (`reassign_agents`), which saves each agent through AiAgent's
-//! validations (agents come with the next slice), and clearing the
-//! default while any AI feature is on, whose agents
-//! (`Configuration::Module`'s features) are not ported yet.
+//! Refused: clearing the default while any AI feature is on, whose
+//! agents (`Configuration::Module`'s features) are not ported yet.
 
 use serde_json::{Value, json};
 use sqlx::PgConnection;
@@ -244,7 +242,7 @@ pub async fn preview(
 }
 
 /// `destroy!`: inside the caller's transaction; the reassigned agents'
-/// ids (none, as reassigning is refused) when it went.
+/// ids when it went.
 #[allow(clippy::too_many_arguments)]
 pub async fn destroy(
     conn: &mut PgConnection,
@@ -297,10 +295,14 @@ pub async fn destroy(
     {
         return Ok(Err(b));
     }
-    let agents = agent_names(conn, model.id).await?;
-    if reassign_agents && !agents.is_empty() {
-        return Err(Unsupported("moving a deleted model's agents to the site default").into());
+    let mut reassigned = Vec::new();
+    if reassign_agents {
+        match reassign(conn, cx, model.id).await? {
+            Ok(ids) => reassigned = ids,
+            Err(b) => return Ok(Err(b)),
+        }
     }
+    let agents = agent_names(conn, model.id).await?;
     let users = other_users(conn, cx, model.id).await?;
     if let Some(b) = in_use(cx.i18n, &union(agents, users)) {
         return Ok(Err(b));
@@ -321,7 +323,62 @@ pub async fn destroy(
         crate::site_setting_update::set_and_log(conn, bus, def, &previous, &blank, actor_id)
             .await?;
     }
-    Ok(Ok((model, Vec::new())))
+    Ok(Ok((model, reassigned)))
+}
+
+/// `Array#to_sentence` in English.
+fn to_sentence(items: &[String]) -> String {
+    match items {
+        [] => String::new(),
+        [one] => one.clone(),
+        [a, b] => format!("{a} and {b}"),
+        [rest @ .., last] => format!("{}, and {last}", rest.join(", ")),
+    }
+}
+
+/// `reassign_agents!`: each agent on the model, by id and locked, saved
+/// without a default model (inheriting the site's) through AiAgent's
+/// validations; the first that fails blocks the deletion.
+async fn reassign(
+    conn: &mut PgConnection,
+    cx: &Cx<'_>,
+    model_id: i64,
+) -> Result<Result<Vec<i64>, Blocked>, AppError> {
+    use super::agents::ai_agent::{self, AiAgent, Nils, Raw};
+    let agents: Vec<AiAgent> = sqlx::query_as(&format!(
+        "SELECT {} FROM ai_agents WHERE default_llm_id = $1 ORDER BY id FOR UPDATE",
+        ai_agent::COLUMNS
+    ))
+    .bind(model_id)
+    .fetch_all(&mut *conn)
+    .await?;
+    let mut ids = Vec::new();
+    for before in agents {
+        let mut agent = AiAgent {
+            default_llm_id: None,
+            ..before.clone()
+        };
+        let (raw, nils) = (Raw::new(), Nils::default());
+        let vcx = ai_agent::ValidationContext {
+            i18n: cx.i18n,
+            defs: cx.defs,
+            settings: cx.settings,
+            before: Some(&before),
+            raw: &raw,
+            nils: &nils,
+        };
+        let errors = ai_agent::validate(conn, &vcx, &agent).await?;
+        if !errors.is_empty() {
+            return Ok(Err(Blocked(super::t(
+                cx.i18n,
+                "discourse_ai.llm.delete_agent_update_failed",
+                &[("agent", &before.name), ("errors", &to_sentence(&errors))],
+            ))));
+        }
+        ai_agent::save(conn, cx.settings, &mut agent, Some(&before)).await?;
+        ids.push(agent.id);
+    }
+    Ok(Ok(ids))
 }
 
 /// `@model.destroy!`: its quotas, credit allocation and feature credit

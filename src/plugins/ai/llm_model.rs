@@ -296,7 +296,7 @@ fn depends_on(def: &Value) -> Vec<String> {
 }
 
 /// `value.to_s` of a scalar.
-fn value_to_s(v: &Value) -> Option<String> {
+pub(crate) fn value_to_s(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
         Value::Number(n) => Some(n.to_string()),
@@ -318,7 +318,7 @@ fn present(v: Option<&Value>) -> bool {
 }
 
 /// `ActionController::Parameters#permit`'s permitted scalars.
-fn permitted_scalar(v: &Value) -> bool {
+pub(crate) fn permitted_scalar(v: &Value) -> bool {
     !matches!(v, Value::Array(_) | Value::Object(_))
 }
 
@@ -535,7 +535,7 @@ const NUMERIC: [(&str, bool); 7] = [
 ];
 
 /// `ActiveModel::Type::String` cast.
-fn cast_string(v: &Value) -> Option<String> {
+pub(crate) fn cast_string(v: &Value) -> Option<String> {
     match v {
         Value::Null => None,
         Value::Bool(true) => Some("t".into()),
@@ -545,7 +545,7 @@ fn cast_string(v: &Value) -> Option<String> {
 }
 
 /// `ActiveModel::Type::Integer` cast (blank strings nil).
-fn cast_integer(v: &Value) -> Option<i64> {
+pub(crate) fn cast_integer(v: &Value) -> Option<i64> {
     match v {
         Value::Null => None,
         Value::Bool(b) => Some(i64::from(*b)),
@@ -557,7 +557,7 @@ fn cast_integer(v: &Value) -> Option<i64> {
 }
 
 /// `ActiveModel::Type::Float` cast (blank strings nil).
-fn cast_float(v: &Value) -> Option<f64> {
+pub(crate) fn cast_float(v: &Value) -> Option<f64> {
     match v {
         Value::Null => None,
         Value::Bool(b) => Some(if *b { 1.0 } else { 0.0 }),
@@ -724,7 +724,7 @@ fn kernel_float(s: &str) -> Option<f64> {
 
 /// NumericalityValidator's reading of a raw value: Some(number) when it
 /// is one, None for "is not a number".
-fn parse_number(raw: &Value) -> Option<f64> {
+pub(crate) fn parse_number(raw: &Value) -> Option<f64> {
     match raw {
         Value::Number(n) => n.as_f64(),
         Value::String(s) => kernel_float(s),
@@ -733,7 +733,7 @@ fn parse_number(raw: &Value) -> Option<f64> {
 }
 
 /// `/\A[+-]?\d+\z/` over the raw value's `to_s`.
-fn is_integer(raw: &Value) -> bool {
+pub(crate) fn is_integer(raw: &Value) -> bool {
     let s = match raw {
         Value::Number(n) if n.is_i64() || n.is_u64() => return true,
         Value::Number(_) => return false,

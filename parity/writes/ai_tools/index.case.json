@@ -1,0 +1,21 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "tagging_enabled": false,
+    "ai_artifact_security": "disabled"
+  },
+  "setup": [
+    "INSERT INTO ai_secrets (id, name, secret, created_by_id, created_at, updated_at) VALUES (201, 'Zeta key', 'sk-1', 1, now(), now()), (202, 'Alpha key', 'sk-2', NULL, now(), now())",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, vision_llm_model_id, created_at, updated_at) VALUES (101, 'Responses', 'gpt-4.1', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://api.openai.com/v1/responses', 'sk', '{}', TRUE, NULL, now(), now()), (102, 'Gemini', 'gemini-2.5', 'gemini_interactions', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 128000, 'https://generativelanguage.googleapis.com', 'k', '{}', FALSE, 101, now(), now())",
+    "INSERT INTO ai_tools (id, name, description, summary, parameters, script, created_by_id, enabled, created_at, updated_at, tool_name, rag_llm_model_id, is_image_generation_tool, secret_contracts) VALUES (301, 'Stock quote', 'Gets a quote', 'Quotes', '[{\"name\": \"symbol\", \"type\": \"string\", \"required\": true, \"description\": \"The symbol\"}]', 'function invoke(p) { return 1; }', 1, TRUE, now() - interval '1 day', now() - interval '1 day', 'stock_quote', 101, FALSE, '[{\"alias\": \"api_key\"}]'), (302, 'Legacy', 'Old tool', 'Old', '{}', 'function invoke() {}', 1, FALSE, now(), now(), '', NULL, FALSE, '[]')",
+    "INSERT INTO ai_tool_secret_bindings (id, ai_tool_id, alias, ai_secret_id, created_by_id, created_at, updated_at) VALUES (401, 301, 'api_key', 201, 1, now(), now())"
+  ],
+  "requests": [
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-tools.json" },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-tools/new.json" },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-tools/301/edit.json" },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-tools/999/edit.json" },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-tools/302/export.json" }
+  ]
+}

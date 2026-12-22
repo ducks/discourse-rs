@@ -8,7 +8,7 @@
 //!
 //! Tools (function declarations, Google Search and the other server-side
 //! tools, tool choice), structured output and thought summaries come with
-//! the features that send them (ROADMAP 202b).
+//! the features that send them (ROADMAP 202b4).
 
 use std::sync::LazyLock;
 

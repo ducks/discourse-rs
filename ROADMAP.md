@@ -4492,7 +4492,84 @@ route table has been made, so this list may be short.
     attempt of one call is signed with the credentials it started with
 202b. `feat/ai-agents` L: the agents admin (AiAgentsController, tools,
     the agent validations, with them moving a deleted model's agents to
-    the site default), the AI bot's PM conversations and its tools
+    the site default), the AI bot's PM conversations and its tools. Split
+    by dependency into 202b..202b7; this first slice: the built-in tool
+    catalog (src/plugins/ai/agents/tools.json, recorded by
+    scripts/record-ai-tools since the signatures are Ruby code: every
+    class under Agents::Tools with its signature, options, help and
+    catalog name keys and deferability, the tools discourse-data-explorer
+    and discourse-workflows register, the system agents' name and
+    description keys and bot user support), Agent.all_available_tools'
+    conditions, AiTool.reserved_tool_names, Completions::NativeTools,
+    AiToolSerializer and the OpenAiCl100kTokenizer counts; the custom
+    tools admin (AiToolsController index, new, edit, create, update,
+    destroy, export, import: AiTool's validations, the editor's tool name
+    check, secret contracts and AiToolSecretBinding's validations, the
+    presets with lib/ai_tool_scripts vendored, AiCustomToolSerializer,
+    AiCustomToolListSerializer, the staff log); the agents admin
+    (AiAgentsController index, new, edit, create, update, destroy:
+    ai_agent_params, AiAgent's validations and callbacks, the spam model
+    sync and its log, bot user activation, LocalizedAiAgentSerializer
+    with Configuration::Feature.find_features_using and
+    subagent_tool_token_count, the staff log); LlmDeletion's
+    reassign_agents. RAG uploads are a no-op while embeddings are off, as
+    in Rails, and refused with them on (202e). Measured:
+    parity/writes/ai_tools, parity/writes/ai_agents,
+    parity/writes/ai_llms (destroy_reassign).
+    Open question (Jake): custom AI tools are JavaScript that Rails runs
+    in mini_racer (V8) with a preamble and host APIs (http, llm, index,
+    upload, chain, discourse, secrets; lib/agents/tool_runner.rb and its
+    tool_runner/ directory). The port has no JavaScript engine: embed one
+    (V8 through rusty_v8, QuickJS, Boa), reuse the WASM plugin host
+    (spike/wasm-host), or something else. AiToolsController#test and #run
+    and invoking a custom tool from the bot (202b5) wait on it.
+    The rest is 202b2..202b7
+202b2. `feat/ai-agents-rest` M: what 202b left of the agents and tools
+    admin: AgentExporter and AgentImporter (export, import with its
+    conflicts, custom tools and MCP server names), create_user and bot
+    user provisioning (AiAgent#ensure_user!, create_user!, BotUser's
+    discourse-ai id namespace, AiAgent.ensure_users! when ai_bot_enabled
+    turns on: src/plugins/ai/mod.rs refuses it), AiToolsController
+    #runnable (API key scopes `ai: run_custom_tool`), dropping the RAG
+    params on delegated (scoped and user API key) agent updates, the
+    `files/remove` and `files/status` routes (no actions: 404), the
+    validators that need agents (AskAiFollowUpAgentValidator,
+    DiscordSearchAgentValidator, ImageCaptionAgentValidator,
+    ImageCaptionEnabledValidator), the AiImageCaptionAgent and
+    AiAskAiExternalSource problem checks past their features being off,
+    and LlmDeletion's site_default_in_use? with the enabled features'
+    agents (Configuration::Module.all, Feature#enabled?)
+202b3. `feat/ai-external-bots` M: external bot agents:
+    AiBot::ExternalBotConnection (connect an existing bot, a new one
+    through User::CreateBot, disconnect with its revocations),
+    ExternalAiAgentSerializer with its setups and bot roles, BotFeature,
+    the external, api-key (with second factor), instructions-copied and
+    bot-candidates actions, and external bots in create, update, destroy
+    and the index
+202b4. `feat/ai-dialect-tools` L: the dialects' tools and the rest of
+    the provider layer the bot needs (from 202a4): XmlTools, native tools
+    in requests, the XML tool processor and tag stripper, structured
+    output, Gemini's grounding, thought summaries, thinking output and
+    partial tool calls, media in answers, Ollama's and Cohere's tool
+    calls
+202b5. `feat/ai-bot-conversations` L: the AI bot's PM conversations:
+    Agents::Agent#craft_prompt, Agents::Bot's reply loop with tool calls
+    and approvals, BotContext, AiBot::Playground, PostStreamer,
+    ReplyLock, the create_ai_reply job, ConversationTitler,
+    ConversationRoute, EntryPoint (the bot users, the modifiers),
+    ConversationsController, BotController, shared conversations,
+    stream_reply (ResponseHttpStreamer, StreamReplyCustomToolsSession),
+    custom tools invoked (after 202b's open question)
+202b6. `feat/ai-bot-tools` L: the built-in tools' `invoke`, one branch
+    per family when started: forum reading and search (Search, Read,
+    ReadPost, ListCategories, ...), moderation and admin (CloseTopic,
+    SuspendUser, ChangeSiteSetting, ...), appearance changes, GitHub and
+    the web (WebBrowser, Google, DiscourseMetaSearch), artifacts (with
+    the AiArtifacts and artifact share controllers), images, SpawnAgent
+    (SubagentRunner) and ToolDiscovery, tool approvals
+    (ReviewableAiToolAction, resume_ai_tool_approval, chat approvals)
+202b7. `feat/ai-bot-chat` M: the bot in chat (create_ai_chat_reply,
+    ChatStreamer, mentions and DMs) and the Discord bot
 202c. `feat/ai-summaries` M: topic and chat summaries and gists
 202d. `feat/ai-helper` M: the composer's AI helper, and the
     discourse-ai side of review queue assessments the core port

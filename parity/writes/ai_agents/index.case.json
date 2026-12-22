@@ -1,0 +1,13 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "requests": [
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-agents.json" },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-agents/new.json" },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-agents/-21/edit.json" },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-agents/-1/edit.json" },
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-agents/999/edit.json" }
+  ]
+}

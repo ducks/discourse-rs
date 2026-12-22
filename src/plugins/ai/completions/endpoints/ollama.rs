@@ -105,7 +105,7 @@ impl Provider for Ollama<'_> {
             .as_array()
             .is_some_and(|c| !c.is_empty())
         {
-            return Err(Unsupported("Ollama's native tool calls (tools, ROADMAP 202b)").into());
+            return Err(Unsupported("Ollama's native tool calls (tools, ROADMAP 202b4)").into());
         }
         Ok(out)
     }

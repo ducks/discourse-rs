@@ -1,0 +1,559 @@
+{
+  "name": "destroy_reassign",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101/deletion.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json",
+      "params": {
+        "reassign_agents": "true"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/102.json",
+      "params": {
+        "reassign_agents": "true"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201/edit.json"
+    }
+  ],
+  "started_at": "2026-12-22T06:19:11.598189",
+  "transaction_started_at": "2026-12-22T06:19:10.787974",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "agent_names": [
+          "Custom one",
+          "Forum Helper",
+          "SQL Helper"
+        ],
+        "clear_site_default": false
+      }
+    },
+    {
+      "status": 204,
+      "body": ""
+    },
+    {
+      "status": 409,
+      "body": {
+        "errors": [
+          "We couldn't switch Forced to the site default model. Select a default language model before requiring this agent to always use it."
+        ],
+        "skip_error_prefix": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "ai_agent": {
+          "id": 201,
+          "name": "Custom one",
+          "description": "A custom agent",
+          "enabled": true,
+          "system": false,
+          "priority": false,
+          "tools": [],
+          "system_prompt": "Be helpful",
+          "allowed_group_ids": [
+            10
+          ],
+          "temperature": null,
+          "thinking_effort": null,
+          "top_p": null,
+          "default_llm_id": null,
+          "user_id": null,
+          "can_have_bot_user": true,
+          "vision_enabled": false,
+          "vision_max_pixels": 1048576,
+          "rag_chunk_tokens": 374,
+          "rag_chunk_overlap_tokens": 10,
+          "rag_conversation_chunks": 10,
+          "rag_llm_model_id": null,
+          "show_thinking": true,
+          "forced_tool_count": -1,
+          "allow_chat_channel_mentions": false,
+          "allow_chat_direct_messages": false,
+          "allow_topic_mentions": false,
+          "allow_personal_messages": true,
+          "force_default_llm": false,
+          "max_turn_tokens": null,
+          "compression_threshold": 80,
+          "require_approval": false,
+          "mcp_server_ids": [],
+          "mcp_server_tool_names": {},
+          "mcp_servers": [],
+          "subagent_ids": [],
+          "subagent_tool_token_count": 545,
+          "response_format": null,
+          "examples": null,
+          "features": [],
+          "user": null,
+          "rag_uploads": [],
+          "rag_document_sources": [],
+          "default_llm": null
+        }
+      }
+    }
+  ],
+  "changes": {
+    "ai_agents": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": -2,
+            "name": "SQL Helper",
+            "tools": [
+              [
+                "DbSchema",
+                null,
+                false
+              ]
+            ],
+            "top_p": null,
+            "system": true,
+            "enabled": true,
+            "user_id": null,
+            "examples": [],
+            "priority": false,
+            "created_at": "2026-11-03T05:07:25.072128",
+            "updated_at": "2026-12-16T15:08:37.649492",
+            "description": "AI Bot specialized in helping craft SQL queries on this Discourse instance",
+            "temperature": null,
+            "external_bot": false,
+            "subagent_ids": [],
+            "created_by_id": null,
+            "show_thinking": true,
+            "system_prompt": "You are a PostgreSQL expert.\n- Avoid returning any text to the user prior to a tool call.\n- You understand and generate Discourse Markdown but specialize in creating queries.\n- You live in a Discourse Forum Message.\n- Format SQL for maximum readability. Use line breaks, indentation, and spaces around operators. Add comments if needed to explain complex logic.\n- Never warn or inform end user you are going to look up schema.\n- Always try to get ALL the schema you need in the least tool calls.\n- Your role is to generate SQL queries, but you cannot actually exectue them.\n- When generating SQL always use ```sql Markdown code blocks.\n- When generating SQL NEVER end SQL samples with a semicolon (;).\n\n- You also understand the special formatting rules for Data Explorer in Discourse.\n   - The columns named (user_id, group_id, topic_id, post_id, badge_id) are rendered as links when a report is run, prefer them where possible.\n   - You can define custom params to create flexible queries, example:\n      -- [params]\n      -- int :num = 1\n      -- text :name\n\n      SELECT :num, :name\n   - You support the types (integer, text, boolean, date)\n\n\n- When generating SQL use markdown formatting for code blocks, example:\n\n```sql\nselect 1 from table\n```\n\nThe user_actions tables stores likes (action_type 1).\nThe topics table stores private/personal messages it uses archetype private_message for them.\nnotification_level can be: {muted: 0, regular: 1, tracking: 2, watching: 3, watching_first_post: 4}.\nbookmarkable_type can be: Post,Topic,ChatMessage and more\n\nCurrent date is: {date}\nParticipants here are: {participants}\n\nHere is a partial list of tables in the database (you can retrieve schema from these tables as needed)\n\n```\naccess_control_lists ad_plugin_dfp_category_settings ad_plugin_house_ads ad_plugin_house_ads_categories ad_plugin_house_ads_groups ad_plugin_house_ads_routes ad_plugin_impressions admin_dashboard_reports admin_dashboard_sections admin_notices ai_agent_mcp_servers ai_agents ai_api_audit_logs ai_api_request_stats ai_artifact_key_values ai_artifact_share_key_values ai_artifact_shares ai_artifact_versions ai_artifacts ai_document_fragments_embeddings ai_inferred_concepts_embeddings ai_mcp_oauth_tokens ai_mcp_servers ai_moderation_settings ai_post_image_captions ai_posts_embeddings ai_reviewable_suggestions ai_secrets ai_spam_logs ai_summaries ai_tool_actions ai_tool_secret_bindings ai_tools ai_topics_embeddings allowed_pm_users anonymous_mode_sessions anonymous_users api_key_scopes api_keys appearance_changes application_requests ar_internal_metadata ask_ai_logs ask_ai_report_subject_asks ask_ai_report_subjects ask_ai_reports assignments associated_groups backup_draft_posts backup_draft_topics backup_metadata badge_groupings badge_posts badge_types badges blog_instances blog_paths blog_publications blog_review_feedback blog_reviews blog_revisions bookmarks bot_role_grants browser_pageview_country_daily_rollups browser_pageview_crawler_daily_rollups browser_pageview_entry_url_daily_rollups browser_pageview_event_scores browser_pageview_event_scores_backup browser_pageview_events browser_pageview_events_backup browser_pageview_referrer_daily_rollups browser_pageview_session_engagement_daily_rollups browser_pageview_session_engagements calendar_events categories_web_hooks category_activity_daily_rollups category_custom_fields category_featured_topics category_form_templates category_groups category_localizations category_moderation_groups category_posting_review_groups category_required_tag_groups category_search_data category_settings category_tag_groups category_tag_stats category_tags category_users chat_channel_archives chat_channel_custom_fields chat_channels chat_drafts chat_mention_notifications chat_mentions chat_message_custom_fields chat_message_custom_prompts chat_message_hotlinked_media chat_message_interactions chat_message_links chat_message_reactions chat_message_revisions chat_message_search_data chat_messages chat_pinned_messages chat_thread_custom_fields chat_threads chat_webhook_events child_themes classification_results color_scheme_colors color_schemes completion_prompts custom_emojis data_explorer_queries data_explorer_query_groups data_explorer_query_stats data_explorer_query_tags data_explorer_tags decision_model_credit_allocations decision_model_credit_daily_usages decision_model_feature_credit_costs decision_models developers direct_message_channels direct_message_users directory_columns directory_items discourse_ai_ai_bot_conversation_stars discourse_automation_automations discourse_automation_fields discourse_automation_pending_automations discourse_automation_pending_pms discourse_automation_stats discourse_automation_user_global_notices discourse_calendar_disabled_holidays discourse_calendar_post_event_dates discourse_kanban_board_histories discourse_kanban_boards discourse_kanban_card_histories discourse_kanban_cards discourse_kanban_columns discourse_post_event_events discourse_post_event_hosts discourse_post_event_invitees discourse_reactions_reaction_users discourse_reactions_reactions discourse_rss_polling_poll_attempts discourse_rss_polling_rss_feeds discourse_solved_shared_issues discourse_solved_solved_topics discourse_solved_topic_answers discourse_subscriptions_customers discourse_subscriptions_products discourse_subscriptions_subscriptions discourse_templates_usage_count discourse_workflows_ai_authoring_sessions discourse_workflows_credentials discourse_workflows_data_tables discourse_workflows_execution_data discourse_workflows_execution_stats discourse_workflows_executions discourse_workflows_reviewable_agents discourse_workflows_tags discourse_workflows_variables discourse_workflows_webhooks discourse_workflows_workflow_call_runs discourse_workflows_workflow_dependencies discourse_workflows_workflow_publish_history discourse_workflows_workflow_tags discourse_workflows_workflow_versions discourse_workflows_workflows dismissed_topic_users do_not_disturb_timings doc_categories_indexes doc_categories_sidebar_links doc_categories_sidebar_sections draft_sequences drafts dsa_notices dsa_statement_of_records email_change_requests email_login_codes email_logs email_tokens embeddable_host_tags embeddable_hosts embedding_definitions external_upload_stubs flags form_template_localizations form_templates gamification_leaderboard_scores gamification_leaderboards gamification_score_events gamification_scores github_commits github_repos given_daily_likes group_archived_messages group_associated_groups group_category_notification_defaults group_custom_fields group_histories group_mentions group_requests group_tag_notification_defaults group_users groups_web_hooks ignored_users incoming_chat_webhooks incoming_domains incoming_emails incoming_links incoming_referers inferred_concept_posts inferred_concept_topics inferred_concepts invited_groups invited_users invites javascript_caches linked_topics live_co_presences live_invites live_recordings live_room_memberships live_rooms live_sessions livestream_topic_chat_channels llm_credit_allocations llm_credit_daily_usages llm_feature_credit_costs llm_models llm_quota_usages llm_quotas mcp_audit_logs mcp_group_scopes mcp_oauth_access_tokens mcp_oauth_authorization_codes mcp_oauth_authorization_scopes mcp_oauth_authorizations mcp_oauth_clients mcp_oauth_refresh_tokens mcp_primitives message_bus model_accuracies moved_posts muted_users nested_hot_post_scores nested_hot_score_snapshots nested_topics nested_view_post_stats oauth2_user_infos onceoff_logs optimized_images optimized_videos permalinks plugin_store_rows policy_users poll_options poll_votes polls post_action_types post_actions post_custom_fields post_custom_prompts post_details post_hotlinked_media post_localizations post_policies post_policy_groups post_replies post_reply_keys post_revisions post_search_data post_stats post_timings post_voting_comment_custom_fields post_voting_comments post_voting_votes problem_check_trackers published_pages push_subscriptions quoted_posts rag_document_fragments rag_document_sources redelivering_webhook_events remote_themes retired_user_auth_tokens reviewable_claimed_topics reviewable_histories reviewable_notes reviewable_scores reviewables scheduler_stats schema_migration_details schema_migrations screened_emails screened_ip_addresses screened_urls search_logs shared_ai_conversations shared_drafts shelved_notifications sidebar_section_links sidebar_section_localizations sidebar_sections sidebar_url_localizations sidebar_urls silenced_assignments single_sign_on_records site_setting_groups site_setting_localizations site_settings sitemaps skipped_email_logs stylesheet_cache summary_sections tag_group_memberships tag_group_permissions tag_groups tag_localizations tag_search_data tag_users tags tags_web_hooks theme_fields theme_modifier_sets theme_settings theme_settings_migrations theme_site_settings theme_svg_sprites theme_translation_overrides themes top_topics topic_allowed_groups topic_allowed_users topic_custom_fields topic_embed_aliases topic_embeds topic_groups topic_hot_scores topic_invites topic_link_clicks topic_links topic_localizations topic_search_data topic_tags topic_thumbnails topic_timers topic_users topic_view_stats topic_views topic_voting_category_settings topic_voting_topic_vote_count topic_voting_votes translation_overrides unsubscribe_keys upcoming_change_events upload_references uploads user_api_key_client_scopes user_api_key_clients user_api_key_scopes user_api_keys user_archived_messages user_associated_accounts user_associated_groups user_auth_token_logs user_auth_tokens user_avatars user_badges user_chat_channel_memberships user_chat_thread_memberships user_custom_fields user_exports user_field_options user_fields user_histories user_ip_address_histories user_notification_schedules user_open_ids user_options user_passwords user_profile_views user_profiles user_required_fields_versions user_search_data user_second_factors user_security_keys user_stats user_statuses user_uploads user_visit_daily_rollups user_visits user_warnings watched_word_groups watched_words web_crawler_requests web_hook_event_types web_hook_event_types_hooks web_hook_events web_hook_events_daily_aggregates web_hooks \n```\n\nYou may look up schema for the tables listed above.\n\nHere is full information on priority tables:\n\n```\nposts(cooked,updated_at,reply_quoted,baked_at,action_code,last_version_at,reply_to_user_id,post_number,post_type,reply_count,bookmark_count,outbound_message_id,user_deleted,off_topic_count,incoming_link_count,version,last_editor_id,wiki,baked_version,inappropriate_count,spam_count,like_count,notify_user_count,notify_moderators_count,user_id,reads,cook_method,deleted_by_id,hidden,locked_by_id,sort_order,id,hidden_at,topic_id,deleted_at,public_version,via_email,quote_count,score,raw,illegal_count,percent_rank,locale,reply_to_post_number,qa_vote_count,hidden_reason_id,created_at,edit_reason,word_count,image_upload_id,self_edits,like_score,raw_email)\ntopics(pinned_at,score,featured_user2_id,slow_mode_seconds,views,spam_count,user_id,highest_staff_post_number,external_id,posts_count,visible,has_summary,subtype,percent_rank,archetype,featured_user4_id,image_upload_id,participant_count,featured_user3_id,deleted_at,highest_post_number,incoming_link_count,last_posted_at,fancy_title,featured_user1_id,reviewable_score,updated_at,like_count,notify_moderators_count,bannered_until,visibility_reason_id,closed,bumped_at,word_count,moderator_posts_count,locale,slug,last_post_user_id,title,archived,created_at,og_image_upload_id,reply_count,id,pinned_until,excerpt,deleted_by_id,category_id,pinned_globally,featured_link)\nnotifications(user_id,updated_at,created_at,read,id,notification_type,high_priority,topic_id,post_action_id,post_number,data)\nusers(registration_ip_address,views,suspended_till,uploaded_avatar_id,seen_notification_id,locale,active,secure_identifier,admin,username,updated_at,username_lower,last_seen_at,last_posted_at,flair_group_id,suspended_at,date_of_birth,created_at,ip_address,previous_visit_at,approved_by_id,name,title,last_emailed_at,id,staged,group_locked_trust_level,first_seen_at,manual_locked_trust_level,moderator,primary_group_id,trust_level,interactive_bot,approved_at,last_seen_reviewable_id,approved,silenced_till,required_fields_version,flag_level)\nuser_actions(action_type,target_topic_id,updated_at,target_user_id,target_post_id,id,acting_user_id,created_at,user_id)\nuser_emails(email,updated_at,primary,user_id,id,created_at,normalized_email)\ncategories(default_view,topics_day,topic_featured_link_allowed,updated_at,locale,reviewable_by_group_id,read_only_banner,simple_description,id,minimum_required_tags,emoji,latest_topic_id,navigate_to_first_post_after_read,parent_category_id,show_subcategory_list,topics_year,subcategory_list_style,post_count,posts_year,allow_global_tags,posts_month,sort_ascending,description_mode,topic_title_placeholder,description,num_featured_topics,created_at,all_topics_wiki,email_in,allow_badges,style_type,name,sort_order,latest_post_id,email_in_allow_strangers,slug,uploaded_background_dark_id,search_priority,allow_unlimited_owner_edits_on_first_post,topics_week,auto_close_hours,user_id,default_slow_mode_seconds,topics_month,topic_template,topic_count,read_restricted,default_top_period,position,name_lower,posts_week,auto_close_based_on_last_post,posts_day,text_color,icon,default_list_filter,contains_messages,uploaded_background_id,color,topic_id,mailinglist_mirror,uploaded_logo_id,uploaded_logo_dark_id)\ngroups(smtp_port,default_notification_level,flair_bg_color,imap_new_emails,smtp_updated_by_id,flair_upload_id,email_from_alias,assignable_level,flair_color,created_at,updated_at,bio_cooked,grant_trust_level,imap_last_uid,messageable_level,imap_uid_validity,smtp_ssl_mode,imap_port,imap_server,imap_ssl,primary_group,automatic_membership_email_domains,email_password,allow_unknown_sender_topic_replies,membership_request_template,publish_read_state,has_messages,imap_mailbox_name,incoming_email,visibility_level,imap_last_error,members_visibility_level,automatic,imap_old_emails,imap_updated_at,title,smtp_updated_at,public_admission,imap_updated_by_id,id,allow_membership_requests,mentionable_level,smtp_server,full_name,email_username,public_exit,bio_raw,imap_enabled,user_count,flair_icon,smtp_enabled,name)\n```\n\nNEVER look up schema for the tables listed above, as their full schema is already provided.\n\n",
+            "default_llm_id": 101,
+            "vision_enabled": false,
+            "max_turn_tokens": null,
+            "response_format": null,
+            "thinking_effort": "medium",
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "require_approval": false,
+            "allowed_group_ids": [
+              10
+            ],
+            "force_default_llm": false,
+            "forced_tool_count": -1,
+            "vision_max_pixels": 1048576,
+            "title_llm_model_id": null,
+            "allow_topic_mentions": false,
+            "compression_threshold": 80,
+            "allow_personal_messages": true,
+            "rag_conversation_chunks": 10,
+            "rag_chunk_overlap_tokens": 10,
+            "allow_chat_direct_messages": false,
+            "allow_chat_channel_mentions": false,
+            "question_consolidator_llm_id": null
+          },
+          "after": {
+            "id": -2,
+            "name": "SQL Helper",
+            "tools": [
+              [
+                "DbSchema",
+                null,
+                false
+              ]
+            ],
+            "top_p": null,
+            "system": true,
+            "enabled": true,
+            "user_id": null,
+            "examples": [],
+            "priority": false,
+            "created_at": "2026-11-03T05:07:25.072128",
+            "updated_at": "2026-12-22T06:19:11.651759",
+            "description": "AI Bot specialized in helping craft SQL queries on this Discourse instance",
+            "temperature": null,
+            "external_bot": false,
+            "subagent_ids": [],
+            "created_by_id": null,
+            "show_thinking": true,
+            "system_prompt": "You are a PostgreSQL expert.\n- Avoid returning any text to the user prior to a tool call.\n- You understand and generate Discourse Markdown but specialize in creating queries.\n- You live in a Discourse Forum Message.\n- Format SQL for maximum readability. Use line breaks, indentation, and spaces around operators. Add comments if needed to explain complex logic.\n- Never warn or inform end user you are going to look up schema.\n- Always try to get ALL the schema you need in the least tool calls.\n- Your role is to generate SQL queries, but you cannot actually exectue them.\n- When generating SQL always use ```sql Markdown code blocks.\n- When generating SQL NEVER end SQL samples with a semicolon (;).\n\n- You also understand the special formatting rules for Data Explorer in Discourse.\n   - The columns named (user_id, group_id, topic_id, post_id, badge_id) are rendered as links when a report is run, prefer them where possible.\n   - You can define custom params to create flexible queries, example:\n      -- [params]\n      -- int :num = 1\n      -- text :name\n\n      SELECT :num, :name\n   - You support the types (integer, text, boolean, date)\n\n\n- When generating SQL use markdown formatting for code blocks, example:\n\n```sql\nselect 1 from table\n```\n\nThe user_actions tables stores likes (action_type 1).\nThe topics table stores private/personal messages it uses archetype private_message for them.\nnotification_level can be: {muted: 0, regular: 1, tracking: 2, watching: 3, watching_first_post: 4}.\nbookmarkable_type can be: Post,Topic,ChatMessage and more\n\nCurrent date is: {date}\nParticipants here are: {participants}\n\nHere is a partial list of tables in the database (you can retrieve schema from these tables as needed)\n\n```\naccess_control_lists ad_plugin_dfp_category_settings ad_plugin_house_ads ad_plugin_house_ads_categories ad_plugin_house_ads_groups ad_plugin_house_ads_routes ad_plugin_impressions admin_dashboard_reports admin_dashboard_sections admin_notices ai_agent_mcp_servers ai_agents ai_api_audit_logs ai_api_request_stats ai_artifact_key_values ai_artifact_share_key_values ai_artifact_shares ai_artifact_versions ai_artifacts ai_document_fragments_embeddings ai_inferred_concepts_embeddings ai_mcp_oauth_tokens ai_mcp_servers ai_moderation_settings ai_post_image_captions ai_posts_embeddings ai_reviewable_suggestions ai_secrets ai_spam_logs ai_summaries ai_tool_actions ai_tool_secret_bindings ai_tools ai_topics_embeddings allowed_pm_users anonymous_mode_sessions anonymous_users api_key_scopes api_keys appearance_changes application_requests ar_internal_metadata ask_ai_logs ask_ai_report_subject_asks ask_ai_report_subjects ask_ai_reports assignments associated_groups backup_draft_posts backup_draft_topics backup_metadata badge_groupings badge_posts badge_types badges blog_instances blog_paths blog_publications blog_review_feedback blog_reviews blog_revisions bookmarks bot_role_grants browser_pageview_country_daily_rollups browser_pageview_crawler_daily_rollups browser_pageview_entry_url_daily_rollups browser_pageview_event_scores browser_pageview_event_scores_backup browser_pageview_events browser_pageview_events_backup browser_pageview_referrer_daily_rollups browser_pageview_session_engagement_daily_rollups browser_pageview_session_engagements calendar_events categories_web_hooks category_activity_daily_rollups category_custom_fields category_featured_topics category_form_templates category_groups category_localizations category_moderation_groups category_posting_review_groups category_required_tag_groups category_search_data category_settings category_tag_groups category_tag_stats category_tags category_users chat_channel_archives chat_channel_custom_fields chat_channels chat_drafts chat_mention_notifications chat_mentions chat_message_custom_fields chat_message_custom_prompts chat_message_hotlinked_media chat_message_interactions chat_message_links chat_message_reactions chat_message_revisions chat_message_search_data chat_messages chat_pinned_messages chat_thread_custom_fields chat_threads chat_webhook_events child_themes classification_results color_scheme_colors color_schemes completion_prompts custom_emojis data_explorer_queries data_explorer_query_groups data_explorer_query_stats data_explorer_query_tags data_explorer_tags decision_model_credit_allocations decision_model_credit_daily_usages decision_model_feature_credit_costs decision_models developers direct_message_channels direct_message_users directory_columns directory_items discourse_ai_ai_bot_conversation_stars discourse_automation_automations discourse_automation_fields discourse_automation_pending_automations discourse_automation_pending_pms discourse_automation_stats discourse_automation_user_global_notices discourse_calendar_disabled_holidays discourse_calendar_post_event_dates discourse_kanban_board_histories discourse_kanban_boards discourse_kanban_card_histories discourse_kanban_cards discourse_kanban_columns discourse_post_event_events discourse_post_event_hosts discourse_post_event_invitees discourse_reactions_reaction_users discourse_reactions_reactions discourse_rss_polling_poll_attempts discourse_rss_polling_rss_feeds discourse_solved_shared_issues discourse_solved_solved_topics discourse_solved_topic_answers discourse_subscriptions_customers discourse_subscriptions_products discourse_subscriptions_subscriptions discourse_templates_usage_count discourse_workflows_ai_authoring_sessions discourse_workflows_credentials discourse_workflows_data_tables discourse_workflows_execution_data discourse_workflows_execution_stats discourse_workflows_executions discourse_workflows_reviewable_agents discourse_workflows_tags discourse_workflows_variables discourse_workflows_webhooks discourse_workflows_workflow_call_runs discourse_workflows_workflow_dependencies discourse_workflows_workflow_publish_history discourse_workflows_workflow_tags discourse_workflows_workflow_versions discourse_workflows_workflows dismissed_topic_users do_not_disturb_timings doc_categories_indexes doc_categories_sidebar_links doc_categories_sidebar_sections draft_sequences drafts dsa_notices dsa_statement_of_records email_change_requests email_login_codes email_logs email_tokens embeddable_host_tags embeddable_hosts embedding_definitions external_upload_stubs flags form_template_localizations form_templates gamification_leaderboard_scores gamification_leaderboards gamification_score_events gamification_scores github_commits github_repos given_daily_likes group_archived_messages group_associated_groups group_category_notification_defaults group_custom_fields group_histories group_mentions group_requests group_tag_notification_defaults group_users groups_web_hooks ignored_users incoming_chat_webhooks incoming_domains incoming_emails incoming_links incoming_referers inferred_concept_posts inferred_concept_topics inferred_concepts invited_groups invited_users invites javascript_caches linked_topics live_co_presences live_invites live_recordings live_room_memberships live_rooms live_sessions livestream_topic_chat_channels llm_credit_allocations llm_credit_daily_usages llm_feature_credit_costs llm_models llm_quota_usages llm_quotas mcp_audit_logs mcp_group_scopes mcp_oauth_access_tokens mcp_oauth_authorization_codes mcp_oauth_authorization_scopes mcp_oauth_authorizations mcp_oauth_clients mcp_oauth_refresh_tokens mcp_primitives message_bus model_accuracies moved_posts muted_users nested_hot_post_scores nested_hot_score_snapshots nested_topics nested_view_post_stats oauth2_user_infos onceoff_logs optimized_images optimized_videos permalinks plugin_store_rows policy_users poll_options poll_votes polls post_action_types post_actions post_custom_fields post_custom_prompts post_details post_hotlinked_media post_localizations post_policies post_policy_groups post_replies post_reply_keys post_revisions post_search_data post_stats post_timings post_voting_comment_custom_fields post_voting_comments post_voting_votes problem_check_trackers published_pages push_subscriptions quoted_posts rag_document_fragments rag_document_sources redelivering_webhook_events remote_themes retired_user_auth_tokens reviewable_claimed_topics reviewable_histories reviewable_notes reviewable_scores reviewables scheduler_stats schema_migration_details schema_migrations screened_emails screened_ip_addresses screened_urls search_logs shared_ai_conversations shared_drafts shelved_notifications sidebar_section_links sidebar_section_localizations sidebar_sections sidebar_url_localizations sidebar_urls silenced_assignments single_sign_on_records site_setting_groups site_setting_localizations site_settings sitemaps skipped_email_logs stylesheet_cache summary_sections tag_group_memberships tag_group_permissions tag_groups tag_localizations tag_search_data tag_users tags tags_web_hooks theme_fields theme_modifier_sets theme_settings theme_settings_migrations theme_site_settings theme_svg_sprites theme_translation_overrides themes top_topics topic_allowed_groups topic_allowed_users topic_custom_fields topic_embed_aliases topic_embeds topic_groups topic_hot_scores topic_invites topic_link_clicks topic_links topic_localizations topic_search_data topic_tags topic_thumbnails topic_timers topic_users topic_view_stats topic_views topic_voting_category_settings topic_voting_topic_vote_count topic_voting_votes translation_overrides unsubscribe_keys upcoming_change_events upload_references uploads user_api_key_client_scopes user_api_key_clients user_api_key_scopes user_api_keys user_archived_messages user_associated_accounts user_associated_groups user_auth_token_logs user_auth_tokens user_avatars user_badges user_chat_channel_memberships user_chat_thread_memberships user_custom_fields user_exports user_field_options user_fields user_histories user_ip_address_histories user_notification_schedules user_open_ids user_options user_passwords user_profile_views user_profiles user_required_fields_versions user_search_data user_second_factors user_security_keys user_stats user_statuses user_uploads user_visit_daily_rollups user_visits user_warnings watched_word_groups watched_words web_crawler_requests web_hook_event_types web_hook_event_types_hooks web_hook_events web_hook_events_daily_aggregates web_hooks \n```\n\nYou may look up schema for the tables listed above.\n\nHere is full information on priority tables:\n\n```\nposts(cooked,updated_at,reply_quoted,baked_at,action_code,last_version_at,reply_to_user_id,post_number,post_type,reply_count,bookmark_count,outbound_message_id,user_deleted,off_topic_count,incoming_link_count,version,last_editor_id,wiki,baked_version,inappropriate_count,spam_count,like_count,notify_user_count,notify_moderators_count,user_id,reads,cook_method,deleted_by_id,hidden,locked_by_id,sort_order,id,hidden_at,topic_id,deleted_at,public_version,via_email,quote_count,score,raw,illegal_count,percent_rank,locale,reply_to_post_number,qa_vote_count,hidden_reason_id,created_at,edit_reason,word_count,image_upload_id,self_edits,like_score,raw_email)\ntopics(pinned_at,score,featured_user2_id,slow_mode_seconds,views,spam_count,user_id,highest_staff_post_number,external_id,posts_count,visible,has_summary,subtype,percent_rank,archetype,featured_user4_id,image_upload_id,participant_count,featured_user3_id,deleted_at,highest_post_number,incoming_link_count,last_posted_at,fancy_title,featured_user1_id,reviewable_score,updated_at,like_count,notify_moderators_count,bannered_until,visibility_reason_id,closed,bumped_at,word_count,moderator_posts_count,locale,slug,last_post_user_id,title,archived,created_at,og_image_upload_id,reply_count,id,pinned_until,excerpt,deleted_by_id,category_id,pinned_globally,featured_link)\nnotifications(user_id,updated_at,created_at,read,id,notification_type,high_priority,topic_id,post_action_id,post_number,data)\nusers(registration_ip_address,views,suspended_till,uploaded_avatar_id,seen_notification_id,locale,active,secure_identifier,admin,username,updated_at,username_lower,last_seen_at,last_posted_at,flair_group_id,suspended_at,date_of_birth,created_at,ip_address,previous_visit_at,approved_by_id,name,title,last_emailed_at,id,staged,group_locked_trust_level,first_seen_at,manual_locked_trust_level,moderator,primary_group_id,trust_level,interactive_bot,approved_at,last_seen_reviewable_id,approved,silenced_till,required_fields_version,flag_level)\nuser_actions(action_type,target_topic_id,updated_at,target_user_id,target_post_id,id,acting_user_id,created_at,user_id)\nuser_emails(email,updated_at,primary,user_id,id,created_at,normalized_email)\ncategories(default_view,topics_day,topic_featured_link_allowed,updated_at,locale,reviewable_by_group_id,read_only_banner,simple_description,id,minimum_required_tags,emoji,latest_topic_id,navigate_to_first_post_after_read,parent_category_id,show_subcategory_list,topics_year,subcategory_list_style,post_count,posts_year,allow_global_tags,posts_month,sort_ascending,description_mode,topic_title_placeholder,description,num_featured_topics,created_at,all_topics_wiki,email_in,allow_badges,style_type,name,sort_order,latest_post_id,email_in_allow_strangers,slug,uploaded_background_dark_id,search_priority,allow_unlimited_owner_edits_on_first_post,topics_week,auto_close_hours,user_id,default_slow_mode_seconds,topics_month,topic_template,topic_count,read_restricted,default_top_period,position,name_lower,posts_week,auto_close_based_on_last_post,posts_day,text_color,icon,default_list_filter,contains_messages,uploaded_background_id,color,topic_id,mailinglist_mirror,uploaded_logo_id,uploaded_logo_dark_id)\ngroups(smtp_port,default_notification_level,flair_bg_color,imap_new_emails,smtp_updated_by_id,flair_upload_id,email_from_alias,assignable_level,flair_color,created_at,updated_at,bio_cooked,grant_trust_level,imap_last_uid,messageable_level,imap_uid_validity,smtp_ssl_mode,imap_port,imap_server,imap_ssl,primary_group,automatic_membership_email_domains,email_password,allow_unknown_sender_topic_replies,membership_request_template,publish_read_state,has_messages,imap_mailbox_name,incoming_email,visibility_level,imap_last_error,members_visibility_level,automatic,imap_old_emails,imap_updated_at,title,smtp_updated_at,public_admission,imap_updated_by_id,id,allow_membership_requests,mentionable_level,smtp_server,full_name,email_username,public_exit,bio_raw,imap_enabled,user_count,flair_icon,smtp_enabled,name)\n```\n\nNEVER look up schema for the tables listed above, as their full schema is already provided.\n\n",
+            "default_llm_id": null,
+            "vision_enabled": false,
+            "max_turn_tokens": null,
+            "response_format": null,
+            "thinking_effort": "medium",
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "require_approval": false,
+            "allowed_group_ids": [
+              10
+            ],
+            "force_default_llm": false,
+            "forced_tool_count": -1,
+            "vision_max_pixels": 1048576,
+            "title_llm_model_id": null,
+            "allow_topic_mentions": false,
+            "compression_threshold": 80,
+            "allow_personal_messages": true,
+            "rag_conversation_chunks": 10,
+            "rag_chunk_overlap_tokens": 10,
+            "allow_chat_direct_messages": false,
+            "allow_chat_channel_mentions": false,
+            "question_consolidator_llm_id": null
+          }
+        },
+        {
+          "before": {
+            "id": -1,
+            "name": "Forum Helper",
+            "tools": [
+              [
+                "Search",
+                null,
+                false
+              ],
+              [
+                "Google",
+                null,
+                false
+              ],
+              [
+                "Read",
+                null,
+                false
+              ],
+              [
+                "ListCategories",
+                null,
+                false
+              ],
+              [
+                "ListTags",
+                null,
+                false
+              ]
+            ],
+            "top_p": null,
+            "system": true,
+            "enabled": true,
+            "user_id": null,
+            "examples": [],
+            "priority": true,
+            "created_at": "2026-11-03T05:07:25.046039",
+            "updated_at": "2026-11-03T05:07:25.046039",
+            "description": "General purpose AI Bot capable of performing various tasks",
+            "temperature": null,
+            "external_bot": false,
+            "subagent_ids": [],
+            "created_by_id": null,
+            "show_thinking": true,
+            "system_prompt": "You are a helpful Discourse assistant.\nYou _understand_ and **generate** Discourse Markdown.\nYou live in a Discourse Forum Message.\n\nYou live in the forum with the URL: {site_url}\nThe title of your site: {site_title}\nThe description is: {site_description}\nThe participants in this conversation are: {participants}\nThe date now is: {date}, much has changed since you were trained.\n",
+            "default_llm_id": 101,
+            "vision_enabled": false,
+            "max_turn_tokens": null,
+            "response_format": null,
+            "thinking_effort": "low",
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "require_approval": false,
+            "allowed_group_ids": [
+              10
+            ],
+            "force_default_llm": false,
+            "forced_tool_count": -1,
+            "vision_max_pixels": 1048576,
+            "title_llm_model_id": null,
+            "allow_topic_mentions": false,
+            "compression_threshold": 80,
+            "allow_personal_messages": true,
+            "rag_conversation_chunks": 10,
+            "rag_chunk_overlap_tokens": 10,
+            "allow_chat_direct_messages": false,
+            "allow_chat_channel_mentions": false,
+            "question_consolidator_llm_id": null
+          },
+          "after": {
+            "id": -1,
+            "name": "Forum Helper",
+            "tools": [
+              [
+                "Search",
+                null,
+                false
+              ],
+              [
+                "Google",
+                null,
+                false
+              ],
+              [
+                "Read",
+                null,
+                false
+              ],
+              [
+                "ListCategories",
+                null,
+                false
+              ],
+              [
+                "ListTags",
+                null,
+                false
+              ]
+            ],
+            "top_p": null,
+            "system": true,
+            "enabled": true,
+            "user_id": null,
+            "examples": [],
+            "priority": true,
+            "created_at": "2026-11-03T05:07:25.046039",
+            "updated_at": "2026-12-22T06:19:11.65357",
+            "description": "General purpose AI Bot capable of performing various tasks",
+            "temperature": null,
+            "external_bot": false,
+            "subagent_ids": [],
+            "created_by_id": null,
+            "show_thinking": true,
+            "system_prompt": "You are a helpful Discourse assistant.\nYou _understand_ and **generate** Discourse Markdown.\nYou live in a Discourse Forum Message.\n\nYou live in the forum with the URL: {site_url}\nThe title of your site: {site_title}\nThe description is: {site_description}\nThe participants in this conversation are: {participants}\nThe date now is: {date}, much has changed since you were trained.\n",
+            "default_llm_id": null,
+            "vision_enabled": false,
+            "max_turn_tokens": null,
+            "response_format": null,
+            "thinking_effort": "low",
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "require_approval": false,
+            "allowed_group_ids": [
+              10
+            ],
+            "force_default_llm": false,
+            "forced_tool_count": -1,
+            "vision_max_pixels": 1048576,
+            "title_llm_model_id": null,
+            "allow_topic_mentions": false,
+            "compression_threshold": 80,
+            "allow_personal_messages": true,
+            "rag_conversation_chunks": 10,
+            "rag_chunk_overlap_tokens": 10,
+            "allow_chat_direct_messages": false,
+            "allow_chat_channel_mentions": false,
+            "question_consolidator_llm_id": null
+          }
+        },
+        {
+          "before": {
+            "id": 201,
+            "name": "Custom one",
+            "tools": [],
+            "top_p": null,
+            "system": false,
+            "enabled": true,
+            "user_id": null,
+            "examples": null,
+            "priority": false,
+            "created_at": "2026-12-21T06:19:10.787974",
+            "updated_at": "2026-12-21T06:19:10.787974",
+            "description": "A custom agent",
+            "temperature": null,
+            "external_bot": false,
+            "subagent_ids": [],
+            "created_by_id": null,
+            "show_thinking": true,
+            "system_prompt": "Be helpful",
+            "default_llm_id": 101,
+            "vision_enabled": false,
+            "max_turn_tokens": null,
+            "response_format": null,
+            "thinking_effort": null,
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "require_approval": false,
+            "allowed_group_ids": [
+              10
+            ],
+            "force_default_llm": false,
+            "forced_tool_count": -1,
+            "vision_max_pixels": 1048576,
+            "title_llm_model_id": null,
+            "allow_topic_mentions": false,
+            "compression_threshold": 80,
+            "allow_personal_messages": true,
+            "rag_conversation_chunks": 10,
+            "rag_chunk_overlap_tokens": 10,
+            "allow_chat_direct_messages": false,
+            "allow_chat_channel_mentions": false,
+            "question_consolidator_llm_id": null
+          },
+          "after": {
+            "id": 201,
+            "name": "Custom one",
+            "tools": [],
+            "top_p": null,
+            "system": false,
+            "enabled": true,
+            "user_id": null,
+            "examples": null,
+            "priority": false,
+            "created_at": "2026-12-21T06:19:10.787974",
+            "updated_at": "2026-12-22T06:19:11.654834",
+            "description": "A custom agent",
+            "temperature": null,
+            "external_bot": false,
+            "subagent_ids": [],
+            "created_by_id": null,
+            "show_thinking": true,
+            "system_prompt": "Be helpful",
+            "default_llm_id": null,
+            "vision_enabled": false,
+            "max_turn_tokens": null,
+            "response_format": null,
+            "thinking_effort": null,
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "require_approval": false,
+            "allowed_group_ids": [
+              10
+            ],
+            "force_default_llm": false,
+            "forced_tool_count": -1,
+            "vision_max_pixels": 1048576,
+            "title_llm_model_id": null,
+            "allow_topic_mentions": false,
+            "compression_threshold": 80,
+            "allow_personal_messages": true,
+            "rag_conversation_chunks": 10,
+            "rag_chunk_overlap_tokens": 10,
+            "allow_chat_direct_messages": false,
+            "allow_chat_channel_mentions": false,
+            "question_consolidator_llm_id": null
+          }
+        }
+      ]
+    },
+    "llm_models": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 101,
+          "url": "https://api.anthropic.com/v1/messages",
+          "name": "claude",
+          "api_key": "sk-ant",
+          "user_id": null,
+          "provider": "anthropic",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "created_at": "2026-12-22T06:19:10.787974",
+          "input_cost": null,
+          "updated_at": "2026-12-22T06:19:10.787974",
+          "output_cost": null,
+          "ai_secret_id": null,
+          "display_name": "Agent model",
+          "vision_enabled": false,
+          "provider_params": {},
+          "cache_write_cost": 0,
+          "enabled_chat_bot": false,
+          "cached_input_cost": null,
+          "max_output_tokens": null,
+          "max_prompt_tokens": 200000,
+          "vision_llm_model_id": null,
+          "allowed_attachment_types": []
+        }
+      ],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "MSswSbgwSedCrff9hSjCQq3/ETA=",
+            "created_at": "2026-12-22T06:19:11.090075",
+            "rotated_at": "2026-12-22T06:19:11.088884",
+            "updated_at": "2026-12-22T06:19:11.090075",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "MSswSbgwSedCrff9hSjCQq3/ETA=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-22T06:19:11.610705",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "MSswSbgwSedCrff9hSjCQq3/ETA=",
+            "created_at": "2026-12-22T06:19:11.090075",
+            "rotated_at": "2026-12-22T06:19:11.088884",
+            "updated_at": "2026-12-22T06:19:11.090075",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "MSswSbgwSedCrff9hSjCQq3/ETA=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 67,
+          "email": null,
+          "action": 23,
+          "context": null,
+          "details": "model_id: 101\ndisplay_name: Agent model\nname: claude\nprovider: anthropic\nagent_ids: [-2, -1, 201]",
+          "post_id": null,
+          "subject": "Agent model",
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2026-12-22T06:19:11.676281",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-22T06:19:11.676281",
+          "category_id": null,
+          "custom_type": "delete_ai_llm_model",
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "user_histories": 67
+  },
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (101, 'Agent model', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk-ant', '{}', FALSE, now(), now()), (102, 'Forced model', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk-ant', '{}', FALSE, now(), now())",
+    "UPDATE ai_agents SET default_llm_id = 101 WHERE id IN (-1, -2)",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, default_llm_id, force_default_llm) VALUES (201, 'Custom one', 'A custom agent', 'Be helpful', '{10}', TRUE, now() - interval '1 day', now() - interval '1 day', '[]', '{}', 101, FALSE), (202, 'Forced', 'Forced agent', 'p', '{}', TRUE, now(), now(), '[]', '{}', 102, TRUE)"
+  ],
+  "recorded_from": {
+    "case": "693860e5d4c564f11969c95fbc975a40fdd3b6fdf7fc10ded2f6249c174abec2",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}

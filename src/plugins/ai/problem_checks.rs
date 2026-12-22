@@ -5,7 +5,7 @@
 //! AiLlmVisionDelegation, AiImageCaptionAgent and AiAskAiExternalSource.
 //!
 //! The image caption agent and Ask AI external source checks read agents
-//! and AI tools (ROADMAP 202b): they answer while their features are off
+//! and AI tools (ROADMAP 202b2): they answer while their features are off
 //! and are refused past that.
 
 use serde_json::json;
@@ -114,7 +114,7 @@ pub async fn call(
                 None
             } else {
                 return Err(Unsupported(
-                    "discourse-ai's image caption agent problem check (agents, ROADMAP 202b)",
+                    "discourse-ai's image caption agent problem check (agents, ROADMAP 202b2)",
                 )
                 .into());
             }
@@ -124,7 +124,7 @@ pub async fn call(
                 None
             } else {
                 return Err(Unsupported(
-                    "discourse-ai's Ask AI external source problem check (AI tools, ROADMAP 202b)",
+                    "discourse-ai's Ask AI external source problem check (AI tools, ROADMAP 202b2)",
                 )
                 .into());
             }

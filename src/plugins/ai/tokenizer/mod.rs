@@ -131,7 +131,17 @@ const SAFE_CHUNK_SIZE: usize = 50_000;
 /// `OpenAiTokenizer.safe_encode`: `Tiktoken.get_encoding("o200k_base")
 /// .encode(text)` (no special tokens allowed, so they encode as text).
 fn open_ai_encode(text: &str) -> Vec<u32> {
-    let bpe = tiktoken_rs::o200k_base_singleton();
+    safe_encode(tiktoken_rs::o200k_base_singleton(), text)
+}
+
+/// `OpenAiCl100kTokenizer.size(text)`: cl100k_base, which the agents admin
+/// counts tool signatures with, encoded as its parent class encodes.
+pub fn cl100k_size(text: &str) -> usize {
+    safe_encode(tiktoken_rs::cl100k_base_singleton(), text).len()
+}
+
+/// `safe_encode` over one of tiktoken's encodings.
+fn safe_encode(bpe: &tiktoken_rs::CoreBPE, text: &str) -> Vec<u32> {
     let chars: Vec<(usize, char)> = text.char_indices().collect();
     if chars.len() <= SAFE_CHUNK_SIZE {
         return bpe.encode_ordinary(text);

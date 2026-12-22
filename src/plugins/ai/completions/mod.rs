@@ -7,7 +7,7 @@
 //! known (or UNKNOWN_MODEL) exactly as in Rails. Ported: Rails' own Fake
 //! endpoint, which never leaves the process, and the endpoints of
 //! endpoints::* with their dialects, for text prompts (tools, structured
-//! output and uploads come with the features that send them, ROADMAP 202b).
+//! output and uploads come with the features that send them, ROADMAP 202b4).
 
 pub mod anthropic_message_processor;
 pub mod cancel_manager;

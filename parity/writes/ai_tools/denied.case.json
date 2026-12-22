@@ -1,0 +1,11 @@
+{
+  "user": "user1",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "requests": [
+    { "method": "GET", "path": "/admin/plugins/discourse-ai/ai-tools.json" },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-tools.json", "params": { "ai_tool": { "name": "X", "tool_name": "x", "description": "d", "summary": "s", "script": "x" } } },
+    { "method": "DELETE", "path": "/admin/plugins/discourse-ai/ai-tools/1.json" }
+  ]
+}

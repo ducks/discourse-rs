@@ -1,0 +1,357 @@
+{
+  "name": "import",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools/import.json",
+      "params": {
+        "ai_tool": {
+          "name": "Imported",
+          "tool_name": "search",
+          "description": "d",
+          "summary": "s",
+          "script": "x",
+          "parameters": [
+            {
+              "name": "q",
+              "type": "array",
+              "item_type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools/import.json",
+      "params": {
+        "ai_tool": {
+          "name": "Stock quote 2",
+          "tool_name": "stock_quote",
+          "description": "d",
+          "summary": "s",
+          "script": "x"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools/import.json",
+      "params": {
+        "force": "TRUE",
+        "ai_tool": {
+          "name": "Stock quote",
+          "tool_name": "stock_quote",
+          "description": "Replaced",
+          "summary": "s",
+          "script": "y"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools/import.json",
+      "params": {
+        "ai_tool": {
+          "name": "",
+          "description": "d"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools/import.json",
+      "params": {
+        "force": "true"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-tools/301/export.json"
+    }
+  ],
+  "started_at": "2026-12-22T06:04:05.991302",
+  "transaction_started_at": "2026-12-22T06:03:59.197803",
+  "responses": [
+    {
+      "status": 201,
+      "body": {
+        "ai_tool": {
+          "id": 1,
+          "name": "Imported",
+          "tool_name": "search",
+          "description": "d",
+          "summary": "s",
+          "parameters": [
+            {
+              "name": "q",
+              "type": "array",
+              "item_type": "string"
+            }
+          ],
+          "script": "x",
+          "secret_contracts": [],
+          "secret_bindings": [],
+          "rag_chunk_tokens": 374,
+          "rag_chunk_overlap_tokens": 10,
+          "rag_llm_model_id": null,
+          "created_by_id": 1,
+          "created_at": "2026-12-22T06:04:06.063Z",
+          "updated_at": "2026-12-22T06:04:06.063Z",
+          "rag_uploads": []
+        }
+      }
+    },
+    {
+      "status": 409,
+      "body": {
+        "errors": [
+          "Tool with tool_name 'stock_quote' already exists. Use force=true to overwrite."
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "ai_tool": {
+          "id": 301,
+          "name": "Stock quote",
+          "tool_name": "stock_quote",
+          "description": "Replaced",
+          "summary": "s",
+          "parameters": [],
+          "script": "y",
+          "secret_contracts": [],
+          "secret_bindings": [],
+          "rag_chunk_tokens": 374,
+          "rag_chunk_overlap_tokens": 10,
+          "rag_llm_model_id": null,
+          "created_by_id": 1,
+          "created_at": "2026-12-22T06:03:59.197Z",
+          "updated_at": "2026-12-22T06:04:06.249Z",
+          "rag_uploads": []
+        }
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Name can't be blank",
+          "Tool name can't be blank",
+          "Summary can't be blank",
+          "Script can't be blank",
+          "Tool name must only include numbers, letters, and underscores"
+        ]
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "param is missing or the value is empty or invalid: ai_tool"
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "ai_tool": {
+          "id": 301,
+          "name": "Stock quote",
+          "tool_name": "stock_quote",
+          "description": "Replaced",
+          "summary": "s",
+          "parameters": [],
+          "script": "y",
+          "secret_contracts": [],
+          "rag_chunk_tokens": 374,
+          "rag_chunk_overlap_tokens": 10,
+          "rag_llm_model_id": null,
+          "created_by_id": 1,
+          "created_at": "2026-12-22T06:03:59.197Z",
+          "updated_at": "2026-12-22T06:04:06.249Z",
+          "rag_uploads": []
+        }
+      }
+    }
+  ],
+  "changes": {
+    "ai_tools": {
+      "inserted": [
+        {
+          "id": 1,
+          "name": "Imported",
+          "script": "x",
+          "enabled": true,
+          "summary": "s",
+          "tool_name": "search",
+          "created_at": "2026-12-22T06:04:06.063485",
+          "parameters": [
+            {
+              "name": "q",
+              "type": "array",
+              "item_type": "string"
+            }
+          ],
+          "updated_at": "2026-12-22T06:04:06.063485",
+          "description": "d",
+          "created_by_id": 1,
+          "rag_chunk_tokens": 374,
+          "rag_llm_model_id": null,
+          "secret_contracts": [],
+          "is_image_generation_tool": false,
+          "rag_chunk_overlap_tokens": 10
+        }
+      ],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 301,
+            "name": "Stock quote",
+            "script": "x",
+            "enabled": true,
+            "summary": "Quotes",
+            "tool_name": "stock_quote",
+            "created_at": "2026-12-22T06:03:59.197803",
+            "parameters": [],
+            "updated_at": "2026-12-22T06:03:59.197803",
+            "description": "Gets a quote",
+            "created_by_id": 1,
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "secret_contracts": [],
+            "is_image_generation_tool": false,
+            "rag_chunk_overlap_tokens": 10
+          },
+          "after": {
+            "id": 301,
+            "name": "Stock quote",
+            "script": "y",
+            "enabled": true,
+            "summary": "s",
+            "tool_name": "stock_quote",
+            "created_at": "2026-12-22T06:03:59.197803",
+            "parameters": [],
+            "updated_at": "2026-12-22T06:04:06.249144",
+            "description": "Replaced",
+            "created_by_id": 1,
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "secret_contracts": [],
+            "is_image_generation_tool": false,
+            "rag_chunk_overlap_tokens": 10
+          }
+        }
+      ]
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 7,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "cJxRbFmCLtxAIj930ald4ofqKYk=",
+            "created_at": "2026-12-22T06:04:02.532621",
+            "rotated_at": "2026-12-22T06:04:02.528331",
+            "updated_at": "2026-12-22T06:04:02.532621",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "cJxRbFmCLtxAIj930ald4ofqKYk=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 7,
+            "seen_at": "2026-12-22T06:04:06.023487",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "cJxRbFmCLtxAIj930ald4ofqKYk=",
+            "created_at": "2026-12-22T06:04:02.532621",
+            "rotated_at": "2026-12-22T06:04:02.528331",
+            "updated_at": "2026-12-22T06:04:02.532621",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "cJxRbFmCLtxAIj930ald4ofqKYk=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 67,
+          "email": null,
+          "action": 23,
+          "context": null,
+          "details": "tool_id: 1\nparameter_count: 1\nname: Imported\ntool_name: search\ndescription: d\nsummary: s\nenabled: true\nrag_chunk_tokens: 374\nrag_chunk_overlap_tokens: 10\nrag_llm_model_id: \nscript: x\nparameters: [{\"name\" => \"q\", \"type\" => \"array\", \"item_type\" => \"string\"}]\nsecret_contracts: []",
+          "post_id": null,
+          "subject": "Imported",
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2026-12-22T06:04:06.080004",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-22T06:04:06.080004",
+          "category_id": null,
+          "custom_type": "create_ai_tool",
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        },
+        {
+          "id": 68,
+          "email": null,
+          "action": 23,
+          "context": null,
+          "details": "tool_id: 301\ndescription: Gets a quote → Replaced\nsummary: Quotes → s\nscript: updated",
+          "post_id": null,
+          "subject": "Stock quote",
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2026-12-22T06:04:06.297558",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-22T06:04:06.297558",
+          "category_id": null,
+          "custom_type": "update_ai_tool",
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "ai_tools": 1,
+    "user_histories": 67
+  },
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_tools (id, name, description, summary, parameters, script, created_by_id, enabled, created_at, updated_at, tool_name, is_image_generation_tool, secret_contracts) VALUES (301, 'Stock quote', 'Gets a quote', 'Quotes', '[]', 'x', 1, TRUE, now(), now(), 'stock_quote', FALSE, '[]')"
+  ],
+  "recorded_from": {
+    "case": "fdf842e8e0c8ae32d893beee1531549bd16eb88ba04f67ca7961c0e3dbdbd409",
+    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
+    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+  }
+}
