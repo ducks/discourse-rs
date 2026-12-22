@@ -1425,3 +1425,505 @@ async fn sts_regional_endpoints_legacy_sends_legacy_regions_to_the_global_endpoi
     assert_eq!(s[3].target, "/euw1/");
     assert_eq!(scope(&s[3]), "eu-west-1");
 }
+
+/// The requests the stub saw under `target`.
+fn seen_at(stub: &Shared, target: &str) -> Vec<Seen> {
+    seen(stub)
+        .into_iter()
+        .filter(|s| s.target == target)
+        .collect()
+}
+
+fn credential_of(s: &Seen) -> String {
+    let auth = s.headers["authorization"].to_str().unwrap();
+    let start = auth.find("Credential=").unwrap() + "Credential=".len();
+    auth[start..].split('/').next().unwrap().to_string()
+}
+
+#[tokio::test]
+async fn an_assumed_roles_source_refreshes_in_the_background_when_the_role_refreshes() {
+    let (stub, base) = stub().await;
+    let dir = scratch();
+    let token = write(&dir, "token", "the-jwt");
+    // The role's STS client is the source profile's, legacy, so its calls
+    // go to the global endpoint and the source's (web identity, the
+    // default profile's client) to the regional one.
+    let conf = write(
+        &dir,
+        "config",
+        &format!(
+            "[default]\nrole_arn = arn:aws:iam::1:role/outer\nsource_profile = src\n\
+             [profile src]\nrole_arn = arn:aws:iam::1:role/src\nweb_identity_token_file = {token}\n\
+             sts_regional_endpoints = legacy\n"
+        ),
+    );
+    // The source: eight minutes left, inside its ten minute window but
+    // outside the five; then an hour.
+    route(
+        &stub,
+        "POST /",
+        vec![
+            (
+                200,
+                XML,
+                &sts_answer("AssumeRoleWithWebIdentity", "ASIASRC1", &in_secs(480)),
+            ),
+            (
+                200,
+                XML,
+                &sts_answer("AssumeRoleWithWebIdentity", "ASIASRC2", &in_secs(3600)),
+            ),
+        ],
+    );
+    // The role: two minutes left, so each use refreshes it.
+    route(
+        &stub,
+        "POST /global/",
+        vec![(
+            200,
+            XML,
+            &sts_answer("AssumeRole", "ASIAOUTER", &in_secs(120)),
+        )],
+    );
+    let c = aws_config(
+        &[
+            ("AWS_CONFIG_FILE", &conf),
+            ("AWS_EC2_METADATA_DISABLED", "true"),
+        ],
+        &base,
+    );
+    let got = resolve(&c, Some("us-east-1")).await.unwrap().unwrap();
+    assert_eq!(got.access_key_id, "ASIAOUTER");
+    // The role was assumed with the source's credentials as they were,
+    // while the source refreshed on its own task.
+    let outer = seen_at(&stub, "/global/");
+    assert_eq!(outer.len(), 1);
+    assert_eq!(credential_of(&outer[0]), "ASIASRC1");
+    for _ in 0..100 {
+        if seen_at(&stub, "/").len() >= 2 {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+    }
+    assert_eq!(seen_at(&stub, "/").len(), 2);
+    // The role's next refresh signs with the source's new credentials.
+    let mut last = String::new();
+    for _ in 0..100 {
+        resolve(&c, Some("us-east-1")).await.unwrap().unwrap();
+        last = credential_of(seen_at(&stub, "/global/").last().unwrap());
+        if last == "ASIASRC2" {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+    }
+    assert_eq!(last, "ASIASRC2");
+    // An hour left: the source is not asked again.
+    resolve(&c, Some("us-east-1")).await.unwrap().unwrap();
+    assert_eq!(seen_at(&stub, "/").len(), 2);
+}
+
+#[tokio::test]
+async fn an_assumed_roles_source_outside_its_window_is_not_refreshed() {
+    let (stub, base) = stub().await;
+    let dir = scratch();
+    let token = write(&dir, "token", "the-jwt");
+    let conf = write(
+        &dir,
+        "config",
+        &format!(
+            "[default]\nrole_arn = arn:aws:iam::1:role/outer\nsource_profile = src\n\
+             [profile src]\nrole_arn = arn:aws:iam::1:role/src\nweb_identity_token_file = {token}\n\
+             sts_regional_endpoints = legacy\n"
+        ),
+    );
+    route(
+        &stub,
+        "POST /",
+        vec![(
+            200,
+            XML,
+            &sts_answer("AssumeRoleWithWebIdentity", "ASIASRC", &in_secs(3600)),
+        )],
+    );
+    route(
+        &stub,
+        "POST /global/",
+        vec![(
+            200,
+            XML,
+            &sts_answer("AssumeRole", "ASIAOUTER", &in_secs(120)),
+        )],
+    );
+    let c = aws_config(
+        &[
+            ("AWS_CONFIG_FILE", &conf),
+            ("AWS_EC2_METADATA_DISABLED", "true"),
+        ],
+        &base,
+    );
+    resolve(&c, Some("us-east-1")).await.unwrap().unwrap();
+    resolve(&c, Some("us-east-1")).await.unwrap().unwrap();
+    tokio::time::sleep(std::time::Duration::from_millis(200)).await;
+    assert_eq!(seen_at(&stub, "/global/").len(), 2);
+    assert_eq!(seen_at(&stub, "/").len(), 1);
+}
+
+#[test]
+fn fips_and_dual_stack_settings_as_the_sdk_reads_them() {
+    use discourse_rs::plugins::ai::aws::{AwsService, client_config};
+    let dir = scratch();
+    let creds = write(&dir, "credentials", "[both]\nuse_fips_endpoint = false\n");
+    let conf = write(
+        &dir,
+        "config",
+        "[default]\nuse_fips_endpoint = true\nuse_dualstack_endpoint = true\n\
+         [profile caps]\nuse_fips_endpoint = TRUE\n\
+         [profile both]\nuse_fips_endpoint = true\n\
+         [profile other]\nuse_dualstack_endpoint = true\n",
+    );
+    let cfg = |extra: &[(&str, &str)]| {
+        let mut v = vec![
+            ("AWS_SHARED_CREDENTIALS_FILE", creds.as_str()),
+            ("AWS_CONFIG_FILE", conf.as_str()),
+        ];
+        v.extend_from_slice(extra);
+        aws_config(&v, "http://unused")
+    };
+    let flags = |extra: &[(&str, &str)], profile: Option<&str>| {
+        let c = client_config(&cfg(extra), AwsService::Sts, "us-east-1", profile).unwrap();
+        (c.use_fips, c.use_dual_stack)
+    };
+    // The profile's (the shared config's own: AWS_PROFILE, else default).
+    assert_eq!(flags(&[], None), (true, true));
+    // The environment first; only exactly `true` is true; set but empty
+    // hides the profile's.
+    assert_eq!(
+        flags(&[("AWS_USE_FIPS_ENDPOINT", "false")], None),
+        (false, true)
+    );
+    assert_eq!(
+        flags(&[("AWS_USE_DUALSTACK_ENDPOINT", "")], None),
+        (true, false)
+    );
+    assert_eq!(flags(&[("AWS_PROFILE", "caps")], None), (false, false));
+    assert_eq!(
+        flags(
+            &[("AWS_PROFILE", "caps"), ("AWS_USE_FIPS_ENDPOINT", "true")],
+            None
+        ),
+        (true, false)
+    );
+    // The credentials file before the config file.
+    assert_eq!(flags(&[("AWS_PROFILE", "both")], None), (false, false));
+    // A client's own profile.
+    assert_eq!(flags(&[], Some("other")), (false, true));
+
+    // Legacy FIPS pseudo regions: the region without it, FIPS on.
+    let c = client_config(
+        &cfg(&[("AWS_PROFILE", "caps")]),
+        AwsService::Sts,
+        "fips-us-gov-west-1",
+        None,
+    )
+    .unwrap();
+    assert_eq!((c.region.as_str(), c.use_fips), ("us-gov-west-1", true));
+    let c = client_config(
+        &cfg(&[("AWS_PROFILE", "caps")]),
+        AwsService::Sso,
+        "us-east-1-fips",
+        None,
+    )
+    .unwrap();
+    assert_eq!((c.region.as_str(), c.use_fips), ("us-east-1", true));
+
+    // A region that is not a host label, and none.
+    let e = client_config(&cfg(&[]), AwsService::SsoOidc, "us-east-1a b", None)
+        .unwrap_err()
+        .to_string();
+    assert!(
+        e.contains("Aws::Errors::InvalidRegionError: Invalid `:region` option was provided."),
+        "{e}"
+    );
+    let e = client_config(&cfg(&[]), AwsService::SsoOidc, "", None)
+        .unwrap_err()
+        .to_string();
+    assert!(e.contains("Aws::Errors::MissingRegionError"), "{e}");
+}
+
+#[test]
+fn configured_endpoints_as_the_sdk_reads_them() {
+    use discourse_rs::plugins::ai::aws::{AwsService, client_config};
+    let dir = scratch();
+    let conf = write(
+        &dir,
+        "config",
+        "[default]\nservices = local\nendpoint_url = http://profile.test\n\
+         [services local]\nsso_oidc =\n  endpoint_url = http://oidc.test\n\
+         [profile plain]\nregion = us-east-1\n",
+    );
+    let cfg = |extra: &[(&str, &str)]| {
+        let mut v = vec![("AWS_CONFIG_FILE", conf.as_str())];
+        v.extend_from_slice(extra);
+        aws_config(&v, "http://unused")
+    };
+    let endpoint = |extra: &[(&str, &str)], service: AwsService| {
+        client_config(&cfg(extra), service, "us-east-1", None)
+            .unwrap()
+            .endpoint
+    };
+    // The services section for the service, else the profile's.
+    assert_eq!(
+        endpoint(&[], AwsService::SsoOidc).as_deref(),
+        Some("http://oidc.test")
+    );
+    assert_eq!(
+        endpoint(&[], AwsService::Sts).as_deref(),
+        Some("http://profile.test")
+    );
+    assert_eq!(endpoint(&[("AWS_PROFILE", "plain")], AwsService::Sts), None);
+    // The environment's: the service's own, then the global one.
+    let env = [
+        ("AWS_ENDPOINT_URL_STS", "http://sts.test"),
+        ("AWS_ENDPOINT_URL_SSO_OIDC", "http://env-oidc.test"),
+        ("AWS_ENDPOINT_URL", "http://all.test"),
+    ];
+    assert_eq!(
+        endpoint(&env, AwsService::Sts).as_deref(),
+        Some("http://sts.test")
+    );
+    assert_eq!(
+        endpoint(&env, AwsService::SsoOidc).as_deref(),
+        Some("http://env-oidc.test")
+    );
+    assert_eq!(
+        endpoint(&env, AwsService::Signin).as_deref(),
+        Some("http://all.test")
+    );
+    // Ignored, in any case.
+    let mut ignored = env.to_vec();
+    ignored.push(("AWS_IGNORE_CONFIGURED_ENDPOINT_URLS", "TRUE"));
+    assert_eq!(endpoint(&ignored, AwsService::Sts), None);
+    assert_eq!(endpoint(&ignored[3..], AwsService::SsoOidc), None);
+    // With one, the region is taken as it is.
+    let c = client_config(&cfg(&env), AwsService::Sts, "fips-us-east-1", None).unwrap();
+    assert_eq!((c.region.as_str(), c.use_fips), ("fips-us-east-1", false));
+}
+
+#[tokio::test]
+async fn sts_calls_go_to_fips_and_configured_endpoints() {
+    let (stub, base) = stub().await;
+    let dir = scratch();
+    let creds = write(
+        &dir,
+        "credentials",
+        "[base]\naws_access_key_id = AKIDBASE\naws_secret_access_key = base-secret\n",
+    );
+    let conf = write(
+        &dir,
+        "config",
+        "[default]\nrole_arn = arn:aws:iam::1:role/r\nsource_profile = base\n",
+    );
+    for target in ["POST /fips/", "POST /gov/", "POST /custom"] {
+        route(
+            &stub,
+            target,
+            vec![(
+                200,
+                XML,
+                &sts_answer("AssumeRole", "ASIAEP", &in_secs(3600)),
+            )],
+        );
+    }
+    let with = |extra: &[(&str, &str)]| {
+        let mut v = vec![
+            ("AWS_SHARED_CREDENTIALS_FILE", creds.as_str()),
+            ("AWS_CONFIG_FILE", conf.as_str()),
+            ("AWS_EC2_METADATA_DISABLED", "true"),
+        ];
+        v.extend_from_slice(extra);
+        let mut c = aws_config(&v, &base);
+        c.auth_provider_hosts.push((
+            "https://sts-fips.us-east-1.amazonaws.com".into(),
+            format!("{base}/fips"),
+        ));
+        c.auth_provider_hosts.push((
+            "https://sts.us-gov-west-1.amazonaws.com".into(),
+            format!("{base}/gov"),
+        ));
+        c
+    };
+    let scope = |s: &Seen| {
+        let auth = s.headers["authorization"].to_str().unwrap();
+        auth.split('/').nth(2).unwrap().to_string()
+    };
+
+    let c = with(&[("AWS_USE_FIPS_ENDPOINT", "true")]);
+    resolve(&c, Some("us-east-1")).await.unwrap().unwrap();
+    let s = seen(&stub);
+    assert_eq!(s[0].target, "/fips/");
+    assert_eq!(scope(&s[0]), "us-east-1");
+    // aws-us-gov's FIPS host is the plain one; a legacy pseudo region
+    // turns FIPS on.
+    let c = with(&[]);
+    resolve(&c, Some("fips-us-gov-west-1"))
+        .await
+        .unwrap()
+        .unwrap();
+    let s = seen(&stub);
+    assert_eq!(s[1].target, "/gov/");
+    assert_eq!(scope(&s[1]), "us-gov-west-1");
+
+    // A configured endpoint, signed for the client's region.
+    let custom = format!("{base}/custom");
+    let c = with(&[("AWS_ENDPOINT_URL_STS", &custom)]);
+    resolve(&c, Some("eu-west-1")).await.unwrap().unwrap();
+    let s = seen(&stub);
+    assert_eq!(s[2].target, "/custom");
+    assert_eq!(scope(&s[2]), "eu-west-1");
+    // Not with FIPS: the endpoint ruleset's ArgumentError, nothing sent.
+    let c = with(&[
+        ("AWS_ENDPOINT_URL_STS", &custom),
+        ("AWS_USE_FIPS_ENDPOINT", "true"),
+    ]);
+    let e = resolve(&c, Some("eu-west-1"))
+        .await
+        .unwrap_err()
+        .to_string();
+    assert!(
+        e.contains(
+            "ArgumentError: Invalid Configuration: FIPS and custom endpoint are not supported"
+        ),
+        "{e}"
+    );
+    assert_eq!(seen(&stub).len(), 3);
+}
+
+#[tokio::test]
+async fn sso_in_the_eusc_partition_over_dual_stack() {
+    let (stub, base) = stub().await;
+    let home = scratch();
+    let conf = write(
+        &home,
+        "config",
+        "[default]\nsso_start_url = https://eu.awsapps.com/start\nsso_region = eusc-de-east-1\n\
+         sso_account_id = 123456789012\nsso_role_name = Dev\nuse_dualstack_endpoint = true\n",
+    );
+    sso_cache(
+        &home,
+        "https://eu.awsapps.com/start",
+        &format!(
+            r#"{{"accessToken":"eu-token","expiresAt":"{}"}}"#,
+            in_secs(3600)
+        ),
+    );
+    route(
+        &stub,
+        &format!("GET /eusc{}", &SSO_DEV[4..]),
+        vec![(200, JSON, &role_credentials("ASIAEUSC", 3600))],
+    );
+    let mut c = profile_config(&home, &conf, "default", &base);
+    c.auth_provider_hosts.push((
+        "https://portal.sso.eusc-de-east-1.api.amazonwebservices.eu".into(),
+        format!("{base}/eusc"),
+    ));
+    let got = resolve(&c, Some("us-east-1")).await.unwrap().unwrap();
+    assert_eq!(got.access_key_id, "ASIAEUSC");
+    assert_eq!(seen(&stub)[0].headers["x-amz-sso_bearer_token"], "eu-token");
+}
+
+#[tokio::test]
+async fn aws_login_redeems_at_iso_and_fips_sign_in_hosts() {
+    use base64::Engine;
+    let b64 = base64::engine::general_purpose::URL_SAFE_NO_PAD;
+    let (stub, base) = stub().await;
+    let home = scratch();
+    let cache = home.join("login-cache");
+    let session = |n: &str| format!("arn:aws:iam::123456789012:user/{n}");
+    let conf = write(
+        &home,
+        "config",
+        &format!(
+            "[profile iso]\nlogin_session = {}\n[profile fips]\nlogin_session = {}\n",
+            session("iso"),
+            session("fips")
+        ),
+    );
+    let (pem, _) = dpop_key();
+    let token = |region: &str| {
+        serde_json::json!({
+            "accessToken": {
+                "accessKeyId": "ASIALOGIN",
+                "secretAccessKey": "login-secret",
+                "sessionToken": "login-token",
+                "accountId": "123456789012",
+                "expiresAt": in_secs(60),
+            },
+            "clientId": "arn:aws:signin:::devtools/same-device",
+            "refreshToken": "rt",
+            "dpopKey": pem,
+            "signInRegion": region,
+        })
+    };
+    login_cache(&cache, &session("iso"), &token("us-iso-east-1"));
+    login_cache(&cache, &session("fips"), &token("us-west-2"));
+    let answer = r#"{"accessToken":{"accessKeyId":"ASIANEW","secretAccessKey":"new-secret","sessionToken":"new-token"},"expiresIn":900,"refreshToken":"rt2"}"#;
+    route(&stub, "POST /iso/v1/token", vec![(200, JSON, answer)]);
+    route(&stub, "POST /fips/v1/token", vec![(200, JSON, answer)]);
+    let c = |profile: &str, extra: &[(&str, &str)]| {
+        let home = home.display().to_string();
+        let cache = cache.display().to_string();
+        let mut v = vec![
+            ("HOME", home.as_str()),
+            ("AWS_LOGIN_CACHE_DIRECTORY", cache.as_str()),
+            ("AWS_CONFIG_FILE", conf.as_str()),
+            ("AWS_PROFILE", profile),
+            ("AWS_EC2_METADATA_DISABLED", "true"),
+        ];
+        v.extend_from_slice(extra);
+        let mut c = aws_config(&v, &base);
+        c.auth_provider_hosts.push((
+            "https://us-iso-east-1.signin.c2shome.ic.gov".into(),
+            format!("{base}/iso"),
+        ));
+        c.auth_provider_hosts.push((
+            "https://signin-fips.us-west-2.amazonaws.com".into(),
+            format!("{base}/fips"),
+        ));
+        c
+    };
+    let htu = |s: &Seen| {
+        let proof = s.headers["dpop"].to_str().unwrap().to_string();
+        let payload = b64.decode(proof.split('.').nth(1).unwrap()).unwrap();
+        serde_json::from_slice::<serde_json::Value>(&payload).unwrap()["htu"]
+            .as_str()
+            .unwrap()
+            .to_string()
+    };
+
+    let got = resolve(&c("iso", &[]), Some("us-east-1"))
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(got.access_key_id, "ASIANEW");
+    let s = seen(&stub);
+    assert_eq!(s[0].target, "/iso/v1/token");
+    assert_eq!(
+        htu(&s[0]),
+        "https://us-iso-east-1.signin.c2shome.ic.gov/v1/token"
+    );
+
+    let got = resolve(
+        &c("fips", &[("AWS_USE_FIPS_ENDPOINT", "true")]),
+        Some("us-east-1"),
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    assert_eq!(got.access_key_id, "ASIANEW");
+    let s = seen(&stub);
+    assert_eq!(s[1].target, "/fips/v1/token");
+    assert_eq!(
+        htu(&s[1]),
+        "https://signin-fips.us-west-2.amazonaws.com/v1/token"
+    );
+}

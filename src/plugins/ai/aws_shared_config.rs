@@ -310,6 +310,24 @@ impl SharedConfig {
             })
             .map(str::to_string)
     }
+
+    /// `configured_endpoint(profile:, service_id:)`: the config file only;
+    /// the profile's `services` section's `endpoint_url` for the service
+    /// (its id lowercased, spaces as underscores), else the profile's own
+    /// `endpoint_url`.
+    pub fn configured_endpoint(&self, profile: &str, service_id: &str) -> Option<String> {
+        let parsed = self.parsed_config.as_ref()?;
+        let prof_config = parsed.get(profile)?;
+        let key = service_id.replace(' ', "_").to_lowercase();
+        let services_name = string(prof_config, "services").unwrap_or_default();
+        if let Some(services) = parsed.get(&format!("services {services_name}"))
+            && let Some(IniValue::Nested(service)) = services.get(&key)
+            && let Some(url) = service.get("endpoint_url")
+        {
+            return Some(url.clone());
+        }
+        string(prof_config, "endpoint_url").map(str::to_string)
+    }
 }
 
 /// `credentials_from_profile`: the keys when both are there.

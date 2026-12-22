@@ -19,7 +19,10 @@ use base64::Engine;
 use serde_json::{Map, Value};
 use sha2::{Digest, Sha256};
 
-use super::aws::{Credentials, REFRESH_BEFORE, near_expiration, rest_json_call};
+use super::aws::{
+    AwsService, Credentials, REFRESH_BEFORE, client_config, near_expiration, rest_json_call,
+    rest_url, service_endpoint,
+};
 use super::aws_credentials::raised;
 use super::aws_shared_config::{Parsed, string};
 use super::aws_sso::{parse_time, set_owner_only, truthy};
@@ -47,6 +50,8 @@ impl Login {
         region: Option<String>,
     ) -> Result<Login, AppError> {
         let region = region.ok_or_else(super::aws_credentials::missing_region)?;
+        // The Sign-In client, built before the first refresh.
+        client_config(config, AwsService::Signin, &region, None)?;
         let mut p = Login {
             session: session.to_string(),
             region,
@@ -215,9 +220,11 @@ impl Login {
             Some(r) if !r.is_empty() => r.to_string(),
             _ => self.region.clone(),
         };
-        let endpoint = format!("{}/v1/token", signin_endpoint(&region));
+        let resolved = service_endpoint(config, AwsService::Signin, &region, None)
+            .map_err(|e| Refresh::Other(e.message))?;
+        let endpoint = rest_url(&resolved.url, "/v1/token");
         let dpop_key = json["dpopKey"].as_str().unwrap_or_default();
-        let proof = dpop_proof(dpop_key, &endpoint).map_err(Refresh::Other)?;
+        let proof = dpop_proof(dpop_key, &htu(&resolved.url)).map_err(Refresh::Other)?;
         let mut body = Map::new();
         body.insert("clientId".into(), json["clientId"].clone());
         body.insert("grantType".into(), "refresh_token".into());
@@ -225,7 +232,7 @@ impl Login {
         let body = Value::Object(body).to_string();
         let resp = rest_json_call(
             config,
-            "Signin",
+            AwsService::Signin,
             reqwest::Method::POST,
             &endpoint,
             &[("DPoP", &proof)],
@@ -292,15 +299,15 @@ enum Refresh {
     Other(String),
 }
 
-/// Sign-In's endpoint for CreateOAuth2Token (aws-sdk-signin's
-/// EndpointProvider without IsOAuthEndpoint, which that operation does not
-/// set): the partition's sign-in host.
-fn signin_endpoint(region: &str) -> String {
-    match super::aws::partition(region) {
-        ("aws", _) => format!("https://{region}.signin.aws.amazon.com"),
-        ("aws-cn", _) => format!("https://{region}.signin.amazonaws.cn"),
-        ("aws-us-gov", _) => format!("https://{region}.signin.amazonaws-us-gov.com"),
-        (_, suffix) => format!("https://{region}.signin.{suffix}"),
+/// The DPoP proof's `htu`: `URI.join(endpoint.url, '/v1/token')`, the
+/// operation's absolute path replacing the endpoint's (a configured
+/// endpoint's own path is not in it, though the request goes there).
+/// CreateOAuth2Token sets neither IsOAuthEndpoint nor IsControlPlane, so
+/// the endpoint is the Sign-In ruleset's default for the region.
+fn htu(endpoint: &str) -> String {
+    match reqwest::Url::parse(endpoint).and_then(|u| u.join("/v1/token")) {
+        Ok(u) => u.to_string(),
+        Err(_) => format!("{endpoint}/v1/token"),
     }
 }
 

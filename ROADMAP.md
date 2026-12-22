@@ -4454,14 +4454,42 @@ route table has been made, so this list may be short.
     the recorder pins the STS client's endpoint, so legacy's global host
     is not observable there either.
     The rest is 202a6a and 202a6b
-202a6a. `feat/ai-aws-source-background-refresh` S: the background refresh
-    of an assumed role's source provider
-    (the SDK starts one when the outer role refreshes and the source is
-    inside its ten minute window; here the source refreshes only
-    synchronously, at five)
-202a6b. `feat/ai-aws-partitions` S: the partitions beyond aws, aws-cn
-    and aws-us-gov (ISO, EUSC: their DNS suffixes and Sign-In hosts), and
-    FIPS/dual-stack endpoints for STS, SSO, SSO OIDC and Sign-In
+202a6a. ~~`feat/ai-aws-credentials-tail`~~ (done, with 202a6b) S: the
+    background refresh of an assumed role's source provider
+    (refreshing_credentials.rb, assume_role_credentials.rb): a profile
+    role's source is kept as the chain's provider is, so when the role
+    refreshes and the source (web identity, an assumed role, SSO, aws
+    login) is inside its ten minute window, the STS call is signed with
+    the source's current credentials while the source refreshes on its
+    own task, as the STS client's signer asking
+    `credentials_provider.credentials` starts it. Measured:
+    tests/ai_aws_credentials.rs.
+202a6b. ~~`feat/ai-aws-credentials-tail`~~ (done, with 202a6a) S: every
+    partition of aws-partitions 1.1312.0's partitions-metadata.json (aws,
+    aws-cn, aws-us-gov, aws-iso, aws-iso-b, aws-iso-e, aws-iso-f,
+    aws-eusc: named regions, then regionRegex, then aws, as
+    `Aws::Partitions::Metadata.partition` finds them) and the endpoint
+    rulesets of the STS, SSO, SSO OIDC and Sign-In clients bundled in
+    aws-sdk-core 3.269.0 (endpoint_provider.rb, endpoint_parameters.rb,
+    endpoints.rb): FIPS, dual-stack, aws-us-gov's FIPS hosts, every
+    partition's Sign-In host, Sign-In's control plane and OAuth rules,
+    STS's legacy global endpoint, and their ArgumentErrors. The client
+    settings as plugins/regional_endpoint.rb resolves them:
+    AWS_USE_FIPS_ENDPOINT / use_fips_endpoint and
+    AWS_USE_DUALSTACK_ENDPOINT / use_dualstack_endpoint (exactly `true`),
+    legacy FIPS pseudo regions (`fips-` / `-fips`), InvalidRegionError for
+    a region that is not a host label, and configured endpoints
+    (AWS_ENDPOINT_URL_<SERVICE>, AWS_ENDPOINT_URL, the profile's
+    `services` section and `endpoint_url`, AWS_IGNORE_CONFIGURED_ENDPOINT_URLS
+    / ignore_configured_endpoint_urls). Sign-In's DPoP `htu` is
+    `URI.join(endpoint, '/v1/token')`. Measured: unit tables in
+    src/plugins/ai/aws.rs, tests/ai_aws_credentials.rs. No write case, for
+    202a6's reasons. The rest is 202a6c
+202a6c. `feat/ai-aws-sign-per-attempt` S: an STS call's retries sign
+    with the credentials the provider gives at each attempt (the SDK's
+    sign handler runs under its retry handler, so a source refreshed in
+    the background between attempts signs the next one); here every
+    attempt of one call is signed with the credentials it started with
 202b. `feat/ai-agents` L: the agents admin (AiAgentsController, tools,
     the agent validations, with them moving a deleted model's agents to
     the site default), the AI bot's PM conversations and its tools

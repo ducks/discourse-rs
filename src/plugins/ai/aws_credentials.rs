@@ -46,9 +46,12 @@
 //! caller waits for the refresh; ten minutes before, a provider that
 //! refreshes in the background (web identity, an assumed role, SSO, aws
 //! login) hands out what it has while one refresh runs on its own task.
-//! So the instance metadata service and STS are not asked on every
-//! request; a kept provider left without credentials is dropped and the
-//! chain resolved again, as Rails' next client would.
+//! A profile role's source provider is kept the same way, so when the
+//! role refreshes and its source is inside its own ten minute window, the
+//! source's background refresh starts too, as the STS client's signer
+//! starts it. So the instance metadata service and STS are not asked on
+//! every request; a kept provider left without credentials is dropped and
+//! the chain resolved again, as Rails' next client would.
 
 use std::collections::{HashMap, HashSet};
 use std::hash::{Hash, Hasher};
@@ -271,6 +274,59 @@ type KeptBy = HashMap<(u64, Option<String>), Slot>;
 static KEPT: LazyLock<Mutex<KeptBy>> = LazyLock::new(Mutex::default);
 
 impl Kept {
+    /// A provider just built, kept.
+    fn holding(provider: Provider) -> Arc<Kept> {
+        let mut kept = Kept::default();
+        kept.note(&provider);
+        *kept.provider.get_mut() = Some(provider);
+        Arc::new(kept)
+    }
+
+    /// `refresh_if_near_expiration!`'s fast branch: outside the five
+    /// minute window, a background provider's credentials, handed out
+    /// without waiting on its lock (a refresh started inside the ten).
+    fn handed_out(self: &Arc<Self>, config: &Config) -> Option<Credentials> {
+        let (credentials, expiration) = self.handed_out.lock().ok().and_then(|h| h.clone())?;
+        if near_expiration(expiration, REFRESH_BEFORE) {
+            return None;
+        }
+        if near_expiration(expiration, REFRESH_IN_BACKGROUND_BEFORE) {
+            self.refresh_in_background(config);
+        }
+        Some(credentials)
+    }
+
+    /// `#credentials` of the held provider: refreshed first within five
+    /// minutes of its expiration, a background refresh started within ten.
+    async fn credentials_of(
+        self: &Arc<Self>,
+        provider: &mut Provider,
+        config: &Config,
+    ) -> Result<Option<Credentials>, AppError> {
+        let credentials = provider.credentials(config).await?;
+        self.note(provider);
+        if credentials.is_some() && provider.background_due() && !provider.sync_due() {
+            self.refresh_in_background(config);
+        }
+        Ok(credentials)
+    }
+
+    /// `#credentials`, as a client signing with the provider asks for
+    /// them (an assumed role's STS client, of its source).
+    async fn credentials(
+        self: &Arc<Self>,
+        config: &Config,
+    ) -> Result<Option<Credentials>, AppError> {
+        if let Some(credentials) = self.handed_out(config) {
+            return Ok(Some(credentials));
+        }
+        let mut held = self.provider.lock().await;
+        match held.as_mut() {
+            Some(provider) => self.credentials_of(provider, config).await,
+            None => Ok(None),
+        }
+    }
+
     /// What the provider holds now, for the callers that don't wait.
     fn note(&self, provider: &Provider) {
         let shown = provider
@@ -327,25 +383,12 @@ pub async fn resolve(
         .lock()
         .map(|mut kept| kept.entry(key).or_default().clone())
         .unwrap_or_default();
-    // Outside the five minute window, a background provider's credentials
-    // are handed out without waiting on its lock.
-    let handed_out = slot.handed_out.lock().ok().and_then(|h| h.clone());
-    if let Some((credentials, expiration)) = handed_out
-        && !near_expiration(expiration, REFRESH_BEFORE)
-    {
-        if near_expiration(expiration, REFRESH_IN_BACKGROUND_BEFORE) {
-            slot.refresh_in_background(config);
-        }
+    if let Some(credentials) = slot.handed_out(config) {
         return Ok(Some(credentials));
     }
     let mut held = slot.provider.lock().await;
     if let Some(provider) = held.as_mut() {
-        let credentials = provider.credentials(config).await?;
-        slot.note(provider);
-        if let Some(credentials) = credentials {
-            if provider.background_due() && !provider.sync_due() {
-                slot.refresh_in_background(config);
-            }
+        if let Some(credentials) = slot.credentials_of(provider, config).await? {
             return Ok(Some(credentials));
         }
         *held = None;
@@ -731,7 +774,7 @@ async fn assume_role_from_profile(
         ));
     }
     let mut p = AssumeRole {
-        source,
+        source: Kept::holding(source),
         params,
         region,
         sts_profile,
@@ -833,8 +876,13 @@ async fn credentials_from_source(
 
 /// `Aws::AssumeRoleCredentials` built from a profile: STS's AssumeRole
 /// signed with the source's credentials, refreshed as they near expiry.
+/// The source is asked as the STS client's signer asks it
+/// (`credentials_provider.credentials`): refreshed first within five
+/// minutes of its expiration and, when it refreshes in the background
+/// (web identity, an assumed role, SSO, aws login), handed out within
+/// ten while a refresh of its own runs.
 struct AssumeRole {
-    source: Provider,
+    source: Arc<Kept>,
     params: Vec<(String, String)>,
     region: String,
     /// The STS client's profile: the source profile, when there is one.
