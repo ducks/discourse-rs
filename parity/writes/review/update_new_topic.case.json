@@ -1,4 +1,5 @@
 {
+  "not_yet": "93a1cd78577 (Discourse): a queued post's tags go through tag permissions (names, in the order applied); not ported",
   "user": "user3",
   "setup": [
     "UPDATE users SET moderator = true WHERE id = 5",

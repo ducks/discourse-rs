@@ -1,4 +1,5 @@
 {
+  "not_yet": "680364e5401 (Discourse): restricted tags are filtered out of review queues; not ported",
   "user": "user3",
   "setup": [
     "UPDATE users SET moderator = true WHERE id = 5",

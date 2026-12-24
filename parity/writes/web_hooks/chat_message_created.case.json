@@ -1,4 +1,5 @@
 {
+  "not_yet": "e7a19de216a (Discourse): discourse-solved's category settings moved from custom fields into discourse_solved_category_settings (enable_accepted_answers on every category, the support type's settings schema, shared issues, auto close); not ported",
   "user": "user1",
   "setup": [
     "INSERT INTO chat_drafts (user_id, chat_channel_id, data, created_at, updated_at) VALUES (3, 2, '{\"message\":\"half typed\"}', now() - interval '5 minutes', now() - interval '5 minutes')",
