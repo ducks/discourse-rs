@@ -1,0 +1,22 @@
+{
+  "user": null,
+  "setup": [
+    "INSERT INTO unsubscribe_keys (key, user_id, unsubscribe_key_type, topic_id, post_id, created_at, updated_at) VALUES ('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 2, 'policy_email', NULL, NULL, now(), now())",
+    "UPDATE user_options SET policy_email_frequency = 2 WHERE user_id = 2"
+  ],
+  "settings": {
+    "policy_enabled": true
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/email/unsubscribe/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "params": {
+        "unsubscribe_type": "1"
+      }
+    }
+  ],
+  "keep_headers": [
+    "Location"
+  ]
+}

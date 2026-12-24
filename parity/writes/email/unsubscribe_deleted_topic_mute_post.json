@@ -1,0 +1,93 @@
+{
+  "name": "unsubscribe_deleted_topic_mute_post",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/email/unsubscribe/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "params": {
+        "mute_topic": "1"
+      }
+    }
+  ],
+  "started_at": "2026-12-24T16:59:26.388434",
+  "transaction_started_at": "2026-12-24T16:59:25.72028",
+  "responses": [
+    {
+      "status": 302,
+      "body": "",
+      "headers": {
+        "Location": "/email/unsubscribed?key=unsub_7199632d3191ee63a91a87f3b4aaa48f"
+      }
+    }
+  ],
+  "changes": {
+    "topic_users": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 43,
+            "liked": false,
+            "posted": true,
+            "user_id": 2,
+            "topic_id": 41,
+            "bookmarked": false,
+            "last_posted_at": "2026-12-23T17:19:56.925249",
+            "last_visited_at": "2026-12-23T17:19:56.895841",
+            "first_visited_at": "2026-12-23T17:19:56.895841",
+            "cleared_pinned_at": null,
+            "notification_level": 3,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 1,
+            "notifications_reason_id": 1,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-12-23T17:19:56.895317"
+          },
+          "after": {
+            "id": 43,
+            "liked": false,
+            "posted": true,
+            "user_id": 2,
+            "topic_id": 41,
+            "bookmarked": false,
+            "last_posted_at": "2026-12-23T17:19:56.925249",
+            "last_visited_at": "2026-12-23T17:19:56.895841",
+            "first_visited_at": "2026-12-23T17:19:56.895841",
+            "cleared_pinned_at": null,
+            "notification_level": 0,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 1,
+            "notifications_reason_id": 2,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-12-24T16:59:26.434874"
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    [
+      "bot_input",
+      {
+        "user_id": 2,
+        "topic_id": 41,
+        "input": "topic_notification_level_changed"
+      }
+    ]
+  ],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO unsubscribe_keys (key, user_id, unsubscribe_key_type, topic_id, post_id, created_at, updated_at) VALUES ('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 2, 'topic', 41, 46, now(), now())",
+    "UPDATE topics SET deleted_at = now(), deleted_by_id = 1 WHERE id = 41"
+  ],
+  "keep_headers": [
+    "Location"
+  ],
+  "recorded_from": {
+    "case": "6331aac09c2c4b70a5d78fd08f02485f379715e3ba63e0b4055a28618310bc4e",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

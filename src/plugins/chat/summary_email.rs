@@ -16,8 +16,8 @@ use crate::{AppError, AppState, Unsupported};
 /// The scheduled job's name, as the queue knows it.
 pub const EMAIL_NOTIFICATIONS_JOB: &str = "Jobs::Chat::EmailNotifications";
 
-/// `UserOption.chat_email_frequencies[:when_away]`
-const WHEN_AWAY: i32 = 1;
+/// `UserOption.chat_email_frequencies[:never]`
+const NEVER: i32 = 0;
 /// `UserOption.email_level_types[:never]`
 const EMAIL_NEVER: i32 = 2;
 /// `Chat::NotificationLevels.all[:watching]`
@@ -55,9 +55,10 @@ pub async fn send_unread_mentions_summary(state: &AppState) -> Result<(), AppErr
     };
     let sql = format!(
         "WITH eligible_users AS NOT MATERIALIZED ( \
-           SELECT u.id, uo.allow_private_messages, uo.email_level, uo.chat_email_frequency \
+           SELECT u.id, uo.allow_private_messages, uo.email_level \
            FROM users u \
            JOIN user_options uo ON uo.user_id = u.id AND uo.chat_enabled \
+             AND uo.chat_email_frequency <> {NEVER} \
            {groups_join} \
            WHERE u.last_seen_at < now() - interval '15 minutes' \
          ), unread_dms AS ( \
@@ -75,7 +76,6 @@ pub async fn send_unread_mentions_summary(state: &AppState) -> Result<(), AppErr
            WHERE NOT uccm.muted \
              AND (uccm.last_read_message_id IS NULL OR uccm.last_read_message_id < cm.id) \
              AND (uccm.last_unread_mention_when_emailed_id IS NULL OR uccm.last_unread_mention_when_emailed_id < cm.id) \
-             AND eu.chat_email_frequency = {WHEN_AWAY} \
          ), unread_mentions AS ( \
            SELECT DISTINCT n.user_id \
            FROM notifications n \
@@ -111,6 +111,7 @@ pub async fn send_unread_mentions_summary(state: &AppState) -> Result<(), AppErr
            JOIN chat_channels cc ON cc.id = ct.channel_id AND cc.deleted_at IS NULL \
            WHERE uctm.notification_level = {WATCHING} \
              AND (uctm.last_read_message_id IS NULL OR uctm.last_read_message_id < cm.id) \
+             AND (uctm.last_unread_message_when_emailed_id IS NULL OR uctm.last_unread_message_when_emailed_id < cm.id) \
              AND eu.email_level <> {EMAIL_NEVER} \
          ) \
          SELECT user_id::int FROM unread_dms \
@@ -187,6 +188,10 @@ pub async fn build(
     .bind(user_id)
     .fetch_one(&mut *conn)
     .await?;
+    // send_chat_email_never?: "Never" stops every chat summary.
+    if user.chat_email_frequency == NEVER {
+        return Ok(None);
+    }
     let now = crate::clock::now_naive();
     if user
         .last_seen_at
@@ -195,7 +200,7 @@ pub async fn build(
         return Ok(None);
     }
     let allow_mentions = user.email_level != EMAIL_NEVER;
-    let allow_dms = user.allow_private_messages && user.chat_email_frequency != 0;
+    let allow_dms = user.allow_private_messages;
     if !allow_mentions && !allow_dms {
         return Ok(None);
     }
@@ -241,6 +246,14 @@ pub async fn build(
     let base_url = urls.base_url()?;
     let base_url_no_prefix = urls.base_url_no_prefix()?;
     let preferences_path = format!("{base_url}/my/preferences/emails");
+    let unsubscribe_link = crate::email::unsubscribe::create_url_for(
+        &mut *conn,
+        &base_url,
+        user_id,
+        crate::email::unsubscribe::CHAT_SUMMARY_TYPE,
+        None,
+    )
+    .await?;
     let i18n = ctx.i18n;
     let t = |key: &str, args: &[(&str, &str)]| i18n.t_with(key, args).unwrap_or_default();
     let tc = |key: &str, n: usize, args: &[(&str, &str)]| {
@@ -367,19 +380,27 @@ pub async fn build(
         &[("count", &count.to_string())],
     );
     let your_settings = t("user_notifications.chat_summary.your_chat_settings", &[]);
-    let refs = [link("/"), link("/chat"), link(&preferences_path)];
+    let click_here = t("user_notifications.digest.click_here", &[]);
+    let refs = [
+        link("/"),
+        link("/chat"),
+        link(&preferences_path),
+        link(&unsubscribe_link),
+    ];
     let text = format!(
-        "{description}\n[{view_messages}][2]\n       {}\n[1]: {}\n[2]: {}\n[3]: {}\n",
+        "{description}\n[{view_messages}][2]\n{}\n[1]: {}\n[2]: {}\n[3]: {}\n[4]: {}\n",
         t(
-            "user_notifications.chat_summary.unsubscribe_no_link",
+            "user_notifications.chat_summary.unsubscribe",
             &[
                 ("site_link", &format!("[{site_name}][1]")),
                 ("email_preferences_link", &format!("[{your_settings}][3]")),
+                ("unsubscribe_link", &format!("[{click_here}][4]")),
             ],
         ),
         refs[0],
         refs[1],
         refs[2],
+        refs[3],
     );
 
     // chat_summary.html.erb, as Erubi renders it.
@@ -517,9 +538,9 @@ pub async fn build(
         ));
     }
     html.push_str(&format!(
-        "</div>\n\n<table class='summary-footer with-dir' style=\"margin-top:2em;width:100%\">\n  <tr>\n    <td align=\"center\">\n         {}\n    </td>\n  </tr>\n</table>\n",
+        "</div>\n\n<table class='summary-footer with-dir' style=\"margin-top:2em;width:100%\">\n  <tr>\n    <td align=\"center\">\n      {}\n    </td>\n  </tr>\n</table>\n",
         t(
-            "user_notifications.chat_summary.unsubscribe_no_link",
+            "user_notifications.chat_summary.unsubscribe",
             &[
                 ("site_link", &format!("<a href='{base_url}'>{site_name}</a>")),
                 (
@@ -530,11 +551,24 @@ pub async fn build(
                         html_escape(&your_settings)
                     )
                 ),
+                (
+                    "unsubscribe_link",
+                    &format!(
+                        "<a href=\"{}\">{}</a>",
+                        html_escape(&unsubscribe_link),
+                        html_escape(&click_here)
+                    )
+                ),
             ],
         )
     ));
     let branding = crate::email::theme_renderer::ThemeRenderer::load(
-        &mut *conn, s, &base_url, None, None, None,
+        &mut *conn,
+        s,
+        &base_url,
+        Some(&unsubscribe_link),
+        None,
+        None,
     )
     .await?;
     let html_part = layout_view(
@@ -545,7 +579,8 @@ pub async fn build(
         &branding,
     );
 
-    // Email::MessageBuilder's headers, with the chat_summary.from alias.
+    // Email::MessageBuilder's headers, with the chat_summary.from alias
+    // and the unsubscribe link (add_unsubscribe_link, unsubscribe_url).
     let notification_email = s.get("notification_email")?.to_s();
     let cleanup = |name: &str| name.replace([':', '<', '>', ',', '"'], "");
     let from_alias = t(
@@ -557,6 +592,14 @@ pub async fn build(
         ("To".to_string(), to.to_string()),
         ("Subject".to_string(), subject),
         ("From".to_string(), from.clone()),
+        (
+            "List-Unsubscribe".to_string(),
+            format!("<{unsubscribe_link}>"),
+        ),
+        (
+            "List-Unsubscribe-Post".to_string(),
+            "List-Unsubscribe=One-Click".to_string(),
+        ),
         ("X-Auto-Response-Suppress".to_string(), "All".to_string()),
         ("x-ms-reactions".to_string(), "disallow".to_string()),
         ("Reply-To".to_string(), from),

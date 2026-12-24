@@ -10,9 +10,9 @@ are in the script's header.
 - **Rails request-spec scenarios covered by a parity case: 890 of ~12548 (7.1%)**
   (531 request-spec files in core and bundled plugins; 1830 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1873 distinct `Unsupported` messages** at 2207 sites
+- **Refusals: 1871 distinct `Unsupported` messages** at 2206 sites
   (plus 38 sites with a computed message)
-- Write cases: 3957, 223 not_yet, 315 with ignored fields
+- Write cases: 3975, 188 not_yet, 315 with ignored fields
 - Golden cases: 277, 11 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 938 covered, 381 recordable,
   264 needs-harness, 345 unported (1928 in 93 sections)
@@ -23,7 +23,7 @@ are in the script's header.
 |---|---|---|
 | src/routes | 507 | 426 |
 | src/admin | 153 | 135 |
-| src/email | 125 | 115 |
+| src/email | 124 | 113 |
 | src/users | 105 | 98 |
 | src/plugins/chat | 99 | 83 |
 | src/review | 96 | 85 |
@@ -134,7 +134,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2207** | **1873** |
+| **All** | **2206** | **1871** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -195,7 +195,7 @@ Messages are distinct within an area; the total counts each text once.
 | bookmarks | 39 | 0 | 0 | 0 |
 | categories | 60 | 35 | 7 | 0 |
 | category_types | 10 | 9 | 5 | 0 |
-| chat | 308 | 56 | 43 | 13 |
+| chat | 308 | 46 | 43 | 13 |
 | checklist | 21 | 0 | 0 | 0 |
 | color_modes | 21 | 0 | 0 | 0 |
 | color_schemes | 8 | 1 | 1 | 0 |
@@ -205,7 +205,7 @@ Messages are distinct within an area; the total counts each text once.
 | documentation | 25 | 13 | 4 | 0 |
 | do_not_disturb | 30 | 1 | 0 | 0 |
 | drafts | 25 | 0 | 0 | 1 |
-| email | 32 | 24 | 0 | 0 |
+| email | 50 | 0 | 0 | 0 |
 | embedding | 4 | 0 | 0 | 0 |
 | emojis | 22 | 1 | 4 | 0 |
 | external_auth | 39 | 3 | 35 | 5 |
@@ -251,7 +251,7 @@ Messages are distinct within an area; the total counts each text once.
 | similar_topics | 4 | 0 | 0 | 0 |
 | site_banner | 10 | 0 | 0 | 2 |
 | site_settings | 62 | 0 | 0 | 0 |
-| site_texts | 21 | 1 | 0 | 0 |
+| site_texts | 21 | 0 | 0 | 0 |
 | solved | 45 | 5 | 0 | 3 |
 | static | 11 | 0 | 0 | 0 |
 | stylesheets | 10 | 0 | 1 | 7 |
@@ -274,7 +274,7 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 2 | 4 | 0 |
 | web_hooks | 76 | 7 | 4 | 4 |
 | wizard | 8 | 2 | 5 | 0 |
-| **All** | **3957** | **223** | **315** | **137** |
+| **All** | **3975** | **188** | **315** | **137** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 

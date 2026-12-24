@@ -1,0 +1,62 @@
+{
+  "name": "unsubscribe_topic_unwatch_tags_post",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/email/unsubscribe/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "params": {
+        "unwatch_tags": "1"
+      }
+    }
+  ],
+  "started_at": "2026-12-24T17:00:25.663777",
+  "transaction_started_at": "2026-12-24T17:00:24.933238",
+  "responses": [
+    {
+      "status": 302,
+      "body": "",
+      "headers": {
+        "Location": "/email/unsubscribed?key=unsub_dc52a8d5e2c51f84efec56718a345c58"
+      }
+    }
+  ],
+  "changes": {
+    "tag_users": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 1,
+          "tag_id": 1,
+          "user_id": 2,
+          "created_at": "2026-12-24T17:00:24.933238",
+          "updated_at": "2026-12-24T17:00:24.933238",
+          "notification_level": 3
+        },
+        {
+          "id": 2,
+          "tag_id": 2,
+          "user_id": 2,
+          "created_at": "2026-12-24T17:00:24.933238",
+          "updated_at": "2026-12-24T17:00:24.933238",
+          "notification_level": 4
+        }
+      ],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO unsubscribe_keys (key, user_id, unsubscribe_key_type, topic_id, post_id, created_at, updated_at) VALUES ('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 2, 'topic', 41, 46, now(), now())",
+    "INSERT INTO tag_users (tag_id, user_id, notification_level, created_at, updated_at) VALUES (1, 2, 3, now(), now()), (2, 2, 4, now(), now())"
+  ],
+  "keep_headers": [
+    "Location"
+  ],
+  "recorded_from": {
+    "case": "798b80b99753e383c3ee6544ed79a51d9ac7336805a86250e0f19ddd3353fb06",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

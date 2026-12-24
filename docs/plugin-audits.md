@@ -126,7 +126,7 @@ Scope: server side only (plugin.rb, routes and every controller action, services
 - user_notification_total :chat_notifications (Chat::ChannelFetcher.unreads_total). Rails: plugin.rb:296-304. Port: GET /notifications/totals (src/routes/notifications.rs totals, UserNotificationTotalSerializer) with chat's unreads_total (site_integration.rs). [226]
 - site_setting_changed: secure_uploads turned on runs Chat::SecureUploadsCompatibility.update_settings; UploadSecurity.register_custom_public_type("chat-composer"). Rails: plugin.rb:427-429,652; lib/chat/secure_uploads_compatibility.rb:4. Port: absent: secure_uploads can't be turned on (site_setting_update.rs CUSTOM_VALIDATIONS) and uploads refuse it (src/uploads.rs), so both wait on secure uploads in core.
 - site_setting_changed: chat_allowed_groups enqueues Jobs::Chat::AutoJoinUsers. Rails: plugin.rb:431-433. Port: absent, the list setting update is refused (src/plugins/mod.rs:306-309). [item 164]
-- register_email_unsubscriber("chat_summary", ChatSummaryUnsubscriber): the unsubscribe page's chat email frequency select and its save. Rails: plugin.rb:609; lib/email_controller_helper/chat_summary_unsubscriber.rb:5-30. Port: src/email/unsubscribe.rs Strategy::ChatSummary (while chat is on), the outlet's select and its save. [226]
+- register_email_unsubscribe_option("chat_summary", :chat_email_frequency): the unsubscribe page's "Don't send me chat summary emails" (UserOptionUnsubscriber), One-Click on a chat summary key, and "Don't send me any mail" turning chat_email_frequency off; the chat summary email's unsubscribe link and List-Unsubscribe headers. Rails: plugin.rb:687; lib/email_controller_helper/user_option_unsubscriber.rb. Port: src/email/unsubscribe.rs plugin_options and Strategy::Plugin (while chat is on); src/plugins/chat/summary_email.rs. [226, 78071f1baff]
 - register_push_notification_filter (chat_only push level). Rails: plugin.rb:117-123. Port: absent. [item 186]
 - Oneboxer and InlineOneboxer local handlers for chat channels and messages. Rails: plugin.rb:184-190; lib/chat/onebox_handler.rb, inline_onebox_handler.rb. Port: src/onebox/mod.rs:250 (refusal "oneboxes of chat channels and messages"). [item 142]
 - register_bookmarkable(Chat::MessageBookmarkable). Rails: plugin.rb:648. Port: src/bookmark_manager.rs:175; src/bookmarks.rs:266,743. [item 161]
@@ -1328,7 +1328,8 @@ action and per-user `assign_notification` jobs that bf55a44c does not have).
 
 ### Gaps
 - invite_on_assign invitations (refused when an assignee would be invited), the assignment
-  email (assign_mailer, refused when it would send), discourse-workflows triggers (refused).
+  email (assign_mailer, refused when it would send) (register_email_unsubscribe_option("assignment",
+  :email_level_when_assigned) is ported: the unsubscribe page and "Don't send me any mail"), discourse-workflows triggers (refused).
 - API key scope `assign` (the scope table is the recorded one, without the plugin).
 - remind_assigns_frequency preference (editable user custom fields are refused by the update).
 - Reviewable `assigned_to` filter and the above-review-filters connector, FlaggedTopic keys.
@@ -1515,7 +1516,7 @@ tooling files).
 - PolicyController (`PUT /policy/accept`, `/policy/unaccept`, `GET /policy/accepted`, `/policy/not-accepted` with offset paging), its errors and the `policy_change` post message, the add-to group's membership: src/routes/policy.rs.
 - PostSerializer keys (`policy_can_accept` ... `policy_stats`, private and members visibility, easy revoke, inactive and suspended users left out), CurrentUser `can_create_policy`, UserOption `policy_email_frequency` and its UserUpdater attribute: src/plugins/policy/mod.rs; src/topics/view/mod.rs; src/current_user.rs; src/users/private.rs; src/users/operations/updater.rs.
 - CheckPolicy every 6 hours (reminder notifications, the policy email for those who asked, renewals by days and intervals, expiry): src/plugins/policy/check.rs; src/jobs/mod.rs.
-- UserNotifications#policy_email with its views and unsubscribe key, user_email's path for it, PolicyEmailUnsubscriber and the unsubscribe_options connector: src/plugins/policy/email.rs; src/jobs/user_email.rs; src/email/unsubscribe.rs.
+- UserNotifications#policy_email with its views, unsubscribe key and List-Unsubscribe headers, user_email's path for it, register_email_unsubscribe_option("policy_email", :policy_email_frequency) on the unsubscribe page: src/plugins/policy/email.rs; src/jobs/user_email.rs; src/email/unsubscribe.rs.
 - Report `unaccepted-policies`: src/plugins/policy/mod.rs (`report`); src/reports/mod.rs.
 - UI: the PostPolicy component in the post (accept and revoke, the user lists and their toggle, load more, settings button), the composer preview's header, the builder modal (insert from the options menu, edit from the settings button), the email preferences connector, the stylesheets: src/plugins/policy/view.rs; static/js/policy.js; static/css/discourse-policy.css; src/composer/view.rs; src/preferences_view/emails.rs. Locales are the vendored plugin yml.
 - Tests: tests/policy.rs.
