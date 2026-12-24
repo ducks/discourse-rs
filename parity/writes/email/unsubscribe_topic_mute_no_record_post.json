@@ -1,0 +1,74 @@
+{
+  "name": "unsubscribe_topic_mute_no_record_post",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/email/unsubscribe/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "params": {
+        "mute_topic": "1"
+      }
+    }
+  ],
+  "started_at": "2026-12-24T17:00:11.630675",
+  "transaction_started_at": "2026-12-24T17:00:10.953414",
+  "responses": [
+    {
+      "status": 302,
+      "body": "",
+      "headers": {
+        "Location": "/email/unsubscribed?key=unsub_b0e3edc854e259acdd0d0de609f7c258"
+      }
+    }
+  ],
+  "changes": {
+    "topic_users": {
+      "inserted": [
+        {
+          "id": 55,
+          "liked": false,
+          "posted": false,
+          "user_id": 4,
+          "topic_id": 41,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-12-24T17:00:11.642242",
+          "first_visited_at": "2026-12-24T17:00:11.642242",
+          "cleared_pinned_at": null,
+          "notification_level": 0,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": null,
+          "notifications_reason_id": 2,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": "2026-12-24T17:00:11.641344"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [
+    [
+      "bot_input",
+      {
+        "user_id": 4,
+        "topic_id": 41,
+        "input": "topic_notification_level_changed"
+      }
+    ]
+  ],
+  "next_ids": {
+    "topic_users": 55
+  },
+  "setup": [
+    "INSERT INTO unsubscribe_keys (key, user_id, unsubscribe_key_type, topic_id, post_id, created_at, updated_at) VALUES ('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 4, 'topic', 41, 46, now(), now())"
+  ],
+  "keep_headers": [
+    "Location"
+  ],
+  "recorded_from": {
+    "case": "90cf79fa76a39cdc664c2f51695cb743718e9d430c28e4fb3a1d0fbb4d548c99",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

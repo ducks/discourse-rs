@@ -4,10 +4,10 @@
 //! (`GET /email/unsubscribed`), in the no_ember layout. The controller
 //! skips check_xhr and the login and profile redirects.
 //!
-//! Its `skip_before_action :verify_authenticity_token, only:
-//! [:unsubscribe], if: :one_click_unsubscribe?` never applies (the action
-//! is a GET, the condition wants a POST), so a One-Click post is checked
-//! like any other.
+//! A mail app's One-Click post (`List-Unsubscribe=One-Click`, RFC 8058)
+//! skips the authenticity token (`skip_before_action
+//! :verify_authenticity_token, if: :one_click_unsubscribe?`): it can't
+//! carry one.
 
 use askama::Template;
 use axum::body::Bytes;
@@ -152,10 +152,7 @@ pub async fn unsubscribe(
         )?,
         (Some(k), Some(owner)) => {
             let options = unsubscribe::prepare(&mut conn, &settings, &state.i18n, k, owner).await?;
-            // @different_user = @user.name: only a user with a name counts.
-            let different = guardian
-                .user()
-                .filter(|u| u.id != owner.id && owner.name.is_some());
+            let different = guardian.user().filter(|u| u.id != owner.id);
             match different {
                 Some(current) => {
                     let return_url = format!(
@@ -178,7 +175,7 @@ pub async fn unsubscribe(
                 }
                 None => {
                     let badge = match &options.topic {
-                        Some(topic) if options.watched_category => match topic.category_id {
+                        Some(topic) if options.watching_category => match topic.category_id {
                             Some(id) => {
                                 crate::category_badge::html_for_with(
                                     &mut conn, &settings, &base_path, id, true,
@@ -252,11 +249,12 @@ pub async fn perform_unsubscribe(
     body: Bytes,
 ) -> Result<Response, AppError> {
     let mut params = crate::params::parse(uri.query(), &headers, &body);
+    let one_click = params.get("List-Unsubscribe").and_then(|v| v.as_str()) == Some("One-Click");
     let form: Vec<(String, String)> = params
         .iter()
         .filter_map(|(k, v)| crate::params::scalar(v).map(|v| (k.clone(), v)))
         .collect();
-    if !csrf_ok(&state, &headers, &form, uri.path(), "POST") {
+    if !one_click && !csrf_ok(&state, &headers, &form, uri.path(), "POST") {
         return Ok(bad_csrf());
     }
     let ip = crate::remote_ip::remote_ip(&headers, peer)?;
@@ -274,12 +272,6 @@ pub async fn perform_unsubscribe(
     let Some(owner) = unsubscribe::owner(&mut conn, found.user_id).await? else {
         return Ok(super::topics::not_found_response(&state));
     };
-    if params.get("List-Unsubscribe").and_then(|v| v.as_str()) == Some("One-Click") {
-        params.insert("digest_after_minutes".into(), serde_json::json!(0));
-        params.insert("unwatch_topic".into(), serde_json::json!(true));
-        params.insert("unwatch_category".into(), serde_json::json!(true));
-        params.insert("unsubscribe_all".into(), serde_json::json!(true));
-    }
     let settings = crate::site_settings::SiteSettings::load(
         &mut conn,
         &state.site_setting_defs,
@@ -287,7 +279,11 @@ pub async fn perform_unsubscribe(
     )
     .await?;
     let mut tx = state.pool.begin().await?;
-    let updated = unsubscribe::unsubscribe(&mut tx, &found, owner.id, &params, &settings).await?;
+    if one_click {
+        params.extend(unsubscribe::one_click_params(&mut tx, &settings, &found, &owner).await?);
+    }
+    let updated =
+        unsubscribe::unsubscribe(&state.bus, &mut tx, &found, owner.id, &params, &settings).await?;
     tx.commit().await?;
     let base_path = state.config.globals.relative_url_root();
     if !updated {
@@ -357,7 +353,7 @@ pub async fn unsubscribed(
     let mut topic = None;
     if let Some(id) = topic_id {
         let row: Option<unsubscribe::KeyTopic> = sqlx::query_as(
-            "SELECT id, title, slug, category_id FROM topics WHERE id = $1 AND deleted_at IS NULL",
+            "SELECT id, title, slug, category_id, archetype FROM topics WHERE id = $1 AND deleted_at IS NULL",
         )
         .bind(id)
         .fetch_optional(&mut *conn)

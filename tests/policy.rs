@@ -1133,11 +1133,16 @@ async fn reminders_notify_members_who_can_see_the_post() {
         email.header("Subject"),
         Some(format!("A policy needs your review: {title}").as_str())
     );
-    assert_eq!(
+    assert!(
         email
             .header("List-Unsubscribe")
-            .map(|v| v.ends_with("/my/preferences>")),
-        Some(true)
+            .is_some_and(|v| v.contains("/email/unsubscribe/")),
+        "{:?}",
+        email.header("List-Unsubscribe")
+    );
+    assert_eq!(
+        email.header("List-Unsubscribe-Post"),
+        Some("List-Unsubscribe=One-Click")
     );
     assert!(
         email.text.contains("[Visit Topic][2] to respond."),
@@ -1406,7 +1411,7 @@ async fn the_report_lists_who_has_not_accepted() {
 }
 
 #[tokio::test]
-async fn the_email_preferences_offer_and_unsubscribe_sets_the_frequency() {
+async fn the_email_preferences_offer_the_frequency_and_unsubscribe_turns_it_off() {
     let (db, st) = setup().await;
     let mut user1 = Client::logged_in(st.clone(), "user1").await;
     let html = user1.page("/u/user1/preferences/emails").await;
@@ -1422,18 +1427,20 @@ async fn the_email_preferences_offer_and_unsubscribe_sets_the_frequency() {
             .unwrap()
     };
     let mut anonymous = Client::anonymous(st.clone()).await;
-    // Discourse 78071f1baff replaced the unsubscribe page and its
-    // frequency dropdowns, their strings with them: the page is refused
-    // until that is ported. Its form still posts.
-    let (status, html) = anonymous
-        .send(Method::GET, &format!("/email/unsubscribe/{key}"), "")
-        .await;
-    assert_eq!(status, 500, "{html}");
+    sqlx::query("UPDATE user_options SET policy_email_frequency = 2 WHERE user_id = 3")
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    let html = anonymous.page(&format!("/email/unsubscribe/{key}")).await;
+    assert!(
+        html.contains("<input type=\"checkbox\" name=\"unsubscribe_type\" id=\"unsubscribe_type\" value=\"1\" checked=\"checked\" />\n              <span>Don’t email me when a policy needs my review</span>"),
+        "{html}"
+    );
     let (status, _) = anonymous
         .send(
             Method::POST,
             &format!("/email/unsubscribe/{key}"),
-            "policy_email_frequency=always",
+            "unsubscribe_type=1",
         )
         .await;
     assert!(status < 400, "{status}");
@@ -1442,5 +1449,5 @@ async fn the_email_preferences_offer_and_unsubscribe_sets_the_frequency() {
             .fetch_one(&db.pool)
             .await
             .unwrap();
-    assert_eq!(stored, 2);
+    assert_eq!(stored, 0);
 }

@@ -1,6 +1,11 @@
 //! EmailController's unsubscribe flow: UnsubscribeKey, the strategies
-//! (EmailControllerHelper::{Base,Digest,Topic}EmailUnsubscriber) and the
-//! views email/unsubscribe.html.erb and email/unsubscribed.html.erb.
+//! (EmailControllerHelper::{Base,Unknown,UserOption,Digest,Topic}
+//! EmailUnsubscriber, and the plugins' `register_email_unsubscribe_option`)
+//! and the views email/unsubscribe.html.erb and email/unsubscribed.html.erb.
+//!
+//! The page asks two yes/no questions: stop this type of email (ticked),
+//! or stop all of them. A topic key offers to stop watching (or mute) the
+//! topic, its category and its watched tags instead of the type.
 //!
 //! The views are written out by hand with Erubi's trimming: a line holding
 //! only a `<% %>` statement leaves nothing, everything else is kept as is.
@@ -8,7 +13,10 @@
 use sqlx::PgConnection;
 
 use crate::category_badge::html_escape;
+use crate::guardian::Guardian;
 use crate::i18n::I18n;
+use crate::posting::{notification_levels, notification_reasons};
+use crate::session::current::SessionUser;
 use crate::site_settings::SiteSettings;
 use crate::{AppError, Unsupported};
 
@@ -16,6 +24,10 @@ use crate::{AppError, Unsupported};
 pub const DIGEST_TYPE: &str = "digest";
 pub const TOPIC_TYPE: &str = "topic";
 pub const ALL_TYPE: &str = "all";
+/// chat's `register_email_unsubscribe_option("chat_summary", ...)`
+pub const CHAT_SUMMARY_TYPE: &str = "chat_summary";
+/// discourse-assign's `register_email_unsubscribe_option("assignment", ...)`
+pub const ASSIGNMENT_TYPE: &str = "assignment";
 
 /// `UnsubscribeKey.create_key_for(user, type, post:)`: a random key
 /// (`SecureRandom.hex(32)`), the post and its topic for a topic key.
@@ -47,6 +59,19 @@ pub async fn create_key_for(
     Ok(key)
 }
 
+/// `UnsubscribeKey.create_url_for(user, type, post:)`: a new key's page
+/// under `Discourse.base_url` (which carries the subfolder).
+pub async fn create_url_for(
+    conn: &mut PgConnection,
+    base_url: &str,
+    user_id: i32,
+    key_type: &str,
+    post: Option<(i32, i32)>,
+) -> Result<String, AppError> {
+    let key = create_key_for(conn, user_id, key_type, post).await?;
+    Ok(format!("{base_url}/email/unsubscribe/{key}"))
+}
+
 /// An unsubscribe key row.
 #[derive(sqlx::FromRow)]
 pub struct Key {
@@ -69,20 +94,18 @@ pub async fn find_key(conn: &mut PgConnection, key: &str) -> Result<Option<Key>,
 #[derive(sqlx::FromRow)]
 pub struct Owner {
     pub id: i32,
-    pub name: Option<String>,
     pub email: Option<String>,
     pub mailing_list_mode: bool,
     pub email_digests: Option<bool>,
-    pub digest_after_minutes: Option<i32>,
     pub email_level: i32,
     pub email_messages_level: i32,
 }
 
 pub async fn owner(conn: &mut PgConnection, user_id: i32) -> Result<Option<Owner>, AppError> {
     Ok(sqlx::query_as(
-        "SELECT u.id, u.name, \
+        "SELECT u.id, \
            (SELECT email FROM user_emails e WHERE e.user_id = u.id AND e.primary) AS email, \
-           o.mailing_list_mode, o.email_digests, o.digest_after_minutes, o.email_level, o.email_messages_level \
+           o.mailing_list_mode, o.email_digests, o.email_level, o.email_messages_level \
          FROM users u JOIN user_options o ON o.user_id = u.id WHERE u.id = $1",
     )
     .bind(user_id)
@@ -90,34 +113,66 @@ pub async fn owner(conn: &mut PgConnection, user_id: i32) -> Result<Option<Owner
     .await?)
 }
 
-/// The strategy a key's type picks (`get_unsubscribe_strategy_for`).
-#[derive(Clone, Copy, PartialEq)]
-pub enum Strategy {
-    Base,
-    Digest,
-    Topic,
-    /// discourse-policy's PolicyEmailUnsubscriber.
-    Policy,
-    /// chat's ChatSummaryUnsubscriber, registered while chat is on.
-    ChatSummary,
+/// A plugin's `register_email_unsubscribe_option(type, user_option)`: its
+/// email type and the user option (an enum whose `never` is 0) that turns
+/// those emails off.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct PluginOption {
+    pub key_type: &'static str,
+    pub column: &'static str,
 }
 
-/// `UnsubscribeKey::CHAT_SUMMARY`'s type (chat's register_email_unsubscriber).
-pub const CHAT_SUMMARY_TYPE: &str = "chat_summary";
+/// `DiscoursePluginRegistry.email_unsubscribe_options`: those of the
+/// enabled plugins (a filtered register), in load order.
+pub fn plugin_options(settings: &SiteSettings) -> Result<Vec<PluginOption>, AppError> {
+    let mut options = Vec::new();
+    if crate::plugins::chat::enabled(settings)? {
+        options.push(PluginOption {
+            key_type: CHAT_SUMMARY_TYPE,
+            column: "chat_email_frequency",
+        });
+    }
+    if crate::plugins::assign::enabled(settings)? {
+        options.push(PluginOption {
+            key_type: ASSIGNMENT_TYPE,
+            column: "email_level_when_assigned",
+        });
+    }
+    if crate::plugins::policy::enabled(settings)? {
+        options.push(PluginOption {
+            key_type: crate::plugins::policy::email::EMAIL_TYPE,
+            column: "policy_email_frequency",
+        });
+    }
+    Ok(options)
+}
+
+/// The strategy a key's type picks (`get_unsubscribe_strategy_for`).
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Strategy {
+    /// BaseEmailUnsubscriber, for `all` keys.
+    Base,
+    /// UnknownEmailUnsubscriber: a type nothing registers (a disabled
+    /// plugin's among them), the base page without One-Click's changes.
+    Unknown,
+    /// DigestEmailUnsubscriber, a UserOptionUnsubscriber on email_digests.
+    Digest,
+    Topic,
+    /// UserOptionUnsubscriber for an enabled plugin's option.
+    Plugin(PluginOption),
+}
 
 pub fn strategy_for(key: &Key, settings: &SiteSettings) -> Result<Strategy, AppError> {
-    match key.unsubscribe_key_type.as_deref() {
-        Some(DIGEST_TYPE) => Ok(Strategy::Digest),
-        Some(TOPIC_TYPE) => Ok(Strategy::Topic),
-        Some(ALL_TYPE) => Ok(Strategy::Base),
-        Some(crate::plugins::policy::email::EMAIL_TYPE) => Ok(Strategy::Policy),
-        Some(CHAT_SUMMARY_TYPE) if crate::plugins::chat::enabled(settings)? => {
-            Ok(Strategy::ChatSummary)
-        }
-        // chat_summary with chat off, or a type nothing handles (Rails
-        // then fails rendering the page).
-        _ => Err(Unsupported("unsubscribe keys of plugins' email types").into()),
-    }
+    Ok(match key.unsubscribe_key_type.as_deref() {
+        Some(DIGEST_TYPE) => Strategy::Digest,
+        Some(TOPIC_TYPE) => Strategy::Topic,
+        Some(ALL_TYPE) => Strategy::Base,
+        Some(other) => plugin_options(settings)?
+            .into_iter()
+            .find(|o| o.key_type == other)
+            .map_or(Strategy::Unknown, Strategy::Plugin),
+        None => Strategy::Unknown,
+    })
 }
 
 /// A topic as the views link it.
@@ -127,7 +182,16 @@ pub struct KeyTopic {
     pub title: String,
     pub slug: Option<String>,
     pub category_id: Option<i32>,
+    pub archetype: String,
 }
+
+impl KeyTopic {
+    pub fn private_message(&self) -> bool {
+        self.archetype == "private_message"
+    }
+}
+
+const TOPIC_COLUMNS: &str = "t.id, t.title, t.slug, t.category_id, t.archetype";
 
 /// `associated_topic`: the key's topic, else its post's (Trashable's
 /// default scope leaves deleted ones out).
@@ -135,10 +199,9 @@ pub async fn associated_topic(
     conn: &mut PgConnection,
     key: &Key,
 ) -> Result<Option<KeyTopic>, AppError> {
-    const COLUMNS: &str = "t.id, t.title, t.slug, t.category_id";
     if let Some(id) = key.topic_id {
         let topic = sqlx::query_as(&format!(
-            "SELECT {COLUMNS} FROM topics t WHERE t.id = $1 AND t.deleted_at IS NULL"
+            "SELECT {TOPIC_COLUMNS} FROM topics t WHERE t.id = $1 AND t.deleted_at IS NULL"
         ))
         .bind(id)
         .fetch_optional(&mut *conn)
@@ -151,12 +214,241 @@ pub async fn associated_topic(
         return Ok(None);
     };
     Ok(sqlx::query_as(&format!(
-        "SELECT {COLUMNS} FROM posts p JOIN topics t ON t.id = p.topic_id \
+        "SELECT {TOPIC_COLUMNS} FROM posts p JOIN topics t ON t.id = p.topic_id \
          WHERE p.id = $1 AND p.deleted_at IS NULL AND t.deleted_at IS NULL"
     ))
     .bind(post_id)
     .fetch_optional(&mut *conn)
     .await?)
+}
+
+/// TopicEmailUnsubscriber#topic: the associated topic, else the key's
+/// topic even when deleted.
+async fn key_topic(conn: &mut PgConnection, key: &Key) -> Result<Option<KeyTopic>, AppError> {
+    if let Some(topic) = associated_topic(conn, key).await? {
+        return Ok(Some(topic));
+    }
+    let Some(id) = key.topic_id else {
+        return Ok(None);
+    };
+    Ok(sqlx::query_as(&format!(
+        "SELECT {TOPIC_COLUMNS} FROM topics t WHERE t.id = $1"
+    ))
+    .bind(id)
+    .fetch_optional(&mut *conn)
+    .await?)
+}
+
+/// What TopicEmailUnsubscriber asks of the owner's subscriptions to the
+/// key's topic (`topic&.id` and friends: none without a topic).
+struct TopicWatch {
+    /// `watching_topic?`: `TopicUser.watching(topic_id)`, a level of
+    /// watching or more (a missing level counts as regular).
+    watching_topic: bool,
+    /// `watching_category?`: watching or watching first post.
+    watching_category: bool,
+    /// `watched_tags`: the owner's tag users watching (or watching the
+    /// first post of) the topic's tags.
+    watched_tag_ids: Vec<i32>,
+    /// `mailing_list_email?`: mailing list mode (as UserOption reads it),
+    /// unless the topic is a message.
+    mailing_list_email: bool,
+}
+
+async fn topic_watch(
+    conn: &mut PgConnection,
+    owner_id: i32,
+    mailing_list_mode: bool,
+    topic: Option<&KeyTopic>,
+) -> Result<TopicWatch, AppError> {
+    let mailing_list_email = mailing_list_mode && !topic.is_some_and(KeyTopic::private_message);
+    let Some(topic) = topic else {
+        return Ok(TopicWatch {
+            watching_topic: false,
+            watching_category: false,
+            watched_tag_ids: Vec::new(),
+            mailing_list_email,
+        });
+    };
+    let (watching_topic, watching_category): (bool, bool) = sqlx::query_as(
+        "SELECT \
+           EXISTS (SELECT 1 FROM topic_users WHERE topic_id = $2 AND user_id = $1 \
+                     AND COALESCE(notification_level, 1) >= 3), \
+           EXISTS (SELECT 1 FROM category_users WHERE user_id = $1 AND category_id = $3 \
+                     AND notification_level IN (3, 4))",
+    )
+    .bind(owner_id)
+    .bind(topic.id)
+    .bind(topic.category_id)
+    .fetch_one(&mut *conn)
+    .await?;
+    let watched_tag_ids: Vec<i32> = sqlx::query_scalar(
+        "SELECT tag_id FROM tag_users WHERE user_id = $1 AND notification_level IN (3, 4) \
+           AND tag_id IN (SELECT tag_id FROM topic_tags WHERE topic_id = $2)",
+    )
+    .bind(owner_id)
+    .bind(topic.id)
+    .fetch_all(&mut *conn)
+    .await?;
+    Ok(TopicWatch {
+        watching_topic,
+        watching_category,
+        watched_tag_ids,
+        mailing_list_email,
+    })
+}
+
+/// `UserOption#mailing_list_mode`: false while the site disables it.
+fn mailing_list_mode(settings: &SiteSettings, owner: &Owner) -> Result<bool, AppError> {
+    Ok(owner.mailing_list_mode && !settings.get("disable_mailing_list_mode")?.truthy())
+}
+
+/// `UserOption#unsubscribed_from_all?`: nothing on, every enabled
+/// plugin's option at never (an unset one is not).
+async fn unsubscribed_from_all(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    owner: &Owner,
+) -> Result<bool, AppError> {
+    // email_level never is 2.
+    if mailing_list_mode(settings, owner)?
+        || owner.email_digests == Some(true)
+        || owner.email_level != 2
+        || owner.email_messages_level != 2
+    {
+        return Ok(false);
+    }
+    let options = plugin_options(settings)?;
+    if options.is_empty() {
+        return Ok(true);
+    }
+    let all_never = options
+        .iter()
+        .map(|o| format!("COALESCE({} = 0, FALSE)", o.column))
+        .collect::<Vec<_>>()
+        .join(" AND ");
+    Ok(sqlx::query_scalar(&format!(
+        "SELECT {all_never} FROM user_options WHERE user_id = $1"
+    ))
+    .bind(owner.id)
+    .fetch_one(&mut *conn)
+    .await?)
+}
+
+/// What the page's form shows, as the strategy's
+/// `prepare_unsubscribe_options` sets it.
+pub struct Options {
+    pub key_type: String,
+    pub email: String,
+    pub mailing_list_mode: bool,
+    pub unsubscribed_from_all: bool,
+    /// A topic key's topic, when the owner may see it.
+    pub topic: Option<KeyTopic>,
+    pub unwatch_topic: bool,
+    pub watching_category: bool,
+    /// The topic's tags the owner watches and sees, by name.
+    pub watched_tag_names: Vec<String>,
+    /// UserOptionUnsubscriber's `unsubscribe.types.<type>`.
+    pub unsubscribe_type_label: Option<String>,
+}
+
+fn translated(i18n: &I18n, key: &str) -> Result<String, AppError> {
+    Ok(i18n
+        .t(key)
+        .ok_or(Unsupported("a missing unsubscribe translation"))?
+        .to_string())
+}
+
+fn translated_with(i18n: &I18n, key: &str, args: &[(&str, &str)]) -> Result<String, AppError> {
+    Ok(i18n
+        .t_with(key, args)
+        .ok_or(Unsupported("a missing unsubscribe translation"))?)
+}
+
+/// The key owner's guardian (`key_owner.guardian`).
+async fn owner_guardian(conn: &mut PgConnection, owner_id: i32) -> Result<Guardian, AppError> {
+    let session = SessionUser::load(&mut *conn, owner_id)
+        .await?
+        .ok_or(Unsupported(
+            "an unsubscribe key whose owner cannot be loaded",
+        ))?;
+    Ok(Guardian::for_user(&mut *conn, &session).await?)
+}
+
+/// `prepare_unsubscribe_options` of the key's strategy.
+pub async fn prepare(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    i18n: &I18n,
+    key: &Key,
+    owner: &Owner,
+) -> Result<Options, AppError> {
+    let strategy = strategy_for(key, settings)?;
+    let mailing_list_mode = mailing_list_mode(settings, owner)?;
+    let mut options = Options {
+        key_type: key.unsubscribe_key_type.clone().unwrap_or_default(),
+        email: owner.email.clone().unwrap_or_default(),
+        mailing_list_mode,
+        unsubscribed_from_all: unsubscribed_from_all(conn, settings, owner).await?,
+        topic: None,
+        unwatch_topic: false,
+        watching_category: false,
+        watched_tag_names: Vec::new(),
+        unsubscribe_type_label: None,
+    };
+    match strategy {
+        Strategy::Base | Strategy::Unknown => {}
+        Strategy::Digest | Strategy::Plugin(_) => {
+            options.unsubscribe_type_label = Some(translated(
+                i18n,
+                &format!("unsubscribe.types.{}", options.key_type),
+            )?);
+        }
+        Strategy::Topic => {
+            let Some(topic) = key_topic(conn, key).await? else {
+                return Ok(options);
+            };
+            let guardian = owner_guardian(conn, owner.id).await?;
+            let visible =
+                match crate::topics::guardian::TopicCtx::load(conn, settings, &guardian, topic.id)
+                    .await?
+                {
+                    Some(ctx) => {
+                        let secure = guardian.secure_category_ids(conn, settings).await?;
+                        guardian.can_see_topic(settings, &ctx, true, &secure)?
+                    }
+                    None => false,
+                };
+            if !visible {
+                return Ok(options);
+            }
+            let watch = topic_watch(conn, owner.id, mailing_list_mode, Some(&topic)).await?;
+            options.unwatch_topic = watch.watching_topic && !watch.mailing_list_email;
+            options.watching_category = watch.watching_category;
+            // topic.visible_tags(guardian) the owner watches, by name.
+            let tags: Vec<crate::tags::Tag> = sqlx::query_as(
+                "SELECT tags.id, tags.name, tags.slug, tags.description, tags.description_cooked, \
+                        tags.public_topic_count, tags.staff_topic_count, tags.pm_topic_count, \
+                        tags.target_tag_id \
+                 FROM tags JOIN topic_tags ON topic_tags.tag_id = tags.id \
+                 WHERE topic_tags.topic_id = $1 AND tags.id = ANY($2)",
+            )
+            .bind(topic.id)
+            .bind(&watch.watched_tag_ids)
+            .fetch_all(&mut *conn)
+            .await?;
+            let mut names = Vec::new();
+            for tag in tags {
+                if tag.visible_to(&mut *conn, &guardian).await? {
+                    names.push(tag.name);
+                }
+            }
+            names.sort();
+            options.watched_tag_names = names;
+            options.topic = Some(topic);
+        }
+    }
+    Ok(options)
 }
 
 /// `render_topic_title(topic)`: a link to the topic with its title's emoji
@@ -175,215 +467,6 @@ pub fn render_topic_title(
         )),
         html_escape(&emojis.gsub_to_unicode(&topic.title))
     )
-}
-
-/// What the page's form shows, as the strategy's
-/// `prepare_unsubscribe_options` sets it.
-pub struct Options {
-    pub key_type: String,
-    pub email: String,
-    pub mailing_list_mode: bool,
-    pub unsubscribed_from_all: bool,
-    pub digest_unsubscribe: bool,
-    pub digest_frequencies: Option<DigestFrequencies>,
-    pub topic: Option<KeyTopic>,
-    pub watching_topic: bool,
-    pub watched_category: bool,
-    /// discourse-policy's PolicyEmailUnsubscriber: the frequencies
-    /// (label, name) and the owner's.
-    pub policy_email_frequencies: Option<(Vec<(String, String)>, String)>,
-    /// chat's ChatSummaryUnsubscriber: the same for chat summary emails.
-    pub chat_email_frequencies: Option<(Vec<(String, String)>, String)>,
-}
-
-/// The digest frequencies the page offers: the user's, the choices
-/// (label, minutes) and the one selected.
-pub struct DigestFrequencies {
-    pub current: String,
-    pub frequencies: Vec<(String, i32)>,
-    pub selected: i32,
-}
-
-/// DigestEmailSiteSetting.values: (name, minutes).
-pub const DIGEST_FREQUENCIES: [(&str, i32); 7] = [
-    ("never", 0),
-    ("every_30_minutes", 30),
-    ("every_hour", 60),
-    ("daily", 1440),
-    ("weekly", 10_080),
-    ("every_month", 43_200),
-    ("every_six_months", 259_200),
-];
-
-fn translated(i18n: &I18n, key: &str) -> Result<String, AppError> {
-    Ok(i18n
-        .t(key)
-        .ok_or(Unsupported("a missing unsubscribe translation"))?
-        .to_string())
-}
-
-fn translated_with(i18n: &I18n, key: &str, args: &[(&str, &str)]) -> Result<String, AppError> {
-    Ok(i18n
-        .t_with(key, args)
-        .ok_or(Unsupported("a missing unsubscribe translation"))?)
-}
-
-/// DigestEmailUnsubscriber's frequencies: the allowed ones (never last),
-/// the one the user is on, and the next allowed one after it, a step down.
-/// Their labels are refused since Discourse 78071f1baff removed them with
-/// the frequency dropdown (its new unsubscribe page is not ported).
-fn digest_frequencies(i18n: &I18n, owner: &Owner) -> Result<DigestFrequencies, AppError> {
-    let (current, names, selected) = digest_frequency_choice(owner);
-    let mut frequencies = Vec::new();
-    for (name, value) in names {
-        frequencies.push((
-            translated(i18n, &format!("unsubscribe.digest_frequency.{name}"))?,
-            value,
-        ));
-    }
-    Ok(DigestFrequencies {
-        current: current.to_string(),
-        frequencies,
-        selected,
-    })
-}
-
-/// The choice `digest_frequencies` labels: the current frequency's name,
-/// the offered (name, minutes) and the minutes selected.
-fn digest_frequency_choice(owner: &Owner) -> (&'static str, Vec<(&'static str, i32)>, i32) {
-    const ALLOWED: [&str; 4] = ["never", "weekly", "every_month", "every_six_months"];
-    let email_digests = owner.email_digests == Some(true);
-    let mut current: Option<&'static str> = None;
-    let mut selected: Option<i32> = None;
-    // Ruby's `!m[:take_next] && m[:current]`: truthy when current is set.
-    let mut take_next = false;
-    let mut frequencies = Vec::new();
-    for (name, value) in &DIGEST_FREQUENCIES[1..] {
-        if owner.digest_after_minutes == Some(*value) && email_digests {
-            current = Some(name);
-        }
-        if !ALLOWED.contains(name) {
-            continue;
-        }
-        if take_next && email_digests {
-            selected = Some(*value);
-        }
-        frequencies.push((*name, *value));
-        take_next = !take_next && current.is_some();
-    }
-    frequencies.push(("never", 0));
-    (
-        current.unwrap_or("never"),
-        frequencies,
-        selected.unwrap_or(0),
-    )
-}
-
-/// `prepare_unsubscribe_options` of the key's strategy.
-pub async fn prepare(
-    conn: &mut PgConnection,
-    settings: &SiteSettings,
-    i18n: &I18n,
-    key: &Key,
-    owner: &Owner,
-) -> Result<Options, AppError> {
-    let strategy = strategy_for(key, settings)?;
-    // UserOption#mailing_list_mode reads false while the site disables it.
-    let mailing_list_mode =
-        owner.mailing_list_mode && !settings.get("disable_mailing_list_mode")?.truthy();
-    let mut options = Options {
-        key_type: key.unsubscribe_key_type.clone().unwrap_or_default(),
-        email: owner.email.clone().unwrap_or_default(),
-        mailing_list_mode,
-        // UserOption#unsubscribed_from_all?: email_level never is 2.
-        unsubscribed_from_all: !mailing_list_mode
-            && owner.email_digests != Some(true)
-            && owner.email_level == 2
-            && owner.email_messages_level == 2,
-        digest_unsubscribe: false,
-        digest_frequencies: None,
-        topic: None,
-        watching_topic: false,
-        watched_category: false,
-        policy_email_frequencies: None,
-        chat_email_frequencies: None,
-    };
-    match strategy {
-        Strategy::Base => {}
-        Strategy::ChatSummary => {
-            let current: i32 = sqlx::query_scalar(
-                "SELECT chat_email_frequency FROM user_options WHERE user_id = $1",
-            )
-            .bind(owner.id)
-            .fetch_one(&mut *conn)
-            .await?;
-            let names = crate::plugins::chat::site_integration::EMAIL_FREQUENCIES;
-            let mut frequencies = Vec::new();
-            for name in names {
-                frequencies.push((
-                    translated(i18n, &format!("unsubscribe.chat_summary.{name}"))?,
-                    name.to_string(),
-                ));
-            }
-            let current = names
-                .get(usize::try_from(current).unwrap_or(usize::MAX))
-                .copied()
-                .unwrap_or_default()
-                .to_string();
-            options.chat_email_frequencies = Some((frequencies, current));
-        }
-        Strategy::Policy => {
-            let current: i32 = sqlx::query_scalar(
-                "SELECT policy_email_frequency FROM user_options WHERE user_id = $1",
-            )
-            .bind(owner.id)
-            .fetch_one(&mut *conn)
-            .await?;
-            let names = crate::plugins::policy::EMAIL_FREQUENCIES;
-            let mut frequencies = Vec::new();
-            for name in names {
-                frequencies.push((
-                    translated(i18n, &format!("unsubscribe.policy_emails.{name}"))?,
-                    name.to_string(),
-                ));
-            }
-            let current = names
-                .get(usize::try_from(current).unwrap_or(usize::MAX))
-                .copied()
-                .unwrap_or_default()
-                .to_string();
-            options.policy_email_frequencies = Some((frequencies, current));
-        }
-        Strategy::Digest => {
-            options.digest_unsubscribe = !settings.get("disable_digest_emails")?.truthy();
-            options.digest_frequencies = Some(digest_frequencies(i18n, owner)?);
-        }
-        Strategy::Topic => {
-            let Some(topic) = associated_topic(conn, key).await? else {
-                return Ok(options);
-            };
-            options.watching_topic = sqlx::query_scalar(
-                "SELECT EXISTS (SELECT 1 FROM topic_users WHERE user_id = $1 AND topic_id = $2 AND notification_level = 3)",
-            )
-            .bind(owner.id)
-            .bind(topic.id)
-            .fetch_one(&mut *conn)
-            .await?;
-            // @watched_count: shown when set, even at 0.
-            if let Some(category_id) = topic.category_id {
-                options.watched_category = sqlx::query_scalar(
-                    "SELECT EXISTS (SELECT 1 FROM category_users WHERE user_id = $1 AND category_id = $2 \
-                       AND notification_level IN (3, 4))",
-                )
-                .bind(owner.id)
-                .bind(category_id)
-                .fetch_one(&mut *conn)
-                .await?;
-            }
-            options.topic = Some(topic);
-        }
-    }
-    Ok(options)
 }
 
 /// `check_box_tag(name, value = "1", checked = false)`
@@ -454,14 +537,14 @@ pub fn render_unsubscribe(
     let options = match page {
         Page::NotFound => {
             out.push_str(&format!(
-                "      <p>{}</p>\n",
+                "    <p>{}</p>\n",
                 html_escape(&translated(i18n, "unsubscribe.not_found_description")?)
             ));
             None
         }
         Page::UserNotFound => {
             out.push_str(&format!(
-                "      <p>{}</p>\n",
+                "    <p>{}</p>\n",
                 html_escape(&translated(i18n, "unsubscribe.user_not_found_description")?)
             ));
             None
@@ -471,21 +554,21 @@ pub fn render_unsubscribe(
             return_url,
         } => {
             out.push_str(&format!(
-                "      <p>{}</p>\n",
+                "    <p>{}</p>\n",
                 translated(i18n, "unsubscribe.different_user_description")?
             ));
             out.push_str(&format!(
-                "      <form action=\"{}\" accept-charset=\"UTF-8\" method=\"post\">\
+                "    <form action=\"{}\" accept-charset=\"UTF-8\" method=\"post\">\
                  <input type=\"hidden\" name=\"_method\" value=\"delete\" />{}\n",
                 html_escape(&format!("{base_path}/session/{username_lower}")),
                 token_tag(csrf)
             ));
             out.push_str(&format!(
-                "        <input type=\"hidden\" name=\"return_url\" id=\"return_url\" value=\"{}\" />\n",
+                "      <input type=\"hidden\" name=\"return_url\" id=\"return_url\" value=\"{}\" />\n",
                 html_escape(return_url)
             ));
             out.push_str(&format!(
-                "        <div class=\"simple-page__actions\">\n          {}\n        </div>\n</form>",
+                "      <div class=\"simple-page__actions\">\n        {}\n      </div>\n</form>",
                 submit(&translated(i18n, "unsubscribe.log_out")?)
             ));
             None
@@ -509,22 +592,28 @@ pub fn render_unsubscribe(
         html_escape(&format!("{base_path}/email/unsubscribe/{key}")),
         token_tag(csrf)
     ));
-    if o.topic.is_some() || o.mailing_list_mode {
+    if o.topic.is_some() || o.unsubscribe_type_label.is_some() || o.mailing_list_mode {
         out.push_str("        <div class=\"simple-page__options\">\n");
         if let Some(topic) = &o.topic {
-            let link = render_topic_title(base_path, settings.emojis(), topic);
-            let (name, text) = if o.watching_topic {
-                ("unwatch_topic", "unsubscribe.stop_watching_topic")
+            let kind = if topic.private_message() {
+                "message"
             } else {
-                ("mute_topic", "unsubscribe.mute_topic")
+                "topic"
             };
+            let link = render_topic_title(base_path, settings.emojis(), topic);
+            let (name, text) = if o.unwatch_topic {
+                ("unwatch_topic", format!("unsubscribe.stop_watching_{kind}"))
+            } else {
+                ("mute_topic", format!("unsubscribe.mute_{kind}"))
+            };
+            out.push('\n');
             out.push_str(&checkbox_label(
                 "              ",
                 &check_box(name, true),
-                &translated_with(i18n, text, &[("link", &link)])?,
+                &translated_with(i18n, &text, &[("link", &link)])?,
             ));
             out.push('\n');
-            if o.watched_category {
+            if o.watching_category {
                 out.push_str(&checkbox_label(
                     "              ",
                     &check_box("unwatch_category", false),
@@ -535,6 +624,29 @@ pub fn render_unsubscribe(
                     )?,
                 ));
             }
+            out.push('\n');
+            if !o.watched_tag_names.is_empty() {
+                let text = i18n
+                    .t_count(
+                        "unsubscribe.unwatch_tags",
+                        o.watched_tag_names.len() as i64,
+                        &[("tags", &o.watched_tag_names.join(", "))],
+                    )
+                    .ok_or(Unsupported("a missing unsubscribe translation"))?;
+                out.push_str(&checkbox_label(
+                    "              ",
+                    &check_box("unwatch_tags", false),
+                    &html_escape(&text),
+                ));
+            }
+        }
+        out.push('\n');
+        if let Some(label) = &o.unsubscribe_type_label {
+            out.push_str(&checkbox_label(
+                "            ",
+                &check_box("unsubscribe_type", true),
+                &html_escape(label),
+            ));
         }
         out.push('\n');
         if o.mailing_list_mode {
@@ -546,96 +658,9 @@ pub fn render_unsubscribe(
         }
         out.push_str("        </div>\n");
     }
-    out.push('\n');
-    if o.digest_unsubscribe
-        && let Some(DigestFrequencies {
-            current,
-            frequencies,
-            selected,
-        }) = &o.digest_frequencies
-    {
-        let title = if current == "never" {
-            translated(i18n, "unsubscribe.digest_frequency.never_title")?
-        } else {
-            let frequency = translated(i18n, &format!("unsubscribe.digest_frequency.{current}"))?;
-            translated_with(
-                i18n,
-                "unsubscribe.digest_frequency.title",
-                &[("frequency", &frequency)],
-            )?
-        };
-        out.push_str(&format!(
-            "          <h2>\n              {}\n          </h2>\n\n",
-            html_escape(&title)
-        ));
-        // select_tag with options_for_select, the options joined by "\n".
-        let options: Vec<String> = frequencies
-            .iter()
-            .map(|(label, value)| {
-                format!(
-                    "<option {}value=\"{value}\">{}</option>",
-                    if value == selected {
-                        "selected=\"selected\" "
-                    } else {
-                        ""
-                    },
-                    html_escape(label)
-                )
-            })
-            .collect();
-        out.push_str(&format!(
-            "        <p>\n          <label for=\"digest_after_minutes\">{}</label>\n          \
-             <select name=\"digest_after_minutes\" id=\"digest_after_minutes\" class=\"combobox\">{}</select>\n        </p>\n",
-            html_escape(&translated(
-                i18n,
-                "unsubscribe.digest_frequency.select_title"
-            )?),
-            options.join("\n")
-        ));
-    }
-    // server_plugin_outlet "unsubscribe_options": chat's connector, then
-    // discourse-policy's, each drawing its frequencies for its own keys.
-    let frequency_select = |name: &str,
-                            title_key: &str,
-                            (frequencies, current): &(Vec<(String, String)>, String)|
-     -> Result<String, AppError> {
-        let options: Vec<String> = frequencies
-            .iter()
-            .map(|(label, value)| {
-                format!(
-                    "<option {}value=\"{}\">{}</option>",
-                    if value == current {
-                        "selected=\"selected\" "
-                    } else {
-                        ""
-                    },
-                    html_escape(value),
-                    html_escape(label)
-                )
-            })
-            .collect();
-        Ok(format!(
-            "  <p>\n    <label>{}</label>\n    <select name=\"{name}\" id=\"{name}\" class=\"combobox\">{}</select>\n  </p>\n",
-            html_escape(&translated(i18n, title_key)?),
-            options.join("\n")
-        ))
-    };
-    let mut outlet = String::new();
-    if let Some(chat) = &o.chat_email_frequencies {
-        outlet.push_str(&frequency_select(
-            "chat_email_frequency",
-            "unsubscribe.chat_summary.select_title",
-            chat,
-        )?);
-    }
-    if let Some(policy) = &o.policy_email_frequencies {
-        outlet.push_str(&frequency_select(
-            "policy_email_frequency",
-            "unsubscribe.policy_emails.select_title",
-            policy,
-        )?);
-    }
-    out.push_str(&format!("\n      {outlet}\n\n"));
+    // server_plugin_outlet "unsubscribe_options": no bundled plugin draws
+    // into it since the plugins register their user options instead.
+    out.push_str("\n      \n\n");
     if !o.unsubscribed_from_all {
         out.push_str(&checkbox_label(
             "        ",
@@ -647,14 +672,17 @@ pub fn render_unsubscribe(
             )?),
         ));
     }
-    let text = if o.key_type == DIGEST_TYPE {
-        translated(i18n, "unsubscribe.submit")?
-    } else {
-        translated(i18n, "unsubscribe.unsubscribe")?
-    };
+    out.push_str(&format!(
+        "\n      <p>{}</p>\n",
+        translated_with(
+            i18n,
+            "unsubscribe.fewer_emails",
+            &[("url", &format!("{base_path}/my/preferences/emails"))]
+        )?
+    ));
     out.push_str(&format!(
         "\n      <div class=\"simple-page__actions\">\n        {}\n      </div>\n</form></div>\n",
-        submit(&text)
+        submit(&translated(i18n, "unsubscribe.unsubscribe")?)
     ));
     Ok(out)
 }
@@ -681,7 +709,7 @@ pub fn render_unsubscribed(
             "unsubscribed.description",
             &[
                 ("email", email),
-                ("url", &format!("{base_path}/my/preferences"))
+                ("url", &format!("{base_path}/my/preferences/emails"))
             ]
         )?
     ));
@@ -715,12 +743,81 @@ fn given(params: &serde_json::Map<String, serde_json::Value>, name: &str) -> boo
     )
 }
 
+/// The strategy's `one_click_params`, merged over the request's when the
+/// mail app's List-Unsubscribe button posts (it can't ask): only what the
+/// email was about stops.
+pub async fn one_click_params(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    key: &Key,
+    owner: &Owner,
+) -> Result<serde_json::Map<String, serde_json::Value>, AppError> {
+    use serde_json::json;
+    let mut params = serde_json::Map::new();
+    match strategy_for(key, settings)? {
+        Strategy::Base => {
+            params.insert("unsubscribe_all".into(), json!(true));
+        }
+        Strategy::Unknown => {}
+        Strategy::Digest | Strategy::Plugin(_) => {
+            params.insert("unsubscribe_type".into(), json!(true));
+        }
+        Strategy::Topic => {
+            let topic = key_topic(conn, key).await?;
+            let watch = topic_watch(
+                conn,
+                owner.id,
+                mailing_list_mode(settings, owner)?,
+                topic.as_ref(),
+            )
+            .await?;
+            params.insert("unwatch_topic".into(), json!(watch.watching_topic));
+            params.insert(
+                "mute_topic".into(),
+                json!(!watch.watching_topic && !watch.mailing_list_email),
+            );
+            params.insert("unwatch_category".into(), json!(watch.watching_category));
+            params.insert(
+                "unwatch_tags".into(),
+                json!(!watch.watched_tag_ids.is_empty()),
+            );
+            params.insert(
+                "disable_mailing_list".into(),
+                json!(watch.mailing_list_email),
+            );
+        }
+    }
+    Ok(params)
+}
+
+/// `UserOption#unsubscribe_from_all!`: digests, notifications, messages,
+/// mailing list mode and every enabled plugin's option off
+/// (update_columns: no callbacks).
+async fn unsubscribe_from_all(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    owner_id: i32,
+) -> Result<(), AppError> {
+    let plugins: String = plugin_options(settings)?
+        .iter()
+        .map(|o| format!(", {} = 0", o.column))
+        .collect();
+    sqlx::query(&format!(
+        "UPDATE user_options SET email_digests = false, email_level = 2, \
+         email_messages_level = 2, mailing_list_mode = false{plugins} WHERE user_id = $1"
+    ))
+    .bind(owner_id)
+    .execute(&mut *conn)
+    .await?;
+    Ok(())
+}
+
 /// The strategy's `unsubscribe(params)`, after One-Click's params are
-/// resolved: whether any preference changed. Every write is
-/// update_columns or update_all (no callbacks, no updated_at), but chat's
-/// update!, whose callbacks leave this column alone (user_options has no
-/// timestamps).
+/// merged: whether any preference changed. The option writes are
+/// update_columns (no callbacks, no updated_at); a topic's level goes
+/// through TopicUser.change.
 pub async fn unsubscribe(
+    bus: &pg_bus::Bus,
     conn: &mut PgConnection,
     key: &Key,
     owner_id: i32,
@@ -738,92 +835,46 @@ pub async fn unsubscribe(
         updated = true;
     }
     if given(params, "unsubscribe_all") {
-        sqlx::query(
-            "UPDATE user_options SET email_digests = false, email_level = 2, \
-             email_messages_level = 2, mailing_list_mode = false WHERE user_id = $1",
-        )
-        .bind(owner_id)
-        .execute(&mut *conn)
-        .await?;
+        unsubscribe_from_all(conn, settings, owner_id).await?;
         updated = true;
     }
     match strategy {
-        Strategy::Base => {}
-        Strategy::ChatSummary => {
-            // `user_option.update!(chat_email_frequency:)`: the enum
-            // raises on anything else (a blank one breaks NOT NULL).
-            if given(params, "chat_email_frequency") {
-                let value = params
-                    .get("chat_email_frequency")
-                    .and_then(crate::params::scalar)
-                    .unwrap_or_default();
-                let Some(frequency) = crate::plugins::chat::site_integration::EMAIL_FREQUENCIES
-                    .iter()
-                    .position(|f| *f == value)
-                else {
-                    return Err(std::io::Error::other(format!(
-                        "ArgumentError: '{value}' is not a valid chat_email_frequency"
-                    ))
-                    .into());
+        Strategy::Base | Strategy::Unknown => {}
+        Strategy::Digest | Strategy::Plugin(_) => {
+            // UserOptionUnsubscriber#unsubscribed_options
+            if given(params, "unsubscribe_type") {
+                let set = match strategy {
+                    Strategy::Plugin(option) => format!("{} = 0", option.column),
+                    _ => "email_digests = false".to_string(),
                 };
-                sqlx::query("UPDATE user_options SET chat_email_frequency = $2 WHERE user_id = $1")
+                sqlx::query(&format!("UPDATE user_options SET {set} WHERE user_id = $1"))
                     .bind(owner_id)
-                    .bind(frequency as i32)
                     .execute(&mut *conn)
                     .await?;
                 updated = true;
             }
         }
-        Strategy::Policy => {
-            if given(params, "policy_email_frequency") {
-                let value = params
-                    .get("policy_email_frequency")
-                    .and_then(crate::params::scalar)
-                    .unwrap_or_default();
-                // The enum refuses anything else (ArgumentError).
-                let Some(frequency) = crate::plugins::policy::EMAIL_FREQUENCIES
-                    .iter()
-                    .position(|f| *f == value)
-                else {
-                    return Err(Unsupported("a policy email frequency that is not one").into());
-                };
-                sqlx::query(
-                    "UPDATE user_options SET policy_email_frequency = $2 WHERE user_id = $1",
-                )
-                .bind(owner_id)
-                .bind(frequency as i32)
-                .execute(&mut *conn)
-                .await?;
-                updated = true;
-            }
-        }
-        Strategy::Digest => {
-            if given(params, "digest_after_minutes") {
-                let minutes = crate::params::integer(params, "digest_after_minutes").unwrap_or(0);
-                let minutes = i32::try_from(minutes)
-                    .map_err(|_| Unsupported("a digest frequency out of range"))?;
-                sqlx::query(
-                    "UPDATE user_options SET digest_after_minutes = $2, email_digests = $3 WHERE user_id = $1",
-                )
-                .bind(owner_id)
-                .bind(minutes)
-                .bind(minutes > 0)
-                .execute(&mut *conn)
-                .await?;
-                updated = true;
-            }
-        }
         Strategy::Topic => {
-            let Some(topic) = associated_topic(conn, key).await? else {
+            let Some(topic) = key_topic(conn, key).await? else {
                 return Ok(updated);
             };
-            if given(params, "unwatch_topic") {
-                sqlx::query(
-                    "UPDATE topic_users SET notification_level = 2 WHERE topic_id = $1 AND user_id = $2",
+            let mute = given(params, "mute_topic");
+            if mute || given(params, "unwatch_topic") {
+                let level = if mute {
+                    notification_levels::MUTED
+                } else {
+                    notification_levels::TRACKING
+                };
+                crate::posting::change_topic_user(
+                    bus,
+                    conn,
+                    owner_id,
+                    topic.id,
+                    &[crate::posting::TopicUserAttr::NotificationLevel(
+                        level,
+                        notification_reasons::USER_CHANGED,
+                    )],
                 )
-                .bind(topic.id)
-                .bind(owner_id)
-                .execute(&mut *conn)
                 .await?;
                 updated = true;
             }
@@ -850,14 +901,17 @@ pub async fn unsubscribe(
                 .await?;
                 updated = true;
             }
-            if given(params, "mute_topic") {
+            if given(params, "unwatch_tags") {
+                // watched_tags.destroy_all, then TagUser.auto_watch(user_id:).
                 sqlx::query(
-                    "UPDATE topic_users SET notification_level = 0 WHERE topic_id = $1 AND user_id = $2",
+                    "DELETE FROM tag_users WHERE user_id = $1 AND notification_level IN (3, 4) \
+                       AND tag_id IN (SELECT tag_id FROM topic_tags WHERE topic_id = $2)",
                 )
-                .bind(topic.id)
                 .bind(owner_id)
+                .bind(topic.id)
                 .execute(&mut *conn)
                 .await?;
+                crate::tagging::auto_watch(&mut *conn, None, &[owner_id]).await?;
                 updated = true;
             }
         }
@@ -869,43 +923,24 @@ pub async fn unsubscribe(
 mod tests {
     use super::*;
 
-    fn owner(minutes: Option<i32>, digests: bool) -> Owner {
-        Owner {
-            id: 1,
-            name: None,
-            email: None,
-            mailing_list_mode: false,
-            email_digests: Some(digests),
-            digest_after_minutes: minutes,
-            email_level: 1,
-            email_messages_level: 0,
-        }
-    }
-
     #[test]
-    fn the_selected_frequency_is_a_step_down() {
-        let pick = |m, d| {
-            let (current, list, selected) = digest_frequency_choice(&owner(m, d));
-            (
-                current,
-                list.iter().map(|(_, v)| *v).collect::<Vec<_>>(),
-                selected,
-            )
-        };
-        assert_eq!(
-            pick(Some(10080), true),
-            ("weekly", vec![10080, 43200, 259200, 0], 43200)
-        );
-        assert_eq!(pick(Some(1440), true).0, "daily");
-        assert_eq!(pick(Some(1440), true).2, 43200);
-        assert_eq!(pick(Some(43200), true).2, 259200);
-        assert_eq!(pick(Some(259200), true).2, 0);
-        assert_eq!(
-            pick(Some(10080), false),
-            ("never", vec![10080, 43200, 259200, 0], 0)
-        );
-        // The labels went with 78071f1baff's new page: refused.
+    fn the_new_page_strings_are_vendored() {
         let i18n = I18n::vendored().unwrap();
-        assert!(digest_frequencies(&i18n, &owner(Some(10080), true)).is_err());
+        for key in [
+            "unsubscribe.types.digest",
+            "unsubscribe.types.chat_summary",
+            "unsubscribe.types.assignment",
+            "unsubscribe.types.policy_email",
+            "unsubscribe.stop_watching_message",
+            "unsubscribe.mute_message",
+            "unsubscribe.fewer_emails",
+        ] {
+            assert!(i18n.t(key).is_some(), "{key}");
+        }
+        assert_eq!(
+            i18n.t_count("unsubscribe.unwatch_tags", 2, &[("tags", "a, b")])
+                .as_deref(),
+            Some("Stop watching these tags: a, b")
+        );
     }
 }

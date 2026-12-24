@@ -161,6 +161,18 @@ fn column_value(kind: Kind, value: &Value) -> Option<String> {
     }
 }
 
+/// `SiteSettingUpdateExistingUsers.user_options_on_default`'s extra
+/// condition: a digest frequency only reaches users who still get
+/// digests (what people pick comes before the default), unless the
+/// previous default was never.
+fn on_default(column: &str, previous: &Value) -> &'static str {
+    if column == "digest_after_minutes" && previous.to_i() > 0 {
+        " AND email_digests = TRUE"
+    } else {
+        ""
+    }
+}
+
 fn sql_type(kind: Kind) -> &'static str {
     match kind {
         Kind::Bool => "boolean",
@@ -168,7 +180,7 @@ fn sql_type(kind: Kind) -> &'static str {
     }
 }
 
-/// `UserOption.human_users.where(column => previous).count`; None for a
+/// `user_options_on_default(column, previous).count`; None for a
 /// setting that isn't a user option's default.
 pub async fn count(
     conn: &mut PgConnection,
@@ -178,21 +190,22 @@ pub async fn count(
     let Some((column, kind)) = option(name) else {
         return Ok(None);
     };
-    let previous = column_value(kind, previous);
+    let previous_value = column_value(kind, previous);
     let count: i64 = sqlx::query_scalar(&format!(
         "SELECT count(*) FROM user_options WHERE user_id > 0 AND \
-         ({column} IS NOT DISTINCT FROM CAST($1 AS {}))",
-        sql_type(kind)
+         ({column} IS NOT DISTINCT FROM CAST($1 AS {})){}",
+        sql_type(kind),
+        on_default(column, previous)
     ))
-    .bind(previous)
+    .bind(previous_value)
     .fetch_one(conn)
     .await?;
     Ok(Some(count))
 }
 
 /// `SiteSettingUpdateExistingUsers.call` for a user option's default:
-/// the human users holding the previous value given the new one (and
-/// the digest frequency's email_digests with it).
+/// the human users on the previous default (`user_options_on_default`)
+/// given the new one (and the digest frequency's email_digests with it).
 pub async fn backfill(
     conn: &mut PgConnection,
     name: &str,
@@ -210,7 +223,8 @@ pub async fn backfill(
     };
     sqlx::query(&format!(
         "UPDATE user_options SET {column} = CAST($1 AS {ty}){digests} \
-         WHERE user_id > 0 AND ({column} IS NOT DISTINCT FROM CAST($2 AS {ty}))"
+         WHERE user_id > 0 AND ({column} IS NOT DISTINCT FROM CAST($2 AS {ty})){}",
+        on_default(column, previous)
     ))
     .bind(column_value(kind, new_value))
     .bind(column_value(kind, previous))

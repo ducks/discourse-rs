@@ -1,0 +1,115 @@
+{
+  "name": "unsubscribe_one_click_tags",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/email/unsubscribe/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "params": {
+        "List-Unsubscribe": "One-Click"
+      }
+    }
+  ],
+  "started_at": "2026-12-24T16:59:55.394054",
+  "transaction_started_at": "2026-12-24T16:59:54.648455",
+  "responses": [
+    {
+      "status": 302,
+      "body": "",
+      "headers": {
+        "Location": "/email/unsubscribed?key=unsub_873f253745e938bb5d4ec850af1970ed"
+      }
+    }
+  ],
+  "changes": {
+    "tag_users": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 1,
+          "tag_id": 1,
+          "user_id": 2,
+          "created_at": "2026-12-24T16:59:54.648455",
+          "updated_at": "2026-12-24T16:59:54.648455",
+          "notification_level": 3
+        },
+        {
+          "id": 2,
+          "tag_id": 2,
+          "user_id": 2,
+          "created_at": "2026-12-24T16:59:54.648455",
+          "updated_at": "2026-12-24T16:59:54.648455",
+          "notification_level": 4
+        }
+      ],
+      "updated": []
+    },
+    "topic_users": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 43,
+            "liked": false,
+            "posted": true,
+            "user_id": 2,
+            "topic_id": 41,
+            "bookmarked": false,
+            "last_posted_at": "2026-12-23T17:19:56.925249",
+            "last_visited_at": "2026-12-23T17:19:56.895841",
+            "first_visited_at": "2026-12-23T17:19:56.895841",
+            "cleared_pinned_at": null,
+            "notification_level": 3,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 1,
+            "notifications_reason_id": 1,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-12-23T17:19:56.895317"
+          },
+          "after": {
+            "id": 43,
+            "liked": false,
+            "posted": true,
+            "user_id": 2,
+            "topic_id": 41,
+            "bookmarked": false,
+            "last_posted_at": "2026-12-23T17:19:56.925249",
+            "last_visited_at": "2026-12-23T17:19:56.895841",
+            "first_visited_at": "2026-12-23T17:19:56.895841",
+            "cleared_pinned_at": null,
+            "notification_level": 2,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 1,
+            "notifications_reason_id": 2,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-12-24T16:59:55.414073"
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    [
+      "bot_input",
+      {
+        "user_id": 2,
+        "topic_id": 41,
+        "input": "topic_notification_level_changed"
+      }
+    ]
+  ],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO unsubscribe_keys (key, user_id, unsubscribe_key_type, topic_id, post_id, created_at, updated_at) VALUES ('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 2, 'topic', 41, 46, now(), now())",
+    "INSERT INTO tag_users (tag_id, user_id, notification_level, created_at, updated_at) VALUES (1, 2, 3, now(), now()), (2, 2, 4, now(), now())"
+  ],
+  "keep_headers": [
+    "Location"
+  ],
+  "recorded_from": {
+    "case": "bc3c84785ec6c767016c0b23dd7904fe65d0e28501aa4e1c647a1e812859a4e2",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

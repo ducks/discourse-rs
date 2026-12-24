@@ -1,5 +1,4 @@
 {
-  "not_yet": "78071f1baff (Discourse): unsubscribing from one type of email or from all of them (the new unsubscribe page and posts, one-click keys, List-Unsubscribe on every email); not ported",
   "user": null,
   "setup": [
     "INSERT INTO unsubscribe_keys (key, user_id, unsubscribe_key_type, topic_id, post_id, created_at, updated_at) VALUES ('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 999, 'digest', NULL, NULL, now(), now())"

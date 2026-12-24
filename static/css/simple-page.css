@@ -14,10 +14,6 @@
   font-size: var(--font-up-5);
   line-height: var(--line-height-small);
 }
-.simple-page h2 {
-  margin: var(--space-6) 0 var(--space-2);
-  font-size: var(--font-up-1);
-}
 .simple-page p {
   margin: 0 0 var(--space-4);
 }
@@ -43,6 +39,9 @@
   gap: var(--space-2);
   align-items: baseline;
   margin: 0;
+}
+.simple-page__checkbox + p {
+  margin-top: var(--space-6);
 }
 .simple-page__actions {
   display: flex;

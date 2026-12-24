@@ -36,8 +36,9 @@ pub async fn build(
     };
     let base_url = urls.base_url()?;
     let preferences_path = format!("{base_url}/my/preferences/emails");
-    let key = crate::email::unsubscribe::create_key_for(conn, user_id, EMAIL_TYPE, None).await?;
-    let unsubscribe_link = format!("{base_url}/email/unsubscribe/{key}");
+    let unsubscribe_link =
+        crate::email::unsubscribe::create_url_for(conn, &base_url, user_id, EMAIL_TYPE, None)
+            .await?;
 
     #[derive(sqlx::FromRow)]
     struct PostRow {
@@ -148,7 +149,12 @@ pub async fn build(
         html_escape(&t("read_full_topic", &[])?),
     );
     let branding = crate::email::theme_renderer::ThemeRenderer::load(
-        &mut *conn, s, &base_url, None, None, None,
+        &mut *conn,
+        s,
+        &base_url,
+        Some(&unsubscribe_link),
+        None,
+        None,
     )
     .await?;
     let html_part = layout_view(
@@ -208,7 +214,8 @@ pub async fn build(
     let text = format!("\n{body}\n\n{visit_text}\n\n{unsubscribe_text}\n\n{references}\n");
 
     // Email::MessageBuilder's headers: the site's alias on the
-    // notification address, the preferences as List-Unsubscribe.
+    // notification address, the unsubscribe link as List-Unsubscribe
+    // (add_unsubscribe_link with unsubscribe_url) for One-Click.
     let site_title = s
         .get("email_site_title")?
         .presence()
@@ -226,7 +233,11 @@ pub async fn build(
         ("From".to_string(), from.clone()),
         (
             "List-Unsubscribe".to_string(),
-            format!("<{base_url}/my/preferences>"),
+            format!("<{unsubscribe_link}>"),
+        ),
+        (
+            "List-Unsubscribe-Post".to_string(),
+            "List-Unsubscribe=One-Click".to_string(),
         ),
         ("X-Auto-Response-Suppress".to_string(), "All".to_string()),
         ("x-ms-reactions".to_string(), "disallow".to_string()),
