@@ -13,7 +13,7 @@ are in the script's header.
 - **Refusals: 1873 distinct `Unsupported` messages** at 2207 sites
   (plus 38 sites with a computed message)
 - Write cases: 3957, 223 not_yet, 315 with ignored fields
-- Golden cases: 277, 0 not_yet, 108 with ignored fields
+- Golden cases: 277, 11 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 938 covered, 381 recordable,
   264 needs-harness, 345 unported (1928 in 93 sections)
 

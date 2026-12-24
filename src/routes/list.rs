@@ -1161,7 +1161,8 @@ mod tests {
         .unwrap()
         .unwrap();
         assert_eq!(o.tags, ["howto", "guide"]);
-        assert_eq!(o.first_tag.as_deref(), Some("h"));
+        // remove_muted_tags reads a string's first word (65db4f605a3).
+        assert_eq!(o.first_tag.as_deref(), Some("howto"));
         assert_eq!(o.topic_ids, Some(vec![3, 0]));
         assert_eq!(o.filter.as_deref(), Some("liked"));
         assert_eq!(o.category.as_deref(), Some("general"));
