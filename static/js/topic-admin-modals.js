@@ -11,8 +11,10 @@
 //       ChangeTimestamp: a past date (DatePickerPast, Pikaday in
 //       #date-container) and time, PUT /t/:id/change-timestamp.
 //   Discourse.topicAdminModals.slowMode(topic)
-//       EditSlowMode: the durations' ComboBox (custom hours, minutes and
-//       seconds), the enabled until DFutureDateInput, PUT /t/:id/slow_mode.
+//       EditSlowMode: the durations' ComboBox (custom hours and minutes),
+//       the enabled until DFutureDateInput, PUT /t/:id/slow_mode, with
+//       7548e51bbc7's labels; its redesign (end shortcuts, the groups
+//       that may reply, a notice) is not ported.
 //   Discourse.topicAdminModals.makePublic(topic)
 //       ConvertToPublicTopic: a copy of the composer's CategoryChooser,
 //       PUT /t/:id/convert-topic/public.
@@ -647,7 +649,6 @@
     ["600", "10_minutes"],
     ["900", "15_minutes"],
     ["1800", "30_minutes"],
-    ["2700", "45_minutes"],
     ["3600", "1_hour"],
     ["7200", "2_hours"],
     ["14400", "4_hours"],
@@ -724,7 +725,7 @@
       }
       custom = document.createElement("div");
       custom.className = "control-group";
-      ["hours", "minutes", "seconds"].forEach(function (unit) {
+      ["hours", "minutes"].forEach(function (unit) {
         var label = document.createElement("label");
         label.className = "slow-mode-label";
         label.textContent = t(topic, "topic.slow_mode_update." + unit);
@@ -755,8 +756,8 @@
           '<div class="control-group"><label class="slow-mode-label"></label></div>' +
           '<div class="control-group enabled-until-group"></div>';
         var labels = body.querySelectorAll(".slow-mode-label");
-        labels[0].textContent = t(topic, "topic.slow_mode_update.description");
-        labels[1].textContent = t(topic, "topic.slow_mode_update.select");
+        labels[0].textContent = t(topic, "topic.slow_mode_update.subtitle");
+        labels[1].textContent = t(topic, "topic.slow_mode_update.post_once_every");
         var combo = dates().comboBox({
           className: "slow-mode-type",
           value: state.selected,
@@ -777,7 +778,7 @@
         drawCustom();
         dates().draw(body.querySelector(".enabled-until-group"), {
           className: "enabled-until",
-          label: t(topic, "topic.slow_mode_update.enabled_until"),
+          label: t(topic, "topic.slow_mode_update.ends"),
           labelClasses: "slow-mode-label",
           input: enabledUntil,
           customShortcuts: [
@@ -817,7 +818,7 @@
             });
         });
         if (current) {
-          var remove = button("btn-danger", t(topic, "topic.slow_mode_update.remove"));
+          var remove = button("btn-danger", t(topic, "topic.slow_mode_update.turn_off"));
           footer.appendChild(remove);
           remove.addEventListener("click", function () {
             remove.disabled = true;

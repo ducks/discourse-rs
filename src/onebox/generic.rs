@@ -1080,12 +1080,11 @@ pub async fn preview<F: Fetch>(url: &str, ctx: &Ctx<'_>, fetch: &mut F) -> Resul
         url.to_string()
     };
     let mut embed = super::embed::Embed::new(&url, ctx);
-    let raw_error = match embed.raw(fetch).await {
-        Ok(_) => None,
+    let (raw, raw_error) = match embed.raw(fetch).await {
+        Ok(raw) => (raw, None),
         Err(Fail::App(e)) => return Err(Fail::App(e)),
-        Err(e) => Some(e),
+        Err(e) => (Map::new(), Some(e)),
     };
-    let raw = embed.raw_so_far();
     let mut rendered = Rendered::default();
     // `data` is memoized only once it returns; `raw` from its first call.
     let mut generic: Option<Generic> = None;
@@ -1104,8 +1103,8 @@ pub async fn preview<F: Fetch>(url: &str, ctx: &Ctx<'_>, fetch: &mut F) -> Resul
         }
     };
     // to_html
-    match raw_error {
-        Some(Fail::Raised(m)) => rendered.html_raised = Some(m),
+    match &raw_error {
+        Some(Fail::Raised(m)) => rendered.html_raised = Some(m.clone()),
         Some(_) => {}
         None => match build(&raw)? {
             Ok(mut g) => {
@@ -1115,11 +1114,27 @@ pub async fn preview<F: Fetch>(url: &str, ctx: &Ctx<'_>, fetch: &mut F) -> Resul
             Err(m) => rendered.html_raised = Some(m),
         },
     }
-    // placeholder_html
+    // placeholder_html: a raw that raised is filled again, and raises again
+    // (a web exception a blank placeholder).
     if generic.is_none() {
-        match build(&raw)? {
-            Ok(g) => generic = Some(g),
-            Err(m) => rendered.placeholder_raised = Some(m),
+        let raw = if raw_error.is_some() {
+            match embed.raw(fetch).await {
+                Ok(raw) => Some(raw),
+                Err(Fail::Raised(m)) => {
+                    rendered.placeholder_raised = Some(m);
+                    None
+                }
+                Err(Fail::Web(_)) => None,
+                Err(Fail::App(e)) => return Err(Fail::App(e)),
+            }
+        } else {
+            Some(raw)
+        };
+        if let Some(raw) = raw {
+            match build(&raw)? {
+                Ok(g) => generic = Some(g),
+                Err(m) => rendered.placeholder_raised = Some(m),
+            }
         }
     }
     if let Some(mut g) = generic {

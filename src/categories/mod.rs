@@ -357,8 +357,7 @@ impl Categories<'_> {
                 ),
             );
         }
-        // Filled in by Site (crate::category_types) when
-        // enable_simplified_category_creation is on.
+        // Filled in by Site (crate::category_types).
         out.insert("category_types".into(), json!({}));
         for (key, upload_id) in upload_ids(c) {
             let upload = upload_id.and_then(|id| uploads.get(&id).cloned());

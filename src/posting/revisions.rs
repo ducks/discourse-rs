@@ -443,9 +443,14 @@ async fn serialize(
         ) {
             Ok(b) => {
                 out.insert(
-                "body_changes".into(),
-                json!({"inline": b.inline, "side_by_side": b.side_by_side, "side_by_side_markdown": b.side_by_side_markdown}),
-            );
+                    "body_changes".into(),
+                    json!({
+                        "inline": b.inline,
+                        "inline_markdown": b.inline_markdown,
+                        "side_by_side": b.side_by_side,
+                        "side_by_side_markdown": b.side_by_side_markdown,
+                    }),
+                );
             }
             Err(_) => {
                 out.insert("body_changes".into(), Value::Null);

@@ -304,7 +304,7 @@ pub async fn create(
     uri: Uri,
     body: Bytes,
 ) -> Result<Response, AppError> {
-    let p = crate::params::parse(uri.query(), &headers, &body);
+    let mut p = crate::params::parse(uri.query(), &headers, &body);
     if !super::session::csrf_ok(&state, &headers, &form_pairs(&p), uri.path(), "POST") {
         return Ok(super::session::bad_csrf());
     }
@@ -316,6 +316,23 @@ pub async fn create(
     // ensure_can_create!(Category)
     if !cs::can_create(&s, &guardian)? {
         return Ok(super::search::invalid_access(&state));
+    }
+    let category_type = p
+        .get("category_type")
+        .and_then(crate::params::scalar)
+        .filter(|t| !crate::ruby::is_blank(t));
+    let category_types = param_list(&p, "category_types");
+    // category_params without permissions: the requested types' default
+    // (Discourse aaa6111164a).
+    if !p.contains_key("permissions")
+        && let Some(permissions) = crate::categories::types::default_permissions(
+            category_type
+                .iter()
+                .chain(&category_types)
+                .map(String::as_str),
+        )
+    {
+        p.insert("permissions".into(), permissions);
     }
     let mut params = crate::category_writes::permit(&p, &s)?;
     let position = params.remove("position");
@@ -336,11 +353,6 @@ pub async fn create(
     if !present(p.get("name")) {
         return Ok(param_missing("name"));
     }
-    let category_type = p
-        .get("category_type")
-        .and_then(crate::params::scalar)
-        .filter(|t| !crate::ruby::is_blank(t));
-    let category_types = param_list(&p, "category_types");
     drop(conn);
 
     let host = crate::pretty_text::Host::from_state(&state);

@@ -214,11 +214,11 @@ test("reset bump date and slow mode", async ({ page, context, session }) => {
   await expect(modal.locator(".d-modal__title-text")).toHaveText("Slow mode");
   await modal.locator(".slow-mode-type summary").click();
   await page.locator('.slow-mode-type .select-kit-row[data-value="custom"]').click();
-  await expect(modal.locator("input.input-small")).toHaveCount(3);
+  await expect(modal.locator("input.input-small")).toHaveCount(2);
   await modal.locator(".slow-mode-type summary").click();
   await page.locator('.slow-mode-type .select-kit-row[data-value="600"]').click();
   await expect(modal.locator("input.input-small")).toHaveCount(0);
-  await expect(modal.locator(".enabled-until label.slow-mode-label")).toHaveText("Enabled until:");
+  await expect(modal.locator(".enabled-until label.slow-mode-label")).toHaveText("Ends");
   reloaded = page.waitForEvent("load");
   await modal.locator(".d-modal__footer .btn-primary").click();
   await expect.poll(() => topicRow(t, "slow_mode_seconds")).toEqual(["600"]);

@@ -1572,9 +1572,7 @@ pub(crate) async fn profile_page(
         )
         .await?,
         can_invite_to_forum: guardian.can_invite_to_forum(settings)?,
-        admin_button: guardian.is_staff()
-            && !settings.get("sidebar_user_navigation")?.truthy()
-            && !crate::mobile::mobile_view(),
+        admin_button: guardian.is_staff() && !crate::mobile::mobile_view(),
     };
     let profile_settings = crate::user_profile_view::ProfileSettings {
         enable_badges: settings.get("enable_badges")?.truthy(),

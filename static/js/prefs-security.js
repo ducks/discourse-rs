@@ -428,7 +428,7 @@
       confirm.classList.add("is-loading");
       confirm.disabled = true;
       ajax("POST", "/u/confirm-session.json", {
-        email_code: emailCode,
+        login_code: emailCode,
         origin: location.pathname + location.search,
       })
         .then(function (result) {

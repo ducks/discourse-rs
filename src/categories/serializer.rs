@@ -600,11 +600,7 @@ pub async fn serialize(
             .collect();
         out.insert("required_tag_groups".into(), json!(required));
     }
-    let category_types = if s.get("enable_simplified_category_creation")?.truthy() {
-        with_registry(cx, s, async |r| r.for_category(conn, id).await).await?
-    } else {
-        json!({})
-    };
+    let category_types = with_registry(cx, s, async |r| r.for_category(conn, id).await).await?;
     out.insert("category_types".into(), category_types);
 
     // CategorySerializer

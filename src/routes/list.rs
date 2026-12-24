@@ -337,10 +337,10 @@ fn options_from(
     options.subset = string("subset");
     match get("tags") {
         Some(Param::Str(s)) => {
-            // filter_by_tags splits a string on whitespace; remove_muted_tags
-            // takes its first character.
+            // filter_by_tags splits a string on whitespace, and since
+            // Discourse 65db4f605a3 remove_muted_tags takes its first word.
             options.tags = s.split_whitespace().map(str::to_string).collect();
-            options.first_tag = s.chars().next().map(String::from);
+            options.first_tag = options.tags.first().cloned();
         }
         Some(Param::Arr(a)) => {
             options.tags = a.clone();

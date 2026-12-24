@@ -675,7 +675,8 @@ fn inspect_facets(facets: &[String]) -> String {
 }
 
 /// `Report.cache_key`
-fn cache_key(r: &Report, viewer: &Viewer<'_>, settings: &SiteSettings) -> Result<String, AppError> {
+fn cache_key(r: &Report, viewer: &Viewer<'_>, cx: &Cx<'_>) -> Result<String, AppError> {
+    let settings = cx.settings;
     let mut parts: Vec<String> = vec![
         "reports".into(),
         r.kind.clone(),
@@ -690,7 +691,17 @@ fn cache_key(r: &Report, viewer: &Viewer<'_>, settings: &SiteSettings) -> Result
         parts.push(r.filters.to_string());
     }
     parts.push(SCHEMA_VERSION.to_string());
-    if let Some(id) = viewer.user_id() {
+    // The built-in admin-only reports are shared among admins (Discourse
+    // 5ad49a4ccfa), keyed by I18n.locale (the site's: the port keeps no
+    // request locale), login_required and the host; the rest per user.
+    if ADMIN_ONLY_REPORTS.contains(&r.kind.as_str()) && viewer.is_admin() {
+        parts.push(format!(
+            "admins:{}:{}:{}",
+            settings.effective_locale(None)?,
+            settings.get("login_required")?.truthy(),
+            cx.urls.current_hostname()?
+        ));
+    } else if let Some(id) = viewer.user_id() {
         parts.push(id.to_string());
     }
     if let Some(ip) = viewer.can_see_ip(settings)? {
@@ -794,7 +805,7 @@ pub fn get(cx: &Cx<'_>, viewer: &Viewer<'_>, kind: &str, opts: &Opts) -> Result<
         related_report: None,
         report_key: String::new(),
     };
-    report.report_key = cache_key(&report, viewer, cx.settings)?;
+    report.report_key = cache_key(&report, viewer, cx)?;
     Ok(report)
 }
 
@@ -833,9 +844,10 @@ pub async fn find_cached(
     Ok(hit.and_then(|s| serde_json::from_str(&s).ok()))
 }
 
-/// `Report.cache(report)`: an hour, a minute after an exception.
+/// `Report.cache(report)`: an hour, a minute after an exception, never
+/// after a timeout.
 pub async fn cache(conn: &mut PgConnection, cx: &Cx<'_>, report: &Report) -> Result<(), AppError> {
-    if report.include_related_items {
+    if report.include_related_items || report.error == Some("timeout") {
         return Ok(());
     }
     let seconds = if report.error == Some("exception") {

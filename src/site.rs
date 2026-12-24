@@ -17,6 +17,7 @@ use crate::config::Config;
 use crate::guardian::Guardian;
 use crate::i18n::I18n;
 use crate::site_settings::{Definitions, SettingError, SiteSettings};
+use crate::tags::tagging::{TOP_TAG_DESCRIPTION_LENGTH, TopTagRow};
 use crate::tags::visible_tag_ids_subquery;
 use crate::url::UrlError;
 
@@ -353,6 +354,15 @@ impl Site<'_> {
             "uncategorized_category_id".into(),
             json!(self.setting("uncategorized_category_id")?),
         );
+        let default_locale = self.setting("default_locale")?.to_s();
+        out.insert(
+            "uncategorized_category_default_name".into(),
+            json!(
+                self.i18n
+                    .locale(&default_locale)
+                    .t("uncategorized_category_name")
+            ),
+        );
         out.insert("user_field_max_length".into(), json!(USER_FIELD_MAX_LENGTH));
         let used_flag_ids = self.used_flag_ids().await?;
         out.insert(
@@ -618,12 +628,12 @@ impl Site<'_> {
 
     /// `Categories::TypeRegistry.list(only_visible: true, guardian:)`
     async fn category_types(&mut self) -> Result<Value, SiteError> {
-        self.with_category_types(async |r, conn, guardian| r.list(conn, guardian).await)
+        self.with_category_types(async |r, conn, guardian| r.summaries(conn, guardian).await)
             .await
     }
 
     /// SiteCategorySerializer#category_types: each category's matching
-    /// types when enable_simplified_category_creation is on.
+    /// types.
     /// The documentation plugin's BasicCategorySerializer keys.
     async fn fill_documentation(&mut self, categories: &mut [Value]) -> Result<(), SiteError> {
         let urls = crate::plugins::documentation::UrlCx::new(self.config, self.settings)?;
@@ -633,9 +643,6 @@ impl Site<'_> {
     }
 
     async fn fill_category_types(&mut self, categories: &mut [Value]) -> Result<(), SiteError> {
-        if !self.truthy("enable_simplified_category_creation")? {
-            return Ok(());
-        }
         let ids: Vec<i32> = categories
             .iter()
             .filter_map(|c| c["id"].as_i64())
@@ -888,8 +895,10 @@ impl Site<'_> {
         }
 
         let limit = self.setting("max_tags_in_filter_list")?.to_i() + 1;
-        let rows: Vec<(i32, String, Option<String>)> = sqlx::query_as(&format!(
-            "SELECT tags.id, tags.name, tags.slug \
+        let rows: Vec<TopTagRow> = sqlx::query_as(&format!(
+            "SELECT tags.id, tags.name, tags.slug, \
+             LEFT(tags.description, {TOP_TAG_DESCRIPTION_LENGTH}) AS description, \
+             tags.{count} AS count \
              FROM category_tag_stats stats \
              JOIN tags ON stats.tag_id = tags.id AND stats.topic_count > 0 \
              WHERE stats.category_id = ANY($1) AND tags.target_tag_id IS NULL \
@@ -898,20 +907,13 @@ impl Site<'_> {
              ORDER BY SUM(stats.topic_count) DESC, tags.name ASC \
              LIMIT $2",
             visible = visible_tag_ids_subquery(&self.guardian, self.settings)?,
+            count = self.guardian.tag_count_column(self.settings)?,
         ))
         .bind(&category_ids)
         .bind(limit)
         .fetch_all(&mut *self.conn)
         .await?;
-        Ok(rows
-            .into_iter()
-            .map(|(id, name, slug)| {
-                let slug = slug
-                    .filter(|s| !s.is_empty())
-                    .unwrap_or_else(|| format!("{id}-tag"));
-                json!({"id": id, "name": name, "slug": slug})
-            })
-            .collect())
+        Ok(rows.into_iter().map(TopTagRow::into_json).collect())
     }
 
     /// The first five top tags through SidebarTagSerializer, in top-tag

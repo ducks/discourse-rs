@@ -380,7 +380,8 @@ pub async fn confirm_session(
     }
     let present = |key: &str| params::string(&p, key).filter(|v| !v.trim().is_empty());
     let password = present("password");
-    let email_code = present("email_code");
+    // The code is posted as login_code since Discourse 4da9aa0a50d.
+    let email_code = present("login_code");
     let credential = p.get("publicKeyCredential").is_some_and(|v| match v {
         Value::String(s) => !s.trim().is_empty(),
         Value::Null => false,

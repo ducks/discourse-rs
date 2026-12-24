@@ -137,8 +137,9 @@ impl<'a> Embed<'a> {
         })
     }
 
-    /// `raw`: once begun it is kept, what was filled standing when it
-    /// raised.
+    /// `raw`: kept once it completes, without the engine's own
+    /// `layout_class` and `link` (Discourse daff8399657); dropped when it
+    /// raises, so the next call fills it again.
     pub(super) async fn raw<F: Fetch>(
         &mut self,
         fetch: &mut F,
@@ -147,16 +148,18 @@ impl<'a> Embed<'a> {
             return Ok(raw.clone());
         }
         self.raw = Some(Map::new());
-        let result = self.fill_raw(fetch).await;
-        match result {
-            Ok(()) => Ok(self.raw.clone().unwrap()),
-            Err(e) => Err(e),
+        match self.fill_raw(fetch).await {
+            Ok(()) => {
+                let raw = self.raw.as_mut().unwrap();
+                raw.remove("layout_class");
+                raw.remove("link");
+                Ok(raw.clone())
+            }
+            Err(e) => {
+                self.raw = None;
+                Err(e)
+            }
         }
-    }
-
-    /// The partly filled `raw` after it raised.
-    pub(super) fn raw_so_far(&self) -> Map<String, Value> {
-        self.raw.clone().unwrap_or_default()
     }
 
     async fn fill_raw<F: Fetch>(&mut self, fetch: &mut F) -> Result<(), Fail> {
@@ -174,7 +177,14 @@ impl<'a> Embed<'a> {
         let skip = oembed.data.get("type").and_then(Value::as_str) == Some("rich");
         set_from(self.raw.as_mut().unwrap(), &oembed, skip)?;
         let page = self.page(fetch).await?;
-        let json_ld = std::mem::replace(&mut page.json_ld, Ok(Map::new()));
+        // get_json_ld is memoized: a raw filled again (after it raised)
+        // reads the same data, and raises on it again.
+        let json_ld = match &page.json_ld {
+            Ok(data) => Ok(data.clone()),
+            Err(Fail::Raised(m)) => Err(Fail::Raised(m.clone())),
+            Err(Fail::Web(m)) => Err(Fail::Web(m.clone())),
+            Err(Fail::App(_)) => std::mem::replace(&mut page.json_ld, Ok(Map::new())),
+        };
         let favicon = page.favicon.clone();
         let description = page.description.clone();
         let section_title = page.section_title.clone();

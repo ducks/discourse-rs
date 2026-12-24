@@ -250,7 +250,7 @@ async fn an_emailed_code_for_a_second_factor_user_goes_through_the_second_factor
         .post(
             "/u/confirm-session.json",
             &[
-                ("email_code", &code),
+                ("login_code", &code),
                 ("origin", "/u/user1/preferences/security"),
             ],
         )
@@ -326,7 +326,7 @@ async fn the_code_step_keeps_only_a_local_origin() {
         let confirm = browser
             .post(
                 "/u/confirm-session.json",
-                &[("email_code", &code), ("origin", origin)],
+                &[("login_code", &code), ("origin", origin)],
             )
             .await;
         let nonce = confirm.json()["second_factor_challenge_nonce"]
@@ -362,7 +362,7 @@ async fn an_email_code_needs_local_logins_by_email_and_a_browser_session() {
         .await;
     assert_eq!(refused.status, StatusCode::NOT_FOUND, "{}", refused.body);
     let refused = browser
-        .post("/u/confirm-session.json", &[("email_code", "123456")])
+        .post("/u/confirm-session.json", &[("login_code", "123456")])
         .await;
     assert_eq!(refused.status, StatusCode::NOT_FOUND, "{}", refused.body);
 

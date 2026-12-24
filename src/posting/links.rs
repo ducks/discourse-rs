@@ -455,9 +455,10 @@ pub async fn extract_from(
         } else if on_site
             && let path = parsed.path.strip_prefix(bp).unwrap_or(parsed.path)
             // Admin routes sit behind StaffConstraint, which recognize_path
-            // (no current user) never satisfies: an ordinary link.
-            && path != "/admin"
-            && !path.starts_with("/admin/")
+            // (no current user) never satisfies: an ordinary link. Not
+            // '/admin' itself since Discourse 04ee4fa3b1b: dashboard#show
+            // is routed for HTML without the constraint.
+            && (path == "/admin/" || !path.starts_with("/admin/"))
         {
             if parsed
                 .query
@@ -479,6 +480,8 @@ pub async fn extract_from(
                 if target.as_ref().is_some_and(|t| t.id == post.topic_id) {
                     continue;
                 }
+            } else if path == "/admin" || path == "/admin/" {
+                // dashboard#show: internal, no topic.
             } else if path.starts_with("/plugins/") {
                 // A plugin's public files are static, not routes:
                 // recognize_path raises unless a permalink claims the path.

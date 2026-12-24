@@ -11,8 +11,29 @@ use serde_json::{Map, Value, json};
 use sqlx::PgConnection;
 
 use crate::admin::site_settings::{self as admin_site_settings, Context};
+use crate::categories::serializer::{CREATE_POST, EVERYONE, FULL};
 use crate::guardian::Guardian;
 use crate::{AppError, Unsupported};
+
+/// Documentation's `general_category_settings` permissions default
+/// (Discourse aaa6111164a): everyone replies, staff create topics.
+fn documentation_permissions() -> Value {
+    json!({
+        EVERYONE.to_string(): CREATE_POST,
+        crate::current_user::STAFF.to_string(): FULL,
+    })
+}
+
+/// `Categories::TypeRegistry.default_permissions(type_ids)`: the first of
+/// the types with a permissions default, Documentation the only one.
+pub(crate) fn default_permissions<'a>(
+    type_ids: impl IntoIterator<Item = &'a str>,
+) -> Option<Value> {
+    type_ids
+        .into_iter()
+        .any(|t| t == "documentation")
+        .then(documentation_permissions)
+}
 
 /// A registered type.
 #[derive(Clone, Copy, PartialEq)]
@@ -69,7 +90,8 @@ struct SiteTextConfig {
 
 #[derive(Default)]
 pub(crate) struct Schema {
-    general: Vec<(&'static str, Value)>,
+    /// key, default and type
+    general: Vec<(&'static str, Value, &'static str)>,
     pub(crate) site_settings: Vec<SiteSettingConfig>,
     pub(crate) category_settings: Vec<FieldConfig>,
     pub(crate) category_custom_fields: Vec<FieldConfig>,
@@ -180,9 +202,9 @@ impl Registry<'_> {
     ) -> Result<Option<Schema>, AppError> {
         let general = |name: String, emoji: &str| {
             vec![
-                ("name", json!(name)),
-                ("style_type", json!("emoji")),
-                ("emoji", json!(emoji)),
+                ("name", json!(name), "string"),
+                ("style_type", json!("emoji"), "string"),
+                ("emoji", json!(emoji), "string"),
             ]
         };
         let choice = |key: &str, value: Value| json!({ "name": self.t(key), "value": value });
@@ -388,6 +410,7 @@ impl Registry<'_> {
                 }
             }
             Type::Documentation => Schema {
+                general: vec![("permissions", documentation_permissions(), "json")],
                 category_settings: vec![
                     FieldConfig {
                         show_on_create: Some(false),
@@ -433,9 +456,9 @@ impl Registry<'_> {
         let general: Vec<Value> = schema
             .general
             .into_iter()
-            .map(|(key, default)| {
+            .map(|(key, default, type_name)| {
                 json!({
-                    "key": key, "default": default, "type": "string", "required": null,
+                    "key": key, "default": default, "type": type_name, "required": null,
                     "show_on_create": true, "show_on_edit": true,
                 })
             })
@@ -539,12 +562,25 @@ impl Registry<'_> {
         Ok(overridden.unwrap_or_else(|| self.t(key)))
     }
 
-    /// `metadata(guardian:)`
+    /// `metadata(guardian:)`: the summary with the resolved configuration
+    /// schema.
     async fn metadata(
         &self,
         conn: &mut PgConnection,
         t: Type,
         guardian: Option<&Guardian>,
+    ) -> Result<Value, AppError> {
+        self.describe(conn, t, guardian, true).await
+    }
+
+    /// `summary(guardian:)` (Discourse b6a6fbfa3a9), or with `schema` the
+    /// metadata.
+    async fn describe(
+        &self,
+        conn: &mut PgConnection,
+        t: Type,
+        guardian: Option<&Guardian>,
+        schema: bool,
     ) -> Result<Value, AppError> {
         let id = Self::id(t);
         let name = self
@@ -579,10 +615,12 @@ impl Registry<'_> {
         let visible = self.visible(t)?;
         out.insert("available".into(), json!(visible));
         out.insert("visible".into(), json!(visible));
-        out.insert(
-            "configuration_schema".into(),
-            self.resolved_schema(conn, t).await?,
-        );
+        if schema {
+            out.insert(
+                "configuration_schema".into(),
+                self.resolved_schema(conn, t).await?,
+            );
+        }
         if let Some((plugin, enabled)) = self.plugin(t)? {
             out.insert("required_plugin".into(), json!(plugin));
             // available_for?: a disabled plugin is for admins to enable.
@@ -600,6 +638,22 @@ impl Registry<'_> {
             }
         }
         Ok(Value::Object(out))
+    }
+
+    /// `Categories::TypeRegistry.summaries(only_visible: true, guardian:)`:
+    /// what site.json lists, without the configuration schemas.
+    pub async fn summaries(
+        &self,
+        conn: &mut PgConnection,
+        guardian: &Guardian,
+    ) -> Result<Value, AppError> {
+        let mut out = Vec::new();
+        for t in TYPES {
+            if self.visible(t)? {
+                out.push(self.describe(conn, t, Some(guardian), false).await?);
+            }
+        }
+        Ok(Value::Array(out))
     }
 
     /// `Categories::TypeRegistry.list(only_visible: true, guardian:)`

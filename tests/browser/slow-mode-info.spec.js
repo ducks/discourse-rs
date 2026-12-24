@@ -25,7 +25,7 @@ function seconds(id) {
 }
 
 function notice(duration) {
-  return new RegExp(`^\\s*Please wait ${duration} between your posts in this topic\\s*$`);
+  return new RegExp(`^\\s*Slow mode: one post every ${duration}\\s*$`);
 }
 
 test("slow mode's notice for staff, a member and a visitor; the trash can turns it off", async ({
@@ -79,7 +79,7 @@ test("slow mode's notice for staff, a member and a visitor; the trash can turns 
   await expect(page.locator("#topic .topic-timer-info")).toHaveCount(1);
 });
 
-test("the notice reads moment's duration, stands before the timer's and is not drawn for a closed topic", async ({
+test("the notice reads the interval, stands before the timer's and is not drawn for a closed topic", async ({
   page,
   context,
   session,
@@ -87,15 +87,21 @@ test("the notice reads moment's duration, stands before the timer's and is not d
   const t = await setup(session, context);
   await page.goto(t.url);
   await page.evaluate(() => window.Discourse.timeShortcutPicker.load());
-  for (const s of [30, 60, 2700, 14400, 86400]) {
+  // intervalTextFromSeconds: whole minutes or hours in words, else
+  // durationTextFromSeconds (moment's humanize).
+  for (const [s, duration] of [
+    [30, await page.evaluate(() => window.moment.duration(30, "seconds").humanize())],
+    [60, "minute"],
+    [2700, "45 minutes"],
+    [14400, "4 hours"],
+    [86400, "24 hours"],
+  ]) {
     sql(`UPDATE topics SET slow_mode_seconds = ${s} WHERE id = :'p1'`, t.id);
-    // durationTextFromSeconds
-    const duration = await page.evaluate((n) => window.moment.duration(n, "seconds").humanize(), s);
     await page.reload();
     await expect(page.locator(NOTICE)).toHaveText(notice(duration));
     await page.evaluate(() => window.Discourse.timeShortcutPicker.load());
   }
-  await expect(page.locator(NOTICE)).toHaveText(notice("a day"));
+  await expect(page.locator(NOTICE)).toHaveText(notice("24 hours"));
 
   // With a timer: both notices, slow mode's first, each with its buttons.
   await api(context, "POST", `/t/${t.id}/timer`, { time: "24", status_type: "close" });
