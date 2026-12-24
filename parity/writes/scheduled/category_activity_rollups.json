@@ -2,24 +2,15 @@
   "name": "category_activity_rollups",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T17:51:49.419892",
-  "transaction_started_at": "2026-12-16T17:51:48.522876",
+  "started_at": "2026-12-23T20:51:23.124248",
+  "transaction_started_at": "2026-12-23T20:51:22.249055",
   "responses": [],
   "changes": {
     "category_activity_daily_rollups": {
       "inserted": [
         {
           "id": 6,
-          "date": "2026-12-16",
-          "posts": 1,
-          "topics": 1,
-          "page_views": 10,
-          "category_id": 34,
-          "likely_crawler_page_views": 0
-        },
-        {
-          "id": 7,
-          "date": "2026-12-15",
+          "date": "2026-12-22",
           "posts": 4,
           "topics": 1,
           "page_views": 7,
@@ -27,17 +18,8 @@
           "likely_crawler_page_views": 0
         },
         {
-          "id": 8,
-          "date": "2026-12-16",
-          "posts": 3,
-          "topics": 2,
-          "page_views": 0,
-          "category_id": 4,
-          "likely_crawler_page_views": 0
-        },
-        {
-          "id": 9,
-          "date": "2026-12-15",
+          "id": 7,
+          "date": "2026-12-22",
           "posts": 1,
           "topics": 1,
           "page_views": 0,
@@ -45,19 +27,37 @@
           "likely_crawler_page_views": 0
         },
         {
-          "id": 10,
-          "date": "2026-12-16",
+          "id": 8,
+          "date": "2026-12-23",
           "posts": 1,
           "topics": 1,
           "page_views": 0,
           "category_id": 2,
+          "likely_crawler_page_views": 0
+        },
+        {
+          "id": 9,
+          "date": "2026-12-23",
+          "posts": 3,
+          "topics": 2,
+          "page_views": 0,
+          "category_id": 4,
+          "likely_crawler_page_views": 0
+        },
+        {
+          "id": 10,
+          "date": "2026-12-23",
+          "posts": 1,
+          "topics": 1,
+          "page_views": 10,
+          "category_id": 34,
           "likely_crawler_page_views": 0
         }
       ],
       "deleted": [
         {
           "id": 4,
-          "date": "2026-12-14",
+          "date": "2026-12-21",
           "posts": 9,
           "topics": 9,
           "page_views": 9,
@@ -66,7 +66,7 @@
         },
         {
           "id": 5,
-          "date": "2026-12-15",
+          "date": "2026-12-22",
           "posts": 1,
           "topics": 1,
           "page_views": 1,
@@ -98,7 +98,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "73d83c6e2f4ae29b85ef1ef61fa6991154a4b3d1b2a3e54a22aa20fa98f92889",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

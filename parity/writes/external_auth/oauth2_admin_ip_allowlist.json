@@ -15,14 +15,14 @@
       "path": "/session/current.json"
     }
   ],
-  "started_at": "2026-12-16T16:45:02.802932",
-  "transaction_started_at": "2026-12-16T16:45:02.105638",
+  "started_at": "2026-12-23T19:28:54.192245",
+  "transaction_started_at": "2026-12-23T19:28:53.154096",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to http://fixtures.localhost:8099/authorize?client_id=basic-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&amp;response_type=code&amp;scope=read&amp;state=179b2e3b808c36e60596749360c1d9cc8eabf11a32b9aa6e...",
+      "body": "Redirecting to http://fixtures.localhost:8099/authorize?client_id=basic-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&amp;response_type=code&amp;scope=read&amp;state=e6789b8a101b8823864659766f8101f38492d40343f51cab...",
       "headers": {
-        "Location": "/authorize?client_id=basic-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&response_type=code&scope=read&state=179b2e3b808c36e60596749360c1d9cc8eabf11a32b9aa6e"
+        "Location": "/authorize?client_id=basic-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Foauth2_basic%2Fcallback&response_type=code&scope=read&state=e6789b8a101b8823864659766f8101f38492d40343f51cab"
       }
     },
     {
@@ -50,9 +50,9 @@
           },
           "extra": {},
           "user_id": 1,
-          "last_used": "2026-12-16T16:45:02.870362",
-          "created_at": "2026-12-16T16:45:02.871629",
-          "updated_at": "2026-12-16T16:45:02.871629",
+          "last_used": "2026-12-23T19:28:54.285971",
+          "created_at": "2026-12-23T19:28:54.286696",
+          "updated_at": "2026-12-23T19:28:54.286696",
           "credentials": {
             "token": "access-9",
             "expires": false
@@ -111,7 +111,7 @@
   ],
   "recorded_from": {
     "case": "bdd5cd977287935171dfdcbeab59da626f07b0cdbcafffe27f00e2f385515be8",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

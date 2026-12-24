@@ -1229,6 +1229,15 @@ async fn member_json(
     Ok(Value::Object(out))
 }
 
+/// `GroupHistory.actions`, from 1.
+const GROUP_HISTORY_ACTIONS: [&str; 5] = [
+    "change_group_setting",
+    "add_user_to_group",
+    "remove_user_from_group",
+    "make_user_group_owner",
+    "remove_user_as_group_owner",
+];
+
 /// GET /groups/:name/logs(.json) (groups#histories)
 pub async fn histories(
     State(state): State<AppState>,
@@ -1259,14 +1268,10 @@ pub async fn histories(
     if let Some(Value::Object(filters)) = p.get("filters") {
         let f = |k: &str| params::string(filters, k).filter(|v| !v.trim().is_empty());
         if let Some(action) = f("action") {
-            let id = match action.as_str() {
-                "change_group_setting" => Some(1),
-                "add_user_to_group" => Some(2),
-                "remove_user_from_group" => Some(3),
-                "make_user_group_owner" => Some(4),
-                "remove_user_as_group_owner" => Some(5),
-                _ => None,
-            };
+            let id = GROUP_HISTORY_ACTIONS
+                .iter()
+                .position(|a| *a == action)
+                .map(|i| i + 1);
             wheres.push(match id {
                 Some(id) => format!("h.action = {id}"),
                 None => "h.action IS NULL".into(),
@@ -1278,11 +1283,30 @@ pub async fn histories(
                 crate::user_search::quote(&subject)
             ));
         }
+        // subject_contains, start_date and end_date (Discourse 1d6c2750fe0).
+        if let Some(term) = f("subject_contains") {
+            wheres.push(format!(
+                "h.subject ILIKE {}",
+                crate::user_search::quote(&format!("%{}%", crate::ruby::sanitize_sql_like(&term)))
+            ));
+        }
+        for (key, op) in [("start_date", ">="), ("end_date", "<")] {
+            if let Some(value) = f(key) {
+                // Time.iso8601, an ArgumentError the parameter's refusal.
+                let Ok(at) = chrono::DateTime::parse_from_rfc3339(&value) else {
+                    return Ok(super::search::invalid_parameters(&state, key));
+                };
+                wheres.push(format!(
+                    "h.created_at {op} '{}'",
+                    at.with_timezone(&chrono::Utc).naive_utc()
+                ));
+            }
+        }
         for key in ["acting_user", "target_user"] {
             if let Some(username) = f(key) {
                 wheres.push(format!(
                     "h.{key}_id IN (SELECT id FROM users WHERE username_lower = {})",
-                    crate::user_search::quote(&username)
+                    crate::user_search::quote(&crate::avatar::normalize_username(&username))
                 ));
             }
         }
@@ -1298,7 +1322,7 @@ pub async fn histories(
     );
     let rows: Vec<Row> = sqlx::query_as(&format!(
         "SELECT h.acting_user_id, h.target_user_id, h.action, h.subject, h.prev_value, h.new_value, h.created_at \
-         FROM group_histories h WHERE {} ORDER BY h.created_at DESC LIMIT {page_size} OFFSET {}",
+         FROM group_histories h WHERE {} ORDER BY h.created_at DESC, h.id DESC LIMIT {page_size} OFFSET {}",
         wheres.join(" AND "),
         offset * page_size
     ))
@@ -1311,13 +1335,12 @@ pub async fn histories(
     let can_admin = crate::groups::can_admin_group(&guardian, &settings, &group, membership)?;
     let mut logs = Vec::new();
     for (acting, target, action, subject, prev, new, created_at) in &rows {
-        let action = match action {
-            1 => "change_group_setting",
-            2 => "add_user_to_group",
-            3 => "remove_user_from_group",
-            4 => "make_user_group_owner",
-            5 => "remove_user_as_group_owner",
-            _ => return Err(Unsupported("unknown group history actions").into()),
+        let Some(action) = usize::try_from(*action)
+            .ok()
+            .and_then(|a| a.checked_sub(1))
+            .and_then(|i| GROUP_HISTORY_ACTIONS.get(i))
+        else {
+            return Err(Unsupported("unknown group history actions").into());
         };
         // redact_email_setting_value
         let redact = |v: &Option<String>| -> Value {
@@ -1362,7 +1385,11 @@ pub async fn histories(
         }));
     }
     let all_loaded = (rows.len() as i64) < page_size;
-    Ok(Json(json!({"logs": logs, "all_loaded": all_loaded})).into_response())
+    // GroupHistory.actions.keys (Discourse 1d6c2750fe0).
+    Ok(
+        Json(json!({"actions": GROUP_HISTORY_ACTIONS, "logs": logs, "all_loaded": all_loaded}))
+            .into_response(),
+    )
 }
 
 /// GET /groups/:name/mentionable(.json)

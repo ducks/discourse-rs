@@ -2,32 +2,32 @@
   "name": "notification_schedules_extend_previous",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T17:53:21.939196",
-  "transaction_started_at": "2026-12-16T17:53:21.220627",
+  "started_at": "2026-12-23T20:53:11.666743",
+  "transaction_started_at": "2026-12-23T20:53:10.706302",
   "responses": [],
   "changes": {
     "do_not_disturb_timings": {
       "inserted": [
         {
           "id": 2,
-          "ends_at": "2026-12-17T07:59:00",
+          "ends_at": "2026-12-24T07:59:00",
           "user_id": 3,
           "scheduled": true,
-          "starts_at": "2026-12-16T17:00:00"
+          "starts_at": "2026-12-23T17:00:00"
         },
         {
           "id": 3,
-          "ends_at": "2026-12-18T07:59:00",
+          "ends_at": "2026-12-25T07:59:00",
           "user_id": 3,
           "scheduled": true,
-          "starts_at": "2026-12-17T17:00:00"
+          "starts_at": "2026-12-24T17:00:00"
         },
         {
           "id": 4,
-          "ends_at": "2026-12-18T23:59:59.999999",
+          "ends_at": "2026-12-25T23:59:59.999999",
           "user_id": 3,
           "scheduled": true,
-          "starts_at": "2026-12-18T17:00:00"
+          "starts_at": "2026-12-25T17:00:00"
         }
       ],
       "deleted": [],
@@ -35,17 +35,17 @@
         {
           "before": {
             "id": 1,
-            "ends_at": "2026-12-15T23:59:59.999999",
+            "ends_at": "2026-12-22T23:59:59.999999",
             "user_id": 3,
             "scheduled": true,
-            "starts_at": "2026-12-15T17:53:21.220627"
+            "starts_at": "2026-12-22T20:53:10.706302"
           },
           "after": {
             "id": 1,
-            "ends_at": "2026-12-16T07:59:00",
+            "ends_at": "2026-12-23T07:59:00",
             "user_id": 3,
             "scheduled": true,
-            "starts_at": "2026-12-15T17:53:21.220627"
+            "starts_at": "2026-12-22T20:53:10.706302"
           }
         }
       ]
@@ -68,7 +68,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "2d61f272442c30036bc321b97ecdd2fdcd765957123fb7b8bf83e47eaa02c585",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

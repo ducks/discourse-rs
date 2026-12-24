@@ -22,19 +22,19 @@
       "params": {
         "invite_key": "Fixture900",
         "email": "newbie@example.com",
-        "code": "000000",
+        "login_code": "000000",
         "username": "newbie"
       }
     }
   ],
-  "started_at": "2026-12-16T16:54:22.918092",
-  "transaction_started_at": "2026-12-16T16:54:22.184433",
+  "started_at": "2026-12-23T22:35:59.996613",
+  "transaction_started_at": "2026-12-23T22:35:59.083404",
   "responses": [
     {
       "status": 200,
       "body": {
-        "value": "079c5d2c8a989f37cd4a02efb490b5ad",
-        "challenge": "5fcae83d194f0a0d33fd92935f7a2b7a",
+        "value": "01e211d96b9dba839f2285cb183dc23e",
+        "challenge": "a108ce7d685aeea1f5efc637b5ada653",
         "expires_in": 3600
       }
     },
@@ -59,10 +59,10 @@
           "email": "newbie@example.com",
           "purpose": 0,
           "attempts": 1,
-          "code_hash": "eb228b8b6a12daeb64629842006c5c4873c6cf8cf989f9683d0d5de8240b0cb8",
-          "created_at": "2026-12-16T16:54:23.073699",
-          "expires_at": "2026-12-16T17:04:23.072891",
-          "updated_at": "2026-12-16T16:54:23.073699",
+          "code_hash": "37c774be023a66ba6e37ae2ccb74a57d54ec00ff2bf45a82b9b9547519749cbb",
+          "created_at": "2026-12-23T22:36:00.029064",
+          "expires_at": "2026-12-23T22:46:00.028789",
+          "updated_at": "2026-12-23T22:36:00.029064",
           "consumed_at": null
         }
       ],
@@ -75,7 +75,7 @@
       "send_email_login_code",
       {
         "to_address": "newbie@example.com",
-        "code": "252764"
+        "code": "436948"
       }
     ]
   ],
@@ -91,8 +91,8 @@
     "INSERT INTO group_users (group_id, user_id, owner, created_at, updated_at) VALUES (9001, 3, TRUE, now() - interval '20 days', now() - interval '20 days')"
   ],
   "recorded_from": {
-    "case": "da5ec3e8a8ed761b601d6be9761a3a6435553893ebf6590b30f9dcf1cb6250e4",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "case": "883c09f3096f3604422ce2d580296d3215f713a89d2f84f59eacb145d93c1344",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

@@ -7,8 +7,8 @@
       "path": "/admin/users/5/activate.json"
     }
   ],
-  "started_at": "2026-12-16T16:48:54.02633",
-  "transaction_started_at": "2026-12-16T16:48:53.043314",
+  "started_at": "2026-12-23T19:32:36.523016",
+  "transaction_started_at": "2026-12-23T19:32:35.267078",
   "responses": [
     {
       "status": 200,
@@ -27,9 +27,9 @@
           "expired": true,
           "user_id": 5,
           "confirmed": false,
-          "created_at": "2026-12-16T16:48:54.098692",
-          "token_hash": "b690d14a65e99bba9c53de426dee692ae26671cced5e41fb555036d0d46c69a6",
-          "updated_at": "2026-12-16T16:48:54.098692"
+          "created_at": "2026-12-23T19:32:36.632131",
+          "token_hash": "11c8a6e34158448d500607acf832560c62902eafa06137fd51423329ab8efdd5",
+          "updated_at": "2026-12-23T19:32:36.632131"
         },
         {
           "id": 14,
@@ -38,9 +38,9 @@
           "expired": false,
           "user_id": 5,
           "confirmed": true,
-          "created_at": "2026-12-16T16:48:54.102747",
-          "token_hash": "9dd2805c58ee28cb9b5572a1b737c1b8c21482d984f8d4dbaa259bfdf82c4903",
-          "updated_at": "2026-12-16T16:48:54.109999"
+          "created_at": "2026-12-23T19:32:36.636963",
+          "token_hash": "268cec1a413d4bfcf9d4bfef75edc7f9d46ad7ca315304f8d0cd62d8e97d72c2",
+          "updated_at": "2026-12-23T19:32:36.648612"
         }
       ],
       "deleted": [],
@@ -79,9 +79,9 @@
           "subject": null,
           "group_id": 9001,
           "new_value": null,
-          "created_at": "2026-12-16T16:48:54.147156",
+          "created_at": "2026-12-23T19:32:36.680074",
           "prev_value": null,
-          "updated_at": "2026-12-16T16:48:54.147156",
+          "updated_at": "2026-12-23T19:32:36.680074",
           "acting_user_id": -1,
           "target_user_id": 5
         }
@@ -96,9 +96,9 @@
           "owner": false,
           "user_id": 5,
           "group_id": 9001,
-          "created_at": "2026-12-16T16:48:53.043314",
-          "updated_at": "2026-12-16T16:48:53.043314",
-          "first_unread_pm_at": "2026-12-16T16:48:53.043314",
+          "created_at": "2026-12-23T19:32:35.267078",
+          "updated_at": "2026-12-23T19:32:35.267078",
+          "first_unread_pm_at": "2026-12-23T19:32:35.267078",
           "notification_level": 3
         }
       ],
@@ -231,29 +231,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Ve82YRNflFGoG9+87DcJ4/KAOME=",
-            "created_at": "2026-12-16T16:48:53.448294",
-            "rotated_at": "2026-12-16T16:48:53.447306",
-            "updated_at": "2026-12-16T16:48:53.448294",
+            "auth_token": "DgxFZ7l2Lp+6N8pYHt207iiDoRs=",
+            "created_at": "2026-12-23T19:32:35.715074",
+            "rotated_at": "2026-12-23T19:32:35.714469",
+            "updated_at": "2026-12-23T19:32:35.715074",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Ve82YRNflFGoG9+87DcJ4/KAOME=",
+            "prev_auth_token": "DgxFZ7l2Lp+6N8pYHt207iiDoRs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:48:54.085422",
+            "seen_at": "2026-12-23T19:32:36.613571",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Ve82YRNflFGoG9+87DcJ4/KAOME=",
-            "created_at": "2026-12-16T16:48:53.448294",
-            "rotated_at": "2026-12-16T16:48:53.447306",
-            "updated_at": "2026-12-16T16:48:53.448294",
+            "auth_token": "DgxFZ7l2Lp+6N8pYHt207iiDoRs=",
+            "created_at": "2026-12-23T19:32:35.715074",
+            "rotated_at": "2026-12-23T19:32:35.714469",
+            "updated_at": "2026-12-23T19:32:35.715074",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Ve82YRNflFGoG9+87DcJ4/KAOME=",
+            "prev_auth_token": "DgxFZ7l2Lp+6N8pYHt207iiDoRs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -264,7 +264,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 43,
           "context": null,
@@ -274,10 +274,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": false,
-          "created_at": "2026-12-16T16:48:54.161428",
+          "created_at": "2026-12-23T19:32:36.695149",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T16:48:54.161428",
+          "updated_at": "2026-12-23T19:32:36.695149",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -350,7 +350,7 @@
             "created_at": "2026-11-03T05:08:00.934987",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-12-16T16:48:54.117904",
+            "updated_at": "2026-12-23T19:32:36.656573",
             "approved_at": null,
             "trust_level": 4,
             "last_seen_at": null,
@@ -385,7 +385,7 @@
     "email_tokens": 13,
     "group_histories": 1,
     "group_users": 37,
-    "user_histories": 67
+    "user_histories": 66
   },
   "setup": [
     "INSERT INTO groups (id, name, automatic_membership_email_domains, title, user_count, created_at, updated_at) VALUES (9001, 'domains', 'example.com', 'Domain', 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
@@ -393,7 +393,7 @@
   ],
   "recorded_from": {
     "case": "cceacfc399a0649139d4fc4f81d9790d23976d89e78a467c15f4f1b9ff782d56",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

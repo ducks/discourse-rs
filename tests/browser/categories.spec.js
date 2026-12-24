@@ -323,7 +323,7 @@ test("the category editor's description modes", async ({ page, context }) => {
   await form.locator("input[name=description_mode][value=topic]").check();
   await expect(textarea).toBeHidden();
   await expect(form.locator(".category-description-mode.--topic .form-kit__alert-message")).toHaveText(
-    "After creating this category, you'll be taken to the About topic to write your description."
+    "After you create the category, a new pinned “About this category” topic opens for you to edit. The first paragraph becomes the category’s short description. Use the rest for detailed guidelines, images, or other topic features."
   );
   await form.locator("input[name=description_mode][value=simple]").check();
   const name = label("Simple");

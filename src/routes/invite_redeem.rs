@@ -2097,7 +2097,8 @@ pub async fn verify_login_code(
         .unwrap_or_default()
         .trim()
         .to_lowercase();
-    let code = string("code").unwrap_or_default().trim().to_string();
+    // login_code since Discourse 4da9aa0a50d (kept out of the logs).
+    let code = string("login_code").unwrap_or_default().trim().to_string();
     // EmailLoginCode::Verify's contract
     static CODE: std::sync::LazyLock<regex::Regex> =
         std::sync::LazyLock::new(|| regex::Regex::new(r"^\d{6}$").unwrap());

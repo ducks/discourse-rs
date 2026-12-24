@@ -1,4 +1,5 @@
 {
+  "not_yet": "e7a19de216a (Discourse): discourse-solved's category settings moved from custom fields into discourse_solved_category_settings (enable_accepted_answers on every category, the support type's settings schema, shared issues, auto close); not ported",
   "user": "user2",
   "setup": [
     "INSERT INTO chat_channels (id, chatable_id, chatable_type, name, slug, description, emoji, created_at, updated_at, type, user_count, status) VALUES (3, 34, 'Category', 'Sub General', 'sub-general', 'Below general', 'wave', now() - interval '23 hours', now() - interval '23 hours', 'CategoryChannel', 1, 0), (4, 2, 'Category', 'Feedback :smile:', 'feedback', NULL, NULL, now() - interval '23 hours', now() - interval '23 hours', 'CategoryChannel', 0, 2)",

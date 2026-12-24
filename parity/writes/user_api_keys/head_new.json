@@ -7,8 +7,8 @@
       "path": "/user-api-key/new"
     }
   ],
-  "started_at": "2026-12-16T18:29:54.974444",
-  "transaction_started_at": "2026-12-16T18:29:54.197599",
+  "started_at": "2026-12-23T23:30:06.474405",
+  "transaction_started_at": "2026-12-23T23:30:05.430396",
   "responses": [
     {
       "status": 200,
@@ -16,8 +16,6 @@
       "headers": {
         "Auth-Api-Version": "4",
         "Auth-Api-Device-Code": "true",
-        "Pragma": "no-cache",
-        "Expires": "0",
         "Referrer-Policy": "same-origin"
       }
     }
@@ -28,13 +26,11 @@
   "keep_headers": [
     "Auth-Api-Version",
     "Auth-Api-Device-Code",
-    "Pragma",
-    "Expires",
     "Referrer-Policy"
   ],
   "recorded_from": {
-    "case": "7da0de92d47caea9664a1082614321b6588d9869b4437b90b69ddded5200ea15",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "case": "9f9443b9997c5cda4a750c97591e7d550549ecaf10c999882ecc1bd0d0854aba",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

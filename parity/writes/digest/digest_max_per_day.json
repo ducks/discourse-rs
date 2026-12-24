@@ -2,8 +2,8 @@
   "name": "digest_max_per_day",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T16:35:58.088223",
-  "transaction_started_at": "2026-12-16T16:35:57.44473",
+  "started_at": "2026-12-23T19:11:40.445463",
+  "transaction_started_at": "2026-12-23T19:11:34.952678",
   "responses": [],
   "changes": {
     "skipped_email_logs": {
@@ -12,10 +12,10 @@
           "id": 1,
           "post_id": null,
           "user_id": 2,
-          "created_at": "2026-12-16T16:35:58.098897",
+          "created_at": "2026-12-23T19:11:40.767243",
           "email_type": "digest",
           "to_address": "user0@example.com",
-          "updated_at": "2026-12-16T16:35:58.098897",
+          "updated_at": "2026-12-23T19:11:40.767243",
           "reason_type": 2,
           "custom_reason": null
         }
@@ -51,7 +51,7 @@
             "digest_attempted_at": null,
             "pending_posts_count": 0,
             "distinct_badge_count": 1,
-            "first_post_created_at": "2026-12-16T15:12:36.567345",
+            "first_post_created_at": "2026-12-23T17:19:55.584705",
             "reset_bounce_score_after": null
           },
           "after": {
@@ -74,10 +74,10 @@
             "post_edits_count": null,
             "posts_read_count": 3,
             "first_unread_pm_at": "2026-11-03T05:08:00.103863",
-            "digest_attempted_at": "2026-12-16T16:35:58.100732",
+            "digest_attempted_at": "2026-12-23T19:11:40.774395",
             "pending_posts_count": 0,
             "distinct_badge_count": 1,
-            "first_post_created_at": "2026-12-16T15:12:36.567345",
+            "first_post_created_at": "2026-12-23T17:19:55.584705",
             "reset_bounce_score_after": null
           }
         }
@@ -110,7 +110,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "11b7940a2157b397ba23859eb6aa9ee818b8118ff735bc5e641bc4c4b23ce275",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

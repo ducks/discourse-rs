@@ -7,8 +7,8 @@
       "path": "/admin/users/4/groups/9001.json"
     }
   ],
-  "started_at": "2026-12-16T16:49:00.439806",
-  "transaction_started_at": "2026-12-16T16:48:59.420467",
+  "started_at": "2026-12-23T19:32:42.520998",
+  "transaction_started_at": "2026-12-23T19:32:41.451422",
   "responses": [
     {
       "status": 200,
@@ -24,9 +24,9 @@
           "subject": null,
           "group_id": 9001,
           "new_value": null,
-          "created_at": "2026-12-16T16:49:00.505608",
+          "created_at": "2026-12-23T19:32:42.573561",
           "prev_value": null,
-          "updated_at": "2026-12-16T16:49:00.505608",
+          "updated_at": "2026-12-23T19:32:42.573561",
           "acting_user_id": 1,
           "target_user_id": 4
         }
@@ -44,7 +44,7 @@
           "group_id": 9001,
           "created_at": "2026-10-01T10:00:00",
           "updated_at": "2026-10-01T10:00:00",
-          "first_unread_pm_at": "2026-12-16T16:48:59.420467",
+          "first_unread_pm_at": "2026-12-23T19:32:41.451422",
           "notification_level": 3
         }
       ],
@@ -176,29 +176,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "WJy3g5zQUhtI+Ic5X2RQpMHZoec=",
-            "created_at": "2026-12-16T16:48:59.800904",
-            "rotated_at": "2026-12-16T16:48:59.799985",
-            "updated_at": "2026-12-16T16:48:59.800904",
+            "auth_token": "ycBUYJ+iS0ucb5eSVmnSv///Eb8=",
+            "created_at": "2026-12-23T19:32:41.884812",
+            "rotated_at": "2026-12-23T19:32:41.883947",
+            "updated_at": "2026-12-23T19:32:41.884812",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "WJy3g5zQUhtI+Ic5X2RQpMHZoec=",
+            "prev_auth_token": "ycBUYJ+iS0ucb5eSVmnSv///Eb8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:49:00.447282",
+            "seen_at": "2026-12-23T19:32:42.531188",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "WJy3g5zQUhtI+Ic5X2RQpMHZoec=",
-            "created_at": "2026-12-16T16:48:59.800904",
-            "rotated_at": "2026-12-16T16:48:59.799985",
-            "updated_at": "2026-12-16T16:48:59.800904",
+            "auth_token": "ycBUYJ+iS0ucb5eSVmnSv///Eb8=",
+            "created_at": "2026-12-23T19:32:41.884812",
+            "rotated_at": "2026-12-23T19:32:41.883947",
+            "updated_at": "2026-12-23T19:32:41.884812",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "WJy3g5zQUhtI+Ic5X2RQpMHZoec=",
+            "prev_auth_token": "ycBUYJ+iS0ucb5eSVmnSv///Eb8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -219,7 +219,7 @@
           "created_at": "2026-10-01T10:00:00",
           "updated_at": "2026-10-01T10:00:00",
           "muted_until": null,
-          "last_viewed_at": "2026-12-16T16:48:59.420467",
+          "last_viewed_at": "2026-12-23T19:32:41.451422",
           "chat_channel_id": 1,
           "notification_level": 1,
           "last_viewed_pins_at": null,
@@ -234,7 +234,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 23,
           "context": null,
@@ -244,10 +244,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-16T16:49:00.499526",
+          "created_at": "2026-12-23T19:32:42.568657",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T16:49:00.499526",
+          "updated_at": "2026-12-23T19:32:42.568657",
           "category_id": null,
           "custom_type": "chat_auto_remove_membership",
           "reviewable_id": null,
@@ -273,7 +273,7 @@
   ],
   "next_ids": {
     "group_histories": 1,
-    "user_histories": 67
+    "user_histories": 66
   },
   "setup": [
     "INSERT INTO groups (id, name, user_count, created_at, updated_at) VALUES (9001, 'staff_readers', 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
@@ -283,7 +283,7 @@
   ],
   "recorded_from": {
     "case": "0d2f826ebd3ac18689468c15d2a553bda23096024aaea07f1c018a091cdff8b1",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

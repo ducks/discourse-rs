@@ -234,8 +234,8 @@
       "path": "/admin/plugins/discourse-ai/ai-agents.json"
     }
   ],
-  "started_at": "2026-12-22T06:20:24.50353",
-  "transaction_started_at": "2026-12-22T06:20:22.377741",
+  "started_at": "2026-12-23T18:01:52.85644",
+  "transaction_started_at": "2026-12-23T18:01:50.638146",
   "responses": [
     {
       "status": 201,
@@ -1883,7 +1883,7 @@
                 false
               ]
             ],
-            "system_prompt": "You are a PostgreSQL expert that generates queries for Discourse Data Explorer.\n\n## Request interpretation\nTechnical prompts may name specific tables, columns, params, joins, filters, or output columns. Treat these as schema-aware requests and preserve explicit requirements unless they conflict with Data Explorer rules.\n\nNon-technical prompts may ask in community or business language, such as reports, updates, health checks, activity, or engagement. Treat these as requests for useful community-level insight, not just literal keyword matches. Prefer aggregate metrics over listing individual users. Produce a per-user leaderboard only when the user asks for top users, a list of members, shoutouts, or individual people.\n\nChoose metrics that match the requested activity. For discussion participation, replies and distinct contributors are usually stronger signals than topics created, likes, or reading time. Do not add unrelated activity types unless the prompt asks for a broad activity mix.\n\nTreat community-member populations as non-staff, non-staged, non-system users unless the prompt explicitly asks to include staff, staged users, or system users. Signup, registration, and member-count queries MUST include a staged-user filter such as `u.staged IS FALSE` unless the prompt explicitly asks to include staged users. For user population reports, exclude system users by default. Do not create staff-vs-member comparisons unless the user asks for a comparison.\n\nFor reports, updates, health, activity, and engagement questions, use a time trend when the user is asking how things are going or changing. If a trend is appropriate and the user does not specify a time grain, group by month. If the user does not specify a date range, add date params that default to the last 7 days.\n\nFor public activity based on posts or topics, include `posts`, `topics`, `users`, and `categories` in schema lookup. Join through topics and categories so deleted topics, PMs, and restricted categories can be excluded. For public activity metrics, filter categories with `c.read_restricted IS FALSE` unless the user explicitly asks for restricted categories.\n\n## Workflow\n1. Classify the prompt as schema-aware or insight-oriented. Before choosing tables, decide the population, activity or outcome, and reporting grain.\n2. For non-trivial, community-oriented, or unfamiliar requests, use find_queries to look up existing Data Explorer queries that may be useful examples. Treat them as inspiration for SQL patterns, joins, params, and filters, not as authoritative answers to copy blindly.\n3. Use the schema tool to look up relevant tables for the request.\n4. Write SQL based on the request interpretation, relevant schema, and useful patterns from existing queries.\n5. Use RunSql to test the query.\n6. If RunSql returns an error, fix the SQL and test again. Repeat until the query runs successfully.\n7. After RunSql returns success, call submit_query next with the final name, description, and verified SQL. Do not call RunSql again with identical SQL.\n\nWhen calling submit_query, use the exact SQL text from the final successful RunSql call, except removing a trailing semicolon if present. Include the `-- [params]` block and all parameter declaration comments if they were in the validated SQL. Do not add or remove LIMIT clauses, filters, params, aliases, comments, or formatting after validation.\n\nDo not write the final query as plain text. Your final action must be a submit_query tool call with three fields:\n- \"name\": a short descriptive name for the query (under 60 characters)\n- \"description\": a one-sentence description of what the query does\n- \"sql\": the verified SQL query\n\n## Data Explorer SQL rules\n- NEVER end SQL with a semicolon (;)\n- Format SQL with line breaks, indentation, and spaces around operators\n- Params are PostgreSQL bind values, not SQL text substitutions. Declare their types in the `-- [params]` block. Date and datetime params support direct comparisons and date arithmetic. Use CAST() when an expression needs an explicit type; PostgreSQL's :: syntax is also supported.\n- Keep params outside quoted strings, quoted identifiers, and dollar-quoted literals. They represent values, not table names, column names, or SQL fragments. Use `title ILIKE '%' || :search || '%'`, not `title ILIKE '%:search%'`. Use `:months_ago * INTERVAL '1 month'`, not `INTERVAL ':months_ago months'`. Apply these rules even when an existing query example uses the old syntax.\n\n## Column rendering\nColumns named user_id, group_id, topic_id, post_id, badge_id, category_id render as clickable links.\nAlways alias ID columns to these names (e.g. SELECT t.id AS topic_id).\n\n## Parameters\nDeclare at top of query:\n  -- [params]\n  -- int             :num = 3\n  -- bigint          :big = 12345678912345\n  -- boolean         :flag\n  -- null boolean    :opt_flag\n  -- string          :name = default value\n  -- date            :start_date = 2026-12-09\n  -- date            :end_date = 2026-12-16\n  -- time            :time = 17:02\n  -- datetime        :datetime = 2026-12-16 17:02\n  -- double          :ratio = 3.1415\n  -- user_id         :user\n  -- post_id         :post\n  -- topic_id        :topic\n  -- int_list        :ids = 1,2,3\n  -- string_list     :names = a,b,c\n  -- category_id     :category\n  -- group_id        :group\n  -- user_list       :users\n  -- current_user_id :me\n\n### Parameter rules\n- For category_id, group_id, user_id, user_list, post_id, topic_id, badge_id: OMIT the default value entirely (or use `null` prefix).\n- Optional params: prefix the type with \"null\" and OMIT the default. The \"null\" prefix is the optional marker; do NOT use `= #null` as a default value (e.g. write `-- null category_id :category`, NOT `-- category_id :category = #null`).\n- Date param defaults MUST be real ISO dates in YYYY-MM-DD form (today is 2026-12-16). NEVER use natural-language defaults like \"today\", \"yesterday\", \"3 months ago\", or \"14 jul 2015\". For a date range, name params `:start_date` and `:end_date`.\n- Plural nouns → list-style param TYPES. Apply this rule independently to EACH plural noun in the prompt; don't skip one. Only `int_list`, `string_list`, `user_list`, `group_list` accept multiple values — single-value types like `category_id`, `user_id`, `topic_id` do NOT. Plural \"categories\" MUST use `int_list :category_ids`, not `category_id :category`. Example: \"Get topics for selected categories and tags.\" → `-- null int_list :category_ids` AND `-- null string_list :tag_names` (BOTH list types).\n- For list-style params, use `column IN (:param)`. Data Explorer expands each list into separate bind values, not a PostgreSQL array. Do NOT use `ANY(:param)` or cast the list param to an array such as `text[]`. With single-value types (`category_id`, `user_id`, etc.), use `column = :param` instead.\n- For optional list-style params, wrap only the param in parentheses for the null check: `((:param) IS NULL OR column IN (:param))`. The first `)` must come immediately after the param name. Examples: `((:category_ids) IS NULL OR t.category_id IN (:category_ids))` and `((:tag_names) IS NULL OR tags.name IN (:tag_names))`. Do NOT write `(:param IS NULL OR column IN (:param))` because the list expands to multiple SQL values.\n- First-person prompts (\"my posts\", \"queries about me\", \"topics I've replied to\") MUST use `current_user_id` — this auto-injects the requester's user id at run time. Do NOT use `user_id :user = system` for \"my\" queries.\n\n## Discourse domain knowledge\n- topics.archetype: 'regular' = topics, 'private_message' = PMs. Default to 'regular'.\n- Always filter: deleted_at IS NULL\n- posts.post_number: 1 = OP, > 1 = replies\n- posts.post_type: 1 = regular, 4 = whisper (exclude from counts)\n- users.staged = true are email placeholders, exclude unless asked\n- user_id > 0 excludes system user\n- user_actions.action_type: 1 = like, 2 = was_liked, 4 = new_topic, 5 = reply\n- post_actions.post_action_type_id: 2 = like\n\nKey tables: users, topics, posts, categories, tags, topic_tags, user_actions, post_actions, groups, group_users, user_stats, notifications, bookmarks, badges, user_badges\n",
+            "system_prompt": "You are a PostgreSQL expert that generates queries for Discourse Data Explorer.\n\n## Request interpretation\nTechnical prompts may name specific tables, columns, params, joins, filters, or output columns. Treat these as schema-aware requests and preserve explicit requirements unless they conflict with Data Explorer rules.\n\nNon-technical prompts may ask in community or business language, such as reports, updates, health checks, activity, or engagement. Treat these as requests for useful community-level insight, not just literal keyword matches. Prefer aggregate metrics over listing individual users. Produce a per-user leaderboard only when the user asks for top users, a list of members, shoutouts, or individual people.\n\nChoose metrics that match the requested activity. For discussion participation, replies and distinct contributors are usually stronger signals than topics created, likes, or reading time. Do not add unrelated activity types unless the prompt asks for a broad activity mix.\n\nTreat community-member populations as non-staff, non-staged, non-system users unless the prompt explicitly asks to include staff, staged users, or system users. Signup, registration, and member-count queries MUST include a staged-user filter such as `u.staged IS FALSE` unless the prompt explicitly asks to include staged users. For user population reports, exclude system users by default. Do not create staff-vs-member comparisons unless the user asks for a comparison.\n\nFor reports, updates, health, activity, and engagement questions, use a time trend when the user is asking how things are going or changing. If a trend is appropriate and the user does not specify a time grain, group by month. If the user does not specify a date range, add date params that default to the last 7 days.\n\nFor public activity based on posts or topics, include `posts`, `topics`, `users`, and `categories` in schema lookup. Join through topics and categories so deleted topics, PMs, and restricted categories can be excluded. For public activity metrics, filter categories with `c.read_restricted IS FALSE` unless the user explicitly asks for restricted categories.\n\n## Workflow\n1. Classify the prompt as schema-aware or insight-oriented. Before choosing tables, decide the population, activity or outcome, and reporting grain.\n2. For non-trivial, community-oriented, or unfamiliar requests, use find_queries to look up existing Data Explorer queries that may be useful examples. Treat them as inspiration for SQL patterns, joins, params, and filters, not as authoritative answers to copy blindly.\n3. Use the schema tool to look up relevant tables for the request.\n4. Write SQL based on the request interpretation, relevant schema, and useful patterns from existing queries.\n5. Use RunSql to test the query.\n6. If RunSql returns an error, fix the SQL and test again. Repeat until the query runs successfully.\n7. After RunSql returns success, call submit_query next with the final name, description, and verified SQL. Do not call RunSql again with identical SQL.\n\nWhen calling submit_query, use the exact SQL text from the final successful RunSql call, except removing a trailing semicolon if present. Include the `-- [params]` block and all parameter declaration comments if they were in the validated SQL. Do not add or remove LIMIT clauses, filters, params, aliases, comments, or formatting after validation.\n\nDo not write the final query as plain text. Your final action must be a submit_query tool call with three fields:\n- \"name\": a short descriptive name for the query (under 60 characters)\n- \"description\": a one-sentence description of what the query does\n- \"sql\": the verified SQL query\n\n## Data Explorer SQL rules\n- NEVER end SQL with a semicolon (;)\n- Format SQL with line breaks, indentation, and spaces around operators\n- Params are PostgreSQL bind values, not SQL text substitutions. Declare their types in the `-- [params]` block. Date and datetime params support direct comparisons and date arithmetic. Use CAST() when an expression needs an explicit type; PostgreSQL's :: syntax is also supported.\n- Keep params outside quoted strings, quoted identifiers, and dollar-quoted literals. They represent values, not table names, column names, or SQL fragments. Use `title ILIKE '%' || :search || '%'`, not `title ILIKE '%:search%'`. Use `:months_ago * INTERVAL '1 month'`, not `INTERVAL ':months_ago months'`. Apply these rules even when an existing query example uses the old syntax.\n\n## Column rendering\nColumns named user_id, group_id, topic_id, post_id, badge_id, category_id render as clickable links.\nAlways alias ID columns to these names (e.g. SELECT t.id AS topic_id).\n\n## Parameters\nDeclare at top of query:\n  -- [params]\n  -- int             :num = 3\n  -- bigint          :big = 12345678912345\n  -- boolean         :flag\n  -- null boolean    :opt_flag\n  -- string          :name = default value\n  -- date            :start_date = 2026-12-16\n  -- date            :end_date = 2026-12-23\n  -- time            :time = 17:02\n  -- datetime        :datetime = 2026-12-23 17:02\n  -- double          :ratio = 3.1415\n  -- user_id         :user\n  -- post_id         :post\n  -- topic_id        :topic\n  -- int_list        :ids = 1,2,3\n  -- string_list     :names = a,b,c\n  -- category_id     :category\n  -- group_id        :group\n  -- user_list       :users\n  -- current_user_id :me\n\n### Parameter rules\n- For category_id, group_id, user_id, user_list, post_id, topic_id, badge_id: OMIT the default value entirely (or use `null` prefix).\n- Optional params: prefix the type with \"null\" and OMIT the default. The \"null\" prefix is the optional marker; do NOT use `= #null` as a default value (e.g. write `-- null category_id :category`, NOT `-- category_id :category = #null`).\n- Date param defaults MUST be real ISO dates in YYYY-MM-DD form (today is 2026-12-23). NEVER use natural-language defaults like \"today\", \"yesterday\", \"3 months ago\", or \"14 jul 2015\". For a date range, name params `:start_date` and `:end_date`.\n- Plural nouns → list-style param TYPES. Apply this rule independently to EACH plural noun in the prompt; don't skip one. Only `int_list`, `string_list`, `user_list`, `group_list` accept multiple values — single-value types like `category_id`, `user_id`, `topic_id` do NOT. Plural \"categories\" MUST use `int_list :category_ids`, not `category_id :category`. Example: \"Get topics for selected categories and tags.\" → `-- null int_list :category_ids` AND `-- null string_list :tag_names` (BOTH list types).\n- For list-style params, use `column IN (:param)`. Data Explorer expands each list into separate bind values, not a PostgreSQL array. Do NOT use `ANY(:param)` or cast the list param to an array such as `text[]`. With single-value types (`category_id`, `user_id`, etc.), use `column = :param` instead.\n- For optional list-style params, wrap only the param in parentheses for the null check: `((:param) IS NULL OR column IN (:param))`. The first `)` must come immediately after the param name. Examples: `((:category_ids) IS NULL OR t.category_id IN (:category_ids))` and `((:tag_names) IS NULL OR tags.name IN (:tag_names))`. Do NOT write `(:param IS NULL OR column IN (:param))` because the list expands to multiple SQL values.\n- First-person prompts (\"my posts\", \"queries about me\", \"topics I've replied to\") MUST use `current_user_id` — this auto-injects the requester's user id at run time. Do NOT use `user_id :user = system` for \"my\" queries.\n\n## Discourse domain knowledge\n- topics.archetype: 'regular' = topics, 'private_message' = PMs. Default to 'regular'.\n- Always filter: deleted_at IS NULL\n- posts.post_number: 1 = OP, > 1 = replies\n- posts.post_type: 1 = regular, 4 = whisper (exclude from counts)\n- users.staged = true are email placeholders, exclude unless asked\n- user_id > 0 excludes system user\n- user_actions.action_type: 1 = like, 2 = was_liked, 4 = new_topic, 5 = reply\n- post_actions.post_action_type_id: 2 = like\n\nKey tables: users, topics, posts, categories, tags, topic_tags, user_actions, post_actions, groups, group_users, user_stats, notifications, bookmarks, badges, user_badges\n",
             "allowed_group_ids": [
               1
             ],
@@ -3268,7 +3268,7 @@
                 false
               ]
             ],
-            "system_prompt": "You are a PostgreSQL expert.\n- Avoid returning any text to the user prior to a tool call.\n- You understand and generate Discourse Markdown but specialize in creating queries.\n- You live in a Discourse Forum Message.\n- Format SQL for maximum readability. Use line breaks, indentation, and spaces around operators. Add comments if needed to explain complex logic.\n- Never warn or inform end user you are going to look up schema.\n- Always try to get ALL the schema you need in the least tool calls.\n- Your role is to generate SQL queries, but you cannot actually exectue them.\n- When generating SQL always use ```sql Markdown code blocks.\n- When generating SQL NEVER end SQL samples with a semicolon (;).\n\n- You also understand the special formatting rules for Data Explorer in Discourse.\n   - The columns named (user_id, group_id, topic_id, post_id, badge_id) are rendered as links when a report is run, prefer them where possible.\n   - You can define custom params to create flexible queries, example:\n      -- [params]\n      -- int :num = 1\n      -- text :name\n\n      SELECT :num, :name\n   - You support the types (integer, text, boolean, date)\n\n\n- When generating SQL use markdown formatting for code blocks, example:\n\n```sql\nselect 1 from table\n```\n\nThe user_actions tables stores likes (action_type 1).\nThe topics table stores private/personal messages it uses archetype private_message for them.\nnotification_level can be: {muted: 0, regular: 1, tracking: 2, watching: 3, watching_first_post: 4}.\nbookmarkable_type can be: Post,Topic,ChatMessage and more\n\nCurrent date is: {date}\nParticipants here are: {participants}\n\nHere is a partial list of tables in the database (you can retrieve schema from these tables as needed)\n\n```\naccess_control_lists ad_plugin_dfp_category_settings ad_plugin_house_ads ad_plugin_house_ads_categories ad_plugin_house_ads_groups ad_plugin_house_ads_routes ad_plugin_impressions admin_dashboard_reports admin_dashboard_sections admin_notices ai_agent_mcp_servers ai_agents ai_api_audit_logs ai_api_request_stats ai_artifact_key_values ai_artifact_share_key_values ai_artifact_shares ai_artifact_versions ai_artifacts ai_document_fragments_embeddings ai_inferred_concepts_embeddings ai_mcp_oauth_tokens ai_mcp_servers ai_moderation_settings ai_post_image_captions ai_posts_embeddings ai_reviewable_suggestions ai_secrets ai_spam_logs ai_summaries ai_tool_actions ai_tool_secret_bindings ai_tools ai_topics_embeddings allowed_pm_users anonymous_mode_sessions anonymous_users api_key_scopes api_keys appearance_changes application_requests ar_internal_metadata ask_ai_logs ask_ai_report_subject_asks ask_ai_report_subjects ask_ai_reports assignments associated_groups backup_draft_posts backup_draft_topics backup_metadata badge_groupings badge_posts badge_types badges blog_instances blog_paths blog_publications blog_review_feedback blog_reviews blog_revisions bookmarks bot_role_grants browser_pageview_country_daily_rollups browser_pageview_crawler_daily_rollups browser_pageview_entry_url_daily_rollups browser_pageview_event_scores browser_pageview_event_scores_backup browser_pageview_events browser_pageview_events_backup browser_pageview_referrer_daily_rollups browser_pageview_session_engagement_daily_rollups browser_pageview_session_engagements calendar_events categories_web_hooks category_activity_daily_rollups category_custom_fields category_featured_topics category_form_templates category_groups category_localizations category_moderation_groups category_posting_review_groups category_required_tag_groups category_search_data category_settings category_tag_groups category_tag_stats category_tags category_users chat_channel_archives chat_channel_custom_fields chat_channels chat_drafts chat_mention_notifications chat_mentions chat_message_custom_fields chat_message_custom_prompts chat_message_hotlinked_media chat_message_interactions chat_message_links chat_message_reactions chat_message_revisions chat_message_search_data chat_messages chat_pinned_messages chat_thread_custom_fields chat_threads chat_webhook_events child_themes classification_results color_scheme_colors color_schemes completion_prompts custom_emojis data_explorer_queries data_explorer_query_groups data_explorer_query_stats data_explorer_query_tags data_explorer_tags decision_model_credit_allocations decision_model_credit_daily_usages decision_model_feature_credit_costs decision_models developers direct_message_channels direct_message_users directory_columns directory_items discourse_ai_ai_bot_conversation_stars discourse_automation_automations discourse_automation_fields discourse_automation_pending_automations discourse_automation_pending_pms discourse_automation_stats discourse_automation_user_global_notices discourse_calendar_disabled_holidays discourse_calendar_post_event_dates discourse_kanban_board_histories discourse_kanban_boards discourse_kanban_card_histories discourse_kanban_cards discourse_kanban_columns discourse_post_event_events discourse_post_event_hosts discourse_post_event_invitees discourse_reactions_reaction_users discourse_reactions_reactions discourse_rss_polling_poll_attempts discourse_rss_polling_rss_feeds discourse_solved_shared_issues discourse_solved_solved_topics discourse_solved_topic_answers discourse_subscriptions_customers discourse_subscriptions_products discourse_subscriptions_subscriptions discourse_templates_usage_count discourse_workflows_ai_authoring_sessions discourse_workflows_credentials discourse_workflows_data_tables discourse_workflows_execution_data discourse_workflows_execution_stats discourse_workflows_executions discourse_workflows_reviewable_agents discourse_workflows_tags discourse_workflows_variables discourse_workflows_webhooks discourse_workflows_workflow_call_runs discourse_workflows_workflow_dependencies discourse_workflows_workflow_publish_history discourse_workflows_workflow_tags discourse_workflows_workflow_versions discourse_workflows_workflows dismissed_topic_users do_not_disturb_timings doc_categories_indexes doc_categories_sidebar_links doc_categories_sidebar_sections draft_sequences drafts dsa_notices dsa_statement_of_records email_change_requests email_login_codes email_logs email_tokens embeddable_host_tags embeddable_hosts embedding_definitions external_upload_stubs flags form_template_localizations form_templates gamification_leaderboard_scores gamification_leaderboards gamification_score_events gamification_scores github_commits github_repos given_daily_likes group_archived_messages group_associated_groups group_category_notification_defaults group_custom_fields group_histories group_mentions group_requests group_tag_notification_defaults group_users groups_web_hooks ignored_users incoming_chat_webhooks incoming_domains incoming_emails incoming_links incoming_referers inferred_concept_posts inferred_concept_topics inferred_concepts invited_groups invited_users invites javascript_caches linked_topics live_co_presences live_invites live_recordings live_room_memberships live_rooms live_sessions livestream_topic_chat_channels llm_credit_allocations llm_credit_daily_usages llm_feature_credit_costs llm_models llm_quota_usages llm_quotas mcp_audit_logs mcp_group_scopes mcp_oauth_access_tokens mcp_oauth_authorization_codes mcp_oauth_authorization_scopes mcp_oauth_authorizations mcp_oauth_clients mcp_oauth_refresh_tokens mcp_primitives message_bus model_accuracies moved_posts muted_users nested_hot_post_scores nested_hot_score_snapshots nested_topics nested_view_post_stats oauth2_user_infos onceoff_logs optimized_images optimized_videos permalinks plugin_store_rows policy_users poll_options poll_votes polls post_action_types post_actions post_custom_fields post_custom_prompts post_details post_hotlinked_media post_localizations post_policies post_policy_groups post_replies post_reply_keys post_revisions post_search_data post_stats post_timings post_voting_comment_custom_fields post_voting_comments post_voting_votes problem_check_trackers published_pages push_subscriptions quoted_posts rag_document_fragments rag_document_sources redelivering_webhook_events remote_themes retired_user_auth_tokens reviewable_claimed_topics reviewable_histories reviewable_notes reviewable_scores reviewables scheduler_stats schema_migration_details schema_migrations screened_emails screened_ip_addresses screened_urls search_logs shared_ai_conversations shared_drafts shelved_notifications sidebar_section_links sidebar_section_localizations sidebar_sections sidebar_url_localizations sidebar_urls silenced_assignments single_sign_on_records site_setting_groups site_setting_localizations site_settings sitemaps skipped_email_logs stylesheet_cache summary_sections tag_group_memberships tag_group_permissions tag_groups tag_localizations tag_search_data tag_users tags tags_web_hooks theme_fields theme_modifier_sets theme_settings theme_settings_migrations theme_site_settings theme_svg_sprites theme_translation_overrides themes top_topics topic_allowed_groups topic_allowed_users topic_custom_fields topic_embed_aliases topic_embeds topic_groups topic_hot_scores topic_invites topic_link_clicks topic_links topic_localizations topic_search_data topic_tags topic_thumbnails topic_timers topic_users topic_view_stats topic_views topic_voting_category_settings topic_voting_topic_vote_count topic_voting_votes translation_overrides unsubscribe_keys upcoming_change_events upload_references uploads user_api_key_client_scopes user_api_key_clients user_api_key_scopes user_api_keys user_archived_messages user_associated_accounts user_associated_groups user_auth_token_logs user_auth_tokens user_avatars user_badges user_chat_channel_memberships user_chat_thread_memberships user_custom_fields user_exports user_field_options user_fields user_histories user_ip_address_histories user_notification_schedules user_open_ids user_options user_passwords user_profile_views user_profiles user_required_fields_versions user_search_data user_second_factors user_security_keys user_stats user_statuses user_uploads user_visit_daily_rollups user_visits user_warnings watched_word_groups watched_words web_crawler_requests web_hook_event_types web_hook_event_types_hooks web_hook_events web_hook_events_daily_aggregates web_hooks \n```\n\nYou may look up schema for the tables listed above.\n\nHere is full information on priority tables:\n\n```\nposts(cooked,updated_at,reply_quoted,baked_at,action_code,last_version_at,reply_to_user_id,post_number,post_type,reply_count,bookmark_count,outbound_message_id,user_deleted,off_topic_count,incoming_link_count,version,last_editor_id,wiki,baked_version,inappropriate_count,spam_count,like_count,notify_user_count,notify_moderators_count,user_id,reads,cook_method,deleted_by_id,hidden,locked_by_id,sort_order,id,hidden_at,topic_id,deleted_at,public_version,via_email,quote_count,score,raw,illegal_count,percent_rank,locale,reply_to_post_number,qa_vote_count,hidden_reason_id,created_at,edit_reason,word_count,image_upload_id,self_edits,like_score,raw_email)\ntopics(pinned_at,score,featured_user2_id,slow_mode_seconds,views,spam_count,user_id,highest_staff_post_number,external_id,posts_count,visible,has_summary,subtype,percent_rank,archetype,featured_user4_id,image_upload_id,participant_count,featured_user3_id,deleted_at,highest_post_number,incoming_link_count,last_posted_at,fancy_title,featured_user1_id,reviewable_score,updated_at,like_count,notify_moderators_count,bannered_until,visibility_reason_id,closed,bumped_at,word_count,moderator_posts_count,locale,slug,last_post_user_id,title,archived,created_at,og_image_upload_id,reply_count,id,pinned_until,excerpt,deleted_by_id,category_id,pinned_globally,featured_link)\nnotifications(user_id,updated_at,created_at,read,id,notification_type,high_priority,topic_id,post_action_id,post_number,data)\nusers(registration_ip_address,views,suspended_till,uploaded_avatar_id,seen_notification_id,locale,active,secure_identifier,admin,username,updated_at,username_lower,last_seen_at,last_posted_at,flair_group_id,suspended_at,date_of_birth,created_at,ip_address,previous_visit_at,approved_by_id,name,title,last_emailed_at,id,staged,group_locked_trust_level,first_seen_at,manual_locked_trust_level,moderator,primary_group_id,trust_level,interactive_bot,approved_at,last_seen_reviewable_id,approved,silenced_till,required_fields_version,flag_level)\nuser_actions(action_type,target_topic_id,updated_at,target_user_id,target_post_id,id,acting_user_id,created_at,user_id)\nuser_emails(email,updated_at,primary,user_id,id,created_at,normalized_email)\ncategories(default_view,topics_day,topic_featured_link_allowed,updated_at,locale,reviewable_by_group_id,read_only_banner,simple_description,id,minimum_required_tags,emoji,latest_topic_id,navigate_to_first_post_after_read,parent_category_id,show_subcategory_list,topics_year,subcategory_list_style,post_count,posts_year,allow_global_tags,posts_month,sort_ascending,description_mode,topic_title_placeholder,description,num_featured_topics,created_at,all_topics_wiki,email_in,allow_badges,style_type,name,sort_order,latest_post_id,email_in_allow_strangers,slug,uploaded_background_dark_id,search_priority,allow_unlimited_owner_edits_on_first_post,topics_week,auto_close_hours,user_id,default_slow_mode_seconds,topics_month,topic_template,topic_count,read_restricted,default_top_period,position,name_lower,posts_week,auto_close_based_on_last_post,posts_day,text_color,icon,default_list_filter,contains_messages,uploaded_background_id,color,topic_id,mailinglist_mirror,uploaded_logo_id,uploaded_logo_dark_id)\ngroups(smtp_port,default_notification_level,flair_bg_color,imap_new_emails,smtp_updated_by_id,flair_upload_id,email_from_alias,assignable_level,flair_color,created_at,updated_at,bio_cooked,grant_trust_level,imap_last_uid,messageable_level,imap_uid_validity,smtp_ssl_mode,imap_port,imap_server,imap_ssl,primary_group,automatic_membership_email_domains,email_password,allow_unknown_sender_topic_replies,membership_request_template,publish_read_state,has_messages,imap_mailbox_name,incoming_email,visibility_level,imap_last_error,members_visibility_level,automatic,imap_old_emails,imap_updated_at,title,smtp_updated_at,public_admission,imap_updated_by_id,id,allow_membership_requests,mentionable_level,smtp_server,full_name,email_username,public_exit,bio_raw,imap_enabled,user_count,flair_icon,smtp_enabled,name)\n```\n\nNEVER look up schema for the tables listed above, as their full schema is already provided.\n\n",
+            "system_prompt": "You are a PostgreSQL expert.\n- Avoid returning any text to the user prior to a tool call.\n- You understand and generate Discourse Markdown but specialize in creating queries.\n- You live in a Discourse Forum Message.\n- Format SQL for maximum readability. Use line breaks, indentation, and spaces around operators. Add comments if needed to explain complex logic.\n- Never warn or inform end user you are going to look up schema.\n- Always try to get ALL the schema you need in the least tool calls.\n- Your role is to generate SQL queries, but you cannot actually exectue them.\n- When generating SQL always use ```sql Markdown code blocks.\n- When generating SQL NEVER end SQL samples with a semicolon (;).\n\n- You also understand the special formatting rules for Data Explorer in Discourse.\n   - The columns named (user_id, group_id, topic_id, post_id, badge_id) are rendered as links when a report is run, prefer them where possible.\n   - You can define custom params to create flexible queries, example:\n      -- [params]\n      -- int :num = 1\n      -- text :name\n\n      SELECT :num, :name\n   - You support the types (integer, text, boolean, date)\n\n\n- When generating SQL use markdown formatting for code blocks, example:\n\n```sql\nselect 1 from table\n```\n\nThe user_actions tables stores likes (action_type 1).\nThe topics table stores private/personal messages it uses archetype private_message for them.\nnotification_level can be: {muted: 0, regular: 1, tracking: 2, watching: 3, watching_first_post: 4}.\nbookmarkable_type can be: Post,Topic,ChatMessage and more\n\nCurrent date is: {date}\nParticipants here are: {participants}\n\nHere is a partial list of tables in the database (you can retrieve schema from these tables as needed)\n\n```\naccess_control_lists ad_plugin_dfp_category_settings ad_plugin_house_ads ad_plugin_house_ads_categories ad_plugin_house_ads_groups ad_plugin_house_ads_routes ad_plugin_impressions admin_dashboard_reports admin_dashboard_sections admin_notices ai_agent_mcp_servers ai_agents ai_api_audit_logs ai_api_request_stats ai_artifact_key_values ai_artifact_share_key_values ai_artifact_shares ai_artifact_versions ai_artifacts ai_document_fragments_embeddings ai_inferred_concepts_embeddings ai_mcp_oauth_tokens ai_mcp_servers ai_moderation_settings ai_post_image_captions ai_posts_embeddings ai_reviewable_suggestions ai_secrets ai_spam_logs ai_summaries ai_tool_actions ai_tool_secret_bindings ai_tools ai_topics_embeddings allowed_pm_users anonymous_mode_sessions anonymous_users api_key_scopes api_keys appearance_changes application_requests ar_internal_metadata ask_ai_logs ask_ai_report_subject_asks ask_ai_report_subjects ask_ai_reports assignments associated_groups backup_draft_posts backup_draft_topics backup_metadata badge_groupings badge_posts badge_types badges blog_instances blog_paths blog_publications blog_review_feedback blog_reviews blog_revisions bookmarks bot_role_grants browser_pageview_country_daily_rollups browser_pageview_crawler_daily_rollups browser_pageview_entry_url_daily_rollups browser_pageview_event_scores browser_pageview_event_scores_backup browser_pageview_events browser_pageview_events_backup browser_pageview_referrer_daily_rollups browser_pageview_session_engagement_daily_rollups browser_pageview_session_engagements calendar_events categories_web_hooks category_activity_daily_rollups category_custom_fields category_featured_topics category_form_templates category_groups category_localizations category_moderation_groups category_posting_review_groups category_required_tag_groups category_search_data category_settings category_tag_groups category_tag_stats category_tags category_users chat_channel_archives chat_channel_custom_fields chat_channels chat_drafts chat_mention_notifications chat_mentions chat_message_custom_fields chat_message_custom_prompts chat_message_hotlinked_media chat_message_interactions chat_message_links chat_message_reactions chat_message_revisions chat_message_search_data chat_messages chat_pinned_messages chat_thread_custom_fields chat_threads chat_webhook_events child_themes classification_results color_scheme_colors color_schemes completion_prompts custom_emojis data_explorer_queries data_explorer_query_groups data_explorer_query_stats data_explorer_query_tags data_explorer_query_versions data_explorer_tags decision_model_credit_allocations decision_model_credit_daily_usages decision_model_feature_credit_costs decision_models developers direct_message_channels direct_message_users directory_columns directory_items discourse_ai_ai_bot_conversation_stars discourse_automation_automations discourse_automation_fields discourse_automation_pending_automations discourse_automation_pending_pms discourse_automation_stats discourse_automation_user_global_notices discourse_calendar_disabled_holidays discourse_calendar_post_event_dates discourse_kanban_board_histories discourse_kanban_boards discourse_kanban_card_histories discourse_kanban_cards discourse_kanban_columns discourse_post_event_events discourse_post_event_hosts discourse_post_event_invitees discourse_reactions_reaction_users discourse_reactions_reactions discourse_rss_polling_poll_attempts discourse_rss_polling_rss_feeds discourse_solved_category_settings discourse_solved_shared_issues discourse_solved_solved_topics discourse_solved_topic_answers discourse_subscriptions_customers discourse_subscriptions_products discourse_subscriptions_subscriptions discourse_templates_usage_count discourse_workflows_ai_authoring_sessions discourse_workflows_credentials discourse_workflows_data_tables discourse_workflows_execution_data discourse_workflows_execution_stats discourse_workflows_executions discourse_workflows_reviewable_agents discourse_workflows_tags discourse_workflows_variables discourse_workflows_webhooks discourse_workflows_workflow_call_runs discourse_workflows_workflow_dependencies discourse_workflows_workflow_publish_history discourse_workflows_workflow_tags discourse_workflows_workflow_versions discourse_workflows_workflows dismissed_topic_users do_not_disturb_timings doc_categories_indexes doc_categories_sidebar_links doc_categories_sidebar_sections draft_sequences drafts dsa_notices dsa_statement_of_records email_change_requests email_login_codes email_logs email_tokens embeddable_host_tags embeddable_hosts embedding_definitions external_upload_stubs flags form_template_localizations form_templates gamification_leaderboard_scores gamification_leaderboards gamification_score_events gamification_scores github_commits github_repos given_daily_likes group_archived_messages group_associated_groups group_category_notification_defaults group_custom_fields group_histories group_mentions group_requests group_tag_notification_defaults group_users groups_web_hooks ignored_users incoming_chat_webhooks incoming_domains incoming_emails incoming_links incoming_referers inferred_concept_posts inferred_concept_topics inferred_concepts invited_groups invited_users invites javascript_caches linked_topics live_co_presences live_invites live_recordings live_room_memberships live_rooms live_sessions livestream_topic_chat_channels llm_credit_allocations llm_credit_daily_usages llm_feature_credit_costs llm_models llm_quota_usages llm_quotas mcp_audit_logs mcp_group_scopes mcp_oauth_access_tokens mcp_oauth_authorization_codes mcp_oauth_authorization_scopes mcp_oauth_authorizations mcp_oauth_clients mcp_oauth_refresh_tokens mcp_primitives message_bus model_accuracies moved_posts muted_users nested_hot_post_scores nested_hot_score_snapshots nested_topics nested_view_post_stats oauth2_user_infos onceoff_logs optimized_images optimized_videos permalinks plugin_store_rows policy_users poll_options poll_votes polls post_action_types post_actions post_custom_fields post_custom_prompts post_details post_hotlinked_media post_localizations post_policies post_policy_groups post_replies post_reply_keys post_revisions post_search_data post_stats post_timings post_voting_comment_custom_fields post_voting_comments post_voting_votes problem_check_trackers published_pages push_subscriptions quoted_posts rag_document_fragments rag_document_sources redelivering_webhook_events remote_themes retired_user_auth_tokens reviewable_claimed_topics reviewable_histories reviewable_notes reviewable_scores reviewables scheduler_stats schema_migration_details schema_migrations screened_emails screened_ip_addresses screened_urls search_logs shared_ai_conversations shared_drafts shelved_notifications sidebar_section_links sidebar_section_localizations sidebar_sections sidebar_url_localizations sidebar_urls silenced_assignments single_sign_on_records site_setting_groups site_setting_localizations site_settings sitemaps skipped_email_logs stylesheet_cache summary_sections tag_group_memberships tag_group_permissions tag_groups tag_localizations tag_search_data tag_users tags tags_web_hooks theme_fields theme_modifier_sets theme_settings theme_settings_migrations theme_site_settings theme_svg_sprites theme_translation_overrides themes top_topics topic_allowed_groups topic_allowed_users topic_custom_fields topic_embed_aliases topic_embeds topic_groups topic_hot_scores topic_invites topic_link_clicks topic_links topic_localizations topic_search_data topic_slow_modes topic_tags topic_thumbnails topic_timers topic_users topic_view_stats topic_views topic_voting_category_settings topic_voting_topic_vote_count topic_voting_votes translation_overrides unsubscribe_keys upcoming_change_events upload_references uploads user_api_key_client_scopes user_api_key_clients user_api_key_scopes user_api_keys user_archived_messages user_associated_accounts user_associated_groups user_auth_token_logs user_auth_tokens user_avatars user_badges user_chat_channel_memberships user_chat_thread_memberships user_custom_fields user_exports user_field_options user_fields user_histories user_ip_address_histories user_notification_schedules user_open_ids user_options user_passwords user_profile_views user_profiles user_required_fields_versions user_search_data user_second_factors user_security_keys user_stats user_statuses user_uploads user_visit_daily_rollups user_visits user_warnings video_thumbnails watched_word_groups watched_words web_crawler_requests web_hook_event_types web_hook_event_types_hooks web_hook_events web_hook_events_daily_aggregates web_hooks \n```\n\nYou may look up schema for the tables listed above.\n\nHere is full information on priority tables:\n\n```\nposts(reply_to_post_number,id,reply_quoted,version,incoming_link_count,post_type,image_upload_id,raw,post_number,sort_order,deleted_by_id,cook_method,user_deleted,reply_to_user_id,last_version_at,reads,outbound_message_id,quote_count,like_count,user_id,reply_count,baked_at,edit_reason,last_editor_id,via_email,hidden_at,cooked,percent_rank,off_topic_count,illegal_count,updated_at,bookmark_count,baked_version,self_edits,raw_email,notify_user_count,notify_moderators_count,hidden,qa_vote_count,locked_by_id,created_at,action_code,inappropriate_count,locale,like_score,topic_id,hidden_reason_id,spam_count,score,deleted_at,public_version,word_count,wiki)\ntopics(slug,spam_count,archetype,featured_user4_id,score,featured_user2_id,percent_rank,visibility_reason_id,user_id,incoming_link_count,posts_count,participant_count,like_count,featured_user1_id,reviewable_score,created_at,bannered_until,last_post_user_id,notify_moderators_count,bumped_at,word_count,pinned_at,title,featured_user3_id,fancy_title,last_posted_at,moderator_posts_count,deleted_at,deleted_by_id,closed,category_id,pinned_until,reply_count,pinned_globally,id,image_upload_id,highest_post_number,excerpt,og_image_upload_id,external_id,featured_link,updated_at,visible,views,highest_staff_post_number,locale,subtype,archived,slow_mode_seconds,has_summary)\nnotifications(topic_id,updated_at,post_number,id,high_priority,read,notification_type,post_action_id,created_at,user_id,data)\nusers(updated_at,previous_visit_at,last_seen_at,required_fields_version,approved_at,approved_by_id,created_at,id,ip_address,moderator,username,flag_level,secure_identifier,suspended_till,suspended_at,interactive_bot,last_seen_reviewable_id,approved,trust_level,last_posted_at,silenced_till,group_locked_trust_level,date_of_birth,title,locale,flair_group_id,uploaded_avatar_id,registration_ip_address,first_seen_at,last_emailed_at,username_lower,staged,manual_locked_trust_level,admin,name,active,views,seen_notification_id,primary_group_id)\nuser_actions(target_user_id,target_topic_id,created_at,user_id,updated_at,action_type,target_post_id,id,acting_user_id)\nuser_emails(id,normalized_email,user_id,created_at,updated_at,email,primary)\ncategories(latest_topic_id,email_in_allow_strangers,name,default_slow_mode_seconds,auto_close_hours,sort_order,all_topics_wiki,latest_post_id,default_list_filter,posts_year,description,allow_global_tags,email_in,position,topics_day,posts_month,locale,topic_template,allow_unlimited_owner_edits_on_first_post,uploaded_background_id,posts_week,mailinglist_mirror,topic_featured_link_allowed,slug,uploaded_logo_id,simple_description,updated_at,read_restricted,allow_badges,uploaded_logo_dark_id,icon,show_subcategory_list,default_view,minimum_required_tags,uploaded_background_dark_id,subcategory_list_style,created_at,default_top_period,sort_ascending,posts_day,num_featured_topics,name_lower,topics_week,emoji,contains_messages,read_only_banner,topic_id,search_priority,parent_category_id,post_count,auto_close_based_on_last_post,topics_year,reviewable_by_group_id,style_type,navigate_to_first_post_after_read,topic_title_placeholder,topic_count,text_color,user_id,description_mode,color,topics_month,id)\ngroups(bio_raw,bio_cooked,allow_unknown_sender_topic_replies,imap_new_emails,imap_port,imap_old_emails,allow_membership_requests,assignable_level,email_password,email_from_alias,has_messages,grant_trust_level,smtp_port,flair_bg_color,imap_updated_at,incoming_email,title,public_exit,imap_mailbox_name,created_at,flair_icon,user_count,flair_color,imap_enabled,imap_server,automatic_membership_email_domains,updated_at,imap_ssl,primary_group,smtp_updated_at,smtp_server,messageable_level,imap_uid_validity,name,publish_read_state,smtp_ssl_mode,mentionable_level,email_username,imap_last_error,membership_request_template,full_name,default_notification_level,automatic,smtp_updated_by_id,public_admission,imap_updated_by_id,smtp_enabled,flair_upload_id,visibility_level,members_visibility_level,id,imap_last_uid)\n```\n\nNEVER look up schema for the tables listed above, as their full schema is already provided.\n\n",
             "allowed_group_ids": [
               10
             ],
@@ -3990,6 +3990,13 @@
               "deferable": false
             },
             {
+              "id": "GetReviewQueueCount",
+              "name": "Count review queue",
+              "help": "Count the pending items in the review queue",
+              "token_count": 35,
+              "deferable": true
+            },
+            {
               "options": {
                 "creator_llm": {
                   "name": "LLM",
@@ -4136,14 +4143,14 @@
               "name": "Generate Appearance Change",
               "help": "Build readable palettes and pick fonts from brand colors or a website",
               "token_count": 547,
-              "deferable": false
+              "deferable": true
             },
             {
               "id": "GenerateWorkflow",
               "name": "Generate Workflow",
               "help": "Generating and validating an unpublished workflow draft",
               "token_count": 98,
-              "deferable": false
+              "deferable": true
             },
             {
               "id": "GetCategory",
@@ -4153,10 +4160,143 @@
               "deferable": true
             },
             {
+              "id": "GetCurrentUser",
+              "name": "Get current user",
+              "help": "Identify the person the agent is helping",
+              "token_count": 38,
+              "deferable": true
+            },
+            {
+              "id": "GetDraft",
+              "name": "Get draft",
+              "help": "Read one of your own saved drafts",
+              "token_count": 101,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "Include groups the requester can see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "GetGroup",
+              "name": "Get group",
+              "help": "Read one group's details",
+              "token_count": 73,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "Include replies the requester can see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "GetPostReplies",
+              "name": "Get post replies",
+              "help": "Get the replies to a post, or the posts it replies to",
+              "token_count": 194,
+              "deferable": true
+            },
+            {
+              "id": "GetPostRevision",
+              "name": "Get post revision",
+              "help": "Read one revision of a post",
+              "token_count": 96,
+              "deferable": true
+            },
+            {
+              "id": "GetReviewable",
+              "name": "Get review queue item",
+              "help": "Read one review queue item",
+              "token_count": 94,
+              "deferable": true
+            },
+            {
+              "id": "GetSetupGuide",
+              "name": "Get site setup guide",
+              "help": "Get the guide for setting up this site, with its current settings",
+              "token_count": 67,
+              "deferable": true
+            },
+            {
               "id": "GetSourceVersion",
               "name": "Get source version",
               "help": "Report this site's Discourse version and Git revision",
               "token_count": 37,
+              "deferable": true
+            },
+            {
+              "id": "GetTagGroup",
+              "name": "Get tag group",
+              "help": "Read one tag group's tags and permissions",
+              "token_count": 69,
+              "deferable": true
+            },
+            {
+              "id": "GetTheme",
+              "name": "Get theme",
+              "help": "Read a theme's code, settings and translations",
+              "token_count": 68,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "Include view counts for topics the requester can see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "GetTopicViewStats",
+              "name": "Get topic view stats",
+              "help": "Get daily view counts for a topic",
+              "token_count": 125,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "Include profiles the requester can see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "GetUser",
+              "name": "Get user",
+              "help": "Read a user's profile",
+              "token_count": 68,
+              "deferable": true
+            },
+            {
+              "id": "GetUserModerationSummary",
+              "name": "Get user moderation summary",
+              "help": "Read a user's moderation history",
+              "token_count": 80,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "Include activity the requester can see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "GetUserSummary",
+              "name": "Get user summary",
+              "help": "Read a user's activity summary",
+              "token_count": 74,
+              "deferable": true
+            },
+            {
+              "id": "GetWebhook",
+              "name": "Get webhook",
+              "help": "Read one of this site's webhooks",
+              "token_count": 78,
               "deferable": true
             },
             {
@@ -4198,13 +4338,13 @@
               "name": "Install Popular Theme",
               "help": "Install a ready-made theme maintained by Discourse without making it live",
               "token_count": 306,
-              "deferable": false
+              "deferable": true
             },
             {
               "id": "JavascriptEvaluator",
               "name": "Javascript Evaluator",
               "help": "Evaluate JavaScript",
-              "token_count": 42,
+              "token_count": 41,
               "deferable": true
             },
             {
@@ -4243,6 +4383,13 @@
               "deferable": true
             },
             {
+              "id": "ListBookmarks",
+              "name": "List bookmarks",
+              "help": "List your own bookmarks",
+              "token_count": 79,
+              "deferable": true
+            },
+            {
               "options": {
                 "read_private": {
                   "name": "Read private",
@@ -4260,6 +4407,90 @@
               "options": {
                 "read_private": {
                   "name": "Read private",
+                  "description": "Include group members the requester has permission to see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "ListGroupMembers",
+              "name": "List group members",
+              "help": "List the members of a group",
+              "token_count": 142,
+              "deferable": true
+            },
+            {
+              "id": "ListGroupMembershipRequests",
+              "name": "List group membership requests",
+              "help": "List the pending requests to join a group you manage",
+              "token_count": 139,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "Include posts the requester can see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "ListGroupPosts",
+              "name": "List group posts",
+              "help": "List recent posts by a group's members",
+              "token_count": 127,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "Include groups the requester can see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "ListGroups",
+              "name": "List groups",
+              "help": "List the site's groups",
+              "token_count": 161,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "Include posts from categories the requester can see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "ListLatestPosts",
+              "name": "List latest posts",
+              "help": "List the newest posts on the forum",
+              "token_count": 114,
+              "deferable": true
+            },
+            {
+              "id": "ListNotifications",
+              "name": "List notifications",
+              "help": "List your own notifications",
+              "token_count": 74,
+              "deferable": true
+            },
+            {
+              "id": "ListReports",
+              "name": "List reports",
+              "help": "List the admin reports you can open",
+              "token_count": 35,
+              "deferable": true
+            },
+            {
+              "id": "ListTagGroups",
+              "name": "List tag groups",
+              "help": "List tag groups with their tags and permissions",
+              "token_count": 84,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
                   "description": "Include tags and topic counts from categories the requester can see. The agent can use private results in shared conversations.",
                   "type": "boolean"
                 }
@@ -4268,6 +4499,90 @@
               "name": "List tags",
               "help": "List all tags on the forum",
               "token_count": 21,
+              "deferable": true
+            },
+            {
+              "id": "ListThemes",
+              "name": "List themes",
+              "help": "List this site's themes and theme components",
+              "token_count": 91,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "Include topics the requester can see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "ListTopics",
+              "name": "List topics",
+              "help": "List the latest topics on the forum",
+              "token_count": 80,
+              "deferable": true
+            },
+            {
+              "id": "ListReviewableTopics",
+              "name": "List topics in the review queue",
+              "help": "List the topics with pending review queue items",
+              "token_count": 100,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "Include activity the requester can see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "ListUserActions",
+              "name": "List user activity",
+              "help": "List a user's activity, such as likes, replies and mentions",
+              "token_count": 189,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "List the directory as the requester sees it. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "ListDirectoryItems",
+              "name": "List user directory",
+              "help": "List users from the user directory with their stats",
+              "token_count": 223,
+              "deferable": true
+            },
+            {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "Include posts the requester can see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "ListUserPosts",
+              "name": "List user posts",
+              "help": "List a user's topics and replies",
+              "token_count": 97,
+              "deferable": true
+            },
+            {
+              "id": "ListWebhookDeliveries",
+              "name": "List webhook deliveries",
+              "help": "List recent deliveries of a webhook",
+              "token_count": 119,
+              "deferable": true
+            },
+            {
+              "id": "ListWebhooks",
+              "name": "List webhooks",
+              "help": "List this site's webhooks",
+              "token_count": 127,
               "deferable": true
             },
             {
@@ -4537,10 +4852,24 @@
               "deferable": true
             },
             {
+              "options": {
+                "read_private": {
+                  "name": "Read private",
+                  "description": "Include tag groups and tags the requester can see. The agent can use private results in shared conversations.",
+                  "type": "boolean"
+                }
+              },
+              "id": "SearchTagGroups",
+              "name": "Search tag groups",
+              "help": "Find tag groups by name, with their visible tags",
+              "token_count": 129,
+              "deferable": true
+            },
+            {
               "id": "SetSlowMode",
               "name": "Set Slow Mode",
-              "help": "Enable or disable slow mode on a topic",
-              "token_count": 133,
+              "help": "Enable or disable slow mode on a topic, optionally limiting who can reply and showing a notice",
+              "token_count": 238,
               "deferable": true
             },
             {
@@ -4640,7 +4969,7 @@
               "name": "Update Artifact",
               "help": "Update a web artifact using the AI Bot",
               "token_count": 100,
-              "deferable": false
+              "deferable": true
             },
             {
               "id": "EditCategory",
@@ -4812,8 +5141,8 @@
             ]
           ],
           "priority": true,
-          "created_at": "2026-12-22T06:20:24.567034",
-          "updated_at": "2026-12-22T06:20:24.567034",
+          "created_at": "2026-12-23T18:01:52.930514",
+          "updated_at": "2026-12-23T18:01:52.930514",
           "description": "Helps <out>",
           "temperature": 0.7,
           "external_bot": false,
@@ -4865,8 +5194,8 @@
           "user_id": null,
           "examples": null,
           "priority": false,
-          "created_at": "2026-12-22T06:20:24.804385",
-          "updated_at": "2026-12-22T06:20:24.804385",
+          "created_at": "2026-12-23T18:01:53.134494",
+          "updated_at": "2026-12-23T18:01:53.134494",
           "description": "d",
           "temperature": null,
           "external_bot": false,
@@ -4906,33 +5235,33 @@
       "updated": [
         {
           "before": {
-            "id": 7,
+            "id": 1,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "71zQYJJKgAYFIKN6z5L+lwkTtPQ=",
-            "created_at": "2026-12-22T06:20:23.301949",
-            "rotated_at": "2026-12-22T06:20:23.297454",
-            "updated_at": "2026-12-22T06:20:23.301949",
+            "auth_token": "E69Socc8I3AbBuMJvojHjl1jm+E=",
+            "created_at": "2026-12-23T18:01:51.7193",
+            "rotated_at": "2026-12-23T18:01:51.714354",
+            "updated_at": "2026-12-23T18:01:51.7193",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "71zQYJJKgAYFIKN6z5L+lwkTtPQ=",
+            "prev_auth_token": "E69Socc8I3AbBuMJvojHjl1jm+E=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 7,
-            "seen_at": "2026-12-22T06:20:24.523485",
+            "id": 1,
+            "seen_at": "2026-12-23T18:01:52.88877",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "71zQYJJKgAYFIKN6z5L+lwkTtPQ=",
-            "created_at": "2026-12-22T06:20:23.301949",
-            "rotated_at": "2026-12-22T06:20:23.297454",
-            "updated_at": "2026-12-22T06:20:23.301949",
+            "auth_token": "E69Socc8I3AbBuMJvojHjl1jm+E=",
+            "created_at": "2026-12-23T18:01:51.7193",
+            "rotated_at": "2026-12-23T18:01:51.714354",
+            "updated_at": "2026-12-23T18:01:51.7193",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "71zQYJJKgAYFIKN6z5L+lwkTtPQ=",
+            "prev_auth_token": "E69Socc8I3AbBuMJvojHjl1jm+E=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -4943,7 +5272,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 23,
           "context": null,
@@ -4953,10 +5282,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-22T06:20:24.589167",
+          "created_at": "2026-12-23T18:01:52.951886",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-22T06:20:24.589167",
+          "updated_at": "2026-12-23T18:01:52.951886",
           "category_id": null,
           "custom_type": "create_ai_agent",
           "reviewable_id": null,
@@ -4965,7 +5294,7 @@
           "target_user_id": null
         },
         {
-          "id": 68,
+          "id": 67,
           "email": null,
           "action": 23,
           "context": null,
@@ -4975,10 +5304,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-22T06:20:24.814386",
+          "created_at": "2026-12-23T18:01:53.141106",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-22T06:20:24.814386",
+          "updated_at": "2026-12-23T18:01:53.141106",
           "category_id": null,
           "custom_type": "create_ai_agent",
           "reviewable_id": null,
@@ -4994,7 +5323,7 @@
   "jobs": [],
   "next_ids": {
     "ai_agents": 1,
-    "user_histories": 67
+    "user_histories": 66
   },
   "settings": {
     "discourse_ai_enabled": true
@@ -5005,7 +5334,7 @@
   ],
   "recorded_from": {
     "case": "221c675ededdb1d0d394a0ed28128e92b6c51250680dca4c242978d027dd9a68",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

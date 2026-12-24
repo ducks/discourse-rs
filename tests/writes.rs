@@ -68,19 +68,18 @@ const PLUGIN_KEYS: [&str; 4] = [
 
 /// Category custom fields the reference's plugins preload
 /// (Site.preloaded_category_custom_fields), which BasicCategorySerializer
-/// then shows as `custom_fields`.
-const PLUGIN_CATEGORY_FIELDS: [&str; 13] = [
+/// then shows as `custom_fields`: documentation's doc_simple_mode since
+/// cfb37584c11; discourse-solved's moved to its category settings in
+/// e7a19de216a.
+const PLUGIN_CATEGORY_FIELDS: [&str; 10] = [
     "additional_assign_allowed_on_groups",
     "create_as_post_voting_default",
     "disable_topic_resorting",
     "doc_categories_documentation",
-    "empty_box_on_unsolved",
-    "enable_accepted_answers",
-    "enable_shared_issues",
+    "doc_simple_mode",
     "enable_topic_voting",
     "enable_unassigned_filter",
     "has_chat_enabled",
-    "notify_on_staff_accept_solved",
     "only_post_voting_in_this_category",
     "sort_topics_by_event_start_date",
 ];

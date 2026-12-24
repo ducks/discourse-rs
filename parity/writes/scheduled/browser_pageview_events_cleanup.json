@@ -2,8 +2,8 @@
   "name": "browser_pageview_events_cleanup",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T17:51:47.094669",
-  "transaction_started_at": "2026-12-16T17:51:46.340007",
+  "started_at": "2026-12-23T20:51:20.442374",
+  "transaction_started_at": "2026-12-23T20:51:19.637658",
   "responses": [],
   "changes": {
     "browser_pageview_event_scores": {
@@ -41,7 +41,7 @@
           "language": null,
           "referrer": null,
           "topic_id": 35,
-          "created_at": "2026-09-07T17:51:46.340007",
+          "created_at": "2026-09-14T20:51:19.637658",
           "ip_address": "10.0.0.1",
           "session_id": "s1",
           "user_agent": "Mozilla/5.0",
@@ -60,10 +60,10 @@
       "deleted": [
         {
           "id": 1,
-          "created_at": "2026-09-07T17:51:46.340007",
+          "created_at": "2026-09-14T20:51:19.637658",
           "key_events": 0,
           "session_id": "s1",
-          "updated_at": "2026-09-07T17:51:46.340007",
+          "updated_at": "2026-09-14T20:51:19.637658",
           "click_events": 0,
           "touch_events": 0,
           "scroll_events": 0,
@@ -92,7 +92,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "e1e8558052c2d345bee1e777571ef9aa775f3f7b39a6a2e8192625a3fb63e9e8",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

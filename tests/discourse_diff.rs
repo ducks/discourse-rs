@@ -29,6 +29,7 @@ fn body_changes_match_rails() {
             Err(_) => rails.get("error").is_some(),
             Ok(c) => {
                 rails["inline"] == c.inline.as_str()
+                    && rails["inline_markdown"] == c.inline_markdown.as_str()
                     && rails["side_by_side"] == c.side_by_side.as_str()
                     && rails["side_by_side_markdown"] == c.side_by_side_markdown.as_str()
             }

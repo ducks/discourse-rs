@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T18:04:10.451016",
-  "transaction_started_at": "2026-12-16T18:04:09.751482",
+  "started_at": "2026-12-23T21:20:39.368686",
+  "transaction_started_at": "2026-12-23T21:20:38.535076",
   "responses": [
     {
       "status": 200,
@@ -29,10 +29,10 @@
           "email": "user1@example.com",
           "purpose": 1,
           "attempts": 0,
-          "code_hash": "65bdba37fd911b2024d391c8ccd012b4c2a115d24df7a1993ff227fdb33d4fb7",
-          "created_at": "2026-12-16T18:04:10.473084",
-          "expires_at": "2026-12-16T18:14:10.47117",
-          "updated_at": "2026-12-16T18:04:10.473084",
+          "code_hash": "57a7a6e22fabc2912a51b04b143569610277ba9557ff21e8227d30919178e285",
+          "created_at": "2026-12-23T21:20:39.411182",
+          "expires_at": "2026-12-23T21:30:39.402334",
+          "updated_at": "2026-12-23T21:20:39.411182",
           "consumed_at": null
         }
       ],
@@ -49,11 +49,11 @@
           "user_id": null,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-12-16T18:04:11.685865",
+          "created_at": "2026-12-23T21:20:40.58494",
           "email_type": "email_login_code",
-          "message_id": "4401f6ca-3a8a-4fc3-9ad3-a9d1dda65b5a@localhost",
+          "message_id": "210df0a4-4919-4036-94f0-db5eb7bf0fba@localhost",
           "to_address": "user1@example.com",
-          "updated_at": "2026-12-16T18:04:11.685865",
+          "updated_at": "2026-12-23T21:20:40.58494",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -71,7 +71,7 @@
       "send_email_login_code",
       {
         "to_address": "user1@example.com",
-        "code": "542487",
+        "code": "566967",
         "password_reset": true
       }
     ]
@@ -105,7 +105,7 @@
         ],
         [
           "Message-ID",
-          "<4401f6ca-3a8a-4fc3-9ad3-a9d1dda65b5a@localhost>"
+          "<210df0a4-4919-4036-94f0-db5eb7bf0fba@localhost>"
         ],
         [
           "Subject",
@@ -117,7 +117,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b22d29ba4b0d_c717f583499"
+          "multipart/alternative; boundary=--==_mimepart_6b2c3b288b393_e003f68975cf"
         ],
         [
           "Content-Transfer-Encoding",
@@ -136,13 +136,13 @@
           "auto-generated"
         ]
       ],
-      "text": "Reset on **Discourse**:\n\n## 542487\n\nValid 10 minutes.",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Reset on <strong>Discourse</strong>:</p>\n<h2><a name=\"h-542487-1\" class=\"anchor\" href=\"#h-542487-1\" aria-label=\"Heading link\" style=\"text-decoration:none;font-weight:bold;color:#006699\"></a>542487</h2>\n<p>Valid 10 minutes.</p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
+      "text": "Reset on **Discourse**:\n\n## 566967\n\nValid 10 minutes.",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Reset on <strong>Discourse</strong>:</p>\n<h2><a name=\"h-566967-1\" class=\"anchor\" href=\"#h-566967-1\" aria-label=\"Heading link\" style=\"text-decoration:none;font-weight:bold;color:#006699\"></a>566967</h2>\n<p>Valid 10 minutes.</p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
     }
   ],
   "recorded_from": {
     "case": "a237714dc619f7f0b262bd59a47fd8584033a4d131d3745cb3fc8aa97956182f",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

@@ -42,13 +42,13 @@
       "path": "/admin/customize/robots.json"
     }
   ],
-  "started_at": "2026-12-16T17:48:11.26468",
-  "transaction_started_at": "2026-12-16T17:48:08.708312",
+  "started_at": "2026-12-23T20:46:36.510001",
+  "transaction_started_at": "2026-12-23T20:46:34.282696",
   "responses": [
     {
       "status": 200,
       "body": {
-        "robots_txt": "# See https://datatracker.ietf.org/doc/rfc9309 for documentation on how to use the robots.txt file\n# Google uses the same format as the standard above. More info at https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt\n\n#\nUser-agent: mauibot\nDisallow: /\n\n\nUser-agent: semrushbot\nDisallow: /\n\n\nUser-agent: ahrefsbot\nDisallow: /\n\n\nUser-agent: blexbot\nDisallow: /\n\n\nUser-agent: seo spider\nDisallow: /\n\n\nUser-agent: *\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /assets/js/browser-update*.js\nDisallow: /email/\nDisallow: /session\nDisallow: /user-api-key\nDisallow: /*?api_key*\nDisallow: /*?*api_key*\nDisallow: /badges\nDisallow: /my\nDisallow: /search\nDisallow: /tag/*/l\nDisallow: /g\nDisallow: /t/*/*.rss\nDisallow: /c/*.rss\n\n\nUser-agent: Googlebot\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /assets/js/browser-update*.js\nDisallow: /email/\nDisallow: /session\nDisallow: /user-api-key\nDisallow: /*?api_key*\nDisallow: /*?*api_key*\n\n\n\nSitemap: http://localhost/sitemap.xml\n\n\n",
+        "robots_txt": "# See https://datatracker.ietf.org/doc/rfc9309 for documentation on how to use the robots.txt file\n# Google uses the same format as the standard above. More info at https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt\n\n#\nUser-agent: mauibot\nDisallow: /\n\n\nUser-agent: semrushbot\nDisallow: /\n\n\nUser-agent: ahrefsbot\nDisallow: /\n\n\nUser-agent: blexbot\nDisallow: /\n\n\nUser-agent: seo spider\nDisallow: /\n\n\nUser-agent: *\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /assets/js/browser-update*.js\nDisallow: /email/\nDisallow: /session\nDisallow: /user-api-key\nDisallow: /*?api_key*\nDisallow: /*?*api_key*\nDisallow: /badges\nDisallow: /my\nDisallow: /search\nDisallow: /tag/*/l\nDisallow: /g/\nDisallow: /g$\nDisallow: /g?\nDisallow: /g.\nDisallow: /groups\nDisallow: /t/*/*.rss\nDisallow: /c/*.rss\n\n\nUser-agent: Googlebot\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /assets/js/browser-update*.js\nDisallow: /email/\nDisallow: /session\nDisallow: /user-api-key\nDisallow: /*?api_key*\nDisallow: /*?*api_key*\n\n\n\nSitemap: http://localhost/sitemap.xml\n\n\n",
         "overridden": false
       }
     },
@@ -116,7 +116,11 @@
               "/my",
               "/search",
               "/tag/*/l",
-              "/g",
+              "/g/",
+              "/g$",
+              "/g?",
+              "/g.",
+              "/groups",
               "/t/*/*.rss",
               "/c/*.rss"
             ]
@@ -157,14 +161,14 @@
     {
       "status": 200,
       "body": {
-        "robots_txt": "# See https://datatracker.ietf.org/doc/rfc9309 for documentation on how to use the robots.txt file\n# Google uses the same format as the standard above. More info at https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt\n\n#\nUser-agent: mauibot\nDisallow: /\n\n\nUser-agent: semrushbot\nDisallow: /\n\n\nUser-agent: ahrefsbot\nDisallow: /\n\n\nUser-agent: blexbot\nDisallow: /\n\n\nUser-agent: seo spider\nDisallow: /\n\n\nUser-agent: *\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /assets/js/browser-update*.js\nDisallow: /email/\nDisallow: /session\nDisallow: /user-api-key\nDisallow: /*?api_key*\nDisallow: /*?*api_key*\nDisallow: /badges\nDisallow: /my\nDisallow: /search\nDisallow: /tag/*/l\nDisallow: /g\nDisallow: /t/*/*.rss\nDisallow: /c/*.rss\n\n\nUser-agent: Googlebot\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /assets/js/browser-update*.js\nDisallow: /email/\nDisallow: /session\nDisallow: /user-api-key\nDisallow: /*?api_key*\nDisallow: /*?*api_key*\n\n\n\nSitemap: http://localhost/sitemap.xml\n\n\n",
+        "robots_txt": "# See https://datatracker.ietf.org/doc/rfc9309 for documentation on how to use the robots.txt file\n# Google uses the same format as the standard above. More info at https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt\n\n#\nUser-agent: mauibot\nDisallow: /\n\n\nUser-agent: semrushbot\nDisallow: /\n\n\nUser-agent: ahrefsbot\nDisallow: /\n\n\nUser-agent: blexbot\nDisallow: /\n\n\nUser-agent: seo spider\nDisallow: /\n\n\nUser-agent: *\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /assets/js/browser-update*.js\nDisallow: /email/\nDisallow: /session\nDisallow: /user-api-key\nDisallow: /*?api_key*\nDisallow: /*?*api_key*\nDisallow: /badges\nDisallow: /my\nDisallow: /search\nDisallow: /tag/*/l\nDisallow: /g/\nDisallow: /g$\nDisallow: /g?\nDisallow: /g.\nDisallow: /groups\nDisallow: /t/*/*.rss\nDisallow: /c/*.rss\n\n\nUser-agent: Googlebot\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /assets/js/browser-update*.js\nDisallow: /email/\nDisallow: /session\nDisallow: /user-api-key\nDisallow: /*?api_key*\nDisallow: /*?*api_key*\n\n\n\nSitemap: http://localhost/sitemap.xml\n\n\n",
         "overridden": false
       }
     },
     {
       "status": 200,
       "body": {
-        "robots_txt": "# See https://datatracker.ietf.org/doc/rfc9309 for documentation on how to use the robots.txt file\n# Google uses the same format as the standard above. More info at https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt\n\n#\nUser-agent: mauibot\nDisallow: /\n\n\nUser-agent: semrushbot\nDisallow: /\n\n\nUser-agent: ahrefsbot\nDisallow: /\n\n\nUser-agent: blexbot\nDisallow: /\n\n\nUser-agent: seo spider\nDisallow: /\n\n\nUser-agent: *\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /assets/js/browser-update*.js\nDisallow: /email/\nDisallow: /session\nDisallow: /user-api-key\nDisallow: /*?api_key*\nDisallow: /*?*api_key*\nDisallow: /badges\nDisallow: /my\nDisallow: /search\nDisallow: /tag/*/l\nDisallow: /g\nDisallow: /t/*/*.rss\nDisallow: /c/*.rss\n\n\nUser-agent: Googlebot\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /assets/js/browser-update*.js\nDisallow: /email/\nDisallow: /session\nDisallow: /user-api-key\nDisallow: /*?api_key*\nDisallow: /*?*api_key*\n\n\n\nSitemap: http://localhost/sitemap.xml\n\n\n",
+        "robots_txt": "# See https://datatracker.ietf.org/doc/rfc9309 for documentation on how to use the robots.txt file\n# Google uses the same format as the standard above. More info at https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt\n\n#\nUser-agent: mauibot\nDisallow: /\n\n\nUser-agent: semrushbot\nDisallow: /\n\n\nUser-agent: ahrefsbot\nDisallow: /\n\n\nUser-agent: blexbot\nDisallow: /\n\n\nUser-agent: seo spider\nDisallow: /\n\n\nUser-agent: *\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /assets/js/browser-update*.js\nDisallow: /email/\nDisallow: /session\nDisallow: /user-api-key\nDisallow: /*?api_key*\nDisallow: /*?*api_key*\nDisallow: /badges\nDisallow: /my\nDisallow: /search\nDisallow: /tag/*/l\nDisallow: /g/\nDisallow: /g$\nDisallow: /g?\nDisallow: /g.\nDisallow: /groups\nDisallow: /t/*/*.rss\nDisallow: /c/*.rss\n\n\nUser-agent: Googlebot\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /assets/js/browser-update*.js\nDisallow: /email/\nDisallow: /session\nDisallow: /user-api-key\nDisallow: /*?api_key*\nDisallow: /*?*api_key*\n\n\n\nSitemap: http://localhost/sitemap.xml\n\n\n",
         "overridden": false
       }
     }
@@ -177,8 +181,8 @@
           "name": "overridden_robots_txt",
           "value": "",
           "data_type": 1,
-          "created_at": "2026-12-16T17:48:11.392798",
-          "updated_at": "2026-12-16T17:48:11.49425"
+          "created_at": "2026-12-23T20:46:36.549531",
+          "updated_at": "2026-12-23T20:46:36.606762"
         }
       ],
       "deleted": [],
@@ -194,29 +198,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "58Gnm/R986op3LxyAHItGz/EHXc=",
-            "created_at": "2026-12-16T17:48:10.069208",
-            "rotated_at": "2026-12-16T17:48:10.064728",
-            "updated_at": "2026-12-16T17:48:10.069208",
+            "auth_token": "X4PHqrhmLHuQxZtPtFCiZCe+MuI=",
+            "created_at": "2026-12-23T20:46:35.358295",
+            "rotated_at": "2026-12-23T20:46:35.354714",
+            "updated_at": "2026-12-23T20:46:35.358295",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "58Gnm/R986op3LxyAHItGz/EHXc=",
+            "prev_auth_token": "X4PHqrhmLHuQxZtPtFCiZCe+MuI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T17:48:11.304011",
+            "seen_at": "2026-12-23T20:46:36.52531",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "58Gnm/R986op3LxyAHItGz/EHXc=",
-            "created_at": "2026-12-16T17:48:10.069208",
-            "rotated_at": "2026-12-16T17:48:10.064728",
-            "updated_at": "2026-12-16T17:48:10.069208",
+            "auth_token": "X4PHqrhmLHuQxZtPtFCiZCe+MuI=",
+            "created_at": "2026-12-23T20:46:35.358295",
+            "rotated_at": "2026-12-23T20:46:35.354714",
+            "updated_at": "2026-12-23T20:46:35.358295",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "58Gnm/R986op3LxyAHItGz/EHXc=",
+            "prev_auth_token": "X4PHqrhmLHuQxZtPtFCiZCe+MuI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -227,7 +231,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 3,
           "context": null,
@@ -237,10 +241,10 @@
           "topic_id": null,
           "new_value": "User-agent: *\nDisallow: /secret/\n",
           "admin_only": true,
-          "created_at": "2026-12-16T17:48:11.437187",
+          "created_at": "2026-12-23T20:46:36.55975",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T17:48:11.437187",
+          "updated_at": "2026-12-23T20:46:36.55975",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -249,7 +253,7 @@
           "target_user_id": null
         },
         {
-          "id": 68,
+          "id": 67,
           "email": null,
           "action": 3,
           "context": null,
@@ -259,10 +263,10 @@
           "topic_id": null,
           "new_value": "",
           "admin_only": true,
-          "created_at": "2026-12-16T17:48:11.498229",
+          "created_at": "2026-12-23T20:46:36.609874",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T17:48:11.498229",
+          "updated_at": "2026-12-23T20:46:36.609874",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -278,11 +282,11 @@
   "jobs": [],
   "next_ids": {
     "site_settings": 39,
-    "user_histories": 67
+    "user_histories": 66
   },
   "recorded_from": {
     "case": "b7ead4cbb87c32f9902d3df602cb1d5f2e5bc6bbeff03ba6f4b3a2aa400386c2",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

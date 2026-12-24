@@ -2,8 +2,8 @@
   "name": "heat_within_5pct",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T17:52:56.803255",
-  "transaction_started_at": "2026-12-16T17:52:56.112004",
+  "started_at": "2026-12-23T20:52:43.223194",
+  "transaction_started_at": "2026-12-23T20:52:42.159758",
   "responses": [],
   "changes": {
     "site_settings": {
@@ -13,16 +13,16 @@
           "name": "topic_views_heat_medium",
           "value": "2300",
           "data_type": 3,
-          "created_at": "2026-12-16T17:52:56.805293",
-          "updated_at": "2026-12-16T17:52:56.805293"
+          "created_at": "2026-12-23T20:52:43.225534",
+          "updated_at": "2026-12-23T20:52:43.225534"
         },
         {
           "id": 41,
           "name": "topic_views_heat_low",
           "value": "1200",
           "data_type": 3,
-          "created_at": "2026-12-16T17:52:56.811679",
-          "updated_at": "2026-12-16T17:52:56.811679"
+          "created_at": "2026-12-23T20:52:43.231732",
+          "updated_at": "2026-12-23T20:52:43.231732"
         }
       ],
       "deleted": [],
@@ -31,7 +31,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 3,
           "context": null,
@@ -41,10 +41,10 @@
           "topic_id": null,
           "new_value": "2300",
           "admin_only": true,
-          "created_at": "2026-12-16T17:52:56.80829",
+          "created_at": "2026-12-23T20:52:43.228941",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T17:52:56.80829",
+          "updated_at": "2026-12-23T20:52:43.228941",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -53,7 +53,7 @@
           "target_user_id": null
         },
         {
-          "id": 68,
+          "id": 67,
           "email": null,
           "action": 3,
           "context": null,
@@ -63,10 +63,10 @@
           "topic_id": null,
           "new_value": "1200",
           "admin_only": true,
-          "created_at": "2026-12-16T17:52:56.815277",
+          "created_at": "2026-12-23T20:52:43.236812",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T17:52:56.815277",
+          "updated_at": "2026-12-23T20:52:43.236812",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -82,7 +82,7 @@
   "jobs": [],
   "next_ids": {
     "site_settings": 40,
-    "user_histories": 67
+    "user_histories": 66
   },
   "settings": {
     "topic_views_heat_high": 5500
@@ -99,7 +99,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "236e67172eacf1d0ea98e6a8a929b69c15914e03ad3ac304035cd4005cc1a80e",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

@@ -1743,9 +1743,14 @@ settings:
       type: enum
       default: ""
       enum: "DiscourseAi::Configuration::DecisionModelEnumerator"
+    ai_reviewable_detection_min_confidence:
+      area: "ai-features/review_queue"
+      default: 0.85
+      min: 0
+      max: 1
     ai_reviewable_action_min_confidence:
       area: "ai-features/review_queue"
-      default: 0.9
+      default: 0.7
       min: 0
       max: 1
     ai_reviewable_action_custom_instructions:
@@ -2011,6 +2016,7 @@ settings:
       client: true
       default: "/u/{username}/activity/assigned"
     assign_mailer:
+      client: true
       default: "never"
       enum: "AssignMailerSiteSettings"
     remind_assigns_frequency:
@@ -3625,7 +3631,7 @@ settings:
       hidden: true
       client: true
       upcoming_change:
-        status: "experimental"
+        status: "alpha"
         impact: "other,all_members"
         learn_more_url: "https://meta.discourse.org/t/-/403366"
     documentation_index_editor:
@@ -3714,7 +3720,7 @@ settings:
     live_direct_calls_allowed_groups:
       type: group_list
       list_type: compact
-      default: ""
+      default: "3" # auto group staff
       allow_any: false
       refresh: true
       disallowed_groups: "0|4"
@@ -3826,7 +3832,7 @@ settings:
     live_local_recording_allowed_groups:
       type: group_list
       list_type: compact
-      default: ""
+      default: "5" # auto group logged_in_users
       allow_any: false
       refresh: true
       disallowed_groups: "0|4"
@@ -3841,7 +3847,7 @@ settings:
       default: true
       client: true
     live_subtitles_enabled:
-      default: false
+      default: true
       client: true
     live_stt_model_base_url:
       default: ""

@@ -82,8 +82,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T16:06:10.337454",
-  "transaction_started_at": "2026-12-16T16:06:09.342685",
+  "started_at": "2026-12-23T17:45:54.021569",
+  "transaction_started_at": "2026-12-23T17:45:53.158834",
   "responses": [
     {
       "status": 200,
@@ -91,19 +91,19 @@
         "term": {
           "type": "search_log_term",
           "title": "Search Count",
-          "start_date": "2026-09-16",
-          "end_date": "2026-12-16T16:06:10.353Z",
+          "start_date": "2026-09-23",
+          "end_date": "2026-12-23T17:45:54.035Z",
           "data": [
             {
-              "x": "2026-11-06",
+              "x": "2026-11-13",
               "y": 1
             },
             {
-              "x": "2026-12-13",
+              "x": "2026-12-20",
               "y": 1
             },
             {
-              "x": "2026-12-14",
+              "x": "2026-12-21",
               "y": 2
             }
           ],
@@ -115,7 +115,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:36.567Z",
+                "created_at": "2026-12-23T17:19:55.584Z",
                 "like_count": 0,
                 "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
                 "post_number": 1,
@@ -126,7 +126,7 @@
                 "name": "User1",
                 "username": "user1",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-16T15:12:43.097Z",
+                "created_at": "2026-12-23T17:19:56.447Z",
                 "like_count": 0,
                 "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
                 "post_number": 1,
@@ -137,7 +137,7 @@
                 "name": "Admin",
                 "username": "admin",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-16T15:12:40.886Z",
+                "created_at": "2026-12-23T17:19:56.098Z",
                 "like_count": 0,
                 "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
                 "post_number": 1,
@@ -148,7 +148,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:46.933Z",
+                "created_at": "2026-12-23T17:19:56.905Z",
                 "like_count": 1,
                 "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
                 "post_number": 1,
@@ -164,10 +164,10 @@
                 "posts_count": 5,
                 "reply_count": 0,
                 "highest_post_number": 5,
-                "created_at": "2026-12-16T15:12:36.262Z",
-                "last_posted_at": "2026-12-16T15:14:10.333Z",
+                "created_at": "2026-12-23T17:19:55.537Z",
+                "last_posted_at": "2026-12-23T17:20:16.050Z",
                 "bumped": true,
-                "bumped_at": "2026-12-16T15:14:10.333Z",
+                "bumped_at": "2026-12-23T17:20:16.050Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -197,10 +197,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:42.868Z",
-                "last_posted_at": "2026-12-16T15:12:43.097Z",
+                "created_at": "2026-12-23T17:19:56.412Z",
+                "last_posted_at": "2026-12-23T17:19:56.447Z",
                 "bumped": true,
-                "bumped_at": "2026-12-16T15:12:43.097Z",
+                "bumped_at": "2026-12-23T17:19:56.447Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -230,10 +230,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:40.590Z",
-                "last_posted_at": "2026-12-16T15:12:40.886Z",
+                "created_at": "2026-12-23T17:19:56.073Z",
+                "last_posted_at": "2026-12-23T17:19:56.098Z",
                 "bumped": true,
-                "bumped_at": "2026-12-16T15:12:40.886Z",
+                "bumped_at": "2026-12-23T17:19:56.098Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": true,
@@ -258,1146 +258,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:46.702Z",
-                "last_posted_at": "2026-12-16T15:12:46.933Z",
+                "created_at": "2026-12-23T17:19:56.872Z",
+                "last_posted_at": "2026-12-23T17:19:56.905Z",
                 "bumped": true,
-                "bumped_at": "2026-12-16T15:12:46.933Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": true,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 2,
-                    "name": "guide",
-                    "slug": "guide"
-                  },
-                  {
-                    "id": 1,
-                    "name": "howto",
-                    "slug": "howto"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 4,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              }
-            ],
-            "users": [],
-            "categories": [],
-            "tags": [],
-            "groups": [],
-            "grouped_search_result": {
-              "more_posts": null,
-              "more_users": null,
-              "more_categories": null,
-              "term": "fixture",
-              "more_full_page_results": null,
-              "can_create_topic": true,
-              "error": null,
-              "extra": {},
-              "post_ids": [
-                35,
-                42,
-                40,
-                46
-              ],
-              "user_ids": [],
-              "category_ids": [],
-              "tag_ids": [],
-              "group_ids": []
-            }
-          }
-        }
-      }
-    },
-    {
-      "status": 200,
-      "body": {
-        "term": {
-          "type": "search_log_term",
-          "title": "Search Count",
-          "start_date": "2026-12-09",
-          "end_date": "2026-12-16T16:06:10.557Z",
-          "data": [
-            {
-              "x": "2026-12-14",
-              "y": 1
-            }
-          ],
-          "period": "weekly",
-          "search_result": {
-            "posts": [
-              {
-                "id": 35,
-                "name": "User0",
-                "username": "user0",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:36.567Z",
-                "like_count": 0,
-                "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
-                "post_number": 1,
-                "topic_id": 35
-              },
-              {
-                "id": 42,
-                "name": "User1",
-                "username": "user1",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-16T15:12:43.097Z",
-                "like_count": 0,
-                "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
-                "post_number": 1,
-                "topic_id": 38
-              },
-              {
-                "id": 40,
-                "name": "Admin",
-                "username": "admin",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-16T15:12:40.886Z",
-                "like_count": 0,
-                "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
-                "post_number": 1,
-                "topic_id": 37
-              },
-              {
-                "id": 46,
-                "name": "User0",
-                "username": "user0",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:46.933Z",
-                "like_count": 1,
-                "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
-                "post_number": 1,
-                "topic_id": 41
-              }
-            ],
-            "topics": [
-              {
-                "fancy_title": "Parity fixture: replies and posters",
-                "id": 35,
-                "title": "Parity fixture: replies and posters",
-                "slug": "parity-fixture-replies-and-posters",
-                "posts_count": 5,
-                "reply_count": 0,
-                "highest_post_number": 5,
-                "created_at": "2026-12-16T15:12:36.262Z",
-                "last_posted_at": "2026-12-16T15:14:10.333Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:14:10.333Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 2,
-                    "name": "guide",
-                    "slug": "guide"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 4,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: tagged in a subcategory",
-                "id": 38,
-                "title": "Parity fixture: tagged in a subcategory",
-                "slug": "parity-fixture-tagged-in-a-subcategory",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:42.868Z",
-                "last_posted_at": "2026-12-16T15:12:43.097Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:43.097Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 1,
-                    "name": "howto",
-                    "slug": "howto"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 34,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: pinned and closed",
-                "id": 37,
-                "title": "Parity fixture: pinned and closed",
-                "slug": "parity-fixture-pinned-and-closed",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:40.590Z",
-                "last_posted_at": "2026-12-16T15:12:40.886Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:40.886Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": true,
-                "unpinned": null,
-                "excerpt": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
-                "visible": true,
-                "closed": true,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [],
-                "tags_descriptions": {},
-                "category_id": 2,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: liked and archived",
-                "id": 41,
-                "title": "Parity fixture: liked and archived",
-                "slug": "parity-fixture-liked-and-archived",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:46.702Z",
-                "last_posted_at": "2026-12-16T15:12:46.933Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:46.933Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": true,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 2,
-                    "name": "guide",
-                    "slug": "guide"
-                  },
-                  {
-                    "id": 1,
-                    "name": "howto",
-                    "slug": "howto"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 4,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              }
-            ],
-            "users": [],
-            "categories": [],
-            "tags": [],
-            "groups": [],
-            "grouped_search_result": {
-              "more_posts": null,
-              "more_users": null,
-              "more_categories": null,
-              "term": "Fixture",
-              "more_full_page_results": null,
-              "can_create_topic": true,
-              "error": null,
-              "extra": {},
-              "post_ids": [
-                35,
-                42,
-                40,
-                46
-              ],
-              "user_ids": [],
-              "category_ids": [],
-              "tag_ids": [],
-              "group_ids": []
-            }
-          }
-        }
-      }
-    },
-    {
-      "status": 200,
-      "body": {
-        "term": {
-          "type": "search_log_term",
-          "title": "Search Count",
-          "start_date": "2025-12-16",
-          "end_date": "2026-12-16T16:06:10.599Z",
-          "data": [
-            {
-              "x": "2026-12-13",
-              "y": 1
-            },
-            {
-              "x": "2026-12-14",
-              "y": 1
-            }
-          ],
-          "period": "yearly",
-          "search_result": {
-            "posts": [
-              {
-                "id": 35,
-                "name": "User0",
-                "username": "user0",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:36.567Z",
-                "like_count": 0,
-                "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
-                "post_number": 1,
-                "topic_id": 35
-              },
-              {
-                "id": 42,
-                "name": "User1",
-                "username": "user1",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-16T15:12:43.097Z",
-                "like_count": 0,
-                "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
-                "post_number": 1,
-                "topic_id": 38
-              },
-              {
-                "id": 40,
-                "name": "Admin",
-                "username": "admin",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-16T15:12:40.886Z",
-                "like_count": 0,
-                "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
-                "post_number": 1,
-                "topic_id": 37
-              },
-              {
-                "id": 46,
-                "name": "User0",
-                "username": "user0",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:46.933Z",
-                "like_count": 1,
-                "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
-                "post_number": 1,
-                "topic_id": 41
-              }
-            ],
-            "topics": [
-              {
-                "fancy_title": "Parity fixture: replies and posters",
-                "id": 35,
-                "title": "Parity fixture: replies and posters",
-                "slug": "parity-fixture-replies-and-posters",
-                "posts_count": 5,
-                "reply_count": 0,
-                "highest_post_number": 5,
-                "created_at": "2026-12-16T15:12:36.262Z",
-                "last_posted_at": "2026-12-16T15:14:10.333Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:14:10.333Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 2,
-                    "name": "guide",
-                    "slug": "guide"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 4,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: tagged in a subcategory",
-                "id": 38,
-                "title": "Parity fixture: tagged in a subcategory",
-                "slug": "parity-fixture-tagged-in-a-subcategory",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:42.868Z",
-                "last_posted_at": "2026-12-16T15:12:43.097Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:43.097Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 1,
-                    "name": "howto",
-                    "slug": "howto"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 34,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: pinned and closed",
-                "id": 37,
-                "title": "Parity fixture: pinned and closed",
-                "slug": "parity-fixture-pinned-and-closed",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:40.590Z",
-                "last_posted_at": "2026-12-16T15:12:40.886Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:40.886Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": true,
-                "unpinned": null,
-                "excerpt": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
-                "visible": true,
-                "closed": true,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [],
-                "tags_descriptions": {},
-                "category_id": 2,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: liked and archived",
-                "id": 41,
-                "title": "Parity fixture: liked and archived",
-                "slug": "parity-fixture-liked-and-archived",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:46.702Z",
-                "last_posted_at": "2026-12-16T15:12:46.933Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:46.933Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": true,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 2,
-                    "name": "guide",
-                    "slug": "guide"
-                  },
-                  {
-                    "id": 1,
-                    "name": "howto",
-                    "slug": "howto"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 4,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              }
-            ],
-            "users": [],
-            "categories": [],
-            "tags": [],
-            "groups": [],
-            "grouped_search_result": {
-              "more_posts": null,
-              "more_users": null,
-              "more_categories": null,
-              "term": "fixture",
-              "more_full_page_results": null,
-              "can_create_topic": true,
-              "error": null,
-              "extra": {},
-              "post_ids": [
-                35,
-                42,
-                40,
-                46
-              ],
-              "user_ids": [],
-              "category_ids": [],
-              "tag_ids": [],
-              "group_ids": []
-            }
-          }
-        }
-      }
-    },
-    {
-      "status": 200,
-      "body": {
-        "term": {
-          "type": "search_log_term",
-          "title": "Search Count",
-          "start_date": "1026-12-10",
-          "end_date": "2026-12-16T16:06:10.639Z",
-          "data": [
-            {
-              "x": "2026-05-30",
-              "y": 1
-            },
-            {
-              "x": "2026-12-14",
-              "y": 1
-            }
-          ],
-          "period": "all",
-          "search_result": {
-            "posts": [
-              {
-                "id": 35,
-                "name": "User0",
-                "username": "user0",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:36.567Z",
-                "like_count": 0,
-                "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
-                "post_number": 1,
-                "topic_id": 35
-              },
-              {
-                "id": 42,
-                "name": "User1",
-                "username": "user1",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-16T15:12:43.097Z",
-                "like_count": 0,
-                "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
-                "post_number": 1,
-                "topic_id": 38
-              },
-              {
-                "id": 40,
-                "name": "Admin",
-                "username": "admin",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-16T15:12:40.886Z",
-                "like_count": 0,
-                "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
-                "post_number": 1,
-                "topic_id": 37
-              },
-              {
-                "id": 46,
-                "name": "User0",
-                "username": "user0",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:46.933Z",
-                "like_count": 1,
-                "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
-                "post_number": 1,
-                "topic_id": 41
-              }
-            ],
-            "topics": [
-              {
-                "fancy_title": "Parity fixture: replies and posters",
-                "id": 35,
-                "title": "Parity fixture: replies and posters",
-                "slug": "parity-fixture-replies-and-posters",
-                "posts_count": 5,
-                "reply_count": 0,
-                "highest_post_number": 5,
-                "created_at": "2026-12-16T15:12:36.262Z",
-                "last_posted_at": "2026-12-16T15:14:10.333Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:14:10.333Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 2,
-                    "name": "guide",
-                    "slug": "guide"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 4,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: tagged in a subcategory",
-                "id": 38,
-                "title": "Parity fixture: tagged in a subcategory",
-                "slug": "parity-fixture-tagged-in-a-subcategory",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:42.868Z",
-                "last_posted_at": "2026-12-16T15:12:43.097Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:43.097Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 1,
-                    "name": "howto",
-                    "slug": "howto"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 34,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: pinned and closed",
-                "id": 37,
-                "title": "Parity fixture: pinned and closed",
-                "slug": "parity-fixture-pinned-and-closed",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:40.590Z",
-                "last_posted_at": "2026-12-16T15:12:40.886Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:40.886Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": true,
-                "unpinned": null,
-                "excerpt": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
-                "visible": true,
-                "closed": true,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [],
-                "tags_descriptions": {},
-                "category_id": 2,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: liked and archived",
-                "id": 41,
-                "title": "Parity fixture: liked and archived",
-                "slug": "parity-fixture-liked-and-archived",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:46.702Z",
-                "last_posted_at": "2026-12-16T15:12:46.933Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:46.933Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": true,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 2,
-                    "name": "guide",
-                    "slug": "guide"
-                  },
-                  {
-                    "id": 1,
-                    "name": "howto",
-                    "slug": "howto"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 4,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              }
-            ],
-            "users": [],
-            "categories": [],
-            "tags": [],
-            "groups": [],
-            "grouped_search_result": {
-              "more_posts": null,
-              "more_users": null,
-              "more_categories": null,
-              "term": "fixture",
-              "more_full_page_results": null,
-              "can_create_topic": true,
-              "error": null,
-              "extra": {},
-              "post_ids": [
-                35,
-                42,
-                40,
-                46
-              ],
-              "user_ids": [],
-              "category_ids": [],
-              "tag_ids": [],
-              "group_ids": []
-            }
-          }
-        }
-      }
-    },
-    {
-      "status": 200,
-      "body": {
-        "term": {
-          "type": "search_log_term",
-          "title": "Search Count",
-          "start_date": "2026-11-16",
-          "end_date": "2026-12-16T16:06:10.680Z",
-          "data": [
-            {
-              "x": "2026-12-14",
-              "y": 1
-            }
-          ],
-          "period": "monthly",
-          "search_result": {
-            "posts": [
-              {
-                "id": 35,
-                "name": "User0",
-                "username": "user0",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:36.567Z",
-                "like_count": 0,
-                "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
-                "post_number": 1,
-                "topic_id": 35
-              },
-              {
-                "id": 42,
-                "name": "User1",
-                "username": "user1",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-16T15:12:43.097Z",
-                "like_count": 0,
-                "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
-                "post_number": 1,
-                "topic_id": 38
-              },
-              {
-                "id": 40,
-                "name": "Admin",
-                "username": "admin",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-16T15:12:40.886Z",
-                "like_count": 0,
-                "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
-                "post_number": 1,
-                "topic_id": 37
-              },
-              {
-                "id": 46,
-                "name": "User0",
-                "username": "user0",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:46.933Z",
-                "like_count": 1,
-                "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
-                "post_number": 1,
-                "topic_id": 41
-              }
-            ],
-            "topics": [
-              {
-                "fancy_title": "Parity fixture: replies and posters",
-                "id": 35,
-                "title": "Parity fixture: replies and posters",
-                "slug": "parity-fixture-replies-and-posters",
-                "posts_count": 5,
-                "reply_count": 0,
-                "highest_post_number": 5,
-                "created_at": "2026-12-16T15:12:36.262Z",
-                "last_posted_at": "2026-12-16T15:14:10.333Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:14:10.333Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 2,
-                    "name": "guide",
-                    "slug": "guide"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 4,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: tagged in a subcategory",
-                "id": 38,
-                "title": "Parity fixture: tagged in a subcategory",
-                "slug": "parity-fixture-tagged-in-a-subcategory",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:42.868Z",
-                "last_posted_at": "2026-12-16T15:12:43.097Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:43.097Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 1,
-                    "name": "howto",
-                    "slug": "howto"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 34,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: pinned and closed",
-                "id": 37,
-                "title": "Parity fixture: pinned and closed",
-                "slug": "parity-fixture-pinned-and-closed",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:40.590Z",
-                "last_posted_at": "2026-12-16T15:12:40.886Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:40.886Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": true,
-                "unpinned": null,
-                "excerpt": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
-                "visible": true,
-                "closed": true,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [],
-                "tags_descriptions": {},
-                "category_id": 2,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: liked and archived",
-                "id": 41,
-                "title": "Parity fixture: liked and archived",
-                "slug": "parity-fixture-liked-and-archived",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:46.702Z",
-                "last_posted_at": "2026-12-16T15:12:46.933Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:46.933Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": true,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 2,
-                    "name": "guide",
-                    "slug": "guide"
-                  },
-                  {
-                    "id": 1,
-                    "name": "howto",
-                    "slug": "howto"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 4,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              }
-            ],
-            "users": [],
-            "categories": [],
-            "tags": [],
-            "groups": [],
-            "grouped_search_result": {
-              "more_posts": null,
-              "more_users": null,
-              "more_categories": null,
-              "term": "fixture",
-              "more_full_page_results": null,
-              "can_create_topic": true,
-              "error": null,
-              "extra": {},
-              "post_ids": [
-                35,
-                42,
-                40,
-                46
-              ],
-              "user_ids": [],
-              "category_ids": [],
-              "tag_ids": [],
-              "group_ids": []
-            }
-          }
-        }
-      }
-    },
-    {
-      "status": 200,
-      "body": {
-        "term": {
-          "type": "search_log_term",
-          "title": "Search Count",
-          "start_date": "1026-12-10",
-          "end_date": "2026-12-16T16:06:10.729Z",
-          "data": [
-            {
-              "x": "2026-05-30",
-              "y": 1
-            },
-            {
-              "x": "2026-11-06",
-              "y": 1
-            },
-            {
-              "x": "2026-12-14",
-              "y": 1
-            }
-          ],
-          "period": "all",
-          "search_result": {
-            "posts": [
-              {
-                "id": 35,
-                "name": "User0",
-                "username": "user0",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:36.567Z",
-                "like_count": 0,
-                "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
-                "post_number": 1,
-                "topic_id": 35
-              },
-              {
-                "id": 42,
-                "name": "User1",
-                "username": "user1",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-16T15:12:43.097Z",
-                "like_count": 0,
-                "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
-                "post_number": 1,
-                "topic_id": 38
-              },
-              {
-                "id": 40,
-                "name": "Admin",
-                "username": "admin",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-16T15:12:40.886Z",
-                "like_count": 0,
-                "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
-                "post_number": 1,
-                "topic_id": 37
-              },
-              {
-                "id": 46,
-                "name": "User0",
-                "username": "user0",
-                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:46.933Z",
-                "like_count": 1,
-                "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
-                "post_number": 1,
-                "topic_id": 41
-              }
-            ],
-            "topics": [
-              {
-                "fancy_title": "Parity fixture: replies and posters",
-                "id": 35,
-                "title": "Parity fixture: replies and posters",
-                "slug": "parity-fixture-replies-and-posters",
-                "posts_count": 5,
-                "reply_count": 0,
-                "highest_post_number": 5,
-                "created_at": "2026-12-16T15:12:36.262Z",
-                "last_posted_at": "2026-12-16T15:14:10.333Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:14:10.333Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 2,
-                    "name": "guide",
-                    "slug": "guide"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 4,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: tagged in a subcategory",
-                "id": 38,
-                "title": "Parity fixture: tagged in a subcategory",
-                "slug": "parity-fixture-tagged-in-a-subcategory",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:42.868Z",
-                "last_posted_at": "2026-12-16T15:12:43.097Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:43.097Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": false,
-                "unpinned": null,
-                "visible": true,
-                "closed": false,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [
-                  {
-                    "id": 1,
-                    "name": "howto",
-                    "slug": "howto"
-                  }
-                ],
-                "tags_descriptions": {},
-                "category_id": 34,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: pinned and closed",
-                "id": 37,
-                "title": "Parity fixture: pinned and closed",
-                "slug": "parity-fixture-pinned-and-closed",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:40.590Z",
-                "last_posted_at": "2026-12-16T15:12:40.886Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:40.886Z",
-                "archetype": "regular",
-                "unseen": true,
-                "pinned": true,
-                "unpinned": null,
-                "excerpt": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
-                "visible": true,
-                "closed": true,
-                "archived": false,
-                "bookmarked": null,
-                "liked": null,
-                "tags": [],
-                "tags_descriptions": {},
-                "category_id": 2,
-                "has_accepted_answer": false,
-                "can_have_answer": false
-              },
-              {
-                "fancy_title": "Parity fixture: liked and archived",
-                "id": 41,
-                "title": "Parity fixture: liked and archived",
-                "slug": "parity-fixture-liked-and-archived",
-                "posts_count": 1,
-                "reply_count": 0,
-                "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:46.702Z",
-                "last_posted_at": "2026-12-16T15:12:46.933Z",
-                "bumped": true,
-                "bumped_at": "2026-12-16T15:12:46.933Z",
+                "bumped_at": "2026-12-23T17:19:56.905Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1460,9 +324,14 @@
           "type": "search_log_term",
           "title": "Search Count",
           "start_date": "2026-12-16",
-          "end_date": "2026-12-16T16:06:10.773Z",
-          "data": [],
-          "period": "daily",
+          "end_date": "2026-12-23T17:45:54.265Z",
+          "data": [
+            {
+              "x": "2026-12-21",
+              "y": 1
+            }
+          ],
+          "period": "weekly",
           "search_result": {
             "posts": [
               {
@@ -1470,7 +339,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:36.567Z",
+                "created_at": "2026-12-23T17:19:55.584Z",
                 "like_count": 0,
                 "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
                 "post_number": 1,
@@ -1481,7 +350,7 @@
                 "name": "User1",
                 "username": "user1",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-                "created_at": "2026-12-16T15:12:43.097Z",
+                "created_at": "2026-12-23T17:19:56.447Z",
                 "like_count": 0,
                 "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
                 "post_number": 1,
@@ -1492,7 +361,7 @@
                 "name": "Admin",
                 "username": "admin",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
-                "created_at": "2026-12-16T15:12:40.886Z",
+                "created_at": "2026-12-23T17:19:56.098Z",
                 "like_count": 0,
                 "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
                 "post_number": 1,
@@ -1503,7 +372,7 @@
                 "name": "User0",
                 "username": "user0",
                 "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-                "created_at": "2026-12-16T15:12:46.933Z",
+                "created_at": "2026-12-23T17:19:56.905Z",
                 "like_count": 1,
                 "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
                 "post_number": 1,
@@ -1519,10 +388,10 @@
                 "posts_count": 5,
                 "reply_count": 0,
                 "highest_post_number": 5,
-                "created_at": "2026-12-16T15:12:36.262Z",
-                "last_posted_at": "2026-12-16T15:14:10.333Z",
+                "created_at": "2026-12-23T17:19:55.537Z",
+                "last_posted_at": "2026-12-23T17:20:16.050Z",
                 "bumped": true,
-                "bumped_at": "2026-12-16T15:14:10.333Z",
+                "bumped_at": "2026-12-23T17:20:16.050Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1552,10 +421,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:42.868Z",
-                "last_posted_at": "2026-12-16T15:12:43.097Z",
+                "created_at": "2026-12-23T17:19:56.412Z",
+                "last_posted_at": "2026-12-23T17:19:56.447Z",
                 "bumped": true,
-                "bumped_at": "2026-12-16T15:12:43.097Z",
+                "bumped_at": "2026-12-23T17:19:56.447Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1585,10 +454,10 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:40.590Z",
-                "last_posted_at": "2026-12-16T15:12:40.886Z",
+                "created_at": "2026-12-23T17:19:56.073Z",
+                "last_posted_at": "2026-12-23T17:19:56.098Z",
                 "bumped": true,
-                "bumped_at": "2026-12-16T15:12:40.886Z",
+                "bumped_at": "2026-12-23T17:19:56.098Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": true,
@@ -1613,10 +482,238 @@
                 "posts_count": 1,
                 "reply_count": 0,
                 "highest_post_number": 1,
-                "created_at": "2026-12-16T15:12:46.702Z",
-                "last_posted_at": "2026-12-16T15:12:46.933Z",
+                "created_at": "2026-12-23T17:19:56.872Z",
+                "last_posted_at": "2026-12-23T17:19:56.905Z",
                 "bumped": true,
-                "bumped_at": "2026-12-16T15:12:46.933Z",
+                "bumped_at": "2026-12-23T17:19:56.905Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": true,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 2,
+                    "name": "guide",
+                    "slug": "guide"
+                  },
+                  {
+                    "id": 1,
+                    "name": "howto",
+                    "slug": "howto"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 4,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              }
+            ],
+            "users": [],
+            "categories": [],
+            "tags": [],
+            "groups": [],
+            "grouped_search_result": {
+              "more_posts": null,
+              "more_users": null,
+              "more_categories": null,
+              "term": "Fixture",
+              "more_full_page_results": null,
+              "can_create_topic": true,
+              "error": null,
+              "extra": {},
+              "post_ids": [
+                35,
+                42,
+                40,
+                46
+              ],
+              "user_ids": [],
+              "category_ids": [],
+              "tag_ids": [],
+              "group_ids": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "term": {
+          "type": "search_log_term",
+          "title": "Search Count",
+          "start_date": "2025-12-23",
+          "end_date": "2026-12-23T17:45:54.307Z",
+          "data": [
+            {
+              "x": "2026-12-20",
+              "y": 1
+            },
+            {
+              "x": "2026-12-21",
+              "y": 1
+            }
+          ],
+          "period": "yearly",
+          "search_result": {
+            "posts": [
+              {
+                "id": 35,
+                "name": "User0",
+                "username": "user0",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+                "created_at": "2026-12-23T17:19:55.584Z",
+                "like_count": 0,
+                "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+                "post_number": 1,
+                "topic_id": 35
+              },
+              {
+                "id": 42,
+                "name": "User1",
+                "username": "user1",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+                "created_at": "2026-12-23T17:19:56.447Z",
+                "like_count": 0,
+                "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
+                "post_number": 1,
+                "topic_id": 38
+              },
+              {
+                "id": 40,
+                "name": "Admin",
+                "username": "admin",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
+                "created_at": "2026-12-23T17:19:56.098Z",
+                "like_count": 0,
+                "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
+                "post_number": 1,
+                "topic_id": 37
+              },
+              {
+                "id": 46,
+                "name": "User0",
+                "username": "user0",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+                "created_at": "2026-12-23T17:19:56.905Z",
+                "like_count": 1,
+                "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
+                "post_number": 1,
+                "topic_id": 41
+              }
+            ],
+            "topics": [
+              {
+                "fancy_title": "Parity fixture: replies and posters",
+                "id": 35,
+                "title": "Parity fixture: replies and posters",
+                "slug": "parity-fixture-replies-and-posters",
+                "posts_count": 5,
+                "reply_count": 0,
+                "highest_post_number": 5,
+                "created_at": "2026-12-23T17:19:55.537Z",
+                "last_posted_at": "2026-12-23T17:20:16.050Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:20:16.050Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 2,
+                    "name": "guide",
+                    "slug": "guide"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 4,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: tagged in a subcategory",
+                "id": 38,
+                "title": "Parity fixture: tagged in a subcategory",
+                "slug": "parity-fixture-tagged-in-a-subcategory",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.412Z",
+                "last_posted_at": "2026-12-23T17:19:56.447Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.447Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 1,
+                    "name": "howto",
+                    "slug": "howto"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 34,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: pinned and closed",
+                "id": 37,
+                "title": "Parity fixture: pinned and closed",
+                "slug": "parity-fixture-pinned-and-closed",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.073Z",
+                "last_posted_at": "2026-12-23T17:19:56.098Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.098Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": true,
+                "unpinned": null,
+                "excerpt": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
+                "visible": true,
+                "closed": true,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [],
+                "tags_descriptions": {},
+                "category_id": 2,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: liked and archived",
+                "id": 41,
+                "title": "Parity fixture: liked and archived",
+                "slug": "parity-fixture-liked-and-archived",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.872Z",
+                "last_posted_at": "2026-12-23T17:19:56.905Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.905Z",
                 "archetype": "regular",
                 "unseen": true,
                 "pinned": false,
@@ -1678,8 +775,911 @@
         "term": {
           "type": "search_log_term",
           "title": "Search Count",
-          "start_date": "2026-09-16",
-          "end_date": "2026-12-16T16:06:10.814Z",
+          "start_date": "1026-12-17",
+          "end_date": "2026-12-23T17:45:54.349Z",
+          "data": [
+            {
+              "x": "2026-06-06",
+              "y": 1
+            },
+            {
+              "x": "2026-12-21",
+              "y": 1
+            }
+          ],
+          "period": "all",
+          "search_result": {
+            "posts": [
+              {
+                "id": 35,
+                "name": "User0",
+                "username": "user0",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+                "created_at": "2026-12-23T17:19:55.584Z",
+                "like_count": 0,
+                "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+                "post_number": 1,
+                "topic_id": 35
+              },
+              {
+                "id": 42,
+                "name": "User1",
+                "username": "user1",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+                "created_at": "2026-12-23T17:19:56.447Z",
+                "like_count": 0,
+                "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
+                "post_number": 1,
+                "topic_id": 38
+              },
+              {
+                "id": 40,
+                "name": "Admin",
+                "username": "admin",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
+                "created_at": "2026-12-23T17:19:56.098Z",
+                "like_count": 0,
+                "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
+                "post_number": 1,
+                "topic_id": 37
+              },
+              {
+                "id": 46,
+                "name": "User0",
+                "username": "user0",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+                "created_at": "2026-12-23T17:19:56.905Z",
+                "like_count": 1,
+                "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
+                "post_number": 1,
+                "topic_id": 41
+              }
+            ],
+            "topics": [
+              {
+                "fancy_title": "Parity fixture: replies and posters",
+                "id": 35,
+                "title": "Parity fixture: replies and posters",
+                "slug": "parity-fixture-replies-and-posters",
+                "posts_count": 5,
+                "reply_count": 0,
+                "highest_post_number": 5,
+                "created_at": "2026-12-23T17:19:55.537Z",
+                "last_posted_at": "2026-12-23T17:20:16.050Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:20:16.050Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 2,
+                    "name": "guide",
+                    "slug": "guide"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 4,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: tagged in a subcategory",
+                "id": 38,
+                "title": "Parity fixture: tagged in a subcategory",
+                "slug": "parity-fixture-tagged-in-a-subcategory",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.412Z",
+                "last_posted_at": "2026-12-23T17:19:56.447Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.447Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 1,
+                    "name": "howto",
+                    "slug": "howto"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 34,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: pinned and closed",
+                "id": 37,
+                "title": "Parity fixture: pinned and closed",
+                "slug": "parity-fixture-pinned-and-closed",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.073Z",
+                "last_posted_at": "2026-12-23T17:19:56.098Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.098Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": true,
+                "unpinned": null,
+                "excerpt": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
+                "visible": true,
+                "closed": true,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [],
+                "tags_descriptions": {},
+                "category_id": 2,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: liked and archived",
+                "id": 41,
+                "title": "Parity fixture: liked and archived",
+                "slug": "parity-fixture-liked-and-archived",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.872Z",
+                "last_posted_at": "2026-12-23T17:19:56.905Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.905Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": true,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 2,
+                    "name": "guide",
+                    "slug": "guide"
+                  },
+                  {
+                    "id": 1,
+                    "name": "howto",
+                    "slug": "howto"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 4,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              }
+            ],
+            "users": [],
+            "categories": [],
+            "tags": [],
+            "groups": [],
+            "grouped_search_result": {
+              "more_posts": null,
+              "more_users": null,
+              "more_categories": null,
+              "term": "fixture",
+              "more_full_page_results": null,
+              "can_create_topic": true,
+              "error": null,
+              "extra": {},
+              "post_ids": [
+                35,
+                42,
+                40,
+                46
+              ],
+              "user_ids": [],
+              "category_ids": [],
+              "tag_ids": [],
+              "group_ids": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "term": {
+          "type": "search_log_term",
+          "title": "Search Count",
+          "start_date": "2026-11-23",
+          "end_date": "2026-12-23T17:45:54.385Z",
+          "data": [
+            {
+              "x": "2026-12-21",
+              "y": 1
+            }
+          ],
+          "period": "monthly",
+          "search_result": {
+            "posts": [
+              {
+                "id": 35,
+                "name": "User0",
+                "username": "user0",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+                "created_at": "2026-12-23T17:19:55.584Z",
+                "like_count": 0,
+                "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+                "post_number": 1,
+                "topic_id": 35
+              },
+              {
+                "id": 42,
+                "name": "User1",
+                "username": "user1",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+                "created_at": "2026-12-23T17:19:56.447Z",
+                "like_count": 0,
+                "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
+                "post_number": 1,
+                "topic_id": 38
+              },
+              {
+                "id": 40,
+                "name": "Admin",
+                "username": "admin",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
+                "created_at": "2026-12-23T17:19:56.098Z",
+                "like_count": 0,
+                "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
+                "post_number": 1,
+                "topic_id": 37
+              },
+              {
+                "id": 46,
+                "name": "User0",
+                "username": "user0",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+                "created_at": "2026-12-23T17:19:56.905Z",
+                "like_count": 1,
+                "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
+                "post_number": 1,
+                "topic_id": 41
+              }
+            ],
+            "topics": [
+              {
+                "fancy_title": "Parity fixture: replies and posters",
+                "id": 35,
+                "title": "Parity fixture: replies and posters",
+                "slug": "parity-fixture-replies-and-posters",
+                "posts_count": 5,
+                "reply_count": 0,
+                "highest_post_number": 5,
+                "created_at": "2026-12-23T17:19:55.537Z",
+                "last_posted_at": "2026-12-23T17:20:16.050Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:20:16.050Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 2,
+                    "name": "guide",
+                    "slug": "guide"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 4,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: tagged in a subcategory",
+                "id": 38,
+                "title": "Parity fixture: tagged in a subcategory",
+                "slug": "parity-fixture-tagged-in-a-subcategory",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.412Z",
+                "last_posted_at": "2026-12-23T17:19:56.447Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.447Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 1,
+                    "name": "howto",
+                    "slug": "howto"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 34,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: pinned and closed",
+                "id": 37,
+                "title": "Parity fixture: pinned and closed",
+                "slug": "parity-fixture-pinned-and-closed",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.073Z",
+                "last_posted_at": "2026-12-23T17:19:56.098Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.098Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": true,
+                "unpinned": null,
+                "excerpt": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
+                "visible": true,
+                "closed": true,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [],
+                "tags_descriptions": {},
+                "category_id": 2,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: liked and archived",
+                "id": 41,
+                "title": "Parity fixture: liked and archived",
+                "slug": "parity-fixture-liked-and-archived",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.872Z",
+                "last_posted_at": "2026-12-23T17:19:56.905Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.905Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": true,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 2,
+                    "name": "guide",
+                    "slug": "guide"
+                  },
+                  {
+                    "id": 1,
+                    "name": "howto",
+                    "slug": "howto"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 4,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              }
+            ],
+            "users": [],
+            "categories": [],
+            "tags": [],
+            "groups": [],
+            "grouped_search_result": {
+              "more_posts": null,
+              "more_users": null,
+              "more_categories": null,
+              "term": "fixture",
+              "more_full_page_results": null,
+              "can_create_topic": true,
+              "error": null,
+              "extra": {},
+              "post_ids": [
+                35,
+                42,
+                40,
+                46
+              ],
+              "user_ids": [],
+              "category_ids": [],
+              "tag_ids": [],
+              "group_ids": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "term": {
+          "type": "search_log_term",
+          "title": "Search Count",
+          "start_date": "1026-12-17",
+          "end_date": "2026-12-23T17:45:54.420Z",
+          "data": [
+            {
+              "x": "2026-06-06",
+              "y": 1
+            },
+            {
+              "x": "2026-11-13",
+              "y": 1
+            },
+            {
+              "x": "2026-12-21",
+              "y": 1
+            }
+          ],
+          "period": "all",
+          "search_result": {
+            "posts": [
+              {
+                "id": 35,
+                "name": "User0",
+                "username": "user0",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+                "created_at": "2026-12-23T17:19:55.584Z",
+                "like_count": 0,
+                "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+                "post_number": 1,
+                "topic_id": 35
+              },
+              {
+                "id": 42,
+                "name": "User1",
+                "username": "user1",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+                "created_at": "2026-12-23T17:19:56.447Z",
+                "like_count": 0,
+                "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
+                "post_number": 1,
+                "topic_id": 38
+              },
+              {
+                "id": 40,
+                "name": "Admin",
+                "username": "admin",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
+                "created_at": "2026-12-23T17:19:56.098Z",
+                "like_count": 0,
+                "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
+                "post_number": 1,
+                "topic_id": 37
+              },
+              {
+                "id": 46,
+                "name": "User0",
+                "username": "user0",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+                "created_at": "2026-12-23T17:19:56.905Z",
+                "like_count": 1,
+                "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
+                "post_number": 1,
+                "topic_id": 41
+              }
+            ],
+            "topics": [
+              {
+                "fancy_title": "Parity fixture: replies and posters",
+                "id": 35,
+                "title": "Parity fixture: replies and posters",
+                "slug": "parity-fixture-replies-and-posters",
+                "posts_count": 5,
+                "reply_count": 0,
+                "highest_post_number": 5,
+                "created_at": "2026-12-23T17:19:55.537Z",
+                "last_posted_at": "2026-12-23T17:20:16.050Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:20:16.050Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 2,
+                    "name": "guide",
+                    "slug": "guide"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 4,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: tagged in a subcategory",
+                "id": 38,
+                "title": "Parity fixture: tagged in a subcategory",
+                "slug": "parity-fixture-tagged-in-a-subcategory",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.412Z",
+                "last_posted_at": "2026-12-23T17:19:56.447Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.447Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 1,
+                    "name": "howto",
+                    "slug": "howto"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 34,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: pinned and closed",
+                "id": 37,
+                "title": "Parity fixture: pinned and closed",
+                "slug": "parity-fixture-pinned-and-closed",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.073Z",
+                "last_posted_at": "2026-12-23T17:19:56.098Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.098Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": true,
+                "unpinned": null,
+                "excerpt": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
+                "visible": true,
+                "closed": true,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [],
+                "tags_descriptions": {},
+                "category_id": 2,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: liked and archived",
+                "id": 41,
+                "title": "Parity fixture: liked and archived",
+                "slug": "parity-fixture-liked-and-archived",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.872Z",
+                "last_posted_at": "2026-12-23T17:19:56.905Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.905Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": true,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 2,
+                    "name": "guide",
+                    "slug": "guide"
+                  },
+                  {
+                    "id": 1,
+                    "name": "howto",
+                    "slug": "howto"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 4,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              }
+            ],
+            "users": [],
+            "categories": [],
+            "tags": [],
+            "groups": [],
+            "grouped_search_result": {
+              "more_posts": null,
+              "more_users": null,
+              "more_categories": null,
+              "term": "fixture",
+              "more_full_page_results": null,
+              "can_create_topic": true,
+              "error": null,
+              "extra": {},
+              "post_ids": [
+                35,
+                42,
+                40,
+                46
+              ],
+              "user_ids": [],
+              "category_ids": [],
+              "tag_ids": [],
+              "group_ids": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "term": {
+          "type": "search_log_term",
+          "title": "Search Count",
+          "start_date": "2026-12-23",
+          "end_date": "2026-12-23T17:45:54.462Z",
+          "data": [],
+          "period": "daily",
+          "search_result": {
+            "posts": [
+              {
+                "id": 35,
+                "name": "User0",
+                "username": "user0",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+                "created_at": "2026-12-23T17:19:55.584Z",
+                "like_count": 0,
+                "blurb": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+                "post_number": 1,
+                "topic_id": 35
+              },
+              {
+                "id": 42,
+                "name": "User1",
+                "username": "user1",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+                "created_at": "2026-12-23T17:19:56.447Z",
+                "like_count": 0,
+                "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
+                "post_number": 1,
+                "topic_id": 38
+              },
+              {
+                "id": 40,
+                "name": "Admin",
+                "username": "admin",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
+                "created_at": "2026-12-23T17:19:56.098Z",
+                "like_count": 0,
+                "blurb": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
+                "post_number": 1,
+                "topic_id": 37
+              },
+              {
+                "id": 46,
+                "name": "User0",
+                "username": "user0",
+                "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+                "created_at": "2026-12-23T17:19:56.905Z",
+                "like_count": 1,
+                "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
+                "post_number": 1,
+                "topic_id": 41
+              }
+            ],
+            "topics": [
+              {
+                "fancy_title": "Parity fixture: replies and posters",
+                "id": 35,
+                "title": "Parity fixture: replies and posters",
+                "slug": "parity-fixture-replies-and-posters",
+                "posts_count": 5,
+                "reply_count": 0,
+                "highest_post_number": 5,
+                "created_at": "2026-12-23T17:19:55.537Z",
+                "last_posted_at": "2026-12-23T17:20:16.050Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:20:16.050Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 2,
+                    "name": "guide",
+                    "slug": "guide"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 4,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: tagged in a subcategory",
+                "id": 38,
+                "title": "Parity fixture: tagged in a subcategory",
+                "slug": "parity-fixture-tagged-in-a-subcategory",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.412Z",
+                "last_posted_at": "2026-12-23T17:19:56.447Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.447Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 1,
+                    "name": "howto",
+                    "slug": "howto"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 34,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: pinned and closed",
+                "id": 37,
+                "title": "Parity fixture: pinned and closed",
+                "slug": "parity-fixture-pinned-and-closed",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.073Z",
+                "last_posted_at": "2026-12-23T17:19:56.098Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.098Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": true,
+                "unpinned": null,
+                "excerpt": "A pinned, closed topic in Site Feedback with an excerpt that should be shown in the list.",
+                "visible": true,
+                "closed": true,
+                "archived": false,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [],
+                "tags_descriptions": {},
+                "category_id": 2,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              },
+              {
+                "fancy_title": "Parity fixture: liked and archived",
+                "id": 41,
+                "title": "Parity fixture: liked and archived",
+                "slug": "parity-fixture-liked-and-archived",
+                "posts_count": 1,
+                "reply_count": 0,
+                "highest_post_number": 1,
+                "created_at": "2026-12-23T17:19:56.872Z",
+                "last_posted_at": "2026-12-23T17:19:56.905Z",
+                "bumped": true,
+                "bumped_at": "2026-12-23T17:19:56.905Z",
+                "archetype": "regular",
+                "unseen": true,
+                "pinned": false,
+                "unpinned": null,
+                "visible": true,
+                "closed": false,
+                "archived": true,
+                "bookmarked": null,
+                "liked": null,
+                "tags": [
+                  {
+                    "id": 2,
+                    "name": "guide",
+                    "slug": "guide"
+                  },
+                  {
+                    "id": 1,
+                    "name": "howto",
+                    "slug": "howto"
+                  }
+                ],
+                "tags_descriptions": {},
+                "category_id": 4,
+                "has_accepted_answer": false,
+                "can_have_answer": false
+              }
+            ],
+            "users": [],
+            "categories": [],
+            "tags": [],
+            "groups": [],
+            "grouped_search_result": {
+              "more_posts": null,
+              "more_users": null,
+              "more_categories": null,
+              "term": "fixture",
+              "more_full_page_results": null,
+              "can_create_topic": true,
+              "error": null,
+              "extra": {},
+              "post_ids": [
+                35,
+                42,
+                40,
+                46
+              ],
+              "user_ids": [],
+              "category_ids": [],
+              "tag_ids": [],
+              "group_ids": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "term": {
+          "type": "search_log_term",
+          "title": "Search Count",
+          "start_date": "2026-09-23",
+          "end_date": "2026-12-23T17:45:54.497Z",
           "data": [],
           "period": "quarterly",
           "search_result": {
@@ -1742,29 +1742,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "n9Ewb4voPqNQxmYYD3E2TNiknpc=",
-            "created_at": "2026-12-16T16:06:09.787471",
-            "rotated_at": "2026-12-16T16:06:09.785077",
-            "updated_at": "2026-12-16T16:06:09.787471",
+            "auth_token": "bfDfOBdEkvGQI3bNjN6KqmWnuGw=",
+            "created_at": "2026-12-23T17:45:53.498172",
+            "rotated_at": "2026-12-23T17:45:53.497462",
+            "updated_at": "2026-12-23T17:45:53.498172",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "n9Ewb4voPqNQxmYYD3E2TNiknpc=",
+            "prev_auth_token": "bfDfOBdEkvGQI3bNjN6KqmWnuGw=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:06:10.344408",
+            "seen_at": "2026-12-23T17:45:54.030322",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "n9Ewb4voPqNQxmYYD3E2TNiknpc=",
-            "created_at": "2026-12-16T16:06:09.787471",
-            "rotated_at": "2026-12-16T16:06:09.785077",
-            "updated_at": "2026-12-16T16:06:09.787471",
+            "auth_token": "bfDfOBdEkvGQI3bNjN6KqmWnuGw=",
+            "created_at": "2026-12-23T17:45:53.498172",
+            "rotated_at": "2026-12-23T17:45:53.497462",
+            "updated_at": "2026-12-23T17:45:53.498172",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "n9Ewb4voPqNQxmYYD3E2TNiknpc=",
+            "prev_auth_token": "bfDfOBdEkvGQI3bNjN6KqmWnuGw=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1784,7 +1784,7 @@
   ],
   "recorded_from": {
     "case": "ea7622bf19056e104630d5f6d8f91d100e0c2cdc83409490c7058ffe1105439d",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

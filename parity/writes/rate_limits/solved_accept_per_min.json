@@ -38,8 +38,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T17:39:50.702506",
-  "transaction_started_at": "2026-12-16T17:39:49.627229",
+  "started_at": "2026-12-23T20:26:41.336129",
+  "transaction_started_at": "2026-12-23T20:26:40.278649",
   "responses": [
     {
       "status": 200,
@@ -48,7 +48,7 @@
           "id": 36,
           "username": "user1",
           "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-          "created_at": "2026-12-16T15:12:37.751Z",
+          "created_at": "2026-12-23T17:19:55.773Z",
           "cooked": "<p>Reply one from user1, also long enough to pass the minimum length check.</p>",
           "post_number": 2,
           "topic_id": 35,
@@ -67,7 +67,7 @@
           "id": 37,
           "username": "user2",
           "avatar_template": "/letter_avatar_proxy/v4/letter/u/ecb155/{size}.png",
-          "created_at": "2026-12-16T15:12:38.346Z",
+          "created_at": "2026-12-23T17:19:55.843Z",
           "cooked": "<p>Reply two from user2, also long enough to pass the minimum length check.</p>",
           "post_number": 3,
           "topic_id": 35,
@@ -83,16 +83,16 @@
       "status": 429,
       "body": {
         "errors": [
-          "You’ve performed this action too many times. Please wait 29 seconds before trying again."
+          "You’ve performed this action too many times. Please wait 30 seconds before trying again."
         ],
         "error_type": "rate_limit",
         "extras": {
-          "wait_seconds": 29,
-          "time_left": "29 seconds"
+          "wait_seconds": 30,
+          "time_left": "30 seconds"
         }
       },
       "headers": {
-        "Retry-After": "29"
+        "Retry-After": "30"
       }
     }
   ],
@@ -107,29 +107,29 @@
             "seen_at": null,
             "user_id": 2,
             "client_ip": "127.0.0.1",
-            "auth_token": "w3DtvPFu46Xl+v+yp/S1MvxBVuU=",
-            "created_at": "2026-12-16T17:39:50.014515",
-            "rotated_at": "2026-12-16T17:39:50.013707",
-            "updated_at": "2026-12-16T17:39:50.014515",
+            "auth_token": "np07QVpJkQETmlP6XaQYVVecPy4=",
+            "created_at": "2026-12-23T20:26:40.74543",
+            "rotated_at": "2026-12-23T20:26:40.744731",
+            "updated_at": "2026-12-23T20:26:40.74543",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "w3DtvPFu46Xl+v+yp/S1MvxBVuU=",
+            "prev_auth_token": "np07QVpJkQETmlP6XaQYVVecPy4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T17:39:50.713501",
+            "seen_at": "2026-12-23T20:26:41.350487",
             "user_id": 2,
             "client_ip": "127.0.0.1",
-            "auth_token": "w3DtvPFu46Xl+v+yp/S1MvxBVuU=",
-            "created_at": "2026-12-16T17:39:50.014515",
-            "rotated_at": "2026-12-16T17:39:50.013707",
-            "updated_at": "2026-12-16T17:39:50.014515",
+            "auth_token": "np07QVpJkQETmlP6XaQYVVecPy4=",
+            "created_at": "2026-12-23T20:26:40.74543",
+            "rotated_at": "2026-12-23T20:26:40.744731",
+            "updated_at": "2026-12-23T20:26:40.74543",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "w3DtvPFu46Xl+v+yp/S1MvxBVuU=",
+            "prev_auth_token": "np07QVpJkQETmlP6XaQYVVecPy4=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -146,7 +146,7 @@
   "rate_limits": true,
   "recorded_from": {
     "case": "7a62e40cf24bd70e1fc2e0a8e1734cd7ea087840e3dde880685a80d084e09aa2",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

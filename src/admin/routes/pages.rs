@@ -191,14 +191,27 @@ pub async fn dashboard(
     uri: Uri,
     Query(params): Query<DashboardParams>,
 ) -> Result<Response, AppError> {
+    let page = !crate::routes::wants_json(uri.query(), &headers)
+        && !headers
+            .get("x-requested-with")
+            .is_some_and(|v| v == "XMLHttpRequest");
+    // Since Discourse 04ee4fa3b1b a page request is routed to
+    // dashboard#show by its own constraint, which replaces the namespace's
+    // StaffConstraint: StaffController's ensure_staff refuses it (403).
+    if page && !guardian.is_staff() {
+        let mut r = crate::routes::search::invalid_access(&state);
+        r.extensions_mut()
+            .insert(crate::routes::not_found::ErrorPage {
+                status: StatusCode::FORBIDDEN,
+                forbidden: true,
+                custom_message: None,
+            });
+        return Ok(r);
+    }
     if let Some(r) = refuse_non_staff(&state, &guardian) {
         return Ok(r);
     }
-    if crate::routes::wants_json(uri.query(), &headers)
-        || headers
-            .get("x-requested-with")
-            .is_some_and(|v| v == "XMLHttpRequest")
-    {
+    if !page {
         if !guardian.is_admin() {
             return Ok(crate::routes::search::invalid_access(&state));
         }

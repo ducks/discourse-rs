@@ -92,8 +92,7 @@ pub struct Options {
     /// than any of them.
     pub match_all_tags: bool,
     /// `opts[:tags].first`, the name remove_muted_tags looks for among the
-    /// user's muted tags (for a `tags` string, its first character, which
-    /// is what Ruby's String#first gives).
+    /// user's muted tags (for a `tags` string, its first word).
     pub first_tag: Option<String>,
     /// `options[:exclude_tag]`
     pub exclude_tag: Option<String>,
@@ -718,23 +717,25 @@ impl TopicQuery<'_> {
     }
 
     /// remove_muted_tags' check for a list of a tag the user muted: whether
-    /// `opts[:tags].first` names one (not with no_tags).
+    /// the first tag asked for, as a visible tag (a synonym its target,
+    /// `visible_tag_ids_resolving_synonyms` since Discourse 65db4f605a3),
+    /// is among the muted ones (not with no_tags).
     async fn viewing_muted_tag(&mut self) -> Result<bool, TopicQueryError> {
-        let (Some(uid), Some(first)) = (self.user_id(), self.options.first_tag.as_deref()) else {
+        let (Some(_), Some(first)) = (self.user_id(), self.options.first_tag.as_deref()) else {
             return Ok(false);
         };
         if self.options.no_tags || self.user.muted_tag_ids.is_empty() {
             return Ok(false);
         }
-        Ok(sqlx::query_scalar(
-            "SELECT EXISTS (SELECT 1 FROM tag_users JOIN tags ON tags.id = tag_users.tag_id \
-             WHERE tag_users.user_id = $1 AND tag_users.notification_level = 0 \
-             AND lower(tags.name) = $2)",
-        )
-        .bind(uid)
+        let viewed: Vec<i32> = sqlx::query_scalar(&format!(
+            "SELECT COALESCE(tags.target_tag_id, tags.id) FROM tags \
+             WHERE lower(tags.name) = $1 AND {}",
+            crate::tags::visible_tags_where(self.guardian, self.settings)?
+        ))
         .bind(first.to_lowercase())
-        .fetch_one(&mut *self.conn)
-        .await?)
+        .fetch_all(&mut *self.conn)
+        .await?;
+        Ok(viewed.iter().any(|id| self.user.muted_tag_ids.contains(id)))
     }
 
     /// user_scope once per TopicQuery: a topic's suggested lists run

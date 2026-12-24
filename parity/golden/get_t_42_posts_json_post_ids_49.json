@@ -1,7 +1,7 @@
 {
   "request": "GET /t/42/posts.json?post_ids[]=49",
   "source": "http://127.0.0.1:3042",
-  "recorded_at": "2026-12-16T19:10:07.045728361+00:00",
+  "recorded_at": "2026-12-23T22:28:34.370567774+00:00",
   "status": 403,
   "content_type": "application/json; charset=utf-8",
   "body": "{\"errors\":[\"You need to be logged in to do that.\"],\"error_type\":\"not_logged_in\"}"

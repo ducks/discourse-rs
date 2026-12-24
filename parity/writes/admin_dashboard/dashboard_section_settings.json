@@ -91,8 +91,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T16:02:10.567952",
-  "transaction_started_at": "2026-12-16T16:02:09.410308",
+  "started_at": "2026-12-23T17:38:46.613216",
+  "transaction_started_at": "2026-12-23T17:38:45.548104",
   "responses": [
     {
       "status": 204,
@@ -111,612 +111,22 @@
       "body": {
         "sections": [
           {
-            "id": "highlights",
-            "data": {
-              "kpis": [
-                {
-                  "type": "new_signups",
-                  "value": null,
-                  "previous_value": 0,
-                  "percent_change": null,
-                  "report_type": "signups",
-                  "report_query": {
-                    "start_date": "2026-09-20",
-                    "end_date": "2026-10-14"
-                  }
-                },
-                {
-                  "type": "dau_mau",
-                  "value": null,
-                  "previous_value": null,
-                  "percent_change": null,
-                  "report_type": "dau_by_mau",
-                  "report_query": {
-                    "start_date": "2026-09-20",
-                    "end_date": "2026-10-14"
-                  }
-                },
-                {
-                  "type": "new_contributors",
-                  "value": null,
-                  "previous_value": 0,
-                  "percent_change": null,
-                  "report_type": "new_contributors",
-                  "report_query": {
-                    "start_date": "2026-09-20",
-                    "end_date": "2026-10-14"
-                  }
-                }
-              ]
-            }
+            "id": "highlights"
           },
           {
-            "id": "reports",
-            "data": {
-              "items": [
-                {
-                  "source": "core_report",
-                  "identifier": "daily_engaged_users",
-                  "title": "Daily Engaged Users",
-                  "description": "Number of users that have liked or posted in the last day.",
-                  "label": null,
-                  "url": "/admin/reports/daily_engaged_users",
-                  "key": "core_report:daily_engaged_users",
-                  "rows": 1,
-                  "cols": 1
-                },
-                {
-                  "source": "core_report",
-                  "identifier": "time_to_first_response",
-                  "title": "Time to first response",
-                  "description": "Average time (in hours) of the first response to new topics.",
-                  "label": null,
-                  "url": "/admin/reports/time_to_first_response",
-                  "key": "core_report:time_to_first_response",
-                  "rows": 1,
-                  "cols": 1
-                }
-              ]
-            }
+            "id": "reports"
           },
           {
-            "id": "traffic",
-            "data": {
-              "kpis": {
-                "browser_pageviews": {
-                  "value": 0
-                },
-                "logged_in_share": {
-                  "value": 0
-                },
-                "bounce_rate": {
-                  "value": null
-                },
-                "average_session_duration_seconds": {
-                  "value": null
-                }
-              },
-              "pageview_series": [
-                {
-                  "req": "page_view_logged_in_browser",
-                  "label": "Logged in",
-                  "color": "#4B3CE0",
-                  "data": [
-                    {
-                      "x": "2026-09-20",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-21",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-22",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-23",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-24",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-25",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-26",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-27",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-28",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-29",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-30",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-01",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-02",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-03",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-04",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-05",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-06",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-07",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-08",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-09",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-10",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-11",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-12",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-13",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-14",
-                      "y": 0
-                    }
-                  ]
-                },
-                {
-                  "req": "page_view_anon_browser",
-                  "label": "Anonymous",
-                  "color": "#9C8DEC",
-                  "data": [
-                    {
-                      "x": "2026-09-20",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-21",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-22",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-23",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-24",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-25",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-26",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-27",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-28",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-29",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-30",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-01",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-02",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-03",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-04",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-05",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-06",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-07",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-08",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-09",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-10",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-11",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-12",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-13",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-14",
-                      "y": 0
-                    }
-                  ]
-                },
-                {
-                  "req": "page_view_crawler",
-                  "label": "Crawlers",
-                  "color": "#D5CDF7",
-                  "data": [
-                    {
-                      "x": "2026-09-20",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-21",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-22",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-23",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-24",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-25",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-26",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-27",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-28",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-29",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-09-30",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-01",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-02",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-03",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-04",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-05",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-06",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-07",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-08",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-09",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-10",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-11",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-12",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-13",
-                      "y": 0
-                    },
-                    {
-                      "x": "2026-10-14",
-                      "y": 0
-                    }
-                  ]
-                }
-              ],
-              "top_countries": {
-                "rows": [],
-                "error": null
-              },
-              "top_referrers": {
-                "rows": [],
-                "error": null
-              },
-              "top_entry_urls": {
-                "rows": [],
-                "error": null
-              }
-            }
+            "id": "traffic"
           },
           {
-            "id": "search",
-            "data": {
-              "logging_enabled": true,
-              "kpis": {
-                "total_searches": {
-                  "value": 0,
-                  "previous_value": 0
-                },
-                "no_result_rate": {
-                  "value": null,
-                  "previous_value": null,
-                  "exceeds_threshold": false
-                }
-              },
-              "trending": [],
-              "trending_period": "monthly",
-              "content_gaps": [],
-              "search_type": "non_staff_only"
-            }
+            "id": "search"
           },
           {
-            "id": "system",
-            "data": {
-              "version": {
-                "installed_version": "2026.12.0-latest",
-                "installed_sha": "a7a6e294b06a6f71dbbd50885ca9f461228605d2",
-                "installed_describe": "v2026.12.0-latest +728",
-                "git_branch": "unknown",
-                "updated_at": null,
-                "version_check_pending": true,
-                "stale_data": true
-              },
-              "storage": {
-                "backups": {
-                  "used_bytes": 0,
-                  "free_bytes": 226290229248,
-                  "count": 0,
-                  "last_backup_taken_at": null,
-                  "remote": false
-                },
-                "uploads": {
-                  "used_bytes": 736203,
-                  "free_bytes": 226290229248,
-                  "remote": false
-                }
-              },
-              "discourse_updated_at": "2026-12-16T14:38:07.000+00:00"
-            }
+            "id": "system"
           },
           {
-            "id": "engagement",
-            "data": {
-              "kpis": [
-                {
-                  "type": "dau_mau",
-                  "value": null,
-                  "previous_value": null,
-                  "percent_change": null,
-                  "report_type": "dau_by_mau",
-                  "report_query": {
-                    "start_date": "2026-09-20",
-                    "end_date": "2026-10-14"
-                  }
-                },
-                {
-                  "type": "daily_engaged_users",
-                  "value": null,
-                  "previous_value": 0,
-                  "percent_change": null,
-                  "report_type": "daily_engaged_users",
-                  "report_query": {
-                    "start_date": "2026-09-20",
-                    "end_date": "2026-10-14"
-                  }
-                },
-                {
-                  "type": "new_signups",
-                  "value": null,
-                  "previous_value": 0,
-                  "percent_change": null,
-                  "report_type": "signups",
-                  "report_query": {
-                    "start_date": "2026-09-20",
-                    "end_date": "2026-10-14"
-                  }
-                }
-              ],
-              "trust_level_pipeline": {
-                "rows": [
-                  {
-                    "trust_level": 4,
-                    "name": "Leader",
-                    "count": 2,
-                    "share": 40.0,
-                    "share_formatted": "40.0%",
-                    "promoted_in": 0,
-                    "demoted_in": 0,
-                    "signups": 0
-                  },
-                  {
-                    "trust_level": 3,
-                    "name": "Regular",
-                    "count": 0,
-                    "share": 0.0,
-                    "share_formatted": "0.0%",
-                    "promoted_in": 0,
-                    "demoted_in": 0,
-                    "signups": 0
-                  },
-                  {
-                    "trust_level": 2,
-                    "name": "Member",
-                    "count": 2,
-                    "share": 40.0,
-                    "share_formatted": "40.0%",
-                    "promoted_in": 0,
-                    "demoted_in": 0,
-                    "signups": 0
-                  },
-                  {
-                    "trust_level": 1,
-                    "name": "Basic",
-                    "count": 1,
-                    "share": 20.0,
-                    "share_formatted": "20.0%",
-                    "promoted_in": 0,
-                    "demoted_in": 0,
-                    "signups": 0
-                  },
-                  {
-                    "trust_level": 0,
-                    "name": "New",
-                    "count": 0,
-                    "share": 0.0,
-                    "share_formatted": "0.0%",
-                    "promoted_in": 0,
-                    "demoted_in": 0,
-                    "signups": 0
-                  }
-                ],
-                "trend": {
-                  "direction": "stable",
-                  "net": 0
-                },
-                "total_members": 5
-              },
-              "posters": {
-                "rows": [
-                  {
-                    "type": "staff",
-                    "kind": "synthetic",
-                    "group_id": null,
-                    "name": "Staff",
-                    "count": 0,
-                    "share": 0.0,
-                    "share_formatted": "0.0%"
-                  },
-                  {
-                    "type": "group:12",
-                    "kind": "group",
-                    "group_id": 12,
-                    "name": "Trust level 2",
-                    "count": 0,
-                    "share": 0.0,
-                    "share_formatted": "0.0%"
-                  }
-                ],
-                "total": 0,
-                "category_ids": [],
-                "groups": [
-                  "staff",
-                  "group:12"
-                ]
-              },
-              "activity_by_category": {
-                "rows": [],
-                "total": 0,
-                "category_ids": [
-                  4,
-                  2
-                ]
-              }
-            }
+            "id": "engagement"
           }
         ],
         "problems": [
@@ -739,6 +149,23 @@
             "identifier": "rails_env"
           }
         ],
+        "layout": {
+          "highlights": [
+            "new_signups",
+            "dau_mau",
+            "new_contributors"
+          ],
+          "reports": [
+            {
+              "rows": 1,
+              "cols": 1
+            },
+            {
+              "rows": 1,
+              "cols": 1
+            }
+          ]
+        },
         "configuration": {
           "sections": [
             {
@@ -846,9 +273,9 @@
               ]
             }
           },
-          "created_at": "2026-12-16T16:02:10.621928",
+          "created_at": "2026-12-23T17:38:46.635737",
           "section_id": "engagement",
-          "updated_at": "2026-12-16T16:02:10.687561"
+          "updated_at": "2026-12-23T17:38:46.680716"
         }
       ],
       "deleted": [],
@@ -864,29 +291,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "NmgpOdM5ddU4XLliuookjxzJC2k=",
-            "created_at": "2026-12-16T16:02:09.782612",
-            "rotated_at": "2026-12-16T16:02:09.781532",
-            "updated_at": "2026-12-16T16:02:09.782612",
+            "auth_token": "xQ3GoKkXr6I3RGL3gpJ1DzMdu1M=",
+            "created_at": "2026-12-23T17:38:45.907992",
+            "rotated_at": "2026-12-23T17:38:45.907351",
+            "updated_at": "2026-12-23T17:38:45.907992",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "NmgpOdM5ddU4XLliuookjxzJC2k=",
+            "prev_auth_token": "xQ3GoKkXr6I3RGL3gpJ1DzMdu1M=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:02:10.580726",
+            "seen_at": "2026-12-23T17:38:46.622348",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "NmgpOdM5ddU4XLliuookjxzJC2k=",
-            "created_at": "2026-12-16T16:02:09.782612",
-            "rotated_at": "2026-12-16T16:02:09.781532",
-            "updated_at": "2026-12-16T16:02:09.782612",
+            "auth_token": "xQ3GoKkXr6I3RGL3gpJ1DzMdu1M=",
+            "created_at": "2026-12-23T17:38:45.907992",
+            "rotated_at": "2026-12-23T17:38:45.907351",
+            "updated_at": "2026-12-23T17:38:45.907992",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "NmgpOdM5ddU4XLliuookjxzJC2k=",
+            "prev_auth_token": "xQ3GoKkXr6I3RGL3gpJ1DzMdu1M=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -895,14 +322,7 @@
       ]
     }
   },
-  "jobs": [
-    [
-      "call_discourse_hub",
-      {
-        "all_sites": true
-      }
-    ]
-  ],
+  "jobs": [],
   "next_ids": {
     "admin_dashboard_sections": 7
   },
@@ -912,7 +332,7 @@
   ],
   "recorded_from": {
     "case": "61d4d4bd230b6fa6c6714cf104e6fb016d3c09be67de6461ea6672768241f543",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

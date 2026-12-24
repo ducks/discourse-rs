@@ -15,7 +15,7 @@
       "path": "/u/confirm-session.json",
       "travel": 601,
       "params": {
-        "email_code": "{{jobs.send_session_confirmation_code.code}}"
+        "login_code": "{{jobs.send_session_confirmation_code.code}}"
       }
     },
     {

@@ -36,8 +36,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T19:11:59.262473",
-  "transaction_started_at": "2026-12-16T19:11:58.371446",
+  "started_at": "2026-12-23T18:05:49.589112",
+  "transaction_started_at": "2026-12-23T18:05:48.601565",
   "responses": [
     {
       "status": 200,
@@ -83,19 +83,19 @@
       "inserted": [],
       "deleted": [
         {
-          "id": 42,
+          "id": 40,
           "target_id": 3,
-          "upload_id": 39,
-          "created_at": "2026-12-16T19:11:58.371446",
-          "updated_at": "2026-12-16T19:11:58.371446",
+          "upload_id": 37,
+          "created_at": "2026-12-23T18:05:48.601565",
+          "updated_at": "2026-12-23T18:05:48.601565",
           "target_type": "UserProfile"
         },
         {
-          "id": 43,
+          "id": 41,
           "target_id": 3,
-          "upload_id": 38,
-          "created_at": "2026-12-16T19:11:58.371446",
-          "updated_at": "2026-12-16T19:11:58.371446",
+          "upload_id": 36,
+          "created_at": "2026-12-23T18:05:48.601565",
+          "updated_at": "2026-12-23T18:05:48.601565",
           "target_type": "UserProfile"
         }
       ],
@@ -107,33 +107,33 @@
       "updated": [
         {
           "before": {
-            "id": 6,
+            "id": 1,
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "jyzfvKJXET7/h5x2qt9gRVAN5O0=",
-            "created_at": "2026-12-16T19:11:58.690569",
-            "rotated_at": "2026-12-16T19:11:58.689291",
-            "updated_at": "2026-12-16T19:11:58.690569",
+            "auth_token": "5m6qYOraeC+awtwOE55BlK/Zn3Q=",
+            "created_at": "2026-12-23T18:05:48.994157",
+            "rotated_at": "2026-12-23T18:05:48.993499",
+            "updated_at": "2026-12-23T18:05:48.994157",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "jyzfvKJXET7/h5x2qt9gRVAN5O0=",
+            "prev_auth_token": "5m6qYOraeC+awtwOE55BlK/Zn3Q=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 6,
-            "seen_at": "2026-12-16T19:11:59.277712",
+            "id": 1,
+            "seen_at": "2026-12-23T18:05:49.599077",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "jyzfvKJXET7/h5x2qt9gRVAN5O0=",
-            "created_at": "2026-12-16T19:11:58.690569",
-            "rotated_at": "2026-12-16T19:11:58.689291",
-            "updated_at": "2026-12-16T19:11:58.690569",
+            "auth_token": "5m6qYOraeC+awtwOE55BlK/Zn3Q=",
+            "created_at": "2026-12-23T18:05:48.994157",
+            "rotated_at": "2026-12-23T18:05:48.993499",
+            "updated_at": "2026-12-23T18:05:48.994157",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "jyzfvKJXET7/h5x2qt9gRVAN5O0=",
+            "prev_auth_token": "5m6qYOraeC+awtwOE55BlK/Zn3Q=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -157,8 +157,8 @@
             "bio_cooked_version": 1,
             "dismissed_banner_key": null,
             "granted_title_badge_id": null,
-            "card_background_upload_id": 38,
-            "profile_background_upload_id": 39
+            "card_background_upload_id": 36,
+            "profile_background_upload_id": 37
           },
           "after": {
             "views": 0,
@@ -181,12 +181,12 @@
   "jobs": [],
   "next_ids": {},
   "setup": [
-    "UPDATE user_profiles SET profile_background_upload_id = 39, card_background_upload_id = 38 WHERE user_id = 3",
-    "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (39, 'UserProfile', 3, now(), now()), (38, 'UserProfile', 3, now(), now())"
+    "UPDATE user_profiles SET profile_background_upload_id = 37, card_background_upload_id = 36 WHERE user_id = 3",
+    "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (37, 'UserProfile', 3, now(), now()), (36, 'UserProfile', 3, now(), now())"
   ],
   "recorded_from": {
-    "case": "5c57548e4522677789d73527cbcf42538097a5fdb4aeab9e4695f519c48bbcb0",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "case": "6e817bc0c169c65e107135e5c51136cfae949ef53eaba267325adc62e5bc6846",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

@@ -26,21 +26,21 @@
       }
     }
   ],
-  "started_at": "2026-12-16T16:15:36.695752",
-  "transaction_started_at": "2026-12-16T16:15:35.824889",
+  "started_at": "2026-12-23T18:04:41.63503",
+  "transaction_started_at": "2026-12-23T18:04:40.475016",
   "responses": [
     {
       "status": 200,
       "body": {
         "key": {
           "id": 1,
-          "key": "d5c9a85cf3c45103558735374d55f093bfcc9e03bb1bd22ae6776e9913d2baf3",
-          "truncated_key": "d5c9",
+          "key": "ac23efcda696d1c59e75b7868fbca66874ec0df7fbdbdf2a5a81d699692dd6a5",
+          "truncated_key": "ac23",
           "description": "granular",
           "scope_mode": "granular",
           "last_used_at": null,
-          "created_at": "2026-12-16T16:15:37.075Z",
-          "updated_at": "2026-12-16T16:15:37.075Z",
+          "created_at": "2026-12-23T18:04:42.141Z",
+          "updated_at": "2026-12-23T18:04:42.141Z",
           "revoked_at": null,
           "expires_at": null,
           "allowed_ips": [
@@ -149,8 +149,8 @@
           "action": "write",
           "resource": "topics",
           "api_key_id": 1,
-          "created_at": "2026-12-16T16:15:37.077008",
-          "updated_at": "2026-12-16T16:15:37.077008",
+          "created_at": "2026-12-23T18:04:42.142702",
+          "updated_at": "2026-12-23T18:04:42.142702",
           "allowed_parameters": {
             "topic_id": [
               "35",
@@ -163,8 +163,8 @@
           "action": "show",
           "resource": "users",
           "api_key_id": 1,
-          "created_at": "2026-12-16T16:15:37.078289",
-          "updated_at": "2026-12-16T16:15:37.078289",
+          "created_at": "2026-12-23T18:04:42.14349",
+          "updated_at": "2026-12-23T18:04:42.14349",
           "allowed_parameters": {}
         },
         {
@@ -172,8 +172,8 @@
           "action": "list",
           "resource": "categories",
           "api_key_id": 1,
-          "created_at": "2026-12-16T16:15:37.079388",
-          "updated_at": "2026-12-16T16:15:37.079388",
+          "created_at": "2026-12-23T18:04:42.144118",
+          "updated_at": "2026-12-23T18:04:42.144118",
           "allowed_parameters": null
         }
       ],
@@ -186,17 +186,17 @@
           "id": 1,
           "hidden": false,
           "user_id": null,
-          "key_hash": "16cf3b1bce6eda31fc9d1538811ffc0eb5eb0f52c4adf1fe3d734d334d873552",
-          "created_at": "2026-12-16T16:15:37.075608",
+          "key_hash": "77feb0ed07396bfb17cc7bd83f97cbdcfe6e1d811c7716837cabe40cd9c1a52f",
+          "created_at": "2026-12-23T18:04:42.141686",
           "expires_at": null,
           "revoked_at": null,
           "scope_mode": 2,
-          "updated_at": "2026-12-16T16:15:37.075608",
+          "updated_at": "2026-12-23T18:04:42.141686",
           "allowed_ips": null,
           "description": "granular",
           "last_used_at": null,
           "created_by_id": 1,
-          "truncated_key": "d5c9",
+          "truncated_key": "ac23",
           "allowed_ips_include_default": true
         }
       ],
@@ -213,29 +213,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "z860Q10RL3puTpIrnyxb77bha5Q=",
-            "created_at": "2026-12-16T16:15:36.179706",
-            "rotated_at": "2026-12-16T16:15:36.178891",
-            "updated_at": "2026-12-16T16:15:36.179706",
+            "auth_token": "dEzCb6XnqdecX46HQeB6GDTODZ8=",
+            "created_at": "2026-12-23T18:04:40.914282",
+            "rotated_at": "2026-12-23T18:04:40.913666",
+            "updated_at": "2026-12-23T18:04:40.914282",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "z860Q10RL3puTpIrnyxb77bha5Q=",
+            "prev_auth_token": "dEzCb6XnqdecX46HQeB6GDTODZ8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:15:36.703192",
+            "seen_at": "2026-12-23T18:04:41.644936",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "z860Q10RL3puTpIrnyxb77bha5Q=",
-            "created_at": "2026-12-16T16:15:36.179706",
-            "rotated_at": "2026-12-16T16:15:36.178891",
-            "updated_at": "2026-12-16T16:15:36.179706",
+            "auth_token": "dEzCb6XnqdecX46HQeB6GDTODZ8=",
+            "created_at": "2026-12-23T18:04:40.914282",
+            "rotated_at": "2026-12-23T18:04:40.913666",
+            "updated_at": "2026-12-23T18:04:40.914282",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "z860Q10RL3puTpIrnyxb77bha5Q=",
+            "prev_auth_token": "dEzCb6XnqdecX46HQeB6GDTODZ8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -246,20 +246,20 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 80,
           "context": null,
           "details": null,
           "post_id": null,
-          "subject": "d5c9",
+          "subject": "ac23",
           "topic_id": null,
-          "new_value": "created_at: 2026-12-16 16:15:37 UTC, created_by_id: 1, description: granular, id: 1, key_hash: 16cf3b1bce6eda31fc9d1538811ffc0eb5eb0f52c4adf1fe3d734d334d873552, scope_mode: granular, truncated_key: d5c9",
+          "new_value": "created_at: 2026-12-23 18:04:42 UTC, created_by_id: 1, description: granular, id: 1, key_hash: 77feb0ed07396bfb17cc7bd83f97cbdcfe6e1d811c7716837cabe40cd9c1a52f, scope_mode: granular, truncated_key: ac23",
           "admin_only": true,
-          "created_at": "2026-12-16T16:15:37.08072",
+          "created_at": "2026-12-23T18:04:42.145054",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T16:15:37.08072",
+          "updated_at": "2026-12-23T18:04:42.145054",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -276,11 +276,11 @@
   "next_ids": {
     "api_key_scopes": 1,
     "api_keys": 1,
-    "user_histories": 67
+    "user_histories": 66
   },
   "recorded_from": {
     "case": "68ef8a6fd95dbb5c1a5e07dee783390650cded8bff89d3d3be5f984e5537725c",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

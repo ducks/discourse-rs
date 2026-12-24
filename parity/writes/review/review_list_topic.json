@@ -11,8 +11,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T17:47:07.566747",
-  "transaction_started_at": "2026-12-16T17:47:06.38345",
+  "started_at": "2026-12-23T20:44:10.780366",
+  "transaction_started_at": "2026-12-23T20:44:05.901396",
   "responses": [
     {
       "status": 200,
@@ -27,7 +27,7 @@
             "target_type": "Post",
             "target_id": 52,
             "target_url": "http://localhost:3042/t/parity-fixture-replies-and-posters/35/5",
-            "target_created_at": "2026-12-16T15:14:10.333Z",
+            "target_created_at": "2026-12-23T17:20:16.050Z",
             "topic_tags": [
               {
                 "id": 2,
@@ -47,7 +47,7 @@
             "cooked": "<p>Reply from user0 mentioning <a class=\"mention\" href=\"/u/user1\">@user1</a> so a mention notification exists.</p>",
             "raw": "Reply from user0 mentioning @user1 so a mention notification exists.",
             "reply_count": 0,
-            "post_updated_at": "2026-12-16T15:14:10.333Z",
+            "post_updated_at": "2026-12-23T17:20:16.050Z",
             "post_version": 1,
             "post_id": 52,
             "target_created_by_id": 2,
@@ -170,10 +170,10 @@
             "reply_count": 0,
             "highest_post_number": 5,
             "image_url": null,
-            "created_at": "2026-12-16T15:12:36.262Z",
-            "last_posted_at": "2026-12-16T15:14:10.333Z",
+            "created_at": "2026-12-23T17:19:55.537Z",
+            "last_posted_at": "2026-12-23T17:20:16.050Z",
             "bumped": true,
-            "bumped_at": "2026-12-16T15:14:10.333Z",
+            "bumped_at": "2026-12-23T17:20:16.050Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -363,29 +363,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "LEcMZ9nnEVXO5vWFlrnr5dfz5U8=",
-            "created_at": "2026-12-16T17:47:06.783941",
-            "rotated_at": "2026-12-16T17:47:06.78301",
-            "updated_at": "2026-12-16T17:47:06.783941",
+            "auth_token": "tg1WWwCOrRYvNx0UlMd1CZAkjXA=",
+            "created_at": "2026-12-23T20:44:08.283816",
+            "rotated_at": "2026-12-23T20:44:08.277819",
+            "updated_at": "2026-12-23T20:44:08.283816",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "LEcMZ9nnEVXO5vWFlrnr5dfz5U8=",
+            "prev_auth_token": "tg1WWwCOrRYvNx0UlMd1CZAkjXA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T17:47:07.574968",
+            "seen_at": "2026-12-23T20:44:10.806661",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "LEcMZ9nnEVXO5vWFlrnr5dfz5U8=",
-            "created_at": "2026-12-16T17:47:06.783941",
-            "rotated_at": "2026-12-16T17:47:06.78301",
-            "updated_at": "2026-12-16T17:47:06.783941",
+            "auth_token": "tg1WWwCOrRYvNx0UlMd1CZAkjXA=",
+            "created_at": "2026-12-23T20:44:08.283816",
+            "rotated_at": "2026-12-23T20:44:08.277819",
+            "updated_at": "2026-12-23T20:44:08.283816",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "LEcMZ9nnEVXO5vWFlrnr5dfz5U8=",
+            "prev_auth_token": "tg1WWwCOrRYvNx0UlMd1CZAkjXA=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -406,7 +406,7 @@
   ],
   "recorded_from": {
     "case": "a69fd5955ab394114e2dca1ddd3f247c928d12368485854c107a578a166a7f62",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

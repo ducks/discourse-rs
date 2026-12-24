@@ -2,8 +2,8 @@
   "name": "close_poll_job",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T17:04:08.995521",
-  "transaction_started_at": "2026-12-16T17:04:07.977268",
+  "started_at": "2026-12-23T20:00:42.109453",
+  "transaction_started_at": "2026-12-23T20:00:40.738583",
   "responses": [],
   "changes": {
     "polls": {
@@ -47,10 +47,10 @@
             "post_id": 37,
             "results": 0,
             "close_at": null,
-            "closed_at": "2026-12-16T17:04:09.042377",
+            "closed_at": "2026-12-23T20:00:42.162161",
             "chart_type": 0,
             "created_at": "2026-10-05T10:00:00",
-            "updated_at": "2026-12-16T17:04:09.04296",
+            "updated_at": "2026-12-23T20:00:42.162534",
             "visibility": 0,
             "closed_by_id": -1,
             "anonymous_voters": null
@@ -61,7 +61,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 23,
           "context": null,
@@ -71,10 +71,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-16T17:04:09.053113",
+          "created_at": "2026-12-23T20:00:42.170401",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T17:04:09.053113",
+          "updated_at": "2026-12-23T20:00:42.170401",
           "category_id": null,
           "custom_type": "poll_closed",
           "reviewable_id": null,
@@ -89,7 +89,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 67
+    "user_histories": 66
   },
   "setup": [
     "INSERT INTO polls (id, post_id, name, type, status, results, visibility, chart_type, dynamic, created_at, updated_at) VALUES (9001, 37, 'poll', 0, 0, 0, 0, 0, FALSE, '2026-10-05 10:00:00', '2026-10-05 10:00:00')",
@@ -115,7 +115,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "33252ef1b4b56397d67338029a9898e06d1496b70128ca978b4e6df4cb17401e",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

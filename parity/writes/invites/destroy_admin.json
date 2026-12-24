@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T16:55:04.840969",
-  "transaction_started_at": "2026-12-16T16:55:03.727098",
+  "started_at": "2026-12-23T22:38:29.120142",
+  "transaction_started_at": "2026-12-23T22:38:25.103418",
   "responses": [
     {
       "status": 200,
@@ -32,11 +32,11 @@
             "email": null,
             "domain": null,
             "moderator": false,
-            "created_at": "2026-12-13T16:55:03.727098",
+            "created_at": "2026-12-20T22:38:25.103418",
             "deleted_at": null,
-            "expires_at": "2027-01-15T16:55:03.727098",
+            "expires_at": "2027-01-22T22:38:25.103418",
             "invite_key": "Fixture900",
-            "updated_at": "2026-12-13T16:55:03.727098",
+            "updated_at": "2026-12-20T22:38:25.103418",
             "description": "for the book club",
             "email_token": null,
             "deleted_by_id": null,
@@ -53,11 +53,11 @@
             "email": null,
             "domain": null,
             "moderator": false,
-            "created_at": "2026-12-13T16:55:03.727098",
-            "deleted_at": "2026-12-16T16:55:04.854382",
-            "expires_at": "2027-01-15T16:55:03.727098",
+            "created_at": "2026-12-20T22:38:25.103418",
+            "deleted_at": "2026-12-23T22:38:29.1751",
+            "expires_at": "2027-01-22T22:38:25.103418",
             "invite_key": "Fixture900",
-            "updated_at": "2026-12-13T16:55:03.727098",
+            "updated_at": "2026-12-20T22:38:25.103418",
             "description": "for the book club",
             "email_token": null,
             "deleted_by_id": 1,
@@ -77,33 +77,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "gV4e7sDr1KdpMjy4ik1mjmJ7/N4=",
-            "created_at": "2026-12-16T16:55:04.113308",
-            "rotated_at": "2026-12-16T16:55:04.112313",
-            "updated_at": "2026-12-16T16:55:04.113308",
+            "auth_token": "3ejwV12SRqPw+iQ1sP+KGzHJw18=",
+            "created_at": "2026-12-23T22:38:26.761532",
+            "rotated_at": "2026-12-23T22:38:26.759277",
+            "updated_at": "2026-12-23T22:38:26.761532",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "gV4e7sDr1KdpMjy4ik1mjmJ7/N4=",
+            "prev_auth_token": "3ejwV12SRqPw+iQ1sP+KGzHJw18=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-16T16:55:04.849518",
+            "id": 6,
+            "seen_at": "2026-12-23T22:38:29.156792",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "gV4e7sDr1KdpMjy4ik1mjmJ7/N4=",
-            "created_at": "2026-12-16T16:55:04.113308",
-            "rotated_at": "2026-12-16T16:55:04.112313",
-            "updated_at": "2026-12-16T16:55:04.113308",
+            "auth_token": "3ejwV12SRqPw+iQ1sP+KGzHJw18=",
+            "created_at": "2026-12-23T22:38:26.761532",
+            "rotated_at": "2026-12-23T22:38:26.759277",
+            "updated_at": "2026-12-23T22:38:26.761532",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "gV4e7sDr1KdpMjy4ik1mjmJ7/N4=",
+            "prev_auth_token": "3ejwV12SRqPw+iQ1sP+KGzHJw18=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -123,7 +123,7 @@
   ],
   "recorded_from": {
     "case": "c51ce23032667d1d00824016c7bc7cac49a47ff4ae73d07ea1c710e22fa241af",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

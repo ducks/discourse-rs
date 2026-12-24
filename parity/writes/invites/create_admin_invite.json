@@ -11,24 +11,24 @@
       }
     }
   ],
-  "started_at": "2026-12-16T16:54:24.311107",
-  "transaction_started_at": "2026-12-16T16:54:23.40034",
+  "started_at": "2026-12-23T22:36:01.081918",
+  "transaction_started_at": "2026-12-23T22:36:00.270692",
   "responses": [
     {
       "status": 200,
       "body": {
         "id": 1,
-        "invite_key": "B5sHdLvXqt",
-        "link": "http://localhost:3042/invites/B5sHdLvXqt",
+        "invite_key": "gs2Ncp16yN",
+        "link": "http://localhost:3042/invites/gs2Ncp16yN",
         "description": null,
         "email": "boss@example.com",
         "domain": null,
         "emailed": true,
         "can_delete_invite": true,
         "custom_message": null,
-        "created_at": "2026-12-16T16:54:24.328Z",
-        "updated_at": "2026-12-16T16:54:24.328Z",
-        "expires_at": "2027-03-16T16:54:24.325Z",
+        "created_at": "2026-12-23T22:36:01.099Z",
+        "updated_at": "2026-12-23T22:36:01.099Z",
+        "expires_at": "2027-03-23T22:36:01.096Z",
         "expired": false,
         "grants_admin": true,
         "grants_moderator": false,
@@ -48,11 +48,11 @@
           "user_id": null,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-12-16T16:54:24.379407",
+          "created_at": "2026-12-23T22:36:01.154092",
           "email_type": "invite",
-          "message_id": "72382cb7-dfaf-465a-9b7d-dbff3844e017@localhost",
+          "message_id": "0472508d-9057-4123-85ee-34aa5c7d00b5@localhost",
           "to_address": "boss@example.com",
-          "updated_at": "2026-12-16T16:54:24.379407",
+          "updated_at": "2026-12-23T22:36:01.154092",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -72,13 +72,13 @@
           "email": "boss@example.com",
           "domain": null,
           "moderator": false,
-          "created_at": "2026-12-16T16:54:24.328122",
+          "created_at": "2026-12-23T22:36:01.09966",
           "deleted_at": null,
-          "expires_at": "2027-03-16T16:54:24.325171",
-          "invite_key": "B5sHdLvXqt",
-          "updated_at": "2026-12-16T16:54:24.328122",
+          "expires_at": "2027-03-23T22:36:01.09665",
+          "invite_key": "gs2Ncp16yN",
+          "updated_at": "2026-12-23T22:36:01.09966",
           "description": null,
-          "email_token": "43d3b3d598464210964c1ba227e22117",
+          "email_token": "cf91c4d2a50270b9ee027ce08c7943e1",
           "deleted_by_id": null,
           "invited_by_id": 1,
           "custom_message": null,
@@ -97,33 +97,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "80e4HrakquQSp082Gz5C15raJak=",
-            "created_at": "2026-12-16T16:54:23.79255",
-            "rotated_at": "2026-12-16T16:54:23.791538",
-            "updated_at": "2026-12-16T16:54:23.79255",
+            "auth_token": "T9eT3ebeEKx5zBA4tHL+cw9/pak=",
+            "created_at": "2026-12-23T22:36:00.563799",
+            "rotated_at": "2026-12-23T22:36:00.563068",
+            "updated_at": "2026-12-23T22:36:00.563799",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "80e4HrakquQSp082Gz5C15raJak=",
+            "prev_auth_token": "T9eT3ebeEKx5zBA4tHL+cw9/pak=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-16T16:54:24.318229",
+            "id": 6,
+            "seen_at": "2026-12-23T22:36:01.090323",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "80e4HrakquQSp082Gz5C15raJak=",
-            "created_at": "2026-12-16T16:54:23.79255",
-            "rotated_at": "2026-12-16T16:54:23.791538",
-            "updated_at": "2026-12-16T16:54:23.79255",
+            "auth_token": "T9eT3ebeEKx5zBA4tHL+cw9/pak=",
+            "created_at": "2026-12-23T22:36:00.563799",
+            "rotated_at": "2026-12-23T22:36:00.563068",
+            "updated_at": "2026-12-23T22:36:00.563799",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "80e4HrakquQSp082Gz5C15raJak=",
+            "prev_auth_token": "T9eT3ebeEKx5zBA4tHL+cw9/pak=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -163,7 +163,7 @@
         ],
         [
           "Message-ID",
-          "<72382cb7-dfaf-465a-9b7d-dbff3844e017@localhost>"
+          "<0472508d-9057-4123-85ee-34aa5c7d00b5@localhost>"
         ],
         [
           "Subject",
@@ -175,7 +175,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b22c2405bd72_845df589072d"
+          "multipart/alternative; boundary=--==_mimepart_6b2c4cd124945_12b63f6830192"
         ],
         [
           "Content-Transfer-Encoding",
@@ -194,13 +194,13 @@
           "auto-generated"
         ]
       ],
-      "text": "Admin (admin) invited you to join\n\n> **Discourse**\n>\n> \n\nIf you're interested, click the link below:\n\nhttp://localhost:3042/invites/B5sHdLvXqt\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Admin (admin) invited you to join</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-bottom:0;margin-top:0\"><strong>Discourse</strong></p>\n</blockquote>\n<p>If you’re interested, click the link below:</p>\n<p><a href=\"http://localhost:3042/invites/B5sHdLvXqt\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/invites/B5sHdLvXqt</a></p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
+      "text": "Admin (admin) invited you to join\n\n> **Discourse**\n>\n> \n\nIf you're interested, click the link below:\n\nhttp://localhost:3042/invites/gs2Ncp16yN\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Admin (admin) invited you to join</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-bottom:0;margin-top:0\"><strong>Discourse</strong></p>\n</blockquote>\n<p>If you’re interested, click the link below:</p>\n<p><a href=\"http://localhost:3042/invites/gs2Ncp16yN\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/invites/gs2Ncp16yN</a></p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
     }
   ],
   "recorded_from": {
     "case": "8abbcea39d1eb01050970231a343f2763ae00419ad9063435d18b52c1680b08a",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

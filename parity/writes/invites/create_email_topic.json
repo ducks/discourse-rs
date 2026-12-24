@@ -13,24 +13,24 @@
       }
     }
   ],
-  "started_at": "2026-12-16T16:54:35.9999",
-  "transaction_started_at": "2026-12-16T16:54:35.069288",
+  "started_at": "2026-12-23T22:36:28.558388",
+  "transaction_started_at": "2026-12-23T22:36:21.822599",
   "responses": [
     {
       "status": 200,
       "body": {
         "id": 1,
-        "invite_key": "6K34qrbps1",
-        "link": "http://localhost:3042/invites/6K34qrbps1",
+        "invite_key": "WpBnkSgCe9",
+        "link": "http://localhost:3042/invites/WpBnkSgCe9",
         "description": null,
         "email": "newbie@example.com",
         "domain": null,
         "emailed": true,
         "can_delete_invite": true,
         "custom_message": "Join us!",
-        "created_at": "2026-12-16T16:54:36.023Z",
-        "updated_at": "2026-12-16T16:54:36.023Z",
-        "expires_at": "2027-03-16T16:54:36.020Z",
+        "created_at": "2026-12-23T22:36:28.625Z",
+        "updated_at": "2026-12-23T22:36:28.625Z",
+        "expires_at": "2027-03-23T22:36:28.617Z",
         "expired": false,
         "grants_admin": false,
         "grants_moderator": false,
@@ -58,11 +58,11 @@
           "user_id": null,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-12-16T16:54:36.083527",
+          "created_at": "2026-12-23T22:36:28.972737",
           "email_type": "invite",
-          "message_id": "ef483420-072a-498b-8c48-3b6c250e1647@localhost",
+          "message_id": "3c81b18c-0fb9-42b7-9852-350481ecdac8@localhost",
           "to_address": "newbie@example.com",
-          "updated_at": "2026-12-16T16:54:36.083527",
+          "updated_at": "2026-12-23T22:36:28.972737",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -82,13 +82,13 @@
           "email": "newbie@example.com",
           "domain": null,
           "moderator": false,
-          "created_at": "2026-12-16T16:54:36.023812",
+          "created_at": "2026-12-23T22:36:28.625141",
           "deleted_at": null,
-          "expires_at": "2027-03-16T16:54:36.020566",
-          "invite_key": "6K34qrbps1",
-          "updated_at": "2026-12-16T16:54:36.023812",
+          "expires_at": "2027-03-23T22:36:28.617477",
+          "invite_key": "WpBnkSgCe9",
+          "updated_at": "2026-12-23T22:36:28.625141",
           "description": null,
-          "email_token": "143f098bd63c721b11f3f4a22331c465",
+          "email_token": "1a40a58d228cd1a360512b0b7ad751e3",
           "deleted_by_id": null,
           "invited_by_id": 1,
           "custom_message": "Join us!",
@@ -107,8 +107,9 @@
           "id": 1,
           "topic_id": 35,
           "invite_id": 1,
-          "created_at": "2026-12-16T16:54:36.029958",
-          "updated_at": "2026-12-16T16:54:36.029958"
+          "created_at": "2026-12-23T22:36:28.642762",
+          "updated_at": "2026-12-23T22:36:28.642762",
+          "deferred_recipient_id": null
         }
       ],
       "deleted": [],
@@ -120,33 +121,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "XUji/K5ZKBIaofDokscCz9gT41g=",
-            "created_at": "2026-12-16T16:54:35.411067",
-            "rotated_at": "2026-12-16T16:54:35.41029",
-            "updated_at": "2026-12-16T16:54:35.411067",
+            "auth_token": "usXpI508i8hXCnXVPXwIZQ+bXgg=",
+            "created_at": "2026-12-23T22:36:23.229219",
+            "rotated_at": "2026-12-23T22:36:23.226554",
+            "updated_at": "2026-12-23T22:36:23.229219",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "XUji/K5ZKBIaofDokscCz9gT41g=",
+            "prev_auth_token": "usXpI508i8hXCnXVPXwIZQ+bXgg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-16T16:54:36.009517",
+            "id": 6,
+            "seen_at": "2026-12-23T22:36:28.58861",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "XUji/K5ZKBIaofDokscCz9gT41g=",
-            "created_at": "2026-12-16T16:54:35.411067",
-            "rotated_at": "2026-12-16T16:54:35.41029",
-            "updated_at": "2026-12-16T16:54:35.411067",
+            "auth_token": "usXpI508i8hXCnXVPXwIZQ+bXgg=",
+            "created_at": "2026-12-23T22:36:23.229219",
+            "rotated_at": "2026-12-23T22:36:23.226554",
+            "updated_at": "2026-12-23T22:36:23.229219",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "XUji/K5ZKBIaofDokscCz9gT41g=",
+            "prev_auth_token": "usXpI508i8hXCnXVPXwIZQ+bXgg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -187,7 +188,7 @@
         ],
         [
           "Message-ID",
-          "<ef483420-072a-498b-8c48-3b6c250e1647@localhost>"
+          "<3c81b18c-0fb9-42b7-9852-350481ecdac8@localhost>"
         ],
         [
           "Subject",
@@ -199,7 +200,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b22c24c13877_845df58909f6"
+          "multipart/alternative; boundary=--==_mimepart_6b2c4ceceae94_12b63f6830318"
         ],
         [
           "Content-Transfer-Encoding",
@@ -218,13 +219,13 @@
           "auto-generated"
         ]
       ],
-      "text": "Admin (admin) invited you to a discussion\n\n> **Parity fixture: replies and posters**\n>\n> First post of a topic with several repliers, long enough to be a real post body for the excerpt.\n\nat\n\n> Discourse -- \n\nWith this note\n\n> Join us!\n\nIf you're interested, click the link below:\n\nhttp://localhost:3042/invites/6K34qrbps1\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Admin (admin) invited you to a discussion</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-top:0\"><strong>Parity fixture: replies and posters</strong></p>\n<p style=\"padding:0;margin-bottom:0\">First post of a topic with several repliers, long enough to be a real post body for the excerpt.</p>\n</blockquote>\n<p>at</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-bottom:0;margin-top:0\">Discourse –</p>\n</blockquote>\n<p>With this note</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-bottom:0;margin-top:0\">Join us!</p>\n</blockquote>\n<p>If you’re interested, click the link below:</p>\n<p><a href=\"http://localhost:3042/invites/6K34qrbps1\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/invites/6K34qrbps1</a></p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
+      "text": "Admin (admin) invited you to a discussion\n\n> **Parity fixture: replies and posters**\n>\n> First post of a topic with several repliers, long enough to be a real post body for the excerpt.\n\nat\n\n> Discourse -- \n\nWith this note\n\n> Join us!\n\nIf you're interested, click the link below:\n\nhttp://localhost:3042/invites/WpBnkSgCe9\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Admin (admin) invited you to a discussion</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-top:0\"><strong>Parity fixture: replies and posters</strong></p>\n<p style=\"padding:0;margin-bottom:0\">First post of a topic with several repliers, long enough to be a real post body for the excerpt.</p>\n</blockquote>\n<p>at</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-bottom:0;margin-top:0\">Discourse –</p>\n</blockquote>\n<p>With this note</p>\n<blockquote style=\"border-left:5px solid #e9e9e9;background-color:#f8f8f8;color:#222222;margin-left:0;padding:12px\">\n<p style=\"padding:0;margin-bottom:0;margin-top:0\">Join us!</p>\n</blockquote>\n<p>If you’re interested, click the link below:</p>\n<p><a href=\"http://localhost:3042/invites/WpBnkSgCe9\" class=\"onebox\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;font-weight:bold;color:#006699\">http://localhost:3042/invites/WpBnkSgCe9</a></p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
     }
   ],
   "recorded_from": {
     "case": "94780e1820cc2e807d7a7578ee93cbe272b09f54473412bf998e46a489ca429a",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

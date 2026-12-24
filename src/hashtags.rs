@@ -306,8 +306,9 @@ impl Search<'_> {
         Ok(found)
     }
 
-    /// `find_by_ids(ids_by_type)`: the categories and channels by id (tags
-    /// have no find_by_ids), each type with any.
+    /// `find_by_ids(ids_by_type)`: the categories, tags (TagHashtagDataSource
+    /// .find_by_ids since Discourse 3a907f44d24) and channels by id, each
+    /// type with any.
     pub async fn find_by_ids(
         &mut self,
         ids: &[(String, Vec<i64>)],
@@ -331,6 +332,7 @@ impl Search<'_> {
                     self.categories(&format!("categories.id IN ({list})"), "")
                         .await?
                 }
+                "tag" => self.tags(&format!("tags.id IN ({list})"), "").await?,
                 "channel" => {
                     self.allowed_channels(&format!("chat_channels.id IN ({list})"), "")
                         .await?
@@ -338,10 +340,19 @@ impl Search<'_> {
                 _ => continue,
             };
             if !found.is_empty() {
-                out.insert(
-                    kind.into(),
-                    Value::Array(found.iter().map(Item::to_json).collect()),
-                );
+                let items = found.iter().map(|item| {
+                    let mut json = item.to_json();
+                    // HashtagItem#to_h: no secondary_text, and a tag's ref
+                    // is only set by lookup and search.
+                    if let Some(o) = json.as_object_mut() {
+                        o.remove("secondary_text");
+                        if kind == "tag" {
+                            o.insert("ref".into(), Value::Null);
+                        }
+                    }
+                    json
+                });
+                out.insert(kind.into(), Value::Array(items.collect()));
             }
         }
         Ok(out)

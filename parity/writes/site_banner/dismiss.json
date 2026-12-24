@@ -14,8 +14,8 @@
       "path": "/session/current.json"
     }
   ],
-  "started_at": "2026-12-16T18:01:28.722227",
-  "transaction_started_at": "2026-12-16T18:01:27.798372",
+  "started_at": "2026-12-23T21:12:53.094313",
+  "transaction_started_at": "2026-12-23T21:12:51.466574",
   "responses": [
     {
       "status": 200,
@@ -29,8 +29,8 @@
           "email": "user1@example.com",
           "secondary_emails": [],
           "unconfirmed_emails": [],
-          "last_posted_at": "2026-12-16T15:12:43.097Z",
-          "last_seen_at": "2026-12-16T15:15:54.872Z",
+          "last_posted_at": "2026-12-23T17:19:56.447Z",
+          "last_seen_at": "2026-12-23T17:20:31.606Z",
           "created_at": "2026-11-03T05:08:00.404Z",
           "ignored": false,
           "muted": false,
@@ -111,8 +111,8 @@
               "device": "unknown device",
               "os": "unknown operating system",
               "icon": "question",
-              "created_at": "2026-12-16T18:01:28.223Z",
-              "seen_at": "2026-12-16T18:01:28.731Z",
+              "created_at": "2026-12-23T21:12:52.171Z",
+              "seen_at": "2026-12-23T21:12:53.107Z",
               "is_active": true
             }
           ],
@@ -414,18 +414,18 @@
           "draft_count": 0,
           "pending_posts_count": 0,
           "grouped_unread_notifications": {
+            "12": 3,
+            "6": 3,
             "1": 1,
             "5": 1,
-            "6": 3,
-            "12": 3,
             "24": 1
           },
           "available_notification_types": [
-            1,
-            5,
+            24,
             6,
+            1,
             12,
-            24
+            5
           ],
           "display_sidebar_tags": true,
           "sidebar_tags": [],
@@ -632,29 +632,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "XQj/v9uljyjHV6n+MpxfHovp4+k=",
-            "created_at": "2026-12-16T18:01:28.223256",
-            "rotated_at": "2026-12-16T18:01:28.2224",
-            "updated_at": "2026-12-16T18:01:28.223256",
+            "auth_token": "xz6h0M8EFtEuc7hVRS0xNxsANaU=",
+            "created_at": "2026-12-23T21:12:52.171972",
+            "rotated_at": "2026-12-23T21:12:52.170884",
+            "updated_at": "2026-12-23T21:12:52.171972",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "XQj/v9uljyjHV6n+MpxfHovp4+k=",
+            "prev_auth_token": "xz6h0M8EFtEuc7hVRS0xNxsANaU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:01:28.73127",
+            "seen_at": "2026-12-23T21:12:53.107081",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "XQj/v9uljyjHV6n+MpxfHovp4+k=",
-            "created_at": "2026-12-16T18:01:28.223256",
-            "rotated_at": "2026-12-16T18:01:28.2224",
-            "updated_at": "2026-12-16T18:01:28.223256",
+            "auth_token": "xz6h0M8EFtEuc7hVRS0xNxsANaU=",
+            "created_at": "2026-12-23T21:12:52.171972",
+            "rotated_at": "2026-12-23T21:12:52.170884",
+            "updated_at": "2026-12-23T21:12:52.171972",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "XQj/v9uljyjHV6n+MpxfHovp4+k=",
+            "prev_auth_token": "xz6h0M8EFtEuc7hVRS0xNxsANaU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -706,7 +706,7 @@
   ],
   "recorded_from": {
     "case": "9cf98354882e9d73fdc69e3776c4ba24fe9d2f11290a36dec7bfb921c5018238",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

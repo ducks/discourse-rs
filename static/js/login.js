@@ -1437,7 +1437,7 @@
       }
       verifying = true;
       error.textContent = "";
-      request("POST", "/session/password-reset-code/verify", { email: email, code: code, timezone: timezone() })
+      request("POST", "/session/password-reset-code/verify", { email: email, login_code: code, timezone: timezone() })
         .then(function (r) {
           if (!r.ok) {
             popupAjaxError(r);

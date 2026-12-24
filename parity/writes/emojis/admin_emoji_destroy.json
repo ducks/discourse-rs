@@ -11,8 +11,8 @@
       "path": "/admin/config/emoji.json"
     }
   ],
-  "started_at": "2026-12-16T16:43:46.10537",
-  "transaction_started_at": "2026-12-16T16:43:45.222717",
+  "started_at": "2026-12-23T19:27:23.770526",
+  "transaction_started_at": "2026-12-23T19:27:22.56868",
   "responses": [
     {
       "status": 200,
@@ -41,9 +41,9 @@
           "name": "party_parrot",
           "group": "party",
           "user_id": 1,
-          "upload_id": 36,
-          "created_at": "2026-12-16T16:43:45.222717",
-          "updated_at": "2026-12-16T16:43:45.222717"
+          "upload_id": 34,
+          "created_at": "2026-12-23T19:27:22.56868",
+          "updated_at": "2026-12-23T19:27:22.56868"
         }
       ],
       "updated": []
@@ -52,11 +52,11 @@
       "inserted": [],
       "deleted": [
         {
-          "id": 42,
+          "id": 40,
           "target_id": 900,
-          "upload_id": 36,
-          "created_at": "2026-12-16T16:43:45.222717",
-          "updated_at": "2026-12-16T16:43:45.222717",
+          "upload_id": 34,
+          "created_at": "2026-12-23T19:27:22.56868",
+          "updated_at": "2026-12-23T19:27:22.56868",
           "target_type": "CustomEmoji"
         }
       ],
@@ -72,29 +72,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "KhdR6Ly0vlbtEAY2wMawf/6h1Zk=",
-            "created_at": "2026-12-16T16:43:45.564559",
-            "rotated_at": "2026-12-16T16:43:45.563582",
-            "updated_at": "2026-12-16T16:43:45.564559",
+            "auth_token": "j+GwrAUMUVNJ1wZhfuuPkmvfKqk=",
+            "created_at": "2026-12-23T19:27:23.105928",
+            "rotated_at": "2026-12-23T19:27:23.105203",
+            "updated_at": "2026-12-23T19:27:23.105928",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "KhdR6Ly0vlbtEAY2wMawf/6h1Zk=",
+            "prev_auth_token": "j+GwrAUMUVNJ1wZhfuuPkmvfKqk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:43:46.113801",
+            "seen_at": "2026-12-23T19:27:23.780116",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "KhdR6Ly0vlbtEAY2wMawf/6h1Zk=",
-            "created_at": "2026-12-16T16:43:45.564559",
-            "rotated_at": "2026-12-16T16:43:45.563582",
-            "updated_at": "2026-12-16T16:43:45.564559",
+            "auth_token": "j+GwrAUMUVNJ1wZhfuuPkmvfKqk=",
+            "created_at": "2026-12-23T19:27:23.105928",
+            "rotated_at": "2026-12-23T19:27:23.105203",
+            "updated_at": "2026-12-23T19:27:23.105928",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "KhdR6Ly0vlbtEAY2wMawf/6h1Zk=",
+            "prev_auth_token": "j+GwrAUMUVNJ1wZhfuuPkmvfKqk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -105,7 +105,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 113,
           "context": null,
@@ -115,10 +115,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-16T16:43:46.123375",
+          "created_at": "2026-12-23T19:27:23.791543",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T16:43:46.123375",
+          "updated_at": "2026-12-23T19:27:23.791543",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -140,15 +140,15 @@
     ]
   ],
   "next_ids": {
-    "user_histories": 67
+    "user_histories": 66
   },
   "setup": [
-    "INSERT INTO custom_emojis (id, name, upload_id, created_at, updated_at, \"group\", user_id) VALUES (900, 'party_parrot', 36, now(), now(), 'party', 1), (901, 'blob', 37, now(), now(), NULL, 2)",
-    "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (36, 'CustomEmoji', 900, now(), now()), (37, 'CustomEmoji', 901, now(), now())"
+    "INSERT INTO custom_emojis (id, name, upload_id, created_at, updated_at, \"group\", user_id) VALUES (900, 'party_parrot', 34, now(), now(), 'party', 1), (901, 'blob', 35, now(), now(), NULL, 2)",
+    "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (34, 'CustomEmoji', 900, now(), now()), (35, 'CustomEmoji', 901, now(), now())"
   ],
   "recorded_from": {
-    "case": "6efe944b59289fde71f269c50879767914458af64eb60c0705f59e3830f4695f",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "case": "58a99d31370fd9b7f292dfbd3c118bba06d78a9121c95d6b92eb133ca0248480",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

@@ -7,8 +7,8 @@
       "path": "/review.json"
     }
   ],
-  "started_at": "2026-12-16T17:46:55.848599",
-  "transaction_started_at": "2026-12-16T17:46:54.918051",
+  "started_at": "2026-12-23T20:43:20.213535",
+  "transaction_started_at": "2026-12-23T20:43:15.290715",
   "responses": [
     {
       "status": 200,
@@ -23,7 +23,7 @@
             "target_type": "Post",
             "target_id": 52,
             "target_url": "http://localhost:3042/t/parity-fixture-replies-and-posters/35/5",
-            "target_created_at": "2026-12-16T15:14:10.333Z",
+            "target_created_at": "2026-12-23T17:20:16.050Z",
             "topic_tags": [
               {
                 "id": 2,
@@ -43,7 +43,7 @@
             "cooked": "<p>Reply from user0 mentioning <a class=\"mention\" href=\"/u/user1\">@user1</a> so a mention notification exists.</p>",
             "raw": "Reply from user0 mentioning @user1 so a mention notification exists.",
             "reply_count": 0,
-            "post_updated_at": "2026-12-16T15:14:10.333Z",
+            "post_updated_at": "2026-12-23T17:20:16.050Z",
             "post_version": 1,
             "post_id": 52,
             "target_created_by_id": 2,
@@ -173,10 +173,10 @@
             "reply_count": 0,
             "highest_post_number": 5,
             "image_url": null,
-            "created_at": "2026-12-16T15:12:36.262Z",
-            "last_posted_at": "2026-12-16T15:14:10.333Z",
+            "created_at": "2026-12-23T17:19:55.537Z",
+            "last_posted_at": "2026-12-23T17:20:16.050Z",
             "bumped": true,
-            "bumped_at": "2026-12-16T15:14:10.333Z",
+            "bumped_at": "2026-12-23T17:20:16.050Z",
             "archetype": "regular",
             "unseen": true,
             "pinned": false,
@@ -372,29 +372,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Pi1A01k/H1GCJodzDDkBipfMkuw=",
-            "created_at": "2026-12-16T17:46:55.362703",
-            "rotated_at": "2026-12-16T17:46:55.361899",
-            "updated_at": "2026-12-16T17:46:55.362703",
+            "auth_token": "UTN5s3Zf/kPNme2SWt+N6fkCnxQ=",
+            "created_at": "2026-12-23T20:43:17.972304",
+            "rotated_at": "2026-12-23T20:43:17.970061",
+            "updated_at": "2026-12-23T20:43:17.972304",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Pi1A01k/H1GCJodzDDkBipfMkuw=",
+            "prev_auth_token": "UTN5s3Zf/kPNme2SWt+N6fkCnxQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T17:46:55.857574",
+            "seen_at": "2026-12-23T20:43:20.235129",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Pi1A01k/H1GCJodzDDkBipfMkuw=",
-            "created_at": "2026-12-16T17:46:55.362703",
-            "rotated_at": "2026-12-16T17:46:55.361899",
-            "updated_at": "2026-12-16T17:46:55.362703",
+            "auth_token": "UTN5s3Zf/kPNme2SWt+N6fkCnxQ=",
+            "created_at": "2026-12-23T20:43:17.972304",
+            "rotated_at": "2026-12-23T20:43:17.970061",
+            "updated_at": "2026-12-23T20:43:17.972304",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Pi1A01k/H1GCJodzDDkBipfMkuw=",
+            "prev_auth_token": "UTN5s3Zf/kPNme2SWt+N6fkCnxQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -416,7 +416,7 @@
   ],
   "recorded_from": {
     "case": "5b90bcccbbfca77003c27c9d3d6fb10d04dc2a63348ff3c00ac40dd573b70ad2",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

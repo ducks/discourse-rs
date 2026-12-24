@@ -54,8 +54,8 @@
       "path": "/admin/config/user_fields.json"
     }
   ],
-  "started_at": "2026-12-16T18:32:10.894486",
-  "transaction_started_at": "2026-12-16T18:32:09.936545",
+  "started_at": "2026-12-23T22:05:44.379545",
+  "transaction_started_at": "2026-12-23T22:05:43.499999",
   "responses": [
     {
       "status": 200,
@@ -191,7 +191,7 @@
           "type": 1,
           "enabled": true,
           "position": 10,
-          "created_at": "2026-12-16T18:32:09.936545",
+          "created_at": "2026-12-23T22:05:43.499999",
           "user_field_id": 1,
           "automatic_position": null
         }
@@ -208,29 +208,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "kbdnNIgmIGOboXkTc0Z8atX/nhY=",
-            "created_at": "2026-12-16T18:32:10.349681",
-            "rotated_at": "2026-12-16T18:32:10.348646",
-            "updated_at": "2026-12-16T18:32:10.349681",
+            "auth_token": "4RzwwQIjgDx4kCF43lPhkdy+YVk=",
+            "created_at": "2026-12-23T22:05:43.907761",
+            "rotated_at": "2026-12-23T22:05:43.907207",
+            "updated_at": "2026-12-23T22:05:43.907761",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "kbdnNIgmIGOboXkTc0Z8atX/nhY=",
+            "prev_auth_token": "4RzwwQIjgDx4kCF43lPhkdy+YVk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:32:10.900621",
+            "seen_at": "2026-12-23T22:05:44.386506",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "kbdnNIgmIGOboXkTc0Z8atX/nhY=",
-            "created_at": "2026-12-16T18:32:10.349681",
-            "rotated_at": "2026-12-16T18:32:10.348646",
-            "updated_at": "2026-12-16T18:32:10.349681",
+            "auth_token": "4RzwwQIjgDx4kCF43lPhkdy+YVk=",
+            "created_at": "2026-12-23T22:05:43.907761",
+            "rotated_at": "2026-12-23T22:05:43.907207",
+            "updated_at": "2026-12-23T22:05:43.907761",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "kbdnNIgmIGOboXkTc0Z8atX/nhY=",
+            "prev_auth_token": "4RzwwQIjgDx4kCF43lPhkdy+YVk=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -246,15 +246,15 @@
           "before": {
             "id": 1,
             "value": "cat",
-            "created_at": "2026-12-15T18:32:09.936545",
-            "updated_at": "2026-12-15T18:32:09.936545",
+            "created_at": "2026-12-22T22:05:43.499999",
+            "updated_at": "2026-12-22T22:05:43.499999",
             "user_field_id": 1
           },
           "after": {
             "id": 1,
             "value": "bird",
-            "created_at": "2026-12-16T18:32:10.909308",
-            "updated_at": "2026-12-16T18:32:10.909308",
+            "created_at": "2026-12-23T22:05:44.39416",
+            "updated_at": "2026-12-23T22:05:44.39416",
             "user_field_id": 1
           }
         },
@@ -262,15 +262,15 @@
           "before": {
             "id": 2,
             "value": "dog",
-            "created_at": "2026-12-15T18:32:09.936545",
-            "updated_at": "2026-12-15T18:32:09.936545",
+            "created_at": "2026-12-22T22:05:43.499999",
+            "updated_at": "2026-12-22T22:05:43.499999",
             "user_field_id": 1
           },
           "after": {
             "id": 2,
             "value": "dog",
-            "created_at": "2026-12-16T18:32:10.910398",
-            "updated_at": "2026-12-16T18:32:10.910398",
+            "created_at": "2026-12-23T22:05:44.395542",
+            "updated_at": "2026-12-23T22:05:44.395542",
             "user_field_id": 1
           }
         }
@@ -287,10 +287,10 @@
             "editable": true,
             "position": 1,
             "required": true,
-            "created_at": "2026-12-15T18:32:09.936545",
+            "created_at": "2026-12-22T22:05:43.499999",
             "field_type": null,
             "searchable": false,
-            "updated_at": "2026-12-15T18:32:09.936545",
+            "updated_at": "2026-12-22T22:05:43.499999",
             "description": "Your pet",
             "requirement": 0,
             "external_name": null,
@@ -306,10 +306,10 @@
             "editable": true,
             "position": 1,
             "required": true,
-            "created_at": "2026-12-15T18:32:09.936545",
+            "created_at": "2026-12-22T22:05:43.499999",
             "field_type": null,
             "searchable": false,
-            "updated_at": "2026-12-16T18:32:10.90793",
+            "updated_at": "2026-12-23T22:05:44.393044",
             "description": "Your pet",
             "requirement": 0,
             "external_name": null,
@@ -327,10 +327,10 @@
             "editable": true,
             "position": 2,
             "required": true,
-            "created_at": "2026-12-15T18:32:09.936545",
+            "created_at": "2026-12-22T22:05:43.499999",
             "field_type": null,
             "searchable": false,
-            "updated_at": "2026-12-15T18:32:09.936545",
+            "updated_at": "2026-12-22T22:05:43.499999",
             "description": "Your color",
             "requirement": 0,
             "external_name": null,
@@ -346,10 +346,10 @@
             "editable": true,
             "position": 2,
             "required": true,
-            "created_at": "2026-12-15T18:32:09.936545",
+            "created_at": "2026-12-22T22:05:43.499999",
             "field_type": null,
             "searchable": false,
-            "updated_at": "2026-12-16T18:32:10.934307",
+            "updated_at": "2026-12-23T22:05:44.414266",
             "description": "Pick a <i>color</i>",
             "requirement": 1,
             "external_name": null,
@@ -367,10 +367,10 @@
             "editable": true,
             "position": 3,
             "required": true,
-            "created_at": "2026-12-15T18:32:09.936545",
+            "created_at": "2026-12-22T22:05:43.499999",
             "field_type": null,
             "searchable": false,
-            "updated_at": "2026-12-15T18:32:09.936545",
+            "updated_at": "2026-12-22T22:05:43.499999",
             "description": "Your team",
             "requirement": 0,
             "external_name": null,
@@ -386,10 +386,10 @@
             "editable": true,
             "position": 9,
             "required": true,
-            "created_at": "2026-12-15T18:32:09.936545",
+            "created_at": "2026-12-22T22:05:43.499999",
             "field_type": null,
             "searchable": false,
-            "updated_at": "2026-12-16T18:32:10.972147",
+            "updated_at": "2026-12-23T22:05:44.447955",
             "description": "Your team",
             "requirement": 0,
             "external_name": null,
@@ -406,8 +406,8 @@
       "inserted": [
         {
           "id": 1,
-          "created_at": "2026-12-16T18:32:10.935945",
-          "updated_at": "2026-12-16T18:32:10.935945"
+          "created_at": "2026-12-23T22:05:44.415159",
+          "updated_at": "2026-12-23T22:05:44.415159"
         }
       ],
       "deleted": [],
@@ -444,7 +444,7 @@
   ],
   "recorded_from": {
     "case": "cdbba73b50d57c00e2fcbb9acb5a6a2c2658cef76ea09f6e9a66fe199bae2fb7",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

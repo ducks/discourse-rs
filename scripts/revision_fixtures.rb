@@ -3,7 +3,7 @@
 # Rails runner: what PostRevisionSerializer shows as body_changes for edits
 # between pretty_text corpus entries, for the DiscourseDiff port's tests.
 #
-# For each pair of texts, DiscourseDiff's three renderings. The pairs are
+# For each pair of texts, DiscourseDiff's four renderings. The pairs are
 # consecutive corpus entries and each entry against a lightly edited copy
 # of itself, the usual shape of an edit.
 #
@@ -20,6 +20,7 @@ def diff_of(before, after)
   raw = DiscourseDiff.new(before[:raw], after[:raw])
   {
     inline: cooked.inline_html,
+    inline_markdown: raw.inline_markdown,
     side_by_side: cooked.side_by_side_html,
     side_by_side_markdown: raw.side_by_side_markdown,
   }

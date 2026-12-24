@@ -136,10 +136,15 @@ async fn admin_state(db: &TestDb) -> AppState {
 async fn only_staff_get_the_admin() {
     let db = TestDb::new().await;
     let st = admin_state(&db).await;
+    // dashboard#show's ensure_staff (Discourse 04ee4fa3b1b), past the
+    // StaffConstraint every other admin page keeps.
     let (status, html) = Client::anonymous(st.clone()).page("/admin").await;
-    assert_eq!(status, StatusCode::NOT_FOUND);
+    assert_eq!(status, StatusCode::FORBIDDEN);
     assert!(!html.contains("admin-panel"));
-    let (status, _) = Client::logged_in(st, "user1").await.page("/admin").await;
+    let mut user1 = Client::logged_in(st, "user1").await;
+    let (status, _) = user1.page("/admin").await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    let (status, _) = user1.page("/admin/site_settings").await;
     assert_eq!(status, StatusCode::NOT_FOUND);
 }
 

@@ -24,13 +24,18 @@ const DISALLOWED_PATHS: &[&str] = &[
     "/*?*api_key*",
 ];
 
-/// `DISALLOWED_WITH_HEADER_PATHS`
+/// `DISALLOWED_WITH_HEADER_PATHS`: the group pages without `/guidelines`
+/// since Discourse 6c43c0cfbd3.
 const DISALLOWED_WITH_HEADER_PATHS: &[&str] = &[
     "/badges",
     "/my",
     "/search",
     "/tag/*/l",
-    "/g",
+    "/g/",
+    "/g$",
+    "/g?",
+    "/g.",
+    "/groups",
     "/t/*/*.rss",
     "/c/*.rss",
 ];

@@ -10,14 +10,14 @@
       }
     }
   ],
-  "started_at": "2026-12-16T16:42:22.60596",
-  "transaction_started_at": "2026-12-16T16:42:21.935718",
+  "started_at": "2026-12-23T19:25:39.638939",
+  "transaction_started_at": "2026-12-23T19:25:38.949094",
   "responses": [
     {
       "status": 302,
       "body": "",
       "headers": {
-        "Location": "/email/unsubscribed?key=unsub_f5471a313e4b0419196e3062dacbe1c8"
+        "Location": "/email/unsubscribed?key=unsub_cb3379ed5199abbf4451e94ada2e2e81"
       }
     }
   ],
@@ -34,16 +34,16 @@
             "user_id": 4,
             "topic_id": 35,
             "bookmarked": false,
-            "last_posted_at": "2026-12-16T15:12:38.500564",
-            "last_visited_at": "2026-12-16T15:12:38.505156",
-            "first_visited_at": "2026-12-16T15:12:38.505156",
+            "last_posted_at": "2026-12-23T17:19:55.868455",
+            "last_visited_at": "2026-12-23T17:19:55.868884",
+            "first_visited_at": "2026-12-23T17:19:55.868884",
             "cleared_pinned_at": null,
             "notification_level": 2,
             "total_msecs_viewed": 0,
             "last_read_post_number": 3,
             "notifications_reason_id": 4,
             "last_emailed_post_number": null,
-            "notifications_changed_at": "2026-12-16T15:12:38.562371"
+            "notifications_changed_at": "2026-12-23T17:19:55.874541"
           },
           "after": {
             "id": 36,
@@ -52,22 +52,31 @@
             "user_id": 4,
             "topic_id": 35,
             "bookmarked": false,
-            "last_posted_at": "2026-12-16T15:12:38.500564",
-            "last_visited_at": "2026-12-16T15:12:38.505156",
-            "first_visited_at": "2026-12-16T15:12:38.505156",
+            "last_posted_at": "2026-12-23T17:19:55.868455",
+            "last_visited_at": "2026-12-23T17:19:55.868884",
+            "first_visited_at": "2026-12-23T17:19:55.868884",
             "cleared_pinned_at": null,
             "notification_level": 0,
             "total_msecs_viewed": 0,
             "last_read_post_number": 3,
-            "notifications_reason_id": 4,
+            "notifications_reason_id": 2,
             "last_emailed_post_number": null,
-            "notifications_changed_at": "2026-12-16T15:12:38.562371"
+            "notifications_changed_at": "2026-12-23T19:25:39.651734"
           }
         }
       ]
     }
   },
-  "jobs": [],
+  "jobs": [
+    [
+      "bot_input",
+      {
+        "user_id": 4,
+        "topic_id": 35,
+        "input": "topic_notification_level_changed"
+      }
+    ]
+  ],
   "next_ids": {},
   "setup": [
     "INSERT INTO unsubscribe_keys (key, user_id, unsubscribe_key_type, topic_id, post_id, created_at, updated_at) VALUES ('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 4, 'topic', 35, 35, now(), now())",
@@ -78,7 +87,7 @@
   ],
   "recorded_from": {
     "case": "5426fa413dbaa6e5015be979bf3dbcffae508e73e9fa79318f98ab2e7837c911",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

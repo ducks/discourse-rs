@@ -13,13 +13,13 @@
       }
     }
   ],
-  "started_at": "2026-12-16T18:28:26.396431",
-  "transaction_started_at": "2026-12-16T18:28:25.322541",
+  "started_at": "2026-12-23T21:58:51.085336",
+  "transaction_started_at": "2026-12-23T21:58:45.01925",
   "responses": [
     {
       "status": 200,
       "body": {
-        "id": 40,
+        "id": 38,
         "url": "//localhost:3042/uploads/default/original/1X/76afee66318e9ae2747b4de6e6503422bdc30247.jpeg",
         "original_filename": "photo.jpg",
         "filesize": 456037,
@@ -41,7 +41,7 @@
     "uploads": {
       "inserted": [
         {
-          "id": 40,
+          "id": 38,
           "url": "/uploads/default/original/1X/76afee66318e9ae2747b4de6e6503422bdc30247.jpeg",
           "etag": null,
           "sha1": "76afee66318e9ae2747b4de6e6503422bdc30247",
@@ -53,8 +53,8 @@
           "animated": false,
           "filesize": 456037,
           "extension": "jpeg",
-          "created_at": "2026-12-16T18:28:26.457028",
-          "updated_at": "2026-12-16T18:28:26.460649",
+          "created_at": "2026-12-23T21:58:51.350199",
+          "updated_at": "2026-12-23T21:58:51.365416",
           "retain_hours": null,
           "original_sha1": null,
           "dominant_color": "3B4D5E",
@@ -80,29 +80,29 @@
             "seen_at": null,
             "user_id": 5,
             "client_ip": "127.0.0.1",
-            "auth_token": "M5YoNv1BhfvgtEV0X9/NbGA8Y4g=",
-            "created_at": "2026-12-16T18:28:25.744549",
-            "rotated_at": "2026-12-16T18:28:25.743725",
-            "updated_at": "2026-12-16T18:28:25.744549",
+            "auth_token": "yycIvaQEYUrlSE1rbZGP1sl1d30=",
+            "created_at": "2026-12-23T21:58:48.862259",
+            "rotated_at": "2026-12-23T21:58:48.858666",
+            "updated_at": "2026-12-23T21:58:48.862259",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "M5YoNv1BhfvgtEV0X9/NbGA8Y4g=",
+            "prev_auth_token": "yycIvaQEYUrlSE1rbZGP1sl1d30=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:28:26.406673",
+            "seen_at": "2026-12-23T21:58:51.129835",
             "user_id": 5,
             "client_ip": "127.0.0.1",
-            "auth_token": "M5YoNv1BhfvgtEV0X9/NbGA8Y4g=",
-            "created_at": "2026-12-16T18:28:25.744549",
-            "rotated_at": "2026-12-16T18:28:25.743725",
-            "updated_at": "2026-12-16T18:28:25.744549",
+            "auth_token": "yycIvaQEYUrlSE1rbZGP1sl1d30=",
+            "created_at": "2026-12-23T21:58:48.862259",
+            "rotated_at": "2026-12-23T21:58:48.858666",
+            "updated_at": "2026-12-23T21:58:48.862259",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "M5YoNv1BhfvgtEV0X9/NbGA8Y4g=",
+            "prev_auth_token": "yycIvaQEYUrlSE1rbZGP1sl1d30=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -113,10 +113,10 @@
     "user_uploads": {
       "inserted": [
         {
-          "id": 40,
+          "id": 38,
           "user_id": 5,
-          "upload_id": 40,
-          "created_at": "2026-12-16T18:28:26.464381"
+          "upload_id": 38,
+          "created_at": "2026-12-23T21:58:51.378783"
         }
       ],
       "deleted": [],
@@ -125,12 +125,12 @@
   },
   "jobs": [],
   "next_ids": {
-    "uploads": 40,
-    "user_uploads": 40
+    "uploads": 38,
+    "user_uploads": 38
   },
   "recorded_from": {
     "case": "fb6ca3a4dff66a4c4572947e940d74a61153e72efff738491300d15f82a021ef",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

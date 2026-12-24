@@ -28,7 +28,7 @@
       "params": {
         "invite_key": "Fixture900",
         "email": "newbie@example.com",
-        "code": "{{jobs.send_email_login_code.code}}"
+        "login_code": "{{jobs.send_email_login_code.code}}"
       }
     }
   ]

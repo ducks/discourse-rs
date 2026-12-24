@@ -2450,19 +2450,17 @@ fn topic_admin_strings(l: &ListContext) -> Value {
         "saving",
         "generic_error",
         "topic.slow_mode_update.title",
-        "topic.slow_mode_update.description",
-        "topic.slow_mode_update.select",
+        "topic.slow_mode_update.subtitle",
+        "topic.slow_mode_update.post_once_every",
         "topic.slow_mode_update.hours",
         "topic.slow_mode_update.minutes",
-        "topic.slow_mode_update.seconds",
-        "topic.slow_mode_update.enabled_until",
+        "topic.slow_mode_update.ends",
         "topic.slow_mode_update.update",
         "topic.slow_mode_update.enable",
-        "topic.slow_mode_update.remove",
+        "topic.slow_mode_update.turn_off",
         "topic.slow_mode_update.durations.10_minutes",
         "topic.slow_mode_update.durations.15_minutes",
         "topic.slow_mode_update.durations.30_minutes",
-        "topic.slow_mode_update.durations.45_minutes",
         "topic.slow_mode_update.durations.1_hour",
         "topic.slow_mode_update.durations.2_hours",
         "topic.slow_mode_update.durations.4_hours",
@@ -3793,7 +3791,9 @@ fn topic_progress(cx: &PostContext, stream: &[i64], view: &Value, url: &str) -> 
 /// SlowModeInfo (components/slow-mode-info.gjs) under the posts, before
 /// TopicTimerInfo: the wait between posts of an open topic in slow mode,
 /// and for who may manage topics (canManageTopic) the button that turns
-/// it off (static/js/topic-admin-menu.js). Empty as Ember leaves it.
+/// it off (static/js/topic-admin-menu.js). Empty as Ember leaves it. The
+/// heading only: since 7548e51bbc7 Ember adds a detail line, a member's
+/// cooldown, the groups that may reply and an edit button, not ported.
 pub fn slow_mode_info(cx: &PostContext, view: &Value) -> String {
     let l = cx.list;
     let seconds = view["slow_mode_seconds"].as_i64().unwrap_or(0);
@@ -3802,8 +3802,8 @@ pub fn slow_mode_info(cx: &PostContext, view: &Value) -> String {
     }
     let notice = t_with(
         l,
-        "topic.slow_mode_notice.duration",
-        &[("duration", &crate::viewer_dates::humanize_seconds(seconds))],
+        "topic.slow_mode_notice.heading",
+        &[("duration", &slow_mode_interval(l, seconds))],
     );
     let remove = if cx.topic.menus.can_manage_topic {
         format!(
@@ -3818,6 +3818,31 @@ pub fn slow_mode_info(cx: &PostContext, view: &Value) -> String {
         d_icon("hourglass-start", None),
         escape(&notice)
     )
+}
+
+/// helpers/slow-mode's intervalTextFromSeconds: whole hours, whole minutes
+/// or both in words, anything else as moment's humanize.
+fn slow_mode_interval(l: &ListContext, seconds: i64) -> String {
+    let (hours, minutes, rest) = (seconds / 3600, seconds % 3600 / 60, seconds % 60);
+    match (hours, minutes, rest) {
+        (h, 0, 0) if h > 0 => t_count(l, "topic.slow_mode_notice.units.hour", h, &[]),
+        (0, m, 0) if m > 0 => t_count(l, "topic.slow_mode_notice.units.minute", m, &[]),
+        (h, m, 0) if h > 0 && m > 0 => t_with(
+            l,
+            "topic.slow_mode_notice.units.hours_and_minutes",
+            &[
+                (
+                    "hours",
+                    &t_count(l, "topic.slow_mode_notice.units.hours_label", h, &[]),
+                ),
+                (
+                    "minutes",
+                    &t_count(l, "topic.slow_mode_notice.units.minutes_label", m, &[]),
+                ),
+            ],
+        ),
+        _ => crate::viewer_dates::humanize_seconds(seconds),
+    }
 }
 
 /// The viewer's own queued posts under the posts (templates/topic.gjs's

@@ -394,7 +394,8 @@ pub async fn redeem_password_reset_code(
         )
             .into_response()
     };
-    let code = params::string(&p, "code")
+    // login_code since Discourse 4da9aa0a50d (kept out of the logs).
+    let code = params::string(&p, "login_code")
         .unwrap_or_default()
         .trim()
         .to_string();

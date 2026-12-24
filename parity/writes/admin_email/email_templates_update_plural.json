@@ -21,8 +21,8 @@
       "path": "/admin/email/templates/system_messages.pending_users_reminder"
     }
   ],
-  "started_at": "2026-12-16T16:04:38.965856",
-  "transaction_started_at": "2026-12-16T16:04:38.134795",
+  "started_at": "2026-12-23T17:41:59.985476",
+  "transaction_started_at": "2026-12-23T17:41:59.104112",
   "responses": [
     {
       "status": 200,
@@ -2033,29 +2033,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "/1yt7UFHLI7rpFMz7266iU4tcFc=",
-            "created_at": "2026-12-16T16:04:38.463738",
-            "rotated_at": "2026-12-16T16:04:38.462922",
-            "updated_at": "2026-12-16T16:04:38.463738",
+            "auth_token": "F7v8uFM6QLqm8CGB46fswFha/mQ=",
+            "created_at": "2026-12-23T17:41:59.467557",
+            "rotated_at": "2026-12-23T17:41:59.466833",
+            "updated_at": "2026-12-23T17:41:59.467557",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "/1yt7UFHLI7rpFMz7266iU4tcFc=",
+            "prev_auth_token": "F7v8uFM6QLqm8CGB46fswFha/mQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:04:38.976907",
+            "seen_at": "2026-12-23T17:41:59.992962",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "/1yt7UFHLI7rpFMz7266iU4tcFc=",
-            "created_at": "2026-12-16T16:04:38.463738",
-            "rotated_at": "2026-12-16T16:04:38.462922",
-            "updated_at": "2026-12-16T16:04:38.463738",
+            "auth_token": "F7v8uFM6QLqm8CGB46fswFha/mQ=",
+            "created_at": "2026-12-23T17:41:59.467557",
+            "rotated_at": "2026-12-23T17:41:59.466833",
+            "updated_at": "2026-12-23T17:41:59.467557",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "/1yt7UFHLI7rpFMz7266iU4tcFc=",
+            "prev_auth_token": "F7v8uFM6QLqm8CGB46fswFha/mQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -2066,7 +2066,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 29,
           "context": null,
@@ -2076,10 +2076,10 @@
           "topic_id": null,
           "new_value": "{one: \"%{count} user waiting for approval\", other: \"%{count} users waiting for approval\"}",
           "admin_only": true,
-          "created_at": "2026-12-16T16:04:39.091654",
+          "created_at": "2026-12-23T17:42:00.105893",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T16:04:39.091654",
+          "updated_at": "2026-12-23T17:42:00.105893",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2088,7 +2088,7 @@
           "target_user_id": null
         },
         {
-          "id": 68,
+          "id": 67,
           "email": null,
           "action": 29,
           "context": null,
@@ -2098,10 +2098,10 @@
           "topic_id": null,
           "new_value": "A body",
           "admin_only": true,
-          "created_at": "2026-12-16T16:04:39.095234",
+          "created_at": "2026-12-23T17:42:00.107673",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T16:04:39.095234",
+          "updated_at": "2026-12-23T17:42:00.107673",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2110,7 +2110,7 @@
           "target_user_id": null
         },
         {
-          "id": 69,
+          "id": 68,
           "email": null,
           "action": 29,
           "context": null,
@@ -2120,10 +2120,10 @@
           "topic_id": null,
           "new_value": "{one: \"%{count} user waiting for approval\", other: \"%{count} users waiting for approval\"}",
           "admin_only": true,
-          "created_at": "2026-12-16T16:04:39.179525",
+          "created_at": "2026-12-23T17:42:00.207116",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T16:04:39.179525",
+          "updated_at": "2026-12-23T17:42:00.207116",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2132,7 +2132,7 @@
           "target_user_id": null
         },
         {
-          "id": 70,
+          "id": 69,
           "email": null,
           "action": 29,
           "context": null,
@@ -2142,10 +2142,10 @@
           "topic_id": null,
           "new_value": "There are new user signups waiting to be approved (or rejected) before they can access this forum.\n\n[Please review them](%{base_url}/review).\n",
           "admin_only": true,
-          "created_at": "2026-12-16T16:04:39.183194",
+          "created_at": "2026-12-23T17:42:00.210305",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T16:04:39.183194",
+          "updated_at": "2026-12-23T17:42:00.210305",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -2160,11 +2160,11 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 67
+    "user_histories": 66
   },
   "recorded_from": {
     "case": "45a55f1a82768e33ce5f41b84f4e983b60ef7a83fb8de21531470dff110f3e6a",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

@@ -1,4 +1,5 @@
 {
+  "not_yet": "04ee4fa3b1b (Discourse): the admin dashboard loads each section with its own request (the layout without section data, no Discourse Hub call); not ported",
   "user": "user2",
   "setup": [
     "UPDATE users SET moderator = TRUE WHERE id = 4",

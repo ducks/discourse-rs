@@ -26,8 +26,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T16:01:25.78271",
-  "transaction_started_at": "2026-12-16T16:01:24.605303",
+  "started_at": "2026-12-23T17:38:01.517014",
+  "transaction_started_at": "2026-12-23T17:38:00.565676",
   "responses": [
     {
       "status": 200,
@@ -69,7 +69,7 @@
                 "height": 851
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-16T15:10:54.458Z"
+              "status_changed_at": "2026-12-23T17:19:41.615Z"
             },
             "plugin": "Boards",
             "depends_on": [],
@@ -99,7 +99,7 @@
               "body_class": null,
               "hide_settings": null,
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-16T15:10:55.138Z"
+              "status_changed_at": "2026-12-23T17:19:41.695Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
@@ -129,13 +129,38 @@
                 "height": 436
               },
               "enabled_for": "everyone",
-              "status_changed_at": "2026-12-16T15:10:55.246Z"
+              "status_changed_at": "2026-12-23T17:19:41.710Z"
             },
             "depends_on": [],
             "depends_on_humanized_names": [],
             "dependents": [],
             "depends_on_met": true,
             "overriding_defaults": true,
+            "groups": null
+          },
+          {
+            "setting": "review_queue_consistent_answers",
+            "humanized_name": "Review queue consistent answers",
+            "description": "Use “Approve” and “Deny” for signups, queued posts, and reviews of published posts. Flags and review history show whether a problem was found.",
+            "value": true,
+            "upcoming_change": {
+              "status": "stable",
+              "learn_more_url": "https://meta.discourse.org/t/-/417015",
+              "group_setting": null,
+              "impact_type": "other",
+              "impact_role": "moderators",
+              "allow_enabled_for": null,
+              "body_class": null,
+              "permanent_warning": true,
+              "hide_settings": null,
+              "enabled_for": "everyone",
+              "status_changed_at": "2026-12-23T17:19:42.331Z"
+            },
+            "depends_on": [],
+            "depends_on_humanized_names": [],
+            "dependents": [],
+            "depends_on_met": true,
+            "overriding_defaults": false,
             "groups": null
           }
         ]
@@ -150,8 +175,8 @@
           "name": "remove_and_replace_uncategorized",
           "value": "f",
           "data_type": 5,
-          "created_at": "2026-12-16T16:01:25.800455",
-          "updated_at": "2026-12-16T16:01:25.835419"
+          "created_at": "2026-12-23T17:38:01.530301",
+          "updated_at": "2026-12-23T17:38:01.558328"
         }
       ],
       "deleted": [],
@@ -160,20 +185,20 @@
     "upcoming_change_events": {
       "inserted": [
         {
-          "id": 197,
-          "created_at": "2026-12-16T16:01:25.815204",
+          "id": 198,
+          "created_at": "2026-12-23T17:38:01.540176",
           "event_data": null,
           "event_type": 3,
-          "updated_at": "2026-12-16T16:01:25.815204",
+          "updated_at": "2026-12-23T17:38:01.540176",
           "acting_user_id": 1,
           "upcoming_change_name": "remove_and_replace_uncategorized"
         },
         {
-          "id": 198,
-          "created_at": "2026-12-16T16:01:25.855032",
+          "id": 199,
+          "created_at": "2026-12-23T17:38:01.566183",
           "event_data": null,
           "event_type": 4,
-          "updated_at": "2026-12-16T16:01:25.855032",
+          "updated_at": "2026-12-23T17:38:01.566183",
           "acting_user_id": 1,
           "upcoming_change_name": "remove_and_replace_uncategorized"
         }
@@ -191,29 +216,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "uL5zt8rqYY1HJxNGUn4SRHBNvA8=",
-            "created_at": "2026-12-16T16:01:25.16482",
-            "rotated_at": "2026-12-16T16:01:25.163638",
-            "updated_at": "2026-12-16T16:01:25.16482",
+            "auth_token": "jwiuinuCRDkIHxf6/2sVFuTQEGI=",
+            "created_at": "2026-12-23T17:38:00.920936",
+            "rotated_at": "2026-12-23T17:38:00.920346",
+            "updated_at": "2026-12-23T17:38:00.920936",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "uL5zt8rqYY1HJxNGUn4SRHBNvA8=",
+            "prev_auth_token": "jwiuinuCRDkIHxf6/2sVFuTQEGI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:01:25.790584",
+            "seen_at": "2026-12-23T17:38:01.523891",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "uL5zt8rqYY1HJxNGUn4SRHBNvA8=",
-            "created_at": "2026-12-16T16:01:25.16482",
-            "rotated_at": "2026-12-16T16:01:25.163638",
-            "updated_at": "2026-12-16T16:01:25.16482",
+            "auth_token": "jwiuinuCRDkIHxf6/2sVFuTQEGI=",
+            "created_at": "2026-12-23T17:38:00.920936",
+            "rotated_at": "2026-12-23T17:38:00.920346",
+            "updated_at": "2026-12-23T17:38:00.920936",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "uL5zt8rqYY1HJxNGUn4SRHBNvA8=",
+            "prev_auth_token": "jwiuinuCRDkIHxf6/2sVFuTQEGI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -226,10 +251,10 @@
         {
           "id": 1,
           "name": "last_visited_upcoming_changes_at",
-          "value": "2026-12-16T16:01:25Z",
+          "value": "2026-12-23T17:38:01Z",
           "user_id": 1,
-          "created_at": "2026-12-16T16:01:25.886507",
-          "updated_at": "2026-12-16T16:01:25.886507"
+          "created_at": "2026-12-23T17:38:01.589571",
+          "updated_at": "2026-12-23T17:38:01.589571"
         }
       ],
       "deleted": [],
@@ -238,7 +263,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 122,
           "context": "Manually toggled by user",
@@ -248,10 +273,10 @@
           "topic_id": null,
           "new_value": "true",
           "admin_only": true,
-          "created_at": "2026-12-16T16:01:25.808837",
+          "created_at": "2026-12-23T17:38:01.536062",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T16:01:25.808837",
+          "updated_at": "2026-12-23T17:38:01.536062",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -260,7 +285,7 @@
           "target_user_id": null
         },
         {
-          "id": 68,
+          "id": 67,
           "email": null,
           "action": 122,
           "context": "Manually toggled by user",
@@ -270,10 +295,10 @@
           "topic_id": null,
           "new_value": "false",
           "admin_only": true,
-          "created_at": "2026-12-16T16:01:25.846719",
+          "created_at": "2026-12-23T17:38:01.562183",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T16:01:25.846719",
+          "updated_at": "2026-12-23T17:38:01.562183",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -289,9 +314,9 @@
   "jobs": [],
   "next_ids": {
     "site_settings": 40,
-    "upcoming_change_events": 197,
+    "upcoming_change_events": 198,
     "user_custom_fields": 1,
-    "user_histories": 67
+    "user_histories": 66
   },
   "setup": [
     "INSERT INTO categories (id, name, name_lower, slug, color, text_color, user_id, created_at, updated_at) VALUES (1, 'Uncategorized', 'uncategorized', 'uncategorized', '0088CC', 'FFFFFF', -1, now(), now())",
@@ -300,7 +325,7 @@
   ],
   "recorded_from": {
     "case": "4b0ac2616c18c55c4b6f291dbe4d886293795732093539b5194428460cec866b",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

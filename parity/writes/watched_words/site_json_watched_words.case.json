@@ -1,4 +1,5 @@
 {
+  "not_yet": "e7a19de216a (Discourse): discourse-solved's category settings moved from custom fields into discourse_solved_category_settings (enable_accepted_answers on every category, the support type's settings schema, shared issues, auto close); not ported",
   "user": null,
   "setup": [
     "INSERT INTO watched_words (id, word, action, replacement, case_sensitive, html, watched_word_group_id, created_at, updated_at) VALUES (901, 'bad', 2, NULL, FALSE, FALSE, NULL, now(), now())",

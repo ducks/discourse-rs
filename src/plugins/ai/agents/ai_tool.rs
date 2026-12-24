@@ -18,10 +18,6 @@ use crate::site_settings::{Definitions, SiteSettings};
 use crate::url::Urls;
 use crate::{AppError, Unsupported};
 
-/// `CUSTOM_CONTEXT_HOOK` and `CUSTOM_SYSTEM_MESSAGE_HOOK`
-const CUSTOM_CONTEXT_HOOK: &str = "customContext";
-const CUSTOM_SYSTEM_MESSAGE_HOOK: &str = "customSystemMessage";
-
 /// An ai_tools row.
 #[derive(Debug, Clone, PartialEq, sqlx::FromRow)]
 pub struct AiTool {
@@ -137,13 +133,6 @@ impl AiTool {
             "description": self.description,
             "parameters": parameters,
         })
-    }
-
-    /// `deferable?`: the script has no prompt hooks to run up front.
-    pub fn deferable(&self) -> bool {
-        !crate::ruby::is_blank(&self.script)
-            && !self.script.contains(CUSTOM_CONTEXT_HOOK)
-            && !self.script.contains(CUSTOM_SYSTEM_MESSAGE_HOOK)
     }
 
     /// `secret_aliases`

@@ -17,14 +17,14 @@
       }
     }
   ],
-  "started_at": "2026-12-16T16:54:15.144932",
-  "transaction_started_at": "2026-12-16T16:54:14.306817",
+  "started_at": "2026-12-23T22:35:52.876285",
+  "transaction_started_at": "2026-12-23T22:35:51.999907",
   "responses": [
     {
       "status": 200,
       "body": {
-        "value": "389b02ca2a3e1978aea54dd0e69cc692",
-        "challenge": "f7e1ad541b441eaf6617197aaf5e1180",
+        "value": "0417e2f99a0a6a52012959a51b38dca3",
+        "challenge": "c98bda1cd034bb093de27d1e26bc8dd8",
         "expires_in": 3600
       }
     },
@@ -43,10 +43,10 @@
           "email": "user2@example.com",
           "purpose": 0,
           "attempts": 0,
-          "code_hash": "bc1810ab9b1cbd7add1ca0a7a74839163a60f7d6ba8436d8a106a885da087ba0",
-          "created_at": "2026-12-16T16:54:15.195581",
-          "expires_at": "2026-12-16T17:04:15.195332",
-          "updated_at": "2026-12-16T16:54:15.195581",
+          "code_hash": "54844e71d3b4cff0d652eb94c47e85df86ed627c77a6a52c389a15e3aa7ccdef",
+          "created_at": "2026-12-23T22:35:52.903192",
+          "expires_at": "2026-12-23T22:45:52.902915",
+          "updated_at": "2026-12-23T22:35:52.903192",
           "consumed_at": null
         }
       ],
@@ -59,7 +59,7 @@
       "send_email_login_code",
       {
         "to_address": "user2@example.com",
-        "code": "312745"
+        "code": "435625"
       }
     ]
   ],
@@ -76,7 +76,7 @@
   ],
   "recorded_from": {
     "case": "e7a90e56146f833ea7571fd2dd43f272704b776a1768960390157943e6deeb56",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

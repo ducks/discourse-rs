@@ -521,8 +521,17 @@
 }
 
 /* badges.scss: unread posts and the new topic dot */
+:root {
+  --d-unread-badge-background: color-mix(
+    in srgb,
+    var(--tertiary) 75%,
+    var(--primary)
+  );
+  --d-new-indicator-color: var(--d-unread-badge-background);
+}
+
 .badge-notification.unread-posts {
-  background-color: var(--tertiary-med-or-tertiary);
+  background-color: var(--d-unread-badge-background);
   color: var(--secondary);
   font-weight: normal;
 }
@@ -536,7 +545,7 @@
 .badge-notification.new-topic::before,
 .badge-notification.new-replies::before {
   content: "";
-  background: var(--tertiary-med-or-tertiary);
+  background: var(--d-new-indicator-color);
   display: inline-block;
   height: 8px;
   width: 8px;

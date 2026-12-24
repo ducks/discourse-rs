@@ -215,16 +215,29 @@ pub fn external_tool_by_name(
 }
 
 /// The built-in tools every site has, in `all_available_tools`' order.
-const ALWAYS: [&str; 61] = [
+const ALWAYS: [&str; 93] = [
     "ListCategories",
     "FindCategory",
     "GetCategory",
     "ListUsers",
+    "GetCurrentUser",
+    "ListBookmarks",
+    "ListNotifications",
+    "GetDraft",
+    "GetUser",
+    "GetUserSummary",
+    "ListUserPosts",
+    "ListUserActions",
+    "ListDirectoryItems",
     "Time",
     "Search",
     "SearchUploadedDocuments",
     "Read",
     "ReadPost",
+    "GetPostReplies",
+    "GetTopicViewStats",
+    "ListLatestPosts",
+    "ListTopics",
     "FlagPost",
     "CloseTopic",
     "SuspendUser",
@@ -238,11 +251,23 @@ const ALWAYS: [&str; 61] = [
     "SetCategoryPermissions",
     "DeleteCategory",
     "ChangeTopicCategory",
+    "ListTagGroups",
+    "GetTagGroup",
     "SetTopicTimer",
     "SetSlowMode",
     "MovePosts",
     "GrantBadge",
+    "ListGroups",
+    "GetGroup",
+    "ListGroupMembers",
+    "ListGroupMembershipRequests",
+    "ListGroupPosts",
     "ListReviewables",
+    "GetReviewQueueCount",
+    "GetReviewable",
+    "ListReviewableTopics",
+    "GetPostRevision",
+    "GetUserModerationSummary",
     "PerformReviewableAction",
     "AddReviewableNote",
     "DbSchema",
@@ -250,6 +275,8 @@ const ALWAYS: [&str; 61] = [
     "SearchDiscourseNavigation",
     "SettingContext",
     "ReadSiteSetting",
+    "GetSetupGuide",
+    "ListReports",
     "GetSourceVersion",
     "ReadSource",
     "SearchSource",
@@ -258,6 +285,9 @@ const ALWAYS: [&str; 61] = [
     "ListUpcomingChanges",
     "ListMcpActivity",
     "ConnectAiApp",
+    "ListWebhooks",
+    "GetWebhook",
+    "ListWebhookDeliveries",
     "LoadAdminTools",
     "ChangeSiteSetting",
     "GenerateAppearanceChange",
@@ -266,6 +296,8 @@ const ALWAYS: [&str; 61] = [
     "RevertAppearanceChange",
     "ListAppearanceChanges",
     "InstallPopularTheme",
+    "ListThemes",
+    "GetTheme",
     "ThemeAppHandoff",
     "EnableMcpThemeAccess",
     "RandomPicker",
@@ -309,7 +341,13 @@ pub fn all_available_tools(
         ids.push("GithubSearchCode");
     }
     if settings.get("tagging_enabled")?.truthy() {
-        ids.extend(["ListTags", "CreateTag", "EditTag", "ChangeTopicTags"]);
+        ids.extend([
+            "ListTags",
+            "CreateTag",
+            "EditTag",
+            "ChangeTopicTags",
+            "SearchTagGroups",
+        ]);
     }
     if custom_image_tools {
         ids.extend(["Image", "CreateImage", "EditImage"]);

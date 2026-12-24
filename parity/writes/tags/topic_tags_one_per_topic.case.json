@@ -1,4 +1,5 @@
 {
+  "not_yet": "87173b82dd7 (Discourse): tagging errors redact invisible tags and leave out unable_to_tag; not ported",
   "user": "user1",
   "setup": [
     "INSERT INTO tag_groups (id, name, created_at, updated_at, one_per_topic) VALUES (9601, 'Pick one', now(), now(), true)",

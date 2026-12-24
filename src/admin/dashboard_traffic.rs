@@ -380,16 +380,9 @@ async fn fetch_card(
     if reports::hidden(kind, viewer, cx.settings)? {
         return Ok(None);
     }
-    let mut filters = Map::new();
-    filters.insert(
-        "login_required".into(),
-        json!(cx.settings.get("login_required")?.truthy()),
-    );
-    filters.insert("host".into(), json!(cx.urls.config.hostname()));
     let opts = Opts {
         start_date: Some(start),
         end_date: Some(end),
-        filters: Some(Value::Object(filters)),
         ..Opts::default()
     };
     let rows = |data: &Value| -> Value {
@@ -408,9 +401,7 @@ async fn fetch_card(
     let Some(report) = reports::find(conn, cx, viewer, kind, &opts).await? else {
         return Ok(Some(json!({"rows": [], "error": "exception"})));
     };
-    if report.error != Some("timeout") {
-        reports::cache(conn, cx, &report).await?;
-    }
+    reports::cache(conn, cx, &report).await?;
     if let Some(err) = report.error {
         return Ok(Some(json!({"rows": [], "error": err})));
     }

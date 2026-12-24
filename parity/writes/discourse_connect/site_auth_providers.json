@@ -7,8 +7,8 @@
       "path": "/site.json"
     }
   ],
-  "started_at": "2026-12-16T16:37:50.109766",
-  "transaction_started_at": "2026-12-16T16:37:49.158958",
+  "started_at": "2026-12-23T19:20:41.768182",
+  "transaction_started_at": "2026-12-23T19:20:35.339298",
   "responses": [
     {
       "status": 200,
@@ -149,6 +149,7 @@
           "votes"
         ],
         "uncategorized_category_id": -1,
+        "uncategorized_category_default_name": "Uncategorized",
         "user_field_max_length": 2048,
         "post_action_types": [
           {
@@ -376,12 +377,14 @@
           {
             "id": 2,
             "name": "guide",
-            "slug": "guide"
+            "slug": "guide",
+            "count": 2
           },
           {
             "id": 1,
             "name": "howto",
-            "slug": "howto"
+            "slug": "howto",
+            "count": 2
           }
         ],
         "navigation_menu_site_top_tags": [
@@ -550,12 +553,9 @@
               "disable_topic_resorting": null,
               "create_as_post_voting_default": null,
               "only_post_voting_in_this_category": null,
-              "enable_accepted_answers": null,
-              "notify_on_staff_accept_solved": null,
-              "empty_box_on_unsolved": null,
-              "enable_shared_issues": null,
               "enable_topic_voting": null,
-              "doc_categories_documentation": null
+              "doc_categories_documentation": null,
+              "doc_simple_mode": null
             },
             "allow_global_tags": false,
             "read_only_banner": null,
@@ -574,6 +574,7 @@
                 "configuration_schema": {}
               }
             },
+            "enable_accepted_answers": false,
             "uploaded_logo": null,
             "uploaded_logo_dark": null,
             "uploaded_background": null,
@@ -621,12 +622,9 @@
               "disable_topic_resorting": null,
               "create_as_post_voting_default": null,
               "only_post_voting_in_this_category": null,
-              "enable_accepted_answers": null,
-              "notify_on_staff_accept_solved": null,
-              "empty_box_on_unsolved": null,
-              "enable_shared_issues": null,
               "enable_topic_voting": null,
               "doc_categories_documentation": null,
+              "doc_simple_mode": null,
               "has_chat_enabled": true
             },
             "allow_global_tags": false,
@@ -646,6 +644,7 @@
                 "configuration_schema": {}
               }
             },
+            "enable_accepted_answers": false,
             "uploaded_logo": null,
             "uploaded_logo_dark": null,
             "uploaded_background": null,
@@ -695,12 +694,9 @@
               "disable_topic_resorting": null,
               "create_as_post_voting_default": null,
               "only_post_voting_in_this_category": null,
-              "enable_accepted_answers": null,
-              "notify_on_staff_accept_solved": null,
-              "empty_box_on_unsolved": null,
-              "enable_shared_issues": null,
               "enable_topic_voting": null,
-              "doc_categories_documentation": null
+              "doc_categories_documentation": null,
+              "doc_simple_mode": null
             },
             "allow_global_tags": false,
             "read_only_banner": null,
@@ -719,6 +715,7 @@
                 "configuration_schema": {}
               }
             },
+            "enable_accepted_answers": false,
             "uploaded_logo": null,
             "uploaded_logo_dark": null,
             "uploaded_background": null,
@@ -1080,7 +1077,7 @@
   },
   "recorded_from": {
     "case": "8e3ec779bb1c5f4e9c701001a58c4443aba2eaec2be0857f85dd91e2b894f82d",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

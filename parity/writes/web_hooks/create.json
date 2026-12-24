@@ -44,8 +44,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T18:44:06.204076",
-  "transaction_started_at": "2026-12-16T18:44:05.206476",
+  "started_at": "2026-12-23T22:16:20.581868",
+  "transaction_started_at": "2026-12-23T22:16:19.427419",
   "responses": [
     {
       "status": 200,
@@ -86,6 +86,7 @@
             "default_list_filter": "all",
             "minimum_required_tags": 0,
             "navigate_to_first_post_after_read": false,
+            "enable_accepted_answers": false,
             "uploaded_logo": null,
             "uploaded_logo_dark": null,
             "uploaded_background": null,
@@ -208,29 +209,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "ZVFc5BURMvhtCqlIsbbxS1mItQ8=",
-            "created_at": "2026-12-16T18:44:05.632905",
-            "rotated_at": "2026-12-16T18:44:05.632061",
-            "updated_at": "2026-12-16T18:44:05.632905",
+            "auth_token": "cMY1Gs8sw46fwbMASgPkLwPH7U8=",
+            "created_at": "2026-12-23T22:16:19.880913",
+            "rotated_at": "2026-12-23T22:16:19.880245",
+            "updated_at": "2026-12-23T22:16:19.880913",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "ZVFc5BURMvhtCqlIsbbxS1mItQ8=",
+            "prev_auth_token": "cMY1Gs8sw46fwbMASgPkLwPH7U8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:44:06.211397",
+            "seen_at": "2026-12-23T22:16:20.588837",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "ZVFc5BURMvhtCqlIsbbxS1mItQ8=",
-            "created_at": "2026-12-16T18:44:05.632905",
-            "rotated_at": "2026-12-16T18:44:05.632061",
-            "updated_at": "2026-12-16T18:44:05.632905",
+            "auth_token": "cMY1Gs8sw46fwbMASgPkLwPH7U8=",
+            "created_at": "2026-12-23T22:16:19.880913",
+            "rotated_at": "2026-12-23T22:16:19.880245",
+            "updated_at": "2026-12-23T22:16:19.880913",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "ZVFc5BURMvhtCqlIsbbxS1mItQ8=",
+            "prev_auth_token": "cMY1Gs8sw46fwbMASgPkLwPH7U8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -241,7 +242,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 70,
           "context": "webhook_id: 1, payload_url: http://fixtures.localhost:8099/hook",
@@ -251,10 +252,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-16T18:44:06.314404",
+          "created_at": "2026-12-23T22:16:20.664179",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T18:44:06.314404",
+          "updated_at": "2026-12-23T22:16:20.664179",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -263,7 +264,7 @@
           "target_user_id": null
         },
         {
-          "id": 68,
+          "id": 67,
           "email": null,
           "action": 70,
           "context": "webhook_id: 2, payload_url: http://fixtures.localhost:8099/all",
@@ -273,10 +274,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-16T18:44:06.373772",
+          "created_at": "2026-12-23T22:16:20.700954",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T18:44:06.373772",
+          "updated_at": "2026-12-23T22:16:20.700954",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -309,8 +310,8 @@
           "active": true,
           "secret": "a-very-secret-key",
           "status": 1,
-          "created_at": "2026-12-16T18:44:06.294568",
-          "updated_at": "2026-12-16T18:44:06.294568",
+          "created_at": "2026-12-23T22:16:20.657257",
+          "updated_at": "2026-12-23T22:16:20.657257",
           "payload_url": "http://fixtures.localhost:8099/hook",
           "content_type": 1,
           "wildcard_web_hook": false,
@@ -322,8 +323,8 @@
           "active": false,
           "secret": "",
           "status": 1,
-          "created_at": "2026-12-16T18:44:06.369337",
-          "updated_at": "2026-12-16T18:44:06.369337",
+          "created_at": "2026-12-23T22:16:20.697422",
+          "updated_at": "2026-12-23T22:16:20.697422",
           "payload_url": "http://fixtures.localhost:8099/all",
           "content_type": 2,
           "wildcard_web_hook": true,
@@ -337,7 +338,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 67,
+    "user_histories": 66,
     "web_hooks": 1
   },
   "settings": {
@@ -345,7 +346,7 @@
   },
   "recorded_from": {
     "case": "ca0a0dc06887d06910d56152d03e9886c54ce5368fa5d995ef26cec6ac866c72",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

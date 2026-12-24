@@ -15,42 +15,42 @@
       "method": "POST",
       "path": "/u/confirm-session.json",
       "params": {
-        "email_code": "123456"
+        "login_code": "123456"
       }
     },
     {
       "method": "POST",
       "path": "/u/confirm-session.json",
       "params": {
-        "email_code": "123456"
+        "login_code": "123456"
       }
     },
     {
       "method": "POST",
       "path": "/u/confirm-session.json",
       "params": {
-        "email_code": "123456"
+        "login_code": "123456"
       }
     },
     {
       "method": "POST",
       "path": "/u/confirm-session.json",
       "params": {
-        "email_code": "123456"
+        "login_code": "123456"
       }
     },
     {
       "method": "POST",
       "path": "/u/confirm-session.json",
       "params": {
-        "email_code": "123456"
+        "login_code": "123456"
       }
     },
     {
       "method": "POST",
       "path": "/u/confirm-session.json",
       "params": {
-        "email_code": "{{jobs.send_session_confirmation_code.code}}"
+        "login_code": "{{jobs.send_session_confirmation_code.code}}"
       }
     },
     {
@@ -58,8 +58,8 @@
       "path": "/u/trusted-session.json"
     }
   ],
-  "started_at": "2026-12-16T18:32:56.422367",
-  "transaction_started_at": "2026-12-16T18:32:55.329294",
+  "started_at": "2026-12-23T22:06:29.474508",
+  "transaction_started_at": "2026-12-23T22:06:28.6136",
   "responses": [
     {
       "status": 200,
@@ -143,10 +143,10 @@
           "email": "user1@example.com",
           "purpose": 2,
           "attempts": 5,
-          "code_hash": "ffe5889f1098632376ec0b95638fe922982c20f0fb7e686c61d1b837c62a577a",
-          "created_at": "2026-12-16T18:37:57",
-          "expires_at": "2026-12-16T18:47:57",
-          "updated_at": "2026-12-16T18:37:57",
+          "code_hash": "8060f49fe344f05667b162ed627c347f17f327a2c3be7299a099c7b06af2d797",
+          "created_at": "2026-12-23T22:11:30",
+          "expires_at": "2026-12-23T22:21:30",
+          "updated_at": "2026-12-23T22:11:30",
           "consumed_at": null
         }
       ],
@@ -163,29 +163,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "sMkfDmQkJvvnbw6ePVMActs9xkA=",
-            "created_at": "2026-12-16T18:32:55.766653",
-            "rotated_at": "2026-12-16T18:32:55.76584",
-            "updated_at": "2026-12-16T18:32:55.766653",
+            "auth_token": "a9B7KymSRVdozaDYVu8MvIOBv5w=",
+            "created_at": "2026-12-23T22:06:29.010484",
+            "rotated_at": "2026-12-23T22:06:29.009876",
+            "updated_at": "2026-12-23T22:06:29.010484",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "sMkfDmQkJvvnbw6ePVMActs9xkA=",
+            "prev_auth_token": "a9B7KymSRVdozaDYVu8MvIOBv5w=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:37:57",
+            "seen_at": "2026-12-23T22:11:30",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "sMkfDmQkJvvnbw6ePVMActs9xkA=",
-            "created_at": "2026-12-16T18:32:55.766653",
-            "rotated_at": "2026-12-16T18:32:55.76584",
-            "updated_at": "2026-12-16T18:32:55.766653",
+            "auth_token": "a9B7KymSRVdozaDYVu8MvIOBv5w=",
+            "created_at": "2026-12-23T22:06:29.010484",
+            "rotated_at": "2026-12-23T22:06:29.009876",
+            "updated_at": "2026-12-23T22:06:29.010484",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "sMkfDmQkJvvnbw6ePVMActs9xkA=",
+            "prev_auth_token": "a9B7KymSRVdozaDYVu8MvIOBv5w=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -200,7 +200,7 @@
       {
         "user_id": 3,
         "to_address": "user1@example.com",
-        "code": "410802"
+        "code": "831285"
       }
     ]
   ],
@@ -208,8 +208,8 @@
     "email_login_codes": 1
   },
   "recorded_from": {
-    "case": "3abd5fe7a0465b57085021a6a6e4a16e760e1c4d693f7432fc151304ac45bba0",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "case": "7a848c198c0a769a5e2ed22bdd784e81d4a899a8865c76787243b67ce50d3792",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

@@ -7,8 +7,8 @@
       "path": "/chat/api/me/channels.json"
     }
   ],
-  "started_at": "2026-12-16T16:28:36.708873",
-  "transaction_started_at": "2026-12-16T16:28:36.074302",
+  "started_at": "2026-12-23T18:29:53.225746",
+  "transaction_started_at": "2026-12-23T18:29:52.397644",
   "responses": [
     {
       "status": 200,
@@ -58,14 +58,12 @@
                 "disable_topic_resorting": null,
                 "create_as_post_voting_default": null,
                 "only_post_voting_in_this_category": null,
-                "enable_accepted_answers": null,
-                "notify_on_staff_accept_solved": null,
-                "empty_box_on_unsolved": null,
-                "enable_shared_issues": null,
                 "enable_topic_voting": null,
                 "doc_categories_documentation": null,
+                "doc_simple_mode": null,
                 "has_chat_enabled": true
               },
+              "enable_accepted_answers": false,
               "uploaded_logo": null,
               "uploaded_logo_dark": null,
               "uploaded_background": null,
@@ -98,7 +96,7 @@
               "id": null,
               "message": null,
               "cooked": null,
-              "created_at": "2026-12-16T16:28:36+00:00",
+              "created_at": "2026-12-23T18:29:53+00:00",
               "excerpt": null,
               "deleted_at": null,
               "deleted_by_id": null,
@@ -126,7 +124,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "ad53d9670b285c5ed798c5860dbc97ff4bd1226d9ac005a587607a009d345a8c",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

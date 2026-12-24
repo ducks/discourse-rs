@@ -2,8 +2,8 @@
   "name": "user_auth_tokens_cleanup",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T17:55:02.177148",
-  "transaction_started_at": "2026-12-16T17:55:01.408674",
+  "started_at": "2026-12-23T20:55:23.321106",
+  "transaction_started_at": "2026-12-23T20:55:21.161332",
   "responses": [],
   "changes": {
     "user_auth_token_logs": {
@@ -16,7 +16,7 @@
           "user_id": 3,
           "client_ip": null,
           "auth_token": null,
-          "created_at": "2026-10-07T17:55:01.408674",
+          "created_at": "2026-10-14T20:55:21.161332",
           "user_agent": null,
           "user_auth_token_id": 9501
         }
@@ -32,9 +32,9 @@
           "user_id": 3,
           "client_ip": null,
           "auth_token": "a9501",
-          "created_at": "2026-10-07T17:55:01.408674",
-          "rotated_at": "2026-10-07T17:55:01.408674",
-          "updated_at": "2026-10-07T17:55:01.408674",
+          "created_at": "2026-10-14T20:55:21.161332",
+          "rotated_at": "2026-10-14T20:55:21.161332",
+          "updated_at": "2026-10-14T20:55:21.161332",
           "user_agent": null,
           "auth_token_seen": false,
           "prev_auth_token": "p9501",
@@ -64,7 +64,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "87d345d0987642d068fe6e86f7c3acad654c645aabd700d8a951a02aa177385a",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

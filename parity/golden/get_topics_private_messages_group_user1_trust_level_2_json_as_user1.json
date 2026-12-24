@@ -1,8 +1,8 @@
 {
   "request": "GET /topics/private-messages-group/user1/trust_level_2.json as=user1",
   "source": "http://127.0.0.1:3042",
-  "recorded_at": "2026-12-16T19:08:12.036428503+00:00",
+  "recorded_at": "2026-12-23T22:26:40.361202282+00:00",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
-  "body": "{\"topic_list\":{\"can_create_topic\":true,\"filter\":\"private_messages\",\"per_page\":30,\"top_tags\":[{\"id\":2,\"name\":\"guide\",\"slug\":\"guide\"},{\"id\":1,\"name\":\"howto\",\"slug\":\"howto\"}],\"topics\":[]}}"
+  "body": "{\"topic_list\":{\"can_create_topic\":true,\"filter\":\"private_messages\",\"per_page\":30,\"top_tags\":[{\"id\":2,\"name\":\"guide\",\"slug\":\"guide\",\"count\":2},{\"id\":1,\"name\":\"howto\",\"slug\":\"howto\",\"count\":2}],\"topics\":[]}}"
 }

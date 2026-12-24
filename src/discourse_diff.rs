@@ -254,6 +254,7 @@ pub struct BodyChanges {
     pub inline: String,
     pub side_by_side: String,
     pub side_by_side_markdown: String,
+    pub inline_markdown: String,
 }
 
 /// `DiscourseDiff.new(cooked..)` and `DiscourseDiff.new(raw..)` rendered.
@@ -264,10 +265,12 @@ pub fn body_changes(
     raw_after: &str,
 ) -> Result<BodyChanges, DiffLimitExceeded> {
     let blocks = block_by_block_diff(cooked_before, cooked_after)?;
+    let rows = markdown_rows(raw_before, raw_after)?;
     Ok(BodyChanges {
         inline: inline_html(&blocks)?,
         side_by_side: side_by_side_html(&blocks)?,
-        side_by_side_markdown: side_by_side_markdown(raw_before, raw_after)?,
+        side_by_side_markdown: side_by_side_markdown(&rows),
+        inline_markdown: inline_markdown(&rows),
     })
 }
 
@@ -362,50 +365,159 @@ fn side_by_side_html(blocks: &[(String, Op)]) -> Result<String, DiffLimitExceede
     ))
 }
 
-fn side_by_side_markdown(before: &str, after: &str) -> Result<String, DiffLimitExceeded> {
+/// A row of `markdown_rows`: a line in both, only before, only after, or
+/// a changed line as its word diff.
+enum MarkdownRow {
+    Common(String),
+    Delete(String),
+    Add(String),
+    Replace(Vec<(String, Op)>),
+}
+
+/// `markdown_rows`: the escaped raws' line diff, a deleted line next to an
+/// added one (either order) paired as a replacement.
+fn markdown_rows(before: &str, after: &str) -> Result<Vec<MarkdownRow>, DiffLimitExceeded> {
     let a = tokenize_line(&escape_html(before));
     let b = tokenize_line(&escape_html(after));
     let lines = OnpDiff::new(&a, &b).short_diff()?;
-    let mut table = String::from("<table class=\"markdown\">");
+    let mut rows = Vec::new();
     let mut i = 0;
     while i < lines.len() {
-        table.push_str("<tr>");
         let (text, op) = &lines[i];
-        if *op == Op::Common {
-            table.push_str(&format!("<td class=\"--previous\">{text}</td>"));
-            table.push_str(&format!("<td class=\"--current\">{text}</td>"));
-        } else if let Some((first, second)) = paired(&lines, i) {
-            let (mut a, mut b) = (tokenize_markdown(first), tokenize_markdown(second));
-            if a.len().abs_diff(b.len()) > MAX_DIFFERENCE {
-                a = tokenize_line(first);
-                b = tokenize_line(second);
-            }
-            let (mut deleted, mut inserted) = (String::new(), String::new());
-            for (t, op) in OnpDiff::new(&a, &b).short_diff()? {
-                match op {
-                    Op::Common => {
-                        deleted.push_str(&t);
-                        inserted.push_str(&t);
-                    }
-                    Op::Delete => deleted.push_str(&format!("<del>{t}</del>")),
-                    Op::Add => inserted.push_str(&format!("<ins>{t}</ins>")),
-                }
-            }
-            table.push_str(&format!("<td class=\"--previous\">{deleted}</td>"));
-            table.push_str(&format!("<td class=\"--current\">{inserted}</td>"));
+        if *op != Op::Common
+            && let Some((previous, current)) = paired(&lines, i)
+        {
+            rows.push(MarkdownRow::Replace(markdown_word_diff(previous, current)?));
             i += 1;
-        } else if *op == Op::Delete {
-            table.push_str(&format!("<td class=\"--previous diff-del\">{text}</td>"));
-            table.push_str("<td class=\"--current\"></td>");
         } else {
-            table.push_str("<td class=\"--previous\"></td>");
-            table.push_str(&format!("<td class=\"--current diff-ins\">{text}</td>"));
+            rows.push(match op {
+                Op::Common => MarkdownRow::Common(text.clone()),
+                Op::Delete => MarkdownRow::Delete(text.clone()),
+                Op::Add => MarkdownRow::Add(text.clone()),
+            });
         }
-        table.push_str("</tr>");
         i += 1;
     }
+    Ok(rows)
+}
+
+/// `markdown_word_diff`: by markdown tokens, by lines when their counts
+/// differ too much.
+fn markdown_word_diff(
+    previous: &str,
+    current: &str,
+) -> Result<Vec<(String, Op)>, DiffLimitExceeded> {
+    let (mut a, mut b) = (tokenize_markdown(previous), tokenize_markdown(current));
+    if a.len().abs_diff(b.len()) > MAX_DIFFERENCE {
+        a = tokenize_line(previous);
+        b = tokenize_line(current);
+    }
+    OnpDiff::new(&a, &b).short_diff()
+}
+
+/// `render_markdown_pair`: a replacement's two sides, the changed words
+/// in `<del>`/`<ins>`, or for the unified view in `highlight_lines`.
+fn render_markdown_pair(diff: &[(String, Op)], unified: bool) -> (String, String) {
+    let (mut previous, mut current) = (String::new(), String::new());
+    for (text, op) in diff {
+        match op {
+            Op::Common => {
+                previous.push_str(text);
+                current.push_str(text);
+            }
+            Op::Delete if unified => previous.push_str(&highlight_lines(text)),
+            Op::Add if unified => current.push_str(&highlight_lines(text)),
+            Op::Delete => previous.push_str(&format!("<del>{text}</del>")),
+            Op::Add => current.push_str(&format!("<ins>{text}</ins>")),
+        }
+    }
+    (previous, current)
+}
+
+/// `highlight_lines`: each line in its own `<span>`, so no highlight
+/// spans a line break.
+fn highlight_lines(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut line = String::new();
+    for c in text.chars() {
+        if c == '\r' || c == '\n' {
+            if !line.is_empty() {
+                out.push_str(&format!("<span>{}</span>", std::mem::take(&mut line)));
+            }
+            out.push(c);
+        } else {
+            line.push(c);
+        }
+    }
+    if !line.is_empty() {
+        out.push_str(&format!("<span>{line}</span>"));
+    }
+    out
+}
+
+/// `each_markdown_row`: (operation, previous, current) for each row, a
+/// replacement as Op::Delete with both sides rendered.
+fn each_markdown_row(rows: &[MarkdownRow], unified: bool) -> Vec<(Option<Op>, String, String)> {
+    rows.iter()
+        .map(|row| match row {
+            MarkdownRow::Common(t) => (Some(Op::Common), t.clone(), t.clone()),
+            MarkdownRow::Delete(t) => (Some(Op::Delete), t.clone(), String::new()),
+            MarkdownRow::Add(t) => (Some(Op::Add), String::new(), t.clone()),
+            MarkdownRow::Replace(diff) => {
+                let (previous, current) = render_markdown_pair(diff, unified);
+                (None, previous, current)
+            }
+        })
+        .collect()
+}
+
+/// `side_by_side_markdown`: a table row a line, a removed line's cell
+/// diff-del and an added one's diff-ins.
+fn side_by_side_markdown(rows: &[MarkdownRow]) -> String {
+    let mut table = String::from("<table class=\"markdown\">");
+    for (op, previous, current) in each_markdown_row(rows, false) {
+        let del = if op == Some(Op::Delete) {
+            " diff-del"
+        } else {
+            ""
+        };
+        let ins = if op == Some(Op::Add) { " diff-ins" } else { "" };
+        table.push_str(&format!(
+            "<tr><td class=\"--previous{del}\">{previous}</td><td class=\"--current{ins}\">{current}</td></tr>"
+        ));
+    }
     table.push_str("</table>");
-    Ok(table)
+    table
+}
+
+/// `inline_markdown` (Discourse 27cff24f984): the unified raw diff, common
+/// lines in `<span>`, each changed side's lines in `<del>` and `<ins>`.
+fn inline_markdown(rows: &[MarkdownRow]) -> String {
+    let mut html = String::from("<div class=\"raw-diff\">");
+    for (op, previous, current) in each_markdown_row(rows, true) {
+        if op == Some(Op::Common) {
+            html.push_str(&format!("<span>{previous}</span>"));
+            continue;
+        }
+        let previous = if op == Some(Op::Delete) {
+            highlight_lines(&previous)
+        } else {
+            previous
+        };
+        let current = if op == Some(Op::Add) {
+            highlight_lines(&current)
+        } else {
+            current
+        };
+        for line in tokenize_line(&previous) {
+            html.push_str(&format!("<del>{line}</del>"));
+        }
+        for line in tokenize_line(&current) {
+            html.push_str(&format!("<ins>{line}</ins>"));
+        }
+    }
+    html.push_str("</div>");
+    html
 }
 
 /// `CGI.escapeHTML`
@@ -424,18 +536,24 @@ pub(crate) fn escape_html(s: &str) -> String {
     out
 }
 
-/// `text.scan(/[^\r\n]+[\r\n]*/)`
+/// `text.scan(/\A[\r\n]+|[^\r\n]+[\r\n]*/)`: the line breaks a text starts
+/// with (Discourse 27cff24f984), then each line with the breaks after it.
 fn tokenize_line(text: &str) -> Vec<String> {
     let mut out = Vec::new();
+    let leading: String = text
+        .chars()
+        .take_while(|c| *c == '\r' || *c == '\n')
+        .collect();
+    let rest = &text[leading.len()..];
+    if !leading.is_empty() {
+        out.push(leading);
+    }
     let mut cur = String::new();
     let mut in_breaks = false;
-    for c in text.chars() {
-        let brk = c == '\r' || c == '\n';
-        if brk {
-            if !cur.is_empty() {
-                cur.push(c);
-                in_breaks = true;
-            }
+    for c in rest.chars() {
+        if c == '\r' || c == '\n' {
+            cur.push(c);
+            in_breaks = true;
         } else {
             if in_breaks {
                 out.push(std::mem::take(&mut cur));
@@ -455,32 +573,27 @@ fn is_word(c: char) -> bool {
     c.is_ascii_alphanumeric() || c == '_'
 }
 
+/// `MARKDOWN_TOKEN_REGEXP`, `/&(?:lt|gt|amp|quot|#39);|\w+[ \t]*|\W/`: an
+/// escaped entity whole (Discourse 27cff24f984), a word with the spaces
+/// after it, or any other character.
 fn tokenize_markdown(text: &str) -> Vec<String> {
-    let chars: Vec<char> = text.chars().collect();
+    const ENTITIES: [&str; 5] = ["&lt;", "&gt;", "&amp;", "&quot;", "&#39;"];
     let mut tokens = Vec::new();
-    let mut t = String::new();
-    let mut i = 0;
-    while i < chars.len() {
-        let c = chars[i];
-        if is_word(c) {
-            t.push(c);
-        } else if (c == ' ' || c == '\t') && !t.is_empty() && t.chars().all(is_word) {
-            while i < chars.len() && (chars[i] == ' ' || chars[i] == '\t') {
-                t.push(chars[i]);
-                i += 1;
-            }
-            i -= 1;
-            tokens.push(std::mem::take(&mut t));
+    let mut rest = text;
+    while let Some(c) = rest.chars().next() {
+        let len = if let Some(e) = ENTITIES.iter().find(|e| rest.starts_with(**e)) {
+            e.len()
+        } else if is_word(c) {
+            let word = rest.find(|c: char| !is_word(c)).unwrap_or(rest.len());
+            let spaces = rest[word..]
+                .find(|c: char| c != ' ' && c != '\t')
+                .unwrap_or(rest.len() - word);
+            word + spaces
         } else {
-            if !t.is_empty() {
-                tokens.push(std::mem::take(&mut t));
-            }
-            tokens.push(c.to_string());
-        }
-        i += 1;
-    }
-    if !t.is_empty() {
-        tokens.push(t);
+            c.len_utf8()
+        };
+        tokens.push(rest[..len].to_string());
+        rest = &rest[len..];
     }
     tokens
 }

@@ -672,7 +672,7 @@
       var data = {
         invite_key: key,
         email: email,
-        code: code,
+        login_code: code,
         timezone: timezone(),
       };
       if (username !== undefined) {

@@ -295,7 +295,9 @@ pub async fn index(
                 &[("name", &capitalize(&tool.name)), ("tool_name", &tool.tool_name)],
             ),
             "token_count": catalog::signature_tokens(&tool.signature()),
-            "deferable": tool.deferable(),
+            // !Tools::Custom.upfront? since Discourse 0fa6c12e23a: a custom
+            // tool always loads on demand.
+            "deferable": true,
         }));
     }
     for native in &catalog::NATIVE_TOOLS {

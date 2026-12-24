@@ -1,8 +1,8 @@
 {
   "request": "GET /tag/howto/1/l/top.json",
   "source": "http://127.0.0.1:3042",
-  "recorded_at": "2026-12-16T19:02:42.910647123+00:00",
+  "recorded_at": "2026-12-23T22:20:52.681214560+00:00",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
-  "body": "{\"topic_list\":{\"can_create_topic\":false,\"filter\":\"top\",\"for_period\":\"yearly\",\"per_page\":30,\"top_tags\":[{\"id\":2,\"name\":\"guide\",\"slug\":\"guide\"},{\"id\":1,\"name\":\"howto\",\"slug\":\"howto\"}],\"tags\":[{\"id\":1,\"name\":\"howto\",\"slug\":\"howto\",\"topic_count\":2,\"staff\":false,\"description\":null,\"description_cooked\":null}],\"topics\":[]}}"
+  "body": "{\"topic_list\":{\"can_create_topic\":false,\"filter\":\"top\",\"for_period\":\"yearly\",\"per_page\":30,\"top_tags\":[{\"id\":2,\"name\":\"guide\",\"slug\":\"guide\",\"count\":2},{\"id\":1,\"name\":\"howto\",\"slug\":\"howto\",\"count\":2}],\"tags\":[{\"id\":1,\"name\":\"howto\",\"slug\":\"howto\",\"topic_count\":2,\"staff\":false,\"description\":null,\"description_cooked\":null}],\"topics\":[]}}"
 }

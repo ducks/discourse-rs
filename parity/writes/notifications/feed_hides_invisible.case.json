@@ -1,4 +1,5 @@
 {
+  "not_yet": "3c778d4ab09 (Discourse): notification counts from the newest unread of each type (the types' order, seen_notification_id); not ported",
   "user": "user0",
   "setup": [
     "INSERT INTO notifications (id, user_id, notification_type, data, read, topic_id, post_number, high_priority, created_at, updated_at) VALUES (9701, 2, 1, '{\"topic_title\":\"Guidelines\",\"original_post_id\":4,\"original_post_type\":1,\"original_username\":\"admin\",\"display_username\":\"admin\"}', FALSE, 4, 1, FALSE, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",

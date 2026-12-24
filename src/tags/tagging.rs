@@ -509,6 +509,42 @@ pub struct RequiredTagGroup {
     pub min_count: i32,
 }
 
+/// `Tag::TOP_TAG_DESCRIPTION_LENGTH`: one more character than a tag list
+/// shows, so it knows the description was cut.
+pub const TOP_TAG_DESCRIPTION_LENGTH: usize = 201;
+
+/// A row of `Tag.top_tags`' query (Discourse 6567a7cc13b): the tag, its
+/// description cut to [`TOP_TAG_DESCRIPTION_LENGTH`] and its count in
+/// the viewer's `topic_count_column`.
+#[derive(sqlx::FromRow)]
+pub struct TopTagRow {
+    pub id: i32,
+    pub name: String,
+    pub slug: Option<String>,
+    pub description: Option<String>,
+    pub count: i32,
+}
+
+impl TopTagRow {
+    /// `Tag.top_tag_row`: the description only when present.
+    pub fn into_json(self) -> serde_json::Value {
+        let slug = self
+            .slug
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| format!("{}-tag", self.id));
+        let mut out = serde_json::json!({
+            "id": self.id,
+            "name": self.name,
+            "slug": slug,
+            "count": self.count,
+        });
+        if let Some(d) = self.description.filter(|d| !crate::ruby::is_blank(d)) {
+            out["description"] = d.into();
+        }
+        out
+    }
+}
+
 /// `Tag.topic_count_column(guardian)`
 pub fn topic_count_column(
     guardian: Option<&Guardian>,

@@ -62,8 +62,8 @@
       "path": "/admin/themes/-1.json"
     }
   ],
-  "started_at": "2026-12-16T18:12:35.532478",
-  "transaction_started_at": "2026-12-16T18:12:34.576332",
+  "started_at": "2026-12-23T21:29:32.455555",
+  "transaction_started_at": "2026-12-23T21:29:31.51884",
   "responses": [
     {
       "status": 200,
@@ -258,34 +258,6 @@
               "file_path": "about.json"
             },
             {
-              "name": "bg",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nbg:\n",
-              "type_id": 5,
-              "file_path": "locales/bg.yml"
-            },
-            {
-              "name": "bs_BA",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nbs_BA:\n",
-              "type_id": 5,
-              "file_path": "locales/bs_BA.yml"
-            },
-            {
-              "name": "ca",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nca:\n",
-              "type_id": 5,
-              "file_path": "locales/ca.yml"
-            },
-            {
-              "name": "cs",
-              "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\ncs:\n  theme_metadata:\n    description: \"Klasický motiv Discourse, který se dobře hodí k přizpůsobení specifickým potřebám vaší komunity.\"\n",
-              "type_id": 5,
-              "file_path": "locales/cs.yml"
-            },
-            {
               "name": "da",
               "target": "translations",
               "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nda:\n",
@@ -461,6 +433,20 @@
               "file_path": "locales/pt.yml"
             },
             {
+              "name": "ar",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nar:\n  theme_metadata:\n    description: \"السمة التقليدية لمنصة Discourse، الملائمة بشكل جيد للتخصيص بما يتوافق مع متطلبات مجتمعك المحدَّدة.\"\n",
+              "type_id": 5,
+              "file_path": "locales/ar.yml"
+            },
+            {
+              "name": "be",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nbe:\n",
+              "type_id": 5,
+              "file_path": "locales/be.yml"
+            },
+            {
               "name": "pt_BR",
               "target": "translations",
               "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\npt_BR:\n  theme_metadata:\n    description: \"O tema clássico do Discourse é adequado para a personalização de acordo com as necessidades específicas de sua comunidade.\"\n",
@@ -538,6 +524,20 @@
               "file_path": "locales/th.yml"
             },
             {
+              "name": "tr_TR",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\ntr_TR:\n  theme_metadata:\n    description: \"Topluluğunuzun özel ihtiyaçlarına göre özelleştirilmeye uygun klasik Discourse teması.\"\n",
+              "type_id": 5,
+              "file_path": "locales/tr_TR.yml"
+            },
+            {
+              "name": "ug",
+              "target": "translations",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nug:\n  theme_metadata:\n    description: \"ئەنئەنىۋى Discourse ئۆرنىكى جامائەتنىڭ مۇئەييەن ئېھتىياجىغا ئاساسەن خاسلاشتۇرۇشقا ئىنتايىن ماس كېلىدۇ.\"\n",
+              "type_id": 5,
+              "file_path": "locales/ug.yml"
+            },
+            {
               "name": "uk",
               "target": "translations",
               "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nuk:\n  theme_metadata:\n    description: \"Класична тема Discourse, яка добре підходить для налаштування під конкретні потреби вашої спільноти.\"\n",
@@ -573,32 +573,32 @@
               "file_path": "locales/zh_TW.yml"
             },
             {
-              "name": "ar",
+              "name": "bg",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nar:\n  theme_metadata:\n    description: \"السمة التقليدية لمنصة Discourse، الملائمة بشكل جيد للتخصيص بما يتوافق مع متطلبات مجتمعك المحدَّدة.\"\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nbg:\n",
               "type_id": 5,
-              "file_path": "locales/ar.yml"
+              "file_path": "locales/bg.yml"
             },
             {
-              "name": "be",
+              "name": "bs_BA",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nbe:\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nbs_BA:\n",
               "type_id": 5,
-              "file_path": "locales/be.yml"
+              "file_path": "locales/bs_BA.yml"
             },
             {
-              "name": "tr_TR",
+              "name": "ca",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\ntr_TR:\n  theme_metadata:\n    description: \"Topluluğunuzun özel ihtiyaçlarına göre özelleştirilmeye uygun klasik Discourse teması.\"\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nca:\n",
               "type_id": 5,
-              "file_path": "locales/tr_TR.yml"
+              "file_path": "locales/ca.yml"
             },
             {
-              "name": "ug",
+              "name": "cs",
               "target": "translations",
-              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\nug:\n  theme_metadata:\n    description: \"ئەنئەنىۋى Discourse ئۆرنىكى جامائەتنىڭ مۇئەييەن ئېھتىياجىغا ئاساسەن خاسلاشتۇرۇشقا ئىنتايىن ماس كېلىدۇ.\"\n",
+              "value": "# WARNING: Never edit this file.\n# It will be overwritten when translations are pulled from Crowdin.\n#\n# To work with us on translations, join this project:\n# https://translate.discourse.org/\n\ncs:\n  theme_metadata:\n    description: \"Klasický motiv Discourse, který se dobře hodí k přizpůsobení specifickým potřebám vaší komunity.\"\n",
               "type_id": 5,
-              "file_path": "locales/ug.yml"
+              "file_path": "locales/cs.yml"
             }
           ],
           "screenshot_dark_url": "/uploads/default/original/1X/9b5ee62c077f4537e940d3740f955fe8ba8a627c.png",
@@ -630,8 +630,8 @@
           "value": "f",
           "theme_id": -1,
           "data_type": 5,
-          "created_at": "2026-12-16T18:12:35.550117",
-          "updated_at": "2026-12-16T18:12:35.550117"
+          "created_at": "2026-12-23T21:29:32.473262",
+          "updated_at": "2026-12-23T21:29:32.473262"
         },
         {
           "id": 4,
@@ -639,8 +639,8 @@
           "value": "search_field",
           "theme_id": -1,
           "data_type": 7,
-          "created_at": "2026-12-16T18:12:35.577828",
-          "updated_at": "2026-12-16T18:12:35.577828"
+          "created_at": "2026-12-23T21:29:32.497418",
+          "updated_at": "2026-12-23T21:29:32.497418"
         }
       ],
       "deleted": [],
@@ -662,7 +662,7 @@
             "theme_id": -2,
             "data_type": 7,
             "created_at": "2026-11-03T05:07:17.391495",
-            "updated_at": "2026-12-16T18:12:35.604189"
+            "updated_at": "2026-12-23T21:29:32.518171"
           }
         }
       ]
@@ -677,29 +677,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "IuUU8zNZEYQ37ND7i7utLKj5loQ=",
-            "created_at": "2026-12-16T18:12:34.9993",
-            "rotated_at": "2026-12-16T18:12:34.998294",
-            "updated_at": "2026-12-16T18:12:34.9993",
+            "auth_token": "OFqOwJR9ajXDCmGjijLqAgmPAkQ=",
+            "created_at": "2026-12-23T21:29:31.959575",
+            "rotated_at": "2026-12-23T21:29:31.959008",
+            "updated_at": "2026-12-23T21:29:31.959575",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "IuUU8zNZEYQ37ND7i7utLKj5loQ=",
+            "prev_auth_token": "OFqOwJR9ajXDCmGjijLqAgmPAkQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:12:35.540831",
+            "seen_at": "2026-12-23T21:29:32.461895",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "IuUU8zNZEYQ37ND7i7utLKj5loQ=",
-            "created_at": "2026-12-16T18:12:34.9993",
-            "rotated_at": "2026-12-16T18:12:34.998294",
-            "updated_at": "2026-12-16T18:12:34.9993",
+            "auth_token": "OFqOwJR9ajXDCmGjijLqAgmPAkQ=",
+            "created_at": "2026-12-23T21:29:31.959575",
+            "rotated_at": "2026-12-23T21:29:31.959008",
+            "updated_at": "2026-12-23T21:29:31.959575",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "IuUU8zNZEYQ37ND7i7utLKj5loQ=",
+            "prev_auth_token": "OFqOwJR9ajXDCmGjijLqAgmPAkQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -710,7 +710,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 120,
           "context": null,
@@ -720,10 +720,32 @@
           "topic_id": null,
           "new_value": "f",
           "admin_only": true,
-          "created_at": "2026-12-16T18:12:35.551859",
+          "created_at": "2026-12-23T21:29:32.475482",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T18:12:35.551859",
+          "updated_at": "2026-12-23T21:29:32.475482",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        },
+        {
+          "id": 67,
+          "email": null,
+          "action": 120,
+          "context": null,
+          "details": null,
+          "post_id": null,
+          "subject": "Foundation: search_experience",
+          "topic_id": null,
+          "new_value": "search_field",
+          "admin_only": true,
+          "created_at": "2026-12-23T21:29:32.498516",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-23T21:29:32.498516",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -738,19 +760,19 @@
           "context": null,
           "details": null,
           "post_id": null,
-          "subject": "Foundation: search_experience",
+          "subject": "Horizon: search_experience",
           "topic_id": null,
-          "new_value": "search_field",
+          "new_value": "search_icon",
           "admin_only": true,
-          "created_at": "2026-12-16T18:12:35.580192",
+          "created_at": "2026-12-23T21:29:32.519826",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T18:12:35.580192",
+          "updated_at": "2026-12-23T21:29:32.519826",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
           "acting_user_id": 1,
-          "previous_value": null,
+          "previous_value": "search_field",
           "target_user_id": null
         },
         {
@@ -760,36 +782,14 @@
           "context": null,
           "details": null,
           "post_id": null,
-          "subject": "Horizon: search_experience",
-          "topic_id": null,
-          "new_value": "search_icon",
-          "admin_only": true,
-          "created_at": "2026-12-16T18:12:35.606054",
-          "expires_at": null,
-          "ip_address": null,
-          "updated_at": "2026-12-16T18:12:35.606054",
-          "category_id": null,
-          "custom_type": null,
-          "reviewable_id": null,
-          "acting_user_id": 1,
-          "previous_value": "search_field",
-          "target_user_id": null
-        },
-        {
-          "id": 70,
-          "email": null,
-          "action": 120,
-          "context": null,
-          "details": null,
-          "post_id": null,
           "subject": "Horizon: enable_welcome_banner",
           "topic_id": null,
           "new_value": "t",
           "admin_only": true,
-          "created_at": "2026-12-16T18:12:35.629239",
+          "created_at": "2026-12-23T21:29:32.539886",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T18:12:35.629239",
+          "updated_at": "2026-12-23T21:29:32.539886",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -805,11 +805,11 @@
   "jobs": [],
   "next_ids": {
     "theme_site_settings": 3,
-    "user_histories": 67
+    "user_histories": 66
   },
   "recorded_from": {
     "case": "1bea2fdc60653ab4687a956da93d986d1d4a195bbe443cae1892ea2098fef9f1",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

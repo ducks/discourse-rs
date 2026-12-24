@@ -16,6 +16,7 @@ use crate::guardian::Guardian;
 use crate::i18n::I18n;
 use crate::optimized_images::SHARE_THUMBNAIL_SIZE;
 use crate::site_settings::{SettingError, SiteSettings};
+use crate::tags::tagging::{TOP_TAG_DESCRIPTION_LENGTH, TopTagRow};
 use crate::tags::visible_tag_ids_subquery;
 use crate::topic_query::{TopicList, TopicRow};
 use crate::url::{UrlError, Urls};
@@ -1310,13 +1311,16 @@ impl TopicListSerializer<'_> {
             return Ok(json!([]));
         }
         let limit = self.settings.get("max_tags_in_filter_list")?.to_i() + 1;
-        let rows: Vec<(i32, String, Option<String>)> = sqlx::query_as(&format!(
-            "SELECT tags.id, tags.name, tags.slug FROM category_tag_stats stats \
+        let rows: Vec<TopTagRow> = sqlx::query_as(&format!(
+            "SELECT tags.id, tags.name, tags.slug, \
+             LEFT(tags.description, {TOP_TAG_DESCRIPTION_LENGTH}) AS description, \
+             tags.{count} AS count FROM category_tag_stats stats \
              JOIN tags ON stats.tag_id = tags.id AND stats.topic_count > 0 \
              WHERE stats.category_id = ANY($1) AND tags.target_tag_id IS NULL \
              AND tags.id IN {visible} \
              GROUP BY tags.id ORDER BY SUM(stats.topic_count) DESC, tags.name ASC LIMIT $2",
             visible = visible_tag_ids_subquery(self.guardian, self.settings)?,
+            count = self.guardian.tag_count_column(self.settings)?,
         ))
         .bind(&category_ids)
         .bind(limit)
@@ -1324,12 +1328,7 @@ impl TopicListSerializer<'_> {
         .await?;
         Ok(json!(
             rows.into_iter()
-                .map(|(id, name, slug)| {
-                    let slug = slug
-                        .filter(|s| !s.is_empty())
-                        .unwrap_or_else(|| format!("{id}-tag"));
-                    json!({"id": id, "name": name, "slug": slug})
-                })
+                .map(TopTagRow::into_json)
                 .collect::<Vec<_>>()
         ))
     }

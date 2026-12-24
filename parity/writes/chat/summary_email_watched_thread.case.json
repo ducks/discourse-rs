@@ -1,4 +1,5 @@
 {
+  "not_yet": "78071f1baff (Discourse): unsubscribing from one type of email or from all of them (the new unsubscribe page and posts, one-click keys, List-Unsubscribe on every email); not ported",
   "user": null,
   "setup": [
     "INSERT INTO chat_messages (id, chat_channel_id, user_id, created_at, updated_at, message, cooked, cooked_version, last_editor_id) VALUES (1, 2, 2, now() - interval '50 minutes', now() - interval '50 minutes', 'Hello **world**', '<p>Hello <strong>world</strong></p>', 1, 2)",

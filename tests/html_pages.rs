@@ -286,6 +286,13 @@ async fn stylesheet_is_served() {
     // rules' editor preview selectors, which the admin's email editors use.
     assert!(css.contains(".ace-wrapper {\n  border: 1px solid var(--primary-400);"));
     assert!(css.contains(".cooked>*:first-child,\n.d-editor-preview>*:first-child {"));
+    // Discourse ce8e7156798's colors: header.scss's active icon and
+    // badges.scss's unread badge and new dot.
+    assert!(css.contains("  --d-header-icon-color--active: var(--primary);\n"));
+    assert!(css.contains("  --d-new-indicator-color: var(--d-unread-badge-background);\n"));
+    assert!(css.contains(
+        "  --d-unread-badge-background: color-mix(\n    in srgb,\n    var(--tertiary) 75%,\n    var(--primary)\n  );\n"
+    ));
 }
 
 /// The stylesheets' @font-face URLs are absolute (Discourse.base_url, or
@@ -3112,7 +3119,7 @@ async fn topic_page_draws_the_slow_mode_notice() {
     set("UPDATE topics SET slow_mode_seconds = 900 WHERE id = 35").await;
     let hourglass = r##"<svg class="fa d-icon d-icon-hourglass-start svg-icon fa-width-auto svg-string" width="1em" height="1em" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><use href="#hourglass-start"></use></svg>"##;
     let heading = format!(
-        "{OPEN}<h3 class=\"slow-mode-heading\"><span>{hourglass} Please wait 15 minutes between your posts in this topic</span>"
+        "{OPEN}<h3 class=\"slow-mode-heading\"><span>{hourglass} Slow mode: one post every 15 minutes</span>"
     );
     let plain = format!("{heading}</h3></div><div class=\"topic-timer-info\"></div></div>");
     let (_, _, html) = get(&db.pool, path).await;
@@ -3140,12 +3147,18 @@ async fn topic_page_draws_the_slow_mode_notice() {
     );
     set("UPDATE users SET trust_level = 1 WHERE username = 'user1'").await;
 
-    // durationTextFromSeconds, and the notice before the timer's.
+    // intervalTextFromSeconds (durationTextFromSeconds past whole minutes),
+    // and the notice before the timer's.
     set("INSERT INTO topic_timers (execute_at, status_type, user_id, timerable_id, based_on_last_post, \
            public_type, created_at, updated_at, type) \
          VALUES (now() + interval '3 days 2 hours', 1, 1, 35, FALSE, TRUE, now(), now(), 'TopicTimer')")
     .await;
-    for (seconds, text) in [(30, "a few seconds"), (3600, "an hour"), (86400, "a day")] {
+    for (seconds, text) in [
+        (30, "a few seconds"),
+        (3600, "hour"),
+        (5400, "1 hour 30 minutes"),
+        (86400, "24 hours"),
+    ] {
         set(&format!(
             "UPDATE topics SET slow_mode_seconds = {seconds} WHERE id = 35"
         ))
@@ -3153,7 +3166,7 @@ async fn topic_page_draws_the_slow_mode_notice() {
         let html = user1.page(path).await;
         let info = bottom(&html);
         assert!(
-            info.contains(&format!("</svg> Please wait {text} between your posts in this topic</span></h3></div><div class=\"topic-timer-info\" data-execute-at=")),
+            info.contains(&format!("</svg> Slow mode: one post every {text}</span></h3></div><div class=\"topic-timer-info\" data-execute-at=")),
             "{info}"
         );
         assert!(!info.contains("slow-mode-remove"), "{info}");
