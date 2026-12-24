@@ -47,7 +47,7 @@
 #      cases that raised, files changed.
 #
 # Before running it, the reference agent (by hand; the last one was
-# rs-parity-20261216, see parity/environment):
+# rs-parity-20261223, see parity/environment):
 #
 #   1. Stop the previous reference agent: the recordings' DISCOURSE_PORT is
 #      host port 3042 and only one agent can hold it. Keep it until the
@@ -98,6 +98,7 @@ RECORDERS=(
   record-admin-plugins
   record-api-key-scopes
   record-mcp-primitives
+  record-ai-tools
   record-svg-sprite
   record-autoprefixer-data
   record-postcss

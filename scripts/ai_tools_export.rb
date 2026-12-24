@@ -28,7 +28,8 @@ def tool_record(klass)
     return record
   end
   # Tool.help's key, or the key a tool's own `help` reads (its text when
-  # the source names none).
+  # the source names none, or builds the key from the tool, as Data
+  # Explorer's since Discourse bc05ab50d65).
   help = klass.method(:help)
   if help.owner == DiscourseAi::Agents::Tools::Tool.singleton_class
     record[:help_key] =
@@ -37,6 +38,7 @@ def tool_record(klass)
     file, line = help.source_location
     source = File.readlines(file)[(line - 1), 6].join
     key = source[/I18n\.t\(\s*"([^"]+)"\s*\)/, 1]
+    key = nil if key&.include?('#{')
     key ? record[:help_key] = key : record[:help_text] = klass.help
   end
   record[:catalog_key] = "discourse_ai.tools.catalog_names.#{id.underscore}"
@@ -44,7 +46,9 @@ def tool_record(klass)
   record[:options] = klass.accepted_options.map do |option|
     { name: option.name, type: option.type.to_s, values: option.values, default: option.default }
   end
-  record[:deferable] = DiscourseAi::Agents::ToolDiscovery.deferable?(klass)
+  # AiToolSerializer#deferable: `upfront?` decides since Discourse
+  # 0fa6c12e23a (ToolDiscovery.deferable? is gone).
+  record[:deferable] = !klass.upfront?
   record
 end
 
