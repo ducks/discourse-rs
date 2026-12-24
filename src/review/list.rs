@@ -963,11 +963,21 @@ async fn serialize(
     if let Some(at) = target_deleted_at {
         d.insert("target_deleted_at".into(), json!(time_json(at)));
     }
-    if topic.is_some() && s.get("tagging_enabled")?.truthy() {
-        let tags: Vec<(i32, String, Option<String>)> = sqlx::query_as(
+    // topic_tags: when the viewer may see the topic's tags (can_see_tags?),
+    // those visible to them (680364e5401).
+    let can_see_tags = match &topic {
+        Some(t) => {
+            s.get("tagging_enabled")?.truthy()
+                && (t.archetype != "private_message" || guardian.can_tag_pms(s)?)
+        }
+        None => false,
+    };
+    if can_see_tags {
+        let visible = crate::tags::visible_tags_where(guardian, s)?;
+        let tags: Vec<(i32, String, Option<String>)> = sqlx::query_as(&format!(
             "SELECT tags.id, tags.name, tags.slug FROM topic_tags JOIN tags ON tags.id = topic_tags.tag_id \
-             WHERE topic_tags.topic_id = $1 ORDER BY topic_tags.id",
-        )
+             WHERE topic_tags.topic_id = $1 AND {visible} ORDER BY topic_tags.id"
+        ))
         .bind(r.topic_id)
         .fetch_all(&mut *conn)
         .await?;
@@ -1121,6 +1131,18 @@ async fn serialize(
             if let Some(v) = stored.and_then(|p| p.get(key)) {
                 payload.insert(key.into(), v.clone());
             }
+        }
+        // ReviewableQueuedPostSerializer: the tags the viewer may see
+        // (visible_tag_names, 680364e5401).
+        if payload.get("tags").is_some_and(Value::is_array) {
+            let names = crate::tagging::visible_payload_tag_names(
+                &mut *conn,
+                s,
+                guardian,
+                r.payload.as_ref(),
+            )
+            .await?;
+            payload.insert("tags".into(), json!(names));
         }
         d.insert("payload".into(), Value::Object(payload));
     }

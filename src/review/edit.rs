@@ -26,6 +26,11 @@ pub enum Updated {
     Forbidden,
     Conflict,
     ClaimError(&'static str),
+    /// `render_json_error(reviewable)`: the reviewable's errors (a queued
+    /// topic's tags TagSelection refused).
+    Invalid(Vec<String>),
+    /// `Discourse::InvalidParameters.new(name)`
+    InvalidParameter(&'static str),
 }
 
 #[derive(sqlx::FromRow)]
@@ -133,6 +138,73 @@ pub async fn update(
             .fetch_one(&mut *conn)
             .await?
     } else {
+        // ReviewableQueuedPost#apply_field_updates (93a1cd78577): a new
+        // topic's tags go through TagSelection for the reviewer, the tags
+        // it hides from them kept, and are saved as it resolves them.
+        let mut resolved_tags: Option<Vec<String>> = None;
+        if row.kind == "ReviewableQueuedPost"
+            && row.topic_id.is_none()
+            && let Some(raw_tags) = edit
+                .get("payload")
+                .and_then(Value::as_object)
+                .and_then(|p| p.get("tags"))
+        {
+            let present = !matches!(raw_tags, Value::Null | Value::Bool(false))
+                && !(raw_tags.as_str().is_some_and(crate::ruby::is_blank))
+                && !(raw_tags.as_array().is_some_and(Vec::is_empty))
+                && !(raw_tags.as_object().is_some_and(Map::is_empty));
+            if present && !raw_tags.is_array() {
+                return Ok(Updated::InvalidParameter("tags"));
+            }
+            if s.get("tagging_enabled")?.truthy() || present {
+                let target_category = match edit.get("category_id") {
+                    Some(value) => match category_cast(value)? {
+                        Some(id) => {
+                            sqlx::query_scalar::<_, i32>("SELECT id FROM categories WHERE id = $1")
+                                .bind(id)
+                                .fetch_optional(&mut *conn)
+                                .await?
+                        }
+                        None => None,
+                    },
+                    None => row.category_id,
+                };
+                let param = if present {
+                    crate::tagging::parse_param(Some(raw_tags))?
+                } else {
+                    None
+                };
+                let preview = crate::tagging::TaggedTopic {
+                    id: None,
+                    private_message: false,
+                    category_id: row.category_id,
+                };
+                let current =
+                    crate::tagging::current_payload_tag_names(&mut *conn, row.payload.as_ref())
+                        .await?;
+                let selection = crate::tagging::select(
+                    &mut *conn,
+                    s,
+                    ctx.i18n,
+                    guardian,
+                    crate::tagging::SelectionArgs {
+                        topic: &preview,
+                        category_id: Some(target_category),
+                        input: match &param {
+                            Some(param) => crate::tagging::SelectionInput::Param(param),
+                            None => crate::tagging::SelectionInput::Names(&[]),
+                        },
+                        append: false,
+                        current_tag_names: Some(current),
+                    },
+                )
+                .await?;
+                if !selection.valid() {
+                    return Ok(Updated::Invalid(selection.errors));
+                }
+                resolved_tags = Some(selection.resolved_names());
+            }
+        }
         // can_review_target?: a pending queued post has no target post.
         if let Some(fields) = edit.get("payload").and_then(Value::as_object) {
             let Some(Value::Object(stored)) = payload.as_mut() else {
@@ -143,6 +215,9 @@ pub async fn update(
                     return Err(Unsupported("a payload field that is a hash").into());
                 }
                 stored.insert(key.clone(), value.clone());
+            }
+            if let Some(names) = &resolved_tags {
+                stored.insert("tags".into(), json!(names));
             }
         }
         if let Some(value) = edit.get("category_id") {
@@ -233,6 +308,25 @@ pub async fn update(
             }
             Some(_) => {
                 return Err(Unsupported("cooking a queued post's raw that isn't text").into());
+            }
+        }
+        // The tags sent come back as the ones the reviewer may see
+        // (visible_tag_names, 680364e5401).
+        if result
+            .get("payload")
+            .and_then(|p| p.get("tags"))
+            .is_some_and(|t| !t.is_null() && *t != Value::Bool(false))
+            && stored.get("tags").is_some_and(Value::is_array)
+        {
+            let names = crate::tagging::visible_payload_tag_names(
+                &mut *conn,
+                s,
+                guardian,
+                payload.as_ref(),
+            )
+            .await?;
+            if let Some(Value::Object(p)) = result.get_mut("payload") {
+                p.insert("tags".into(), json!(names));
             }
         }
         match stored.get("title") {

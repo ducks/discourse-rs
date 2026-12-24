@@ -95,9 +95,9 @@ pub async fn index_post(
 }
 
 /// The indexer's tag names for the topic `topic` (an SQL expression), as
-/// a subquery: `topic.tags.select(:id, :name)`, which Postgres reads
-/// through topic_tags' (topic_id, tag_id) index, so by tag id; then the
-/// names of their synonyms, in the table's order; space separated. Only
+/// a subquery: `topic.tags.select(:id, :name)`, which names no order and
+/// which Rails gets in topic_tags' own order, as the tags were added; then
+/// the names of their synonyms, in the table's order; space separated. Only
 /// tags everyone may see, and their visible synonyms (Discourse
 /// 452a0dadea5: `SearchIndexer.hidden_tags` left out).
 pub fn topic_tag_names_sql(
@@ -108,7 +108,7 @@ pub fn topic_tag_names_sql(
         crate::tags::visible_tag_ids_subquery(&crate::guardian::Guardian::anonymous(), settings)?;
     Ok(format!(
         "(SELECT string_agg(name, ' ' ORDER BY part, ord) FROM ( \
-           SELECT tg.name, 0 AS part, tt.tag_id::bigint AS ord FROM topic_tags tt \
+           SELECT tg.name, 0 AS part, row_number() OVER (ORDER BY tt.ctid) AS ord FROM topic_tags tt \
              JOIN tags tg ON tg.id = tt.tag_id WHERE tt.topic_id = {topic} AND tg.id IN {visible} \
            UNION ALL SELECT s.name, 1, row_number() OVER (ORDER BY s.ctid) FROM tags s \
              WHERE s.id IN {visible} AND s.target_tag_id IN (SELECT tag_id FROM topic_tags \

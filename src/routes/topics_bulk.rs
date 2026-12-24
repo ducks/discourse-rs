@@ -237,7 +237,7 @@ async fn bulk_unread_topic_ids(
         "topics.archetype <> 'private_message'".to_string(),
     ];
     if present(p, "tracked").as_deref() == Some("true") {
-        clauses.push(tracked_clause(s, user_id)?);
+        clauses.push(tracked_clause(s, guardian, user_id)?);
     }
     if let Some(category) = p.get("category_id").and_then(params::scalar) {
         let ids = if given(p, "include_subcategories") {
@@ -247,11 +247,13 @@ async fn bulk_unread_topic_ids(
         };
         clauses.push(format!("topics.category_id IN ({})", join_ids(&ids)));
     }
+    // tag_name: the visible tags it names, synonyms as their target
+    // (65db4f605a3); one the user can't see matches no topic.
     if let Some(tag) = present(p, "tag_name") {
+        let ids = crate::tags::resolve_tag_ids(&mut *conn, guardian, s, &[tag]).await?;
         clauses.push(format!(
-            "topics.id IN (SELECT tt.topic_id FROM topic_tags tt JOIN tags ON tags.id = tt.tag_id \
-             WHERE tags.name = '{}')",
-            tag.replace('\'', "''")
+            "topics.id IN (SELECT tt.topic_id FROM topic_tags tt WHERE tt.tag_id IN ({}))",
+            join_ids(&ids)
         ));
     }
     Ok(sqlx::query_scalar(&format!(
@@ -276,7 +278,7 @@ fn join_ids(ids: &[i32]) -> String {
 
 /// `TopicQuery.tracked_filter`: topics in categories (or under ones) the
 /// user tracks or watches, or with tags they do.
-fn tracked_clause(s: &SiteSettings, user_id: i32) -> Result<String, AppError> {
+fn tracked_clause(s: &SiteSettings, guardian: &Guardian, user_id: i32) -> Result<String, AppError> {
     if s.get("max_category_nesting")?.to_i() == 3 {
         return Err(Unsupported("the tracked filter with three category levels").into());
     }
@@ -290,7 +292,9 @@ fn tracked_clause(s: &SiteSettings, user_id: i32) -> Result<String, AppError> {
     if s.get("tagging_enabled")?.truthy() {
         sql.push_str(&format!(
             " OR topics.id IN (SELECT tt.topic_id FROM topic_tags tt WHERE tt.tag_id IN \
-               (SELECT tu.tag_id FROM tag_users tu WHERE tu.user_id = {user_id} AND tu.notification_level >= 2))"
+               (SELECT tu.tag_id FROM tag_users tu WHERE tu.user_id = {user_id} AND tu.notification_level >= 2 \
+                AND tu.tag_id IN {}))",
+            crate::tags::visible_tag_ids_subquery(guardian, s)?
         ));
     }
     sql.push(')');
@@ -408,7 +412,7 @@ pub async fn reset_new(
     } else if let Some(tag) = &tag_name {
         clauses.push(tag_clause(tag));
     } else if present(&p, "tracked").as_deref() == Some("true") {
-        clauses.push(tracked_clause(s, user_id)?);
+        clauses.push(tracked_clause(s, &guardian, user_id)?);
     } else {
         sqlx::query("UPDATE user_stats SET new_since = clock_timestamp() WHERE user_id = $1")
             .bind(user_id)

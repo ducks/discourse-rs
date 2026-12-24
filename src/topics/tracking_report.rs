@@ -249,12 +249,24 @@ pub async fn load(
     } else {
         1
     };
-    let muted_tag_ids: Vec<i32> = sqlx::query_scalar(
-        "SELECT tag_id FROM tag_users WHERE user_id = $1 AND notification_level = 0",
-    )
-    .bind(user_id)
-    .fetch_all(&mut *conn)
-    .await?;
+    // TagUser.lookup(user, :muted): the muted tags the user sees, and
+    // under only_muted the tags hidden from them (65db4f605a3).
+    let muted_tag_ids = crate::tags::muted_tag_ids(&mut *conn, guardian, settings, user_id).await?;
+    let remove_muted_tags = settings
+        .get("remove_muted_tags_from_latest")?
+        .to_s()
+        .to_string();
+    let hidden_tag_ids: Vec<i32> =
+        if !muted_tag_ids.is_empty() && remove_muted_tags == "only_muted" && !admin {
+            sqlx::query_scalar(&format!(
+                "SELECT id FROM tags WHERE NOT ({}) ORDER BY id",
+                crate::tags::visible_tags_where(guardian, settings)?
+            ))
+            .fetch_all(&mut *conn)
+            .await?
+        } else {
+            Vec::new()
+        };
     let first_unread_at: Option<NaiveDateTime> =
         sqlx::query_scalar("SELECT first_unread_at FROM user_stats WHERE user_id = $1")
             .bind(user_id)
@@ -267,10 +279,8 @@ pub async fn load(
         whisperer,
         nesting3,
         muted_tag_ids: &muted_tag_ids,
-        remove_muted_tags: settings
-            .get("remove_muted_tags_from_latest")?
-            .to_s()
-            .to_string(),
+        hidden_tag_ids: &hidden_tag_ids,
+        remove_muted_tags,
         category_definitions: settings
             .get("show_category_definitions_in_topic_lists")?
             .truthy(),
@@ -383,6 +393,8 @@ struct Shape<'a> {
     whisperer: bool,
     nesting3: bool,
     muted_tag_ids: &'a [i32],
+    /// `DiscourseTagging.invisible_tag_ids(user.guardian)` under only_muted.
+    hidden_tag_ids: &'a [i32],
     remove_muted_tags: String,
     category_definitions: bool,
 }
@@ -505,7 +517,22 @@ fn report_raw_sql(shape: &Shape, half: Half) -> String {
         if shape.remove_muted_tags == "always" {
             format!("NOT ( COALESCE({existing}, ARRAY[]::int[]) && {muted} ) AND")
         } else {
-            format!("NOT ( COALESCE({existing}, ARRAY[-999]) <@ {muted} ) AND")
+            // Only muted or hidden tags, one of them muted.
+            let mut excluded: Vec<i32> = shape.muted_tag_ids.to_vec();
+            for id in shape.hidden_tag_ids {
+                if !excluded.contains(id) {
+                    excluded.push(*id);
+                }
+            }
+            let excluded = excluded
+                .iter()
+                .map(i32::to_string)
+                .collect::<Vec<_>>()
+                .join(",");
+            format!(
+                "NOT ( COALESCE({existing}, ARRAY[]::int[]) && {muted} AND \
+                 {existing} <@ ARRAY[{excluded}] ) AND"
+            )
         }
     } else {
         String::new()

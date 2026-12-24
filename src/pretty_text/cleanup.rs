@@ -561,6 +561,7 @@ pub(super) fn rel_settings(
     Ok((site_host, allowlist))
 }
 /// `PrettyText.cleanup(html, user_id:, omit_nofollow:)`
+#[allow(clippy::too_many_arguments)]
 pub async fn cleanup(
     conn: &mut PgConnection,
     settings: &SiteSettings,
@@ -569,6 +570,7 @@ pub async fn cleanup(
     html: &str,
     user_id: Option<i64>,
     omit_nofollow: bool,
+    destination: &super::hashtag_audience::HashtagDestination,
 ) -> Result<String, CookError> {
     if settings.get("block_hotlinked_media")?.truthy() {
         return Err(Unsupported("block_hotlinked_media in cooking").into());
@@ -576,14 +578,29 @@ pub async fn cleanup(
     let mentions_enabled = settings.get("enable_mentions")?.truthy();
 
     // What needs the database, from a first parse.
-    let (names, videos) = {
+    let (names, videos, hashtags) = {
         let dom = parse(html);
         let names = if mentions_enabled {
             mention_names(&dom)
         } else {
             Vec::new()
         };
-        (names, video_sources(&dom))
+        let hashtags = super::hashtag_audience::wanted(&all_elements(&dom));
+        (names, video_sources(&dom), hashtags)
+    };
+    // filter_hashtags_for_audience's lookups (3a907f44d24).
+    let visible_hashtags = match &hashtags {
+        Some(ids) => {
+            super::hashtag_audience::visible_for(
+                conn,
+                settings,
+                config.globals.relative_url_root(),
+                ids,
+                destination,
+            )
+            .await?
+        }
+        None => None,
     };
     let mentions = lookup_mentions(conn, &names, user_id).await?;
     let urls = Urls { config, settings };
@@ -637,6 +654,9 @@ pub async fn cleanup(
             set_attr(&video, "data-thumbnail-src", thumbnail);
             set_attr(&video, "data-video-base62-sha1", base62);
         }
+    }
+    if let Some(visible) = &visible_hashtags {
+        super::hashtag_audience::replace_invisible(&all_elements(&dom), visible);
     }
     if mentions_enabled {
         add_mentions(&dom, &mentions, config.globals.relative_url_root());

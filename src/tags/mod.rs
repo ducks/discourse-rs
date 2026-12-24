@@ -105,6 +105,66 @@ pub fn visible_tag_ids_subquery(
         visible_tags_where(guardian, settings)?
     ))
 }
+/// `TagUser.lookup(user, :muted).pluck(:tag_id)`: the user's muted tags
+/// they can see (`TagUser.visible_for`, 65db4f605a3).
+pub async fn muted_tag_ids(
+    conn: &mut PgConnection,
+    guardian: &Guardian,
+    settings: &SiteSettings,
+    user_id: i32,
+) -> Result<Vec<i32>, GuardianError> {
+    Ok(sqlx::query_scalar(&format!(
+        "SELECT tag_id FROM tag_users WHERE user_id = $1 AND notification_level = 0 \
+         AND tag_id IN {} ORDER BY tag_id",
+        visible_tag_ids_subquery(guardian, settings)?
+    ))
+    .bind(user_id)
+    .fetch_all(conn)
+    .await?)
+}
+
+/// `TopicQuery#remove_muted_tags`' condition on `topics` (65db4f605a3):
+/// no muted tag on the topic, or under only_muted a tag that is neither
+/// muted nor hidden from the user; with `watched_category` (watched
+/// precedence over muted, categories not skipped) a watched category in
+/// `category_users`. None when nothing is removed.
+pub fn remove_muted_tags_condition(
+    guardian: &Guardian,
+    settings: &SiteSettings,
+    muted_tag_ids: &[i32],
+    watched_category: bool,
+) -> Result<Option<String>, SettingError> {
+    if muted_tag_ids.is_empty() {
+        return Ok(None);
+    }
+    let ids = muted_tag_ids
+        .iter()
+        .map(i32::to_string)
+        .collect::<Vec<_>>()
+        .join(",");
+    let mut allowed = format!(
+        "NOT EXISTS (SELECT 1 FROM topic_tags tt WHERE tt.topic_id = topics.id \
+         AND tt.tag_id IN ({ids}))"
+    );
+    match settings
+        .get("remove_muted_tags_from_latest")?
+        .to_s()
+        .as_str()
+    {
+        "always" => {}
+        "only_muted" => allowed.push_str(&format!(
+            " OR EXISTS (SELECT 1 FROM topic_tags tt WHERE tt.topic_id = topics.id \
+             AND tt.tag_id NOT IN ({ids}) AND tt.tag_id IN {})",
+            visible_tag_ids_subquery(guardian, settings)?
+        )),
+        _ => return Ok(None),
+    }
+    if watched_category {
+        allowed.push_str(" OR category_users.notification_level >= 3");
+    }
+    Ok(Some(format!("({allowed})")))
+}
+
 #[derive(Debug, Clone, sqlx::FromRow)]
 pub struct Tag {
     pub id: i32,

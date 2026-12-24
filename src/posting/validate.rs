@@ -502,6 +502,7 @@ async fn contains_embedded_media(ctx: &Ctx<'_>, args: &ApprovalArgs<'_>) -> Resu
             force_quote_link: false,
             omit_nofollow: false,
             chat: false,
+            hashtag_destination: None,
         },
     )
     .await?;
@@ -723,6 +724,41 @@ pub struct PostInput<'a> {
     pub user_id: i32,
 }
 
+/// `PostValidator.skips_content_validation?` for a non-staged acting
+/// user: an admin's post in a static doc topic (`Discourse.static_doc_topic_ids`).
+pub fn skips_content_validation(
+    s: &crate::site_settings::SiteSettings,
+    acting: &Guardian,
+    topic_id: Option<i32>,
+) -> Result<bool, AppError> {
+    let Some(topic_id) = topic_id else {
+        return Ok(false);
+    };
+    if !acting.is_admin() {
+        return Ok(false);
+    }
+    for name in ["tos_topic_id", "guidelines_topic_id", "privacy_topic_id"] {
+        if s.get(name)?.to_i() == i64::from(topic_id) {
+            return Ok(true);
+        }
+    }
+    Ok(false)
+}
+
+/// `PostValidator.raw_exceeds_max_length?` for a post with validations
+/// (no system-generated overhead: system messages skip them here).
+pub fn raw_exceeds_max_length(
+    s: &crate::site_settings::SiteSettings,
+    acting: &Guardian,
+    topic_id: Option<i32>,
+    raw: &str,
+) -> Result<bool, AppError> {
+    if raw.chars().count() as i64 <= s.get("max_post_length")?.to_i() {
+        return Ok(false);
+    }
+    Ok(!skips_content_validation(s, acting, topic_id)?)
+}
+
 /// `PostValidator#validate` for a non-staged acting user, returning
 /// `errors.full_messages`.
 pub async fn validate_post(
@@ -732,6 +768,9 @@ pub async fn validate_post(
     post: &PostInput<'_>,
     analysis: &Analysis,
 ) -> Result<Vec<String>, AppError> {
+    if skips_content_validation(ctx.settings, acting, post.topic_id)? {
+        return Ok(Vec::new());
+    }
     let body = body_errors(&mut *conn, ctx, acting, post).await?;
     if !body.is_empty() {
         return Ok(body
@@ -759,6 +798,9 @@ pub async fn raw_errors(
     acting: &Guardian,
     post: &PostInput<'_>,
 ) -> Result<Vec<String>, AppError> {
+    if skips_content_validation(ctx.settings, acting, post.topic_id)? {
+        return Ok(Vec::new());
+    }
     Ok(body_errors(conn, ctx, acting, post)
         .await?
         .into_iter()
@@ -1169,12 +1211,14 @@ pub async fn validate_topic_with(
         }
         // MaxEmojisValidator: the emoji images
         // PrettyText.unescape_emoji(Emoji.unicode_unescape(CGI.escapeHTML(title)))
-        // holds, against max_emojis_in_title.
+        // holds, against max_emojis_in_title; not for a title past
+        // max_topic_title_length (title_over_max_length?, daf69b6f13e).
+        let title_over_max = len > s.get("max_topic_title_length")?.to_i();
         let escaped = crate::posting::text::escape_emoji(
             &crate::discourse_diff::escape_html(title),
             crate::posting::text::EmojiEscape::from_settings(s)?,
         );
-        if crate::emoji::has_emoji_code(&escaped) {
+        if !title_over_max && crate::emoji::has_emoji_code(&escaped) {
             static EMOJI_IMG: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
                 regex::Regex::new(r"<img.+?class\s*=\s*'(emoji|emoji emoji-custom)'")
                     .expect("the emoji image pattern")

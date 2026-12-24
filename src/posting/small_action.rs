@@ -177,10 +177,24 @@ async fn add_inner(
                 force_quote_link: false,
                 omit_nofollow: false,
                 chat: false,
+                // Filtered below on this connection, which sees the topic
+                // as the caller's transaction left it.
+                hashtag_destination: Some(
+                    crate::pretty_text::hashtag_audience::HashtagDestination::Skip,
+                ),
             },
         )
         .await?
     };
+    // The hashtags for the topic's readers (3a907f44d24).
+    let cooked = crate::pretty_text::hashtag_audience::filter_html(
+        &mut *conn,
+        ctx.settings,
+        ctx.config.globals.relative_url_root(),
+        &cooked,
+        &crate::pretty_text::hashtag_audience::HashtagDestination::Topic(i64::from(topic_id)),
+    )
+    .await?;
     let words = super::text::word_count(&raw);
     let (archetype, category_id): (String, Option<i32>) =
         sqlx::query_as("SELECT archetype, category_id FROM topics WHERE id = $1")

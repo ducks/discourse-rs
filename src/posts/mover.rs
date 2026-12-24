@@ -1050,10 +1050,23 @@ impl Mover<'_, '_> {
                 force_quote_link: false,
                 omit_nofollow: false,
                 chat: false,
+                hashtag_destination: Some(
+                    crate::pretty_text::hashtag_audience::HashtagDestination::Skip,
+                ),
             },
         )
         .await?;
         let base_path = ctx.config.globals.relative_url_root().to_string();
+        // The hashtags for the destination's readers (3a907f44d24), read on
+        // this connection, which holds the topic being moved to.
+        let cooked = crate::pretty_text::hashtag_audience::filter_html(
+            &mut *conn,
+            ctx.settings,
+            &base_path,
+            &cooked,
+            &crate::pretty_text::hashtag_audience::HashtagDestination::Topic(i64::from(topic_id)),
+        )
+        .await?;
         validate::analyze(&cooked, &base_path)?;
         // build_post_stats
         let draft_key = format!("topic_{topic_id}");
@@ -1928,15 +1941,6 @@ impl Mover<'_, '_> {
         topic_id: i32,
         tags: &NewTopicTags,
     ) -> Result<(), AppError> {
-        let names: Vec<String> = match tags {
-            NewTopicTags::Names(names) => names.clone(),
-            NewTopicTags::Ids(ids) => {
-                sqlx::query_scalar("SELECT name FROM tags WHERE id = ANY($1) ORDER BY ctid")
-                    .bind(ids)
-                    .fetch_all(&mut *conn)
-                    .await?
-            }
-        };
         let category_id: Option<i32> =
             sqlx::query_scalar("SELECT category_id FROM topics WHERE id = $1")
                 .bind(topic_id)
@@ -1948,17 +1952,35 @@ impl Mover<'_, '_> {
             category_id,
         };
         let ctx = self.ctx;
-        match crate::tagging::tag_topic_by_names(
-            &mut *conn,
-            ctx.settings,
-            ctx.i18n,
-            self.guardian,
-            &topic,
-            &names,
-            false,
-        )
-        .await?
-        {
+        let tagging = match tags {
+            NewTopicTags::Names(names) => {
+                crate::tagging::tag_topic_by_names(
+                    &mut *conn,
+                    ctx.settings,
+                    ctx.i18n,
+                    self.guardian,
+                    &topic,
+                    names,
+                    false,
+                )
+                .await?
+            }
+            // Only ids of tags the mover sees (87173b82dd7).
+            NewTopicTags::Ids(ids) => {
+                let ids: Vec<i64> = ids.iter().map(|id| i64::from(*id)).collect();
+                crate::tagging::tag_topic_by_ids(
+                    &mut *conn,
+                    ctx.settings,
+                    ctx.i18n,
+                    self.guardian,
+                    &topic,
+                    &ids,
+                    false,
+                )
+                .await?
+            }
+        };
+        match tagging {
             Err(rejected) => self.deferred.push_tags_created(rejected.created),
             Ok(tagging) => {
                 if tagging.has_invalid_tag() {

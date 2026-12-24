@@ -282,6 +282,17 @@ pub async fn create_with(
     if s.get("site_archived")?.truthy() {
         return Err(Unsupported("site_archived").into());
     }
+    // NewPostManager#perform: an oversized body is refused before watched
+    // words, the handlers and the queue read it (daf69b6f13e).
+    if args.from_composer || args.email.is_some() {
+        let mut conn = db.acquire().await?;
+        if let Some(errors) = oversized_raw_result(&mut conn, ctx, guardian, &args).await? {
+            return Ok(Outcome::Refused {
+                action: "created_post",
+                errors,
+            });
+        }
+    }
     // discourse-poll's NewPostManager handler: the polls must be valid.
     // Without validations (PostCreator's save(validate: false)) none are
     // extracted or written.
@@ -544,7 +555,9 @@ pub async fn create_with(
         }
         if !args.skip_validations {
             let names = match &args.tags {
-                Some(param) => crate::tagging::names_for_validation(&mut conn, param).await?,
+                Some(param) => {
+                    crate::tagging::names_for_validation(&mut conn, s, guardian, param).await?
+                }
                 None => Vec::new(),
             };
             errors.extend(
@@ -558,6 +571,19 @@ pub async fn create_with(
                 )
                 .await?,
             );
+            if errors.is_empty()
+                && let Some(selection) = topic_tag_selection(
+                    &mut conn,
+                    ctx,
+                    guardian,
+                    category_id,
+                    private_message,
+                    args.tags.as_ref(),
+                )
+                .await?
+            {
+                errors.extend(selection.errors);
+            }
         }
         if !errors.is_empty() && !args.skip_validations {
             return Ok(Outcome::Invalid(errors));
@@ -641,19 +667,31 @@ pub async fn create_with(
     let topic_id_for_cook = reply_topic.as_ref().map(|t| t.id);
     let omit_nofollow = omit_nofollow(&mut conn, ctx, user.id).await?;
     drop(conn);
-    let cooked = pretty_text::cook(
-        ctx.host,
-        &raw,
-        &MarkdownOptions {
-            topic_id: topic_id_for_cook.map(i64::from),
-            post_id: None,
-            user_id: Some(i64::from(user.id)),
-            force_quote_link: false,
-            omit_nofollow,
-            chat: false,
-        },
-    )
-    .await?;
+    // An oversized body is not cooked: PostValidator refuses it on its
+    // length before anything reads the cooked HTML (daf69b6f13e).
+    let oversized = !args.skip_validations
+        && validate::raw_exceeds_max_length(s, guardian, topic_id_for_cook, &raw)?;
+    let cooked = if oversized {
+        String::new()
+    } else {
+        pretty_text::cook(
+            ctx.host,
+            &raw,
+            &MarkdownOptions {
+                topic_id: topic_id_for_cook.map(i64::from),
+                post_id: None,
+                user_id: Some(i64::from(user.id)),
+                force_quote_link: false,
+                omit_nofollow,
+                chat: false,
+                // Filtered for the topic once it exists (below).
+                hashtag_destination: Some(
+                    crate::pretty_text::hashtag_audience::HashtagDestination::Skip,
+                ),
+            },
+        )
+        .await?
+    };
     let base_path = ctx.config.globals.relative_url_root().to_string();
     let analysis = validate::analyze_stripped(
         &cooked,
@@ -670,8 +708,9 @@ pub async fn create_with(
     )?;
     let mut conn = db.acquire().await?;
     // has_host_spam?, ahead of PostValidator: refused, and the moderators
-    // told (handle_spam) unless the post was approved from the queue.
-    if !args.skip_validations {
+    // told (handle_spam) unless the post was approved from the queue. Not
+    // for a body past max_post_length, which its length refuses.
+    if !args.skip_validations && !oversized {
         let reply_in_message = reply_topic
             .as_ref()
             .is_some_and(|t| t.archetype == "private_message");
@@ -733,6 +772,11 @@ pub async fn create_with(
         &analysis,
     )
     .await?;
+    // Post's before_validation reject_oversized_raw: PostValidator's errors,
+    // and no other validation callback runs.
+    if oversized {
+        return Ok(Outcome::Invalid(errors));
+    }
     // discourse-policy's validate_policy, before poll's (load order).
     if let Some(error) = crate::plugins::policy::lifecycle::validate_post(
         &mut conn,
@@ -1138,6 +1182,25 @@ pub async fn create_with(
     } else {
         reply_to_post_number
     };
+    // setup_post cooks with the topic in place: its hashtags for the
+    // topic's readers (3a907f44d24), the polls' HTML too (validate_polls
+    // extracts them from the cooked post as it is saved).
+    let destination =
+        crate::pretty_text::hashtag_audience::HashtagDestination::Topic(i64::from(topic_id));
+    let base_path = ctx.config.globals.relative_url_root().to_string();
+    let cooked = crate::pretty_text::hashtag_audience::filter_html(
+        &mut tx,
+        s,
+        &base_path,
+        &cooked,
+        &destination,
+    )
+    .await?;
+    let mut new_polls = new_polls;
+    for poll in &mut new_polls {
+        poll.filter_hashtags(&mut tx, s, &base_path, &destination)
+            .await?;
+    }
     // setup_post's extract_quoted_post_numbers: the quote_count.
     let quoted = super::quotes::quoted_post_numbers(&raw, topic_id, post_number);
     let (post_id, created_at): (i32, NaiveDateTime) = sqlx::query_as(
@@ -1875,6 +1938,131 @@ pub(crate) async fn post_notice(
     Ok(None)
 }
 
+/// `NewPostManager.visible_topic(user, topic_id)`: the topic, when the
+/// user may see it.
+pub(crate) async fn visible_topic(
+    conn: &mut PgConnection,
+    s: &crate::site_settings::SiteSettings,
+    guardian: &Guardian,
+    topic_id: Option<i32>,
+) -> Result<Option<TopicCtx>, AppError> {
+    let Some(id) = topic_id else {
+        return Ok(None);
+    };
+    let Some(topic) = TopicCtx::load(&mut *conn, s, guardian, id).await? else {
+        return Ok(None);
+    };
+    let secure = guardian.secure_category_ids(&mut *conn, s).await?;
+    Ok(guardian
+        .can_see_topic(s, &topic, true, &secure)?
+        .then_some(topic))
+}
+
+/// `NewPostManager#oversized_raw_result`: a body longer than
+/// max_post_length, unless exempt, gets `PostValidator#stripped_length`'s
+/// errors for a probe post in the topic the author can see (so a topic
+/// they can't see reads as no topic).
+async fn oversized_raw_result(
+    conn: &mut PgConnection,
+    ctx: &Ctx<'_>,
+    guardian: &Guardian,
+    args: &NewPost,
+) -> Result<Option<Vec<String>>, AppError> {
+    let s = ctx.settings;
+    if args.skip_validations {
+        return Ok(None);
+    }
+    let raw = args.raw.as_str();
+    let max = s.get("max_post_length")?.to_i();
+    let length = raw.chars().count() as i64;
+    if length <= max {
+        return Ok(None);
+    }
+    let topic = visible_topic(&mut *conn, s, guardian, args.topic_id).await?;
+    if !validate::raw_exceeds_max_length(s, guardian, topic.as_ref().map(|t| t.id), raw)? {
+        return Ok(None);
+    }
+    // stripped_length's range: its start decides a blank body.
+    let min = match &topic {
+        Some(t) if crate::plugins::poll::pm_with_non_human_user(&mut *conn, t.id).await? => 0,
+        Some(t) if t.archetype == "private_message" => {
+            s.get("min_personal_message_post_length")?.to_i()
+        }
+        Some(t) if t.posts_count == 0 => {
+            let featured: Option<String> =
+                sqlx::query_scalar("SELECT featured_link FROM topics WHERE id = $1")
+                    .bind(t.id)
+                    .fetch_one(&mut *conn)
+                    .await?;
+            if featured.is_some_and(|l| !crate::ruby::is_blank(&l)) {
+                0
+            } else {
+                s.get("min_first_post_length")?.to_i()
+            }
+        }
+        _ => s.get("min_post_length")?.to_i(),
+    };
+    let message = if crate::ruby::is_blank(raw) {
+        if min <= 0 {
+            return Ok(Some(Vec::new()));
+        }
+        ctx.t("errors.messages.blank")
+    } else {
+        let form = if max == 1 { "one" } else { "other" };
+        ctx.i18n
+            .t_with(
+                &format!("errors.messages.too_long_validation.{form}"),
+                &[("count", &max.to_string()), ("length", &length.to_string())],
+            )
+            .unwrap_or_default()
+    };
+    Ok(Some(vec![ctx.full_message(
+        "activerecord.attributes.post.raw",
+        &message,
+    )]))
+}
+
+/// TopicCreator#valid?'s TagSelection (93a1cd78577): with tagging on and
+/// tags given, once the topic has no other errors, the tags as the new
+/// topic resolves them. Its errors, and the names a queued topic keeps.
+pub(crate) async fn topic_tag_selection(
+    conn: &mut PgConnection,
+    ctx: &Ctx<'_>,
+    guardian: &Guardian,
+    category_id: Option<i32>,
+    private_message: bool,
+    param: Option<&crate::tagging::TagsParam>,
+) -> Result<Option<crate::tagging::Selection>, AppError> {
+    use crate::tagging::{SelectionArgs, SelectionInput, TaggedTopic};
+    let Some(param) = param.filter(|p| !p.is_empty()) else {
+        return Ok(None);
+    };
+    if !ctx.settings.get("tagging_enabled")?.truthy() {
+        return Ok(None);
+    }
+    let topic = TaggedTopic {
+        id: None,
+        private_message,
+        category_id,
+    };
+    Ok(Some(
+        crate::tagging::select(
+            conn,
+            ctx.settings,
+            ctx.i18n,
+            guardian,
+            SelectionArgs {
+                topic: &topic,
+                category_id: None,
+                input: SelectionInput::Param(param),
+                append: false,
+                current_tag_names: Some(Vec::new()),
+            },
+        )
+        .await?,
+    ))
+}
+
 /// TopicCreator#valid?'s tags: with a category the topic was given and a
 /// guardian that may tag it, `DiscourseTagging.validate_category_tags`.
 pub(crate) async fn validate_topic_tags(
@@ -1925,7 +2113,7 @@ async fn setup_tags(
             Err(rejected) => {
                 let mut errors = rejected.errors;
                 if skip_validations {
-                    let names = tagging::names_for_tagging(conn, param).await?;
+                    let names = tagging::names_for_tagging(conn, s, guardian, param).await?;
                     let mut added = tagging::add_or_create_tags_by_name(conn, s, &names).await?;
                     let mut created = rejected.created;
                     created.append(&mut added.created);

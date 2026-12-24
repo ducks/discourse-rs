@@ -60,6 +60,8 @@ struct Filters {
     remove_category_ids: Vec<i32>,
     ignored_user_ids: Vec<i32>,
     muted_tag_ids: Vec<i32>,
+    /// `DiscourseTagging.visible_tags(user.guardian)`'s ids, as a subquery.
+    visible_tag_ids: String,
     period: String,
 }
 
@@ -140,11 +142,16 @@ impl Filters {
                 ids(&self.ignored_user_ids)
             ));
         }
+        // No muted tag, or a tag neither muted nor hidden from the user
+        // (65db4f605a3).
         if !self.muted_tag_ids.is_empty() {
             sql.push_str(&format!(
-                " AND (EXISTS (SELECT 1 FROM topic_tags WHERE topic_tags.topic_id = topics.id AND tag_id NOT IN ({})) \
-                 OR NOT EXISTS (SELECT 1 FROM topic_tags WHERE topic_tags.topic_id = topics.id))",
-                ids(&self.muted_tag_ids)
+                " AND (NOT EXISTS (SELECT 1 FROM topic_tags WHERE topic_tags.topic_id = topics.id \
+                 AND tag_id IN ({muted})) \
+                 OR EXISTS (SELECT 1 FROM topic_tags WHERE topic_tags.topic_id = topics.id \
+                 AND tag_id NOT IN ({muted}) AND tag_id IN {visible}))",
+                muted = ids(&self.muted_tag_ids),
+                visible = self.visible_tag_ids,
             ));
         }
         if opts.created_before.is_some() {
@@ -601,12 +608,9 @@ pub async fn build(
         .bind(now)
         .fetch_all(&mut *conn)
         .await?,
-        muted_tag_ids: sqlx::query_scalar(
-            "SELECT tag_id FROM tag_users WHERE user_id = $1 AND notification_level = 0",
-        )
-        .bind(user_id)
-        .fetch_all(&mut *conn)
-        .await?,
+        // TagUser.lookup(user, :muted): the muted tags the user sees.
+        muted_tag_ids: crate::tags::muted_tag_ids(&mut *conn, &guardian, s, user_id).await?,
+        visible_tag_ids: crate::tags::visible_tag_ids_subquery(&guardian, s)?,
         period: best_period_for(&mut *conn, s, since, now).await?,
     };
 

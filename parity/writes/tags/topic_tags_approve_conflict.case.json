@@ -1,5 +1,4 @@
 {
-  "not_yet": "2b54f4b0be6 (Discourse): tag selection rewritten (DiscourseTagging::TagSelection): parent tags, the order tags are applied and its errors; not ported",
   "user": "admin",
   "setup": [
     "INSERT INTO tag_groups (id, name, created_at, updated_at, one_per_topic) VALUES (9601, 'Pick one', now(), now(), true)",

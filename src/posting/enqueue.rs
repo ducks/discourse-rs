@@ -98,14 +98,17 @@ pub(super) async fn enqueue(
     }
     let mut conn = pool.acquire().await?;
 
-    // PostValidator over Post.new(raw:) with the user: its errors[:raw].
+    // PostValidator's body and unique post checks over Post.new(raw:, topic:)
+    // with the user, the topic only when they can see it (daf69b6f13e): its
+    // errors[:raw].
+    let visible = super::create::visible_topic(&mut conn, s, guardian, args.topic_id).await?;
     let raw_errors = validate::raw_errors(
         &mut conn,
         ctx,
         guardian,
         &PostInput {
             raw: &args.raw,
-            topic_id: None,
+            topic_id: visible.map(|t| t.id),
             first_post: false,
             private_message: false,
             new_record: true,
@@ -132,6 +135,7 @@ pub(super) async fn enqueue(
     }
 
     // creator.valid?: PostCreator for a reply, TopicCreator for a topic.
+    let mut resolved_tags: Option<Vec<String>> = None;
     let errors = if let Some(topic) = reply_topic {
         if topic.slow_mode_seconds > 0 {
             return Err(Unsupported("slow mode").into());
@@ -150,6 +154,7 @@ pub(super) async fn enqueue(
                 force_quote_link: false,
                 omit_nofollow: false,
                 chat: false,
+                hashtag_destination: None,
             },
         )
         .await?;
@@ -205,6 +210,12 @@ pub(super) async fn enqueue(
             },
         )
         .await?;
+        let names = match &args.tags {
+            Some(param) => {
+                crate::tagging::names_for_validation(&mut conn, s, guardian, param).await?
+            }
+            None => Vec::new(),
+        };
         errors.extend(
             super::create::validate_topic_tags(
                 &mut conn,
@@ -212,10 +223,26 @@ pub(super) async fn enqueue(
                 guardian,
                 category_id,
                 false,
-                &crate::tagging::queued_names(args.tags.as_ref())?,
+                &names,
             )
             .await?,
         );
+        // TopicCreator#valid?'s TagSelection: its errors, and the names the
+        // payload keeps once the creator is valid (93a1cd78577).
+        if errors.is_empty()
+            && let Some(selection) = super::create::topic_tag_selection(
+                &mut conn,
+                ctx,
+                guardian,
+                category_id,
+                false,
+                args.tags.as_ref(),
+            )
+            .await?
+        {
+            resolved_tags = Some(selection.resolved_names());
+            errors.extend(selection.errors);
+        }
         errors
     };
     if !errors.is_empty() {
@@ -232,10 +259,17 @@ pub(super) async fn enqueue(
     // is_poll (its handler passed), the title of a new topic.
     let mut payload = Map::new();
     payload.insert("raw".into(), json!(args.raw));
-    payload.insert(
-        "tags".into(),
-        args.tags_payload.clone().unwrap_or(Value::Null),
-    );
+    // tags only with tagging on; a new topic's as TagSelection resolved them.
+    let tags_payload = if !s.get("tagging_enabled")?.truthy() {
+        Value::Null
+    } else if let Some(names) = resolved_tags
+        .filter(|_| args.topic_id.is_none() && args.tags.as_ref().is_some_and(|t| !t.is_empty()))
+    {
+        json!(names)
+    } else {
+        args.tags_payload.clone().unwrap_or(Value::Null)
+    };
+    payload.insert("tags".into(), tags_payload);
     if let Some(n) = args.typing_duration_msecs {
         payload.insert("typing_duration_msecs".into(), json!(n));
     }

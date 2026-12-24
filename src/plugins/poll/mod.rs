@@ -358,7 +358,7 @@ pub async fn validate_post(
 }
 
 /// `Topic#pm_with_non_human_user?`
-async fn pm_with_non_human_user(
+pub(crate) async fn pm_with_non_human_user(
     conn: &mut PgConnection,
     topic_id: i32,
 ) -> Result<bool, sqlx::Error> {
@@ -443,6 +443,26 @@ pub struct NewPoll {
 }
 
 impl NewPoll {
+    /// The title's and the options' hashtags for the destination's
+    /// readers, as extracting them from the post cooked for its topic
+    /// leaves them.
+    pub async fn filter_hashtags(
+        &mut self,
+        conn: &mut PgConnection,
+        s: &SiteSettings,
+        base_path: &str,
+        destination: &crate::pretty_text::hashtag_audience::HashtagDestination,
+    ) -> Result<(), crate::pretty_text::CookError> {
+        use crate::pretty_text::hashtag_audience::filter_html;
+        if let Some(title) = &self.title {
+            self.title = Some(filter_html(&mut *conn, s, base_path, title, destination).await?);
+        }
+        for (_, html) in &mut self.options {
+            *html = filter_html(&mut *conn, s, base_path, html, destination).await?;
+        }
+        Ok(())
+    }
+
     pub fn from_extracted(poll: &Extracted) -> Result<NewPoll, Unsupported> {
         Ok(NewPoll {
             name: poll

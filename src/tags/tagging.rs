@@ -34,6 +34,8 @@ pub struct TagObject {
     pub id: Option<i64>,
     /// Whether `t[:id].blank?`
     pub id_blank: bool,
+    /// The id TagSelection reads: an integer, or a string of digits.
+    pub strict_id: Option<i64>,
     pub name: Option<String>,
 }
 
@@ -116,12 +118,18 @@ pub fn parse_param(value: Option<&Value>) -> Result<Option<TagsParam>, Unsupport
                         Some(_) => return Err(Unsupported("a tag object's id of another shape")),
                     };
                     let id = if id_blank && id == Some(0) { None } else { id };
+                    let strict_id = strict_tag_id(item.get("id"), false);
                     let name = match item.get("name") {
                         None | Some(Value::Null) => None,
                         Some(Value::String(s)) => Some(s.clone()),
                         Some(_) => return Err(Unsupported("a tag object's name of another shape")),
                     };
-                    out.push(TagObject { id, id_blank, name });
+                    out.push(TagObject {
+                        id,
+                        id_blank,
+                        strict_id,
+                        name,
+                    });
                 }
                 Ok(Some(TagsParam::Objects(out)))
             } else {
@@ -162,8 +170,14 @@ pub fn too_many_tags(
     Ok(None)
 }
 
-/// `Tag.where(id: ids).pluck(:name)`, in the table's order.
-async fn names_of_ids(conn: &mut PgConnection, ids: &[i64]) -> Result<Vec<String>, sqlx::Error> {
+/// `Tag.visible(guardian).where(id: ids).pluck(:name)`, in the table's
+/// order (87173b82dd7: ids name only the tags the guardian sees).
+pub(crate) async fn names_of_visible_ids(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    guardian: &Guardian,
+    ids: &[i64],
+) -> Result<Vec<String>, AppError> {
     let ids: Vec<i32> = ids
         .iter()
         .filter_map(|id| i32::try_from(*id).ok())
@@ -171,18 +185,24 @@ async fn names_of_ids(conn: &mut PgConnection, ids: &[i64]) -> Result<Vec<String
     if ids.is_empty() {
         return Ok(Vec::new());
     }
-    sqlx::query_scalar("SELECT name FROM tags WHERE id = ANY($1) ORDER BY ctid")
-        .bind(&ids)
-        .fetch_all(conn)
-        .await
+    let visible = crate::tags::visible_tags_where(guardian, settings)?;
+    Ok(sqlx::query_scalar(&format!(
+        "SELECT name FROM tags WHERE id = ANY($1) AND {visible} ORDER BY ctid"
+    ))
+    .bind(&ids)
+    .fetch_all(conn)
+    .await?)
 }
 
-/// `DiscourseTagging.tag_topic`'s names: names as given, or the new names
-/// of tag objects then the names of those with ids.
+/// TopicCreator#setup_tags' names without validations: names as given,
+/// or the new names of tag objects then the names of those with ids the
+/// guardian sees.
 pub async fn names_for_tagging(
     conn: &mut PgConnection,
+    settings: &SiteSettings,
+    guardian: &Guardian,
     param: &TagsParam,
-) -> Result<Vec<String>, sqlx::Error> {
+) -> Result<Vec<String>, AppError> {
     match param {
         TagsParam::Names(n) => Ok(n.clone()),
         TagsParam::Objects(objects) => {
@@ -192,23 +212,25 @@ pub async fn names_for_tagging(
                 .filter(|t| t.id_blank)
                 .filter_map(|t| t.name.clone().filter(|n| !n.trim().is_empty()))
                 .collect();
-            names.extend(names_of_ids(conn, &ids).await?);
+            names.extend(names_of_visible_ids(conn, settings, guardian, &ids).await?);
             Ok(names)
         }
     }
 }
 
-/// TopicCreator#valid?'s names: those of tag objects with ids first, then
-/// the new names.
+/// TopicCreator#valid?'s names: those of tag objects with ids the
+/// guardian sees first, then the new names.
 pub async fn names_for_validation(
     conn: &mut PgConnection,
+    settings: &SiteSettings,
+    guardian: &Guardian,
     param: &TagsParam,
-) -> Result<Vec<String>, sqlx::Error> {
+) -> Result<Vec<String>, AppError> {
     match param {
         TagsParam::Names(n) => Ok(n.clone()),
         TagsParam::Objects(objects) => {
             let ids: Vec<i64> = objects.iter().filter_map(|t| t.id).collect();
-            let mut names = names_of_ids(conn, &ids).await?;
+            let mut names = names_of_visible_ids(conn, settings, guardian, &ids).await?;
             names.extend(
                 objects
                     .iter()
@@ -220,22 +242,154 @@ pub async fn names_for_validation(
     }
 }
 
-/// ReviewableQueuedPost#create_options' tags: the names as kept, a tag
-/// object by its name. An object without one is a nil name, a
-/// NoMethodError down the line: refused.
-pub fn queued_names(param: Option<&TagsParam>) -> Result<Vec<String>, Unsupported> {
-    match param {
-        None => Ok(Vec::new()),
-        Some(TagsParam::Names(n)) => Ok(n.clone()),
-        Some(TagsParam::Objects(o)) => o
-            .iter()
-            .map(|t| {
-                t.name
-                    .clone()
-                    .ok_or(Unsupported("a queued tag object without a name"))
-            })
-            .collect(),
+/// An id as TagSelection and the queue read one: an integer, or a string
+/// of digits (`positive_only`: `\A[1-9]\d*\z`).
+fn strict_tag_id(value: Option<&Value>, positive_only: bool) -> Option<i64> {
+    match value {
+        Some(Value::Number(n)) => n.as_i64(),
+        Some(Value::String(s))
+            if !s.is_empty()
+                && s.chars().all(|c| c.is_ascii_digit())
+                && (!positive_only || !s.starts_with('0')) =>
+        {
+            s.parse().ok()
+        }
+        _ => None,
     }
+}
+
+/// A name the queue keeps: a present string.
+fn present_name(value: Option<&Value>) -> Option<String> {
+    match value {
+        Some(Value::String(s)) if !crate::ruby::is_blank(s) => Some(s.clone()),
+        _ => None,
+    }
+}
+
+/// ReviewableQueuedPost#create_options' tags (93a1cd78577): each tag
+/// object by its name, else by its id; blank entries dropped. None when
+/// none is left.
+pub fn queued_param(value: Option<&Value>) -> Option<TagsParam> {
+    let Some(Value::Array(items)) = value else {
+        return None;
+    };
+    let mut objects = Vec::new();
+    let mut by_id = false;
+    for item in items {
+        let name = match item {
+            Value::Object(map) => match present_name(map.get("name")) {
+                Some(name) => Some(name),
+                None => {
+                    if let Some(id) = strict_tag_id(map.get("id"), false) {
+                        by_id = true;
+                        objects.push(TagObject {
+                            id: Some(id),
+                            id_blank: false,
+                            strict_id: Some(id),
+                            name: None,
+                        });
+                    }
+                    None
+                }
+            },
+            other => present_name(Some(other)),
+        };
+        if let Some(name) = name {
+            objects.push(TagObject {
+                id: None,
+                id_blank: true,
+                strict_id: None,
+                name: Some(name),
+            });
+        }
+    }
+    if objects.is_empty() {
+        return None;
+    }
+    Some(if by_id {
+        TagsParam::Objects(objects)
+    } else {
+        TagsParam::Names(objects.into_iter().filter_map(|t| t.name).collect())
+    })
+}
+
+/// ReviewableQueuedPost#current_payload_tag_names (680364e5401): the
+/// payload's tags as names (an object by its name, else its id's tag),
+/// each the name of the tag it is (in any case) or that tag's synonym
+/// target, without duplicates.
+pub async fn current_payload_tag_names(
+    conn: &mut PgConnection,
+    payload: Option<&Value>,
+) -> Result<Vec<String>, sqlx::Error> {
+    let Some(Value::Array(raw)) = payload.and_then(|p| p.get("tags")) else {
+        return Ok(Vec::new());
+    };
+    let mut names: Vec<String> = Vec::new();
+    let mut ids: Vec<i32> = Vec::new();
+    for entry in raw {
+        match entry {
+            Value::Object(map) => match present_name(map.get("name")) {
+                Some(name) => names.push(name),
+                None => {
+                    if let Some(id) = strict_tag_id(map.get("id"), true)
+                        && let Ok(id) = i32::try_from(id)
+                    {
+                        ids.push(id);
+                    }
+                }
+            },
+            other => names.extend(present_name(Some(other))),
+        }
+    }
+    if !ids.is_empty() {
+        let by_id: Vec<String> = sqlx::query_scalar(
+            "SELECT COALESCE(target.name, tags.name) FROM tags \
+             LEFT JOIN tags target ON target.id = tags.target_tag_id \
+             WHERE tags.id = ANY($1) ORDER BY tags.ctid",
+        )
+        .bind(&ids)
+        .fetch_all(&mut *conn)
+        .await?;
+        names.extend(by_id);
+    }
+    if names.is_empty() {
+        return Ok(names);
+    }
+    let lower: Vec<String> = names.iter().map(|n| n.to_lowercase()).collect();
+    let existing: Vec<(String, String)> = sqlx::query_as(
+        "SELECT tags.name, COALESCE(target.name, tags.name) FROM tags \
+         LEFT JOIN tags target ON target.id = tags.target_tag_id \
+         WHERE lower(tags.name) = ANY($1) ORDER BY tags.ctid",
+    )
+    .bind(&lower)
+    .fetch_all(&mut *conn)
+    .await?;
+    let resolved = names
+        .into_iter()
+        .map(|name| {
+            // index_by { |tag| tag.name.downcase }: the last one wins.
+            existing
+                .iter()
+                .rev()
+                .find(|(n, _)| n.to_lowercase() == name.to_lowercase())
+                .map(|(_, target)| target.clone())
+                .unwrap_or(name)
+        })
+        .collect();
+    Ok(uniq(resolved))
+}
+
+/// ReviewableQueuedPost#visible_tag_names(guardian): the payload's tag
+/// names less those the guardian can't see.
+pub async fn visible_payload_tag_names(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    guardian: &Guardian,
+    payload: Option<&Value>,
+) -> Result<Vec<String>, AppError> {
+    let names = current_payload_tag_names(conn, payload).await?;
+    let invisible = invisible_tag_names(conn, settings, Some(guardian), &names).await?;
+    Ok(minus(&names, &invisible))
 }
 
 /// `DiscourseTagging.clean_tag(tag, truncate:)`
@@ -357,6 +511,55 @@ pub async fn hidden_tag_names(
     .await
 }
 
+/// `DiscourseTagging.invisible_tag_names(tag_names, guardian)`: the tags
+/// named exactly that the guardian can't see (none for admins), in the
+/// table's order.
+pub async fn invisible_tag_names(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    guardian: Option<&Guardian>,
+    names: &[String],
+) -> Result<Vec<String>, AppError> {
+    if names.is_empty() || guardian.is_some_and(Guardian::is_admin) {
+        return Ok(Vec::new());
+    }
+    let anonymous = Guardian::anonymous();
+    let visible = crate::tags::visible_tags_where(guardian.unwrap_or(&anonymous), settings)?;
+    Ok(sqlx::query_scalar(&format!(
+        "SELECT name FROM tags WHERE name = ANY($1) AND NOT ({visible}) ORDER BY ctid"
+    ))
+    .bind(names)
+    .fetch_all(conn)
+    .await?)
+}
+
+/// `DiscourseTagging.limited_to_one_tag_from_group_error(tag_names,
+/// guardian)`: the conflicting names the guardian sees, or a message
+/// without names when only one of them (or none) is visible.
+pub async fn limited_to_one_tag_from_group_error(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    i18n: &I18n,
+    guardian: Option<&Guardian>,
+    tag_names: &[String],
+) -> Result<String, AppError> {
+    let mut names = uniq(tag_names.to_vec());
+    names.sort();
+    let invisible = invisible_tag_names(conn, settings, guardian, &names).await?;
+    let visible = minus(&names, &invisible);
+    Ok(if visible.len() == names.len() || visible.len() > 1 {
+        i18n.t_with(
+            "tags.limited_to_one_tag_from_group",
+            &[("tags", &visible.join(", "))],
+        )
+        .unwrap_or_default()
+    } else {
+        i18n.t("tags.limited_to_one_tag_from_group_without_names")
+            .unwrap_or_default()
+            .to_string()
+    })
+}
+
 fn uniq<T: PartialEq>(items: Vec<T>) -> Vec<T> {
     let mut out: Vec<T> = Vec::with_capacity(items.len());
     for item in items {
@@ -415,6 +618,24 @@ pub async fn tags_for_saving(
             tag_names.push(clean_tag(settings, &name)?);
         }
         tag_names.retain(|t| !t.trim().is_empty());
+        // A cleaned name may be an existing tag's in another case: its
+        // stored name.
+        let lower: Vec<String> = tag_names.iter().map(|n| n.to_lowercase()).collect();
+        let stored: Vec<String> =
+            sqlx::query_scalar("SELECT name FROM tags WHERE lower(name) = ANY($1) ORDER BY ctid")
+                .bind(&lower)
+                .fetch_all(&mut *conn)
+                .await?;
+        for name in tag_names.iter_mut() {
+            // index_by(&:downcase): the last of a case-folded pair wins.
+            if let Some(s) = stored
+                .iter()
+                .rev()
+                .find(|s| s.to_lowercase() == name.to_lowercase())
+            {
+                *name = s.clone();
+            }
+        }
         tag_names = uniq(tag_names);
     }
     if !unlimited {
@@ -500,6 +721,10 @@ pub struct FilterOpts<'a> {
     pub order_popularity: bool,
     pub order_recent_tag_ids: Vec<i32>,
     pub excluded_tag_names: Vec<String>,
+    /// Every row, one per tag group a tag is in, as Rails returns them
+    /// (filter_tags_violating_one_tag_from_group_per_topic reads each
+    /// group); otherwise each tag once.
+    pub all_rows: bool,
 }
 
 /// `with_context`'s required tag group: its name and min_count.
@@ -827,6 +1052,9 @@ pub async fn filter_allowed_tags(
     let rows = rows
         .into_iter()
         .filter(|r| {
+            if opts.all_rows {
+                return true;
+            }
             if seen.contains(&r.id) {
                 false
             } else {
@@ -868,6 +1096,7 @@ async fn tags_violating_one_per_topic(
             only_tag_names: Some(names.to_vec()),
             for_topic: true,
             order_search_results: true,
+            all_rows: true,
             ..Default::default()
         },
     )
@@ -896,12 +1125,15 @@ async fn tags_violating_one_per_topic(
         .collect())
 }
 
-/// `validate_one_tag_from_group_per_topic`
+/// `validate_one_tag_from_group_per_topic(guardian, model, category, tags,
+/// viewer:)`: the conflicts' names redacted for the viewer (87173b82dd7).
+#[allow(clippy::too_many_arguments)]
 async fn validate_one_tag_from_group_per_topic(
     conn: &mut PgConnection,
     settings: &SiteSettings,
     i18n: &I18n,
     guardian: Option<&Guardian>,
+    viewer: Option<&Guardian>,
     category: Option<&TagCategory>,
     names: &[String],
     errors: &mut Vec<String>,
@@ -911,15 +1143,9 @@ async fn validate_one_tag_from_group_per_topic(
         return Ok(true);
     }
     for tags in groups {
-        let mut names: Vec<&str> = tags.iter().map(|t| t.name.as_str()).collect();
-        names.sort();
-        errors.push(
-            i18n.t_with(
-                "tags.limited_to_one_tag_from_group",
-                &[("tags", &names.join(", "))],
-            )
-            .unwrap_or_default(),
-        );
+        let names: Vec<String> = tags.iter().map(|t| t.name.clone()).collect();
+        errors
+            .push(limited_to_one_tag_from_group_error(conn, settings, i18n, viewer, &names).await?);
     }
     Ok(false)
 }
@@ -953,9 +1179,11 @@ fn validate_min_required_tags(
 }
 
 /// `validate_required_tags_from_group`: each of the category's required
-/// groups must have min_count of the (saved) tags.
+/// groups must have min_count of the (saved) tags; the message names the
+/// group's tags the guardian sees, or none (87173b82dd7).
 async fn validate_required_tags_from_group(
     conn: &mut PgConnection,
+    settings: &SiteSettings,
     i18n: &I18n,
     guardian: &Guardian,
     category: Option<&TagCategory>,
@@ -980,21 +1208,28 @@ async fn validate_required_tags_from_group(
         .await?;
         if (tags.len() as i64) < i64::from(min_count) || in_group < i64::from(min_count) {
             success = false;
-            let names: Vec<String> = sqlx::query_scalar(
+            let visible = crate::tags::visible_tags_where(guardian, settings)?;
+            let names: Vec<String> = sqlx::query_scalar(&format!(
                 "SELECT tags.name FROM tags JOIN tag_group_memberships tgm ON tgm.tag_id = tags.id \
-                 WHERE tgm.tag_group_id = $1 ORDER BY tags.id",
-            )
+                 WHERE tgm.tag_group_id = $1 AND {visible} ORDER BY tags.id"
+            ))
             .bind(group_id)
             .fetch_all(&mut *conn)
             .await?;
-            errors.push(
+            let message = if names.is_empty() {
+                i18n.t_count(
+                    "tags.required_tags_from_group_without_names",
+                    i64::from(min_count),
+                    &[("tag_group_name", &name)],
+                )
+            } else {
                 i18n.t_count(
                     "tags.required_tags_from_group",
                     i64::from(min_count),
                     &[("tag_group_name", &name), ("tags", &names.join(", "))],
                 )
-                .unwrap_or_default(),
-            );
+            };
+            errors.push(message.unwrap_or_default());
         }
     }
     Ok(success)
@@ -1067,9 +1302,11 @@ pub(crate) async fn tag_names_not_allowed_in_category(
         .collect())
 }
 
-/// `validate_category_restricted_tags`
+/// `validate_category_restricted_tags`: a generic message when a tag in
+/// question is one the guardian can't see (87173b82dd7).
 async fn validate_category_restricted_tags(
     conn: &mut PgConnection,
+    settings: &SiteSettings,
     i18n: &I18n,
     guardian: &Guardian,
     category: Option<&TagCategory>,
@@ -1093,8 +1330,12 @@ async fn validate_category_restricted_tags(
             return Ok(true);
         }
         let count = unallowed.len() as i64;
-        unallowed.sort();
-        errors.push(
+        let names: Vec<String> = unallowed.iter().map(|n| n.to_string()).collect();
+        let message = if invisible_tag_names(conn, settings, Some(guardian), &names)
+            .await?
+            .is_empty()
+        {
+            unallowed.sort();
             i18n.t_count(
                 "tags.forbidden.restricted_tags_cannot_be_used_in_category",
                 count,
@@ -1103,8 +1344,13 @@ async fn validate_category_restricted_tags(
                     ("category", &category.name),
                 ],
             )
-            .unwrap_or_default(),
-        );
+            .unwrap_or_default()
+        } else {
+            i18n.t("category.errors.disallowed_tags_generic")
+                .unwrap_or_default()
+                .to_string()
+        };
+        errors.push(message);
         return Ok(false);
     }
     if !category.allow_global_tags && category.has_restricted_tags() {
@@ -1115,8 +1361,11 @@ async fn validate_category_restricted_tags(
                 return Ok(true);
             }
             let count = unrestricted.len() as i64;
-            unrestricted.sort();
-            errors.push(
+            let message = if invisible_tag_names(conn, settings, Some(guardian), &unrestricted)
+                .await?
+                .is_empty()
+            {
+                unrestricted.sort();
                 i18n.t_count(
                     "tags.forbidden.category_does_not_allow_tags",
                     count,
@@ -1125,8 +1374,13 @@ async fn validate_category_restricted_tags(
                         ("category", &category.name),
                     ],
                 )
-                .unwrap_or_default(),
-            );
+                .unwrap_or_default()
+            } else {
+                i18n.t("category.errors.disallowed_tags_generic")
+                    .unwrap_or_default()
+                    .to_string()
+            };
+            errors.push(message);
             return Ok(false);
         }
     }
@@ -1175,13 +1429,29 @@ pub async fn validate_category_tags(
     if !validate_min_required_tags(i18n, guardian, category, valid_names.len(), &mut errors) {
         return Ok(errors);
     }
-    if !validate_required_tags_from_group(conn, i18n, guardian, category, &existing, &mut errors)
-        .await?
+    if !validate_required_tags_from_group(
+        conn,
+        settings,
+        i18n,
+        guardian,
+        category,
+        &existing,
+        &mut errors,
+    )
+    .await?
     {
         return Ok(errors);
     }
-    if !validate_category_restricted_tags(conn, i18n, guardian, category, &valid_names, &mut errors)
-        .await?
+    if !validate_category_restricted_tags(
+        conn,
+        settings,
+        i18n,
+        guardian,
+        category,
+        &valid_names,
+        &mut errors,
+    )
+    .await?
     {
         return Ok(errors);
     }
@@ -1189,6 +1459,7 @@ pub async fn validate_category_tags(
         conn,
         settings,
         i18n,
+        Some(guardian),
         Some(guardian),
         category,
         &valid_names,
@@ -1421,6 +1692,560 @@ async fn current_tag_names(
     .await
 }
 
+/// What `DiscourseTagging::TagSelection` is given as `tags:`.
+pub enum SelectionInput<'a> {
+    /// Names (`tag_topic_by_names`).
+    Names(&'a [String]),
+    /// The `tags` param: names, or tag objects by id or (new) by name.
+    Param(&'a TagsParam),
+}
+
+/// `DiscourseTagging::TagSelection.new(topic:, guardian:, tags:,
+/// category:, append:, current_tag_names:)`
+pub struct SelectionArgs<'a> {
+    pub topic: &'a TaggedTopic,
+    /// `category:` when it isn't the topic's own (the topic moving there);
+    /// `Some(None)` for no category.
+    pub category_id: Option<Option<i32>>,
+    pub input: SelectionInput<'a>,
+    pub append: bool,
+    /// `current_tag_names:` in place of the topic's tags.
+    pub current_tag_names: Option<Vec<String>>,
+}
+
+/// A TagSelection worked out: the topic's errors from `valid?` (empty when
+/// valid) and the tags it resolves to (a tag to create has no id).
+#[derive(Debug, Clone, Default)]
+pub struct Selection {
+    pub errors: Vec<String>,
+    pub resolved: Vec<HeldTag>,
+    pub current_names: Vec<String>,
+}
+
+impl Selection {
+    pub fn valid(&self) -> bool {
+        self.errors.is_empty()
+    }
+
+    /// `resolved_tags.map(&:name)`
+    pub fn resolved_names(&self) -> Vec<String> {
+        self.resolved.iter().map(|t| t.name.clone()).collect()
+    }
+}
+
+/// `DiscourseTagging.missing_tag_parents(tag_ids, category:)`: for each
+/// tag in a group with a parent tag (the category's groups, or the global
+/// ones), the parents it wants, unless one of them is among the tags.
+async fn missing_tag_parents(
+    conn: &mut PgConnection,
+    tag_ids: &[i32],
+    category: Option<&TagCategory>,
+) -> Result<Vec<(i32, Vec<i32>)>, AppError> {
+    if tag_ids.is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut sql = "SELECT tgm.tag_id, tg.parent_tag_id FROM tag_groups tg \
+         INNER JOIN tag_group_memberships tgm ON tgm.tag_group_id = tg.id \
+         WHERE tg.parent_tag_id IS NOT NULL AND tgm.tag_id = ANY($1)"
+        .to_string();
+    if let Some(c) = category {
+        sql.push_str(&if c.has_restricted_tags() {
+            if c.allow_global_tags {
+                format!(
+                    " AND (tg.id NOT IN (SELECT tag_group_id FROM category_tag_groups) \
+                     OR tg.id IN (SELECT tag_group_id FROM category_tag_groups WHERE category_id = {}))",
+                    c.id
+                )
+            } else {
+                format!(
+                    " AND tg.id IN (SELECT tag_group_id FROM category_tag_groups WHERE category_id = {})",
+                    c.id
+                )
+            }
+        } else {
+            " AND tg.id NOT IN (SELECT tag_group_id FROM category_tag_groups)".to_string()
+        });
+    }
+    sql.push_str(" ORDER BY tgm.ctid");
+    let rows: Vec<(i32, i32)> = sqlx::query_as(&sql)
+        .bind(tag_ids)
+        .fetch_all(&mut *conn)
+        .await?;
+    let mut parents: Vec<(i32, Vec<i32>)> = Vec::new();
+    for (tag_id, parent_id) in rows {
+        match parents.iter_mut().find(|(t, _)| *t == tag_id) {
+            Some((_, list)) => list.push(parent_id),
+            None => parents.push((tag_id, vec![parent_id])),
+        }
+    }
+    parents.retain(|(_, list)| !list.iter().any(|p| tag_ids.contains(p)));
+    Ok(parents)
+}
+
+/// Whether `Tag.new(name:).valid?`: a name, not reserved, no tag's
+/// (ignoring case).
+async fn new_tag_valid(conn: &mut PgConnection, name: &str) -> Result<bool, sqlx::Error> {
+    if name.trim().is_empty() || RESERVED_TAGS.contains(&name.trim().to_lowercase().as_str()) {
+        return Ok(false);
+    }
+    let taken: bool =
+        sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM tags WHERE lower(name) = lower($1))")
+            .bind(name)
+            .fetch_one(conn)
+            .await?;
+    Ok(!taken)
+}
+
+/// `Tag.where(id: ids)` as held tags, in the table's order.
+async fn held_tags_by_id(
+    conn: &mut PgConnection,
+    ids: &[i32],
+) -> Result<Vec<HeldTag>, sqlx::Error> {
+    if ids.is_empty() {
+        return Ok(Vec::new());
+    }
+    let rows: Vec<(i32, String)> =
+        sqlx::query_as("SELECT id, name FROM tags WHERE id = ANY($1) ORDER BY ctid")
+            .bind(ids)
+            .fetch_all(conn)
+            .await?;
+    Ok(rows
+        .into_iter()
+        .map(|(id, name)| HeldTag { id: Some(id), name })
+        .collect())
+}
+
+/// `TagSelection#valid?` with `resolved_tags`: permitted?,
+/// allowed_in_category?, valid_parent_tags?, valid_groups?,
+/// meets_requirements? and valid_selection?, the first that fails giving
+/// the errors. Nothing is written.
+pub async fn select(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    i18n: &I18n,
+    guardian: &Guardian,
+    args: SelectionArgs<'_>,
+) -> Result<Selection, AppError> {
+    let topic = args.topic;
+    let category_id = args.category_id.unwrap_or(topic.category_id);
+    let moving = category_id != topic.category_id;
+    let category = match category_id {
+        Some(id) => TagCategory::load(conn, id).await?,
+        None => None,
+    };
+    let category = category.as_ref();
+    let current = match args.current_tag_names {
+        Some(names) => names,
+        None => current_tag_names(conn, topic.id).await?,
+    };
+    let rejected = |errors: Vec<String>, current: Vec<String>| Selection {
+        errors,
+        resolved: Vec::new(),
+        current_names: current,
+    };
+
+    // input_names: ids resolve only to tags the guardian sees.
+    let (input_names, unresolved) = match args.input {
+        SelectionInput::Names(names) => (names.to_vec(), 0),
+        SelectionInput::Param(TagsParam::Names(names)) => (names.clone(), 0),
+        SelectionInput::Param(TagsParam::Objects(objects)) => {
+            let mut names = Vec::new();
+            let mut ids = Vec::new();
+            for t in objects {
+                if let Some(id) = t.strict_id {
+                    ids.push(id);
+                } else if t.id_blank
+                    && let Some(name) = t.name.as_ref().filter(|n| !crate::ruby::is_blank(n))
+                {
+                    names.push(name.clone());
+                }
+            }
+            if ids.is_empty() {
+                (names, 0)
+            } else {
+                let visible = names_of_visible_ids(conn, settings, guardian, &ids).await?;
+                let mut unique = ids.clone();
+                unique.sort_unstable();
+                unique.dedup();
+                let unresolved = unique.len().saturating_sub(visible.len());
+                names.extend(visible);
+                (names, unresolved)
+            }
+        }
+    };
+
+    // submitted_tag_names: saved (new ones cleaned), the proposed ones the
+    // topic already has kept, synonyms the guardian sees as their target.
+    let mut names = tags_for_saving(conn, settings, guardian, &input_names, false).await?;
+    let proposed: Vec<String> = input_names
+        .iter()
+        .filter(|n| current.contains(n))
+        .cloned()
+        .collect();
+    names.extend(minus(&proposed, &names));
+    let synonyms: Vec<(String, String)> = if names.is_empty() {
+        Vec::new()
+    } else {
+        let visible = crate::tags::visible_tags_where(guardian, settings)?;
+        sqlx::query_as(&format!(
+            "SELECT tags.name, target.name FROM tags JOIN tags target ON target.id = tags.target_tag_id \
+             WHERE lower(tags.name) = ANY($1) AND {visible} ORDER BY tags.ctid"
+        ))
+        .bind(names.iter().map(|n| n.to_lowercase()).collect::<Vec<_>>())
+        .fetch_all(&mut *conn)
+        .await?
+    };
+    let submitted = uniq(
+        names
+            .into_iter()
+            .map(|name| {
+                synonyms
+                    .iter()
+                    .find(|(s, _)| *s == name)
+                    .map(|(_, target)| target.clone())
+                    .unwrap_or(name)
+            })
+            .collect(),
+    );
+
+    // permitted?
+    if !can_tag(guardian, settings, topic.private_message)? {
+        let message = i18n.t("tags.user_not_permitted").unwrap_or_default();
+        return Ok(rejected(vec![message.to_string()], current));
+    }
+    let added = minus(&submitted, &current);
+    let unusable = unresolved
+        + invisible_tag_names(conn, settings, Some(guardian), &added)
+            .await?
+            .len();
+    if unusable > 0 {
+        let message = i18n
+            .t_count("tags.forbidden.invalid", unusable as i64, &[])
+            .unwrap_or_default();
+        return Ok(rejected(vec![message], current));
+    }
+    let mut readonly = readonly_tag_names(conn, Some(guardian)).await?;
+    if !readonly.is_empty() {
+        readonly = minus(&readonly, &permitted_tag_names(conn, guardian).await?);
+    }
+    let disallowed = intersect(&added, &readonly);
+    if !disallowed.is_empty() {
+        let message = i18n
+            .t_with(
+                "tags.restricted_tag_disallowed",
+                &[("tag", &disallowed.join(" "))],
+            )
+            .unwrap_or_default();
+        return Ok(rejected(vec![message], current));
+    }
+    // selected_names: the hidden tags the topic has stay (all of them when
+    // appending).
+    let kept = if args.append {
+        current.clone()
+    } else {
+        invisible_tag_names(conn, settings, Some(guardian), &current).await?
+    };
+    let mut selected = submitted.clone();
+    selected.extend(kept);
+    let selected = uniq(selected);
+    let removed = intersect(&minus(&current, &selected), &readonly);
+    if !removed.is_empty() {
+        let message = i18n
+            .t_with(
+                "tags.restricted_tag_remove_disallowed",
+                &[("tag", &removed.join(" "))],
+            )
+            .unwrap_or_default();
+        return Ok(rejected(vec![message], current));
+    }
+
+    // allowed_in_category?: a moving topic's tags in the new category.
+    let mut errors = Vec::new();
+    if moving
+        && !validate_category_restricted_tags(
+            conn,
+            settings,
+            i18n,
+            guardian,
+            category,
+            &submitted,
+            &mut errors,
+        )
+        .await?
+    {
+        return Ok(rejected(errors, current));
+    }
+
+    // existing_tags: those the category allows (guardian nil: the checks
+    // above were the editor's), and the topic's own.
+    let existing: Vec<HeldTag> = if selected.is_empty() {
+        Vec::new()
+    } else {
+        let lower: Vec<String> = selected.iter().map(|n| n.to_lowercase()).collect();
+        let selected_ids: Vec<i32> =
+            sqlx::query_scalar("SELECT id FROM tags WHERE lower(name) = ANY($1) ORDER BY ctid")
+                .bind(&lower)
+                .fetch_all(&mut *conn)
+                .await?;
+        let (allowed, _) = filter_allowed_tags(
+            conn,
+            settings,
+            &FilterOpts {
+                guardian: None,
+                for_topic: true,
+                category,
+                selected_tag_ids: selected_ids,
+                only_tag_names: Some(selected.clone()),
+                ..Default::default()
+            },
+        )
+        .await?;
+        let allowed_ids: Vec<i32> = allowed.iter().map(|t| t.id).collect();
+        let own = intersect(&current, &selected);
+        let rows: Vec<(i32, String)> = sqlx::query_as(
+            "SELECT id, name FROM tags WHERE id = ANY($1) OR name = ANY($2) ORDER BY ctid",
+        )
+        .bind(&allowed_ids)
+        .bind(&own)
+        .fetch_all(&mut *conn)
+        .await?;
+        rows.into_iter()
+            .map(|(id, name)| HeldTag { id: Some(id), name })
+            .collect()
+    };
+
+    // new_tags: the selected names no tag has, unless the category takes
+    // only its own tags.
+    let new_names: Vec<String> = if existing.len() == selected.len()
+        || category.is_some_and(|c| !c.allow_global_tags && c.has_restricted_tags())
+    {
+        Vec::new()
+    } else {
+        let lower: Vec<String> = selected.iter().map(|n| n.to_lowercase()).collect();
+        let stored: Vec<String> =
+            sqlx::query_scalar("SELECT name FROM tags WHERE lower(name) = ANY($1) ORDER BY ctid")
+                .bind(&lower)
+                .fetch_all(&mut *conn)
+                .await?;
+        minus(&selected, &stored)
+    };
+
+    // parents_by_child, and the parents the editor may add.
+    let existing_ids: Vec<i32> = existing.iter().filter_map(|t| t.id).collect();
+    let parents_by_child = missing_tag_parents(conn, &existing_ids, category).await?;
+    let mut parent_ids: Vec<i32> = Vec::new();
+    for (_, parents) in &parents_by_child {
+        for p in parents {
+            if !parent_ids.contains(p) {
+                parent_ids.push(*p);
+            }
+        }
+    }
+    let allowed_parent_ids: Vec<i32> = if parent_ids.is_empty() {
+        Vec::new()
+    } else if guardian.is_admin() {
+        held_tags_by_id(conn, &parent_ids)
+            .await?
+            .iter()
+            .filter_map(|t| t.id)
+            .collect()
+    } else {
+        let candidates = held_tags_by_id(conn, &parent_ids).await?;
+        let visible = crate::tags::visible_tags_where(guardian, settings)?;
+        let visible_ids: Vec<i32> = sqlx::query_scalar(&format!(
+            "SELECT id FROM tags WHERE id = ANY($1) AND {visible}"
+        ))
+        .bind(&parent_ids)
+        .fetch_all(&mut *conn)
+        .await?;
+        let candidate_names: Vec<String> = candidates.iter().map(|t| t.name.clone()).collect();
+        let restricted_to = restricted_category_ids_by_tag_name(conn, &candidate_names).await?;
+        let mut allowed: Vec<i32> = candidates
+            .iter()
+            .filter(|t| current.contains(&t.name))
+            .filter_map(|t| t.id)
+            .collect();
+        for tag in &candidates {
+            let Some(id) = tag.id else { continue };
+            if !visible_ids.contains(&id) || readonly.contains(&tag.name) {
+                continue;
+            }
+            if let Some((_, cats)) = restricted_to.iter().find(|(n, _)| *n == tag.name)
+                && category.is_none_or(|c| !cats.contains(&c.id))
+            {
+                continue;
+            }
+            if !allowed.contains(&id) {
+                allowed.push(id);
+            }
+        }
+        allowed
+    };
+    let missing_parent_ids: Vec<i32> = parent_ids
+        .iter()
+        .filter(|p| allowed_parent_ids.contains(p))
+        .copied()
+        .collect();
+    let missing_parents = held_tags_by_id(conn, &missing_parent_ids).await?;
+    let mut resolved = existing.clone();
+    resolved.extend(new_names.iter().map(|name| HeldTag {
+        id: None,
+        name: name.clone(),
+    }));
+    resolved.extend(missing_parents);
+
+    // valid_parent_tags?: a tag whose parent the editor may not add.
+    if !parents_by_child.is_empty() {
+        let mut blocked: Vec<String> = Vec::new();
+        for (child_id, parents) in &parents_by_child {
+            let Some(tag) = existing.iter().find(|t| t.id == Some(*child_id)) else {
+                continue;
+            };
+            if !moving && current.contains(&tag.name) {
+                continue;
+            }
+            if !parents.iter().any(|p| allowed_parent_ids.contains(p)) {
+                blocked.push(tag.name.clone());
+            }
+        }
+        if !blocked.is_empty() {
+            let visible = crate::tags::visible_tags_where(guardian, settings)?;
+            let visible_blocked: i64 = sqlx::query_scalar(&format!(
+                "SELECT count(*) FROM tags WHERE name = ANY($1) AND {visible}"
+            ))
+            .bind(&blocked)
+            .fetch_one(&mut *conn)
+            .await?;
+            let message = if visible_blocked as usize == blocked.len() {
+                i18n.t_with(
+                    "tags.restricted_tag_disallowed",
+                    &[("tag", &blocked.join(" "))],
+                )
+            } else {
+                i18n.t_count("tags.forbidden.invalid", blocked.len() as i64, &[])
+            };
+            return Ok(rejected(vec![message.unwrap_or_default()], current));
+        }
+    }
+
+    // valid_groups?: one tag per one-per-topic group, naming the child an
+    // implicit parent came in for.
+    let resolved_names: Vec<String> = resolved.iter().map(|t| t.name.clone()).collect();
+    let conflicts =
+        tags_violating_one_per_topic(conn, settings, None, category, &resolved_names).await?;
+    if !conflicts.is_empty() {
+        let mut children: Vec<(i32, String)> = Vec::new();
+        for (child_id, parents) in &parents_by_child {
+            let Some(child) = existing.iter().find(|t| t.id == Some(*child_id)) else {
+                continue;
+            };
+            for parent_id in parents {
+                match children.iter_mut().find(|(p, _)| p == parent_id) {
+                    Some((_, name)) => *name = child.name.clone(),
+                    None => children.push((*parent_id, child.name.clone())),
+                }
+            }
+        }
+        for group in conflicts {
+            let names: Vec<String> = group
+                .iter()
+                .map(|t| {
+                    children
+                        .iter()
+                        .find(|(p, _)| *p == t.id)
+                        .map(|(_, c)| c.clone())
+                        .unwrap_or_else(|| t.name.clone())
+                })
+                .collect();
+            errors.push(
+                limited_to_one_tag_from_group_error(conn, settings, i18n, Some(guardian), &names)
+                    .await?,
+            );
+        }
+        return Ok(rejected(errors, current));
+    }
+
+    // meets_requirements?
+    if !validate_min_required_tags(i18n, guardian, category, resolved.len(), &mut errors)
+        || !validate_required_tags_from_group(
+            conn,
+            settings,
+            i18n,
+            guardian,
+            category,
+            &resolved,
+            &mut errors,
+        )
+        .await?
+    {
+        return Ok(rejected(errors, current));
+    }
+
+    // valid_selection?: something to tag with, every new tag valid.
+    if !selected.is_empty() {
+        let mut new_valid = true;
+        for name in &new_names {
+            new_valid &= new_tag_valid(conn, name).await?;
+        }
+        if resolved.is_empty() || !new_valid {
+            let not_allowed = tag_names_not_allowed_in_category(conn, category, &added).await?;
+            let message = match category {
+                Some(c) if !not_allowed.is_empty() => {
+                    let mut sorted = not_allowed.clone();
+                    sorted.sort();
+                    i18n.t_count(
+                        "tags.forbidden.tag_not_allowed_in_category",
+                        not_allowed.len() as i64,
+                        &[("tags", &sorted.join(", ")), ("category", &c.name)],
+                    )
+                }
+                _ => i18n.t_count("tags.forbidden.invalid", added.len() as i64, &[]),
+            };
+            return Ok(rejected(vec![message.unwrap_or_default()], current));
+        }
+    }
+    Ok(Selection {
+        errors: Vec::new(),
+        resolved,
+        current_names: current,
+    })
+}
+
+/// `TagSelection#apply` once valid: the new tags saved (Tag#save!, their
+/// tag_created web hooks due), the topic's tags as resolved. Nothing
+/// about the topic is written: `apply` does that.
+pub async fn apply_selection(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    selection: Selection,
+) -> Result<Result<Tagging, Rejected>, AppError> {
+    if !selection.valid() {
+        return Ok(Err(Rejected::new(selection.errors)));
+    }
+    let mut created = Vec::new();
+    let mut tags = Vec::with_capacity(selection.resolved.len());
+    for tag in selection.resolved {
+        if tag.id.is_some() {
+            tags.push(tag);
+            continue;
+        }
+        let Some(new) = create_tag(conn, settings, &tag.name).await? else {
+            return Err(Unsupported("a new tag Tag#save! refuses (RecordInvalid)").into());
+        };
+        tags.push(HeldTag {
+            id: Some(new.id),
+            name: tag.name,
+        });
+        created.push(new);
+    }
+    topic_tags_changed_unsupported(conn, settings).await?;
+    Ok(Ok(Tagging {
+        tags,
+        created,
+        old_tag_names: selection.current_names,
+    }))
+}
+
 /// `DiscourseTagging.tag_topic(topic, guardian, tags_param)`
 pub async fn tag_topic(
     conn: &mut PgConnection,
@@ -1430,8 +2255,21 @@ pub async fn tag_topic(
     topic: &TaggedTopic,
     param: &TagsParam,
 ) -> Result<Result<Tagging, Rejected>, AppError> {
-    let names = names_for_tagging(conn, param).await?;
-    tag_topic_by_names(conn, settings, i18n, guardian, topic, &names, false).await
+    let selection = select(
+        conn,
+        settings,
+        i18n,
+        guardian,
+        SelectionArgs {
+            topic,
+            category_id: None,
+            input: SelectionInput::Param(param),
+            append: false,
+            current_tag_names: None,
+        },
+    )
+    .await?;
+    apply_selection(conn, settings, selection).await
 }
 
 /// `DiscourseTagging.tag_topic_by_names(topic, guardian, tag_names, append:)`:
@@ -1446,317 +2284,50 @@ pub async fn tag_topic_by_names(
     names: &[String],
     append: bool,
 ) -> Result<Result<Tagging, Rejected>, AppError> {
-    if !can_tag(guardian, settings, topic.private_message)? {
-        return Ok(Err(Rejected::new(vec![
-            i18n.t("tags.user_not_permitted")
-                .unwrap_or_default()
-                .to_string(),
-        ])));
-    }
-    let mut tag_names = tags_for_saving(conn, settings, guardian, names, false).await?;
-    if !tag_names.is_empty() {
-        // Synonyms give way to their target.
-        let lower: Vec<String> = tag_names.iter().map(|n| n.to_lowercase()).collect();
-        let synonyms: Vec<(String, String)> = sqlx::query_as(
-            "SELECT tags.name, target.name FROM tags JOIN tags target ON target.id = tags.target_tag_id \
-             WHERE lower(tags.name) = ANY($1) ORDER BY tags.ctid",
-        )
-        .bind(&lower)
-        .fetch_all(&mut *conn)
-        .await?;
-        for (name, target) in synonyms {
-            let at = tag_names
-                .iter()
-                .position(|n| *n == name)
-                .ok_or(Unsupported(
-                    "a synonym named in another case (a TypeError in Rails)",
-                ))?;
-            tag_names[at] = target;
-        }
-    }
-    let old_tag_names = current_tag_names(conn, topic.id).await?;
-    let new_tag_names = minus(&tag_names, &old_tag_names);
-    let removed_tag_names = minus(&old_tag_names, &tag_names);
+    let selection = select(
+        conn,
+        settings,
+        i18n,
+        guardian,
+        SelectionArgs {
+            topic,
+            category_id: None,
+            input: SelectionInput::Names(names),
+            append,
+            current_tag_names: None,
+        },
+    )
+    .await?;
+    apply_selection(conn, settings, selection).await
+}
 
-    let mut readonly = readonly_tag_names(conn, Some(guardian)).await?;
-    let hidden = hidden_tag_names(conn, guardian).await?;
-    let permitted = permitted_tag_names(conn, guardian).await?;
-    if !permitted.is_empty() {
-        readonly = minus(&readonly, &permitted);
+/// `DiscourseTagging.tag_topic_by_ids(topic, guardian, tag_ids, append:)`
+/// (87173b82dd7): positive ids only, each one a tag the guardian sees.
+pub async fn tag_topic_by_ids(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    i18n: &I18n,
+    guardian: &Guardian,
+    topic: &TaggedTopic,
+    ids: &[i64],
+    append: bool,
+) -> Result<Result<Tagging, Rejected>, AppError> {
+    let ids = uniq(ids.iter().copied().filter(|id| *id > 0).collect());
+    if ids.is_empty() {
+        return tag_topic_by_names(conn, settings, i18n, guardian, topic, &[], append).await;
     }
-    let mut disallowed = intersect(&new_tag_names, &readonly);
-    disallowed.extend(intersect(&new_tag_names, &hidden));
-    if !disallowed.is_empty() {
-        return Ok(Err(Rejected::new(vec![
-            i18n.t_with(
-                "tags.restricted_tag_disallowed",
-                &[("tag", &disallowed.join(" "))],
+    let names = names_of_visible_ids(conn, settings, guardian, &ids).await?;
+    if names.len() < ids.len() {
+        let message = i18n
+            .t_count(
+                "tags.forbidden.invalid",
+                (ids.len() - names.len()) as i64,
+                &[],
             )
-            .unwrap_or_default(),
-        ])));
+            .unwrap_or_default();
+        return Ok(Err(Rejected::new(vec![message])));
     }
-    let removed_readonly = intersect(&removed_tag_names, &readonly);
-    if !removed_readonly.is_empty() {
-        return Ok(Err(Rejected::new(vec![
-            i18n.t_with(
-                "tags.restricted_tag_remove_disallowed",
-                &[("tag", &removed_readonly.join(" "))],
-            )
-            .unwrap_or_default(),
-        ])));
-    }
-    tag_names.extend(intersect(&removed_tag_names, &hidden));
-
-    let category = match topic.category_id {
-        Some(id) => TagCategory::load(conn, id).await?,
-        None => None,
-    };
-    let category = category.as_ref();
-    if append {
-        tag_names.extend(old_tag_names.iter().cloned());
-    }
-
-    let mut errors = Vec::new();
-    let mut created = Vec::new();
-    let tags: Vec<HeldTag> = if !tag_names.is_empty() {
-        // guardian nil: the tags that passed the checks above stay.
-        let lower: Vec<i32> =
-            sqlx::query_scalar("SELECT id FROM tags WHERE lower(name) = ANY($1) ORDER BY ctid")
-                .bind(
-                    tag_names
-                        .iter()
-                        .map(|n| n.to_lowercase())
-                        .collect::<Vec<_>>(),
-                )
-                .fetch_all(&mut *conn)
-                .await?;
-        let (allowed, _) = filter_allowed_tags(
-            conn,
-            settings,
-            &FilterOpts {
-                guardian: None,
-                for_topic: true,
-                category,
-                selected_tag_ids: lower,
-                only_tag_names: Some(tag_names.clone()),
-                ..Default::default()
-            },
-        )
-        .await?;
-        let mut ids: Vec<i32> = allowed.iter().map(|t| t.id).collect();
-        // Keep the topic's tags the user can't use.
-        let kept = tags_named_exactly(conn, &intersect(&old_tag_names, &tag_names)).await?;
-        ids.extend(kept.iter().filter_map(|t| t.id));
-        let mut tags: Vec<HeldTag> = if ids.is_empty() {
-            Vec::new()
-        } else {
-            let rows: Vec<(i32, String)> =
-                sqlx::query_as("SELECT id, name FROM tags WHERE id = ANY($1) ORDER BY ctid")
-                    .bind(&ids)
-                    .fetch_all(&mut *conn)
-                    .await?;
-            rows.into_iter()
-                .map(|(id, name)| HeldTag { id: Some(id), name })
-                .collect()
-        };
-        if tags.len() < tag_names.len()
-            && category
-                .is_none_or(|c| c.allow_global_tags || (c.tag_count == 0 && c.tag_group_count == 0))
-        {
-            for name in &tag_names {
-                let exists: bool = sqlx::query_scalar(
-                    "SELECT EXISTS (SELECT 1 FROM tags WHERE lower(name) = lower($1))",
-                )
-                .bind(name)
-                .fetch_one(&mut *conn)
-                .await?;
-                if exists {
-                    continue;
-                }
-                match create_tag(conn, settings, name).await? {
-                    Some(tag) => {
-                        tags.push(HeldTag {
-                            id: Some(tag.id),
-                            name: name.clone(),
-                        });
-                        created.push(tag);
-                    }
-                    None => tags.push(HeldTag {
-                        id: None,
-                        name: name.clone(),
-                    }),
-                }
-            }
-        }
-
-        let tag_name_list: Vec<String> = tags.iter().map(|t| t.name.clone()).collect();
-        if !validate_one_tag_from_group_per_topic(
-            conn,
-            settings,
-            i18n,
-            None,
-            category,
-            &tag_name_list,
-            &mut errors,
-        )
-        .await?
-        {
-            return Ok(Err(Rejected { errors, created }));
-        }
-
-        // Mandatory parent tags.
-        let tag_ids: Vec<i32> = tags.iter().filter_map(|t| t.id).collect();
-        let mut parent_sql = "SELECT tgm.tag_id, tg.parent_tag_id FROM tag_groups tg \
-             INNER JOIN tag_group_memberships tgm ON tgm.tag_group_id = tg.id \
-             WHERE tg.parent_tag_id IS NOT NULL AND tgm.tag_id = ANY($1)"
-            .to_string();
-        if let Some(c) = category {
-            if c.has_restricted_tags() {
-                parent_sql.push_str(&if c.allow_global_tags {
-                    format!(
-                        " AND (tg.id NOT IN (SELECT tag_group_id FROM category_tag_groups) \
-                         OR tg.id IN (SELECT tag_group_id FROM category_tag_groups WHERE category_id = {}))",
-                        c.id
-                    )
-                } else {
-                    format!(
-                        " AND tg.id IN (SELECT tag_group_id FROM category_tag_groups WHERE category_id = {})",
-                        c.id
-                    )
-                });
-            } else {
-                parent_sql
-                    .push_str(" AND tg.id NOT IN (SELECT tag_group_id FROM category_tag_groups)");
-            }
-        }
-        parent_sql.push_str(" ORDER BY tgm.ctid");
-        let parent_rows: Vec<(i32, i32)> = sqlx::query_as(&parent_sql)
-            .bind(&tag_ids)
-            .fetch_all(&mut *conn)
-            .await?;
-        let mut parent_map: Vec<(i32, Vec<i32>)> = Vec::new();
-        for (tag_id, parent_id) in parent_rows {
-            match parent_map.iter_mut().find(|(t, _)| *t == tag_id) {
-                Some((_, parents)) => parents.push(parent_id),
-                None => parent_map.push((tag_id, vec![parent_id])),
-            }
-        }
-        let mut missing: Vec<i32> = Vec::new();
-        for (_, parents) in &parent_map {
-            if !parents.iter().any(|p| tag_ids.contains(p)) {
-                for p in parents {
-                    if !missing.contains(p) {
-                        missing.push(*p);
-                    }
-                }
-            }
-        }
-        if !missing.is_empty() {
-            let rows: Vec<(i32, String)> =
-                sqlx::query_as("SELECT id, name FROM tags WHERE id = ANY($1) ORDER BY ctid")
-                    .bind(&missing)
-                    .fetch_all(&mut *conn)
-                    .await?;
-            tags.extend(
-                rows.into_iter()
-                    .map(|(id, name)| HeldTag { id: Some(id), name }),
-            );
-        }
-        let all_names: Vec<String> = tags.iter().map(|t| t.name.clone()).collect();
-        let conflicts =
-            tags_violating_one_per_topic(conn, settings, None, category, &all_names).await?;
-        if !conflicts.is_empty() {
-            // The child each added parent came in for.
-            let mut parent_child: Vec<(String, String)> = Vec::new();
-            for (tag_id, parents) in &parent_map {
-                if parents.iter().any(|p| tag_ids.contains(p)) {
-                    continue;
-                }
-                let Some(child) = tags.iter().find(|t| t.id == Some(*tag_id)) else {
-                    continue;
-                };
-                for parent_id in parents {
-                    if let Some(parent) = tags.iter().find(|t| t.id == Some(*parent_id)) {
-                        match parent_child.iter_mut().find(|(p, _)| *p == parent.name) {
-                            Some((_, c)) => *c = child.name.clone(),
-                            None => parent_child.push((parent.name.clone(), child.name.clone())),
-                        }
-                    }
-                }
-            }
-            for group in conflicts {
-                let mut names: Vec<String> = group
-                    .iter()
-                    .map(|t| {
-                        parent_child
-                            .iter()
-                            .find(|(p, _)| *p == t.name)
-                            .map(|(_, c)| c.clone())
-                            .filter(|c| !c.is_empty())
-                            .unwrap_or_else(|| t.name.clone())
-                    })
-                    .collect();
-                names = uniq(names);
-                names.sort();
-                errors.push(
-                    i18n.t_with(
-                        "tags.limited_to_one_tag_from_group",
-                        &[("tags", &names.join(", "))],
-                    )
-                    .unwrap_or_default(),
-                );
-            }
-            return Ok(Err(Rejected { errors, created }));
-        }
-
-        if !validate_min_required_tags(i18n, guardian, category, tags.len(), &mut errors) {
-            return Ok(Err(Rejected { errors, created }));
-        }
-        if !validate_required_tags_from_group(conn, i18n, guardian, category, &tags, &mut errors)
-            .await?
-        {
-            return Ok(Err(Rejected { errors, created }));
-        }
-        if tags.is_empty() {
-            let not_allowed =
-                tag_names_not_allowed_in_category(conn, category, &new_tag_names).await?;
-            if let (false, Some(c)) = (not_allowed.is_empty(), category) {
-                let mut sorted = not_allowed.clone();
-                sorted.sort();
-                errors.push(
-                    i18n.t_count(
-                        "tags.forbidden.tag_not_allowed_in_category",
-                        not_allowed.len() as i64,
-                        &[("tags", &sorted.join(", ")), ("category", &c.name)],
-                    )
-                    .unwrap_or_default(),
-                );
-            } else {
-                errors.push(
-                    i18n.t_count("tags.forbidden.invalid", new_tag_names.len() as i64, &[])
-                        .unwrap_or_default(),
-                );
-            }
-            return Ok(Err(Rejected { errors, created }));
-        }
-        tags
-    } else {
-        if !validate_min_required_tags(i18n, guardian, category, 0, &mut errors) {
-            return Ok(Err(Rejected { errors, created }));
-        }
-        if !validate_required_tags_from_group(conn, i18n, guardian, category, &[], &mut errors)
-            .await?
-        {
-            return Ok(Err(Rejected { errors, created }));
-        }
-        Vec::new()
-    };
-    topic_tags_changed_unsupported(conn, settings).await?;
-    Ok(Ok(Tagging {
-        tags,
-        created,
-        old_tag_names,
-    }))
+    tag_topic_by_names(conn, settings, i18n, guardian, topic, &names, append).await
 }
 
 /// `DiscourseTagging.add_or_create_tags_by_name(topic, names)` for a topic
@@ -2205,20 +2776,54 @@ mod tests {
                 TagObject {
                     id: Some(2),
                     id_blank: false,
+                    strict_id: Some(2),
                     name: Some("guide".into())
                 },
                 TagObject {
                     id: None,
                     id_blank: true,
+                    strict_id: None,
                     name: Some("new".into())
                 },
                 TagObject {
                     id: None,
                     id_blank: true,
+                    strict_id: None,
                     name: Some("x".into())
                 },
             ]))
         );
+        // TagSelection's ids: integers and digit strings only.
+        let Some(TagsParam::Objects(objects)) =
+            parse_param(Some(&json!([{"id": "12abc"}, {"id": "7"}, {"id": 0}]))).unwrap()
+        else {
+            panic!("tag objects");
+        };
+        let strict: Vec<Option<i64>> = objects.iter().map(|t| t.strict_id).collect();
+        assert_eq!(strict, vec![None, Some(7), Some(0)]);
+        // The queue keeps a tag object by its name, else by its id.
+        assert_eq!(
+            queued_param(Some(&json!([{"name": "a", "id": 3}, " ", "b"]))),
+            Some(TagsParam::Names(vec!["a".into(), "b".into()]))
+        );
+        assert_eq!(
+            queued_param(Some(&json!([{"id": "5"}, "b", {"id": "x"}]))),
+            Some(TagsParam::Objects(vec![
+                TagObject {
+                    id: Some(5),
+                    id_blank: false,
+                    strict_id: Some(5),
+                    name: None
+                },
+                TagObject {
+                    id: None,
+                    id_blank: true,
+                    strict_id: None,
+                    name: Some("b".into())
+                },
+            ]))
+        );
+        assert_eq!(queued_param(Some(&json!([{"id": ""}]))), None);
         assert!(parse_param(Some(&json!({"0": {"name": "a"}}))).is_err());
         assert!(parse_param(Some(&json!(["a", {"name": "b"}]))).is_err());
         assert_eq!(param_count(Some(&json!({"0": {}, "1": {}}))), 2);

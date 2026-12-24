@@ -641,28 +641,47 @@ impl TopicQuery<'_> {
             return Ok(TagScope::default());
         }
         let mut scope = self.tags_clause().await?;
-        if let Some(exclude) = self.options.exclude_tag.clone()
-            && !crate::tagging::hidden_tag_names(&mut *self.conn, self.guardian)
-                .await?
-                .contains(&exclude)
-        {
-            scope.clauses.push(format!(
-                "topics.id NOT IN (SELECT topic_tags.topic_id FROM topic_tags \
-                 INNER JOIN tags ON tags.id = topic_tags.tag_id WHERE tags.name = {})",
-                crate::user_search::quote(&exclude)
-            ));
+        // exclude_tag: the visible tags it names, synonyms as their target
+        // (65db4f605a3); a tag the viewer can't see excludes nothing.
+        if let Some(exclude) = self.options.exclude_tag.clone() {
+            let ids = crate::tags::resolve_tag_ids(
+                &mut *self.conn,
+                self.guardian,
+                self.settings,
+                std::slice::from_ref(&exclude),
+            )
+            .await?;
+            if !ids.is_empty() {
+                let ids = ids.iter().map(i32::to_string).collect::<Vec<_>>().join(",");
+                scope.clauses.push(format!(
+                    "topics.id NOT IN (SELECT topic_tags.topic_id FROM topic_tags \
+                     WHERE topic_tags.tag_id IN ({ids}))"
+                ));
+            }
         }
         Ok(scope)
+    }
+
+    /// `DiscourseTagging.visible_tags(guardian)`'s ids, as a subquery.
+    fn visible_tag_ids(&self) -> Result<String, TopicQueryError> {
+        Ok(crate::tags::visible_tag_ids_subquery(
+            self.guardian,
+            self.settings,
+        )?)
     }
 
     /// `filter_by_tags`' tags and no_tags clauses.
     async fn tags_clause(&mut self) -> Result<TagScope, TopicQueryError> {
         if self.options.tags.is_empty() {
             if self.options.no_tags {
+                // Untagged as far as the viewer sees: a topic with only tags
+                // they can't see counts (visible_topic_tags, 65db4f605a3).
                 return Ok(TagScope {
-                    clauses: vec![
-                        "topics.id NOT IN (SELECT DISTINCT topic_id FROM topic_tags)".to_string(),
-                    ],
+                    clauses: vec![format!(
+                        "NOT EXISTS (SELECT 1 FROM topic_tags WHERE topic_tags.topic_id = topics.id \
+                         AND topic_tags.tag_id IN {})",
+                        crate::tags::visible_tag_ids_subquery(self.guardian, self.settings)?
+                    )],
                     ..TagScope::default()
                 });
             }
@@ -763,9 +782,13 @@ impl TopicQuery<'_> {
         let muted_tag_ids = if self.settings.get("tagging_enabled")?.truthy()
             && self.settings.get("remove_muted_tags_from_latest")?.to_s() != "never"
         {
-            sqlx::query_scalar(
-                "SELECT tag_id FROM tag_users WHERE user_id = $1 AND notification_level = 0 ORDER BY tag_id",
-            )
+            // TagUser.lookup(user, :muted): visible_for, the tags the user
+            // sees (65db4f605a3).
+            sqlx::query_scalar(&format!(
+                "SELECT tag_id FROM tag_users WHERE user_id = $1 AND notification_level = 0 \
+                 AND tag_id IN {} ORDER BY tag_id",
+                self.visible_tag_ids()?
+            ))
             .bind(uid)
             .fetch_all(&mut *self.conn)
             .await?
@@ -949,10 +972,12 @@ impl TopicQuery<'_> {
                      WHERE user_id = {uid} AND notification_level = 4)"
                 );
                 clauses.push(if self.settings.get("tagging_enabled")?.truthy() {
+                    // TagUser.lookup(user, :watching_first_post): visible tags.
                     format!(
                         "(({categories}) OR (topics.id IN (SELECT topic_id FROM topic_tags \
                          WHERE tag_id IN (SELECT tag_id FROM tag_users \
-                         WHERE user_id = {uid} AND notification_level = 4))))"
+                         WHERE user_id = {uid} AND notification_level = 4 AND tag_id IN {}))))",
+                        self.visible_tag_ids()?
                     )
                 } else {
                     categories
@@ -1078,10 +1103,12 @@ impl TopicQuery<'_> {
              WHERE (c.id IN ({tracked})) OR c.parent_category_id IN ({tracked}))"
         );
         if self.settings.get("tagging_enabled")?.truthy() {
+            // TagUser.visible_for(user): the tags the user sees (65db4f605a3).
             sql.push_str(&format!(
                 " OR topics.id IN (SELECT tt.topic_id FROM topic_tags tt WHERE tt.tag_id IN \
                  (SELECT tu.tag_id FROM tag_users tu \
-                 WHERE tu.user_id = {uid} AND tu.notification_level >= 2))"
+                 WHERE tu.user_id = {uid} AND tu.notification_level >= 2 AND tu.tag_id IN {}))",
+                self.visible_tag_ids()?
             ));
         }
         Ok(format!("({sql})"))
@@ -1146,10 +1173,13 @@ impl TopicQuery<'_> {
             self.options.category_id.unwrap_or(-1)
         };
         let watched = if self.user.watched_precedence_over_muted {
+            // TagUser.visible_for(user): watched tags the user sees.
             format!(
                 " OR EXISTS (SELECT 1 FROM topic_tags watched_topic_tags \
                  WHERE watched_topic_tags.topic_id = topics.id AND watched_topic_tags.tag_id IN \
-                 (SELECT tag_id FROM tag_users WHERE user_id = {uid} AND notification_level >= 3))"
+                 (SELECT tag_id FROM tag_users WHERE user_id = {uid} AND notification_level >= 3 \
+                  AND tag_id IN {}))",
+                self.visible_tag_ids()?
             )
         } else {
             String::new()
@@ -1185,31 +1215,12 @@ impl TopicQuery<'_> {
         if !new_results && self.tags.viewing_muted {
             return Ok(None);
         }
-        let ids = self
-            .user
-            .muted_tag_ids
-            .iter()
-            .map(|id| id.to_string())
-            .collect::<Vec<_>>()
-            .join(",");
-        let watching_or_infinite = if self.user.watched_precedence_over_muted {
-            3
-        } else {
-            99
-        };
-        let mode = self.settings.get("remove_muted_tags_from_latest")?.to_s();
-        Ok(Some(match mode.as_str() {
-            "always" => format!(
-                "(NOT EXISTS (SELECT 1 FROM topic_tags tt WHERE tt.tag_id IN ({ids}) AND tt.topic_id = topics.id \
-                 AND COALESCE(category_users.notification_level, 1) < {watching_or_infinite}))"
-            ),
-            "only_muted" => format!(
-                "(EXISTS (SELECT 1 FROM topic_tags tt WHERE (tt.tag_id NOT IN ({ids}) AND tt.topic_id = topics.id) \
-                 OR COALESCE(category_users.notification_level, 1) >= {watching_or_infinite}) \
-                 OR NOT EXISTS (SELECT 1 FROM topic_tags tt WHERE tt.topic_id = topics.id))"
-            ),
-            _ => return Ok(None),
-        }))
+        Ok(crate::tags::remove_muted_tags_condition(
+            self.guardian,
+            self.settings,
+            &self.user.muted_tag_ids,
+            self.user.watched_precedence_over_muted,
+        )?)
     }
 
     /// The list's ORDER BY: `apply_ordering`'s (the request's order, else
