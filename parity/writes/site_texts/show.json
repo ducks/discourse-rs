@@ -43,8 +43,8 @@
       "path": "/admin/customize/site_texts/system_messages.welcome_user.subject_template.json?locale=en"
     }
   ],
-  "started_at": "2026-12-16T18:04:25.268378",
-  "transaction_started_at": "2026-12-16T18:04:24.273314",
+  "started_at": "2026-12-23T21:20:54.016379",
+  "transaction_started_at": "2026-12-23T21:20:53.026875",
   "responses": [
     {
       "status": 200,
@@ -225,31 +225,89 @@
             "deleted": "The topic has been deleted",
             "slow_mode_update": {
               "title": "Slow mode",
-              "select": "Users may only post in this topic once every:",
-              "description": "To promote thoughtful discussion in fast moving or contentious discussions, users must wait before posting again in this topic.",
+              "subtitle": "Slow down a heated or fast-moving topic. Staff aren't affected.",
+              "post_once_every": "Post once every",
+              "ends": "Ends",
+              "ends_never_help": "Stays on until a moderator turns it off.",
+              "ends_at_help": "Turns off <strong>%{date}</strong>.",
+              "limit_groups_title": "Limit who can reply",
+              "limit_groups_description": "Only members of these groups can post. Everyone else can still read and like. Staff can always reply.",
+              "limit_groups_placeholder": "Select groups…",
+              "limit_groups_required": "Select at least one group.",
+              "show_notice_title": "Show a notice",
+              "show_notice_description": "Explain why the topic was slowed down. Shown at the top of the topic.",
               "enable": "Enable",
               "update": "Update",
-              "enabled_until": "Enabled until:",
-              "remove": "Disable",
-              "hours": "Hours:",
-              "minutes": "Minutes:",
-              "seconds": "Seconds:",
+              "turn_off": "Turn off slow mode",
+              "hours": "hours",
+              "minutes": "minutes",
+              "invalid_duration": "Enter a duration of at least 1 minute.",
+              "invalid_end_time": "Choose a future date and time.",
               "durations": {
-                "10_minutes": "10 Minutes",
-                "15_minutes": "15 Minutes",
-                "30_minutes": "30 Minutes",
-                "45_minutes": "45 Minutes",
-                "1_hour": "1 Hour",
-                "2_hours": "2 Hours",
-                "4_hours": "4 Hours",
-                "8_hours": "8 Hours",
-                "12_hours": "12 Hours",
-                "24_hours": "24 Hours",
-                "custom": "Custom Duration"
+                "10_minutes": "10 minutes",
+                "15_minutes": "15 minutes",
+                "30_minutes": "30 minutes",
+                "1_hour": "1 hour",
+                "2_hours": "2 hours",
+                "4_hours": "4 hours",
+                "8_hours": "8 hours",
+                "12_hours": "12 hours",
+                "24_hours": "24 hours",
+                "custom": "Custom…"
+              },
+              "ends_options": {
+                "never": "Until turned off",
+                "later_today": "Later today",
+                "tomorrow": "Tomorrow",
+                "two_days": "In two days",
+                "next_week": "Next week",
+                "two_weeks": "In two weeks",
+                "next_month": "Next month",
+                "custom": "Pick date and time…"
               }
             },
             "slow_mode_notice": {
-              "duration": "Please wait %{duration} between your posts in this topic"
+              "title": "Slow mode is on",
+              "edit": "Edit",
+              "edit_title": "Edit slow mode",
+              "remove_title": "Turn off slow mode",
+              "one_post_every": "One post every %{duration}",
+              "members_can_reply": "Members of %{groups} can reply",
+              "certain_groups_can_reply": "Certain groups can reply",
+              "until_turned_off": "Until turned off",
+              "ends_on": "Ends %{date}",
+              "heading": "Slow mode: one post every %{duration}",
+              "staff_detail_unrestricted_forever": "On until turned off. Staff aren't affected.",
+              "staff_detail_unrestricted_until": "Ends %{date}. Staff aren't affected.",
+              "staff_detail_restricted_forever": "Members of %{groups} can reply. On until turned off. Staff aren't affected.",
+              "staff_detail_restricted_until": "Members of %{groups} can reply. Ends %{date}. Staff aren't affected.",
+              "staff_detail_certain_groups_forever": "Certain groups can reply. On until turned off. Staff aren't affected.",
+              "staff_detail_certain_groups_until": "Certain groups can reply. Ends %{date}. Staff aren't affected.",
+              "member_can_post_detail": "You can post now.",
+              "cooldown_heading": "You can post again in %{time}",
+              "cooldown_detail": "Slow mode is on: one post every %{duration}.",
+              "restricted_heading": "Only members of %{groups} can reply while slow mode is on",
+              "restricted_heading_certain_groups": "Only certain groups can reply while slow mode is on",
+              "restricted_detail": "You can still read, like and flag posts.",
+              "units": {
+                "minute": {
+                  "one": "minute",
+                  "other": "%{count} minutes"
+                },
+                "hour": {
+                  "one": "hour",
+                  "other": "%{count} hours"
+                },
+                "hours_label": {
+                  "one": "%{count} hour",
+                  "other": "%{count} hours"
+                },
+                "minutes_label": {
+                  "one": "%{count} minute",
+                  "other": "%{count} minutes"
+                },
+                "hours_and_minutes": "%{hours} %{minutes}"
+              }
             },
             "topic_status_update": {
               "title": "Topic Timer",
@@ -263,7 +321,8 @@
               "category_required": "Please select a category",
               "min_duration": "Duration must be greater than 0",
               "max_duration": "Duration must be less than 20 years",
-              "duration": "Duration"
+              "duration": "Duration",
+              "timer_type": "Timer type"
             },
             "publish_to_category": {
               "title": "Schedule Publishing"
@@ -743,29 +802,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Xt6kaiuhjHNfJjqTh1oj4Toj6wo=",
-            "created_at": "2026-12-16T18:04:24.713788",
-            "rotated_at": "2026-12-16T18:04:24.712596",
-            "updated_at": "2026-12-16T18:04:24.713788",
+            "auth_token": "DaAh94AkxiWRGHCZoFUtDoXtFWs=",
+            "created_at": "2026-12-23T21:20:53.431718",
+            "rotated_at": "2026-12-23T21:20:53.431173",
+            "updated_at": "2026-12-23T21:20:53.431718",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "Xt6kaiuhjHNfJjqTh1oj4Toj6wo=",
+            "prev_auth_token": "DaAh94AkxiWRGHCZoFUtDoXtFWs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:04:25.275508",
+            "seen_at": "2026-12-23T21:20:54.024292",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "Xt6kaiuhjHNfJjqTh1oj4Toj6wo=",
-            "created_at": "2026-12-16T18:04:24.713788",
-            "rotated_at": "2026-12-16T18:04:24.712596",
-            "updated_at": "2026-12-16T18:04:24.713788",
+            "auth_token": "DaAh94AkxiWRGHCZoFUtDoXtFWs=",
+            "created_at": "2026-12-23T21:20:53.431718",
+            "rotated_at": "2026-12-23T21:20:53.431173",
+            "updated_at": "2026-12-23T21:20:53.431718",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "Xt6kaiuhjHNfJjqTh1oj4Toj6wo=",
+            "prev_auth_token": "DaAh94AkxiWRGHCZoFUtDoXtFWs=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -778,7 +837,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "d01732c741ddc6cea0892cc3779f53bf657bb17bc6898bd33174d5b38ea2f7ad",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

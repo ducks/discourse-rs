@@ -11,8 +11,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T18:29:56.198212",
-  "transaction_started_at": "2026-12-16T18:29:55.304341",
+  "started_at": "2026-12-23T22:03:34.629908",
+  "transaction_started_at": "2026-12-23T22:03:33.699337",
   "responses": [
     {
       "status": 200,
@@ -97,18 +97,18 @@
           "draft_count": 0,
           "pending_posts_count": 0,
           "grouped_unread_notifications": {
+            "12": 3,
+            "6": 3,
             "1": 1,
             "5": 1,
-            "6": 3,
-            "12": 3,
             "24": 1
           },
           "available_notification_types": [
-            1,
-            5,
+            24,
             6,
+            1,
             12,
-            24
+            5
           ],
           "display_sidebar_tags": true,
           "sidebar_tags": [],
@@ -310,9 +310,9 @@
         {
           "id": 1,
           "client_id": "a-new-device",
-          "created_at": "2026-12-16T18:29:56.209687",
+          "created_at": "2026-12-23T22:03:34.642595",
           "public_key": null,
-          "updated_at": "2026-12-16T18:29:56.209687",
+          "updated_at": "2026-12-23T22:03:34.642595",
           "auth_redirect": null,
           "application_name": "Parity App"
         }
@@ -331,11 +331,11 @@
             "key_hash": "6d29574cad155c0d372117af333d007c36d5ca2febd398c678f9fa227b7c2e3c",
             "push_url": null,
             "client_id": null,
-            "created_at": "2026-12-14T18:29:55.304341",
+            "created_at": "2026-12-21T22:03:33.699337",
             "expires_at": null,
             "revoked_at": null,
-            "updated_at": "2026-12-14T18:29:55.304341",
-            "last_used_at": "2026-12-15T18:29:55.304341",
+            "updated_at": "2026-12-21T22:03:33.699337",
+            "last_used_at": "2026-12-22T22:03:33.699337",
             "application_name": null,
             "user_api_key_client_id": 9101
           },
@@ -345,11 +345,11 @@
             "key_hash": "6d29574cad155c0d372117af333d007c36d5ca2febd398c678f9fa227b7c2e3c",
             "push_url": null,
             "client_id": null,
-            "created_at": "2026-12-14T18:29:55.304341",
+            "created_at": "2026-12-21T22:03:33.699337",
             "expires_at": null,
             "revoked_at": null,
-            "updated_at": "2026-12-14T18:29:55.304341",
-            "last_used_at": "2026-12-16T18:29:56.208639",
+            "updated_at": "2026-12-21T22:03:33.699337",
+            "last_used_at": "2026-12-23T22:03:34.641935",
             "application_name": null,
             "user_api_key_client_id": 1
           }
@@ -368,7 +368,7 @@
   ],
   "recorded_from": {
     "case": "a65fe4618f1f151fa5e8fa2302e3a7f58a29a969ad09a5799cddf5d38cae4ec5",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

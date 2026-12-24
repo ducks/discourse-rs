@@ -12,8 +12,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T16:04:25.062345",
-  "transaction_started_at": "2026-12-16T16:04:24.195864",
+  "started_at": "2026-12-23T17:41:44.256836",
+  "transaction_started_at": "2026-12-23T17:41:42.91685",
   "responses": [
     {
       "status": 200,
@@ -39,16 +39,16 @@
             "name": "email_custom_template",
             "value": "<html><body>%{email_content}</body></html>",
             "data_type": 1,
-            "created_at": "2026-12-16T16:04:24.678758",
-            "updated_at": "2026-12-16T16:04:24.678758"
+            "created_at": "2026-12-23T17:41:43.489677",
+            "updated_at": "2026-12-23T17:41:43.489677"
           },
           "after": {
             "id": 39,
             "name": "email_custom_template",
             "value": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html\n  xmlns=\"http://www.w3.org/1999/xhtml\"\n  lang=\"%{html_lang}\"\n  xml:lang=\"%{html_lang}\"\n>\n  <head>\n    <meta\n      http-equiv=\"Content-type\"\n      name=\"viewport\"\n      content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\"\n    />\n    %{dark_mode_meta_tags}\n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\" />\n    <title></title>\n  </head>\n\n  <body>\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style='display: none'>%{email_preview}</div>\n\n    %{email_content}\n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div\n      style=\"\n        display: none;\n        white-space: nowrap;\n        font: 15px courier;\n        line-height: 0;\n      \"\n    >\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    %{dark_mode_styles}\n  </body>\n</html>\n",
             "data_type": 1,
-            "created_at": "2026-12-16T16:04:24.678758",
-            "updated_at": "2026-12-16T16:04:25.076132"
+            "created_at": "2026-12-23T17:41:43.489677",
+            "updated_at": "2026-12-23T17:41:44.278001"
           }
         }
       ]
@@ -63,29 +63,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "f8kE5d7vJS88ars+Q/bDuw7joYQ=",
-            "created_at": "2026-12-16T16:04:24.514697",
-            "rotated_at": "2026-12-16T16:04:24.513815",
-            "updated_at": "2026-12-16T16:04:24.514697",
+            "auth_token": "cZjK5iCKgFDSGeFrwxe+btiJ3rI=",
+            "created_at": "2026-12-23T17:41:43.348298",
+            "rotated_at": "2026-12-23T17:41:43.347405",
+            "updated_at": "2026-12-23T17:41:43.348298",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "f8kE5d7vJS88ars+Q/bDuw7joYQ=",
+            "prev_auth_token": "cZjK5iCKgFDSGeFrwxe+btiJ3rI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:04:25.069346",
+            "seen_at": "2026-12-23T17:41:44.268513",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "f8kE5d7vJS88ars+Q/bDuw7joYQ=",
-            "created_at": "2026-12-16T16:04:24.514697",
-            "rotated_at": "2026-12-16T16:04:24.513815",
-            "updated_at": "2026-12-16T16:04:24.514697",
+            "auth_token": "cZjK5iCKgFDSGeFrwxe+btiJ3rI=",
+            "created_at": "2026-12-23T17:41:43.348298",
+            "rotated_at": "2026-12-23T17:41:43.347405",
+            "updated_at": "2026-12-23T17:41:43.348298",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "f8kE5d7vJS88ars+Q/bDuw7joYQ=",
+            "prev_auth_token": "cZjK5iCKgFDSGeFrwxe+btiJ3rI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -101,7 +101,7 @@
   },
   "recorded_from": {
     "case": "eee1c40ec398345e915c7b05b49e8505fd502eb0891d603cf2f41c27f73cac33",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

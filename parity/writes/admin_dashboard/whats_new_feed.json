@@ -22,8 +22,8 @@
       "path": "/session/current.json"
     }
   ],
-  "started_at": "2026-12-16T16:02:46.169889",
-  "transaction_started_at": "2026-12-16T16:02:45.292151",
+  "started_at": "2026-12-23T17:39:24.695493",
+  "transaction_started_at": "2026-12-23T17:39:23.386381",
   "responses": [
     {
       "status": 200,
@@ -129,12 +129,12 @@
           "draft_count": 0,
           "pending_posts_count": 0,
           "grouped_unread_notifications": {
-            "41": 1,
-            "42": 1
+            "42": 1,
+            "41": 1
           },
           "available_notification_types": [
-            41,
-            42
+            42,
+            41
           ],
           "display_sidebar_tags": true,
           "sidebar_tags": [],
@@ -345,9 +345,9 @@
             "title": "Review queue consistent answers",
             "description": "Use “Approve” and “Deny” for signups, queued posts, and reviews of published posts. Flags and review history show whether a problem was found.",
             "link": "https://meta.discourse.org/t/-/417015",
-            "created_at": "2026-12-16T15:10:58.407Z",
-            "updated_at": "2026-12-16T15:10:58.407Z",
-            "released_at": "2026-12-16T15:10:58.407Z",
+            "created_at": "2026-12-23T17:19:42.329Z",
+            "updated_at": "2026-12-23T17:19:42.329Z",
+            "released_at": "2026-12-23T17:19:42.329Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "review_queue_consistent_answers"
           },
@@ -355,9 +355,9 @@
             "title": "Rename FAQ to guidelines",
             "description": "This change renames the FAQ page to Guidelines. The FAQ page will still be available at /faq. The <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=faq_url\" data-setting-name=\"faq_url\" data-setting-area=\"legal\" data-setting-category=\"legal\">FAQ URL</a> setting works as before.",
             "link": "https://meta.discourse.org/t/-/395099",
-            "created_at": "2026-12-16T15:10:58.334Z",
-            "updated_at": "2026-12-16T15:10:58.334Z",
-            "released_at": "2026-12-16T15:10:58.334Z",
+            "created_at": "2026-12-23T17:19:42.321Z",
+            "updated_at": "2026-12-23T17:19:42.321Z",
+            "released_at": "2026-12-23T17:19:42.321Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "rename_faq_to_guidelines"
           },
@@ -365,129 +365,19 @@
             "title": "Remove and replace uncategorized",
             "description": "Replaces the special Uncategorized category with a standard category of the same name, and migrates all topics over to it.",
             "link": "https://meta.discourse.org/t/-/406373",
-            "created_at": "2026-12-16T15:10:58.289Z",
-            "updated_at": "2026-12-16T15:10:58.289Z",
-            "released_at": "2026-12-16T15:10:58.289Z",
+            "created_at": "2026-12-23T17:19:42.309Z",
+            "updated_at": "2026-12-23T17:19:42.309Z",
+            "released_at": "2026-12-23T17:19:42.309Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "remove_and_replace_uncategorized"
-          },
-          {
-            "title": "Enable invite modal with roles",
-            "description": "Enables a redesigned invite flow that lets admins invite someone directly as an admin. The invitee becomes a moderator on signup and an admin once the inviter confirms via email.",
-            "link": "https://meta.discourse.org/t/-/407727",
-            "created_at": "2026-12-16T15:10:55.024Z",
-            "updated_at": "2026-12-16T15:10:55.024Z",
-            "released_at": "2026-12-16T15:10:55.024Z",
-            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_invite_modal_with_roles.png",
-            "upcoming_change_setting_name": "enable_invite_modal_with_roles"
-          },
-          {
-            "title": "Enable local logins via code",
-            "description": "Allow members to sign up, accept invitations, and log in with one-time email codes (OTPs), without requiring a password.",
-            "link": "https://meta.discourse.org/t/-/407068",
-            "created_at": "2026-12-16T15:10:55.053Z",
-            "updated_at": "2026-12-16T15:10:55.053Z",
-            "released_at": "2026-12-16T15:10:55.053Z",
-            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_local_logins_via_code.png",
-            "upcoming_change_setting_name": "enable_local_logins_via_code"
-          },
-          {
-            "title": "Enable main outlet grid layout change",
-            "description": "Place the composer inside the main layout grid so themes can position it in a grid column, and use a narrower sidebar.",
-            "link": "https://meta.discourse.org/t/-/414357",
-            "created_at": "2026-12-16T15:10:55.088Z",
-            "updated_at": "2026-12-16T15:10:55.088Z",
-            "released_at": "2026-12-16T15:10:55.088Z",
-            "screenshot_url": null,
-            "upcoming_change_setting_name": "enable_main_outlet_grid_layout_change"
-          },
-          {
-            "title": "Enable markdown endpoints",
-            "description": "Serve supported topics and topic lists as Markdown through .md URLs and requests with an Accept: text/markdown header. Normal visibility and profile privacy rules always apply.",
-            "link": "https://meta.discourse.org/t/-/413006",
-            "created_at": "2026-12-16T15:10:55.137Z",
-            "updated_at": "2026-12-16T15:10:55.137Z",
-            "released_at": "2026-12-16T15:10:55.137Z",
-            "screenshot_url": null,
-            "upcoming_change_setting_name": "enable_markdown_endpoints"
-          },
-          {
-            "title": "Enable new default for hide suspension reasons and hide silencing reasons",
-            "description": "We are updating the defaults for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_suspension_reasons\" data-setting-name=\"hide_suspension_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide suspension reasons</a> and <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_silencing_reasons\" data-setting-name=\"hide_silencing_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide silencing reasons</a> settings to hide these reasons from public view. If you have previously changed either setting, this change will have no effect on that setting.",
-            "link": "https://meta.discourse.org/t/-/416547",
-            "created_at": "2026-12-16T15:10:55.154Z",
-            "updated_at": "2026-12-16T15:10:55.154Z",
-            "released_at": "2026-12-16T15:10:55.154Z",
-            "screenshot_url": null,
-            "upcoming_change_setting_name": "enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons"
-          },
-          {
-            "title": "Enable new reordering controls",
-            "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
-            "link": "https://meta.discourse.org/t/-/414613",
-            "created_at": "2026-12-16T15:10:55.177Z",
-            "updated_at": "2026-12-16T15:10:55.177Z",
-            "released_at": "2026-12-16T15:10:55.177Z",
-            "screenshot_url": null,
-            "upcoming_change_setting_name": "enable_new_reordering_controls"
-          },
-          {
-            "title": "Enable simplified category creation",
-            "description": "Enables a simplified category creation flow with fewer options and a cleaner interface.",
-            "link": "https://meta.discourse.org/t/-/394971",
-            "created_at": "2026-12-16T15:10:55.200Z",
-            "updated_at": "2026-12-16T15:10:55.200Z",
-            "released_at": "2026-12-16T15:10:55.200Z",
-            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_simplified_category_creation.png",
-            "upcoming_change_setting_name": "enable_simplified_category_creation"
-          },
-          {
-            "title": "Enable unified new",
-            "description": "Replace the separate New and Unread lists with a single unified New list that makes it easier for members to distinguish between new topics and topics with new replies. When enabled, the /new route shows a combined view with subtabs for Topics (new topics) and Replies (tracked topics with new replies), and the unread option is removed from the top menu.",
-            "link": "https://meta.discourse.org/t/-/404728",
-            "created_at": "2026-12-16T15:10:55.244Z",
-            "updated_at": "2026-12-16T15:10:55.244Z",
-            "released_at": "2026-12-16T15:10:55.244Z",
-            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_unified_new.png",
-            "upcoming_change_setting_name": "enable_unified_new"
-          },
-          {
-            "title": "Enable user menu mentions tab",
-            "description": "Add a Mentions tab to the user menu that shows direct @username mentions separately from replies and group mentions.",
-            "link": "https://meta.discourse.org/t/-/415579",
-            "created_at": "2026-12-16T15:10:55.263Z",
-            "updated_at": "2026-12-16T15:10:55.263Z",
-            "released_at": "2026-12-16T15:10:55.263Z",
-            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_user_menu_mentions_tab.png",
-            "upcoming_change_setting_name": "enable_user_menu_mentions_tab"
-          },
-          {
-            "title": "Granular anonymous and logged in groups permissions",
-            "description": "Makes group-based site setting permissions treat 'everyone' as 'all logged-in users', and enables the new 'anonymous_users' and 'logged_in_users' pseudogroups so admins can explicitly target anonymous visitors and authenticated users.",
-            "link": "https://meta.discourse.org/t/-/402273",
-            "created_at": "2026-12-16T15:10:55.293Z",
-            "updated_at": "2026-12-16T15:10:55.293Z",
-            "released_at": "2026-12-16T15:10:55.293Z",
-            "screenshot_url": null,
-            "upcoming_change_setting_name": "granular_anonymous_and_logged_in_groups_permissions"
-          },
-          {
-            "title": "Modernize Foundation theme",
-            "description": "This change introduces design modifcations to the Foundation theme in Discourse.",
-            "link": "https://meta.discourse.org/t/-/395331",
-            "created_at": "2026-12-16T15:10:55.349Z",
-            "updated_at": "2026-12-16T15:10:55.349Z",
-            "released_at": "2026-12-16T15:10:55.349Z",
-            "screenshot_url": null,
-            "upcoming_change_setting_name": "modernize_foundation_theme"
           },
           {
             "title": "Boards enabled",
             "description": "Organize topics, and lightweight standalone “floater” cards, into configurable, drag-and-drop kanban-style boards and columns, all with a purpose built management UI and per-board access control. Visit <a href='/boards'>/boards</a> to get started.",
             "link": "https://meta.discourse.org/t/-/411418",
-            "created_at": "2026-12-16T15:10:54.457Z",
-            "updated_at": "2026-12-16T15:10:54.457Z",
-            "released_at": "2026-12-16T15:10:54.457Z",
+            "created_at": "2026-12-23T17:19:41.615Z",
+            "updated_at": "2026-12-23T17:19:41.615Z",
+            "released_at": "2026-12-23T17:19:41.615Z",
             "screenshot_url": "http://localhost:3042/plugins/boards/images/upcoming_changes/boards_enabled.png",
             "upcoming_change_setting_name": "boards_enabled"
           },
@@ -495,9 +385,9 @@
             "title": "Chat pinned messages",
             "description": "Enable pinned messages in chat channels.",
             "link": "https://meta.discourse.org/t/-/397571",
-            "created_at": "2026-12-16T15:10:54.526Z",
-            "updated_at": "2026-12-16T15:10:54.526Z",
-            "released_at": "2026-12-16T15:10:54.526Z",
+            "created_at": "2026-12-23T17:19:41.619Z",
+            "updated_at": "2026-12-23T17:19:41.619Z",
+            "released_at": "2026-12-23T17:19:41.619Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "chat_pinned_messages"
           },
@@ -505,9 +395,9 @@
             "title": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
             "link": "https://meta.discourse.org/t/-/417837",
-            "created_at": "2026-12-16T15:10:54.583Z",
-            "updated_at": "2026-12-16T15:10:54.583Z",
-            "released_at": "2026-12-16T15:10:54.583Z",
+            "created_at": "2026-12-23T17:19:41.623Z",
+            "updated_at": "2026-12-23T17:19:41.623Z",
+            "released_at": "2026-12-23T17:19:41.623Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "chat_thread_improvements"
           },
@@ -515,9 +405,9 @@
             "title": "Documentation index editor",
             "description": "Enable the visual index editor for documentation categories. Allows building sidebar indexes directly instead of using a topic.",
             "link": "https://meta.discourse.org/t/-/415945",
-            "created_at": "2026-12-16T15:10:54.707Z",
-            "updated_at": "2026-12-16T15:10:54.707Z",
-            "released_at": "2026-12-16T15:10:54.707Z",
+            "created_at": "2026-12-23T17:19:41.633Z",
+            "updated_at": "2026-12-23T17:19:41.633Z",
+            "released_at": "2026-12-23T17:19:41.633Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "documentation_index_editor"
           },
@@ -525,9 +415,9 @@
             "title": "Enable composer redesign",
             "description": "Enable the redesigned composer.",
             "link": "https://meta.discourse.org/t/-/407849",
-            "created_at": "2026-12-16T15:10:54.845Z",
-            "updated_at": "2026-12-16T15:10:54.845Z",
-            "released_at": "2026-12-16T15:10:54.845Z",
+            "created_at": "2026-12-23T17:19:41.649Z",
+            "updated_at": "2026-12-23T17:19:41.649Z",
+            "released_at": "2026-12-23T17:19:41.649Z",
             "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_composer_redesign.png",
             "upcoming_change_setting_name": "enable_composer_redesign"
           },
@@ -535,11 +425,111 @@
             "title": "Enable generated LLMs TXT",
             "description": "Generates a concise /llms.txt when no custom file is uploaded. The document describes public discovery routes, the preferred Discourse MCP interface, and responsible agent access. To tune automated access, configure <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=slow_down_crawler_user_agents\" data-setting-name=\"slow_down_crawler_user_agents\" data-setting-category=\"security\">Slow down crawler user agents</a> and <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=slow_down_crawler_rate\" data-setting-name=\"slow_down_crawler_rate\" data-setting-category=\"security\">Slow down crawler rate</a>.",
             "link": "https://meta.discourse.org/t/-/411435",
-            "created_at": "2026-12-16T15:10:54.928Z",
-            "updated_at": "2026-12-16T15:10:54.928Z",
-            "released_at": "2026-12-16T15:10:54.928Z",
+            "created_at": "2026-12-23T17:19:41.663Z",
+            "updated_at": "2026-12-23T17:19:41.663Z",
+            "released_at": "2026-12-23T17:19:41.663Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "enable_generated_llms_txt"
+          },
+          {
+            "title": "Enable invite modal with roles",
+            "description": "Enables a redesigned invite flow that lets admins invite someone directly as an admin. The invitee becomes a moderator on signup and an admin once the inviter confirms via email.",
+            "link": "https://meta.discourse.org/t/-/407727",
+            "created_at": "2026-12-23T17:19:41.679Z",
+            "updated_at": "2026-12-23T17:19:41.679Z",
+            "released_at": "2026-12-23T17:19:41.679Z",
+            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_invite_modal_with_roles.png",
+            "upcoming_change_setting_name": "enable_invite_modal_with_roles"
+          },
+          {
+            "title": "Enable local logins via code",
+            "description": "Allow members to sign up, accept invitations, and log in with one-time email codes (OTPs), without requiring a password.",
+            "link": "https://meta.discourse.org/t/-/407068",
+            "created_at": "2026-12-23T17:19:41.684Z",
+            "updated_at": "2026-12-23T17:19:41.684Z",
+            "released_at": "2026-12-23T17:19:41.684Z",
+            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_local_logins_via_code.png",
+            "upcoming_change_setting_name": "enable_local_logins_via_code"
+          },
+          {
+            "title": "Enable main outlet grid layout change",
+            "description": "Place the composer inside the main layout grid so themes can position it in a grid column, and use a narrower sidebar.",
+            "link": "https://meta.discourse.org/t/-/414357",
+            "created_at": "2026-12-23T17:19:41.689Z",
+            "updated_at": "2026-12-23T17:19:41.689Z",
+            "released_at": "2026-12-23T17:19:41.689Z",
+            "screenshot_url": null,
+            "upcoming_change_setting_name": "enable_main_outlet_grid_layout_change"
+          },
+          {
+            "title": "Enable markdown endpoints",
+            "description": "Serve supported topics and topic lists as Markdown through .md URLs and requests with an Accept: text/markdown header. Normal visibility and profile privacy rules always apply.",
+            "link": "https://meta.discourse.org/t/-/413006",
+            "created_at": "2026-12-23T17:19:41.695Z",
+            "updated_at": "2026-12-23T17:19:41.695Z",
+            "released_at": "2026-12-23T17:19:41.695Z",
+            "screenshot_url": null,
+            "upcoming_change_setting_name": "enable_markdown_endpoints"
+          },
+          {
+            "title": "Enable new default for hide suspension reasons and hide silencing reasons",
+            "description": "We are updating the defaults for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_suspension_reasons\" data-setting-name=\"hide_suspension_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide suspension reasons</a> and <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_silencing_reasons\" data-setting-name=\"hide_silencing_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide silencing reasons</a> settings to hide these reasons from public view. If you have previously changed either setting, this change will have no effect on that setting.",
+            "link": "https://meta.discourse.org/t/-/416547",
+            "created_at": "2026-12-23T17:19:41.698Z",
+            "updated_at": "2026-12-23T17:19:41.698Z",
+            "released_at": "2026-12-23T17:19:41.698Z",
+            "screenshot_url": null,
+            "upcoming_change_setting_name": "enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons"
+          },
+          {
+            "title": "Enable new reordering controls",
+            "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
+            "link": "https://meta.discourse.org/t/-/414613",
+            "created_at": "2026-12-23T17:19:41.703Z",
+            "updated_at": "2026-12-23T17:19:41.703Z",
+            "released_at": "2026-12-23T17:19:41.703Z",
+            "screenshot_url": null,
+            "upcoming_change_setting_name": "enable_new_reordering_controls"
+          },
+          {
+            "title": "Enable unified new",
+            "description": "Replace the separate New and Unread lists with a single unified New list that makes it easier for members to distinguish between new topics and topics with new replies. When enabled, the /new route shows a combined view with subtabs for Topics (new topics) and Replies (tracked topics with new replies), and the unread option is removed from the top menu.",
+            "link": "https://meta.discourse.org/t/-/404728",
+            "created_at": "2026-12-23T17:19:41.710Z",
+            "updated_at": "2026-12-23T17:19:41.710Z",
+            "released_at": "2026-12-23T17:19:41.710Z",
+            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_unified_new.png",
+            "upcoming_change_setting_name": "enable_unified_new"
+          },
+          {
+            "title": "Enable user menu mentions tab",
+            "description": "Add a Mentions tab to the user menu that shows direct @username mentions separately from replies and group mentions.",
+            "link": "https://meta.discourse.org/t/-/415579",
+            "created_at": "2026-12-23T17:19:41.714Z",
+            "updated_at": "2026-12-23T17:19:41.714Z",
+            "released_at": "2026-12-23T17:19:41.714Z",
+            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_user_menu_mentions_tab.png",
+            "upcoming_change_setting_name": "enable_user_menu_mentions_tab"
+          },
+          {
+            "title": "Granular anonymous and logged in groups permissions",
+            "description": "Makes group-based site setting permissions treat 'everyone' as 'all logged-in users', and enables the new 'anonymous_users' and 'logged_in_users' pseudogroups so admins can explicitly target anonymous visitors and authenticated users.",
+            "link": "https://meta.discourse.org/t/-/402273",
+            "created_at": "2026-12-23T17:19:41.722Z",
+            "updated_at": "2026-12-23T17:19:41.722Z",
+            "released_at": "2026-12-23T17:19:41.722Z",
+            "screenshot_url": null,
+            "upcoming_change_setting_name": "granular_anonymous_and_logged_in_groups_permissions"
+          },
+          {
+            "title": "Modernize Foundation theme",
+            "description": "This change introduces design modifcations to the Foundation theme in Discourse.",
+            "link": "https://meta.discourse.org/t/-/395331",
+            "created_at": "2026-12-23T17:19:41.737Z",
+            "updated_at": "2026-12-23T17:19:41.737Z",
+            "released_at": "2026-12-23T17:19:41.737Z",
+            "screenshot_url": null,
+            "upcoming_change_setting_name": "modernize_foundation_theme"
           },
           {
             "id": 279,
@@ -921,9 +911,9 @@
             "title": "Review queue consistent answers",
             "description": "Use “Approve” and “Deny” for signups, queued posts, and reviews of published posts. Flags and review history show whether a problem was found.",
             "link": "https://meta.discourse.org/t/-/417015",
-            "created_at": "2026-12-16T15:10:58.407Z",
-            "updated_at": "2026-12-16T15:10:58.407Z",
-            "released_at": "2026-12-16T15:10:58.407Z",
+            "created_at": "2026-12-23T17:19:42.329Z",
+            "updated_at": "2026-12-23T17:19:42.329Z",
+            "released_at": "2026-12-23T17:19:42.329Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "review_queue_consistent_answers"
           },
@@ -931,9 +921,9 @@
             "title": "Rename FAQ to guidelines",
             "description": "This change renames the FAQ page to Guidelines. The FAQ page will still be available at /faq. The <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=faq_url\" data-setting-name=\"faq_url\" data-setting-area=\"legal\" data-setting-category=\"legal\">FAQ URL</a> setting works as before.",
             "link": "https://meta.discourse.org/t/-/395099",
-            "created_at": "2026-12-16T15:10:58.334Z",
-            "updated_at": "2026-12-16T15:10:58.334Z",
-            "released_at": "2026-12-16T15:10:58.334Z",
+            "created_at": "2026-12-23T17:19:42.321Z",
+            "updated_at": "2026-12-23T17:19:42.321Z",
+            "released_at": "2026-12-23T17:19:42.321Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "rename_faq_to_guidelines"
           },
@@ -941,129 +931,19 @@
             "title": "Remove and replace uncategorized",
             "description": "Replaces the special Uncategorized category with a standard category of the same name, and migrates all topics over to it.",
             "link": "https://meta.discourse.org/t/-/406373",
-            "created_at": "2026-12-16T15:10:58.289Z",
-            "updated_at": "2026-12-16T15:10:58.289Z",
-            "released_at": "2026-12-16T15:10:58.289Z",
+            "created_at": "2026-12-23T17:19:42.309Z",
+            "updated_at": "2026-12-23T17:19:42.309Z",
+            "released_at": "2026-12-23T17:19:42.309Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "remove_and_replace_uncategorized"
-          },
-          {
-            "title": "Enable invite modal with roles",
-            "description": "Enables a redesigned invite flow that lets admins invite someone directly as an admin. The invitee becomes a moderator on signup and an admin once the inviter confirms via email.",
-            "link": "https://meta.discourse.org/t/-/407727",
-            "created_at": "2026-12-16T15:10:55.024Z",
-            "updated_at": "2026-12-16T15:10:55.024Z",
-            "released_at": "2026-12-16T15:10:55.024Z",
-            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_invite_modal_with_roles.png",
-            "upcoming_change_setting_name": "enable_invite_modal_with_roles"
-          },
-          {
-            "title": "Enable local logins via code",
-            "description": "Allow members to sign up, accept invitations, and log in with one-time email codes (OTPs), without requiring a password.",
-            "link": "https://meta.discourse.org/t/-/407068",
-            "created_at": "2026-12-16T15:10:55.053Z",
-            "updated_at": "2026-12-16T15:10:55.053Z",
-            "released_at": "2026-12-16T15:10:55.053Z",
-            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_local_logins_via_code.png",
-            "upcoming_change_setting_name": "enable_local_logins_via_code"
-          },
-          {
-            "title": "Enable main outlet grid layout change",
-            "description": "Place the composer inside the main layout grid so themes can position it in a grid column, and use a narrower sidebar.",
-            "link": "https://meta.discourse.org/t/-/414357",
-            "created_at": "2026-12-16T15:10:55.088Z",
-            "updated_at": "2026-12-16T15:10:55.088Z",
-            "released_at": "2026-12-16T15:10:55.088Z",
-            "screenshot_url": null,
-            "upcoming_change_setting_name": "enable_main_outlet_grid_layout_change"
-          },
-          {
-            "title": "Enable markdown endpoints",
-            "description": "Serve supported topics and topic lists as Markdown through .md URLs and requests with an Accept: text/markdown header. Normal visibility and profile privacy rules always apply.",
-            "link": "https://meta.discourse.org/t/-/413006",
-            "created_at": "2026-12-16T15:10:55.137Z",
-            "updated_at": "2026-12-16T15:10:55.137Z",
-            "released_at": "2026-12-16T15:10:55.137Z",
-            "screenshot_url": null,
-            "upcoming_change_setting_name": "enable_markdown_endpoints"
-          },
-          {
-            "title": "Enable new default for hide suspension reasons and hide silencing reasons",
-            "description": "We are updating the defaults for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_suspension_reasons\" data-setting-name=\"hide_suspension_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide suspension reasons</a> and <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_silencing_reasons\" data-setting-name=\"hide_silencing_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide silencing reasons</a> settings to hide these reasons from public view. If you have previously changed either setting, this change will have no effect on that setting.",
-            "link": "https://meta.discourse.org/t/-/416547",
-            "created_at": "2026-12-16T15:10:55.154Z",
-            "updated_at": "2026-12-16T15:10:55.154Z",
-            "released_at": "2026-12-16T15:10:55.154Z",
-            "screenshot_url": null,
-            "upcoming_change_setting_name": "enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons"
-          },
-          {
-            "title": "Enable new reordering controls",
-            "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
-            "link": "https://meta.discourse.org/t/-/414613",
-            "created_at": "2026-12-16T15:10:55.177Z",
-            "updated_at": "2026-12-16T15:10:55.177Z",
-            "released_at": "2026-12-16T15:10:55.177Z",
-            "screenshot_url": null,
-            "upcoming_change_setting_name": "enable_new_reordering_controls"
-          },
-          {
-            "title": "Enable simplified category creation",
-            "description": "Enables a simplified category creation flow with fewer options and a cleaner interface.",
-            "link": "https://meta.discourse.org/t/-/394971",
-            "created_at": "2026-12-16T15:10:55.200Z",
-            "updated_at": "2026-12-16T15:10:55.200Z",
-            "released_at": "2026-12-16T15:10:55.200Z",
-            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_simplified_category_creation.png",
-            "upcoming_change_setting_name": "enable_simplified_category_creation"
-          },
-          {
-            "title": "Enable unified new",
-            "description": "Replace the separate New and Unread lists with a single unified New list that makes it easier for members to distinguish between new topics and topics with new replies. When enabled, the /new route shows a combined view with subtabs for Topics (new topics) and Replies (tracked topics with new replies), and the unread option is removed from the top menu.",
-            "link": "https://meta.discourse.org/t/-/404728",
-            "created_at": "2026-12-16T15:10:55.244Z",
-            "updated_at": "2026-12-16T15:10:55.244Z",
-            "released_at": "2026-12-16T15:10:55.244Z",
-            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_unified_new.png",
-            "upcoming_change_setting_name": "enable_unified_new"
-          },
-          {
-            "title": "Enable user menu mentions tab",
-            "description": "Add a Mentions tab to the user menu that shows direct @username mentions separately from replies and group mentions.",
-            "link": "https://meta.discourse.org/t/-/415579",
-            "created_at": "2026-12-16T15:10:55.263Z",
-            "updated_at": "2026-12-16T15:10:55.263Z",
-            "released_at": "2026-12-16T15:10:55.263Z",
-            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_user_menu_mentions_tab.png",
-            "upcoming_change_setting_name": "enable_user_menu_mentions_tab"
-          },
-          {
-            "title": "Granular anonymous and logged in groups permissions",
-            "description": "Makes group-based site setting permissions treat 'everyone' as 'all logged-in users', and enables the new 'anonymous_users' and 'logged_in_users' pseudogroups so admins can explicitly target anonymous visitors and authenticated users.",
-            "link": "https://meta.discourse.org/t/-/402273",
-            "created_at": "2026-12-16T15:10:55.293Z",
-            "updated_at": "2026-12-16T15:10:55.293Z",
-            "released_at": "2026-12-16T15:10:55.293Z",
-            "screenshot_url": null,
-            "upcoming_change_setting_name": "granular_anonymous_and_logged_in_groups_permissions"
-          },
-          {
-            "title": "Modernize Foundation theme",
-            "description": "This change introduces design modifcations to the Foundation theme in Discourse.",
-            "link": "https://meta.discourse.org/t/-/395331",
-            "created_at": "2026-12-16T15:10:55.349Z",
-            "updated_at": "2026-12-16T15:10:55.349Z",
-            "released_at": "2026-12-16T15:10:55.349Z",
-            "screenshot_url": null,
-            "upcoming_change_setting_name": "modernize_foundation_theme"
           },
           {
             "title": "Boards enabled",
             "description": "Organize topics, and lightweight standalone “floater” cards, into configurable, drag-and-drop kanban-style boards and columns, all with a purpose built management UI and per-board access control. Visit <a href='/boards'>/boards</a> to get started.",
             "link": "https://meta.discourse.org/t/-/411418",
-            "created_at": "2026-12-16T15:10:54.457Z",
-            "updated_at": "2026-12-16T15:10:54.457Z",
-            "released_at": "2026-12-16T15:10:54.457Z",
+            "created_at": "2026-12-23T17:19:41.615Z",
+            "updated_at": "2026-12-23T17:19:41.615Z",
+            "released_at": "2026-12-23T17:19:41.615Z",
             "screenshot_url": "http://localhost:3042/plugins/boards/images/upcoming_changes/boards_enabled.png",
             "upcoming_change_setting_name": "boards_enabled"
           },
@@ -1071,9 +951,9 @@
             "title": "Chat pinned messages",
             "description": "Enable pinned messages in chat channels.",
             "link": "https://meta.discourse.org/t/-/397571",
-            "created_at": "2026-12-16T15:10:54.526Z",
-            "updated_at": "2026-12-16T15:10:54.526Z",
-            "released_at": "2026-12-16T15:10:54.526Z",
+            "created_at": "2026-12-23T17:19:41.619Z",
+            "updated_at": "2026-12-23T17:19:41.619Z",
+            "released_at": "2026-12-23T17:19:41.619Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "chat_pinned_messages"
           },
@@ -1081,9 +961,9 @@
             "title": "Chat thread improvements",
             "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
             "link": "https://meta.discourse.org/t/-/417837",
-            "created_at": "2026-12-16T15:10:54.583Z",
-            "updated_at": "2026-12-16T15:10:54.583Z",
-            "released_at": "2026-12-16T15:10:54.583Z",
+            "created_at": "2026-12-23T17:19:41.623Z",
+            "updated_at": "2026-12-23T17:19:41.623Z",
+            "released_at": "2026-12-23T17:19:41.623Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "chat_thread_improvements"
           },
@@ -1091,9 +971,9 @@
             "title": "Documentation index editor",
             "description": "Enable the visual index editor for documentation categories. Allows building sidebar indexes directly instead of using a topic.",
             "link": "https://meta.discourse.org/t/-/415945",
-            "created_at": "2026-12-16T15:10:54.707Z",
-            "updated_at": "2026-12-16T15:10:54.707Z",
-            "released_at": "2026-12-16T15:10:54.707Z",
+            "created_at": "2026-12-23T17:19:41.633Z",
+            "updated_at": "2026-12-23T17:19:41.633Z",
+            "released_at": "2026-12-23T17:19:41.633Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "documentation_index_editor"
           },
@@ -1101,9 +981,9 @@
             "title": "Enable composer redesign",
             "description": "Enable the redesigned composer.",
             "link": "https://meta.discourse.org/t/-/407849",
-            "created_at": "2026-12-16T15:10:54.845Z",
-            "updated_at": "2026-12-16T15:10:54.845Z",
-            "released_at": "2026-12-16T15:10:54.845Z",
+            "created_at": "2026-12-23T17:19:41.649Z",
+            "updated_at": "2026-12-23T17:19:41.649Z",
+            "released_at": "2026-12-23T17:19:41.649Z",
             "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_composer_redesign.png",
             "upcoming_change_setting_name": "enable_composer_redesign"
           },
@@ -1111,11 +991,111 @@
             "title": "Enable generated LLMs TXT",
             "description": "Generates a concise /llms.txt when no custom file is uploaded. The document describes public discovery routes, the preferred Discourse MCP interface, and responsible agent access. To tune automated access, configure <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=slow_down_crawler_user_agents\" data-setting-name=\"slow_down_crawler_user_agents\" data-setting-category=\"security\">Slow down crawler user agents</a> and <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=slow_down_crawler_rate\" data-setting-name=\"slow_down_crawler_rate\" data-setting-category=\"security\">Slow down crawler rate</a>.",
             "link": "https://meta.discourse.org/t/-/411435",
-            "created_at": "2026-12-16T15:10:54.928Z",
-            "updated_at": "2026-12-16T15:10:54.928Z",
-            "released_at": "2026-12-16T15:10:54.928Z",
+            "created_at": "2026-12-23T17:19:41.663Z",
+            "updated_at": "2026-12-23T17:19:41.663Z",
+            "released_at": "2026-12-23T17:19:41.663Z",
             "screenshot_url": null,
             "upcoming_change_setting_name": "enable_generated_llms_txt"
+          },
+          {
+            "title": "Enable invite modal with roles",
+            "description": "Enables a redesigned invite flow that lets admins invite someone directly as an admin. The invitee becomes a moderator on signup and an admin once the inviter confirms via email.",
+            "link": "https://meta.discourse.org/t/-/407727",
+            "created_at": "2026-12-23T17:19:41.679Z",
+            "updated_at": "2026-12-23T17:19:41.679Z",
+            "released_at": "2026-12-23T17:19:41.679Z",
+            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_invite_modal_with_roles.png",
+            "upcoming_change_setting_name": "enable_invite_modal_with_roles"
+          },
+          {
+            "title": "Enable local logins via code",
+            "description": "Allow members to sign up, accept invitations, and log in with one-time email codes (OTPs), without requiring a password.",
+            "link": "https://meta.discourse.org/t/-/407068",
+            "created_at": "2026-12-23T17:19:41.684Z",
+            "updated_at": "2026-12-23T17:19:41.684Z",
+            "released_at": "2026-12-23T17:19:41.684Z",
+            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_local_logins_via_code.png",
+            "upcoming_change_setting_name": "enable_local_logins_via_code"
+          },
+          {
+            "title": "Enable main outlet grid layout change",
+            "description": "Place the composer inside the main layout grid so themes can position it in a grid column, and use a narrower sidebar.",
+            "link": "https://meta.discourse.org/t/-/414357",
+            "created_at": "2026-12-23T17:19:41.689Z",
+            "updated_at": "2026-12-23T17:19:41.689Z",
+            "released_at": "2026-12-23T17:19:41.689Z",
+            "screenshot_url": null,
+            "upcoming_change_setting_name": "enable_main_outlet_grid_layout_change"
+          },
+          {
+            "title": "Enable markdown endpoints",
+            "description": "Serve supported topics and topic lists as Markdown through .md URLs and requests with an Accept: text/markdown header. Normal visibility and profile privacy rules always apply.",
+            "link": "https://meta.discourse.org/t/-/413006",
+            "created_at": "2026-12-23T17:19:41.695Z",
+            "updated_at": "2026-12-23T17:19:41.695Z",
+            "released_at": "2026-12-23T17:19:41.695Z",
+            "screenshot_url": null,
+            "upcoming_change_setting_name": "enable_markdown_endpoints"
+          },
+          {
+            "title": "Enable new default for hide suspension reasons and hide silencing reasons",
+            "description": "We are updating the defaults for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_suspension_reasons\" data-setting-name=\"hide_suspension_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide suspension reasons</a> and <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_silencing_reasons\" data-setting-name=\"hide_silencing_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide silencing reasons</a> settings to hide these reasons from public view. If you have previously changed either setting, this change will have no effect on that setting.",
+            "link": "https://meta.discourse.org/t/-/416547",
+            "created_at": "2026-12-23T17:19:41.698Z",
+            "updated_at": "2026-12-23T17:19:41.698Z",
+            "released_at": "2026-12-23T17:19:41.698Z",
+            "screenshot_url": null,
+            "upcoming_change_setting_name": "enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons"
+          },
+          {
+            "title": "Enable new reordering controls",
+            "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
+            "link": "https://meta.discourse.org/t/-/414613",
+            "created_at": "2026-12-23T17:19:41.703Z",
+            "updated_at": "2026-12-23T17:19:41.703Z",
+            "released_at": "2026-12-23T17:19:41.703Z",
+            "screenshot_url": null,
+            "upcoming_change_setting_name": "enable_new_reordering_controls"
+          },
+          {
+            "title": "Enable unified new",
+            "description": "Replace the separate New and Unread lists with a single unified New list that makes it easier for members to distinguish between new topics and topics with new replies. When enabled, the /new route shows a combined view with subtabs for Topics (new topics) and Replies (tracked topics with new replies), and the unread option is removed from the top menu.",
+            "link": "https://meta.discourse.org/t/-/404728",
+            "created_at": "2026-12-23T17:19:41.710Z",
+            "updated_at": "2026-12-23T17:19:41.710Z",
+            "released_at": "2026-12-23T17:19:41.710Z",
+            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_unified_new.png",
+            "upcoming_change_setting_name": "enable_unified_new"
+          },
+          {
+            "title": "Enable user menu mentions tab",
+            "description": "Add a Mentions tab to the user menu that shows direct @username mentions separately from replies and group mentions.",
+            "link": "https://meta.discourse.org/t/-/415579",
+            "created_at": "2026-12-23T17:19:41.714Z",
+            "updated_at": "2026-12-23T17:19:41.714Z",
+            "released_at": "2026-12-23T17:19:41.714Z",
+            "screenshot_url": "http://localhost:3042/images/upcoming_changes/enable_user_menu_mentions_tab.png",
+            "upcoming_change_setting_name": "enable_user_menu_mentions_tab"
+          },
+          {
+            "title": "Granular anonymous and logged in groups permissions",
+            "description": "Makes group-based site setting permissions treat 'everyone' as 'all logged-in users', and enables the new 'anonymous_users' and 'logged_in_users' pseudogroups so admins can explicitly target anonymous visitors and authenticated users.",
+            "link": "https://meta.discourse.org/t/-/402273",
+            "created_at": "2026-12-23T17:19:41.722Z",
+            "updated_at": "2026-12-23T17:19:41.722Z",
+            "released_at": "2026-12-23T17:19:41.722Z",
+            "screenshot_url": null,
+            "upcoming_change_setting_name": "granular_anonymous_and_logged_in_groups_permissions"
+          },
+          {
+            "title": "Modernize Foundation theme",
+            "description": "This change introduces design modifcations to the Foundation theme in Discourse.",
+            "link": "https://meta.discourse.org/t/-/395331",
+            "created_at": "2026-12-23T17:19:41.737Z",
+            "updated_at": "2026-12-23T17:19:41.737Z",
+            "released_at": "2026-12-23T17:19:41.737Z",
+            "screenshot_url": null,
+            "upcoming_change_setting_name": "modernize_foundation_theme"
           },
           {
             "id": 279,
@@ -1593,12 +1573,12 @@
           "draft_count": 0,
           "pending_posts_count": 0,
           "grouped_unread_notifications": {
-            "41": 1,
-            "42": 1
+            "42": 1,
+            "41": 1
           },
           "available_notification_types": [
-            41,
-            42
+            42,
+            41
           ],
           "display_sidebar_tags": true,
           "sidebar_tags": [],
@@ -1813,29 +1793,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "s5d3r2TBZYveavYTHIYhAHK89tc=",
-            "created_at": "2026-12-16T16:02:45.604833",
-            "rotated_at": "2026-12-16T16:02:45.603805",
-            "updated_at": "2026-12-16T16:02:45.604833",
+            "auth_token": "eUSQwQnFjS0YvR2CwUsr14TrVaE=",
+            "created_at": "2026-12-23T17:39:23.825128",
+            "rotated_at": "2026-12-23T17:39:23.824445",
+            "updated_at": "2026-12-23T17:39:23.825128",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "s5d3r2TBZYveavYTHIYhAHK89tc=",
+            "prev_auth_token": "eUSQwQnFjS0YvR2CwUsr14TrVaE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:02:46.179679",
+            "seen_at": "2026-12-23T17:39:24.704581",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "s5d3r2TBZYveavYTHIYhAHK89tc=",
-            "created_at": "2026-12-16T16:02:45.604833",
-            "rotated_at": "2026-12-16T16:02:45.603805",
-            "updated_at": "2026-12-16T16:02:45.604833",
+            "auth_token": "eUSQwQnFjS0YvR2CwUsr14TrVaE=",
+            "created_at": "2026-12-23T17:39:23.825128",
+            "rotated_at": "2026-12-23T17:39:23.824445",
+            "updated_at": "2026-12-23T17:39:23.825128",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "s5d3r2TBZYveavYTHIYhAHK89tc=",
+            "prev_auth_token": "eUSQwQnFjS0YvR2CwUsr14TrVaE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1858,7 +1838,7 @@
   },
   "recorded_from": {
     "case": "6f6942667d74c39e49fe07ce53da008eb90c646661a3bbf34b7425ee490c9942",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

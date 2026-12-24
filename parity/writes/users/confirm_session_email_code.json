@@ -23,7 +23,7 @@
       "method": "POST",
       "path": "/u/confirm-session.json",
       "params": {
-        "email_code": "{{jobs.send_session_confirmation_code.code}}"
+        "login_code": "{{jobs.send_session_confirmation_code.code}}"
       }
     },
     {
@@ -38,12 +38,12 @@
       "method": "POST",
       "path": "/u/confirm-session.json",
       "params": {
-        "email_code": "{{jobs.send_session_confirmation_code.code}}"
+        "login_code": "{{jobs.send_session_confirmation_code.code}}"
       }
     }
   ],
-  "started_at": "2026-12-16T18:32:57.8365",
-  "transaction_started_at": "2026-12-16T18:32:56.909146",
+  "started_at": "2026-12-23T22:06:30.929778",
+  "transaction_started_at": "2026-12-23T22:06:29.879112",
   "responses": [
     {
       "status": 200,
@@ -119,11 +119,11 @@
           "email": "user1@example.com",
           "purpose": 2,
           "attempts": 0,
-          "code_hash": "4eeaedb3260875856458512e46355a46ce505846e716dba813d525cac7a660a7",
-          "created_at": "2026-12-16T18:37:58",
-          "expires_at": "2026-12-16T18:47:58",
-          "updated_at": "2026-12-16T18:37:58",
-          "consumed_at": "2026-12-16T18:37:58"
+          "code_hash": "704982aea014c859c94661da4747ad3f6bc8226c9784706f0260bcb3745faffd",
+          "created_at": "2026-12-23T22:11:31",
+          "expires_at": "2026-12-23T22:21:31",
+          "updated_at": "2026-12-23T22:11:31",
+          "consumed_at": "2026-12-23T22:11:31"
         }
       ],
       "deleted": [],
@@ -139,11 +139,11 @@
           "user_id": null,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-12-16T18:37:58",
+          "created_at": "2026-12-23T22:11:31",
           "email_type": "session_confirmation_code",
-          "message_id": "982708a1-a677-433d-9b6a-a5ee51b0a74a@localhost",
+          "message_id": "091d2237-4627-47bc-ac94-d2fa9bee4a35@localhost",
           "to_address": "user1@example.com",
-          "updated_at": "2026-12-16T18:37:58",
+          "updated_at": "2026-12-23T22:11:31",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -165,29 +165,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "YgTv5kKKdJtjb0yUteQ7KkeIvfY=",
-            "created_at": "2026-12-16T18:32:57.316136",
-            "rotated_at": "2026-12-16T18:32:57.315299",
-            "updated_at": "2026-12-16T18:32:57.316136",
+            "auth_token": "RKOnQ10TJcpX6KmWyuDczOesUWQ=",
+            "created_at": "2026-12-23T22:06:30.298262",
+            "rotated_at": "2026-12-23T22:06:30.297684",
+            "updated_at": "2026-12-23T22:06:30.298262",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "YgTv5kKKdJtjb0yUteQ7KkeIvfY=",
+            "prev_auth_token": "RKOnQ10TJcpX6KmWyuDczOesUWQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:32:57.843373",
+            "seen_at": "2026-12-23T22:06:30.936565",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "YgTv5kKKdJtjb0yUteQ7KkeIvfY=",
-            "created_at": "2026-12-16T18:32:57.316136",
-            "rotated_at": "2026-12-16T18:32:57.315299",
-            "updated_at": "2026-12-16T18:32:57.316136",
+            "auth_token": "RKOnQ10TJcpX6KmWyuDczOesUWQ=",
+            "created_at": "2026-12-23T22:06:30.298262",
+            "rotated_at": "2026-12-23T22:06:30.297684",
+            "updated_at": "2026-12-23T22:06:30.298262",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "YgTv5kKKdJtjb0yUteQ7KkeIvfY=",
+            "prev_auth_token": "RKOnQ10TJcpX6KmWyuDczOesUWQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -202,7 +202,7 @@
       {
         "user_id": 3,
         "to_address": "user1@example.com",
-        "code": "681583"
+        "code": "542989"
       }
     ]
   ],
@@ -228,11 +228,11 @@
         ],
         [
           "Message-ID",
-          "<982708a1-a677-433d-9b6a-a5ee51b0a74a@localhost>"
+          "<091d2237-4627-47bc-ac94-d2fa9bee4a35@localhost>"
         ],
         [
           "Subject",
-          "681583 is your confirmation code"
+          "542989 is your confirmation code"
         ],
         [
           "MIME-Version",
@@ -240,7 +240,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b22da860_f1a1f58875af"
+          "multipart/alternative; boundary=--==_mimepart_6b2c47130_10c37f689947d"
         ],
         [
           "Content-Transfer-Encoding",
@@ -259,13 +259,13 @@
           "auto-generated"
         ]
       ],
-      "text": "Use this code to confirm your identity on Discourse:\n\n## 681583\n\nThis code expires in 10 minutes. If you didn't request this code, someone may have access to your account and you should change your password or review your security settings.\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Use this code to confirm your identity on Discourse:</p>\n<h2><a name=\"h-681583-1\" class=\"anchor\" href=\"#h-681583-1\" aria-label=\"Heading link\" style=\"text-decoration:none;font-weight:bold;color:#006699\"></a>681583</h2>\n<p>This code expires in 10 minutes. If you didn’t request this code, someone may have access to your account and you should change your password or review your security settings.</p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
+      "text": "Use this code to confirm your identity on Discourse:\n\n## 542989\n\nThis code expires in 10 minutes. If you didn't request this code, someone may have access to your account and you should change your password or review your security settings.\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Use this code to confirm your identity on Discourse:</p>\n<h2><a name=\"h-542989-1\" class=\"anchor\" href=\"#h-542989-1\" aria-label=\"Heading link\" style=\"text-decoration:none;font-weight:bold;color:#006699\"></a>542989</h2>\n<p>This code expires in 10 minutes. If you didn’t request this code, someone may have access to your account and you should change your password or review your security settings.</p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
     }
   ],
   "recorded_from": {
-    "case": "26da425aba0f78970251a1d9c8110694bba41b232971653cd643a2ac6c02f6c9",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "case": "d0d960fc5fa1e6a18d825b1d36ff4458fa8b97750023d6d851e4a272e8357f30",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

@@ -2,8 +2,8 @@
   "name": "reindex_category",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T17:55:53.922731",
-  "transaction_started_at": "2026-12-16T17:55:53.247955",
+  "started_at": "2026-12-23T20:58:09.88572",
+  "transaction_started_at": "2026-12-23T20:58:04.873871",
   "responses": [],
   "changes": {
     "category_search_data": {
@@ -35,18 +35,18 @@
         {
           "before": {
             "locale": "en",
-            "post_id": 45,
+            "post_id": 46,
             "version": 5,
-            "raw_data": "This topic is deleted and must not appear anywhere.",
-            "search_data": "'anywher':14 'appear':13 'delet':3A,9 'fixtur':2A 'general':5B 'must':11 'pariti':1A 'topic':4A,7",
+            "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
+            "search_data": "'archiv':5A,10 'count':20,24 'first':13 'fixtur':2A 'general':6B 'got':15 'guid':8C 'howto':7C 'like':3A,17,19,23 'op':22 'pariti':1A 'post':14 'topic':11 'whose':12",
             "private_message": false
           },
           "after": {
             "locale": "en",
-            "post_id": 45,
-            "version": 0,
-            "raw_data": "This topic is deleted and must not appear anywhere.",
-            "search_data": "'anywher':14 'appear':13 'delet':3A,9 'fixtur':2A 'general':5B 'must':11 'pariti':1A 'topic':4A,7",
+            "post_id": 46,
+            "version": 5,
+            "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
+            "search_data": "'archiv':5A,11 'count':21,25 'first':14 'fixtur':2A 'general':6B 'got':16 'guid':9C 'howto':8C 'like':3A,18,20,24 'op':23 'pariti':1A 'post':15 'renam':7B 'topic':12 'whose':13",
             "private_message": false
           }
         },
@@ -65,6 +65,42 @@
             "version": 5,
             "raw_data": "Create topics here that don't fit into any other existing category.",
             "search_data": "'categori':4A,18 'creat':7 'exist':17 'fit':13 'general':3A,5B 'renam':6B 'topic':8",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 52,
+            "version": 5,
+            "raw_data": "Reply from user0 mentioning @user1 so a mention notification exists.",
+            "search_data": "'exist':17 'fixtur':2A 'general':6B 'guid':7C 'mention':11,15 'notif':16 'pariti':1A 'poster':5A 'repli':3A,8 'user0':10 'user1':12",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 52,
+            "version": 5,
+            "raw_data": "Reply from user0 mentioning @user1 so a mention notification exists.",
+            "search_data": "'exist':18 'fixtur':2A 'general':6B 'guid':8C 'mention':12,16 'notif':17 'pariti':1A 'poster':5A 'renam':7B 'repli':3A,9 'user0':11 'user1':13",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 45,
+            "version": 5,
+            "raw_data": "This topic is deleted and must not appear anywhere.",
+            "search_data": "'anywher':14 'appear':13 'delet':3A,9 'fixtur':2A 'general':5B 'must':11 'pariti':1A 'topic':4A,7",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 45,
+            "version": 0,
+            "raw_data": "This topic is deleted and must not appear anywhere.",
+            "search_data": "'anywher':14 'appear':13 'delet':3A,9 'fixtur':2A 'general':5B 'must':11 'pariti':1A 'topic':4A,7",
             "private_message": false
           }
         },
@@ -175,42 +211,6 @@
             "search_data": "'anonym':18 'appear':14 'fixtur':2A 'general':5B 'latest':16 'must':12 'pariti':1A 'renam':6B 'topic':4A,8 'unlist':3A,10 'user':19",
             "private_message": false
           }
-        },
-        {
-          "before": {
-            "locale": "en",
-            "post_id": 46,
-            "version": 5,
-            "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
-            "search_data": "'archiv':5A,10 'count':20,24 'first':13 'fixtur':2A 'general':6B 'got':15 'guid':8C 'howto':7C 'like':3A,17,19,23 'op':22 'pariti':1A 'post':14 'topic':11 'whose':12",
-            "private_message": false
-          },
-          "after": {
-            "locale": "en",
-            "post_id": 46,
-            "version": 5,
-            "raw_data": "An archived topic whose first post got a like, for like_count and op_like_count.",
-            "search_data": "'archiv':5A,11 'count':21,25 'first':14 'fixtur':2A 'general':6B 'got':16 'guid':9C 'howto':8C 'like':3A,18,20,24 'op':23 'pariti':1A 'post':15 'renam':7B 'topic':12 'whose':13",
-            "private_message": false
-          }
-        },
-        {
-          "before": {
-            "locale": "en",
-            "post_id": 52,
-            "version": 5,
-            "raw_data": "Reply from user0 mentioning @user1 so a mention notification exists.",
-            "search_data": "'exist':17 'fixtur':2A 'general':6B 'guid':7C 'mention':11,15 'notif':16 'pariti':1A 'poster':5A 'repli':3A,8 'user0':10 'user1':12",
-            "private_message": false
-          },
-          "after": {
-            "locale": "en",
-            "post_id": 52,
-            "version": 5,
-            "raw_data": "Reply from user0 mentioning @user1 so a mention notification exists.",
-            "search_data": "'exist':18 'fixtur':2A 'general':6B 'guid':8C 'mention':12,16 'notif':17 'pariti':1A 'poster':5A 'renam':7B 'repli':3A,9 'user0':11 'user1':13",
-            "private_message": false
-          }
         }
       ]
     }
@@ -230,7 +230,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "1eeffbee1400f987203be5e83b788f8ac034bb705274d3dcb3d3d151b4cb918e",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

@@ -7,8 +7,8 @@
       "path": "/admin/users/-1.json"
     }
   ],
-  "started_at": "2026-12-16T16:13:48.473019",
-  "transaction_started_at": "2026-12-16T16:13:47.585059",
+  "started_at": "2026-12-23T18:00:00.093773",
+  "transaction_started_at": "2026-12-23T17:59:59.154777",
   "responses": [
     {
       "status": 200,
@@ -25,7 +25,7 @@
         "created_at": "2026-11-03T05:07:10.272Z",
         "last_seen_age": null,
         "last_emailed_age": null,
-        "created_at_age": 3755198.215615144,
+        "created_at_age": 4366369.833015282,
         "trust_level": 4,
         "manual_locked_trust_level": null,
         "title": null,
@@ -67,7 +67,7 @@
           "silenced": 0,
           "suspended": 0
         },
-        "next_penalty": "2026-12-17T16:13:48.552Z",
+        "next_penalty": "2026-12-24T18:00:00.160Z",
         "primary_group_id": null,
         "badge_count": 0,
         "warnings_received_count": 0,
@@ -159,6 +159,14 @@
             "name": "enable_category_hashtag_cards",
             "humanized_name": "Enable category hashtag cards",
             "description": "Shows a floating category card when a category hashtag is hovered if the user has permission to view that category.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_command_center",
+            "humanized_name": "Enable command center",
+            "description": "Enable the Command Center keyboard shortcut (Cmd+K / Ctrl+K) to jump to routes, run contextual actions, and search Discourse.",
             "enabled": false,
             "specific_groups": [],
             "reason": "enabled_for_no_one"
@@ -268,14 +276,6 @@
             "reason": "enabled_for_everyone"
           },
           {
-            "name": "enable_simplified_category_creation",
-            "humanized_name": "Enable simplified category creation",
-            "description": "Enables a simplified category creation flow with fewer options and a cleaner interface.",
-            "enabled": true,
-            "specific_groups": [],
-            "reason": "enabled_for_everyone"
-          },
-          {
             "name": "enable_unified_new",
             "humanized_name": "Enable unified new",
             "description": "Replace the separate New and Unread lists with a single unified New list that makes it easier for members to distinguish between new topics and topics with new replies. When enabled, the /new route shows a combined view with subtabs for Topics (new topics) and Replies (tracked topics with new replies), and the unread option is removed from the top menu.",
@@ -372,14 +372,6 @@
             "enabled": true,
             "specific_groups": [],
             "reason": "enabled_for_everyone"
-          },
-          {
-            "name": "sidebar_user_navigation",
-            "humanized_name": "Sidebar user navigation",
-            "description": "Moves the navigation for user pages — profile, activity, notifications, messages, invites and preferences — out of the horizontal tab bars and into a dedicated sidebar panel, the way the admin area works. On mobile the panel is served from the hamburger menu.",
-            "enabled": false,
-            "specific_groups": [],
-            "reason": "enabled_for_no_one"
           },
           {
             "name": "update_pending_users_reminder_default",
@@ -702,29 +694,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "oSGDiywUeu0bbXIl9eTDidtd01A=",
-            "created_at": "2026-12-16T16:13:47.931078",
-            "rotated_at": "2026-12-16T16:13:47.930135",
-            "updated_at": "2026-12-16T16:13:47.931078",
+            "auth_token": "Xy61N3hVdbi6S+sRbreffyAM1VY=",
+            "created_at": "2026-12-23T17:59:59.520746",
+            "rotated_at": "2026-12-23T17:59:59.520126",
+            "updated_at": "2026-12-23T17:59:59.520746",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "oSGDiywUeu0bbXIl9eTDidtd01A=",
+            "prev_auth_token": "Xy61N3hVdbi6S+sRbreffyAM1VY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:13:48.480602",
+            "seen_at": "2026-12-23T18:00:00.100745",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "oSGDiywUeu0bbXIl9eTDidtd01A=",
-            "created_at": "2026-12-16T16:13:47.931078",
-            "rotated_at": "2026-12-16T16:13:47.930135",
-            "updated_at": "2026-12-16T16:13:47.931078",
+            "auth_token": "Xy61N3hVdbi6S+sRbreffyAM1VY=",
+            "created_at": "2026-12-23T17:59:59.520746",
+            "rotated_at": "2026-12-23T17:59:59.520126",
+            "updated_at": "2026-12-23T17:59:59.520746",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "oSGDiywUeu0bbXIl9eTDidtd01A=",
+            "prev_auth_token": "Xy61N3hVdbi6S+sRbreffyAM1VY=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -737,7 +729,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "7ba82a1a84f197e2b776899578f178e2f6e7f26265cde6216b628f91cac14bd5",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T16:28:12.039455",
-  "transaction_started_at": "2026-12-16T16:28:11.120134",
+  "started_at": "2026-12-23T18:29:22.486068",
+  "transaction_started_at": "2026-12-23T18:29:21.269901",
   "responses": [
     {
       "status": 200,
@@ -28,8 +28,8 @@
           "id": 2,
           "type": "Chat::UserMention",
           "target_id": 2,
-          "created_at": "2026-12-16T16:28:11.120134",
-          "updated_at": "2026-12-16T16:28:11.120134",
+          "created_at": "2026-12-23T18:29:21.269901",
+          "updated_at": "2026-12-23T18:29:21.269901",
           "chat_message_id": 7
         }
       ],
@@ -63,9 +63,9 @@
             "user_id": 3,
             "streaming": false,
             "thread_id": null,
-            "created_at": "2026-12-16T16:28:06.120134",
+            "created_at": "2026-12-23T18:29:16.269901",
             "deleted_at": null,
-            "updated_at": "2026-12-16T16:28:06.120134",
+            "updated_at": "2026-12-23T18:29:16.269901",
             "broadcasted": false,
             "deleted_by_id": null,
             "cooked_version": 1,
@@ -83,9 +83,9 @@
             "user_id": 3,
             "streaming": false,
             "thread_id": null,
-            "created_at": "2026-12-16T16:28:06.120134",
+            "created_at": "2026-12-23T18:29:16.269901",
             "deleted_at": null,
-            "updated_at": "2026-12-16T16:28:12.116783",
+            "updated_at": "2026-12-23T18:29:22.561719",
             "broadcasted": false,
             "deleted_by_id": null,
             "cooked_version": 2,
@@ -107,29 +107,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "gx7k3jtUhnM10GkdfajaFle6pXI=",
-            "created_at": "2026-12-16T16:28:11.486767",
-            "rotated_at": "2026-12-16T16:28:11.485828",
-            "updated_at": "2026-12-16T16:28:11.486767",
+            "auth_token": "Ga/Zfpkjr3dALLp8ehIub8C6fNU=",
+            "created_at": "2026-12-23T18:29:21.793678",
+            "rotated_at": "2026-12-23T18:29:21.792525",
+            "updated_at": "2026-12-23T18:29:21.793678",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "gx7k3jtUhnM10GkdfajaFle6pXI=",
+            "prev_auth_token": "Ga/Zfpkjr3dALLp8ehIub8C6fNU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:28:12.048527",
+            "seen_at": "2026-12-23T18:29:22.496735",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "gx7k3jtUhnM10GkdfajaFle6pXI=",
-            "created_at": "2026-12-16T16:28:11.486767",
-            "rotated_at": "2026-12-16T16:28:11.485828",
-            "updated_at": "2026-12-16T16:28:11.486767",
+            "auth_token": "Ga/Zfpkjr3dALLp8ehIub8C6fNU=",
+            "created_at": "2026-12-23T18:29:21.793678",
+            "rotated_at": "2026-12-23T18:29:21.792525",
+            "updated_at": "2026-12-23T18:29:21.793678",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "gx7k3jtUhnM10GkdfajaFle6pXI=",
+            "prev_auth_token": "Ga/Zfpkjr3dALLp8ehIub8C6fNU=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -143,7 +143,7 @@
       "Jobs::Chat::ProcessMessage",
       {
         "chat_message_id": 7,
-        "edit_timestamp": "2026-12-16T16:28:12.118406Z"
+        "edit_timestamp": "2026-12-23T18:29:22.562962Z"
       }
     ]
   ],
@@ -181,13 +181,13 @@
           "global_mentions": []
         },
         "already_notified_user_ids": [],
-        "timestamp": "2026-12-16T16:28:12.118406Z"
+        "timestamp": "2026-12-23T18:29:22.562962Z"
       }
     ]
   ],
   "recorded_from": {
     "case": "e208a24dfcdcf5c014f10fa3068586bc3637006499f23cd1a3e4556c25a62ab4",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

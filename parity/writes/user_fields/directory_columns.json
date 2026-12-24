@@ -64,8 +64,8 @@
       "path": "/edit-directory-columns.json"
     }
   ],
-  "started_at": "2026-12-16T18:31:50.839091",
-  "transaction_started_at": "2026-12-16T18:31:49.922488",
+  "started_at": "2026-12-23T22:05:25.372012",
+  "transaction_started_at": "2026-12-23T22:05:24.479993",
   "responses": [
     {
       "status": 200,
@@ -596,7 +596,7 @@
           "type": 1,
           "enabled": false,
           "position": 11,
-          "created_at": "2026-12-16T18:31:49.922488",
+          "created_at": "2026-12-23T22:05:24.479993",
           "user_field_id": 1,
           "automatic_position": null
         },
@@ -607,7 +607,7 @@
           "type": 1,
           "enabled": true,
           "position": 2,
-          "created_at": "2026-12-16T18:31:49.922488",
+          "created_at": "2026-12-23T22:05:24.479993",
           "user_field_id": 2,
           "automatic_position": null
         }
@@ -674,29 +674,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "nA6yi/mcSP3+yrK0dvI8b40ycy4=",
-            "created_at": "2026-12-16T18:31:50.351474",
-            "rotated_at": "2026-12-16T18:31:50.350346",
-            "updated_at": "2026-12-16T18:31:50.351474",
+            "auth_token": "BXIog1dN3i4USmsJCowE0h0KiA0=",
+            "created_at": "2026-12-23T22:05:24.906329",
+            "rotated_at": "2026-12-23T22:05:24.905765",
+            "updated_at": "2026-12-23T22:05:24.906329",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "nA6yi/mcSP3+yrK0dvI8b40ycy4=",
+            "prev_auth_token": "BXIog1dN3i4USmsJCowE0h0KiA0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:31:50.846484",
+            "seen_at": "2026-12-23T22:05:25.380557",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "nA6yi/mcSP3+yrK0dvI8b40ycy4=",
-            "created_at": "2026-12-16T18:31:50.351474",
-            "rotated_at": "2026-12-16T18:31:50.350346",
-            "updated_at": "2026-12-16T18:31:50.351474",
+            "auth_token": "BXIog1dN3i4USmsJCowE0h0KiA0=",
+            "created_at": "2026-12-23T22:05:24.906329",
+            "rotated_at": "2026-12-23T22:05:24.905765",
+            "updated_at": "2026-12-23T22:05:24.906329",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "nA6yi/mcSP3+yrK0dvI8b40ycy4=",
+            "prev_auth_token": "BXIog1dN3i4USmsJCowE0h0KiA0=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -707,7 +707,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 23,
           "context": null,
@@ -717,10 +717,10 @@
           "topic_id": null,
           "new_value": "{\"name\":\"likes_received\",\"enabled\":\"true\"}{\"name\":\"likes_given\",\"position\":\"2\"}{\"name\":\"\",\"enabled\":\"false\",\"position\":\"10\"}",
           "admin_only": true,
-          "created_at": "2026-12-16T18:31:50.914551",
+          "created_at": "2026-12-23T22:05:25.425707",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T18:31:50.914551",
+          "updated_at": "2026-12-23T22:05:25.425707",
           "category_id": null,
           "custom_type": "update_directory_columns",
           "reviewable_id": null,
@@ -736,7 +736,7 @@
   "jobs": [],
   "next_ids": {
     "directory_columns": 36,
-    "user_histories": 67
+    "user_histories": 66
   },
   "setup": [
     "INSERT INTO user_fields (id, name, description, field_type_enum, editable, show_on_profile, show_on_user_card, searchable, position, requirement, created_at, updated_at) VALUES (1, 'Color', 'Your color', 0, true, true, false, false, 1, 0, now(), now()), (2, 'Langs', 'Languages', 3, true, false, true, true, 2, 0, now(), now()), (3, 'Secret', 'Staff only', 0, true, false, false, false, 3, 0, now(), now())",
@@ -745,7 +745,7 @@
   ],
   "recorded_from": {
     "case": "ad13c433d5a7d24c9c40f9c422c1d17756a5ad85c915d36dbf35e654c226ddbb",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

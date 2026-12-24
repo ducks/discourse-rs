@@ -26,8 +26,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T22:39:26.64941",
-  "transaction_started_at": "2026-12-16T22:39:25.696424",
+  "started_at": "2026-12-23T18:25:12.153588",
+  "transaction_started_at": "2026-12-23T18:25:11.336666",
   "responses": [
     {
       "status": 200,
@@ -69,11 +69,6 @@
           "minimum_required_tags": 0,
           "navigate_to_first_post_after_read": false,
           "custom_fields": {
-            "enable_accepted_answers": "true",
-            "solved_topics_auto_close_hours": "48",
-            "notify_on_staff_accept_solved": "true",
-            "empty_box_on_unsolved": "true",
-            "enable_shared_issues": "true",
             "note": "kept"
           },
           "allow_global_tags": false,
@@ -101,6 +96,8 @@
               "svg_icon": "circle-question",
               "available": true,
               "visible": true,
+              "required_plugin": "Solved",
+              "can_enable_plugin": true,
               "configuration_schema": {
                 "general_category_settings": [
                   {
@@ -169,28 +166,15 @@
                     "show_on_edit": true
                   }
                 ],
-                "category_settings": [],
-                "category_custom_fields": [
-                  {
-                    "key": "enable_accepted_answers",
-                    "default": true,
-                    "type": "bool",
-                    "subtype": null,
-                    "label": "Allow topic owner and staff to mark a reply as the solution",
-                    "description": null,
-                    "choices": null,
-                    "required": true,
-                    "show_on_create": false,
-                    "show_on_edit": false
-                  },
+                "category_settings": [
                   {
                     "key": "solved_topics_auto_close_hours",
                     "default": 48,
                     "type": "integer",
-                    "subtype": "duration",
                     "label": "Auto close solved topics",
-                    "description": "Automatically close solved topics after this duration from the last reply. Set to 0 to disable.",
+                    "subtype": "duration",
                     "choices": null,
+                    "description": "Automatically close solved topics after this duration from the last reply. Set to 0 to disable.",
                     "required": null,
                     "show_on_create": true,
                     "show_on_edit": true
@@ -199,10 +183,10 @@
                     "key": "notify_on_staff_accept_solved",
                     "default": true,
                     "type": "bool",
-                    "subtype": null,
                     "label": "Notify topic creator when staff marks a solution",
-                    "description": null,
+                    "subtype": null,
                     "choices": null,
+                    "description": null,
                     "required": null,
                     "show_on_create": true,
                     "show_on_edit": true
@@ -211,27 +195,28 @@
                     "key": "empty_box_on_unsolved",
                     "default": true,
                     "type": "bool",
-                    "subtype": null,
                     "label": "Display unsolved topic state in the topic list for supported themes",
-                    "description": null,
+                    "subtype": null,
                     "choices": null,
+                    "description": null,
                     "required": null,
                     "show_on_create": true,
                     "show_on_edit": true
                   },
                   {
-                    "key": "enable_shared_issues",
+                    "key": "shared_issues_enabled",
                     "default": true,
                     "type": "bool",
-                    "subtype": null,
                     "label": "Enable shared issues",
-                    "description": "Adds a button to unsolved topics in this category that members can use to signal they're experiencing the same issue and opt in to notifications about the solution.",
+                    "subtype": null,
                     "choices": null,
+                    "description": "Adds a button to unsolved topics in this category that members can use to signal they're experiencing the same issue and opt in to notifications about the solution.",
                     "required": null,
                     "show_on_create": true,
                     "show_on_edit": true
                   }
                 ],
+                "category_custom_fields": [],
                 "site_texts": [
                   {
                     "key": "js.solved.shared_issue.label",
@@ -241,12 +226,10 @@
                     "current": "Me too",
                     "show_on_create": true,
                     "show_on_edit": true,
-                    "depends_on": "enable_shared_issues"
+                    "depends_on": "shared_issues_enabled"
                   }
                 ]
-              },
-              "required_plugin": "Solved",
-              "can_enable_plugin": true
+              }
             }
           },
           "locale": null,
@@ -329,7 +312,12 @@
           "topic_posting_review_group_ids": [],
           "reply_posting_review_group_ids": [],
           "default_slow_mode_seconds": null,
-          "category_type_settings": {},
+          "category_type_settings": {
+            "solved_topics_auto_close_hours": 48,
+            "notify_on_staff_accept_solved": true,
+            "empty_box_on_unsolved": true,
+            "shared_issues_enabled": true
+          },
           "available_category_types": [
             {
               "id": "discussion",
@@ -351,6 +339,8 @@
               "svg_icon": "calendar-days",
               "available": true,
               "visible": true,
+              "required_plugin": "Events",
+              "can_enable_plugin": true,
               "configuration_schema": {
                 "general_category_settings": [
                   {
@@ -495,9 +485,7 @@
                 ],
                 "category_custom_fields": [],
                 "site_texts": []
-              },
-              "required_plugin": "Events",
-              "can_enable_plugin": true
+              }
             },
             {
               "id": "support",
@@ -508,6 +496,8 @@
               "svg_icon": "circle-question",
               "available": true,
               "visible": true,
+              "required_plugin": "Solved",
+              "can_enable_plugin": true,
               "configuration_schema": {
                 "general_category_settings": [
                   {
@@ -576,28 +566,15 @@
                     "show_on_edit": true
                   }
                 ],
-                "category_settings": [],
-                "category_custom_fields": [
-                  {
-                    "key": "enable_accepted_answers",
-                    "default": true,
-                    "type": "bool",
-                    "subtype": null,
-                    "label": "Allow topic owner and staff to mark a reply as the solution",
-                    "description": null,
-                    "choices": null,
-                    "required": true,
-                    "show_on_create": false,
-                    "show_on_edit": false
-                  },
+                "category_settings": [
                   {
                     "key": "solved_topics_auto_close_hours",
                     "default": 48,
                     "type": "integer",
-                    "subtype": "duration",
                     "label": "Auto close solved topics",
-                    "description": "Automatically close solved topics after this duration from the last reply. Set to 0 to disable.",
+                    "subtype": "duration",
                     "choices": null,
+                    "description": "Automatically close solved topics after this duration from the last reply. Set to 0 to disable.",
                     "required": null,
                     "show_on_create": true,
                     "show_on_edit": true
@@ -606,10 +583,10 @@
                     "key": "notify_on_staff_accept_solved",
                     "default": true,
                     "type": "bool",
-                    "subtype": null,
                     "label": "Notify topic creator when staff marks a solution",
-                    "description": null,
+                    "subtype": null,
                     "choices": null,
+                    "description": null,
                     "required": null,
                     "show_on_create": true,
                     "show_on_edit": true
@@ -618,27 +595,28 @@
                     "key": "empty_box_on_unsolved",
                     "default": true,
                     "type": "bool",
-                    "subtype": null,
                     "label": "Display unsolved topic state in the topic list for supported themes",
-                    "description": null,
+                    "subtype": null,
                     "choices": null,
+                    "description": null,
                     "required": null,
                     "show_on_create": true,
                     "show_on_edit": true
                   },
                   {
-                    "key": "enable_shared_issues",
+                    "key": "shared_issues_enabled",
                     "default": true,
                     "type": "bool",
-                    "subtype": null,
                     "label": "Enable shared issues",
-                    "description": "Adds a button to unsolved topics in this category that members can use to signal they're experiencing the same issue and opt in to notifications about the solution.",
+                    "subtype": null,
                     "choices": null,
+                    "description": "Adds a button to unsolved topics in this category that members can use to signal they're experiencing the same issue and opt in to notifications about the solution.",
                     "required": null,
                     "show_on_create": true,
                     "show_on_edit": true
                   }
                 ],
+                "category_custom_fields": [],
                 "site_texts": [
                   {
                     "key": "js.solved.shared_issue.label",
@@ -648,12 +626,10 @@
                     "current": "Me too",
                     "show_on_create": true,
                     "show_on_edit": true,
-                    "depends_on": "enable_shared_issues"
+                    "depends_on": "shared_issues_enabled"
                   }
                 ]
-              },
-              "required_plugin": "Solved",
-              "can_enable_plugin": true
+              }
             },
             {
               "id": "ideas",
@@ -664,6 +640,8 @@
               "svg_icon": "lightbulb",
               "available": true,
               "visible": true,
+              "required_plugin": "Topic Voting",
+              "can_enable_plugin": true,
               "configuration_schema": {
                 "general_category_settings": [
                   {
@@ -825,9 +803,7 @@
                 "category_settings": [],
                 "category_custom_fields": [],
                 "site_texts": []
-              },
-              "required_plugin": "Topic Voting",
-              "can_enable_plugin": true
+              }
             },
             {
               "id": "documentation",
@@ -838,8 +814,22 @@
               "svg_icon": "book",
               "available": true,
               "visible": true,
+              "required_plugin": "Documentation",
+              "can_enable_plugin": true,
               "configuration_schema": {
-                "general_category_settings": [],
+                "general_category_settings": [
+                  {
+                    "key": "permissions",
+                    "default": {
+                      "0": 2,
+                      "3": 1
+                    },
+                    "type": "json",
+                    "required": null,
+                    "show_on_create": true,
+                    "show_on_edit": true
+                  }
+                ],
                 "site_settings": [],
                 "category_settings": [
                   {
@@ -882,12 +872,11 @@
                   }
                 ],
                 "site_texts": []
-              },
-              "required_plugin": "Documentation",
-              "can_enable_plugin": true
+              }
             }
           ],
           "has_chat_channels": false,
+          "enable_accepted_answers": true,
           "uploaded_logo": null,
           "uploaded_logo_dark": null,
           "uploaded_background": null,
@@ -945,12 +934,7 @@
           "minimum_required_tags": 0,
           "navigate_to_first_post_after_read": false,
           "custom_fields": {
-            "solved_topics_auto_close_hours": "48",
-            "notify_on_staff_accept_solved": "true",
-            "empty_box_on_unsolved": "true",
-            "enable_shared_issues": "true",
-            "note": "kept",
-            "enable_accepted_answers": "false"
+            "note": "kept"
           },
           "allow_global_tags": false,
           "read_only_banner": null,
@@ -1071,6 +1055,8 @@
               "svg_icon": "calendar-days",
               "available": true,
               "visible": true,
+              "required_plugin": "Events",
+              "can_enable_plugin": true,
               "configuration_schema": {
                 "general_category_settings": [
                   {
@@ -1215,9 +1201,7 @@
                 ],
                 "category_custom_fields": [],
                 "site_texts": []
-              },
-              "required_plugin": "Events",
-              "can_enable_plugin": true
+              }
             },
             {
               "id": "support",
@@ -1228,6 +1212,8 @@
               "svg_icon": "circle-question",
               "available": true,
               "visible": true,
+              "required_plugin": "Solved",
+              "can_enable_plugin": true,
               "configuration_schema": {
                 "general_category_settings": [
                   {
@@ -1296,28 +1282,15 @@
                     "show_on_edit": true
                   }
                 ],
-                "category_settings": [],
-                "category_custom_fields": [
-                  {
-                    "key": "enable_accepted_answers",
-                    "default": true,
-                    "type": "bool",
-                    "subtype": null,
-                    "label": "Allow topic owner and staff to mark a reply as the solution",
-                    "description": null,
-                    "choices": null,
-                    "required": true,
-                    "show_on_create": false,
-                    "show_on_edit": false
-                  },
+                "category_settings": [
                   {
                     "key": "solved_topics_auto_close_hours",
                     "default": 48,
                     "type": "integer",
-                    "subtype": "duration",
                     "label": "Auto close solved topics",
-                    "description": "Automatically close solved topics after this duration from the last reply. Set to 0 to disable.",
+                    "subtype": "duration",
                     "choices": null,
+                    "description": "Automatically close solved topics after this duration from the last reply. Set to 0 to disable.",
                     "required": null,
                     "show_on_create": true,
                     "show_on_edit": true
@@ -1326,10 +1299,10 @@
                     "key": "notify_on_staff_accept_solved",
                     "default": true,
                     "type": "bool",
-                    "subtype": null,
                     "label": "Notify topic creator when staff marks a solution",
-                    "description": null,
+                    "subtype": null,
                     "choices": null,
+                    "description": null,
                     "required": null,
                     "show_on_create": true,
                     "show_on_edit": true
@@ -1338,27 +1311,28 @@
                     "key": "empty_box_on_unsolved",
                     "default": true,
                     "type": "bool",
-                    "subtype": null,
                     "label": "Display unsolved topic state in the topic list for supported themes",
-                    "description": null,
+                    "subtype": null,
                     "choices": null,
+                    "description": null,
                     "required": null,
                     "show_on_create": true,
                     "show_on_edit": true
                   },
                   {
-                    "key": "enable_shared_issues",
+                    "key": "shared_issues_enabled",
                     "default": true,
                     "type": "bool",
-                    "subtype": null,
                     "label": "Enable shared issues",
-                    "description": "Adds a button to unsolved topics in this category that members can use to signal they're experiencing the same issue and opt in to notifications about the solution.",
+                    "subtype": null,
                     "choices": null,
+                    "description": "Adds a button to unsolved topics in this category that members can use to signal they're experiencing the same issue and opt in to notifications about the solution.",
                     "required": null,
                     "show_on_create": true,
                     "show_on_edit": true
                   }
                 ],
+                "category_custom_fields": [],
                 "site_texts": [
                   {
                     "key": "js.solved.shared_issue.label",
@@ -1368,12 +1342,10 @@
                     "current": "Me too",
                     "show_on_create": true,
                     "show_on_edit": true,
-                    "depends_on": "enable_shared_issues"
+                    "depends_on": "shared_issues_enabled"
                   }
                 ]
-              },
-              "required_plugin": "Solved",
-              "can_enable_plugin": true
+              }
             },
             {
               "id": "ideas",
@@ -1384,6 +1356,8 @@
               "svg_icon": "lightbulb",
               "available": true,
               "visible": true,
+              "required_plugin": "Topic Voting",
+              "can_enable_plugin": true,
               "configuration_schema": {
                 "general_category_settings": [
                   {
@@ -1545,9 +1519,7 @@
                 "category_settings": [],
                 "category_custom_fields": [],
                 "site_texts": []
-              },
-              "required_plugin": "Topic Voting",
-              "can_enable_plugin": true
+              }
             },
             {
               "id": "documentation",
@@ -1558,8 +1530,22 @@
               "svg_icon": "book",
               "available": true,
               "visible": true,
+              "required_plugin": "Documentation",
+              "can_enable_plugin": true,
               "configuration_schema": {
-                "general_category_settings": [],
+                "general_category_settings": [
+                  {
+                    "key": "permissions",
+                    "default": {
+                      "0": 2,
+                      "3": 1
+                    },
+                    "type": "json",
+                    "required": null,
+                    "show_on_create": true,
+                    "show_on_edit": true
+                  }
+                ],
                 "site_settings": [],
                 "category_settings": [
                   {
@@ -1602,12 +1588,11 @@
                   }
                 ],
                 "site_texts": []
-              },
-              "required_plugin": "Documentation",
-              "can_enable_plugin": true
+              }
             }
           ],
           "has_chat_channels": false,
+          "enable_accepted_answers": false,
           "uploaded_logo": null,
           "uploaded_logo_dark": null,
           "uploaded_background": null,
@@ -1630,52 +1615,29 @@
     "category_custom_fields": {
       "inserted": [
         {
-          "id": 4,
-          "name": "solved_topics_auto_close_hours",
-          "value": "48",
-          "created_at": "2026-12-16T22:39:26.75389",
-          "updated_at": "2026-12-16T22:39:26.75389",
-          "category_id": 2
-        },
-        {
-          "id": 5,
-          "name": "notify_on_staff_accept_solved",
-          "value": "true",
-          "created_at": "2026-12-16T22:39:26.755202",
-          "updated_at": "2026-12-16T22:39:26.755202",
-          "category_id": 2
-        },
-        {
-          "id": 6,
-          "name": "empty_box_on_unsolved",
-          "value": "true",
-          "created_at": "2026-12-16T22:39:26.757783",
-          "updated_at": "2026-12-16T22:39:26.757783",
-          "category_id": 2
-        },
-        {
-          "id": 7,
-          "name": "enable_shared_issues",
-          "value": "true",
-          "created_at": "2026-12-16T22:39:26.760123",
-          "updated_at": "2026-12-16T22:39:26.760123",
-          "category_id": 2
-        },
-        {
-          "id": 8,
+          "id": 3,
           "name": "note",
           "value": "kept",
-          "created_at": "2026-12-16T22:39:26.870271",
-          "updated_at": "2026-12-16T22:39:26.870271",
+          "created_at": "2026-12-23T18:25:12.223924",
+          "updated_at": "2026-12-23T18:25:12.223924",
           "category_id": 2
-        },
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "discourse_solved_category_settings": {
+      "inserted": [
         {
-          "id": 9,
-          "name": "enable_accepted_answers",
-          "value": "false",
-          "created_at": "2026-12-16T22:39:27.080806",
-          "updated_at": "2026-12-16T22:39:27.080806",
-          "category_id": 2
+          "id": 1,
+          "created_at": "2026-12-23T18:25:12.180319",
+          "updated_at": "2026-12-23T18:25:12.286131",
+          "category_id": 2,
+          "auto_close_hours": 48,
+          "empty_box_on_unsolved": true,
+          "shared_issues_enabled": true,
+          "enable_accepted_answers": false,
+          "notify_on_staff_accept_solved": true
         }
       ],
       "deleted": [],
@@ -1688,16 +1650,16 @@
           "name": "solved_enabled",
           "value": "t",
           "data_type": 5,
-          "created_at": "2026-12-16T22:39:26.706606",
-          "updated_at": "2026-12-16T22:39:26.706606"
+          "created_at": "2026-12-23T18:25:12.17202",
+          "updated_at": "2026-12-23T18:25:12.17202"
         },
         {
           "id": 40,
           "name": "show_filter_by_solved_status",
           "value": "t",
           "data_type": 5,
-          "created_at": "2026-12-16T22:39:26.732403",
-          "updated_at": "2026-12-16T22:39:26.732403"
+          "created_at": "2026-12-23T18:25:12.174968",
+          "updated_at": "2026-12-23T18:25:12.174968"
         }
       ],
       "deleted": [],
@@ -1709,33 +1671,33 @@
       "updated": [
         {
           "before": {
-            "id": 6,
+            "id": 1,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "qrDWi+ic7CC+RfGNYVCorqyuqSE=",
-            "created_at": "2026-12-16T22:39:26.086748",
-            "rotated_at": "2026-12-16T22:39:26.085969",
-            "updated_at": "2026-12-16T22:39:26.086748",
+            "auth_token": "gBK+kndEDj+gYyoeFtsChDTiboQ=",
+            "created_at": "2026-12-23T18:25:11.677875",
+            "rotated_at": "2026-12-23T18:25:11.677405",
+            "updated_at": "2026-12-23T18:25:11.677875",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "qrDWi+ic7CC+RfGNYVCorqyuqSE=",
+            "prev_auth_token": "gBK+kndEDj+gYyoeFtsChDTiboQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 6,
-            "seen_at": "2026-12-16T22:39:26.667297",
+            "id": 1,
+            "seen_at": "2026-12-23T18:25:12.161735",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "qrDWi+ic7CC+RfGNYVCorqyuqSE=",
-            "created_at": "2026-12-16T22:39:26.086748",
-            "rotated_at": "2026-12-16T22:39:26.085969",
-            "updated_at": "2026-12-16T22:39:26.086748",
+            "auth_token": "gBK+kndEDj+gYyoeFtsChDTiboQ=",
+            "created_at": "2026-12-23T18:25:11.677875",
+            "rotated_at": "2026-12-23T18:25:11.677405",
+            "updated_at": "2026-12-23T18:25:11.677875",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "qrDWi+ic7CC+RfGNYVCorqyuqSE=",
+            "prev_auth_token": "gBK+kndEDj+gYyoeFtsChDTiboQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1746,7 +1708,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 3,
           "context": null,
@@ -1756,10 +1718,10 @@
           "topic_id": null,
           "new_value": "true",
           "admin_only": true,
-          "created_at": "2026-12-16T22:39:26.739008",
+          "created_at": "2026-12-23T18:25:12.17654",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T22:39:26.739008",
+          "updated_at": "2026-12-23T18:25:12.17654",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -1768,7 +1730,7 @@
           "target_user_id": null
         },
         {
-          "id": 68,
+          "id": 67,
           "email": null,
           "action": 23,
           "context": null,
@@ -1778,10 +1740,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-16T22:39:26.779598",
+          "created_at": "2026-12-23T18:25:12.184538",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T22:39:26.779598",
+          "updated_at": "2026-12-23T18:25:12.184538",
           "category_id": 2,
           "custom_type": "configure_category_type",
           "reviewable_id": null,
@@ -1790,7 +1752,7 @@
           "target_user_id": null
         },
         {
-          "id": 69,
+          "id": 68,
           "email": null,
           "action": 26,
           "context": "/c/site-feedback/2",
@@ -1800,15 +1762,37 @@
           "topic_id": null,
           "new_value": "null",
           "admin_only": true,
-          "created_at": "2026-12-16T22:39:26.955707",
+          "created_at": "2026-12-23T18:25:12.239802",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T22:39:26.955707",
+          "updated_at": "2026-12-23T18:25:12.239802",
           "category_id": 2,
           "custom_type": null,
           "reviewable_id": null,
           "acting_user_id": 1,
           "previous_value": "{\"everyone\":1}",
+          "target_user_id": null
+        },
+        {
+          "id": 69,
+          "email": null,
+          "action": 26,
+          "context": "/c/site-feedback/2",
+          "details": null,
+          "post_id": null,
+          "subject": "custom_fields[enable_accepted_answers]",
+          "topic_id": null,
+          "new_value": "false",
+          "admin_only": true,
+          "created_at": "2026-12-23T18:25:12.241197",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-23T18:25:12.241197",
+          "category_id": 2,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
           "target_user_id": null
         },
         {
@@ -1822,10 +1806,10 @@
           "topic_id": null,
           "new_value": "kept",
           "admin_only": true,
-          "created_at": "2026-12-16T22:39:26.958513",
+          "created_at": "2026-12-23T18:25:12.24325",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T22:39:26.958513",
+          "updated_at": "2026-12-23T18:25:12.24325",
           "category_id": 2,
           "custom_type": null,
           "reviewable_id": null,
@@ -1844,10 +1828,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-16T22:39:27.115855",
+          "created_at": "2026-12-23T18:25:12.289481",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T22:39:27.115855",
+          "updated_at": "2026-12-23T18:25:12.289481",
           "category_id": 2,
           "custom_type": "unconfigure_category_type",
           "reviewable_id": null,
@@ -1866,10 +1850,10 @@
           "topic_id": null,
           "new_value": "null",
           "admin_only": true,
-          "created_at": "2026-12-16T22:39:27.157146",
+          "created_at": "2026-12-23T18:25:12.310866",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T22:39:27.157146",
+          "updated_at": "2026-12-23T18:25:12.310866",
           "category_id": 2,
           "custom_type": null,
           "reviewable_id": null,
@@ -1896,23 +1880,17 @@
         "category_id": 2,
         "force": false
       }
-    ],
-    [
-      "index_category_for_search",
-      {
-        "category_id": 2,
-        "force": false
-      }
     ]
   ],
   "next_ids": {
     "category_custom_fields": 3,
+    "discourse_solved_category_settings": 1,
     "site_settings": 39,
-    "user_histories": 67
+    "user_histories": 66
   },
   "recorded_from": {
     "case": "59ad38fdab1536735ccc3deefc83838a40cd72ca85d23dc8ab0c928c52780895",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

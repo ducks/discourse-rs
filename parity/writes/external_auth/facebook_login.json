@@ -19,14 +19,14 @@
       "path": "/auth/facebook/callback?code=good-code&state={{responses.2.headers.Location|state_param}}"
     }
   ],
-  "started_at": "2026-12-16T21:27:46.524996",
-  "transaction_started_at": "2026-12-16T21:27:45.884388",
+  "started_at": "2026-12-23T19:28:34.155294",
+  "transaction_started_at": "2026-12-23T19:28:33.297396",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to https://www.facebook.com/v24.0/dialog/oauth?client_id=123456&amp;display=popup&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&amp;response_type=code&amp;scope=email&amp;state=2c560c42fb6a5841a719011cd92c181da77a42b64d6978e5...",
+      "body": "Redirecting to https://www.facebook.com/v24.0/dialog/oauth?client_id=123456&amp;display=popup&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&amp;response_type=code&amp;scope=email&amp;state=ae2facb852d27777ad5c4331cfb86602683b6c78aed22749...",
       "headers": {
-        "Location": "/v24.0/dialog/oauth?client_id=123456&display=popup&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&response_type=code&scope=email&state=2c560c42fb6a5841a719011cd92c181da77a42b64d6978e5"
+        "Location": "/v24.0/dialog/oauth?client_id=123456&display=popup&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&response_type=code&scope=email&state=ae2facb852d27777ad5c4331cfb86602683b6c78aed22749"
       }
     },
     {
@@ -38,9 +38,9 @@
     },
     {
       "status": 302,
-      "body": "Redirecting to https://www.facebook.com/v24.0/dialog/oauth?client_id=123456&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&amp;response_type=code&amp;scope=email&amp;state=74d85f98a1cdfdaf71c0fb2054451f43be1476bade7df566...",
+      "body": "Redirecting to https://www.facebook.com/v24.0/dialog/oauth?client_id=123456&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&amp;response_type=code&amp;scope=email&amp;state=8c097c56e3b97a75bd74604462c1b0c20685a7c45bdf0582...",
       "headers": {
-        "Location": "/v24.0/dialog/oauth?client_id=123456&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&response_type=code&scope=email&state=74d85f98a1cdfdaf71c0fb2054451f43be1476bade7df566"
+        "Location": "/v24.0/dialog/oauth?client_id=123456&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Ffacebook%2Fcallback&response_type=code&scope=email&state=8c097c56e3b97a75bd74604462c1b0c20685a7c45bdf0582"
       }
     },
     {
@@ -85,7 +85,7 @@
   ],
   "recorded_from": {
     "case": "3a916847667d6b3a8c4d845176836dfced0986a78dc3a101f9e596db0a78307c",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

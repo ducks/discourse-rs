@@ -910,7 +910,7 @@
       "catalog_key": "discourse_ai.tools.catalog_names.generate_appearance_change",
       "catalog_default": "Generate Appearance Change",
       "options": [],
-      "deferable": false
+      "deferable": true
     },
     {
       "id": "GetCategory",
@@ -935,6 +935,232 @@
       "deferable": true
     },
     {
+      "id": "GetCurrentUser",
+      "class": "DiscourseAi::Agents::Tools::GetCurrentUser",
+      "name": "discourse_current_user_get",
+      "signature": {
+        "name": "discourse_current_user_get",
+        "description": "Returns the person you are helping: their user ID, username, name, trust level and whether they are an admin or moderator."
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_current_user_get",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_current_user",
+      "catalog_default": "Discourse Current User Get",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "GetDraft",
+      "class": "DiscourseAi::Agents::Tools::GetDraft",
+      "name": "discourse_get_draft",
+      "signature": {
+        "name": "discourse_get_draft",
+        "description": "Reads one of the requester's own saved drafts by its draft key, such as new_topic or topic_123, with its title, text, category, tags and action. Drafts of private messages are not available.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "draft_key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "sequence": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "draft_key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_draft",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_draft",
+      "catalog_default": "Discourse Get Draft",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "GetGroup",
+      "class": "DiscourseAi::Agents::Tools::GetGroup",
+      "name": "discourse_get_group",
+      "signature": {
+        "name": "discourse_get_group",
+        "description": "Reads one group by ID or name: its title, description, member count and membership settings.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_group",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_group",
+      "catalog_default": "Discourse Get Group",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
+      "id": "GetPostReplies",
+      "class": "DiscourseAi::Agents::Tools::GetPostReplies",
+      "name": "discourse_get_post_replies",
+      "signature": {
+        "name": "discourse_get_post_replies",
+        "description": "Follows the replies around one post. reply_ids lists the IDs of every reply below it, direct_replies returns up to 20 posts that reply to it, with an excerpt of each, and reply_history returns the posts it replies to. Use read_post for a post's full text.",
+        "parameters": [
+          {
+            "name": "post_id",
+            "type": "integer",
+            "description": "ID of the post",
+            "required": true
+          },
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "reply_ids lists the IDs of all replies below the post. direct_replies returns up to 20 posts that reply to it. reply_history returns the posts it replies to (default reply_ids)",
+            "enum": [
+              "reply_ids",
+              "direct_replies",
+              "reply_history"
+            ],
+            "required": false
+          },
+          {
+            "name": "after_post_number",
+            "type": "integer",
+            "description": "For direct_replies, only return replies after this post number, to read the next page",
+            "required": false
+          }
+        ]
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_post_replies",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_post_replies",
+      "catalog_default": "Discourse Get Post Replies",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
+      "id": "GetPostRevision",
+      "class": "DiscourseAi::Agents::Tools::GetPostRevision",
+      "name": "discourse_get_post_revision",
+      "signature": {
+        "name": "discourse_get_post_revision",
+        "description": "Reads one revision of a post by post ID, showing what changed. revision is the revision number, or latest. Posts in private messages are not available.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "post_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "oneOf": [
+                {
+                  "const": "latest"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 2
+                }
+              ],
+              "default": "latest"
+            }
+          },
+          "required": [
+            "post_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_post_revision",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_post_revision",
+      "catalog_default": "Discourse Get Post Revision",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "GetReviewQueueCount",
+      "class": "DiscourseAi::Agents::Tools::GetReviewQueueCount",
+      "name": "discourse_get_review_queue_count",
+      "signature": {
+        "name": "discourse_get_review_queue_count",
+        "description": "Counts the pending items in the review queue that the requester can review. Items about private messages are not counted."
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_review_queue_count",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_review_queue_count",
+      "catalog_default": "Discourse Get Review Queue Count",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "GetReviewable",
+      "class": "DiscourseAi::Agents::Tools::GetReviewable",
+      "name": "discourse_get_reviewable",
+      "signature": {
+        "name": "discourse_get_reviewable",
+        "description": "Reads one review queue item by ID: its target, scores, flags and the actions available to the requester. Set include_explanation for how the score was calculated. Items about private messages are not available.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "reviewable_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "include_explanation": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "reviewable_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_reviewable",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_reviewable",
+      "catalog_default": "Discourse Get Reviewable",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "GetSetupGuide",
+      "class": "DiscourseAi::Agents::Tools::GetSetupGuide",
+      "name": "discourse_get_setup_guide",
+      "signature": {
+        "name": "discourse_get_setup_guide",
+        "description": "Returns the guide for helping an administrator set up or reconfigure this community, with a snapshot of its settings, default theme, color palettes, categories and seeded topics, and the tools you can use. Call it before making setup changes and follow it. Administrators only."
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_setup_guide",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_setup_guide",
+      "catalog_default": "Discourse Get Setup Guide",
+      "options": [],
+      "deferable": true
+    },
+    {
       "id": "GetSourceVersion",
       "class": "DiscourseAi::Agents::Tools::GetSourceVersion",
       "name": "discourse_source_version",
@@ -945,6 +1171,228 @@
       "help_key": "discourse_ai.ai_bot.tool_help.discourse_source_version",
       "catalog_key": "discourse_ai.tools.catalog_names.get_source_version",
       "catalog_default": "Discourse Source Version",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "GetTagGroup",
+      "class": "DiscourseAi::Agents::Tools::GetTagGroup",
+      "name": "discourse_get_tag_group",
+      "signature": {
+        "name": "discourse_get_tag_group",
+        "description": "Reads one tag group by ID: its tags, parent tag, one-per-topic rule and group permissions. Staff only.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "tag_group_id": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "tag_group_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_tag_group",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_tag_group",
+      "catalog_default": "Discourse Get Tag Group",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "GetTheme",
+      "class": "DiscourseAi::Agents::Tools::GetTheme",
+      "name": "discourse_get_theme",
+      "signature": {
+        "name": "discourse_get_theme",
+        "description": "Reads one theme or theme component by ID, including its code fields, settings, translations, and the themes it is attached to. Administrators only.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "theme_id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "theme_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_theme",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_theme",
+      "catalog_default": "Discourse Get Theme",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "GetTopicViewStats",
+      "class": "DiscourseAi::Agents::Tools::GetTopicViewStats",
+      "name": "discourse_get_topic_view_stats",
+      "signature": {
+        "name": "discourse_get_topic_view_stats",
+        "description": "Gets up to 300 daily view counts for a topic, oldest first. Each count adds anonymous and logged-in views; it is not a count of unique viewers.",
+        "parameters": [
+          {
+            "name": "topic_id",
+            "type": "integer",
+            "description": "ID of the topic",
+            "required": true
+          },
+          {
+            "name": "from",
+            "type": "string",
+            "description": "First day to include, as YYYY-MM-DD (default 30 days ago)",
+            "required": false
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "description": "Last day to include, as YYYY-MM-DD (default today)",
+            "required": false
+          }
+        ]
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_topic_view_stats",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_topic_view_stats",
+      "catalog_default": "Discourse Get Topic View Stats",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
+      "id": "GetUser",
+      "class": "DiscourseAi::Agents::Tools::GetUser",
+      "name": "discourse_get_user",
+      "signature": {
+        "name": "discourse_get_user",
+        "description": "Reads a user's profile by username: name, trust level, join date, bio and whether they are staff.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "username": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          },
+          "required": [
+            "username"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_user",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_user",
+      "catalog_default": "Discourse Get User",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
+      "id": "GetUserModerationSummary",
+      "class": "DiscourseAi::Agents::Tools::GetUserModerationSummary",
+      "name": "discourse_get_user_moderation_summary",
+      "signature": {
+        "name": "discourse_get_user_moderation_summary",
+        "description": "Reads a user's moderation history by username: deleted and rejected posts, flags received and given, silencings, suspensions and warnings. Staff only.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "username": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          },
+          "required": [
+            "username"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_user_moderation_summary",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_user_moderation_summary",
+      "catalog_default": "Discourse Get User Moderation Summary",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "GetUserSummary",
+      "class": "DiscourseAi::Agents::Tools::GetUserSummary",
+      "name": "discourse_get_user_summary",
+      "signature": {
+        "name": "discourse_get_user_summary",
+        "description": "Reads a user's activity summary by username: likes, days visited, post counts, top topics, replies, links, categories and badges.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "username": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          },
+          "required": [
+            "username"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_user_summary",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_user_summary",
+      "catalog_default": "Discourse Get User Summary",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
+      "id": "GetWebhook",
+      "class": "DiscourseAi::Agents::Tools::GetWebhook",
+      "name": "discourse_get_webhook",
+      "signature": {
+        "name": "discourse_get_webhook",
+        "description": "Reads one webhook by ID: its destination origin, events, filters and last delivery status, never its secret. Administrators only.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "webhook_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "include_catalog": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "webhook_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_get_webhook",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_webhook",
+      "catalog_default": "Discourse Get Webhook",
       "options": [],
       "deferable": true
     },
@@ -1234,7 +1682,7 @@
       "catalog_key": "discourse_ai.tools.catalog_names.install_popular_theme",
       "catalog_default": "Install Popular Theme",
       "options": [],
-      "deferable": false
+      "deferable": true
     },
     {
       "id": "JavascriptEvaluator",
@@ -1242,7 +1690,7 @@
       "name": "javascript_evaluator",
       "signature": {
         "name": "javascript_evaluator",
-        "description": "Evaluates JavaScript code using MiniRacer",
+        "description": "Evaluates JavaScript code in a sandbox",
         "parameters": [
           {
             "name": "script",
@@ -1294,6 +1742,32 @@
       "deferable": true
     },
     {
+      "id": "ListBookmarks",
+      "class": "DiscourseAi::Agents::Tools::ListBookmarks",
+      "name": "discourse_bookmark_list",
+      "signature": {
+        "name": "discourse_bookmark_list",
+        "description": "Lists the requester's own bookmarks, newest first, with each bookmark's name, reminder time and the topic or post it points to. Bookmarks on private messages are not included.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_bookmark_list",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_bookmarks",
+      "catalog_default": "Discourse Bookmark List",
+      "options": [],
+      "deferable": true
+    },
+    {
       "id": "ListCategories",
       "class": "DiscourseAi::Agents::Tools::ListCategories",
       "name": "categories",
@@ -1304,6 +1778,353 @@
       "help_key": "discourse_ai.ai_bot.tool_help.categories",
       "catalog_key": "discourse_ai.tools.catalog_names.list_categories",
       "catalog_default": "Categories",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
+      "id": "ListDirectoryItems",
+      "class": "DiscourseAi::Agents::Tools::ListDirectoryItems",
+      "name": "discourse_list_directory_items",
+      "signature": {
+        "name": "discourse_list_directory_items",
+        "description": "Lists users from the user directory for a period, with their likes, posts, topics, days visited and other stats. Order by a stat, filter by group or name, and page from 0.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "period": {
+              "type": "string",
+              "enum": [
+                "daily",
+                "weekly",
+                "monthly",
+                "quarterly",
+                "yearly",
+                "all"
+              ]
+            },
+            "order": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]+$"
+            },
+            "ascending": {
+              "type": "boolean"
+            },
+            "group": {
+              "type": "string",
+              "minLength": 1
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10,
+              "default": 0
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 50
+            },
+            "name": {
+              "type": "string"
+            },
+            "username": {
+              "type": "string"
+            },
+            "exclude_groups": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "maxItems": 50
+            },
+            "exclude_usernames": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "maxItems": 100
+            }
+          },
+          "required": [
+            "period"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_directory_items",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_directory_items",
+      "catalog_default": "Discourse List Directory Items",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
+      "id": "ListGroupMembers",
+      "class": "DiscourseAi::Agents::Tools::ListGroupMembers",
+      "name": "discourse_list_group_members",
+      "signature": {
+        "name": "discourse_list_group_members",
+        "description": "Lists the members of a group by the group's name, with whether each is an owner and when they joined. Page with offset and limit.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "filter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "order": {
+              "type": "string",
+              "enum": [
+                "username",
+                "last_posted_at",
+                "last_seen_at",
+                "added_at"
+              ]
+            },
+            "ascending": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_group_members",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_group_members",
+      "catalog_default": "Discourse List Group Members",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
+      "id": "ListGroupMembershipRequests",
+      "class": "DiscourseAi::Agents::Tools::ListGroupMembershipRequests",
+      "name": "discourse_list_group_membership_requests",
+      "signature": {
+        "name": "discourse_list_group_membership_requests",
+        "description": "Lists the pending requests to join a group, by the group's name, with each requester's username and reason. Only people who can manage the group, such as its owners and admins, can see them. Page with offset and limit.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "filter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "ascending": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_group_membership_requests",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_group_membership_requests",
+      "catalog_default": "Discourse List Group Membership Requests",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "ListGroupPosts",
+      "class": "DiscourseAi::Agents::Tools::ListGroupPosts",
+      "name": "discourse_list_group_posts",
+      "signature": {
+        "name": "discourse_list_group_posts",
+        "description": "Lists recent posts by a group's members, newest first, with an excerpt of each. Pass meta.next_before_post_id as before_post_id to read the next page.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "before_post_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "before": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "category_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_group_posts",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_group_posts",
+      "catalog_default": "Discourse List Group Posts",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
+      "id": "ListGroups",
+      "class": "DiscourseAi::Agents::Tools::ListGroups",
+      "name": "discourse_list_groups",
+      "signature": {
+        "name": "discourse_list_groups",
+        "description": "Lists the site's groups with their names, member counts and how people can join. Filter by name, by a member's username or by type, and page from 0.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "order": {
+              "type": "string",
+              "enum": [
+                "name",
+                "user_count"
+              ]
+            },
+            "ascending": {
+              "type": "boolean"
+            },
+            "filter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "username": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "my",
+                "owner",
+                "public",
+                "close",
+                "automatic",
+                "non_automatic"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_groups",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_groups",
+      "catalog_default": "Discourse List Groups",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
+      "id": "ListLatestPosts",
+      "class": "DiscourseAi::Agents::Tools::ListLatestPosts",
+      "name": "discourse_list_latest_posts",
+      "signature": {
+        "name": "discourse_list_latest_posts",
+        "description": "Lists the site's 50 newest posts, newest first, with an excerpt of each. Pass meta.next_before_post_id as before_post_id to read the next page. Use read_post for a post's full text.",
+        "parameters": [
+          {
+            "name": "before_post_id",
+            "type": "integer",
+            "description": "Only list posts older than this post ID, to read the next page",
+            "required": false
+          },
+          {
+            "name": "replies_only",
+            "type": "boolean",
+            "description": "Leave out the first post of each topic",
+            "required": false
+          }
+        ]
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_latest_posts",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_latest_posts",
+      "catalog_default": "Discourse List Latest Posts",
       "options": [
         {
           "name": "read_private",
@@ -1342,6 +2163,78 @@
       "help_key": "discourse_ai.ai_bot.tool_help.list_mcp_activity",
       "catalog_key": "discourse_ai.tools.catalog_names.list_mcp_activity",
       "catalog_default": "List Mcp Activity",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "ListNotifications",
+      "class": "DiscourseAi::Agents::Tools::ListNotifications",
+      "name": "discourse_notification_list",
+      "signature": {
+        "name": "discourse_notification_list",
+        "description": "Lists the requester's own notifications, newest first, such as replies, mentions, likes and badges. Notifications about private messages and chat thread messages are not included.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_notification_list",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_notifications",
+      "catalog_default": "Discourse Notification List",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "ListReports",
+      "class": "DiscourseAi::Agents::Tools::ListReports",
+      "name": "discourse_list_reports",
+      "signature": {
+        "name": "discourse_list_reports",
+        "description": "Lists the site's admin reports the requester can open, with each report's type, title and description. Staff only."
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_reports",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_reports",
+      "catalog_default": "Discourse List Reports",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "ListReviewableTopics",
+      "class": "DiscourseAi::Agents::Tools::ListReviewableTopics",
+      "name": "discourse_list_reviewable_topics",
+      "signature": {
+        "name": "discourse_list_reviewable_topics",
+        "description": "Lists topics with pending review queue items at or above the review priority threshold, highest score first, with how many flags each has. Page with offset and limit. Private messages are not included.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_reviewable_topics",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_reviewable_topics",
+      "catalog_default": "Discourse List Reviewable Topics",
       "options": [],
       "deferable": true
     },
@@ -1392,6 +2285,37 @@
       "deferable": true
     },
     {
+      "id": "ListTagGroups",
+      "class": "DiscourseAi::Agents::Tools::ListTagGroups",
+      "name": "discourse_list_tag_groups",
+      "signature": {
+        "name": "discourse_list_tag_groups",
+        "description": "Lists tag groups with their tags, parent tag, one-per-topic rule and group permissions, ordered by name. Staff only.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_tag_groups",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_tag_groups",
+      "catalog_default": "Discourse List Tag Groups",
+      "options": [],
+      "deferable": true
+    },
+    {
       "id": "ListTags",
       "class": "DiscourseAi::Agents::Tools::ListTags",
       "name": "tags",
@@ -1402,6 +2326,69 @@
       "help_key": "discourse_ai.ai_bot.tool_help.tags",
       "catalog_key": "discourse_ai.tools.catalog_names.list_tags",
       "catalog_default": "Tags",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
+      "id": "ListThemes",
+      "class": "DiscourseAi::Agents::Tools::ListThemes",
+      "name": "discourse_list_themes",
+      "signature": {
+        "name": "discourse_list_themes",
+        "description": "Lists this site's themes and theme components by name, with whether each is enabled or the default. Use discourse_get_theme for one theme's code, settings and translations. Administrators only.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_themes",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_themes",
+      "catalog_default": "Discourse List Themes",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "ListTopics",
+      "class": "DiscourseAi::Agents::Tools::ListTopics",
+      "name": "discourse_topic_list",
+      "signature": {
+        "name": "discourse_topic_list",
+        "description": "Lists the site's latest topics as the Latest page shows them, pinned topics first, then the most recently active, with each topic's title, category, tags, post count and URL.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_topic_list",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_topics",
+      "catalog_default": "Discourse Topic List",
       "options": [
         {
           "name": "read_private",
@@ -1425,6 +2412,122 @@
       "catalog_key": "discourse_ai.tools.catalog_names.list_upcoming_changes",
       "catalog_default": "List Upcoming Changes",
       "options": [],
+      "deferable": true
+    },
+    {
+      "id": "ListUserActions",
+      "class": "DiscourseAi::Agents::Tools::ListUserActions",
+      "name": "discourse_list_user_actions",
+      "signature": {
+        "name": "discourse_list_user_actions",
+        "description": "Lists a user's activity by username, newest first: likes, topics, replies, mentions, quotes, edits and more. Filter with action_types and page with offset and limit. Private message activity is not included.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "username": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "acting_username": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "action_types": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "likes",
+                  "was_liked",
+                  "topics",
+                  "replies",
+                  "responses",
+                  "mentions",
+                  "quotes",
+                  "edits",
+                  "private_messages_sent",
+                  "private_messages_received",
+                  "solved",
+                  "assigned",
+                  "linked"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "username"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_user_actions",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_user_actions",
+      "catalog_default": "Discourse List User Actions",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
+      "id": "ListUserPosts",
+      "class": "DiscourseAi::Agents::Tools::ListUserPosts",
+      "name": "discourse_list_user_posts",
+      "signature": {
+        "name": "discourse_list_user_posts",
+        "description": "Lists a user's topics and replies by username, newest first. Pages start at 0; meta.has_more says whether another page exists.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "username": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          "required": [
+            "username"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_user_posts",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_user_posts",
+      "catalog_default": "Discourse List User Posts",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
       "deferable": true
     },
     {
@@ -1489,6 +2592,97 @@
       "help_key": "discourse_ai.ai_bot.tool_help.users",
       "catalog_key": "discourse_ai.tools.catalog_names.list_users",
       "catalog_default": "Users",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "ListWebhookDeliveries",
+      "class": "DiscourseAi::Agents::Tools::ListWebhookDeliveries",
+      "name": "discourse_list_webhook_events",
+      "signature": {
+        "name": "discourse_list_webhook_events",
+        "description": "Lists recent deliveries of one webhook, newest first, with their HTTP status and duration. Request and response bodies are not included. Administrators only.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "webhook_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "all",
+                "successful",
+                "failed"
+              ]
+            }
+          },
+          "required": [
+            "webhook_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_webhook_events",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_webhook_deliveries",
+      "catalog_default": "Discourse List Webhook Events",
+      "options": [],
+      "deferable": true
+    },
+    {
+      "id": "ListWebhooks",
+      "class": "DiscourseAi::Agents::Tools::ListWebhooks",
+      "name": "discourse_list_webhooks",
+      "signature": {
+        "name": "discourse_list_webhooks",
+        "description": "Lists this site's webhooks with their destination origin, events, filters and last delivery status, never their secrets. Set include_catalog to also get the event types. Administrators only.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "active": {
+              "type": "boolean"
+            },
+            "delivery_status": {
+              "type": "string",
+              "enum": [
+                "inactive",
+                "failed",
+                "successful",
+                "disabled"
+              ]
+            },
+            "include_catalog": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_list_webhooks",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_webhooks",
+      "catalog_default": "Discourse List Webhooks",
       "options": [],
       "deferable": true
     },
@@ -2256,6 +3450,53 @@
       "deferable": true
     },
     {
+      "id": "SearchTagGroups",
+      "class": "DiscourseAi::Agents::Tools::SearchTagGroups",
+      "name": "discourse_search_tag_groups",
+      "signature": {
+        "name": "discourse_search_tag_groups",
+        "description": "Finds tag groups by name, with the tags in each that the reader can see. q matches part of a name and supports SQL LIKE wildcards; names matches exact names. truncated means there may be more results.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string",
+              "maxLength": 250
+            },
+            "names": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_search_tag_groups",
+      "catalog_key": "discourse_ai.tools.catalog_names.search_tag_groups",
+      "catalog_default": "Discourse Search Tag Groups",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true
+    },
+    {
       "id": "SearchUploadedDocuments",
       "class": "DiscourseAi::Agents::Tools::SearchUploadedDocuments",
       "name": "search_uploaded_documents",
@@ -2340,7 +3581,7 @@
       "name": "set_slow_mode",
       "signature": {
         "name": "set_slow_mode",
-        "description": "Enables or disables slow mode on a topic. Slow mode limits how frequently users can post.",
+        "description": "Enables or disables slow mode on a topic. Slow mode limits how frequently users can post, and can optionally restrict replies to specific groups and display a Markdown notice.",
         "parameters": [
           {
             "name": "topic_id",
@@ -2358,6 +3599,17 @@
             "name": "duration_hours",
             "description": "Number of hours until slow mode automatically expires. Omit for no expiration.",
             "type": "integer"
+          },
+          {
+            "name": "allowed_groups",
+            "description": "Optional list of group names allowed to reply while slow mode is on (for example `trust_level_1` or a custom group name). Omit or pass an empty list to allow everyone who can normally post. Staff can always reply.",
+            "type": "array",
+            "item_type": "string"
+          },
+          {
+            "name": "notice",
+            "description": "Optional Markdown notice shown at the top of the topic explaining why slow mode is on.",
+            "type": "string"
           },
           {
             "name": "reason",
@@ -2676,7 +3928,7 @@
       "catalog_key": "discourse_ai.tools.catalog_names.tool_discovery",
       "catalog_default": "Tool Discovery",
       "options": [],
-      "deferable": false
+      "deferable": true
     },
     {
       "id": "UnlistTopic",
@@ -2771,7 +4023,7 @@
           "default": true
         }
       ],
-      "deferable": false
+      "deferable": true
     },
     {
       "id": "ViewImage",
@@ -4143,7 +5395,7 @@
       "name": "generate_data_explorer_query",
       "signature": {
         "name": "generate_data_explorer_query",
-        "description": "Generate and test a Data Explorer query draft without saving it. Use create_data_explorer_query with the returned draft token to request approval to save the exact draft. For revisions, describe the complete revised request.",
+        "description": "Generate and test a Data Explorer query without saving it. Returns its name, description and SQL. To save it, pass them unchanged to discourse_create_query. For revisions, describe the complete revised request.",
         "parameters": [
           {
             "name": "description",
@@ -4157,32 +5409,253 @@
       "catalog_key": "discourse_ai.tools.catalog_names.generate_query",
       "catalog_default": "Generate Data Explorer Query",
       "options": [],
-      "deferable": false,
+      "deferable": true,
       "plugin": "discourse-data-explorer",
       "via": "standalone"
     },
     {
       "id": "CreateQuery",
-      "class": "DiscourseDataExplorer::AdminAssistant::CreateQuery",
-      "name": "create_data_explorer_query",
+      "class": "DiscourseDataExplorer::AgentTools::CreateQuery",
+      "name": "discourse_create_query",
       "signature": {
-        "name": "create_data_explorer_query",
-        "description": "Request human approval to save an exact generated Data Explorer query draft. Never invent, alter, or reuse the draft token.",
-        "parameters": [
-          {
-            "name": "draft_token",
-            "type": "string",
-            "required": true,
-            "description": "The draft token returned by generate_data_explorer_query"
-          }
-        ]
+        "name": "discourse_create_query",
+        "description": "Saves a new Data Explorer query without running it. Saving needs a person's approval. Group access lets members run the query and read its results. Administrators only.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255,
+              "pattern": "\\S"
+            },
+            "sql": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100000,
+              "pattern": "\\S"
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 10000
+            },
+            "group_ids": {
+              "type": "array",
+              "maxItems": 100,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "required": [
+            "name",
+            "sql"
+          ],
+          "additionalProperties": false
+        }
       },
-      "help_key": "discourse_data_explorer.admin_assistant.create_summary",
+      "help_text": "Save a new Data Explorer query",
       "catalog_key": "discourse_ai.tools.catalog_names.create_query",
-      "catalog_default": "Create Data Explorer Query",
+      "catalog_default": "Discourse Create Query",
       "options": [],
       "deferable": true,
       "plugin": "discourse-data-explorer",
+      "via": "standalone"
+    },
+    {
+      "id": "GetQuery",
+      "class": "DiscourseDataExplorer::AgentTools::GetQuery",
+      "name": "discourse_get_query",
+      "signature": {
+        "name": "discourse_get_query",
+        "description": "Returns a saved Data Explorer query: its name, description, SQL, parameters and the groups that can run it. Administrators only.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_text": "Read a saved Data Explorer query",
+      "catalog_key": "discourse_ai.tools.catalog_names.get_query",
+      "catalog_default": "Discourse Get Query",
+      "options": [],
+      "deferable": true,
+      "plugin": "discourse-data-explorer",
+      "via": "standalone"
+    },
+    {
+      "id": "RunQuery",
+      "class": "DiscourseDataExplorer::AgentTools::RunQuery",
+      "name": "discourse_run_query",
+      "signature": {
+        "name": "discourse_run_query",
+        "description": "Runs a saved Data Explorer query and returns up to 100 rows. Pass query parameters in params, keyed by each parameter's identifier.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "params": {
+              "type": "object"
+            },
+            "limit": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                },
+                {
+                  "const": "ALL"
+                }
+              ]
+            },
+            "explain": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_text": "Run a saved Data Explorer query",
+      "catalog_key": "discourse_ai.tools.catalog_names.run_query",
+      "catalog_default": "Discourse Run Query",
+      "options": [],
+      "deferable": true,
+      "plugin": "discourse-data-explorer",
+      "via": "standalone"
+    },
+    {
+      "id": "UpdateQuery",
+      "class": "DiscourseDataExplorer::AgentTools::UpdateQuery",
+      "name": "discourse_update_query",
+      "signature": {
+        "name": "discourse_update_query",
+        "description": "Changes the supplied fields of a saved Data Explorer query without running it. An empty group_ids removes group access. Saving needs a person's approval. Administrators only.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255,
+              "pattern": "\\S"
+            },
+            "sql": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100000,
+              "pattern": "\\S"
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 10000
+            },
+            "group_ids": {
+              "type": "array",
+              "maxItems": 100,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_text": "Change a saved Data Explorer query",
+      "catalog_key": "discourse_ai.tools.catalog_names.update_query",
+      "catalog_default": "Discourse Update Query",
+      "options": [],
+      "deferable": true,
+      "plugin": "discourse-data-explorer",
+      "via": "standalone"
+    },
+    {
+      "id": "DeleteQuery",
+      "class": "DiscourseDataExplorer::AgentTools::DeleteQuery",
+      "name": "discourse_delete_query",
+      "signature": {
+        "name": "discourse_delete_query",
+        "description": "Hides a saved Data Explorer query and removes it from the admin dashboard. Needs a person's approval. Administrators only.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_text": "Delete a saved Data Explorer query",
+      "catalog_key": "discourse_ai.tools.catalog_names.delete_query",
+      "catalog_default": "Discourse Delete Query",
+      "options": [],
+      "deferable": true,
+      "plugin": "discourse-data-explorer",
+      "via": "standalone"
+    },
+    {
+      "id": "ListEvents",
+      "class": "DiscourseEvents::AgentTools::ListEvents",
+      "name": "discourse_calendar_event_list",
+      "signature": {
+        "name": "discourse_calendar_event_list",
+        "description": "Lists upcoming and ongoing events, soonest first, with each event's name, start and end time, status and post. Events in private messages are not included.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_calendar_event_list",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_events",
+      "catalog_default": "Discourse Calendar Event List",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true,
+      "plugin": "discourse-events",
       "via": "standalone"
     },
     {
@@ -4205,7 +5678,7 @@
       "catalog_key": "discourse_ai.tools.catalog_names.generate_workflow",
       "catalog_default": "Generate Workflow",
       "options": [],
-      "deferable": false,
+      "deferable": true,
       "plugin": "discourse-workflows",
       "via": "standalone"
     },
@@ -4513,6 +5986,82 @@
       "deferable": true,
       "plugin": "discourse-workflows",
       "via": "standalone"
+    },
+    {
+      "id": "ReadDocumentationIndex",
+      "class": "Documentation::AgentTools::ReadDocumentationIndex",
+      "name": "discourse_documentation_index_read",
+      "signature": {
+        "name": "discourse_documentation_index_read",
+        "description": "Reads the documentation sidebar of a category by its ID: sections and links to topics. A large sidebar comes back as an ordered page of entries; if the result has a next_offset, pass it as offset to read on.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "category_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Request an ordered page starting at this entry offset."
+            }
+          },
+          "required": [
+            "category_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_documentation_index_read",
+      "catalog_key": "discourse_ai.tools.catalog_names.read_documentation_index",
+      "catalog_default": "Discourse Documentation Index Read",
+      "options": [
+        {
+          "name": "read_private",
+          "type": "boolean",
+          "values": null,
+          "default": false
+        }
+      ],
+      "deferable": true,
+      "plugin": "documentation",
+      "via": "standalone"
+    },
+    {
+      "id": "ListUnindexedDocumentationTopics",
+      "class": "Documentation::AgentTools::ListUnindexedDocumentationTopics",
+      "name": "discourse_documentation_index_list_unindexed_topics",
+      "signature": {
+        "name": "discourse_documentation_index_list_unindexed_topics",
+        "description": "Lists the topics in a category, by its ID, that are missing from the category's saved documentation sidebar. Admin only. Page with page, starting at 0.",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "category_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999999,
+              "default": 0
+            }
+          },
+          "required": [
+            "category_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "help_key": "discourse_ai.ai_bot.tool_help.discourse_documentation_index_list_unindexed_topics",
+      "catalog_key": "discourse_ai.tools.catalog_names.list_unindexed_documentation_topics",
+      "catalog_default": "Discourse Documentation Index List Unindexed Topics",
+      "options": [],
+      "deferable": true,
+      "plugin": "documentation",
+      "via": "standalone"
     }
   ],
   "tool_discovery_minimum": 15,
@@ -4522,11 +6071,24 @@
     "FindCategory",
     "GetCategory",
     "ListUsers",
+    "GetCurrentUser",
+    "ListBookmarks",
+    "ListNotifications",
+    "GetDraft",
+    "GetUser",
+    "GetUserSummary",
+    "ListUserPosts",
+    "ListUserActions",
+    "ListDirectoryItems",
     "Time",
     "Search",
     "SearchUploadedDocuments",
     "Read",
     "ReadPost",
+    "GetPostReplies",
+    "GetTopicViewStats",
+    "ListLatestPosts",
+    "ListTopics",
     "FlagPost",
     "CloseTopic",
     "SuspendUser",
@@ -4540,11 +6102,23 @@
     "SetCategoryPermissions",
     "DeleteCategory",
     "ChangeTopicCategory",
+    "ListTagGroups",
+    "GetTagGroup",
     "SetTopicTimer",
     "SetSlowMode",
     "MovePosts",
     "GrantBadge",
+    "ListGroups",
+    "GetGroup",
+    "ListGroupMembers",
+    "ListGroupMembershipRequests",
+    "ListGroupPosts",
     "ListReviewables",
+    "GetReviewQueueCount",
+    "GetReviewable",
+    "ListReviewableTopics",
+    "GetPostRevision",
+    "GetUserModerationSummary",
     "PerformReviewableAction",
     "AddReviewableNote",
     "DbSchema",
@@ -4552,6 +6126,8 @@
     "SearchDiscourseNavigation",
     "SettingContext",
     "ReadSiteSetting",
+    "GetSetupGuide",
+    "ListReports",
     "GetSourceVersion",
     "ReadSource",
     "SearchSource",
@@ -4560,6 +6136,9 @@
     "ListUpcomingChanges",
     "ListMcpActivity",
     "ConnectAiApp",
+    "ListWebhooks",
+    "GetWebhook",
+    "ListWebhookDeliveries",
     "LoadAdminTools",
     "ChangeSiteSetting",
     "GenerateAppearanceChange",
@@ -4568,6 +6147,8 @@
     "RevertAppearanceChange",
     "ListAppearanceChanges",
     "InstallPopularTheme",
+    "ListThemes",
+    "GetTheme",
     "ThemeAppHandoff",
     "EnableMcpThemeAccess",
     "RandomPicker",
@@ -4586,6 +6167,7 @@
     "CreateTag",
     "EditTag",
     "ChangeTopicTags",
+    "SearchTagGroups",
     "Assign",
     "MarkAsSolved",
     "FindQueries",

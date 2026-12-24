@@ -11,14 +11,14 @@
       "path": "/auth/linkedin_oidc/callback?code=good-code&state={{responses.0.headers.Location|state_param}}"
     }
   ],
-  "started_at": "2026-12-16T21:27:50.801561",
-  "transaction_started_at": "2026-12-16T21:27:49.812241",
+  "started_at": "2026-12-23T19:28:50.294052",
+  "transaction_started_at": "2026-12-23T19:28:49.323245",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to http://fixtures.localhost:8099/li-www/oauth/v2/authorization?client_id=liclient&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Flinkedin_oidc%2Fcallback&amp;response_type=code&amp;scope=openid%20profile%20email&amp;state=25c5c81aab030b4a3138082a929b152acb75173028642893...",
+      "body": "Redirecting to http://fixtures.localhost:8099/li-www/oauth/v2/authorization?client_id=liclient&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Flinkedin_oidc%2Fcallback&amp;response_type=code&amp;scope=openid%20profile%20email&amp;state=9a4ddecaf548d7ee10bc3c81daa8fea46da60fa57d64ea28...",
       "headers": {
-        "Location": "/li-www/oauth/v2/authorization?client_id=liclient&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Flinkedin_oidc%2Fcallback&response_type=code&scope=openid%20profile%20email&state=25c5c81aab030b4a3138082a929b152acb75173028642893"
+        "Location": "/li-www/oauth/v2/authorization?client_id=liclient&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Flinkedin_oidc%2Fcallback&response_type=code&scope=openid%20profile%20email&state=9a4ddecaf548d7ee10bc3c81daa8fea46da60fa57d64ea28"
       }
     },
     {
@@ -56,9 +56,9 @@
             }
           },
           "user_id": 5,
-          "last_used": "2026-12-16T21:27:50.871304",
-          "created_at": "2026-12-16T21:27:50.872541",
-          "updated_at": "2026-12-16T21:27:50.872541",
+          "last_used": "2026-12-23T19:28:50.40897",
+          "created_at": "2026-12-23T19:28:50.409566",
+          "updated_at": "2026-12-23T19:28:50.409566",
           "credentials": {
             "token": "li-token",
             "expires": false
@@ -79,10 +79,10 @@
           "action": "generate",
           "user_id": 5,
           "client_ip": "127.0.0.1",
-          "auth_token": "9kel1cs0YI+A7BNgPUCHRkBeWZI=",
-          "created_at": "2026-12-16T21:27:50.924836",
+          "auth_token": "ZqfXWU3DINgDaV6TcCCcOlwJbhY=",
+          "created_at": "2026-12-23T19:28:50.439383",
           "user_agent": null,
-          "user_auth_token_id": 6
+          "user_auth_token_id": 1
         }
       ],
       "deleted": [],
@@ -91,17 +91,17 @@
     "user_auth_tokens": {
       "inserted": [
         {
-          "id": 6,
+          "id": 1,
           "seen_at": null,
           "user_id": 5,
           "client_ip": "127.0.0.1",
-          "auth_token": "9kel1cs0YI+A7BNgPUCHRkBeWZI=",
-          "created_at": "2026-12-16T21:27:50.920941",
-          "rotated_at": "2026-12-16T21:27:50.919589",
-          "updated_at": "2026-12-16T21:27:50.920941",
+          "auth_token": "ZqfXWU3DINgDaV6TcCCcOlwJbhY=",
+          "created_at": "2026-12-23T19:28:50.438347",
+          "rotated_at": "2026-12-23T19:28:50.43813",
+          "updated_at": "2026-12-23T19:28:50.438347",
           "user_agent": null,
           "auth_token_seen": false,
-          "prev_auth_token": "9kel1cs0YI+A7BNgPUCHRkBeWZI=",
+          "prev_auth_token": "ZqfXWU3DINgDaV6TcCCcOlwJbhY=",
           "impersonated_user_id": null,
           "authenticated_with_oauth": true,
           "impersonation_expires_at": null
@@ -171,7 +171,7 @@
             "created_at": "2026-11-03T05:08:00.934987",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-12-16T21:27:50.899173",
+            "updated_at": "2026-12-23T19:28:50.422369",
             "approved_at": null,
             "trust_level": 4,
             "last_seen_at": null,
@@ -214,7 +214,7 @@
   "next_ids": {
     "user_associated_accounts": 1,
     "user_auth_token_logs": 1,
-    "user_auth_tokens": 6
+    "user_auth_tokens": 1
   },
   "settings": {
     "allowed_internal_hosts": "fixtures.localhost",
@@ -248,7 +248,7 @@
   ],
   "recorded_from": {
     "case": "fe4cde4dda8ef3c143c3e72de83b4e916fc549af55b0ef49e2b8dc8314be0aa5",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

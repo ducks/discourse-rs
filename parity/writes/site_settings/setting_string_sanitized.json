@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T18:03:19.05725",
-  "transaction_started_at": "2026-12-16T18:03:17.928529",
+  "started_at": "2026-12-23T21:19:49.280663",
+  "transaction_started_at": "2026-12-23T21:19:48.392221",
   "responses": [
     {
       "status": 204,
@@ -26,8 +26,8 @@
           "name": "short_site_description",
           "value": "A <b>forum</b> & <a href=\"/about\">more</a> for {parity}, AT&T",
           "data_type": 1,
-          "created_at": "2026-12-16T18:03:19.074181",
-          "updated_at": "2026-12-16T18:03:19.074181"
+          "created_at": "2026-12-23T21:19:49.296642",
+          "updated_at": "2026-12-23T21:19:49.296642"
         }
       ],
       "deleted": [],
@@ -43,29 +43,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "AhiUmw0R9H3xs4h4xJmR/T0exv4=",
-            "created_at": "2026-12-16T18:03:18.349271",
-            "rotated_at": "2026-12-16T18:03:18.347992",
-            "updated_at": "2026-12-16T18:03:18.349271",
+            "auth_token": "GybH1OpCzeCc4ZD24e9wyDEdbXg=",
+            "created_at": "2026-12-23T21:19:48.790622",
+            "rotated_at": "2026-12-23T21:19:48.790121",
+            "updated_at": "2026-12-23T21:19:48.790622",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "AhiUmw0R9H3xs4h4xJmR/T0exv4=",
+            "prev_auth_token": "GybH1OpCzeCc4ZD24e9wyDEdbXg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:03:19.063815",
+            "seen_at": "2026-12-23T21:19:49.288517",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "AhiUmw0R9H3xs4h4xJmR/T0exv4=",
-            "created_at": "2026-12-16T18:03:18.349271",
-            "rotated_at": "2026-12-16T18:03:18.347992",
-            "updated_at": "2026-12-16T18:03:18.349271",
+            "auth_token": "GybH1OpCzeCc4ZD24e9wyDEdbXg=",
+            "created_at": "2026-12-23T21:19:48.790622",
+            "rotated_at": "2026-12-23T21:19:48.790121",
+            "updated_at": "2026-12-23T21:19:48.790622",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "AhiUmw0R9H3xs4h4xJmR/T0exv4=",
+            "prev_auth_token": "GybH1OpCzeCc4ZD24e9wyDEdbXg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -76,7 +76,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 3,
           "context": null,
@@ -86,10 +86,10 @@
           "topic_id": null,
           "new_value": "A <b>forum</b> &amp; <a href=\"/about\" target=\"_blank\">more</a> for %7Bparity%7D, AT&T",
           "admin_only": true,
-          "created_at": "2026-12-16T18:03:19.077455",
+          "created_at": "2026-12-23T21:19:49.299035",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T18:03:19.077455",
+          "updated_at": "2026-12-23T21:19:49.299035",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -105,11 +105,11 @@
   "jobs": [],
   "next_ids": {
     "site_settings": 39,
-    "user_histories": 67
+    "user_histories": 66
   },
   "recorded_from": {
     "case": "553ef1fe88ef9a0d5fe09086cfd4081e9cea2cff1a88173b56197ecddff64117",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

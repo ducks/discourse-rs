@@ -8,8 +8,8 @@
       "params": {}
     }
   ],
-  "started_at": "2026-12-16T16:53:47.931023",
-  "transaction_started_at": "2026-12-16T16:53:45.581464",
+  "started_at": "2026-12-23T22:35:28.69631",
+  "transaction_started_at": "2026-12-23T22:35:26.519353",
   "responses": [
     {
       "status": 200,
@@ -31,11 +31,11 @@
           "user_id": null,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-12-16T16:53:49.282595",
+          "created_at": "2026-12-23T22:35:30.070441",
           "email_type": "admin_confirmation_message",
-          "message_id": "a044a939-95f6-4f32-a13c-2b8b878834f8@localhost",
+          "message_id": "a4157ccb-3fa8-4d5b-9fca-3d305af98d10@localhost",
           "to_address": "admin@example.com",
-          "updated_at": "2026-12-16T16:53:49.282595",
+          "updated_at": "2026-12-23T22:35:30.070441",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -54,9 +54,9 @@
           "owner": false,
           "user_id": 4,
           "group_id": 2,
-          "created_at": "2026-12-16T16:53:45.581464",
-          "updated_at": "2026-12-16T16:53:45.581464",
-          "first_unread_pm_at": "2026-12-16T16:53:45.581464",
+          "created_at": "2026-12-23T22:35:26.519353",
+          "updated_at": "2026-12-23T22:35:26.519353",
+          "first_unread_pm_at": "2026-12-23T22:35:26.519353",
           "notification_level": 2
         },
         {
@@ -64,9 +64,9 @@
           "owner": false,
           "user_id": 4,
           "group_id": 3,
-          "created_at": "2026-12-16T16:53:45.581464",
-          "updated_at": "2026-12-16T16:53:45.581464",
-          "first_unread_pm_at": "2026-12-16T16:53:45.581464",
+          "created_at": "2026-12-23T22:35:26.519353",
+          "updated_at": "2026-12-23T22:35:26.519353",
+          "first_unread_pm_at": "2026-12-23T22:35:26.519353",
           "notification_level": 2
         }
       ],
@@ -305,9 +305,10 @@
           "id": 1,
           "user_id": 4,
           "invite_id": 907,
-          "created_at": "2026-12-16T16:53:48.075663",
-          "updated_at": "2026-12-16T16:53:48.109332",
-          "redeemed_at": "2026-12-16T16:53:48.057788"
+          "created_at": "2026-12-23T22:35:28.727243",
+          "updated_at": "2026-12-23T22:35:28.741694",
+          "redeemed_at": "2026-12-23T22:35:28.724836",
+          "private_topic_grants_pending": false
         }
       ],
       "deleted": [],
@@ -324,11 +325,11 @@
             "email": null,
             "domain": null,
             "moderator": false,
-            "created_at": "2026-12-15T16:53:45.581464",
+            "created_at": "2026-12-22T22:35:26.519353",
             "deleted_at": null,
-            "expires_at": "2027-01-15T16:53:45.581464",
+            "expires_at": "2027-01-22T22:35:26.519353",
             "invite_key": "Fixture907",
-            "updated_at": "2026-12-15T16:53:45.581464",
+            "updated_at": "2026-12-22T22:35:26.519353",
             "description": null,
             "email_token": null,
             "deleted_by_id": null,
@@ -345,11 +346,11 @@
             "email": null,
             "domain": null,
             "moderator": false,
-            "created_at": "2026-12-15T16:53:45.581464",
+            "created_at": "2026-12-22T22:35:26.519353",
             "deleted_at": null,
-            "expires_at": "2027-01-15T16:53:45.581464",
+            "expires_at": "2027-01-22T22:35:26.519353",
             "invite_key": "Fixture907",
-            "updated_at": "2026-12-15T16:53:45.581464",
+            "updated_at": "2026-12-22T22:35:26.519353",
             "description": null,
             "email_token": null,
             "deleted_by_id": null,
@@ -371,8 +372,8 @@
           "read": false,
           "user_id": 1,
           "topic_id": null,
-          "created_at": "2026-12-16T16:53:48.11372",
-          "updated_at": "2026-12-16T16:53:48.11372",
+          "created_at": "2026-12-23T22:35:28.74579",
+          "updated_at": "2026-12-23T22:35:28.74579",
           "post_number": null,
           "high_priority": false,
           "post_action_id": null,
@@ -388,33 +389,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "aPNawLR9g0ncVA3egThJOfKUNsM=",
-            "created_at": "2026-12-16T16:53:46.71853",
-            "rotated_at": "2026-12-16T16:53:46.714252",
-            "updated_at": "2026-12-16T16:53:46.71853",
+            "auth_token": "WaZEDlPi8JOBI1S1q88dleb/cqo=",
+            "created_at": "2026-12-23T22:35:27.553563",
+            "rotated_at": "2026-12-23T22:35:27.550097",
+            "updated_at": "2026-12-23T22:35:27.553563",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "aPNawLR9g0ncVA3egThJOfKUNsM=",
+            "prev_auth_token": "WaZEDlPi8JOBI1S1q88dleb/cqo=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-16T16:53:47.969476",
+            "id": 6,
+            "seen_at": "2026-12-23T22:35:28.709058",
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "aPNawLR9g0ncVA3egThJOfKUNsM=",
-            "created_at": "2026-12-16T16:53:46.71853",
-            "rotated_at": "2026-12-16T16:53:46.714252",
-            "updated_at": "2026-12-16T16:53:46.71853",
+            "auth_token": "WaZEDlPi8JOBI1S1q88dleb/cqo=",
+            "created_at": "2026-12-23T22:35:27.553563",
+            "rotated_at": "2026-12-23T22:35:27.550097",
+            "updated_at": "2026-12-23T22:35:27.553563",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "aPNawLR9g0ncVA3egThJOfKUNsM=",
+            "prev_auth_token": "WaZEDlPi8JOBI1S1q88dleb/cqo=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -425,7 +426,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 34,
           "context": null,
@@ -435,10 +436,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-16T16:53:48.178508",
+          "created_at": "2026-12-23T22:35:28.877128",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T16:53:48.178508",
+          "updated_at": "2026-12-23T22:35:28.877128",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -470,7 +471,7 @@
             "created_at": "2026-11-03T05:08:00.661478",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-12-16T15:15:53.212994",
+            "updated_at": "2026-12-23T17:20:31.413606",
             "approved_at": null,
             "trust_level": 2,
             "last_seen_at": null,
@@ -480,7 +481,7 @@
             "silenced_till": null,
             "approved_by_id": null,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-16T15:12:38.346833",
+            "last_posted_at": "2026-12-23T17:19:55.843833",
             "suspended_till": null,
             "username_lower": "user2",
             "interactive_bot": false,
@@ -511,8 +512,8 @@
             "created_at": "2026-11-03T05:08:00.661478",
             "flag_level": 0,
             "ip_address": null,
-            "updated_at": "2026-12-16T16:53:48.152365",
-            "approved_at": "2026-12-16T16:53:48.149841",
+            "updated_at": "2026-12-23T22:35:28.81665",
+            "approved_at": "2026-12-23T22:35:28.814173",
             "trust_level": 2,
             "last_seen_at": null,
             "suspended_at": null,
@@ -521,7 +522,7 @@
             "silenced_till": null,
             "approved_by_id": -1,
             "flair_group_id": null,
-            "last_posted_at": "2026-12-16T15:12:38.346833",
+            "last_posted_at": "2026-12-23T17:19:55.843833",
             "suspended_till": null,
             "username_lower": "user2",
             "interactive_bot": false,
@@ -578,7 +579,7 @@
         "to_address": "admin@example.com",
         "target_email": "user2@example.com",
         "target_username": "user2",
-        "token": "4d5bf4470274e5cb1ddd0572cf0d1873"
+        "token": "2fd421f6a11a5bddb7c2b559d7c46b34"
       }
     ]
   ],
@@ -587,7 +588,7 @@
     "group_users": 37,
     "invited_users": 1,
     "notifications": 35,
-    "user_histories": 67
+    "user_histories": 66
   },
   "setup": [
     "INSERT INTO invites (id, invite_key, email, invited_by_id, created_at, updated_at, emailed_status, max_redemptions_allowed, redemption_count, expires_at, moderator, admin) VALUES (906, 'Fixture906', NULL, 1, now() - interval '1 day', now() - interval '1 day', 0, 1, 0, now() + interval '30 days', TRUE, FALSE), (907, 'Fixture907', NULL, 1, now() - interval '1 day', now() - interval '1 day', 0, 1, 0, now() + interval '30 days', FALSE, TRUE)"
@@ -610,7 +611,7 @@
         ],
         [
           "Message-ID",
-          "<a044a939-95f6-4f32-a13c-2b8b878834f8@localhost>"
+          "<a4157ccb-3fa8-4d5b-9fca-3d305af98d10@localhost>"
         ],
         [
           "Subject",
@@ -622,7 +623,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b22c21d42458_845df589041b"
+          "multipart/alternative; boundary=--==_mimepart_6b2c4cb2e68b_12b63f682985"
         ],
         [
           "Content-Transfer-Encoding",
@@ -641,13 +642,13 @@
           "auto-generated"
         ]
       ],
-      "text": "Please confirm that you'd like to add **user2 (user2@example.com)** as an administrator for your forum.\n\n[Confirm Administrator Account](http://localhost:3042/u/confirm-admin/4d5bf4470274e5cb1ddd0572cf0d1873)\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Please confirm that you’d like to add <strong>user2 (<a href=\"mailto:user2@example.com\" style=\"text-decoration:none;font-weight:bold;color:#006699\">user2@example.com</a>)</strong> as an administrator for your forum.</p>\n<p><a href=\"http://localhost:3042/u/confirm-admin/4d5bf4470274e5cb1ddd0572cf0d1873\" style=\"text-decoration:none;font-weight:bold;color:#006699\">Confirm Administrator Account</a></p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
+      "text": "Please confirm that you'd like to add **user2 (user2@example.com)** as an administrator for your forum.\n\n[Confirm Administrator Account](http://localhost:3042/u/confirm-admin/2fd421f6a11a5bddb7c2b559d7c46b34)\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Please confirm that you’d like to add <strong>user2 (<a href=\"mailto:user2@example.com\" style=\"text-decoration:none;font-weight:bold;color:#006699\">user2@example.com</a>)</strong> as an administrator for your forum.</p>\n<p><a href=\"http://localhost:3042/u/confirm-admin/2fd421f6a11a5bddb7c2b559d7c46b34\" style=\"text-decoration:none;font-weight:bold;color:#006699\">Confirm Administrator Account</a></p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
     }
   ],
   "recorded_from": {
     "case": "4a4b21bb1fbd8057b356679901d49f23330bca7e308bc63e8b48a2768bc8edf4",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

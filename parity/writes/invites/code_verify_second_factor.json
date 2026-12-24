@@ -22,7 +22,7 @@
       "params": {
         "invite_key": "Fixture900",
         "email": "user2@example.com",
-        "code": "{{jobs.send_email_login_code.code}}"
+        "login_code": "{{jobs.send_email_login_code.code}}"
       }
     },
     {
@@ -31,7 +31,7 @@
       "params": {
         "invite_key": "Fixture900",
         "email": "user2@example.com",
-        "code": "{{jobs.send_email_login_code.code}}",
+        "login_code": "{{jobs.send_email_login_code.code}}",
         "second_factor_token": "000000",
         "second_factor_method": "1"
       }
@@ -42,20 +42,20 @@
       "params": {
         "invite_key": "Fixture900",
         "email": "user2@example.com",
-        "code": "{{jobs.send_email_login_code.code}}",
+        "login_code": "{{jobs.send_email_login_code.code}}",
         "second_factor_token": "{{totp:JBSWY3DPEHPK3PXP}}",
         "second_factor_method": "1"
       }
     }
   ],
-  "started_at": "2026-12-16T16:54:21.6028",
-  "transaction_started_at": "2026-12-16T16:54:20.739661",
+  "started_at": "2026-12-23T22:35:58.667795",
+  "transaction_started_at": "2026-12-23T22:35:58.00049",
   "responses": [
     {
       "status": 200,
       "body": {
-        "value": "6b4040a874036af1721029a9723b59c1",
-        "challenge": "b783a6db0e3e5823636687118213f135",
+        "value": "d925546db1924972baa0a4880af6c4d2",
+        "challenge": "777a42955bb95a4f4a589acf55852185",
         "expires_in": 3600
       }
     },
@@ -103,11 +103,11 @@
           "email": "user2@example.com",
           "purpose": 0,
           "attempts": 0,
-          "code_hash": "11e4ef68cd812ce4bdbcd506470a98db07c11f36f8ec462be364789f4db255bb",
-          "created_at": "2026-12-16T16:54:21.654904",
-          "expires_at": "2026-12-16T17:04:21.654694",
-          "updated_at": "2026-12-16T16:54:21.654904",
-          "consumed_at": "2026-12-16T16:54:21.812168"
+          "code_hash": "9b4fafde779cb6b7fd8a6345ce57c6b26fc6e8384120f0212a62c53ca2ef88b1",
+          "created_at": "2026-12-23T22:35:58.694842",
+          "expires_at": "2026-12-23T22:45:58.694622",
+          "updated_at": "2026-12-23T22:35:58.694842",
+          "consumed_at": "2026-12-23T22:35:58.77008"
         }
       ],
       "deleted": [],
@@ -119,9 +119,10 @@
           "id": 1,
           "user_id": 4,
           "invite_id": 900,
-          "created_at": "2026-12-16T16:54:21.822086",
-          "updated_at": "2026-12-16T16:54:21.833227",
-          "redeemed_at": "2026-12-16T16:54:21.820507"
+          "created_at": "2026-12-23T22:35:58.780944",
+          "updated_at": "2026-12-23T22:35:58.791322",
+          "redeemed_at": "2026-12-23T22:35:58.780056",
+          "private_topic_grants_pending": false
         }
       ],
       "deleted": [],
@@ -138,11 +139,11 @@
             "email": null,
             "domain": null,
             "moderator": false,
-            "created_at": "2026-12-13T16:54:20.739661",
+            "created_at": "2026-12-20T22:35:58.00049",
             "deleted_at": null,
-            "expires_at": "2027-01-15T16:54:20.739661",
+            "expires_at": "2027-01-22T22:35:58.00049",
             "invite_key": "Fixture900",
-            "updated_at": "2026-12-13T16:54:20.739661",
+            "updated_at": "2026-12-20T22:35:58.00049",
             "description": "for the book club",
             "email_token": null,
             "deleted_by_id": null,
@@ -159,11 +160,11 @@
             "email": null,
             "domain": null,
             "moderator": false,
-            "created_at": "2026-12-13T16:54:20.739661",
+            "created_at": "2026-12-20T22:35:58.00049",
             "deleted_at": null,
-            "expires_at": "2027-01-15T16:54:20.739661",
+            "expires_at": "2027-01-22T22:35:58.00049",
             "invite_key": "Fixture900",
-            "updated_at": "2026-12-13T16:54:20.739661",
+            "updated_at": "2026-12-20T22:35:58.00049",
             "description": "for the book club",
             "email_token": null,
             "deleted_by_id": null,
@@ -185,8 +186,8 @@
           "read": false,
           "user_id": 3,
           "topic_id": null,
-          "created_at": "2026-12-16T16:54:21.834796",
-          "updated_at": "2026-12-16T16:54:21.834796",
+          "created_at": "2026-12-23T22:35:58.792677",
+          "updated_at": "2026-12-23T22:35:58.792677",
           "post_number": null,
           "high_priority": false,
           "post_action_id": null,
@@ -198,8 +199,8 @@
           "read": false,
           "user_id": 4,
           "topic_id": 35,
-          "created_at": "2026-12-16T16:54:21.863711",
-          "updated_at": "2026-12-16T16:54:21.863711",
+          "created_at": "2026-12-23T22:35:58.820458",
+          "updated_at": "2026-12-23T22:35:58.820458",
           "post_number": 1,
           "high_priority": false,
           "post_action_id": null,
@@ -217,10 +218,10 @@
           "action": "generate",
           "user_id": 4,
           "client_ip": "127.0.0.1",
-          "auth_token": "+eK2REXpqfv7zrvAyViRBNlXLQI=",
-          "created_at": "2026-12-16T16:54:21.879904",
+          "auth_token": "wtbM+KP2ogseh81mWbK3BOVV4j8=",
+          "created_at": "2026-12-23T22:35:58.832804",
           "user_agent": null,
-          "user_auth_token_id": 1
+          "user_auth_token_id": 6
         }
       ],
       "deleted": [],
@@ -229,17 +230,17 @@
     "user_auth_tokens": {
       "inserted": [
         {
-          "id": 1,
+          "id": 6,
           "seen_at": null,
           "user_id": 4,
           "client_ip": "127.0.0.1",
-          "auth_token": "+eK2REXpqfv7zrvAyViRBNlXLQI=",
-          "created_at": "2026-12-16T16:54:21.877117",
-          "rotated_at": "2026-12-16T16:54:21.875964",
-          "updated_at": "2026-12-16T16:54:21.877117",
+          "auth_token": "wtbM+KP2ogseh81mWbK3BOVV4j8=",
+          "created_at": "2026-12-23T22:35:58.83085",
+          "rotated_at": "2026-12-23T22:35:58.830299",
+          "updated_at": "2026-12-23T22:35:58.83085",
           "user_agent": null,
           "auth_token_seen": false,
-          "prev_auth_token": "+eK2REXpqfv7zrvAyViRBNlXLQI=",
+          "prev_auth_token": "wtbM+KP2ogseh81mWbK3BOVV4j8=",
           "impersonated_user_id": null,
           "authenticated_with_oauth": false,
           "impersonation_expires_at": null
@@ -261,8 +262,8 @@
             "enabled": true,
             "user_id": 4,
             "last_used": null,
-            "created_at": "2026-12-16T16:54:20.739661",
-            "updated_at": "2026-12-16T16:54:20.739661"
+            "created_at": "2026-12-23T22:35:58.00049",
+            "updated_at": "2026-12-23T22:35:58.00049"
           },
           "after": {
             "id": 9301,
@@ -271,9 +272,9 @@
             "method": 1,
             "enabled": true,
             "user_id": 4,
-            "last_used": "2026-12-16T16:54:21.797959",
-            "created_at": "2026-12-16T16:54:20.739661",
-            "updated_at": "2026-12-16T16:54:21.799784"
+            "last_used": "2026-12-23T22:35:58.758639",
+            "created_at": "2026-12-23T22:35:58.00049",
+            "updated_at": "2026-12-23T22:35:58.759382"
           }
         }
       ]
@@ -284,7 +285,7 @@
       "send_email_login_code",
       {
         "to_address": "user2@example.com",
-        "code": "680565"
+        "code": "442263"
       }
     ],
     [
@@ -309,7 +310,7 @@
     "invited_users": 1,
     "notifications": 35,
     "user_auth_token_logs": 1,
-    "user_auth_tokens": 1
+    "user_auth_tokens": 6
   },
   "setup": [
     "INSERT INTO invites (id, invite_key, email, invited_by_id, created_at, updated_at, emailed_status, max_redemptions_allowed, redemption_count, expires_at, email_token, description, custom_message) VALUES (900, 'Fixture900', NULL, 3, now() - interval '3 days', now() - interval '3 days', 0, 5, 0, now() + interval '30 days', NULL, 'for the book club', NULL)",
@@ -318,8 +319,8 @@
     "INSERT INTO user_second_factors (id, user_id, method, data, enabled, name, created_at, updated_at) VALUES (9302, 4, 2, '{\"salt\":\"5a17\",\"code_hash\":\"543475d7ec5f98c7432d86efdc20c85667c465675d50ebc44548bbd34a7393c9\"}', true, NULL, now(), now())"
   ],
   "recorded_from": {
-    "case": "18222da326abb42d60e70b5b2755e38b2c6526ba02a49985b64b0d17e41f821c",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "case": "1a3a338705340e56cdd24fd7f17b3193e8a87cad343dc585d73c1b5bb8c51f6b",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

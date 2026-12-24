@@ -22,18 +22,18 @@
       "params": {
         "invite_key": "Fixture900",
         "email": "newbie@example.com",
-        "code": "{{jobs.send_email_login_code.code}}"
+        "login_code": "{{jobs.send_email_login_code.code}}"
       }
     }
   ],
-  "started_at": "2026-12-16T16:54:20.343228",
-  "transaction_started_at": "2026-12-16T16:54:19.498686",
+  "started_at": "2026-12-23T22:35:57.737098",
+  "transaction_started_at": "2026-12-23T22:35:56.728323",
   "responses": [
     {
       "status": 200,
       "body": {
-        "value": "ac04ed9dd64da7d5c6bb9fa1440627c1",
-        "challenge": "c8dc671593d398ba27f516230d8a55dc",
+        "value": "47aef0aa90842e12c161e76fda945ef5",
+        "challenge": "c6f03605779d686bddc1b5500f049bf3",
         "expires_in": 3600
       }
     },
@@ -64,10 +64,10 @@
           "email": "newbie@example.com",
           "purpose": 0,
           "attempts": 0,
-          "code_hash": "bf968c7cb50ac81ddd6a3cbc642c27c5220d1a8fc68efae248b9741362c5857d",
-          "created_at": "2026-12-16T16:54:20.408883",
-          "expires_at": "2026-12-16T17:04:20.408634",
-          "updated_at": "2026-12-16T16:54:20.408883",
+          "code_hash": "fc31f970ad089859f23e7da1a081bb5948bf5f8017103b74fa1e9bc338e21fc2",
+          "created_at": "2026-12-23T22:35:57.769636",
+          "expires_at": "2026-12-23T22:45:57.769407",
+          "updated_at": "2026-12-23T22:35:57.769636",
           "consumed_at": null
         }
       ],
@@ -80,7 +80,7 @@
       "send_email_login_code",
       {
         "to_address": "newbie@example.com",
-        "code": "169157"
+        "code": "858593"
       }
     ]
   ],
@@ -96,8 +96,8 @@
     "INSERT INTO group_users (group_id, user_id, owner, created_at, updated_at) VALUES (9001, 3, TRUE, now() - interval '20 days', now() - interval '20 days')"
   ],
   "recorded_from": {
-    "case": "b957463e306bb04dd1f4286e4f826695c4ee5c693483287c40f495f7e9b04b9a",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "case": "74fa917a9c85ca03f1c67cc25dd2c5931d7c942c902d70bc16622312d62a203c",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

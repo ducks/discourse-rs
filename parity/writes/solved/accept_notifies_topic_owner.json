@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T18:05:10.634764",
-  "transaction_started_at": "2026-12-16T18:05:09.658085",
+  "started_at": "2026-12-23T21:21:58.650586",
+  "transaction_started_at": "2026-12-23T21:21:57.57835",
   "responses": [
     {
       "status": 200,
@@ -20,7 +20,7 @@
           "id": 36,
           "username": "user1",
           "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
-          "created_at": "2026-12-16T15:12:37.751Z",
+          "created_at": "2026-12-23T17:19:55.773Z",
           "cooked": "<p>Reply one from user1, also long enough to pass the minimum length check.</p>",
           "post_number": 2,
           "topic_id": 35,
@@ -35,8 +35,8 @@
         {
           "id": 1,
           "topic_id": 35,
-          "created_at": "2026-12-16T18:05:10.669301",
-          "updated_at": "2026-12-16T18:05:10.669301",
+          "created_at": "2026-12-23T21:21:58.673243",
+          "updated_at": "2026-12-23T21:21:58.673243",
           "answer_post_id": null,
           "topic_timer_id": null,
           "accepter_user_id": null
@@ -49,8 +49,8 @@
       "inserted": [
         {
           "id": 1,
-          "created_at": "2026-12-16T18:05:10.676671",
-          "updated_at": "2026-12-16T18:05:10.676671",
+          "created_at": "2026-12-23T21:21:58.676679",
+          "updated_at": "2026-12-23T21:21:58.676679",
           "answer_post_id": 36,
           "solved_topic_id": 1,
           "accepter_user_id": 1
@@ -67,8 +67,8 @@
           "read": false,
           "user_id": 3,
           "topic_id": 35,
-          "created_at": "2026-12-16T18:05:10.68255",
-          "updated_at": "2026-12-16T18:05:10.68255",
+          "created_at": "2026-12-23T21:21:58.679629",
+          "updated_at": "2026-12-23T21:21:58.679629",
           "post_number": 2,
           "high_priority": false,
           "post_action_id": null,
@@ -76,25 +76,12 @@
         },
         {
           "id": 36,
-          "data": "{\"message\":\"solved.accepted_notification\",\"display_username\":\"admin\",\"topic_title\":\"Parity fixture: replies and posters\",\"title\":\"solved.notification.title\"}",
-          "read": false,
-          "user_id": 2,
-          "topic_id": 35,
-          "created_at": "2026-12-16T18:05:10.688209",
-          "updated_at": "2026-12-16T18:05:10.688209",
-          "post_number": 2,
-          "high_priority": false,
-          "post_action_id": null,
-          "notification_type": 14
-        },
-        {
-          "id": 37,
           "data": "{\"message\":\"solved.topic_solved_notification\",\"display_username\":\"admin\",\"topic_title\":\"Parity fixture: replies and posters\",\"title\":\"solved.notification.topic_solved_title\"}",
           "read": false,
           "user_id": 4,
           "topic_id": 35,
-          "created_at": "2026-12-16T18:05:10.694358",
-          "updated_at": "2026-12-16T18:05:10.694358",
+          "created_at": "2026-12-23T21:21:58.6834",
+          "updated_at": "2026-12-23T21:21:58.6834",
           "post_number": 2,
           "high_priority": false,
           "post_action_id": null,
@@ -109,8 +96,8 @@
         {
           "id": 65,
           "user_id": 3,
-          "created_at": "2026-12-16T18:05:10.659129",
-          "updated_at": "2026-12-16T18:05:10.659129",
+          "created_at": "2026-12-23T21:21:58.66751",
+          "updated_at": "2026-12-23T21:21:58.66751",
           "action_type": 15,
           "acting_user_id": 1,
           "target_post_id": 36,
@@ -131,29 +118,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "HAYExkZaGysvGXZAtuzwIlStjJs=",
-            "created_at": "2026-12-16T18:05:10.0454",
-            "rotated_at": "2026-12-16T18:05:10.044459",
-            "updated_at": "2026-12-16T18:05:10.0454",
+            "auth_token": "vxrOcSGOvACWpmGSUdtl3rRZtuM=",
+            "created_at": "2026-12-23T21:21:57.979179",
+            "rotated_at": "2026-12-23T21:21:57.978698",
+            "updated_at": "2026-12-23T21:21:57.979179",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "HAYExkZaGysvGXZAtuzwIlStjJs=",
+            "prev_auth_token": "vxrOcSGOvACWpmGSUdtl3rRZtuM=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:05:10.642556",
+            "seen_at": "2026-12-23T21:21:58.658459",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "HAYExkZaGysvGXZAtuzwIlStjJs=",
-            "created_at": "2026-12-16T18:05:10.0454",
-            "rotated_at": "2026-12-16T18:05:10.044459",
-            "updated_at": "2026-12-16T18:05:10.0454",
+            "auth_token": "vxrOcSGOvACWpmGSUdtl3rRZtuM=",
+            "created_at": "2026-12-23T21:21:57.979179",
+            "rotated_at": "2026-12-23T21:21:57.978698",
+            "updated_at": "2026-12-23T21:21:57.979179",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "HAYExkZaGysvGXZAtuzwIlStjJs=",
+            "prev_auth_token": "vxrOcSGOvACWpmGSUdtl3rRZtuM=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -177,7 +164,7 @@
   ],
   "recorded_from": {
     "case": "cf75237f915fc3ab9430b4afbbb1c7302f5c6a3a0b8a3e1f80523ef2b465283d",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

@@ -2,67 +2,67 @@
   "name": "unmatched_ips_v6",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T17:54:46.008233",
-  "transaction_started_at": "2026-12-16T17:54:45.289111",
+  "started_at": "2026-12-23T20:54:57.951472",
+  "transaction_started_at": "2026-12-23T20:54:57.056244",
   "responses": [],
   "changes": {
     "screened_ip_addresses": {
       "inserted": [
         {
           "id": 6,
-          "created_at": "2026-12-13T17:54:45.289111",
+          "created_at": "2026-12-20T20:54:57.056244",
           "ip_address": "2001:db8:1:1::/64",
-          "updated_at": "2026-12-16T17:54:46.012891",
+          "updated_at": "2026-12-23T20:54:57.960868",
           "action_type": 1,
           "match_count": 3,
-          "last_match_at": "2026-12-16T17:54:45.289111"
+          "last_match_at": "2026-12-23T20:54:57.056244"
         },
         {
           "id": 7,
-          "created_at": "2026-12-14T17:54:45.289111",
+          "created_at": "2026-12-21T20:54:57.056244",
           "ip_address": "2001:db8:2::/60",
-          "updated_at": "2026-12-16T17:54:46.019354",
+          "updated_at": "2026-12-23T20:54:57.981809",
           "action_type": 1,
           "match_count": 2,
-          "last_match_at": "2026-12-16T17:54:45.289111"
+          "last_match_at": "2026-12-23T20:54:57.056244"
         }
       ],
       "deleted": [
         {
           "id": 9501,
-          "created_at": "2026-12-13T17:54:45.289111",
+          "created_at": "2026-12-20T20:54:57.056244",
           "ip_address": "2001:db8:1:1::1",
-          "updated_at": "2026-12-16T17:54:45.289111",
+          "updated_at": "2026-12-23T20:54:57.056244",
           "action_type": 1,
           "match_count": 1,
-          "last_match_at": "2026-12-16T17:54:45.289111"
+          "last_match_at": "2026-12-23T20:54:57.056244"
         },
         {
           "id": 9502,
-          "created_at": "2026-12-14T17:54:45.289111",
+          "created_at": "2026-12-21T20:54:57.056244",
           "ip_address": "2001:db8:1:1::2/96",
-          "updated_at": "2026-12-16T17:54:45.289111",
+          "updated_at": "2026-12-23T20:54:57.056244",
           "action_type": 1,
           "match_count": 2,
-          "last_match_at": "2026-12-16T17:54:45.289111"
+          "last_match_at": "2026-12-23T20:54:57.056244"
         },
         {
           "id": 9503,
-          "created_at": "2026-12-14T17:54:45.289111",
+          "created_at": "2026-12-21T20:54:57.056244",
           "ip_address": "2001:db8:2::/64",
-          "updated_at": "2026-12-16T17:54:45.289111",
+          "updated_at": "2026-12-23T20:54:57.056244",
           "action_type": 1,
           "match_count": 1,
-          "last_match_at": "2026-12-16T17:54:45.289111"
+          "last_match_at": "2026-12-23T20:54:57.056244"
         },
         {
           "id": 9504,
-          "created_at": "2026-12-14T17:54:45.289111",
+          "created_at": "2026-12-21T20:54:57.056244",
           "ip_address": "2001:db8:2:1::/64",
-          "updated_at": "2026-12-16T17:54:45.289111",
+          "updated_at": "2026-12-23T20:54:57.056244",
           "action_type": 1,
           "match_count": 1,
-          "last_match_at": "2026-12-16T17:54:45.289111"
+          "last_match_at": "2026-12-23T20:54:57.056244"
         }
       ],
       "updated": []
@@ -70,7 +70,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 20,
           "context": null,
@@ -80,10 +80,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-16T17:54:46.015153",
+          "created_at": "2026-12-23T20:54:57.967606",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T17:54:46.015153",
+          "updated_at": "2026-12-23T20:54:57.967606",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -92,7 +92,7 @@
           "target_user_id": null
         },
         {
-          "id": 68,
+          "id": 67,
           "email": null,
           "action": 20,
           "context": null,
@@ -102,10 +102,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-16T17:54:46.021564",
+          "created_at": "2026-12-23T20:54:57.987557",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T17:54:46.021564",
+          "updated_at": "2026-12-23T20:54:57.987557",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -121,7 +121,7 @@
   "jobs": [],
   "next_ids": {
     "screened_ip_addresses": 6,
-    "user_histories": 67
+    "user_histories": 66
   },
   "settings": {
     "min_ban_entries_for_roll_up": 2
@@ -138,7 +138,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "d14064c207a18160a4fc23a39662768dee1ccdd21308392f879dddaa9cd3caa5",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

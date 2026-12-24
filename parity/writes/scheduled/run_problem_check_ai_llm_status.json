@@ -2,8 +2,8 @@
   "name": "run_problem_check_ai_llm_status",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-20T19:08:47.259151",
-  "transaction_started_at": "2026-12-20T19:08:46.517634",
+  "started_at": "2026-12-23T20:54:11.249596",
+  "transaction_started_at": "2026-12-23T20:54:10.243568",
   "responses": [],
   "changes": {
     "admin_notices": {
@@ -20,9 +20,9 @@
           },
           "subject": 0,
           "priority": 1,
-          "created_at": "2026-12-20T19:08:47.272669",
+          "created_at": "2026-12-23T20:54:11.292584",
           "identifier": "ai_llm_status",
-          "updated_at": "2026-12-20T19:08:47.272669"
+          "updated_at": "2026-12-23T20:54:11.292584"
         },
         {
           "id": 5,
@@ -37,9 +37,9 @@
           },
           "subject": 0,
           "priority": 1,
-          "created_at": "2026-12-20T19:08:47.304488",
+          "created_at": "2026-12-23T20:54:11.36424",
           "identifier": "ai_llm_vision_delegation",
-          "updated_at": "2026-12-20T19:08:47.304488"
+          "updated_at": "2026-12-23T20:54:11.36424"
         }
       ],
       "deleted": [],
@@ -48,62 +48,7 @@
     "problem_check_trackers": {
       "inserted": [
         {
-          "id": 74,
-          "blips": 0,
-          "target": "102",
-          "details": {},
-          "identifier": "ai_llm_status",
-          "ignored_at": null,
-          "last_run_at": "2026-12-20T19:08:47.278995",
-          "next_run_at": "2026-12-21T01:08:47.277092",
-          "last_problem_at": null,
-          "last_success_at": "2026-12-20T19:08:47.278995"
-        },
-        {
-          "id": 75,
-          "blips": 0,
-          "target": "103",
-          "details": {},
-          "identifier": "ai_llm_status",
-          "ignored_at": null,
-          "last_run_at": "2026-12-20T19:08:47.28558",
-          "next_run_at": "2026-12-21T01:08:47.283862",
-          "last_problem_at": null,
-          "last_success_at": "2026-12-20T19:08:47.28558"
-        },
-        {
-          "id": 76,
-          "blips": 0,
-          "target": "-200",
-          "details": {},
-          "identifier": "ai_llm_status",
-          "ignored_at": null,
-          "last_run_at": "2026-12-20T19:08:47.291876",
-          "next_run_at": "2026-12-21T01:08:47.289965",
-          "last_problem_at": null,
-          "last_success_at": "2026-12-20T19:08:47.291876"
-        },
-        {
-          "id": 78,
-          "blips": 1,
-          "target": "104",
-          "details": {
-            "url": "/admin/plugins/discourse-ai/ai-llms/104/edit",
-            "reason": "not_native",
-            "model_id": 104,
-            "base_path": "",
-            "model_name": "Delegating GPT",
-            "vision_llm_model_id": 102
-          },
-          "identifier": "ai_llm_vision_delegation",
-          "ignored_at": null,
-          "last_run_at": "2026-12-20T19:08:47.302025",
-          "next_run_at": "2026-12-21T01:08:47.300263",
-          "last_problem_at": "2026-12-20T19:08:47.302025",
-          "last_success_at": null
-        },
-        {
-          "id": 73,
+          "id": 72,
           "blips": 1,
           "target": "101",
           "details": {
@@ -116,9 +61,64 @@
           },
           "identifier": "ai_llm_status",
           "ignored_at": null,
-          "last_run_at": "2026-12-20T19:08:47.269991",
-          "next_run_at": "2026-12-21T01:08:47.267792",
-          "last_problem_at": "2026-12-20T19:08:47.269991",
+          "last_run_at": "2026-12-23T20:54:11.287486",
+          "next_run_at": "2026-12-24T02:54:11.283163",
+          "last_problem_at": "2026-12-23T20:54:11.287486",
+          "last_success_at": null
+        },
+        {
+          "id": 73,
+          "blips": 0,
+          "target": "102",
+          "details": {},
+          "identifier": "ai_llm_status",
+          "ignored_at": null,
+          "last_run_at": "2026-12-23T20:54:11.305738",
+          "next_run_at": "2026-12-24T02:54:11.300963",
+          "last_problem_at": null,
+          "last_success_at": "2026-12-23T20:54:11.305738"
+        },
+        {
+          "id": 74,
+          "blips": 0,
+          "target": "103",
+          "details": {},
+          "identifier": "ai_llm_status",
+          "ignored_at": null,
+          "last_run_at": "2026-12-23T20:54:11.323266",
+          "next_run_at": "2026-12-24T02:54:11.317431",
+          "last_problem_at": null,
+          "last_success_at": "2026-12-23T20:54:11.323266"
+        },
+        {
+          "id": 75,
+          "blips": 0,
+          "target": "-200",
+          "details": {},
+          "identifier": "ai_llm_status",
+          "ignored_at": null,
+          "last_run_at": "2026-12-23T20:54:11.337298",
+          "next_run_at": "2026-12-24T02:54:11.332997",
+          "last_problem_at": null,
+          "last_success_at": "2026-12-23T20:54:11.337298"
+        },
+        {
+          "id": 77,
+          "blips": 1,
+          "target": "104",
+          "details": {
+            "url": "/admin/plugins/discourse-ai/ai-llms/104/edit",
+            "reason": "not_native",
+            "model_id": 104,
+            "base_path": "",
+            "model_name": "Delegating GPT",
+            "vision_llm_model_id": 102
+          },
+          "identifier": "ai_llm_vision_delegation",
+          "ignored_at": null,
+          "last_run_at": "2026-12-23T20:54:11.359289",
+          "next_run_at": "2026-12-24T02:54:11.355079",
+          "last_problem_at": "2026-12-23T20:54:11.359289",
           "last_success_at": null
         }
       ],
@@ -129,7 +129,7 @@
   "jobs": [],
   "next_ids": {
     "admin_notices": 4,
-    "problem_check_trackers": 73
+    "problem_check_trackers": 72
   },
   "settings": {
     "discourse_ai_enabled": true
@@ -199,7 +199,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "79e644c732214612ad80dff666b8fe8463b2276599064846e2f7846137f402b6",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

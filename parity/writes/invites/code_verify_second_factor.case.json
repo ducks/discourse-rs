@@ -26,7 +26,7 @@
       "params": {
         "invite_key": "Fixture900",
         "email": "user2@example.com",
-        "code": "{{jobs.send_email_login_code.code}}"
+        "login_code": "{{jobs.send_email_login_code.code}}"
       }
     },
     {
@@ -35,7 +35,7 @@
       "params": {
         "invite_key": "Fixture900",
         "email": "user2@example.com",
-        "code": "{{jobs.send_email_login_code.code}}",
+        "login_code": "{{jobs.send_email_login_code.code}}",
         "second_factor_token": "000000",
         "second_factor_method": "1"
       }
@@ -46,7 +46,7 @@
       "params": {
         "invite_key": "Fixture900",
         "email": "user2@example.com",
-        "code": "{{jobs.send_email_login_code.code}}",
+        "login_code": "{{jobs.send_email_login_code.code}}",
         "second_factor_token": "{{totp:JBSWY3DPEHPK3PXP}}",
         "second_factor_method": "1"
       }

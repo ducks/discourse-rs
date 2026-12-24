@@ -2,35 +2,35 @@
   "name": "run_problem_check_upcoming_change",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T17:54:12.002039",
-  "transaction_started_at": "2026-12-16T17:54:11.21264",
+  "started_at": "2026-12-23T20:54:19.143173",
+  "transaction_started_at": "2026-12-23T20:54:18.382364",
   "responses": [],
   "changes": {
     "problem_check_trackers": {
       "inserted": [
         {
-          "id": 73,
+          "id": 72,
           "blips": 0,
           "target": "rename_faq_to_guidelines",
           "details": {},
           "identifier": "upcoming_change_stable_opted_out",
           "ignored_at": null,
-          "last_run_at": "2026-12-16T17:54:12.024001",
-          "next_run_at": "2026-12-16T18:54:12.010274",
+          "last_run_at": "2026-12-23T20:54:19.148076",
+          "next_run_at": "2026-12-23T21:54:19.144218",
           "last_problem_at": null,
-          "last_success_at": "2026-12-16T17:54:12.024001"
+          "last_success_at": "2026-12-23T20:54:19.148076"
         },
         {
-          "id": 74,
+          "id": 73,
           "blips": 0,
           "target": "enable_unified_new",
           "details": {},
           "identifier": "upcoming_change_stable_opted_out",
           "ignored_at": null,
-          "last_run_at": "2026-12-16T17:54:12.04281",
-          "next_run_at": "2026-12-16T18:54:12.034377",
+          "last_run_at": "2026-12-23T20:54:19.153237",
+          "next_run_at": "2026-12-23T21:54:19.151077",
           "last_problem_at": null,
-          "last_success_at": "2026-12-16T17:54:12.04281"
+          "last_success_at": "2026-12-23T20:54:19.153237"
         }
       ],
       "deleted": [],
@@ -39,7 +39,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "problem_check_trackers": 73
+    "problem_check_trackers": 72
   },
   "settings": {
     "rename_faq_to_guidelines": false
@@ -80,7 +80,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "e08ea9fe14c7148a4f1f9b7484a50a3109b00eeee3e27adebecb2b813320d331",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

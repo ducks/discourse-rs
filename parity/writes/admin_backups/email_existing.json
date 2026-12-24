@@ -7,8 +7,8 @@
       "path": "/admin/backups/discourse-2026-10-01-033000-v20260925054715.tar.gz"
     }
   ],
-  "started_at": "2026-12-16T15:50:07.581727",
-  "transaction_started_at": "2026-12-16T15:50:00.654667",
+  "started_at": "2026-12-23T17:33:36.693281",
+  "transaction_started_at": "2026-12-23T17:33:35.712872",
   "responses": [
     {
       "status": 200,
@@ -26,11 +26,11 @@
           "user_id": null,
           "topic_id": null,
           "bounce_key": null,
-          "created_at": "2026-12-16T15:50:14.259512",
+          "created_at": "2026-12-23T17:33:38.135376",
           "email_type": "download_backup_message",
-          "message_id": "85abed75-bb67-4026-97b5-5e69438776e2@localhost",
+          "message_id": "3a9d81de-c8f8-4406-b947-98468e97e3df@localhost",
           "to_address": "admin@example.com",
-          "updated_at": "2026-12-16T15:50:14.259512",
+          "updated_at": "2026-12-23T17:33:38.135376",
           "cc_user_ids": null,
           "cc_addresses": null,
           "bcc_addresses": null,
@@ -52,29 +52,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "91miWdpGmhOOiTKr9cMc58Rl/0I=",
-            "created_at": "2026-12-16T15:50:03.652674",
-            "rotated_at": "2026-12-16T15:50:03.646556",
-            "updated_at": "2026-12-16T15:50:03.652674",
+            "auth_token": "BSRJPv0VDAxfbPo+fFYGD9mcezE=",
+            "created_at": "2026-12-23T17:33:36.087963",
+            "rotated_at": "2026-12-23T17:33:36.08732",
+            "updated_at": "2026-12-23T17:33:36.087963",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "91miWdpGmhOOiTKr9cMc58Rl/0I=",
+            "prev_auth_token": "BSRJPv0VDAxfbPo+fFYGD9mcezE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T15:50:07.606881",
+            "seen_at": "2026-12-23T17:33:36.702186",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "91miWdpGmhOOiTKr9cMc58Rl/0I=",
-            "created_at": "2026-12-16T15:50:03.652674",
-            "rotated_at": "2026-12-16T15:50:03.646556",
-            "updated_at": "2026-12-16T15:50:03.652674",
+            "auth_token": "BSRJPv0VDAxfbPo+fFYGD9mcezE=",
+            "created_at": "2026-12-23T17:33:36.087963",
+            "rotated_at": "2026-12-23T17:33:36.08732",
+            "updated_at": "2026-12-23T17:33:36.087963",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "91miWdpGmhOOiTKr9cMc58Rl/0I=",
+            "prev_auth_token": "BSRJPv0VDAxfbPo+fFYGD9mcezE=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -116,7 +116,7 @@
         ],
         [
           "Message-ID",
-          "<85abed75-bb67-4026-97b5-5e69438776e2@localhost>"
+          "<3a9d81de-c8f8-4406-b947-98468e97e3df@localhost>"
         ],
         [
           "Subject",
@@ -128,7 +128,7 @@
         ],
         [
           "Content-Type",
-          "multipart/alternative; boundary=--==_mimepart_6b22b336314b2_2ee0f58544f0"
+          "multipart/alternative; boundary=--==_mimepart_6b2c05f215c18_2fb6f689669c"
         ],
         [
           "Content-Transfer-Encoding",
@@ -147,13 +147,13 @@
           "auto-generated"
         ]
       ],
-      "text": "Here's the [site backup download](http://localhost/admin/backups/discourse-2026-10-01-033000-v20260925054715.tar.gz?token=a3ec6e910e9182fa7c0f1b0c0164aca5) you requested.\n\nWe sent this download link to your validated email address for security reasons.\n\n(If you *didn't* request this download, you should be seriously concerned -- someone has admin access to your site.)\n",
-      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Here’s the <a href=\"http://localhost/admin/backups/discourse-2026-10-01-033000-v20260925054715.tar.gz?token=a3ec6e910e9182fa7c0f1b0c0164aca5\" style=\"text-decoration:none;font-weight:bold;color:#006699\">site backup download</a> you requested.</p>\n<p>We sent this download link to your validated email address for security reasons.</p>\n<p>(If you <em>didn’t</em> request this download, you should be seriously concerned – someone has admin access to your site.)</p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
+      "text": "Here's the [site backup download](http://localhost/admin/backups/discourse-2026-10-01-033000-v20260925054715.tar.gz?token=3476d31fb0bfb880e5c40c6e6ade3596) you requested.\n\nWe sent this download link to your validated email address for security reasons.\n\n(If you *didn't* request this download, you should be seriously concerned -- someone has admin access to your site.)\n",
+      "html": "<!DOCTYPE html><html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\"><head>\n    <meta http-equiv=\"Content-type\" name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width\">\n    \n    <meta name=\"color-scheme\" content=\"light dark\">\n    <meta name=\"supported-color-schemes\" content=\"light dark\">\n    \n    <!-- prevent ios zooming + autoscaling -->\n    <meta name=\"x-apple-disable-message-reformatting\">\n    <title></title>\n  </head>\n\n  <body style=\"line-height:1.4;text-align:left\" dir=\"ltr\">\n    <!--[if mso]>\n      <style type=\"text/css\">\n        body,\n        table,\n        td,\n        th,\n        h1,\n        h2,\n        h3 {\n          font-family: Arial, sans-serif !important;\n        }\n      </style>\n    <![endif]-->\n\n    <div style=\"display:none\"></div>\n\n    \n    \n      \n  <p>Here’s the <a href=\"http://localhost/admin/backups/discourse-2026-10-01-033000-v20260925054715.tar.gz?token=3476d31fb0bfb880e5c40c6e6ade3596\" style=\"text-decoration:none;font-weight:bold;color:#006699\">site backup download</a> you requested.</p>\n<p>We sent this download link to your validated email address for security reasons.</p>\n<p>(If you <em>didn’t</em> request this download, you should be seriously concerned – someone has admin access to your site.)</p>\n\n\n    \n\n    <!-- prevent Gmail on iOS font size manipulation -->\n    <div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;\n    </div>\n    \n    <style>\n      @media (prefers-color-scheme: dark) {\n        html {\n          background: #151515 !important;\n        }\n\n        h1,\n        h2,\n        h3,\n        h4,\n        h5,\n        h6,\n        p,\n        span,\n        td {\n          color: inherit !important;\n        }\n\n        [data-stripped-secure-media] {\n          border-color: #454545 !important;\n        }\n\n        [data-stripped-secure-upload] {\n          border-color: #454545 !important;\n        }\n\n        [dm='text-color'] {\n          color: #dddddd;\n        }\n\n        [dm='header'] {\n          background: #151515 !important;\n        }\n\n        [dm='topic-body'] {\n          background: #151515 !important;\n          border-bottom: 1px solid #454545 !important;\n        }\n\n        [dm='triangle'] {\n          border-top-color: #151515 !important;\n        }\n\n        [dm='body'] {\n          background: #222222 !important;\n          color: #dddddd !important;\n        }\n\n        [dm='body_primary'] {\n          background: #062e3d !important;\n          color: #dddddd !important;\n        }\n\n        code,\n        pre code,\n        blockquote {\n          background: #323232 !important;\n          border-color: #454545 !important;\n          color: #dddddd !important;\n        }\n      }\n    </style>\n    \n  \n\n</body></html>\n"
     }
   ],
   "recorded_from": {
     "case": "3d90d04446de8a058d8d5c9d9d124d7933a36fcecb293bea4ff41927b7490fe6",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

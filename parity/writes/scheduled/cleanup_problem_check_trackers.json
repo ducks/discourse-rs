@@ -2,8 +2,8 @@
   "name": "cleanup_problem_check_trackers",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T17:52:04.670284",
-  "transaction_started_at": "2026-12-16T17:52:03.981007",
+  "started_at": "2026-12-23T20:51:41.241907",
+  "transaction_started_at": "2026-12-23T20:51:40.274823",
   "responses": [],
   "changes": {
     "admin_notices": {
@@ -17,9 +17,9 @@
           },
           "subject": 0,
           "priority": 0,
-          "created_at": "2026-12-16T16:52:03.981007",
+          "created_at": "2026-12-23T19:51:40.274823",
           "identifier": "gone_check",
-          "updated_at": "2026-12-16T16:52:03.981007"
+          "updated_at": "2026-12-23T19:51:40.274823"
         },
         {
           "id": 9102,
@@ -30,9 +30,9 @@
           },
           "subject": 0,
           "priority": 0,
-          "created_at": "2026-12-16T16:52:03.981007",
+          "created_at": "2026-12-23T19:51:40.274823",
           "identifier": "upcoming_change_stable_opted_out",
-          "updated_at": "2026-12-16T16:52:03.981007"
+          "updated_at": "2026-12-23T19:51:40.274823"
         },
         {
           "id": 9103,
@@ -41,9 +41,9 @@
           },
           "subject": 0,
           "priority": 0,
-          "created_at": "2026-12-16T16:52:03.981007",
+          "created_at": "2026-12-23T19:51:40.274823",
           "identifier": "other_gone",
-          "updated_at": "2026-12-16T16:52:03.981007"
+          "updated_at": "2026-12-23T19:51:40.274823"
         }
       ],
       "updated": []
@@ -58,9 +58,9 @@
           "details": {},
           "identifier": "gone_check",
           "ignored_at": null,
-          "last_run_at": "2026-12-16T16:52:03.981007",
+          "last_run_at": "2026-12-23T19:51:40.274823",
           "next_run_at": null,
-          "last_problem_at": "2026-12-16T16:52:03.981007",
+          "last_problem_at": "2026-12-23T19:51:40.274823",
           "last_success_at": null
         },
         {
@@ -73,9 +73,9 @@
           },
           "identifier": "upcoming_change_stable_opted_out",
           "ignored_at": null,
-          "last_run_at": "2026-12-16T16:52:03.981007",
+          "last_run_at": "2026-12-23T19:51:40.274823",
           "next_run_at": null,
-          "last_problem_at": "2026-12-16T16:52:03.981007",
+          "last_problem_at": "2026-12-23T19:51:40.274823",
           "last_success_at": null
         }
       ],
@@ -98,7 +98,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "10ff5e107d77af05aae79b4d181a948ef6a4a9302a476c2f1ed0b4ab1d3892f4",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

@@ -2,8 +2,8 @@
   "name": "run_problem_check_twitter_login",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T21:27:56.226013",
-  "transaction_started_at": "2026-12-16T21:27:55.50107",
+  "started_at": "2026-12-23T20:54:17.97532",
+  "transaction_started_at": "2026-12-23T20:54:17.171456",
   "responses": [],
   "changes": {
     "admin_notices": {
@@ -16,9 +16,9 @@
           },
           "subject": 0,
           "priority": 1,
-          "created_at": "2026-12-16T21:27:56.319938",
+          "created_at": "2026-12-23T20:54:18.057835",
           "identifier": "twitter_login",
-          "updated_at": "2026-12-16T21:27:56.319938"
+          "updated_at": "2026-12-23T20:54:18.057835"
         }
       ],
       "deleted": [],
@@ -27,7 +27,7 @@
     "problem_check_trackers": {
       "inserted": [
         {
-          "id": 73,
+          "id": 72,
           "blips": 1,
           "target": "__NULL__",
           "details": {
@@ -35,9 +35,9 @@
           },
           "identifier": "twitter_login",
           "ignored_at": null,
-          "last_run_at": "2026-12-16T21:27:56.310779",
-          "next_run_at": "2026-12-17T21:27:56.301308",
-          "last_problem_at": "2026-12-16T21:27:56.310779",
+          "last_run_at": "2026-12-23T20:54:18.054578",
+          "next_run_at": "2026-12-24T20:54:18.050463",
+          "last_problem_at": "2026-12-23T20:54:18.054578",
           "last_success_at": null
         }
       ],
@@ -48,7 +48,7 @@
   "jobs": [],
   "next_ids": {
     "admin_notices": 4,
-    "problem_check_trackers": 73
+    "problem_check_trackers": 72
   },
   "settings": {
     "allowed_internal_hosts": "fixtures.localhost",
@@ -100,7 +100,7 @@
   ],
   "recorded_from": {
     "case": "0fec28067883136c095edb197aae98e6d0dcfecbc30fa62c16dbdf0d33d68d42",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

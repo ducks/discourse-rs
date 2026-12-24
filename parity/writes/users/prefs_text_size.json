@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T18:34:24.39241",
-  "transaction_started_at": "2026-12-16T18:34:23.318368",
+  "started_at": "2026-12-23T22:07:51.461724",
+  "transaction_started_at": "2026-12-23T22:07:50.408429",
   "responses": [
     {
       "status": 200,
@@ -25,8 +25,8 @@
           "email": "user1@example.com",
           "secondary_emails": [],
           "unconfirmed_emails": [],
-          "last_posted_at": "2026-12-16T15:12:43.097Z",
-          "last_seen_at": "2026-12-16T15:15:54.872Z",
+          "last_posted_at": "2026-12-23T17:19:56.447Z",
+          "last_seen_at": "2026-12-23T17:20:31.606Z",
           "created_at": "2026-11-03T05:08:00.404Z",
           "ignored": false,
           "muted": false,
@@ -107,8 +107,8 @@
               "device": "unknown device",
               "os": "unknown operating system",
               "icon": "question",
-              "created_at": "2026-12-16T18:34:23.726Z",
-              "seen_at": "2026-12-16T18:34:24.401Z",
+              "created_at": "2026-12-23T22:07:50.818Z",
+              "seen_at": "2026-12-23T22:07:51.469Z",
               "is_active": true
             }
           ],
@@ -339,29 +339,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "lT68jySrVoBBO8YAKbwm0boohUk=",
-            "created_at": "2026-12-16T18:34:23.72604",
-            "rotated_at": "2026-12-16T18:34:23.72516",
-            "updated_at": "2026-12-16T18:34:23.72604",
+            "auth_token": "/UCbicIziIe8vUtGsdQ+gYfd1BQ=",
+            "created_at": "2026-12-23T22:07:50.818521",
+            "rotated_at": "2026-12-23T22:07:50.817991",
+            "updated_at": "2026-12-23T22:07:50.818521",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "lT68jySrVoBBO8YAKbwm0boohUk=",
+            "prev_auth_token": "/UCbicIziIe8vUtGsdQ+gYfd1BQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:34:24.401587",
+            "seen_at": "2026-12-23T22:07:51.469141",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "lT68jySrVoBBO8YAKbwm0boohUk=",
-            "created_at": "2026-12-16T18:34:23.72604",
-            "rotated_at": "2026-12-16T18:34:23.72516",
-            "updated_at": "2026-12-16T18:34:23.72604",
+            "auth_token": "/UCbicIziIe8vUtGsdQ+gYfd1BQ=",
+            "created_at": "2026-12-23T22:07:50.818521",
+            "rotated_at": "2026-12-23T22:07:50.817991",
+            "updated_at": "2026-12-23T22:07:50.818521",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "lT68jySrVoBBO8YAKbwm0boohUk=",
+            "prev_auth_token": "/UCbicIziIe8vUtGsdQ+gYfd1BQ=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -424,6 +424,7 @@
           "chat_channel_list_filter": 0,
           "chat_quick_reaction_type": 0,
           "discourse_rewind_enabled": true,
+          "email_level_when_assigned": null,
           "event_reminder_preference": 0,
           "external_links_in_new_tab": false,
           "hide_profile_and_presence": false,
@@ -513,6 +514,7 @@
           "chat_channel_list_filter": 0,
           "chat_quick_reaction_type": 0,
           "discourse_rewind_enabled": true,
+          "email_level_when_assigned": null,
           "event_reminder_preference": 0,
           "external_links_in_new_tab": false,
           "hide_profile_and_presence": false,
@@ -555,7 +557,7 @@
   "next_ids": {},
   "recorded_from": {
     "case": "cc66face0df92ab99bb94f5603650a18ca1e3dbb9e45d68d3da4cd638c1137e2",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

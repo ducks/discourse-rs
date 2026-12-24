@@ -1,7 +1,7 @@
 {
   "request": "GET /t/42/posts.json?post_ids[]=49 as=user2",
   "source": "http://127.0.0.1:3042",
-  "recorded_at": "2026-12-16T19:10:08.568183514+00:00",
+  "recorded_at": "2026-12-23T22:28:35.892771462+00:00",
   "status": 404,
   "content_type": "application/json; charset=utf-8",
   "body": "{\"errors\":[\"The requested URL or resource could not be found.\"],\"error_type\":\"not_found\"}"

@@ -8,8 +8,8 @@
       "params": {}
     }
   ],
-  "started_at": "2026-12-16T17:41:04.801014",
-  "transaction_started_at": "2026-12-16T17:41:03.561897",
+  "started_at": "2026-12-23T20:27:59.902074",
+  "transaction_started_at": "2026-12-23T20:27:58.408055",
   "responses": [
     {
       "status": 200,
@@ -18,12 +18,12 @@
         "name": "User0",
         "username": "user0",
         "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
-        "created_at": "2026-12-16T15:14:10.333Z",
+        "created_at": "2026-12-23T17:20:16.050Z",
         "cooked": "<p>Reply from user0 mentioning <a class=\"mention\" href=\"/u/user1\">@user1</a> so a mention notification exists.</p>",
         "post_number": 5,
         "post_type": 1,
         "posts_count": 5,
-        "updated_at": "2026-12-16T15:14:10.333Z",
+        "updated_at": "2026-12-23T17:20:16.050Z",
         "reply_count": 0,
         "reply_to_post_number": null,
         "quote_count": 0,
@@ -124,8 +124,8 @@
           "id": 1,
           "post_id": 52,
           "user_id": 3,
-          "created_at": "2026-12-16T17:41:04.841134",
-          "updated_at": "2026-12-16T17:41:04.841134",
+          "created_at": "2026-12-23T20:27:59.939244",
+          "updated_at": "2026-12-23T20:27:59.939244",
           "reaction_id": 1
         }
       ],
@@ -137,8 +137,8 @@
         {
           "id": 1,
           "post_id": 52,
-          "created_at": "2026-12-16T17:41:04.835438",
-          "updated_at": "2026-12-16T17:41:04.835438",
+          "created_at": "2026-12-23T20:27:59.934519",
+          "updated_at": "2026-12-23T20:27:59.934519",
           "reaction_type": 0,
           "reaction_value": "-1",
           "reaction_users_count": 1
@@ -155,8 +155,8 @@
           "read": false,
           "user_id": 2,
           "topic_id": 35,
-          "created_at": "2026-12-16T17:41:04.872574",
-          "updated_at": "2026-12-16T17:41:04.872574",
+          "created_at": "2026-12-23T20:27:59.963431",
+          "updated_at": "2026-12-23T20:27:59.963431",
           "post_number": 5,
           "high_priority": false,
           "post_action_id": null,
@@ -176,29 +176,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "x31HTcuy3wYGQzyR8qgOjgyVUFc=",
-            "created_at": "2026-12-16T17:41:03.946217",
-            "rotated_at": "2026-12-16T17:41:03.94446",
-            "updated_at": "2026-12-16T17:41:03.946217",
+            "auth_token": "qGZDOMv6t15VVhDj3ZMke+F2fH8=",
+            "created_at": "2026-12-23T20:27:59.081152",
+            "rotated_at": "2026-12-23T20:27:59.079006",
+            "updated_at": "2026-12-23T20:27:59.081152",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "x31HTcuy3wYGQzyR8qgOjgyVUFc=",
+            "prev_auth_token": "qGZDOMv6t15VVhDj3ZMke+F2fH8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T17:41:04.812189",
+            "seen_at": "2026-12-23T20:27:59.915266",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "x31HTcuy3wYGQzyR8qgOjgyVUFc=",
-            "created_at": "2026-12-16T17:41:03.946217",
-            "rotated_at": "2026-12-16T17:41:03.94446",
-            "updated_at": "2026-12-16T17:41:03.946217",
+            "auth_token": "qGZDOMv6t15VVhDj3ZMke+F2fH8=",
+            "created_at": "2026-12-23T20:27:59.081152",
+            "rotated_at": "2026-12-23T20:27:59.079006",
+            "updated_at": "2026-12-23T20:27:59.081152",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "x31HTcuy3wYGQzyR8qgOjgyVUFc=",
+            "prev_auth_token": "qGZDOMv6t15VVhDj3ZMke+F2fH8=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -218,7 +218,7 @@
   },
   "recorded_from": {
     "case": "3713c6a350527368091eb03d1a696688cf0cc2a0a045c9918dd21cd618fe817b",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

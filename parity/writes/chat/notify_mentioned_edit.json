@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T16:29:23.001635",
-  "transaction_started_at": "2026-12-16T16:29:22.079408",
+  "started_at": "2026-12-23T18:30:49.311469",
+  "transaction_started_at": "2026-12-23T18:30:48.077859",
   "responses": [
     {
       "status": 200,
@@ -38,8 +38,8 @@
           "id": 2,
           "type": "Chat::UserMention",
           "target_id": 2,
-          "created_at": "2026-12-16T16:29:22.079408",
-          "updated_at": "2026-12-16T16:29:22.079408",
+          "created_at": "2026-12-23T18:30:48.077859",
+          "updated_at": "2026-12-23T18:30:48.077859",
           "chat_message_id": 7
         }
       ],
@@ -73,9 +73,9 @@
             "user_id": 3,
             "streaming": false,
             "thread_id": null,
-            "created_at": "2026-12-16T16:29:17.079408",
+            "created_at": "2026-12-23T18:30:43.077859",
             "deleted_at": null,
-            "updated_at": "2026-12-16T16:29:17.079408",
+            "updated_at": "2026-12-23T18:30:43.077859",
             "broadcasted": false,
             "deleted_by_id": null,
             "cooked_version": 1,
@@ -93,9 +93,9 @@
             "user_id": 3,
             "streaming": false,
             "thread_id": null,
-            "created_at": "2026-12-16T16:29:17.079408",
+            "created_at": "2026-12-23T18:30:43.077859",
             "deleted_at": null,
-            "updated_at": "2026-12-16T16:29:23.071432",
+            "updated_at": "2026-12-23T18:30:49.399726",
             "broadcasted": false,
             "deleted_by_id": null,
             "cooked_version": 2,
@@ -115,8 +115,8 @@
           "read": false,
           "user_id": 2,
           "topic_id": null,
-          "created_at": "2026-12-16T16:29:23.185113",
-          "updated_at": "2026-12-16T16:29:23.185113",
+          "created_at": "2026-12-23T18:30:49.543952",
+          "updated_at": "2026-12-23T18:30:49.543952",
           "post_number": null,
           "high_priority": true,
           "post_action_id": null,
@@ -136,29 +136,29 @@
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "VFZl31KTpGBw+i2oYgDihIsEPYw=",
-            "created_at": "2026-12-16T16:29:22.438224",
-            "rotated_at": "2026-12-16T16:29:22.437356",
-            "updated_at": "2026-12-16T16:29:22.438224",
+            "auth_token": "1/YOLsUqM7O4ri8BMKzO/9aVD+g=",
+            "created_at": "2026-12-23T18:30:48.630366",
+            "rotated_at": "2026-12-23T18:30:48.629504",
+            "updated_at": "2026-12-23T18:30:48.630366",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "VFZl31KTpGBw+i2oYgDihIsEPYw=",
+            "prev_auth_token": "1/YOLsUqM7O4ri8BMKzO/9aVD+g=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:29:23.008975",
+            "seen_at": "2026-12-23T18:30:49.321417",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "VFZl31KTpGBw+i2oYgDihIsEPYw=",
-            "created_at": "2026-12-16T16:29:22.438224",
-            "rotated_at": "2026-12-16T16:29:22.437356",
-            "updated_at": "2026-12-16T16:29:22.438224",
+            "auth_token": "1/YOLsUqM7O4ri8BMKzO/9aVD+g=",
+            "created_at": "2026-12-23T18:30:48.630366",
+            "rotated_at": "2026-12-23T18:30:48.629504",
+            "updated_at": "2026-12-23T18:30:48.630366",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "VFZl31KTpGBw+i2oYgDihIsEPYw=",
+            "prev_auth_token": "1/YOLsUqM7O4ri8BMKzO/9aVD+g=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -172,7 +172,7 @@
       "Jobs::Chat::ProcessMessage",
       {
         "chat_message_id": 7,
-        "edit_timestamp": "2026-12-16T16:29:23.073065Z"
+        "edit_timestamp": "2026-12-23T18:30:49.401752Z"
       }
     ]
   ],
@@ -211,13 +211,13 @@
           "global_mentions": []
         },
         "already_notified_user_ids": [],
-        "timestamp": "2026-12-16T16:29:23.073065Z"
+        "timestamp": "2026-12-23T18:30:49.401752Z"
       }
     ]
   ],
   "recorded_from": {
     "case": "d1be843c17dda951a87822609e35d2cab042cc9df95a757b7d9d8d5a29dcdf17",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

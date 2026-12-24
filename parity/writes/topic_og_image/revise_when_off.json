@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T18:15:13.036552",
-  "transaction_started_at": "2026-12-16T18:15:11.941013",
+  "started_at": "2026-12-23T21:32:12.642812",
+  "transaction_started_at": "2026-12-23T21:32:11.58831",
   "responses": [
     {
       "status": 200,
@@ -48,8 +48,8 @@
           "post_id": 35,
           "user_id": 1,
           "unlisted": false,
-          "created_at": "2026-12-16T18:15:13.110893",
-          "updated_at": "2026-12-16T18:15:13.110893",
+          "created_at": "2026-12-23T21:32:12.703272",
+          "updated_at": "2026-12-23T21:32:12.703272",
           "modifications": "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\ntitle:\n- 'Parity fixture: replies and posters'\n- A brand new title for the card to show\n"
         }
       ],
@@ -63,6 +63,24 @@
         {
           "before": {
             "locale": "en",
+            "post_id": 38,
+            "version": 5,
+            "raw_data": "Reply three from admin, also long enough to pass the minimum length check.",
+            "search_data": "'admin':11 'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'three':9",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 38,
+            "version": 0,
+            "raw_data": "Reply three from admin, also long enough to pass the minimum length check.",
+            "search_data": "'admin':11 'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'three':9",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
             "post_id": 52,
             "version": 5,
             "raw_data": "Reply from user0 mentioning @user1 so a mention notification exists.",
@@ -111,24 +129,6 @@
             "version": 0,
             "raw_data": "Reply two from user2, also long enough to pass the minimum length check.",
             "search_data": "'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'two':9 'user2':11",
-            "private_message": false
-          }
-        },
-        {
-          "before": {
-            "locale": "en",
-            "post_id": 38,
-            "version": 5,
-            "raw_data": "Reply three from admin, also long enough to pass the minimum length check.",
-            "search_data": "'admin':11 'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'three':9",
-            "private_message": false
-          },
-          "after": {
-            "locale": "en",
-            "post_id": 38,
-            "version": 0,
-            "raw_data": "Reply three from admin, also long enough to pass the minimum length check.",
-            "search_data": "'admin':11 'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'three':9",
             "private_message": false
           }
         },
@@ -168,20 +168,20 @@
             "locale": null,
             "user_id": 2,
             "version": 1,
-            "baked_at": "2026-12-16T15:12:36.567137",
+            "baked_at": "2026-12-23T17:19:55.584644",
             "topic_id": 35,
             "hidden_at": null,
             "post_type": 1,
             "raw_email": null,
             "via_email": false,
-            "created_at": "2026-12-16T15:12:36.567345",
+            "created_at": "2026-12-23T17:19:55.584705",
             "deleted_at": null,
             "like_count": 0,
             "like_score": 0,
             "self_edits": 0,
             "sort_order": 1,
             "spam_count": 0,
-            "updated_at": "2026-12-16T15:12:36.567345",
+            "updated_at": "2026-12-23T17:19:55.584705",
             "word_count": 19,
             "action_code": null,
             "cook_method": 1,
@@ -201,7 +201,7 @@
             "last_editor_id": 2,
             "public_version": 1,
             "image_upload_id": null,
-            "last_version_at": "2026-12-16T15:12:36.679249",
+            "last_version_at": "2026-12-23T17:19:55.598818",
             "off_topic_count": 0,
             "hidden_reason_id": null,
             "reply_to_user_id": null,
@@ -223,20 +223,20 @@
             "locale": null,
             "user_id": 2,
             "version": 2,
-            "baked_at": "2026-12-16T15:12:36.567137",
+            "baked_at": "2026-12-23T17:19:55.584644",
             "topic_id": 35,
             "hidden_at": null,
             "post_type": 1,
             "raw_email": null,
             "via_email": false,
-            "created_at": "2026-12-16T15:12:36.567345",
+            "created_at": "2026-12-23T17:19:55.584705",
             "deleted_at": null,
             "like_count": 0,
             "like_score": 0,
             "self_edits": 0,
             "sort_order": 1,
             "spam_count": 0,
-            "updated_at": "2026-12-16T18:15:13.053613",
+            "updated_at": "2026-12-23T21:32:12.65946",
             "word_count": 19,
             "action_code": null,
             "cook_method": 1,
@@ -256,7 +256,7 @@
             "last_editor_id": 1,
             "public_version": 2,
             "image_upload_id": null,
-            "last_version_at": "2026-12-16T18:15:13.051135",
+            "last_version_at": "2026-12-23T21:32:12.65819",
             "off_topic_count": 0,
             "hidden_reason_id": null,
             "reply_to_user_id": null,
@@ -311,13 +311,13 @@
             "visible": true,
             "archived": false,
             "archetype": "regular",
-            "bumped_at": "2026-12-16T15:14:10.333759",
+            "bumped_at": "2026-12-23T17:20:16.050915",
             "pinned_at": null,
-            "created_at": "2026-12-16T15:12:36.262788",
+            "created_at": "2026-12-23T17:19:55.537949",
             "deleted_at": null,
             "like_count": 1,
             "spam_count": 0,
-            "updated_at": "2026-12-16T15:14:11.05563",
+            "updated_at": "2026-12-23T17:20:16.122007",
             "word_count": 68,
             "category_id": 4,
             "external_id": null,
@@ -330,7 +330,7 @@
             "deleted_by_id": null,
             "featured_link": null,
             "bannered_until": null,
-            "last_posted_at": "2026-12-16T15:14:10.333759",
+            "last_posted_at": "2026-12-23T17:20:16.050915",
             "image_upload_id": null,
             "pinned_globally": false,
             "reviewable_score": 0,
@@ -363,13 +363,13 @@
             "visible": true,
             "archived": false,
             "archetype": "regular",
-            "bumped_at": "2026-12-16T15:14:10.333759",
+            "bumped_at": "2026-12-23T17:20:16.050915",
             "pinned_at": null,
-            "created_at": "2026-12-16T15:12:36.262788",
+            "created_at": "2026-12-23T17:19:55.537949",
             "deleted_at": null,
             "like_count": 1,
             "spam_count": 0,
-            "updated_at": "2026-12-16T18:15:13.08806",
+            "updated_at": "2026-12-23T21:32:12.687727",
             "word_count": 68,
             "category_id": 4,
             "external_id": null,
@@ -382,7 +382,7 @@
             "deleted_by_id": null,
             "featured_link": null,
             "bannered_until": null,
-            "last_posted_at": "2026-12-16T15:14:10.333759",
+            "last_posted_at": "2026-12-23T17:20:16.050915",
             "image_upload_id": null,
             "pinned_globally": false,
             "reviewable_score": 0,
@@ -414,29 +414,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "M1SwX59TXUrEruLNzj7CWi8+fGI=",
-            "created_at": "2026-12-16T18:15:12.373991",
-            "rotated_at": "2026-12-16T18:15:12.372983",
-            "updated_at": "2026-12-16T18:15:12.373991",
+            "auth_token": "7BXNIukEyfEAE0Lji8ld+FhLDfI=",
+            "created_at": "2026-12-23T21:32:11.986107",
+            "rotated_at": "2026-12-23T21:32:11.985508",
+            "updated_at": "2026-12-23T21:32:11.986107",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "M1SwX59TXUrEruLNzj7CWi8+fGI=",
+            "prev_auth_token": "7BXNIukEyfEAE0Lji8ld+FhLDfI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:15:13.044118",
+            "seen_at": "2026-12-23T21:32:12.652741",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "M1SwX59TXUrEruLNzj7CWi8+fGI=",
-            "created_at": "2026-12-16T18:15:12.373991",
-            "rotated_at": "2026-12-16T18:15:12.372983",
-            "updated_at": "2026-12-16T18:15:12.373991",
+            "auth_token": "7BXNIukEyfEAE0Lji8ld+FhLDfI=",
+            "created_at": "2026-12-23T21:32:11.986107",
+            "rotated_at": "2026-12-23T21:32:11.985508",
+            "updated_at": "2026-12-23T21:32:11.986107",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "M1SwX59TXUrEruLNzj7CWi8+fGI=",
+            "prev_auth_token": "7BXNIukEyfEAE0Lji8ld+FhLDfI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -472,7 +472,7 @@
             "digest_attempted_at": null,
             "pending_posts_count": 0,
             "distinct_badge_count": 4,
-            "first_post_created_at": "2026-12-16T15:12:38.942137",
+            "first_post_created_at": "2026-12-23T17:19:55.906372",
             "reset_bounce_score_after": null
           },
           "after": {
@@ -498,7 +498,7 @@
             "digest_attempted_at": null,
             "pending_posts_count": 0,
             "distinct_badge_count": 4,
-            "first_post_created_at": "2026-12-16T15:12:38.942137",
+            "first_post_created_at": "2026-12-23T17:19:55.906372",
             "reset_bounce_score_after": null
           }
         }
@@ -553,7 +553,7 @@
   ],
   "recorded_from": {
     "case": "f863269be9909ccf7b9c2ad0d411de8082b03ce0a6dfb1135c1ea48e457e80d4",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

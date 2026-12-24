@@ -21,8 +21,8 @@
       }
     }
   ],
-  "started_at": "2026-12-21T18:01:19.007071",
-  "transaction_started_at": "2026-12-21T18:01:18.129374",
+  "started_at": "2026-12-23T18:02:58.965471",
+  "transaction_started_at": "2026-12-23T18:02:57.256301",
   "responses": [
     {
       "status": 200,
@@ -40,12 +40,12 @@
           "post_id": null,
           "user_id": -1,
           "topic_id": null,
-          "created_at": "2026-12-21T18:01:19.023461",
-          "updated_at": "2026-12-21T18:01:19.060654",
+          "created_at": "2026-12-23T18:02:59.014612",
+          "updated_at": "2026-12-23T18:02:59.253712",
           "provider_id": 2,
           "stop_reason": "end_turn",
           "feature_name": "llm_validator",
-          "duration_msecs": 37,
+          "duration_msecs": 239,
           "estimated_cost": null,
           "language_model": "claude-sonnet-4-5",
           "request_tokens": 19,
@@ -59,7 +59,7 @@
           "cache_write_tokens": null,
           "raw_request_payload": "{\"anthropic_version\":\"bedrock-2023-05-31\",\"max_tokens\":4000,\"messages\":[{\"role\":\"user\",\"content\":\"How much is 1 + 1?\"}],\"system\":\"You are a helpful bot\"}",
           "raw_response_payload": "{\"id\":\"msg_1\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-sonnet-4-5-20250929\",\"content\":[{\"type\":\"text\",\"text\":\"1 + 1 = 2\"}],\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"usage\":{\"input_tokens\":19,\"output_tokens\":9}}",
-          "time_to_first_token_msecs": 37
+          "time_to_first_token_msecs": 238
         },
         {
           "id": 2,
@@ -67,12 +67,12 @@
           "post_id": null,
           "user_id": -1,
           "topic_id": null,
-          "created_at": "2026-12-21T18:01:19.071283",
-          "updated_at": "2026-12-21T18:01:19.086577",
+          "created_at": "2026-12-23T18:02:59.275648",
+          "updated_at": "2026-12-23T18:02:59.302756",
           "provider_id": 2,
           "stop_reason": "end_turn",
           "feature_name": "llm_validator",
-          "duration_msecs": 15,
+          "duration_msecs": 27,
           "estimated_cost": null,
           "language_model": "claude-sonnet-4-5",
           "request_tokens": 19,
@@ -86,7 +86,7 @@
           "cache_write_tokens": null,
           "raw_request_payload": "{\"anthropic_version\":\"bedrock-2023-05-31\",\"max_tokens\":4000,\"messages\":[{\"role\":\"user\",\"content\":\"How much is 1 + 1?\"}],\"system\":\"You are a helpful bot\"}",
           "raw_response_payload": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_b\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-sonnet-4-5-20250929\",\"content\":[],\"usage\":{\"input_tokens\":19,\"output_tokens\":1}}}\n{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1 + 1\"}}\n{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" = 2\"}}\n{\"type\":\"content_block_stop\",\"index\":0}\n{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":9}}\n{\"type\":\"message_stop\",\"amazon-bedrock-invocationMetrics\":{\"inputTokenCount\":19,\"outputTokenCount\":9,\"invocationLatency\":400,\"firstByteLatency\":200}}\n",
-          "time_to_first_token_msecs": 15
+          "time_to_first_token_msecs": 27
         }
       ],
       "deleted": [],
@@ -99,9 +99,9 @@
           "llm_id": null,
           "user_id": -1,
           "rolled_up": false,
-          "created_at": "2026-12-21T18:01:19.023461",
-          "updated_at": "2026-12-21T18:01:19.064511",
-          "bucket_date": "2026-12-21T18:01:19.023461",
+          "created_at": "2026-12-23T18:02:59.014612",
+          "updated_at": "2026-12-23T18:02:59.261068",
+          "bucket_date": "2026-12-23T18:02:59.014612",
           "provider_id": 2,
           "usage_count": 1,
           "feature_name": "llm_validator",
@@ -117,9 +117,9 @@
           "llm_id": null,
           "user_id": -1,
           "rolled_up": false,
-          "created_at": "2026-12-21T18:01:19.071283",
-          "updated_at": "2026-12-21T18:01:19.090539",
-          "bucket_date": "2026-12-21T18:01:19.071283",
+          "created_at": "2026-12-23T18:02:59.275648",
+          "updated_at": "2026-12-23T18:02:59.30897",
+          "bucket_date": "2026-12-23T18:02:59.275648",
           "provider_id": 2,
           "usage_count": 1,
           "feature_name": "llm_validator",
@@ -140,33 +140,33 @@
       "updated": [
         {
           "before": {
-            "id": 7,
+            "id": 1,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "YfjKTcaAPf1PKL7D3TjI6M5onqY=",
-            "created_at": "2026-12-21T18:01:18.476355",
-            "rotated_at": "2026-12-21T18:01:18.475191",
-            "updated_at": "2026-12-21T18:01:18.476355",
+            "auth_token": "VWbZFyq9bLN7wF08hcN6YNfrEos=",
+            "created_at": "2026-12-23T18:02:57.688452",
+            "rotated_at": "2026-12-23T18:02:57.687699",
+            "updated_at": "2026-12-23T18:02:57.688452",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "YfjKTcaAPf1PKL7D3TjI6M5onqY=",
+            "prev_auth_token": "VWbZFyq9bLN7wF08hcN6YNfrEos=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 7,
-            "seen_at": "2026-12-21T18:01:19.014977",
+            "id": 1,
+            "seen_at": "2026-12-23T18:02:58.989769",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "YfjKTcaAPf1PKL7D3TjI6M5onqY=",
-            "created_at": "2026-12-21T18:01:18.476355",
-            "rotated_at": "2026-12-21T18:01:18.475191",
-            "updated_at": "2026-12-21T18:01:18.476355",
+            "auth_token": "VWbZFyq9bLN7wF08hcN6YNfrEos=",
+            "created_at": "2026-12-23T18:02:57.688452",
+            "rotated_at": "2026-12-23T18:02:57.687699",
+            "updated_at": "2026-12-23T18:02:57.688452",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "YfjKTcaAPf1PKL7D3TjI6M5onqY=",
+            "prev_auth_token": "VWbZFyq9bLN7wF08hcN6YNfrEos=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -248,7 +248,7 @@
   },
   "recorded_from": {
     "case": "0ed11e1a9fcc51064136103d2dc513937d7468c472c538885fef88ecdfe2f01b",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

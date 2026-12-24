@@ -1,8 +1,8 @@
 {
   "request": "GET /notifications.json?filter=read as=user1",
   "source": "http://127.0.0.1:3042",
-  "recorded_at": "2026-12-16T19:07:27.589140972+00:00",
+  "recorded_at": "2026-12-23T22:25:56.086907137+00:00",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
-  "body": "{\"notifications\":[{\"id\":9,\"user_id\":3,\"notification_type\":12,\"read\":true,\"high_priority\":false,\"created_at\":\"2026-12-16T15:11:02.685Z\",\"post_number\":null,\"topic_id\":null,\"slug\":null,\"data\":{\"badge_id\":1,\"badge_name\":\"Basic\",\"badge_slug\":\"basic\",\"badge_title\":false,\"username\":\"user1\"}}],\"seen_notification_id\":0}"
+  "body": "{\"notifications\":[{\"id\":9,\"user_id\":3,\"notification_type\":12,\"read\":true,\"high_priority\":false,\"created_at\":\"2026-12-23T17:19:42.673Z\",\"post_number\":null,\"topic_id\":null,\"slug\":null,\"data\":{\"badge_id\":1,\"badge_name\":\"Basic\",\"badge_slug\":\"basic\",\"badge_title\":false,\"username\":\"user1\"}}],\"seen_notification_id\":0}"
 }

@@ -11,8 +11,8 @@
       "path": "/admin/api/keys/99999/revoke.json"
     }
   ],
-  "started_at": "2026-12-16T16:15:45.022311",
-  "transaction_started_at": "2026-12-16T16:15:44.20367",
+  "started_at": "2026-12-23T18:04:52.871987",
+  "transaction_started_at": "2026-12-23T18:04:51.516198",
   "responses": [
     {
       "status": 200,
@@ -22,10 +22,10 @@
           "truncated_key": "k920",
           "description": "user1 key",
           "scope_mode": "granular",
-          "last_used_at": "2026-12-15T16:15:44.203Z",
-          "created_at": "2026-12-12T16:15:44.203Z",
-          "updated_at": "2026-12-16T16:15:45.036Z",
-          "revoked_at": "2026-12-16T16:15:45.035Z",
+          "last_used_at": "2026-12-22T18:04:51.516Z",
+          "created_at": "2026-12-19T18:04:51.516Z",
+          "updated_at": "2026-12-23T18:04:52.896Z",
+          "revoked_at": "2026-12-23T18:04:52.894Z",
           "expires_at": null,
           "allowed_ips": [
             "default"
@@ -137,14 +137,14 @@
             "hidden": false,
             "user_id": 3,
             "key_hash": "204717d7551fdf9e25ac0a693b8c8acd96b413b4134ac88e05231d3d6b321d0f",
-            "created_at": "2026-12-12T16:15:44.20367",
+            "created_at": "2026-12-19T18:04:51.516198",
             "expires_at": null,
             "revoked_at": null,
             "scope_mode": 2,
-            "updated_at": "2026-12-12T16:15:44.20367",
+            "updated_at": "2026-12-19T18:04:51.516198",
             "allowed_ips": null,
             "description": "user1 key",
-            "last_used_at": "2026-12-15T16:15:44.20367",
+            "last_used_at": "2026-12-22T18:04:51.516198",
             "created_by_id": 1,
             "truncated_key": "k920",
             "allowed_ips_include_default": true
@@ -154,14 +154,14 @@
             "hidden": false,
             "user_id": 3,
             "key_hash": "204717d7551fdf9e25ac0a693b8c8acd96b413b4134ac88e05231d3d6b321d0f",
-            "created_at": "2026-12-12T16:15:44.20367",
+            "created_at": "2026-12-19T18:04:51.516198",
             "expires_at": null,
-            "revoked_at": "2026-12-16T16:15:45.035105",
+            "revoked_at": "2026-12-23T18:04:52.894826",
             "scope_mode": 2,
-            "updated_at": "2026-12-16T16:15:45.036558",
+            "updated_at": "2026-12-23T18:04:52.896619",
             "allowed_ips": null,
             "description": "user1 key",
-            "last_used_at": "2026-12-15T16:15:44.20367",
+            "last_used_at": "2026-12-22T18:04:51.516198",
             "created_by_id": 1,
             "truncated_key": "k920",
             "allowed_ips_include_default": true
@@ -179,29 +179,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "El+aOKhP79mQLQq5chCXKA5L1qc=",
-            "created_at": "2026-12-16T16:15:44.527155",
-            "rotated_at": "2026-12-16T16:15:44.526344",
-            "updated_at": "2026-12-16T16:15:44.527155",
+            "auth_token": "bFJnmcQUUlKagDVUqEO7ZArcjjI=",
+            "created_at": "2026-12-23T18:04:52.236829",
+            "rotated_at": "2026-12-23T18:04:52.235435",
+            "updated_at": "2026-12-23T18:04:52.236829",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "El+aOKhP79mQLQq5chCXKA5L1qc=",
+            "prev_auth_token": "bFJnmcQUUlKagDVUqEO7ZArcjjI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:15:45.028879",
+            "seen_at": "2026-12-23T18:04:52.886257",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "El+aOKhP79mQLQq5chCXKA5L1qc=",
-            "created_at": "2026-12-16T16:15:44.527155",
-            "rotated_at": "2026-12-16T16:15:44.526344",
-            "updated_at": "2026-12-16T16:15:44.527155",
+            "auth_token": "bFJnmcQUUlKagDVUqEO7ZArcjjI=",
+            "created_at": "2026-12-23T18:04:52.236829",
+            "rotated_at": "2026-12-23T18:04:52.235435",
+            "updated_at": "2026-12-23T18:04:52.236829",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "El+aOKhP79mQLQq5chCXKA5L1qc=",
+            "prev_auth_token": "bFJnmcQUUlKagDVUqEO7ZArcjjI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -212,7 +212,7 @@
     "user_histories": {
       "inserted": [
         {
-          "id": 67,
+          "id": 66,
           "email": null,
           "action": 81,
           "context": null,
@@ -222,10 +222,10 @@
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-16T16:15:45.038792",
+          "created_at": "2026-12-23T18:04:52.900596",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-16T16:15:45.038792",
+          "updated_at": "2026-12-23T18:04:52.900596",
           "category_id": null,
           "custom_type": null,
           "reviewable_id": null,
@@ -240,7 +240,7 @@
   },
   "jobs": [],
   "next_ids": {
-    "user_histories": 67
+    "user_histories": 66
   },
   "setup": [
     "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9201, NULL, 1, now() - interval '5 days', now() - interval '5 days', NULL, 'all users', encode(sha256(convert_to('k9201aaaa', 'UTF8')), 'hex'), 'k920', NULL, NULL, false)",
@@ -252,7 +252,7 @@
   ],
   "recorded_from": {
     "case": "9642a91700f3b1919bb87a681a6822f2088aa33f413bda92ceca42a046e2ab28",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

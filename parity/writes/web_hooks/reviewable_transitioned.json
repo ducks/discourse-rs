@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-16T18:45:55.437049",
-  "transaction_started_at": "2026-12-16T18:45:54.48831",
+  "started_at": "2026-12-23T22:17:09.550829",
+  "transaction_started_at": "2026-12-23T22:17:08.579584",
   "responses": [
     {
       "status": 200,
@@ -57,10 +57,10 @@
             "id": 9301,
             "post_id": 52,
             "user_id": 3,
-            "agreed_at": "2026-12-16T18:45:55.473952",
+            "agreed_at": "2026-12-23T22:17:09.758823",
             "created_at": "2026-10-02T10:00:00",
             "deleted_at": null,
-            "updated_at": "2026-12-16T18:45:55.474165",
+            "updated_at": "2026-12-23T22:17:09.759112",
             "deferred_at": null,
             "agreed_by_id": 1,
             "disagreed_at": null,
@@ -81,8 +81,8 @@
           "id": 1,
           "edited": null,
           "status": 1,
-          "created_at": "2026-12-16T18:45:55.486839",
-          "updated_at": "2026-12-16T18:45:55.486839",
+          "created_at": "2026-12-23T22:17:09.773528",
+          "updated_at": "2026-12-23T22:17:09.773528",
           "created_by_id": 1,
           "reviewable_id": 9301,
           "reviewable_history_type": 1
@@ -122,7 +122,7 @@
             "user_id": 3,
             "created_at": "2026-10-02T10:00:00",
             "updated_at": "2026-10-02T10:00:00",
-            "reviewed_at": "2026-12-16T18:45:55.495465",
+            "reviewed_at": "2026-12-23T22:17:09.781151",
             "meta_topic_id": null,
             "reviewable_id": 9301,
             "reviewed_by_id": 1,
@@ -176,7 +176,7 @@
             "topic_id": 35,
             "target_id": 52,
             "created_at": "2026-10-02T10:00:00",
-            "updated_at": "2026-12-16T18:45:55.485281",
+            "updated_at": "2026-12-23T22:17:09.77207",
             "category_id": 4,
             "target_type": "Post",
             "type_source": "core",
@@ -203,29 +203,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "f0/BfjaDD7ai6+s74LrjWiRVWjs=",
-            "created_at": "2026-12-16T18:45:54.908116",
-            "rotated_at": "2026-12-16T18:45:54.907302",
-            "updated_at": "2026-12-16T18:45:54.908116",
+            "auth_token": "nFLVdV2gKVdHCdpPZD3Lg2H7eMI=",
+            "created_at": "2026-12-23T22:17:08.993708",
+            "rotated_at": "2026-12-23T22:17:08.993151",
+            "updated_at": "2026-12-23T22:17:08.993708",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "f0/BfjaDD7ai6+s74LrjWiRVWjs=",
+            "prev_auth_token": "nFLVdV2gKVdHCdpPZD3Lg2H7eMI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T18:45:55.449529",
+            "seen_at": "2026-12-23T22:17:09.570926",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "f0/BfjaDD7ai6+s74LrjWiRVWjs=",
-            "created_at": "2026-12-16T18:45:54.908116",
-            "rotated_at": "2026-12-16T18:45:54.907302",
-            "updated_at": "2026-12-16T18:45:54.908116",
+            "auth_token": "nFLVdV2gKVdHCdpPZD3Lg2H7eMI=",
+            "created_at": "2026-12-23T22:17:08.993708",
+            "rotated_at": "2026-12-23T22:17:08.993151",
+            "updated_at": "2026-12-23T22:17:08.993708",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "f0/BfjaDD7ai6+s74LrjWiRVWjs=",
+            "prev_auth_token": "nFLVdV2gKVdHCdpPZD3Lg2H7eMI=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -261,7 +261,7 @@
             "digest_attempted_at": null,
             "pending_posts_count": 0,
             "distinct_badge_count": 2,
-            "first_post_created_at": "2026-12-16T15:12:37.751316",
+            "first_post_created_at": "2026-12-23T17:19:55.773975",
             "reset_bounce_score_after": null
           },
           "after": {
@@ -287,7 +287,7 @@
             "digest_attempted_at": null,
             "pending_posts_count": 0,
             "distinct_badge_count": 2,
-            "first_post_created_at": "2026-12-16T15:12:37.751316",
+            "first_post_created_at": "2026-12-23T17:19:55.773975",
             "reset_bounce_score_after": null
           }
         }
@@ -303,7 +303,7 @@
           2
         ],
         "id": 9301,
-        "payload": "{\"id\":9301,\"type\":\"ReviewableFlaggedPost\",\"type_source\":\"core\",\"topic_id\":35,\"topic_url\":\"http://localhost:3042/t/parity-fixture-replies-and-posters/35\",\"target_type\":\"Post\",\"target_id\":52,\"target_url\":\"http://localhost:3042/t/parity-fixture-replies-and-posters/35/5\",\"target_created_at\":\"2026-12-16T15:14:10.333Z\",\"topic_tags\":[{\"id\":2,\"name\":\"guide\",\"slug\":\"guide\"}],\"category_id\":4,\"created_at\":\"2026-10-02T10:00:00.000Z\",\"can_edit\":false,\"score\":3.0,\"version\":1,\"target_created_by_trust_level\":1,\"created_from_flag\":true,\"status\":1,\"approval_style\":false,\"cooked\":\"\\u003cp\\u003eReply from user0 mentioning \\u003ca class=\\\"mention\\\" href=\\\"/u/user1\\\"\\u003e@user1\\u003c/a\\u003e so a mention notification exists.\\u003c/p\\u003e\",\"raw\":\"Reply from user0 mentioning @user1 so a mention notification exists.\",\"reply_count\":0,\"post_updated_at\":\"2026-12-16T15:14:10.333Z\",\"post_version\":1,\"post_id\":52,\"target_created_by_id\":2,\"created_by_id\":3,\"editable_fields\":[],\"reviewable_score_ids\":[9301],\"bundled_action_ids\":[],\"reviewable_note_ids\":[],\"reviewable_history_ids\":[9301,1],\"author_penalties\":[]}",
+        "payload": "{\"id\":9301,\"type\":\"ReviewableFlaggedPost\",\"type_source\":\"core\",\"topic_id\":35,\"topic_url\":\"http://localhost:3042/t/parity-fixture-replies-and-posters/35\",\"target_type\":\"Post\",\"target_id\":52,\"target_url\":\"http://localhost:3042/t/parity-fixture-replies-and-posters/35/5\",\"target_created_at\":\"2026-12-23T17:20:16.050Z\",\"topic_tags\":[{\"id\":2,\"name\":\"guide\",\"slug\":\"guide\"}],\"category_id\":4,\"created_at\":\"2026-10-02T10:00:00.000Z\",\"can_edit\":false,\"score\":3.0,\"version\":1,\"target_created_by_trust_level\":1,\"created_from_flag\":true,\"status\":1,\"approval_style\":false,\"cooked\":\"\\u003cp\\u003eReply from user0 mentioning \\u003ca class=\\\"mention\\\" href=\\\"/u/user1\\\"\\u003e@user1\\u003c/a\\u003e so a mention notification exists.\\u003c/p\\u003e\",\"raw\":\"Reply from user0 mentioning @user1 so a mention notification exists.\",\"reply_count\":0,\"post_updated_at\":\"2026-12-23T17:20:16.050Z\",\"post_version\":1,\"post_id\":52,\"target_created_by_id\":2,\"created_by_id\":3,\"editable_fields\":[],\"reviewable_score_ids\":[9301],\"bundled_action_ids\":[],\"reviewable_note_ids\":[],\"reviewable_history_ids\":[9301,1],\"author_penalties\":[]}",
         "web_hook_id": 9001,
         "event_name": "reviewable_transitioned_to",
         "event_type": "reviewable"
@@ -335,7 +335,7 @@
   ],
   "recorded_from": {
     "case": "e3b92ec4631431520d8400c23541e9262fd048a4f17760004f3bb5f34b81b624",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

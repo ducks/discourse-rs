@@ -2,8 +2,8 @@
   "name": "purge_expired_ignored_users",
   "user": null,
   "requests": [],
-  "started_at": "2026-12-16T17:53:52.046001",
-  "transaction_started_at": "2026-12-16T17:53:51.340428",
+  "started_at": "2026-12-23T20:53:53.007951",
+  "transaction_started_at": "2026-12-23T20:53:51.875273",
   "responses": [],
   "changes": {
     "ignored_users": {
@@ -12,18 +12,18 @@
         {
           "id": 1,
           "user_id": 2,
-          "created_at": "2026-12-14T17:53:51.340428",
-          "updated_at": "2026-12-14T17:53:51.340428",
-          "expiring_at": "2026-12-16T16:53:51.340428",
+          "created_at": "2026-12-21T20:53:51.875273",
+          "updated_at": "2026-12-21T20:53:51.875273",
+          "expiring_at": "2026-12-23T19:53:51.875273",
           "summarized_at": null,
           "ignored_user_id": 3
         },
         {
           "id": 3,
           "user_id": 3,
-          "created_at": "2026-12-14T17:53:51.340428",
-          "updated_at": "2026-12-14T17:53:51.340428",
-          "expiring_at": "2026-12-16T17:52:51.340428",
+          "created_at": "2026-12-21T20:53:51.875273",
+          "updated_at": "2026-12-21T20:53:51.875273",
+          "expiring_at": "2026-12-23T20:52:51.875273",
           "summarized_at": null,
           "ignored_user_id": 4
         }
@@ -45,7 +45,7 @@
   "jobs_from_jobs": [],
   "recorded_from": {
     "case": "601a0bf3ce79c5ef155796fbed1d2547569fd76f3f996c178d3784487aa5d39d",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

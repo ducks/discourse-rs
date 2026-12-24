@@ -55,8 +55,8 @@
       "path": "/auth/lti/callback?state=abc&id_token=x"
     }
   ],
-  "started_at": "2026-12-16T16:45:00.569673",
-  "transaction_started_at": "2026-12-16T16:44:59.850431",
+  "started_at": "2026-12-23T19:28:51.675796",
+  "transaction_started_at": "2026-12-23T19:28:50.695667",
   "responses": [
     {
       "status": 302,
@@ -67,7 +67,7 @@
     },
     {
       "status": 200,
-      "body": "<html>\n  <head>\n    <script src=\"http://localhost:3042/plugins/discourse-lti/javascripts/submit-on-load-lti.js\" nonce=\"VS1rJNBTG2kwMhlvKsX3eblck\"></script>\n  </head>\n  <body>\n    <form method=\"post\">\n      <input type='hidden' name='samesite' value='true'/>\n      <input type='hidden' name='iss' value='https:&#x2F;&#x2F;lms.example'/>\n<input type='hidden' name='login_hint' value='u&#x27;s hint'/>\n<input type='hidden' name='target_link_uri' value='&#x2F;latest'/>\n      <noscript>\n        <input type=\"submit\" value=\"Continue\"/>\n      </noscript>\n    </form>\n  </body>\n</html>\n",
+      "body": "<html>\n  <head>\n    <script src=\"http://localhost:3042/plugins/discourse-lti/javascripts/submit-on-load-lti.js\" nonce=\"01PHbhD9wz4BJl97me0gN3Nm5\"></script>\n  </head>\n  <body>\n    <form method=\"post\">\n      <input type='hidden' name='samesite' value='true'/>\n      <input type='hidden' name='iss' value='https:&#x2F;&#x2F;lms.example'/>\n<input type='hidden' name='login_hint' value='u&#x27;s hint'/>\n<input type='hidden' name='target_link_uri' value='&#x2F;latest'/>\n      <noscript>\n        <input type=\"submit\" value=\"Continue\"/>\n      </noscript>\n    </form>\n  </body>\n</html>\n",
       "headers": {
         "Content-Type": "text/html; charset=UTF-8"
       }
@@ -102,9 +102,9 @@
     },
     {
       "status": 302,
-      "body": "Redirecting to https://lms.example/auth?client_id=client-b&amp;login_hint=u1&amp;lti_message_hint=m&amp;nonce=7941e5cc847eb10df1ddb7421b664cfc&amp;prompt=none&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Flti%2Fcallback&amp;response_mode=form_post&amp;response_type=id_token&amp;scope=openid&amp;state=e86a462138c7076ddc91037d5d4e3a1c...",
+      "body": "Redirecting to https://lms.example/auth?client_id=client-b&amp;login_hint=u1&amp;lti_message_hint=m&amp;nonce=c088cc667543a04c7bf846103c1d46ac&amp;prompt=none&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Flti%2Fcallback&amp;response_mode=form_post&amp;response_type=id_token&amp;scope=openid&amp;state=ddef6cd67eb6da69b4651a210f669d3f...",
       "headers": {
-        "Location": "/auth?client_id=client-b&login_hint=u1&lti_message_hint=m&nonce=7941e5cc847eb10df1ddb7421b664cfc&prompt=none&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Flti%2Fcallback&response_mode=form_post&response_type=id_token&scope=openid&state=e86a462138c7076ddc91037d5d4e3a1c"
+        "Location": "/auth?client_id=client-b&login_hint=u1&lti_message_hint=m&nonce=c088cc667543a04c7bf846103c1d46ac&prompt=none&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Flti%2Fcallback&response_mode=form_post&response_type=id_token&scope=openid&state=ddef6cd67eb6da69b4651a210f669d3f"
       }
     },
     {
@@ -144,7 +144,7 @@
     },
     {
       "status": 200,
-      "body": "<html>\n  <head>\n    <script src=\"http://localhost:3042/plugins/discourse-lti/javascripts/submit-on-load-lti.js\" nonce=\"IW1zrC54OGKK1NDFGzTogu3GU\"></script>\n  </head>\n  <body>\n    <form method=\"post\">\n      <input type='hidden' name='samesite' value='true'/>\n      <input type='hidden' name='state' value='abc'/>\n<input type='hidden' name='id_token' value='x'/>\n      <noscript>\n        <input type=\"submit\" value=\"Continue\"/>\n      </noscript>\n    </form>\n  </body>\n</html>\n",
+      "body": "<html>\n  <head>\n    <script src=\"http://localhost:3042/plugins/discourse-lti/javascripts/submit-on-load-lti.js\" nonce=\"a7VxXVIX3fOzQKAieSQXZZUou\"></script>\n  </head>\n  <body>\n    <form method=\"post\">\n      <input type='hidden' name='samesite' value='true'/>\n      <input type='hidden' name='state' value='abc'/>\n<input type='hidden' name='id_token' value='x'/>\n      <noscript>\n        <input type=\"submit\" value=\"Continue\"/>\n      </noscript>\n    </form>\n  </body>\n</html>\n",
       "headers": {
         "Content-Type": "text/html; charset=UTF-8"
       }
@@ -167,7 +167,7 @@
   ],
   "recorded_from": {
     "case": "a583a9e6b99a3c4db022321a85398cb49a6c3f84ad54949f358050eec068df36",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

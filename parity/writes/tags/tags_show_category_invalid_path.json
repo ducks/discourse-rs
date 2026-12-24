@@ -11,8 +11,8 @@
       "path": "/tags/c/general/4/howto.json?per_page=1"
     }
   ],
-  "started_at": "2026-12-16T18:09:46.591872",
-  "transaction_started_at": "2026-12-16T18:09:45.885947",
+  "started_at": "2026-12-23T21:26:41.847111",
+  "transaction_started_at": "2026-12-23T21:26:41.111682",
   "responses": [
     {
       "status": 404,
@@ -54,12 +54,14 @@
             {
               "id": 2,
               "name": "guide",
-              "slug": "guide"
+              "slug": "guide",
+              "count": 2
             },
             {
               "id": 1,
               "name": "howto",
-              "slug": "howto"
+              "slug": "howto",
+              "count": 2
             }
           ],
           "tags": [
@@ -83,10 +85,10 @@
               "reply_count": 0,
               "highest_post_number": 1,
               "image_url": null,
-              "created_at": "2026-12-16T15:12:46.702Z",
-              "last_posted_at": "2026-12-16T15:12:46.933Z",
+              "created_at": "2026-12-23T17:19:56.872Z",
+              "last_posted_at": "2026-12-23T17:19:56.905Z",
               "bumped": true,
-              "bumped_at": "2026-12-16T15:12:46.933Z",
+              "bumped_at": "2026-12-23T17:19:56.905Z",
               "archetype": "regular",
               "unseen": false,
               "pinned": false,
@@ -150,7 +152,7 @@
   },
   "recorded_from": {
     "case": "cd6252e064a3ff051b3c9ed8bd8c84ce2b149e95d39723bfe353e54feb3eeacd",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

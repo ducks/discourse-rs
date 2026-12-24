@@ -51,12 +51,19 @@
       "path": "/groups/nope/permissions.json"
     }
   ],
-  "started_at": "2026-12-16T16:49:36.22324",
-  "transaction_started_at": "2026-12-16T16:49:35.062475",
+  "started_at": "2026-12-23T19:33:17.600549",
+  "transaction_started_at": "2026-12-23T19:33:16.591292",
   "responses": [
     {
       "status": 200,
       "body": {
+        "actions": [
+          "change_group_setting",
+          "add_user_to_group",
+          "remove_user_from_group",
+          "make_user_group_owner",
+          "remove_user_as_group_owner"
+        ],
         "logs": [
           {
             "action": "make_user_group_owner",
@@ -136,6 +143,13 @@
     {
       "status": 200,
       "body": {
+        "actions": [
+          "change_group_setting",
+          "add_user_to_group",
+          "remove_user_from_group",
+          "make_user_group_owner",
+          "remove_user_as_group_owner"
+        ],
         "logs": [
           {
             "action": "add_user_to_group",
@@ -182,6 +196,13 @@
     {
       "status": 200,
       "body": {
+        "actions": [
+          "change_group_setting",
+          "add_user_to_group",
+          "remove_user_from_group",
+          "make_user_group_owner",
+          "remove_user_as_group_owner"
+        ],
         "logs": [
           {
             "action": "add_user_to_group",
@@ -209,6 +230,13 @@
     {
       "status": 200,
       "body": {
+        "actions": [
+          "change_group_setting",
+          "add_user_to_group",
+          "remove_user_from_group",
+          "make_user_group_owner",
+          "remove_user_as_group_owner"
+        ],
         "logs": [],
         "all_loaded": true
       }
@@ -216,6 +244,13 @@
     {
       "status": 200,
       "body": {
+        "actions": [
+          "change_group_setting",
+          "add_user_to_group",
+          "remove_user_from_group",
+          "make_user_group_owner",
+          "remove_user_as_group_owner"
+        ],
         "logs": [
           {
             "action": "make_user_group_owner",
@@ -295,29 +330,29 @@
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "hhNZdxsDH1IHUjFoceZWxfBSuP8=",
-            "created_at": "2026-12-16T16:49:35.467688",
-            "rotated_at": "2026-12-16T16:49:35.466457",
-            "updated_at": "2026-12-16T16:49:35.467688",
+            "auth_token": "mh/KBtsfMNSO9LigG5X01guty6M=",
+            "created_at": "2026-12-23T19:33:17.039576",
+            "rotated_at": "2026-12-23T19:33:17.038907",
+            "updated_at": "2026-12-23T19:33:17.039576",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "hhNZdxsDH1IHUjFoceZWxfBSuP8=",
+            "prev_auth_token": "mh/KBtsfMNSO9LigG5X01guty6M=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
             "id": 1,
-            "seen_at": "2026-12-16T16:49:36.231622",
+            "seen_at": "2026-12-23T19:33:17.609938",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "hhNZdxsDH1IHUjFoceZWxfBSuP8=",
-            "created_at": "2026-12-16T16:49:35.467688",
-            "rotated_at": "2026-12-16T16:49:35.466457",
-            "updated_at": "2026-12-16T16:49:35.467688",
+            "auth_token": "mh/KBtsfMNSO9LigG5X01guty6M=",
+            "created_at": "2026-12-23T19:33:17.039576",
+            "rotated_at": "2026-12-23T19:33:17.038907",
+            "updated_at": "2026-12-23T19:33:17.039576",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "hhNZdxsDH1IHUjFoceZWxfBSuP8=",
+            "prev_auth_token": "mh/KBtsfMNSO9LigG5X01guty6M=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -339,7 +374,7 @@
   ],
   "recorded_from": {
     "case": "f7a8a0d0e0d73b83fe49f4cce7d970d0a9c731c031cefdef43f863c88ba48b22",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }

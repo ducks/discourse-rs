@@ -11,14 +11,14 @@
       "path": "/auth/amazon/callback?code=good-code&state={{responses.0.headers.Location|state_param}}"
     }
   ],
-  "started_at": "2026-12-16T21:27:38.8017",
-  "transaction_started_at": "2026-12-16T21:27:37.782334",
+  "started_at": "2026-12-23T19:28:20.044441",
+  "transaction_started_at": "2026-12-23T19:28:18.788818",
   "responses": [
     {
       "status": 302,
-      "body": "Redirecting to http://fixtures.localhost:8099/amz-www/ap/oa?client_id=amzn-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Famazon%2Fcallback&amp;response_type=code&amp;scope=profile&amp;state=8b14b6404d209e9fc2711f18dfb676c247078518e7506786...",
+      "body": "Redirecting to http://fixtures.localhost:8099/amz-www/ap/oa?client_id=amzn-client&amp;redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Famazon%2Fcallback&amp;response_type=code&amp;scope=profile&amp;state=f6c417f414a2a620f538a173a50e67b7cb63d46b504c2d72...",
       "headers": {
-        "Location": "/amz-www/ap/oa?client_id=amzn-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Famazon%2Fcallback&response_type=code&scope=profile&state=8b14b6404d209e9fc2711f18dfb676c247078518e7506786"
+        "Location": "/amz-www/ap/oa?client_id=amzn-client&redirect_uri=http%3A%2F%2Flocalhost%3A3042%2Fauth%2Famazon%2Fcallback&response_type=code&scope=profile&state=f6c417f414a2a620f538a173a50e67b7cb63d46b504c2d72"
       }
     },
     {
@@ -42,9 +42,9 @@
             "postal_code": "98101"
           },
           "user_id": null,
-          "last_used": "2026-12-16T21:27:39.716363",
-          "created_at": "2026-12-16T21:27:39.717112",
-          "updated_at": "2026-12-16T21:27:39.717112",
+          "last_used": "2026-12-23T19:28:21.115314",
+          "created_at": "2026-12-23T19:28:21.116018",
+          "updated_at": "2026-12-23T19:28:21.116018",
           "credentials": {
             "token": "Atza|amzn-token",
             "expires": false
@@ -95,7 +95,7 @@
   ],
   "recorded_from": {
     "case": "e6f7d41e20f008d1a2eeda238b55c9370cd7da17736ec248f1f21cd69b682bb4",
-    "seed": "412c28167b1459f70dbe864b34b10344581cfe9edadd7bcb337e488b7068b5bb",
-    "discourse": "a7a6e294b06a6f71dbbd50885ca9f461228605d2"
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }
 }
