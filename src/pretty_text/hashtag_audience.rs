@@ -20,6 +20,10 @@ use crate::guardian::{Guardian, auto_groups};
 use crate::site_settings::SiteSettings;
 use markup5ever_rcdom::Handle;
 
+// The ids here are i64 where the tables' are integers. sqlx keeps prepared
+// statements by their text, so a query worded as one that binds an i32
+// elsewhere would reuse its parameter types and fail: hence $1::bigint.
+
 /// `HashtagAudience::MAX_GROUP_SETS`
 const MAX_GROUP_SETS: usize = 30;
 
@@ -198,13 +202,13 @@ async fn group_sets_for_users(
     }
     let suppress_admin = s.get("suppress_secured_categories_from_admin")?.truthy();
     let rows: Vec<(i64, bool, bool, i64)> = sqlx::query_as(
-        "SELECT id::bigint, admin, moderator, trust_level::bigint FROM users WHERE id = ANY($1)",
+        "SELECT id::bigint, admin, moderator, trust_level::bigint FROM users WHERE id = ANY($1::bigint[])",
     )
     .bind(&ids)
     .fetch_all(&mut *conn)
     .await?;
     let memberships: Vec<(i64, i64)> = sqlx::query_as(
-        "SELECT user_id::bigint, group_id::bigint FROM group_users WHERE user_id = ANY($1) ORDER BY id",
+        "SELECT user_id::bigint, group_id::bigint FROM group_users WHERE user_id = ANY($1::bigint[]) ORDER BY id",
     )
     .bind(&ids)
     .fetch_all(&mut *conn)
@@ -268,10 +272,12 @@ pub async fn for_topic(
 ) -> Result<Audience, CookError> {
     let topic: Option<(String, Option<i32>, Option<String>)> = match topic_id {
         Some(id) => {
-            sqlx::query_as("SELECT archetype, category_id, subtype FROM topics WHERE id = $1")
-                .bind(id)
-                .fetch_optional(&mut *conn)
-                .await?
+            sqlx::query_as(
+                "SELECT archetype, category_id, subtype FROM topics WHERE id = $1::bigint",
+            )
+            .bind(id)
+            .fetch_optional(&mut *conn)
+            .await?
         }
         None => None,
     };
@@ -282,13 +288,13 @@ pub async fn for_topic(
         return for_category(conn, s, category_id).await;
     }
     let user_ids: Vec<i64> = sqlx::query_scalar(
-        "SELECT user_id::bigint FROM topic_allowed_users WHERE topic_id = $1 ORDER BY id",
+        "SELECT user_id::bigint FROM topic_allowed_users WHERE topic_id = $1::bigint ORDER BY id",
     )
     .bind(id)
     .fetch_all(&mut *conn)
     .await?;
     let mut group_ids: Vec<i64> = sqlx::query_scalar(
-        "SELECT group_id::bigint FROM topic_allowed_groups WHERE topic_id = $1 ORDER BY id",
+        "SELECT group_id::bigint FROM topic_allowed_groups WHERE topic_id = $1::bigint ORDER BY id",
     )
     .bind(id)
     .fetch_all(&mut *conn)
@@ -296,7 +302,7 @@ pub async fn for_topic(
     // has_flags?: ReviewableFlaggedPost.pending_and_default_visible.
     let min_score = crate::review::reviewables::min_score(&mut *conn, s).await?;
     let flagged: bool = sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM reviewables WHERE topic_id = $1 \
+        "SELECT EXISTS (SELECT 1 FROM reviewables WHERE topic_id = $1::bigint \
            AND type = 'ReviewableFlaggedPost' AND status = 0 AND score >= $2)",
     )
     .bind(id)
@@ -326,7 +332,7 @@ pub async fn for_chat_channel(
     channel_id: i64,
 ) -> Result<Audience, CookError> {
     let channel: Option<(String, i64)> = sqlx::query_as(
-        "SELECT chatable_type, chatable_id::bigint FROM chat_channels WHERE id = $1",
+        "SELECT chatable_type, chatable_id::bigint FROM chat_channels WHERE id = $1::bigint",
     )
     .bind(channel_id)
     .fetch_optional(&mut *conn)
@@ -336,7 +342,7 @@ pub async fn for_chat_channel(
     };
     if kind == "DirectMessage" {
         let user_ids: Vec<i64> = sqlx::query_scalar(
-            "SELECT user_id::bigint FROM direct_message_users WHERE direct_message_channel_id = $1 \
+            "SELECT user_id::bigint FROM direct_message_users WHERE direct_message_channel_id = $1::bigint \
              ORDER BY id",
         )
         .bind(chatable_id)
@@ -345,7 +351,7 @@ pub async fn for_chat_channel(
         return for_users(conn, s, &user_ids).await;
     }
     let restricted: Option<bool> =
-        sqlx::query_scalar("SELECT read_restricted FROM categories WHERE id = $1")
+        sqlx::query_scalar("SELECT read_restricted FROM categories WHERE id = $1::bigint")
             .bind(chatable_id)
             .fetch_optional(&mut *conn)
             .await?;
@@ -359,7 +365,7 @@ pub async fn for_chat_channel(
         return Ok(Audience::Anonymous);
     }
     let rows: Vec<(i64, i32)> = sqlx::query_as(
-        "SELECT group_id::bigint, permission_type FROM category_groups WHERE category_id = $1 \
+        "SELECT group_id::bigint, permission_type FROM category_groups WHERE category_id = $1::bigint \
          ORDER BY id",
     )
     .bind(chatable_id)
@@ -425,7 +431,7 @@ pub async fn for_destination(
         HashtagDestination::Topic(id) => for_topic(conn, s, Some(*id)).await?,
         HashtagDestination::Post(id) => {
             let topic: Option<Option<i32>> =
-                sqlx::query_scalar("SELECT topic_id FROM posts WHERE id = $1")
+                sqlx::query_scalar("SELECT topic_id FROM posts WHERE id = $1::bigint")
                     .bind(id)
                     .fetch_optional(&mut *conn)
                     .await?;

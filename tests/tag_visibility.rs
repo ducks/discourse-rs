@@ -245,6 +245,44 @@ async fn chat_hashtags_resolve_for_the_channels_readers() {
     assert!(staff.contains(r#"data-type="category""#), "{staff}");
 }
 
+/// Every audience lookup works on a connection that has already run the
+/// port's i32 lookups of the same rows, and leaves those working: sqlx
+/// reuses a prepared statement, parameter types included, by its text.
+#[tokio::test]
+async fn audience_lookups_share_a_connection_with_other_queries() {
+    use discourse_rs::pretty_text::hashtag_audience::{HashtagDestination, for_destination};
+    let db = TestDb::new().await;
+    let config = config(RailsEnv::Test, &[]);
+    let defs = site(&db).await.site_setting_defs.clone();
+    let mut conn = db.pool.acquire().await.unwrap();
+    let settings =
+        discourse_rs::site_settings::SiteSettings::load(&mut conn, &defs, &config.globals)
+            .await
+            .unwrap();
+    for _ in 0..2 {
+        for sql in [
+            "SELECT read_restricted FROM categories WHERE id = $1",
+            "SELECT topic_id FROM posts WHERE id = $1",
+        ] {
+            sqlx::query(sql)
+                .bind(1_i32)
+                .fetch_optional(&mut *conn)
+                .await
+                .unwrap_or_else(|e| panic!("{sql}: {e}"));
+        }
+        for destination in [
+            HashtagDestination::ChatChannel(2),
+            HashtagDestination::Post(1),
+            HashtagDestination::Topic(i64::from(TOPIC)),
+            HashtagDestination::Topic(i64::from(PM_ADMIN)),
+        ] {
+            for_destination(&mut conn, &settings, &destination)
+                .await
+                .unwrap_or_else(|e| panic!("{destination:?}: {e:?}"));
+        }
+    }
+}
+
 // 87173b82dd7: tag names the editor can't see stay out of errors.
 
 /// A tag id the editor can't see is refused without its name, and a
