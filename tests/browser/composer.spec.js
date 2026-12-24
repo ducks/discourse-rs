@@ -270,7 +270,7 @@ test("a new topic in a category requiring a tag posts once one is picked", async
   await page.locator(`#reply-control .category-row[data-value="${categoryId}"]`).click();
   const tags = page.locator("#reply-control details.mini-tag-chooser");
   await expect(tags).toHaveAttribute("category-id", categoryId);
-  await expect(tags.locator("summary .formatted-selection")).toHaveText("select at least 1 tag…");
+  await expect(tags.locator("summary .formatted-selection")).toHaveText("Select at least 1 tag…");
 
   await page.locator("#reply-control .save-or-cancel .create").click();
   const tip = page.locator("#reply-control .tags-input .popup-tip");

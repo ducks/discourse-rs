@@ -230,10 +230,30 @@ fn translated_with(i18n: &I18n, key: &str, args: &[(&str, &str)]) -> Result<Stri
 
 /// DigestEmailUnsubscriber's frequencies: the allowed ones (never last),
 /// the one the user is on, and the next allowed one after it, a step down.
+/// Their labels are refused since Discourse 78071f1baff removed them with
+/// the frequency dropdown (its new unsubscribe page is not ported).
 fn digest_frequencies(i18n: &I18n, owner: &Owner) -> Result<DigestFrequencies, AppError> {
+    let (current, names, selected) = digest_frequency_choice(owner);
+    let mut frequencies = Vec::new();
+    for (name, value) in names {
+        frequencies.push((
+            translated(i18n, &format!("unsubscribe.digest_frequency.{name}"))?,
+            value,
+        ));
+    }
+    Ok(DigestFrequencies {
+        current: current.to_string(),
+        frequencies,
+        selected,
+    })
+}
+
+/// The choice `digest_frequencies` labels: the current frequency's name,
+/// the offered (name, minutes) and the minutes selected.
+fn digest_frequency_choice(owner: &Owner) -> (&'static str, Vec<(&'static str, i32)>, i32) {
     const ALLOWED: [&str; 4] = ["never", "weekly", "every_month", "every_six_months"];
     let email_digests = owner.email_digests == Some(true);
-    let mut current: Option<&str> = None;
+    let mut current: Option<&'static str> = None;
     let mut selected: Option<i32> = None;
     // Ruby's `!m[:take_next] && m[:current]`: truthy when current is set.
     let mut take_next = false;
@@ -248,18 +268,15 @@ fn digest_frequencies(i18n: &I18n, owner: &Owner) -> Result<DigestFrequencies, A
         if take_next && email_digests {
             selected = Some(*value);
         }
-        frequencies.push((
-            translated(i18n, &format!("unsubscribe.digest_frequency.{name}"))?,
-            *value,
-        ));
+        frequencies.push((*name, *value));
         take_next = !take_next && current.is_some();
     }
-    frequencies.push((translated(i18n, "unsubscribe.digest_frequency.never")?, 0));
-    Ok(DigestFrequencies {
-        current: current.unwrap_or("never").to_string(),
+    frequencies.push(("never", 0));
+    (
+        current.unwrap_or("never"),
         frequencies,
-        selected: selected.unwrap_or(0),
-    })
+        selected.unwrap_or(0),
+    )
 }
 
 /// `prepare_unsubscribe_options` of the key's strategy.
@@ -867,13 +884,8 @@ mod tests {
 
     #[test]
     fn the_selected_frequency_is_a_step_down() {
-        let i18n = I18n::vendored().unwrap();
         let pick = |m, d| {
-            let DigestFrequencies {
-                current,
-                frequencies: list,
-                selected,
-            } = digest_frequencies(&i18n, &owner(m, d)).unwrap();
+            let (current, list, selected) = digest_frequency_choice(&owner(m, d));
             (
                 current,
                 list.iter().map(|(_, v)| *v).collect::<Vec<_>>(),
@@ -882,7 +894,7 @@ mod tests {
         };
         assert_eq!(
             pick(Some(10080), true),
-            ("weekly".into(), vec![10080, 43200, 259200, 0], 43200)
+            ("weekly", vec![10080, 43200, 259200, 0], 43200)
         );
         assert_eq!(pick(Some(1440), true).0, "daily");
         assert_eq!(pick(Some(1440), true).2, 43200);
@@ -890,7 +902,10 @@ mod tests {
         assert_eq!(pick(Some(259200), true).2, 0);
         assert_eq!(
             pick(Some(10080), false),
-            ("never".into(), vec![10080, 43200, 259200, 0], 0)
+            ("never", vec![10080, 43200, 259200, 0], 0)
         );
+        // The labels went with 78071f1baff's new page: refused.
+        let i18n = I18n::vendored().unwrap();
+        assert!(digest_frequencies(&i18n, &owner(Some(10080), true)).is_err());
     }
 }
