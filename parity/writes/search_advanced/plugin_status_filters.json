@@ -23,8 +23,8 @@
       "path": "/search/query.json?term=fixture%20status%3Asolved%20in%3Afirst%20in%3Aall-posts"
     }
   ],
-  "started_at": "2026-12-23T21:03:53.973778",
-  "transaction_started_at": "2026-12-23T21:03:48.562633",
+  "started_at": "2026-12-25T03:34:41.278524",
+  "transaction_started_at": "2026-12-25T03:34:40.53147",
   "responses": [
     {
       "status": 200,
@@ -104,7 +104,59 @@
     {
       "status": 200,
       "body": {
-        "posts": [],
+        "posts": [
+          {
+            "id": 46,
+            "name": "User0",
+            "username": "user0",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+            "created_at": "2026-12-23T17:19:56.905Z",
+            "like_count": 1,
+            "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
+            "post_number": 1,
+            "topic_id": 41
+          }
+        ],
+        "topics": [
+          {
+            "fancy_title": "Parity fixture: liked and archived",
+            "id": 41,
+            "title": "Parity fixture: liked and archived",
+            "slug": "parity-fixture-liked-and-archived",
+            "posts_count": 1,
+            "reply_count": 0,
+            "highest_post_number": 1,
+            "created_at": "2026-12-23T17:19:56.872Z",
+            "last_posted_at": "2026-12-23T17:19:56.905Z",
+            "bumped": true,
+            "bumped_at": "2026-12-23T17:19:56.905Z",
+            "archetype": "regular",
+            "unseen": true,
+            "pinned": false,
+            "unpinned": null,
+            "visible": true,
+            "closed": false,
+            "archived": true,
+            "bookmarked": null,
+            "liked": null,
+            "tags": [
+              {
+                "id": 2,
+                "name": "guide",
+                "slug": "guide"
+              },
+              {
+                "id": 1,
+                "name": "howto",
+                "slug": "howto"
+              }
+            ],
+            "tags_descriptions": {},
+            "category_id": 4,
+            "has_accepted_answer": false,
+            "can_have_answer": false
+          }
+        ],
         "users": [],
         "categories": [],
         "tags": [],
@@ -119,7 +171,9 @@
           "can_create_topic": true,
           "error": null,
           "extra": {},
-          "post_ids": [],
+          "post_ids": [
+            46
+          ],
           "user_ids": [],
           "category_ids": [],
           "tag_ids": [],
@@ -411,7 +465,7 @@
           "term": "status:solved",
           "crawler": false,
           "user_id": 3,
-          "created_at": "2026-12-23T21:03:54.009235",
+          "created_at": "2026-12-25T03:34:41.300942",
           "ip_address": null,
           "session_id": null,
           "user_agent": null,
@@ -425,7 +479,7 @@
           "term": "fixture status:unsolved",
           "crawler": false,
           "user_id": 3,
-          "created_at": "2026-12-23T21:03:54.261094",
+          "created_at": "2026-12-25T03:34:41.380767",
           "ip_address": null,
           "session_id": null,
           "user_agent": null,
@@ -439,7 +493,7 @@
           "term": "min_vote_count:1",
           "crawler": false,
           "user_id": 3,
-          "created_at": "2026-12-23T21:03:54.444901",
+          "created_at": "2026-12-25T03:34:41.424331",
           "ip_address": null,
           "session_id": null,
           "user_agent": null,
@@ -453,7 +507,7 @@
           "term": "fixture min_vote_count:2",
           "crawler": false,
           "user_id": 3,
-          "created_at": "2026-12-23T21:03:54.626487",
+          "created_at": "2026-12-25T03:34:41.452013",
           "ip_address": null,
           "session_id": null,
           "user_agent": null,
@@ -467,7 +521,7 @@
           "term": "fixture status:solved in:first in:all-posts",
           "crawler": false,
           "user_id": 3,
-          "created_at": "2026-12-23T21:03:54.805717",
+          "created_at": "2026-12-25T03:34:41.489995",
           "ip_address": null,
           "session_id": null,
           "user_agent": null,
@@ -486,33 +540,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "IbNrdc1h90Zds9/pp9ZAnW6pUjQ=",
-            "created_at": "2026-12-23T21:03:51.367415",
-            "rotated_at": "2026-12-23T21:03:51.364764",
-            "updated_at": "2026-12-23T21:03:51.367415",
+            "auth_token": "j01/V1bnW44e0B0f52giqrqyF9o=",
+            "created_at": "2026-12-25T03:34:40.836596",
+            "rotated_at": "2026-12-25T03:34:40.836016",
+            "updated_at": "2026-12-25T03:34:40.836596",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "IbNrdc1h90Zds9/pp9ZAnW6pUjQ=",
+            "prev_auth_token": "j01/V1bnW44e0B0f52giqrqyF9o=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-23T21:03:53.994956",
+            "id": 6,
+            "seen_at": "2026-12-25T03:34:41.290113",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "IbNrdc1h90Zds9/pp9ZAnW6pUjQ=",
-            "created_at": "2026-12-23T21:03:51.367415",
-            "rotated_at": "2026-12-23T21:03:51.364764",
-            "updated_at": "2026-12-23T21:03:51.367415",
+            "auth_token": "j01/V1bnW44e0B0f52giqrqyF9o=",
+            "created_at": "2026-12-25T03:34:40.836596",
+            "rotated_at": "2026-12-25T03:34:40.836016",
+            "updated_at": "2026-12-25T03:34:40.836596",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "IbNrdc1h90Zds9/pp9ZAnW6pUjQ=",
+            "prev_auth_token": "j01/V1bnW44e0B0f52giqrqyF9o=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -527,11 +581,11 @@
   },
   "setup": [
     "INSERT INTO discourse_solved_solved_topics (topic_id, answer_post_id, created_at, updated_at) VALUES (35, 36, now(), now())",
-    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'enable_accepted_answers', 'true', now(), now())",
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) VALUES (4, true, now(), now())",
     "INSERT INTO topic_voting_topic_vote_count (topic_id, votes_count, created_at, updated_at) VALUES (35, 3, now(), now()), (41, 1, now(), now()) ON CONFLICT (topic_id) DO UPDATE SET votes_count = EXCLUDED.votes_count"
   ],
   "recorded_from": {
-    "case": "6755686476cdbf9adf839a88576f0ae892cafbc4844afb8335deb24cccfb1d27",
+    "case": "b4bb33d77e27a181060d8b1fd60c46532dcec1f2f6b15541a64d9ee0328a7151",
     "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
     "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }

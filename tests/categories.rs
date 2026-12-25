@@ -22,7 +22,7 @@ async fn admin_guardian(conn: &mut sqlx::PgConnection) -> Guardian {
 
 /// The Support type's category custom field keys, as the registry lists
 /// them for an admin.
-async fn support_custom_fields(db: &TestDb) -> Vec<String> {
+async fn support_settings(db: &TestDb) -> Vec<String> {
     let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
     let mut conn = db.pool.acquire().await.unwrap();
     let s = SiteSettings::load(&mut conn, &st.site_setting_defs, &st.config.globals)
@@ -42,7 +42,7 @@ async fn support_custom_fields(db: &TestDb) -> Vec<String> {
         .iter()
         .find(|t| t["id"] == "support")
         .unwrap();
-    support["configuration_schema"]["category_custom_fields"]
+    support["configuration_schema"]["category_settings"]
         .as_array()
         .unwrap()
         .iter()
@@ -57,7 +57,7 @@ async fn support_custom_fields(db: &TestDb) -> Vec<String> {
 async fn category_types_without_horizon() {
     let db = TestDb::new().await;
     assert!(
-        support_custom_fields(&db)
+        support_settings(&db)
             .await
             .contains(&"empty_box_on_unsolved".to_string())
     );
@@ -74,7 +74,7 @@ async fn category_types_without_horizon() {
         .await
         .unwrap();
     assert!(
-        support_custom_fields(&db)
+        support_settings(&db)
             .await
             .contains(&"empty_box_on_unsolved".to_string())
     );

@@ -512,6 +512,7 @@ pub async fn serialize(
     .filter_map(|k| basic.shift_remove(k).map(|v| (k.to_string(), v)))
     .collect();
     let can_vote = basic.remove("can_vote");
+    let solved = basic.remove(crate::plugins::solved::category_settings::ENABLE_ACCEPTED_ANSWERS);
 
     let mut out = Map::new();
     for (k, v) in basic {
@@ -556,10 +557,12 @@ pub async fn serialize(
             }
         }
     }
-    out.insert(
-        "custom_fields".into(),
-        Value::Object(custom_fields(conn, id).await?),
-    );
+    // Without solved's old ones (CategorySerializerExtension).
+    let mut fields = custom_fields(conn, id).await?;
+    fields.retain(|k, _| {
+        !crate::plugins::solved::category_settings::LEGACY_CUSTOM_FIELDS.contains(&k.as_str())
+    });
+    out.insert("custom_fields".into(), Value::Object(fields));
     out.extend(plugin_keys);
     if let Some(v) = can_vote {
         out.insert("can_vote".into(), v);
@@ -754,7 +757,7 @@ pub async fn serialize(
         json!(extra.default_slow_mode_seconds),
     );
     if can_edit_category {
-        let settings = category_type_settings(s, id)?;
+        let settings = category_type_settings(conn, s, id).await?;
         out.insert("category_type_settings".into(), settings);
         out.insert(
             "available_category_types".into(),
@@ -765,6 +768,12 @@ pub async fn serialize(
     // foreign key the category's single key never matches.
     if s.get("chat_enabled")?.truthy() {
         out.insert("has_chat_channels".into(), json!(false));
+    }
+    if let Some(v) = solved {
+        out.insert(
+            crate::plugins::solved::category_settings::ENABLE_ACCEPTED_ANSWERS.into(),
+            v,
+        );
     }
     for (k, v) in uploads {
         out.insert(k, v);
@@ -981,10 +990,19 @@ async fn permission_groups(
 }
 
 /// `CategorySerializer#category_type_settings`: each matching type's
-/// stored category settings; only Events has any
-/// (`read_category_settings`, from `calendar_categories`).
-fn category_type_settings(s: &SiteSettings, id: i32) -> Result<Value, AppError> {
+/// stored category settings (`read_category_settings`): Support's, and
+/// Events' from `calendar_categories`.
+async fn category_type_settings(
+    conn: &mut PgConnection,
+    s: &SiteSettings,
+    id: i32,
+) -> Result<Value, AppError> {
     let mut out = Map::new();
+    let solved =
+        crate::plugins::solved::category_settings::CategorySettings::load(conn, Some(id)).await?;
+    if solved.enable_accepted_answers {
+        out = solved.type_settings();
+    }
     let events = s
         .get("events_calendar_categories")?
         .to_s()

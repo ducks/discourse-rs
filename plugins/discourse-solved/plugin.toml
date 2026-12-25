@@ -19,11 +19,11 @@ read = ["allow_solved_on_all_topics", "enable_solved_tags", "allow_solved_in_gro
 [tables]
 discourse_solved_solved_topics = ["id", "topic_id"]
 discourse_solved_topic_answers = ["id", "solved_topic_id", "answer_post_id"]
+discourse_solved_category_settings = ["id", "category_id", "enable_accepted_answers", "empty_box_on_unsolved"]
 
 # Core columns it reads with core_rows.
 [core_reads]
 posts = ["id", "user_id"]
-category_custom_fields = ["id", "category_id", "name", "value"]
 topic_tags = ["topic_id", "tag_id"]
 tags = ["id", "name"]
 topic_allowed_groups = ["topic_id", "group_id"]

@@ -39,8 +39,8 @@ async fn matching_ids(
             .collect(),
         "support" => {
             sqlx::query_scalar(
-                "SELECT DISTINCT category_id FROM category_custom_fields \
-                 WHERE name = 'enable_accepted_answers' AND value = 'true'",
+                "SELECT category_id FROM discourse_solved_category_settings \
+                 WHERE enable_accepted_answers",
             )
             .fetch_all(&mut *conn)
             .await?

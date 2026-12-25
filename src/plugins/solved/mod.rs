@@ -1,11 +1,12 @@
 //! discourse-solved: what it adds to the topic list, the topic view,
 //! posts and users, on the tables Rails' plugin created
 //! (`discourse_solved_solved_topics`, `discourse_solved_topic_answers`,
-//! `discourse_solved_shared_issues`) and the category custom fields it
-//! reads; accepting and unaccepting answers are in `answers`.
+//! `discourse_solved_shared_issues`) and its category settings
+//! (`category_settings`); accepting and unaccepting answers are in `answers`.
 
 pub mod answers;
 pub mod by_user;
+pub mod category_settings;
 pub mod composer_message;
 pub mod dashboard;
 pub mod dashboard_view;
@@ -18,6 +19,7 @@ use std::collections::{HashMap, HashSet};
 use serde_json::{Map, Value, json};
 use sqlx::PgConnection;
 
+use self::category_settings::{CategorySettings, SettingsByCategory};
 use super::{PluginError, PosterInputs};
 use crate::guardian::Guardian;
 use crate::site_settings::{SettingError, SiteSettings};
@@ -37,51 +39,20 @@ pub struct TopicListData {
     /// the users of the topic's answer posts, through Rails' join on posts,
     /// which keeps deleted ones.
     pub answerers: HashMap<i32, Vec<i32>>,
-    /// The custom fields topic_list_keys reads, for the page's categories.
-    pub category_fields: CategoryFields,
+    /// The settings topic_list_keys reads, for the page's categories.
+    pub category_settings: SettingsByCategory,
 }
 
-/// Category custom fields read once for many topics: by category, in id
-/// order, as `category.custom_fields[name]` finds the first.
-#[derive(Debug, Default)]
-pub struct CategoryFields(Vec<(i32, String, Option<String>)>);
-
-impl CategoryFields {
-    /// What topic_list_keys reads for the topics' categories.
-    async fn load(conn: &mut PgConnection, topic_ids: &[i32]) -> Result<Self, sqlx::Error> {
-        Ok(CategoryFields(
-            sqlx::query_as(
-                "SELECT category_id, name, value FROM category_custom_fields \
-                 WHERE category_id IN (SELECT category_id FROM topics WHERE id = ANY($1)) \
-                   AND name IN ('empty_box_on_unsolved', 'enable_accepted_answers') \
-                 ORDER BY id",
-            )
-            .bind(topic_ids)
-            .fetch_all(conn)
-            .await?,
-        ))
-    }
-
-    fn get(&self, category_id: Option<i32>, name: &str) -> Option<String> {
-        let category_id = category_id?;
-        self.0
-            .iter()
-            .find(|(id, n, _)| *id == category_id && n == name)
-            .and_then(|(_, _, v)| v.clone())
-    }
-}
-
-/// `category.custom_fields[name]` from the page's fields when given, else
-/// read for the one category.
-async fn field(
+/// The category's settings from the page's when given, else read for the
+/// one category.
+async fn settings_for(
     conn: &mut PgConnection,
-    fields: Option<&CategoryFields>,
+    page: Option<&SettingsByCategory>,
     category_id: Option<i32>,
-    name: &str,
-) -> Result<Option<String>, sqlx::Error> {
-    match fields {
-        Some(fields) => Ok(fields.get(category_id, name)),
-        None => category_field(conn, category_id, name).await,
+) -> Result<CategorySettings, sqlx::Error> {
+    match page {
+        Some(page) => Ok(page.get(category_id)),
+        None => CategorySettings::load(conn, category_id).await,
     }
 }
 
@@ -107,7 +78,7 @@ impl TopicListData {
                 }
             }
         }
-        data.category_fields = CategoryFields::load(conn, topic_ids).await?;
+        data.category_settings = SettingsByCategory::for_topics(conn, topic_ids).await?;
         Ok(data)
     }
 
@@ -161,32 +132,13 @@ impl TopicFacts {
     }
 }
 
-/// `category.custom_fields[name] == "true"` (CategoryExtension).
-pub(crate) async fn category_field(
-    conn: &mut PgConnection,
-    category_id: Option<i32>,
-    name: &str,
-) -> Result<Option<String>, sqlx::Error> {
-    let Some(category_id) = category_id else {
-        return Ok(None);
-    };
-    sqlx::query_scalar(
-        "SELECT value FROM category_custom_fields WHERE category_id = $1 AND name = $2 \
-         ORDER BY id LIMIT 1",
-    )
-    .bind(category_id)
-    .bind(name)
-    .fetch_optional(&mut *conn)
-    .await
-}
-
 /// `solved_enabled_for_category?`: every topic, a solved tag, or a
 /// category with enable_accepted_answers (AcceptedAnswerCache.allowed).
 async fn enabled_for_category(
     conn: &mut PgConnection,
     settings: &SiteSettings,
     topic: &TopicFacts,
-    fields: Option<&CategoryFields>,
+    page: Option<&SettingsByCategory>,
 ) -> Result<bool, PluginError> {
     if settings.get("allow_solved_on_all_topics")?.truthy() {
         return Ok(true);
@@ -203,12 +155,9 @@ async fn enabled_for_category(
             return Ok(true);
         }
     }
-    Ok(
-        field(conn, fields, topic.category_id, "enable_accepted_answers")
-            .await?
-            .as_deref()
-            == Some("true"),
-    )
+    Ok(settings_for(conn, page, topic.category_id)
+        .await?
+        .enable_accepted_answers)
 }
 
 /// `allow_accepted_answers?(topic)`
@@ -216,7 +165,7 @@ pub async fn allow_accepted_answers(
     conn: &mut PgConnection,
     settings: &SiteSettings,
     topic: &TopicFacts,
-    fields: Option<&CategoryFields>,
+    page: Option<&SettingsByCategory>,
 ) -> Result<bool, PluginError> {
     if settings.get("allow_solved_on_all_topics")?.truthy() {
         return Ok(true);
@@ -235,7 +184,7 @@ pub async fn allow_accepted_answers(
         .fetch_one(&mut *conn)
         .await?);
     }
-    enabled_for_category(conn, settings, topic, fields).await
+    enabled_for_category(conn, settings, topic, page).await
 }
 
 /// TopicAnswerMixin's keys for a topic in a list: `has_accepted_answer`,
@@ -245,17 +194,16 @@ pub async fn topic_list_keys(
     settings: &SiteSettings,
     topic: &TopicFacts,
     answered: bool,
-    fields: Option<&CategoryFields>,
+    page: Option<&SettingsByCategory>,
     out: &mut Map<String, Value>,
 ) -> Result<(), PluginError> {
     if !enabled(settings)? {
         return Ok(());
     }
     out.insert("has_accepted_answer".into(), json!(answered));
-    let empty_box = field(conn, fields, topic.category_id, "empty_box_on_unsolved")
+    let empty_box = settings_for(conn, page, topic.category_id)
         .await?
-        .as_deref()
-        == Some("true");
+        .empty_box_on_unsolved;
     let can_have = if !empty_box {
         false
     } else if settings.get("allow_solved_on_all_topics")?.truthy() {
@@ -263,7 +211,7 @@ pub async fn topic_list_keys(
     } else if !topic.private_message() && (topic.closed || topic.archived) {
         false
     } else {
-        allow_accepted_answers(conn, settings, topic, fields).await?
+        allow_accepted_answers(conn, settings, topic, page).await?
     };
     out.insert("can_have_answer".into(), json!(can_have));
     Ok(())
@@ -429,20 +377,9 @@ impl TopicView {
                 .fetch_one(&mut *conn)
                 .await?;
         // topic_in_support_category? and shared_issues_enabled_for_category?
-        let in_support = t.category_id.is_some()
-            && category_field(conn, t.category_id, "enable_accepted_answers")
-                .await?
-                .as_deref()
-                == Some("true");
-        let shared_enabled = match t.category_id {
-            Some(_) => {
-                category_field(conn, t.category_id, "enable_shared_issues")
-                    .await?
-                    .as_deref()
-                    != Some("false")
-            }
-            None => false,
-        };
+        let category = CategorySettings::load(&mut *conn, t.category_id).await?;
+        let in_support = category.enable_accepted_answers;
+        let shared_enabled = category.shared_issues_enabled;
         let upcoming = guardian
             .upcoming_change_enabled(&mut *conn, settings, "enable_solved_shared_issues")
             .await?;

@@ -7637,10 +7637,9 @@ wait on come first (211-214). 39 items: 16 S, 1 S/M, 18 M, 4 L.
     items under the report (static/js/admin-report.js:1607), the solutions
     column on the users page (routes/directory.rs:200)
 235. `feat/solved-category-fields` S: the preloaded category custom fields
-    on /site.json and /categories.json: solved's enable_accepted_answers,
-    notify_on_staff_accept_solved, empty_box_on_unsolved and
-    enable_shared_issues, topic voting's enable_topic_voting
-    (categories.rs:311), with `/categories/*/custom_fields` dropped from
+    on /site.json and /categories.json: topic voting's enable_topic_voting
+    (categories.rs:311; solved's moved to its category settings in
+    e7a19de216a, ported), with `/categories/*/custom_fields` dropped from
     the ignore lists (parity/cases:16,44,201,222-224,242-243)
 236. `feat/topic-voting-ui-rest` M: the docked header's vote box (its
     header-topic-info__before connector; core's docked topic info is

@@ -357,8 +357,8 @@ async fn the_reactions_tab_goes_on_from_the_cursor() {
 /// user2's reply (post 37).
 async fn solved(db: &TestDb) {
     for sql in [
-        "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) \
-         VALUES (4, 'enable_accepted_answers', 'true', now(), now())",
+        "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) \
+         VALUES (4, true, now(), now())",
         "INSERT INTO discourse_solved_solved_topics (topic_id, answer_post_id, accepter_user_id, created_at, updated_at) \
          VALUES (35, 37, 2, now(), now())",
         "INSERT INTO discourse_solved_topic_answers (solved_topic_id, answer_post_id, accepter_user_id, created_at, updated_at) \
@@ -422,8 +422,8 @@ async fn a_solved_topic_shows_its_answer() {
 async fn an_unsolved_topic_offers_me_too() {
     let db = TestDb::new().await;
     sqlx::query(
-        "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) \
-         VALUES (4, 'enable_accepted_answers', 'true', now(), now())",
+        "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) \
+         VALUES (4, true, now(), now())",
     )
     .execute(&db.pool)
     .await

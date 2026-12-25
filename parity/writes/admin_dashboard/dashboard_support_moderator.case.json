@@ -4,7 +4,7 @@
   "setup": [
     "DELETE FROM search_logs",
     "UPDATE users SET moderator = TRUE WHERE id = 4",
-    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'enable_accepted_answers', 'true', now(), now()), (2, 'enable_accepted_answers', 'true', now(), now())",
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) VALUES (4, true, now(), now()), (2, true, now(), now())",
     "INSERT INTO discourse_solved_solved_topics (id, topic_id, answer_post_id, accepter_user_id, created_at, updated_at) VALUES (9901, 35, 37, 2, now() - interval '3 days', now() - interval '3 days'), (9902, 38, 42, 1, now() - interval '2 days', now() - interval '2 days')",
     "INSERT INTO discourse_solved_topic_answers (solved_topic_id, answer_post_id, accepter_user_id, created_at, updated_at) VALUES (9901, 37, 2, now() - interval '3 days', now() - interval '3 days'), (9901, 38, 2, now() - interval '3 days', now() - interval '3 days'), (9902, 42, 1, now() - interval '2 days', now() - interval '2 days')",
     "UPDATE topics SET created_at = now() - interval '40 days' WHERE id = 41",

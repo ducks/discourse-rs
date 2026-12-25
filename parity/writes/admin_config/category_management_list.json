@@ -63,41 +63,13 @@
       "path": "/admin/config/category-management/all.json"
     }
   ],
-  "started_at": "2026-12-23T17:37:15.768175",
-  "transaction_started_at": "2026-12-23T17:37:14.321568",
+  "started_at": "2026-12-25T03:34:21.783778",
+  "transaction_started_at": "2026-12-25T03:34:19.712769",
   "responses": [
     {
       "status": 200,
       "body": {
         "categories": [
-          {
-            "id": 4,
-            "slug": "general",
-            "badge_chain": [
-              {
-                "id": 4,
-                "name": "General",
-                "slug": "general",
-                "color": "25AAE2",
-                "text_color": "FFFFFF",
-                "style_type": "emoji",
-                "icon": null,
-                "emoji": "blue_book",
-                "read_restricted": false,
-                "parent_category_id": null
-              }
-            ],
-            "category_types": [
-              {
-                "id": "discussion",
-                "name": "Discussion"
-              }
-            ],
-            "description_text": "Create topics here that don’t fit into any other existing category.",
-            "read_restricted": false,
-            "topic_count": 3,
-            "edit_url": "/c/general/edit/general"
-          },
           {
             "id": 2,
             "slug": "site-feedback",
@@ -277,7 +249,40 @@
     {
       "status": 200,
       "body": {
-        "categories": [],
+        "categories": [
+          {
+            "id": 4,
+            "slug": "general",
+            "badge_chain": [
+              {
+                "id": 4,
+                "name": "General",
+                "slug": "general",
+                "color": "25AAE2",
+                "text_color": "FFFFFF",
+                "style_type": "emoji",
+                "icon": null,
+                "emoji": "blue_book",
+                "read_restricted": false,
+                "parent_category_id": null
+              }
+            ],
+            "category_types": [
+              {
+                "id": "discussion",
+                "name": "Discussion"
+              },
+              {
+                "id": "support",
+                "name": "Support"
+              }
+            ],
+            "description_text": "Create topics here that don’t fit into any other existing category.",
+            "read_restricted": false,
+            "topic_count": 3,
+            "edit_url": "/c/general/edit/general"
+          }
+        ],
         "has_more": false
       }
     },
@@ -306,6 +311,10 @@
               {
                 "id": "discussion",
                 "name": "Discussion"
+              },
+              {
+                "id": "support",
+                "name": "Support"
               }
             ],
             "description_text": "Create topics here that don’t fit into any other existing category.",
@@ -435,33 +444,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "tuo2HMyk73crscaQNFpBTAPU/4g=",
-            "created_at": "2026-12-23T17:37:14.719015",
-            "rotated_at": "2026-12-23T17:37:14.718259",
-            "updated_at": "2026-12-23T17:37:14.719015",
+            "auth_token": "8dNFjmAjRnq/GVJTcbIG5MkYtAg=",
+            "created_at": "2026-12-25T03:34:20.743632",
+            "rotated_at": "2026-12-25T03:34:20.740818",
+            "updated_at": "2026-12-25T03:34:20.743632",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "tuo2HMyk73crscaQNFpBTAPU/4g=",
+            "prev_auth_token": "8dNFjmAjRnq/GVJTcbIG5MkYtAg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-23T17:37:15.77935",
+            "id": 6,
+            "seen_at": "2026-12-25T03:34:21.795159",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "tuo2HMyk73crscaQNFpBTAPU/4g=",
-            "created_at": "2026-12-23T17:37:14.719015",
-            "rotated_at": "2026-12-23T17:37:14.718259",
-            "updated_at": "2026-12-23T17:37:14.719015",
+            "auth_token": "8dNFjmAjRnq/GVJTcbIG5MkYtAg=",
+            "created_at": "2026-12-25T03:34:20.743632",
+            "rotated_at": "2026-12-25T03:34:20.740818",
+            "updated_at": "2026-12-25T03:34:20.743632",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "tuo2HMyk73crscaQNFpBTAPU/4g=",
+            "prev_auth_token": "8dNFjmAjRnq/GVJTcbIG5MkYtAg=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -473,10 +482,10 @@
   "jobs": [],
   "next_ids": {},
   "setup": [
-    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'enable_accepted_answers', 'true', now(), now())"
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) VALUES (4, true, now(), now())"
   ],
   "recorded_from": {
-    "case": "4f37d755fb2b995fed3dea5ba42dfcfdb3f2993de607793d7397cff1bf22709e",
+    "case": "c59c292b322af0540161d57559ed59a587801608b82a9457a39fce47aa309703",
     "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
     "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }

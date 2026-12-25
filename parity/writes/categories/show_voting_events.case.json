@@ -1,5 +1,4 @@
 {
-  "not_yet": "e7a19de216a (Discourse): discourse-solved's category settings moved from custom fields into discourse_solved_category_settings (enable_accepted_answers on every category, the support type's settings schema, shared issues, auto close); not ported",
   "user": "admin",
   "settings": {
     "topic_voting_enabled": "true",
@@ -7,8 +6,9 @@
     "calendar_categories": "categoryId=4;weekends=false;defaultView=week"
   },
   "setup": [
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) VALUES (4, true, now(), now())",
     "INSERT INTO topic_voting_category_settings (category_id, created_at, updated_at) VALUES (4, now(), now())",
-    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'enable_accepted_answers', 'true', now(), now()), (4, 'custom_list', 'a', now(), now()), (4, 'custom_list', 'b', now(), now())"
+    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'empty_box_on_unsolved', 'true', now(), now()), (4, 'custom_list', 'a', now(), now()), (4, 'custom_list', 'b', now(), now())"
   ],
   "requests": [
     {

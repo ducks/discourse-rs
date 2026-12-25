@@ -45,52 +45,42 @@
       }
     }
   ],
-  "started_at": "2026-12-23T20:26:45.816337",
-  "transaction_started_at": "2026-12-23T20:26:44.21174",
+  "started_at": "2026-12-25T03:34:40.231015",
+  "transaction_started_at": "2026-12-25T03:34:39.29993",
   "responses": [
     {
-      "status": 403,
+      "status": 200,
       "body": {
-        "errors": [
-          "You are not permitted to view the requested resource."
-        ],
-        "error_type": "invalid_access"
+        "count": 1,
+        "user_created_shared_issue": true
       }
     },
     {
-      "status": 403,
+      "status": 200,
       "body": {
-        "errors": [
-          "You are not permitted to view the requested resource."
-        ],
-        "error_type": "invalid_access"
+        "count": 0,
+        "user_created_shared_issue": false
       }
     },
     {
-      "status": 403,
+      "status": 200,
       "body": {
-        "errors": [
-          "You are not permitted to view the requested resource."
-        ],
-        "error_type": "invalid_access"
+        "count": 1,
+        "user_created_shared_issue": true
       }
     },
     {
-      "status": 403,
+      "status": 200,
       "body": {
-        "errors": [
-          "You are not permitted to view the requested resource."
-        ],
-        "error_type": "invalid_access"
+        "count": 0,
+        "user_created_shared_issue": false
       }
     },
     {
-      "status": 403,
+      "status": 200,
       "body": {
-        "errors": [
-          "You are not permitted to view the requested resource."
-        ],
-        "error_type": "invalid_access"
+        "count": 1,
+        "user_created_shared_issue": true
       }
     },
     {
@@ -111,39 +101,52 @@
     }
   ],
   "changes": {
+    "discourse_solved_shared_issues": {
+      "inserted": [
+        {
+          "id": 3,
+          "user_id": 3,
+          "topic_id": 35,
+          "created_at": "2026-12-25T03:34:40.33104",
+          "updated_at": "2026-12-25T03:34:40.33104"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
     "user_auth_tokens": {
       "inserted": [],
       "deleted": [],
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "/PfhwwiWSkfYkNKLXv6K47koeXU=",
-            "created_at": "2026-12-23T20:26:45.033231",
-            "rotated_at": "2026-12-23T20:26:45.032532",
-            "updated_at": "2026-12-23T20:26:45.033231",
+            "auth_token": "sBxOYbKIiWX50n8C+UnzGguNuks=",
+            "created_at": "2026-12-25T03:34:39.613209",
+            "rotated_at": "2026-12-25T03:34:39.612164",
+            "updated_at": "2026-12-25T03:34:39.613209",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "/PfhwwiWSkfYkNKLXv6K47koeXU=",
+            "prev_auth_token": "sBxOYbKIiWX50n8C+UnzGguNuks=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-23T20:26:45.833779",
+            "id": 6,
+            "seen_at": "2026-12-25T03:34:40.243428",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "/PfhwwiWSkfYkNKLXv6K47koeXU=",
-            "created_at": "2026-12-23T20:26:45.033231",
-            "rotated_at": "2026-12-23T20:26:45.032532",
-            "updated_at": "2026-12-23T20:26:45.033231",
+            "auth_token": "sBxOYbKIiWX50n8C+UnzGguNuks=",
+            "created_at": "2026-12-25T03:34:39.613209",
+            "rotated_at": "2026-12-25T03:34:39.612164",
+            "updated_at": "2026-12-25T03:34:39.613209",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "/PfhwwiWSkfYkNKLXv6K47koeXU=",
+            "prev_auth_token": "sBxOYbKIiWX50n8C+UnzGguNuks=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -153,13 +156,15 @@
     }
   },
   "jobs": [],
-  "next_ids": {},
+  "next_ids": {
+    "discourse_solved_shared_issues": 1
+  },
   "setup": [
-    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'enable_accepted_answers', 'true', now(), now())"
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) VALUES (4, true, now(), now())"
   ],
   "rate_limits": true,
   "recorded_from": {
-    "case": "10e02026c85bb5fc7e03a3ea7abb7e269957d92707e6dcaa3a8cfaa3299df9e7",
+    "case": "06a71120ca2288f94cfb6a393e5357cedc63a9e62b595cd03d6a81c3e4d90f38",
     "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
     "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }

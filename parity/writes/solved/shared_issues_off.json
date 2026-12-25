@@ -1,0 +1,78 @@
+{
+  "name": "shared_issues_off",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/solution/shared_issue.json",
+      "params": {
+        "topic_id": 35
+      }
+    }
+  ],
+  "started_at": "2026-12-25T03:34:50.878808",
+  "transaction_started_at": "2026-12-25T03:34:50.139067",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "f8KDMBfDQN29Au+wTYxGNdWgIwc=",
+            "created_at": "2026-12-25T03:34:50.432086",
+            "rotated_at": "2026-12-25T03:34:50.43157",
+            "updated_at": "2026-12-25T03:34:50.432086",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "f8KDMBfDQN29Au+wTYxGNdWgIwc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-25T03:34:50.886177",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "f8KDMBfDQN29Au+wTYxGNdWgIwc=",
+            "created_at": "2026-12-25T03:34:50.432086",
+            "rotated_at": "2026-12-25T03:34:50.43157",
+            "updated_at": "2026-12-25T03:34:50.432086",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "f8KDMBfDQN29Au+wTYxGNdWgIwc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, shared_issues_enabled, created_at, updated_at) VALUES (4, true, false, now(), now())"
+  ],
+  "recorded_from": {
+    "case": "e389bc935d01a684865f36c0c76a9fa32e836db8509fd6ceef32b0f08356c0ee",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

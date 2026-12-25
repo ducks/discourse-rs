@@ -12,14 +12,12 @@
 use serde_json::json;
 use sqlx::PgConnection;
 
-use super::{TopicFacts, TopicView, category_field};
+use super::category_settings::{CategorySettings, MAX_AUTO_CLOSE_HOURS};
+use super::{TopicFacts, TopicView};
 use crate::guardian::Guardian;
 use crate::site_settings::SiteSettings;
 use crate::topic_guardian::{PostCtx, TopicCtx};
 use crate::{AppError, Unsupported};
-
-/// `DiscourseSolved::MAX_AUTO_CLOSE_HOURS` (20.years in hours).
-const MAX_AUTO_CLOSE_HOURS: i64 = 631_152_000 / 3600;
 
 /// `UserAction::SOLVED`
 const SOLVED: i32 = 15;
@@ -303,13 +301,13 @@ pub async fn accept(
     let solved_id = match existing {
         Some(id) => id,
         None => {
-            let category_hours =
-                category_field(conn, t.topic.category_id, "solved_topics_auto_close_hours")
-                    .await?
-                    .map(|v| crate::ruby::to_i(&v))
-                    .unwrap_or(0);
             // Category#solved_auto_close_hours caps at MAX_AUTO_CLOSE_HOURS.
-            let category_hours = category_hours.min(MAX_AUTO_CLOSE_HOURS);
+            let category_hours = i64::from(
+                CategorySettings::load(&mut *conn, t.topic.category_id)
+                    .await?
+                    .auto_close_hours,
+            )
+            .min(MAX_AUTO_CLOSE_HOURS);
             let hours = if category_hours == 0 {
                 settings.get("solved_topics_auto_close_hours")?.to_i()
             } else {
@@ -399,10 +397,9 @@ pub async fn accept(
     }
     // notify_topic_owner
     if let Some(owner) = t.topic.user_id
-        && category_field(conn, t.topic.category_id, "notify_on_staff_accept_solved")
+        && CategorySettings::load(&mut *conn, t.topic.category_id)
             .await?
-            .as_deref()
-            == Some("true")
+            .notify_on_staff_accept_solved
         && me != owner
         && wants_notice(conn, owner).await?
         && !screened(conn, guardian, owner).await?

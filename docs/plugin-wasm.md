@@ -207,7 +207,7 @@ allowed (a `rows` call with many ids); the `guardian` the phase receives
   with "Accepted Answer", and an answering last poster keeps their place;
 - `after_serialize`: `has_accepted_answer`, and `can_have_answer` where
   the category has `empty_box_on_unsolved`, reading the settings, the
-  category custom fields, the topic's tags and a private message's
+  category's solved settings, the topic's tags and a private message's
   allowed groups as the bundled port does.
 
 How it went: the port was mechanical. Two of the Luau spike's

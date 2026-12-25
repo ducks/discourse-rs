@@ -537,7 +537,7 @@ impl TopicListSerializer<'_> {
             self.settings,
             &facts,
             answered,
-            prefetched.map(|data| &data.category_fields),
+            prefetched.map(|data| &data.category_settings),
             out,
         )
         .await?;

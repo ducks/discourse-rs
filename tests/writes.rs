@@ -69,8 +69,8 @@ const PLUGIN_KEYS: [&str; 4] = [
 /// Category custom fields the reference's plugins preload
 /// (Site.preloaded_category_custom_fields), which BasicCategorySerializer
 /// then shows as `custom_fields`: documentation's doc_simple_mode since
-/// cfb37584c11; discourse-solved's moved to its category settings in
-/// e7a19de216a.
+/// cfb37584c11; discourse-solved's one is compared
+/// (`plugin_category_fields`).
 const PLUGIN_CATEGORY_FIELDS: [&str; 10] = [
     "additional_assign_allowed_on_groups",
     "create_as_post_voting_default",
@@ -84,14 +84,22 @@ const PLUGIN_CATEGORY_FIELDS: [&str; 10] = [
     "sort_topics_by_event_start_date",
 ];
 
-/// A category's `custom_fields` holding only plugin fields.
-fn only_plugin_category_fields(value: &Value) -> bool {
-    value.as_object().is_some_and(|fields| {
-        !fields.is_empty()
-            && fields
-                .keys()
-                .all(|k| PLUGIN_CATEGORY_FIELDS.contains(&k.as_str()))
-    })
+/// A category's `custom_fields` holding only plugin fields, less those not
+/// compared: what stays is discourse-solved's `enable_accepted_answers`, set
+/// on the categories taking accepted answers. None when it holds others.
+fn plugin_category_fields(value: &Value) -> Option<serde_json::Map<String, Value>> {
+    const SOLVED: &str = "enable_accepted_answers";
+    let fields = value.as_object().filter(|f| !f.is_empty())?;
+    fields
+        .keys()
+        .all(|k| k == SOLVED || PLUGIN_CATEGORY_FIELDS.contains(&k.as_str()))
+        .then(|| {
+            fields
+                .iter()
+                .filter(|(k, _)| *k == SOLVED)
+                .map(|(k, v)| (k.clone(), v.clone()))
+                .collect()
+        })
 }
 
 /// Keys plugins add to the user serializer and its user_option on the
@@ -1185,7 +1193,10 @@ fn normalize(value: &Value, started: NaiveDateTime) -> Value {
         Value::Object(map) => Value::Object(
             map.iter()
                 .filter(|(k, _)| !PLUGIN_KEYS.contains(&k.as_str()))
-                .filter(|(k, v)| !(k.as_str() == "custom_fields" && only_plugin_category_fields(v)))
+                .filter(|(k, v)| {
+                    !(k.as_str() == "custom_fields"
+                        && plugin_category_fields(v).is_some_and(|f| f.is_empty()))
+                })
                 // The reference's poll and post-voting plugins register
                 // NewPostManager handlers, which turn queued posts on for
                 // every topic view; empty, they say nothing.
@@ -1196,6 +1207,10 @@ fn normalize(value: &Value, started: NaiveDateTime) -> Value {
                     ) && !(k.as_str() == "queued_posts_count" && v.as_i64() == Some(0))
                 })
                 .map(|(k, v)| match (k.as_str(), v) {
+                    ("custom_fields", v) if plugin_category_fields(v).is_some() => (
+                        k.clone(),
+                        Value::Object(plugin_category_fields(v).unwrap_or_default()),
+                    ),
                     // A session token: random on every run.
                     ("auth_token", Value::String(_)) => {
                         (k.clone(), Value::String("<auth_token>".into()))

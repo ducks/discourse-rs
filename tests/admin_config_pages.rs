@@ -580,7 +580,7 @@ async fn the_category_management_pages() {
     assert!(html.contains("href=\"/c/general/sub-general/edit/general\""));
     // A type's list: General is not a discussion category once it's a
     // support one.
-    sqlx::query("INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'enable_accepted_answers', 'true', now(), now())")
+    sqlx::query("INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) VALUES (4, true, now(), now())")
         .execute(&db.pool)
         .await
         .unwrap();

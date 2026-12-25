@@ -1,0 +1,26 @@
+{
+  "user": "admin",
+  "settings": {
+    "enable_solved_shared_issues": "true"
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/categories.json",
+      "params": {
+        "name": "Support",
+        "color": "F1592A",
+        "text_color": "FFFFFF",
+        "category_type": "support",
+        "category_type_settings": {
+          "solved_topics_auto_close_hours": -5,
+          "notify_on_staff_accept_solved": "false",
+          "shared_issues_enabled": "false"
+        }
+      }
+    }
+  ],
+  "ignore": [
+    "/changes/user_histories/inserted/0/context"
+  ]
+}
