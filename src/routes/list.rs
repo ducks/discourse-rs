@@ -852,7 +852,7 @@ pub async fn front_page(
     let json = super::wants_json(uri.query(), &headers);
     if homepage == "categories" {
         let params = match Query::<CategoriesParams>::try_from_uri(&uri) {
-            Ok(Query(params)) => params,
+            Ok(Query(params)) => params.with_tag(uri.query()),
             Err(rejection) => return Ok(rejection.into_response()),
         };
         return categories_response(
@@ -1608,6 +1608,7 @@ pub async fn categories(
     headers: HeaderMap,
     uri: axum::http::Uri,
 ) -> Result<Response, AppError> {
+    let params = params.with_tag(uri.query());
     categories_response(state, guardian, params, false, headers, Some(uri)).await
 }
 
@@ -1616,7 +1617,9 @@ pub async fn categories_json(
     AuthGuardian(guardian): AuthGuardian,
     Query(params): Query<CategoriesParams>,
     headers: HeaderMap,
+    uri: axum::http::Uri,
 ) -> Result<Response, AppError> {
+    let params = params.with_tag(uri.query());
     categories_response(state, guardian, params, true, headers, None).await
 }
 
@@ -1658,6 +1661,7 @@ async fn categories_response(
             .map(crate::ruby::to_i)
             .filter(|p| *p > 0)
             .unwrap_or(1),
+        tag: params.tag.clone(),
     }
     .json()
     .await?;
@@ -1895,6 +1899,28 @@ pub struct CategoriesParams {
     include_subcategories: Option<String>,
     parent_category_id: Option<String>,
     page: Option<String>,
+    /// `params[:tag]`, read from the query (a name or a list of them).
+    #[serde(skip)]
+    tag: Vec<String>,
+}
+
+impl CategoriesParams {
+    /// `params[:tag]` from the query: a name, or `tag[]` names; a blank
+    /// name isn't present.
+    fn with_tag(mut self, query: Option<&str>) -> Self {
+        let p = crate::params::parse_query(query.unwrap_or_default());
+        self.tag = match p.get("tag") {
+            Some(serde_json::Value::Array(items)) => {
+                items.iter().filter_map(crate::params::scalar).collect()
+            }
+            Some(v) => crate::params::scalar(v)
+                .filter(|s| !crate::ruby::is_blank(s))
+                .into_iter()
+                .collect(),
+            None => Vec::new(),
+        };
+        self
+    }
 }
 
 /// The list conditions of TopicList#lastVisitedTopic: not top or hot, in

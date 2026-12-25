@@ -304,7 +304,8 @@ impl Context<'_> {
         let only_uploads = message.trim().is_empty() && !uploads.is_empty();
 
         // model :message_instance: cooked, then the model's validations.
-        let cooked = super::cook::cook(host, &message, user.id, &user.username).await?;
+        let cooked =
+            super::cook::cook(host, &message, user.id, Some(channel.id), &user.username).await?;
         // WatchedWordsValidator, unless the author is a bot.
         let blocked = if user.id > 0 {
             crate::word_watcher::block_error(&mut *self.conn, settings, self.i18n, &message).await?
@@ -852,6 +853,7 @@ pub async fn process_message(
         settings,
         &super::processor::Message {
             id: message_id,
+            chat_channel_id: channel_id,
             user_id,
             last_editor_id: editor_id,
             username,

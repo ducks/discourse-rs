@@ -531,44 +531,31 @@ impl PmQuery<'_> {
         ))
     }
 
-    /// `remove_muted_tags(list, user, skip_categories: true)`
+    /// `remove_muted_tags(list, user, skip_categories: true)`: the owner's
+    /// muted tags they can see, hidden ones not counting (65db4f605a3).
     async fn muted_tags_clause(&mut self, owner: i32) -> Result<Option<String>, TopicQueryError> {
         if !self.settings.get("tagging_enabled")?.truthy()
             || self.settings.get("remove_muted_tags_from_latest")?.to_s() == "never"
         {
             return Ok(None);
         }
-        let ids: Vec<i32> = sqlx::query_scalar(
-            "SELECT tag_id FROM tag_users WHERE user_id = $1 AND notification_level = 0 ORDER BY tag_id",
-        )
-        .bind(owner)
-        .fetch_all(&mut *self.conn)
-        .await?;
-        if ids.is_empty() {
-            return Ok(None);
-        }
-        let ids = ids
-            .iter()
-            .map(|id| id.to_string())
-            .collect::<Vec<_>>()
-            .join(",");
-        Ok(Some(
-            match self
-                .settings
-                .get("remove_muted_tags_from_latest")?
-                .to_s()
-                .as_str()
-            {
-                "always" => format!(
-                    "(NOT EXISTS (SELECT 1 FROM topic_tags tt WHERE tt.tag_id IN ({ids}) AND tt.topic_id = topics.id))"
-                ),
-                "only_muted" => format!(
-                    "(EXISTS (SELECT 1 FROM topic_tags tt WHERE tt.tag_id NOT IN ({ids}) AND tt.topic_id = topics.id) \
-                 OR NOT EXISTS (SELECT 1 FROM topic_tags tt WHERE tt.topic_id = topics.id))"
-                ),
-                _ => return Ok(None),
-            },
-        ))
+        let owner_guardian = if self.guardian.user_id() == Some(owner) {
+            self.guardian.clone()
+        } else {
+            let user = crate::session::current::SessionUser::load(&mut *self.conn, owner)
+                .await?
+                .ok_or(crate::Unsupported("a message list for a user who is gone"))?;
+            Guardian::for_user(&mut *self.conn, &user).await?
+        };
+        let ids =
+            crate::tags::muted_tag_ids(&mut *self.conn, &owner_guardian, self.settings, owner)
+                .await?;
+        Ok(crate::tags::remove_muted_tags_condition(
+            &owner_guardian,
+            self.settings,
+            &ids,
+            false,
+        )?)
     }
 }
 

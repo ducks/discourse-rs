@@ -1605,6 +1605,7 @@ pub async fn save(conn: &mut PgConnection, cx: &Cx<'_>, r: &mut Record) -> Resul
                         force_quote_link: false,
                         omit_nofollow: false,
                         chat: false,
+                        hashtag_destination: None,
                     },
                 )
                 .await?,
@@ -2285,7 +2286,20 @@ pub async fn create_category_definition(
             force_quote_link: false,
             omit_nofollow: false,
             chat: false,
+            hashtag_destination: Some(
+                crate::pretty_text::hashtag_audience::HashtagDestination::Skip,
+            ),
         },
+    )
+    .await?;
+    // The hashtags for the new category's readers (3a907f44d24), read on
+    // this connection, which holds the category and its topic.
+    let cooked = crate::pretty_text::hashtag_audience::filter_html(
+        &mut *conn,
+        cx.settings,
+        cx.host.config.globals.relative_url_root(),
+        &cooked,
+        &crate::pretty_text::hashtag_audience::HashtagDestination::Topic(i64::from(topic_id)),
     )
     .await?;
     let words = crate::posting::text::word_count(&raw);

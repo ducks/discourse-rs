@@ -10,6 +10,7 @@
 
 pub mod cleanup;
 pub mod cooked_post_processor;
+pub mod hashtag_audience;
 pub mod helpers;
 pub mod select;
 pub use discourse_markdown::{render, sanitizer};
@@ -168,6 +169,24 @@ pub struct MarkdownOptions {
     /// Chat::Message.markdown_options: chat's features and rules, and
     /// hashtags in the chat composer's context (channels first).
     pub chat: bool,
+    /// Whose readers the cooked hashtags are for (`hashtag_destination:`,
+    /// a chat channel). None goes by `topic_id`, then `post_id`, as
+    /// `HashtagAudience.for_cook_options` does; with neither nothing is
+    /// filtered.
+    pub hashtag_destination: Option<hashtag_audience::HashtagDestination>,
+}
+
+impl MarkdownOptions {
+    /// The destination `HashtagAudience.for_cook_options` reads.
+    pub fn destination(&self) -> hashtag_audience::HashtagDestination {
+        use hashtag_audience::HashtagDestination;
+        match (&self.hashtag_destination, self.topic_id, self.post_id) {
+            (Some(destination), _, _) => destination.clone(),
+            (None, Some(topic_id), _) => HashtagDestination::Topic(topic_id),
+            (None, None, Some(post_id)) => HashtagDestination::Post(post_id),
+            (None, None, None) => HashtagDestination::Skip,
+        }
+    }
 }
 
 /// `opt_input` of `PrettyText.markdown`, without the per-call ids.
@@ -410,6 +429,7 @@ pub async fn cook_post_voting_comment(host: &Host, raw: &str) -> Result<String, 
         &html,
         None,
         false,
+        &hashtag_audience::HashtagDestination::Skip,
     )
     .await
 }
@@ -432,6 +452,7 @@ async fn cook_with(
         &html,
         opts.user_id,
         opts.omit_nofollow,
+        &opts.destination(),
     )
     .await
 }

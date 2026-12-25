@@ -360,7 +360,8 @@ impl Context<'_> {
             // A nil message fails the model's length checks.
             return Err(Unsupported("a chat message edit with upload_ids and no message").into());
         }
-        let cooked = super::cook::cook(host, &new_message, user.id, &author).await?;
+        let cooked =
+            super::cook::cook(host, &new_message, user.id, Some(channel.id), &author).await?;
         let now = crate::clock::now_naive();
         // The uploads, replaced (`upload_ids=`) when every id given is the
         // user's and the set differs; kept otherwise.

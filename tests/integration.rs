@@ -130,6 +130,7 @@ mod static_pages;
 mod svg_sprite;
 mod tag_group_pages;
 mod tag_pages;
+mod tag_visibility;
 mod theme_html_pages;
 mod theme_screenshots;
 mod top_hot_lists;

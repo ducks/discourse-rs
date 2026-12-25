@@ -1161,6 +1161,7 @@ pub async fn cooked_column(host: &Host, post_id: i64) -> Result<String, CookErro
         force_quote_link: false,
         omit_nofollow: post.omit_nofollow,
         chat: false,
+        hashtag_destination: None,
     };
     let cooked = cook(host, &post.raw, &opts).await?;
     // Jobs::ProcessPost does nothing for a post whose topic is gone.

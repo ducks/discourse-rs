@@ -40,6 +40,9 @@ pub struct CategoryList<'a> {
     pub page: i64,
     /// The guardian's secure category ids, set by `json`.
     pub secure_ids: Vec<i32>,
+    /// `params[:tag]`: one name or several; featured topics with one of
+    /// those the viewer sees (synonyms as their target).
+    pub tag: Vec<String>,
 }
 
 struct Entry {
@@ -368,6 +371,27 @@ impl CategoryList<'_> {
             }
             None => (String::new(), String::new()),
         };
+        // options[:tag]: DiscourseTagging.visible_tag_ids_resolving_synonyms
+        // (65db4f605a3), a tag the viewer can't see matching nothing.
+        let muted = if self.tag.is_empty() {
+            muted
+        } else {
+            let ids = crate::tags::resolve_tag_ids(
+                &mut *self.conn,
+                self.guardian,
+                self.settings,
+                &self.tag,
+            )
+            .await?;
+            let ids = ids.iter().map(i32::to_string).collect::<Vec<_>>().join(",");
+            if ids.is_empty() {
+                format!("{muted} AND FALSE")
+            } else {
+                format!(
+                    "{muted} AND topics.id IN (SELECT topic_id FROM topic_tags WHERE tag_id IN ({ids}))"
+                )
+            }
+        };
         let sql = format!(
             "SELECT cft.category_id AS featured_category_id, {TOPIC_COLUMNS} FROM topics \
              INNER JOIN category_featured_topics cft ON topics.id = cft.topic_id{joins} \
@@ -392,19 +416,17 @@ impl CategoryList<'_> {
         Ok(())
     }
 
-    /// `TopicQuery.remove_muted_tags` for the featured topics of a user.
+    /// `TopicQuery.remove_muted_tags` for the featured topics of a user:
+    /// their muted tags they can see, hidden ones not counting
+    /// (65db4f605a3).
     async fn muted_tags_clause(&mut self, uid: i32) -> Result<String, CategoriesError> {
         if !self.settings.get("tagging_enabled")?.truthy()
             || self.settings.get("remove_muted_tags_from_latest")?.to_s() == "never"
         {
             return Ok(String::new());
         }
-        let ids: Vec<i32> = sqlx::query_scalar(
-            "SELECT tag_id FROM tag_users WHERE user_id = $1 AND notification_level = 0 ORDER BY tag_id",
-        )
-        .bind(uid)
-        .fetch_all(&mut *self.conn)
-        .await?;
+        let ids =
+            crate::tags::muted_tag_ids(&mut *self.conn, self.guardian, self.settings, uid).await?;
         if ids.is_empty() {
             return Ok(String::new());
         }
@@ -414,31 +436,14 @@ impl CategoryList<'_> {
         .bind(uid)
         .fetch_optional(&mut *self.conn)
         .await?;
-        let watching_or_infinite = if precedence.unwrap_or(false) { 3 } else { 99 };
-        let ids = ids
-            .iter()
-            .map(|id| id.to_string())
-            .collect::<Vec<_>>()
-            .join(",");
-        Ok(
-            match self
-                .settings
-                .get("remove_muted_tags_from_latest")?
-                .to_s()
-                .as_str()
-            {
-                "always" => format!(
-                    " AND (NOT EXISTS (SELECT 1 FROM topic_tags tt WHERE tt.tag_id IN ({ids}) AND tt.topic_id = topics.id \
-                 AND COALESCE(category_users.notification_level, 1) < {watching_or_infinite}))"
-                ),
-                "only_muted" => format!(
-                    " AND (EXISTS (SELECT 1 FROM topic_tags tt WHERE (tt.tag_id NOT IN ({ids}) AND tt.topic_id = topics.id) \
-                 OR COALESCE(category_users.notification_level, 1) >= {watching_or_infinite}) \
-                 OR NOT EXISTS (SELECT 1 FROM topic_tags tt WHERE tt.topic_id = topics.id))"
-                ),
-                _ => String::new(),
-            },
-        )
+        Ok(crate::tags::remove_muted_tags_condition(
+            self.guardian,
+            self.settings,
+            &ids,
+            precedence.unwrap_or(false),
+        )?
+        .map(|c| format!(" AND {c}"))
+        .unwrap_or_default())
     }
 
     /// `sort_unpinned`: in categories with more featured topics than are

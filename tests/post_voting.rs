@@ -1405,3 +1405,30 @@ async fn a_trashed_topics_posts_are_refused_with_post_voting_on() {
     let (status, body) = admin.get("/t/35.json").await;
     assert_eq!(status, 200, "{body}");
 }
+
+/// daf69b6f13e: a comment past post_voting_comment_max_raw_length isn't
+/// cooked, so its newlines aren't run together before its length is
+/// counted, and nothing is written.
+#[tokio::test]
+async fn an_oversized_comment_is_refused_before_cooking() {
+    let db = TestDb::new().await;
+    let st = setup(&db).await;
+    let mut user1 = Client::logged_in(st.clone(), "user1").await;
+    set_setting(&db.pool, "post_voting_comment_max_raw_length", 3, "21").await;
+    let before = scalar_i64(&db, "SELECT count(*) FROM post_voting_comments").await;
+    let (status, body) = user1
+        .post(
+            "/post_voting/comments.json",
+            "post_id=37&raw=this+string%0A%0A%0Ais+too+long",
+        )
+        .await;
+    assert_eq!(status, 403);
+    assert_eq!(
+        body["errors"],
+        serde_json::json!(["Raw is limited to 21 characters; you entered 25."])
+    );
+    assert_eq!(
+        scalar_i64(&db, "SELECT count(*) FROM post_voting_comments").await,
+        before
+    );
+}

@@ -96,11 +96,13 @@ fn append_command_text(cooked: &str, text: &str) -> String {
     format!("<p>{inner}{separator}{}</p>", escape(text))
 }
 
-/// `Chat::Message.cook(message, user_id:, author_username:)`
+/// `Chat::Message.cook(message, user_id:, chat_channel:, author_username:)`:
+/// hashtags for the channel's readers (`hashtag_destination`, 3a907f44d24).
 pub async fn cook(
     host: &Host,
     message: &str,
     user_id: i32,
+    channel_id: Option<i64>,
     author_username: &str,
 ) -> Result<String, CookError> {
     let command = slash_command(message, author_username);
@@ -113,6 +115,11 @@ pub async fn cook(
         user_id: Some(i64::from(user_id)),
         force_quote_link: true,
         chat: true,
+        // Without a channel (a direct Chat::Message.cook) nothing is filtered.
+        hashtag_destination: Some(match channel_id {
+            Some(id) => crate::pretty_text::hashtag_audience::HashtagDestination::ChatChannel(id),
+            None => crate::pretty_text::hashtag_audience::HashtagDestination::Skip,
+        }),
         ..Default::default()
     };
     let cooked = crate::pretty_text::cook(host, to_cook, &opts).await?;

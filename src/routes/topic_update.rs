@@ -136,13 +136,17 @@ async fn update_tags(
     if !revise_topic::tag_change_noop(&mut conn, topic_id, &incoming).await? {
         // DiscourseTagging.tag_topic's names: a new tag's own, then those
         // of the ids.
-        let names = match crate::tagging::parse_param(Some(&incoming))? {
-            Some(param) => crate::tagging::names_for_tagging(&mut conn, &param).await?,
+        let param = crate::tagging::parse_param(Some(&incoming))?;
+        let names = match &param {
+            Some(param) => {
+                crate::tagging::names_for_tagging(&mut conn, s, &guardian, param).await?
+            }
             None => Vec::new(),
         };
         drop(conn);
         let fields = TopicFields {
             tags: Some(names),
+            tags_param: param,
             ..Default::default()
         };
         match revise_topic::revise(
@@ -290,6 +294,7 @@ async fn update(
         category_id: None,
         featured_link: scalar(&p, "featured_link")?,
         tags: None,
+        tags_param: None,
     };
     if fields.title.as_deref() == Some(current_title.as_str()) {
         fields.title = None;
@@ -323,6 +328,13 @@ async fn update(
             !topic_tag_ids(&mut conn, topic_id).await?.is_empty()
         };
         if keep {
+            fields.tags_param = if present {
+                crate::tagging::parse_param(Some(&Value::Array(revise_topic::tag_items(
+                    &incoming,
+                )?)))?
+            } else {
+                None
+            };
             fields.tags = Some(if present {
                 resolve_tag_names(&mut conn, s, &guardian, &incoming).await?
             } else {
@@ -498,7 +510,11 @@ async fn category_change_error(
     if invalid.is_empty() {
         return Ok(CategoryCheck::Ok);
     }
-    let message = if invalid.iter().any(|n| hidden.contains(n)) {
+    // DiscourseTagging.invisible_tag_names (87173b82dd7): any tag the
+    // editor can't see keeps the message generic.
+    let invisible =
+        crate::tagging::invisible_tag_names(&mut *conn, s, Some(guardian), &invalid).await?;
+    let message = if !invisible.is_empty() {
         ctx.t("category.errors.disallowed_tags_generic")
     } else {
         ctx.i18n

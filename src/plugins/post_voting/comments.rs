@@ -45,6 +45,15 @@ pub async fn cook(ctx: &Ctx<'_>, raw: &str) -> Result<(String, String), AppError
     Ok((raw, cooked))
 }
 
+/// `PostVotingComment.raw_exceeds_max_length?`: no cooking past
+/// post_voting_comment_max_raw_length.
+fn raw_exceeds_max_length(
+    s: &crate::site_settings::SiteSettings,
+    raw: &str,
+) -> Result<bool, AppError> {
+    Ok(raw.chars().count() as i64 > s.get("post_voting_comment_max_raw_length")?.to_i())
+}
+
 /// `raw.gsub!(/(\n)+/, " ")`
 fn collapse_newlines(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
@@ -109,11 +118,14 @@ async fn validate(
     if blank(raw) {
         errors.push(raw_message(&cant_be_blank));
     }
-    if blank(cooked) {
-        errors.push(format!("Cooked {cant_be_blank}"));
-    }
-    if cooked.is_none() {
-        errors.push(format!("Cooked version {cant_be_blank}"));
+    // cooked and cooked_version unless raw_exceeds_max_length? (daf69b6f13e).
+    if !raw_exceeds_max_length(s, raw.unwrap_or(""))? {
+        if blank(cooked) {
+            errors.push(format!("Cooked {cant_be_blank}"));
+        }
+        if cooked.is_none() {
+            errors.push(format!("Cooked version {cant_be_blank}"));
+        }
     }
     if create {
         // ensure_can_comment
@@ -330,8 +342,9 @@ pub async fn create(
     if !guardian.can_create_post_on_topic(ctx.settings, &topic, can_post_anywhere)? {
         return Ok(Outcome::Forbidden);
     }
-    // before_validation :cook_raw, if the raw is set.
+    // before_validation :cook_raw, if the raw is set and not oversized.
     let (raw, cooked) = match raw {
+        Some(raw) if raw_exceeds_max_length(ctx.settings, raw)? => (Some(raw.to_string()), None),
         Some(raw) => {
             let (raw, cooked) = cook(ctx, raw).await?;
             (Some(raw), Some(cooked))
@@ -519,17 +532,21 @@ pub async fn update(
     }
     // The raw cooks again only when it changes.
     let (raw, cooked) = if raw == comment.raw {
-        (comment.raw.clone(), comment.cooked.clone())
+        (comment.raw.clone(), Some(comment.cooked.clone()))
+    } else if raw_exceeds_max_length(ctx.settings, raw)? {
+        (raw.to_string(), None)
     } else {
-        cook(ctx, raw).await?
+        let (raw, cooked) = cook(ctx, raw).await?;
+        (raw, Some(cooked))
     };
     let Some(post) = comment_post(conn, comment.post_id).await? else {
         return Err(Unsupported("editing a comment of a deleted post").into());
     };
-    let errors = validate(conn, ctx, &post, Some(&raw), Some(&cooked), false).await?;
+    let errors = validate(conn, ctx, &post, Some(&raw), cooked.as_deref(), false).await?;
     if !errors.is_empty() {
         return Ok(Outcome::Errors(errors));
     }
+    let cooked = cooked.ok_or(Unsupported("an oversized comment that validated"))?;
     if raw != comment.raw || cooked != comment.cooked {
         sqlx::query(
             "UPDATE post_voting_comments SET raw = $2, cooked = $3, cooked_version = $4, updated_at = $5 \

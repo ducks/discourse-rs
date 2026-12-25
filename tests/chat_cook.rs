@@ -34,7 +34,7 @@ async fn chat_messages_cook_as_rails_cooks_them() {
     for sample in &corpus {
         let raw = sample["raw"].as_str().unwrap();
         let rails = sample["cooked"].as_str().unwrap();
-        match discourse_rs::plugins::chat::cook::cook(&host, raw, 3, "user1").await {
+        match discourse_rs::plugins::chat::cook::cook(&host, raw, 3, None, "user1").await {
             Ok(ours) if ours == rails => {}
             Ok(ours) => differences.push(format!("{raw:?}\n  ours:  {ours:?}\n  rails: {rails:?}")),
             Err(e) => differences.push(format!("{raw:?}\n  refused: {e}\n  rails: {rails:?}")),

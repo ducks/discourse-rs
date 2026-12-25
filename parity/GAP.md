@@ -10,9 +10,9 @@ are in the script's header.
 - **Rails request-spec scenarios covered by a parity case: 890 of ~12548 (7.1%)**
   (531 request-spec files in core and bundled plugins; 1830 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1871 distinct `Unsupported` messages** at 2206 sites
+- **Refusals: 1872 distinct `Unsupported` messages** at 2207 sites
   (plus 38 sites with a computed message)
-- Write cases: 3975, 188 not_yet, 315 with ignored fields
+- Write cases: 3975, 177 not_yet, 315 with ignored fields
 - Golden cases: 277, 11 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 938 covered, 381 recordable,
   264 needs-harness, 345 unported (1928 in 93 sections)
@@ -40,8 +40,8 @@ are in the script's header.
 | src/site_setting_update | 23 | 23 |
 | src/plugins/assign | 19 | 19 |
 | src/pretty_text | 19 | 19 |
-| src/tags | 18 | 18 |
 | src/problem_checks | 17 | 16 |
+| src/tags | 17 | 17 |
 | src/discourse_connect | 16 | 12 |
 | src/search | 15 | 14 |
 | src/notifications | 14 | 14 |
@@ -50,13 +50,13 @@ are in the script's header.
 | src/plugins/narrative_bot | 13 | 10 |
 | src/session | 13 | 13 |
 | src/badges | 12 | 12 |
-| src/messages | 11 | 8 |
+| src/messages | 12 | 9 |
 | src/plugins/poll | 11 | 10 |
+| src/plugins/post_voting | 11 | 8 |
 | src/stylesheet | 11 | 10 |
 | src/web_hooks | 11 | 10 |
 | src/current_user | 10 | 9 |
 | src/flags | 10 | 9 |
-| src/plugins/post_voting | 10 | 7 |
 | src/groups | 9 | 9 |
 | src/custom_emoji_import | 8 | 7 |
 | src/form_templates | 8 | 8 |
@@ -134,7 +134,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2206** | **1871** |
+| **All** | **2207** | **1872** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -232,11 +232,11 @@ Messages are distinct within an area; the total counts each text once.
 | posts | 227 | 4 | 2 | 0 |
 | posts_by_number | 4 | 0 | 0 | 0 |
 | presence | 50 | 1 | 0 | 0 |
-| queue | 28 | 1 | 0 | 0 |
+| queue | 28 | 0 | 0 | 0 |
 | rate_limits | 32 | 1 | 1 | 0 |
 | reactions | 56 | 0 | 10 | 7 |
 | readonly | 15 | 0 | 0 | 0 |
-| review | 115 | 2 | 1 | 0 |
+| review | 115 | 0 | 1 | 0 |
 | robots | 3 | 0 | 0 | 0 |
 | routing | 1 | 0 | 1 | 0 |
 | s3_backups | 4 | 0 | 2 | 0 |
@@ -255,7 +255,7 @@ Messages are distinct within an area; the total counts each text once.
 | solved | 45 | 5 | 0 | 3 |
 | static | 11 | 0 | 0 | 0 |
 | stylesheets | 10 | 0 | 1 | 7 |
-| tags | 77 | 10 | 3 | 0 |
+| tags | 77 | 2 | 3 | 0 |
 | theme_html | 1 | 0 | 0 | 1 |
 | themes | 27 | 1 | 0 | 21 |
 | topic_admin | 28 | 0 | 0 | 0 |
@@ -274,7 +274,7 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 2 | 4 | 0 |
 | web_hooks | 76 | 7 | 4 | 4 |
 | wizard | 8 | 2 | 5 | 0 |
-| **All** | **3975** | **188** | **315** | **137** |
+| **All** | **3975** | **177** | **315** | **137** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 

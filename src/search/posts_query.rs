@@ -499,13 +499,18 @@ impl Search<'_> {
                 Filter::CreatedBy => self.created_by_filter(q, &capture).await?,
                 Filter::Group => self.group_filter(q, &capture).await?,
                 Filter::Badge => self.badge_filter(q, &capture).await?,
-                Filter::Tagged => q.and(
-                    "EXISTS (SELECT 1 FROM topic_tags WHERE topic_tags.topic_id = posts.topic_id)",
-                ),
-                Filter::Untagged => {
-                    q.join("LEFT JOIN topic_tags ON topic_tags.topic_id = posts.topic_id");
-                    q.and("topic_tags.id IS NULL");
-                }
+                // in:tagged and in:untagged by the tags the searcher sees
+                // (visible_topic_tags, 65db4f605a3).
+                Filter::Tagged => q.and(format!(
+                    "EXISTS (SELECT 1 FROM topic_tags WHERE topic_tags.topic_id = posts.topic_id \
+                     AND topic_tags.tag_id IN {})",
+                    crate::tags::visible_tag_ids_subquery(self.guardian, self.settings)?
+                )),
+                Filter::Untagged => q.and(format!(
+                    "NOT EXISTS (SELECT 1 FROM topic_tags WHERE topic_tags.topic_id = posts.topic_id \
+                     AND topic_tags.tag_id IN {})",
+                    crate::tags::visible_tag_ids_subquery(self.guardian, self.settings)?
+                )),
                 Filter::Bots => q.and("posts.user_id < 0"),
                 Filter::Humans => q.and("posts.user_id >= 0"),
                 Filter::Whispers => {

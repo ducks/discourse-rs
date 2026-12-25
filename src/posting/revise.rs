@@ -456,7 +456,14 @@ pub async fn revise_with(
         current_rendering
     };
     // The old raw cooked as PostAnalyzer cooks it, for alert_users(old_raw).
-    let (cooked, old_cooked) = if raw_changed {
+    // An oversized raw is refused on its length before anything cooks it
+    // (Post's before_validation reject_oversized_raw, daf69b6f13e).
+    let oversized = raw_changed
+        && !changes.skip_validations
+        && validate::raw_exceeds_max_length(ctx.settings, editor, Some(post.topic_id), &new_raw)?;
+    let (cooked, old_cooked) = if oversized {
+        (String::new(), None)
+    } else if raw_changed {
         let omit = match post.user_id {
             Some(uid) => omit_nofollow(&mut conn, ctx, uid).await?,
             None => false,
@@ -472,6 +479,7 @@ pub async fn revise_with(
                 force_quote_link: false,
                 omit_nofollow: omit,
                 chat: false,
+                hashtag_destination: None,
             },
         )
         .await?;
@@ -514,7 +522,11 @@ pub async fn revise_with(
     // PollsUpdater's plan, written with the revision.
     let mut poll_errors = Vec::new();
     let mut poll_plan = None;
-    if raw_changed && !changes.skip_validations && crate::plugins::poll::enabled(ctx.settings)? {
+    if raw_changed
+        && !oversized
+        && !changes.skip_validations
+        && crate::plugins::poll::enabled(ctx.settings)?
+    {
         let extracted = if new_raw.contains("[/poll]") {
             crate::plugins::poll::extract(&cooked)
         } else {
@@ -577,6 +589,11 @@ pub async fn revise_with(
         )
         .await?
     };
+    // reject_oversized_raw: PostValidator's errors, and no other
+    // validation runs.
+    if oversized {
+        return Ok(Outcome::Invalid(errors));
+    }
     let wiki_changed = new_wiki != post.wiki;
     let type_changed = new_post_type != post.post_type;
     // discourse-policy's validate_policy on a changed raw or wiki, before

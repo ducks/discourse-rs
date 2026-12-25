@@ -33,6 +33,7 @@ const IMG_FILETYPES: [&str; 7] = ["jpg", "jpeg", "gif", "png", "heic", "heif", "
 /// The message as the processor reads it.
 pub struct Message {
     pub id: i64,
+    pub chat_channel_id: i64,
     pub user_id: i32,
     pub last_editor_id: i32,
     pub username: String,
@@ -189,6 +190,7 @@ pub async fn run(
         &host,
         &message.message,
         message.last_editor_id,
+        Some(message.chat_channel_id),
         &message.username,
     )
     .await?;

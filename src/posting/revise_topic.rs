@@ -35,6 +35,9 @@ pub struct TopicFields {
     pub featured_link: Option<String>,
     /// `tags`, as names; empty removes them all.
     pub tags: Option<Vec<String>>,
+    /// The `tags` param the names came from, which TagSelection reads
+    /// (tag objects resolve to the tags the editor sees, 87173b82dd7).
+    pub tags_param: Option<crate::tagging::TagsParam>,
 }
 
 impl TopicFields {
@@ -827,11 +830,19 @@ pub async fn update_topic(
                 private_message: new.archetype == "private_message",
                 category_id: new.category_id,
             };
-            match crate::tagging::tag_topic_by_names(
-                &mut *conn, s, ctx.i18n, editor, &tagged, tags, false,
-            )
-            .await?
-            {
+            let tagging = match &fields.tags_param {
+                Some(param) => {
+                    crate::tagging::tag_topic(&mut *conn, s, ctx.i18n, editor, &tagged, param)
+                        .await?
+                }
+                None => {
+                    crate::tagging::tag_topic_by_names(
+                        &mut *conn, s, ctx.i18n, editor, &tagged, tags, false,
+                    )
+                    .await?
+                }
+            };
+            match tagging {
                 Err(rejected) => {
                     deferred.push_tags_created(rejected.created);
                     errors = rejected.errors;

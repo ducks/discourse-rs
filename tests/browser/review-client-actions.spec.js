@@ -242,15 +242,11 @@ test("editing a queued topic's tags in place", async ({ page, context, session }
   await item.locator("button.save-edit").click();
   await expect(item.locator(".editable-fields")).toHaveCount(0);
   await expect(item.locator(".list-tags .discourse-tag")).toHaveText(["guide"]);
-  // MiniTagChooser's items, as Ember sends them.
-  expect(
-    sql(
-      "SELECT jsonb_path_query_array(payload::jsonb->'tags', '$[*].name')::text, \
-              jsonb_path_query_array(payload::jsonb->'tags', '$[*].id')::text \
-         FROM reviewables WHERE id = :'p1'",
-      queued.id,
-    ),
-  ).toEqual([['["guide"]', "[2]"]]);
+  // MiniTagChooser's items, saved as the names they resolve to
+  // (Discourse 93a1cd78577).
+  expect(sql("SELECT payload::jsonb->'tags' FROM reviewables WHERE id = :'p1'", queued.id)).toEqual([
+    ['["guide"]'],
+  ]);
 
   // Saved: the tags shown after a reload and in the editor again.
   await page.reload();

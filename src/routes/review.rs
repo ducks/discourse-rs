@@ -291,6 +291,12 @@ pub async fn update(
         Updated::Forbidden => super::search::invalid_access(&state),
         Updated::Conflict => json_error(&state, StatusCode::CONFLICT, "reviewables.conflict"),
         Updated::ClaimError(key) => json_error(&state, StatusCode::UNPROCESSABLE_ENTITY, key),
+        Updated::Invalid(errors) => (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            Json(json!({ "errors": errors })),
+        )
+            .into_response(),
+        Updated::InvalidParameter(name) => super::search::invalid_parameters(&state, name),
     })
 }
 

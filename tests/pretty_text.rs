@@ -8,6 +8,7 @@ use common::{TestDb, recorded_config, state};
 use discourse_rs::pretty_text::helpers::{Helpers, translate};
 
 use discourse_rs::pretty_text::cooked_post_processor::cooked_column;
+use discourse_rs::pretty_text::hashtag_audience::HashtagDestination;
 use discourse_rs::pretty_text::{CookError, Host, MarkdownOptions, cook, options};
 use discourse_rs::site_settings::SiteSettings;
 use serde_json::Value;
@@ -508,11 +509,7 @@ fn first_difference(rails: &str, ours: &str) -> String {
 /// Corpus entries the renderer does not cook like Rails yet. The list
 /// only shrinks: an entry that starts matching has to be taken out, one
 /// that stops matching fails the test.
-const NOT_COOKED_YET: &[&str] = &[
-    // 3a907f44d24 (Discourse): a hashtag resolves for the destination's
-    // audience, so #staff stays raw in public topic 35; not ported.
-    "sample-15",
-];
+const NOT_COOKED_YET: &[&str] = &[];
 
 /// Cooks every entry of a recorded corpus and returns the ids that do
 /// not come out as Rails cooked them, with where each one differs.
@@ -525,6 +522,12 @@ async fn cook_corpus(host: &Host, corpus: &[Value]) -> (Vec<String>, Vec<String>
         let opts = MarkdownOptions {
             topic_id: entry["topic_id"].as_i64(),
             user_id: entry["user_id"].as_i64(),
+            // The recorder passes topic_id: always, nil for none: the
+            // public audience then (HashtagAudience.for_cook_options).
+            hashtag_destination: Some(match entry["topic_id"].as_i64() {
+                Some(id) => HashtagDestination::Topic(id),
+                None => HashtagDestination::Public,
+            }),
             ..Default::default()
         };
         let ours = cook(host, entry["raw"].as_str().unwrap(), &opts)

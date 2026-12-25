@@ -217,7 +217,9 @@ impl<'a, 'b> BulkAction<'a, 'b> {
         Ok(self.guardian.can_see_topic(s, &topic, true, &secure)?)
     }
 
-    /// `resolve_tag_names`: the names of `tag_ids`, else the `tags` sent.
+    /// `resolve_tag_names`: the names of `tag_ids`, each a tag the user sees
+    /// (None, an error counted for each topic, when one isn't:
+    /// 87173b82dd7), else the `tags` sent, else none.
     async fn resolve_tag_names(&mut self) -> Result<Option<Vec<String>>, AppError> {
         let list = |v: Option<&Value>| -> Vec<String> {
             match v {
@@ -225,27 +227,60 @@ impl<'a, 'b> BulkAction<'a, 'b> {
                 _ => Vec::new(),
             }
         };
-        let ids: Vec<i32> = list(self.operation.get("tag_ids"))
-            .iter()
-            .map(|id| crate::ruby::to_i(id) as i32)
-            .collect();
-        if !ids.is_empty() {
-            return Ok(Some(
-                sqlx::query_scalar("SELECT name FROM tags WHERE id = ANY($1) ORDER BY ctid")
-                    .bind(&ids)
-                    .fetch_all(&mut *self.conn)
-                    .await?,
-            ));
+        if let Some(Value::Array(items)) = self.operation.get("tag_ids")
+            && !items.is_empty()
+        {
+            // id.presence&.to_s&.to_i, without duplicates.
+            let mut ids: Vec<i64> = Vec::new();
+            for id in list(self.operation.get("tag_ids")) {
+                if crate::ruby::is_blank(&id) {
+                    continue;
+                }
+                let id = crate::ruby::to_i(&id);
+                if !ids.contains(&id) {
+                    ids.push(id);
+                }
+            }
+            if ids.is_empty() {
+                return Ok(Some(Vec::new()));
+            }
+            let s = self.ctx.settings;
+            let names =
+                crate::tagging::names_of_visible_ids(&mut *self.conn, s, self.guardian, &ids)
+                    .await?;
+            if names.len() == ids.len() {
+                return Ok(Some(names));
+            }
+            let count = self.topics().await?.len() as i64;
+            if count > 0 {
+                let message = self
+                    .ctx
+                    .i18n
+                    .t_count(
+                        "tags.forbidden.invalid",
+                        (ids.len() - names.len()) as i64,
+                        &[],
+                    )
+                    .unwrap_or_default();
+                match self.errors.iter_mut().find(|(m, _)| *m == message) {
+                    Some((_, n)) => *n += count,
+                    None => self.errors.push((message, count)),
+                }
+            }
+            return Ok(None);
         }
-        let names = list(self.operation.get("tags"));
-        Ok((!names.is_empty()).then_some(names))
+        Ok(Some(list(self.operation.get("tags"))))
     }
 
     /// change_tags, append_tags and remove_tags.
     async fn change_tags(&mut self, op: TagOp) -> Result<Result<(), String>, AppError> {
         let tags = match op {
             TagOp::Remove => Vec::new(),
-            _ => self.resolve_tag_names().await?.unwrap_or_default(),
+            _ => match self.resolve_tag_names().await? {
+                Some(tags) => tags,
+                // An id the user can't see: no topic is revised.
+                None => return Ok(Ok(())),
+            },
         };
         if matches!(op, TagOp::Append) && tags.is_empty() {
             return Ok(Ok(()));
@@ -302,10 +337,14 @@ impl<'a, 'b> BulkAction<'a, 'b> {
             wanted.push(*from);
             wanted.push(*to);
         }
-        let valid: Vec<i32> = sqlx::query_scalar("SELECT id FROM tags WHERE id = ANY($1)")
-            .bind(&wanted)
-            .fetch_all(&mut *self.conn)
-            .await?;
+        // Tag.visible(guardian): ids of tags the user can't see are ignored.
+        let visible = crate::tags::visible_tags_where(self.guardian, self.ctx.settings)?;
+        let valid: Vec<i32> = sqlx::query_scalar(&format!(
+            "SELECT id FROM tags WHERE id = ANY($1) AND {visible}"
+        ))
+        .bind(&wanted)
+        .fetch_all(&mut *self.conn)
+        .await?;
         add = uniq(add.into_iter().filter(|i| valid.contains(i)).collect());
         remove = uniq(remove.into_iter().filter(|i| valid.contains(i)).collect());
         let mut replace: Vec<(i32, i32)> = Vec::new();
