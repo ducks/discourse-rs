@@ -459,8 +459,8 @@ async fn the_mobile_view_puts_the_panel_in_the_header_menu() {
 /// replies-and-posters topic is solved.
 async fn solve_a_topic(db: &TestDb) {
     for sql in [
-        "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) \
-         VALUES (4, 'enable_accepted_answers', 'true', now(), now())",
+        "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) \
+         VALUES (4, true, now(), now())",
         "INSERT INTO discourse_solved_solved_topics (id, topic_id, answer_post_id, accepter_user_id, created_at, updated_at) \
          VALUES (9901, 35, 37, 2, now() - interval '2 days', now() - interval '2 days')",
         "INSERT INTO discourse_solved_topic_answers (solved_topic_id, answer_post_id, accepter_user_id, created_at, updated_at) \
@@ -501,8 +501,8 @@ async fn the_dashboard_draws_solved_support_section() {
     }
     // A second support category brings the filter.
     sqlx::query(
-        "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) \
-         VALUES (2, 'enable_accepted_answers', 'true', now(), now())",
+        "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) \
+         VALUES (2, true, now(), now())",
     )
     .execute(&db.pool)
     .await

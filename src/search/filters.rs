@@ -298,9 +298,8 @@ impl Search<'_> {
                     .join(", ")
             };
             q.and(format!(
-                "topics.id IN (SELECT t.id FROM topics t JOIN category_custom_fields cc \
-                 ON t.category_id = cc.category_id AND cc.name = 'enable_accepted_answers' \
-                 AND cc.value = 'true') \
+                "topics.category_id IN (SELECT category_id FROM discourse_solved_category_settings \
+                 WHERE enable_accepted_answers) \
                  OR topics.id IN (SELECT topic_id FROM topic_tags WHERE tag_id IN ({list}))"
             ));
         }

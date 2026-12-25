@@ -1,0 +1,21 @@
+{
+  "user": "user2",
+  "settings": {
+    "moderators_manage_categories": "true"
+  },
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 4",
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, auto_close_hours, created_at, updated_at) VALUES (4, true, 6, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/categories/4.json",
+      "params": {
+        "category_type_settings": {
+          "solved_topics_auto_close_hours": "12"
+        }
+      }
+    }
+  ]
+}

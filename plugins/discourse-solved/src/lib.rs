@@ -131,11 +131,11 @@ fn before_serialize(input: Input) -> Result<Value, String> {
     Ok(Value::Object(out))
 }
 
-/// `category.custom_fields[name]` for the page's categories, the first
-/// row by id as Rails finds it.
-struct CategoryFields(Vec<Value>);
+/// The solved settings of the page's categories; one without a row takes
+/// no answers and shows no empty box.
+struct CategorySettings(Vec<Value>);
 
-impl CategoryFields {
+impl CategorySettings {
     fn load(topics: &[Value]) -> Self {
         let mut ids: Vec<i64> = topics
             .iter()
@@ -143,7 +143,11 @@ impl CategoryFields {
             .collect();
         ids.sort_unstable();
         ids.dedup();
-        CategoryFields(core_rows("category_custom_fields", "category_id", &ids))
+        CategorySettings(rows(
+            "discourse_solved_category_settings",
+            "category_id",
+            &ids,
+        ))
     }
 
     fn is_true(&self, category_id: Option<i64>, name: &str) -> bool {
@@ -152,8 +156,8 @@ impl CategoryFields {
         };
         self.0
             .iter()
-            .find(|r| int(&r["category_id"]) == Some(category_id) && r["name"] == name)
-            .is_some_and(|r| r["value"] == "true")
+            .find(|r| int(&r["category_id"]) == Some(category_id))
+            .is_some_and(|r| r[name] == true)
     }
 }
 
@@ -161,7 +165,7 @@ impl CategoryFields {
 /// for the page when some topic needs it.
 struct Allowed {
     all_topics: bool,
-    fields: CategoryFields,
+    fields: CategorySettings,
     /// topic id => its tags' names, when enable_solved_tags is set.
     tags: HashMap<i64, Vec<String>>,
     solved_tags: Vec<String>,
@@ -170,7 +174,7 @@ struct Allowed {
 }
 
 impl Allowed {
-    fn load(topics: &[Value], fields: CategoryFields) -> Self {
+    fn load(topics: &[Value], fields: CategorySettings) -> Self {
         let all_topics = truthy(&setting("allow_solved_on_all_topics"));
         let solved_tags: Vec<String> = setting("enable_solved_tags")
             .as_str()
@@ -250,7 +254,7 @@ impl Allowed {
 
 fn after_serialize(input: Input) -> Result<Value, String> {
     let topics = input.payload.as_array().ok_or("payload: not a list")?;
-    let fields = CategoryFields::load(topics);
+    let fields = CategorySettings::load(topics);
     let empty_box: Vec<&Value> = topics
         .iter()
         .filter(|t| fields.is_true(int(&t["category_id"]), "empty_box_on_unsolved"))

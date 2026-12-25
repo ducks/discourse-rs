@@ -270,6 +270,25 @@ fn param_map(
     }
 }
 
+/// The keys of category_type_settings that are the type's
+/// (`slice(*configuration_schema_keys(:category_settings))`; a key Support's
+/// schema leaves out is passed over as it is configured).
+fn own_settings(
+    category_type: &str,
+    settings: &serde_json::Map<String, serde_json::Value>,
+) -> serde_json::Map<String, serde_json::Value> {
+    let keys: &[&str] = match category_type {
+        "documentation" => &super::documentation::TYPE_SETTING_KEYS,
+        "support" => &crate::plugins::solved::category_settings::TYPE_SETTING_KEYS,
+        _ => &[],
+    };
+    settings
+        .iter()
+        .filter(|(k, _)| keys.contains(&k.as_str()))
+        .map(|(k, v)| (k.clone(), v.clone()))
+        .collect()
+}
+
 /// The scalar params of a list param (`Array(params[key]).compact_blank`).
 fn param_list(p: &serde_json::Map<String, serde_json::Value>, key: &str) -> Vec<String> {
     match p.get(key) {
@@ -384,17 +403,10 @@ pub async fn create(
         crate::category_writes::move_to(&mut tx, id, position_to_i(&position)).await?;
     }
     if let Some(t) = &category_type {
-        // [custom_fields, category_type_settings (Events' keys only)]
+        // [custom_fields, category_type_settings (the type's keys)]
         let mut values = params.custom_fields.clone().unwrap_or_default();
-        // The type's own category settings (Documentation's).
-        if t == "documentation"
-            && let Some(serde_json::Value::Object(settings)) = p.get("category_type_settings")
-        {
-            for (k, v) in settings {
-                if super::documentation::TYPE_SETTING_KEYS.contains(&k.as_str()) {
-                    values.insert(k.clone(), v.clone());
-                }
-            }
+        if let Some(serde_json::Value::Object(settings)) = p.get("category_type_settings") {
+            values.extend(own_settings(t, settings));
         }
         let site_values = param_map(&p, "category_type_site_settings");
         let configured = match configure_type(
@@ -574,11 +586,14 @@ async fn manage_category_types(
             return Ok(Err(message));
         }
     }
-    // Only the Documentation type's settings are configured again (update).
+    // Only Documentation's and Support's settings are configured again
+    // (update).
     if let Some(serde_json::Value::Object(settings)) = p.get("category_type_settings")
-        && settings
-            .keys()
-            .any(|k| !super::documentation::TYPE_SETTING_KEYS.contains(&k.as_str()))
+        && settings.keys().any(|k| {
+            !super::documentation::TYPE_SETTING_KEYS.contains(&k.as_str())
+                && !crate::plugins::solved::category_settings::TYPE_SETTING_KEYS
+                    .contains(&k.as_str())
+        })
     {
         return Err(Unsupported("a category type's category settings").into());
     }
@@ -684,14 +699,27 @@ pub async fn update(
             }
         }
     }
-    // The types' category_type_settings, configured again (Documentation's).
+    // The types' category_type_settings, configured again.
     if let Some(serde_json::Value::Object(type_settings)) = p.get("category_type_settings")
         && !type_settings.is_empty()
     {
-        let is_documentation = current_types(&mut tx, &state, &s, c.id)
-            .await?
-            .iter()
-            .any(|t| t == "documentation");
+        let types = current_types(&mut tx, &state, &s, c.id).await?;
+        let is_documentation = types.iter().any(|t| t == "documentation");
+        // Support enables a plugin: admins only.
+        let support = own_settings("support", type_settings);
+        if types.iter().any(|t| t == "support") && guardian.is_admin() && !support.is_empty() {
+            let fields = cs::with_registry(&cs::Cx::of(&state), &s, async |r| {
+                crate::category_type_config::support_fields(&mut tx, r).await
+            })
+            .await?;
+            // type_values.empty?, over the schema's keys only
+            if fields.iter().any(|(k, _)| support.contains_key(*k)) {
+                crate::plugins::solved::category_settings::configure(
+                    &mut tx, c.id, &fields, &support,
+                )
+                .await?;
+            }
+        }
         if let Err(e) = super::documentation::reconfigure_type(
             &mut tx,
             &state,

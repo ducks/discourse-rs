@@ -32,11 +32,10 @@ const RESPONSE_TIME_BUCKETS: [(&str, Option<i64>); 4] = [
 ];
 
 /// `Categories::Types::Support.find_matches`: categories joined to their
-/// enable_accepted_answers custom field.
-const FIND_MATCHES: &str = "categories INNER JOIN category_custom_fields \
-     ON category_custom_fields.category_id = categories.id \
-     AND category_custom_fields.name = 'enable_accepted_answers' \
-     AND category_custom_fields.value = 'true'";
+/// solved settings.
+const FIND_MATCHES: &str = "categories INNER JOIN discourse_solved_category_settings \
+     ON discourse_solved_category_settings.category_id = categories.id \
+     AND discourse_solved_category_settings.enable_accepted_answers";
 
 /// `AdminDashboardSupport.available?`
 pub async fn available(conn: &mut PgConnection, settings: &SiteSettings) -> Result<bool, AppError> {

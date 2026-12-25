@@ -6,8 +6,8 @@
 //! category and logs it; unconfiguring reverses the category's part.
 //!
 //! Ported for Discussion (nothing to configure), Ideas (topic voting's
-//! category setting: the voting toggle) and Support (solved's custom
-//! fields). Events (discourse-events' calendar settings) is refused, and
+//! category setting: the voting toggle) and Support (solved's category
+//! settings). Events (discourse-events' calendar settings) is refused, and
 //! so is configuring Documentation (its sidebar index), though removing
 //! it (the custom field turned off) is ported.
 
@@ -87,6 +87,20 @@ pub(crate) async fn custom_field_keys(
             .collect(),
         None => Vec::new(),
     })
+}
+
+/// The Support schema's category settings: each key and its default.
+pub(crate) async fn support_fields(
+    conn: &mut PgConnection,
+    r: &Registry<'_>,
+) -> Result<Vec<(&'static str, Value)>, AppError> {
+    Ok(r.schema(conn, Type::Support)
+        .await?
+        .ok_or(Unsupported("Support's schema"))?
+        .category_settings
+        .into_iter()
+        .map(|f| (f.key, f.default))
+        .collect())
 }
 
 /// `enable_plugin`: the plugin's settings turned on (`SiteSetting.x =
@@ -241,32 +255,14 @@ pub(crate) async fn configure(
             }
         }
         Type::Support => {
-            // configure_custom_fields over Support's defaults, accepted
-            // answers forced on.
-            let schema = r
-                .schema(conn, t)
-                .await?
-                .ok_or(Unsupported("Support's schema"))?;
-            let mut values = category_values.clone();
-            for key in [
-                "notify_on_staff_accept_solved",
-                "empty_box_on_unsolved",
-                "enable_shared_issues",
-            ] {
-                values.entry(key).or_insert(json!("true"));
-            }
-            values.insert("enable_accepted_answers".into(), json!("true"));
-            let mut fields = Map::new();
-            for field in &schema.category_custom_fields {
-                let v = values.get(field.key).unwrap_or(&field.default);
-                let s = match v {
-                    Value::String(s) => s.clone(),
-                    Value::Null => String::new(),
-                    other => other.to_string(),
-                };
-                fields.insert(field.key.to_string(), json!(s));
-            }
-            crate::category_writes::write_custom_fields(&mut *conn, category_id, &fields).await?;
+            let fields = support_fields(&mut *conn, r).await?;
+            crate::plugins::solved::category_settings::configure(
+                &mut *conn,
+                category_id,
+                &fields,
+                category_values,
+            )
+            .await?;
         }
         Type::Documentation => {
             // The plugin was just enabled: the settings as they are now.
@@ -333,17 +329,8 @@ pub(crate) async fn unconfigure(
                 .execute(&mut *conn)
                 .await?;
         }
-        // custom_fields[enable_accepted_answers] = "false"; save!
         Type::Support => {
-            save_custom_field(
-                conn,
-                cx,
-                category_id,
-                "enable_accepted_answers",
-                json!("false"),
-                true,
-            )
-            .await?
+            crate::plugins::solved::category_settings::unconfigure(&mut *conn, category_id).await?
         }
         // custom_fields[CUSTOM_FIELD] = false; save!. Legacy indexes can be
         // active without the type, so the field is written either way.

@@ -166,8 +166,8 @@
       }
     }
   ],
-  "started_at": "2026-12-23T17:38:49.34397",
-  "transaction_started_at": "2026-12-23T17:38:48.204996",
+  "started_at": "2026-12-25T03:34:22.989214",
+  "transaction_started_at": "2026-12-25T03:34:22.271312",
   "responses": [
     {
       "status": 200,
@@ -190,6 +190,9 @@
           },
           {
             "id": "system"
+          },
+          {
+            "id": "support"
           }
         ],
         "problems": [
@@ -216,7 +219,8 @@
           "highlights": [
             "new_signups",
             "dau_mau",
-            "new_contributors"
+            "new_contributors",
+            "accepted_solutions"
           ],
           "reports": [
             {
@@ -253,6 +257,10 @@
             },
             {
               "id": "system",
+              "visible": true
+            },
+            {
+              "id": "support",
               "visible": true
             }
           ]
@@ -280,6 +288,9 @@
           },
           {
             "id": "system"
+          },
+          {
+            "id": "support"
           }
         ],
         "problems": [
@@ -306,7 +317,8 @@
           "highlights": [
             "new_signups",
             "dau_mau",
-            "new_contributors"
+            "new_contributors",
+            "accepted_solutions"
           ],
           "reports": [
             {
@@ -344,6 +356,10 @@
             {
               "id": "system",
               "visible": true
+            },
+            {
+              "id": "support",
+              "visible": true
             }
           ]
         }
@@ -352,62 +368,87 @@
     {
       "status": 200,
       "body": {
-        "category_options": [],
+        "category_options": [
+          {
+            "id": 4,
+            "name": "General"
+          },
+          {
+            "id": 2,
+            "name": "Site Feedback"
+          }
+        ],
         "category_ids": [],
         "kpis": {
           "resolution_rate": {
-            "value": null,
-            "previous_value": null,
+            "value": 33.3,
+            "previous_value": 0.0,
             "report_type": "accepted_solutions",
             "report_query": {
-              "start_date": "2026-11-23",
-              "end_date": "2026-12-23"
+              "start_date": "2026-11-25",
+              "end_date": "2026-12-25"
             }
           },
           "staff_involvement": {
-            "value": null,
-            "previous_value": null
+            "value": 33.3,
+            "previous_value": 0.0
           },
           "avg_first_reply": {
-            "value": null,
-            "previous_value": null
+            "value": 31800,
+            "previous_value": 10800
           }
         },
         "topic_outcomes": {
-          "resolved": 0,
-          "in_progress": 0,
+          "resolved": 1,
+          "in_progress": 2,
           "unanswered": 0
         },
         "whos_answering": {
-          "rows": [],
-          "total": 0
+          "rows": [
+            {
+              "type": "leader",
+              "count": 1,
+              "share": 20
+            },
+            {
+              "type": "member",
+              "count": 2,
+              "share": 40
+            },
+            {
+              "type": "staff",
+              "count": 2,
+              "share": 40
+            }
+          ],
+          "total": 5
         },
         "response_time_distribution": {
           "buckets": [
             {
               "key": "lt_1h",
-              "count": 0,
-              "share": 0.0
+              "count": 2,
+              "share": 67
             },
             {
               "key": "1_4h",
               "count": 0,
-              "share": 0.0
+              "share": 0
             },
             {
               "key": "4_24h",
               "count": 0,
-              "share": 0.0
+              "share": 0
             },
             {
               "key": "gt_24h",
-              "count": 0,
-              "share": 0.0
+              "count": 1,
+              "share": 33
             }
           ],
           "trend": {
-            "direction": "flat",
-            "seconds": 0
+            "direction": "slower",
+            "seconds": 21000
           }
         }
       }
@@ -415,71 +456,20 @@
     {
       "status": 200,
       "body": {
-        "category_options": [],
-        "category_ids": [],
-        "kpis": {
-          "resolution_rate": {
-            "value": null,
-            "previous_value": null,
-            "report_type": "accepted_solutions",
-            "report_query": {
-              "start_date": "2026-09-22",
-              "end_date": "2026-10-21"
-            }
+        "category_options": [
+          {
+            "id": 4,
+            "name": "General"
           },
-          "staff_involvement": {
-            "value": null,
-            "previous_value": null
-          },
-          "avg_first_reply": {
-            "value": null,
-            "previous_value": null
+          {
+            "id": 2,
+            "name": "Site Feedback"
           }
-        },
-        "topic_outcomes": {
-          "resolved": 0,
-          "in_progress": 0,
-          "unanswered": 0
-        },
-        "whos_answering": {
-          "rows": [],
-          "total": 0
-        },
-        "response_time_distribution": {
-          "buckets": [
-            {
-              "key": "lt_1h",
-              "count": 0,
-              "share": 0.0
-            },
-            {
-              "key": "1_4h",
-              "count": 0,
-              "share": 0.0
-            },
-            {
-              "key": "4_24h",
-              "count": 0,
-              "share": 0.0
-            },
-            {
-              "key": "gt_24h",
-              "count": 0,
-              "share": 0.0
-            }
-          ],
-          "trend": {
-            "direction": "flat",
-            "seconds": 0
-          }
-        }
-      }
-    },
-    {
-      "status": 200,
-      "body": {
-        "category_options": [],
-        "category_ids": [],
+        ],
+        "category_ids": [
+          4,
+          2
+        ],
         "kpis": {
           "resolution_rate": {
             "value": null,
@@ -487,7 +477,10 @@
             "report_type": "accepted_solutions",
             "report_query": {
               "start_date": "2026-09-22",
-              "end_date": "2026-10-21"
+              "end_date": "2026-10-21",
+              "filters": {
+                "category_ids": "4,2"
+              }
             }
           },
           "staff_involvement": {
@@ -541,7 +534,93 @@
     {
       "status": 200,
       "body": {
-        "category_options": [],
+        "category_options": [
+          {
+            "id": 4,
+            "name": "General"
+          },
+          {
+            "id": 2,
+            "name": "Site Feedback"
+          }
+        ],
+        "category_ids": [
+          2
+        ],
+        "kpis": {
+          "resolution_rate": {
+            "value": null,
+            "previous_value": null,
+            "report_type": "accepted_solutions",
+            "report_query": {
+              "start_date": "2026-09-22",
+              "end_date": "2026-10-21",
+              "filters": {
+                "category_ids": "2"
+              }
+            }
+          },
+          "staff_involvement": {
+            "value": null,
+            "previous_value": null
+          },
+          "avg_first_reply": {
+            "value": null,
+            "previous_value": null
+          }
+        },
+        "topic_outcomes": {
+          "resolved": 0,
+          "in_progress": 0,
+          "unanswered": 0
+        },
+        "whos_answering": {
+          "rows": [],
+          "total": 0
+        },
+        "response_time_distribution": {
+          "buckets": [
+            {
+              "key": "lt_1h",
+              "count": 0,
+              "share": 0.0
+            },
+            {
+              "key": "1_4h",
+              "count": 0,
+              "share": 0.0
+            },
+            {
+              "key": "4_24h",
+              "count": 0,
+              "share": 0.0
+            },
+            {
+              "key": "gt_24h",
+              "count": 0,
+              "share": 0.0
+            }
+          ],
+          "trend": {
+            "direction": "flat",
+            "seconds": 0
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "category_options": [
+          {
+            "id": 4,
+            "name": "General"
+          },
+          {
+            "id": 2,
+            "name": "Site Feedback"
+          }
+        ],
         "category_ids": [],
         "kpis": {
           "resolution_rate": {
@@ -604,7 +683,16 @@
     {
       "status": 200,
       "body": {
-        "category_options": [],
+        "category_options": [
+          {
+            "id": 4,
+            "name": "General"
+          },
+          {
+            "id": 2,
+            "name": "Site Feedback"
+          }
+        ],
         "category_ids": [],
         "kpis": {
           "resolution_rate": {
@@ -612,7 +700,7 @@
             "previous_value": null,
             "report_type": "accepted_solutions",
             "report_query": {
-              "start_date": "2026-11-23",
+              "start_date": "2026-11-25",
               "end_date": "2026-10-20"
             }
           },
@@ -667,7 +755,16 @@
     {
       "status": 200,
       "body": {
-        "category_options": [],
+        "category_options": [
+          {
+            "id": 4,
+            "name": "General"
+          },
+          {
+            "id": 2,
+            "name": "Site Feedback"
+          }
+        ],
         "category_ids": [],
         "kpis": {
           "resolution_rate": {
@@ -728,13 +825,8 @@
       }
     },
     {
-      "status": 400,
-      "body": {
-        "errors": [
-          "You supplied invalid parameters to the request: setting_key"
-        ],
-        "error_type": "invalid_parameters"
-      }
+      "status": 204,
+      "body": ""
     },
     {
       "status": 200,
@@ -757,6 +849,9 @@
           },
           {
             "id": "system"
+          },
+          {
+            "id": "support"
           }
         ],
         "problems": [
@@ -783,7 +878,8 @@
           "highlights": [
             "new_signups",
             "dau_mau",
-            "new_contributors"
+            "new_contributors",
+            "accepted_solutions"
           ],
           "reports": [
             {
@@ -820,6 +916,10 @@
             },
             {
               "id": "system",
+              "visible": true
+            },
+            {
+              "id": "support",
               "visible": true
             }
           ]
@@ -830,7 +930,34 @@
       "status": 400,
       "body": {
         "errors": [
-          "You supplied invalid parameters to the request: setting_key"
+          "You supplied invalid parameters to the request: category_ids"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: category_ids"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: category_ids"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: category_ids"
         ],
         "error_type": "invalid_parameters"
       }
@@ -845,40 +972,8 @@
       }
     },
     {
-      "status": 400,
-      "body": {
-        "errors": [
-          "You supplied invalid parameters to the request: setting_key"
-        ],
-        "error_type": "invalid_parameters"
-      }
-    },
-    {
-      "status": 400,
-      "body": {
-        "errors": [
-          "You supplied invalid parameters to the request: setting_key"
-        ],
-        "error_type": "invalid_parameters"
-      }
-    },
-    {
-      "status": 400,
-      "body": {
-        "errors": [
-          "You supplied invalid parameters to the request: setting_key"
-        ],
-        "error_type": "invalid_parameters"
-      }
-    },
-    {
-      "status": 400,
-      "body": {
-        "errors": [
-          "You supplied invalid parameters to the request: setting_key"
-        ],
-        "error_type": "invalid_parameters"
-      }
+      "status": 204,
+      "body": ""
     },
     {
       "status": 200,
@@ -901,6 +996,9 @@
           },
           {
             "id": "system"
+          },
+          {
+            "id": "support"
           }
         ],
         "problems": [
@@ -927,7 +1025,8 @@
           "highlights": [
             "new_signups",
             "dau_mau",
-            "new_contributors"
+            "new_contributors",
+            "accepted_solutions"
           ],
           "reports": [
             {
@@ -964,6 +1063,10 @@
             },
             {
               "id": "system",
+              "visible": true
+            },
+            {
+              "id": "support",
               "visible": true
             }
           ]
@@ -1021,7 +1124,8 @@
           "highlights": [
             "new_signups",
             "dau_mau",
-            "new_contributors"
+            "new_contributors",
+            "accepted_solutions"
           ],
           "reports": [
             {
@@ -1036,6 +1140,10 @@
         },
         "configuration": {
           "sections": [
+            {
+              "id": "support",
+              "visible": false
+            },
             {
               "id": "highlights",
               "visible": true
@@ -1067,7 +1175,24 @@
   ],
   "changes": {
     "admin_dashboard_sections": {
-      "inserted": [],
+      "inserted": [
+        {
+          "id": 7,
+          "visible": false,
+          "position": 0,
+          "settings": {
+            "categories": {
+              "category_ids": [
+                4,
+                2
+              ]
+            }
+          },
+          "created_at": "2026-12-25T03:34:23.226557",
+          "section_id": "support",
+          "updated_at": "2026-12-25T03:34:23.226557"
+        }
+      ],
       "deleted": [],
       "updated": [
         {
@@ -1083,11 +1208,11 @@
           "after": {
             "id": 1,
             "visible": true,
-            "position": 0,
+            "position": 1,
             "settings": {},
-            "created_at": "2026-12-23T17:38:49.618752",
+            "created_at": "2026-12-25T03:34:23.226557",
             "section_id": "highlights",
-            "updated_at": "2026-12-23T17:38:49.618752"
+            "updated_at": "2026-12-25T03:34:23.226557"
           }
         },
         {
@@ -1103,11 +1228,11 @@
           "after": {
             "id": 2,
             "visible": true,
-            "position": 1,
+            "position": 2,
             "settings": {},
-            "created_at": "2026-12-23T17:38:49.618752",
+            "created_at": "2026-12-25T03:34:23.226557",
             "section_id": "reports",
-            "updated_at": "2026-12-23T17:38:49.618752"
+            "updated_at": "2026-12-25T03:34:23.226557"
           }
         },
         {
@@ -1123,11 +1248,11 @@
           "after": {
             "id": 3,
             "visible": true,
-            "position": 2,
+            "position": 3,
             "settings": {},
-            "created_at": "2026-12-23T17:38:49.618752",
+            "created_at": "2026-12-25T03:34:23.226557",
             "section_id": "traffic",
-            "updated_at": "2026-12-23T17:38:49.618752"
+            "updated_at": "2026-12-25T03:34:23.226557"
           }
         },
         {
@@ -1143,11 +1268,11 @@
           "after": {
             "id": 4,
             "visible": true,
-            "position": 3,
+            "position": 4,
             "settings": {},
-            "created_at": "2026-12-23T17:38:49.618752",
+            "created_at": "2026-12-25T03:34:23.226557",
             "section_id": "engagement",
-            "updated_at": "2026-12-23T17:38:49.618752"
+            "updated_at": "2026-12-25T03:34:23.226557"
           }
         },
         {
@@ -1163,11 +1288,11 @@
           "after": {
             "id": 5,
             "visible": true,
-            "position": 4,
+            "position": 5,
             "settings": {},
-            "created_at": "2026-12-23T17:38:49.618752",
+            "created_at": "2026-12-25T03:34:23.226557",
             "section_id": "search",
-            "updated_at": "2026-12-23T17:38:49.618752"
+            "updated_at": "2026-12-25T03:34:23.226557"
           }
         },
         {
@@ -1183,11 +1308,11 @@
           "after": {
             "id": 6,
             "visible": true,
-            "position": 5,
+            "position": 6,
             "settings": {},
-            "created_at": "2026-12-23T17:38:49.618752",
+            "created_at": "2026-12-25T03:34:23.226557",
             "section_id": "system",
-            "updated_at": "2026-12-23T17:38:49.618752"
+            "updated_at": "2026-12-25T03:34:23.226557"
           }
         }
       ]
@@ -1198,33 +1323,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "NOA+9hLoOT6JIdobPkjkq82arus=",
-            "created_at": "2026-12-23T17:38:48.803154",
-            "rotated_at": "2026-12-23T17:38:48.80207",
-            "updated_at": "2026-12-23T17:38:48.803154",
+            "auth_token": "Q+djsNrdb7atuakIu9Trbbp317w=",
+            "created_at": "2026-12-25T03:34:22.552012",
+            "rotated_at": "2026-12-25T03:34:22.551501",
+            "updated_at": "2026-12-25T03:34:22.552012",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "NOA+9hLoOT6JIdobPkjkq82arus=",
+            "prev_auth_token": "Q+djsNrdb7atuakIu9Trbbp317w=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-23T17:38:49.352145",
+            "id": 6,
+            "seen_at": "2026-12-25T03:34:22.998164",
             "user_id": 1,
             "client_ip": "127.0.0.1",
-            "auth_token": "NOA+9hLoOT6JIdobPkjkq82arus=",
-            "created_at": "2026-12-23T17:38:48.803154",
-            "rotated_at": "2026-12-23T17:38:48.80207",
-            "updated_at": "2026-12-23T17:38:48.803154",
+            "auth_token": "Q+djsNrdb7atuakIu9Trbbp317w=",
+            "created_at": "2026-12-25T03:34:22.552012",
+            "rotated_at": "2026-12-25T03:34:22.551501",
+            "updated_at": "2026-12-25T03:34:22.552012",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "NOA+9hLoOT6JIdobPkjkq82arus=",
+            "prev_auth_token": "Q+djsNrdb7atuakIu9Trbbp317w=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -1239,16 +1364,16 @@
           "email": null,
           "action": 23,
           "context": null,
-          "details": "layout: highlights:visible, reports:visible, traffic:visible, engagement:visible, search:visible, system:visible",
+          "details": "layout: support:hidden, highlights:visible, reports:visible, traffic:visible, engagement:visible, search:visible, system:visible",
           "post_id": null,
           "subject": null,
           "topic_id": null,
           "new_value": null,
           "admin_only": true,
-          "created_at": "2026-12-23T17:38:49.621344",
+          "created_at": "2026-12-25T03:34:23.23478",
           "expires_at": null,
           "ip_address": null,
-          "updated_at": "2026-12-23T17:38:49.621344",
+          "updated_at": "2026-12-25T03:34:23.23478",
           "category_id": null,
           "custom_type": "update_dashboard_sections",
           "reviewable_id": null,
@@ -1263,11 +1388,12 @@
   },
   "jobs": [],
   "next_ids": {
+    "admin_dashboard_sections": 7,
     "user_histories": 66
   },
   "setup": [
     "DELETE FROM search_logs",
-    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'enable_accepted_answers', 'true', now(), now()), (2, 'enable_accepted_answers', 'true', now(), now())",
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) VALUES (4, true, now(), now()), (2, true, now(), now())",
     "INSERT INTO discourse_solved_solved_topics (id, topic_id, answer_post_id, accepter_user_id, created_at, updated_at) VALUES (9901, 35, 37, 2, now() - interval '3 days', now() - interval '3 days'), (9902, 38, 42, 1, now() - interval '2 days', now() - interval '2 days')",
     "INSERT INTO discourse_solved_topic_answers (solved_topic_id, answer_post_id, accepter_user_id, created_at, updated_at) VALUES (9901, 37, 2, now() - interval '3 days', now() - interval '3 days'), (9901, 38, 2, now() - interval '3 days', now() - interval '3 days'), (9902, 42, 1, now() - interval '2 days', now() - interval '2 days')",
     "UPDATE topics SET created_at = now() - interval '40 days' WHERE id = 41",
@@ -1278,7 +1404,7 @@
     "UPDATE posts SET post_type = 1, user_id = 5, created_at = now() - interval '10 days' + interval '26 hours' WHERE id = 44"
   ],
   "recorded_from": {
-    "case": "68dd6eae906eb5d3bee0660ab3cfec02b82d96f973b1cdc76c00cb3c87e620c6",
+    "case": "b46d0d17becdd5874e9daf672d0156e83be9b52cc15e32b66484da97abcd630b",
     "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
     "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }

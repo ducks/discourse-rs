@@ -521,14 +521,7 @@ pub(crate) async fn solved_kpi_on(conn: &mut PgConnection, cx: &Cx<'_>) -> Resul
     if cx.settings.get("allow_solved_on_all_topics")?.truthy() {
         return Ok(true);
     }
-    Ok(sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM categories INNER JOIN category_custom_fields \
-           ON category_custom_fields.category_id = categories.id \
-         WHERE category_custom_fields.name = 'enable_accepted_answers' \
-           AND category_custom_fields.value = 'true')",
-    )
-    .fetch_one(conn)
-    .await?)
+    Ok(crate::plugins::solved::category_settings::any_enabled(conn).await?)
 }
 
 /// `AdminDashboardHighlights.build`

@@ -1722,6 +1722,13 @@ pub async fn save(conn: &mut PgConnection, cx: &Cx<'_>, r: &mut Record) -> Resul
     // The has_many :through writers (autosaved after the callbacks).
     save_tags(conn, cx, r, id).await?;
     save_form_templates(conn, r, id).await?;
+    // discourse-solved's before_save discard_legacy_solved_custom_fields.
+    if let Some(fields) = r.custom_fields.as_mut() {
+        crate::plugins::solved::category_settings::discard_legacy_custom_fields(
+            &mut *conn, id, fields,
+        )
+        .await?;
+    }
     // after_save: HasCustomFields, then the category's.
     save_custom_fields(conn, r, id).await?;
     crate::bus::clear_anon_cache(cx.bus, &mut *conn).await?;
@@ -2616,6 +2623,7 @@ pub async fn web_hook_payload(
     .await?;
     if let Value::Object(m) = &mut json {
         m.remove("can_edit");
+        crate::plugins::solved::category_settings::web_hook_keys(m);
         m.remove("notification_level");
         m.remove("available_groups");
     }
@@ -3330,6 +3338,7 @@ pub async fn destroy(conn: &mut PgConnection, cx: &Cx<'_>, id: i32) -> Result<()
                 .await?;
         if let Value::Object(m) = &mut json {
             m.remove("can_edit");
+            crate::plugins::solved::category_settings::web_hook_keys(m);
             m.remove("notification_level");
             m.remove("available_groups");
         }
@@ -3360,6 +3369,7 @@ pub async fn destroy(conn: &mut PgConnection, cx: &Cx<'_>, id: i32) -> Result<()
         "DELETE FROM category_required_tag_groups WHERE category_id = $1",
         "DELETE FROM sidebar_section_links WHERE linkable_type = 'Category' AND linkable_id = $1",
         "DELETE FROM category_form_templates WHERE category_id = $1",
+        "DELETE FROM discourse_solved_category_settings WHERE category_id = $1",
     ] {
         sqlx::query(sql).bind(id).execute(&mut *conn).await?;
     }
@@ -3560,22 +3570,4 @@ pub async fn log_deletion(
         &context,
     )
     .await
-}
-
-/// `category.custom_fields[k] = v` for each field, then
-/// `save_custom_fields` (Categories::Types::Base#configure_custom_fields).
-pub async fn write_custom_fields(
-    conn: &mut PgConnection,
-    id: i32,
-    fields: &Map<String, Value>,
-) -> Result<(), AppError> {
-    let mut record = Record::load(&mut *conn, id)
-        .await?
-        .ok_or(Unsupported("a category that vanished while configuring it"))?;
-    let mut merged = record.custom_fields_loaded().clone();
-    for (k, v) in fields {
-        merged.insert(k.clone(), v.clone());
-    }
-    record.set_custom_fields(merged);
-    save_custom_fields(conn, &mut record, id).await
 }

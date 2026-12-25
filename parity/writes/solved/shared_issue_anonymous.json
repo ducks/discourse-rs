@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-23T21:22:29.081725",
-  "transaction_started_at": "2026-12-23T21:22:28.215481",
+  "started_at": "2026-12-25T03:34:45.914759",
+  "transaction_started_at": "2026-12-25T03:34:45.325028",
   "responses": [
     {
       "status": 403,
@@ -27,10 +27,10 @@
   "jobs": [],
   "next_ids": {},
   "setup": [
-    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'enable_accepted_answers', 'true', now(), now())"
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) VALUES (4, true, now(), now())"
   ],
   "recorded_from": {
-    "case": "835cad429dfe5e51c7d613a6ebebd68c6a15f7e0bdc75f3eed1ee4b3e248e448",
+    "case": "d14f1207712293a22cfe2548d745a53fa6da6d498f1db50d07f245e698f77ad6",
     "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
     "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }

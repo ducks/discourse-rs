@@ -1,0 +1,46 @@
+{
+  "user": "admin",
+  "setup": [
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, auto_close_hours, created_at, updated_at) VALUES (4, true, 6, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/categories/4.json",
+      "params": {
+        "category_type_settings": {
+          "solved_topics_auto_close_hours": "12",
+          "empty_box_on_unsolved": "true"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/categories/4.json",
+      "params": {
+        "category_type_settings": {
+          "solved_topics_auto_close_hours": "999999999",
+          "notify_on_staff_accept_solved": true,
+          "shared_issues_enabled": false
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/categories/4.json",
+      "params": {
+        "category_type_settings": {
+          "empty_box_on_unsolved": false,
+          "solved_topics_auto_close_hours": ""
+        },
+        "custom_fields": {
+          "enable_accepted_answers": "false",
+          "note": "kept"
+        }
+      }
+    }
+  ],
+  "ignore": [
+    "/changes/user_histories/inserted/*/context"
+  ]
+}

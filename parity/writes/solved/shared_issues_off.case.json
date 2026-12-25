@@ -1,0 +1,15 @@
+{
+  "user": "user1",
+  "setup": [
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, shared_issues_enabled, created_at, updated_at) VALUES (4, true, false, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/solution/shared_issue.json",
+      "params": {
+        "topic_id": 35
+      }
+    }
+  ]
+}

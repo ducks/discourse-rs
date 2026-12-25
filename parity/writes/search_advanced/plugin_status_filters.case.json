@@ -1,9 +1,8 @@
 {
-  "not_yet": "e7a19de216a (Discourse): discourse-solved's category settings moved from custom fields into discourse_solved_category_settings (enable_accepted_answers on every category, the support type's settings schema, shared issues, auto close); not ported",
   "user": "user1",
   "setup": [
     "INSERT INTO discourse_solved_solved_topics (topic_id, answer_post_id, created_at, updated_at) VALUES (35, 36, now(), now())",
-    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'enable_accepted_answers', 'true', now(), now())",
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) VALUES (4, true, now(), now())",
     "INSERT INTO topic_voting_topic_vote_count (topic_id, votes_count, created_at, updated_at) VALUES (35, 3, now(), now()), (41, 1, now(), now()) ON CONFLICT (topic_id) DO UPDATE SET votes_count = EXCLUDED.votes_count"
   ],
   "requests": [

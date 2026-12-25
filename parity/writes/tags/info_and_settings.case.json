@@ -1,5 +1,4 @@
 {
-  "not_yet": "e7a19de216a (Discourse): discourse-solved's category settings moved from custom fields into discourse_solved_category_settings (enable_accepted_answers on every category, the support type's settings schema, shared issues, auto close); not ported",
   "user": "admin",
   "setup": [
     "INSERT INTO tags (id, name, slug, target_tag_id, created_at, updated_at, description) VALUES (9601, 'how-to', 'how-to', 1, now(), now(), NULL)",

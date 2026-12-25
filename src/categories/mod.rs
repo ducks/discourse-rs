@@ -219,6 +219,18 @@ impl Categories<'_> {
         } else {
             Vec::new()
         };
+        // discourse-solved's keys, likewise.
+        let solved = if crate::plugins::solved::enabled(self.settings)? {
+            Some(
+                crate::plugins::solved::category_settings::enabled_among(
+                    &mut *self.conn,
+                    &visible_ids,
+                )
+                .await?,
+            )
+        } else {
+            None
+        };
         let uploads = self.uploads_for(&visible).await?;
         // discourse-post-voting's two category fields, likewise.
         let post_voting = if crate::plugins::post_voting::enabled(self.settings)? {
@@ -241,6 +253,7 @@ impl Categories<'_> {
                 &form_templates,
                 &tag_groups,
                 post_voting.as_ref(),
+                solved.as_ref().map(|ids| ids.contains(&category.id)),
                 voting.contains(&category.id),
                 &uploads,
             )?;
@@ -319,6 +332,7 @@ impl Categories<'_> {
         form_templates: &[(i32, i32)],
         tag_groups: &[(i32, i32)],
         post_voting: Option<&HashMap<(i32, String), Option<String>>>,
+        solved: Option<bool>,
         can_vote: bool,
         uploads: &HashMap<i32, Value>,
     ) -> Result<Map<String, Value>, CategoriesError> {
@@ -326,10 +340,12 @@ impl Categories<'_> {
         if let Some(fields) = post_voting {
             crate::plugins::post_voting::category_keys_from(fields, c.id, &mut out);
         }
+        if let Some(enabled) = solved {
+            crate::plugins::solved::category_settings::category_keys(enabled, &mut out);
+        }
         if can_vote {
             out.insert("can_vote".into(), json!(true));
         }
-        // custom_fields: only present when plugins register category fields.
         if tagging {
             out.insert("allow_global_tags".into(), json!(c.allow_global_tags));
         }
@@ -419,6 +435,18 @@ impl Categories<'_> {
         // discourse-post-voting's keys.
         if crate::plugins::post_voting::enabled(self.settings)? {
             crate::plugins::post_voting::category_keys(&mut *self.conn, c.id, &mut out).await?;
+        }
+        // discourse-solved's keys.
+        if crate::plugins::solved::enabled(self.settings)? {
+            let settings = crate::plugins::solved::category_settings::CategorySettings::load(
+                &mut *self.conn,
+                Some(c.id),
+            )
+            .await?;
+            crate::plugins::solved::category_settings::category_keys(
+                settings.enable_accepted_answers,
+                &mut out,
+            );
         }
         // discourse-topic-voting: `can_vote` on a voting category.
         if crate::plugins::topic_voting::enabled(self.settings)?

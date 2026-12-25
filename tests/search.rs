@@ -218,9 +218,8 @@ async fn results_keep_each_topics_tags_and_solved_state() {
     set_setting(&db.pool, "discourse_solved_enabled", BOOL, "t").await;
     set_setting(&db.pool, "tagging_enabled", BOOL, "t").await;
     sqlx::raw_sql(
-        "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at)
-         VALUES (4, 'enable_accepted_answers', 'true', now(), now()),
-                (4, 'empty_box_on_unsolved', 'true', now(), now());
+        "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, empty_box_on_unsolved, created_at, updated_at)
+         VALUES (4, true, true, now(), now());
          INSERT INTO discourse_solved_solved_topics (topic_id, answer_post_id, accepter_user_id, created_at, updated_at)
          VALUES (35, 37, 2, now(), now());
          INSERT INTO discourse_solved_topic_answers (solved_topic_id, answer_post_id, accepter_user_id, created_at, updated_at)

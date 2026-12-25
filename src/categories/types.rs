@@ -293,18 +293,7 @@ impl Registry<'_> {
             }
             Type::Support => {
                 let p = "discourse_solved.category_type";
-                let mut custom = vec![
-                    FieldConfig {
-                        required: Some(true),
-                        show_on_create: Some(false),
-                        show_on_edit: Some(false),
-                        ..field(
-                            "enable_accepted_answers",
-                            json!(true),
-                            "bool",
-                            self.t(&format!("{p}.allow_accepted_answers.label")),
-                        )
-                    },
+                let mut fields = vec![
                     FieldConfig {
                         subtype: Some("duration"),
                         description: Some(self.t(&format!(
@@ -333,7 +322,7 @@ impl Registry<'_> {
                         .fetch_one(&mut *conn)
                         .await?;
                 if !horizon || self.cx.settings.get("default_theme_id")?.to_i() != -2 {
-                    custom.push(field(
+                    fields.push(field(
                         "empty_box_on_unsolved",
                         json!(true),
                         "bool",
@@ -347,10 +336,10 @@ impl Registry<'_> {
                     .get("enable_solved_shared_issues")?
                     .truthy()
                 {
-                    custom.push(FieldConfig {
+                    fields.push(FieldConfig {
                         description: Some(self.t(&format!("{p}.enable_shared_issues.description"))),
                         ..field(
-                            "enable_shared_issues",
+                            "shared_issues_enabled",
                             json!(true),
                             "bool",
                             self.t(&format!("{p}.enable_shared_issues.label")),
@@ -360,7 +349,7 @@ impl Registry<'_> {
                         key: "js.solved.shared_issue.label",
                         label: self.t(&format!("{p}.shared_issue_label.label")),
                         description: Some(self.t(&format!("{p}.shared_issue_label.description"))),
-                        depends_on: Some("enable_shared_issues"),
+                        depends_on: Some("shared_issues_enabled"),
                     });
                 }
                 Schema {
@@ -370,7 +359,7 @@ impl Registry<'_> {
                         setting("prioritize_solved_topics_in_search", json!(false)),
                         setting("show_who_marked_solved", json!(false)),
                     ],
-                    category_custom_fields: custom,
+                    category_settings: fields,
                     site_texts,
                     ..Schema::default()
                 }
@@ -695,13 +684,9 @@ impl Registry<'_> {
         if category_ids.is_empty() {
             return Ok(Vec::new());
         }
-        let support: Vec<i32> = sqlx::query_scalar(
-            "SELECT DISTINCT category_id FROM category_custom_fields \
-             WHERE category_id = ANY($1) AND name = 'enable_accepted_answers' AND value = 'true'",
-        )
-        .bind(category_ids)
-        .fetch_all(&mut *conn)
-        .await?;
+        let support =
+            crate::plugins::solved::category_settings::enabled_among(&mut *conn, category_ids)
+                .await?;
         let ideas: Vec<i32> = if crate::plugins::topic_voting::enabled(self.cx.settings)? {
             sqlx::query_scalar(
                 "SELECT DISTINCT category_id FROM topic_voting_category_settings \

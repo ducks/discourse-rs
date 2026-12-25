@@ -754,12 +754,7 @@ pub async fn page(
             let solved = crate::plugins::solved::enabled(&settings)?
                 && (settings.get("allow_solved_on_all_topics")?.truthy()
                     || !settings.get("enable_solved_tags")?.to_s().is_empty()
-                    || sqlx::query_scalar::<_, bool>(
-                        "SELECT EXISTS (SELECT 1 FROM category_custom_fields \
-                         WHERE name = 'enable_accepted_answers' AND value = 'true')",
-                    )
-                    .fetch_one(&mut *conn)
-                    .await?);
+                    || crate::plugins::solved::category_settings::any_enabled(&mut conn).await?);
             view::notifications::render(
                 &p,
                 &view::notifications::Notifications {

@@ -8,8 +8,8 @@
       "params": {}
     }
   ],
-  "started_at": "2026-12-23T21:22:24.703566",
-  "transaction_started_at": "2026-12-23T21:22:23.861054",
+  "started_at": "2026-12-25T03:34:43.273189",
+  "transaction_started_at": "2026-12-25T03:34:42.713313",
   "responses": [
     {
       "status": 200,
@@ -110,7 +110,7 @@
               "pinned_globally": true,
               "featured_link": null,
               "has_accepted_answer": false,
-              "can_have_answer": false,
+              "can_have_answer": true,
               "can_vote": false,
               "posters": [
                 {
@@ -161,7 +161,7 @@
               "pinned_globally": false,
               "featured_link": null,
               "has_accepted_answer": true,
-              "can_have_answer": false,
+              "can_have_answer": true,
               "can_vote": false,
               "posters": [
                 {
@@ -238,7 +238,7 @@
               "pinned_globally": false,
               "featured_link": null,
               "has_accepted_answer": false,
-              "can_have_answer": false,
+              "can_have_answer": true,
               "can_vote": false,
               "posters": [
                 {
@@ -368,10 +368,10 @@
   "setup": [
     "INSERT INTO discourse_solved_solved_topics (topic_id, answer_post_id, accepter_user_id, created_at, updated_at) VALUES (35, 36, 2, now(), now())",
     "INSERT INTO discourse_solved_topic_answers (solved_topic_id, answer_post_id, accepter_user_id, created_at, updated_at) SELECT id, 36, 2, now(), now() FROM discourse_solved_solved_topics WHERE topic_id = 35",
-    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'empty_box_on_unsolved', 'true', now(), now())"
+    "INSERT INTO discourse_solved_category_settings (category_id, empty_box_on_unsolved, created_at, updated_at) VALUES (4, true, now(), now())"
   ],
   "recorded_from": {
-    "case": "c18a13ac20208d1280f3f705974481d1daa60e9f4cd1f266b4076c848afb504e",
+    "case": "62e801c047f6f0069ab5e5968129e8301fef36b77e96162856b1e70a76576778",
     "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
     "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }

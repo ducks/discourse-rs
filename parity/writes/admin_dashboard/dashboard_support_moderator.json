@@ -29,8 +29,8 @@
       }
     }
   ],
-  "started_at": "2026-12-23T17:38:52.410929",
-  "transaction_started_at": "2026-12-23T17:38:51.384449",
+  "started_at": "2026-12-25T03:34:25.210784",
+  "transaction_started_at": "2026-12-25T03:34:24.430003",
   "responses": [
     {
       "status": 200,
@@ -53,6 +53,9 @@
           },
           {
             "id": "system"
+          },
+          {
+            "id": "support"
           }
         ],
         "problems": [
@@ -79,7 +82,8 @@
           "highlights": [
             "new_signups",
             "dau_mau",
-            "new_contributors"
+            "new_contributors",
+            "accepted_solutions"
           ],
           "reports": [
             {
@@ -97,8 +101,19 @@
     {
       "status": 200,
       "body": {
-        "category_options": [],
-        "category_ids": [],
+        "category_options": [
+          {
+            "id": 4,
+            "name": "General"
+          },
+          {
+            "id": 2,
+            "name": "Site Feedback"
+          }
+        ],
+        "category_ids": [
+          4
+        ],
         "kpis": {
           "resolution_rate": {
             "value": null,
@@ -106,7 +121,10 @@
             "report_type": "accepted_solutions",
             "report_query": {
               "start_date": "2026-09-22",
-              "end_date": "2026-10-21"
+              "end_date": "2026-10-21",
+              "filters": {
+                "category_ids": "4"
+              }
             }
           },
           "staff_involvement": {
@@ -169,33 +187,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "igFJfPY1QZa4oV5lVhydAEcqEvY=",
-            "created_at": "2026-12-23T17:38:51.789952",
-            "rotated_at": "2026-12-23T17:38:51.789001",
-            "updated_at": "2026-12-23T17:38:51.789952",
+            "auth_token": "dkT4sFCbIfHu262LcEO9Vhng4Ig=",
+            "created_at": "2026-12-25T03:34:24.745804",
+            "rotated_at": "2026-12-25T03:34:24.745328",
+            "updated_at": "2026-12-25T03:34:24.745804",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "igFJfPY1QZa4oV5lVhydAEcqEvY=",
+            "prev_auth_token": "dkT4sFCbIfHu262LcEO9Vhng4Ig=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-23T17:38:52.420547",
+            "id": 6,
+            "seen_at": "2026-12-25T03:34:25.21776",
             "user_id": 4,
             "client_ip": "127.0.0.1",
-            "auth_token": "igFJfPY1QZa4oV5lVhydAEcqEvY=",
-            "created_at": "2026-12-23T17:38:51.789952",
-            "rotated_at": "2026-12-23T17:38:51.789001",
-            "updated_at": "2026-12-23T17:38:51.789952",
+            "auth_token": "dkT4sFCbIfHu262LcEO9Vhng4Ig=",
+            "created_at": "2026-12-25T03:34:24.745804",
+            "rotated_at": "2026-12-25T03:34:24.745328",
+            "updated_at": "2026-12-25T03:34:24.745804",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "igFJfPY1QZa4oV5lVhydAEcqEvY=",
+            "prev_auth_token": "dkT4sFCbIfHu262LcEO9Vhng4Ig=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -209,7 +227,7 @@
   "setup": [
     "DELETE FROM search_logs",
     "UPDATE users SET moderator = TRUE WHERE id = 4",
-    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'enable_accepted_answers', 'true', now(), now()), (2, 'enable_accepted_answers', 'true', now(), now())",
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) VALUES (4, true, now(), now()), (2, true, now(), now())",
     "INSERT INTO discourse_solved_solved_topics (id, topic_id, answer_post_id, accepter_user_id, created_at, updated_at) VALUES (9901, 35, 37, 2, now() - interval '3 days', now() - interval '3 days'), (9902, 38, 42, 1, now() - interval '2 days', now() - interval '2 days')",
     "INSERT INTO discourse_solved_topic_answers (solved_topic_id, answer_post_id, accepter_user_id, created_at, updated_at) VALUES (9901, 37, 2, now() - interval '3 days', now() - interval '3 days'), (9901, 38, 2, now() - interval '3 days', now() - interval '3 days'), (9902, 42, 1, now() - interval '2 days', now() - interval '2 days')",
     "UPDATE topics SET created_at = now() - interval '40 days' WHERE id = 41",
@@ -220,7 +238,7 @@
     "UPDATE posts SET post_type = 1, user_id = 5, created_at = now() - interval '10 days' + interval '26 hours' WHERE id = 44"
   ],
   "recorded_from": {
-    "case": "4a4dc15fb1ba496317b13f7bd7d61fb7ceddf9ffa4c2cfb7c9eea8d64b94cdb8",
+    "case": "6dcc24adee3fd5af9e1d8c84258e67046459f486dfccbc9dfd5cdec55f32a703",
     "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
     "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }

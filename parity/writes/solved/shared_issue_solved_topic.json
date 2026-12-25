@@ -10,8 +10,8 @@
       }
     }
   ],
-  "started_at": "2026-12-23T21:22:36.851347",
-  "transaction_started_at": "2026-12-23T21:22:35.761102",
+  "started_at": "2026-12-25T03:34:52.018774",
+  "transaction_started_at": "2026-12-25T03:34:51.10023",
   "responses": [
     {
       "status": 403,
@@ -30,33 +30,33 @@
       "updated": [
         {
           "before": {
-            "id": 1,
+            "id": 6,
             "seen_at": null,
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "pcz02COupvbUIOl7ippGCR5mtlo=",
-            "created_at": "2026-12-23T21:22:36.359631",
-            "rotated_at": "2026-12-23T21:22:36.359118",
-            "updated_at": "2026-12-23T21:22:36.359631",
+            "auth_token": "5bMKKYaNxVBMEuT5LN4MKSj4PJo=",
+            "created_at": "2026-12-25T03:34:51.570694",
+            "rotated_at": "2026-12-25T03:34:51.570169",
+            "updated_at": "2026-12-25T03:34:51.570694",
             "user_agent": null,
             "auth_token_seen": false,
-            "prev_auth_token": "pcz02COupvbUIOl7ippGCR5mtlo=",
+            "prev_auth_token": "5bMKKYaNxVBMEuT5LN4MKSj4PJo=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
           },
           "after": {
-            "id": 1,
-            "seen_at": "2026-12-23T21:22:36.859678",
+            "id": 6,
+            "seen_at": "2026-12-25T03:34:52.025284",
             "user_id": 3,
             "client_ip": "127.0.0.1",
-            "auth_token": "pcz02COupvbUIOl7ippGCR5mtlo=",
-            "created_at": "2026-12-23T21:22:36.359631",
-            "rotated_at": "2026-12-23T21:22:36.359118",
-            "updated_at": "2026-12-23T21:22:36.359631",
+            "auth_token": "5bMKKYaNxVBMEuT5LN4MKSj4PJo=",
+            "created_at": "2026-12-25T03:34:51.570694",
+            "rotated_at": "2026-12-25T03:34:51.570169",
+            "updated_at": "2026-12-25T03:34:51.570694",
             "user_agent": null,
             "auth_token_seen": true,
-            "prev_auth_token": "pcz02COupvbUIOl7ippGCR5mtlo=",
+            "prev_auth_token": "5bMKKYaNxVBMEuT5LN4MKSj4PJo=",
             "impersonated_user_id": null,
             "authenticated_with_oauth": false,
             "impersonation_expires_at": null
@@ -68,12 +68,12 @@
   "jobs": [],
   "next_ids": {},
   "setup": [
-    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (4, 'enable_accepted_answers', 'true', now(), now())",
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) VALUES (4, true, now(), now())",
     "INSERT INTO discourse_solved_solved_topics (topic_id, answer_post_id, accepter_user_id, created_at, updated_at) VALUES (35, 37, 2, now(), now())",
     "INSERT INTO discourse_solved_topic_answers (solved_topic_id, answer_post_id, accepter_user_id, created_at, updated_at) SELECT id, 37, 2, now(), now() FROM discourse_solved_solved_topics WHERE topic_id = 35"
   ],
   "recorded_from": {
-    "case": "7ca1b1477556f3d2e97ae81aaed6ad9670f1f19835d22393287aee3f9e955069",
+    "case": "af5cefc5018160db0faacbe850f4b9dcd21a3f07a23a81bf940284b58551f840",
     "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
     "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
   }

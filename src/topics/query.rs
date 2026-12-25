@@ -1080,9 +1080,8 @@ impl TopicQuery<'_> {
             let names = self.settings.get("enable_solved_tags")?.to_s();
             let names: Vec<String> = names.split('|').map(crate::user_search::quote).collect();
             clause.push_str(&format!(
-                " AND (topics.id IN (SELECT t.id FROM topics t JOIN category_custom_fields cc \
-                 ON t.category_id = cc.category_id AND cc.name = 'enable_accepted_answers' \
-                 AND cc.value = 'true') \
+                " AND (topics.category_id IN (SELECT category_id FROM discourse_solved_category_settings \
+                 WHERE enable_accepted_answers) \
                  OR topics.id IN (SELECT topic_id FROM topic_tags WHERE tag_id IN \
                  (SELECT id FROM tags WHERE name IN ({}))))",
                 names.join(",")

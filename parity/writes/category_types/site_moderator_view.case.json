@@ -1,12 +1,11 @@
 {
-  "not_yet": "e7a19de216a (Discourse): discourse-solved's category settings moved from custom fields into discourse_solved_category_settings (enable_accepted_answers on every category, the support type's settings schema, shared issues, auto close); not ported",
   "settings": {
     "events_calendar_categories": "34",
     "topic_voting_enabled": "false"
   },
   "setup": [
     "INSERT INTO topic_voting_category_settings (category_id, created_at, updated_at) VALUES (4, now(), now())",
-    "INSERT INTO category_custom_fields (category_id, name, value, created_at, updated_at) VALUES (2, 'enable_accepted_answers', 'true', now(), now())",
+    "INSERT INTO discourse_solved_category_settings (category_id, enable_accepted_answers, created_at, updated_at) VALUES (2, true, now(), now())",
     "UPDATE users SET moderator = TRUE WHERE id = 4"
   ],
   "requests": [

@@ -12,8 +12,8 @@ are in the script's header.
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
 - **Refusals: 1872 distinct `Unsupported` messages** at 2207 sites
   (plus 38 sites with a computed message)
-- Write cases: 3975, 177 not_yet, 315 with ignored fields
-- Golden cases: 277, 11 not_yet, 108 with ignored fields
+- Write cases: 3981, 43 not_yet, 318 with ignored fields
+- Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 938 covered, 381 recordable,
   264 needs-harness, 345 unported (1928 in 93 sections)
 
@@ -33,7 +33,7 @@ are in the script's header.
 | src/topics | 66 | 54 |
 | src/posts | 62 | 56 |
 | src/themes | 61 | 54 |
-| src/categories | 51 | 39 |
+| src/categories | 50 | 38 |
 | src/plugins/ai | 45 | 40 |
 | src/auth | 32 | 29 |
 | src/signup | 23 | 18 |
@@ -60,9 +60,9 @@ are in the script's header.
 | src/groups | 9 | 9 |
 | src/custom_emoji_import | 8 | 7 |
 | src/form_templates | 8 | 8 |
+| src/plugins/solved | 8 | 8 |
 | src/word_watcher | 8 | 3 |
 | src/modifications | 7 | 5 |
-| src/plugins/solved | 7 | 7 |
 | src/request_tracking | 7 | 7 |
 | src/site_texts | 7 | 7 |
 | src/backup_restore | 6 | 6 |
@@ -175,7 +175,7 @@ Messages are distinct within an area; the total counts each text once.
 | about | 8 | 0 | 0 | 0 |
 | admin_backups | 30 | 0 | 0 | 0 |
 | admin_badges | 66 | 0 | 0 | 2 |
-| admin_config | 26 | 1 | 2 | 0 |
+| admin_config | 26 | 0 | 2 | 0 |
 | admin_dashboard | 36 | 14 | 10 | 4 |
 | admin_discourse_id | 9 | 0 | 1 | 0 |
 | admin_email | 43 | 0 | 0 | 0 |
@@ -190,29 +190,29 @@ Messages are distinct within an area; the total counts each text once.
 | ai_llms | 29 | 0 | 17 | 5 |
 | ai_tools | 8 | 0 | 0 | 0 |
 | api | 22 | 0 | 0 | 1 |
-| avatars | 17 | 2 | 2 | 0 |
+| avatars | 17 | 1 | 2 | 0 |
 | badges | 71 | 0 | 3 | 2 |
 | bookmarks | 39 | 0 | 0 | 0 |
-| categories | 60 | 35 | 7 | 0 |
-| category_types | 10 | 9 | 5 | 0 |
-| chat | 308 | 46 | 43 | 13 |
+| categories | 62 | 0 | 8 | 0 |
+| category_types | 13 | 0 | 7 | 0 |
+| chat | 308 | 1 | 43 | 13 |
 | checklist | 21 | 0 | 0 | 0 |
 | color_modes | 21 | 0 | 0 | 0 |
-| color_schemes | 8 | 1 | 1 | 0 |
+| color_schemes | 8 | 0 | 1 | 0 |
 | digest | 24 | 0 | 0 | 0 |
 | directory | 9 | 0 | 0 | 0 |
-| discourse_connect | 28 | 1 | 18 | 4 |
-| documentation | 25 | 13 | 4 | 0 |
-| do_not_disturb | 30 | 1 | 0 | 0 |
+| discourse_connect | 28 | 0 | 18 | 4 |
+| documentation | 25 | 0 | 4 | 0 |
+| do_not_disturb | 30 | 0 | 0 | 0 |
 | drafts | 25 | 0 | 0 | 1 |
 | email | 50 | 0 | 0 | 0 |
 | embedding | 4 | 0 | 0 | 0 |
-| emojis | 22 | 1 | 4 | 0 |
+| emojis | 22 | 0 | 4 | 0 |
 | external_auth | 39 | 3 | 35 | 5 |
-| flags | 6 | 1 | 1 | 0 |
+| flags | 6 | 0 | 1 | 0 |
 | footnote | 1 | 0 | 0 | 0 |
 | form_templates | 9 | 1 | 2 | 0 |
-| groups | 67 | 2 | 1 | 3 |
+| groups | 67 | 0 | 1 | 3 |
 | hashtags | 24 | 0 | 0 | 1 |
 | highlight_js | 3 | 0 | 0 | 0 |
 | hotlinked_media | 5 | 0 | 0 | 0 |
@@ -223,7 +223,7 @@ Messages are distinct within an area; the total counts each text once.
 | messages | 48 | 1 | 0 | 0 |
 | notifications | 15 | 3 | 0 | 0 |
 | oneboxes | 23 | 1 | 0 | 0 |
-| pages | 17 | 2 | 0 | 0 |
+| pages | 17 | 0 | 0 | 0 |
 | permalinks | 11 | 0 | 0 | 0 |
 | polls | 30 | 0 | 0 | 6 |
 | post_actions | 55 | 0 | 1 | 0 |
@@ -231,9 +231,9 @@ Messages are distinct within an area; the total counts each text once.
 | post_replies | 4 | 0 | 0 | 0 |
 | posts | 227 | 4 | 2 | 0 |
 | posts_by_number | 4 | 0 | 0 | 0 |
-| presence | 50 | 1 | 0 | 0 |
+| presence | 50 | 0 | 0 | 0 |
 | queue | 28 | 0 | 0 | 0 |
-| rate_limits | 32 | 1 | 1 | 0 |
+| rate_limits | 32 | 0 | 1 | 0 |
 | reactions | 56 | 0 | 10 | 7 |
 | readonly | 15 | 0 | 0 | 0 |
 | review | 115 | 0 | 1 | 0 |
@@ -244,37 +244,37 @@ Messages are distinct within an area; the total counts each text once.
 | s3_uploads | 7 | 0 | 0 | 0 |
 | scheduled | 216 | 0 | 3 | 5 |
 | search | 15 | 0 | 0 | 0 |
-| search_advanced | 25 | 1 | 0 | 0 |
+| search_advanced | 25 | 0 | 0 | 0 |
 | search_menu | 5 | 0 | 1 | 0 |
 | session | 56 | 0 | 10 | 0 |
-| sidebar_sections | 8 | 1 | 1 | 0 |
+| sidebar_sections | 8 | 0 | 1 | 0 |
 | similar_topics | 4 | 0 | 0 | 0 |
 | site_banner | 10 | 0 | 0 | 2 |
 | site_settings | 62 | 0 | 0 | 0 |
 | site_texts | 21 | 0 | 0 | 0 |
-| solved | 45 | 5 | 0 | 3 |
+| solved | 46 | 0 | 0 | 3 |
 | static | 11 | 0 | 0 | 0 |
 | stylesheets | 10 | 0 | 1 | 7 |
-| tags | 77 | 2 | 3 | 0 |
+| tags | 77 | 1 | 3 | 0 |
 | theme_html | 1 | 0 | 0 | 1 |
-| themes | 27 | 1 | 0 | 21 |
+| themes | 27 | 0 | 0 | 21 |
 | topic_admin | 28 | 0 | 0 | 0 |
 | topic_links | 2 | 0 | 0 | 0 |
 | topic_og_image | 4 | 0 | 1 | 0 |
 | topic_print | 5 | 0 | 0 | 0 |
 | topics | 239 | 2 | 16 | 19 |
-| topic_timers | 95 | 6 | 11 | 0 |
-| topic_voting | 63 | 1 | 2 | 4 |
+| topic_timers | 95 | 5 | 11 | 0 |
+| topic_voting | 63 | 0 | 2 | 4 |
 | uploads | 18 | 0 | 0 | 0 |
 | user_api_keys | 91 | 0 | 0 | 5 |
 | user_fields | 17 | 1 | 3 | 1 |
 | users | 177 | 0 | 14 | 0 |
 | user_search | 49 | 0 | 0 | 0 |
 | user_status | 40 | 0 | 16 | 3 |
-| watched_words | 59 | 2 | 4 | 0 |
-| web_hooks | 76 | 7 | 4 | 4 |
+| watched_words | 59 | 0 | 4 | 0 |
+| web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 2 | 5 | 0 |
-| **All** | **3975** | **177** | **315** | **137** |
+| **All** | **3981** | **43** | **318** | **137** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 
