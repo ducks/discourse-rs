@@ -1,0 +1,1032 @@
+{
+  "name": "create_user",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201/create-user.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/-1/create-user.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/-11/create-user.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/999/create-user.json"
+    }
+  ],
+  "started_at": "2026-12-25T20:29:20.072907",
+  "transaction_started_at": "2026-12-25T20:29:19.34347",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "user": {
+          "id": -1201,
+          "username": "My_fooBar_agent_id_b",
+          "name": "My Foo Bar Agent",
+          "avatar_template": "/letter_avatar_proxy/v4/letter/m/87869e/{size}.png"
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "user": {
+          "id": -1202,
+          "username": "Forum_Helper_bot",
+          "name": "Forum Helper",
+          "avatar_template": "/letter_avatar_proxy/v4/letter/f/a183cd/{size}.png"
+        }
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 404,
+      "body": "ActiveRecord::RecordNotFound in DiscourseAi::Admin::AiAgentsController#create_user\n\nCouldn't find AiAgent with 'id'=\"999\"\nExtracted source (around line #279):\n\n#277 \n#278         cached_find_by([primary_key], [id]) ||\n*279 [\"          \", \"raise\", \"(RecordNotFound.new(\\\"Couldn't find \\#{name} with '\\#{primary_key}'=\\#{id.inspect}\\\", name, primary_key, id))\\n\"]#280       end\n#281 \n#282       def find_by(*args) # :nodoc:\n\nExtracted source (around line #668):\n\n#666 \n#667       def find_ai_agent\n*668 [\"        @ai_agent = AiAgent\", \".find\", \"(params[:id])\\n\"]#669       end\n#670 \n#671       def attached_upload_ids(agent)\n\nExtracted source (around line #362):\n\n#360           def make_lambda\n#361             lambda do |target, value, &block|\n*362 [\"              target\", \".send\", \"(@method_name, &block)\\n\"]#363             end\n#364           end\n#365 \n\n\nRails.root: /var/www/discourse\n\nApplication Trace\n/var/www/discourse/app/controllers/application_controller.rb:490:in 'block in ApplicationController#with_resolved_locale'\n/var/www/discourse/app/controllers/application_controller.rb:490:in 'ApplicationController#with_resolved_locale'\n/var/www/discourse/app/controllers/application_controller.rb:1249:in 'ApplicationController#ensure_dont_cache_page'\n/var/www/discourse/lib/middleware/omniauth_bypass_middleware.rb:35:in 'Middleware::OmniauthBypassMiddleware#call'\n/var/www/discourse/lib/middleware/crawler_hooks.rb:15:in 'Middleware::CrawlerHooks#call'\n/var/www/discourse/lib/content_security_policy/middleware.rb:12:in 'ContentSecurityPolicy::Middleware#call'\n/var/www/discourse/lib/middleware/csp_script_nonce_injector.rb:13:in 'Middleware::CspScriptNonceInjector#call'\n/var/www/discourse/lib/middleware/track_view_session_id_injector.rb:12:in 'Middleware::TrackViewSessionIdInjector#call'\n/var/www/discourse/config/initializers/008-rack-cors.rb:14:in 'Discourse::Cors#call'\n/var/www/discourse/lib/middleware/default_headers.rb:13:in 'Middleware::DefaultHeaders#call'\n/var/www/discourse/config/initializers/100-quiet_logger.rb:20:in 'DiscourseRackQuietAssetsLogger#call'\n/var/www/discourse/config/initializers/100-silence_logger.rb:29:in 'SilenceLogger#call'\n/var/www/discourse/lib/middleware/missing_avatars.rb:22:in 'Middleware::MissingAvatars#call'\n/var/www/discourse/lib/middleware/overload_protections.rb:18:in 'Middleware::OverloadProtections#call'\n/var/www/discourse/lib/middleware/processing_request.rb:14:in 'Middleware::ProcessingRequest#call'\n/var/www/discourse/lib/markdown_endpoint/vary_middleware.rb:10:in 'MarkdownEndpoint::VaryMiddleware#call'\n\nFramework Trace\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/core.rb:279:in 'ActiveRecord::Core::ClassMethods#find'\n/var/www/discourse/plugins/discourse-ai/app/controllers/discourse_ai/admin/ai_agents_controller.rb:668:in 'DiscourseAi::Admin::AiAgentsController#find_ai_agent'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:362:in 'block in ActiveSupport::Callbacks::CallTemplate::MethodCall#make_lambda'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:179:in 'block in ActiveSupport::Callbacks::Filters::Before#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:36:in 'block (2 levels) in <module:Callbacks>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:180:in 'ActiveSupport::Callbacks::Filters::Before#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:560:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/i18n-1.14.8/lib/i18n.rb:354:in 'I18n::Base#with_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionview-8.1.4.1/lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-6.0.0.pre6/lib/mini_profiler/profiling_methods.rb:216:in 'ActionController::Base#process_with_mini_profiler'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:32:in 'block in <class:Constraints>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:62:in 'ActionDispatch::Routing::Mapper::Constraints#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/tempfile_reaper.rb:15:in 'Rack::TempfileReaper#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/conditional_get.rb:40:in 'Rack::ConditionalGet#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/head.rb:12:in 'Rack::Head#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:266:in 'Rack::Session::Abstract::Persisted#context'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:260:in 'Rack::Session::Abstract::Persisted#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/logster-3.0.1/lib/logster/middleware/reporter.rb:50:in 'Logster::Middleware::Reporter#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/method_override.rb:24:in 'Rack::MethodOverride#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/propshaft-1.3.2/lib/propshaft/server.rb:37:in 'Propshaft::Server#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/sendfile.rb:127:in 'Rack::Sendfile#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-6.0.0.pre6/lib/mini_profiler.rb:468:in 'Rack::MiniProfiler#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/message_bus-5.1.0/lib/message_bus/rack/middleware.rb:60:in 'MessageBus::Rack::Middleware#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/engine.rb:534:in 'Rails::Engine#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:375:in 'Rack::Test::Session#process_request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:153:in 'Rack::Test::Session#request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:298:in 'ActionDispatch::Integration::Session#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:25:in 'ActionDispatch::Integration::RequestHelpers#post'\n/tmp/record_writes.rb:705:in 'Kernel#public_send'\n/tmp/record_writes.rb:705:in 'block (2 levels) in <main>'\n/tmp/record_writes.rb:685:in 'Array#each'\n/tmp/record_writes.rb:685:in 'block in <main>'\n/tmp/record_writes.rb:606:in 'Array#each'\n/tmp/record_writes.rb:606:in '<main>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'Kernel.load'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'block in Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/execution_wrapper.rb:91:in 'ActiveSupport::ExecutionWrapper.wrap'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:70:in 'Rails::Command::RunnerCommand#conditional_executor'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:43:in 'Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/command.rb:28:in 'Thor::Command#run'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/invocation.rb:127:in 'Thor::Invocation#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:176:in 'Rails::Command::Base#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor.rb:538:in 'Thor.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:71:in 'Rails::Command::Base.perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:65:in 'block in Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:143:in 'Rails::Command.with_argv'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:63:in 'Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands.rb:18:in '<main>'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/bootsnap-1.26.2/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'\nbin/rails:18:in '<main>'\n\nFull Trace\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/core.rb:279:in 'ActiveRecord::Core::ClassMethods#find'\n/var/www/discourse/plugins/discourse-ai/app/controllers/discourse_ai/admin/ai_agents_controller.rb:668:in 'DiscourseAi::Admin::AiAgentsController#find_ai_agent'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:362:in 'block in ActiveSupport::Callbacks::CallTemplate::MethodCall#make_lambda'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:179:in 'block in ActiveSupport::Callbacks::Filters::Before#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:36:in 'block (2 levels) in <module:Callbacks>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:180:in 'ActiveSupport::Callbacks::Filters::Before#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:560:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/var/www/discourse/app/controllers/application_controller.rb:490:in 'block in ApplicationController#with_resolved_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/i18n-1.14.8/lib/i18n.rb:354:in 'I18n::Base#with_locale'\n/var/www/discourse/app/controllers/application_controller.rb:490:in 'ApplicationController#with_resolved_locale'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/var/www/discourse/app/controllers/application_controller.rb:1249:in 'ApplicationController#ensure_dont_cache_page'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionview-8.1.4.1/lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-6.0.0.pre6/lib/mini_profiler/profiling_methods.rb:216:in 'ActionController::Base#process_with_mini_profiler'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:32:in 'block in <class:Constraints>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/mapper.rb:62:in 'ActionDispatch::Routing::Mapper::Constraints#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'Array#each'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'\n/var/www/discourse/lib/middleware/omniauth_bypass_middleware.rb:35:in 'Middleware::OmniauthBypassMiddleware#call'\n/var/www/discourse/lib/middleware/crawler_hooks.rb:15:in 'Middleware::CrawlerHooks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/tempfile_reaper.rb:15:in 'Rack::TempfileReaper#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/conditional_get.rb:40:in 'Rack::ConditionalGet#call'\n/var/www/discourse/lib/content_security_policy/middleware.rb:12:in 'ContentSecurityPolicy::Middleware#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/head.rb:12:in 'Rack::Head#call'\n/var/www/discourse/lib/middleware/csp_script_nonce_injector.rb:13:in 'Middleware::CspScriptNonceInjector#call'\n/var/www/discourse/lib/middleware/track_view_session_id_injector.rb:12:in 'Middleware::TrackViewSessionIdInjector#call'\n/var/www/discourse/config/initializers/008-rack-cors.rb:14:in 'Discourse::Cors#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:266:in 'Rack::Session::Abstract::Persisted#context'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/session/abstract/id.rb:260:in 'Rack::Session::Abstract::Persisted#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/logster-3.0.1/lib/logster/middleware/reporter.rb:50:in 'Logster::Middleware::Reporter#call'\n/var/www/discourse/lib/middleware/default_headers.rb:13:in 'Middleware::DefaultHeaders#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'\n/var/www/discourse/config/initializers/100-quiet_logger.rb:20:in 'DiscourseRackQuietAssetsLogger#call'\n/var/www/discourse/config/initializers/100-silence_logger.rb:29:in 'SilenceLogger#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/method_override.rb:24:in 'Rack::MethodOverride#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/propshaft-1.3.2/lib/propshaft/server.rb:37:in 'Propshaft::Server#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-2.2.25/lib/rack/sendfile.rb:127:in 'Rack::Sendfile#call'\n/var/www/discourse/lib/middleware/missing_avatars.rb:22:in 'Middleware::MissingAvatars#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-mini-profiler-6.0.0.pre6/lib/mini_profiler.rb:468:in 'Rack::MiniProfiler#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/message_bus-5.1.0/lib/message_bus/rack/middleware.rb:60:in 'MessageBus::Rack::Middleware#call'\n/var/www/discourse/lib/middleware/overload_protections.rb:18:in 'Middleware::OverloadProtections#call'\n/var/www/discourse/lib/middleware/processing_request.rb:14:in 'Middleware::ProcessingRequest#call'\n/var/www/discourse/lib/markdown_endpoint/vary_middleware.rb:10:in 'MarkdownEndpoint::VaryMiddleware#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/engine.rb:534:in 'Rails::Engine#call'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:375:in 'Rack::Test::Session#process_request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/rack-test-2.3.0/lib/rack/test.rb:153:in 'Rack::Test::Session#request'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:298:in 'ActionDispatch::Integration::Session#process'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/actionpack-8.1.4.1/lib/action_dispatch/testing/integration.rb:25:in 'ActionDispatch::Integration::RequestHelpers#post'\n/tmp/record_writes.rb:705:in 'Kernel#public_send'\n/tmp/record_writes.rb:705:in 'block (2 levels) in <main>'\n/tmp/record_writes.rb:685:in 'Array#each'\n/tmp/record_writes.rb:685:in 'block in <main>'\n/tmp/record_writes.rb:606:in 'Array#each'\n/tmp/record_writes.rb:606:in '<main>'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'Kernel.load'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:44:in 'block in Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/activesupport-8.1.4.1/lib/active_support/execution_wrapper.rb:91:in 'ActiveSupport::ExecutionWrapper.wrap'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:70:in 'Rails::Command::RunnerCommand#conditional_executor'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands/runner/runner_command.rb:43:in 'Rails::Command::RunnerCommand#perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/command.rb:28:in 'Thor::Command#run'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor/invocation.rb:127:in 'Thor::Invocation#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:176:in 'Rails::Command::Base#invoke_command'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/thor-1.5.0/lib/thor.rb:538:in 'Thor.dispatch'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command/base.rb:71:in 'Rails::Command::Base.perform'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:65:in 'block in Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:143:in 'Rails::Command.with_argv'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/command.rb:63:in 'Rails::Command.invoke'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/railties-8.1.4.1/lib/rails/commands.rb:18:in '<main>'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/usr/local/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/discourse/.bundle/gems/ruby/4.0.0/gems/bootsnap-1.26.2/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'\nbin/rails:18:in '<main>'\n\n\n\nRequest parameters\n{\"id\" => \"999\",\n \"format\" => \"json\",\n \"ai_agent\" => {}}\n\nSession dump\nserver_session_id: \"eef5c8e75a5640915ebf53d7bd95ad0f\"\nsession_id: \"c18656da0e249250ca6154e05e44f3bb\"\n\nEnv dump\nHTTP_ACCEPT: \"application/json\"\nHTTP_VERSION: \"HTTP/1.0\"\nORIGINAL_SCRIPT_NAME: \"\"\nREMOTE_ADDR: \"127.0.0.1\"\nSERVER_NAME: \"localhost\"\nSERVER_PROTOCOL: \"HTTP/1.0\"\n\nResponse headers\nNone\n\n"
+    }
+  ],
+  "changes": {
+    "ai_agents": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 201,
+            "name": "My fooBar agent_id",
+            "tools": [],
+            "top_p": null,
+            "system": false,
+            "enabled": false,
+            "user_id": null,
+            "examples": null,
+            "priority": false,
+            "created_at": "2026-12-25T20:29:19.34347",
+            "updated_at": "2026-12-25T20:29:19.34347",
+            "description": "d",
+            "temperature": null,
+            "external_bot": false,
+            "subagent_ids": [],
+            "created_by_id": null,
+            "show_thinking": true,
+            "system_prompt": "p",
+            "default_llm_id": null,
+            "vision_enabled": false,
+            "max_turn_tokens": null,
+            "response_format": null,
+            "thinking_effort": null,
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "require_approval": false,
+            "allowed_group_ids": [
+              10
+            ],
+            "force_default_llm": false,
+            "forced_tool_count": -1,
+            "vision_max_pixels": 1048576,
+            "title_llm_model_id": null,
+            "allow_topic_mentions": false,
+            "compression_threshold": 80,
+            "allow_personal_messages": true,
+            "rag_conversation_chunks": 10,
+            "rag_chunk_overlap_tokens": 10,
+            "allow_chat_direct_messages": false,
+            "allow_chat_channel_mentions": false,
+            "question_consolidator_llm_id": null
+          },
+          "after": {
+            "id": 201,
+            "name": "My fooBar agent_id",
+            "tools": [],
+            "top_p": null,
+            "system": false,
+            "enabled": false,
+            "user_id": -1201,
+            "examples": null,
+            "priority": false,
+            "created_at": "2026-12-25T20:29:19.34347",
+            "updated_at": "2026-12-25T20:29:20.157801",
+            "description": "d",
+            "temperature": null,
+            "external_bot": false,
+            "subagent_ids": [],
+            "created_by_id": null,
+            "show_thinking": true,
+            "system_prompt": "p",
+            "default_llm_id": null,
+            "vision_enabled": false,
+            "max_turn_tokens": null,
+            "response_format": null,
+            "thinking_effort": null,
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "require_approval": false,
+            "allowed_group_ids": [
+              10
+            ],
+            "force_default_llm": false,
+            "forced_tool_count": -1,
+            "vision_max_pixels": 1048576,
+            "title_llm_model_id": null,
+            "allow_topic_mentions": false,
+            "compression_threshold": 80,
+            "allow_personal_messages": true,
+            "rag_conversation_chunks": 10,
+            "rag_chunk_overlap_tokens": 10,
+            "allow_chat_direct_messages": false,
+            "allow_chat_channel_mentions": false,
+            "question_consolidator_llm_id": null
+          }
+        },
+        {
+          "before": {
+            "id": -1,
+            "name": "Forum Helper",
+            "tools": [
+              [
+                "Search",
+                null,
+                false
+              ],
+              [
+                "Google",
+                null,
+                false
+              ],
+              [
+                "Read",
+                null,
+                false
+              ],
+              [
+                "ListCategories",
+                null,
+                false
+              ],
+              [
+                "ListTags",
+                null,
+                false
+              ]
+            ],
+            "top_p": null,
+            "system": true,
+            "enabled": true,
+            "user_id": null,
+            "examples": [],
+            "priority": true,
+            "created_at": "2026-11-03T05:07:25.046039",
+            "updated_at": "2026-11-03T05:07:25.046039",
+            "description": "General purpose AI Bot capable of performing various tasks",
+            "temperature": null,
+            "external_bot": false,
+            "subagent_ids": [],
+            "created_by_id": null,
+            "show_thinking": true,
+            "system_prompt": "You are a helpful Discourse assistant.\nYou _understand_ and **generate** Discourse Markdown.\nYou live in a Discourse Forum Message.\n\nYou live in the forum with the URL: {site_url}\nThe title of your site: {site_title}\nThe description is: {site_description}\nThe participants in this conversation are: {participants}\nThe date now is: {date}, much has changed since you were trained.\n",
+            "default_llm_id": null,
+            "vision_enabled": false,
+            "max_turn_tokens": null,
+            "response_format": null,
+            "thinking_effort": "low",
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "require_approval": false,
+            "allowed_group_ids": [
+              10
+            ],
+            "force_default_llm": false,
+            "forced_tool_count": -1,
+            "vision_max_pixels": 1048576,
+            "title_llm_model_id": null,
+            "allow_topic_mentions": false,
+            "compression_threshold": 80,
+            "allow_personal_messages": true,
+            "rag_conversation_chunks": 10,
+            "rag_chunk_overlap_tokens": 10,
+            "allow_chat_direct_messages": false,
+            "allow_chat_channel_mentions": false,
+            "question_consolidator_llm_id": null
+          },
+          "after": {
+            "id": -1,
+            "name": "Forum Helper",
+            "tools": [
+              [
+                "Search",
+                null,
+                false
+              ],
+              [
+                "Google",
+                null,
+                false
+              ],
+              [
+                "Read",
+                null,
+                false
+              ],
+              [
+                "ListCategories",
+                null,
+                false
+              ],
+              [
+                "ListTags",
+                null,
+                false
+              ]
+            ],
+            "top_p": null,
+            "system": true,
+            "enabled": true,
+            "user_id": -1202,
+            "examples": [],
+            "priority": true,
+            "created_at": "2026-11-03T05:07:25.046039",
+            "updated_at": "2026-12-25T20:29:20.283557",
+            "description": "General purpose AI Bot capable of performing various tasks",
+            "temperature": null,
+            "external_bot": false,
+            "subagent_ids": [],
+            "created_by_id": null,
+            "show_thinking": true,
+            "system_prompt": "You are a helpful Discourse assistant.\nYou _understand_ and **generate** Discourse Markdown.\nYou live in a Discourse Forum Message.\n\nYou live in the forum with the URL: {site_url}\nThe title of your site: {site_title}\nThe description is: {site_description}\nThe participants in this conversation are: {participants}\nThe date now is: {date}, much has changed since you were trained.\n",
+            "default_llm_id": null,
+            "vision_enabled": false,
+            "max_turn_tokens": null,
+            "response_format": null,
+            "thinking_effort": "low",
+            "rag_chunk_tokens": 374,
+            "rag_llm_model_id": null,
+            "require_approval": false,
+            "allowed_group_ids": [
+              10
+            ],
+            "force_default_llm": false,
+            "forced_tool_count": -1,
+            "vision_max_pixels": 1048576,
+            "title_llm_model_id": null,
+            "allow_topic_mentions": false,
+            "compression_threshold": 80,
+            "allow_personal_messages": true,
+            "rag_conversation_chunks": 10,
+            "rag_chunk_overlap_tokens": 10,
+            "allow_chat_direct_messages": false,
+            "allow_chat_channel_mentions": false,
+            "question_consolidator_llm_id": null
+          }
+        }
+      ]
+    },
+    "email_tokens": {
+      "inserted": [
+        {
+          "id": 13,
+          "email": "d6c3659d61d9fb99fe3cb5f0973df589@does-not-exist.invalid",
+          "scope": 1,
+          "expired": false,
+          "user_id": -1201,
+          "confirmed": false,
+          "created_at": "2026-12-25T20:29:20.101956",
+          "token_hash": "08e95a18cab08113948c240f9e6851baed61975ef421bf39585c78c5702a2a52",
+          "updated_at": "2026-12-25T20:29:20.101956"
+        },
+        {
+          "id": 14,
+          "email": "2f2867309ca32fa654b32c651ed8cf1b@does-not-exist.invalid",
+          "scope": 1,
+          "expired": false,
+          "user_id": -1202,
+          "confirmed": false,
+          "created_at": "2026-12-25T20:29:20.236876",
+          "token_hash": "7defd19da74e34ea11dc377c2028a9041e329185266f89aae0f68833233582ca",
+          "updated_at": "2026-12-25T20:29:20.236876"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "group_users": {
+      "inserted": [
+        {
+          "id": 37,
+          "owner": false,
+          "user_id": -1201,
+          "group_id": 10,
+          "created_at": "2026-12-25T20:29:20.113874",
+          "updated_at": "2026-12-25T20:29:20.113874",
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "notification_level": 3
+        },
+        {
+          "id": 38,
+          "owner": false,
+          "user_id": -1201,
+          "group_id": 11,
+          "created_at": "2026-12-25T20:29:20.122159",
+          "updated_at": "2026-12-25T20:29:20.122159",
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "notification_level": 3
+        },
+        {
+          "id": 39,
+          "owner": false,
+          "user_id": -1201,
+          "group_id": 12,
+          "created_at": "2026-12-25T20:29:20.130509",
+          "updated_at": "2026-12-25T20:29:20.130509",
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "notification_level": 3
+        },
+        {
+          "id": 40,
+          "owner": false,
+          "user_id": -1201,
+          "group_id": 13,
+          "created_at": "2026-12-25T20:29:20.137097",
+          "updated_at": "2026-12-25T20:29:20.137097",
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "notification_level": 3
+        },
+        {
+          "id": 41,
+          "owner": false,
+          "user_id": -1201,
+          "group_id": 14,
+          "created_at": "2026-12-25T20:29:20.144064",
+          "updated_at": "2026-12-25T20:29:20.144064",
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "notification_level": 3
+        },
+        {
+          "id": 42,
+          "owner": false,
+          "user_id": -1201,
+          "group_id": 15,
+          "created_at": "2026-12-25T20:29:19.34347",
+          "updated_at": "2026-12-25T20:29:19.34347",
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "notification_level": 3
+        },
+        {
+          "id": 43,
+          "owner": false,
+          "user_id": -1202,
+          "group_id": 10,
+          "created_at": "2026-12-25T20:29:20.246075",
+          "updated_at": "2026-12-25T20:29:20.246075",
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "notification_level": 3
+        },
+        {
+          "id": 44,
+          "owner": false,
+          "user_id": -1202,
+          "group_id": 11,
+          "created_at": "2026-12-25T20:29:20.253228",
+          "updated_at": "2026-12-25T20:29:20.253228",
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "notification_level": 3
+        },
+        {
+          "id": 45,
+          "owner": false,
+          "user_id": -1202,
+          "group_id": 12,
+          "created_at": "2026-12-25T20:29:20.259851",
+          "updated_at": "2026-12-25T20:29:20.259851",
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "notification_level": 3
+        },
+        {
+          "id": 46,
+          "owner": false,
+          "user_id": -1202,
+          "group_id": 13,
+          "created_at": "2026-12-25T20:29:20.266116",
+          "updated_at": "2026-12-25T20:29:20.266116",
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "notification_level": 3
+        },
+        {
+          "id": 47,
+          "owner": false,
+          "user_id": -1202,
+          "group_id": 14,
+          "created_at": "2026-12-25T20:29:20.272482",
+          "updated_at": "2026-12-25T20:29:20.272482",
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "notification_level": 3
+        },
+        {
+          "id": 48,
+          "owner": false,
+          "user_id": -1202,
+          "group_id": 15,
+          "created_at": "2026-12-25T20:29:19.34347",
+          "updated_at": "2026-12-25T20:29:19.34347",
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "notification_level": 3
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "groups": {
+      "inserted": [
+        {
+          "id": 15,
+          "name": "discourse_ai_users",
+          "title": null,
+          "bio_raw": "Automatic group of AI bot accounts",
+          "imap_ssl": null,
+          "automatic": true,
+          "full_name": "AI users",
+          "imap_port": null,
+          "smtp_port": null,
+          "bio_cooked": "<p>Automatic group of AI bot accounts</p>",
+          "created_at": "2026-12-25T20:29:20.193062",
+          "flair_icon": "discourse-ai",
+          "updated_at": "2026-12-25T20:29:20.193062",
+          "user_count": 2,
+          "flair_color": null,
+          "imap_server": null,
+          "public_exit": false,
+          "smtp_server": null,
+          "has_messages": false,
+          "imap_enabled": false,
+          "smtp_enabled": false,
+          "imap_last_uid": 0,
+          "primary_group": false,
+          "smtp_ssl_mode": 0,
+          "email_password": null,
+          "email_username": null,
+          "flair_bg_color": null,
+          "incoming_email": null,
+          "flair_upload_id": null,
+          "imap_last_error": null,
+          "imap_new_emails": null,
+          "imap_old_emails": null,
+          "imap_updated_at": null,
+          "smtp_updated_at": null,
+          "assignable_level": 0,
+          "email_from_alias": null,
+          "public_admission": false,
+          "visibility_level": 3,
+          "grant_trust_level": null,
+          "imap_mailbox_name": "",
+          "imap_uid_validity": 0,
+          "mentionable_level": 0,
+          "messageable_level": 0,
+          "imap_updated_by_id": null,
+          "publish_read_state": false,
+          "smtp_updated_by_id": null,
+          "members_visibility_level": 3,
+          "allow_membership_requests": false,
+          "default_notification_level": 3,
+          "membership_request_template": null,
+          "allow_unknown_sender_topic_replies": false,
+          "automatic_membership_email_domains": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "plugin_store_rows": {
+      "inserted": [
+        {
+          "id": 1,
+          "key": "bot_user_id_floor",
+          "value": "-1202",
+          "type_name": "Integer",
+          "plugin_name": "discourse-ai"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "lsbxn/wnMtDmvltLCkAD5XRhG7o=",
+            "created_at": "2026-12-25T20:29:19.633764",
+            "rotated_at": "2026-12-25T20:29:19.633182",
+            "updated_at": "2026-12-25T20:29:19.633764",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "lsbxn/wnMtDmvltLCkAD5XRhG7o=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-25T20:29:20.078684",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "lsbxn/wnMtDmvltLCkAD5XRhG7o=",
+            "created_at": "2026-12-25T20:29:19.633764",
+            "rotated_at": "2026-12-25T20:29:19.633182",
+            "updated_at": "2026-12-25T20:29:19.633764",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "lsbxn/wnMtDmvltLCkAD5XRhG7o=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_avatars": {
+      "inserted": [
+        {
+          "id": 8,
+          "user_id": -1201,
+          "created_at": "2026-12-25T20:29:20.151744",
+          "updated_at": "2026-12-25T20:29:20.151744",
+          "custom_upload_id": null,
+          "gravatar_upload_id": null,
+          "last_gravatar_download_attempt": null,
+          "selected_user_associated_account_id": null
+        },
+        {
+          "id": 9,
+          "user_id": -1202,
+          "created_at": "2026-12-25T20:29:20.277947",
+          "updated_at": "2026-12-25T20:29:20.277947",
+          "custom_upload_id": null,
+          "gravatar_upload_id": null,
+          "last_gravatar_download_attempt": null,
+          "selected_user_associated_account_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_emails": {
+      "inserted": [
+        {
+          "id": 6,
+          "email": "d6c3659d61d9fb99fe3cb5f0973df589@does-not-exist.invalid",
+          "primary": true,
+          "user_id": -1201,
+          "created_at": "2026-12-25T20:29:20.092917",
+          "updated_at": "2026-12-25T20:29:20.210865",
+          "normalized_email": "d6c3659d61d9fb99fe3cb5f0973df589@does-not-exist.invalid"
+        },
+        {
+          "id": 7,
+          "email": "2f2867309ca32fa654b32c651ed8cf1b@does-not-exist.invalid",
+          "primary": true,
+          "user_id": -1202,
+          "created_at": "2026-12-25T20:29:20.235775",
+          "updated_at": "2026-12-25T20:29:20.312138",
+          "normalized_email": "2f2867309ca32fa654b32c651ed8cf1b@does-not-exist.invalid"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_options": {
+      "inserted": [
+        {
+          "user_id": -1201,
+          "timezone": null,
+          "theme_ids": [],
+          "chat_sound": null,
+          "email_level": 1,
+          "homepage_id": null,
+          "seen_popups": null,
+          "chat_enabled": true,
+          "enable_defer": false,
+          "hide_profile": false,
+          "email_digests": true,
+          "hide_presence": false,
+          "send_shortcut": 0,
+          "text_size_key": 0,
+          "text_size_seq": 0,
+          "theme_key_seq": 0,
+          "dark_scheme_id": null,
+          "enable_quoting": true,
+          "color_scheme_id": null,
+          "dynamic_favicon": false,
+          "composition_mode": 1,
+          "default_calendar": 0,
+          "notify_on_solved": true,
+          "ai_ask_ai_default": true,
+          "email_in_reply_to": false,
+          "mailing_list_mode": false,
+          "auto_image_caption": false,
+          "chat_send_shortcut": 0,
+          "enable_smart_lists": true,
+          "skip_new_user_tips": false,
+          "chat_email_frequency": 1,
+          "digest_after_minutes": 10080,
+          "email_messages_level": 0,
+          "interface_color_mode": 1,
+          "title_count_mode_key": 0,
+          "understood_languages": [],
+          "ai_search_discoveries": true,
+          "show_original_content": false,
+          "allow_private_messages": true,
+          "chat_channel_list_sort": 0,
+          "chat_new_message_sound": false,
+          "email_previous_replies": 2,
+          "include_tl0_in_digests": false,
+          "notify_on_linked_posts": true,
+          "oldest_search_log_date": null,
+          "policy_email_frequency": 0,
+          "automatically_translate": true,
+          "enable_allowed_pm_users": false,
+          "push_notification_level": 1,
+          "chat_channel_list_filter": 0,
+          "chat_quick_reaction_type": 0,
+          "discourse_rewind_enabled": true,
+          "email_level_when_assigned": null,
+          "event_reminder_preference": 0,
+          "external_links_in_new_tab": false,
+          "hide_profile_and_presence": false,
+          "last_redirected_to_top_at": null,
+          "show_thread_title_prompts": true,
+          "automatically_unpin_topics": true,
+          "chat_announce_new_messages": true,
+          "chat_channel_list_sort_dms": 2,
+          "chat_separate_sidebar_mode": 0,
+          "new_topic_duration_minutes": 2880,
+          "chat_quick_reactions_custom": null,
+          "ignore_channel_wide_mention": null,
+          "like_notification_frequency": 1,
+          "mailing_list_mode_frequency": 1,
+          "chat_channel_list_filter_dms": 0,
+          "only_chat_push_notifications": null,
+          "auto_track_topics_after_msecs": 300000,
+          "discourse_rewind_dismissed_at": null,
+          "sidebar_link_to_filtered_list": false,
+          "watched_precedence_over_muted": false,
+          "chat_channel_list_sort_starred": 0,
+          "enable_markdown_monospace_font": true,
+          "bookmark_auto_delete_preference": 3,
+          "discourse_rewind_share_publicly": false,
+          "dismissed_dm_retention_reminder": null,
+          "hidden_composer_toolbar_buttons": [],
+          "sidebar_show_count_of_new_items": false,
+          "chat_channel_list_filter_starred": 0,
+          "chat_header_indicator_preference": 0,
+          "notification_level_when_assigned": 3,
+          "notification_level_when_replying": 2,
+          "dismissed_channel_retention_reminder": null,
+          "enable_upcoming_change_available_notifications": true
+        },
+        {
+          "user_id": -1202,
+          "timezone": null,
+          "theme_ids": [],
+          "chat_sound": null,
+          "email_level": 1,
+          "homepage_id": null,
+          "seen_popups": null,
+          "chat_enabled": true,
+          "enable_defer": false,
+          "hide_profile": false,
+          "email_digests": true,
+          "hide_presence": false,
+          "send_shortcut": 0,
+          "text_size_key": 0,
+          "text_size_seq": 0,
+          "theme_key_seq": 0,
+          "dark_scheme_id": null,
+          "enable_quoting": true,
+          "color_scheme_id": null,
+          "dynamic_favicon": false,
+          "composition_mode": 1,
+          "default_calendar": 0,
+          "notify_on_solved": true,
+          "ai_ask_ai_default": true,
+          "email_in_reply_to": false,
+          "mailing_list_mode": false,
+          "auto_image_caption": false,
+          "chat_send_shortcut": 0,
+          "enable_smart_lists": true,
+          "skip_new_user_tips": false,
+          "chat_email_frequency": 1,
+          "digest_after_minutes": 10080,
+          "email_messages_level": 0,
+          "interface_color_mode": 1,
+          "title_count_mode_key": 0,
+          "understood_languages": [],
+          "ai_search_discoveries": true,
+          "show_original_content": false,
+          "allow_private_messages": true,
+          "chat_channel_list_sort": 0,
+          "chat_new_message_sound": false,
+          "email_previous_replies": 2,
+          "include_tl0_in_digests": false,
+          "notify_on_linked_posts": true,
+          "oldest_search_log_date": null,
+          "policy_email_frequency": 0,
+          "automatically_translate": true,
+          "enable_allowed_pm_users": false,
+          "push_notification_level": 1,
+          "chat_channel_list_filter": 0,
+          "chat_quick_reaction_type": 0,
+          "discourse_rewind_enabled": true,
+          "email_level_when_assigned": null,
+          "event_reminder_preference": 0,
+          "external_links_in_new_tab": false,
+          "hide_profile_and_presence": false,
+          "last_redirected_to_top_at": null,
+          "show_thread_title_prompts": true,
+          "automatically_unpin_topics": true,
+          "chat_announce_new_messages": true,
+          "chat_channel_list_sort_dms": 2,
+          "chat_separate_sidebar_mode": 0,
+          "new_topic_duration_minutes": 2880,
+          "chat_quick_reactions_custom": null,
+          "ignore_channel_wide_mention": null,
+          "like_notification_frequency": 1,
+          "mailing_list_mode_frequency": 1,
+          "chat_channel_list_filter_dms": 0,
+          "only_chat_push_notifications": null,
+          "auto_track_topics_after_msecs": 300000,
+          "discourse_rewind_dismissed_at": null,
+          "sidebar_link_to_filtered_list": false,
+          "watched_precedence_over_muted": false,
+          "chat_channel_list_sort_starred": 0,
+          "enable_markdown_monospace_font": true,
+          "bookmark_auto_delete_preference": 3,
+          "discourse_rewind_share_publicly": false,
+          "dismissed_dm_retention_reminder": null,
+          "hidden_composer_toolbar_buttons": [],
+          "sidebar_show_count_of_new_items": false,
+          "chat_channel_list_filter_starred": 0,
+          "chat_header_indicator_preference": 0,
+          "notification_level_when_assigned": 3,
+          "notification_level_when_replying": 2,
+          "dismissed_channel_retention_reminder": null,
+          "enable_upcoming_change_available_notifications": true
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_profiles": {
+      "inserted": [
+        {
+          "views": 0,
+          "bio_raw": null,
+          "user_id": -1201,
+          "website": null,
+          "location": null,
+          "bio_cooked": null,
+          "featured_topic_id": null,
+          "bio_cooked_version": null,
+          "dismissed_banner_key": null,
+          "granted_title_badge_id": null,
+          "card_background_upload_id": null,
+          "profile_background_upload_id": null
+        },
+        {
+          "views": 0,
+          "bio_raw": null,
+          "user_id": -1202,
+          "website": null,
+          "location": null,
+          "bio_cooked": null,
+          "featured_topic_id": null,
+          "bio_cooked_version": null,
+          "dismissed_banner_key": null,
+          "granted_title_badge_id": null,
+          "card_background_upload_id": null,
+          "profile_background_upload_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_search_data": {
+      "inserted": [
+        {
+          "locale": "en",
+          "user_id": -1201,
+          "version": 3,
+          "raw_data": "my_foobar_agent_id_b my foo bar agent",
+          "search_data": "'agent':3A,9B 'b':5A 'bar':8B 'foo':7B 'foobar':2A 'id':4A 'my':1A,6B"
+        },
+        {
+          "locale": "en",
+          "user_id": -1202,
+          "version": 3,
+          "raw_data": "forum_helper_bot forum helper",
+          "search_data": "'bot':3A 'forum':1A,4B 'helper':2A,5B"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_stats": {
+      "inserted": [
+        {
+          "user_id": -1201,
+          "read_faq": null,
+          "new_since": "2026-12-25T20:29:20.10411",
+          "time_read": 0,
+          "post_count": 0,
+          "draft_count": 0,
+          "likes_given": 0,
+          "topic_count": 0,
+          "bounce_score": 0,
+          "days_visited": 0,
+          "flags_agreed": 0,
+          "flags_ignored": 0,
+          "likes_received": 0,
+          "topics_entered": 0,
+          "first_unread_at": "2026-12-25T20:29:19.34347",
+          "flags_disagreed": 0,
+          "post_edits_count": null,
+          "posts_read_count": 0,
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "digest_attempted_at": null,
+          "pending_posts_count": 0,
+          "distinct_badge_count": 0,
+          "first_post_created_at": null,
+          "reset_bounce_score_after": null
+        },
+        {
+          "user_id": -1202,
+          "read_faq": null,
+          "new_since": "2026-12-25T20:29:20.23843",
+          "time_read": 0,
+          "post_count": 0,
+          "draft_count": 0,
+          "likes_given": 0,
+          "topic_count": 0,
+          "bounce_score": 0,
+          "days_visited": 0,
+          "flags_agreed": 0,
+          "flags_ignored": 0,
+          "likes_received": 0,
+          "topics_entered": 0,
+          "first_unread_at": "2026-12-25T20:29:19.34347",
+          "flags_disagreed": 0,
+          "post_edits_count": null,
+          "posts_read_count": 0,
+          "first_unread_pm_at": "2026-12-25T20:29:19.34347",
+          "digest_attempted_at": null,
+          "pending_posts_count": 0,
+          "distinct_badge_count": 0,
+          "first_post_created_at": null,
+          "reset_bounce_score_after": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "users": {
+      "inserted": [
+        {
+          "id": -1201,
+          "name": "My Foo Bar Agent",
+          "admin": false,
+          "title": null,
+          "views": 0,
+          "active": false,
+          "locale": null,
+          "staged": false,
+          "approved": true,
+          "username": "My_fooBar_agent_id_b",
+          "moderator": false,
+          "created_at": "2026-12-25T20:29:20.091459",
+          "flag_level": 0,
+          "ip_address": null,
+          "updated_at": "2026-12-25T20:29:20.209533",
+          "approved_at": null,
+          "trust_level": 4,
+          "last_seen_at": null,
+          "suspended_at": null,
+          "date_of_birth": null,
+          "first_seen_at": null,
+          "silenced_till": null,
+          "approved_by_id": null,
+          "flair_group_id": 15,
+          "last_posted_at": null,
+          "suspended_till": null,
+          "username_lower": "my_foobar_agent_id_b",
+          "interactive_bot": false,
+          "last_emailed_at": null,
+          "primary_group_id": null,
+          "previous_visit_at": null,
+          "secure_identifier": null,
+          "uploaded_avatar_id": null,
+          "seen_notification_id": 0,
+          "last_seen_reviewable_id": null,
+          "registration_ip_address": null,
+          "required_fields_version": null,
+          "group_locked_trust_level": null,
+          "manual_locked_trust_level": null
+        },
+        {
+          "id": -1202,
+          "name": "Forum Helper",
+          "admin": false,
+          "title": null,
+          "views": 0,
+          "active": true,
+          "locale": null,
+          "staged": false,
+          "approved": true,
+          "username": "Forum_Helper_bot",
+          "moderator": false,
+          "created_at": "2026-12-25T20:29:20.23376",
+          "flag_level": 0,
+          "ip_address": null,
+          "updated_at": "2026-12-25T20:29:20.311233",
+          "approved_at": null,
+          "trust_level": 4,
+          "last_seen_at": null,
+          "suspended_at": null,
+          "date_of_birth": null,
+          "first_seen_at": null,
+          "silenced_till": null,
+          "approved_by_id": null,
+          "flair_group_id": 15,
+          "last_posted_at": null,
+          "suspended_till": null,
+          "username_lower": "forum_helper_bot",
+          "interactive_bot": false,
+          "last_emailed_at": null,
+          "primary_group_id": null,
+          "previous_visit_at": null,
+          "secure_identifier": null,
+          "uploaded_avatar_id": null,
+          "seen_notification_id": 0,
+          "last_seen_reviewable_id": null,
+          "registration_ip_address": null,
+          "required_fields_version": null,
+          "group_locked_trust_level": null,
+          "manual_locked_trust_level": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [
+    [
+      "update_gravatar in 1s",
+      {
+        "user_id": -1201,
+        "avatar_id": 8
+      }
+    ],
+    [
+      "update_gravatar in 1s",
+      {
+        "user_id": -1202,
+        "avatar_id": 9
+      }
+    ]
+  ],
+  "next_ids": {
+    "email_tokens": 13,
+    "group_users": 37,
+    "groups": 15,
+    "plugin_store_rows": 1,
+    "user_avatars": 8,
+    "user_emails": 6,
+    "users": 6
+  },
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, vision_enabled, default_llm_id) VALUES (201, 'My fooBar agent_id', 'd', 'p', '{10}', FALSE, now(), now(), '[]', '{}', TRUE, FALSE, NULL)"
+  ],
+  "recorded_from": {
+    "case": "777c976f30220dae6d5f18391e99b94e1fef725f14f601b88410f2e634dbe809",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

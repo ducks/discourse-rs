@@ -4,16 +4,15 @@
 //! five failures in a row by Endpoints::Base), AiSpamScanErrors (inline),
 //! AiLlmVisionDelegation, AiImageCaptionAgent and AiAskAiExternalSource.
 //!
-//! The image caption agent and Ask AI external source checks read agents
-//! and AI tools (ROADMAP 202b2): they answer while their features are off
-//! and are refused past that.
+//! The Ask AI external source check finds no problem until Ask AI, which
+//! counts how its searches end, is ported.
 
 use serde_json::json;
 use sqlx::PgConnection;
 
 use super::llm_model::LlmModel;
+use crate::AppError;
 use crate::problem_checks::{Check, Env, Problem};
-use crate::{AppError, Unsupported};
 
 /// `ProblemCheck::AiLlmStatus::LOOKBACK_WINDOW`, in hours.
 const LOOKBACK_HOURS: i64 = 6;
@@ -109,28 +108,47 @@ pub async fn call(
     Ok(Some(match identifier {
         AI_LLM_STATUS => llm_status(conn, env, target).await?,
         "ai_llm_vision_delegation" => vision_delegation(conn, env, target).await?,
-        "ai_image_caption_agent" => {
-            if !on(env, "discourse_ai_enabled")? || !on(env, "ai_post_image_captions_enabled")? {
-                None
-            } else {
-                return Err(Unsupported(
-                    "discourse-ai's image caption agent problem check (agents, ROADMAP 202b2)",
-                )
-                .into());
-            }
-        }
-        "ai_ask_ai_external_source" => {
-            if !on(env, "discourse_ai_enabled")? || !on(env, "ai_ask_ai_enabled")? {
-                None
-            } else {
-                return Err(Unsupported(
-                    "discourse-ai's Ask AI external source problem check (AI tools, ROADMAP 202b2)",
-                )
-                .into());
-            }
-        }
+        "ai_image_caption_agent" => image_caption_agent(conn, env).await?,
+        // How a source's searches ended over the last hours, which Ask AI
+        // counts as it searches. Ask AI is not ported, so there are never
+        // the five searches a problem takes.
+        "ai_ask_ai_external_source" => None,
         _ => return Ok(None),
     }))
+}
+
+/// `ProblemCheck::AiImageCaptionAgent#call`: captions on with an agent
+/// that cannot make them, and why.
+async fn image_caption_agent(
+    conn: &mut PgConnection,
+    env: &Env<'_>,
+) -> Result<Option<Problem>, AppError> {
+    if !on(env, "discourse_ai_enabled")? || !on(env, "ai_post_image_captions_enabled")? {
+        return Ok(None);
+    }
+    let id = crate::ruby::to_i(&env.settings.get("ai_image_caption_agent")?.to_s());
+    let Some(reason) =
+        super::setting_validators::caption_agent_problem(conn, env.settings, id).await?
+    else {
+        return Ok(None);
+    };
+    let page = if reason == "agent_missing" {
+        "settings?filter=ai_image_caption_agent".to_string()
+    } else {
+        format!("ai-agents/{id}/edit")
+    };
+    let mut details = Problem::new();
+    // override_data's translated reason, then details' (merged over it).
+    details.insert("reason".into(), json!(reason));
+    details.insert(
+        "url".into(),
+        json!(format!(
+            "{}/admin/plugins/discourse-ai/{page}",
+            env.base_path()
+        )),
+    );
+    details.insert("agent_id".into(), json!(id));
+    Ok(Some(details))
 }
 
 /// `ProblemCheck::AiLlmStatus#call`: an in-use, unseeded model with at

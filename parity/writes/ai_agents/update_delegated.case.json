@@ -1,0 +1,57 @@
+{
+  "user": null,
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9601, 1, 1, now(), now(), NULL, 'global', encode(sha256(convert_to('global-9601', 'UTF8')), 'hex'), 'glob', 0, NULL, false), (9602, 1, 1, now(), now(), NULL, 'one tool', encode(sha256(convert_to('tool-9602', 'UTF8')), 'hex'), 'tool', 2, NULL, false), (9603, 1, 1, now(), now(), NULL, 'any tool', encode(sha256(convert_to('any-9603', 'UTF8')), 'hex'), 'any-', 2, NULL, false), (9604, 1, 1, now(), now(), NULL, 'list only', encode(sha256(convert_to('list-9604', 'UTF8')), 'hex'), 'list', 2, NULL, false), (9605, 1, 1, now(), now(), NULL, 'agents', encode(sha256(convert_to('agent-9605', 'UTF8')), 'hex'), 'agen', 2, NULL, false)",
+    "INSERT INTO api_key_scopes (id, api_key_id, resource, action, allowed_parameters, created_at, updated_at) VALUES (1, 9602, 'ai', 'list_custom_tools', NULL, now(), now()), (2, 9602, 'ai', 'run_custom_tool', '{\"tool_id\": [\"301\", \"303\", \"x\"]}', now(), now()), (3, 9603, 'ai', 'list_custom_tools', NULL, now(), now()), (4, 9603, 'ai', 'run_custom_tool', '{}', now(), now()), (5, 9604, 'ai', 'list_custom_tools', NULL, now(), now()), (6, 9605, 'ai', 'update_agents', '{\"id\": [\"201\"]}', now(), now())",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, vision_enabled, default_llm_id) VALUES (201, 'Custom', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, FALSE, NULL), (202, 'Other', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, FALSE, NULL)"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201.json",
+      "params": {
+        "ai_agent": {
+          "description": "Scoped",
+          "rag_chunk_tokens": 100,
+          "rag_chunk_overlap_tokens": 5,
+          "rag_uploads": [
+            {
+              "id": 1
+            }
+          ]
+        }
+      },
+      "headers": {
+        "Api-Key": "agent-9605"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/202.json",
+      "params": {
+        "ai_agent": {
+          "description": "Scoped"
+        }
+      },
+      "headers": {
+        "Api-Key": "agent-9605"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201.json",
+      "params": {
+        "ai_agent": {
+          "description": "Global",
+          "rag_chunk_tokens": 100
+        }
+      },
+      "headers": {
+        "Api-Key": "global-9601"
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_tools (id, name, description, summary, parameters, script, created_by_id, enabled, created_at, updated_at, tool_name, is_image_generation_tool, secret_contracts) VALUES (301, 'Stock quote', 'Gets a quote', 'Quotes', '[{\"name\": \"symbol\", \"type\": \"string\", \"required\": true}]', 'x', 1, TRUE, now(), now(), 'stock_quote', FALSE, '[{\"alias\": \"old_key\"}, {\"alias\": \"new_key\"}]'), (302, 'Calculator', 'Adds', 'Adds', '[]', 'y', 1, TRUE, now(), now(), 'calculator', FALSE, '[]'), (303, 'Off', 'Off', 'Off', '[]', 'y', 1, FALSE, now(), now(), 'off_tool', FALSE, '[]')",
+    "INSERT INTO ai_secrets (id, name, secret, created_at, updated_at) VALUES (401, 'cred', 'x', now(), now())",
+    "INSERT INTO ai_tool_secret_bindings (id, ai_tool_id, alias, ai_secret_id, created_at, updated_at) VALUES (501, 301, 'old_key', 401, now(), now()), (502, 301, 'new_key', 401, now(), now())",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, vision_enabled, default_llm_id) VALUES (201, 'Parent', 'Old', 'Old prompt', '{10}', TRUE, now() - interval '1 day', now() - interval '1 day', '[]', '{-1}', TRUE, FALSE, NULL)",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_bot_enabled', 5, 't', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "force": "true",
+        "agent": {
+          "name": "Parent",
+          "description": "New",
+          "system_prompt": "New prompt",
+          "tools": [
+            [
+              "custom-stock_quote",
+              null,
+              false
+            ]
+          ]
+        },
+        "custom_tools": [
+          {
+            "tool_name": "stock_quote",
+            "name": "Stock quote",
+            "description": "Newer",
+            "summary": "s",
+            "script": "n",
+            "parameters": [],
+            "secret_contracts": [
+              {
+                "alias": "new_key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "force": true,
+        "agent": {
+          "name": "Parent",
+          "description": "New",
+          "system_prompt": "New prompt",
+          "subagents": [],
+          "allowed_group_ids": [
+            3
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "force": true,
+        "agent": {
+          "name": "Forum Helper",
+          "description": "Changed",
+          "system_prompt": "Changed"
+        }
+      }
+    }
+  ]
+}

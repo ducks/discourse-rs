@@ -3,9 +3,6 @@
 //! blocked while something still uses the model, optionally clearing the
 //! site's default model, or moving the model's agents to it
 //! (`reassign_agents`, each saved through AiAgent's validations).
-//!
-//! Refused: clearing the default while any AI feature is on, whose
-//! agents (`Configuration::Module`'s features) are not ported yet.
 
 use serde_json::{Value, json};
 use sqlx::PgConnection;
@@ -28,40 +25,6 @@ pub struct Cx<'a> {
     pub i18n: &'a I18n,
     pub config: &'a crate::config::Config,
 }
-
-/// The settings that turn on one of `Configuration::Module.all`: with any of them on, an
-/// agent inheriting the site default may be in use.
-const FEATURE_SETTINGS: [&str; 16] = [
-    "ai_summarization_enabled",
-    "ai_discover_enabled",
-    "ai_ask_ai_enabled",
-    "ai_discord_search_enabled",
-    "inferred_concepts_enabled",
-    "ai_helper_enabled",
-    "ai_post_image_captions_enabled",
-    "ai_translation_enabled",
-    "ai_bot_enabled",
-    "ai_reviewable_action_suggestions_enabled",
-    "ai_spam_detection_enabled",
-    "ai_embeddings_enabled",
-    "ai_admin_dashboard_enabled",
-    "ai_sentiment_enabled",
-    "ai_sentiment_emotion_enabled",
-    "discourse_automation_enabled",
-];
-
-/// The features other plugins register (`DiscourseAi.register_feature`),
-/// by plugin: a disabled plugin's are filtered out of the registry.
-const EXTERNAL_FEATURES: [(&str, &str); 2] = [
-    (
-        "discourse-data-explorer",
-        "data_explorer_ai_queries_enabled",
-    ),
-    (
-        "discourse-workflows",
-        "discourse_workflows_ai_authoring_enabled",
-    ),
-];
 
 fn site_default(cx: &Cx<'_>, model: &LlmModel) -> Result<bool, AppError> {
     Ok(cx.settings.get(DEFAULT_SETTING)?.to_i() == model.id)
@@ -172,19 +135,17 @@ async fn site_default_in_use(
     if inheriting {
         return Ok(true);
     }
-    let external = EXTERNAL_FEATURES
-        .iter()
-        .filter(|(plugin, _)| cx.defs.plugin_enabled(plugin, cx.settings))
-        .map(|(_, setting)| *setting);
-    for setting in FEATURE_SETTINGS.into_iter().chain(external) {
-        if cx.defs.get(setting).is_some() && cx.settings.get(setting)?.truthy() {
-            return Err(Unsupported(
-                "clearing the default model while AI features are on (their agents)",
-            )
-            .into());
-        }
-    }
-    Ok(false)
+    // ... or inheriting it, whatever it is, behind a feature that is on.
+    let active =
+        super::agents::features::active_agent_ids(&mut *conn, cx.settings, cx.defs).await?;
+    Ok(sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM ai_agents WHERE external_bot = FALSE \
+         AND (default_llm_id IS NULL OR default_llm_id = $1) AND id = ANY($2))",
+    )
+    .bind(model.id)
+    .bind(active)
+    .fetch_one(&mut *conn)
+    .await?)
 }
 
 /// `ensure_site_default_can_be_cleared!`: not while a global setting

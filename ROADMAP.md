@@ -4526,20 +4526,26 @@ route table has been made, so this list may be short.
     goes last so nothing else waits on the choice.
     The rest is 202b2..202b8
 202b2. `feat/ai-agents-rest` M: what 202b left of the agents and tools
-    admin: AgentExporter and AgentImporter (export, import with its
-    conflicts, custom tools and MCP server names), create_user and bot
-    user provisioning (AiAgent#ensure_user!, create_user!, BotUser's
-    discourse-ai id namespace, AiAgent.ensure_users! when ai_bot_enabled
-    turns on: src/plugins/ai/mod.rs refuses it), AiToolsController
-    #runnable (API key scopes `ai: run_custom_tool`), dropping the RAG
-    params on delegated (scoped and user API key) agent updates, the
-    `files/remove` and `files/status` routes (no actions: 404), the
-    validators that need agents (AskAiFollowUpAgentValidator,
-    DiscordSearchAgentValidator, ImageCaptionAgentValidator,
-    ImageCaptionEnabledValidator), the AiImageCaptionAgent and
-    AiAskAiExternalSource problem checks past their features being off,
-    and LlmDeletion's site_default_in_use? with the enabled features'
-    agents (Configuration::Module.all, Feature#enabled?)
+    admin: AgentExporter and AgentImporter (src/plugins/ai/agents/
+    transfer.rs: conflicts, custom tools, subagents by name),
+    create_user and bot user provisioning (AiAgent#ensure_user!,
+    create_user!, AiAgent.ensure_users! when discourse_ai_enabled or
+    ai_bot_enabled turns on, src/bot_user.rs' ids by namespace),
+    AiBot::UserFlair's after_commit half (the automatic
+    discourse_ai_users group, src/plugins/ai/user_flair.rs; sync_all! is
+    a fixture's), AiToolsController#runnable, the `ai` API key scopes
+    (vendor/discourse/config/api_key_scopes.json, recorded with
+    discourse_ai_enabled on) with required_params_for_all_users, granular
+    scopes on plugin routes (PermalinkConstraint), dropping the RAG
+    params on delegated agent updates, the agent and image caption
+    setting validators, the AiImageCaptionAgent problem check, and
+    LlmDeletion's site_default_in_use? with the enabled features' agents
+    (Configuration::Module.all, Feature#enabled?). Refused: importing an
+    agent with MCP servers that exist (202f), #run (202b8).
+    AiAskAiExternalSource finds no problem until Ask AI, which counts its
+    searches, is ported. Measured: parity/writes/ai_agents,
+    parity/writes/ai_tools, parity/writes/ai_llms (destroy_default_*),
+    parity/writes/scheduled (run_problem_check_ai_image_caption_*)
 202b3. `feat/ai-external-bots` M: external bot agents:
     AiBot::ExternalBotConnection (connect an existing bot, a new one
     through User::CreateBot, disconnect with its revocations),

@@ -518,6 +518,7 @@ pub async fn create(
         &NewUser {
             id: None,
             approved_by_id: None,
+            approval_recorded: true,
             username: s.username,
             name,
             email: &email,
@@ -649,6 +650,9 @@ pub struct NewUser<'a> {
     pub approved: bool,
     /// `approved_by_id` when approved; the system user without one.
     pub approved_by_id: Option<i32>,
+    /// Whether an approval says who and when (set_approved_fields!), unlike
+    /// a bare `approved: true`.
+    pub approval_recorded: bool,
     pub admin: bool,
     pub moderator: bool,
     pub staged: bool,
@@ -679,7 +683,7 @@ pub async fn insert_user(
     let user_id: i32 = sqlx::query_scalar(
         "INSERT INTO users (id, username, username_lower, name, active, approved, approved_by_id, approved_at, \
                             moderator, staged, trust_level, ip_address, registration_ip_address, locale, admin, interactive_bot, created_at, updated_at) \
-         VALUES (COALESCE($12, nextval('users_id_seq')::int), $1, $2, $3, $4, $5, CASE WHEN $5 THEN COALESCE($13, -1) END, CASE WHEN $5 THEN clock_timestamp() END, \
+         VALUES (COALESCE($12, nextval('users_id_seq')::int), $1, $2, $3, $4, $5, CASE WHEN $5 AND $15 THEN COALESCE($13, -1) END, CASE WHEN $5 AND $15 THEN clock_timestamp() END, \
                  $6, $10, $7, $8::inet, $8::inet, $9, $11, $14, clock_timestamp(), clock_timestamp()) \
          RETURNING id",
     )
@@ -697,6 +701,7 @@ pub async fn insert_user(
     .bind(u.id)
     .bind(u.approved_by_id)
     .bind(u.interactive_bot)
+    .bind(u.approval_recorded)
     .fetch_one(&mut *conn)
     .await?;
     sqlx::query(

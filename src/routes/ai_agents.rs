@@ -2,18 +2,18 @@
 //! (plugins/discourse-ai/app/controllers/discourse_ai/admin/
 //! ai_agents_controller.rb) at /admin/plugins/discourse-ai/ai-agents: the
 //! list with the form's metadata (the tools, models and settings), an
-//! agent, create, update and destroy.
+//! agent, create, update, destroy, its bot user, export and import.
 //!
 //! Refused, each with its ROADMAP item: external bots (external, the API
 //! key, instructions, bot candidates, and creating, updating or deleting
-//! one: 202b3), create_user and provisioning bot users while the AI bot is
-//! on (202b2), export and import (202b2), stream_reply (the bot, 202b5),
-//! MCP server assignments (202f) and RAG sources (202e).
+//! one: 202b3), stream_reply (the bot, 202b5), MCP server
+//! assignments (202f) and RAG sources (202e). `files/remove` and
+//! `files/status` are routes to actions Rails does not have: 404.
 
 use axum::Json;
 use axum::body::Bytes;
 use axum::extract::{Path, State};
-use axum::http::{HeaderMap, Method, StatusCode, Uri};
+use axum::http::{HeaderMap, Method, StatusCode, Uri, header};
 use axum::response::{IntoResponse, Response};
 use serde_json::{Map, Value, json};
 
@@ -21,6 +21,7 @@ use super::ai_llms::{gate, load_settings, unprocessable, urls, write_params};
 use super::ai_tools::llms_for_serialization;
 use crate::plugins::ai::agents::ai_agent::{self, AiAgent, Nils, ParamsError, Permitted, Raw};
 use crate::plugins::ai::agents::ai_tool::AiTool;
+use crate::plugins::ai::agents::transfer::{self, ImportError};
 use crate::plugins::ai::agents::{catalog, features, rag, staff_log};
 use crate::session::current::AuthGuardian;
 use crate::site_settings::SiteSettings;
@@ -509,6 +510,32 @@ async fn log_creation(
     .await
 }
 
+/// `log_ai_agent_update`
+async fn log_update(
+    conn: &mut sqlx::PgConnection,
+    i18n: &crate::i18n::I18n,
+    actor: i32,
+    before: &AiAgent,
+    agent: &AiAgent,
+) -> Result<(), AppError> {
+    let mut details = vec![("agent_id", agent.id.to_string())];
+    if let Some(tools) = agent.tools.as_array().filter(|a| !a.is_empty()) {
+        details.push(("tools_count", tools.len().to_string()));
+    }
+    staff_log::log_update(
+        conn,
+        i18n,
+        actor,
+        "agent",
+        details,
+        &logger_fields(before),
+        &logger_fields(agent),
+        &json_fields(before, agent),
+        &agent.name,
+    )
+    .await
+}
+
 /// `log_ai_spam_model_update`: spam detection's model, moved with its
 /// agent's default.
 async fn log_spam_model_update(
@@ -600,7 +627,58 @@ fn refuse_unported(payload: &Value, permitted: &Permitted) -> Result<(), AppErro
     Ok(())
 }
 
-/// Validates and saves an agent inside the caller's transaction; the
+/// Whether a scoped API key or a user API key makes the request, which
+/// may not change an agent's RAG attachments or have them indexed again.
+async fn delegated(conn: &mut sqlx::PgConnection, headers: &HeaderMap) -> Result<bool, AppError> {
+    use crate::session::{api_key, user_api_key};
+    if headers.contains_key(api_key::HEADER_API_KEY) {
+        return Ok(!api_key::full_access(conn, headers).await?);
+    }
+    Ok(headers.contains_key(user_api_key::HEADER_USER_API_KEY))
+}
+
+/// `ensure_ai_agent_user`
+async fn ensure_agent_user(
+    state: &AppState,
+    conn: &mut sqlx::PgConnection,
+    settings: &SiteSettings,
+    agent: &mut AiAgent,
+) -> Result<(), AppError> {
+    if agent.needs_user(settings)? {
+        ai_agent::ensure_user(conn, &bot_user_context(state, settings), agent).await?;
+    }
+    Ok(())
+}
+
+/// Once a bot user made for the agent is committed: the AI users' flair.
+async fn flair_new_user(
+    state: &AppState,
+    settings: &SiteSettings,
+    before: Option<&AiAgent>,
+    agent: &AiAgent,
+) -> Result<(), AppError> {
+    let old = before.and_then(|b| b.user_id);
+    let made: Vec<i32> = agent
+        .user_id
+        .into_iter()
+        .filter(|id| old != Some(*id))
+        .collect();
+    crate::plugins::ai::user_flair::add_agent_users(state, settings, &made).await
+}
+
+fn bot_user_context<'a>(
+    state: &'a AppState,
+    settings: &'a SiteSettings,
+) -> ai_agent::BotUserContext<'a> {
+    ai_agent::BotUserContext {
+        settings,
+        defs: &state.site_setting_defs,
+        i18n: &state.i18n,
+        config: &state.config,
+    }
+}
+
+/// Validates and saves an agent (with its bot user) inside the caller's transaction; the
 /// messages when invalid.
 async fn validate_and_save(
     state: &AppState,
@@ -628,24 +706,8 @@ async fn validate_and_save(
             Unsupported("nil for an agent column that may not be null (Rails raises)").into(),
         );
     }
-    if agent.needs_user(settings)? {
-        let has_user = match agent.user_id {
-            Some(id) => {
-                sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM users WHERE id = $1)")
-                    .bind(id)
-                    .fetch_one(&mut *conn)
-                    .await?
-            }
-            None => false,
-        };
-        if !has_user {
-            return Err(Unsupported(
-                "giving an agent its bot user while the AI bot is on (ROADMAP 202b2)",
-            )
-            .into());
-        }
-    }
     ai_agent::save(conn, settings, agent, before).await?;
+    ensure_agent_user(state, conn, settings, agent).await?;
     Ok(None)
 }
 
@@ -671,10 +733,13 @@ pub async fn create(
     let Some(payload) = ai_agent::payload(&p).cloned() else {
         return Ok(params_error(&state, ParamsError::Missing));
     };
-    let permitted = match ai_agent::permit(&payload)? {
+    let mut permitted = match ai_agent::permit(&payload)? {
         Ok(p) => p,
         Err(e) => return Ok(params_error(&state, e)),
     };
+    if delegated(&mut tx, &headers).await? {
+        permitted.drop_rag();
+    }
     refuse_unported(&payload, &permitted)?;
     rag::link_target_and_uploads(&mut tx, &settings, &permitted.rag_upload_ids).await?;
     let mut agent = AiAgent::new();
@@ -690,6 +755,7 @@ pub async fn create(
         return Ok(unprocessable(errors));
     }
     tx.commit().await?;
+    flair_new_user(&state, &settings, None, &agent).await?;
     let mut conn = state.pool.acquire().await?;
     log_creation(&mut conn, actor, &agent).await?;
     agent_response(&state, &mut conn, &settings, &agent, StatusCode::CREATED).await
@@ -726,10 +792,13 @@ pub async fn update(
     let Some(payload) = ai_agent::payload(&p).cloned() else {
         return Ok(params_error(&state, ParamsError::Missing));
     };
-    let permitted = match ai_agent::permit(&payload)? {
+    let mut permitted = match ai_agent::permit(&payload)? {
         Ok(p) => p,
         Err(e) => return Ok(params_error(&state, e)),
     };
+    if delegated(&mut tx, &headers).await? {
+        permitted.drop_rag();
+    }
     refuse_unported(&payload, &permitted)?;
     refuse_mcp(&mut tx, before.id).await?;
     let spam_before: Option<(i64, Option<i64>)> = if permitted.attrs.contains_key("default_llm_id")
@@ -766,26 +835,9 @@ pub async fn update(
         rag::update_target_uploads(&mut tx, &settings, &permitted.rag_upload_ids).await?;
     }
     tx.commit().await?;
+    flair_new_user(&state, &settings, Some(&before), &agent).await?;
     let mut conn = state.pool.acquire().await?;
-    let mut details = vec![("agent_id", agent.id.to_string())];
-    if agent.tools.as_array().is_some_and(|a| !a.is_empty()) {
-        details.push((
-            "tools_count",
-            agent.tools.as_array().map_or(0, Vec::len).to_string(),
-        ));
-    }
-    staff_log::log_update(
-        &mut conn,
-        &state.i18n,
-        actor,
-        "agent",
-        details,
-        &logger_fields(&before),
-        &logger_fields(&agent),
-        &json_fields(&before, &agent),
-        &agent.name,
-    )
-    .await?;
+    log_update(&mut conn, &state.i18n, actor, &before, &agent).await?;
     log_spam_model_update(&mut conn, &state.i18n, actor, agent.id, spam_before).await?;
     agent_response(&state, &mut conn, &settings, &agent, StatusCode::OK).await
 }
@@ -857,28 +909,145 @@ pub async fn external(
     later(&state, &guardian, "external bot agents (ROADMAP 202b3)").await
 }
 
+/// POST .../ai-agents/:id/create-user: the agent's bot user.
 pub async fn create_user(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
+    Path(id): Path<String>,
+    method: Method,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
 ) -> Result<Response, AppError> {
-    later(
-        &state,
-        &guardian,
-        "creating an agent's bot user (ROADMAP 202b2)",
-    )
-    .await
+    if let Err(r) = write_params(&state, &method, &headers, &uri, &body) {
+        return Ok(*r);
+    }
+    let mut tx = state.pool.begin().await?;
+    let settings = load_settings(&state, &mut tx).await?;
+    if let Some(r) = gate(&state, &guardian, &settings)? {
+        return Ok(r);
+    }
+    let Some(mut agent) = find(&mut tx, &id).await? else {
+        return Ok(super::topics::not_found_response(&state));
+    };
+    let before = agent.clone();
+    if agent.external_bot || !agent.supports_bot_user() {
+        return Ok(super::search::invalid_access(&state));
+    }
+    let cx = bot_user_context(&state, &settings);
+    ai_agent::create_user_once(&mut tx, &cx, &mut agent).await?;
+    tx.commit().await?;
+    flair_new_user(&state, &settings, Some(&before), &agent).await?;
+    let mut conn = state.pool.acquire().await?;
+    let ids: Vec<i32> = agent.user_id.into_iter().collect();
+    let user = crate::plugins::policy::basic_users(&mut conn, &urls(&state, &settings), &ids)
+        .await?
+        .pop();
+    Ok(Json(json!({ "user": user })).into_response())
 }
 
-pub async fn export_import(
+/// GET .../ai-agents/:id/export(.json): the agent as a file.
+pub async fn export(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
+    Path(id): Path<String>,
 ) -> Result<Response, AppError> {
-    later(
-        &state,
-        &guardian,
-        "exporting and importing agents (ROADMAP 202b2)",
+    let mut conn = state.pool.acquire().await?;
+    let settings = load_settings(&state, &mut conn).await?;
+    if let Some(r) = gate(&state, &guardian, &settings)? {
+        return Ok(r);
+    }
+    let Some(agent) = find(&mut conn, &id).await? else {
+        return Ok(super::topics::not_found_response(&state));
+    };
+    if agent.external_bot {
+        return Ok(super::search::invalid_access(&state));
+    }
+    let data = transfer::export(&mut conn, &settings, &agent).await?;
+    let name = crate::backup_restore::creator::parameterize(&agent.name);
+    Ok((
+        [
+            (
+                header::CONTENT_TYPE,
+                "application/json; charset=utf-8".to_string(),
+            ),
+            (
+                header::CONTENT_DISPOSITION,
+                format!("attachment; filename=\"{name}.json\""),
+            ),
+        ],
+        serde_json::to_string_pretty(&data).map_err(std::io::Error::other)?,
     )
-    .await
+        .into_response())
+}
+
+/// POST .../ai-agents/import(.json): an agent from an export with its
+/// custom tools, created, or with `force` written over the one with its
+/// name.
+pub async fn import(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    method: Method,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    let p = match write_params(&state, &method, &headers, &uri, &body) {
+        Ok(p) => p,
+        Err(r) => return Ok(*r),
+    };
+    let mut tx = state.pool.begin().await?;
+    let settings = load_settings(&state, &mut tx).await?;
+    if let Some(r) = gate(&state, &guardian, &settings)? {
+        return Ok(r);
+    }
+    let actor = actor_of(&guardian)?;
+    let stopped = |e: ImportError| {
+        let body = match e {
+            ImportError::Conflicts(message, conflicts) => {
+                json!({ "errors": [message], "conflicts": conflicts })
+            }
+            ImportError::Failed(message) => {
+                json!({ "errors": [format!("Import failed: {message}")] })
+            }
+        };
+        (StatusCode::UNPROCESSABLE_ENTITY, Json(body)).into_response()
+    };
+    let data = match transfer::payload(&p) {
+        Ok(data) => data,
+        Err(e) => return Ok(stopped(e)),
+    };
+    let force = p
+        .get("force")
+        .and_then(crate::plugins::ai::llm_model::cast_boolean)
+        == Some(true);
+    let name = data["agent"]
+        .get("name")
+        .and_then(crate::plugins::ai::llm_model::cast_string);
+    let before = match name.filter(|_| force) {
+        Some(name) => transfer::find_agent(&mut tx, &name).await?,
+        None => None,
+    };
+    let cx = bot_user_context(&state, &settings);
+    let mut agent = match transfer::import(&mut tx, &cx, &data, force).await? {
+        Ok(agent) => agent,
+        Err(e) => return Ok(stopped(e)),
+    };
+    ensure_agent_user(&state, &mut tx, &settings, &mut agent).await?;
+    tx.commit().await?;
+    flair_new_user(&state, &settings, before.as_ref(), &agent).await?;
+    let mut conn = state.pool.acquire().await?;
+    let status = match &before {
+        Some(before) => {
+            log_update(&mut conn, &state.i18n, actor, before, &agent).await?;
+            StatusCode::OK
+        }
+        None => {
+            log_creation(&mut conn, actor, &agent).await?;
+            StatusCode::CREATED
+        }
+    };
+    agent_response(&state, &mut conn, &settings, &agent, status).await
 }
 
 pub async fn stream_reply(
@@ -907,7 +1076,7 @@ pub(crate) fn routes(mut router: axum::Router<AppState>) -> axum::Router<AppStat
             .route(&format!("{BASE}/external/new{suffix}"), get(new))
             .route(&format!("{BASE}/bot-candidates{suffix}"), get(external))
             .route(&format!("{BASE}/stream-reply{suffix}"), post(stream_reply))
-            .route(&format!("{BASE}/import{suffix}"), post(export_import))
+            .route(&format!("{BASE}/import{suffix}"), post(import))
             .route(&format!("{BASE}/{{id}}/edit{suffix}"), get(edit))
             .route(&format!("{BASE}/{{id}}/external{suffix}"), get(external))
             .route(&format!("{BASE}/{{id}}/api-key{suffix}"), post(external))
@@ -919,7 +1088,7 @@ pub(crate) fn routes(mut router: axum::Router<AppState>) -> axum::Router<AppStat
                 &format!("{BASE}/{{id}}/create-user{suffix}"),
                 post(create_user),
             )
-            .route(&format!("{BASE}/{{id}}/export{suffix}"), get(export_import));
+            .route(&format!("{BASE}/{{id}}/export{suffix}"), get(export));
     }
     router.route(
         &format!("{BASE}/{{id}}"),

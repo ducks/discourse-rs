@@ -1,0 +1,376 @@
+{
+  "name": "agent_setting_validators",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_ask_ai_follow_up_agent.json",
+      "params": {
+        "ai_ask_ai_follow_up_agent": "999"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_ask_ai_follow_up_agent.json",
+      "params": {
+        "ai_ask_ai_follow_up_agent": "-11"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_ask_ai_follow_up_agent.json",
+      "params": {
+        "ai_ask_ai_follow_up_agent": "201"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_ask_ai_follow_up_agent.json",
+      "params": {
+        "ai_ask_ai_follow_up_agent": "202"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_ask_ai_follow_up_agent.json",
+      "params": {
+        "ai_ask_ai_follow_up_agent": "203"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_post_image_captions_enabled.json",
+      "params": {
+        "ai_post_image_captions_enabled": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_image_caption_agent.json",
+      "params": {
+        "ai_image_caption_agent": "999"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_image_caption_agent.json",
+      "params": {
+        "ai_image_caption_agent": "204"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_image_caption_agent.json",
+      "params": {
+        "ai_image_caption_agent": "202"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_image_caption_agent.json",
+      "params": {
+        "ai_image_caption_agent": "203"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_post_image_captions_enabled.json",
+      "params": {
+        "ai_post_image_captions_enabled": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_discord_search_mode.json",
+      "params": {
+        "ai_discord_search_mode": "agent"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_discord_search_enabled.json",
+      "params": {
+        "ai_discord_search_enabled": "true"
+      }
+    }
+  ],
+  "started_at": "2026-12-25T20:29:15.166211",
+  "transaction_started_at": "2026-12-25T20:29:13.100732",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "ai_ask_ai_follow_up_agent: Select an existing agent for Ask AI follow-ups."
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "ai_ask_ai_follow_up_agent: The Ask AI follow-up agent must be enabled."
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "ai_ask_ai_follow_up_agent: The Ask AI follow-up agent must allow personal messages."
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "ai_ask_ai_follow_up_agent: The Ask AI follow-up agent must allow at least one group."
+        ]
+      }
+    },
+    {
+      "status": 204,
+      "body": ""
+    },
+    {
+      "status": 204,
+      "body": ""
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "ai_image_caption_agent: Select an existing agent for AI image captions."
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "ai_image_caption_agent: The AI image caption agent must have image uploads enabled."
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "ai_image_caption_agent: The AI image caption agent must use a vision-capable LLM."
+        ]
+      }
+    },
+    {
+      "status": 204,
+      "body": ""
+    },
+    {
+      "status": 204,
+      "body": ""
+    },
+    {
+      "status": 204,
+      "body": ""
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "ai_discord_search_enabled: The Discord search agent must have an associated user before Discord agent mode can be enabled."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "site_settings": {
+      "inserted": [
+        {
+          "id": 40,
+          "name": "ai_ask_ai_follow_up_agent",
+          "value": "203",
+          "data_type": 7,
+          "created_at": "2026-12-25T20:29:15.249015",
+          "updated_at": "2026-12-25T20:29:15.249015"
+        },
+        {
+          "id": 41,
+          "name": "ai_post_image_captions_enabled",
+          "value": "t",
+          "data_type": 5,
+          "created_at": "2026-12-25T20:29:15.293955",
+          "updated_at": "2026-12-25T20:29:15.293955"
+        },
+        {
+          "id": 42,
+          "name": "ai_image_caption_agent",
+          "value": "203",
+          "data_type": 7,
+          "created_at": "2026-12-25T20:29:15.345917",
+          "updated_at": "2026-12-25T20:29:15.345917"
+        },
+        {
+          "id": 43,
+          "name": "ai_discord_search_mode",
+          "value": "agent",
+          "data_type": 7,
+          "created_at": "2026-12-25T20:29:15.369688",
+          "updated_at": "2026-12-25T20:29:15.369688"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "xEcyHabs3GBn7x0MLQ7We5S02Fw=",
+            "created_at": "2026-12-25T20:29:14.117587",
+            "rotated_at": "2026-12-25T20:29:14.114155",
+            "updated_at": "2026-12-25T20:29:14.117587",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "xEcyHabs3GBn7x0MLQ7We5S02Fw=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-25T20:29:15.178772",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "xEcyHabs3GBn7x0MLQ7We5S02Fw=",
+            "created_at": "2026-12-25T20:29:14.117587",
+            "rotated_at": "2026-12-25T20:29:14.114155",
+            "updated_at": "2026-12-25T20:29:14.117587",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "xEcyHabs3GBn7x0MLQ7We5S02Fw=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 66,
+          "email": null,
+          "action": 3,
+          "context": null,
+          "details": null,
+          "post_id": null,
+          "subject": "ai_ask_ai_follow_up_agent",
+          "topic_id": null,
+          "new_value": "203",
+          "admin_only": true,
+          "created_at": "2026-12-25T20:29:15.255208",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-25T20:29:15.255208",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": "-1",
+          "target_user_id": null
+        },
+        {
+          "id": 67,
+          "email": null,
+          "action": 3,
+          "context": null,
+          "details": null,
+          "post_id": null,
+          "subject": "ai_post_image_captions_enabled",
+          "topic_id": null,
+          "new_value": "true",
+          "admin_only": true,
+          "created_at": "2026-12-25T20:29:15.295428",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-25T20:29:15.295428",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": "false",
+          "target_user_id": null
+        },
+        {
+          "id": 68,
+          "email": null,
+          "action": 3,
+          "context": null,
+          "details": null,
+          "post_id": null,
+          "subject": "ai_image_caption_agent",
+          "topic_id": null,
+          "new_value": "203",
+          "admin_only": true,
+          "created_at": "2026-12-25T20:29:15.347242",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-25T20:29:15.347242",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": "-26",
+          "target_user_id": null
+        },
+        {
+          "id": 69,
+          "email": null,
+          "action": 3,
+          "context": null,
+          "details": null,
+          "post_id": null,
+          "subject": "ai_discord_search_mode",
+          "topic_id": null,
+          "new_value": "agent",
+          "admin_only": true,
+          "created_at": "2026-12-25T20:29:15.371019",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-25T20:29:15.371019",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": "search",
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "site_settings": 40,
+    "user_histories": 66
+  },
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (101, 'Text', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, now(), now()), (102, 'Sees', 'gpt', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 200000, 'https://api.openai.com/v1/chat/completions', 'sk', '{}', TRUE, now(), now())",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, vision_enabled, default_llm_id) VALUES (201, 'Off', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', FALSE, FALSE, NULL), (202, 'No groups', 'd', 'p', '{}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, 101), (203, 'Sees', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, 102), (204, 'Blind', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, FALSE, 102)"
+  ],
+  "recorded_from": {
+    "case": "ba47ad551548d6c141cb762c551f07bc9633c18d5165e66520b3b6235eb44a65",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

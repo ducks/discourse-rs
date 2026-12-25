@@ -1,0 +1,84 @@
+{
+  "name": "run_problem_check_ai_image_caption_text_model",
+  "user": null,
+  "requests": [],
+  "started_at": "2026-12-25T20:33:36.465309",
+  "transaction_started_at": "2026-12-25T20:33:35.692523",
+  "responses": [],
+  "changes": {
+    "admin_notices": {
+      "inserted": [
+        {
+          "id": 4,
+          "details": {
+            "url": "/admin/plugins/discourse-ai/ai-agents/202/edit",
+            "reason": "llm_vision_disabled",
+            "target": "__NULL__",
+            "agent_id": 202,
+            "base_path": ""
+          },
+          "subject": 0,
+          "priority": 1,
+          "created_at": "2026-12-25T20:33:36.475861",
+          "identifier": "ai_image_caption_agent",
+          "updated_at": "2026-12-25T20:33:36.475861"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "problem_check_trackers": {
+      "inserted": [
+        {
+          "id": 72,
+          "blips": 1,
+          "target": "__NULL__",
+          "details": {
+            "url": "/admin/plugins/discourse-ai/ai-agents/202/edit",
+            "reason": "llm_vision_disabled",
+            "agent_id": 202,
+            "base_path": ""
+          },
+          "identifier": "ai_image_caption_agent",
+          "ignored_at": null,
+          "last_run_at": "2026-12-25T20:33:36.472975",
+          "next_run_at": null,
+          "last_problem_at": "2026-12-25T20:33:36.472975",
+          "last_success_at": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "admin_notices": 4,
+    "problem_check_trackers": 72
+  },
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "DELETE FROM problem_check_trackers",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (101, 'Text', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, now(), now()), (102, 'Sees', 'gpt', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 200000, 'https://api.openai.com/v1/chat/completions', 'sk', '{}', TRUE, now(), now())",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, vision_enabled, default_llm_id) VALUES (202, 'Text model', 'd', 'p', '{}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, 101), (203, 'Sees', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, 102), (204, 'Blind', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, FALSE, 102)",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_post_image_captions_enabled', 5, 't', now(), now()), ('ai_image_caption_agent', 7, '202', now(), now())"
+  ],
+  "enqueue": [
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "ai_image_caption_agent",
+        "target": "__NULL__",
+        "retry_count": 2
+      }
+    ]
+  ],
+  "jobs_from_jobs": [],
+  "recorded_from": {
+    "case": "fb21685cb79d37f338544ed908308baeff02500b1871d7aa7b10a8ed5f99d09c",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/api/keys/scopes.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/api/keys.json",
+      "params": {
+        "key": {
+          "description": "all",
+          "scope_mode": "granular",
+          "scopes": [
+            {
+              "scope_id": "ai:run_custom_tool"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/api/keys.json",
+      "params": {
+        "key": {
+          "description": "all",
+          "scope_mode": "granular",
+          "scopes": [
+            {
+              "scope_id": "ai:run_custom_tool",
+              "tool_id": "301"
+            },
+            {
+              "scope_id": "private_messages:list"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/api/keys.json",
+      "params": {
+        "key": {
+          "description": "one user",
+          "username": "admin",
+          "scope_mode": "granular",
+          "scopes": [
+            {
+              "scope_id": "ai:run_custom_tool"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

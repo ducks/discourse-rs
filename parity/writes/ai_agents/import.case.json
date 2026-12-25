@@ -1,0 +1,145 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_tools (id, name, description, summary, parameters, script, created_by_id, enabled, created_at, updated_at, tool_name, is_image_generation_tool, secret_contracts) VALUES (301, 'Stock quote', 'Gets a quote', 'Quotes', '[{\"name\": \"symbol\", \"type\": \"string\", \"required\": true}]', 'x', 1, TRUE, now(), now(), 'stock_quote', FALSE, '[{\"alias\": \"old_key\"}, {\"alias\": \"new_key\"}]'), (302, 'Calculator', 'Adds', 'Adds', '[]', 'y', 1, TRUE, now(), now(), 'calculator', FALSE, '[]'), (303, 'Off', 'Off', 'Off', '[]', 'y', 1, FALSE, now(), now(), 'off_tool', FALSE, '[]')"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "meta": {
+          "version": "1.0"
+        },
+        "agent": {
+          "name": "Imported",
+          "description": "d",
+          "system_prompt": "p",
+          "allowed_group_ids": [
+            10,
+            "11",
+            "x"
+          ],
+          "temperature": 0.5,
+          "top_p": null,
+          "thinking_effort": "low",
+          "tools": [
+            "Search",
+            [
+              "Read",
+              {
+                "read_private": true
+              },
+              true
+            ],
+            [
+              "custom-fresh",
+              null,
+              false
+            ],
+            [
+              "custom-calculator",
+              {},
+              true
+            ]
+          ],
+          "examples": [
+            [
+              "hi",
+              "hello"
+            ]
+          ],
+          "response_format": [
+            {
+              "key": "a",
+              "type": "string"
+            }
+          ],
+          "subagents": [
+            "Artist",
+            "Forum Helper",
+            "Artist"
+          ],
+          "mcp_servers": []
+        },
+        "custom_tools": [
+          {
+            "identifier": "fresh",
+            "name": "Fresh",
+            "description": "New tool",
+            "parameters": [],
+            "script": "z",
+            "summary": "s"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "persona": {
+          "name": "Old format",
+          "description": "d",
+          "system_prompt": "p"
+        },
+        "force": "true"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "other": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "agent": {
+          "name": "No text"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "agent": {
+          "name": "Lost tool",
+          "description": "d",
+          "system_prompt": "p",
+          "tools": [
+            [
+              "custom-gone",
+              null,
+              false
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "agent": {
+          "name": "Bad tool",
+          "description": "d",
+          "system_prompt": "p"
+        },
+        "custom_tools": [
+          {
+            "tool_name": "bad tool",
+            "name": "",
+            "parameters": []
+          }
+        ]
+      }
+    }
+  ]
+}

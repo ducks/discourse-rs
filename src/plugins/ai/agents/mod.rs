@@ -9,3 +9,4 @@ pub mod errors;
 pub mod features;
 pub mod rag;
 pub mod staff_log;
+pub mod transfer;

@@ -1,0 +1,16 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_bot_enabled.json",
+      "params": {
+        "ai_bot_enabled": "true"
+      }
+    }
+  ]
+}

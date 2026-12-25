@@ -1,0 +1,20 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-tools/runnable.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools/301/run.json",
+      "params": {
+        "arguments": {}
+      }
+    }
+  ]
+}

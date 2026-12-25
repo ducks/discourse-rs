@@ -1091,6 +1091,9 @@ impl NewKey {
     pub(crate) fn errors(&self, state: &AppState) -> Vec<String> {
         let mut errors =
             validation_errors(state, self.description.as_deref(), self.mode, &self.scopes);
+        if self.user_id.is_none() {
+            errors.extend(all_users_scope_errors(state, &self.scopes));
+        }
         errors.extend(expiry_error(state, self.expires_at));
         if let Some(acl) = &self.acl {
             errors.extend(allowed_ips_error(state, acl));
@@ -1473,6 +1476,43 @@ pub(crate) fn build_scopes(
         scopes.push((resource.to_string(), action.to_string(), allowed));
     }
     Ok(Ok(scopes))
+}
+
+/// `all_users_scopes_restricted`: a key for all users must restrict the
+/// parameters its scopes say it must.
+fn all_users_scope_errors(state: &AppState, scopes: &[Scope]) -> Vec<String> {
+    let mut errors = Vec::new();
+    for (resource, action, allowed) in scopes {
+        let required = api_key_scopes::mapping(resource, action)
+            .and_then(|m| m.required_params_for_all_users.as_ref());
+        let missing: Vec<&str> = required
+            .into_iter()
+            .flatten()
+            .filter(|param| {
+                let values = allowed.as_ref().and_then(|a| a.get(param.as_str()));
+                !values.and_then(Value::as_array).is_some_and(|v| {
+                    v.iter()
+                        .any(|v| v.as_str().is_some_and(|s| !crate::ruby::is_blank(s)))
+                })
+            })
+            .map(String::as_str)
+            .collect();
+        if !missing.is_empty() {
+            errors.push(
+                state
+                    .i18n
+                    .t_with(
+                        "activerecord.errors.models.api_key.base.all_users_scope_requires_parameters",
+                        &[
+                            ("scope_name", &format!("{resource}:{action}")),
+                            ("parameters", &missing.join(", ")),
+                        ],
+                    )
+                    .unwrap_or_default(),
+            );
+        }
+    }
+    errors
 }
 
 /// `ApiKey#valid?`: the description's length, then the scope mode's

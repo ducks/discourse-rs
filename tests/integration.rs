@@ -14,6 +14,7 @@ mod admin_config_pages;
 mod admin_customize_pages;
 mod admin_mcp_clients;
 mod admin_pages;
+mod ai_agents;
 mod ai_aws_credentials;
 mod ai_completions;
 mod anonymous_cache;
