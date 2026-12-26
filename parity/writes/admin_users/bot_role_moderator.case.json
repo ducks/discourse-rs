@@ -1,0 +1,59 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "name": "Role bot",
+          "username": "role_bot",
+          "trust_level": 1,
+          "interactive_bot": true
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/{{responses.0.body.user.id}}.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "week"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/{{responses.0.body.user.id}}.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "forever"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/{{responses.0.body.user.id}}.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/moderator.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/{{responses.0.body.user.id}}.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/moderator.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/logs/staff_action_logs.json?limit=3"
+    }
+  ]
+}

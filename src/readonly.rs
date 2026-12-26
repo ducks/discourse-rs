@@ -246,6 +246,7 @@ fn admin_only(route: &str) -> bool {
                 | "/admin/users/{user_id}/penalty_history.json"
                 | "/admin/users/{user_id}/grant_admin"
                 | "/admin/users/{user_id}/grant_admin.json"
+                | "/admin/users/{user_id}/bot_roles/{role}"
                 | "/admin/impersonate"
                 | "/admin/impersonate.json"
         )

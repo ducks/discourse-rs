@@ -1999,6 +1999,10 @@ pub fn router(state: &AppState) -> Router<AppState> {
                 .delete(impersonate::destroy),
         )
         .route(
+            "/admin/users/{user_id}/bot_roles/{role}",
+            put(admin::bot_roles::update).delete(admin::bot_roles::destroy),
+        )
+        .route(
             "/admin/users/{user_id}/grant_admin",
             put(admin::users::grant_admin),
         )
@@ -2873,6 +2877,10 @@ pub fn router(state: &AppState) -> Router<AppState> {
         )
         .route("/session/passkey/auth", post(session_passkey::login))
         .route("/session/passkey/auth.json", post(session_passkey::login))
+        .route(
+            "/u/confirm-bot-admin/{token}",
+            get(admin::bot_roles::confirm).post(admin::bot_roles::confirm),
+        )
         .route(
             "/u/confirm-admin/{token}",
             get(admin::users::confirm_admin).post(admin::users::confirm_admin),

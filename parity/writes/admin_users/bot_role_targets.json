@@ -1,0 +1,291 @@
+{
+  "name": "bot_role_targets",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/users/3/bot_roles/admin.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/3/bot_roles/admin.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/3/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/3/bot_roles/moderator.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-1/bot_roles/admin.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/-1/bot_roles/admin.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-1/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/-1/bot_roles/moderator.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-987654/bot_roles/admin.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/-987654/bot_roles/admin.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-987654/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/-987654/bot_roles/moderator.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/0/bot_roles/admin.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/0/bot_roles/admin.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/0/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/0/bot_roles/moderator.json"
+    }
+  ],
+  "started_at": "2026-12-26T00:18:19.966141",
+  "transaction_started_at": "2026-12-26T00:18:19.100267",
+  "responses": [
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "Acrly6VBYoXqWGp8JTTchQepjqE=",
+            "created_at": "2026-12-26T00:18:19.474743",
+            "rotated_at": "2026-12-26T00:18:19.474127",
+            "updated_at": "2026-12-26T00:18:19.474743",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "Acrly6VBYoXqWGp8JTTchQepjqE=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-26T00:18:19.974465",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "Acrly6VBYoXqWGp8JTTchQepjqE=",
+            "created_at": "2026-12-26T00:18:19.474743",
+            "rotated_at": "2026-12-26T00:18:19.474127",
+            "updated_at": "2026-12-26T00:18:19.474743",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "Acrly6VBYoXqWGp8JTTchQepjqE=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "7e749893bda918318315a2682fbd83eb285cba32603604edb602e45129075003",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

@@ -1,0 +1,1345 @@
+{
+  "name": "bot_role_expire",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/users/-9101.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/-9102.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9102/bot_roles/admin.json",
+      "params": {
+        "timeframe": "day"
+      }
+    }
+  ],
+  "started_at": "2026-12-26T00:55:43.388331",
+  "transaction_started_at": "2026-12-26T00:55:41.097089",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "id": -9101,
+        "username": "due_bot",
+        "name": null,
+        "avatar_template": "/letter_avatar_proxy/v4/letter/d/e68b1a/{size}.png",
+        "active": true,
+        "admin": true,
+        "moderator": true,
+        "last_seen_at": null,
+        "last_emailed_at": null,
+        "created_at": "2026-12-26T00:55:41.097Z",
+        "last_seen_age": null,
+        "last_emailed_age": null,
+        "created_at_age": 2.312995002,
+        "trust_level": 1,
+        "manual_locked_trust_level": null,
+        "title": null,
+        "time_read": 0,
+        "staged": false,
+        "can_be_deleted": false,
+        "silence_reason": null,
+        "interactive_bot": true,
+        "days_visited": 0,
+        "posts_read_count": 0,
+        "topics_entered": 0,
+        "post_count": 0,
+        "sources": [],
+        "can_send_activation_email": true,
+        "can_activate": false,
+        "can_deactivate": false,
+        "can_change_trust_level": true,
+        "ip_address": null,
+        "registration_ip_address": null,
+        "include_ip": true,
+        "bot_roles": {
+          "admin": {
+            "state": "managed",
+            "timeframe": "day",
+            "overdue": true,
+            "expires_at": "2026-12-26T00:54:41.097Z",
+            "granted_at": "2026-12-25T00:55:41.097Z",
+            "granted_by": {
+              "id": 1,
+              "username": "admin"
+            },
+            "key_audit": {
+              "count": 2,
+              "created_by_id": -9101,
+              "created_from": "2026-12-25T00:55:41.097089Z",
+              "created_through": "2026-12-26T00:55:43.421092Z"
+            },
+            "pending": null,
+            "can_grant": false,
+            "can_change": false,
+            "can_revoke": true
+          },
+          "moderator": {
+            "state": "managed",
+            "timeframe": "week",
+            "overdue": false,
+            "expires_at": "2027-01-01T00:55:41.097Z",
+            "granted_at": "2026-12-25T00:55:41.097Z",
+            "granted_by": {
+              "id": 1,
+              "username": "admin"
+            },
+            "pending": null,
+            "can_grant": false,
+            "can_change": true,
+            "can_revoke": true
+          }
+        },
+        "can_grant_admin": false,
+        "can_revoke_admin": false,
+        "can_grant_moderation": false,
+        "can_revoke_moderation": false,
+        "can_impersonate": true,
+        "like_count": 0,
+        "like_given_count": 0,
+        "topic_count": 0,
+        "post_edits_count": null,
+        "flags_given_count": 0,
+        "flags_received_count": 0,
+        "private_topics_count": 0,
+        "can_delete_all_posts": false,
+        "can_be_anonymized": false,
+        "can_be_merged": false,
+        "full_suspend_reason": null,
+        "full_silence_reason": null,
+        "penalty_counts": {
+          "silenced": 0,
+          "suspended": 0
+        },
+        "next_penalty": "2026-12-27T00:55:43.433Z",
+        "primary_group_id": null,
+        "badge_count": 0,
+        "warnings_received_count": 0,
+        "bounce_score": 0.0,
+        "reset_bounce_score_after": null,
+        "can_view_action_logs": true,
+        "can_disable_second_factor": true,
+        "can_delete_sso_record": false,
+        "api_key_count": 0,
+        "external_ids": {},
+        "similar_users_count": 0,
+        "latest_export": null,
+        "upcoming_changes_stats": [
+          {
+            "name": "ai_bot_enable_docked_composer",
+            "humanized_name": "AI bot enable docked composer",
+            "description": "Enable the docked chat-style composer for AI bot conversations instead of the standard floating composer.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "boards_enabled",
+            "humanized_name": "Boards enabled",
+            "description": "Organize topics, and lightweight standalone “floater” cards, into configurable, drag-and-drop kanban-style boards and columns, all with a purpose built management UI and per-board access control. Visit <a href='/boards'>/boards</a> to get started.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "chat_pinned_messages",
+            "humanized_name": "Chat pinned messages",
+            "description": "Enable pinned messages in chat channels.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "chat_thread_improvements",
+            "humanized_name": "Chat thread improvements",
+            "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "dashboard_improvements",
+            "humanized_name": "Dashboard improvements",
+            "description": "Enables the redesigned admin dashboard that lets you pin custom reports and includes improved site traffic, engagement, and other analytics tied to community success and value.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "discourse_rewind_enabled",
+            "humanized_name": "Discourse rewind enabled",
+            "description": "Enable Discourse Rewind for a fun end-of-year summary for members' activity in the community.",
+            "enabled": false,
+            "specific_groups": [
+              "logged_in_users"
+            ],
+            "reason": "not_in_specific_groups"
+          },
+          {
+            "name": "documentation_index_editor",
+            "humanized_name": "Documentation index editor",
+            "description": "Enable the visual index editor for documentation categories. Allows building sidebar indexes directly instead of using a topic.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "documentation_simple_mode",
+            "humanized_name": "Documentation simple mode",
+            "description": "Enable simple mode for documentation categories. Simplifies topic lists and collapses comments behind a toggle on topic pages.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_ai_combined_search",
+            "humanized_name": "Enable AI combined search",
+            "description": "Pressing enter in the header search answers with AI and shows keyword results together as tabs, opening on the one the search most likely wants. Follow-up questions continue on a full page.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_category_hashtag_cards",
+            "humanized_name": "Enable category hashtag cards",
+            "description": "Shows a floating category card when a category hashtag is hovered if the user has permission to view that category.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_command_center",
+            "humanized_name": "Enable command center",
+            "description": "Enable the Command Center keyboard shortcut (Cmd+K / Ctrl+K) to jump to routes, run contextual actions, and search Discourse.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_composer_picker_and_rich_chat",
+            "humanized_name": "Enable composer picker and rich chat",
+            "description": "Let members write chat messages in the rich text editor, with an optional formatting bar, and combine the emoji and GIF pickers into one tabbed popover on the post and chat composers.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_composer_redesign",
+            "humanized_name": "Enable composer redesign",
+            "description": "Enable the redesigned composer.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_composer_toolbar_customization",
+            "humanized_name": "Enable composer toolbar customization",
+            "description": "Let members choose which buttons appear in their composer toolbar, from their interface preferences.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_discourse_workflows",
+            "humanized_name": "Enable Discourse workflows",
+            "description": "Enable the discourse-workflows plugin.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_generated_llms_txt",
+            "humanized_name": "Enable generated LLMs TXT",
+            "description": "Generates a concise /llms.txt when no custom file is uploaded. The document describes public discovery routes, the preferred Discourse MCP interface, and responsible agent access. To tune automated access, configure <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=slow_down_crawler_user_agents\" data-setting-name=\"slow_down_crawler_user_agents\" data-setting-category=\"security\">Slow down crawler user agents</a> and <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=slow_down_crawler_rate\" data-setting-name=\"slow_down_crawler_rate\" data-setting-category=\"security\">Slow down crawler rate</a>.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_horizon_high_context_topic_cards",
+            "humanized_name": "Enable Horizon high context topic cards",
+            "description": "Shows richer topic cards in the Horizon theme, including topic excerpts, tags, and plugin extended information.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_improved_event_reminders",
+            "humanized_name": "Enable improved event reminders",
+            "description": "Lets members choose whether event reminders are sent as personal messages, notifications, or not at all.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_invite_modal_with_roles",
+            "humanized_name": "Enable invite modal with roles",
+            "description": "Enables a redesigned invite flow that lets admins invite someone directly as an admin. The invitee becomes a moderator on signup and an admin once the inviter confirms via email.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_local_logins_via_code",
+            "humanized_name": "Enable local logins via code",
+            "description": "Allow members to sign up, accept invitations, and log in with one-time email codes (OTPs), without requiring a password.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_main_outlet_grid_layout_change",
+            "humanized_name": "Enable main outlet grid layout change",
+            "description": "Place the composer inside the main layout grid so themes can position it in a grid column, and use a narrower sidebar.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_markdown_endpoints",
+            "humanized_name": "Enable markdown endpoints",
+            "description": "Serve supported topics and topic lists as Markdown through .md URLs and requests with an Accept: text/markdown header. Normal visibility and profile privacy rules always apply.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons",
+            "humanized_name": "Enable new default for hide suspension reasons and hide silencing reasons",
+            "description": "We are updating the defaults for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_suspension_reasons\" data-setting-name=\"hide_suspension_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide suspension reasons</a> and <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_silencing_reasons\" data-setting-name=\"hide_silencing_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide silencing reasons</a> settings to hide these reasons from public view. If you have previously changed either setting, this change will have no effect on that setting.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_new_reordering_controls",
+            "humanized_name": "Enable new reordering controls",
+            "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_unified_new",
+            "humanized_name": "Enable unified new",
+            "description": "Replace the separate New and Unread lists with a single unified New list that makes it easier for members to distinguish between new topics and topics with new replies. When enabled, the /new route shows a combined view with subtabs for Topics (new topics) and Replies (tracked topics with new replies), and the unread option is removed from the top menu.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_user_menu_mentions_tab",
+            "humanized_name": "Enable user menu mentions tab",
+            "description": "Add a Mentions tab to the user menu that shows direct @username mentions separately from replies and group mentions.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "granular_anonymous_and_logged_in_groups_permissions",
+            "humanized_name": "Granular anonymous and logged in groups permissions",
+            "description": "Makes group-based site setting permissions treat 'everyone' as 'all logged-in users', and enables the new 'anonymous_users' and 'logged_in_users' pseudogroups so admins can explicitly target anonymous visitors and authenticated users.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "improved_crawler_detection",
+            "humanized_name": "Improved crawler detection",
+            "description": "Enables improved crawler tracking which can better detect likely crawlers and ensure traffic reporting is more accurate.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "live_enabled",
+            "humanized_name": "Live enabled",
+            "description": "Live brings integrated voice and video rooms to Discourse, with screen sharing, background blur, noise suppression, live subtitles, direct calls, room chat, and group-based permissions. Members can keep browsing while they talk, with no external app required.",
+            "enabled": false,
+            "specific_groups": [
+              "logged_in_users"
+            ],
+            "reason": "not_in_specific_groups"
+          },
+          {
+            "name": "mobile_footer_navigation",
+            "humanized_name": "Mobile footer navigation",
+            "description": "Replaces the mobile header's menu button with a tab bar at the bottom of the screen. The footer navigation has a tab for each area of the site, a global menu button, and a button for writing new content. Plugins can add their own menu items and secondary menus using a new API.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "modernize_foundation_theme",
+            "humanized_name": "Modernize Foundation theme",
+            "description": "This change introduces design modifcations to the Foundation theme in Discourse.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "prioritize_recently_used_tags",
+            "humanized_name": "Prioritize recently used tags",
+            "description": "When adding tags while creating or editing a topic, show the tags the member has recently used on their own topics at the top of the list, before the most popular tags of the forum.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "remove_and_replace_uncategorized",
+            "humanized_name": "Remove and replace uncategorized",
+            "description": "Replaces the special Uncategorized category with a standard category of the same name, and migrates all topics over to it.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "rename_faq_to_guidelines",
+            "humanized_name": "Rename FAQ to guidelines",
+            "description": "This change renames the FAQ page to Guidelines. The FAQ page will still be available at /faq. The <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=faq_url\" data-setting-name=\"faq_url\" data-setting-area=\"legal\" data-setting-category=\"legal\">FAQ URL</a> setting works as before.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "review_queue_consistent_answers",
+            "humanized_name": "Review queue consistent answers",
+            "description": "Use “Approve” and “Deny” for signups, queued posts, and reviews of published posts. Flags and review history show whether a problem was found.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "update_pending_users_reminder_default",
+            "humanized_name": "Update pending users reminder default",
+            "description": "We are updating the default for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=pending_users_reminder_delay_minutes\" data-setting-name=\"pending_users_reminder_delay_minutes\" data-setting-area=\"login\" data-setting-category=\"login\">Pending users reminder delay minutes</a> setting to 30 minutes so that staff are promptly notified when a new member is waiting for approval. If you have previously changed this setting, this change will have no effect.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "update_whispers_allowed_groups_default",
+            "humanized_name": "Update whispers allowed groups default",
+            "description": "We are updating the default for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=whispers_allowed_groups\" data-setting-name=\"whispers_allowed_groups\" data-setting-area=\"group_permissions\" data-setting-category=\"basic\">Whispers allowed groups</a> setting to allow staff to post whispers by default. If you have previously changed this setting, your configuration will not change unless you reset the setting.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          }
+        ],
+        "single_sign_on_record": null,
+        "approved_by": null,
+        "suspended_by": null,
+        "silenced_by": null,
+        "tl3_requirements": {
+          "time_period": 100,
+          "requirements_met": false,
+          "requirements_lost": true,
+          "trust_level_locked": false,
+          "on_grace_period": false,
+          "days_visited": 0,
+          "min_days_visited": 50,
+          "num_topics_replied_to": 0,
+          "min_topics_replied_to": 10,
+          "topics_viewed": 0,
+          "min_topics_viewed": 3,
+          "posts_read": 0,
+          "min_posts_read": 5,
+          "topics_viewed_all_time": 0,
+          "min_topics_viewed_all_time": 200,
+          "posts_read_all_time": 0,
+          "min_posts_read_all_time": 500,
+          "num_flagged_posts": 0,
+          "max_flagged_posts": 5,
+          "num_flagged_by_users": 0,
+          "max_flagged_by_users": 5,
+          "num_likes_given": 0,
+          "min_likes_given": 30,
+          "num_likes_received": 0,
+          "min_likes_received": 20,
+          "num_likes_received_days": 0,
+          "min_likes_received_days": 7,
+          "num_likes_received_users": 0,
+          "min_likes_received_users": 5,
+          "penalty_counts": {
+            "silenced": 0,
+            "suspended": 0,
+            "total": 0
+          }
+        },
+        "groups": []
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": -9102,
+        "username": "orphan_bot",
+        "name": null,
+        "avatar_template": "/letter_avatar_proxy/v4/letter/o/df705f/{size}.png",
+        "active": true,
+        "admin": false,
+        "moderator": true,
+        "last_seen_at": null,
+        "last_emailed_at": null,
+        "created_at": "2026-12-26T00:55:41.097Z",
+        "last_seen_age": null,
+        "last_emailed_age": null,
+        "created_at_age": 2.372263976,
+        "trust_level": 1,
+        "manual_locked_trust_level": null,
+        "title": null,
+        "time_read": 0,
+        "staged": false,
+        "can_be_deleted": true,
+        "silence_reason": null,
+        "interactive_bot": true,
+        "days_visited": 0,
+        "posts_read_count": 0,
+        "topics_entered": 0,
+        "post_count": 0,
+        "sources": [],
+        "can_send_activation_email": true,
+        "can_activate": false,
+        "can_deactivate": false,
+        "can_change_trust_level": true,
+        "ip_address": null,
+        "registration_ip_address": null,
+        "include_ip": true,
+        "bot_roles": {
+          "admin": {
+            "state": "absent",
+            "pending": null,
+            "can_grant": false,
+            "can_change": false,
+            "can_revoke": false
+          },
+          "moderator": {
+            "state": "unmanaged",
+            "pending": null,
+            "can_grant": false,
+            "can_change": false,
+            "can_revoke": false
+          }
+        },
+        "can_grant_admin": false,
+        "can_revoke_admin": false,
+        "can_grant_moderation": false,
+        "can_revoke_moderation": false,
+        "can_impersonate": true,
+        "like_count": 0,
+        "like_given_count": 0,
+        "topic_count": 0,
+        "post_edits_count": null,
+        "flags_given_count": 0,
+        "flags_received_count": 0,
+        "private_topics_count": 0,
+        "can_delete_all_posts": true,
+        "can_be_anonymized": false,
+        "can_be_merged": false,
+        "full_suspend_reason": null,
+        "full_silence_reason": null,
+        "penalty_counts": {
+          "silenced": 0,
+          "suspended": 0
+        },
+        "next_penalty": "2026-12-27T00:55:43.481Z",
+        "primary_group_id": null,
+        "badge_count": 0,
+        "warnings_received_count": 0,
+        "bounce_score": 0.0,
+        "reset_bounce_score_after": null,
+        "can_view_action_logs": true,
+        "can_disable_second_factor": true,
+        "can_delete_sso_record": false,
+        "api_key_count": 0,
+        "external_ids": {},
+        "similar_users_count": 0,
+        "latest_export": null,
+        "upcoming_changes_stats": [
+          {
+            "name": "ai_bot_enable_docked_composer",
+            "humanized_name": "AI bot enable docked composer",
+            "description": "Enable the docked chat-style composer for AI bot conversations instead of the standard floating composer.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "boards_enabled",
+            "humanized_name": "Boards enabled",
+            "description": "Organize topics, and lightweight standalone “floater” cards, into configurable, drag-and-drop kanban-style boards and columns, all with a purpose built management UI and per-board access control. Visit <a href='/boards'>/boards</a> to get started.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "chat_pinned_messages",
+            "humanized_name": "Chat pinned messages",
+            "description": "Enable pinned messages in chat channels.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "chat_thread_improvements",
+            "humanized_name": "Chat thread improvements",
+            "description": "Enable direct replies to specific messages within chat threads, and allow broadcasting thread replies back to the channel.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "dashboard_improvements",
+            "humanized_name": "Dashboard improvements",
+            "description": "Enables the redesigned admin dashboard that lets you pin custom reports and includes improved site traffic, engagement, and other analytics tied to community success and value.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "discourse_rewind_enabled",
+            "humanized_name": "Discourse rewind enabled",
+            "description": "Enable Discourse Rewind for a fun end-of-year summary for members' activity in the community.",
+            "enabled": false,
+            "specific_groups": [
+              "logged_in_users"
+            ],
+            "reason": "not_in_specific_groups"
+          },
+          {
+            "name": "documentation_index_editor",
+            "humanized_name": "Documentation index editor",
+            "description": "Enable the visual index editor for documentation categories. Allows building sidebar indexes directly instead of using a topic.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "documentation_simple_mode",
+            "humanized_name": "Documentation simple mode",
+            "description": "Enable simple mode for documentation categories. Simplifies topic lists and collapses comments behind a toggle on topic pages.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_ai_combined_search",
+            "humanized_name": "Enable AI combined search",
+            "description": "Pressing enter in the header search answers with AI and shows keyword results together as tabs, opening on the one the search most likely wants. Follow-up questions continue on a full page.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_category_hashtag_cards",
+            "humanized_name": "Enable category hashtag cards",
+            "description": "Shows a floating category card when a category hashtag is hovered if the user has permission to view that category.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_command_center",
+            "humanized_name": "Enable command center",
+            "description": "Enable the Command Center keyboard shortcut (Cmd+K / Ctrl+K) to jump to routes, run contextual actions, and search Discourse.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_composer_picker_and_rich_chat",
+            "humanized_name": "Enable composer picker and rich chat",
+            "description": "Let members write chat messages in the rich text editor, with an optional formatting bar, and combine the emoji and GIF pickers into one tabbed popover on the post and chat composers.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_composer_redesign",
+            "humanized_name": "Enable composer redesign",
+            "description": "Enable the redesigned composer.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_composer_toolbar_customization",
+            "humanized_name": "Enable composer toolbar customization",
+            "description": "Let members choose which buttons appear in their composer toolbar, from their interface preferences.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_discourse_workflows",
+            "humanized_name": "Enable Discourse workflows",
+            "description": "Enable the discourse-workflows plugin.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_generated_llms_txt",
+            "humanized_name": "Enable generated LLMs TXT",
+            "description": "Generates a concise /llms.txt when no custom file is uploaded. The document describes public discovery routes, the preferred Discourse MCP interface, and responsible agent access. To tune automated access, configure <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=slow_down_crawler_user_agents\" data-setting-name=\"slow_down_crawler_user_agents\" data-setting-category=\"security\">Slow down crawler user agents</a> and <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=slow_down_crawler_rate\" data-setting-name=\"slow_down_crawler_rate\" data-setting-category=\"security\">Slow down crawler rate</a>.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_horizon_high_context_topic_cards",
+            "humanized_name": "Enable Horizon high context topic cards",
+            "description": "Shows richer topic cards in the Horizon theme, including topic excerpts, tags, and plugin extended information.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_improved_event_reminders",
+            "humanized_name": "Enable improved event reminders",
+            "description": "Lets members choose whether event reminders are sent as personal messages, notifications, or not at all.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "enable_invite_modal_with_roles",
+            "humanized_name": "Enable invite modal with roles",
+            "description": "Enables a redesigned invite flow that lets admins invite someone directly as an admin. The invitee becomes a moderator on signup and an admin once the inviter confirms via email.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_local_logins_via_code",
+            "humanized_name": "Enable local logins via code",
+            "description": "Allow members to sign up, accept invitations, and log in with one-time email codes (OTPs), without requiring a password.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_main_outlet_grid_layout_change",
+            "humanized_name": "Enable main outlet grid layout change",
+            "description": "Place the composer inside the main layout grid so themes can position it in a grid column, and use a narrower sidebar.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_markdown_endpoints",
+            "humanized_name": "Enable markdown endpoints",
+            "description": "Serve supported topics and topic lists as Markdown through .md URLs and requests with an Accept: text/markdown header. Normal visibility and profile privacy rules always apply.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons",
+            "humanized_name": "Enable new default for hide suspension reasons and hide silencing reasons",
+            "description": "We are updating the defaults for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_suspension_reasons\" data-setting-name=\"hide_suspension_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide suspension reasons</a> and <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=hide_silencing_reasons\" data-setting-name=\"hide_silencing_reasons\" data-setting-area=\"users\" data-setting-category=\"users\">Hide silencing reasons</a> settings to hide these reasons from public view. If you have previously changed either setting, this change will have no effect on that setting.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_new_reordering_controls",
+            "humanized_name": "Enable new reordering controls",
+            "description": "Use the shared reordering controls on list settings, admin lists, the user directory columns and sidebar links, giving each one the same drag handle, move menu and keyboard support.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_unified_new",
+            "humanized_name": "Enable unified new",
+            "description": "Replace the separate New and Unread lists with a single unified New list that makes it easier for members to distinguish between new topics and topics with new replies. When enabled, the /new route shows a combined view with subtabs for Topics (new topics) and Replies (tracked topics with new replies), and the unread option is removed from the top menu.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "enable_user_menu_mentions_tab",
+            "humanized_name": "Enable user menu mentions tab",
+            "description": "Add a Mentions tab to the user menu that shows direct @username mentions separately from replies and group mentions.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "flaggable_user_profiles",
+            "humanized_name": "Flaggable user profiles",
+            "description": "Let members flag profiles for moderator review and visitors report illegal content on public profiles when anonymous reporting is enabled.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "granular_anonymous_and_logged_in_groups_permissions",
+            "humanized_name": "Granular anonymous and logged in groups permissions",
+            "description": "Makes group-based site setting permissions treat 'everyone' as 'all logged-in users', and enables the new 'anonymous_users' and 'logged_in_users' pseudogroups so admins can explicitly target anonymous visitors and authenticated users.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "improved_crawler_detection",
+            "humanized_name": "Improved crawler detection",
+            "description": "Enables improved crawler tracking which can better detect likely crawlers and ensure traffic reporting is more accurate.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "live_enabled",
+            "humanized_name": "Live enabled",
+            "description": "Live brings integrated voice and video rooms to Discourse, with screen sharing, background blur, noise suppression, live subtitles, direct calls, room chat, and group-based permissions. Members can keep browsing while they talk, with no external app required.",
+            "enabled": false,
+            "specific_groups": [
+              "logged_in_users"
+            ],
+            "reason": "not_in_specific_groups"
+          },
+          {
+            "name": "mobile_footer_navigation",
+            "humanized_name": "Mobile footer navigation",
+            "description": "Replaces the mobile header's menu button with a tab bar at the bottom of the screen. The footer navigation has a tab for each area of the site, a global menu button, and a button for writing new content. Plugins can add their own menu items and secondary menus using a new API.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "modernize_foundation_theme",
+            "humanized_name": "Modernize Foundation theme",
+            "description": "This change introduces design modifcations to the Foundation theme in Discourse.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "prioritize_recently_used_tags",
+            "humanized_name": "Prioritize recently used tags",
+            "description": "When adding tags while creating or editing a topic, show the tags the member has recently used on their own topics at the top of the list, before the most popular tags of the forum.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "remove_and_replace_uncategorized",
+            "humanized_name": "Remove and replace uncategorized",
+            "description": "Replaces the special Uncategorized category with a standard category of the same name, and migrates all topics over to it.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "rename_faq_to_guidelines",
+            "humanized_name": "Rename FAQ to guidelines",
+            "description": "This change renames the FAQ page to Guidelines. The FAQ page will still be available at /faq. The <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=faq_url\" data-setting-name=\"faq_url\" data-setting-area=\"legal\" data-setting-category=\"legal\">FAQ URL</a> setting works as before.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "review_queue_consistent_answers",
+            "humanized_name": "Review queue consistent answers",
+            "description": "Use “Approve” and “Deny” for signups, queued posts, and reviews of published posts. Flags and review history show whether a problem was found.",
+            "enabled": true,
+            "specific_groups": [],
+            "reason": "enabled_for_everyone"
+          },
+          {
+            "name": "update_pending_users_reminder_default",
+            "humanized_name": "Update pending users reminder default",
+            "description": "We are updating the default for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=pending_users_reminder_delay_minutes\" data-setting-name=\"pending_users_reminder_delay_minutes\" data-setting-area=\"login\" data-setting-category=\"login\">Pending users reminder delay minutes</a> setting to 30 minutes so that staff are promptly notified when a new member is waiting for approval. If you have previously changed this setting, this change will have no effect.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          },
+          {
+            "name": "update_whispers_allowed_groups_default",
+            "humanized_name": "Update whispers allowed groups default",
+            "description": "We are updating the default for the <a class=\"site-setting-link\" href=\"/admin/site_settings/category/all_results?filter=whispers_allowed_groups\" data-setting-name=\"whispers_allowed_groups\" data-setting-area=\"group_permissions\" data-setting-category=\"basic\">Whispers allowed groups</a> setting to allow staff to post whispers by default. If you have previously changed this setting, your configuration will not change unless you reset the setting.",
+            "enabled": false,
+            "specific_groups": [],
+            "reason": "enabled_for_no_one"
+          }
+        ],
+        "single_sign_on_record": null,
+        "approved_by": null,
+        "suspended_by": null,
+        "silenced_by": null,
+        "tl3_requirements": {
+          "time_period": 100,
+          "requirements_met": false,
+          "requirements_lost": true,
+          "trust_level_locked": false,
+          "on_grace_period": false,
+          "days_visited": 0,
+          "min_days_visited": 50,
+          "num_topics_replied_to": 0,
+          "min_topics_replied_to": 10,
+          "topics_viewed": 0,
+          "min_topics_viewed": 3,
+          "posts_read": 0,
+          "min_posts_read": 5,
+          "topics_viewed_all_time": 0,
+          "min_topics_viewed_all_time": 200,
+          "posts_read_all_time": 0,
+          "min_posts_read_all_time": 500,
+          "num_flagged_posts": 0,
+          "max_flagged_posts": 5,
+          "num_flagged_by_users": 0,
+          "max_flagged_by_users": 5,
+          "num_likes_given": 0,
+          "min_likes_given": 30,
+          "num_likes_received": 0,
+          "min_likes_received": 20,
+          "num_likes_received_days": 0,
+          "min_likes_received_days": 7,
+          "num_likes_received_users": 0,
+          "min_likes_received_users": 5,
+          "penalty_counts": {
+            "silenced": 0,
+            "suspended": 0,
+            "total": 0
+          }
+        },
+        "groups": [
+          {
+            "id": 2,
+            "automatic": true,
+            "name": "moderators",
+            "display_name": "moderators",
+            "user_count": 0,
+            "mentionable_level": 0,
+            "messageable_level": 99,
+            "visibility_level": 1,
+            "primary_group": false,
+            "title": null,
+            "grant_trust_level": null,
+            "incoming_email": null,
+            "has_messages": false,
+            "flair_url": null,
+            "flair_bg_color": null,
+            "flair_color": null,
+            "bio_raw": null,
+            "bio_cooked": "Responsible for responding to flags, moderating discussions, and helping members with their accounts",
+            "bio_excerpt": "Responsible for responding to flags, moderating discussions, and helping members with their accounts",
+            "public_admission": false,
+            "public_exit": false,
+            "allow_membership_requests": false,
+            "full_name": "Moderators",
+            "default_notification_level": 2,
+            "membership_request_template": null,
+            "members_visibility_level": 0,
+            "can_see_members": true,
+            "can_admin_group": true,
+            "publish_read_state": false
+          },
+          {
+            "id": 3,
+            "automatic": true,
+            "name": "staff",
+            "display_name": "staff",
+            "user_count": 1,
+            "mentionable_level": 0,
+            "messageable_level": 0,
+            "visibility_level": 1,
+            "primary_group": false,
+            "title": null,
+            "grant_trust_level": null,
+            "incoming_email": null,
+            "has_messages": false,
+            "flair_url": null,
+            "flair_bg_color": null,
+            "flair_color": null,
+            "bio_raw": null,
+            "bio_cooked": "Automatic group including admins and moderators",
+            "bio_excerpt": "Automatic group including admins and moderators",
+            "public_admission": false,
+            "public_exit": false,
+            "allow_membership_requests": false,
+            "full_name": "Staff",
+            "default_notification_level": 3,
+            "membership_request_template": null,
+            "members_visibility_level": 0,
+            "can_see_members": true,
+            "can_admin_group": true,
+            "publish_read_state": false
+          }
+        ]
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "bot_role_grants": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 9501,
+          "role": 0,
+          "user_id": -9101,
+          "timeframe": "day",
+          "created_at": "2026-12-25T00:55:41.097089",
+          "expires_at": "2026-12-26T00:54:41.097089",
+          "updated_at": "2026-12-26T00:55:41.097089",
+          "granted_by_id": 1
+        },
+        {
+          "id": 9503,
+          "role": 0,
+          "user_id": -9102,
+          "timeframe": "forever",
+          "created_at": "2026-12-25T00:55:41.097089",
+          "expires_at": null,
+          "updated_at": "2026-12-26T00:55:41.097089",
+          "granted_by_id": 1
+        },
+        {
+          "id": 9504,
+          "role": 1,
+          "user_id": -9999,
+          "timeframe": "forever",
+          "created_at": "2026-12-25T00:55:41.097089",
+          "expires_at": null,
+          "updated_at": "2026-12-26T00:55:41.097089",
+          "granted_by_id": 1
+        }
+      ],
+      "updated": []
+    },
+    "group_users": {
+      "inserted": [
+        {
+          "id": 39,
+          "owner": false,
+          "user_id": -9101,
+          "group_id": 2,
+          "created_at": "2026-12-26T00:55:41.097089",
+          "updated_at": "2026-12-26T00:55:41.097089",
+          "first_unread_pm_at": "2026-12-26T00:55:41.097089",
+          "notification_level": 2
+        },
+        {
+          "id": 40,
+          "owner": false,
+          "user_id": -9101,
+          "group_id": 3,
+          "created_at": "2026-12-26T00:55:41.097089",
+          "updated_at": "2026-12-26T00:55:41.097089",
+          "first_unread_pm_at": "2026-12-26T00:55:41.097089",
+          "notification_level": 2
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "plugin_store_rows": {
+      "inserted": [
+        {
+          "id": 1,
+          "key": "-9101",
+          "value": "b9f62680d3949717c2c47c7f2e9e8346",
+          "type_name": "String",
+          "plugin_name": "bot_admin_confirmation_generations"
+        },
+        {
+          "id": 2,
+          "key": "-9102",
+          "value": "96d1147a3a3024deb01e441636b92959",
+          "type_name": "String",
+          "plugin_name": "bot_admin_confirmation_generations"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "EgFtXSm/Ursuwm1JSujTL/oKWCg=",
+            "created_at": "2026-12-26T00:55:42.132085",
+            "rotated_at": "2026-12-26T00:55:42.127853",
+            "updated_at": "2026-12-26T00:55:42.132085",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "EgFtXSm/Ursuwm1JSujTL/oKWCg=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-26T00:55:43.402879",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "EgFtXSm/Ursuwm1JSujTL/oKWCg=",
+            "created_at": "2026-12-26T00:55:42.132085",
+            "rotated_at": "2026-12-26T00:55:42.127853",
+            "updated_at": "2026-12-26T00:55:42.132085",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "EgFtXSm/Ursuwm1JSujTL/oKWCg=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_avatars": {
+      "inserted": [
+        {
+          "id": 8,
+          "user_id": -9101,
+          "created_at": "2026-12-26T00:55:43.531788",
+          "updated_at": "2026-12-26T00:55:43.531788",
+          "custom_upload_id": null,
+          "gravatar_upload_id": null,
+          "last_gravatar_download_attempt": null,
+          "selected_user_associated_account_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 66,
+          "email": null,
+          "action": 33,
+          "context": "This bot created 2 API keys while it was admin:\n#9401 made while admin (active)\n#9402  (active)",
+          "details": "Timeframe: 1 day\nEnds: 2026-12-26T00:54:41Z\nGranted by: @admin\nReason: expired",
+          "post_id": null,
+          "subject": null,
+          "topic_id": null,
+          "new_value": "bot-role-key-audit:{\"count\":2,\"created_by_id\":-9101,\"created_from\":\"2026-12-25T00:55:41.097089Z\",\"created_through\":\"2026-12-26T00:55:43.527978Z\"}",
+          "admin_only": true,
+          "created_at": "2026-12-26T00:55:43.557946",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-26T00:55:43.557946",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": -1,
+          "previous_value": null,
+          "target_user_id": -9101
+        },
+        {
+          "id": 67,
+          "email": null,
+          "action": 33,
+          "context": null,
+          "details": "Timeframe: forever\nGranted by: @admin\nReason: the bot no longer holds the role",
+          "post_id": null,
+          "subject": null,
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2026-12-26T00:55:43.570205",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-26T00:55:43.570205",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": -1,
+          "previous_value": null,
+          "target_user_id": -9102
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_search_data": {
+      "inserted": [
+        {
+          "locale": "en",
+          "user_id": -9101,
+          "version": 3,
+          "raw_data": "due_bot",
+          "search_data": "'bot':2A 'due':1A"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "users": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": -9101,
+            "name": null,
+            "admin": true,
+            "title": null,
+            "views": 0,
+            "active": true,
+            "locale": null,
+            "staged": false,
+            "approved": true,
+            "username": "due_bot",
+            "moderator": true,
+            "created_at": "2026-12-26T00:55:41.097089",
+            "flag_level": 0,
+            "ip_address": null,
+            "updated_at": "2026-12-26T00:55:41.097089",
+            "approved_at": null,
+            "trust_level": 1,
+            "last_seen_at": null,
+            "suspended_at": null,
+            "date_of_birth": null,
+            "first_seen_at": null,
+            "silenced_till": null,
+            "approved_by_id": null,
+            "flair_group_id": null,
+            "last_posted_at": null,
+            "suspended_till": null,
+            "username_lower": "due_bot",
+            "interactive_bot": true,
+            "last_emailed_at": null,
+            "primary_group_id": null,
+            "previous_visit_at": null,
+            "secure_identifier": null,
+            "uploaded_avatar_id": null,
+            "seen_notification_id": 0,
+            "last_seen_reviewable_id": null,
+            "registration_ip_address": null,
+            "required_fields_version": null,
+            "group_locked_trust_level": null,
+            "manual_locked_trust_level": null
+          },
+          "after": {
+            "id": -9101,
+            "name": null,
+            "admin": false,
+            "title": null,
+            "views": 0,
+            "active": true,
+            "locale": null,
+            "staged": false,
+            "approved": true,
+            "username": "due_bot",
+            "moderator": true,
+            "created_at": "2026-12-26T00:55:41.097089",
+            "flag_level": 0,
+            "ip_address": null,
+            "updated_at": "2026-12-26T00:55:43.529958",
+            "approved_at": null,
+            "trust_level": 1,
+            "last_seen_at": null,
+            "suspended_at": null,
+            "date_of_birth": null,
+            "first_seen_at": null,
+            "silenced_till": null,
+            "approved_by_id": null,
+            "flair_group_id": null,
+            "last_posted_at": null,
+            "suspended_till": null,
+            "username_lower": "due_bot",
+            "interactive_bot": true,
+            "last_emailed_at": null,
+            "primary_group_id": null,
+            "previous_visit_at": null,
+            "secure_identifier": null,
+            "uploaded_avatar_id": null,
+            "seen_notification_id": 0,
+            "last_seen_reviewable_id": null,
+            "registration_ip_address": null,
+            "required_fields_version": null,
+            "group_locked_trust_level": null,
+            "manual_locked_trust_level": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "group_users": 39,
+    "plugin_store_rows": 1,
+    "user_avatars": 8,
+    "user_histories": 66
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9101, 'due_bot', 'due_bot', 1, true, true, true, true, true, now(), now()), (-9102, 'orphan_bot', 'orphan_bot', 1, false, true, true, true, true, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) VALUES (-9101, now()), (-9102, now())",
+    "INSERT INTO user_emails (user_id, email, normalized_email, \"primary\", created_at, updated_at) VALUES (-9101, 'due-bot@does-not-exist.invalid', 'due-bot@does-not-exist.invalid', true, now(), now()), (-9102, 'orphan-bot@does-not-exist.invalid', 'orphan-bot@does-not-exist.invalid', true, now(), now())",
+    "INSERT INTO api_keys (id, key_hash, truncated_key, user_id, created_by_id, description, scope_mode, created_at, updated_at) VALUES (9401, 'aa', 'aaaa', 1, -9101, 'made while admin', 0, now() - interval '1 hour', now()), (9402, 'bb', 'bbbb', 1, -9101, NULL, 1, now() - interval '1 hour', now())",
+    "INSERT INTO bot_role_grants (id, user_id, role, granted_by_id, timeframe, expires_at, created_at, updated_at) VALUES (9501, -9101, 0, 1, 'day', now() - interval '1 minute', now() - interval '1 day', now()), (9502, -9101, 1, 1, 'week', now() + interval '6 days', now() - interval '1 day', now()), (9503, -9102, 0, 1, 'forever', NULL, now() - interval '1 day', now()), (9504, -9999, 1, 1, 'forever', NULL, now() - interval '1 day', now())",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (2, -9102, now(), now()), (3, -9102, now(), now())"
+  ],
+  "enqueue": [
+    [
+      "expire_bot_roles",
+      {}
+    ]
+  ],
+  "jobs_from_jobs": [
+    [
+      "update_gravatar in 1s",
+      {
+        "user_id": -9101,
+        "avatar_id": 8
+      }
+    ],
+    [
+      "publish_group_membership_updates",
+      {
+        "user_ids": [
+          -9101
+        ],
+        "group_id": 2,
+        "type": "add"
+      }
+    ],
+    [
+      "publish_group_membership_updates",
+      {
+        "user_ids": [
+          -9101
+        ],
+        "group_id": 3,
+        "type": "add"
+      }
+    ]
+  ],
+  "recorded_from": {
+    "case": "9a42da1969fa685091b4714ba51f0f48e0976121e18973aced024556b470879d",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

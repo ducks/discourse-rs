@@ -109,6 +109,7 @@ fn skipped(path: &str, method: &axum::http::Method) -> bool {
                 | "activate-account"
                 | "account-created"
                 | "confirm-admin"
+                | "confirm-bot-admin"
                 | "email-login"
                 | "admin-login"
         ) {
@@ -136,6 +137,7 @@ fn profile_redirect_only(path: &str, method: &axum::http::Method) -> bool {
             | "activate-account"
             | "account-created"
             | "confirm-admin"
+            | "confirm-bot-admin"
             | "email-login"
             | "admin-login"
             | "confirm-email-token"

@@ -236,6 +236,21 @@ pub async fn show(
 
     // AdminDetailedUserSerializer
     let administer = guardian.is_admin() && user_id > 0;
+    let bot = crate::bot_roles::Bot {
+        id: user_id,
+        username: r.username.clone(),
+        admin: r.admin,
+        moderator: r.moderator,
+    };
+    // can_view_bot_roles?
+    if guardian.is_admin() && bot.eligible() {
+        let manager = crate::bot_roles::Manager::of(&mut *conn, s, guardian).await?;
+        let pending = crate::bot_roles::confirmation::pending_for(&mut *conn, s, &bot).await?;
+        u.insert(
+            "bot_roles".into(),
+            crate::bot_roles::state_json(&mut *conn, &bot, manager.as_ref(), pending).await?,
+        );
+    }
     let me = guardian.user_id() == Some(user_id);
     u.insert(
         "can_grant_admin".into(),

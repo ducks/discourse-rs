@@ -112,6 +112,7 @@ fn users_exempt(path: &str, method: &axum::http::Method) -> bool {
             | "email-login"
             | "admin-login"
             | "confirm-admin"
+            | "confirm-bot-admin"
             | "generate_random_username"
     ) || rest == "action/send_activation_email"
         || rest == "action/send_activation_email.json"

@@ -1,0 +1,53 @@
+{
+  "user": "admin",
+  "fragment": [
+    "<div id=\"simple-container\" class=\"simple-page confirm-admin\">",
+    "</div>"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "name": "Role bot",
+          "username": "role_bot",
+          "trust_level": 1,
+          "interactive_bot": true
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/admin.json",
+      "params": {
+        "timeframe": "custom",
+        "expires_at": "2199-05-06T07:08:09Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/u/confirm-bot-admin/{{jobs.bot_admin_confirmation_email.token}}",
+      "headers": {
+        "X-Requested-With": "XMLHttpRequest",
+        "Accept": "text/html"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/confirm-bot-admin/{{jobs.bot_admin_confirmation_email.token}}",
+      "headers": {
+        "X-Requested-With": "XMLHttpRequest",
+        "Accept": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/u/confirm-bot-admin/{{jobs.bot_admin_confirmation_email.token}}",
+      "headers": {
+        "X-Requested-With": "XMLHttpRequest",
+        "Accept": "text/html"
+      }
+    }
+  ]
+}

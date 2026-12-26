@@ -267,6 +267,14 @@ pub async fn resolve(
                 .await?;
                 match user {
                     Some(acting) => {
+                        let Some(acting) =
+                            crate::bot_roles::enforce_for_request(conn, state, acting).await?
+                        else {
+                            return Err(crate::Unsupported(
+                                "a session whose bot role cannot be ended",
+                            )
+                            .into());
+                        };
                         let user = impersonated_user(conn, state, &token, &acting)
                             .await?
                             .unwrap_or(acting);
@@ -288,10 +296,20 @@ pub async fn resolve(
         }
         return Ok(Some(anonymous(true)));
     };
-    let user = Some(user);
-    let user = user.filter(|u| u.active && !u.suspended());
+    let Some(user) = crate::bot_roles::enforce_for_request(&mut *conn, state, user).await? else {
+        return Err(crate::Unsupported("a session whose bot role cannot be ended").into());
+    };
+    let user = Some(user).filter(|u| u.active && !u.suspended());
+    let shared = headers.contains_key("x-shared-session-key");
     let guardian = match &user {
-        Some(u) => crate::guardian::Guardian::for_user(&mut *conn, u).await?,
+        Some(u) => {
+            let guardian = crate::guardian::Guardian::for_user(&mut *conn, u).await?;
+            if shared {
+                guardian.delegated()
+            } else {
+                guardian
+            }
+        }
         None => crate::guardian::Guardian::anonymous(),
     };
     let session = user.map(|user| Session {
@@ -514,6 +532,16 @@ pub async fn layer(
                 }
             }
         };
+        // A bot's role past its end goes before the request runs as it.
+        let refused_key = match refused_key {
+            Err(user) => {
+                match crate::bot_roles::enforce_for_request(&mut conn, &state, user).await? {
+                    Some(user) => Err(user),
+                    None => Ok("invalid_access"),
+                }
+            }
+            refused => refused,
+        };
         let guardian = match refused_key {
             Err(user) if user_api_key.is_some() => {
                 crate::request_tracking::mark_api(true, user.id);
@@ -532,7 +560,9 @@ pub async fn layer(
                     .await?;
                     update_last_seen(&mut conn, &state, &settings, &user, &ip).await?;
                 }
-                crate::guardian::Guardian::for_user(&mut conn, &user).await?
+                crate::guardian::Guardian::for_user(&mut conn, &user)
+                    .await?
+                    .delegated()
             }
             Err(user) => {
                 // admin_api_key_limiter: one budget for every key on the
@@ -561,7 +591,9 @@ pub async fn layer(
                     l.rollback(&state.pool, true).await?;
                 }
                 crate::request_tracking::mark_api(false, user.id);
-                crate::guardian::Guardian::for_user(&mut conn, &user).await?
+                crate::guardian::Guardian::for_user(&mut conn, &user)
+                    .await?
+                    .delegated()
             }
             Ok(_) if path.starts_with("/admin/") => {
                 return Ok(crate::routes::not_found_response(&state));

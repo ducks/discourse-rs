@@ -1,0 +1,175 @@
+{
+  "name": "bot_role_browser_required",
+  "user": null,
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9101/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "day"
+      },
+      "headers": {
+        "Api-Key": "all-9412",
+        "Api-Username": "admin"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/-9101/bot_roles/admin.json",
+      "headers": {
+        "Api-Key": "all-9412",
+        "Api-Username": "admin"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9101/bot_roles/admin.json",
+      "params": {
+        "timeframe": "day"
+      },
+      "headers": {
+        "Api-Key": "bot-9411"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/u/confirm-bot-admin/ffffffffffffffffffffffffffffffff.json",
+      "headers": {
+        "Api-Key": "all-9412",
+        "Api-Username": "admin"
+      }
+    }
+  ],
+  "started_at": "2026-12-26T00:18:21.234694",
+  "transaction_started_at": "2026-12-26T00:18:20.387396",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "Sign in as an administrator in your browser to manage bot roles. API keys cannot grant, change, or revoke bot roles."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "Sign in as an administrator in your browser to manage bot roles. API keys cannot grant, change, or revoke bot roles."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "Sign in as an administrator in your browser to manage bot roles. API keys cannot grant, change, or revoke bot roles."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "Sign in as an administrator in your browser to manage bot roles. API keys cannot grant, change, or revoke bot roles."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "api_keys": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9412,
+            "hidden": false,
+            "user_id": null,
+            "key_hash": "067ba728a837da2f9df46ad414c58aa544f3189856e537672d45f0b412701081",
+            "created_at": "2026-12-26T00:18:20.387396",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-12-26T00:18:20.387396",
+            "allowed_ips": null,
+            "description": "all",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "all-",
+            "allowed_ips_include_default": true
+          },
+          "after": {
+            "id": 9412,
+            "hidden": false,
+            "user_id": null,
+            "key_hash": "067ba728a837da2f9df46ad414c58aa544f3189856e537672d45f0b412701081",
+            "created_at": "2026-12-26T00:18:20.387396",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-12-26T00:18:20.387396",
+            "allowed_ips": null,
+            "description": "all",
+            "last_used_at": "2026-12-26T00:18:21.261891",
+            "created_by_id": 1,
+            "truncated_key": "all-",
+            "allowed_ips_include_default": true
+          }
+        },
+        {
+          "before": {
+            "id": 9411,
+            "hidden": false,
+            "user_id": -9101,
+            "key_hash": "b8500e3ffc7711bd1a669182b19012a42794bd5c7f8c54941c5837f63362f1e7",
+            "created_at": "2026-12-26T00:18:20.387396",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-12-26T00:18:20.387396",
+            "allowed_ips": null,
+            "description": "bot",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "bot-",
+            "allowed_ips_include_default": true
+          },
+          "after": {
+            "id": 9411,
+            "hidden": false,
+            "user_id": -9101,
+            "key_hash": "b8500e3ffc7711bd1a669182b19012a42794bd5c7f8c54941c5837f63362f1e7",
+            "created_at": "2026-12-26T00:18:20.387396",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-12-26T00:18:20.387396",
+            "allowed_ips": null,
+            "description": "bot",
+            "last_used_at": "2026-12-26T00:18:21.289904",
+            "created_by_id": 1,
+            "truncated_key": "bot-",
+            "allowed_ips_include_default": true
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9101, 'due_bot', 'due_bot', 1, true, true, true, true, true, now(), now())",
+    "INSERT INTO user_emails (user_id, email, \"primary\", created_at, updated_at) VALUES (-9101, 'due-bot@does-not-exist.invalid', true, now(), now())",
+    "INSERT INTO api_keys (id, key_hash, truncated_key, user_id, created_by_id, description, scope_mode, created_at, updated_at) VALUES (9411, 'b8500e3ffc7711bd1a669182b19012a42794bd5c7f8c54941c5837f63362f1e7', 'bot-', -9101, 1, 'bot', 0, now(), now()), (9412, '067ba728a837da2f9df46ad414c58aa544f3189856e537672d45f0b412701081', 'all-', NULL, 1, 'all', 0, now(), now())"
+  ],
+  "recorded_from": {
+    "case": "9d35873c2b9a5227e0c13889b3565ae6f801485646b6c6f094accd76dfa38da5",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

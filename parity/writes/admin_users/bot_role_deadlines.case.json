@@ -1,0 +1,79 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "name": "Role bot",
+          "username": "role_bot",
+          "trust_level": 1,
+          "interactive_bot": true
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "custom",
+        "expires_at": "2199-05-06T07:08:09+02:00"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "custom",
+        "expires_at": "2001-01-01T00:00:00Z"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "custom",
+        "expires_at": "2199-05-06T07:08:09"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "custom"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "year"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/moderator.json",
+      "params": {}
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/admin.json",
+      "params": {
+        "timeframe": "custom",
+        "expires_at": "2001-01-01T00:00:00Z"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/owner.json",
+      "params": {
+        "timeframe": "week"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/{{responses.0.body.user.id}}.json"
+    }
+  ]
+}

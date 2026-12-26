@@ -4,6 +4,7 @@
 //! each test in its own process. Run one file's tests with
 //! `cargo nextest run -E 'test(/^categories::/)'`.
 
+mod bot_roles;
 mod common;
 
 mod about_pages;

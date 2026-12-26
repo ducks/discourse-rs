@@ -1,0 +1,16 @@
+{
+  "user": "user1",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/users/-2/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/-2/bot_roles/admin.json"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "user": null,
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9101, 'due_bot', 'due_bot', 1, true, true, true, true, true, now(), now())",
+    "INSERT INTO user_emails (user_id, email, \"primary\", created_at, updated_at) VALUES (-9101, 'due-bot@does-not-exist.invalid', true, now(), now())",
+    "INSERT INTO api_keys (id, key_hash, truncated_key, user_id, created_by_id, description, scope_mode, created_at, updated_at) VALUES (9411, 'b8500e3ffc7711bd1a669182b19012a42794bd5c7f8c54941c5837f63362f1e7', 'bot-', -9101, 1, 'bot', 0, now(), now()), (9412, '067ba728a837da2f9df46ad414c58aa544f3189856e537672d45f0b412701081', 'all-', NULL, 1, 'all', 0, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9101/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "day"
+      },
+      "headers": {
+        "Api-Key": "all-9412",
+        "Api-Username": "admin"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/-9101/bot_roles/admin.json",
+      "headers": {
+        "Api-Key": "all-9412",
+        "Api-Username": "admin"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9101/bot_roles/admin.json",
+      "params": {
+        "timeframe": "day"
+      },
+      "headers": {
+        "Api-Key": "bot-9411"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/u/confirm-bot-admin/ffffffffffffffffffffffffffffffff.json",
+      "headers": {
+        "Api-Key": "all-9412",
+        "Api-Username": "admin"
+      }
+    }
+  ]
+}
