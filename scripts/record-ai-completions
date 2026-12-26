@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Record tests/fixtures/ai_completions.json: what discourse-ai's completions
+# layer sends each provider and reads back (scripts/record_ai_completions.rb),
+# on the reference agent, which it leaves unchanged.
+#
+# Usage: scripts/record-ai-completions <agent-name>
+set -euo pipefail
+
+if [ $# -ne 1 ]; then
+  echo "usage: $0 <agent-name>" >&2
+  exit 64
+fi
+
+agent="$1"
+root="$(cd "$(dirname "$0")/.." && pwd)"
+dv copy "$root/scripts/record_ai_completions.rb" "$agent:/tmp/record_ai_completions.rb" > /dev/null
+dv run --name "$agent" -- bin/rails runner /tmp/record_ai_completions.rb /tmp/ai_completions.json
+dv copy "$agent:/tmp/ai_completions.json" "$root/tests/fixtures/ai_completions.json" > /dev/null

@@ -4,7 +4,7 @@
 
 use serde_json::{Value, json};
 
-use super::super::dialects::Translated;
+use super::super::dialects::{Dialect, Translated};
 use super::super::json_stream_decoder::JsonStreamDecoder;
 use super::super::partials::Partial;
 use super::{CustomParams, Params, Provider, delete};
@@ -71,11 +71,15 @@ impl Provider for SambaNova<'_> {
         params
     }
 
+    fn xml_tools_enabled(&self, _native_tool_support: bool) -> bool {
+        true
+    }
+
     fn prepare_payload(
         &mut self,
         prompt: &Translated,
         params: &Params,
-        _native_tool_support: bool,
+        _dialect: &Dialect<'_>,
         streaming: bool,
     ) -> Result<Value, AppError> {
         let messages = super::messages(prompt)?;
@@ -85,6 +89,12 @@ impl Provider for SambaNova<'_> {
             payload.insert(k.clone(), v.clone());
         }
         payload.insert("messages".into(), json!(messages));
+        // Any format asked for is just JSON here.
+        if delete(&mut payload, "response_format")
+            .is_some_and(|f| f.as_object().is_some_and(|f| !f.is_empty()))
+        {
+            payload.insert("response_format".into(), json!({ "type": "json_object" }));
+        }
         if streaming {
             payload.insert("stream".into(), json!(true));
         }

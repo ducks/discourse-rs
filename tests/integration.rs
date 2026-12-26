@@ -18,6 +18,7 @@ mod admin_pages;
 mod ai_agents;
 mod ai_aws_credentials;
 mod ai_completions;
+mod ai_completions_recorded;
 mod anonymous_cache;
 mod assign;
 mod backup_restore;

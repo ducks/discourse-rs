@@ -59,7 +59,7 @@ const GOOGLE_VERTEX_AI: &str = "google_vertex_ai";
 const OPEN_AI: &str = "open_ai";
 
 /// `ATTACHMENT_TYPE_ALIASES`
-const ATTACHMENT_TYPE_ALIASES: [(&str, &str); 4] = [
+pub const ATTACHMENT_TYPE_ALIASES: [(&str, &str); 4] = [
     ("markdown", "md"),
     ("md", "md"),
     ("htm", "html"),
