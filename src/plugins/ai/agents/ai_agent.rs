@@ -3,9 +3,9 @@
 //! destruction, its bot user (`ensure_user!`, `create_user!`), and
 //! LocalizedAiAgentSerializer with the features using it.
 //!
-//! Refused here, each with its ROADMAP item: external bots (202b3), RAG
-//! document sources and uploads with embeddings on (202e), MCP server
-//! assignments (the MCP admin, 202f).
+//! Refused here, each with its ROADMAP item: RAG document sources and
+//! uploads with embeddings on (202e), MCP server assignments (the MCP
+//! admin, 202f).
 
 use std::sync::LazyLock;
 
@@ -224,13 +224,23 @@ impl AiAgent {
         Ok(out)
     }
 
+    /// `normalize_external_bot`: an external bot answers every
+    /// conversation it gets, so only its groups say who may talk to it.
+    pub fn normalize_external_bot(&mut self) {
+        self.system_prompt = String::new();
+        self.allow_personal_messages = true;
+        self.allow_topic_mentions = true;
+        self.allow_chat_direct_messages = true;
+        self.allow_chat_channel_mentions = true;
+    }
+
     /// `supports_bot_user?`
     pub fn supports_bot_user(&self) -> bool {
         !self.system || system_agent(self.id).is_some_and(|a| a.supports_bot_user)
     }
 
     /// `provisions_bot_user?`
-    fn provisions_bot_user(&self) -> bool {
+    pub fn provisions_bot_user(&self) -> bool {
         !self.external_bot
             && self.enabled
             && self.supports_bot_user()
@@ -694,11 +704,21 @@ pub async fn validate(
         e.presence("system_prompt", prompt);
         e.max_length("system_prompt", prompt, 10_000_000);
     }
-    // fixed_engine and external_bot_configuration: external bots are not
-    // assigned here (202b3), and the controller never changes the flag.
     let user_changed = cx
         .before
         .map_or(agent.user_id.is_some(), |b| b.user_id != agent.user_id);
+    // fixed_engine
+    if let Some(before) = cx.before {
+        if before.external_bot != agent.external_bot {
+            e.add("external_bot", "invalid", &[]);
+        }
+        if agent.external_bot && user_changed {
+            e.add("user_id", "invalid", &[]);
+        }
+    }
+    if agent.external_bot {
+        external_bot_configuration(conn, cx, agent, user_changed, &mut e).await?;
+    }
     if user_changed && !agent.external_bot {
         bot_user_not_already_connected(conn, cx, agent, &mut e).await?;
     }
@@ -787,6 +807,82 @@ pub async fn validate(
     Ok(e.messages)
 }
 
+/// `external_bot_configuration`
+async fn external_bot_configuration(
+    conn: &mut PgConnection,
+    cx: &ValidationContext<'_>,
+    agent: &AiAgent,
+    user_changed: bool,
+    e: &mut Errors<'_>,
+) -> Result<(), AppError> {
+    let enabling = cx.before.is_some_and(|b| !b.enabled && agent.enabled);
+    if cx.before.is_none() || user_changed || enabling {
+        if !interactive_speaker(conn, agent, cx.before.is_some() && !user_changed).await? {
+            let key = if cx.before.is_none() {
+                "interactive_bot_required"
+            } else {
+                "connected_bot_required"
+            };
+            e.add_message("base", &t(cx.i18n, key, &[]));
+        } else {
+            let model: bool =
+                sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM llm_models WHERE user_id = $1)")
+                    .bind(agent.user_id)
+                    .fetch_one(&mut *conn)
+                    .await?;
+            if model {
+                e.add_message("base", &t(cx.i18n, "bot_already_connected", &[]));
+            } else {
+                bot_user_not_already_connected(conn, cx, agent, e).await?;
+            }
+        }
+    }
+    if let Some(id) = agent.title_llm_model_id {
+        let exists: bool =
+            sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM llm_models WHERE id = $1)")
+                .bind(id)
+                .fetch_one(&mut *conn)
+                .await?;
+        if !exists {
+            e.add("title_llm_model_id", "invalid", &[]);
+        }
+    }
+    Ok(())
+}
+
+/// `interactive_speaker?`: an active interactive bot that is not staff,
+/// or, for an external agent already `connected` to it, one whose staff
+/// roles were all granted to the bot.
+pub async fn interactive_speaker(
+    conn: &mut PgConnection,
+    agent: &AiAgent,
+    connected: bool,
+) -> Result<bool, AppError> {
+    let Some(id) = agent.user_id else {
+        return Ok(false);
+    };
+    let speaks: Option<bool> = sqlx::query_scalar(
+        "SELECT active AND interactive_bot AND id <= 0 AND id <> -1 FROM users WHERE id = $1",
+    )
+    .bind(id)
+    .fetch_optional(&mut *conn)
+    .await?;
+    if speaks != Some(true) {
+        return Ok(false);
+    }
+    let Some(bot) = crate::bot_roles::Bot::find(&mut *conn, id).await? else {
+        return Ok(false);
+    };
+    if !bot.admin && !bot.moderator {
+        return Ok(true);
+    }
+    if !agent.external_bot || !connected {
+        return Ok(false);
+    }
+    let grants = crate::bot_roles::grants_of(conn, id).await?;
+    Ok(crate::bot_roles::manages_all_staff_roles(&bot, &grants))
+}
+
 async fn bot_user_not_already_connected(
     conn: &mut PgConnection,
     cx: &ValidationContext<'_>,
@@ -807,10 +903,12 @@ async fn bot_user_not_already_connected(
         .execute(&mut *conn)
         .await?;
     let connected: bool = sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM ai_agents WHERE user_id = $1 AND id <> $2 AND external_bot)",
+        "SELECT EXISTS (SELECT 1 FROM ai_agents WHERE user_id = $1 AND id <> $2 \
+         AND (external_bot OR $3))",
     )
     .bind(user_id)
     .bind(agent.id)
+    .bind(agent.external_bot)
     .fetch_one(&mut *conn)
     .await?;
     if connected {
@@ -1180,7 +1278,8 @@ pub async fn save(
                  allow_personal_messages = $21, force_default_llm = $22, rag_llm_model_id = $23, \
                  default_llm_id = $24, response_format = $25, examples = $26, show_thinking = $27, \
                  max_turn_tokens = $28, compression_threshold = $29, require_approval = $30, \
-                 thinking_effort = $31, subagent_ids = $32, updated_at = $33 WHERE id = $1",
+                 thinking_effort = $31, subagent_ids = $32, updated_at = $33, \
+                 title_llm_model_id = $34 WHERE id = $1",
             )
             .bind(agent.id)
             .bind(&agent.name)
@@ -1215,6 +1314,7 @@ pub async fn save(
             .bind(&agent.thinking_effort)
             .bind(&agent.subagent_ids)
             .bind(now)
+            .bind(agent.title_llm_model_id)
             .execute(&mut *conn)
             .await?;
             if agent.rag_chunk_tokens != before.rag_chunk_tokens
@@ -1353,7 +1453,7 @@ pub async fn create_user_once(
 }
 
 /// `with_lock { reload }`
-async fn lock_and_reload(conn: &mut PgConnection, agent: &mut AiAgent) -> Result<(), AppError> {
+pub async fn lock_and_reload(conn: &mut PgConnection, agent: &mut AiAgent) -> Result<(), AppError> {
     *agent = sqlx::query_as(&format!(
         "SELECT {COLUMNS} FROM ai_agents WHERE id = $1 FOR UPDATE"
     ))

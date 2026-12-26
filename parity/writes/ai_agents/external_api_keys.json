@@ -1,0 +1,1343 @@
+{
+  "name": "external_api_keys",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201/api-key.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201/api-key.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201/external.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201.json?revoke_api_keys=true"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-agents/bot-candidates.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/logs/staff_action_logs.json?limit=5"
+    }
+  ],
+  "started_at": "2026-12-26T03:31:39.456739",
+  "transaction_started_at": "2026-12-26T03:31:36.501652",
+  "responses": [
+    {
+      "status": 201,
+      "body": {
+        "ai_agent": {
+          "id": 201,
+          "name": "Support",
+          "description": "Answers",
+          "enabled": true,
+          "external_bot": true,
+          "user_id": -9101,
+          "allowed_group_ids": [
+            10,
+            3
+          ],
+          "allow_personal_messages": true,
+          "allow_topic_mentions": true,
+          "allow_chat_direct_messages": true,
+          "allow_chat_channel_mentions": true,
+          "title_llm_model_id": null,
+          "features": [
+            {
+              "id": 7,
+              "module_name": "bot",
+              "name": "bot"
+            }
+          ],
+          "user": {
+            "id": -9101,
+            "username": "support_bot",
+            "name": "Support",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/s/6f9a4e/{size}.png"
+          },
+          "setup": {
+            "feature_enabled": false,
+            "bot_available": true,
+            "can_talk": false,
+            "trust_level": 3,
+            "last_posted_at": null,
+            "site_groups": [
+              {
+                "id": 3,
+                "name": "staff",
+                "full_name": "Staff"
+              },
+              {
+                "id": 14,
+                "name": "trust_level_4",
+                "full_name": "Trust level 4"
+              }
+            ],
+            "api_keys": {
+              "active": 2,
+              "global": 2,
+              "last_used_at": null
+            },
+            "generated_keys": 1,
+            "instructions_copied": false,
+            "bot_roles": {
+              "admin": {
+                "state": "absent",
+                "pending": null,
+                "can_grant": true,
+                "can_change": false,
+                "can_revoke": false
+              },
+              "moderator": {
+                "state": "absent",
+                "pending": null,
+                "can_grant": true,
+                "can_change": false,
+                "can_revoke": false
+              }
+            },
+            "pending_admin_confirmation": false,
+            "unfinished_admin_verification": false
+          }
+        },
+        "generated_api_key": "072c03f41c71388feca49ed77618c16ba24d42e58a7d0be8d7e2ba1b9e64ffab"
+      }
+    },
+    {
+      "status": 201,
+      "body": {
+        "ai_agent": {
+          "id": 201,
+          "name": "Support",
+          "description": "Answers",
+          "enabled": true,
+          "external_bot": true,
+          "user_id": -9101,
+          "allowed_group_ids": [
+            10,
+            3
+          ],
+          "allow_personal_messages": true,
+          "allow_topic_mentions": true,
+          "allow_chat_direct_messages": true,
+          "allow_chat_channel_mentions": true,
+          "title_llm_model_id": null,
+          "features": [
+            {
+              "id": 7,
+              "module_name": "bot",
+              "name": "bot"
+            }
+          ],
+          "user": {
+            "id": -9101,
+            "username": "support_bot",
+            "name": "Support",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/s/6f9a4e/{size}.png"
+          },
+          "setup": {
+            "feature_enabled": false,
+            "bot_available": true,
+            "can_talk": false,
+            "trust_level": 3,
+            "last_posted_at": null,
+            "site_groups": [
+              {
+                "id": 3,
+                "name": "staff",
+                "full_name": "Staff"
+              },
+              {
+                "id": 14,
+                "name": "trust_level_4",
+                "full_name": "Trust level 4"
+              }
+            ],
+            "api_keys": {
+              "active": 3,
+              "global": 3,
+              "last_used_at": null
+            },
+            "generated_keys": 2,
+            "instructions_copied": false,
+            "bot_roles": {
+              "admin": {
+                "state": "absent",
+                "pending": null,
+                "can_grant": true,
+                "can_change": false,
+                "can_revoke": false
+              },
+              "moderator": {
+                "state": "absent",
+                "pending": null,
+                "can_grant": true,
+                "can_change": false,
+                "can_revoke": false
+              }
+            },
+            "pending_admin_confirmation": false,
+            "unfinished_admin_verification": false
+          }
+        },
+        "generated_api_key": "43968897243cadbbbb05bfcbc052257ab35d07550a12250b713a587e3f68844c"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "ai_agent": {
+          "id": 201,
+          "name": "Support",
+          "description": "Answers",
+          "enabled": true,
+          "external_bot": true,
+          "user_id": -9101,
+          "allowed_group_ids": [
+            10,
+            3
+          ],
+          "allow_personal_messages": true,
+          "allow_topic_mentions": true,
+          "allow_chat_direct_messages": true,
+          "allow_chat_channel_mentions": true,
+          "title_llm_model_id": null,
+          "features": [
+            {
+              "id": 7,
+              "module_name": "bot",
+              "name": "bot"
+            }
+          ],
+          "user": {
+            "id": -9101,
+            "username": "support_bot",
+            "name": "Support",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/s/6f9a4e/{size}.png"
+          },
+          "setup": {
+            "feature_enabled": false,
+            "bot_available": true,
+            "can_talk": false,
+            "trust_level": 3,
+            "last_posted_at": null,
+            "site_groups": [
+              {
+                "id": 3,
+                "name": "staff",
+                "full_name": "Staff"
+              },
+              {
+                "id": 14,
+                "name": "trust_level_4",
+                "full_name": "Trust level 4"
+              }
+            ],
+            "api_keys": {
+              "active": 3,
+              "global": 3,
+              "last_used_at": null
+            },
+            "generated_keys": 2,
+            "instructions_copied": false,
+            "bot_roles": {
+              "admin": {
+                "state": "absent",
+                "pending": null,
+                "can_grant": true,
+                "can_change": false,
+                "can_revoke": false
+              },
+              "moderator": {
+                "state": "absent",
+                "pending": null,
+                "can_grant": true,
+                "can_change": false,
+                "can_revoke": false
+              }
+            },
+            "pending_admin_confirmation": false,
+            "unfinished_admin_verification": false
+          }
+        },
+        "ai_bot_feature": {
+          "enabled": false,
+          "sidebar_link": true,
+          "can_enable": true,
+          "allowed_groups": [
+            {
+              "id": 3,
+              "name": "staff",
+              "full_name": "Staff"
+            },
+            {
+              "id": 14,
+              "name": "trust_level_4",
+              "full_name": "Trust level 4"
+            }
+          ],
+          "ai_agents": 9,
+          "agent_groups": [
+            {
+              "id": 10,
+              "name": "trust_level_0",
+              "full_name": "Trust level 0",
+              "count": 7
+            },
+            {
+              "id": 1,
+              "name": "admins",
+              "full_name": "Admins",
+              "count": 1
+            },
+            {
+              "id": 3,
+              "name": "staff",
+              "full_name": "Staff",
+              "count": 1
+            }
+          ],
+          "bot_accounts_to_create": 12,
+          "models": [],
+          "header_button": false
+        }
+      }
+    },
+    {
+      "status": 204,
+      "body": ""
+    },
+    {
+      "status": 200,
+      "body": {
+        "bot_candidates": [
+          {
+            "id": -9102,
+            "username": "Spare_bot",
+            "name": null,
+            "avatar_template": "/letter_avatar_proxy/v4/letter/s/c68b51/{size}.png",
+            "has_api_key": false,
+            "agent_name": null
+          },
+          {
+            "id": -9101,
+            "username": "support_bot",
+            "name": "Support",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/s/6f9a4e/{size}.png",
+            "has_api_key": true,
+            "agent_name": null
+          }
+        ],
+        "ai_bot_feature": {
+          "enabled": false,
+          "sidebar_link": true,
+          "can_enable": true,
+          "allowed_groups": [
+            {
+              "id": 3,
+              "name": "staff",
+              "full_name": "Staff"
+            },
+            {
+              "id": 14,
+              "name": "trust_level_4",
+              "full_name": "Trust level 4"
+            }
+          ],
+          "ai_agents": 9,
+          "agent_groups": [
+            {
+              "id": 10,
+              "name": "trust_level_0",
+              "full_name": "Trust level 0",
+              "count": 7
+            },
+            {
+              "id": 1,
+              "name": "admins",
+              "full_name": "Admins",
+              "count": 1
+            },
+            {
+              "id": 3,
+              "name": "staff",
+              "full_name": "Staff",
+              "count": 1
+            }
+          ],
+          "bot_accounts_to_create": 12,
+          "models": [],
+          "header_button": false
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "staff_action_logs": [
+          {
+            "action_name": "delete_ai_agent",
+            "details": "agent_id: 201\nname: Support\ndescription: Answers",
+            "context": null,
+            "ip_address": null,
+            "email": null,
+            "created_at": "2026-12-26T03:31:39.800Z",
+            "expires_at": null,
+            "subject": "Support",
+            "previous_value": null,
+            "new_value": null,
+            "topic_id": null,
+            "post_id": null,
+            "category_id": null,
+            "action": 23,
+            "custom_type": "delete_ai_agent",
+            "id": 70,
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action_name": "api_key_update",
+            "details": "Revoked",
+            "context": null,
+            "ip_address": null,
+            "email": null,
+            "created_at": "2026-12-26T03:31:39.793Z",
+            "expires_at": null,
+            "subject": "4396",
+            "previous_value": null,
+            "new_value": null,
+            "topic_id": null,
+            "post_id": null,
+            "category_id": null,
+            "action": 81,
+            "custom_type": null,
+            "id": 69,
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action_name": "api_key_update",
+            "details": "Revoked",
+            "context": null,
+            "ip_address": null,
+            "email": null,
+            "created_at": "2026-12-26T03:31:39.788Z",
+            "expires_at": null,
+            "subject": "072c",
+            "previous_value": null,
+            "new_value": null,
+            "topic_id": null,
+            "post_id": null,
+            "category_id": null,
+            "action": 81,
+            "custom_type": null,
+            "id": 68,
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action_name": "api_key_create",
+            "details": null,
+            "context": null,
+            "ip_address": null,
+            "email": null,
+            "created_at": "2026-12-26T03:31:39.606Z",
+            "expires_at": null,
+            "subject": "4396",
+            "previous_value": null,
+            "new_value": "created_at: 2026-12-26 03:31:39 UTC, created_by_id: 1, description: External AI agent: Support, id: 2, key_hash: baf44f7364a90e13845572a551d728b9bf02f1bdcab157bb943c67f41220755f, scope_mode: global, truncated_key: 4396, user_id: -9101",
+            "topic_id": null,
+            "post_id": null,
+            "category_id": null,
+            "action": 80,
+            "custom_type": null,
+            "id": 67,
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action_name": "api_key_create",
+            "details": null,
+            "context": null,
+            "ip_address": null,
+            "email": null,
+            "created_at": "2026-12-26T03:31:39.532Z",
+            "expires_at": null,
+            "subject": "072c",
+            "previous_value": null,
+            "new_value": "created_at: 2026-12-26 03:31:39 UTC, created_by_id: 1, description: External AI agent: Support, id: 1, key_hash: b93204d50359b6d9e8da02953da7ee0da4d138d2b24b63c5d61074b1cc0e5226, scope_mode: global, truncated_key: 072c, user_id: -9101",
+            "topic_id": null,
+            "post_id": null,
+            "category_id": null,
+            "action": 80,
+            "custom_type": null,
+            "id": 66,
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          }
+        ],
+        "total_rows_staff_action_logs": 38,
+        "load_more_staff_action_logs": "/admin/logs/staff_action_logs?page=1&page_size=5",
+        "extras": {
+          "user_history_actions": [
+            {
+              "id": "activate_user",
+              "action_id": 43
+            },
+            {
+              "id": "add_access_control_list_owner",
+              "action_id": 133
+            },
+            {
+              "id": "add_email",
+              "action_id": 88
+            },
+            {
+              "id": "admin_onboarding_completed",
+              "action_id": 129
+            },
+            {
+              "id": "admin_onboarding_dismissed",
+              "action_id": 130
+            },
+            {
+              "id": "admin_onboarding_step_completed",
+              "action_id": 128
+            },
+            {
+              "id": "anonymize_user",
+              "action_id": 24
+            },
+            {
+              "id": "api_key_create",
+              "action_id": 80
+            },
+            {
+              "id": "api_key_destroy",
+              "action_id": 82
+            },
+            {
+              "id": "api_key_update",
+              "action_id": 81
+            },
+            {
+              "id": "approve_account_review",
+              "action_id": 140
+            },
+            {
+              "id": "approve_user",
+              "action_id": 69
+            },
+            {
+              "id": "assume_access_control_ownership",
+              "action_id": 135
+            },
+            {
+              "id": "backup_create",
+              "action_id": 36
+            },
+            {
+              "id": "backup_destroy",
+              "action_id": 46
+            },
+            {
+              "id": "backup_download",
+              "action_id": 45
+            },
+            {
+              "id": "change_access_control_list_permissions",
+              "action_id": 127
+            },
+            {
+              "id": "change_badge",
+              "action_id": 58
+            },
+            {
+              "id": "change_bot_interactivity",
+              "action_id": 139
+            },
+            {
+              "id": "change_category_settings",
+              "action_id": 26
+            },
+            {
+              "id": "change_name",
+              "action_id": 48
+            },
+            {
+              "id": "change_readonly_mode",
+              "action_id": 44
+            },
+            {
+              "id": "change_site_setting",
+              "action_id": 3
+            },
+            {
+              "id": "change_site_setting_groups",
+              "action_id": 123
+            },
+            {
+              "id": "change_site_text",
+              "action_id": 29
+            },
+            {
+              "id": "change_theme",
+              "action_id": 4
+            },
+            {
+              "id": "change_theme_setting",
+              "action_id": 77
+            },
+            {
+              "id": "change_theme_site_setting",
+              "action_id": 120
+            },
+            {
+              "id": "change_title",
+              "action_id": 84
+            },
+            {
+              "id": "change_trust_level",
+              "action_id": 2
+            },
+            {
+              "id": "change_username",
+              "action_id": 21
+            },
+            {
+              "id": "chat_auto_remove_membership",
+              "action_id": 23
+            },
+            {
+              "id": "chat_channel_status_change",
+              "action_id": 23
+            },
+            {
+              "id": "check_email",
+              "action_id": 16
+            },
+            {
+              "id": "check_personal_message",
+              "action_id": 51
+            },
+            {
+              "id": "create_badge",
+              "action_id": 57
+            },
+            {
+              "id": "create_bot",
+              "action_id": 136
+            },
+            {
+              "id": "create_category",
+              "action_id": 28
+            },
+            {
+              "id": "create_flag",
+              "action_id": 23
+            },
+            {
+              "id": "create_group",
+              "action_id": 132
+            },
+            {
+              "id": "create_public_sidebar_section",
+              "action_id": 101
+            },
+            {
+              "id": "create_watched_word_group",
+              "action_id": 105
+            },
+            {
+              "id": "custom_emoji_create",
+              "action_id": 112
+            },
+            {
+              "id": "custom_emoji_destroy",
+              "action_id": 113
+            },
+            {
+              "id": "custom_staff",
+              "action_id": 23
+            },
+            {
+              "id": "deactivate_user",
+              "action_id": 39
+            },
+            {
+              "id": "delete_associated_accounts",
+              "action_id": 119
+            },
+            {
+              "id": "delete_badge",
+              "action_id": 59
+            },
+            {
+              "id": "delete_category",
+              "action_id": 27
+            },
+            {
+              "id": "delete_flag",
+              "action_id": 23
+            },
+            {
+              "id": "delete_group",
+              "action_id": 99
+            },
+            {
+              "id": "delete_post",
+              "action_id": 17
+            },
+            {
+              "id": "delete_post_permanently",
+              "action_id": 114
+            },
+            {
+              "id": "delete_theme",
+              "action_id": 5
+            },
+            {
+              "id": "delete_topic",
+              "action_id": 18
+            },
+            {
+              "id": "delete_topic_permanently",
+              "action_id": 115
+            },
+            {
+              "id": "delete_user",
+              "action_id": 1
+            },
+            {
+              "id": "delete_watched_word_group",
+              "action_id": 107
+            },
+            {
+              "id": "deleted_tag",
+              "action_id": 23
+            },
+            {
+              "id": "deleted_unused_tags",
+              "action_id": 23
+            },
+            {
+              "id": "destroy_email",
+              "action_id": 90
+            },
+            {
+              "id": "destroy_public_sidebar_section",
+              "action_id": 103
+            },
+            {
+              "id": "disable_theme_component",
+              "action_id": 78
+            },
+            {
+              "id": "disabled_second_factor",
+              "action_id": 52
+            },
+            {
+              "id": "embeddable_host_create",
+              "action_id": 73
+            },
+            {
+              "id": "embeddable_host_destroy",
+              "action_id": 75
+            },
+            {
+              "id": "embeddable_host_update",
+              "action_id": 74
+            },
+            {
+              "id": "enable_theme_component",
+              "action_id": 79
+            },
+            {
+              "id": "entity_export",
+              "action_id": 66
+            },
+            {
+              "id": "grant_admin",
+              "action_id": 32
+            },
+            {
+              "id": "grant_badge",
+              "action_id": 13
+            },
+            {
+              "id": "grant_moderation",
+              "action_id": 34
+            },
+            {
+              "id": "impersonate",
+              "action_id": 19
+            },
+            {
+              "id": "lock_trust_level",
+              "action_id": 41
+            },
+            {
+              "id": "merge_user",
+              "action_id": 65
+            },
+            {
+              "id": "override_upload_secure_status",
+              "action_id": 85
+            },
+            {
+              "id": "page_published",
+              "action_id": 86
+            },
+            {
+              "id": "page_unpublished",
+              "action_id": 87
+            },
+            {
+              "id": "permanently_delete_post_revisions",
+              "action_id": 100
+            },
+            {
+              "id": "poll_closed",
+              "action_id": 23
+            },
+            {
+              "id": "poll_opened",
+              "action_id": 23
+            },
+            {
+              "id": "post_approved",
+              "action_id": 56
+            },
+            {
+              "id": "post_edit",
+              "action_id": 53
+            },
+            {
+              "id": "post_locked",
+              "action_id": 49
+            },
+            {
+              "id": "post_rejected",
+              "action_id": 64
+            },
+            {
+              "id": "post_staff_note_create",
+              "action_id": 95
+            },
+            {
+              "id": "post_staff_note_destroy",
+              "action_id": 96
+            },
+            {
+              "id": "post_unlocked",
+              "action_id": 50
+            },
+            {
+              "id": "recover_post",
+              "action_id": 126
+            },
+            {
+              "id": "recover_topic",
+              "action_id": 55
+            },
+            {
+              "id": "remove_access_control_list_owner",
+              "action_id": 134
+            },
+            {
+              "id": "removed_avatar",
+              "action_id": 131
+            },
+            {
+              "id": "removed_silence_user",
+              "action_id": 60
+            },
+            {
+              "id": "removed_suspend_user",
+              "action_id": 61
+            },
+            {
+              "id": "removed_unsilence_user",
+              "action_id": 62
+            },
+            {
+              "id": "removed_unsuspend_user",
+              "action_id": 63
+            },
+            {
+              "id": "renamed_tag",
+              "action_id": 23
+            },
+            {
+              "id": "reset_bounce_score",
+              "action_id": 104
+            },
+            {
+              "id": "reviewed_post",
+              "action_id": 25
+            },
+            {
+              "id": "revoke_admin",
+              "action_id": 33
+            },
+            {
+              "id": "revoke_badge",
+              "action_id": 14
+            },
+            {
+              "id": "revoke_email",
+              "action_id": 38
+            },
+            {
+              "id": "revoke_moderation",
+              "action_id": 35
+            },
+            {
+              "id": "revoke_title",
+              "action_id": 83
+            },
+            {
+              "id": "roll_up",
+              "action_id": 20
+            },
+            {
+              "id": "silence_user",
+              "action_id": 30
+            },
+            {
+              "id": "stop_impersonating",
+              "action_id": 121
+            },
+            {
+              "id": "suspend_user",
+              "action_id": 10
+            },
+            {
+              "id": "tag_group_change",
+              "action_id": 118
+            },
+            {
+              "id": "tag_group_create",
+              "action_id": 116
+            },
+            {
+              "id": "tag_group_destroy",
+              "action_id": 117
+            },
+            {
+              "id": "toggle_flag",
+              "action_id": 23
+            },
+            {
+              "id": "topic_archived",
+              "action_id": 93
+            },
+            {
+              "id": "topic_closed",
+              "action_id": 91
+            },
+            {
+              "id": "topic_opened",
+              "action_id": 92
+            },
+            {
+              "id": "topic_published",
+              "action_id": 54
+            },
+            {
+              "id": "topic_slow_mode_removed",
+              "action_id": 111
+            },
+            {
+              "id": "topic_slow_mode_set",
+              "action_id": 110
+            },
+            {
+              "id": "topic_timestamps_changed",
+              "action_id": 68
+            },
+            {
+              "id": "topic_unarchived",
+              "action_id": 94
+            },
+            {
+              "id": "unlock_trust_level",
+              "action_id": 42
+            },
+            {
+              "id": "unsilence_user",
+              "action_id": 31
+            },
+            {
+              "id": "unsuspend_user",
+              "action_id": 11
+            },
+            {
+              "id": "upcoming_change_available",
+              "action_id": 124
+            },
+            {
+              "id": "upcoming_change_toggled",
+              "action_id": 122
+            },
+            {
+              "id": "update_directory_columns",
+              "action_id": 23
+            },
+            {
+              "id": "update_email",
+              "action_id": 89
+            },
+            {
+              "id": "update_flag",
+              "action_id": 23
+            },
+            {
+              "id": "update_public_sidebar_section",
+              "action_id": 102
+            },
+            {
+              "id": "update_watched_word_group",
+              "action_id": 106
+            },
+            {
+              "id": "watched_word_create",
+              "action_id": 97
+            },
+            {
+              "id": "watched_word_destroy",
+              "action_id": 98
+            },
+            {
+              "id": "web_hook_create",
+              "action_id": 70
+            },
+            {
+              "id": "web_hook_deactivate",
+              "action_id": 76
+            },
+            {
+              "id": "web_hook_destroy",
+              "action_id": 72
+            },
+            {
+              "id": "web_hook_ping",
+              "action_id": 137
+            },
+            {
+              "id": "web_hook_redeliver",
+              "action_id": 138
+            },
+            {
+              "id": "web_hook_update",
+              "action_id": 71
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "changes": {
+    "ai_agents": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 201,
+          "name": "Support",
+          "tools": [],
+          "top_p": null,
+          "system": false,
+          "enabled": true,
+          "user_id": -9101,
+          "examples": null,
+          "priority": false,
+          "created_at": "2026-12-25T03:31:36.501652",
+          "updated_at": "2026-12-25T03:31:36.501652",
+          "description": "Answers",
+          "temperature": null,
+          "external_bot": true,
+          "subagent_ids": [],
+          "created_by_id": null,
+          "show_thinking": true,
+          "system_prompt": "",
+          "default_llm_id": null,
+          "vision_enabled": false,
+          "max_turn_tokens": null,
+          "response_format": null,
+          "thinking_effort": null,
+          "rag_chunk_tokens": 374,
+          "rag_llm_model_id": null,
+          "require_approval": false,
+          "allowed_group_ids": [
+            10,
+            3
+          ],
+          "force_default_llm": false,
+          "forced_tool_count": -1,
+          "vision_max_pixels": 1048576,
+          "title_llm_model_id": null,
+          "allow_topic_mentions": true,
+          "compression_threshold": 80,
+          "allow_personal_messages": true,
+          "rag_conversation_chunks": 10,
+          "rag_chunk_overlap_tokens": 10,
+          "allow_chat_direct_messages": true,
+          "allow_chat_channel_mentions": true,
+          "question_consolidator_llm_id": null
+        }
+      ],
+      "updated": []
+    },
+    "api_keys": {
+      "inserted": [
+        {
+          "id": 1,
+          "hidden": false,
+          "user_id": -9101,
+          "key_hash": "b93204d50359b6d9e8da02953da7ee0da4d138d2b24b63c5d61074b1cc0e5226",
+          "created_at": "2026-12-26T03:31:39.524701",
+          "expires_at": null,
+          "revoked_at": "2026-12-26T03:31:39.785179",
+          "scope_mode": 0,
+          "updated_at": "2026-12-26T03:31:39.785637",
+          "allowed_ips": null,
+          "description": "External AI agent: Support",
+          "last_used_at": null,
+          "created_by_id": 1,
+          "truncated_key": "072c",
+          "allowed_ips_include_default": true
+        },
+        {
+          "id": 2,
+          "hidden": false,
+          "user_id": -9101,
+          "key_hash": "baf44f7364a90e13845572a551d728b9bf02f1bdcab157bb943c67f41220755f",
+          "created_at": "2026-12-26T03:31:39.604649",
+          "expires_at": null,
+          "revoked_at": "2026-12-26T03:31:39.790153",
+          "scope_mode": 0,
+          "updated_at": "2026-12-26T03:31:39.790479",
+          "allowed_ips": null,
+          "description": "External AI agent: Support",
+          "last_used_at": null,
+          "created_by_id": 1,
+          "truncated_key": "4396",
+          "allowed_ips_include_default": true
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "cZu8NGbe7LoUBjAvSGfJ24xtKx4=",
+            "created_at": "2026-12-26T03:31:37.963623",
+            "rotated_at": "2026-12-26T03:31:37.958951",
+            "updated_at": "2026-12-26T03:31:37.963623",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "cZu8NGbe7LoUBjAvSGfJ24xtKx4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-26T03:31:39.486239",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "cZu8NGbe7LoUBjAvSGfJ24xtKx4=",
+            "created_at": "2026-12-26T03:31:37.963623",
+            "rotated_at": "2026-12-26T03:31:37.958951",
+            "updated_at": "2026-12-26T03:31:37.963623",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "cZu8NGbe7LoUBjAvSGfJ24xtKx4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 66,
+          "email": null,
+          "action": 80,
+          "context": null,
+          "details": null,
+          "post_id": null,
+          "subject": "072c",
+          "topic_id": null,
+          "new_value": "created_at: 2026-12-26 03:31:39 UTC, created_by_id: 1, description: External AI agent: Support, id: 1, key_hash: b93204d50359b6d9e8da02953da7ee0da4d138d2b24b63c5d61074b1cc0e5226, scope_mode: global, truncated_key: 072c, user_id: -9101",
+          "admin_only": true,
+          "created_at": "2026-12-26T03:31:39.53267",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-26T03:31:39.53267",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        },
+        {
+          "id": 67,
+          "email": null,
+          "action": 80,
+          "context": null,
+          "details": null,
+          "post_id": null,
+          "subject": "4396",
+          "topic_id": null,
+          "new_value": "created_at: 2026-12-26 03:31:39 UTC, created_by_id: 1, description: External AI agent: Support, id: 2, key_hash: baf44f7364a90e13845572a551d728b9bf02f1bdcab157bb943c67f41220755f, scope_mode: global, truncated_key: 4396, user_id: -9101",
+          "admin_only": true,
+          "created_at": "2026-12-26T03:31:39.606564",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-26T03:31:39.606564",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        },
+        {
+          "id": 68,
+          "email": null,
+          "action": 81,
+          "context": null,
+          "details": "Revoked",
+          "post_id": null,
+          "subject": "072c",
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2026-12-26T03:31:39.788395",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-26T03:31:39.788395",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        },
+        {
+          "id": 69,
+          "email": null,
+          "action": 81,
+          "context": null,
+          "details": "Revoked",
+          "post_id": null,
+          "subject": "4396",
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2026-12-26T03:31:39.793061",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-26T03:31:39.793061",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        },
+        {
+          "id": 70,
+          "email": null,
+          "action": 23,
+          "context": null,
+          "details": "agent_id: 201\nname: Support\ndescription: Answers",
+          "post_id": null,
+          "subject": "Support",
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2026-12-26T03:31:39.800378",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-26T03:31:39.800378",
+          "category_id": null,
+          "custom_type": "delete_ai_agent",
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "api_keys": 1,
+    "user_histories": 66
+  },
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9101, 'support_bot', 'support_bot', 'Support', 3, false, false, true, true, true, now(), now()), (-9102, 'Spare_bot', 'spare_bot', NULL, 1, false, false, true, true, true, now(), now()), (-9103, 'idle_bot', 'idle_bot', NULL, 1, false, false, false, true, true, now(), now()), (-9104, 'quiet_bot', 'quiet_bot', NULL, 1, false, false, true, true, false, now(), now()), (-9105, 'model_bot', 'model_bot', NULL, 1, false, false, true, true, true, now(), now()), (-9106, 'boss_bot', 'boss_bot', NULL, 1, true, false, true, true, true, now(), now()), (-9107, 'mod_bot', 'mod_bot', NULL, 1, false, true, true, true, true, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) SELECT id, now() FROM users WHERE id BETWEEN -9107 AND -9101",
+    "INSERT INTO user_emails (user_id, email, normalized_email, \"primary\", created_at, updated_at) SELECT id, username_lower || '@does-not-exist.invalid', username_lower || '@does-not-exist.invalid', true, now(), now() FROM users WHERE id BETWEEN -9107 AND -9101 ORDER BY id",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (1, -9106, now(), now()), (3, -9106, now(), now()), (2, -9107, now(), now()), (3, -9107, now(), now())",
+    "INSERT INTO bot_role_grants (id, user_id, role, granted_by_id, timeframe, expires_at, created_at, updated_at) VALUES (9501, -9106, 0, 1, 'forever', NULL, now() - interval '1 day', now())",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, user_id, created_at, updated_at) VALUES (101, 'Claude', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, -9105, now(), now()), (102, 'Chat', 'gpt', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 200000, 'https://api.openai.com/v1/chat/completions', 'sk', '{}', FALSE, NULL, now(), now())",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, allow_topic_mentions, allow_chat_direct_messages, allow_chat_channel_mentions, external_bot, user_id) VALUES (201, 'Support', 'Answers', '', '{10,3}', TRUE, now() - interval '1 day', now() - interval '1 day', '[]', '{}', TRUE, TRUE, TRUE, TRUE, TRUE, -9101)",
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, hidden) VALUES (9601, -9101, 1, now(), now(), NULL, 'key 9601', encode(sha256(convert_to('key-9601', 'UTF8')), 'hex'), 'key-', 0, false)"
+  ],
+  "recorded_from": {
+    "case": "4afa8aefb8a0aef887f13f23ed0380ae8e29ae6306bf51dbd36dd7da181a4148",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

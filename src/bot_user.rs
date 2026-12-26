@@ -47,16 +47,23 @@ pub async fn next_id(conn: &mut PgConnection, namespace: &str) -> Result<i32, Ap
         namespaces.push(AI_NAMESPACE);
     }
     for namespace in namespaces {
-        sqlx::query(
+        // Not an upsert, which would use up a row id on each update.
+        for sql in [
+            "UPDATE plugin_store_rows SET type_name = 'Integer', value = $3 \
+             WHERE plugin_name = $1 AND key = $2",
             "INSERT INTO plugin_store_rows (plugin_name, key, type_name, value) \
-             VALUES ($1, $2, 'Integer', $3) \
-             ON CONFLICT (plugin_name, key) DO UPDATE SET type_name = 'Integer', value = $3",
-        )
-        .bind(namespace)
-        .bind(FLOOR_KEY)
-        .bind(id.to_string())
-        .execute(&mut *conn)
-        .await?;
+             VALUES ($1, $2, 'Integer', $3)",
+        ] {
+            let done = sqlx::query(sql)
+                .bind(namespace)
+                .bind(FLOOR_KEY)
+                .bind(id.to_string())
+                .execute(&mut *conn)
+                .await?;
+            if done.rows_affected() > 0 {
+                break;
+            }
+        }
     }
     Ok(i32::try_from(id).map_err(|_| Unsupported("a bot id below the integer range"))?)
 }

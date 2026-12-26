@@ -6,6 +6,7 @@ pub mod ai_agent;
 pub mod ai_tool;
 pub mod catalog;
 pub mod errors;
+pub mod external_bot;
 pub mod features;
 pub mod rag;
 pub mod staff_log;

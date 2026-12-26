@@ -1,0 +1,147 @@
+{
+  "name": "external_feature_models",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-agents/bot-candidates.json"
+    }
+  ],
+  "started_at": "2026-12-26T03:31:52.363664",
+  "transaction_started_at": "2026-12-26T03:31:51.199717",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "bot_candidates": [
+          {
+            "id": -9102,
+            "username": "Spare_bot",
+            "name": null,
+            "avatar_template": "/letter_avatar_proxy/v4/letter/s/c68b51/{size}.png",
+            "has_api_key": false,
+            "agent_name": null
+          },
+          {
+            "id": -9101,
+            "username": "support_bot",
+            "name": "Support",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/s/6f9a4e/{size}.png",
+            "has_api_key": false,
+            "agent_name": null
+          }
+        ],
+        "ai_bot_feature": {
+          "enabled": false,
+          "sidebar_link": false,
+          "can_enable": true,
+          "allowed_groups": [
+            {
+              "id": 3,
+              "name": "staff",
+              "full_name": "Staff"
+            },
+            {
+              "id": 10,
+              "name": "trust_level_0",
+              "full_name": "Trust level 0"
+            }
+          ],
+          "ai_agents": 9,
+          "agent_groups": [
+            {
+              "id": 10,
+              "name": "trust_level_0",
+              "full_name": "Trust level 0",
+              "count": 7
+            },
+            {
+              "id": 1,
+              "name": "admins",
+              "full_name": "Admins",
+              "count": 1
+            },
+            {
+              "id": 3,
+              "name": "staff",
+              "full_name": "Staff",
+              "count": 1
+            }
+          ],
+          "bot_accounts_to_create": 12,
+          "models": [
+            "Chat",
+            "Claude"
+          ],
+          "header_button": true
+        }
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "Iy152pmvlq4Fy0rE290iM5w42WY=",
+            "created_at": "2026-12-26T03:31:51.555111",
+            "rotated_at": "2026-12-26T03:31:51.554466",
+            "updated_at": "2026-12-26T03:31:51.555111",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "Iy152pmvlq4Fy0rE290iM5w42WY=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-26T03:31:52.373006",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "Iy152pmvlq4Fy0rE290iM5w42WY=",
+            "created_at": "2026-12-26T03:31:51.555111",
+            "rotated_at": "2026-12-26T03:31:51.554466",
+            "updated_at": "2026-12-26T03:31:51.555111",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "Iy152pmvlq4Fy0rE290iM5w42WY=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "discourse_ai_enabled": true,
+    "ai_default_llm_model": "101",
+    "ai_bot_enabled_llms": "102",
+    "ai_bot_allowed_groups": "3|10|4",
+    "ai_bot_add_to_header": true,
+    "ai_bot_add_to_community_section": false
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9101, 'support_bot', 'support_bot', 'Support', 3, false, false, true, true, true, now(), now()), (-9102, 'Spare_bot', 'spare_bot', NULL, 1, false, false, true, true, true, now(), now()), (-9103, 'idle_bot', 'idle_bot', NULL, 1, false, false, false, true, true, now(), now()), (-9104, 'quiet_bot', 'quiet_bot', NULL, 1, false, false, true, true, false, now(), now()), (-9105, 'model_bot', 'model_bot', NULL, 1, false, false, true, true, true, now(), now()), (-9106, 'boss_bot', 'boss_bot', NULL, 1, true, false, true, true, true, now(), now()), (-9107, 'mod_bot', 'mod_bot', NULL, 1, false, true, true, true, true, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) SELECT id, now() FROM users WHERE id BETWEEN -9107 AND -9101",
+    "INSERT INTO user_emails (user_id, email, normalized_email, \"primary\", created_at, updated_at) SELECT id, username_lower || '@does-not-exist.invalid', username_lower || '@does-not-exist.invalid', true, now(), now() FROM users WHERE id BETWEEN -9107 AND -9101 ORDER BY id",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (1, -9106, now(), now()), (3, -9106, now(), now()), (2, -9107, now(), now()), (3, -9107, now(), now())",
+    "INSERT INTO bot_role_grants (id, user_id, role, granted_by_id, timeframe, expires_at, created_at, updated_at) VALUES (9501, -9106, 0, 1, 'forever', NULL, now() - interval '1 day', now())",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, user_id, created_at, updated_at) VALUES (101, 'Claude', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, -9105, now(), now()), (102, 'Chat', 'gpt', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 200000, 'https://api.openai.com/v1/chat/completions', 'sk', '{}', FALSE, NULL, now(), now())",
+    "UPDATE ai_agents SET default_llm_id = 102, force_default_llm = TRUE WHERE id = -1"
+  ],
+  "recorded_from": {
+    "case": "4b21ee984624feff674b84621e7050e6afc6afad645a7942ceb61e5c1f782bcb",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

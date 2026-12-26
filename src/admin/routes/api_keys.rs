@@ -101,7 +101,7 @@ async fn basic_user(
 
 #[derive(sqlx::FromRow)]
 pub(crate) struct KeyRow {
-    id: i32,
+    pub(crate) id: i32,
     user_id: Option<i32>,
     created_by_id: Option<i32>,
     truncated_key: String,
@@ -940,7 +940,7 @@ fn ruby_time(t: chrono::NaiveDateTime) -> String {
 }
 
 /// SecondFactor::Actions::CreateApiKey and RestoreApiKey (157bde306cf).
-const CREATE_ACTION: &str = "SecondFactor::Actions::CreateApiKey";
+pub(crate) const CREATE_ACTION: &str = "SecondFactor::Actions::CreateApiKey";
 const RESTORE_ACTION: &str = "SecondFactor::Actions::RestoreApiKey";
 
 /// `ApiKeyChange#ensure_browser_session!`: signed in by the auth cookie,
@@ -961,7 +961,7 @@ fn xhr(headers: &HeaderMap) -> bool {
 }
 
 /// `CreateApiKey.privileged_target?`: a key for all users or an admin.
-async fn privileged_target(
+pub(crate) async fn privileged_target(
     conn: &mut PgConnection,
     user_id: Option<i32>,
 ) -> Result<bool, AppError> {
@@ -977,7 +977,7 @@ async fn privileged_target(
 
 /// `ApiKey.with_authorized_target!`'s locks: the actor and the key's user
 /// by id; false when the user is gone (Discourse::NotFound).
-async fn lock_users(
+pub(crate) async fn lock_users(
     conn: &mut PgConnection,
     actor: i32,
     target: Option<i32>,
@@ -1184,7 +1184,7 @@ async fn proposed_key(
 /// else the challenge staged and the response asking for it, or the
 /// refusal of a request that is not a browser session's.
 #[allow(clippy::too_many_arguments)]
-async fn second_factor_required(
+pub(crate) async fn second_factor_required(
     state: &AppState,
     conn: &mut PgConnection,
     settings: &SiteSettings,
@@ -1225,7 +1225,7 @@ async fn second_factor_required(
 /// the response refusing the nonce or a request that is not a browser
 /// session's.
 #[allow(clippy::too_many_arguments)]
-async fn second_factor_completed(
+pub(crate) async fn second_factor_completed(
     state: &AppState,
     conn: &mut PgConnection,
     headers: &HeaderMap,
@@ -1401,7 +1401,7 @@ pub async fn create(
 }
 
 /// The response with the session cookie, when the challenge changed it.
-fn finish(
+pub(crate) fn finish(
     state: &AppState,
     settings: &SiteSettings,
     session: &crate::session::forum::ForumSession,
@@ -1413,7 +1413,7 @@ fn finish(
 
 /// `refresh_empty_default_problem_check` (an after_commit): with an
 /// empty site default, a key that includes it changing reruns the check.
-async fn after_acl_change(state: &AppState, relevant: bool) -> Result<(), AppError> {
+pub(crate) async fn after_acl_change(state: &AppState, relevant: bool) -> Result<(), AppError> {
     if !relevant {
         return Ok(());
     }
@@ -1817,7 +1817,7 @@ pub async fn destroy(
 }
 
 /// The log of a revoke or restore (log_api_key_revoke, _restore).
-async fn log_revoked(
+pub(crate) async fn log_revoked(
     state: &AppState,
     conn: &mut PgConnection,
     acting: i32,

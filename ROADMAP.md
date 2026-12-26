@@ -4562,7 +4562,9 @@ route table has been made, so this list may be short.
     ExternalAiAgentSerializer with its setups and bot roles, BotFeature,
     the external, api-key (with second factor), instructions-copied and
     bot-candidates actions, and external bots in create, update, destroy
-    and the index
+    and the index (src/plugins/ai/agents/external_bot.rs,
+    src/routes/ai_external_agents.rs). External bots in conversations are
+    202b5's. Measured: parity/writes/ai_agents/external_*
 202b4. `feat/ai-dialect-tools` L: the dialects' tools and the rest of
     the provider layer the bot needs (from 202a4): XmlTools, native tools
     in requests, the XML tool processor and tag stripper, structured
