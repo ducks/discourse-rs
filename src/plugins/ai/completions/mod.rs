@@ -6,23 +6,36 @@
 //! `endpoint_for` and `dialect_for` do, in their order, so a model is
 //! known (or UNKNOWN_MODEL) exactly as in Rails. Ported: Rails' own Fake
 //! endpoint, which never leaves the process, and the endpoints of
-//! endpoints::* with their dialects, for text prompts (tools, structured
-//! output and uploads come with the features that send them, ROADMAP 202b4).
+//! endpoints::* with their dialects, tools, structured output and
+//! thinking included. A dialect takes the uploads of a prompt as they were
+//! encoded; reading them from the store comes with the AI bot's
+//! conversations (ROADMAP 202b5).
 
 pub mod anthropic_message_processor;
+pub mod best_effort_json;
 pub mod cancel_manager;
 pub mod converse_message_processor;
 pub mod dialects;
 pub mod endpoints;
 pub mod gemini_interactions_message_processor;
+pub mod json_completer;
 pub mod json_stream_decoder;
+pub mod json_streaming_tracker;
 pub mod nova_message_processor;
 pub mod open_ai_message_processor;
 pub mod open_ai_responses_message_processor;
 pub mod partials;
 pub mod prompt;
+pub mod smarter_json;
+pub mod structured_output;
 pub mod thinking_config;
 pub mod tool_arguments;
+pub mod tool_call_batch;
+pub mod tool_definition;
+pub mod uploads;
+pub mod xml_tag_stripper;
+pub mod xml_tool_processor;
+pub mod xml_tools;
 
 use std::sync::LazyLock;
 
@@ -60,6 +73,18 @@ pub struct GenerateOptions<'a> {
     pub top_p: Option<f64>,
     pub max_tokens: Option<i64>,
     pub stop_sequences: Option<Vec<String>>,
+    /// `partial_tool_calls:` and `output_thinking:`
+    pub output: endpoints::OutputOptions,
+    /// `response_format:`, `{type:, json_schema: {name:, schema:}}`.
+    pub response_format: Option<Value>,
+    /// `thinking_effort:`, over the model's own.
+    pub thinking_effort: Option<String>,
+    /// `max_tokens_is_total:`: the ceiling counts the thinking.
+    pub max_tokens_is_total: bool,
+    /// `extra_model_params:`, as the provider spells them.
+    pub extra_model_params: endpoints::Params,
+    /// The prompt's uploads, encoded.
+    pub uploads: Option<&'a dialects::Uploads>,
     /// `cancel_manager:`
     pub cancel_manager: Option<&'a cancel_manager::CancelManager>,
 }
@@ -242,7 +267,13 @@ impl<'a> Llm<'a> {
         if let Some(stop) = &opts.stop_sequences {
             params.insert("stop_sequences".into(), json!(stop));
         }
-        params.insert("max_tokens_is_total".into(), json!(false));
+        if let Some(effort) = &opts.thinking_effort {
+            params.insert("thinking_effort".into(), json!(effort));
+        }
+        params.insert(
+            "max_tokens_is_total".into(),
+            json!(opts.max_tokens_is_total),
+        );
         if cx
             .settings
             .get("ai_llm_temperature_top_p_enabled")?
@@ -255,6 +286,13 @@ impl<'a> Llm<'a> {
                 params.insert("top_p".into(), json!(p));
             }
         }
+        if let Some(format) = &opts.response_format {
+            params.insert("response_format".into(), format.clone());
+        }
+        for (key, value) in &opts.extra_model_params {
+            params.insert(key.clone(), value.clone());
+        }
+        params.retain(|_, v| !v.is_null());
         if self.endpoint == EndpointKind::Fake {
             return Ok(Ok(endpoints::fake::perform_completion(partial)));
         }
@@ -350,7 +388,7 @@ impl<'a> Llm<'a> {
                     Box::new(open_ai(key, Flavor::Vllm, base_url))
                 }
                 EndpointKind::Anthropic => Box::new(endpoints::anthropic::Anthropic::new(
-                    self.model, &custom, api_key, tokenizer, false,
+                    self.model, &custom, api_key, tokenizer,
                 )),
                 EndpointKind::AwsBedrock => {
                     use endpoints::aws_bedrock::AwsBedrock;
@@ -417,6 +455,12 @@ impl<'a> Llm<'a> {
                 }
             })
         };
+        if let Some(c) = converse.as_mut() {
+            endpoints::Provider::configure(c, opts.output);
+        }
+        if let Some(p) = provider.as_mut() {
+            p.configure(opts.output);
+        }
         let params = match (converse.as_mut(), provider.as_mut()) {
             (Some(c), _) => endpoints::Provider::prepare_model_params(c, &params),
             (None, Some(p)) => p.prepare_model_params(&params),
@@ -428,6 +472,7 @@ impl<'a> Llm<'a> {
             model: self.model,
             opts: &params,
             tokenizer,
+            uploads: opts.uploads.unwrap_or(&dialects::NO_UPLOADS),
             strict: cx.settings.get("ai_strict_token_counting")?.truthy(),
             disable_native_tools: custom.truthy("disable_native_tools"),
             enable_native_tool: custom.truthy("enable_native_tool"),
@@ -440,6 +485,7 @@ impl<'a> Llm<'a> {
             feature_name: opts.feature_name,
             tokenizer,
             cancel: opts.cancel_manager,
+            output: opts.output,
         };
         if let Some(c) = converse.as_mut() {
             return endpoints::aws_bedrock_converse::perform_completion(

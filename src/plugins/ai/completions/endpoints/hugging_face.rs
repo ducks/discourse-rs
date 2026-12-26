@@ -5,7 +5,7 @@
 
 use serde_json::{Value, json};
 
-use super::super::dialects::Translated;
+use super::super::dialects::{Dialect, Translated};
 use super::super::json_stream_decoder::JsonStreamDecoder;
 use super::super::partials::Partial;
 use super::{CustomParams, Params, Provider, delete};
@@ -63,11 +63,15 @@ impl Provider for HuggingFace<'_> {
         params
     }
 
+    fn xml_tools_enabled(&self, _native_tool_support: bool) -> bool {
+        true
+    }
+
     fn prepare_payload(
         &mut self,
         prompt: &Translated,
         params: &Params,
-        _native_tool_support: bool,
+        _dialect: &Dialect<'_>,
         streaming: bool,
     ) -> Result<Value, AppError> {
         let messages = super::messages(prompt)?;

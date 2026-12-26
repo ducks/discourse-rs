@@ -5,10 +5,12 @@
 //!
 //! As in Rails, the content blocks are kept as they arrive so a response
 //! that used a server tool (web search, web fetch) can be replayed with
-//! its blocks. Partial tool calls come with the AI bot, as for OpenAI.
+//! its blocks.
 
 use serde_json::{Map, Value, json};
 
+use super::endpoints::OutputOptions;
+use super::json_streaming_tracker::StreamedToolCall;
 use super::open_ai_message_processor::truthy;
 use super::partials::{Partial, Thinking, ToolCall};
 use super::tool_arguments;
@@ -17,20 +19,9 @@ use crate::AppError;
 /// `PROVIDER_KEY`
 pub const PROVIDER_KEY: &str = "anthropic";
 
-/// `AnthropicToolCall`: a tool call's streamed JSON.
-struct AnthropicToolCall {
-    tool: ToolCall,
-    raw_json: String,
-}
-
-impl AnthropicToolCall {
-    /// `to_tool_call`: Rails does not rescue unparseable arguments here.
-    fn to_tool_call(&self) -> Result<ToolCall, AppError> {
-        let mut tool = self.tool.clone();
-        tool.partial = false;
-        tool.parameters = tool_arguments::parse(&self.raw_json)?;
-        Ok(tool)
-    }
+/// `to_tool_call`: Rails does not rescue unparseable arguments here.
+fn to_tool_call(call: &StreamedToolCall) -> Result<ToolCall, AppError> {
+    Ok(call.complete(tool_arguments::parse(&call.raw_json)?))
 }
 
 /// A server tool use being streamed (`@current_server_tool_use`).
@@ -44,7 +35,8 @@ struct ServerToolUse {
 #[derive(Default)]
 pub struct AnthropicMessageProcessor {
     output_thinking: bool,
-    current_tool_call: Option<AnthropicToolCall>,
+    partial_tool_calls: bool,
+    current_tool_call: Option<StreamedToolCall>,
     current_server_tool_use: Option<ServerToolUse>,
     /// `@anthropic_content_blocks`, and the ones being written.
     blocks: Vec<Value>,
@@ -74,9 +66,10 @@ fn info(pairs: Value) -> Map<String, Value> {
 }
 
 impl AnthropicMessageProcessor {
-    pub fn new(output_thinking: bool) -> Self {
+    pub fn new(output: OutputOptions) -> Self {
         AnthropicMessageProcessor {
-            output_thinking,
+            output_thinking: output.thinking,
+            partial_tool_calls: output.partial_tool_calls,
             ..Default::default()
         }
     }
@@ -110,13 +103,13 @@ impl AnthropicMessageProcessor {
             let name = parsed["content_block"]["name"].as_str().map(str::to_string);
             let id = parsed["content_block"]["id"].as_str().map(str::to_string);
             if let Some(current) = &self.current_tool_call {
-                result = Some(Partial::ToolCall(current.to_tool_call()?));
+                result = Some(Partial::ToolCall(to_tool_call(current)?));
             }
             if name.is_some() {
-                self.current_tool_call = Some(AnthropicToolCall {
-                    tool: ToolCall::new(id, name),
-                    raw_json: String::new(),
-                });
+                self.current_tool_call = Some(StreamedToolCall::new(
+                    ToolCall::new(id, name),
+                    self.partial_tool_calls,
+                ));
             }
         } else if kind == "content_block_start" && block_type == Some("text") {
             self.start_text_block(&s(parsed["content_block"].get("text")));
@@ -214,8 +207,8 @@ impl AnthropicMessageProcessor {
                     .raw_json
                     .push_str(&s(parsed["delta"].get("partial_json")));
             } else if let Some(call) = &mut self.current_tool_call {
-                call.raw_json
-                    .push_str(&s(parsed["delta"].get("partial_json")));
+                call.append(&s(parsed["delta"].get("partial_json")));
+                result = call.progress();
             } else {
                 let text = s(parsed["delta"].get("text"));
                 self.append_text(&text);
@@ -235,7 +228,7 @@ impl AnthropicMessageProcessor {
                     )));
                 }
             } else if let Some(call) = self.current_tool_call.take() {
-                result = Some(Partial::ToolCall(call.to_tool_call()?));
+                result = Some(Partial::ToolCall(to_tool_call(&call)?));
             } else if self.current_thinking_block.is_some() {
                 self.current_thinking_block = None;
             }
@@ -473,7 +466,10 @@ mod tests {
 
     #[test]
     fn streamed_text_thinking_and_tool_calls() {
-        let mut p = AnthropicMessageProcessor::new(true);
+        let mut p = AnthropicMessageProcessor::new(OutputOptions {
+            thinking: true,
+            partial_tool_calls: true,
+        });
         let out = stream(
             &mut p,
             &[
@@ -492,14 +488,15 @@ mod tests {
                 json!({"type": "message_stop"}),
             ],
         );
-        assert_eq!(out.len(), 5, "{out:?}");
+        assert_eq!(out.len(), 6, "{out:?}");
         let Partial::Thinking(done) = &out[2] else {
             panic!("thinking")
         };
         assert_eq!(done.message.as_deref(), Some("hmm"));
         assert_eq!(done.provider_info["anthropic"]["signature"], "sig");
         assert_eq!(out[3], Partial::Text("2".into()));
-        let Partial::ToolCall(t) = &out[4] else {
+        assert!(matches!(&out[4], Partial::ToolCall(t) if t.partial && t.parameters["x"] == 1));
+        let Partial::ToolCall(t) = &out[5] else {
             panic!("tool call")
         };
         assert_eq!(t.parameters["x"], 1);
@@ -510,7 +507,7 @@ mod tests {
 
     #[test]
     fn thinking_is_dropped_unless_asked_for() {
-        let mut p = AnthropicMessageProcessor::new(false);
+        let mut p = AnthropicMessageProcessor::new(OutputOptions::default());
         let out = p
             .process_message(&json!({
                 "content": [
