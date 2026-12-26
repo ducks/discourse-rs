@@ -479,13 +479,22 @@ pub async fn index(
             },
         );
         o.insert("subject".into(), json!(r.subject));
+        // An admin role's end audits the bot's keys in its new value.
+        let audit = (guardian.is_admin() && !redact)
+            .then(|| crate::bot_roles::key_audit::read(r.action, r.new_value.as_deref()))
+            .flatten();
         let (previous, new) = if redact {
             (Value::Null, Value::Null)
+        } else if audit.is_some() {
+            (value(&r.previous_value)?, Value::Null)
         } else {
             (value(&r.previous_value)?, value(&r.new_value)?)
         };
         o.insert("previous_value".into(), previous);
         o.insert("new_value".into(), new);
+        if let Some(audit) = audit {
+            o.insert("bot_role_key_audit".into(), audit);
+        }
         o.insert("topic_id".into(), json!(r.topic_id));
         o.insert("post_id".into(), json!(r.post_id));
         o.insert("category_id".into(), json!(r.category_id));

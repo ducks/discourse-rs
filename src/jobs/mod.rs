@@ -267,6 +267,7 @@ const SCHEDULED: &[(&str, Duration)] = &[
         Duration::from_secs(24 * 3600),
     ),
     (housekeeping::UNSILENCE_USERS, Duration::from_secs(15 * 60)),
+    (crate::bot_roles::EXPIRE_JOB, Duration::from_secs(300)),
     (
         housekeeping::PURGE_EXPIRED_IGNORED_USERS,
         Duration::from_secs(24 * 3600),
@@ -623,6 +624,9 @@ fn scheduled_job<'a>(state: &'a AppState, name: &'a str) -> JobFuture<'a, AppErr
         }),
         housekeeping::UNSILENCE_USERS => {
             Box::pin(async move { housekeeping::unsilence_users(state).await })
+        }
+        crate::bot_roles::EXPIRE_JOB => {
+            Box::pin(async move { crate::bot_roles::expire(state).await })
         }
         housekeeping::PURGE_EXPIRED_IGNORED_USERS => {
             Box::pin(async move { housekeeping::purge_expired_ignored_users(state).await })

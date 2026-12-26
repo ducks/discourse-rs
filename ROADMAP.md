@@ -4546,6 +4546,16 @@ route table has been made, so this list may be short.
     searches, is ported. Measured: parity/writes/ai_agents,
     parity/writes/ai_tools, parity/writes/ai_llms (destroy_default_*),
     parity/writes/scheduled (run_problem_check_ai_image_caption_*)
+202b2a. `feat/bot-roles` M: core bot roles (157bde306cf), which 202b3
+    needs: BotRoles::Manager, timed admin and moderator grants, the admin
+    confirmation by second factor or emailed link, expiry by the job and
+    on the bot's own requests, the audit of the API keys a bot made while
+    admin, its rows on the admin user page and in the staff logs
+    (src/bot_roles). Rails' own confirmation email never goes out:
+    BotAdminConfirmationEmail raises on its string keyed arguments
+    (at 9b0e0572db0); the port sends it. Measured:
+    parity/writes/admin_users/bot_role_*, parity/writes/api/bot_role_*,
+    tests/bot_roles.rs, tests/browser/admin-bot-roles.spec.js
 202b3. `feat/ai-external-bots` M: external bot agents:
     AiBot::ExternalBotConnection (connect an existing bot, a new one
     through User::CreateBot, disconnect with its revocations),

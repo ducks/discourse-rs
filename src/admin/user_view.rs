@@ -551,6 +551,216 @@ pub fn render(cx: &AdminCx, list: &ListContext, page: &UserPage, u: &Value) -> S
     out
 }
 
+/// The admin and moderator rows of a user who is not a bot.
+fn staff_role_rows(cx: &AdminCx, u: &Value) -> String {
+    let i18n = cx.i18n;
+    let mut out = String::new();
+    let mut controls = String::new();
+    if truthy(&u["can_revoke_admin"]) {
+        controls.push_str(&button(
+            "btn-default",
+            Some("shield-halved"),
+            Some(&t(i18n, "admin.user.revoke_admin")),
+            None,
+        ));
+    }
+    if truthy(&u["can_grant_admin"]) {
+        controls.push_str(&button(
+            "btn-default grant-admin",
+            Some("shield-halved"),
+            Some(&t(i18n, "admin.user.grant_admin")),
+            None,
+        ));
+    }
+    out.push_str(&row(
+        "",
+        &escape(&t(i18n, "admin.user.admin")),
+        &yes_no(cx, truthy(&u["admin"])),
+        Some(&controls),
+    ));
+    let mut controls = String::new();
+    if truthy(&u["can_revoke_moderation"]) {
+        controls.push_str(&button(
+            "btn-default",
+            Some("shield-halved"),
+            Some(&t(i18n, "admin.user.revoke_moderation")),
+            None,
+        ));
+    }
+    if truthy(&u["can_grant_moderation"]) {
+        controls.push_str(&button(
+            "btn-default",
+            Some("shield-halved"),
+            Some(&t(i18n, "admin.user.grant_moderation")),
+            None,
+        ));
+    }
+    out.push_str(&row(
+        "",
+        &escape(&t(i18n, "admin.user.moderator")),
+        &yes_no(cx, truthy(&u["moderator"])),
+        Some(&controls),
+    ));
+    out
+}
+
+/// A moment "lll" date in the viewer's zone, for a template.
+fn lll(v: &Value) -> String {
+    parse(v)
+        .map(|at| format!("%{{{}:lll}}", at.timestamp_millis()))
+        .unwrap_or_default()
+}
+
+/// AdminBotRoleRow: a bot's admin or moderator role, blocked when its
+/// other role is not managed here.
+fn bot_role_row(cx: &AdminCx, u: &Value, role: &str, other: &str) -> String {
+    let i18n = cx.i18n;
+    let state = &u["bot_roles"][role];
+    let is = |name: &str| state["state"].as_str() == Some(name);
+    let text = |key: &str, args: &[(&str, &str)]| {
+        crate::admin::view::t_with(i18n, &format!("admin.bot_roles.{key}"), args)
+    };
+    let div =
+        |attrs: &str, template: &str| crate::viewer_dates::element(cx, "div", attrs, template);
+    let help = " class=\"admin-user__permission-help\"";
+    let mut value = yes_no(cx, !is("absent"));
+    if truthy(&state["overdue"]) {
+        value.push_str(&div(
+            help,
+            &text("expired", &[("date", &lll(&state["expires_at"]))]),
+        ));
+    } else if is("managed") {
+        let until = if state["expires_at"].is_string() {
+            text("until", &[("date", &lll(&state["expires_at"]))])
+        } else {
+            text("no_expiry", &[])
+        };
+        value.push_str(&div(help, &until));
+    }
+    let pending = &state["pending"];
+    if pending.is_object() {
+        value.push_str(&div(help, &text("pending", &[])));
+    }
+
+    // BotRoleActions
+    let mut buttons = String::new();
+    for (allowed, action, icon_name, label) in [
+        (
+            "can_grant",
+            "grant",
+            "shield-halved",
+            format!("grant_button.{role}"),
+        ),
+        ("can_change", "change", "clock", "change".to_string()),
+        (
+            "can_revoke",
+            "revoke",
+            "shield-halved",
+            format!("revoke.{role}"),
+        ),
+    ] {
+        if truthy(&state[allowed]) {
+            buttons.push_str(&button(
+                &format!("btn-default bot-role-actions__{action}"),
+                Some(icon_name),
+                Some(&text(&label, &[])),
+                None,
+            ));
+        }
+    }
+    let mut controls = String::new();
+    if !buttons.is_empty() {
+        controls.push_str(&format!(
+            "<div class=\"admin-bot-role__actions\">{buttons}</div>"
+        ));
+    }
+    let keys = state["key_audit"]["count"].as_i64().unwrap_or(0);
+    if u["bot_roles"][other]["state"].as_str() == Some("unmanaged") && is("absent") {
+        controls.push_str(&div(help, &text("unmanaged_blocked", &[])));
+    } else if pending.is_object() || state["granted_at"].is_string() || keys > 0 || is("unmanaged")
+    {
+        // BotRoleDetails
+        let mut details = String::new();
+        let granted = lll(&state["granted_at"]);
+        if is("unmanaged") {
+            details.push_str(&div("", &text("unmanaged", &[])));
+        } else if let Some(granter) = state["granted_by"]["username"].as_str() {
+            details.push_str(&div(
+                "",
+                &text("granted_by", &[("username", granter), ("date", &granted)]),
+            ));
+        } else if state["granted_at"].is_string() {
+            details.push_str(&div("", &text("granted_on", &[("date", &granted)])));
+        }
+        if keys > 0 {
+            details.push_str(&key_audit_link(
+                cx,
+                &state["key_audit"],
+                &crate::admin::view::t_count(
+                    i18n,
+                    "admin.bot_roles.created_keys",
+                    keys,
+                    &[("count", &keys.to_string())],
+                ),
+            ));
+        }
+        if pending.is_object() {
+            let timeframe = pending["timeframe"].as_str().unwrap_or_default();
+            let timeframe = if timeframe == "custom" && pending["role_expires_at"].is_string() {
+                text(
+                    "custom_timeframe",
+                    &[("date", &lll(&pending["role_expires_at"]))],
+                )
+            } else {
+                text(&format!("timeframe.{timeframe}"), &[])
+            };
+            details.push_str(&div(
+                "",
+                &text(
+                    "pending_detail",
+                    &[
+                        (
+                            "username",
+                            pending["requested_by"].as_str().unwrap_or_default(),
+                        ),
+                        ("timeframe", &timeframe),
+                        ("date", &lll(&pending["expires_at"])),
+                    ],
+                ),
+            ));
+        }
+        controls.push_str(&format!("<div{help}>{details}</div>"));
+    }
+    format!(
+        "<div class=\"display-row admin-bot-role\" data-role=\"{role}\" data-state=\"{}\" data-active-keys=\"{}\"><div class=\"field\">{}</div><div class=\"value\">{value}</div><div class=\"controls\">{controls}</div></div>",
+        escape(&state.to_string()),
+        u["api_key_count"].as_i64().unwrap_or(0),
+        escape(&t(i18n, &format!("admin.user.{role}"))),
+    )
+}
+
+/// BotRoleKeyAuditLink: the API keys list, of the keys the bot created
+/// while it was admin.
+pub fn key_audit_link(cx: &AdminCx, audit: &Value, label: &str) -> String {
+    let query = form_urlencoded::Serializer::new(String::new())
+        .append_pair("created_by_id", &audit["created_by_id"].to_string())
+        .append_pair(
+            "created_from",
+            audit["created_from"].as_str().unwrap_or_default(),
+        )
+        .append_pair(
+            "created_through",
+            audit["created_through"].as_str().unwrap_or_default(),
+        )
+        .finish();
+    format!(
+        "<a href=\"{}/admin/api/keys?{}\">{}</a>",
+        cx.base_path,
+        escape(&query),
+        escape(label)
+    )
+}
+
 /// The strings admin-user.js and dialog.js show, as `i18n` resolves them
 /// for staff, placeholders intact; and the delete box's options.
 fn client_strings(cx: &AdminCx) -> String {
@@ -596,6 +806,36 @@ fn client_strings(cx: &AdminCx) -> String {
         "admin.user.delete",
         "admin.user.delete_confirm_title",
         "admin.user.delete_confirm",
+        "admin.bot_roles.duration",
+        "admin.bot_roles.timeframe.day",
+        "admin.bot_roles.timeframe.week",
+        "admin.bot_roles.timeframe.month",
+        "admin.bot_roles.timeframe.custom",
+        "admin.bot_roles.timeframe.forever",
+        "admin.bot_roles.timeframe_description.custom",
+        "admin.bot_roles.timeframe_description.forever",
+        "admin.bot_roles.grant_title.admin",
+        "admin.bot_roles.grant_title.moderator",
+        "admin.bot_roles.change_title.admin",
+        "admin.bot_roles.change_title.moderator",
+        "admin.bot_roles.grant.admin",
+        "admin.bot_roles.grant.moderator",
+        "admin.bot_roles.change",
+        "admin.bot_roles.ends_at",
+        "admin.bot_roles.timezone",
+        "admin.bot_roles.future_deadline",
+        "admin.bot_roles.forever_warning.admin",
+        "admin.bot_roles.forever_warning.moderator",
+        "admin.bot_roles.consequence.admin",
+        "admin.bot_roles.consequence.moderator",
+        "admin.bot_roles.key_consequence.one",
+        "admin.bot_roles.key_consequence.other",
+        "admin.bot_roles.prompt_injection",
+        "admin.bot_roles.confirm_hint",
+        "admin.bot_roles.immediate_hint",
+        "admin.bot_roles.email_sent",
+        "admin.bot_roles.until",
+        "cancel",
     ];
     let strings: serde_json::Map<String, Value> = KEYS
         .iter()
@@ -752,52 +992,12 @@ fn permissions(
             )),
         ));
     }
-    let mut controls = String::new();
-    if truthy(&u["can_revoke_admin"]) {
-        controls.push_str(&button(
-            "btn-default",
-            Some("shield-halved"),
-            Some(&t(i18n, "admin.user.revoke_admin")),
-            None,
-        ));
+    if u["bot_roles"].is_object() {
+        out.push_str(&bot_role_row(cx, u, "admin", "moderator"));
+        out.push_str(&bot_role_row(cx, u, "moderator", "admin"));
+    } else {
+        out.push_str(&staff_role_rows(cx, u));
     }
-    if truthy(&u["can_grant_admin"]) {
-        controls.push_str(&button(
-            "btn-default grant-admin",
-            Some("shield-halved"),
-            Some(&t(i18n, "admin.user.grant_admin")),
-            None,
-        ));
-    }
-    out.push_str(&row(
-        "",
-        &escape(&t(i18n, "admin.user.admin")),
-        &yes_no(cx, truthy(&u["admin"])),
-        Some(&controls),
-    ));
-    let mut controls = String::new();
-    if truthy(&u["can_revoke_moderation"]) {
-        controls.push_str(&button(
-            "btn-default",
-            Some("shield-halved"),
-            Some(&t(i18n, "admin.user.revoke_moderation")),
-            None,
-        ));
-    }
-    if truthy(&u["can_grant_moderation"]) {
-        controls.push_str(&button(
-            "btn-default",
-            Some("shield-halved"),
-            Some(&t(i18n, "admin.user.grant_moderation")),
-            None,
-        ));
-    }
-    out.push_str(&row(
-        "",
-        &escape(&t(i18n, "admin.user.moderator")),
-        &yes_no(cx, truthy(&u["moderator"])),
-        Some(&controls),
-    ));
     out.push_str(&trust_level_row(cx, u));
     out.push_str(&penalty_rows(cx, list, page, u, staff, "suspended"));
     out.push_str(&penalty_rows(cx, list, page, u, staff, "silenced"));

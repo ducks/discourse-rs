@@ -210,6 +210,11 @@ pub async fn grant(
     .execute(&mut *conn)
     .await?;
 
+    // `if human?`: a bot gets neither the welcome nor the defaults.
+    if user_id <= 0 {
+        return Ok(());
+    }
+
     // enqueue_staff_welcome_message(role): none for the singular admin
     // (no other human admin).
     let singular: bool = sqlx::query_scalar(

@@ -1,0 +1,64 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "name": "Role bot",
+          "username": "role_bot",
+          "trust_level": 1,
+          "interactive_bot": true
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/admin.json",
+      "params": {
+        "timeframe": "month"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/{{responses.0.body.user.id}}.json"
+    },
+    {
+      "method": "GET",
+      "path": "/u/confirm-bot-admin/{{jobs.bot_admin_confirmation_email.token}}.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u/confirm-bot-admin/{{jobs.bot_admin_confirmation_email.token}}.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/{{responses.0.body.user.id}}.json"
+    },
+    {
+      "method": "POST",
+      "path": "/u/confirm-bot-admin/{{jobs.bot_admin_confirmation_email.token}}.json"
+    },
+    {
+      "method": "GET",
+      "path": "/u/confirm-bot-admin/ffffffffffffffffffffffffffffffff.json"
+    },
+    {
+      "method": "GET",
+      "path": "/u/confirm-bot-admin/nope.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/{{responses.0.body.user.id}}/bot_roles/admin.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users/{{responses.0.body.user.id}}.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/logs/staff_action_logs.json?limit=3"
+    }
+  ]
+}

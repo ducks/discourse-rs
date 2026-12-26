@@ -454,7 +454,22 @@ pub fn staff_row(cx: &AdminCx, list: &ListContext, log: &Value) -> String {
         ));
     }
     // showHtmlSafeContext
-    let context = if s(&log["action_name"]) == "upcoming_change_toggled" {
+    let context = if log["bot_role_key_audit"].is_object() {
+        let audit = &log["bot_role_key_audit"];
+        let link = if audit["count"].as_i64().unwrap_or(0) > 0 {
+            super::user_view::key_audit_link(
+                cx,
+                audit,
+                &t(i18n, "admin.bot_roles.view_audited_keys"),
+            )
+        } else {
+            String::new()
+        };
+        format!(
+            "<div class=\"staff-logs__key-audit\">{}</div>{link}",
+            escape(s(&log["context"]))
+        )
+    } else if s(&log["action_name"]) == "upcoming_change_toggled" {
         s(&log["context"]).to_string()
     } else {
         escape(s(&log["context"]))

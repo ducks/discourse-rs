@@ -1,7 +1,8 @@
 // The admin's page for one user (AdminUserIndexController) in the
 // browser, its actions through the admin user endpoints: log out, edit
 // the name and title (AdminEditableField, PUT /u/:username), activate and
-// deactivate, approve, grant and revoke admin and moderation, change and
+// deactivate, approve, grant and revoke admin and moderation (a bot's for a
+// time, GrantBotRole), change and
 // lock the trust level, suspend and silence (PenalizeUser, in
 // static/js/penalize-user.js), unsuspend and unsilence, clear the penalty
 // history, the primary group, impersonate, anonymize, delete. The page is
@@ -67,7 +68,9 @@
         } catch (_) {}
         if (!response.ok || (json && json.failed)) {
           var message = (json && json.errors && json.errors.join(" ")) || (json && json.message) || t("generic_error");
-          throw new Error(message);
+          var error = new Error(message);
+          error.json = json;
+          throw error;
         }
         return json;
       });
@@ -117,6 +120,174 @@
 
   function put(action, data) {
     return ajax("PUT", "/admin/users/" + userId() + "/" + action, data);
+  }
+
+  function escapeHtml(s) {
+    var div = document.createElement("div");
+    div.textContent = s;
+    return div.innerHTML.replace(/"/g, "&quot;");
+  }
+
+  // moment's "lll" in the browser's zone.
+  function formatLll(date) {
+    return date.toLocaleString(document.documentElement.lang || undefined, {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+  }
+
+  // moment.utc().add(1, unit), the month's last day at most.
+  function presetEnd(timeframe) {
+    var date = new Date();
+    if (timeframe === "month") {
+      var day = date.getUTCDate();
+      date.setUTCMonth(date.getUTCMonth() + 1);
+      if (date.getUTCDate() !== day) {
+        date.setUTCDate(0);
+      }
+    } else {
+      date.setUTCDate(date.getUTCDate() + (timeframe === "week" ? 7 : 1));
+    }
+    return date;
+  }
+
+  // "YYYY-MM-DDTHH:mm" in the browser's zone, a datetime-local's value.
+  function localInput(iso) {
+    var date = new Date(iso);
+    return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  }
+
+  function alertHtml(type, html) {
+    return (
+      '<div class="form-kit__alert alert alert-' + type + '"><span class="form-kit__alert-message">' + html + "</span></div>"
+    );
+  }
+
+  // GrantBotRole: how long the bot has the role, then the grant. An
+  // admin's waits for the second factor or for the emailed link.
+  function showBotRole(row, changing) {
+    var role = row.dataset.role;
+    var state = JSON.parse(row.dataset.state);
+    var admin = role === "admin";
+    var text = function (key, args) {
+      return t("admin.bot_roles." + key, args);
+    };
+    var name = { username: username() };
+    var selected = (changing && state.timeframe) || "week";
+    var keys = Number(row.dataset.activeKeys);
+    var consequence = escapeHtml(text("consequence." + role, name));
+    if (admin) {
+      if (keys) {
+        consequence += "<p>" + escapeHtml(text("key_consequence." + (keys === 1 ? "one" : "other"), { count: keys })) + "</p>";
+      }
+      consequence += "<p>" + escapeHtml(text("prompt_injection")) + "</p>";
+    }
+    var radios = ["day", "week", "month", "custom", "forever"]
+      .map(function (value) {
+        var description =
+          value === "custom" || value === "forever"
+            ? text("timeframe_description." + value)
+            : text("until", { date: formatLll(presetEnd(value)) });
+        return (
+          '<div class="form-kit__field form-kit__field-radio"><label class="form-kit__control-radio-label">' +
+          '<input class="form-kit__control-radio" name="timeframe" type="radio" value="' + value + '"' +
+          (value === selected ? " checked" : "") +
+          '><span class="form-kit__control-radio-content"><span class="form-kit__control-radio-title">' +
+          escapeHtml(text("timeframe." + value)) +
+          '</span> <span class="form-kit__control-radio-description">' +
+          escapeHtml(description) +
+          "</span></span></label></div>"
+        );
+      })
+      .join("");
+    Discourse.modal.show({
+      className: "grant-bot-role-modal",
+      title: text((changing ? "change_title." : "grant_title.") + role, name),
+      body: function (body, close) {
+        body.innerHTML =
+          '<form class="form-kit">' +
+          alertHtml("info", consequence) +
+          '<div class="form-kit__container form-kit__field form-kit__field-radio-group" data-name="timeframe">' +
+          '<fieldset class="form-kit__fieldset form-kit__control-radio-group"><legend class="form-kit__fieldset-title">' +
+          escapeHtml(text("duration")) +
+          "</legend>" +
+          radios +
+          "</fieldset></div>" +
+          '<div class="form-kit__container form-kit__field form-kit__field-input" data-name="ends_at" hidden>' +
+          '<label class="form-kit__container-title" for="bot-role-ends-at">' +
+          escapeHtml(text("ends_at")) +
+          '</label><p class="form-kit__container-description">' +
+          escapeHtml(text("timezone", { zone: Intl.DateTimeFormat().resolvedOptions().timeZone })) +
+          '</p><div class="form-kit__container-content --large">' +
+          '<input class="form-kit__control-input" id="bot-role-ends-at" name="ends_at" type="datetime-local">' +
+          '<p class="form-kit__errors" hidden>' +
+          escapeHtml(text("future_deadline")) +
+          "</p></div></div>" +
+          '<div class="grant-bot-role-modal__forever" hidden>' +
+          alertHtml("warning", escapeHtml(text("forever_warning." + role))) +
+          '</div><p class="grant-bot-role-modal__hint">' +
+          escapeHtml(text(admin ? "confirm_hint" : "immediate_hint")) +
+          '</p><div class="form-kit__section form-kit__actions">' +
+          '<button class="btn btn-primary form-kit__button" type="submit"><span class="d-button-label">' +
+          escapeHtml(text(changing ? "change" : "grant." + role)) +
+          '</span></button><button class="btn btn-flat d-modal-cancel" type="button"><span class="d-button-label">' +
+          escapeHtml(t("cancel")) +
+          "</span></button></div></form>";
+        var form = body.querySelector("form");
+        var endsAt = form.elements.ends_at;
+        var error = form.querySelector(".form-kit__errors");
+        if (changing && state.expires_at) {
+          endsAt.value = localInput(state.expires_at);
+        }
+        var sync = function () {
+          var timeframe = form.elements.timeframe.value;
+          form.querySelector('[data-name="ends_at"]').hidden = timeframe !== "custom";
+          form.querySelector(".grant-bot-role-modal__forever").hidden = timeframe !== "forever";
+          error.hidden = true;
+        };
+        form.addEventListener("change", sync);
+        sync();
+        form.querySelector(".d-modal-cancel").addEventListener("click", function () {
+          close();
+        });
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var data = { timeframe: form.elements.timeframe.value };
+          if (data.timeframe === "custom") {
+            var end = new Date(endsAt.value);
+            if (!(end > new Date())) {
+              error.hidden = false;
+              return;
+            }
+            data.expires_at = end.toISOString();
+          }
+          var submit = form.querySelector("[type=submit]");
+          submit.disabled = true;
+          put("bot_roles/" + role + ".json", data).then(
+            function (result) {
+              if (result && result.email_confirmation_required) {
+                close();
+                Discourse.dialog.alert(text("email_sent", name));
+              } else {
+                refresh();
+              }
+            },
+            function (e) {
+              var nonce = e.json && e.json.second_factor_challenge_nonce;
+              if (nonce) {
+                location.assign(base() + "/session/2fa?nonce=" + encodeURIComponent(nonce));
+                return;
+              }
+              submit.disabled = false;
+              failed(e);
+            }
+          );
+        });
+      },
+    });
   }
 
   // AdminEditableField: the value becomes an input with save and cancel.
@@ -314,6 +485,19 @@
     var is = function (key) {
       return label === t(key);
     };
+    var botRole = button.closest(".admin-bot-role");
+    if (botRole) {
+      if (button.classList.contains("bot-role-actions__revoke")) {
+        button.disabled = true;
+        ajax("DELETE", "/admin/users/" + userId() + "/bot_roles/" + botRole.dataset.role + ".json").then(refresh, function (e) {
+          button.disabled = false;
+          failed(e);
+        });
+      } else {
+        showBotRole(botRole, button.classList.contains("bot-role-actions__change"));
+      }
+      return;
+    }
     if (is("admin.user.action_logs")) {
       location.assign(base() + "/admin/logs/staff_action_logs?filters=" + encodeURIComponent(JSON.stringify({ target_user: username() })));
     } else if (is("admin.user.log_out")) {

@@ -191,6 +191,9 @@ fn handler<'a>(
         "admin_confirmation_email" => {
             Box::pin(async move { admin_confirmation_email(state, &job.args).await })
         }
+        crate::bot_roles::confirmation::EMAIL_JOB => {
+            Box::pin(async move { bot_admin_confirmation_email(state, &job.args).await })
+        }
         crate::backup_restore::jobs::DOWNLOAD_BACKUP_EMAIL => Box::pin(async move {
             crate::backup_restore::jobs::download_backup_email(state, &job.args).await
         }),
@@ -2074,6 +2077,68 @@ async fn admin_confirmation_email(state: &AppState, args: &Value) -> Result<(), 
     )
     .await?;
     crate::email::sender::send(&mut tx, &ctx, built, "admin_confirmation_message", None).await?;
+    tx.commit().await?;
+    Ok(())
+}
+
+/// `Jobs::BotAdminConfirmationEmail`: BotAdminConfirmationMailer's email to
+/// the admin who asked to make a bot admin.
+async fn bot_admin_confirmation_email(state: &AppState, args: &Value) -> Result<(), AppError> {
+    let arg = |k: &str| args.get(k).and_then(Value::as_str);
+    let (Some(to), Some(username), Some(token), Some(timeframe)) = (
+        arg("to_address"),
+        arg("username"),
+        arg("token"),
+        arg("timeframe"),
+    ) else {
+        return Err(Unsupported("bot_admin_confirmation_email without its arguments").into());
+    };
+    let expires_at = arg("expires_at");
+    let mut conn = state.pool.acquire().await?;
+    let s = settings(state, &mut conn).await?;
+    drop(conn);
+    let host = crate::pretty_text::Host::from_state(state);
+    let ctx = crate::email::sender::Ctx {
+        host: &host,
+        settings: &s,
+        config: &state.config,
+        i18n: &state.i18n,
+        mailer: &state.mailer,
+    };
+    let base_url = crate::url::Urls {
+        config: &state.config,
+        settings: &s,
+    }
+    .base_url()?;
+    let label = crate::bot_roles::timeframe_label(&state.i18n, timeframe, expires_at);
+    let timing = state
+        .i18n
+        .t(if expires_at.is_some() {
+            "bot_roles.confirm.custom_timing"
+        } else {
+            "bot_roles.confirm.default_timing"
+        })
+        .unwrap_or_default();
+    let mut tx = state.pool.begin().await?;
+    let built = crate::email::account::build_template(
+        &mut tx,
+        &ctx,
+        "bot_admin_confirmation_mailer",
+        to,
+        &[
+            ("username", username),
+            ("timeframe", &label),
+            ("timing", timing),
+            (
+                "confirm_url",
+                &format!("{base_url}/u/confirm-bot-admin/{token}"),
+            ),
+        ],
+        None,
+    )
+    .await?;
+    crate::email::sender::send(&mut tx, &ctx, built, "bot_admin_confirmation_message", None)
+        .await?;
     tx.commit().await?;
     Ok(())
 }

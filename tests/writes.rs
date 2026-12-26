@@ -537,6 +537,11 @@ fn unrandom(s: &str) -> String {
     } else {
         s.to_string()
     };
+    // An emailed admin confirmation's token in the page's form.
+    static CONFIRM: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(r"(/u/confirm-bot-admin/)[0-9a-f]{32}\b").unwrap()
+    });
+    let s = CONFIRM.replace_all(&s, "$1<hex>");
     // The reference's own port in its absolute URLs (each agent's
     // reference listens on its own; the replay's config has rs-parity's).
     static PORT: std::sync::LazyLock<regex::Regex> =
@@ -1155,15 +1160,26 @@ fn embedded_now(s: &str, started: NaiveDateTime) -> String {
     // DateTime#to_s, or TimeWithZone#to_s (a staff log's list of changes).
     static ISO: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
         regex::Regex::new(
-            r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00|\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC|\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z",
+            r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00|\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC|\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}(?:\d{3})?Z",
         )
         .unwrap()
     });
-    if !ISO.is_match(s) || timestamp(s).is_some() {
+    if timestamp(s).is_some() {
         return s.to_string();
     }
     let floor = started.with_nanosecond(0).unwrap_or(started);
-    ISO.replace_all(s, |c: &regex::Captures| match timestamp(&c[0]) {
+    // A bot role's end in its staff log, in whole seconds: the days from the
+    // case's start, as the replay grants a moment later or earlier.
+    static ENDS: std::sync::LazyLock<regex::Regex> =
+        std::sync::LazyLock::new(|| regex::Regex::new(r"(?m)^Ends: (\S+Z)$").unwrap());
+    let s = ENDS.replace_all(s, |c: &regex::Captures| match timestamp(&c[1]) {
+        Some(t) if t >= floor && t - started < chrono::Duration::days(366) => {
+            let days = ((t - started).num_seconds() as f64 / 86400.0).round();
+            format!("Ends: <now+{days}d>")
+        }
+        _ => c[0].to_string(),
+    });
+    ISO.replace_all(&s, |c: &regex::Captures| match timestamp(&c[0]) {
         Some(t) if t >= floor => "<now>".to_string(),
         _ => c[0].to_string(),
     })

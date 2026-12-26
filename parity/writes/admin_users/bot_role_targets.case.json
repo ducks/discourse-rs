@@ -1,0 +1,93 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/users/3/bot_roles/admin.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/3/bot_roles/admin.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/3/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/3/bot_roles/moderator.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-1/bot_roles/admin.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/-1/bot_roles/admin.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-1/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/-1/bot_roles/moderator.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-987654/bot_roles/admin.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/-987654/bot_roles/admin.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-987654/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/-987654/bot_roles/moderator.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/0/bot_roles/admin.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/0/bot_roles/admin.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/0/bot_roles/moderator.json",
+      "params": {
+        "timeframe": "day"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/users/0/bot_roles/moderator.json"
+    }
+  ]
+}

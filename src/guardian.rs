@@ -64,11 +64,14 @@ impl SettingGroups {
 #[derive(Debug, Clone, Default)]
 pub struct Guardian {
     user: Option<GuardianUser>,
+    /// The request came with an API key, a user API key or a shared
+    /// session key, not a browser's own session.
+    delegated: bool,
 }
 
 impl Guardian {
     pub fn anonymous() -> Self {
-        Guardian { user: None }
+        Guardian::default()
     }
 
     /// A guardian for a session's user, with the group memberships every
@@ -94,12 +97,26 @@ impl Guardian {
                 secure_category_ids: Default::default(),
                 setting_groups: Default::default(),
             }),
+            delegated: false,
         })
     }
 
     /// The guardian of a logged-in half already loaded.
     pub fn from_logged_in(user: GuardianUser) -> Self {
-        Guardian { user: Some(user) }
+        Guardian {
+            user: Some(user),
+            delegated: false,
+        }
+    }
+
+    /// `bot_role_api_request?` or `shared_session_request?`
+    pub fn is_delegated(&self) -> bool {
+        self.delegated
+    }
+
+    pub fn delegated(mut self) -> Self {
+        self.delegated = true;
+        self
     }
 
     /// The logged-in half, with what was loaded for it.

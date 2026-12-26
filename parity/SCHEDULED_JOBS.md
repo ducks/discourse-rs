@@ -24,6 +24,7 @@ Classes:
 | bookmark_reminder_notifications | 5m | scheduled/bookmark_reminder_* |
 | process_shelved_notifications | 5m | scheduled/shelved_process_* |
 | process_user_notification_schedules | 1d (timezones that are not tz names, such as Rails' "Mountain Time (US & Canada)", refused) | scheduled/notification_schedules_* |
+| expire_bot_roles | 5m | admin_users/bot_role_expire |
 | unsilence_users | 15m | scheduled/unsilence_users* |
 | purge_expired_ignored_users | 1d | scheduled/purge_expired_ignored_users |
 | purge_old_notifications | 1w | scheduled/purge_old_notifications* |
