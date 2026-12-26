@@ -2,33 +2,18 @@
 //! (nova_message_processor.rb): an Amazon Nova answer from Bedrock's
 //! InvokeModel API, whole (the first content block's text) or streamed
 //! (Converse-style events inside the event stream's frames), with its
-//! usage. Tool calls are read as they stream; partial ones come with the
-//! AI bot.
+//! usage. Rails gives it neither thinking nor partial
+//! tool calls.
 
 use serde_json::Value;
 
+use super::json_streaming_tracker::StreamedToolCall;
 use super::open_ai_message_processor::parse_tool_arguments;
 use super::partials::{Partial, ToolCall};
 
-/// `NovaToolCall`: a tool call whose input streams as JSON text.
-struct NovaToolCall {
-    tool: ToolCall,
-    raw_json: String,
-}
-
-impl NovaToolCall {
-    /// `to_tool_call`: a copy with the arguments parsed.
-    fn to_tool_call(&self) -> ToolCall {
-        let mut tool = self.tool.clone();
-        tool.partial = false;
-        tool.parameters = parse_tool_arguments(&self.raw_json);
-        tool
-    }
-}
-
 #[derive(Default)]
 pub struct NovaMessageProcessor {
-    current_tool_call: Option<NovaToolCall>,
+    current_tool_call: Option<StreamedToolCall>,
     /// `inputTokens` and `outputTokens`, as reported (nil when not).
     pub input_tokens: Option<Value>,
     pub output_tokens: Option<Value>,
@@ -47,15 +32,15 @@ impl NovaMessageProcessor {
     pub fn process_streamed_message(&mut self, parsed: &Value) -> Option<Partial> {
         let start = &parsed["contentBlockStart"]["start"]["toolUse"];
         if !start.is_null() {
-            self.current_tool_call = Some(NovaToolCall {
-                tool: ToolCall::new(str_of(start.get("toolUseId")), str_of(start.get("name"))),
-                raw_json: String::new(),
-            });
+            self.current_tool_call = Some(StreamedToolCall::new(
+                ToolCall::new(str_of(start.get("toolUseId")), str_of(start.get("name"))),
+                false,
+            ));
         }
         if let Some(progress) = str_of(parsed["contentBlockDelta"]["delta"]["toolUse"].get("input"))
             && let Some(call) = self.current_tool_call.as_mut()
         {
-            call.raw_json.push_str(&progress);
+            call.append(&progress);
         }
         let mut result = None;
         if parsed
@@ -63,7 +48,9 @@ impl NovaMessageProcessor {
             .is_some_and(|v| !v.is_null() && v != &Value::Bool(false))
             && let Some(call) = &self.current_tool_call
         {
-            result = Some(Partial::ToolCall(call.to_tool_call()));
+            result = Some(Partial::ToolCall(
+                call.complete(parse_tool_arguments(&call.raw_json)),
+            ));
         }
         if let Some(metadata) = parsed.get("metadata").filter(|m| !m.is_null()) {
             self.input_tokens = metadata["usage"].get("inputTokens").cloned();

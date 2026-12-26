@@ -6,20 +6,20 @@
 //! `generation_config`, and failures read from the interaction's status,
 //! whole or as stream events (GeminiInteractionsMessageProcessor).
 //!
-//! Tools (function declarations, Google Search and the other server-side
-//! tools, tool choice), structured output and thought summaries come with
-//! the features that send them (ROADMAP 202b4).
+//! Function tools and Google's own go in together, with a tool choice in
+//! the generation config; structured output is a `response_format`.
 
 use std::sync::LazyLock;
 
 use serde_json::{Value, json};
 
-use super::super::dialects::Translated;
+use super::super::dialects::{Dialect, Translated};
 use super::super::gemini_interactions_message_processor::GeminiInteractionsMessageProcessor;
 use super::super::partials::Partial;
+use super::super::prompt::{ToolChoice, rails_json};
 use super::super::thinking_config::ThinkingConfig;
 use super::gemini::Gemini;
-use super::{CustomParams, Params, Provider, delete};
+use super::{CustomParams, OutputOptions, Params, Provider, delete, present};
 use crate::plugins::ai::audit_log::{AuditLog, provider};
 use crate::plugins::ai::llm_model::LlmModel;
 use crate::plugins::ai::tokenizer::Tokenizer;
@@ -53,6 +53,8 @@ pub struct GeminiInteractions<'a> {
     /// `StreamingDecoder`'s buffer.
     buffer: String,
     failure: Option<String>,
+    output: OutputOptions,
+    include_thought_summaries: bool,
 }
 
 /// `THINKING_LEVEL_BY_EFFORT` and the maps merged from it, by name.
@@ -94,6 +96,8 @@ impl<'a> GeminiInteractions<'a> {
             processor: GeminiInteractionsMessageProcessor::default(),
             buffer: String::new(),
             failure: None,
+            output: OutputOptions::default(),
+            include_thought_summaries: false,
         }
     }
 
@@ -229,7 +233,7 @@ impl<'a> GeminiInteractions<'a> {
             }
             _ => {}
         }
-        Ok(Ok(self.processor.process_streamed_message(event)?))
+        Ok(Ok(self.processor.process_streamed_message(event)))
     }
 }
 
@@ -278,7 +282,15 @@ impl Provider for GeminiInteractions<'_> {
         if self.thinking.is_none() {
             self.thinking = Some(self.resolve_thinking_config(&params));
         }
+        self.include_thought_summaries = self.output.thinking
+            && super::super::open_ai_message_processor::truthy(
+                params.get("include_thought_summaries"),
+            );
         self.apply_thinking_config(params)
+    }
+
+    fn configure(&mut self, output: OutputOptions) {
+        self.output = output;
     }
 
     /// `normalize_model_params`: the output ceiling as max_output_tokens,
@@ -287,7 +299,9 @@ impl Provider for GeminiInteractions<'_> {
     fn normalize_model_params(&self, mut params: Params) -> Params {
         let truthy =
             |p: &Params, k: &str| super::super::open_ai_message_processor::truthy(p.get(k));
-        delete(&mut params, "include_thought_summaries");
+        if self.output.thinking {
+            delete(&mut params, "include_thought_summaries");
+        }
         if truthy(&params, "max_tokens")
             && let Some(v) = delete(&mut params, "max_tokens")
         {
@@ -319,14 +333,14 @@ impl Provider for GeminiInteractions<'_> {
         };
         let mut value = json!({ "input": input, "system_instruction": system_instruction });
         blank_data(&mut value);
-        self.tokenizer.size(&value.to_string())
+        self.tokenizer.size(&rails_json(&value))
     }
 
     fn prepare_payload(
         &mut self,
         prompt: &Translated,
         params: &Params,
-        _native_tool_support: bool,
+        dialect: &Dialect<'_>,
         streaming: bool,
     ) -> Result<Value, AppError> {
         let Translated::Interactions {
@@ -338,9 +352,6 @@ impl Provider for GeminiInteractions<'_> {
                 Unsupported("a prompt in another dialect's shape for Gemini Interactions").into(),
             );
         };
-        if params.contains_key("response_format") {
-            return Err(Unsupported("structured output (response_format)").into());
-        }
         let mut payload = Params::new();
         payload.insert("store".into(), json!(false));
         payload.insert("model".into(), json!(self.model.name));
@@ -354,7 +365,14 @@ impl Provider for GeminiInteractions<'_> {
         if streaming {
             payload.insert("stream".into(), json!(true));
         }
+        let tools = dialect
+            .tools()
+            .filter(|t| dialect.native_tool_support() && present(t));
+        if let Some(tools) = &tools {
+            payload.insert("tools".into(), tools.clone());
+        }
         let mut generation = params.clone();
+        let response_format = delete(&mut generation, "response_format");
         // `apply_thinking_config!`
         if let Some(t) = self.thinking.as_ref().filter(|t| !t.unsupported) {
             if t.explicit_none {
@@ -373,8 +391,40 @@ impl Provider for GeminiInteractions<'_> {
                 generation.insert("thinking_level".into(), json!(level));
             }
         }
+        if self.include_thought_summaries {
+            generation.insert("thinking_summaries".into(), json!("auto"));
+        }
+        let count = |function: bool| {
+            tools
+                .iter()
+                .filter_map(Value::as_array)
+                .flatten()
+                .filter(|t| (t["type"] == "function") == function)
+                .count()
+        };
+        if count(true) > 0 {
+            let choice = match &dialect.prompt.tool_choice {
+                Some(ToolChoice::None) => json!("none"),
+                // Google refuses "auto" with its own tools beside ours.
+                None if count(false) > 0 => json!("validated"),
+                None => json!("auto"),
+                Some(ToolChoice::Tool(name)) => {
+                    json!({ "allowed_tools": { "mode": "any", "tools": [name] } })
+                }
+            };
+            generation.insert("tool_choice".into(), choice);
+        }
         if !generation.is_empty() {
             payload.insert("generation_config".into(), Value::Object(generation));
+        }
+        if let Some(format) = response_format.filter(present) {
+            let schema = &format["json_schema"]["schema"];
+            let format = if present(schema) {
+                json!({ "type": "text", "mime_type": "application/json", "schema": schema })
+            } else {
+                format
+            };
+            payload.insert("response_format".into(), format);
         }
         if let Some(tier) = self.gemini.service_tier() {
             payload.insert("service_tier".into(), json!(tier));
@@ -397,7 +447,7 @@ impl Provider for GeminiInteractions<'_> {
     }
 
     fn reset_attempt(&mut self, _streaming: bool) {
-        self.processor = GeminiInteractionsMessageProcessor::default();
+        self.processor = GeminiInteractionsMessageProcessor::new(self.output);
         self.buffer.clear();
         self.failure = None;
     }
@@ -408,7 +458,7 @@ impl Provider for GeminiInteractions<'_> {
             self.failure = Some(Self::interaction_error(&payload));
             return Ok(Vec::new());
         }
-        self.processor.process_message(&payload)
+        Ok(self.processor.process_message(&payload))
     }
 
     /// `decode_chunk`: SSE records split on blank lines; a failure after

@@ -4566,11 +4566,22 @@ route table has been made, so this list may be short.
     src/routes/ai_external_agents.rs). External bots in conversations are
     202b5's. Measured: parity/writes/ai_agents/external_*
 202b4. `feat/ai-dialect-tools` L: the dialects' tools and the rest of
-    the provider layer the bot needs (from 202a4): XmlTools, native tools
-    in requests, the XML tool processor and tag stripper, structured
-    output, Gemini's grounding, thought summaries, thinking output and
-    partial tool calls, media in answers, Ollama's and Cohere's tool
-    calls
+    the provider layer the bot needs (from 202a4): Prompt with tool calls,
+    their results and turn repair (ToolCallBatch), tool definitions and
+    XmlTools, native tools and tool choice in every provider's request,
+    the XML tool processor and tag stripper, structured output (with
+    BestEffortJsonParser, and the parts of the json_completer and
+    smarter_json gems it leans on), partial tool calls, thinking output
+    and its replay, Gemini's grounding, URL context, thought summaries
+    and signatures, images in answers stored as uploads, Ollama's and
+    Cohere's tool calls. Fixed on the way: the GPT-6 input cap's pattern
+    never matched. Known difference: NaN and infinities in an answer's
+    JSON read as null and long decimals as floats. Rails hands Converse
+    bare strings its SDK refuses for a model message with a content list;
+    the port sends text blocks. Measured:
+    tests/ai_completions_recorded.rs against
+    tests/fixtures/ai_completions.json (scripts/record-ai-completions:
+    every prompt through every provider, and their answers read)
 202b5. `feat/ai-bot-conversations` L: the AI bot's PM conversations:
     Agents::Agent#craft_prompt, Agents::Bot's reply loop with tool calls
     and approvals, BotContext, AiBot::Playground, PostStreamer,
@@ -4578,6 +4589,11 @@ route table has been made, so this list may be short.
     ConversationRoute, EntryPoint (the bot users, the modifiers),
     ConversationsController, BotController, shared conversations,
     stream_reply (ResponseHttpStreamer, StreamReplyCustomToolsSession);
+    a prompt's uploads read and encoded for the dialects (UploadEncoder
+    with its image resizing, DocumentEncoder, the skips recorded), the
+    execution context, max_response_tokens and its limiter, the prompt's
+    user request offsets, and the cap on an answer's size
+    (FinalDestination::HTTP's max_body_bytes, larger for image models);
     a custom tool called here is refused, naming 202b8
 202b6. `feat/ai-bot-tools` L: the built-in tools' `invoke`, one branch
     per family when started: forum reading and search (Search, Read,

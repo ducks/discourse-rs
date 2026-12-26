@@ -4,41 +4,44 @@
 //! event (the stream handler's `{type:, ...}` hashes), as text and tool
 //! calls, with its usage and stop reason.
 //!
-//! Thinking output (reasoning content, its signatures and redactions) is
-//! only asked for by the AI bot (`output_thinking:`, ROADMAP 202b4): with
-//! it off, as every caller has it here, Rails yields none of it.
+//! Thinking (reasoning content, its signatures and redactions) is output
+//! when the caller asks for it.
 
-use serde_json::Value;
+use serde_json::{Map, Value, json};
 
-use super::open_ai_message_processor::parse_tool_arguments;
-use super::partials::{Partial, ToolCall};
+use super::endpoints::OutputOptions;
+use super::json_streaming_tracker::StreamedToolCall;
+use super::open_ai_message_processor::{parse_tool_arguments, truthy};
+use super::partials::{Partial, Thinking, ToolCall};
 
-/// `ConverseToolCall`: a tool call whose input streams as JSON text.
-struct ConverseToolCall {
-    tool: ToolCall,
-    raw_json: String,
+/// `PROVIDER_KEY`
+pub const PROVIDER_KEY: &str = "bedrock_converse";
+
+fn to_tool_call(call: &StreamedToolCall) -> Partial {
+    Partial::ToolCall(call.complete(parse_tool_arguments(&call.raw_json)))
 }
 
-impl ConverseToolCall {
-    fn new(name: Option<String>, id: Option<String>) -> Self {
-        ConverseToolCall {
-            tool: ToolCall::new(id, name),
-            raw_json: String::new(),
-        }
-    }
+/// A thinking with Converse's `provider_info`.
+fn thinking(message: Option<String>, partial: bool, info: Value) -> Thinking {
+    let mut provider_info = Map::new();
+    provider_info.insert(PROVIDER_KEY.into(), info);
+    Thinking::new(message, partial, provider_info)
+}
 
-    /// `to_tool_call`: a copy with the arguments parsed.
-    fn to_tool_call(&self) -> ToolCall {
-        let mut tool = self.tool.clone();
-        tool.partial = false;
-        tool.parameters = parse_tool_arguments(&self.raw_json);
-        tool
-    }
+fn redacted(content: &Value) -> Partial {
+    Partial::Thinking(thinking(
+        None,
+        false,
+        json!({ "redacted": true, "redacted_content": content }),
+    ))
 }
 
 #[derive(Default)]
 pub struct ConverseMessageProcessor {
-    current_tool_call: Option<ConverseToolCall>,
+    output: OutputOptions,
+    current_tool_call: Option<StreamedToolCall>,
+    /// The reasoning streaming (`@thinking`), and its signature so far.
+    thinking: Option<(String, String)>,
     pub input_tokens: Option<Value>,
     pub output_tokens: Option<Value>,
     pub cache_read_input_tokens: Option<Value>,
@@ -55,6 +58,13 @@ fn str_of(v: Option<&Value>) -> Option<String> {
 }
 
 impl ConverseMessageProcessor {
+    pub fn new(output: OutputOptions) -> Self {
+        ConverseMessageProcessor {
+            output,
+            ..Default::default()
+        }
+    }
+
     /// `output_limit_reached`
     pub fn output_limit_reached(&self) -> bool {
         self.stop_reason.as_deref() == Some("max_tokens")
@@ -74,13 +84,10 @@ impl ConverseMessageProcessor {
             Some("content_block_start") => {
                 let tool = &parsed["start"]["tool_use"];
                 if !tool.is_null() {
-                    result = self
-                        .current_tool_call
-                        .as_ref()
-                        .map(|c| Partial::ToolCall(c.to_tool_call()));
-                    self.current_tool_call = Some(ConverseToolCall::new(
-                        str_of(tool.get("name")),
-                        str_of(tool.get("tool_use_id")),
+                    result = self.current_tool_call.as_ref().map(to_tool_call);
+                    self.current_tool_call = Some(StreamedToolCall::new(
+                        ToolCall::new(str_of(tool.get("tool_use_id")), str_of(tool.get("name"))),
+                        self.output.partial_tool_calls,
                     ));
                 }
             }
@@ -88,11 +95,13 @@ impl ConverseMessageProcessor {
                 let delta = &parsed["delta"];
                 if let Some(tool_use) = delta.get("tool_use") {
                     if let Some(call) = self.current_tool_call.as_mut() {
-                        call.raw_json
-                            .push_str(&str_of(tool_use.get("input")).unwrap_or_default());
+                        call.append(&str_of(tool_use.get("input")).unwrap_or_default());
+                        result = call.progress();
                     }
-                } else if delta.get("reasoning_content").is_some() {
-                    // Thinking output, off.
+                } else if let Some(reasoning) = delta.get("reasoning_content") {
+                    if self.output.thinking {
+                        result = self.reasoning_delta(reasoning);
+                    }
                 } else if let Some(text) = delta.get("text") {
                     let text = str_of(Some(text)).unwrap_or_default();
                     if !text.is_empty() {
@@ -101,8 +110,14 @@ impl ConverseMessageProcessor {
                 }
             }
             Some("content_block_stop") => {
-                if let Some(call) = self.current_tool_call.take() {
-                    result = Some(Partial::ToolCall(call.to_tool_call()));
+                if let Some((text, signature)) = self.thinking.take() {
+                    result = Some(Partial::Thinking(thinking(
+                        Some(text),
+                        false,
+                        json!({ "signature": signature, "redacted": false }),
+                    )));
+                } else if let Some(call) = self.current_tool_call.take() {
+                    result = Some(to_tool_call(&call));
                 }
             }
             Some("message_stop") => {
@@ -116,6 +131,38 @@ impl ConverseMessageProcessor {
             _ => {}
         }
         result
+    }
+
+    /// A reasoning delta: redacted content, a piece of the signature or of
+    /// the text.
+    fn reasoning_delta(&mut self, reasoning: &Value) -> Option<Partial> {
+        if let Some(content) = reasoning
+            .get("redacted_content")
+            .filter(|c| truthy(Some(c)))
+        {
+            return Some(redacted(content));
+        }
+        if let Some(signature) = str_of(reasoning.get("signature")) {
+            if let Some((_, so_far)) = self.thinking.as_mut() {
+                so_far.push_str(&signature);
+            }
+            return None;
+        }
+        let text = str_of(reasoning.get("text"))?;
+        Some(Partial::Thinking(match self.thinking.as_mut() {
+            Some((so_far, _)) => {
+                so_far.push_str(&text);
+                Thinking::new(Some(text), true, Map::new())
+            }
+            None => {
+                self.thinking = Some((text.clone(), String::new()));
+                thinking(
+                    Some(text),
+                    true,
+                    json!({ "signature": "", "redacted": false }),
+                )
+            }
+        }))
     }
 
     /// `process_message(payload)`: the whole answer's blocks.
@@ -134,14 +181,26 @@ impl ConverseMessageProcessor {
                     result.push(Partial::Text(t));
                 }
             } else if let Some(tool) = block.get("tool_use") {
-                let mut call = ConverseToolCall::new(
-                    str_of(tool.get("name")),
-                    str_of(tool.get("tool_use_id")),
-                );
+                let mut call =
+                    ToolCall::new(str_of(tool.get("tool_use_id")), str_of(tool.get("name")));
                 if let Some(input) = tool.get("input").filter(|i| !i.is_null()) {
-                    call.raw_json = input.to_string();
+                    call.parameters = parse_tool_arguments(&input.to_string());
                 }
-                result.push(Partial::ToolCall(call.to_tool_call()));
+                result.push(Partial::ToolCall(call));
+            } else if let Some(reasoning) = block
+                .get("reasoning_content")
+                .filter(|_| self.output.thinking)
+            {
+                let text = &reasoning["reasoning_text"];
+                if truthy(reasoning.get("redacted_content")) {
+                    result.push(redacted(&reasoning["redacted_content"]));
+                } else if truthy(Some(text)) {
+                    result.push(Partial::Thinking(thinking(
+                        str_of(text.get("text")),
+                        false,
+                        json!({ "signature": text["signature"], "redacted": false }),
+                    )));
+                }
             }
         }
         if let Some(usage) = parsed.get("usage").filter(|u| !u.is_null()) {
@@ -174,6 +233,41 @@ mod tests {
         assert_eq!(t.parameters["x"], json!(1));
         assert_eq!(p.stop_reason.as_deref(), Some("end_turn"));
         assert_eq!(p.input_tokens, Some(json!(12)));
+    }
+
+    #[test]
+    fn reasoning_when_asked_for() {
+        let delta =
+            |rc: Value| json!({"type": "content_block_delta", "delta": {"reasoning_content": rc}});
+        let events = [
+            delta(json!({"text": "hm"})),
+            delta(json!({"text": "m"})),
+            delta(json!({"signature": "sig"})),
+            json!({"type": "content_block_stop"}),
+        ];
+        let mut silent = ConverseMessageProcessor::default();
+        assert!(
+            events
+                .iter()
+                .all(|e| silent.process_streamed_message(e).is_none())
+        );
+        let mut p = ConverseMessageProcessor::new(OutputOptions {
+            thinking: true,
+            ..Default::default()
+        });
+        let out: Vec<Partial> = events
+            .iter()
+            .filter_map(|e| p.process_streamed_message(e))
+            .collect();
+        assert_eq!(out.len(), 3);
+        assert_eq!(
+            out[2],
+            Partial::Thinking(thinking(
+                Some("hmm".into()),
+                false,
+                json!({"signature": "sig", "redacted": false})
+            ))
+        );
     }
 
     #[test]

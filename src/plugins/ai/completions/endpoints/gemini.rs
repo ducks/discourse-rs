@@ -6,20 +6,21 @@
 //! read from inside a 200. `GoogleVertexAi` (google_vertex_ai.rb) is the
 //! same over Vertex AI's URL, with a bearer token: the model's key, else
 //! the machine's from the metadata server.
-//!
-//! Not ported: function calls, grounding and URL context thinking (tools,
-//! ROADMAP 202b4), thought summaries (only the AI bot asks for thinking
-//! output) and images in the answer.
+//! Function calls, what Google searched and fetched for the answer, the
+//! thoughts' summaries and signatures and the images in the answer are
+//! read from its parts.
 
 use std::sync::{LazyLock, Mutex};
 use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 
-use super::super::dialects::Translated;
-use super::super::partials::Partial;
+use super::super::dialects::{Dialect, Translated};
+use super::super::open_ai_message_processor::truthy;
+use super::super::partials::{Partial, Thinking, ToolCall};
+use super::super::prompt::ToolChoice;
 use super::super::thinking_config::ThinkingConfig;
-use super::{CustomParams, Params, Provider, delete};
+use super::{CustomParams, OutputOptions, Params, Provider, delete, present};
 use crate::plugins::ai::audit_log::{AuditLog, provider};
 use crate::plugins::ai::llm_model::LlmModel;
 use crate::plugins::ai::tokenizer::Tokenizer;
@@ -59,6 +60,16 @@ pub struct Gemini<'a> {
     candidate_token_count: Option<i64>,
     stop_reason: Option<String>,
     failure: Option<String>,
+    output: OutputOptions,
+    /// `@include_thought_summaries`
+    include_thought_summaries: bool,
+    tool_index: usize,
+    batch_token: Option<String>,
+    thought_summary: String,
+    /// `@thought_signature_parts` not told yet.
+    signature_parts: Vec<Value>,
+    told_grounding: bool,
+    told_url_context: bool,
 }
 
 impl<'a> Gemini<'a> {
@@ -82,6 +93,14 @@ impl<'a> Gemini<'a> {
             candidate_token_count: None,
             stop_reason: None,
             failure: None,
+            output: OutputOptions::default(),
+            include_thought_summaries: false,
+            tool_index: 0,
+            batch_token: None,
+            thought_summary: String::new(),
+            signature_parts: Vec::new(),
+            told_grounding: false,
+            told_url_context: false,
         }
     }
 
@@ -276,8 +295,8 @@ impl<'a> Gemini<'a> {
         }
     }
 
-    /// One response object: its stop reason, then its parts' text.
-    fn decode_object(&mut self, parsed: &Value) -> Result<Vec<Partial>, AppError> {
+    /// `candidate` of one response object, its stop reason and usage read.
+    fn decode_object(&mut self, parsed: &Value) -> Vec<Partial> {
         self.update_usage(parsed);
         let candidate = &parsed["candidates"][0];
         if let Some(reason) = candidate["finishReason"]
@@ -286,31 +305,175 @@ impl<'a> Gemini<'a> {
         {
             self.stop_reason = Some(reason.to_string());
         }
+        let empty = Vec::new();
+        let parts = candidate["content"]["parts"].as_array().unwrap_or(&empty);
+        // `current_batch_token_for`: consecutive objects with calls are
+        // one batch, answered together.
+        if parts.iter().any(|p| present(&p["functionCall"])) {
+            self.batch_token
+                .get_or_insert_with(|| crate::auth::oauth2::random_hex(8));
+        } else {
+            self.batch_token = None;
+        }
+        let mut out = self.decode_parts(parts);
+        out.extend(self.native_tool_thinkings(candidate, parts));
+        out
+    }
+
+    /// `decode_parts(parts, batch_token:, streaming:)`
+    fn decode_parts(&mut self, parts: &[Value]) -> Vec<Partial> {
         let mut out = Vec::new();
-        for part in candidate["content"]["parts"]
-            .as_array()
-            .into_iter()
-            .flatten()
-        {
-            // Thought summaries are output only when asked for.
-            if super::super::open_ai_message_processor::truthy(part.get("thought")) {
+        if !self.streaming {
+            self.tool_index = 0;
+        }
+        for part in parts {
+            if truthy(part.get("thought")) {
+                let text = part["text"].as_str().unwrap_or_default();
+                if self.output.thinking && !crate::ruby::is_blank(text) {
+                    if self.streaming {
+                        self.thought_summary.push_str(text);
+                    }
+                    out.push(thinking(Some(text.to_string()), self.streaming, None));
+                }
                 continue;
             }
-            if part.get("functionCall").is_some() {
-                return Err(Unsupported("Gemini's function calls (tools, ROADMAP 202b4)").into());
+            if self.streaming {
+                out.extend(self.finish_thought_summary());
             }
-            if part.get("inlineData").is_some() {
-                return Err(Unsupported("images in a Gemini answer").into());
-            }
-            match &part["text"] {
-                Value::String(s) if s.is_empty() => {}
-                Value::String(s) => out.push(Partial::Text(s.clone())),
-                Value::Null => {}
-                other => out.push(Partial::Text(other.to_string())),
+            let call = &part["functionCall"];
+            if truthy(Some(call)) {
+                let mut tool = ToolCall::numbered(self.tool_index, call, "args");
+                self.tool_index += 1;
+                let signature = [&part["thoughtSignature"], &part["thought_signature"]]
+                    .into_iter()
+                    .find(|s| truthy(Some(s)));
+                if let Some(signature) = signature {
+                    tool.provider_data
+                        .insert("thought_signature".into(), signature.clone());
+                }
+                if let Some(token) = &self.batch_token {
+                    tool.provider_data.insert("batch_id".into(), json!(token));
+                }
+                out.push(Partial::ToolCall(tool));
+            } else if truthy(part.get("inlineData")) {
+                let data = &part["inlineData"];
+                out.extend(media(&data["mimeType"], &data["data"]));
+            } else {
+                match &part["text"] {
+                    Value::Null => {}
+                    Value::String(s) if s.is_empty() => {}
+                    Value::String(s) => out.push(Partial::Text(s.clone())),
+                    other => out.push(Partial::Text(other.to_string())),
+                }
             }
         }
-        Ok(out)
+        out
     }
+
+    /// `finish_thought_summary`: the streamed summary, whole.
+    fn finish_thought_summary(&mut self) -> Option<Partial> {
+        let summary = std::mem::take(&mut self.thought_summary);
+        (!crate::ruby::is_blank(&summary)).then(|| thinking(Some(summary), false, None))
+    }
+
+    /// `native_tool_thinkings_from_candidate`: what Google searched and
+    /// fetched, each told once, with the signatures of the parts so far.
+    fn native_tool_thinkings(&mut self, candidate: &Value, parts: &[Value]) -> Vec<Partial> {
+        if !self.output.thinking || !present(candidate) {
+            return Vec::new();
+        }
+        // `track_thought_signature_parts`
+        for part in parts {
+            if truthy(part.get("functionCall")) || !present(&part["thoughtSignature"]) {
+                continue;
+            }
+            let mut signed = json!({
+                "text": part["text"].as_str().unwrap_or_default(),
+                "thoughtSignature": part["thoughtSignature"],
+            });
+            if let Some(thought) = part.get("thought") {
+                signed["thought"] = thought.clone();
+            }
+            self.signature_parts.push(signed);
+        }
+        let mut out = Vec::new();
+        let grounding = &candidate["groundingMetadata"];
+        if present(grounding) && !self.told_grounding {
+            let mut kept = Params::new();
+            for key in ["webSearchQueries", "groundingChunks", "groundingSupports"] {
+                if !grounding[key].is_null() {
+                    kept.insert(key.into(), grounding[key].clone());
+                }
+            }
+            if !kept.is_empty() {
+                let queries: Vec<&str> = grounding["webSearchQueries"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_str)
+                    .filter(|q| !crate::ruby::is_blank(q))
+                    .collect();
+                let message =
+                    (!queries.is_empty()).then(|| format!("Web search: {}", queries.join(", ")));
+                self.told_grounding = true;
+                let info = self.provider_info(Some(("grounding_metadata", Value::Object(kept))));
+                out.push(thinking(message, false, info));
+            }
+        }
+        let fetched = &candidate["urlContextMetadata"];
+        if present(fetched) && !self.told_url_context {
+            let urls: Vec<&str> = fetched["urlMetadata"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(|u| u["retrievedUrl"].as_str())
+                .collect();
+            let message = if urls.is_empty() {
+                "Web fetch".to_string()
+            } else {
+                format!("Web fetch: {}", urls.join(", "))
+            };
+            self.told_url_context = true;
+            let info = self.provider_info(Some(("url_context_metadata", fetched.clone())));
+            out.push(thinking(Some(message), false, info));
+        }
+        if out.is_empty()
+            && let Some(info) = self.provider_info(None)
+        {
+            out.push(thinking(None, false, Some(info)));
+        }
+        out
+    }
+
+    /// `gemini_provider_info(**info)`, with the signed parts not told yet.
+    fn provider_info(&mut self, info: Option<(&str, Value)>) -> Option<Value> {
+        let mut out = Params::new();
+        if let Some((key, value)) = info {
+            out.insert(key.into(), value);
+        }
+        let signed = std::mem::take(&mut self.signature_parts);
+        if !signed.is_empty() {
+            out.insert("thought_signature_parts".into(), json!(signed));
+        }
+        (!out.is_empty()).then_some(Value::Object(out))
+    }
+}
+
+/// A Thinking with Gemini's `provider_info`.
+fn thinking(message: Option<String>, partial: bool, info: Option<Value>) -> Partial {
+    let mut provider_info = Params::new();
+    if let Some(info) = info {
+        provider_info.insert("gemini".into(), info);
+    }
+    Partial::Thinking(Thinking::new(message, partial, provider_info))
+}
+
+/// `inline_data_to_upload_markdown(inline_data)`, before the upload.
+pub fn media(mime_type: &Value, data: &Value) -> Option<Partial> {
+    Some(Partial::Media {
+        mime_type: mime_type.as_str()?.to_string(),
+        data: data.as_str()?.to_string(),
+    })
 }
 
 /// `GoogleVertexAi.adc_token`: the metadata server's token, cached in the
@@ -392,12 +555,21 @@ impl Provider for Gemini<'_> {
         if self.thinking.is_none() {
             self.thinking = Some(self.resolve_thinking_config(&params));
         }
+        self.include_thought_summaries =
+            self.output.thinking && truthy(params.get("include_thought_summaries"));
         self.apply_thinking_config(params)
     }
 
+    fn configure(&mut self, output: OutputOptions) {
+        self.output = output;
+    }
+
     fn normalize_model_params(&self, mut params: Params) -> Params {
-        let truthy =
-            |p: &Params, k: &str| super::super::open_ai_message_processor::truthy(p.get(k));
+        // Kept only where Rails keeps it: a call that hides thinking.
+        if self.output.thinking {
+            delete(&mut params, "include_thought_summaries");
+        }
+        let truthy = |p: &Params, k: &str| truthy(p.get(k));
         if truthy(&params, "stop_sequences")
             && let Some(v) = delete(&mut params, "stop_sequences")
         {
@@ -448,7 +620,7 @@ impl Provider for Gemini<'_> {
         &mut self,
         prompt: &Translated,
         params: &Params,
-        _native_tool_support: bool,
+        dialect: &Dialect<'_>,
         streaming: bool,
     ) -> Result<Value, AppError> {
         let Translated::Gemini {
@@ -458,9 +630,6 @@ impl Provider for Gemini<'_> {
         else {
             return Err(Unsupported("a prompt in another dialect's shape for Gemini").into());
         };
-        if params.contains_key("response_format") {
-            return Err(Unsupported("structured output (response_format)").into());
-        }
         self.streaming = streaming;
         let safety: Vec<Value> = [
             "HARASSMENT",
@@ -472,8 +641,18 @@ impl Provider for Gemini<'_> {
         .map(|c| json!({ "category": format!("HARM_CATEGORY_{c}"), "threshold": "BLOCK_NONE" }))
         .collect();
         let mut generation = Params::new();
-        for (k, v) in params {
+        for (k, v) in params.iter().filter(|(k, _)| *k != "response_format") {
             generation.insert(k.clone(), v.clone());
+        }
+        if let Some(Value::Object(schema)) = params
+            .get("response_format")
+            .map(|f| &f["json_schema"]["schema"])
+            .filter(|s| present(s))
+        {
+            let mut schema = schema.clone();
+            delete(&mut schema, "additionalProperties");
+            generation.insert("responseSchema".into(), Value::Object(schema));
+            generation.insert("responseMimeType".into(), json!("application/json"));
         }
         // `apply_thinking_config!`
         if let Some(t) = self.thinking.as_ref().filter(|t| !t.unsupported) {
@@ -494,6 +673,14 @@ impl Provider for Gemini<'_> {
                 generation.insert("thinkingConfig".into(), json!({ "thinkingBudget": budget }));
             }
         }
+        if self.include_thought_summaries
+            && !self.thinking.as_ref().is_some_and(|t| t.explicit_none)
+        {
+            let config = generation
+                .entry("thinkingConfig")
+                .or_insert_with(|| json!({}));
+            config["includeThoughts"] = json!(true);
+        }
         let mut payload = Params::new();
         payload.insert("generationConfig".into(), Value::Object(generation));
         payload.insert("safetySettings".into(), json!(safety));
@@ -506,6 +693,29 @@ impl Provider for Gemini<'_> {
                 "systemInstruction".into(),
                 json!({ "role": "system", "parts": [{ "text": system }] }),
             );
+        }
+        if dialect.native_tool_support()
+            && let Some(tools) = dialect.tools().filter(present)
+        {
+            // Only function declarations take the config: Google refuses it
+            // with nothing but its own tools.
+            let functions = tools
+                .as_array()
+                .is_some_and(|t| t.iter().any(|t| present(&t["function_declarations"])));
+            payload.insert("tools".into(), tools);
+            if functions {
+                let config = match &dialect.prompt.tool_choice {
+                    None => json!({ "mode": "AUTO" }),
+                    Some(ToolChoice::None) => json!({ "mode": "NONE" }),
+                    Some(ToolChoice::Tool(name)) => {
+                        json!({ "mode": "ANY", "allowed_function_names": [name] })
+                    }
+                };
+                payload.insert(
+                    "tool_config".into(),
+                    json!({ "function_calling_config": config }),
+                );
+            }
         }
         if let Some(tier) = self.service_tier() {
             payload.insert("serviceTier".into(), json!(tier));
@@ -561,6 +771,12 @@ impl Provider for Gemini<'_> {
         self.candidate_token_count = None;
         self.stop_reason = None;
         self.failure = None;
+        self.tool_index = 0;
+        self.batch_token = None;
+        self.thought_summary.clear();
+        self.signature_parts.clear();
+        self.told_grounding = false;
+        self.told_url_context = false;
     }
 
     fn decode(&mut self, raw: &str) -> Result<Vec<Partial>, AppError> {
@@ -568,7 +784,7 @@ impl Provider for Gemini<'_> {
         if self.check_for_failure(&json) {
             return Ok(Vec::new());
         }
-        self.decode_object(&json)
+        Ok(self.decode_object(&json))
     }
 
     /// `GeminiStreamingDecoder#decode`: SSE events split on blank lines,
@@ -603,9 +819,13 @@ impl Provider for Gemini<'_> {
             if self.check_for_failure(&json) {
                 return Ok(Vec::new());
             }
-            out.extend(self.decode_object(&json)?);
+            out.extend(self.decode_object(&json));
         }
         Ok(out)
+    }
+
+    fn decode_chunk_finish(&mut self) -> Vec<Partial> {
+        self.finish_thought_summary().into_iter().collect()
     }
 
     fn take_failure(&mut self) -> Option<String> {

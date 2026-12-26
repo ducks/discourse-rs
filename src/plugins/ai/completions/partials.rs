@@ -1,7 +1,11 @@
 //! What a completion yields: text, tool calls (`ToolCall`, tool_call.rb)
 //! and thinking (`Thinking`, thinking.rb), whole or as they stream.
 
-use serde_json::{Map, Value};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
+
+use serde_json::{Map, Value, json};
+
+use super::structured_output::StructuredOutput;
 
 /// `DiscourseAi::Completions::ToolCall`
 #[derive(Debug, Clone, PartialEq)]
@@ -11,6 +15,9 @@ pub struct ToolCall {
     /// Keys symbolized in Rails; JSON object keys here.
     pub parameters: Map<String, Value>,
     pub partial: bool,
+    /// What the provider wants back with the call (`open_ai_responses`:
+    /// its item id, ...), by provider.
+    pub provider_data: Map<String, Value>,
 }
 
 impl ToolCall {
@@ -20,7 +27,29 @@ impl ToolCall {
             name,
             parameters: Map::new(),
             partial: false,
+            provider_data: Map::new(),
         }
+    }
+
+    /// A call its provider gave no id, `tool_0` on: `name` and the
+    /// arguments under `arguments`.
+    pub fn numbered(index: usize, call: &Value, arguments: &str) -> ToolCall {
+        let mut tool = ToolCall::new(
+            Some(format!("tool_{index}")),
+            call["name"].as_str().map(str::to_string),
+        );
+        tool.parameters = call[arguments].as_object().cloned().unwrap_or_default();
+        tool
+    }
+
+    /// `provider_data: { key => {...} }`, nils left out (`compact`).
+    pub fn with_provider_data(mut self, provider: &str, data: Value) -> ToolCall {
+        let mut data = data;
+        if let Value::Object(fields) = &mut data {
+            fields.retain(|_, v| !v.is_null());
+        }
+        self.provider_data.insert(provider.to_string(), data);
+        self
     }
 
     /// `to_s`: `name - id (\nkey=value...\n)` as Ruby prints the pairs.
@@ -46,6 +75,9 @@ pub struct Thinking {
     pub partial: bool,
     /// Per provider (`anthropic`): the signature, redaction, blocks.
     pub provider_info: Map<String, Value>,
+    /// The id of the message this reasoning led to, which OpenAI's
+    /// Responses API tells only after the reasoning was output.
+    pub next_message_id: Option<Arc<OnceLock<String>>>,
 }
 
 impl Thinking {
@@ -54,7 +86,18 @@ impl Thinking {
             message,
             partial,
             provider_info,
+            next_message_id: None,
         }
+    }
+
+    /// `provider_info`, with what came after it was output.
+    pub fn full_provider_info(&self) -> Map<String, Value> {
+        let mut info = self.provider_info.clone();
+        if let Some(id) = self.next_message_id.as_ref().and_then(|id| id.get()) {
+            let entry = info.entry("open_ai_responses").or_insert_with(|| json!({}));
+            entry["next_message_id"] = json!(id);
+        }
+        info
     }
 
     /// `to_s`: `message - provider_info.inspect - partial`.
@@ -68,12 +111,54 @@ impl Thinking {
     }
 }
 
+/// An answer in the format asked for (`response_format:`), the one object
+/// every partial of a call hands over: what a reader takes from it is taken
+/// for the next.
+#[derive(Clone)]
+pub struct Structured(Arc<Mutex<StructuredOutput>>);
+
+impl Structured {
+    pub fn new(output: StructuredOutput) -> Structured {
+        Structured(Arc::new(Mutex::new(output)))
+    }
+
+    pub fn lock(&self) -> MutexGuard<'_, StructuredOutput> {
+        self.0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+}
+
+impl PartialEq for Structured {
+    fn eq(&self, other: &Structured) -> bool {
+        Arc::ptr_eq(&self.0, &other.0)
+    }
+}
+
+impl std::fmt::Debug for Structured {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_tuple("Structured")
+            .field(&self.lock().raw())
+            .finish()
+    }
+}
+
 /// One piece of output.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Partial {
     Text(String),
     ToolCall(ToolCall),
     Thinking(Thinking),
+    Structured(Structured),
+    /// A file in the answer, base64. The request loop stores it as an
+    /// upload and hands over its markdown: no caller sees this.
+    Media {
+        mime_type: String,
+        data: String,
+    },
+    /// A thought summary with files in it: its text and Media parts, which
+    /// the loop makes one Thinking.
+    Thoughts(Vec<Partial>),
 }
 
 impl Partial {
@@ -83,6 +168,8 @@ impl Partial {
             Partial::Text(s) => s.clone(),
             Partial::ToolCall(t) => t.to_s(),
             Partial::Thinking(t) => t.to_s(),
+            Partial::Structured(s) => s.lock().raw().to_string(),
+            Partial::Media { .. } | Partial::Thoughts(_) => String::new(),
         }
     }
 
@@ -91,7 +178,8 @@ impl Partial {
         match self {
             Partial::Text(s) => !crate::ruby::is_blank(s),
             Partial::ToolCall(_) => true,
-            Partial::Thinking(_) => false,
+            Partial::Structured(s) => s.lock().has_content(),
+            Partial::Thinking(_) | Partial::Media { .. } | Partial::Thoughts(_) => false,
         }
     }
 }
@@ -109,6 +197,14 @@ impl Output {
             [Partial::Text(s)] => crate::ruby::is_blank(s),
             _ => false,
         }
+    }
+
+    /// The structured output, when one was asked for.
+    pub fn structured(&self) -> Option<&Structured> {
+        self.0.iter().find_map(|p| match p {
+            Partial::Structured(s) => Some(s),
+            _ => None,
+        })
     }
 
     /// The text partials joined.

@@ -7,21 +7,29 @@
 //! a saved model's failures counted toward the "LLM failing" admin
 //! problem.
 //!
-//! Not ported here: the XML tool processor and tag stripper (tools come
-//! with the AI bot), structured output (`response_format`), execution
+//! What comes out is read for tool calls written as XML, loses the tags a
+//! provider wants hidden, and fills the structured output when a format was
+//! asked for; a file in it is stored as an upload.
+//!
+//! Not ported here: execution
 //! contexts and their loggers, and `LlmMetric`, which reports
 //! to Prometheus only where discourse-prometheus runs.
 
 use std::time::{Duration, Instant};
 
+use base64::Engine as _;
 use serde_json::{Value, json};
 use sqlx::PgPool;
 
 use super::super::cancel_manager::{CancelManager, within};
 use super::super::dialects::Dialect;
-use super::super::partials::{Output, Partial};
+use super::super::partials::{Output, Partial, Structured, Thinking};
+use super::super::prompt::rails_json;
+use super::super::structured_output::StructuredOutput;
+use super::super::xml_tag_stripper::XmlTagStripper;
+use super::super::xml_tool_processor::XmlToolProcessor;
 use super::super::{CompletionFailed, Cx};
-use super::{Params, Provider, provider_model_params};
+use super::{OutputOptions, Params, Provider, provider_model_params};
 use crate::plugins::ai::audit_log::{AuditLog, completion_state, estimated_cost};
 use crate::plugins::ai::llm_model::LlmModel;
 use crate::plugins::ai::quotas;
@@ -57,6 +65,8 @@ pub struct Call<'a> {
     pub tokenizer: Tokenizer,
     /// `cancel_manager:`
     pub cancel: Option<&'a CancelManager>,
+    /// `partial_tool_calls:` and `output_thinking:`
+    pub output: OutputOptions,
 }
 
 impl Call<'_> {
@@ -160,7 +170,7 @@ async fn request_with_retries(
     mut partial: Option<PartialFn<'_>>,
 ) -> Result<Result<Output, CompletionFailed>, AppError> {
     let streaming = partial.is_some();
-    let translated = dialect.translate();
+    let translated = dialect.translate()?;
     let started_at = crate::clock::now_naive();
     let started = Instant::now();
     let mut ttft: Option<i64> = None;
@@ -173,10 +183,10 @@ async fn request_with_retries(
     let payload = provider.prepare_payload(
         &translated,
         &provider_model_params(params),
-        dialect.native_tool_support(),
+        dialect,
         streaming,
     )?;
-    let request_body = serde_json::to_string(&payload)?;
+    let request_body = rails_json(&payload);
     let mut log = AuditLog {
         provider_id: provider.provider_id(),
         user_id: call.user_id,
@@ -205,6 +215,8 @@ async fn request_with_retries(
         let outcome = attempt(
             call,
             provider,
+            dialect,
+            params,
             &url,
             &headers,
             &request_body,
@@ -302,6 +314,8 @@ fn request_attempt(status: i32, delay_ms: i64) -> Value {
 async fn attempt<'b>(
     call: &Call<'_>,
     provider: &mut dyn Provider,
+    dialect: &Dialect<'_>,
+    params: &Params,
     url: &str,
     headers: &[(String, String)],
     body: &str,
@@ -418,6 +432,22 @@ async fn attempt<'b>(
         }
     };
 
+    let has_tools = dialect.prompt.has_tools();
+    // `build_xml_tool_processor`
+    let mut xml = (has_tools && provider.xml_tools_enabled(dialect.native_tool_support()))
+        .then(|| XmlToolProcessor::new(call.output.partial_tool_calls, &dialect.prompt.tools));
+    // `build_xml_stripper`
+    let tags = provider.xml_tags_to_strip(has_tools);
+    let stripper = (!tags.is_empty()).then(|| XmlTagStripper::new(tags));
+    let prefilled = provider.forced_json_through_prefill();
+    let structured = structured_output(params).inspect(|s| {
+        // The answer comes without the start of its JSON.
+        if prefilled {
+            s.lock().prefill();
+        }
+    });
+    let mut handler = Handler::new(stripper, structured);
+
     let Some(blk) = partial else {
         // `non_streaming_response`
         let Some(read) = within(call.cancel, response.bytes()).await else {
@@ -443,12 +473,62 @@ async fn attempt<'b>(
                 retry_delay: None,
             };
         }
+        data = match store_media(call, data).await {
+            Ok(d) => d,
+            Err(e) => return Attempt::Raised(e),
+        };
         for p in &data {
             state.partials_raw.push_str(&p.to_s());
         }
+        if let Some(xml) = xml.as_mut() {
+            // Rails keeps what the last partial came to.
+            for p in std::mem::take(&mut data) {
+                match p {
+                    Partial::Text(text) => {
+                        data = xml.push(&text);
+                        data.extend(xml.finish());
+                    }
+                    other => data.push(other),
+                }
+            }
+        }
+        // What was only stripped text is returned but not visible.
+        let mut visible = data.clone();
+        let stripping = handler.stripper.is_some();
+        if let Some(stripper) = handler.stripper.as_mut() {
+            for (p, seen) in data.iter_mut().zip(visible.iter_mut()) {
+                if let (Partial::Text(text), Partial::Text(seen)) = (p, seen) {
+                    let stripped = stripper.push(text).unwrap_or_default();
+                    if !crate::ruby::is_blank(&stripped) {
+                        text.clone_from(&stripped);
+                    }
+                    *seen = stripped;
+                }
+            }
+            data.push(Partial::Text(stripper.finish()));
+            visible.push(Partial::Text(stripper.finish_visible()));
+        }
         data.retain(|p| !matches!(p, Partial::Text(s) if crate::ruby::is_blank(s)));
-        state.visible_output = data.iter().any(Partial::visible);
         record_first_token();
+        if let Some(structured) = handler.collect(&data) {
+            state.visible_output = if stripping {
+                let mut seen = StructuredOutput::new(&Params::new());
+                if prefilled {
+                    seen.prefill();
+                }
+                for p in &visible {
+                    if let Partial::Text(text) = p {
+                        seen.push(text);
+                    }
+                }
+                seen.finish();
+                seen.has_content()
+            } else {
+                structured.visible()
+            };
+            return Attempt::Success(Output(vec![structured]));
+        }
+        state.visible_output = visible.iter().any(Partial::visible);
         return Attempt::Success(Output(data));
     };
 
@@ -480,13 +560,29 @@ async fn attempt<'b>(
             Err(e) => return Attempt::Raised(e),
         };
         let failure = provider.take_failure();
+        let partials = match store_media(call, partials).await {
+            Ok(p) => p,
+            Err(e) => return Attempt::Raised(e),
+        };
         for p in partials {
             state.output_started = true;
             state.partials_raw.push_str(&p.to_s());
             if let Partial::Text(s) = &p {
                 response_data.push_str(s);
             }
-            handle_partial(&p, state, &mut record_first_token, blk);
+            let read = match (&p, xml.as_mut()) {
+                (Partial::Text(text), Some(xml)) => {
+                    let read = xml.push(text);
+                    if xml.should_cancel() {
+                        break;
+                    }
+                    read
+                }
+                _ => vec![p],
+            };
+            for p in read {
+                handler.handle(p, state, &mut record_first_token, blk);
+            }
         }
         if let Some(message) = failure {
             return Attempt::Failed {
@@ -496,25 +592,219 @@ async fn attempt<'b>(
             };
         }
     }
-    for p in provider.decode_chunk_finish() {
-        handle_partial(&p, state, &mut record_first_token, blk);
+    // `finish_streaming_response`
+    if let Some(stripper) = handler.stripper.as_ref() {
+        // Returned, but never shown as it comes.
+        response_data.push_str(&stripper.finish());
+        let visible = stripper.finish_visible();
+        if let Some(xml) = xml.as_mut().filter(|_| !crate::ruby::is_blank(&visible)) {
+            for p in xml.push(&visible) {
+                handler.handle(p, state, &mut record_first_token, blk);
+            }
+        }
     }
+    let mut last = xml
+        .as_ref()
+        .map(XmlToolProcessor::finish)
+        .unwrap_or_default();
+    last.extend(
+        match store_media(call, provider.decode_chunk_finish()).await {
+            Ok(p) => p,
+            Err(e) => return Attempt::Raised(e),
+        },
+    );
+    for p in last {
+        handler.handle(p, state, &mut record_first_token, blk);
+    }
+    handler.finish(state, &mut record_first_token, blk);
     Attempt::Success(Output(vec![Partial::Text(response_data)]))
 }
 
-/// `streaming_partial_handler`: the first token's time, whether output
-/// was visible, then the caller's block.
-fn handle_partial(
-    p: &Partial,
-    state: &mut AttemptState,
-    record_first_token: &mut impl FnMut(),
-    blk: &mut (dyn FnMut(&Partial) + Send),
-) {
-    if !matches!(p, Partial::Text(s) if s.is_empty()) {
-        record_first_token();
+/// `build_structured_output(model_params)`
+pub(super) fn structured_output(params: &Params) -> Option<Structured> {
+    let properties = &params.get("response_format")?["json_schema"]["schema"]["properties"];
+    let properties = properties.as_object().filter(|p| !p.is_empty())?;
+    Some(Structured::new(StructuredOutput::new(properties)))
+}
+
+/// `streaming_partial_handler`: the hidden tags stripped, the structured
+/// output filled, the first token's time and whether output was visible
+/// noted, then the caller's block.
+pub(super) struct Handler {
+    stripper: Option<XmlTagStripper>,
+    structured: Option<Structured>,
+}
+
+impl Handler {
+    pub(super) fn new(stripper: Option<XmlTagStripper>, structured: Option<Structured>) -> Handler {
+        Handler {
+            stripper,
+            structured,
+        }
     }
-    state.visible_output |= p.visible();
-    blk(p);
+
+    pub(super) fn handle(
+        &mut self,
+        mut p: Partial,
+        state: &mut AttemptState,
+        record_first_token: &mut impl FnMut(),
+        blk: &mut (dyn FnMut(&Partial) + Send),
+    ) {
+        let first = !matches!(&p, Partial::Text(s) if s.is_empty());
+        if let Partial::Text(text) = &mut p {
+            if let Some(stripper) = self.stripper.as_mut().filter(|_| !text.is_empty()) {
+                match stripper.push(text) {
+                    Some(stripped) => *text = stripped,
+                    None => return,
+                }
+            }
+            if let Some(structured) = &self.structured {
+                if !text.is_empty() {
+                    structured.lock().push(text);
+                }
+                p = Partial::Structured(structured.clone());
+            }
+        }
+        if first {
+            record_first_token();
+        }
+        state.visible_output |= p.visible();
+        blk(&p);
+    }
+
+    /// `finish_structured_output_streaming`: its end told, by an empty
+    /// text when it was not JSON, which a reader then makes the best of.
+    pub(super) fn finish(
+        &mut self,
+        state: &mut AttemptState,
+        record_first_token: &mut impl FnMut(),
+        blk: &mut (dyn FnMut(&Partial) + Send),
+    ) {
+        let Some(structured) = self.structured.clone() else {
+            return;
+        };
+        let (content, broken) = {
+            let mut output = structured.lock();
+            output.finish();
+            (output.has_content(), output.broken())
+        };
+        state.visible_output |= content;
+        let last = if broken {
+            Partial::Text(String::new())
+        } else {
+            Partial::Structured(structured)
+        };
+        self.handle(last, state, record_first_token, blk);
+    }
+
+    /// A whole answer's text in the structured output, when one was asked
+    /// for: the call then answers with it.
+    pub(super) fn collect(&mut self, partials: &[Partial]) -> Option<Partial> {
+        let structured = self.structured.clone()?;
+        {
+            let mut output = structured.lock();
+            for p in partials {
+                if let Partial::Text(text) = p {
+                    output.push(text);
+                }
+            }
+            output.finish();
+        }
+        Some(Partial::Structured(structured))
+    }
+}
+
+/// The files in an answer stored as the system user's uploads, their
+/// markdown in their place (`inline_data_to_upload_markdown`); one that is
+/// no valid upload is dropped.
+async fn store_media(call: &Call<'_>, partials: Vec<Partial>) -> Result<Vec<Partial>, AppError> {
+    let mut out = Vec::with_capacity(partials.len());
+    for partial in partials {
+        match partial {
+            Partial::Media { mime_type, data } => {
+                let markdown = upload_markdown(call, &mime_type, &data).await?;
+                out.extend(markdown.map(|m| Partial::Text(format!("\n{m}\n"))));
+            }
+            Partial::Thoughts(parts) => {
+                let mut texts = Vec::new();
+                for part in parts {
+                    match part {
+                        Partial::Media { mime_type, data } => {
+                            texts.extend(upload_markdown(call, &mime_type, &data).await?);
+                        }
+                        other => texts.push(other.to_s()),
+                    }
+                }
+                let message = texts.join("\n\n");
+                if !crate::ruby::is_blank(&message) {
+                    out.push(Partial::Thinking(Thinking::new(
+                        Some(message),
+                        false,
+                        Params::new(),
+                    )));
+                }
+            }
+            other => out.push(other),
+        }
+    }
+    Ok(out)
+}
+
+async fn upload_markdown(
+    call: &Call<'_>,
+    mime_type: &str,
+    data: &str,
+) -> Result<Option<String>, AppError> {
+    // `Base64.decode64`: anything outside the alphabet skipped.
+    let clean: String = data
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || matches!(c, '+' | '/'))
+        .collect();
+    let Ok(bytes) = base64::engine::general_purpose::STANDARD_NO_PAD.decode(clean) else {
+        return Ok(None);
+    };
+    let extension = match mime_type {
+        "image/png" => "png",
+        "image/jpeg" | "image/jpg" => "jpg",
+        "image/gif" => "gif",
+        "image/webp" => "webp",
+        _ => "bin",
+    };
+    let filename = format!("gemini-{}.{extension}", crate::auth::oauth2::random_hex(8));
+    let urls = crate::url::Urls {
+        config: call.cx.config,
+        settings: call.cx.settings,
+    };
+    let store = crate::file_store::FileStore::for_site(call.cx.config, call.cx.settings)?;
+    let mut conn = call.pool().acquire().await?;
+    let outcome = crate::uploads::create(
+        &mut conn,
+        call.cx.settings,
+        call.cx.i18n,
+        &urls,
+        &store,
+        &crate::uploads::NewUpload {
+            user_id: -1,
+            staff: true,
+            upload_type: "",
+            filename: &filename,
+            bytes: &bytes,
+            pasted: false,
+            for_private_message: false,
+            for_export: false,
+            for_theme: false,
+            skip_validations: false,
+            origin: None,
+            for_gravatar: false,
+        },
+    )
+    .await?;
+    Ok(match outcome {
+        crate::uploads::Outcome::Created(upload) => upload["short_url"]
+            .as_str()
+            .map(|url| format!("![image]({url})")),
+        crate::uploads::Outcome::Invalid(_) => None,
+    })
 }
 
 /// The chunk's text, a character cut at its end kept for the next.

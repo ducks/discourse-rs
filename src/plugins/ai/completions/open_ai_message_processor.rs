@@ -1,13 +1,10 @@
 //! `DiscourseAi::Completions::OpenAiMessageProcessor`
 //! (open_ai_message_processor.rb): a Chat Completions response, whole or
 //! streamed delta by delta, as text and tool calls, with its usage.
-//!
-//! Partial tool calls (`partial_tool_calls:`, streamed arguments through
-//! JsonStreamingTracker) are for the AI bot's tools and come with it; a
-//! tool call here is yielded once its arguments are complete.
 
 use serde_json::{Map, Value};
 
+use super::json_streaming_tracker::StreamedToolCall;
 use super::partials::{Partial, ToolCall};
 use super::tool_arguments;
 
@@ -21,18 +18,18 @@ enum Key {
 struct ToolState {
     id: Option<String>,
     index: Option<Value>,
-    tool: ToolCall,
-    arguments: String,
+    call: StreamedToolCall,
 }
 
 impl ToolState {
     /// `finish`: the arguments parsed (`{}` when they do not parse).
     fn finish(&mut self) -> ToolCall {
-        if !crate::ruby::is_blank(&self.arguments) {
-            self.tool.parameters = parse_tool_arguments(&self.arguments);
+        let tool = &mut self.call.tool;
+        if !crate::ruby::is_blank(&self.call.raw_json) {
+            tool.parameters = parse_tool_arguments(&self.call.raw_json);
         }
-        self.tool.partial = false;
-        self.tool.clone()
+        tool.partial = false;
+        tool.clone()
     }
 }
 
@@ -43,6 +40,7 @@ pub fn parse_tool_arguments(arguments: &str) -> Map<String, Value> {
 
 #[derive(Default)]
 pub struct OpenAiMessageProcessor {
+    partial_tool_calls: bool,
     states: Vec<ToolState>,
     /// `@tools`: keys in insertion order, to a state.
     tools: Vec<(Key, usize)>,
@@ -83,6 +81,13 @@ fn str_of(v: Option<&Value>) -> Option<String> {
 }
 
 impl OpenAiMessageProcessor {
+    pub fn new(partial_tool_calls: bool) -> Self {
+        OpenAiMessageProcessor {
+            partial_tool_calls,
+            ..Default::default()
+        }
+    }
+
     /// `output_limit_reached`
     pub fn output_limit_reached(&self) -> bool {
         self.stop_reason.as_deref() == Some("length")
@@ -184,8 +189,10 @@ impl OpenAiMessageProcessor {
                 self.states.push(ToolState {
                     id: id.clone(),
                     index: index.clone(),
-                    tool: ToolCall::new(id.clone(), name.clone()),
-                    arguments: String::new(),
+                    call: StreamedToolCall::new(
+                        ToolCall::new(id.clone(), name.clone()),
+                        self.partial_tool_calls,
+                    ),
                 });
                 state = Some(self.states.len() - 1);
             }
@@ -205,7 +212,10 @@ impl OpenAiMessageProcessor {
             }
             self.current_tool_key = Some(key);
             let arguments = str_of(call["function"].get("arguments")).unwrap_or_default();
-            self.states[s].arguments.push_str(&arguments);
+            self.states[s].call.append(&arguments);
+            if let Some(progress) = self.states[s].call.progress().filter(|_| !finished_tools) {
+                result.push(progress);
+            }
         }
 
         if finished_tools {
@@ -320,6 +330,25 @@ mod tests {
         };
         assert_eq!(t.id.as_deref(), Some("c1"));
         assert_eq!(t.parameters["x"], json!(2));
+    }
+
+    #[test]
+    fn partial_tool_calls_when_asked_for() {
+        let mut p = OpenAiMessageProcessor::new(true);
+        let out = p.process_streamed_message(&json!({"choices": [{"delta": {"tool_calls": [
+            {"index": 0, "id": "c1", "function": {"name": "calc", "arguments": "{\"x\": \"ab"}}
+        ]}}]}));
+        assert!(
+            matches!(out.as_slice(), [Partial::ToolCall(t)] if t.partial && t.parameters["x"] == "ab"),
+            "{out:?}"
+        );
+        let out = p.process_streamed_message(&json!({"choices": [{"delta": {"tool_calls": [
+            {"index": 0, "function": {"arguments": "c\"}"}}
+        ]}, "finish_reason": "tool_calls"}]}));
+        assert!(
+            matches!(out.as_slice(), [Partial::ToolCall(t)] if !t.partial && t.parameters["x"] == "abc"),
+            "{out:?}"
+        );
     }
 
     #[test]

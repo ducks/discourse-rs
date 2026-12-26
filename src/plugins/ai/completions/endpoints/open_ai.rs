@@ -24,13 +24,16 @@ use std::sync::LazyLock;
 
 use serde_json::{Value, json};
 
-use super::super::dialects::Translated;
+use super::super::dialects::{Dialect, Translated};
 use super::super::json_stream_decoder::JsonStreamDecoder;
 use super::super::open_ai_message_processor::OpenAiMessageProcessor;
 use super::super::open_ai_responses_message_processor::OpenAiResponsesMessageProcessor;
-use super::super::partials::Partial;
+use super::super::partials::{Partial, Thinking};
+use super::super::prompt::ToolChoice;
 use super::super::thinking_config::ThinkingConfig;
-use super::{CustomParams, Params, Provider, delete, present_i, strip_sampling_params};
+use super::{
+    CustomParams, OutputOptions, Params, Provider, delete, present_i, strip_sampling_params,
+};
 use crate::AppError;
 use crate::plugins::ai::audit_log::{AuditLog, provider};
 use crate::plugins::ai::llm_model::LlmModel;
@@ -85,15 +88,19 @@ pub enum Flavor {
 
 /// `processor`: Chat Completions' or the Responses API's.
 enum Processor {
-    Chat(OpenAiMessageProcessor),
-    Responses(OpenAiResponsesMessageProcessor),
+    Chat(Box<OpenAiMessageProcessor>),
+    Responses(Box<OpenAiResponsesMessageProcessor>),
 }
 
 impl Processor {
-    fn for_flavor(flavor: Flavor) -> Processor {
+    fn for_flavor(flavor: Flavor, output: OutputOptions) -> Processor {
         match flavor {
-            Flavor::Responses => Processor::Responses(OpenAiResponsesMessageProcessor::default()),
-            _ => Processor::Chat(OpenAiMessageProcessor::default()),
+            Flavor::Responses => {
+                Processor::Responses(Box::new(OpenAiResponsesMessageProcessor::new(output)))
+            }
+            _ => Processor::Chat(Box::new(OpenAiMessageProcessor::new(
+                output.partial_tool_calls,
+            ))),
         }
     }
 }
@@ -114,6 +121,11 @@ pub struct OpenAi<'a> {
     base_url: String,
     /// The URL an `srv://` one resolved to.
     resolved_url: Option<String>,
+    output: OutputOptions,
+    /// vLLM's `@thinking`: the reasoning streaming.
+    reasoning: Option<String>,
+    /// vLLM's `@tool_batch_id`: the response's id.
+    tool_batch_id: Option<String>,
 }
 
 impl<'a> OpenAi<'a> {
@@ -129,11 +141,14 @@ impl<'a> OpenAi<'a> {
             api_key,
             tokenizer,
             thinking: None,
-            processor: Processor::Chat(OpenAiMessageProcessor::default()),
+            processor: Processor::Chat(Box::default()),
             decoder: JsonStreamDecoder::default(),
             flavor: Flavor::OpenAi,
             base_url: String::new(),
             resolved_url: None,
+            output: OutputOptions::default(),
+            reasoning: None,
+            tool_batch_id: None,
         }
     }
 
@@ -141,7 +156,7 @@ impl<'a> OpenAi<'a> {
     pub fn flavored(mut self, flavor: Flavor, base_url: String) -> Self {
         self.flavor = flavor;
         self.base_url = base_url;
-        self.processor = Processor::for_flavor(flavor);
+        self.processor = Processor::for_flavor(flavor, self.output);
         self
     }
 
@@ -416,7 +431,12 @@ impl<'a> OpenAi<'a> {
     /// `convert_payload_to_responses_api!` (the messages as `input`, the
     /// output ceiling as `max_output_tokens`, no stream_options) and the
     /// encrypted reasoning asked back.
-    fn responses_payload(&self, mut payload: Params, streaming: bool) -> Value {
+    fn responses_payload(
+        &self,
+        mut payload: Params,
+        dialect: &Dialect<'_>,
+        streaming: bool,
+    ) -> Value {
         let mut reasoning = Params::new();
         reasoning.insert("summary".into(), json!("auto"));
         if let Some(effort) = self
@@ -436,6 +456,17 @@ impl<'a> OpenAi<'a> {
         if streaming {
             payload.insert("stream".into(), json!(true));
         }
+        self.add_tools(&mut payload, dialect);
+        let native_tools = dialect.native_tools();
+        let web_search = native_tools.iter().any(|t| t["type"] == "web_search");
+        if !native_tools.is_empty()
+            && let Some(tools) = payload
+                .entry("tools")
+                .or_insert_with(|| json!([]))
+                .as_array_mut()
+        {
+            tools.extend(native_tools);
+        }
         let messages = delete(&mut payload, "messages").unwrap_or(Value::Null);
         payload.insert("input".into(), messages);
         // `delete(:max_completion_tokens) || delete(:max_tokens)`: the
@@ -447,8 +478,95 @@ impl<'a> OpenAi<'a> {
         if let Some(tokens) = completion_tokens {
             payload.insert("max_output_tokens".into(), tokens);
         }
-        payload.insert("include".into(), json!(["reasoning.encrypted_content"]));
+        if payload.get("response_format").is_some_and(|f| !f.is_null())
+            && let Some(mut schema) = delete(&mut payload, "response_format")
+                .and_then(|mut f| f.get_mut("json_schema").map(Value::take))
+                .filter(Value::is_object)
+        {
+            if schema["type"].is_null() {
+                schema["type"] = json!("json_schema");
+            }
+            let text = payload.entry("text").or_insert_with(|| json!({}));
+            text["format"] = schema;
+        }
+        let mut include = vec!["reasoning.encrypted_content"];
+        if web_search {
+            include.push("web_search_call.action.sources");
+        }
+        payload.insert("include".into(), json!(include));
         Value::Object(payload)
+    }
+
+    /// The prompt's tools and the one it must call, for a model that takes
+    /// them natively.
+    fn add_tools(&self, payload: &mut Params, dialect: &Dialect<'_>) {
+        if !dialect.native_tool_support() {
+            return;
+        }
+        let Some(tools) = dialect.tools() else {
+            return;
+        };
+        payload.insert("tools".into(), tools);
+        let choice = match &dialect.prompt.tool_choice {
+            None => return,
+            Some(ToolChoice::None) => json!("none"),
+            Some(ToolChoice::Tool(name)) if self.flavor == Flavor::Responses => {
+                json!({ "type": "function", "name": name })
+            }
+            Some(ToolChoice::Tool(name)) => {
+                json!({ "type": "function", "function": { "name": name } })
+            }
+        };
+        payload.insert("tool_choice".into(), choice);
+    }
+
+    /// vLLM's `attach_tool_batch(result, response_id)`
+    fn attach_tool_batch(result: &mut [Partial], id: Option<&str>) {
+        let Some(id) = id.filter(|id| !crate::ruby::is_blank(id)) else {
+            return;
+        };
+        for item in result {
+            if let Partial::ToolCall(call) = item {
+                let entry = call
+                    .provider_data
+                    .entry("vllm")
+                    .or_insert_with(|| json!({}));
+                entry["tool_batch_id"] = json!(id);
+            }
+        }
+    }
+
+    /// vLLM's reasoning in a delta, closed by the first content or call.
+    fn vllm_reasoning(&mut self, json: &Value, out: &mut Vec<Partial>) {
+        let delta = &json["choices"][0]["delta"];
+        if let Some(text) = vllm_reasoning_text(delta) {
+            self.reasoning
+                .get_or_insert_with(String::new)
+                .push_str(text);
+            out.push(Partial::Thinking(Thinking::new(
+                Some(text.to_string()),
+                true,
+                Default::default(),
+            )));
+        }
+        let answered = delta["content"]
+            .as_str()
+            .is_some_and(|c| !crate::ruby::is_blank(c))
+            || delta["tool_calls"]
+                .as_array()
+                .is_some_and(|c| !c.is_empty());
+        if answered {
+            out.extend(self.finish_reasoning());
+        }
+    }
+
+    fn finish_reasoning(&mut self) -> Option<Partial> {
+        let text = self.reasoning.take()?;
+        Some(Partial::Thinking(Thinking::new(
+            Some(text),
+            false,
+            Default::default(),
+        )))
     }
 
     fn apply_thinking_config(&self, mut params: Params) -> Params {
@@ -461,6 +579,33 @@ impl<'a> OpenAi<'a> {
         }
         params
     }
+}
+
+/// vLLM's `reasoning`, else its older `reasoning_content`.
+fn vllm_reasoning_text(message: &Value) -> Option<&str> {
+    [&message["reasoning"], &message["reasoning_content"]]
+        .into_iter()
+        .filter_map(Value::as_str)
+        .find(|t| !crate::ruby::is_blank(t))
+}
+
+/// A call told more than once in a chunk, told once: where it first came,
+/// as it last was.
+fn latest_tool_calls(partials: Vec<Partial>) -> Vec<Partial> {
+    let mut out: Vec<Partial> = Vec::with_capacity(partials.len());
+    for partial in partials {
+        if let Partial::ToolCall(call) = &partial
+            && call.id.is_some()
+            && let Some(earlier) = out
+                .iter_mut()
+                .find(|p| matches!(p, Partial::ToolCall(c) if c.partial && c.id == call.id))
+        {
+            *earlier = partial;
+            continue;
+        }
+        out.push(partial);
+    }
+    out
 }
 
 impl Provider for OpenAi<'_> {
@@ -535,11 +680,15 @@ impl Provider for OpenAi<'_> {
         params
     }
 
+    fn configure(&mut self, output: OutputOptions) {
+        self.output = output;
+    }
+
     fn prepare_payload(
         &mut self,
         prompt: &Translated,
         params: &Params,
-        _native_tool_support: bool,
+        dialect: &Dialect<'_>,
         streaming: bool,
     ) -> Result<Value, AppError> {
         let messages = super::messages(prompt)?;
@@ -550,7 +699,7 @@ impl Provider for OpenAi<'_> {
         }
         payload.insert("messages".into(), json!(messages));
         if self.flavor == Flavor::Responses {
-            return Ok(self.responses_payload(payload, streaming));
+            return Ok(self.responses_payload(payload, dialect, streaming));
         }
         if let Some(effort) = self
             .thinking
@@ -569,6 +718,7 @@ impl Provider for OpenAi<'_> {
                 payload.insert("stream_options".into(), json!({ "include_usage": true }));
             }
         }
+        self.add_tools(&mut payload, dialect);
         match self.flavor {
             Flavor::OpenRouter => {
                 delete(&mut payload, "reasoning_effort");
@@ -673,37 +823,62 @@ impl Provider for OpenAi<'_> {
     }
 
     fn reset_attempt(&mut self, _streaming: bool) {
-        self.processor = Processor::for_flavor(self.flavor);
+        self.processor = Processor::for_flavor(self.flavor, self.output);
         self.decoder = JsonStreamDecoder::default();
+        self.reasoning = None;
+        self.tool_batch_id = None;
     }
 
     fn decode(&mut self, raw: &str) -> Result<Vec<Partial>, AppError> {
         let json: Value = serde_json::from_str(raw)?;
-        Ok(match &mut self.processor {
+        let mut result = match &mut self.processor {
             Processor::Chat(p) => p.process_message(&json),
-            Processor::Responses(p) => p.process_message(&json),
-        })
+            Processor::Responses(p) => p.process_message(&json)?,
+        };
+        if self.flavor == Flavor::Vllm {
+            Self::attach_tool_batch(&mut result, json["id"].as_str());
+            if let Some(text) =
+                vllm_reasoning_text(&json["choices"][0]["message"]).filter(|_| self.output.thinking)
+            {
+                let thinking = Thinking::new(Some(text.to_string()), false, Default::default());
+                result.insert(0, Partial::Thinking(thinking));
+            }
+        }
+        Ok(result)
     }
 
     fn decode_chunk(&mut self, chunk: &str) -> Result<Vec<Partial>, AppError> {
-        let parsed = self.decoder.push(chunk)?;
-        Ok(match &mut self.processor {
-            Processor::Chat(p) => parsed
-                .iter()
-                .flat_map(|json| p.process_streamed_message(json))
-                .collect(),
-            Processor::Responses(p) => parsed
-                .iter()
-                .filter_map(|json| p.process_streamed_message(json))
-                .collect(),
-        })
+        let mut out = Vec::new();
+        for json in self.decoder.push(chunk)? {
+            let vllm = self.flavor == Flavor::Vllm;
+            if vllm {
+                if let Some(id) = json["id"].as_str().filter(|id| !crate::ruby::is_blank(id)) {
+                    self.tool_batch_id = Some(id.to_string());
+                }
+                if self.output.thinking {
+                    self.vllm_reasoning(&json, &mut out);
+                }
+            }
+            let mut partials = match &mut self.processor {
+                Processor::Chat(p) => p.process_streamed_message(&json),
+                Processor::Responses(p) => p.process_streamed_message(&json).into_iter().collect(),
+            };
+            if vllm {
+                Self::attach_tool_batch(&mut partials, self.tool_batch_id.as_deref());
+            }
+            out.extend(partials);
+        }
+        Ok(latest_tool_calls(out))
     }
 
     fn decode_chunk_finish(&mut self) -> Vec<Partial> {
-        match &mut self.processor {
+        let mut result: Vec<Partial> = self.finish_reasoning().into_iter().collect();
+        result.extend(match &mut self.processor {
             Processor::Chat(p) => p.finish(),
             Processor::Responses(p) => p.finish(),
-        }
+        });
+        Self::attach_tool_batch(&mut result, self.tool_batch_id.take().as_deref());
+        result
     }
 
     fn final_log_update(&self, log: &mut AuditLog) {

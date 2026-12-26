@@ -8,15 +8,15 @@
 //! Thinking without a message whose provider info carries them, since a
 //! later turn must replay them; Rails yields it whether or not thinking
 //! output was asked for. Thought summaries and the server-side tools'
-//! steps as text are thinking output, which only the AI bot asks for
-//! (ROADMAP 202b4), as are partial tool calls. Images, audio, video and
-//! documents in an answer are refused.
+//! steps as text are output when it was. A call carries the steps that led
+//! to it, and an image is handed over for the request loop to store.
 
 use serde_json::{Map, Value, json};
 
+use super::endpoints::OutputOptions;
+use super::json_streaming_tracker::StreamedToolCall;
 use super::open_ai_message_processor::{parse_tool_arguments, rb_to_i};
 use super::partials::{Partial, Thinking, ToolCall};
-use crate::{AppError, Unsupported};
 
 /// `PROVIDER_KEY`
 const PROVIDER_KEY: &str = "gemini_interactions";
@@ -36,15 +36,22 @@ const NATIVE_TYPES: [&str; 10] = [
 
 #[derive(Default)]
 pub struct GeminiInteractionsMessageProcessor {
+    output: OutputOptions,
     pending_steps: Vec<Value>,
     current_step: Option<Map<String, Value>>,
-    tool_arguments: String,
+    /// The function call streaming and its arguments.
+    tool: Option<StreamedToolCall>,
     /// `@emitted_google_maps_citations`
     citations: Vec<(String, String)>,
     pub prompt_tokens: Option<i64>,
     pub completion_tokens: Option<i64>,
     pub cache_read_tokens: Option<i64>,
     pub reasoning_tokens: Option<i64>,
+}
+
+/// `thought_summary_text?(content)`
+fn thought_summary_text(c: &Value) -> bool {
+    present(c) && (!present(&c["type"]) || c["type"] == "text")
 }
 
 fn present(v: &Value) -> bool {
@@ -70,24 +77,31 @@ fn deep_merge(into: &mut Map<String, Value>, from: &Map<String, Value>) {
 }
 
 impl GeminiInteractionsMessageProcessor {
+    pub fn new(output: OutputOptions) -> Self {
+        GeminiInteractionsMessageProcessor {
+            output,
+            ..Default::default()
+        }
+    }
+
     /// `process_message(payload)`: every step, the usage, then the steps
     /// kept for replay.
-    pub fn process_message(&mut self, payload: &Value) -> Result<Vec<Partial>, AppError> {
+    pub fn process_message(&mut self, payload: &Value) -> Vec<Partial> {
         let mut result = Vec::new();
         for step in payload["steps"].as_array().into_iter().flatten() {
-            result.extend(self.process_complete_step(step)?);
+            result.extend(self.process_complete_step(step));
         }
         self.update_usage(&payload["usage"]);
         result.extend(self.flush_pending_steps());
-        Ok(result)
+        result
     }
 
     /// `process_streamed_message(event)`
-    pub fn process_streamed_message(&mut self, event: &Value) -> Result<Vec<Partial>, AppError> {
+    pub fn process_streamed_message(&mut self, event: &Value) -> Vec<Partial> {
         let mut result = Vec::new();
         match event["event_type"].as_str() {
-            Some("step.start") => self.start_step(&event["step"]),
-            Some("step.delta") => result.extend(self.process_delta(&event["delta"])?),
+            Some("step.start") => result.extend(self.start_step(&event["step"])),
+            Some("step.delta") => result.extend(self.process_delta(&event["delta"])),
             Some("step.stop") => result.extend(self.finish_current_step(Some(&event["step"]))),
             _ => {}
         }
@@ -96,7 +110,7 @@ impl GeminiInteractionsMessageProcessor {
             u => u,
         };
         self.update_usage(usage);
-        Ok(result)
+        result
     }
 
     /// `finish`: the open step closed, then the steps kept for replay.
@@ -106,22 +120,22 @@ impl GeminiInteractionsMessageProcessor {
         result
     }
 
-    fn process_complete_step(&mut self, step: &Value) -> Result<Vec<Partial>, AppError> {
+    fn process_complete_step(&mut self, step: &Value) -> Vec<Partial> {
         let kind = step["type"].as_str().unwrap_or_default();
-        Ok(match kind {
+        match kind {
             "thought" => {
                 self.pending_steps.push(step.clone());
-                Vec::new()
+                self.thought_outputs(step).into_iter().collect()
             }
             "function_call" => {
                 let mut steps = std::mem::take(&mut self.pending_steps);
                 steps.push(step.clone());
-                vec![tool_call_from_step(step, &step["arguments"])]
+                vec![tool_call_from_step(step, steps)]
             }
-            "model_output" => self.decode_model_output(&step["content"])?,
+            "model_output" => self.decode_model_output(&step["content"]),
             k if NATIVE_TYPES.contains(&k) => {
                 self.pending_steps.push(step.clone());
-                Vec::new()
+                self.native_tool_outputs(step).into_iter().collect()
             }
             _ => {
                 if present(&step["type"]) {
@@ -129,29 +143,38 @@ impl GeminiInteractionsMessageProcessor {
                 }
                 Vec::new()
             }
-        })
+        }
     }
 
     /// `start_step(step)`
-    fn start_step(&mut self, step: &Value) {
+    fn start_step(&mut self, step: &Value) -> Option<Partial> {
         let mut current = step.as_object().cloned().unwrap_or_default();
         if current.get("type").and_then(Value::as_str) == Some("model_output") {
             current.insert("content".into(), json!([]));
         }
+        let mut progress = None;
         if current.get("type").and_then(Value::as_str) == Some("function_call") {
-            self.tool_arguments = match current.get("arguments") {
+            let initial = match current.get("arguments") {
                 Some(Value::String(s)) => s.clone(),
                 Some(v) if present(v) => v.to_string(),
                 _ => String::new(),
             };
+            let mut call = StreamedToolCall::new(
+                ToolCall::new(str_of(&step["id"]), str_of(&step["name"])),
+                self.output.partial_tool_calls,
+            );
+            call.append(&initial);
+            progress = call.progress();
+            self.tool = Some(call);
         }
         self.current_step = Some(current);
+        progress
     }
 
     /// `process_delta(delta)`
-    fn process_delta(&mut self, delta: &Value) -> Result<Vec<Partial>, AppError> {
+    fn process_delta(&mut self, delta: &Value) -> Vec<Partial> {
         let kind = delta["type"].as_str().unwrap_or_default();
-        Ok(match kind {
+        match kind {
             "text" => {
                 self.append_content_delta(delta);
                 let mut out = Vec::new();
@@ -165,7 +188,8 @@ impl GeminiInteractionsMessageProcessor {
                 out
             }
             "image" | "audio" | "video" | "document" => {
-                return Err(Unsupported("media in a Gemini Interactions answer (uploads)").into());
+                self.append_content_delta(delta);
+                decode_content(delta).into_iter().collect()
             }
             "thought_signature" => {
                 if let Some(step) = self.current_step.as_mut() {
@@ -175,19 +199,26 @@ impl GeminiInteractionsMessageProcessor {
             }
             "thought_summary" => {
                 self.append_thought_summary(&delta["content"]);
-                Vec::new()
+                str_of(&delta["content"]["text"])
+                    .filter(|t| self.output.thinking && !crate::ruby::is_blank(t))
+                    .map(|t| Partial::Thinking(Thinking::new(Some(t), true, Map::new())))
+                    .into_iter()
+                    .collect()
             }
             "arguments" | "arguments_delta" => {
                 let arguments = match &delta["arguments"] {
                     Value::Null => &delta["partial_arguments"],
                     a => a,
                 };
-                match arguments {
-                    Value::Null => {}
-                    Value::String(s) => self.tool_arguments.push_str(s),
-                    other => self.tool_arguments.push_str(&other.to_string()),
-                }
-                Vec::new()
+                let fragment = str_of(arguments).unwrap_or_default();
+                self.tool
+                    .as_mut()
+                    .and_then(|call| {
+                        call.append(&fragment);
+                        call.progress()
+                    })
+                    .into_iter()
+                    .collect()
             }
             k if NATIVE_TYPES.contains(&k) => {
                 if let (Some(step), Some(d)) = (self.current_step.as_mut(), delta.as_object()) {
@@ -196,7 +227,7 @@ impl GeminiInteractionsMessageProcessor {
                 Vec::new()
             }
             _ => Vec::new(),
-        })
+        }
     }
 
     /// `append_content_delta`: consecutive text deltas joined.
@@ -244,10 +275,9 @@ impl GeminiInteractionsMessageProcessor {
         let Some(list) = list.as_array_mut() else {
             return;
         };
-        let is_text = |c: &Value| present(c) && (!present(&c["type"]) || c["type"] == "text");
-        if is_text(content)
+        if thought_summary_text(content)
             && let Some(last) = list.last_mut()
-            && is_text(last)
+            && thought_summary_text(last)
         {
             let joined = format!(
                 "{}{}",
@@ -278,20 +308,27 @@ impl GeminiInteractionsMessageProcessor {
             .to_string();
         let mut result = Vec::new();
         match kind.as_str() {
-            "thought" => self.pending_steps.push(Value::Object(step)),
+            "thought" => {
+                let step = Value::Object(step);
+                result.extend(self.thought_outputs(&step));
+                self.pending_steps.push(step);
+            }
             "function_call" => {
                 // `parsed_tool_arguments`
-                let arguments = if crate::ruby::is_blank(&self.tool_arguments) {
+                let raw = self.tool.take().map(|c| c.raw_json).unwrap_or_default();
+                let arguments = if crate::ruby::is_blank(&raw) {
                     match step.get("arguments") {
                         Some(a) if !a.is_null() => a.clone(),
                         _ => json!({}),
                     }
                 } else {
-                    Value::Object(parse_tool_arguments(&self.tool_arguments))
+                    Value::Object(parse_tool_arguments(&raw))
                 };
-                step.insert("arguments".into(), arguments.clone());
-                self.pending_steps.clear();
-                result.push(tool_call_from_step(&Value::Object(step), &arguments));
+                step.insert("arguments".into(), arguments);
+                let step = Value::Object(step);
+                let mut steps = std::mem::take(&mut self.pending_steps);
+                steps.push(step.clone());
+                result.push(tool_call_from_step(&step, steps));
             }
             "model_output" => {
                 let content: Vec<Value> = step
@@ -301,39 +338,27 @@ impl GeminiInteractionsMessageProcessor {
                     .unwrap_or_default();
                 result.extend(self.google_maps_attribution(&content).map(Partial::Text));
             }
-            k if NATIVE_TYPES.contains(&k) => self.pending_steps.push(Value::Object(step)),
+            k if NATIVE_TYPES.contains(&k) => {
+                let step = Value::Object(step);
+                result.extend(self.native_tool_outputs(&step));
+                self.pending_steps.push(step);
+            }
             "" => {}
             _ => self.pending_steps.push(Value::Object(step)),
         }
-        self.tool_arguments.clear();
+        self.tool = None;
         result
     }
 
     /// `decode_model_output(content)`: its text, with Google Maps'
     /// attribution after the last of it.
-    fn decode_model_output(&mut self, content: &Value) -> Result<Vec<Partial>, AppError> {
+    fn decode_model_output(&mut self, content: &Value) -> Vec<Partial> {
         let items: Vec<Value> = match content {
             Value::Array(a) => a.clone(),
             Value::Null => Vec::new(),
             other => vec![other.clone()],
         };
-        let mut outputs = Vec::new();
-        for item in &items {
-            match item["type"].as_str() {
-                Some("text") => {
-                    if let Some(t) = item.get("text").filter(|t| !t.is_null()) {
-                        outputs.push(Partial::Text(match t {
-                            Value::String(s) => s.clone(),
-                            other => other.to_string(),
-                        }));
-                    }
-                }
-                Some("image") => {
-                    return Err(Unsupported("images in a Gemini Interactions answer").into());
-                }
-                _ => {}
-            }
-        }
+        let mut outputs: Vec<Partial> = items.iter().filter_map(decode_content).collect();
         if let Some(attribution) = self.google_maps_attribution(&items) {
             let last_text = outputs.iter().rposition(|o| matches!(o, Partial::Text(_)));
             match last_text {
@@ -345,7 +370,7 @@ impl GeminiInteractionsMessageProcessor {
                 None => outputs.push(Partial::Text(attribution)),
             }
         }
-        Ok(outputs)
+        outputs
     }
 
     /// `google_maps_attribution_outputs`: each new place citation as a
@@ -380,6 +405,61 @@ impl GeminiInteractionsMessageProcessor {
         (!links.is_empty()).then(|| format!("\n\nGoogle Maps: {}", links.join(", ")))
     }
 
+    /// `thought_outputs(step)`: its summary's parts as one thinking.
+    fn thought_outputs(&self, step: &Value) -> Option<Partial> {
+        if !self.output.thinking {
+            return None;
+        }
+        let parts: Vec<Partial> = step["summary"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|content| {
+                if thought_summary_text(content) {
+                    str_of(&content["text"]).map(Partial::Text)
+                } else {
+                    decode_content(content)
+                }
+            })
+            .collect();
+        (!parts.is_empty()).then_some(Partial::Thoughts(parts))
+    }
+
+    /// `native_tool_outputs(step)`: what a server-side tool was asked.
+    fn native_tool_outputs(&self, step: &Value) -> Option<Partial> {
+        if !self.output.thinking {
+            return None;
+        }
+        let list = |label: &str, key: &str| {
+            let items: Vec<String> = match &step["arguments"][key] {
+                Value::Array(a) => a.iter().filter_map(str_of).collect(),
+                v => str_of(v).into_iter().collect(),
+            };
+            let items: Vec<String> = items
+                .into_iter()
+                .filter(|i| !crate::ruby::is_blank(i))
+                .collect();
+            if items.is_empty() {
+                label.to_string()
+            } else {
+                format!("{label}: {}", items.join(", "))
+            }
+        };
+        let message = match step["type"].as_str()? {
+            "google_search_call" => list("Web search", "queries"),
+            "url_context_call" => list("Web fetch", "urls"),
+            "code_execution_call" => code_execution_message(step),
+            "file_search_call" => "File search".into(),
+            "google_maps_call" => "Google Maps search".into(),
+            _ => return None,
+        };
+        Some(Partial::Thinking(Thinking::new(
+            Some(message),
+            false,
+            Map::new(),
+        )))
+    }
+
     /// `flush_pending_steps`: the kept steps as a Thinking to replay.
     fn flush_pending_steps(&mut self) -> Vec<Partial> {
         let steps = std::mem::take(&mut self.pending_steps);
@@ -410,17 +490,58 @@ impl GeminiInteractionsMessageProcessor {
     }
 }
 
-/// `tool_call_from_step`: its replay steps travel as provider data, which
-/// tool calls here do not carry yet (they come with the AI bot's tools).
-fn tool_call_from_step(step: &Value, arguments: &Value) -> Partial {
-    let str_of = |v: &Value| match v {
+/// A JSON value as Ruby's `to_s` gives it (nil is none).
+fn str_of(v: &Value) -> Option<String> {
+    match v {
         Value::Null => None,
         Value::String(s) => Some(s.clone()),
         other => Some(other.to_string()),
-    };
-    let mut tool = ToolCall::new(str_of(&step["id"]), str_of(&step["name"]));
-    tool.parameters = arguments.as_object().cloned().unwrap_or_default();
+    }
+}
+
+/// `tool_call_from_step(step, replay_steps:)`
+fn tool_call_from_step(step: &Value, replay_steps: Vec<Value>) -> Partial {
+    let mut tool = ToolCall::new(str_of(&step["id"]), str_of(&step["name"]))
+        .with_provider_data(PROVIDER_KEY, json!({ "steps": replay_steps }));
+    tool.parameters = step["arguments"].as_object().cloned().unwrap_or_default();
     Partial::ToolCall(tool)
+}
+
+/// GeminiInteractions' `decode_content(content)`: a text or an image.
+fn decode_content(content: &Value) -> Option<Partial> {
+    match content["type"].as_str()? {
+        "text" => str_of(&content["text"]).map(Partial::Text),
+        "image" => super::endpoints::gemini::media(&content["mime_type"], &content["data"]),
+        _ => None,
+    }
+}
+
+/// `code_execution_message(step)`: the code in a fence longer than any it
+/// holds.
+fn code_execution_message(step: &Value) -> String {
+    let code = str_of(&step["arguments"]["code"]).unwrap_or_default();
+    if crate::ruby::is_blank(&code) {
+        return "Code execution".into();
+    }
+    let mut language = str_of(&step["arguments"]["language"])
+        .unwrap_or_default()
+        .to_lowercase();
+    if !language
+        .chars()
+        .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '_' | '+' | '-'))
+    {
+        language.clear();
+    }
+    let longest = code
+        .split(|c| c != '`')
+        .map(str::len)
+        .max()
+        .unwrap_or_default();
+    let fence = "`".repeat(3.max(longest + 1));
+    format!(
+        "Code execution:\n\n{fence}{language}\n{}\n{fence}",
+        code.trim_end_matches(|c: char| c.is_ascii_whitespace() || c == '\0')
+    )
 }
 
 #[cfg(test)]
@@ -430,17 +551,15 @@ mod tests {
     #[test]
     fn a_whole_interaction_keeps_its_thought_for_replay() {
         let mut p = GeminiInteractionsMessageProcessor::default();
-        let out = p
-            .process_message(&json!({
-                "status": "completed",
-                "steps": [
-                    {"type": "thought", "signature": "sig"},
-                    {"type": "model_output", "content": [{"type": "text", "text": "1 + 1 = 2"}]}
-                ],
-                "usage": {"total_input_tokens": 12, "total_output_tokens": 5,
-                          "total_thought_tokens": 3, "total_cached_tokens": 2}
-            }))
-            .unwrap();
+        let out = p.process_message(&json!({
+            "status": "completed",
+            "steps": [
+                {"type": "thought", "signature": "sig"},
+                {"type": "model_output", "content": [{"type": "text", "text": "1 + 1 = 2"}]}
+            ],
+            "usage": {"total_input_tokens": 12, "total_output_tokens": 5,
+                      "total_thought_tokens": 3, "total_cached_tokens": 2}
+        }));
         assert_eq!(out[0], Partial::Text("1 + 1 = 2".into()));
         let Partial::Thinking(t) = &out[1] else {
             panic!("a thinking: {out:?}")
@@ -471,7 +590,7 @@ mod tests {
             json!({"event_type": "interaction.completed", "interaction": {"status": "completed",
                 "usage": {"total_input_tokens": 9, "total_output_tokens": 4}}}),
         ] {
-            out.extend(p.process_streamed_message(&event).unwrap());
+            out.extend(p.process_streamed_message(&event));
         }
         out.extend(p.finish());
         assert_eq!(out[0], Partial::Text("1 + 1".into()));

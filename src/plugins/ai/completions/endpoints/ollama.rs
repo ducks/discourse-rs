@@ -5,14 +5,14 @@
 
 use serde_json::{Value, json};
 
-use super::super::dialects::Translated;
+use super::super::dialects::{Dialect, Translated};
 use super::super::json_stream_decoder::JsonStreamDecoder;
-use super::super::partials::Partial;
+use super::super::partials::{Partial, ToolCall};
 use super::{CustomParams, Params, Provider, delete};
+use crate::AppError;
 use crate::plugins::ai::audit_log::{AuditLog, provider};
 use crate::plugins::ai::llm_model::LlmModel;
 use crate::plugins::ai::tokenizer::Tokenizer;
-use crate::{AppError, Unsupported};
 
 pub struct Ollama<'a> {
     model: &'a LlmModel,
@@ -60,7 +60,7 @@ impl Provider for Ollama<'_> {
         &mut self,
         prompt: &Translated,
         params: &Params,
-        native_tool_support: bool,
+        dialect: &Dialect<'_>,
         streaming: bool,
     ) -> Result<Value, AppError> {
         let messages = super::messages(prompt)?;
@@ -70,8 +70,12 @@ impl Provider for Ollama<'_> {
             payload.insert(k.clone(), v.clone());
         }
         payload.insert("messages".into(), json!(messages));
-        if native_tool_support || !streaming {
+        let native = dialect.native_tool_support();
+        if native || !streaming {
             payload.insert("stream".into(), json!(false));
+        }
+        if native && let Some(tools) = dialect.tools() {
+            payload.insert("tools".into(), tools);
         }
         Ok(Value::Object(payload))
     }
@@ -101,11 +105,17 @@ impl Provider for Ollama<'_> {
             Value::String(_) | Value::Null => {}
             other => out.push(Partial::Text(other.to_string())),
         }
-        if json["message"]["tool_calls"]
+        for (i, call) in json["message"]["tool_calls"]
             .as_array()
-            .is_some_and(|c| !c.is_empty())
+            .into_iter()
+            .flatten()
+            .enumerate()
         {
-            return Err(Unsupported("Ollama's native tool calls (tools, ROADMAP 202b4)").into());
+            out.push(Partial::ToolCall(ToolCall::numbered(
+                i,
+                &call["function"],
+                "arguments",
+            )));
         }
         Ok(out)
     }

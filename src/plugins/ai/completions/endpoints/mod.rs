@@ -23,7 +23,7 @@ pub mod samba_nova;
 
 use serde_json::{Map, Value};
 
-use super::dialects::Translated;
+use super::dialects::{Dialect, Translated};
 use super::partials::Partial;
 use super::thinking_config::ThinkingConfig;
 use crate::AppError;
@@ -99,6 +99,15 @@ impl CustomParams {
     }
 }
 
+/// What the caller wants of the output beyond text and whole tool calls.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct OutputOptions {
+    /// `partial_tool_calls:`: a call's arguments as they stream.
+    pub partial_tool_calls: bool,
+    /// `output_thinking:`
+    pub thinking: bool,
+}
+
 /// What a provider's endpoint adds to Endpoints::Base. The defaults are
 /// Base's own.
 pub trait Provider: Send + Sync {
@@ -153,12 +162,31 @@ pub trait Provider: Send + Sync {
         self.tokenizer().size(&messages_text(prompt))
     }
 
+    /// `partial_tool_calls` and `output_thinking`, before anything else.
+    fn configure(&mut self, _output: OutputOptions) {}
+
+    /// `xml_tools_enabled?`: calls come as XML in the text.
+    fn xml_tools_enabled(&self, native_tool_support: bool) -> bool {
+        !native_tool_support
+    }
+
+    /// `xml_tags_to_strip(dialect)`
+    fn xml_tags_to_strip(&self, _has_tools: bool) -> &'static [&'static str] {
+        &[]
+    }
+
+    /// `@forced_json_through_prefill`: the answer starts after a "{" of
+    /// ours.
+    fn forced_json_through_prefill(&self) -> bool {
+        false
+    }
+
     /// `prepare_payload(prompt, model_params, dialect)`
     fn prepare_payload(
         &mut self,
         prompt: &Translated,
         params: &Params,
-        native_tool_support: bool,
+        dialect: &Dialect<'_>,
         streaming: bool,
     ) -> Result<Value, AppError>;
 
@@ -274,6 +302,17 @@ pub fn messages(prompt: &Translated) -> Result<&Vec<Value>, crate::Unsupported> 
         _ => Err(crate::Unsupported(
             "a prompt in another dialect's shape for this endpoint",
         )),
+    }
+}
+
+/// Ruby's `present?` of a JSON value.
+pub fn present(v: &Value) -> bool {
+    match v {
+        Value::Null | Value::Bool(false) => false,
+        Value::String(s) => !crate::ruby::is_blank(s),
+        Value::Array(a) => !a.is_empty(),
+        Value::Object(o) => !o.is_empty(),
+        _ => true,
     }
 }
 

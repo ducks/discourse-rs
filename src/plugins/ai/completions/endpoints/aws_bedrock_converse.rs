@@ -12,13 +12,12 @@
 //! endpoint (the params camelCased, the model id in the path), signed
 //! with SigV4 (a role's STS credentials, the access key id with the
 //! model's key, or the SDK's default credential chain's), or a Bedrock
-//! API key as a bearer token; the answer's members snake_cased in the SDK's order; the stream's
-//! AWS event stream frames turned into the handler's events.
+//! API key as a bearer token; the answer's members snake_cased in the SDK's
+//! order; the stream's AWS event stream frames turned into the handler's
+//! events.
 //!
 //! Claude models get AnthropicShared's thinking, effort and output ceiling
-//! (in `additional_model_request_fields`); other models none. Tools and
-//! structured output come with the features that send them (ROADMAP
-//! 202b4), as does thinking output.
+//! (in `additional_model_request_fields`); other models none.
 
 use std::time::{Duration, Instant};
 
@@ -30,10 +29,11 @@ use super::super::converse_message_processor::ConverseMessageProcessor;
 use super::super::dialects::{Dialect, Translated};
 use super::super::open_ai_message_processor::{rb_to_i, truthy};
 use super::super::partials::{Output, Partial};
+use super::super::prompt::{ToolChoice, rails_json};
 use super::super::thinking_config::ThinkingConfig;
 use super::anthropic::Anthropic;
 use super::base::{AttemptState, Call, PartialFn};
-use super::{CustomParams, Params, Provider, delete, provider_model_params};
+use super::{CustomParams, OutputOptions, Params, Provider, delete, provider_model_params};
 use crate::plugins::ai::audit_log::{AuditLog, provider};
 use crate::plugins::ai::aws::Credentials;
 use crate::plugins::ai::llm_model::LlmModel;
@@ -55,6 +55,7 @@ pub struct AwsBedrockConverse<'a> {
     api_key: Option<String>,
     tokenizer: Tokenizer,
     processor: ConverseMessageProcessor,
+    output: OutputOptions,
     streaming: bool,
     /// `resp.to_h.to_json` of a whole answer.
     raw_response: Option<String>,
@@ -86,12 +87,13 @@ impl<'a> AwsBedrockConverse<'a> {
     ) -> Self {
         let supports = model.name.contains("anthropic") || model.name.contains("claude");
         AwsBedrockConverse {
-            inner: Anthropic::new(model, custom, None, tokenizer, false).converse(supports),
+            inner: Anthropic::new(model, custom, None, tokenizer).converse(supports),
             model,
             custom,
             api_key,
             tokenizer,
             processor: ConverseMessageProcessor::default(),
+            output: OutputOptions::default(),
             streaming: false,
             raw_response: None,
         }
@@ -140,15 +142,18 @@ impl<'a> AwsBedrockConverse<'a> {
         &mut self,
         prompt: &Translated,
         params: &Params,
+        dialect: &Dialect<'_>,
     ) -> Result<Params, AppError> {
-        let Translated::Bedrock { system, messages } = prompt else {
+        let Translated::Bedrock {
+            system,
+            messages,
+            tool_config,
+        } = prompt
+        else {
             return Err(Unsupported("a prompt in another dialect's shape for Converse").into());
         };
-        if params.contains_key("response_format") {
-            return Err(Unsupported("structured output (response_format)").into());
-        }
         let mut options = self.default_options();
-        for (k, v) in params {
+        for (k, v) in params.iter().filter(|(k, _)| *k != "response_format") {
             options.insert(k.clone(), v.clone());
         }
         self.inner.apply_thinking_to_options(&mut options);
@@ -167,11 +172,43 @@ impl<'a> AwsBedrockConverse<'a> {
         if !inference.is_empty() {
             sdk.insert("inference_config".into(), Value::Object(inference));
         }
+        match (tool_config, &dialect.prompt.tool_choice) {
+            (None, _) | (_, Some(ToolChoice::None)) => {}
+            (Some(config), choice) => {
+                let mut config = config.clone();
+                match choice {
+                    Some(ToolChoice::Tool(name)) if name == "any" => {
+                        config["tool_choice"] = json!({ "any": {} });
+                    }
+                    Some(ToolChoice::Tool(name)) if name != "auto" && name != "none" => {
+                        config["tool_choice"] = json!({ "tool": { "name": name } });
+                    }
+                    _ => {}
+                }
+                sdk.insert("tool_config".into(), config);
+            }
+        }
         let mut additional = Params::new();
         for key in ["thinking", "output_config"] {
             if let Some(v) = options.get(key).filter(|v| truthy(Some(v))) {
                 additional.insert(key.into(), v.clone());
             }
+        }
+        if let Some(format) = params.get("response_format").map(|f| &f["json_schema"])
+            && !format["schema"].is_null()
+            && format["schema"] != json!({})
+        {
+            let schema = match &format["schema"] {
+                Value::String(s) => s.clone(),
+                other => other.to_string(),
+            };
+            let name = format["name"].as_str().unwrap_or("response_schema");
+            sdk.insert(
+                "output_config".into(),
+                json!({ "text_format": { "type": "json_schema", "structure": {
+                    "json_schema": { "schema": schema, "name": name },
+                } } }),
+            );
         }
         // `extra_model_fields`: JSON deep merged in, ignored when malformed.
         if let Some(extra) = self
@@ -189,9 +226,16 @@ impl<'a> AwsBedrockConverse<'a> {
             );
         }
         // `should_apply_caching?`: always, or a tool result among the last
-        // five messages (none without tools).
-        let caching = self.custom.str("prompt_caching").unwrap_or("never");
-        if caching == "always"
+        // five messages.
+        let caching = match self.custom.str("prompt_caching") {
+            Some("always") => true,
+            Some("tool_results") => messages.iter().rev().take(5).any(|m| match &m["content"] {
+                Value::Array(parts) => parts.iter().any(|c| !c["tool_result"].is_null()),
+                content => !content["tool_result"].is_null(),
+            }),
+            _ => false,
+        };
+        if caching
             && let Some(Value::Array(messages)) = sdk.get_mut("messages")
             && let Some(last) = messages.last_mut()
         {
@@ -281,9 +325,15 @@ fn uri_escape(s: &str) -> String {
         .replace("%7E", "~")
 }
 
+/// A member whose value is a document (`tool_use.input`, `json`): the
+/// model's or the tool's own keys.
+fn document(key: &str) -> bool {
+    matches!(key, "input" | "json")
+}
+
 /// The SDK's member names on the wire: snake_case to camelCase, through
 /// every structure (document members, such as the additional model
-/// request fields, left as they are).
+/// request fields, a tool's schema and a call's input, left as they are).
 fn camelize(v: &Value) -> Value {
     match v {
         Value::Array(items) => Value::Array(items.iter().map(camelize).collect()),
@@ -302,7 +352,10 @@ fn camelize(v: &Value) -> Value {
                             out.push(c);
                         }
                     }
-                    (out, camelize(v))
+                    {
+                        let v = if document(k) { v.clone() } else { camelize(v) };
+                        (out, v)
+                    }
                 })
                 .collect(),
         ),
@@ -328,11 +381,25 @@ fn snakeize(v: &Value) -> Value {
                             out.push(c);
                         }
                     }
-                    (out, snakeize(v))
+                    {
+                        let v = if document(k) { v.clone() } else { snakeize(v) };
+                        (out, v)
+                    }
                 })
                 .collect(),
         ),
         other => other.clone(),
+    }
+}
+
+/// Whether a message carries a file.
+fn holds_bytes(v: &Value) -> bool {
+    match v {
+        Value::Array(items) => items.iter().any(holds_bytes),
+        Value::Object(map) => map
+            .iter()
+            .any(|(k, v)| k == "bytes" || (!document(k) && holds_bytes(v))),
+        _ => false,
     }
 }
 
@@ -506,11 +573,16 @@ async fn request(
     let started = Instant::now();
     let mut ttft: Option<i64> = None;
     provider.streaming = partial.is_some();
-    provider.processor = ConverseMessageProcessor::default();
+    provider.processor = ConverseMessageProcessor::new(provider.output);
     provider.raw_response = None;
-    let prompt = dialect.translate();
-    let sdk = provider.build_converse_params(&prompt, &provider_model_params(&params))?;
-    let request_body = serde_json::to_string(&sdk)?;
+    let prompt = dialect.translate()?;
+    let sdk = provider.build_converse_params(&prompt, &provider_model_params(&params), dialect)?;
+    // The SDK takes files as bytes, which Rails cannot log as JSON.
+    let request_body = if holds_bytes(&sdk["messages"]) {
+        "[converse params contained binary payload, omitted from log]".to_string()
+    } else {
+        rails_json(&Value::Object(sdk.clone()))
+    };
     let mut log = AuditLog {
         provider_id: provider.provider_id(),
         user_id: call.user_id,
@@ -525,10 +597,20 @@ async fn request(
         return Ok(Ok(Output::default()));
     }
     let mut state = AttemptState::default();
+    let mut handler = super::base::Handler::new(None, super::base::structured_output(&params));
     let outcome = match provider.auth(call.cx.config).await {
         Ok(auth) => {
             send(
-                call, provider, &sdk, &auth, &mut state, &mut log, started, &mut ttft, partial,
+                call,
+                provider,
+                &sdk,
+                &auth,
+                &mut state,
+                &mut handler,
+                &mut log,
+                started,
+                &mut ttft,
+                partial,
             )
             .await
         }
@@ -571,6 +653,7 @@ async fn send(
     sdk: &Params,
     auth: &Auth,
     state: &mut AttemptState,
+    handler: &mut super::base::Handler,
     log: &mut AuditLog,
     started: Instant,
     ttft: &mut Option<i64>,
@@ -688,14 +771,18 @@ async fn send(
                 Err(e) => return Outcome::Raised(e.into()),
             };
             let to_h = response_to_h(&wire);
-            provider.raw_response = Some(to_h.to_string());
+            provider.raw_response = Some(rails_json(&to_h));
             let mut results = provider.processor.process_message(&to_h);
             for p in &results {
                 state.partials_raw.push_str(&p.to_s());
             }
+            record_first_token();
+            if let Some(structured) = handler.collect(&results) {
+                state.visible_output = structured.visible();
+                return Outcome::Success(Output(vec![structured]));
+            }
             results.retain(|p| !matches!(p, Partial::Text(s) if crate::ruby::is_blank(s)));
             state.visible_output = results.iter().any(Partial::visible);
-            record_first_token();
             return Outcome::Success(Output(results));
         };
         // `client.converse_stream(sdk_params.merge(event_stream_handler:))`
@@ -740,20 +827,16 @@ async fn send(
                 if let Some(p) = provider.processor.process_streamed_message(&event) {
                     // The handler's block: the first token's time, the
                     // partials' text, the caller's block.
-                    let first = !matches!(&p, Partial::Text(s) if s.is_empty());
                     state.output_started = true;
                     state.partials_raw.push_str(&p.to_s());
                     if let Partial::Text(s) = &p {
                         response_data.push_str(s);
                     }
-                    if first {
-                        record_first_token();
-                    }
-                    state.visible_output |= p.visible();
-                    blk(&p);
+                    handler.handle(p, state, &mut record_first_token, blk);
                 }
             }
         }
+        handler.finish(state, &mut record_first_token, blk);
         return Outcome::Success(Output(vec![Partial::Text(response_data)]));
     }
 }
@@ -817,7 +900,10 @@ impl Provider for AwsBedrockConverse<'_> {
     /// AnthropicShared's: the system blocks and the messages as Ruby
     /// prints them.
     fn prompt_size(&self, prompt: &Translated) -> usize {
-        let Translated::Bedrock { system, messages } = prompt else {
+        let Translated::Bedrock {
+            system, messages, ..
+        } = prompt
+        else {
             return 0;
         };
         let system = system
@@ -831,16 +917,22 @@ impl Provider for AwsBedrockConverse<'_> {
         self.tokenizer.size(&text)
     }
 
+    fn configure(&mut self, output: OutputOptions) {
+        self.output = output;
+    }
+
     /// The SDK's params; the request is made by `perform_completion`.
     fn prepare_payload(
         &mut self,
         prompt: &Translated,
         params: &Params,
-        _native_tool_support: bool,
+        dialect: &Dialect<'_>,
         streaming: bool,
     ) -> Result<Value, AppError> {
         self.streaming = streaming;
-        Ok(Value::Object(self.build_converse_params(prompt, params)?))
+        Ok(Value::Object(
+            self.build_converse_params(prompt, params, dialect)?,
+        ))
     }
 
     fn url(&self) -> Result<String, AppError> {
@@ -852,7 +944,7 @@ impl Provider for AwsBedrockConverse<'_> {
     }
 
     fn reset_attempt(&mut self, _streaming: bool) {
-        self.processor = ConverseMessageProcessor::default();
+        self.processor = ConverseMessageProcessor::new(self.output);
     }
 
     fn decode(&mut self, raw: &str) -> Result<Vec<Partial>, AppError> {

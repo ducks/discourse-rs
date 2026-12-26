@@ -15,13 +15,13 @@
 
 use serde_json::{Value, json};
 
-use super::super::dialects::{DialectKind, Translated};
+use super::super::dialects::{Dialect, DialectKind, Translated};
 use super::super::nova_message_processor::NovaMessageProcessor;
 use super::super::open_ai_message_processor::{rb_to_i, truthy};
 use super::super::partials::Partial;
 use super::super::thinking_config::ThinkingConfig;
 use super::anthropic::Anthropic;
-use super::{CustomParams, Params, Provider, delete};
+use super::{CustomParams, OutputOptions, Params, Provider, delete};
 use crate::AppError;
 use crate::plugins::ai::audit_log::AuditLog;
 use crate::plugins::ai::aws::{Credentials, form_encode};
@@ -59,7 +59,7 @@ impl<'a> AwsBedrock<'a> {
         dialect: DialectKind,
     ) -> Self {
         AwsBedrock {
-            inner: Anthropic::new(model, custom, None, tokenizer, false).bedrock(),
+            inner: Anthropic::new(model, custom, None, tokenizer).bedrock(),
             nova: (dialect == DialectKind::Nova).then(|| Nova {
                 processor: NovaMessageProcessor::default(),
                 thinking: None,
@@ -106,8 +106,18 @@ impl<'a> AwsBedrock<'a> {
     /// Nova's `prepare_payload`: `prompt.to_payload(default_options.merge(
     /// model_params))`, the sampling params, stop sequences and output
     /// ceiling as its inferenceConfig.
-    fn nova_payload(&self, prompt: &Translated, params: &Params) -> Result<Value, AppError> {
-        let Translated::Bedrock { system, messages } = prompt else {
+    fn nova_payload(
+        &self,
+        prompt: &Translated,
+        params: &Params,
+        dialect: &Dialect<'_>,
+    ) -> Result<Value, AppError> {
+        let Translated::Bedrock {
+            system,
+            messages,
+            tool_config,
+        } = prompt
+        else {
             return Err(std::io::Error::other("Unsupported dialect").into());
         };
         let mut inference = Params::new();
@@ -116,8 +126,12 @@ impl<'a> AwsBedrock<'a> {
                 inference.insert(key.into(), v.clone());
             }
         }
+        // `default_options`: XML tools stop at the calls, unless told.
+        let xml_stop = (!dialect.native_tool_support() && dialect.prompt.has_tools())
+            .then(|| json!(["</function_calls>"]));
         if let Some(stop) = params
             .get("stop_sequences")
+            .or(xml_stop.as_ref())
             .filter(|v| truthy(Some(v)) && v.as_array().is_none_or(|a| !a.is_empty()))
         {
             inference.insert("stopSequences".into(), stop.clone());
@@ -130,6 +144,16 @@ impl<'a> AwsBedrock<'a> {
         payload.insert("messages".into(), json!(messages));
         if !inference.is_empty() {
             payload.insert("inferenceConfig".into(), Value::Object(inference));
+        }
+        if let Some(config) = tool_config {
+            payload.insert("toolConfig".into(), config.clone());
+        }
+        if params
+            .get("response_format")
+            .and_then(Value::as_object)
+            .is_some_and(|f| !f.is_empty())
+        {
+            payload.insert("response_format".into(), json!({ "type": "json_object" }));
         }
         Ok(Value::Object(payload))
     }
@@ -303,7 +327,10 @@ impl Provider for AwsBedrock<'_> {
     /// AnthropicShared's: the system prompt and the messages as Ruby
     /// prints them (NovaPrompt's system prompt is its blocks' `to_s`).
     fn prompt_size(&self, prompt: &Translated) -> usize {
-        if let Translated::Bedrock { system, messages } = prompt {
+        if let Translated::Bedrock {
+            system, messages, ..
+        } = prompt
+        {
             let system = system
                 .as_ref()
                 .map(|s| crate::plugins::ai::ruby_inspect_symbol_list(s))
@@ -317,16 +344,29 @@ impl Provider for AwsBedrock<'_> {
         self.inner.prompt_size(prompt)
     }
 
+    fn configure(&mut self, output: OutputOptions) {
+        self.inner.configure(output);
+    }
+
+    /// AnthropicShared's, for Nova too.
+    fn xml_tags_to_strip(&self, has_tools: bool) -> &'static [&'static str] {
+        self.inner.xml_tags_to_strip(has_tools)
+    }
+
+    fn forced_json_through_prefill(&self) -> bool {
+        self.nova.is_none() && self.inner.forced_json_through_prefill()
+    }
+
     fn prepare_payload(
         &mut self,
         prompt: &Translated,
         params: &Params,
-        native_tool_support: bool,
+        dialect: &Dialect<'_>,
         streaming: bool,
     ) -> Result<Value, AppError> {
         self.streaming = streaming;
         if self.nova.is_some() {
-            return self.nova_payload(prompt, params);
+            return self.nova_payload(prompt, params, dialect);
         }
         if !matches!(prompt, Translated::Claude(_)) {
             // `raise "Unsupported dialect"`: a Bedrock model neither Claude
@@ -334,7 +374,7 @@ impl Provider for AwsBedrock<'_> {
             return Err(std::io::Error::other("Unsupported dialect").into());
         }
         self.inner
-            .prepare_payload(prompt, params, native_tool_support, streaming)
+            .prepare_payload(prompt, params, dialect, streaming)
     }
 
     fn url_failure(&self) -> Option<String> {

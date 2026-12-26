@@ -11,12 +11,16 @@ use std::sync::LazyLock;
 use serde_json::{Value, json};
 
 use super::super::anthropic_message_processor::AnthropicMessageProcessor;
-use super::super::dialects::Translated;
+use super::super::dialects::{Dialect, Translated};
 use super::super::json_stream_decoder::JsonStreamDecoder;
 use super::super::open_ai_message_processor::{rb_to_i, truthy};
 use super::super::partials::Partial;
+use super::super::prompt::ToolChoice;
 use super::super::thinking_config::ThinkingConfig;
-use super::{CustomParams, Params, Provider, delete, present_i, strip_sampling_params};
+use super::{
+    CustomParams, OutputOptions, Params, Provider, delete, present, present_i,
+    strip_sampling_params,
+};
 use crate::plugins::ai::audit_log::{AuditLog, provider};
 use crate::plugins::ai::llm_model::LlmModel;
 use crate::plugins::ai::tokenizer::Tokenizer;
@@ -81,7 +85,9 @@ pub struct Anthropic<'a> {
     api_key: Option<String>,
     tokenizer: Tokenizer,
     thinking: Option<ThinkingConfig>,
-    output_thinking: bool,
+    output: OutputOptions,
+    /// `@forced_json_through_prefill`
+    forced_json: bool,
     processor: AnthropicMessageProcessor,
     decoder: JsonStreamDecoder,
     /// AwsBedrock's Claude payload: Bedrock's version instead of the
@@ -98,7 +104,6 @@ impl<'a> Anthropic<'a> {
         custom: &'a CustomParams,
         api_key: Option<String>,
         tokenizer: Tokenizer,
-        output_thinking: bool,
     ) -> Self {
         Anthropic {
             model,
@@ -106,8 +111,9 @@ impl<'a> Anthropic<'a> {
             api_key,
             tokenizer,
             thinking: None,
-            output_thinking,
-            processor: AnthropicMessageProcessor::new(output_thinking),
+            output: OutputOptions::default(),
+            forced_json: false,
+            processor: AnthropicMessageProcessor::default(),
             decoder: JsonStreamDecoder::default(),
             bedrock: false,
             supports_thinking: true,
@@ -519,6 +525,41 @@ impl<'a> Anthropic<'a> {
     }
 }
 
+/// `apply_tool_choice`: a thinking model refuses a forced tool, so it is
+/// asked in words (`inject_force_tool_guidance`).
+fn apply_tool_choice(payload: &mut Params, choice: Option<&ToolChoice>) {
+    let name = match choice {
+        None => return,
+        Some(ToolChoice::None) => {
+            payload.insert("tool_choice".into(), json!({ "type": "none" }));
+            return;
+        }
+        Some(ToolChoice::Tool(name)) => name,
+    };
+    let thinking = payload.get("thinking").and_then(|t| t["type"].as_str());
+    if !matches!(thinking, Some("enabled" | "adaptive" | "between_tools")) {
+        payload.insert(
+            "tool_choice".into(),
+            json!({ "type": "tool", "name": name }),
+        );
+        return;
+    }
+    let guidance = format!(
+        "Important: You must respond by calling the '{name}' tool immediately. Do not respond with text."
+    );
+    let Some(Value::Array(messages)) = payload.get_mut("messages") else {
+        return;
+    };
+    match messages.last_mut().filter(|m| m["role"] == "user") {
+        Some(last) => match &mut last["content"] {
+            Value::String(text) => text.push_str(&format!("\n\n{guidance}")),
+            Value::Array(parts) => parts.push(json!({ "type": "text", "text": guidance })),
+            _ => {}
+        },
+        None => messages.push(json!({ "role": "user", "content": guidance })),
+    }
+}
+
 impl Provider for Anthropic<'_> {
     fn provider_id(&self) -> i32 {
         provider::ANTHROPIC
@@ -605,27 +646,47 @@ impl Provider for Anthropic<'_> {
         self.tokenizer.size(&text)
     }
 
+    fn configure(&mut self, output: OutputOptions) {
+        self.output = output;
+    }
+
+    fn xml_tags_to_strip(&self, has_tools: bool) -> &'static [&'static str] {
+        if has_tools {
+            &[
+                "thinking",
+                "search_quality_reflection",
+                "search_quality_score",
+            ]
+        } else {
+            &[]
+        }
+    }
+
+    fn forced_json_through_prefill(&self) -> bool {
+        self.forced_json
+    }
+
     fn prepare_payload(
         &mut self,
         prompt: &Translated,
         params: &Params,
-        native_tool_support: bool,
+        dialect: &Dialect<'_>,
         streaming: bool,
     ) -> Result<Value, AppError> {
         let Translated::Claude(prompt) = prompt else {
             return Err(Unsupported("an OpenAI prompt sent to Anthropic").into());
         };
-        if params.contains_key("response_format") {
-            return Err(Unsupported("structured output (response_format)").into());
-        }
-        let mut payload = self.default_options(native_tool_support, prompt.has_tools());
-        for (k, v) in params {
+        self.forced_json = false;
+        let mut payload =
+            self.default_options(dialect.native_tool_support(), dialect.prompt.has_tools());
+        for (k, v) in params.iter().filter(|(k, _)| *k != "response_format") {
             payload.insert(k.clone(), v.clone());
         }
         payload.insert("messages".into(), json!(prompt.messages));
         self.apply_thinking_to_options(&mut payload);
         if prompt.has_tools() {
-            return Err(Unsupported("tools in a completion").into());
+            payload.insert("tools".into(), json!(prompt.tools));
+            apply_tool_choice(&mut payload, prompt.tool_choice.as_ref());
         }
         if self.should_apply_prompt_caching(&prompt.messages)
             && let Some(Value::Array(messages)) = payload.get_mut("messages")
@@ -657,6 +718,19 @@ impl Provider for Anthropic<'_> {
         {
             payload.insert("system".into(), json!(system));
         }
+        if let Some(format) = params.get("response_format").filter(|f| present(f)) {
+            if self.custom.truthy("disable_native_structured_output") {
+                if let Some(Value::Array(messages)) = payload.get_mut("messages") {
+                    messages.push(json!({ "role": "assistant", "content": "{" }));
+                }
+                self.forced_json = true;
+            } else if let Some(schema) =
+                Some(&format["json_schema"]["schema"]).filter(|s| present(s))
+            {
+                let output = payload.entry("output_config").or_insert_with(|| json!({}));
+                output["format"] = json!({ "type": "json_schema", "schema": schema });
+            }
+        }
         if streaming && !self.bedrock {
             payload.insert("stream".into(), json!(true));
         }
@@ -676,7 +750,7 @@ impl Provider for Anthropic<'_> {
     }
 
     fn reset_attempt(&mut self, _streaming: bool) {
-        self.processor = AnthropicMessageProcessor::new(self.output_thinking);
+        self.processor = AnthropicMessageProcessor::new(self.output);
         self.decoder = JsonStreamDecoder::default();
     }
 
@@ -741,7 +815,7 @@ mod tests {
     use super::*;
 
     fn endpoint<'a>(model: &'a LlmModel, custom: &'a CustomParams) -> Anthropic<'a> {
-        Anthropic::new(model, custom, Some("k".into()), Tokenizer::Anthropic, false)
+        Anthropic::new(model, custom, Some("k".into()), Tokenizer::Anthropic)
     }
 
     fn model(name: &str) -> LlmModel {

@@ -5,9 +5,9 @@
 
 use serde_json::{Value, json};
 
-use super::super::dialects::Translated;
+use super::super::dialects::{Dialect, Translated};
 use super::super::json_stream_decoder::JsonStreamDecoder;
-use super::super::partials::Partial;
+use super::super::partials::{Partial, ToolCall};
 use super::samba_nova::count;
 use super::{CustomParams, Params, Provider, delete};
 use crate::plugins::ai::audit_log::{AuditLog, provider};
@@ -23,6 +23,8 @@ pub struct Cohere<'a> {
     decoder: JsonStreamDecoder,
     input_tokens: Option<i64>,
     output_tokens: Option<i64>,
+    /// The calls streamed so far, which Cohere does not name.
+    tool_calls: usize,
 }
 
 impl<'a> Cohere<'a> {
@@ -40,6 +42,7 @@ impl<'a> Cohere<'a> {
             decoder: JsonStreamDecoder::json_lines(),
             input_tokens: None,
             output_tokens: None,
+            tool_calls: 0,
         }
     }
 
@@ -93,15 +96,19 @@ impl Provider for Cohere<'_> {
         params
     }
 
-    /// `extract_prompt_for_tokenizer`: the history's `content` (which its
-    /// messages do not have), then the message and the preamble.
+    /// `extract_prompt_for_tokenizer`: the history's `content` (only calls
+    /// and results out of a pair have one), then the message and the preamble.
     fn prompt_size(&self, prompt: &Translated) -> usize {
         let Translated::Command(p) = prompt else {
             return 0;
         };
         let mut text = String::new();
         if let Some(Value::Array(history)) = p.get("chat_history") {
-            text.push_str(&vec![""; history.len()].join("\n"));
+            let contents: Vec<&str> = history
+                .iter()
+                .map(|m| m["content"].as_str().unwrap_or_default())
+                .collect();
+            text.push_str(&contents.join("\n"));
         }
         if let Some(Value::String(m)) = p.get("message") {
             text.push_str(m);
@@ -112,11 +119,15 @@ impl Provider for Cohere<'_> {
         self.tokenizer.size(&text)
     }
 
+    fn xml_tools_enabled(&self, _native_tool_support: bool) -> bool {
+        false
+    }
+
     fn prepare_payload(
         &mut self,
         prompt: &Translated,
         params: &Params,
-        _native_tool_support: bool,
+        _dialect: &Dialect<'_>,
         streaming: bool,
     ) -> Result<Value, AppError> {
         let Translated::Command(prompt) = prompt else {
@@ -129,6 +140,9 @@ impl Provider for Cohere<'_> {
         }
         for (k, v) in prompt {
             payload.insert(k.clone(), v.clone());
+        }
+        if prompt.contains_key("tools") {
+            payload.insert("force_single_step".into(), json!(false));
         }
         if streaming {
             payload.insert("stream".into(), json!(true));
@@ -154,6 +168,7 @@ impl Provider for Cohere<'_> {
         self.decoder = JsonStreamDecoder::json_lines();
         self.input_tokens = None;
         self.output_tokens = None;
+        self.tool_calls = 0;
     }
 
     fn decode(&mut self, raw: &str) -> Result<Vec<Partial>, AppError> {
@@ -173,8 +188,13 @@ impl Provider for Cohere<'_> {
             if let Some(text) = text_of(&json["text"]) {
                 out.push(Partial::Text(text));
             }
-            if json["tool_calls"].as_array().is_some_and(|c| !c.is_empty()) {
-                return Err(Unsupported("Cohere's tool calls (tools, ROADMAP 202b4)").into());
+            for call in json["tool_calls"].as_array().into_iter().flatten() {
+                out.push(Partial::ToolCall(ToolCall::numbered(
+                    self.tool_calls,
+                    call,
+                    "parameters",
+                )));
+                self.tool_calls += 1;
             }
         }
         Ok(out)
