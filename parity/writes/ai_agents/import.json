@@ -1,0 +1,567 @@
+{
+  "name": "import",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "meta": {
+          "version": "1.0"
+        },
+        "agent": {
+          "name": "Imported",
+          "description": "d",
+          "system_prompt": "p",
+          "allowed_group_ids": [
+            10,
+            "11",
+            "x"
+          ],
+          "temperature": 0.5,
+          "top_p": null,
+          "thinking_effort": "low",
+          "tools": [
+            "Search",
+            [
+              "Read",
+              {
+                "read_private": true
+              },
+              true
+            ],
+            [
+              "custom-fresh",
+              null,
+              false
+            ],
+            [
+              "custom-calculator",
+              {},
+              true
+            ]
+          ],
+          "examples": [
+            [
+              "hi",
+              "hello"
+            ]
+          ],
+          "response_format": [
+            {
+              "key": "a",
+              "type": "string"
+            }
+          ],
+          "subagents": [
+            "Artist",
+            "Forum Helper",
+            "Artist"
+          ],
+          "mcp_servers": []
+        },
+        "custom_tools": [
+          {
+            "identifier": "fresh",
+            "name": "Fresh",
+            "description": "New tool",
+            "parameters": [],
+            "script": "z",
+            "summary": "s"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "persona": {
+          "name": "Old format",
+          "description": "d",
+          "system_prompt": "p"
+        },
+        "force": "true"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "other": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "agent": {
+          "name": "No text"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "agent": {
+          "name": "Lost tool",
+          "description": "d",
+          "system_prompt": "p",
+          "tools": [
+            [
+              "custom-gone",
+              null,
+              false
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "agent": {
+          "name": "Bad tool",
+          "description": "d",
+          "system_prompt": "p"
+        },
+        "custom_tools": [
+          {
+            "tool_name": "bad tool",
+            "name": "",
+            "parameters": []
+          }
+        ]
+      }
+    }
+  ],
+  "started_at": "2026-12-25T20:29:27.750491",
+  "transaction_started_at": "2026-12-25T20:29:26.947182",
+  "responses": [
+    {
+      "status": 201,
+      "body": {
+        "ai_agent": {
+          "id": 1,
+          "name": "Imported",
+          "description": "d",
+          "enabled": true,
+          "system": false,
+          "priority": false,
+          "tools": [
+            "Search",
+            [
+              "Read",
+              {
+                "read_private": true
+              },
+              true
+            ],
+            [
+              "custom-1",
+              false,
+              null
+            ],
+            [
+              "custom-302",
+              {},
+              true
+            ]
+          ],
+          "system_prompt": "p",
+          "allowed_group_ids": [
+            10,
+            11
+          ],
+          "temperature": 0.5,
+          "thinking_effort": "low",
+          "top_p": null,
+          "default_llm_id": null,
+          "user_id": null,
+          "can_have_bot_user": true,
+          "vision_enabled": false,
+          "vision_max_pixels": 1048576,
+          "rag_chunk_tokens": 374,
+          "rag_chunk_overlap_tokens": 10,
+          "rag_conversation_chunks": 10,
+          "rag_llm_model_id": null,
+          "show_thinking": true,
+          "forced_tool_count": -1,
+          "allow_chat_channel_mentions": false,
+          "allow_chat_direct_messages": false,
+          "allow_topic_mentions": false,
+          "allow_personal_messages": true,
+          "force_default_llm": false,
+          "max_turn_tokens": null,
+          "compression_threshold": 80,
+          "require_approval": false,
+          "mcp_server_ids": [],
+          "mcp_server_tool_names": {},
+          "mcp_servers": [],
+          "subagent_ids": [
+            -3,
+            -1
+          ],
+          "subagent_tool_token_count": 545,
+          "response_format": [
+            {
+              "key": "a",
+              "type": "string"
+            }
+          ],
+          "examples": [
+            [
+              "hi",
+              "hello"
+            ]
+          ],
+          "features": [],
+          "user": null,
+          "rag_uploads": [],
+          "rag_document_sources": [],
+          "default_llm": null
+        }
+      }
+    },
+    {
+      "status": 201,
+      "body": {
+        "ai_agent": {
+          "id": 2,
+          "name": "Old format",
+          "description": "d",
+          "enabled": true,
+          "system": false,
+          "priority": false,
+          "tools": [],
+          "system_prompt": "p",
+          "allowed_group_ids": [],
+          "temperature": null,
+          "thinking_effort": null,
+          "top_p": null,
+          "default_llm_id": null,
+          "user_id": null,
+          "can_have_bot_user": true,
+          "vision_enabled": false,
+          "vision_max_pixels": 1048576,
+          "rag_chunk_tokens": 374,
+          "rag_chunk_overlap_tokens": 10,
+          "rag_conversation_chunks": 10,
+          "rag_llm_model_id": null,
+          "show_thinking": true,
+          "forced_tool_count": -1,
+          "allow_chat_channel_mentions": false,
+          "allow_chat_direct_messages": false,
+          "allow_topic_mentions": false,
+          "allow_personal_messages": true,
+          "force_default_llm": false,
+          "max_turn_tokens": null,
+          "compression_threshold": 80,
+          "require_approval": false,
+          "mcp_server_ids": [],
+          "mcp_server_tool_names": {},
+          "mcp_servers": [],
+          "subagent_ids": [],
+          "subagent_tool_token_count": 545,
+          "response_format": null,
+          "examples": null,
+          "features": [],
+          "user": null,
+          "rag_uploads": [],
+          "rag_document_sources": [],
+          "default_llm": null
+        }
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Import failed: Invalid agent export data"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Import failed: Validation failed: Description can't be blank, System prompt can't be blank"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Import failed: Custom tool 'gone' not found"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Import failed: Validation failed: Name can't be blank, Description can't be blank, Summary can't be blank, Script can't be blank, Tool name must only include numbers, letters, and underscores"
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "ai_agents": {
+      "inserted": [
+        {
+          "id": 1,
+          "name": "Imported",
+          "tools": [
+            "Search",
+            [
+              "Read",
+              {
+                "read_private": true
+              },
+              true
+            ],
+            [
+              "custom-1",
+              false,
+              null
+            ],
+            [
+              "custom-302",
+              {},
+              true
+            ]
+          ],
+          "top_p": null,
+          "system": false,
+          "enabled": true,
+          "user_id": null,
+          "examples": [
+            [
+              "hi",
+              "hello"
+            ]
+          ],
+          "priority": false,
+          "created_at": "2026-12-25T20:29:27.772591",
+          "updated_at": "2026-12-25T20:29:27.772591",
+          "description": "d",
+          "temperature": 0.5,
+          "external_bot": false,
+          "subagent_ids": [
+            -3,
+            -1
+          ],
+          "created_by_id": null,
+          "show_thinking": true,
+          "system_prompt": "p",
+          "default_llm_id": null,
+          "vision_enabled": false,
+          "max_turn_tokens": null,
+          "response_format": [
+            {
+              "key": "a",
+              "type": "string"
+            }
+          ],
+          "thinking_effort": "low",
+          "rag_chunk_tokens": 374,
+          "rag_llm_model_id": null,
+          "require_approval": false,
+          "allowed_group_ids": [
+            10,
+            11
+          ],
+          "force_default_llm": false,
+          "forced_tool_count": -1,
+          "vision_max_pixels": 1048576,
+          "title_llm_model_id": null,
+          "allow_topic_mentions": false,
+          "compression_threshold": 80,
+          "allow_personal_messages": true,
+          "rag_conversation_chunks": 10,
+          "rag_chunk_overlap_tokens": 10,
+          "allow_chat_direct_messages": false,
+          "allow_chat_channel_mentions": false,
+          "question_consolidator_llm_id": null
+        },
+        {
+          "id": 2,
+          "name": "Old format",
+          "tools": [],
+          "top_p": null,
+          "system": false,
+          "enabled": true,
+          "user_id": null,
+          "examples": null,
+          "priority": false,
+          "created_at": "2026-12-25T20:29:27.80487",
+          "updated_at": "2026-12-25T20:29:27.80487",
+          "description": "d",
+          "temperature": null,
+          "external_bot": false,
+          "subagent_ids": [],
+          "created_by_id": null,
+          "show_thinking": true,
+          "system_prompt": "p",
+          "default_llm_id": null,
+          "vision_enabled": false,
+          "max_turn_tokens": null,
+          "response_format": null,
+          "thinking_effort": null,
+          "rag_chunk_tokens": 374,
+          "rag_llm_model_id": null,
+          "require_approval": false,
+          "allowed_group_ids": [],
+          "force_default_llm": false,
+          "forced_tool_count": -1,
+          "vision_max_pixels": 1048576,
+          "title_llm_model_id": null,
+          "allow_topic_mentions": false,
+          "compression_threshold": 80,
+          "allow_personal_messages": true,
+          "rag_conversation_chunks": 10,
+          "rag_chunk_overlap_tokens": 10,
+          "allow_chat_direct_messages": false,
+          "allow_chat_channel_mentions": false,
+          "question_consolidator_llm_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "ai_tools": {
+      "inserted": [
+        {
+          "id": 1,
+          "name": "Fresh",
+          "script": "z",
+          "enabled": true,
+          "summary": "s",
+          "tool_name": "fresh",
+          "created_at": "2026-12-25T20:29:27.766715",
+          "parameters": [],
+          "updated_at": "2026-12-25T20:29:27.766715",
+          "description": "New tool",
+          "created_by_id": -1,
+          "rag_chunk_tokens": 374,
+          "rag_llm_model_id": null,
+          "secret_contracts": [],
+          "is_image_generation_tool": false,
+          "rag_chunk_overlap_tokens": 10
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "WJZkEdaxZjPYz+qEW1Ko5287kXs=",
+            "created_at": "2026-12-25T20:29:27.27261",
+            "rotated_at": "2026-12-25T20:29:27.271861",
+            "updated_at": "2026-12-25T20:29:27.27261",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "WJZkEdaxZjPYz+qEW1Ko5287kXs=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-25T20:29:27.757025",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "WJZkEdaxZjPYz+qEW1Ko5287kXs=",
+            "created_at": "2026-12-25T20:29:27.27261",
+            "rotated_at": "2026-12-25T20:29:27.271861",
+            "updated_at": "2026-12-25T20:29:27.27261",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "WJZkEdaxZjPYz+qEW1Ko5287kXs=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 66,
+          "email": null,
+          "action": 23,
+          "context": null,
+          "details": "agent_id: 1\ntools_count: 4\nname: Imported\ndescription: d\nenabled: true\npriority: false\nsystem_prompt: p\ndefault_llm_id: \ntemperature: 0.5\ntop_p: \nuser_id: \nexternal_bot: false\ntitle_llm_model_id: \nvision_enabled: false\nvision_max_pixels: 1048576\nrag_chunk_tokens: 374\nrag_chunk_overlap_tokens: 10\nrag_conversation_chunks: 10\nrag_llm_model_id: \nallow_chat_channel_mentions: false\nallow_chat_direct_messages: false\nallow_topic_mentions: false\nallow_personal_messages: true\nshow_thinking: true\nforced_tool_count: -1\nforce_default_llm: false\nmax_turn_tokens: \ncompression_threshold: 80\nrequire_approval: false\nsubagent_ids: [-3, -1]",
+          "post_id": null,
+          "subject": "Imported",
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2026-12-25T20:29:27.778044",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-25T20:29:27.778044",
+          "category_id": null,
+          "custom_type": "create_ai_agent",
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        },
+        {
+          "id": 67,
+          "email": null,
+          "action": 23,
+          "context": null,
+          "details": "agent_id: 2\ntools_count: 0\nname: Old format\ndescription: d\nenabled: true\npriority: false\nsystem_prompt: p\ndefault_llm_id: \ntemperature: \ntop_p: \nuser_id: \nexternal_bot: false\ntitle_llm_model_id: \nvision_enabled: false\nvision_max_pixels: 1048576\nrag_chunk_tokens: 374\nrag_chunk_overlap_tokens: 10\nrag_conversation_chunks: 10\nrag_llm_model_id: \nallow_chat_channel_mentions: false\nallow_chat_direct_messages: false\nallow_topic_mentions: false\nallow_personal_messages: true\nshow_thinking: true\nforced_tool_count: -1\nforce_default_llm: false\nmax_turn_tokens: \ncompression_threshold: 80\nrequire_approval: false\nsubagent_ids: []",
+          "post_id": null,
+          "subject": "Old format",
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2026-12-25T20:29:27.82158",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-25T20:29:27.82158",
+          "category_id": null,
+          "custom_type": "create_ai_agent",
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "ai_agents": 1,
+    "ai_tools": 1,
+    "user_histories": 66
+  },
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_tools (id, name, description, summary, parameters, script, created_by_id, enabled, created_at, updated_at, tool_name, is_image_generation_tool, secret_contracts) VALUES (301, 'Stock quote', 'Gets a quote', 'Quotes', '[{\"name\": \"symbol\", \"type\": \"string\", \"required\": true}]', 'x', 1, TRUE, now(), now(), 'stock_quote', FALSE, '[{\"alias\": \"old_key\"}, {\"alias\": \"new_key\"}]'), (302, 'Calculator', 'Adds', 'Adds', '[]', 'y', 1, TRUE, now(), now(), 'calculator', FALSE, '[]'), (303, 'Off', 'Off', 'Off', '[]', 'y', 1, FALSE, now(), now(), 'off_tool', FALSE, '[]')"
+  ],
+  "recorded_from": {
+    "case": "7262c34e34456f18f9289cdac49b42cda46a3d6272e69eaa0082c66252287540",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

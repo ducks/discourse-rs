@@ -219,6 +219,9 @@
         "path_params": [
           "username"
         ],
+        "required_params_for_all_users": [
+          "username"
+        ],
         "urls": [
           "/topics/private-messages/:username (GET)",
           "/topics/private-messages-sent/:username (GET)",
@@ -906,6 +909,101 @@
         ],
         "urls": [
           "/chat/:chat_channel_id (POST)"
+        ]
+      }
+    },
+    "ai": {
+      "search": {
+        "actions": [
+          "discourse_ai/embeddings/embeddings#search"
+        ],
+        "urls": [
+          "/discourse-ai/embeddings/semantic-search (GET)"
+        ]
+      },
+      "stream_completion": {
+        "actions": [
+          "discourse_ai/admin/ai_agents#stream_reply"
+        ],
+        "urls": [
+          "/admin/plugins/discourse-ai/ai-agents/stream-reply (POST)"
+        ]
+      },
+      "check_access": {
+        "actions": [
+          "discourse_ai/ai_bot/bot#check_access"
+        ],
+        "urls": [
+          "/discourse-ai/ai-bot/check-access (GET)"
+        ]
+      },
+      "update_agents": {
+        "actions": [
+          "discourse_ai/admin/ai_agents#update"
+        ],
+        "path_params": [
+          "id"
+        ],
+        "urls": [
+          "/admin/plugins/discourse-ai/ai-agents/:id (PATCH)",
+          "/admin/plugins/discourse-ai/ai-agents/:id (PUT)"
+        ]
+      },
+      "list_custom_tools": {
+        "actions": [
+          "discourse_ai/admin/ai_tools#runnable"
+        ],
+        "urls": [
+          "/admin/plugins/discourse-ai/ai-tools/runnable (GET)"
+        ]
+      },
+      "run_custom_tool": {
+        "actions": [
+          "discourse_ai/admin/ai_tools#run"
+        ],
+        "path_params": [
+          "tool_id"
+        ],
+        "required_params_for_all_users": [
+          "tool_id"
+        ],
+        "urls": [
+          "/admin/plugins/discourse-ai/ai-tools/:tool_id/run (POST)"
+        ]
+      },
+      "manage_artifacts": {
+        "actions": [
+          "discourse_ai/admin/ai_artifacts#index",
+          "discourse_ai/admin/ai_artifacts#show",
+          "discourse_ai/admin/ai_artifacts#create",
+          "discourse_ai/admin/ai_artifacts#update",
+          "discourse_ai/admin/ai_artifacts#destroy"
+        ],
+        "path_params": [
+          "id"
+        ],
+        "urls": [
+          "/admin/plugins/discourse-ai/ai-artifacts (GET)",
+          "/admin/plugins/discourse-ai/ai-artifacts (POST)",
+          "/admin/plugins/discourse-ai/ai-artifacts/:id (GET)",
+          "/admin/plugins/discourse-ai/ai-artifacts/:id (PATCH)",
+          "/admin/plugins/discourse-ai/ai-artifacts/:id (PUT)",
+          "/admin/plugins/discourse-ai/ai-artifacts/:id (DELETE)"
+        ]
+      },
+      "author_artifacts": {
+        "actions": [
+          "discourse_ai/artifacts#create",
+          "discourse_ai/artifacts#show",
+          "discourse_ai/artifacts#create_version"
+        ],
+        "path_params": [
+          "id"
+        ],
+        "urls": [
+          "/discourse-ai/artifacts (POST)",
+          "/discourse-ai/artifacts/:id (GET)",
+          "/discourse-ai/artifacts/:id/versions (POST)"
         ]
       }
     },

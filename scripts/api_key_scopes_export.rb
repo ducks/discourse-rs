@@ -10,6 +10,13 @@ require "json"
 out = ARGV[0]
 abort "usage: api_key_scopes_export.rb <file>" if out.blank?
 
+# Plugins' mappings are listed only while the plugin is enabled, and
+# discourse-ai is off by default: on for this process alone.
+get = SiteSetting.method(:get)
+SiteSetting.define_singleton_method(:get) do |name|
+  name.to_s == "discourse_ai_enabled" ? true : get.call(name)
+end
+
 def action_name(action)
   action == Logster::Web ? "logster" : action.to_s
 end
@@ -27,6 +34,7 @@ scopes =
             formats: mapping[:formats] && Array(mapping[:formats]).map(&:to_s),
             params: mapping[:params]&.map(&:to_s),
             path_params: mapping[:path_params]&.map(&:to_s),
+            required_params_for_all_users: mapping[:required_params_for_all_users]&.map(&:to_s),
             aliases: mapping[:aliases]&.to_h { |k, v| [k.to_s, v.to_s] },
             urls: mapping[:urls],
           }.compact,

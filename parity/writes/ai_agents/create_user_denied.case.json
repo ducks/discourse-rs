@@ -1,0 +1,30 @@
+{
+  "user": "user1",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/-1/create-user.json"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-agents/-1/export.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "agent": {
+          "name": "X"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-tools/runnable.json"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "name": "destroy_default_feature_on",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101/deletion.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json",
+      "params": {
+        "clear_site_default": "true"
+      }
+    }
+  ],
+  "started_at": "2026-12-25T20:29:33.952366",
+  "transaction_started_at": "2026-12-25T20:29:33.089225",
+  "responses": [
+    {
+      "status": 409,
+      "body": {
+        "errors": [
+          "This is your site’s default model and it’s still needed. Choose another default model before deleting it."
+        ],
+        "skip_error_prefix": true
+      }
+    },
+    {
+      "status": 409,
+      "body": {
+        "errors": [
+          "This is your site’s default model and it’s still needed. Choose another default model before deleting it."
+        ],
+        "skip_error_prefix": true
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "jyEHFe4OOUD6FuHYa7Bp4zwTt/0=",
+            "created_at": "2026-12-25T20:29:33.510392",
+            "rotated_at": "2026-12-25T20:29:33.509803",
+            "updated_at": "2026-12-25T20:29:33.510392",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "jyEHFe4OOUD6FuHYa7Bp4zwTt/0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-25T20:29:33.960212",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "jyEHFe4OOUD6FuHYa7Bp4zwTt/0=",
+            "created_at": "2026-12-25T20:29:33.510392",
+            "rotated_at": "2026-12-25T20:29:33.509803",
+            "updated_at": "2026-12-25T20:29:33.510392",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "jyEHFe4OOUD6FuHYa7Bp4zwTt/0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (101, 'Text', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, now(), now()), (102, 'Sees', 'gpt', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 200000, 'https://api.openai.com/v1/chat/completions', 'sk', '{}', TRUE, now(), now())",
+    "SELECT 1",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_default_llm_model', 7, '101', now(), now()), ('ai_summarization_enabled', 5, 't', now(), now())"
+  ],
+  "recorded_from": {
+    "case": "16fd115bb5f6e1ff91c054820cd759a7ecb0a84d79c9accda10426cfc98d32cd",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

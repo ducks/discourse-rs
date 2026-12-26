@@ -1,9 +1,9 @@
 //! `AiAgent` (app/models/ai_agent.rb): an agent's row, the attributes the
 //! admin assigns (`ai_agent_params`), its validations and callbacks, its
-//! destruction, and LocalizedAiAgentSerializer with the features using it.
+//! destruction, its bot user (`ensure_user!`, `create_user!`), and
+//! LocalizedAiAgentSerializer with the features using it.
 //!
-//! Refused here, each with its ROADMAP item: external bots (202b3), giving
-//! an agent its bot user (`ensure_user!`/`create_user!`, 202b2), RAG
+//! Refused here, each with its ROADMAP item: external bots (202b3), RAG
 //! document sources and uploads with embeddings on (202e), MCP server
 //! assignments (the MCP admin, 202f).
 
@@ -299,6 +299,18 @@ pub struct Permitted {
     pub rag_document_sources: Option<Value>,
 }
 
+impl Permitted {
+    /// Without the RAG attachments and what indexes them again.
+    pub fn drop_rag(&mut self) {
+        self.has_rag_uploads = false;
+        self.rag_upload_ids.clear();
+        self.rag_document_sources = None;
+        for key in ["rag_chunk_tokens", "rag_chunk_overlap_tokens"] {
+            self.attrs.shift_remove(key);
+        }
+    }
+}
+
 /// Why `ai_agent_params` raised.
 pub enum ParamsError {
     /// ActionController::ParameterMissing (400)
@@ -308,7 +320,7 @@ pub enum ParamsError {
 }
 
 /// The scalar attributes `ai_agent_params` permits.
-const SCALARS: [&str; 28] = [
+const SCALARS: [&str; 25] = [
     "name",
     "description",
     "enabled",
@@ -318,7 +330,6 @@ const SCALARS: [&str; 28] = [
     "temperature",
     "thinking_effort",
     "default_llm_id",
-    "user_id",
     "vision_enabled",
     "vision_max_pixels",
     "rag_chunk_tokens",
@@ -335,9 +346,6 @@ const SCALARS: [&str; 28] = [
     "max_turn_tokens",
     "compression_threshold",
     "require_approval",
-    // Not permitted by the controller, set from the payload below.
-    "_",
-    "_",
 ];
 
 /// `ai_agent_payload`: `params[:ai_agent]`, present.
@@ -456,8 +464,8 @@ pub fn permit(payload: &Value) -> Result<Result<Permitted, ParamsError>, AppErro
         return Ok(Err(ParamsError::Missing));
     };
     let mut attrs = Map::new();
-    for key in SCALARS.iter().filter(|k| **k != "_") {
-        if let Some(v) = o.get(*key).filter(|v| permitted_scalar(v)) {
+    for key in SCALARS {
+        if let Some(v) = o.get(key).filter(|v| permitted_scalar(v)) {
             attrs.insert(key.to_string(), v.clone());
         }
     }
@@ -586,7 +594,6 @@ pub fn assign(agent: &mut AiAgent, permitted: &Permitted, raw: &mut Raw, nils: &
             "thinking_effort" => agent.thinking_effort = cast_string(value),
             "default_llm_id" => agent.default_llm_id = cast_integer(value),
             "rag_llm_model_id" => agent.rag_llm_model_id = cast_integer(value),
-            "user_id" => agent.user_id = int(),
             "max_turn_tokens" => agent.max_turn_tokens = int(),
             "compression_threshold" => match int() {
                 Some(i) => agent.compression_threshold = i,
@@ -1308,6 +1315,161 @@ async fn sync_bot_user_activation(
         }
     }
     Ok(())
+}
+
+/// What saving a bot user needs beside the connection.
+pub struct BotUserContext<'a> {
+    pub settings: &'a SiteSettings,
+    pub defs: &'a Definitions,
+    pub i18n: &'a I18n,
+    pub config: &'a crate::config::Config,
+}
+
+/// `ensure_user!`: the agent's bot user, created unless it has one. The
+/// caller's transaction holds the agent's lock.
+pub async fn ensure_user(
+    conn: &mut PgConnection,
+    cx: &BotUserContext<'_>,
+    agent: &mut AiAgent,
+) -> Result<(), AppError> {
+    lock_and_reload(conn, agent).await?;
+    if !has_user(conn, agent).await? {
+        create_user(conn, cx, agent).await?;
+    }
+    Ok(())
+}
+
+/// `create_user!`: the same for an agent that must not have one.
+pub async fn create_user_once(
+    conn: &mut PgConnection,
+    cx: &BotUserContext<'_>,
+    agent: &mut AiAgent,
+) -> Result<(), AppError> {
+    lock_and_reload(conn, agent).await?;
+    if has_user(conn, agent).await? {
+        return Err(Unsupported("creating a bot user an agent already has (Rails raises)").into());
+    }
+    create_user(conn, cx, agent).await
+}
+
+/// `with_lock { reload }`
+async fn lock_and_reload(conn: &mut PgConnection, agent: &mut AiAgent) -> Result<(), AppError> {
+    *agent = sqlx::query_as(&format!(
+        "SELECT {COLUMNS} FROM ai_agents WHERE id = $1 FOR UPDATE"
+    ))
+    .bind(agent.id)
+    .fetch_one(conn)
+    .await?;
+    Ok(())
+}
+
+async fn has_user(conn: &mut PgConnection, agent: &AiAgent) -> Result<bool, AppError> {
+    Ok(match agent.user_id {
+        Some(id) => {
+            sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM users WHERE id = $1)")
+                .bind(id)
+                .fetch_one(conn)
+                .await?
+        }
+        None => false,
+    })
+}
+
+/// `create_user_without_lock!`: an account at trust level 4 named after
+/// the agent, with a bot's id, then the agent saved as speaking as it.
+async fn create_user(
+    conn: &mut PgConnection,
+    cx: &BotUserContext<'_>,
+    agent: &mut AiAgent,
+) -> Result<(), AppError> {
+    if agent.external_bot || !agent.supports_bot_user() {
+        return Err(Unsupported("a bot user for an agent without one (Rails raises)").into());
+    }
+    let username = crate::users::name_suggester::suggest(
+        conn,
+        cx.settings,
+        cx.i18n,
+        &[Some(&format!("{}_bot", agent.name))],
+        None,
+        true,
+        false,
+    )
+    .await?
+    .ok_or(Unsupported("an agent name no username can be made of"))?;
+    let id = crate::bot_user::next_id(conn, crate::plugins::ai::PLUGIN_NAME).await?;
+    let payloads = crate::web_hooks::Payloads {
+        settings: cx.settings,
+        i18n: cx.i18n,
+        config: cx.config,
+    };
+    let user_id = crate::signup::insert_user(
+        conn,
+        cx.settings,
+        &payloads,
+        &crate::signup::NewUser {
+            id: Some(id),
+            username: &username,
+            name: Some(&crate::users::name_suggester::titleize(&agent.name)),
+            email: &format!("{}@does-not-exist.invalid", crate::accounts::random_hex()),
+            password: None,
+            trust_level: 4,
+            active: agent.enabled,
+            approved: true,
+            approved_by_id: None,
+            approval_recorded: false,
+            admin: false,
+            moderator: false,
+            staged: false,
+            interactive_bot: false,
+            locale: None,
+            ip: None,
+            custom_fields: &[],
+        },
+    )
+    .await?;
+    // `update!(user_id:)`, its validations run.
+    let before = agent.clone();
+    agent.user_id = Some(user_id);
+    let errors = validate(
+        conn,
+        &ValidationContext {
+            i18n: cx.i18n,
+            defs: cx.defs,
+            settings: cx.settings,
+            before: Some(&before),
+            raw: &Raw::new(),
+            nils: &Nils::default(),
+        },
+        agent,
+    )
+    .await?;
+    if !errors.is_empty() {
+        return Err(Unsupported("a bot user for an agent no longer valid (Rails raises)").into());
+    }
+    save(conn, cx.settings, agent, Some(&before)).await
+}
+
+/// `AiAgent.ensure_users!`: while the plugin and its bot are on, a bot
+/// user for each enabled agent that speaks. The users made.
+pub async fn ensure_users(
+    conn: &mut PgConnection,
+    cx: &BotUserContext<'_>,
+) -> Result<Vec<i32>, AppError> {
+    // find_each goes by id.
+    let agents: Vec<AiAgent> = sqlx::query_as(&format!(
+        "SELECT {COLUMNS} FROM ai_agents WHERE enabled ORDER BY id"
+    ))
+    .fetch_all(&mut *conn)
+    .await?;
+    let mut made = Vec::new();
+    for mut agent in agents {
+        if agent.needs_user(cx.settings)? {
+            let before = agent.user_id;
+            ensure_user(conn, cx, &mut agent).await?;
+            made.extend(agent.user_id.filter(|id| before != Some(*id)));
+        }
+    }
+    Ok(made)
 }
 
 /// `destroy!`: refused for a system agent; the dependents, the row, the

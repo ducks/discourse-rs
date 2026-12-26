@@ -27,6 +27,8 @@ pub struct Mapping {
     pub formats: Option<Vec<String>>,
     pub params: Option<Vec<String>>,
     pub path_params: Option<Vec<String>>,
+    /// What a key for all users must restrict.
+    pub required_params_for_all_users: Option<Vec<String>>,
     pub aliases: Option<Map<String, Value>>,
     #[serde(default)]
     pub urls: Vec<String>,
@@ -228,8 +230,11 @@ pub fn scope_mappings() -> &'static [(String, Vec<(String, Mapping)>)] {
 
 /// The recorded resources plugins add (`add_api_key_scope`, a filtered
 /// register) and their plugin's enabled setting.
-const PLUGIN_RESOURCES: [(&str, &str); 2] =
-    [("chat", "chat_enabled"), ("solved", "solved_enabled")];
+const PLUGIN_RESOURCES: [(&str, &str); 3] = [
+    ("ai", "discourse_ai_enabled"),
+    ("chat", "chat_enabled"),
+    ("solved", "solved_enabled"),
+];
 
 /// Whether `scope_mappings` has the resource now: core's always, a
 /// plugin's while the plugin is enabled. A key's scope on a resource it
@@ -270,18 +275,28 @@ pub fn mapping(resource: &str, action: &str) -> Option<&'static Mapping> {
 /// A recognized route's `controller#action` and path parameters.
 pub type Recognized = (&'static str, Map<String, Value>);
 
+/// What decides the constrained routes the port can evaluate.
+#[derive(Clone, Copy)]
+pub struct Constraints {
+    /// `UpcomingChanges.enabled?(:blog_enabled)`
+    pub blog_enabled: bool,
+    /// PermalinkConstraint: whether the request's path is a permalink's;
+    /// None when the port can't tell.
+    pub permalink: Option<bool>,
+}
+
 /// The route a request reaches: its `controller#action` and path
 /// parameters. Routes behind a constraint the port can't evaluate here
-/// (the home page's, permalinks', markdown's, impersonation's, procs) are
+/// (the home page's, markdown's, impersonation's, procs) are
 /// refused; admin and staff constraints are the session layer's (a key
 /// that does not let the request in is a 404 there). The blog's routes
 /// (Blog::Routes, drawn before core's) are behind procs that each start
 /// with `UpcomingChanges.enabled?(:blog_enabled)`: with the blog off
-/// (`blog_enabled`) none matches, else they are refused.
+/// none matches, else they are refused.
 pub fn recognize(
     method: &Method,
     path: &str,
-    blog_enabled: bool,
+    on: Constraints,
 ) -> Result<Option<Recognized>, Unsupported> {
     let verb = if *method == Method::HEAD {
         "GET"
@@ -296,16 +311,20 @@ pub fn recognize(
             continue;
         };
         if route.action.starts_with("blog/") && route.constraints.iter().any(|c| c == "proc") {
-            if !blog_enabled {
+            if !on.blog_enabled {
                 continue;
             }
             return Err(Unsupported("API key scopes on the blog's routes"));
         }
-        if route
-            .constraints
-            .iter()
-            .any(|c| c != "AdminConstraint" && c != "StaffConstraint")
-        {
+        let permalinks = |c: &String| c == "PermalinkConstraint";
+        if route.constraints.iter().any(permalinks) && on.permalink == Some(false) {
+            continue;
+        }
+        if route.constraints.iter().any(|c| {
+            c != "AdminConstraint"
+                && c != "StaffConstraint"
+                && !(permalinks(c) && on.permalink == Some(true))
+        }) {
             return Err(Unsupported(
                 "granular API key scopes on a constrained route",
             ));
@@ -338,9 +357,9 @@ pub fn matches(
     m: &Mapping,
     allowed: Option<&Map<String, Value>>,
     r: &Request,
-    blog_enabled: bool,
+    on: Constraints,
 ) -> Result<bool, Unsupported> {
-    let recognized = recognize(r.method, r.path, blog_enabled)?;
+    let recognized = recognize(r.method, r.path, on)?;
     let action_allowed = match &m.actions {
         None => true,
         Some(actions) => {
@@ -498,23 +517,38 @@ mod tests {
 
     #[test]
     fn recognizes_actions_like_rails() {
+        let on = Constraints {
+            blog_enabled: false,
+            permalink: Some(false),
+        };
         let get = |p| {
-            recognize(&Method::GET, p, false)
+            recognize(&Method::GET, p, on)
                 .unwrap()
                 .map(|(a, _)| a.to_string())
         };
         assert_eq!(get("/latest.json").as_deref(), Some("list#latest"));
         assert_eq!(get("/u/user1.json").as_deref(), Some("users#show"));
         assert_eq!(
-            recognize(&Method::POST, "/posts.json", false)
+            recognize(&Method::POST, "/posts.json", on)
                 .unwrap()
                 .map(|(a, _)| a),
             Some("posts#create")
         );
-        let (action, params) = recognize(&Method::PUT, "/t/some-slug/42.json", false)
+        let (action, params) = recognize(&Method::PUT, "/t/some-slug/42.json", on)
             .unwrap()
             .unwrap();
         assert_eq!(action, "topics#update");
         assert_eq!(params["topic_id"], "42");
+        // A plugin's route, drawn after the permalinks'.
+        let runnable = "/admin/plugins/discourse-ai/ai-tools/runnable.json";
+        assert_eq!(
+            get(runnable).as_deref(),
+            Some("discourse_ai/admin/ai_tools#runnable")
+        );
+        let unknown = Constraints {
+            permalink: None,
+            ..on
+        };
+        assert!(recognize(&Method::GET, runnable, unknown).is_err());
     }
 }

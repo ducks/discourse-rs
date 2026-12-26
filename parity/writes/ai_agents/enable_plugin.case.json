@@ -1,0 +1,18 @@
+{
+  "user": "admin",
+  "settings": {
+    "ai_bot_enabled": true
+  },
+  "setup": [
+    "UPDATE ai_agents SET enabled = FALSE WHERE id NOT IN (-1, -39)"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/discourse_ai_enabled.json",
+      "params": {
+        "discourse_ai_enabled": "true"
+      }
+    }
+  ]
+}

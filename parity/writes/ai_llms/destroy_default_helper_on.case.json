@@ -1,0 +1,24 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (101, 'Text', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, now(), now()), (102, 'Sees', 'gpt', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 200000, 'https://api.openai.com/v1/chat/completions', 'sk', '{}', TRUE, now(), now())",
+    "SELECT 1",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_default_llm_model', 7, '101', now(), now()), ('ai_helper_enabled', 5, 't', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101/deletion.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json",
+      "params": {
+        "clear_site_default": "true"
+      }
+    }
+  ]
+}

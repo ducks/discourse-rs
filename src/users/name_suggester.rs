@@ -394,7 +394,7 @@ pub fn suggest_name(string: &str) -> String {
 /// ActiveSupport's `titleize`: `humanize(underscore(s))`, then each
 /// lowercase letter starting a word capitalized unless a word character
 /// and an apostrophe or parenthesis come before it.
-fn titleize(s: &str) -> String {
+pub(crate) fn titleize(s: &str) -> String {
     // underscore: "::" to "/", CamelCase to snake_case, "-" to "_".
     let chars: Vec<char> = s.replace("::", "/").chars().collect();
     let mut under = String::with_capacity(s.len() + 4);

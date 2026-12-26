@@ -1,0 +1,234 @@
+{
+  "name": "import_conflicts",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "agent": {
+          "name": "Forum Helper",
+          "description": "d",
+          "system_prompt": "p",
+          "subagents": [
+            "Nobody",
+            "Artist",
+            "Someone"
+          ],
+          "mcp_servers": [
+            {
+              "name": "Jira",
+              "selected_tool_names": [
+                "a"
+              ]
+            },
+            "Linear"
+          ]
+        },
+        "custom_tools": [
+          {
+            "tool_name": "stock_quote",
+            "name": "S"
+          },
+          {
+            "identifier": "calculator",
+            "name": "C"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "agent": {
+          "name": "New one",
+          "description": "d",
+          "system_prompt": "p"
+        },
+        "custom_tools": [
+          {
+            "tool_name": "stock_quote",
+            "name": "S"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "force": true,
+        "agent": {
+          "name": "New one",
+          "description": "d",
+          "system_prompt": "p",
+          "subagents": [
+            "Nobody"
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "agent": {
+          "name": "New one",
+          "description": "d",
+          "system_prompt": "p",
+          "subagents": "Artist"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/import.json",
+      "params": {
+        "force": true,
+        "agent": {
+          "name": "New one",
+          "description": "d",
+          "system_prompt": "p",
+          "mcp_servers": [
+            "Linear"
+          ]
+        }
+      }
+    }
+  ],
+  "started_at": "2026-12-25T20:29:29.00108",
+  "transaction_started_at": "2026-12-25T20:29:28.236885",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Agent with the name Forum Helper already exists.\nCustom tools with the names stock_quote, calculator already exist.\nThe following subagents are not configured on this site: Nobody, Someone.\nThe following MCP servers are not configured on this site: Jira, Linear."
+        ],
+        "conflicts": {
+          "agent": "Forum Helper",
+          "custom_tools": [
+            "stock_quote",
+            "calculator"
+          ],
+          "subagents": [
+            "Nobody",
+            "Someone"
+          ],
+          "mcp_servers": [
+            "Jira",
+            "Linear"
+          ]
+        }
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Custom tool with the name stock_quote already exists."
+        ],
+        "conflicts": {
+          "custom_tools": [
+            "stock_quote"
+          ]
+        }
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The following subagents are not configured on this site: Nobody."
+        ],
+        "conflicts": {
+          "subagents": [
+            "Nobody"
+          ]
+        }
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The following subagents are not configured on this site: Artist."
+        ],
+        "conflicts": {
+          "subagents": [
+            "Artist"
+          ]
+        }
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The following MCP servers are not configured on this site: Linear."
+        ],
+        "conflicts": {
+          "mcp_servers": [
+            "Linear"
+          ]
+        }
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "V0wJqteLKaYsmKbe8maNi/6rkyQ=",
+            "created_at": "2026-12-25T20:29:28.530952",
+            "rotated_at": "2026-12-25T20:29:28.530433",
+            "updated_at": "2026-12-25T20:29:28.530952",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "V0wJqteLKaYsmKbe8maNi/6rkyQ=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-25T20:29:29.008581",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "V0wJqteLKaYsmKbe8maNi/6rkyQ=",
+            "created_at": "2026-12-25T20:29:28.530952",
+            "rotated_at": "2026-12-25T20:29:28.530433",
+            "updated_at": "2026-12-25T20:29:28.530952",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "V0wJqteLKaYsmKbe8maNi/6rkyQ=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_tools (id, name, description, summary, parameters, script, created_by_id, enabled, created_at, updated_at, tool_name, is_image_generation_tool, secret_contracts) VALUES (301, 'Stock quote', 'Gets a quote', 'Quotes', '[{\"name\": \"symbol\", \"type\": \"string\", \"required\": true}]', 'x', 1, TRUE, now(), now(), 'stock_quote', FALSE, '[{\"alias\": \"old_key\"}, {\"alias\": \"new_key\"}]'), (302, 'Calculator', 'Adds', 'Adds', '[]', 'y', 1, TRUE, now(), now(), 'calculator', FALSE, '[]'), (303, 'Off', 'Off', 'Off', '[]', 'y', 1, FALSE, now(), now(), 'off_tool', FALSE, '[]')"
+  ],
+  "recorded_from": {
+    "case": "4a1389b1bbdde6b74622510ddb046da61544c5e3edb4d32e4940cef58c85e609",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

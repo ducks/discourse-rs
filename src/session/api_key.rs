@@ -41,18 +41,32 @@ fn header<'a>(headers: &'a HeaderMap, name: &str) -> Option<&'a str> {
 /// `ApiKey#request_allowed?` past the address check: GET session#scopes
 /// and about#index always; else no scopes, or one that permits the
 /// request.
-fn scopes_permit(
+async fn scopes_permit(
+    conn: &mut PgConnection,
     scopes: &[(String, String, Option<String>)],
-    request: &crate::api_key_scopes::Request,
+    request: &crate::api_key_scopes::Request<'_>,
     settings: &crate::site_settings::SiteSettings,
 ) -> Result<bool, AppError> {
     // No scopes allow everything (the route table needn't be read).
     if scopes.is_empty() {
         return Ok(true);
     }
-    let blog_enabled = settings.get("blog_enabled")?.truthy();
+    let fullpath = match request.query {
+        Some(q) if !q.is_empty() => format!("{}?{q}", request.path),
+        _ => request.path.to_string(),
+    };
+    let on = crate::api_key_scopes::Constraints {
+        blog_enabled: settings.get("blog_enabled")?.truthy(),
+        // Unknown with permalink_normalizations, which are not ported.
+        permalink: if settings.get("permalink_normalizations")?.is_blank() {
+            let found = crate::permalinks::find_by_url(conn, settings, &fullpath).await?;
+            Some(found.is_some())
+        } else {
+            None
+        },
+    };
     if *request.method == Method::GET
-        && crate::api_key_scopes::recognize(request.method, request.path, blog_enabled)
+        && crate::api_key_scopes::recognize(request.method, request.path, on)
             .ok()
             .flatten()
             .is_some_and(|(action, _)| action == "session#scopes" || action == "about#index")
@@ -68,7 +82,7 @@ fn scopes_permit(
         let allowed: Option<serde_json::Map<String, serde_json::Value>> = allowed
             .as_deref()
             .and_then(|a| serde_json::from_str(a).ok());
-        if crate::api_key_scopes::matches(mapping, allowed.as_ref(), request, blog_enabled)? {
+        if crate::api_key_scopes::matches(mapping, allowed.as_ref(), request, on)? {
             return Ok(true);
         }
     }
@@ -163,7 +177,7 @@ pub async fn resolve(
     .bind(key_id)
     .fetch_all(&mut *conn)
     .await?;
-    if !scopes_permit(&scopes, request, &settings)? {
+    if !scopes_permit(&mut *conn, &scopes, request, &settings).await? {
         return Ok(Resolved::Invalid);
     }
     let username = header(headers, "api-username");

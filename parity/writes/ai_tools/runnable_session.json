@@ -1,0 +1,92 @@
+{
+  "name": "runnable_session",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-tools/runnable.json"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-tools/301/run.json",
+      "params": {
+        "arguments": {}
+      }
+    }
+  ],
+  "started_at": "2026-12-25T20:29:39.721453",
+  "transaction_started_at": "2026-12-25T20:29:38.827129",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "X2SgD33lNz3k+EaUcTOc1fmMHwA=",
+            "created_at": "2026-12-25T20:29:39.133352",
+            "rotated_at": "2026-12-25T20:29:39.132875",
+            "updated_at": "2026-12-25T20:29:39.133352",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "X2SgD33lNz3k+EaUcTOc1fmMHwA=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-25T20:29:39.730011",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "X2SgD33lNz3k+EaUcTOc1fmMHwA=",
+            "created_at": "2026-12-25T20:29:39.133352",
+            "rotated_at": "2026-12-25T20:29:39.132875",
+            "updated_at": "2026-12-25T20:29:39.133352",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "X2SgD33lNz3k+EaUcTOc1fmMHwA=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [],
+  "recorded_from": {
+    "case": "6e631ea9c2c066366a86cd8e7b91c5e87492f757c88c5edbc1686377d8d881b7",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

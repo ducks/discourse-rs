@@ -1,0 +1,26 @@
+{
+  "user": null,
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "DELETE FROM problem_check_trackers",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (101, 'Text', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, now(), now()), (102, 'Sees', 'gpt', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 200000, 'https://api.openai.com/v1/chat/completions', 'sk', '{}', TRUE, now(), now())",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, vision_enabled, default_llm_id) VALUES (202, 'Text model', 'd', 'p', '{}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, 101), (203, 'Sees', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, 102), (204, 'Blind', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, FALSE, 102)",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_post_image_captions_enabled', 5, 't', now(), now()), ('ai_image_caption_agent', 7, '999', now(), now())"
+  ],
+  "requests": [],
+  "enqueue": [
+    [
+      "run_problem_check",
+      {
+        "check_identifier": "ai_image_caption_agent",
+        "target": "__NULL__",
+        "retry_count": 2
+      }
+    ]
+  ],
+  "run_jobs": [
+    "run_problem_check"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, vision_enabled, default_llm_id) VALUES (201, 'Quiet one', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', FALSE, FALSE, NULL)",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_bot_enabled', 5, 't', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Release helper",
+          "description": "d",
+          "system_prompt": "p"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Silent",
+          "description": "d",
+          "system_prompt": "p",
+          "allow_personal_messages": false,
+          "user_id": -1
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201.json",
+      "params": {
+        "ai_agent": {
+          "allow_topic_mentions": true
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/201.json",
+      "params": {
+        "ai_agent": {
+          "enabled": false
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/plugins/discourse-ai/ai-agents/-2.json",
+      "params": {
+        "ai_agent": {
+          "priority": true
+        }
+      }
+    }
+  ]
+}

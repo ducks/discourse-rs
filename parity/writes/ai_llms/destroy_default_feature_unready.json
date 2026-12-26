@@ -1,0 +1,193 @@
+{
+  "name": "destroy_default_feature_unready",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101/deletion.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/plugins/discourse-ai/ai-llms/101.json",
+      "params": {
+        "clear_site_default": "true"
+      }
+    }
+  ],
+  "started_at": "2026-12-25T20:37:06.897768",
+  "transaction_started_at": "2026-12-25T20:37:06.014719",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "clear_site_default": true
+      }
+    },
+    {
+      "status": 204,
+      "body": ""
+    }
+  ],
+  "changes": {
+    "llm_models": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 101,
+          "url": "https://api.anthropic.com/v1/messages",
+          "name": "claude",
+          "api_key": "sk",
+          "user_id": null,
+          "provider": "anthropic",
+          "tokenizer": "DiscourseAi::Tokenizer::AnthropicTokenizer",
+          "created_at": "2026-12-25T20:37:06.014719",
+          "input_cost": null,
+          "updated_at": "2026-12-25T20:37:06.014719",
+          "output_cost": null,
+          "ai_secret_id": null,
+          "display_name": "Text",
+          "vision_enabled": false,
+          "provider_params": {},
+          "cache_write_cost": 0,
+          "enabled_chat_bot": false,
+          "cached_input_cost": null,
+          "max_output_tokens": null,
+          "max_prompt_tokens": 200000,
+          "vision_llm_model_id": null,
+          "allowed_attachment_types": []
+        }
+      ],
+      "updated": []
+    },
+    "site_settings": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 40,
+            "name": "ai_default_llm_model",
+            "value": "101",
+            "data_type": 7,
+            "created_at": "2026-12-25T20:37:06.014719",
+            "updated_at": "2026-12-25T20:37:06.014719"
+          },
+          "after": {
+            "id": 40,
+            "name": "ai_default_llm_model",
+            "value": "",
+            "data_type": 7,
+            "created_at": "2026-12-25T20:37:06.014719",
+            "updated_at": "2026-12-25T20:37:06.964986"
+          }
+        }
+      ]
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "R1pZwI96c1UXO+B9kopt3Ifz+/8=",
+            "created_at": "2026-12-25T20:37:06.36942",
+            "rotated_at": "2026-12-25T20:37:06.368678",
+            "updated_at": "2026-12-25T20:37:06.36942",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "R1pZwI96c1UXO+B9kopt3Ifz+/8=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-25T20:37:06.912642",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "R1pZwI96c1UXO+B9kopt3Ifz+/8=",
+            "created_at": "2026-12-25T20:37:06.36942",
+            "rotated_at": "2026-12-25T20:37:06.368678",
+            "updated_at": "2026-12-25T20:37:06.36942",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "R1pZwI96c1UXO+B9kopt3Ifz+/8=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 66,
+          "email": null,
+          "action": 3,
+          "context": null,
+          "details": null,
+          "post_id": null,
+          "subject": "ai_default_llm_model",
+          "topic_id": null,
+          "new_value": "",
+          "admin_only": true,
+          "created_at": "2026-12-25T20:37:06.966614",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-25T20:37:06.966614",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": "101",
+          "target_user_id": null
+        },
+        {
+          "id": 67,
+          "email": null,
+          "action": 23,
+          "context": null,
+          "details": "model_id: 101\ndisplay_name: Text\nname: claude\nprovider: anthropic",
+          "post_id": null,
+          "subject": "Text",
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2026-12-25T20:37:06.969384",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-25T20:37:06.969384",
+          "category_id": null,
+          "custom_type": "delete_ai_llm_model",
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "user_histories": 66
+  },
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (101, 'Text', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, now(), now()), (102, 'Sees', 'gpt', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 200000, 'https://api.openai.com/v1/chat/completions', 'sk', '{}', TRUE, now(), now())",
+    "INSERT INTO site_settings (name, data_type, value, created_at, updated_at) VALUES ('ai_default_llm_model', 7, '101', now(), now()), ('ai_discord_search_enabled', 5, 't', now(), now())"
+  ],
+  "recorded_from": {
+    "case": "e2c9a4267b6518197fb84fc1c53090d82ffd84c7afd2dcc0b316ad2399daf408",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, created_at, updated_at) VALUES (101, 'Text', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, now(), now()), (102, 'Sees', 'gpt', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 200000, 'https://api.openai.com/v1/chat/completions', 'sk', '{}', TRUE, now(), now())",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, vision_enabled, default_llm_id) VALUES (201, 'Off', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', FALSE, FALSE, NULL), (202, 'No groups', 'd', 'p', '{}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, 101), (203, 'Sees', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, 102), (204, 'Blind', 'd', 'p', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, FALSE, 102)"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_ask_ai_follow_up_agent.json",
+      "params": {
+        "ai_ask_ai_follow_up_agent": "999"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_ask_ai_follow_up_agent.json",
+      "params": {
+        "ai_ask_ai_follow_up_agent": "-11"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_ask_ai_follow_up_agent.json",
+      "params": {
+        "ai_ask_ai_follow_up_agent": "201"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_ask_ai_follow_up_agent.json",
+      "params": {
+        "ai_ask_ai_follow_up_agent": "202"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_ask_ai_follow_up_agent.json",
+      "params": {
+        "ai_ask_ai_follow_up_agent": "203"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_post_image_captions_enabled.json",
+      "params": {
+        "ai_post_image_captions_enabled": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_image_caption_agent.json",
+      "params": {
+        "ai_image_caption_agent": "999"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_image_caption_agent.json",
+      "params": {
+        "ai_image_caption_agent": "204"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_image_caption_agent.json",
+      "params": {
+        "ai_image_caption_agent": "202"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_image_caption_agent.json",
+      "params": {
+        "ai_image_caption_agent": "203"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_post_image_captions_enabled.json",
+      "params": {
+        "ai_post_image_captions_enabled": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_discord_search_mode.json",
+      "params": {
+        "ai_discord_search_mode": "agent"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/site_settings/ai_discord_search_enabled.json",
+      "params": {
+        "ai_discord_search_enabled": "true"
+      }
+    }
+  ]
+}

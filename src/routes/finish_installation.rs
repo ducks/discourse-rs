@@ -348,6 +348,7 @@ pub async fn redirect_discourse_id(State(state): State<AppState>) -> Result<Resp
             &crate::signup::NewUser {
                 id: None,
                 approved_by_id: None,
+                approval_recorded: true,
                 username: &username,
                 name: None,
                 email,
@@ -669,6 +670,7 @@ pub async fn register(
         &crate::signup::NewUser {
             id: None,
             approved_by_id: None,
+            approval_recorded: true,
             username: &username,
             name: None,
             email: &email_lower,

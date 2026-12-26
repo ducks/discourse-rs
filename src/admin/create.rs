@@ -286,6 +286,7 @@ pub async fn create(state: &AppState, admin: &NewAdmin<'_>) -> Result<Outcome, A
                 &crate::signup::NewUser {
                     id: None,
                     approved_by_id: None,
+                    approval_recorded: true,
                     username: &username,
                     name: given_name,
                     email: &email,

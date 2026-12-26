@@ -15,10 +15,6 @@ use sqlx::PgConnection;
 use crate::site_settings::SiteSettings;
 use crate::{AppError, AppState, Unsupported};
 
-/// `BotUser::FIRST_ID`
-const FIRST_ID: i64 = -1200;
-/// `BotUser::FLOOR_KEY`
-const FLOOR_KEY: &str = "bot_user_id_floor";
 /// `TrustLevel.valid_range`
 const TRUST_LEVELS: std::ops::RangeInclusive<i64> = 0..=4;
 /// `ApiKey.scope_modes`
@@ -220,51 +216,13 @@ fn contract(
     }))
 }
 
-/// `BotUser.new("core").next_id` under its mutex: one below both the
-/// lowest user id (or FIRST_ID) and every namespace's reserved floor, kept
-/// as core's floor. Committed before the creation's transaction.
+/// `BotUser.new("core").next_id`, committed before the creation's
+/// transaction.
 async fn reserve_bot_id(pool: &sqlx::PgPool) -> Result<i32, AppError> {
     let mut tx = pool.begin().await?;
-    sqlx::query("SELECT pg_advisory_xact_lock(hashtext($1))")
-        .bind(FLOOR_KEY)
-        .execute(&mut *tx)
-        .await?;
-    let floors: Vec<Option<String>> = sqlx::query_scalar(
-        "SELECT value FROM plugin_store_rows WHERE key = $1 AND type_name IN ('Integer', 'Fixnum')",
-    )
-    .bind(FLOOR_KEY)
-    .fetch_all(&mut *tx)
-    .await?;
-    let floor = floors
-        .iter()
-        .map(|v| crate::ruby::to_i(v.as_deref().unwrap_or_default()))
-        .min();
-    // discourse-ai's BotUserExtensions (prepended whether or not the plugin
-    // is enabled): its agents' and LLMs' users are claimed too.
-    let lowest: Option<i32> = sqlx::query_scalar(
-        "SELECT LEAST((SELECT min(id) FROM users), (SELECT min(user_id) FROM ai_agents), \
-         (SELECT min(user_id) FROM llm_models))",
-    )
-    .fetch_one(&mut *tx)
-    .await?;
-    let claimed = lowest.map_or(FIRST_ID, |id| i64::from(id).min(FIRST_ID));
-    let id = floor.map_or(claimed, |f| f.min(claimed)) - 1;
-    // PluginStore#set: core's floor, then discourse-ai's (its extension
-    // keeps both allocators' reservations visible).
-    for namespace in ["core", "discourse-ai"] {
-        sqlx::query(
-            "INSERT INTO plugin_store_rows (plugin_name, key, type_name, value) \
-             VALUES ($1, $2, 'Integer', $3) \
-             ON CONFLICT (plugin_name, key) DO UPDATE SET type_name = 'Integer', value = $3",
-        )
-        .bind(namespace)
-        .bind(FLOOR_KEY)
-        .bind(id.to_string())
-        .execute(&mut *tx)
-        .await?;
-    }
+    let id = crate::bot_user::next_id(&mut tx, "core").await?;
     tx.commit().await?;
-    Ok(i32::try_from(id).map_err(|_| Unsupported("a bot id below the integer range"))?)
+    Ok(id)
 }
 
 /// `User.create`'s validations for the bot (enforce_username_restrictions,
@@ -473,6 +431,7 @@ pub(crate) async fn create_bot(
             active: true,
             approved: true,
             approved_by_id: Some(actor),
+            approval_recorded: true,
             admin: false,
             moderator: false,
             staged: false,

@@ -106,9 +106,44 @@ pub async fn update(
                 .into_response());
         }
     }
+    let ai_users = if updates
+        .iter()
+        .any(|(name, _, _)| matches!(name.as_str(), "discourse_ai_enabled" | "ai_bot_enabled"))
+    {
+        Some(ensure_ai_users(&state, &mut tx, &settings).await?)
+    } else {
+        None
+    };
     tx.commit().await?;
+    if let Some((now, user_ids)) = &ai_users {
+        crate::plugins::ai::user_flair::add_agent_users(&state, now, user_ids).await?;
+    }
     site_setting_update::after_change(&state, &settings).await?;
     Ok(StatusCode::NO_CONTENT.into_response())
+}
+
+/// discourse-ai's `on(:site_setting_changed)` for its bot: the settings as
+/// they are now, and the bot users made when that turned it on.
+async fn ensure_ai_users(
+    state: &AppState,
+    conn: &mut sqlx::PgConnection,
+    before: &SiteSettings,
+) -> Result<(SiteSettings, Vec<i32>), AppError> {
+    let now = SiteSettings::load(conn, &state.site_setting_defs, &state.config.globals).await?;
+    let turned_on = |name: &str| -> Result<bool, AppError> {
+        Ok(now.get(name)?.truthy() && !before.get(name)?.truthy())
+    };
+    if !turned_on("discourse_ai_enabled")? && !turned_on("ai_bot_enabled")? {
+        return Ok((now, Vec::new()));
+    }
+    let cx = crate::plugins::ai::agents::ai_agent::BotUserContext {
+        settings: &now,
+        defs: &state.site_setting_defs,
+        i18n: &state.i18n,
+        config: &state.config,
+    };
+    let made = crate::plugins::ai::ensure_users_on_change(conn, &cx).await?;
+    Ok((now, made))
 }
 
 /// PUT /admin/site_settings/:id/user_count: how many users a backfill of

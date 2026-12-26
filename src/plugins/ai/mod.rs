@@ -30,6 +30,7 @@ pub mod setting_validators;
 pub mod staff_log;
 pub mod tokenizer;
 pub mod usage;
+pub mod user_flair;
 
 use serde_json::{Value, json};
 
@@ -59,9 +60,8 @@ pub mod module_ids {
 pub const HISTORICAL_AI_USER_CUSTOM_FIELD: &str = "discourse_ai_historical_user";
 
 /// discourse-ai's `on_enabled_change` and `on(:site_setting_changed)`
-/// handlers, none ported yet: refused where they would act. Enabling the
-/// plugin or the bot gives the enabled agents their bot users
-/// (`AiAgent.ensure_users!`, ROADMAP 202b2); the translation, spam and
+/// handlers not ported yet, refused where they would act (enabling the
+/// plugin or the bot is `ensure_users_on_change`'s): the translation, spam and
 /// review queue handlers set settings, create the flagging user or queue
 /// backfills; a new embeddings model drops the RAG fragments.
 pub fn site_setting_changed(
@@ -82,9 +82,6 @@ pub fn site_setting_changed(
         return Ok(());
     }
     let refused = match name {
-        "discourse_ai_enabled" | "ai_bot_enabled" if new.truthy() && on("ai_bot_enabled")? => {
-            Some("giving AI agents their bot users (AiAgent.ensure_users!)")
-        }
         "ai_translation_enabled" if new.truthy() => {
             Some("discourse-ai's translation backfill start")
         }
@@ -101,6 +98,19 @@ pub fn site_setting_changed(
         Some(what) => Err(crate::Unsupported(what).into()),
         None => Ok(()),
     }
+}
+
+/// The handlers giving agents their bot users (`AiAgent.ensure_users!`) when
+/// the plugin or its bot is turned on, with the settings after the change;
+/// the users made, for `user_flair` once they are committed.
+pub async fn ensure_users_on_change(
+    conn: &mut sqlx::PgConnection,
+    cx: &agents::ai_agent::BotUserContext<'_>,
+) -> Result<Vec<i32>, crate::AppError> {
+    if enabled(cx.settings)? && cx.settings.get("ai_bot_enabled")?.truthy() {
+        return agents::ai_agent::ensure_users(conn, cx).await;
+    }
+    Ok(Vec::new())
 }
 
 /// `I18n.t(key, args)`, the key itself when it is missing (as Rails'

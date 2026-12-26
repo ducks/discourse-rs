@@ -1,0 +1,288 @@
+{
+  "name": "runnable",
+  "user": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-tools/runnable.json",
+      "headers": {
+        "Api-Key": "global-9601"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-tools/runnable.json",
+      "headers": {
+        "Api-Key": "tool-9602"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-tools/runnable.json",
+      "headers": {
+        "Api-Key": "any-9603"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-tools/runnable.json",
+      "headers": {
+        "Api-Key": "list-9604"
+      }
+    }
+  ],
+  "started_at": "2026-12-25T20:29:38.458318",
+  "transaction_started_at": "2026-12-25T20:29:37.842227",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "ai_tools": [
+          {
+            "id": 302,
+            "name": "Calculator",
+            "tool_name": "calculator",
+            "description": "Adds",
+            "parameters": []
+          },
+          {
+            "id": 301,
+            "name": "Stock quote",
+            "tool_name": "stock_quote",
+            "description": "Gets a quote",
+            "parameters": [
+              {
+                "name": "symbol",
+                "type": "string",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "ai_tools": [
+          {
+            "id": 301,
+            "name": "Stock quote",
+            "tool_name": "stock_quote",
+            "description": "Gets a quote",
+            "parameters": [
+              {
+                "name": "symbol",
+                "type": "string",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "ai_tools": [
+          {
+            "id": 302,
+            "name": "Calculator",
+            "tool_name": "calculator",
+            "description": "Adds",
+            "parameters": []
+          },
+          {
+            "id": 301,
+            "name": "Stock quote",
+            "tool_name": "stock_quote",
+            "description": "Gets a quote",
+            "parameters": [
+              {
+                "name": "symbol",
+                "type": "string",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "api_keys": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9601,
+            "hidden": false,
+            "user_id": 1,
+            "key_hash": "4877779fafc9374649cd8efed3ab3855f9ad17f856399400514aed63ac302d82",
+            "created_at": "2026-12-25T20:29:37.842227",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-12-25T20:29:37.842227",
+            "allowed_ips": null,
+            "description": "global",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "glob",
+            "allowed_ips_include_default": true
+          },
+          "after": {
+            "id": 9601,
+            "hidden": false,
+            "user_id": 1,
+            "key_hash": "4877779fafc9374649cd8efed3ab3855f9ad17f856399400514aed63ac302d82",
+            "created_at": "2026-12-25T20:29:37.842227",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-12-25T20:29:37.842227",
+            "allowed_ips": null,
+            "description": "global",
+            "last_used_at": "2026-12-25T20:29:38.474311",
+            "created_by_id": 1,
+            "truncated_key": "glob",
+            "allowed_ips_include_default": true
+          }
+        },
+        {
+          "before": {
+            "id": 9602,
+            "hidden": false,
+            "user_id": 1,
+            "key_hash": "c2899022861fa615122b077ef69bab3efb65816d9a1be28c6656b0a8d3f88e3f",
+            "created_at": "2026-12-25T20:29:37.842227",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 2,
+            "updated_at": "2026-12-25T20:29:37.842227",
+            "allowed_ips": null,
+            "description": "one tool",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "tool",
+            "allowed_ips_include_default": true
+          },
+          "after": {
+            "id": 9602,
+            "hidden": false,
+            "user_id": 1,
+            "key_hash": "c2899022861fa615122b077ef69bab3efb65816d9a1be28c6656b0a8d3f88e3f",
+            "created_at": "2026-12-25T20:29:37.842227",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 2,
+            "updated_at": "2026-12-25T20:29:37.842227",
+            "allowed_ips": null,
+            "description": "one tool",
+            "last_used_at": "2026-12-25T20:29:38.533609",
+            "created_by_id": 1,
+            "truncated_key": "tool",
+            "allowed_ips_include_default": true
+          }
+        },
+        {
+          "before": {
+            "id": 9603,
+            "hidden": false,
+            "user_id": 1,
+            "key_hash": "e9ee7dae1f1481c6b76fa60a9486ea9e52be6bfefb58894f02b1010c301db5e3",
+            "created_at": "2026-12-25T20:29:37.842227",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 2,
+            "updated_at": "2026-12-25T20:29:37.842227",
+            "allowed_ips": null,
+            "description": "any tool",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "any-",
+            "allowed_ips_include_default": true
+          },
+          "after": {
+            "id": 9603,
+            "hidden": false,
+            "user_id": 1,
+            "key_hash": "e9ee7dae1f1481c6b76fa60a9486ea9e52be6bfefb58894f02b1010c301db5e3",
+            "created_at": "2026-12-25T20:29:37.842227",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 2,
+            "updated_at": "2026-12-25T20:29:37.842227",
+            "allowed_ips": null,
+            "description": "any tool",
+            "last_used_at": "2026-12-25T20:29:38.585166",
+            "created_by_id": 1,
+            "truncated_key": "any-",
+            "allowed_ips_include_default": true
+          }
+        },
+        {
+          "before": {
+            "id": 9604,
+            "hidden": false,
+            "user_id": 1,
+            "key_hash": "e4057b359f57c8876fcafe25f4d02921bea5a98241d45f16b7c4620d99dfcd9a",
+            "created_at": "2026-12-25T20:29:37.842227",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 2,
+            "updated_at": "2026-12-25T20:29:37.842227",
+            "allowed_ips": null,
+            "description": "list only",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "list",
+            "allowed_ips_include_default": true
+          },
+          "after": {
+            "id": 9604,
+            "hidden": false,
+            "user_id": 1,
+            "key_hash": "e4057b359f57c8876fcafe25f4d02921bea5a98241d45f16b7c4620d99dfcd9a",
+            "created_at": "2026-12-25T20:29:37.842227",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 2,
+            "updated_at": "2026-12-25T20:29:37.842227",
+            "allowed_ips": null,
+            "description": "list only",
+            "last_used_at": "2026-12-25T20:29:38.638547",
+            "created_by_id": 1,
+            "truncated_key": "list",
+            "allowed_ips_include_default": true
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO ai_tools (id, name, description, summary, parameters, script, created_by_id, enabled, created_at, updated_at, tool_name, is_image_generation_tool, secret_contracts) VALUES (301, 'Stock quote', 'Gets a quote', 'Quotes', '[{\"name\": \"symbol\", \"type\": \"string\", \"required\": true}]', 'x', 1, TRUE, now(), now(), 'stock_quote', FALSE, '[{\"alias\": \"old_key\"}, {\"alias\": \"new_key\"}]'), (302, 'Calculator', 'Adds', 'Adds', '[]', 'y', 1, TRUE, now(), now(), 'calculator', FALSE, '[]'), (303, 'Off', 'Off', 'Off', '[]', 'y', 1, FALSE, now(), now(), 'off_tool', FALSE, '[]')",
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9601, 1, 1, now(), now(), NULL, 'global', encode(sha256(convert_to('global-9601', 'UTF8')), 'hex'), 'glob', 0, NULL, false), (9602, 1, 1, now(), now(), NULL, 'one tool', encode(sha256(convert_to('tool-9602', 'UTF8')), 'hex'), 'tool', 2, NULL, false), (9603, 1, 1, now(), now(), NULL, 'any tool', encode(sha256(convert_to('any-9603', 'UTF8')), 'hex'), 'any-', 2, NULL, false), (9604, 1, 1, now(), now(), NULL, 'list only', encode(sha256(convert_to('list-9604', 'UTF8')), 'hex'), 'list', 2, NULL, false), (9605, 1, 1, now(), now(), NULL, 'agents', encode(sha256(convert_to('agent-9605', 'UTF8')), 'hex'), 'agen', 2, NULL, false)",
+    "INSERT INTO api_key_scopes (id, api_key_id, resource, action, allowed_parameters, created_at, updated_at) VALUES (1, 9602, 'ai', 'list_custom_tools', NULL, now(), now()), (2, 9602, 'ai', 'run_custom_tool', '{\"tool_id\": [\"301\", \"303\", \"x\"]}', now(), now()), (3, 9603, 'ai', 'list_custom_tools', NULL, now(), now()), (4, 9603, 'ai', 'run_custom_tool', '{}', now(), now()), (5, 9604, 'ai', 'list_custom_tools', NULL, now(), now()), (6, 9605, 'ai', 'update_agents', '{\"id\": [\"201\"]}', now(), now())"
+  ],
+  "recorded_from": {
+    "case": "4a772bf9197072a87e38876be231dde99a77097df399dcaa1fb0ff675fb658f2",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

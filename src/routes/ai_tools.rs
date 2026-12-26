@@ -1,13 +1,13 @@
 //! discourse-ai's custom tools admin, DiscourseAi::Admin::AiToolsController
 //! (plugins/discourse-ai/app/controllers/discourse_ai/admin/
 //! ai_tools_controller.rb) at /admin/plugins/discourse-ai/ai-tools: the
-//! list with the form's metadata, a tool, create, update, destroy, export
-//! and import.
+//! list with the form's metadata, a tool, create, update, destroy, export,
+//! import, and the tools an API key may run.
 //!
 //! Refused: `test` and `run`, which run the tool's script (Rails runs it in
 //! mini_racer; how the port runs custom tool JavaScript is an open question,
-//! ROADMAP 202b), `runnable` (with `run`, 202b2), and RAG uploads while
-//! embeddings are on (RagDocumentFragment, ROADMAP 202e).
+//! ROADMAP 202b8), and RAG uploads while embeddings are on
+//! (RagDocumentFragment, ROADMAP 202e).
 
 use axum::Json;
 use axum::body::Bytes;
@@ -673,18 +673,112 @@ pub async fn test(
     .into())
 }
 
-/// GET .../ai-tools/runnable and POST .../ai-tools/:tool_id/run: the tools
-/// an API key may run, and running one.
+/// `is_api? && !is_user_api?`: an admin API key makes the request.
+fn admin_api(headers: &HeaderMap) -> bool {
+    use crate::session::{api_key::HEADER_API_KEY, user_api_key::HEADER_USER_API_KEY};
+    headers.contains_key(HEADER_API_KEY) && !headers.contains_key(HEADER_USER_API_KEY)
+}
+
+/// GET .../ai-tools/runnable(.json): the enabled tools the request's API
+/// key may run: any for an unscoped key, else those its `ai:run_custom_tool`
+/// scopes name (any when one of them names none).
 pub async fn runnable(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
+    headers: HeaderMap,
 ) -> Result<Response, AppError> {
     let mut conn = state.pool.acquire().await?;
     let settings = load_settings(&state, &mut conn).await?;
     if let Some(r) = gate(&state, &guardian, &settings)? {
         return Ok(r);
     }
-    Err(Unsupported("running custom AI tools through the API (ROADMAP 202b2)").into())
+    if !admin_api(&headers) {
+        return Ok(super::search::invalid_access(&state));
+    }
+    let key = headers
+        .get(crate::session::api_key::HEADER_API_KEY)
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or_default();
+    let scopes: Vec<(String, String, Option<Value>)> = sqlx::query_as(
+        "SELECT s.resource, s.action, s.allowed_parameters FROM api_key_scopes s \
+         JOIN api_keys k ON k.id = s.api_key_id WHERE k.revoked_at IS NULL \
+         AND (k.expires_at IS NULL OR k.expires_at > now()) AND k.key_hash = $1 ORDER BY s.id",
+    )
+    .bind(crate::session::user_api_key::hash_key(key))
+    .fetch_all(&mut *conn)
+    .await?;
+    let mut only: Option<Vec<i64>> = None;
+    if !scopes.is_empty() {
+        let named: Vec<Vec<String>> = scopes
+            .iter()
+            .filter(|(resource, action, _)| resource == "ai" && action == "run_custom_tool")
+            .map(|(_, _, allowed)| tool_ids(allowed.as_ref()))
+            .collect();
+        if named.is_empty() {
+            return Ok(super::search::invalid_access(&state));
+        }
+        if named.iter().all(|ids| !ids.is_empty()) {
+            // `grep(/\A[1-9]\d*\z/)`
+            only = Some(
+                named
+                    .iter()
+                    .flatten()
+                    .filter(|id| !id.starts_with('0') && id.bytes().all(|b| b.is_ascii_digit()))
+                    .filter_map(|id| id.parse().ok())
+                    .collect(),
+            );
+        }
+    }
+    let tools: Vec<AiTool> = sqlx::query_as(&format!(
+        "SELECT {} FROM ai_tools WHERE enabled AND ($1::bigint[] IS NULL OR id = ANY($1)) \
+         ORDER BY name",
+        ai_tool::COLUMNS
+    ))
+    .bind(only)
+    .fetch_all(&mut *conn)
+    .await?;
+    let tools: Vec<Value> = tools
+        .iter()
+        .map(|t| {
+            json!({
+                "id": t.id,
+                "name": t.name,
+                "description": t.description,
+                "parameters": t.parameters,
+                "tool_name": t.tool_name,
+            })
+        })
+        .collect();
+    Ok(Json(json!({ "ai_tools": tools })).into_response())
+}
+
+/// `Array(scope.allowed_parameters&.dig("tool_id"))`, its strings.
+fn tool_ids(allowed: Option<&Value>) -> Vec<String> {
+    match allowed.and_then(|a| a.get("tool_id")) {
+        Some(Value::Array(ids)) => ids
+            .iter()
+            .map(|id| id.as_str().unwrap_or_default().to_string())
+            .collect(),
+        Some(Value::String(id)) => vec![id.clone()],
+        _ => Vec::new(),
+    }
+}
+
+/// POST .../ai-tools/:tool_id/run: runs a tool for an API key.
+pub async fn run(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    headers: HeaderMap,
+) -> Result<Response, AppError> {
+    let mut conn = state.pool.acquire().await?;
+    let settings = load_settings(&state, &mut conn).await?;
+    if let Some(r) = gate(&state, &guardian, &settings)? {
+        return Ok(r);
+    }
+    if !admin_api(&headers) {
+        return Ok(super::search::invalid_access(&state));
+    }
+    Err(Unsupported("running custom AI tools through the API (ROADMAP 202b8)").into())
 }
 
 /// No route: GET of a tool (the resource has no show).
@@ -703,7 +797,7 @@ pub(crate) fn routes(mut router: axum::Router<AppState>) -> axum::Router<AppStat
             .route(&format!("{BASE}/{{id}}/edit{suffix}"), get(edit))
             .route(&format!("{BASE}/{{id}}/export{suffix}"), get(export))
             .route(&format!("{BASE}/{{id}}/test{suffix}"), post(test))
-            .route(&format!("{BASE}/{{id}}/run{suffix}"), post(runnable));
+            .route(&format!("{BASE}/{{id}}/run{suffix}"), post(run));
     }
     router.route(
         &format!("{BASE}/{{id}}"),
