@@ -276,6 +276,21 @@ pub async fn find(
         .then_some((c, bot)))
 }
 
+/// `invalidate!(bot_id, destination:)`: only while the bot's newest
+/// request returns to this plugin page.
+pub async fn invalidate_at(
+    conn: &mut PgConnection,
+    bot_id: i32,
+    name: &str,
+    resource_id: i64,
+) -> Result<(), AppError> {
+    let newest = latest(&mut *conn, bot_id, false).await?;
+    if newest.is_some_and(|c| c.at_destination(name, resource_id)) {
+        invalidate(conn, bot_id).await?;
+    }
+    Ok(())
+}
+
 /// `invalidate!`: under the bot's lock, the requests made so far no
 /// longer count.
 pub async fn invalidate(conn: &mut PgConnection, bot_id: i32) -> Result<(), AppError> {
@@ -291,37 +306,64 @@ pub async fn invalidate(conn: &mut PgConnection, bot_id: i32) -> Result<(), AppE
     Ok(())
 }
 
+/// `pending`: the bot's newest request while it can still be confirmed.
+pub async fn pending(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    bot: &Bot,
+) -> Result<Option<Confirmation>, AppError> {
+    let Some(c) = latest(&mut *conn, bot.id, false).await? else {
+        return Ok(None);
+    };
+    if c.ensure_current(conn, settings, bot).await?.is_err() || c.role_deadline().is_err() {
+        return Ok(None);
+    }
+    Ok(Some(c))
+}
+
 /// `pending_for`: what the bot's page says of an emailed request.
 pub async fn pending_for(
     conn: &mut PgConnection,
     settings: &SiteSettings,
     bot: &Bot,
 ) -> Result<Option<Value>, AppError> {
-    let Some(c) = latest(&mut *conn, bot.id, false).await? else {
-        return Ok(None);
-    };
-    if c.ensure_current(&mut *conn, settings, bot).await?.is_err() || c.role_deadline().is_err() {
-        return Ok(None);
+    match pending(&mut *conn, settings, bot).await? {
+        Some(c) => c.email_summary(conn).await,
+        None => Ok(None),
     }
-    if c.method != Method::Email {
-        return Ok(None);
-    }
-    let requested_by: Option<String> =
-        sqlx::query_scalar("SELECT username FROM users WHERE id = $1")
-            .bind(c.actor_id)
-            .fetch_optional(conn)
-            .await?;
-    Ok(requested_by.map(|username| {
-        json!({
-            "requested_by": username,
-            "timeframe": c.intent.timeframe,
-            "expires_at": crate::topic_list::time_json(c.expires_at.naive_utc()),
-            "role_expires_at": c.intent.expires_at,
-        })
-    }))
 }
 
 impl Confirmation {
+    /// `email_summary`
+    pub async fn email_summary(&self, conn: &mut PgConnection) -> Result<Option<Value>, AppError> {
+        if self.method != Method::Email {
+            return Ok(None);
+        }
+        let requested_by: Option<String> =
+            sqlx::query_scalar("SELECT username FROM users WHERE id = $1")
+                .bind(self.actor_id)
+                .fetch_optional(conn)
+                .await?;
+        Ok(requested_by.map(|username| {
+            json!({
+                "requested_by": username,
+                "timeframe": self.intent.timeframe,
+                "expires_at": crate::topic_list::time_json(self.expires_at.naive_utc()),
+                "role_expires_at": self.intent.expires_at,
+            })
+        }))
+    }
+
+    /// `two_factor?`
+    pub fn two_factor(&self) -> bool {
+        self.method == Method::TwoFactor
+    }
+
+    /// `at_destination?`
+    pub fn at_destination(&self, name: &str, resource_id: i64) -> bool {
+        self.intent.return_to.as_deref() == Some(name) && self.intent.return_id == Some(resource_id)
+    }
+
     /// `role_deadline`
     pub fn role_deadline(&self) -> Result<Option<DateTime<Utc>>, Refusal> {
         deadline(

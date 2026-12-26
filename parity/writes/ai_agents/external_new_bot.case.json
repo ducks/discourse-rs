@@ -1,0 +1,144 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9101, 'support_bot', 'support_bot', 'Support', 3, false, false, true, true, true, now(), now()), (-9102, 'Spare_bot', 'spare_bot', NULL, 1, false, false, true, true, true, now(), now()), (-9103, 'idle_bot', 'idle_bot', NULL, 1, false, false, false, true, true, now(), now()), (-9104, 'quiet_bot', 'quiet_bot', NULL, 1, false, false, true, true, false, now(), now()), (-9105, 'model_bot', 'model_bot', NULL, 1, false, false, true, true, true, now(), now()), (-9106, 'boss_bot', 'boss_bot', NULL, 1, true, false, true, true, true, now(), now()), (-9107, 'mod_bot', 'mod_bot', NULL, 1, false, true, true, true, true, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) SELECT id, now() FROM users WHERE id BETWEEN -9107 AND -9101",
+    "INSERT INTO user_emails (user_id, email, normalized_email, \"primary\", created_at, updated_at) SELECT id, username_lower || '@does-not-exist.invalid', username_lower || '@does-not-exist.invalid', true, now(), now() FROM users WHERE id BETWEEN -9107 AND -9101 ORDER BY id",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (1, -9106, now(), now()), (3, -9106, now(), now()), (2, -9107, now(), now()), (3, -9107, now(), now())",
+    "INSERT INTO bot_role_grants (id, user_id, role, granted_by_id, timeframe, expires_at, created_at, updated_at) VALUES (9501, -9106, 0, 1, 'forever', NULL, now() - interval '1 day', now())",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, user_id, created_at, updated_at) VALUES (101, 'Claude', 'claude', 'anthropic', 'DiscourseAi::Tokenizer::AnthropicTokenizer', 200000, 'https://api.anthropic.com/v1/messages', 'sk', '{}', FALSE, -9105, now(), now()), (102, 'Chat', 'gpt', 'open_ai', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 200000, 'https://api.openai.com/v1/chat/completions', 'sk', '{}', FALSE, NULL, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Support",
+          "description": "Answers questions",
+          "external_bot": true,
+          "create_bot": true
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Second",
+          "description": "Answers questions",
+          "external_bot": true,
+          "create_bot": true,
+          "generate_api_key": true,
+          "bot_username": "second_bot",
+          "bot_trust_level": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Second",
+          "description": "Answers questions",
+          "external_bot": true,
+          "create_bot": true,
+          "generate_api_key": true,
+          "bot_username": "third_bot"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Third",
+          "description": "Answers questions",
+          "external_bot": true,
+          "create_bot": true,
+          "bot_username": "bad!name"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Third",
+          "description": "Answers questions",
+          "external_bot": true,
+          "create_bot": true,
+          "bot_username": [
+            "x"
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Third",
+          "description": "Answers questions",
+          "external_bot": true,
+          "create_bot": true,
+          "user_id": -9101
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Third",
+          "description": "Answers questions",
+          "external_bot": true,
+          "create_bot": true,
+          "bot_trust_level": 0
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Third",
+          "description": "Answers questions",
+          "external_bot": true,
+          "create_bot": true,
+          "bot_trust_level": "2.5"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents.json",
+      "params": {
+        "ai_agent": {
+          "name": "Third",
+          "description": "Answers questions",
+          "external_bot": true,
+          "create_bot": true,
+          "bot_trust_level": null
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/plugins/discourse-ai/ai-agents/bot-candidates.json"
+    }
+  ],
+  "ignore": [
+    "/jobs/2"
+  ]
+}

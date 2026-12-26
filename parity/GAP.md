@@ -10,9 +10,9 @@ are in the script's header.
 - **Rails request-spec scenarios covered by a parity case: 890 of ~12548 (7.1%)**
   (531 request-spec files in core and bundled plugins; 1830 request-spec scenarios inventoried in
   parity/SPEC_COVERAGE.md, the rest not looked at yet)
-- **Refusals: 1883 distinct `Unsupported` messages** at 2219 sites
+- **Refusals: 1883 distinct `Unsupported` messages** at 2220 sites
   (plus 38 sites with a computed message)
-- Write cases: 4014, 43 not_yet, 319 with ignored fields
+- Write cases: 4027, 43 not_yet, 321 with ignored fields
 - Golden cases: 277, 0 not_yet, 108 with ignored fields
 - Inventoried request-spec scenarios: 938 covered, 381 recordable,
   264 needs-harness, 345 unported (1928 in 93 sections)
@@ -21,7 +21,7 @@ are in the script's header.
 
 | Area | Sites | Messages |
 |---|---|---|
-| src/routes | 506 | 425 |
+| src/routes | 505 | 423 |
 | src/admin | 152 | 134 |
 | src/email | 124 | 113 |
 | src/users | 105 | 98 |
@@ -33,7 +33,7 @@ are in the script's header.
 | src/topics | 66 | 54 |
 | src/posts | 62 | 56 |
 | src/themes | 61 | 54 |
-| src/plugins/ai | 53 | 48 |
+| src/plugins/ai | 55 | 50 |
 | src/categories | 50 | 38 |
 | src/auth | 32 | 29 |
 | src/signup | 23 | 18 |
@@ -136,7 +136,7 @@ are in the script's header.
 | src/sidebar_backfill | 1 | 1 |
 | src/site | 1 | 1 |
 | src/watched_words | 1 | 1 |
-| **All** | **2219** | **1883** |
+| **All** | **2220** | **1883** |
 
 Messages are distinct within an area; the total counts each text once.
 
@@ -153,12 +153,12 @@ Messages are distinct within an area; the total counts each text once.
 | src/routes/tag_admin.rs | 15 |
 | src/routes/omniauth.rs | 14 |
 | src/routes/users.rs | 14 |
-| src/routes/ai_agents.rs | 13 |
 | src/routes/site_texts.rs | 13 |
 | src/routes/tags.rs | 13 |
 | src/routes/login_required.rs | 12 |
 | src/routes/categories.rs | 11 |
 | src/routes/new_topic.rs | 11 |
+| src/routes/ai_agents.rs | 9 |
 | src/routes/ai_llms.rs | 9 |
 | src/routes/drafts.rs | 9 |
 | src/routes/gamification.rs | 9 |
@@ -188,7 +188,7 @@ Messages are distinct within an area; the total counts each text once.
 | admin_reports | 24 | 1 | 2 | 1 |
 | admin_search | 4 | 0 | 1 | 0 |
 | admin_users | 157 | 1 | 11 | 5 |
-| ai_agents | 18 | 0 | 0 | 0 |
+| ai_agents | 31 | 0 | 2 | 0 |
 | ai_llms | 32 | 0 | 17 | 5 |
 | ai_tools | 11 | 0 | 0 | 0 |
 | api | 24 | 0 | 0 | 1 |
@@ -276,7 +276,7 @@ Messages are distinct within an area; the total counts each text once.
 | watched_words | 59 | 0 | 4 | 0 |
 | web_hooks | 76 | 1 | 4 | 4 |
 | wizard | 8 | 2 | 5 | 0 |
-| **All** | **4014** | **43** | **319** | **137** |
+| **All** | **4027** | **43** | **321** | **137** |
 
 ## Request-spec inventory (parity/SPEC_COVERAGE.md)
 

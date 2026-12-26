@@ -129,7 +129,7 @@ fn message(state: &AppState, attribute: &str, key: &str, count: Option<i64>) -> 
 }
 
 /// What the request asks for, past the contract.
-struct Contract {
+pub(crate) struct Contract {
     name: Option<String>,
     username: String,
     trust_level: i32,
@@ -145,7 +145,7 @@ struct KeyContract {
 }
 
 /// User::CreateBot's params contract: Err holds its full messages.
-fn contract(
+pub(crate) fn contract(
     state: &AppState,
     s: &SiteSettings,
     bot: &Map<String, Value>,
@@ -218,7 +218,7 @@ fn contract(
 
 /// `BotUser.new("core").next_id`, committed before the creation's
 /// transaction.
-async fn reserve_bot_id(pool: &sqlx::PgPool) -> Result<i32, AppError> {
+pub(crate) async fn reserve_bot_id(pool: &sqlx::PgPool) -> Result<i32, AppError> {
     let mut tx = pool.begin().await?;
     let id = crate::bot_user::next_id(&mut tx, "core").await?;
     tx.commit().await?;
@@ -294,7 +294,7 @@ async fn user_errors(
 }
 
 /// `render_json_error(obj)`: 422 with the messages.
-fn json_errors(errors: Vec<String>) -> Response {
+pub(crate) fn json_errors(errors: Vec<String>) -> Response {
     (
         StatusCode::UNPROCESSABLE_ENTITY,
         Json(json!({ "errors": errors })),
@@ -302,23 +302,11 @@ fn json_errors(errors: Vec<String>) -> Response {
         .into_response()
 }
 
-/// POST /admin/users/bots(.json)
-pub(crate) async fn create_bot(
-    state: AppState,
-    guardian: crate::guardian::Guardian,
-    headers: HeaderMap,
-    uri: Uri,
-    body: Bytes,
-) -> Result<Response, AppError> {
-    // AdminConstraint: nobody else has the route.
-    if !guardian.is_admin() {
-        return Ok(crate::routes::topics::not_found_response(&state));
-    }
-    let Some(p) = super::config_about::params_of(&state, &headers, &uri, &body, "POST") else {
-        return Ok(crate::routes::session::bad_csrf());
-    };
-    let actor = super::mcp::acting(&guardian)?;
-    // rate_limit_bot_creation
+/// `User::CreateBot.rate_limit!`: the response over the limit.
+pub(crate) async fn rate_limited(
+    state: &AppState,
+    actor: i32,
+) -> Result<Option<Response>, AppError> {
     let limiter = crate::rate_limiter::RateLimiter::new(
         Some(crate::rate_limiter::LimitUser {
             id: actor,
@@ -329,69 +317,57 @@ pub(crate) async fn create_bot(
         60,
     )
     .apply_limit_to_staff();
-    if let Err(limit) = limiter
+    Ok(limiter
         .performed(&state.pool, state.config.rate_limits)
         .await?
-    {
-        return Ok(limit.into_response(&state.i18n));
+        .err()
+        .map(|limit| limit.into_response(&state.i18n)))
+}
+
+/// `policy :site_not_archived` (can_create_bot is the admin check).
+pub(crate) fn archived(state: &AppState, s: &SiteSettings) -> Result<Option<Response>, AppError> {
+    if !s.get("site_archived")?.truthy() {
+        return Ok(None);
     }
-    // `params.expect(bot: %i[name username trust_level interactive_bot] +
-    // plugin params)` (chat registers none since d51d71902f6):
-    // a hash with a permitted scalar, else ParameterMissing.
-    let bot: Map<String, Value> = match p.get("bot") {
-        Some(Value::Object(m)) => m
-            .iter()
-            .filter(|(k, v)| {
-                matches!(
-                    k.as_str(),
-                    "name" | "username" | "trust_level" | "interactive_bot"
-                ) && scalar(v)
-            })
-            .map(|(k, v)| (k.clone(), v.clone()))
-            .collect(),
-        _ => Map::new(),
-    };
-    if bot.is_empty() {
-        return Ok(super::mcp::param_missing("bot"));
-    }
-    // `key`, since `api_key` would be read as a credential.
-    let key = match p.get("key") {
-        None | Some(Value::Null) => None,
-        Some(Value::Object(k)) => Some(k),
-        Some(_) => return Ok(crate::routes::search::invalid_parameters(&state, "key")),
-    };
-    let mut conn = state.pool.acquire().await?;
-    let s = settings(&state, &mut conn).await?;
-    // policy :site_not_archived (can_create_bot is the admin check)
-    if s.get("site_archived")?.truthy() {
-        let text = state
-            .i18n
-            .t("site_archived_error")
-            .unwrap_or("This site is in archive mode. Interactions are disabled.");
-        return Ok((
+    let text = state
+        .i18n
+        .t("site_archived_error")
+        .unwrap_or("This site is in archive mode. Interactions are disabled.");
+    Ok(Some(
+        (
             StatusCode::SERVICE_UNAVAILABLE,
             Json(json!({ "errors": [text], "error_type": "site_archived" })),
         )
-            .into_response());
-    }
-    let c = match contract(&state, &s, &bot, key)? {
-        Ok(c) => c,
-        Err(errors) => return Ok(json_errors(errors)),
-    };
-    let bot_id = reserve_bot_id(&state.pool).await?;
-    drop(conn);
+            .into_response(),
+    ))
+}
 
-    let mut tx = state.pool.begin().await?;
-    let errors = user_errors(&mut tx, &state, &s, &c).await?;
+/// The bot's id, and its API key with the plain text.
+type Created = (i32, Option<(super::api_keys::KeyRow, String)>);
+
+/// User::CreateBot's transaction: the bot, its log and the optional key.
+/// The caller commits, with what depends on the bot; a refusal must roll
+/// back.
+pub(crate) async fn persist(
+    tx: &mut PgConnection,
+    state: &AppState,
+    s: &SiteSettings,
+    actor: i32,
+    bot_id: i32,
+    c: &Contract,
+) -> Result<Result<Created, Response>, AppError> {
+    let errors = user_errors(&mut *tx, state, s, c).await?;
     if !errors.is_empty() {
-        return Ok(json_errors(errors));
+        return Ok(Err(json_errors(errors)));
     }
     // ApiKeyScope.build_from_params runs in the key's step, after the
     // user's; its InvalidParameters rolls the bot back.
     let key_plan = match &c.api_key {
         Some(k) => {
-            let Ok(scopes) = super::api_keys::build_scopes(&s, &k.scopes)? else {
-                return Ok(crate::routes::search::invalid_parameters(&state, "scopes"));
+            let Ok(scopes) = super::api_keys::build_scopes(s, &k.scopes)? else {
+                return Ok(Err(crate::routes::search::invalid_parameters(
+                    state, "scopes",
+                )));
             };
             let mode = SCOPE_MODES
                 .iter()
@@ -403,9 +379,9 @@ pub(crate) async fn create_bot(
                 .filter(|d| !crate::ruby::is_blank(d))
                 .unwrap_or_else(|| c.username.clone());
             let errors =
-                super::api_keys::validation_errors(&state, Some(&description), mode, &scopes);
+                super::api_keys::validation_errors(state, Some(&description), mode, &scopes);
             if !errors.is_empty() {
-                return Ok(json_errors(errors));
+                return Ok(Err(json_errors(errors)));
             }
             Some((description, mode, scopes))
         }
@@ -413,13 +389,13 @@ pub(crate) async fn create_bot(
     };
     let email = format!("{}@does-not-exist.invalid", crate::accounts::random_hex());
     let payloads = crate::web_hooks::Payloads {
-        settings: &s,
+        settings: s,
         i18n: &state.i18n,
         config: &state.config,
     };
     let user_id = crate::signup::insert_user(
-        &mut tx,
-        &s,
+        &mut *tx,
+        s,
         &payloads,
         &crate::signup::NewUser {
             id: Some(bot_id),
@@ -456,13 +432,13 @@ pub(crate) async fn create_bot(
         "trust_level: {}\ninteractive_bot: {}",
         c.trust_level, c.interactive_bot
     ))
-    .bind(crate::staff_action_logs::admin_only("create_bot", &s)?)
+    .bind(crate::staff_action_logs::admin_only("create_bot", s)?)
     .execute(&mut *tx)
     .await?;
     let key = match key_plan {
         Some((description, mode, scopes)) => Some(
             super::api_keys::insert(
-                &mut tx,
+                &mut *tx,
                 actor,
                 &super::api_keys::NewKey {
                     user_id: Some(user_id),
@@ -476,6 +452,70 @@ pub(crate) async fn create_bot(
             .await?,
         ),
         None => None,
+    };
+    Ok(Ok((user_id, key)))
+}
+
+/// POST /admin/users/bots(.json)
+pub(crate) async fn create_bot(
+    state: AppState,
+    guardian: crate::guardian::Guardian,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    // AdminConstraint: nobody else has the route.
+    if !guardian.is_admin() {
+        return Ok(crate::routes::topics::not_found_response(&state));
+    }
+    let Some(p) = super::config_about::params_of(&state, &headers, &uri, &body, "POST") else {
+        return Ok(crate::routes::session::bad_csrf());
+    };
+    let actor = super::mcp::acting(&guardian)?;
+    if let Some(r) = rate_limited(&state, actor).await? {
+        return Ok(r);
+    }
+    // `params.expect(bot: %i[name username trust_level interactive_bot] +
+    // plugin params)` (chat registers none since d51d71902f6):
+    // a hash with a permitted scalar, else ParameterMissing.
+    let bot: Map<String, Value> = match p.get("bot") {
+        Some(Value::Object(m)) => m
+            .iter()
+            .filter(|(k, v)| {
+                matches!(
+                    k.as_str(),
+                    "name" | "username" | "trust_level" | "interactive_bot"
+                ) && scalar(v)
+            })
+            .map(|(k, v)| (k.clone(), v.clone()))
+            .collect(),
+        _ => Map::new(),
+    };
+    if bot.is_empty() {
+        return Ok(super::mcp::param_missing("bot"));
+    }
+    // `key`, since `api_key` would be read as a credential.
+    let key = match p.get("key") {
+        None | Some(Value::Null) => None,
+        Some(Value::Object(k)) => Some(k),
+        Some(_) => return Ok(crate::routes::search::invalid_parameters(&state, "key")),
+    };
+    let mut conn = state.pool.acquire().await?;
+    let s = settings(&state, &mut conn).await?;
+    if let Some(r) = archived(&state, &s)? {
+        return Ok(r);
+    }
+    let c = match contract(&state, &s, &bot, key)? {
+        Ok(c) => c,
+        Err(errors) => return Ok(json_errors(errors)),
+    };
+    let bot_id = reserve_bot_id(&state.pool).await?;
+    drop(conn);
+
+    let mut tx = state.pool.begin().await?;
+    let (user_id, key) = match persist(&mut tx, &state, &s, actor, bot_id, &c).await? {
+        Ok(made) => made,
+        Err(r) => return Ok(r),
     };
     tx.commit().await?;
 

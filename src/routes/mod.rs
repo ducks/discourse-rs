@@ -3,6 +3,7 @@ use crate::admin::routes as admin;
 mod about;
 pub(crate) mod accounts;
 mod ai_agents;
+mod ai_external_agents;
 mod ai_llms;
 mod ai_tools;
 mod archive_message;

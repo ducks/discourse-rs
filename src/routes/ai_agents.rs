@@ -3,11 +3,10 @@
 //! ai_agents_controller.rb) at /admin/plugins/discourse-ai/ai-agents: the
 //! list with the form's metadata (the tools, models and settings), an
 //! agent, create, update, destroy, its bot user, export and import.
+//! External bots' actions are in ai_external_agents.rs.
 //!
-//! Refused, each with its ROADMAP item: external bots (external, the API
-//! key, instructions, bot candidates, and creating, updating or deleting
-//! one: 202b3), stream_reply (the bot, 202b5), MCP server
-//! assignments (202f) and RAG sources (202e). `files/remove` and
+//! Refused, each with its ROADMAP item: stream_reply (the bot, 202b5),
+//! MCP server assignments (202f) and RAG sources (202e). `files/remove` and
 //! `files/status` are routes to actions Rails does not have: 404.
 
 use axum::Json;
@@ -17,19 +16,20 @@ use axum::http::{HeaderMap, Method, StatusCode, Uri, header};
 use axum::response::{IntoResponse, Response};
 use serde_json::{Map, Value, json};
 
+use super::ai_external_agents;
 use super::ai_llms::{gate, load_settings, unprocessable, urls, write_params};
 use super::ai_tools::llms_for_serialization;
 use crate::plugins::ai::agents::ai_agent::{self, AiAgent, Nils, ParamsError, Permitted, Raw};
 use crate::plugins::ai::agents::ai_tool::AiTool;
 use crate::plugins::ai::agents::transfer::{self, ImportError};
-use crate::plugins::ai::agents::{catalog, features, rag, staff_log};
+use crate::plugins::ai::agents::{catalog, external_bot, features, rag, staff_log};
 use crate::session::current::AuthGuardian;
 use crate::site_settings::SiteSettings;
 use crate::{AppError, AppState, Unsupported};
 
 const BASE: &str = "/admin/plugins/discourse-ai/ai-agents";
 
-fn actor_of(guardian: &crate::guardian::Guardian) -> Result<i32, AppError> {
+pub(super) fn actor_of(guardian: &crate::guardian::Guardian) -> Result<i32, AppError> {
     Ok(guardian
         .user()
         .ok_or(Unsupported("an admin without a user"))?
@@ -37,7 +37,10 @@ fn actor_of(guardian: &crate::guardian::Guardian) -> Result<i32, AppError> {
 }
 
 /// `AiAgent.find(params[:id])` (cast as Rails casts "12abc").
-async fn find(conn: &mut sqlx::PgConnection, raw: &str) -> Result<Option<AiAgent>, AppError> {
+pub(super) async fn find(
+    conn: &mut sqlx::PgConnection,
+    raw: &str,
+) -> Result<Option<AiAgent>, AppError> {
     let raw = raw.strip_suffix(".json").unwrap_or(raw);
     let t = raw.trim_start();
     if !t.starts_with(|c: char| c.is_ascii_digit() || c == '-' || c == '+') {
@@ -46,7 +49,7 @@ async fn find(conn: &mut sqlx::PgConnection, raw: &str) -> Result<Option<AiAgent
     Ok(AiAgent::find(conn, crate::ruby::to_i(t)).await?)
 }
 
-fn params_error(state: &AppState, e: ParamsError) -> Response {
+pub(super) fn params_error(state: &AppState, e: ParamsError) -> Response {
     match e {
         ParamsError::Missing => (
             StatusCode::BAD_REQUEST,
@@ -77,6 +80,31 @@ async fn refuse_mcp(conn: &mut sqlx::PgConnection, agent_id: i64) -> Result<(), 
     Ok(())
 }
 
+/// BasicUserSerializer of an agent's bot user.
+pub(super) async fn agent_user(
+    state: &AppState,
+    conn: &mut sqlx::PgConnection,
+    settings: &SiteSettings,
+    user_id: Option<i32>,
+) -> Result<Value, AppError> {
+    let Some(id) = user_id else {
+        return Ok(Value::Null);
+    };
+    let urls = urls(state, settings);
+    let mut user = crate::plugins::policy::basic_users(conn, &urls, &[id])
+        .await?
+        .into_iter()
+        .next()
+        .unwrap_or(Value::Null);
+    // The system user's avatar may be the site's small logo.
+    if let Some(template) = crate::avatar::template_for(conn, &urls, id).await?
+        && let Some(o) = user.as_object_mut()
+    {
+        o.insert("avatar_template".into(), json!(template));
+    }
+    Ok(user)
+}
+
 /// LocalizedAiAgentSerializer.
 async fn serialize_agent(
     state: &AppState,
@@ -85,9 +113,6 @@ async fn serialize_agent(
     agent: &AiAgent,
     subagent_tokens: usize,
 ) -> Result<Value, AppError> {
-    if agent.external_bot {
-        return Err(Unsupported("external bot agents (ROADMAP 202b3)").into());
-    }
     refuse_mcp(conn, agent.id).await?;
     let sources: bool = sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM rag_document_sources WHERE target_type = 'AiAgent' AND target_id = $1)",
@@ -197,25 +222,11 @@ async fn serialize_agent(
         "features".into(),
         json!(features::features_using(conn, settings, &state.site_setting_defs, agent.id).await?),
     );
+    out.insert(
+        "user".into(),
+        agent_user(state, conn, settings, agent.user_id).await?,
+    );
     let urls = urls(state, settings);
-    let user = match agent.user_id {
-        Some(id) => {
-            let mut user = crate::plugins::policy::basic_users(conn, &urls, &[id])
-                .await?
-                .into_iter()
-                .next()
-                .unwrap_or(Value::Null);
-            // The system user's avatar may be the site's small logo.
-            if let Some(template) = crate::avatar::template_for(conn, &urls, id).await?
-                && let Some(o) = user.as_object_mut()
-            {
-                o.insert("avatar_template".into(), json!(template));
-            }
-            user
-        }
-        None => Value::Null,
-    };
-    out.insert("user".into(), user);
     let uploads = crate::plugins::ai::agents::ai_tool::rag_uploads(
         conn, settings, &urls, "AiAgent", agent.id,
     )
@@ -268,7 +279,23 @@ pub async fn index(
     let i18n = &state.i18n;
     let tokens = ai_agent::subagent_tool_token_count(&mut conn, i18n).await?;
     let mut agents = Vec::new();
+    let site_groups = external_bot::allowed_groups(&mut conn, &settings).await?;
     for agent in AiAgent::ordered(&mut conn).await? {
+        if agent.external_bot {
+            agents.push(
+                ai_external_agents::serialize(
+                    &state,
+                    &mut conn,
+                    &settings,
+                    &guardian,
+                    &agent,
+                    &site_groups,
+                    false,
+                )
+                .await?,
+            );
+            continue;
+        }
         agents.push(serialize_agent(&state, &mut conn, &settings, &agent, tokens).await?);
     }
     let image_tools = catalog::custom_image_tools_exist(&mut conn).await?;
@@ -375,6 +402,18 @@ pub async fn edit(
     let Some(agent) = find(&mut conn, &id).await? else {
         return Ok(super::topics::not_found_response(&state));
     };
+    if agent.external_bot {
+        drop(conn);
+        return ai_external_agents::render(
+            &state,
+            &settings,
+            &guardian,
+            &agent,
+            StatusCode::OK,
+            None,
+        )
+        .await;
+    }
     agent_response(&state, &mut conn, &settings, &agent, StatusCode::OK).await
 }
 
@@ -490,7 +529,7 @@ fn json_fields(before: &AiAgent, after: &AiAgent) -> Vec<(&'static str, String, 
     ]
 }
 
-async fn log_creation(
+pub(super) async fn log_creation(
     conn: &mut sqlx::PgConnection,
     actor: i32,
     agent: &AiAgent,
@@ -510,8 +549,28 @@ async fn log_creation(
     .await
 }
 
+/// `log_ai_agent_deletion`
+pub(super) async fn log_deletion(
+    conn: &mut sqlx::PgConnection,
+    actor: i32,
+    agent: &AiAgent,
+) -> Result<(), AppError> {
+    staff_log::log_deletion(
+        conn,
+        actor,
+        "agent",
+        vec![
+            ("agent_id", agent.id.to_string()),
+            ("name", agent.name.clone()),
+            ("description", agent.description.clone()),
+        ],
+        &agent.name,
+    )
+    .await
+}
+
 /// `log_ai_agent_update`
-async fn log_update(
+pub(super) async fn log_update(
     conn: &mut sqlx::PgConnection,
     i18n: &crate::i18n::I18n,
     actor: i32,
@@ -600,16 +659,9 @@ async fn log_spam_model_update(
     Ok(())
 }
 
-/// What the request asks that this slice refuses: an external bot, MCP
-/// servers, RAG document sources.
-fn refuse_unported(payload: &Value, permitted: &Permitted) -> Result<(), AppError> {
-    if payload
-        .get("external_bot")
-        .and_then(crate::plugins::ai::llm_model::cast_boolean)
-        == Some(true)
-    {
-        return Err(Unsupported("creating an external bot agent (ROADMAP 202b3)").into());
-    }
+/// What the request asks that is not ported: MCP servers, RAG document
+/// sources.
+fn refuse_unported(permitted: &Permitted) -> Result<(), AppError> {
     if permitted
         .mcp_server_ids
         .as_ref()
@@ -733,6 +785,14 @@ pub async fn create(
     let Some(payload) = ai_agent::payload(&p).cloned() else {
         return Ok(params_error(&state, ParamsError::Missing));
     };
+    if payload
+        .get("external_bot")
+        .and_then(crate::plugins::ai::llm_model::cast_boolean)
+        == Some(true)
+    {
+        drop(tx);
+        return ai_external_agents::create(&state, &settings, &guardian, &payload).await;
+    }
     let mut permitted = match ai_agent::permit(&payload)? {
         Ok(p) => p,
         Err(e) => return Ok(params_error(&state, e)),
@@ -740,7 +800,7 @@ pub async fn create(
     if delegated(&mut tx, &headers).await? {
         permitted.drop_rag();
     }
-    refuse_unported(&payload, &permitted)?;
+    refuse_unported(&permitted)?;
     rag::link_target_and_uploads(&mut tx, &settings, &permitted.rag_upload_ids).await?;
     let mut agent = AiAgent::new();
     let (mut raw, mut nils) = (Raw::new(), Nils::default());
@@ -787,7 +847,8 @@ pub async fn update(
         return Ok(super::topics::not_found_response(&state));
     };
     if before.external_bot {
-        return Err(Unsupported("updating an external bot agent (ROADMAP 202b3)").into());
+        let payload = ai_agent::payload(&p);
+        return ai_external_agents::update(&state, tx, &settings, &guardian, before, payload).await;
     }
     let Some(payload) = ai_agent::payload(&p).cloned() else {
         return Ok(params_error(&state, ParamsError::Missing));
@@ -799,7 +860,7 @@ pub async fn update(
     if delegated(&mut tx, &headers).await? {
         permitted.drop_rag();
     }
-    refuse_unported(&payload, &permitted)?;
+    refuse_unported(&permitted)?;
     refuse_mcp(&mut tx, before.id).await?;
     let spam_before: Option<(i64, Option<i64>)> = if permitted.attrs.contains_key("default_llm_id")
     {
@@ -854,9 +915,10 @@ pub async fn destroy(
     uri: Uri,
     body: Bytes,
 ) -> Result<Response, AppError> {
-    if let Err(r) = write_params(&state, &method, &headers, &uri, &body) {
-        return Ok(*r);
-    }
+    let p = match write_params(&state, &method, &headers, &uri, &body) {
+        Ok(p) => p,
+        Err(r) => return Ok(*r),
+    };
     let mut tx = state.pool.begin().await?;
     let settings = load_settings(&state, &mut tx).await?;
     if let Some(r) = gate(&state, &guardian, &settings)? {
@@ -867,23 +929,12 @@ pub async fn destroy(
         return Ok(super::topics::not_found_response(&state));
     };
     if agent.external_bot {
-        return Err(Unsupported("disconnecting an external bot agent (ROADMAP 202b3)").into());
+        return ai_external_agents::destroy(&state, tx, &settings, &guardian, agent, &p).await;
     }
     if let Err(errors) = ai_agent::destroy(&mut tx, &state.i18n, &agent).await? {
         return Ok(unprocessable(errors));
     }
-    staff_log::log_deletion(
-        &mut tx,
-        actor,
-        "agent",
-        vec![
-            ("agent_id", agent.id.to_string()),
-            ("name", agent.name.clone()),
-            ("description", agent.description.clone()),
-        ],
-        &agent.name,
-    )
-    .await?;
+    log_deletion(&mut tx, actor, &agent).await?;
     tx.commit().await?;
     Ok(StatusCode::NO_CONTENT.into_response())
 }
@@ -900,13 +951,6 @@ async fn later(
         return Ok(r);
     }
     Err(Unsupported(what).into())
-}
-
-pub async fn external(
-    State(state): State<AppState>,
-    AuthGuardian(guardian): AuthGuardian,
-) -> Result<Response, AppError> {
-    later(&state, &guardian, "external bot agents (ROADMAP 202b3)").await
 }
 
 /// POST .../ai-agents/:id/create-user: the agent's bot user.
@@ -1074,15 +1118,24 @@ pub(crate) fn routes(mut router: axum::Router<AppState>) -> axum::Router<AppStat
             .route(&format!("{BASE}{suffix}"), get(index).post(create))
             .route(&format!("{BASE}/new{suffix}"), get(new))
             .route(&format!("{BASE}/external/new{suffix}"), get(new))
-            .route(&format!("{BASE}/bot-candidates{suffix}"), get(external))
+            .route(
+                &format!("{BASE}/bot-candidates{suffix}"),
+                get(ai_external_agents::bot_candidates),
+            )
             .route(&format!("{BASE}/stream-reply{suffix}"), post(stream_reply))
             .route(&format!("{BASE}/import{suffix}"), post(import))
             .route(&format!("{BASE}/{{id}}/edit{suffix}"), get(edit))
-            .route(&format!("{BASE}/{{id}}/external{suffix}"), get(external))
-            .route(&format!("{BASE}/{{id}}/api-key{suffix}"), post(external))
+            .route(
+                &format!("{BASE}/{{id}}/external{suffix}"),
+                get(ai_external_agents::external),
+            )
+            .route(
+                &format!("{BASE}/{{id}}/api-key{suffix}"),
+                post(ai_external_agents::generate_api_key),
+            )
             .route(
                 &format!("{BASE}/{{id}}/instructions-copied{suffix}"),
-                put(external),
+                put(ai_external_agents::instructions_copied),
             )
             .route(
                 &format!("{BASE}/{{id}}/create-user{suffix}"),

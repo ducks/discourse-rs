@@ -961,11 +961,16 @@ fn hide_secrets(doc: &mut Value) {
     // whole value where it stands alone (the row, a staff log's subject)
     // and inside the log's list of changes.
     for response in doc["responses"].as_array().cloned().unwrap_or_default() {
-        let key = &response["body"]["key"];
-        if let (Some(full), Some(truncated)) = (key["key"].as_str(), key["truncated_key"].as_str())
-            && full.len() == 64
-            && full.starts_with(truncated)
-        {
+        let body = &response["body"];
+        let key = &body["key"];
+        let created = match (key["key"].as_str(), key["truncated_key"].as_str()) {
+            (Some(full), Some(truncated)) if full.starts_with(truncated) => Some((full, truncated)),
+            // An external agent's, shown without its record.
+            _ => body["generated_api_key"]
+                .as_str()
+                .and_then(|full| Some((full, full.get(..4)?))),
+        };
+        if let Some((_, truncated)) = created.filter(|(full, _)| full.len() == 64) {
             secrets.push((
                 format!("truncated_key: {truncated}"),
                 "truncated_key: <truncated_key>",
