@@ -6,9 +6,6 @@
 //! that starts with the model gets a user turn before it, two model turns
 //! in a row one between them, and a tool call without its result (or the
 //! reverse) becomes text the model can read but not act on.
-//!
-//! `user_request_index` and the message offsets are for context
-//! preparation, and come with the bot's conversations (ROADMAP 202b5).
 
 use serde_json::{Map, Value, json};
 
@@ -208,6 +205,14 @@ pub struct Prompt {
     /// The provider's own tools (`NativeTools` ids).
     pub native_tools: Vec<String>,
     pub max_pixels: i64,
+    /// The topic and post it is about, for the audit log.
+    pub topic_id: Option<i64>,
+    pub post_id: Option<i64>,
+    /// `original_message_count`: the messages it was made of.
+    original_count: usize,
+    /// `@message_offset_changes`: how far the turns put between them moved
+    /// those from each position on.
+    offset_changes: Vec<(usize, usize)>,
     /// `@streamed_model_message`: where the answer being appended to is.
     streamed_model: Option<usize>,
 }
@@ -222,6 +227,10 @@ impl Prompt {
             tool_choice: None,
             native_tools: Vec::new(),
             max_pixels: 1_048_576,
+            topic_id: None,
+            post_id: None,
+            original_count: messages.len(),
+            offset_changes: Vec::new(),
             streamed_model: None,
         };
         if let Some(system) = system {
@@ -230,10 +239,58 @@ impl Prompt {
                 .push(Message::new(MessageType::System, system));
         }
         let incomplete = ToolCallBatch::incomplete_indices(&messages, true);
+        let first = prompt.messages.len();
+        prompt.original_count += first;
         for (i, message) in messages.into_iter().enumerate() {
+            let before = prompt.messages.len();
             prompt.append(message, incomplete.contains(&i));
+            if prompt.messages.len() != before + 1 {
+                let index = first + i;
+                // One dropped (a second system message) moves them back,
+                // which Rails counts below zero; none is ever sent.
+                let moved = prompt.messages.len().saturating_sub(index + 1);
+                prompt.offset_changes.push((index + 1, moved));
+            }
         }
         prompt
+    }
+
+    /// `user_request_index(preferred)`: the message that is what the user
+    /// asked, that one when it is, else the last that is.
+    pub fn user_request_index(&self, preferred: Option<usize>) -> Option<usize> {
+        let request = |m: &Message| {
+            m.kind == MessageType::User
+                && !m.turn_separator
+                && !super::prompt_hints::transient_hint(m)
+        };
+        preferred
+            .filter(|p| self.messages.get(*p).is_some_and(request))
+            .or_else(|| self.messages.iter().rposition(request))
+    }
+
+    /// `normalized_user_request_index(offset)`: the same, by the position
+    /// the message was given at.
+    pub fn normalized_user_request_index(&self, offset: Option<usize>) -> Option<usize> {
+        if let Some(offset) = offset.filter(|o| *o < self.original_count) {
+            let index = self.normalized_message_offset(offset);
+            if index < self.normalized_message_offset(offset + 1) {
+                return self.user_request_index(Some(index));
+            }
+        }
+        self.user_request_index(None)
+    }
+
+    /// `normalized_message_offset(offset)`: where the message given at that
+    /// position is, past the turns put before it.
+    pub fn normalized_message_offset(&self, offset: usize) -> usize {
+        if offset > self.original_count {
+            return offset;
+        }
+        self.offset_changes
+            .iter()
+            .rev()
+            .find(|(boundary, _)| offset >= *boundary)
+            .map_or(offset, |(_, moved)| offset + moved)
     }
 
     /// What `Llm#generate` makes of a string prompt: the user's text under
@@ -499,6 +556,28 @@ mod tests {
 
     fn kinds(p: &Prompt) -> Vec<MessageType> {
         p.messages.iter().map(|m| m.kind).collect()
+    }
+
+    #[test]
+    fn a_message_is_found_past_the_turns_put_before_it() {
+        use MessageType::*;
+        let messages = vec![
+            Message::new(User, "Hello"),
+            Message::tool_call(&call("1")),
+            Message::tool_result(&call("other"), "orphan"),
+            Message::new(User, "Next request"),
+        ];
+        let mut p = Prompt::new(Some("sys"), messages);
+        assert_eq!(kinds(&p), [System, User, Model, User, Model, User]);
+        assert_eq!(p.normalized_message_offset(4), 5);
+        assert_eq!(p.normalized_message_offset(5), 6);
+        assert_eq!(p.normalized_user_request_index(Some(1)), Some(1));
+        assert_eq!(p.normalized_user_request_index(None), Some(5));
+        // Neither a turn of ours nor a hint is what the user asked.
+        assert_eq!(p.user_request_index(Some(3)), Some(5));
+        let hint = super::super::prompt_hints::TOOL_DISCOVERY_RETRY_HINT;
+        p.push(Message::new(User, hint));
+        assert_eq!(p.user_request_index(Some(6)), Some(5));
     }
 
     #[test]

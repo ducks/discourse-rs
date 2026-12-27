@@ -433,7 +433,7 @@ async fn visible_topic(
 }
 
 /// `can_see_review_queue?`
-async fn can_see_review_queue(
+pub(crate) async fn can_see_review_queue(
     conn: &mut PgConnection,
     settings: &SiteSettings,
     guardian: &Guardian,

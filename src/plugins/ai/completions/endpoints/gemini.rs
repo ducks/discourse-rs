@@ -530,6 +530,17 @@ pub async fn adc_token(config: &crate::config::Config) -> Option<String> {
 }
 
 impl Provider for Gemini<'_> {
+    /// A model that draws answers with its images.
+    fn max_response_bytes(&self) -> usize {
+        static IMAGE: LazyLock<regex::Regex> =
+            LazyLock::new(|| regex::Regex::new(r"\bimage\b").expect("a valid pattern"));
+        if IMAGE.is_match(&self.model_id()) {
+            crate::plugins::ai::completions::upload_encoder::MAX_IMAGE_RESPONSE_BYTES
+        } else {
+            5 * 1024 * 1024
+        }
+    }
+
     fn provider_id(&self) -> i32 {
         provider::GEMINI
     }

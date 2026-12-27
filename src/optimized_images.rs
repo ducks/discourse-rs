@@ -250,6 +250,52 @@ pub async fn create_for(
     height: i32,
     crop: bool,
 ) -> Result<Option<Optimized>, CookError> {
+    let format = upload.extension.clone().unwrap_or_default();
+    create(
+        conn,
+        settings,
+        store,
+        upload,
+        (width, height),
+        crop,
+        &format,
+    )
+    .await
+}
+
+/// `upload.get_optimized_image(width, height, format:)`: the image of that
+/// size written in another format.
+pub async fn create_in_format(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    store: &FileStore,
+    upload: &Upload,
+    width: i32,
+    height: i32,
+    format: &str,
+) -> Result<Option<Optimized>, crate::AppError> {
+    create(
+        conn,
+        settings,
+        store,
+        upload,
+        (width, height),
+        false,
+        format,
+    )
+    .await
+    .map_err(app_error)
+}
+
+async fn create(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    store: &FileStore,
+    upload: &Upload,
+    (width, height): (i32, i32),
+    crop: bool,
+    format: &str,
+) -> Result<Option<Optimized>, CookError> {
     if width <= 0 || height <= 0 {
         return Ok(None);
     }
@@ -264,7 +310,7 @@ pub async fn create_for(
     if !decodable(ext) {
         return Ok(None);
     }
-    let extension = format!(".{ext}");
+    let extension = format!(".{format}");
     let existing: Option<Optimized> = sqlx::query_as(
         "SELECT id, url, width, height, filesize, version FROM optimized_images \
          WHERE upload_id = $1 AND width = $2 AND height = $3 AND extension = $4",
@@ -281,7 +327,8 @@ pub async fn create_for(
         }
         return Ok(Some(t));
     }
-    let Some(format) = Format::from_extension(ext) else {
+    let (Some(from), Some(to)) = (Format::from_extension(ext), Format::from_extension(format))
+    else {
         return Err(Unsupported("thumbnails of SVG or AVIF uploads").into());
     };
     // store.path_for(upload), or an external store's download.
@@ -297,7 +344,7 @@ pub async fn create_for(
     .clamp(1, 100) as u8;
     let (w, h) = (width as u32, height as u32);
     let bytes = tokio::task::spawn_blocking(move || {
-        images::thumbnail(&original, format, w, h, crop, quality)
+        images::thumbnail_as(&original, from, to, w, h, crop, quality)
     })
     .await
     .map_err(std::io::Error::other)?;

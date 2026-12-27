@@ -49,6 +49,22 @@ def tool_record(klass)
   # AiToolSerializer#deferable: `upfront?` decides since Discourse
   # 0fa6c12e23a (ToolDiscovery.deferable? is gone).
   record[:deferable] = !klass.upfront?
+  # What Agent#craft_prompt and the reply loop ask of a tool class.
+  message = klass.custom_system_message
+  record[:system_message] = message if message.present?
+  private_only = DiscourseAi::Agents::Tools::PrivateConversationOnly::ClassMethods
+  flags = {
+    private_conversation_only: klass.singleton_class.ancestors.include?(private_only),
+    allow_partial_tool_calls: klass.allow_partial_tool_calls?,
+    requires_approval: klass.requires_approval?,
+    mandatory_approval: klass.mandatory_approval?,
+    long_running: klass.long_running?,
+    injects_prompt: klass.method(:inject_prompt).owner != DiscourseAi::Agents::Tools::Tool.singleton_class,
+    restricted:
+      klass.singleton_class.instance_method(:available_for_context?).owner !=
+        DiscourseAi::Agents::Tools::Tool.singleton_class,
+  }
+  record.merge!(flags.select { |_, on| on })
   record
 end
 
@@ -96,6 +112,40 @@ DiscoursePluginRegistry
 # name and description as the i18n keys Agent.name and .description read
 # (or the text, for a class with names of its own), and whether they may
 # have a bot user.
+# What a prompt reads of the site is left as a %{name} for the port to fill.
+def agent_runtime(klass)
+  agent = klass.new
+  setting = SiteSetting.singleton_class
+  setting.alias_method(:recorded_default_locale, :default_locale)
+  setting.define_method(:default_locale) { "%{default_locale}" }
+  if klass == DiscourseAi::Agents::SqlHelper
+    klass.instance_variable_set(
+      :@schema,
+      { priority_tables: "%{priority_tables}", other_tables: "%{other_tables}" },
+    )
+  end
+  if klass == DiscourseAi::Agents::LocaleDetector
+    agent.define_singleton_method(:configured_locale_lines) { "%{configured_locale_lines}" }
+  end
+  names = ->(tools) { tools.map { |tool| tool.to_s } }
+  {
+    system_prompt: agent.system_prompt,
+    tools: names.call(agent.tools),
+    required_tools: names.call(agent.required_tools),
+    force_tool_use: names.call(agent.force_tool_use),
+    forced_tool_count: agent.forced_tool_count,
+    temperature: agent.temperature,
+    top_p: agent.top_p,
+    response_format: agent.response_format,
+    examples: agent.examples,
+    # The row's effort is used; kept to compare with the seeds.
+    thinking_effort: agent.thinking_effort,
+  }
+ensure
+  setting.alias_method(:default_locale, :recorded_default_locale)
+  setting.remove_method(:recorded_default_locale)
+end
+
 agent_base = DiscourseAi::Agents::Agent.singleton_class
 system_agents =
   DiscourseAi::Agents::Agent.system_agents.map do |klass, id|
@@ -112,6 +162,9 @@ system_agents =
       name: text.call(:name),
       description: text.call(:description),
       supports_bot_user: klass.supports_bot_user?,
+      # A system agent runs as its class says, whatever its row does. Those of
+      # other plugins build their prompts as they run, and run with them.
+      runtime: (agent_runtime(klass) if klass.to_s.start_with?("DiscourseAi::")),
     }
   end
 
@@ -122,6 +175,8 @@ record = {
   external: external,
   tool_discovery_minimum: DiscourseAi::Agents::ToolDiscovery::MINIMUM_SELECTED_TOOLS,
   subagent_max_prompt_length: DiscourseAi::Agents::SubagentRunner::MAX_PROMPT_LENGTH,
+  # LocaleSiteSetting.language_names, for LocaleDetector's prompt.
+  language_names: LocaleSiteSetting.language_names.transform_values { |names| names["name"] },
   # For checking the port's availability rules against the reference's
   # settings at recording time.
   available_now: DiscourseAi::Agents::Agent.all_available_tools.map { |k| k.to_s.split("::").last },

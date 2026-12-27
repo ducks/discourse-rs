@@ -1680,3 +1680,141 @@ async fn bedrock_converse_calls_the_api_as_the_sdk_does() {
             .is_none()
     );
 }
+
+/// A completion capped at that many tokens of text: what was streamed,
+/// what it returned, and whether the caller's cancel manager was tripped.
+async fn generate_capped(
+    state: &AppState,
+    model: &LlmModel,
+    stream: bool,
+    options: GenerateOptions<'_>,
+) -> (String, String, bool) {
+    use discourse_rs::plugins::ai::completions::cancel_manager::CancelManager;
+    let mut conn = state.pool.acquire().await.unwrap();
+    let settings = SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals)
+        .await
+        .unwrap();
+    drop(conn);
+    let cx = Cx {
+        pool: &state.pool,
+        config: &state.config,
+        settings: &settings,
+        i18n: &state.i18n,
+    };
+    let cancel = CancelManager::new(None);
+    let opts = GenerateOptions {
+        cancel_manager: Some(&cancel),
+        ..options
+    };
+    let llm = Llm::proxy(model, RailsEnv::Development).unwrap();
+    let prompt = Prompt::from_text("Input");
+    let mut streamed = String::new();
+    let mut collect = |p: &Partial| streamed.push_str(&p.to_s());
+    let output = if stream {
+        llm.generate(&cx, &prompt, &opts, Some(&mut collect)).await
+    } else {
+        llm.generate(&cx, &prompt, &opts, None).await
+    };
+    let output = output.unwrap().unwrap();
+    let text = output.0.iter().map(|p| p.to_s()).collect();
+    (streamed, text, cancel.cancelled())
+}
+
+#[tokio::test]
+async fn an_answer_is_cut_at_its_response_tokens() {
+    let db = TestDb::new().await;
+    let (state, stub, base) = site(&db).await;
+    let url = format!("{base}/v1/chat/completions");
+    let m = model(&state, 917, "open_ai", "gpt-4.1", &url, json!({})).await;
+    let whole = r#"{"choices":[{"index":0,"message":{"role":"assistant","content":"one two three four five"},"finish_reason":"stop"}],"usage":{"prompt_tokens":10,"completion_tokens":5}}"#;
+    let chunks = "data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"one two\"}}]}\n\n\
+         data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\" three four\"}}]}\n\n\
+         data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\" five\"}}]}\n\n\
+         data: [DONE]\n\n";
+    let capped = |n| GenerateOptions {
+        max_response_tokens: Some(n),
+        ..Default::default()
+    };
+    let cut = json!([2, "max_response_tokens"]);
+    let last = async || -> Value {
+        sqlx::query_scalar(
+            "SELECT jsonb_build_array(completion_state, stop_reason) \
+             FROM ai_api_audit_logs ORDER BY id DESC LIMIT 1",
+        )
+        .fetch_one(&state.pool)
+        .await
+        .unwrap()
+    };
+
+    reply(&stub, vec![(200, &[], whole)]);
+    let (_, text, _) = generate_capped(&state, &m, false, capped(3)).await;
+    assert_eq!(text, "one two three");
+    assert_eq!(last().await, cut);
+
+    let sse = [("Content-Type", "text/event-stream")];
+    reply(&stub, vec![(200, &sse, chunks)]);
+    let (streamed, _, cancelled) = generate_capped(&state, &m, true, capped(3)).await;
+    assert_eq!(streamed, "one two three");
+    assert!(!cancelled);
+    assert_eq!(last().await, cut);
+
+    // One within the cap is left as it is.
+    reply(&stub, vec![(200, &[], whole)]);
+    let (_, text, _) = generate_capped(&state, &m, false, capped(5)).await;
+    assert_eq!(text, "one two three four five");
+    assert_eq!(last().await, json!([1, "stop"]));
+
+    // The provider's ceiling: the cap with room for thinking, or the
+    // caller's own.
+    let ceiling = || {
+        let body: Value = serde_json::from_str(&stub.lock().unwrap().seen[0].1).unwrap();
+        body["max_completion_tokens"]
+            .as_i64()
+            .or(body["max_tokens"].as_i64())
+    };
+    assert_eq!(ceiling(), Some(5));
+    reply(&stub, vec![(200, &[], whole)]);
+    let options = GenerateOptions {
+        thinking_effort: Some("high".into()),
+        ..capped(10)
+    };
+    generate_capped(&state, &m, false, options).await;
+    assert_eq!(ceiling(), Some(10 + 16_384));
+    reply(&stub, vec![(200, &[], whole)]);
+    let options = GenerateOptions {
+        max_tokens: Some(500),
+        ..capped(10)
+    };
+    generate_capped(&state, &m, false, options).await;
+    assert_eq!(ceiling(), Some(500));
+
+    // Structured output is never cut.
+    let answer = whole.replace(
+        "one two three four five",
+        r#"{\"answer\":\"one two three four five\"}"#,
+    );
+    reply(&stub, vec![(200, &[], &answer)]);
+    let options = GenerateOptions {
+        response_format: Some(
+            json!({"type": "json_schema", "json_schema": {"name": "answer",
+            "schema": {"type": "object", "properties": {"answer": {"type": "string"}}}}}),
+        ),
+        ..capped(3)
+    };
+    let (_, text, _) = generate_capped(&state, &m, false, options).await;
+    assert!(text.contains("four five"), "{text}");
+}
+
+#[tokio::test]
+async fn an_answer_over_the_byte_limit_is_refused() {
+    let db = TestDb::new().await;
+    let (state, stub, base) = site(&db).await;
+    let url = format!("{base}/v1/chat/completions");
+    let m = model(&state, 918, "open_ai", "gpt-4.1", &url, json!({})).await;
+    let body = " ".repeat(5 * 1024 * 1024 + 1);
+    reply(&stub, vec![(200, &[], &body)]);
+    let err = generate(&state, &m, None, false).await.unwrap_err();
+    assert_eq!(err.to_string(), "response body exceeded 5242880 bytes");
+    // It is not retried.
+    assert_eq!(stub.lock().unwrap().seen.len(), 1);
+}

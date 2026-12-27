@@ -591,6 +591,9 @@ async fn request(
         feature_name: call.feature_name.map(str::to_string),
         llm_id: (call.model.id != 0).then_some(call.model.id),
         language_model: call.model.name.clone(),
+        topic_id: dialect.prompt.topic_id,
+        post_id: dialect.prompt.post_id,
+        feature_context: call.feature_context.cloned(),
         ..AuditLog::default()
     };
     if call.cancel.is_some_and(CancelManager::cancelled) {

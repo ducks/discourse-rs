@@ -549,10 +549,20 @@ pub fn thumbnail(
     crop: bool,
     jpeg_quality: u8,
 ) -> Option<Vec<u8>> {
-    let image = auto_orient(
-        decode(bytes, format).ok()?,
-        jpeg_orientation_of(bytes, format),
-    );
+    thumbnail_as(bytes, format, format, width, height, crop, jpeg_quality)
+}
+
+/// [`thumbnail`] of an image in one format, written in another.
+pub fn thumbnail_as(
+    bytes: &[u8],
+    from: Format,
+    format: Format,
+    width: u32,
+    height: u32,
+    crop: bool,
+    jpeg_quality: u8,
+) -> Option<Vec<u8>> {
+    let image = auto_orient(decode(bytes, from).ok()?, jpeg_orientation_of(bytes, from));
     let centre = if crop { (0.5, 0.0) } else { (0.5, 0.5) };
     let mut resized = fill(&image, width, height, centre)?;
     unsharp(&mut resized);

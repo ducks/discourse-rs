@@ -47,6 +47,18 @@ pub struct ToolDef {
     pub options: Vec<OptionDef>,
     #[serde(default)]
     pub deferable: bool,
+    /// `custom_system_message`
+    #[serde(default)]
+    pub system_message: Option<String>,
+    /// `PrivateConversationOnly`
+    #[serde(default)]
+    pub private_conversation_only: bool,
+    /// It has an `available_for_context?` of its own.
+    #[serde(default)]
+    pub restricted: bool,
+    /// It has an `inject_prompt` of its own.
+    #[serde(default)]
+    pub injects_prompt: bool,
     /// For a tool another plugin registers: the plugin.
     #[serde(default)]
     pub plugin: Option<String>,
@@ -73,6 +85,7 @@ struct Recorded {
     external: Vec<ToolDef>,
     tool_discovery_minimum: i64,
     subagent_max_prompt_length: i64,
+    language_names: std::collections::HashMap<String, Option<String>>,
 }
 
 static RECORDED: LazyLock<Recorded> = LazyLock::new(|| {
@@ -87,6 +100,17 @@ pub fn tool_discovery_minimum() -> i64 {
 /// `SubagentRunner::MAX_PROMPT_LENGTH`
 pub fn subagent_max_prompt_length() -> i64 {
     RECORDED.subagent_max_prompt_length
+}
+
+/// `LocaleSiteSetting.language_names[locale]["name"]`
+pub fn language_name(locale: &str) -> Option<&'static str> {
+    RECORDED.language_names.get(locale)?.as_deref()
+}
+
+/// A recorded class by its full name.
+pub fn by_class(class: &str) -> Option<&'static ToolDef> {
+    let mut all = RECORDED.builtin.iter().chain(&RECORDED.external);
+    all.find(|t| t.class == class)
 }
 
 /// A built-in class by its last segment.

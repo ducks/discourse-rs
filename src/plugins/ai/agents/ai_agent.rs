@@ -92,6 +92,23 @@ pub struct SystemAgent {
     name: KeyOrText,
     description: KeyOrText,
     pub supports_bot_user: bool,
+    /// None for another plugin's agent, which builds its prompt as it runs.
+    pub runtime: Option<Runtime>,
+}
+
+/// What a system agent's class says of it; `%{name}` in the prompt is what
+/// it reads of the site.
+#[derive(Debug, Deserialize)]
+pub struct Runtime {
+    pub system_prompt: String,
+    /// Class names.
+    pub tools: Vec<String>,
+    pub force_tool_use: Vec<String>,
+    pub forced_tool_count: i32,
+    pub temperature: Option<f64>,
+    pub top_p: Option<f64>,
+    pub response_format: Option<Value>,
+    pub examples: Value,
 }
 
 #[derive(Debug, Deserialize)]

@@ -4582,19 +4582,42 @@ route table has been made, so this list may be short.
     tests/ai_completions_recorded.rs against
     tests/fixtures/ai_completions.json (scripts/record-ai-completions:
     every prompt through every provider, and their answers read)
-202b5. `feat/ai-bot-conversations` L: the AI bot's PM conversations:
-    Agents::Agent#craft_prompt, Agents::Bot's reply loop with tool calls
-    and approvals, BotContext, AiBot::Playground, PostStreamer,
-    ReplyLock, the create_ai_reply job, ConversationTitler,
-    ConversationRoute, EntryPoint (the bot users, the modifiers),
-    ConversationsController, BotController, shared conversations,
-    stream_reply (ResponseHttpStreamer, StreamReplyCustomToolsSession);
-    a prompt's uploads read and encoded for the dialects (UploadEncoder
-    with its image resizing, DocumentEncoder, the skips recorded), the
+202b5. The AI bot's PM conversations, one branch per part, each merged
+    before the next starts; a custom tool called here is refused, naming
+    202b8, and a built-in one, naming 202b6:
+202b5a. `feat/ai-bot-conversations` L: preparing a prompt:
+    Agents::Agent#craft_prompt, BotContext, a prompt's uploads read and
+    encoded for the dialects (UploadEncoder with its image resizing,
+    DocumentEncoder and its text converters, the skips recorded), the
     execution context, max_response_tokens and its limiter, the prompt's
     user request offsets, and the cap on an answer's size
-    (FinalDestination::HTTP's max_body_bytes, larger for image models);
-    a custom tool called here is refused, naming 202b8
+    (FinalDestination::HTTP's max_body_bytes, larger for image models).
+    The system agents' prompts, examples and tools are recorded from
+    their classes (scripts/ai_tools_export.rb). Refused: the admin
+    assistant, a tool that asks an unported part of the site whether it
+    may run (for those who may have it) and an artifact told to the
+    model, until 202b6; a custom tool with customContext or
+    customSystemMessage, until 202b8; an agent with MCP servers, until
+    202f; the agents of other plugins. An agent's subagents are not
+    offered before the reply loop (202b5b). Known differences: Rails
+    drops every character outside ASCII from docx, xlsx, odt and ods
+    files and the port keeps them; without Landlock in the kernel Rails
+    converts documents unconfined, and the port does not convert them.
+    Measured: tests/ai_prompts_recorded.rs and
+    tests/ai_documents_recorded.rs against Rails' recorded prompts and
+    documents (scripts/record-ai-prompts, scripts/record-ai-documents)
+202b5b. `feat/ai-bot-replies` L: the bot answers PMs: Agents::Bot's
+    reply loop with tool calls and approvals, AiBot::Playground,
+    PostStreamer, ReplyLock, the create_ai_reply job, EntryPoint (the
+    bot users, the modifiers), BotController's stop-streaming and retry
+202b5c. `feat/ai-conversations-page` M: ConversationsController with
+    stars, ConversationTitler, ConversationRoute, the rest of
+    BotController (bot-username, check-access, debug info)
+202b5d. `feat/ai-bot-api` L: external bots in conversations
+    (title_external_bot_conversation, their protocol) and stream_reply
+    (ResponseHttpStreamer, StreamReplyCustomToolsSession)
+202b5e. `feat/ai-shared-conversations` M: SharedAiConversation, its
+    controller, pages and assets, and the security of shared uploads
 202b6. `feat/ai-bot-tools` L: the built-in tools' `invoke`, one branch
     per family when started: forum reading and search (Search, Read,
     ReadPost, ListCategories, ...), moderation and admin (CloseTopic,

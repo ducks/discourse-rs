@@ -150,6 +150,7 @@ pub mod roles;
 pub mod routes;
 pub mod ruby;
 pub mod ruby_date;
+pub mod safe_exec;
 pub mod sanitize;
 pub mod sanitize_field;
 pub mod schema;
