@@ -1,9 +1,9 @@
 //! `DiscourseAi::Agents::BotContext` (lib/agents/bot_context.rb): what an
-//! agent answers about and for whom. What the reply loop counts and keeps
-//! (approvals, MCP sessions, subagents, budgets) comes with it (ROADMAP
-//! 202b5b).
+//! agent answers about and for whom. Approvals and subagents come with
+//! the tools (ROADMAP 202b6), MCP sessions with 202f.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
+use std::sync::Arc;
 
 use chrono::{DateTime, Utc};
 use serde_json::Value;
@@ -13,6 +13,8 @@ use super::runtime::RuntimeTool;
 use super::tool_discovery::ToolDiscovery;
 use crate::AppError;
 use crate::guardian::Guardian;
+use crate::plugins::ai::completions::cancel_manager::CancelManager;
+use crate::plugins::ai::completions::execution_context::ExecutionContext;
 use crate::plugins::ai::completions::prompt::Message;
 use crate::session::current::SessionUser;
 use crate::site_settings::SiteSettings;
@@ -51,6 +53,21 @@ pub struct BotContext {
     /// `authorized_image_upload_ids`: the images named to a model that
     /// cannot see them, which it may ask about.
     pub image_upload_ids: BTreeSet<i64>,
+    /// Whether the reply leaves thinking out; None when nobody said.
+    pub skip_show_thinking: Option<bool>,
+    /// The answer is not to be in the agent's `response_format`.
+    pub bypass_response_format: bool,
+    pub cancel: CancelManager,
+    pub execution_context: Option<Arc<ExecutionContext>>,
+    pub turn_token_budget: Option<i64>,
+    /// The user's turns in the conversation, those not in `messages` too.
+    pub user_turn_count: Option<i64>,
+    /// `messages`' last ones, that are the current request.
+    pub protected_message_count: Option<usize>,
+    pub completion_limit_reached: bool,
+    /// The forced tools the model was already told to call.
+    pub chosen_tools: Vec<String>,
+    pub tool_invocations: HashMap<String, i64>,
 }
 
 impl Default for BotContext {
@@ -83,6 +100,16 @@ impl Default for BotContext {
             runtime_tools: Vec::new(),
             runtime_tools_llm_model_id: None,
             image_upload_ids: BTreeSet::new(),
+            skip_show_thinking: None,
+            bypass_response_format: false,
+            cancel: CancelManager::default(),
+            execution_context: None,
+            turn_token_budget: None,
+            user_turn_count: None,
+            protected_message_count: None,
+            completion_limit_reached: false,
+            chosen_tools: Vec::new(),
+            tool_invocations: HashMap::new(),
         }
     }
 }
@@ -131,6 +158,20 @@ impl BotContext {
             participants,
             ..BotContext::default()
         })
+    }
+
+    /// `reserve_tool_invocation(name, limit:)`
+    pub fn reserve_tool_invocation(&mut self, name: &str, limit: i64) -> bool {
+        let count = self.tool_invocations.entry(name.to_string()).or_default();
+        if *count >= limit {
+            return false;
+        }
+        *count += 1;
+        true
+    }
+
+    pub fn tool_invocations(&self, name: &str) -> i64 {
+        self.tool_invocations.get(name).copied().unwrap_or(0)
     }
 
     /// `image_guardian`

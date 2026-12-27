@@ -39,7 +39,7 @@ const ARTIST: i64 = -3;
 const DESIGNER: i64 = -13;
 const POST_ILLUSTRATOR: i64 = -21;
 /// Its one tool is not for agents to choose, so the site does not list it.
-const SHORT_SUMMARIZER: i64 = -12;
+pub(super) const SHORT_SUMMARIZER: i64 = -12;
 
 /// A tool class: one of Discourse's, or a custom tool's.
 #[derive(Debug, Clone)]
@@ -75,7 +75,7 @@ impl RuntimeTool {
     }
 
     /// The class's `name`
-    fn name(&self) -> &str {
+    pub fn name(&self) -> &str {
         match self {
             RuntimeTool::Recorded(t) => t.name.as_deref().unwrap_or_default(),
             RuntimeTool::Custom(t) => t.function_call_name(),
@@ -87,7 +87,7 @@ impl RuntimeTool {
     }
 
     /// `system_message_for(context)`
-    fn system_message(&self) -> Option<&str> {
+    pub fn system_message(&self) -> Option<&str> {
         match self {
             RuntimeTool::Recorded(t) => t.system_message.as_deref(),
             RuntimeTool::Custom(_) => None,
@@ -424,7 +424,7 @@ impl Agent {
             None
         };
         let given = match &context.tool_discovery {
-            Some(discovery) => discovery.active_tools().to_vec(),
+            Some(discovery) => discovery.active_tools(),
             None => all.clone(),
         };
         context.runtime_tools.clone_from(&given);
@@ -489,13 +489,7 @@ impl Agent {
         if self.row.vision_enabled {
             prompt.max_pixels = self.row.vision_max_pixels.into();
         }
-        for tool in &given {
-            let signature = tool.signature(cx.settings)?;
-            let signature = signature
-                .as_object()
-                .ok_or(Unsupported("an agent tool without a signature"))?;
-            prompt.tools.push(ToolDefinition::from_hash(signature)?);
-        }
+        prompt.tools = definitions(&given, cx.settings)?;
         prompt.native_tools.clone_from(&self.native_tools);
         Ok(prompt)
     }
@@ -575,6 +569,21 @@ impl Agent {
         let now = crate::clock::now().with_timezone(&zone);
         Ok(date_placeholders::process(&out, name, now)?)
     }
+}
+
+/// The tools as a prompt has them.
+pub(super) fn definitions(
+    tools: &[RuntimeTool],
+    settings: &SiteSettings,
+) -> Result<Vec<ToolDefinition>, AppError> {
+    let definition = |tool: &RuntimeTool| -> Result<ToolDefinition, AppError> {
+        let signature = tool.signature(settings)?;
+        let signature = signature
+            .as_object()
+            .ok_or(Unsupported("an agent tool without a signature"))?;
+        Ok(ToolDefinition::from_hash(signature)?)
+    };
+    tools.iter().map(definition).collect()
 }
 
 /// A recorded prompt with what it reads of the site.
@@ -801,7 +810,97 @@ fn name_in_text(text: &str, images: &[(NamedUpload, bool)], named: &mut HashSet<
     replaced.into_owned()
 }
 
-async fn sees_post(
+/// `MAX_DISCOVERED_IMAGE_REFERENCES`
+const MAX_TOOL_IMAGES: usize = 20;
+
+/// `register_tool_image_references`: the images a tool's result names that
+/// the reader may see, which a model that cannot see may now ask about.
+pub(super) async fn name_tool_images(
+    cx: &Cx<'_>,
+    conn: &mut PgConnection,
+    context: &mut BotContext,
+    results: &[&Value],
+) -> Result<Vec<String>, AppError> {
+    static REFERENCE: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"upload://[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]{1,10})?").expect("a valid pattern")
+    });
+    fn scan(value: &Value, out: &mut Vec<String>) {
+        match value {
+            Value::Object(fields) => fields.values().for_each(|v| scan(v, out)),
+            Value::Array(items) => items.iter().for_each(|v| scan(v, out)),
+            Value::String(text) => {
+                for found in REFERENCE.find_iter(text) {
+                    if !out.iter().any(|known| known == found.as_str()) {
+                        out.push(found.as_str().to_string());
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    let mut urls = Vec::new();
+    results.iter().for_each(|value| scan(value, &mut urls));
+    urls.truncate(MAX_TOOL_IMAGES);
+    // `index_by`: the last URL of a file, where its first was.
+    let mut named: Vec<(String, String)> = Vec::new();
+    for url in urls {
+        let Some(sha1) = sha1_from_short_url(&url) else {
+            continue;
+        };
+        match named.iter_mut().find(|(known, _)| *known == sha1) {
+            Some(known) => known.1 = url,
+            None => named.push((sha1, url)),
+        }
+    }
+    if named.is_empty() {
+        return Ok(Vec::new());
+    }
+    let sha1s: Vec<&String> = named.iter().map(|(sha1, _)| sha1).collect();
+    let uploads: Vec<NamedUpload> = sqlx::query_as(
+        "SELECT id, sha1, extension, secure, access_control_post_id FROM uploads \
+         WHERE sha1 = ANY($1)",
+    )
+    .bind(&sha1s)
+    .fetch_all(&mut *conn)
+    .await?;
+    let guardian = context.image_guardian(&mut *conn).await?;
+    // Read for nobody in particular: a secure file only where it belongs
+    // to what the bot answers about.
+    let for_system = guardian.user_id().is_none_or(|id| id == -1);
+    let mut out = Vec::new();
+    for (sha1, url) in named {
+        let Some(upload) = uploads.iter().find(|u| u.sha1.as_ref() == Some(&sha1)) else {
+            continue;
+        };
+        if !supported_image(upload.extension.as_deref()) {
+            continue;
+        }
+        let seen = match upload.access_control_post_id {
+            _ if for_system && !upload.secure => true,
+            Some(post_id) if for_system => {
+                sqlx::query_scalar(
+                    "SELECT EXISTS (SELECT 1 FROM posts \
+                 WHERE id = $1 AND deleted_at IS NULL AND (id = $2 OR topic_id = $3))",
+                )
+                .bind(post_id)
+                .bind(context.post_id)
+                .bind(context.topic_id)
+                .fetch_one(&mut *conn)
+                .await?
+            }
+            Some(post_id) => sees_post(cx, &mut *conn, &guardian, post_id).await?,
+            None => !upload.secure,
+        };
+        if seen {
+            context.image_upload_ids.insert(upload.id.into());
+            out.push(url);
+        }
+    }
+    Ok(out)
+}
+
+/// `can_see_post?` of the post an upload goes with.
+pub async fn sees_post(
     cx: &Cx<'_>,
     conn: &mut PgConnection,
     guardian: &crate::guardian::Guardian,

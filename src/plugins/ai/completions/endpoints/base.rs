@@ -22,6 +22,7 @@ use sqlx::PgPool;
 
 use super::super::cancel_manager::{CancelManager, within};
 use super::super::dialects::Dialect;
+use super::super::execution_context::{GeneratedOutput, Settling, TokenUsage};
 use super::super::partials::{Output, Partial, Structured, Thinking};
 use super::super::prompt::rails_json;
 use super::super::structured_output::StructuredOutput;
@@ -70,6 +71,10 @@ pub struct Call<'a> {
     pub feature_context: Option<&'a Value>,
     /// `execution_context.audit_log_id`: the log's row, once written.
     pub audit_log_id: &'a std::sync::atomic::AtomicI64,
+    /// `token_usage_tracker`
+    pub usage: Option<&'a TokenUsage>,
+    /// What the output counts against.
+    pub settling: Option<&'a Settling>,
 }
 
 impl Call<'_> {
@@ -162,6 +167,8 @@ pub(super) struct AttemptState {
     pub(super) partials_raw: String,
     pub(super) visible_output: bool,
     pub(super) output_started: bool,
+    /// `attempt_output`: what a stream was read as.
+    pub(super) read: GeneratedOutput,
 }
 
 /// `perform_completion_request_with_retries`
@@ -578,6 +585,7 @@ async fn attempt<'b>(
         };
         for p in partials {
             state.output_started = true;
+            state.read.push(&p);
             state.partials_raw.push_str(&p.to_s());
             if let Partial::Text(s) = &p {
                 response_data.push_str(s);
@@ -1013,6 +1021,10 @@ pub(super) async fn persist_completion_log(
             completion_state::COMPLETE
         });
     }
+    if let Some(settling) = call.settling {
+        settling.replace(state.read, success);
+        settling.settle(log.response_tokens, success);
+    }
     if log.response_tokens.is_none() {
         log.response_tokens = Some(call.tokenizer.size(&state.partials_raw) as i64);
     }
@@ -1037,6 +1049,9 @@ pub(super) async fn persist_completion_log(
     let id = log.insert(&mut conn).await?;
     call.audit_log_id
         .store(id, std::sync::atomic::Ordering::SeqCst);
+    if let Some(usage) = call.usage {
+        usage.add(log, call.feature_name == Some("context_compression"));
+    }
     log.record_request_stat(&mut conn, call.model).await?;
     quotas::log_usage(
         &mut conn,

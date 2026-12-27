@@ -25,7 +25,7 @@ use crate::uploads::{human_size, is_supported_image};
 pub const MAX_IMAGE_RESPONSE_BYTES: usize = 16 * 1024 * 1024;
 const SUPPORTED_IMAGE_EXTENSIONS: [&str; 5] = ["jpg", "jpeg", "png", "gif", "webp"];
 const MAX_TEXT_FILE_BYTES: usize = 1024 * 1024;
-const MAX_RAW_DOCUMENT_BYTES: usize = 10 * 1024 * 1024;
+pub const MAX_RAW_DOCUMENT_BYTES: usize = 10 * 1024 * 1024;
 
 /// An upload that was left out of a prompt, and why.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -63,22 +63,19 @@ pub fn supported_image(extension: Option<&str>) -> bool {
 }
 
 /// `UploadEncoder.image?`: an image of any format.
-fn is_image(upload: &Upload) -> bool {
-    let extension = upload
-        .extension
-        .as_deref()
+pub fn image(extension: Option<&str>, original_filename: &str) -> bool {
+    let extension = extension
         .unwrap_or("")
         .trim_start_matches('.')
         .to_lowercase();
     if is_supported_image(&format!("x.{extension}")) {
         return true;
     }
-    let filename =
-        if file_store::extname(&upload.original_filename).is_empty() && !extension.is_empty() {
-            format!("upload.{extension}")
-        } else {
-            upload.original_filename.clone()
-        };
+    let filename = if file_store::extname(original_filename).is_empty() && !extension.is_empty() {
+        format!("upload.{extension}")
+    } else {
+        original_filename.to_string()
+    };
     file_store::mime_type(&filename).is_some_and(|m| m.starts_with("image/"))
 }
 
@@ -201,7 +198,7 @@ impl Encoder<'_, '_> {
             }
             return self.encode_image(upload, max_pixels).await;
         }
-        if is_image(upload) {
+        if image(upload.extension.as_deref(), &upload.original_filename) {
             self.skip_image(
                 upload,
                 &format!(
