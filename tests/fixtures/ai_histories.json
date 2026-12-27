@@ -1,0 +1,5459 @@
+{
+  "setup": [
+    "DELETE FROM category_groups",
+    "INSERT INTO users (id, username, username_lower, created_at, updated_at, trust_level, active, approved, name) VALUES (900001, 'alice', 'alice', now() - interval '720000 minutes', now(), 1, TRUE, TRUE, 'Alice N')",
+    "INSERT INTO user_stats (user_id, new_since, post_count) VALUES (900001, now(), 12)",
+    "INSERT INTO users (id, username, username_lower, created_at, updated_at, trust_level, active, approved, name, admin) VALUES (900002, 'bob', 'bob', now() - interval '57600 minutes', now(), 0, TRUE, TRUE, 'Bob N', FALSE)",
+    "INSERT INTO user_stats (user_id, new_since, post_count) VALUES (900002, now(), 0)",
+    "INSERT INTO users (id, username, username_lower, created_at, updated_at, trust_level, active, approved, name) VALUES (900003, 'helper_bot', 'helper_bot', now() - interval '720000 minutes', now(), 4, TRUE, TRUE, 'Helper_bot N')",
+    "INSERT INTO user_stats (user_id, new_since, post_count) VALUES (900003, now(), 0)",
+    "INSERT INTO users (id, username, username_lower, created_at, updated_at, trust_level, active, approved, name, moderator) VALUES (900004, 'carol', 'carol', now() - interval '60 minutes', now(), 4, TRUE, TRUE, 'Carol N', TRUE)",
+    "INSERT INTO user_stats (user_id, new_since, post_count) VALUES (900004, now(), 0)",
+    "INSERT INTO groups (id, name, created_at, updated_at) VALUES (900001, 'readers', now(), now())",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (900001, 900001, now(), now())",
+    "INSERT INTO categories (id, name, name_lower, slug, user_id, read_restricted, created_at, updated_at) VALUES (900001, 'Talk', 'talk', 'talk', -1, false, now(), now())",
+    "INSERT INTO categories (id, name, name_lower, slug, user_id, read_restricted, created_at, updated_at) VALUES (900002, 'Hidden', 'hidden', 'hidden', -1, true, now(), now())",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (900002, 900001, 1, now(), now())",
+    "INSERT INTO topics (id, title, slug, fancy_title, user_id, last_post_user_id, archetype, subtype, category_id, posts_count, bumped_at, created_at, updated_at) VALUES (900001, 'A private chat', 'a-topic', 'A private chat', 900001, 900001, 'private_message', 'user_to_user', NULL, 4, now(), now(), now())",
+    "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (900001, 900001, now(), now())",
+    "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (900003, 900001, now(), now())",
+    "INSERT INTO topics (id, title, slug, fancy_title, user_id, last_post_user_id, archetype, subtype, category_id, posts_count, bumped_at, created_at, updated_at) VALUES (900002, 'A public talk', 'a-topic', 'A public talk', 900001, 900001, 'regular', NULL, 900001, 4, now(), now(), now())",
+    "INSERT INTO topics (id, title, slug, fancy_title, user_id, last_post_user_id, archetype, subtype, category_id, posts_count, bumped_at, created_at, updated_at) VALUES (900003, 'A hidden talk', 'a-topic', 'A hidden talk', 900001, 900001, 'regular', NULL, 900002, 4, now(), now(), now())",
+    "INSERT INTO topics (id, title, slug, fancy_title, user_id, last_post_user_id, archetype, subtype, category_id, posts_count, bumped_at, created_at, updated_at) VALUES (900004, 'Another private chat', 'a-topic', 'Another private chat', 900002, 900002, 'private_message', 'user_to_user', NULL, 4, now(), now(), now())",
+    "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (900002, 900004, now(), now())",
+    "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (900001, 900004, now(), now())",
+    "INSERT INTO tags (id, name, slug, created_at, updated_at) VALUES (900001, 'ops', 'ops', now(), now())",
+    "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900001, 900001, 1, 1, 900001, 'The first request', '', now() - interval '99 minutes', now(), now(), 1, FALSE)",
+    "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900002, 900001, 2, 2, 900003, 'The first answer', '', now() - interval '98 minutes', now(), now(), 1, FALSE)",
+    "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900003, 900001, 3, 3, 900001, 'The second request', '', now() - interval '97 minutes', now(), now(), 1, FALSE)",
+    "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900011, 900002, 1, 1, 900001, 'Opening <b>words</b>', '', now() - interval '57600 minutes', now(), now(), 1, FALSE)",
+    "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900012, 900002, 2, 2, 900002, 'A reply', '', now() - interval '1800 minutes', now(), now(), 1, FALSE)",
+    "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900013, 900002, 3, 3, 900003, 'The bot speaks', '', now() - interval '200 minutes', now(), now(), 1, FALSE)",
+    "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900014, 900002, 4, 4, 900004, '@helper_bot help', '', now() - interval '5 minutes', now(), now(), 1, FALSE)",
+    "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900021, 900003, 1, 1, 900001, 'Hidden words', '', now() - interval '99 minutes', now(), now(), 1, FALSE)"
+  ],
+  "scenarios": {
+    "plain": {},
+    "no_snapshot": {
+      "snapshot": false
+    },
+    "topic_style": {
+      "style": "topic"
+    },
+    "public": {
+      "latest": 900014,
+      "reader": 900004,
+      "settings": {
+        "tagging_enabled": true
+      },
+      "steps": [
+        "INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) VALUES (900002, 900001, now(), now())"
+      ]
+    },
+    "public_no_snapshot": {
+      "latest": 900014,
+      "reader": 900004,
+      "snapshot": false,
+      "settings": {
+        "enable_names": false
+      }
+    },
+    "public_as_bot": {
+      "latest": 900014,
+      "reader": 900002,
+      "style": "bot"
+    },
+    "public_long": {
+      "latest": 900260,
+      "reader": 900001,
+      "steps": [
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900216, 900002, 5, 5, 900002, 'Line 1', '', now() - interval '95 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900217, 900002, 6, 6, 900001, 'Line 2', '', now() - interval '94 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900218, 900002, 7, 7, 900002, 'Line 3', '', now() - interval '93 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900219, 900002, 8, 8, 900001, 'Line 4', '', now() - interval '92 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900220, 900002, 9, 9, 900002, 'Line 5', '', now() - interval '91 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900221, 900002, 10, 10, 900001, 'Line 6', '', now() - interval '90 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900222, 900002, 11, 11, 900002, 'Line 7', '', now() - interval '89 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900223, 900002, 12, 12, 900001, 'Line 8', '', now() - interval '88 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900224, 900002, 13, 13, 900002, 'Line 9', '', now() - interval '87 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900225, 900002, 14, 14, 900001, 'Line 10', '', now() - interval '86 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900226, 900002, 15, 15, 900002, 'Line 11', '', now() - interval '85 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900227, 900002, 16, 16, 900001, 'Line 12', '', now() - interval '84 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900228, 900002, 17, 17, 900002, 'Line 13', '', now() - interval '83 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900229, 900002, 18, 18, 900001, 'Line 14', '', now() - interval '82 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900230, 900002, 19, 19, 900002, 'Line 15', '', now() - interval '81 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900231, 900002, 20, 20, 900001, 'Line 16', '', now() - interval '80 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900232, 900002, 21, 21, 900002, 'Line 17', '', now() - interval '79 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900233, 900002, 22, 22, 900001, 'Line 18', '', now() - interval '78 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900234, 900002, 23, 23, 900002, 'Line 19', '', now() - interval '77 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900235, 900002, 24, 24, 900001, 'Line 20', '', now() - interval '76 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900236, 900002, 25, 25, 900002, 'Line 21', '', now() - interval '75 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900237, 900002, 26, 26, 900001, 'Line 22', '', now() - interval '74 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900238, 900002, 27, 27, 900002, 'Line 23', '', now() - interval '73 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900239, 900002, 28, 28, 900001, 'Line 24', '', now() - interval '72 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900240, 900002, 29, 29, 900002, 'Line 25', '', now() - interval '71 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900241, 900002, 30, 30, 900001, 'Line 26', '', now() - interval '70 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900242, 900002, 31, 31, 900002, 'Line 27', '', now() - interval '69 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900243, 900002, 32, 32, 900001, 'Line 28', '', now() - interval '68 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900244, 900002, 33, 33, 900002, 'Line 29', '', now() - interval '67 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900245, 900002, 34, 34, 900001, 'Line 30', '', now() - interval '66 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900246, 900002, 35, 35, 900002, 'Line 31', '', now() - interval '65 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900247, 900002, 36, 36, 900001, 'Line 32', '', now() - interval '64 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900248, 900002, 37, 37, 900002, 'Line 33', '', now() - interval '63 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900249, 900002, 38, 38, 900001, 'Line 34', '', now() - interval '62 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900250, 900002, 39, 39, 900002, 'Line 35', '', now() - interval '61 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900251, 900002, 40, 40, 900001, 'Line 36', '', now() - interval '60 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900252, 900002, 41, 41, 900002, 'Line 37', '', now() - interval '59 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900253, 900002, 42, 42, 900001, 'Line 38', '', now() - interval '58 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900254, 900002, 43, 43, 900002, 'Line 39', '', now() - interval '57 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900255, 900002, 44, 44, 900001, 'Line 40', '', now() - interval '56 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900256, 900002, 45, 45, 900002, 'Line 41', '', now() - interval '55 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900257, 900002, 46, 46, 900001, 'Line 42', '', now() - interval '54 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900258, 900002, 47, 47, 900002, 'Line 43', '', now() - interval '53 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900259, 900002, 48, 48, 900001, 'Line 44', '', now() - interval '52 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900260, 900002, 49, 49, 900002, 'Line 45', '', now() - interval '51 minutes', now(), now(), 1, FALSE)"
+      ]
+    },
+    "whisper": {
+      "latest": 900003,
+      "steps": [
+        "UPDATE posts SET post_type = 4 WHERE id IN (900001, 900003)"
+      ]
+    },
+    "small_actions": {
+      "steps": [
+        "UPDATE posts SET post_type = 3 WHERE id = 900002"
+      ]
+    },
+    "only_answers": {
+      "steps": [
+        "UPDATE posts SET deleted_at = now() WHERE id = 900001"
+      ]
+    },
+    "only_answers_no_snapshot": {
+      "snapshot": false,
+      "steps": [
+        "UPDATE posts SET deleted_at = now() WHERE id = 900001"
+      ]
+    },
+    "tools": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "tools_no_snapshot": {
+      "snapshot": false,
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "tools_in_topic_style": {
+      "style": "topic",
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "tools_unstamped": {
+      "steps": [
+        {
+          "store": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "on": 900002
+        }
+      ]
+    },
+    "tools_unstamped_shared": {
+      "steps": [
+        {
+          "store": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "on": 900002
+        },
+        "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (900002, 900001, now(), now())"
+      ]
+    },
+    "tools_of_another": {
+      "latest": 900005,
+      "reader": 900002,
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        },
+        "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (900002, 900001, now(), now())",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900004, 900001, 4, 4, 900003, 'The second answer', '', now() - interval '96 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900005, 900001, 5, 5, 900001, 'The third request', '', now() - interval '95 minutes', now(), now(), 1, FALSE)"
+      ]
+    },
+    "tools_after_promotion": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        },
+        "UPDATE users SET trust_level = 3 WHERE id = 900001",
+        "INSERT INTO groups (id, name, created_at, updated_at) VALUES (900005, 'more', now(), now())",
+        "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (900005, 900001, now(), now())"
+      ]
+    },
+    "tools_after_demotion": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        },
+        "UPDATE users SET trust_level = 0 WHERE id = 900001"
+      ]
+    },
+    "tools_after_leaving": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        },
+        "DELETE FROM group_users WHERE group_id = 900001"
+      ]
+    },
+    "tools_grant_opened": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        },
+        "DELETE FROM category_groups WHERE category_id = 900002",
+        "UPDATE categories SET read_restricted = FALSE WHERE id = 900002"
+      ]
+    },
+    "tools_grant_gone": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        },
+        "DELETE FROM category_groups WHERE category_id = 900002"
+      ]
+    },
+    "unfinished_tools": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "unfinished_tools_no_snapshot": {
+      "snapshot": false,
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "result_alone": {
+      "snapshot": false,
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "old_function": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "x",
+              "f",
+              "function"
+            ],
+            [
+              "Kept",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "cancelled_reply": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              null,
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "two_answers": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "One",
+              null,
+              "model",
+              null,
+              "thought one"
+            ],
+            [
+              "Two",
+              null,
+              "model",
+              null,
+              "thought two"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "two_signed_answers": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "One",
+              null,
+              "model",
+              null,
+              {
+                "thinking": "t",
+                "thinking_signature": "s",
+                "redacted_thinking_signature": "r"
+              }
+            ],
+            [
+              "Two",
+              null,
+              "model"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "answers_replaced": {
+      "snapshot": false,
+      "steps": [
+        {
+          "stamp": [
+            [
+              "One",
+              null,
+              "model"
+            ],
+            [
+              "Two",
+              null,
+              "model"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "two_users": {
+      "latest": 900005,
+      "steps": [
+        "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (900002, 900001, now(), now())",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900004, 900001, 4, 4, 900002, 'Bob asks', '', now() - interval '96 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900005, 900001, 5, 5, 900001, 'Alice asks', '', now() - interval '95 minutes', now(), now(), 1, FALSE)"
+      ]
+    },
+    "checkpoint": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "<compressed_context>What was said before</compressed_context>",
+              null,
+              "user"
+            ],
+            [
+              "Understood, I have the context.",
+              null,
+              "model"
+            ],
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "checkpoint_kept": {
+      "latest": 900005,
+      "steps": [
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900004, 900001, 4, 4, 900003, 'The second answer', '', now() - interval '96 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900005, 900001, 5, 5, 900001, 'The third request', '', now() - interval '95 minutes', now(), now(), 1, FALSE)",
+        {
+          "stamp": [
+            [
+              "<compressed_context>What was said before</compressed_context>",
+              null,
+              "user"
+            ],
+            [
+              "Understood, I have the context.",
+              null,
+              "model"
+            ],
+            [
+              "The request at hand",
+              "alice",
+              "user"
+            ],
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900003,
+          "reader": 900001,
+          "on": 900004,
+          "reads": null
+        }
+      ]
+    },
+    "checkpoint_late": {
+      "latest": 900106,
+      "steps": [
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900104, 900001, 4, 4, 900001, 'Said meanwhile', '', now() - interval '96 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900105, 900001, 5, 5, 900003, 'The late answer', '', now() - interval '95 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900106, 900001, 6, 6, 900001, 'The next request', '', now() - interval '94 minutes', now(), now(), 1, FALSE)",
+        {
+          "stamp": [
+            [
+              "<compressed_context>What was said before</compressed_context>",
+              null,
+              "user"
+            ],
+            [
+              "Understood, I have the context.",
+              null,
+              "model"
+            ],
+            [
+              "The late answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900105,
+          "reads": null
+        }
+      ]
+    },
+    "checkpoint_edited": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "<compressed_context>What was said before</compressed_context>",
+              null,
+              "user"
+            ],
+            [
+              "Understood, I have the context.",
+              null,
+              "model"
+            ],
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        },
+        "UPDATE posts SET raw = 'Edited' WHERE id = 900001"
+      ]
+    },
+    "checkpoint_other_reader": {
+      "latest": 900005,
+      "reader": 900002,
+      "steps": [
+        {
+          "stamp": [
+            [
+              "<compressed_context>What was said before</compressed_context>",
+              null,
+              "user"
+            ],
+            [
+              "Understood, I have the context.",
+              null,
+              "model"
+            ],
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        },
+        "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (900002, 900001, now(), now())",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900004, 900001, 4, 4, 900003, 'The second answer', '', now() - interval '96 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900005, 900001, 5, 5, 900001, 'The third request', '', now() - interval '95 minutes', now(), now(), 1, FALSE)"
+      ]
+    },
+    "checkpoint_joined": {
+      "latest": 900005,
+      "steps": [
+        {
+          "stamp": [
+            [
+              "<compressed_context>What was said before</compressed_context>",
+              null,
+              "user"
+            ],
+            [
+              "Understood, I have the context.",
+              null,
+              "model"
+            ],
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        },
+        "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (900002, 900001, now(), now())",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900004, 900001, 4, 4, 900003, 'The second answer', '', now() - interval '96 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900005, 900001, 5, 5, 900001, 'The third request', '', now() - interval '95 minutes', now(), now(), 1, FALSE)"
+      ]
+    },
+    "checkpoint_alone": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "<compressed_context>What was said before</compressed_context>",
+              null,
+              "user"
+            ],
+            [
+              "Understood, I have the context.",
+              null,
+              "model"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "checkpoint_public": {
+      "latest": 900014,
+      "reader": 900004,
+      "style": "bot",
+      "steps": [
+        {
+          "stamp": [
+            [
+              "<compressed_context>What was said before</compressed_context>",
+              null,
+              "user"
+            ],
+            [
+              "Understood, I have the context.",
+              null,
+              "model"
+            ],
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900012,
+          "reader": 900004,
+          "on": 900013,
+          "reads": null
+        }
+      ]
+    },
+    "two_checkpoints": {
+      "latest": 900005,
+      "steps": [
+        {
+          "stamp": [
+            [
+              "<compressed_context>What was said before</compressed_context>",
+              null,
+              "user"
+            ],
+            [
+              "Understood, I have the context.",
+              null,
+              "model"
+            ],
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        },
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900004, 900001, 4, 4, 900003, 'The second answer', '', now() - interval '96 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900005, 900001, 5, 5, 900001, 'The third request', '', now() - interval '95 minutes', now(), now(), 1, FALSE)",
+        {
+          "stamp": [
+            [
+              "<compressed_context>Newer</compressed_context>",
+              null,
+              "user"
+            ],
+            [
+              "Understood, I have the context.",
+              null,
+              "model"
+            ],
+            [
+              "Newest",
+              "helper_bot"
+            ]
+          ],
+          "source": 900003,
+          "reader": 900001,
+          "on": 900004,
+          "reads": null
+        }
+      ]
+    },
+    "tags": {
+      "settings": {
+        "tagging_enabled": true
+      },
+      "steps": [
+        "INSERT INTO tag_groups (id, name, created_at, updated_at) VALUES (900001, 'ops tags', now(), now())",
+        "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (900001, 900001, now(), now())",
+        "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (900001, 900001, 1, now(), now())",
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": {
+            "tag_ids": [
+              900001
+            ]
+          }
+        }
+      ]
+    },
+    "tags_lost": {
+      "settings": {
+        "tagging_enabled": true
+      },
+      "steps": [
+        "INSERT INTO tag_groups (id, name, created_at, updated_at) VALUES (900001, 'ops tags', now(), now())",
+        "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (900001, 900001, now(), now())",
+        "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (900001, 900001, 1, now(), now())",
+        {
+          "stamp": [
+            [
+              "<compressed_context>What was said before</compressed_context>",
+              null,
+              "user"
+            ],
+            [
+              "Understood, I have the context.",
+              null,
+              "model"
+            ],
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": {
+            "tag_ids": [
+              900001
+            ]
+          }
+        },
+        "UPDATE tag_group_permissions SET group_id = 3 WHERE tag_group_id = 900001"
+      ]
+    },
+    "tags_off": {
+      "settings": {
+        "tagging_enabled": false
+      },
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": {
+            "tag_ids": [
+              900001
+            ]
+          }
+        }
+      ]
+    },
+    "pm_tags": {
+      "settings": {
+        "tagging_enabled": true,
+        "pm_tags_allowed_for_groups": "900001"
+      },
+      "steps": [
+        "INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) VALUES (900004, 900001, now(), now())",
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": {
+            "tag_ids": [
+              900001
+            ],
+            "pm_topic_ids": [
+              900004
+            ]
+          }
+        }
+      ]
+    },
+    "pm_tags_not_allowed": {
+      "settings": {
+        "tagging_enabled": true,
+        "pm_tags_allowed_for_groups": ""
+      },
+      "steps": [
+        "INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) VALUES (900004, 900001, now(), now())",
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": {
+            "tag_ids": [
+              900001
+            ],
+            "pm_topic_ids": [
+              900004
+            ]
+          }
+        }
+      ]
+    },
+    "pm_tags_left": {
+      "settings": {
+        "tagging_enabled": true,
+        "pm_tags_allowed_for_groups": "900001"
+      },
+      "steps": [
+        "INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) VALUES (900004, 900001, now(), now())",
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": {
+            "tag_ids": [
+              900001
+            ],
+            "pm_topic_ids": [
+              900004
+            ]
+          }
+        },
+        "DELETE FROM topic_allowed_users WHERE topic_id = 900004 AND user_id = 900001"
+      ]
+    },
+    "categories": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": {
+            "category_ids": [
+              900001,
+              900002
+            ]
+          }
+        }
+      ]
+    },
+    "categories_lost": {
+      "steps": [
+        {
+          "stamp": [
+            [
+              "{\"arguments\":{\"q\":\"<x>\"}}",
+              "c1",
+              "tool_call",
+              "read",
+              {
+                "message": "Let me look",
+                "provider_info": {
+                  "anthropic": {
+                    "signature": "sig"
+                  }
+                }
+              },
+              {
+                "batch_id": "b"
+              }
+            ],
+            [
+              "{\"found\":\"the evidence\"}",
+              "c1",
+              "tool",
+              "read"
+            ],
+            [
+              "The first answer",
+              "helper_bot"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": {
+            "category_ids": [
+              900001,
+              900002
+            ]
+          }
+        },
+        "UPDATE categories SET read_restricted = TRUE WHERE id = 900001"
+      ]
+    },
+    "hidden_own": {
+      "steps": [
+        "UPDATE posts SET hidden = TRUE WHERE id = 900001"
+      ]
+    },
+    "hidden_other": {
+      "latest": 900005,
+      "reader": 900002,
+      "steps": [
+        "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (900002, 900001, now(), now())",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900004, 900001, 4, 4, 900003, 'The second answer', '', now() - interval '96 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900005, 900001, 5, 5, 900001, 'The third request', '', now() - interval '95 minutes', now(), now(), 1, FALSE)",
+        "UPDATE posts SET hidden = TRUE WHERE id = 900001"
+      ]
+    },
+    "hidden_moderated": {
+      "latest": 900014,
+      "reader": 900002,
+      "style": "bot",
+      "settings": {
+        "enable_category_group_moderation": true
+      },
+      "steps": [
+        "INSERT INTO groups (id, name, created_at, updated_at) VALUES (900002, 'talk_mods', now(), now())",
+        "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (900002, 900002, now(), now())",
+        "INSERT INTO category_moderation_groups (category_id, group_id, created_at, updated_at) VALUES (900001, 900002, now(), now())",
+        "UPDATE posts SET hidden = TRUE WHERE id = 900011"
+      ]
+    },
+    "not_visible": {
+      "latest": 900021,
+      "reader": 900002
+    },
+    "uploads": {
+      "steps": [
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900001, 900001, 'a.png', 10, '/uploads/default/a.png', 'png', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900002, 900001, 'b.pdf', 10, '/uploads/default/b.pdf', 'pdf', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure, access_control_post_id) VALUES (900003, 900001, 'c.png', 10, '/uploads/default/c.png', 'png', 'cccccccccccccccccccccccccccccccccccccccc', now(), now(), true, 900021)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900004, 900001, 'd.svg', 10, '/uploads/default/d.svg', 'svg', 'dddddddddddddddddddddddddddddddddddddddd', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900005, 900001, 'e.png', 10, '/uploads/default/e.png', 'png', 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', now(), now(), true)",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900001, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900002, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900003, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900004, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900005, 'Post', 900001, now(), now())"
+      ]
+    },
+    "uploads_images_only": {
+      "documents": false,
+      "steps": [
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900001, 900001, 'a.png', 10, '/uploads/default/a.png', 'png', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900002, 900001, 'b.pdf', 10, '/uploads/default/b.pdf', 'pdf', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure, access_control_post_id) VALUES (900003, 900001, 'c.png', 10, '/uploads/default/c.png', 'png', 'cccccccccccccccccccccccccccccccccccccccc', now(), now(), true, 900021)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900004, 900001, 'd.svg', 10, '/uploads/default/d.svg', 'svg', 'dddddddddddddddddddddddddddddddddddddddd', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900005, 900001, 'e.png', 10, '/uploads/default/e.png', 'png', 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', now(), now(), true)",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900001, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900002, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900003, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900004, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900005, 'Post', 900001, now(), now())"
+      ]
+    },
+    "uploads_none": {
+      "images": false,
+      "documents": false,
+      "steps": [
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900001, 900001, 'a.png', 10, '/uploads/default/a.png', 'png', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900002, 900001, 'b.pdf', 10, '/uploads/default/b.pdf', 'pdf', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure, access_control_post_id) VALUES (900003, 900001, 'c.png', 10, '/uploads/default/c.png', 'png', 'cccccccccccccccccccccccccccccccccccccccc', now(), now(), true, 900021)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900004, 900001, 'd.svg', 10, '/uploads/default/d.svg', 'svg', 'dddddddddddddddddddddddddddddddddddddddd', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900005, 900001, 'e.png', 10, '/uploads/default/e.png', 'png', 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', now(), now(), true)",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900001, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900002, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900003, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900004, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900005, 'Post', 900001, now(), now())"
+      ]
+    },
+    "uploads_hidden": {
+      "latest": 900005,
+      "reader": 900002,
+      "steps": [
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900001, 900001, 'a.png', 10, '/uploads/default/a.png', 'png', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900002, 900001, 'b.pdf', 10, '/uploads/default/b.pdf', 'pdf', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure, access_control_post_id) VALUES (900003, 900001, 'c.png', 10, '/uploads/default/c.png', 'png', 'cccccccccccccccccccccccccccccccccccccccc', now(), now(), true, 900021)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900004, 900001, 'd.svg', 10, '/uploads/default/d.svg', 'svg', 'dddddddddddddddddddddddddddddddddddddddd', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900005, 900001, 'e.png', 10, '/uploads/default/e.png', 'png', 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', now(), now(), true)",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900001, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900002, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900003, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900004, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900005, 'Post', 900001, now(), now())",
+        "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (900002, 900001, now(), now())",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900004, 900001, 4, 4, 900003, 'The second answer', '', now() - interval '96 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900005, 900001, 5, 5, 900001, 'The third request', '', now() - interval '95 minutes', now(), now(), 1, FALSE)"
+      ]
+    },
+    "uploads_in_answers": {
+      "steps": [
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900001, 900001, 'a.png', 10, '/uploads/default/a.png', 'png', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900002, 900001, 'b.pdf', 10, '/uploads/default/b.pdf', 'pdf', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure, access_control_post_id) VALUES (900003, 900001, 'c.png', 10, '/uploads/default/c.png', 'png', 'cccccccccccccccccccccccccccccccccccccccc', now(), now(), true, 900021)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900004, 900001, 'd.svg', 10, '/uploads/default/d.svg', 'svg', 'dddddddddddddddddddddddddddddddddddddddd', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900005, 900001, 'e.png', 10, '/uploads/default/e.png', 'png', 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', now(), now(), true)",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900001, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900002, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900003, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900004, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900005, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900001, 'Post', 900002, now(), now())",
+        {
+          "stamp": [
+            [
+              "See ![x](upload://olMOWjQ1gwr4rUXkagIpjisE5l0.png)",
+              null,
+              "model"
+            ],
+            [
+              [
+                "Look",
+                {
+                  "upload_id": 900005
+                },
+                {
+                  "upload_id": 900001
+                }
+              ],
+              null,
+              "model"
+            ]
+          ],
+          "source": 900001,
+          "reader": 900001,
+          "on": 900002,
+          "reads": null
+        }
+      ]
+    },
+    "many_uploads": {
+      "snapshot": false,
+      "latest": 900004,
+      "steps": [
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900001, 900001, 'a.png', 10, '/uploads/default/a.png', 'png', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900002, 900001, 'b.pdf', 10, '/uploads/default/b.pdf', 'pdf', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure, access_control_post_id) VALUES (900003, 900001, 'c.png', 10, '/uploads/default/c.png', 'png', 'cccccccccccccccccccccccccccccccccccccccc', now(), now(), true, 900021)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900004, 900001, 'd.svg', 10, '/uploads/default/d.svg', 'svg', 'dddddddddddddddddddddddddddddddddddddddd', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900005, 900001, 'e.png', 10, '/uploads/default/e.png', 'png', 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', now(), now(), true)",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900001, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900002, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900003, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900004, 'Post', 900001, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900005, 'Post', 900001, now(), now())",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900010, 900001, 'u10.png', 10, '/uploads/default/u10.png', 'png', '1010101010101010101010101010101010101010', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900011, 900001, 'u11.png', 10, '/uploads/default/u11.png', 'png', '1111111111111111111111111111111111111111', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900012, 900001, 'u12.png', 10, '/uploads/default/u12.png', 'png', '1212121212121212121212121212121212121212', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900013, 900001, 'u13.png', 10, '/uploads/default/u13.png', 'png', '1313131313131313131313131313131313131313', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900014, 900001, 'u14.png', 10, '/uploads/default/u14.png', 'png', '1414141414141414141414141414141414141414', now(), now(), false)",
+        "INSERT INTO uploads (id, user_id, original_filename, filesize, url, extension, sha1, created_at, updated_at, secure) VALUES (900015, 900001, 'u15.png', 10, '/uploads/default/u15.png', 'png', '1515151515151515151515151515151515151515', now(), now(), false)",
+        "INSERT INTO posts (id, topic_id, post_number, sort_order, user_id, raw, cooked, created_at, updated_at, last_version_at, post_type, hidden) VALUES (900004, 900001, 4, 4, 900001, 'More pictures', '', now() - interval '96 minutes', now(), now(), 1, FALSE)",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900010, 'Post', 900004, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900011, 'Post', 900004, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900012, 'Post', 900004, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900013, 'Post', 900004, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900014, 'Post', 900004, now(), now())",
+        "INSERT INTO upload_references (upload_id, target_type, target_id, created_at, updated_at) VALUES (900015, 'Post', 900004, now(), now())"
+      ]
+    }
+  },
+  "recorded": [
+    {
+      "scenario": "plain",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "e31156170c16e77a71915a9aa3eb7ab0390703b35f2f27221d6b1708bbb1b5ca",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "21e23b33707df20ee264b0c1833e9daead1be3909e34416489fca1f12d3e416a"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "no_snapshot",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ]
+    },
+    {
+      "scenario": "topic_style",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "content": "You are operating in a Discourse forum.\n\nPrivate message info.\n- URL: BASE_URL/t/a-topic/900001\n- Title: A private chat\n- Number of replies: 3\n\nUser information:\n- alice (Alice N): Trust level 1, account age: 1 year 4 months, 12 posts\n\nHere is the conversation so far:\nalice: (2 hours ago) The first request\n\nUser: (2 hours ago) The first answer\n\nLatest post is by alice who just posted:\nThe second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "e31156170c16e77a71915a9aa3eb7ab0390703b35f2f27221d6b1708bbb1b5ca",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "21e23b33707df20ee264b0c1833e9daead1be3909e34416489fca1f12d3e416a"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "public",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "content": "You are operating in a Discourse forum.\n\nTopic information:\n- URL: BASE_URL/t/a-topic/900002\n- Title: A public talk\n- Tags: ops\n- Category: Talk\n- Number of replies: 3\n\nUser information:\n- alice (Alice N): Trust level 1, account age: 1 year 4 months, 12 posts\n- bob (Bob N): account age: 1 month\n- carol (Carol N): moderator, Trust level 4, new account\n\nHere is the conversation so far:\nalice: Public context is scoped to the latest 40 visible source messages. Earlier public history is not included.\nOpening <b>words</b>\n\nbob: (1 day ago) A reply\n\nUser: (3 hours ago) The bot speaks\n\nLatest post is by carol who just posted:\n@helper_bot help"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900014,
+        "user_id": 900004,
+        "rows_digest": "9f7f2324ec4b0a4939f7818d635f322a306a0a42e97ea8da0aa8b296bd9173a6",
+        "authorization": [
+          [],
+          4,
+          true,
+          []
+        ],
+        "membership": null,
+        "digest": "d926cf78a90ba8d316cf8dca9b45f9605a27f5cb30471363c519e1ba947a2a7d"
+      },
+      "turns": 3,
+      "compressed_scope": {
+        "user_id": 900004,
+        "authorization": [
+          [],
+          4,
+          true,
+          []
+        ]
+      }
+    },
+    {
+      "scenario": "public_no_snapshot",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "content": "You are operating in a Discourse forum.\n\nTopic information:\n- URL: BASE_URL/t/a-topic/900002\n- Title: A public talk\n- Category: Talk\n- Number of replies: 3\n\nUser information:\n- alice: Trust level 1, account age: 1 year 4 months, 12 posts\n- bob: account age: 1 month\n- carol: moderator, Trust level 4, new account\n\nHere is the conversation so far:\nalice: (1 month ago) Opening <b>words</b>\n\nbob: (1 day ago) A reply\n\nUser: (3 hours ago) The bot speaks\n\nLatest post is by carol who just posted:\n@helper_bot help"
+        }
+      ]
+    },
+    {
+      "scenario": "public_as_bot",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "content": "alice: Public context is scoped to the latest 40 visible source messages. Earlier public history is not included.\nOpening <b>words</b>\nbob: A reply"
+        },
+        {
+          "type": "model",
+          "content": "The bot speaks"
+        },
+        {
+          "type": "user",
+          "id": "carol",
+          "content": "@helper_bot help"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900014,
+        "user_id": 900002,
+        "rows_digest": "9f7f2324ec4b0a4939f7818d635f322a306a0a42e97ea8da0aa8b296bd9173a6",
+        "authorization": [
+          [],
+          0,
+          false,
+          []
+        ],
+        "membership": null,
+        "digest": "d950118d07e2c34005a086a4fa0581bb7efa3f6c8fa40bb2c1c388d35a25bfee"
+      },
+      "turns": 3,
+      "compressed_scope": {
+        "user_id": 900002,
+        "authorization": [
+          [],
+          0,
+          false,
+          []
+        ]
+      }
+    },
+    {
+      "scenario": "public_long",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "content": "You are operating in a Discourse forum.\n\nTopic information:\n- URL: BASE_URL/t/a-topic/900002\n- Title: A public talk\n- Category: Talk\n- Number of replies: 3\n\nUser information:\n- alice (Alice N): Trust level 1, account age: 1 year 4 months, 12 posts\n- bob (Bob N): account age: 1 month\n\nHere is the conversation so far:\nalice: Public context is scoped to the latest 40 visible source messages. Earlier public history is not included.\nLine 6\n\nbob: (1 hour ago) Line 7\n\nalice: (1 hour ago) Line 8\n\nbob: (1 hour ago) Line 9\n\nalice: (1 hour ago) Line 10\n\nbob: (1 hour ago) Line 11\n\nalice: (1 hour ago) Line 12\n\nbob: (1 hour ago) Line 13\n\nalice: (1 hour ago) Line 14\n\nbob: (1 hour ago) Line 15\n\nalice: (1 hour ago) Line 16\n\nbob: (1 hour ago) Line 17\n\nalice: (1 hour ago) Line 18\n\nbob: (1 hour ago) Line 19\n\nalice: (1 hour ago) Line 20\n\nbob: (1 hour ago) Line 21\n\nalice: (1 hour ago) Line 22\n\nbob: (1 hour ago) Line 23\n\nalice: (1 hour ago) Line 24\n\nbob: (1 hour ago) Line 25\n\nalice: (1 hour ago) Line 26\n\nbob: (1 hour ago) Line 27\n\nalice: (1 hour ago) Line 28\n\nbob: (1 hour ago) Line 29\n\nalice: (1 hour ago) Line 30\n\nbob: (1 hour ago) Line 31\n\nalice: (1 hour ago) Line 32\n\nbob: (1 hour ago) Line 33\n\nalice: (1 hour ago) Line 34\n\nbob: (1 hour ago) Line 35\n\nalice: (1 hour ago) Line 36\n\nbob: (59 minutes ago) Line 37\n\nalice: (58 minutes ago) Line 38\n\nbob: (57 minutes ago) Line 39\n\nalice: (56 minutes ago) Line 40\n\nbob: (55 minutes ago) Line 41\n\nalice: (54 minutes ago) Line 42\n\nbob: (53 minutes ago) Line 43\n\nalice: (52 minutes ago) Line 44\n\nLatest post is by bob who just posted:\nLine 45"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900260,
+        "user_id": 900001,
+        "rows_digest": "5d890e03804aab8e65683ac9c9d16f47344d2174cf7a9e66030d9ad348c1905f",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": null,
+        "digest": "df3548550427e588bd65389ed9e024df5a1d21fbae53a42adc2bc6bb524c28b6"
+      },
+      "turns": 48,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "whisper",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "3b54fe5428b5614f836b6040a21ba9efd37bb2b84d933fa11f8ed8a413fe7ad8",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "9bd6490c849edac58289d2dacd2bf3ffb164460769c00a4e47592b82e0c865c8"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "small_actions",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "content": "alice: The first request\nalice: The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "d97e8f43b65702bb03d695f872a007f5cf1aba81481981752bedc093744d6f7d",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "335d34e75558339efb6ef5ee76aff6625d1d9a61376178ccc2263602ff1debba"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "only_answers",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "turn_separator": true,
+          "content": "The following is retained conversation history; earlier user context is unavailable."
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "4bfda6e2ce6c5d11b6387e78dc54ff2d8efad66216e72e9233c1c7353dd7efb1",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "5d71b1bfb49f084fd7f59423d6a9fbcb4df7d048ea24057844bf16ec0a611cbd"
+      },
+      "turns": 1,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "only_answers_no_snapshot",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ]
+    },
+    {
+      "scenario": "tools",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "9c4fb272d3600bb717e4060af37a86ca7d0496801080fbd3e6984472f1dc483c",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "6d2fc9f651e24ca73fbc2e7194f4aabc740f21689ccc46308b369a1bf049ec9c"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "tools_no_snapshot",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ]
+    },
+    {
+      "scenario": "tools_in_topic_style",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "content": "You are operating in a Discourse forum.\n\nPrivate message info.\n- URL: BASE_URL/t/a-topic/900001\n- Title: A private chat\n- Number of replies: 3\n\nUser information:\n- alice (Alice N): Trust level 1, account age: 1 year 4 months, 12 posts\n\nHere is the conversation so far:\nalice: (2 hours ago) The first request\n\nc1: (2 hours ago) {\"arguments\":{\"q\":\"<x>\"}}\n\nc1: (2 hours ago) {\"found\":\"the evidence\"}\n\nUser: (2 hours ago) The first answer\n\nLatest post is by alice who just posted:\nThe second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "9c4fb272d3600bb717e4060af37a86ca7d0496801080fbd3e6984472f1dc483c",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "6d2fc9f651e24ca73fbc2e7194f4aabc740f21689ccc46308b369a1bf049ec9c"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "tools_unstamped",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\"],[\"The first answer\",\"helper_bot\"]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "3796511eaf93d6e27b5346032842fb2a75f1579478e12b3ad3efbbb118cbe455",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "9b71291e7728e2a8d2e456a5158cb0d8727b8987c17d0c8fa73cb96200af2e55"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "tools_unstamped_shared",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\"],[\"The first answer\",\"helper_bot\"]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "3796511eaf93d6e27b5346032842fb2a75f1579478e12b3ad3efbbb118cbe455",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001,
+            900002
+          ],
+          []
+        ],
+        "digest": "5be1bfd0d9d4c1b459e08e68f7e544b8c155b531653b27f56246416d85a4edb6"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "tools_of_another",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        },
+        {
+          "type": "model",
+          "content": "The second answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The third request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900005,
+        "user_id": 900002,
+        "rows_digest": "3898edffcce6b23681d7917384af0b9f0181a7f990bc762b7127b6fdc9719361",
+        "authorization": [
+          [],
+          0,
+          false,
+          []
+        ],
+        "membership": [
+          [
+            900001,
+            900002
+          ],
+          []
+        ],
+        "digest": "2be0f279d0fb295bf84019a19864c17bde90d4ded21d297113038f3b02d2a93a"
+      },
+      "turns": 3,
+      "compressed_scope": {
+        "user_id": 900002,
+        "authorization": [
+          [],
+          0,
+          false,
+          []
+        ]
+      }
+    },
+    {
+      "scenario": "tools_after_promotion",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "9c4fb272d3600bb717e4060af37a86ca7d0496801080fbd3e6984472f1dc483c",
+        "authorization": [
+          [
+            900001,
+            900005
+          ],
+          3,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "d2e0cf043bd121d85044c7e6cb73d458d964eb9dc9f3cf08b785a44d55883b67"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001,
+            900005
+          ],
+          3,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "tools_after_demotion",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "9c4fb272d3600bb717e4060af37a86ca7d0496801080fbd3e6984472f1dc483c",
+        "authorization": [
+          [
+            900001
+          ],
+          0,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "c4d5ec711fda3878dd9d34da55500eec3f19df1fda9d0421f73c296aaa50399c"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          0,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "tools_after_leaving",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "9c4fb272d3600bb717e4060af37a86ca7d0496801080fbd3e6984472f1dc483c",
+        "authorization": [
+          [],
+          1,
+          false,
+          []
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "a4f978ba47685f90f52fb67341c7ed17f93870b81818a38bf9213cab256e245f"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [],
+          1,
+          false,
+          []
+        ]
+      }
+    },
+    {
+      "scenario": "tools_grant_opened",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "9c4fb272d3600bb717e4060af37a86ca7d0496801080fbd3e6984472f1dc483c",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          []
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "e8aa32cef9e1b47c85d8337e3fae4f26a8b32e3072487d82d681e35159b36dea"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          []
+        ]
+      }
+    },
+    {
+      "scenario": "tools_grant_gone",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "9c4fb272d3600bb717e4060af37a86ca7d0496801080fbd3e6984472f1dc483c",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          []
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "e8aa32cef9e1b47c85d8337e3fae4f26a8b32e3072487d82d681e35159b36dea"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          []
+        ]
+      }
+    },
+    {
+      "scenario": "unfinished_tools",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": [
+            "Incomplete historical tool evidence (not executable): {\"type\":\"tool_call\",\"id\":\"c1\",\"name\":\"read\"}\n",
+            "{\"arguments\":{\"q\":\"<x>\"}}"
+          ]
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "506d11df4d07f340708c8b9f8740773e322c40f5be5627bfc492c0fc60392fab",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "716acd2dd5d7020fae2e6dc117cbabcaf33cce930ee548845cdea021f0af5594"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "unfinished_tools_no_snapshot",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "content": "alice: The first request\nalice: The second request"
+        }
+      ]
+    },
+    {
+      "scenario": "result_alone",
+      "stamped": [
+        "[[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ]
+    },
+    {
+      "scenario": "old_function",
+      "stamped": [
+        "[[\"x\",\"f\",\"function\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Kept\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "Kept"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "cdeaf9bd63b6cc366b5b50b9e2af3f994b2d4dd6887c2aa81db6449d9ff2cc21",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "6b5d668843bc96548146f97d3318231ca11ff1d3a9b114fa479484dc23ae8928"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "cancelled_reply",
+      "stamped": [
+        "[[null,\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "Reply cancelled by user."
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "cbdfef576c0b376222ae537b17a3d7e6f503a51dfd7e2b89c3e89e05b6dd5881",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "24743d4fdf765b9d01cb48eb678bcb2439fb0aa55ab6365142c1ec4b0ca45288"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "two_answers",
+      "stamped": [
+        "[[\"One\",null,\"model\",null,\"thought one\",null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Two\",null,\"model\",null,\"thought two\",null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "thinking": "thought one\nthought two",
+          "content": "One\nTwo"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "12b72f09aea17bba85f97c7071a7d3fa6cf3636444ceb9080fa56c97aa7e6084",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "6082a2a18624532e6a5bffe719109ca5d0bdb2fd87880a5b1dc62580206d81cb"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "two_signed_answers",
+      "stamped": [
+        "[[\"One\",null,\"model\",null,{\"thinking\":\"t\",\"thinking_signature\":\"s\",\"redacted_thinking_signature\":\"r\"},null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Two\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "thinking": "t",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "s",
+              "redacted_signature": "r"
+            }
+          },
+          "content": "One"
+        },
+        {
+          "type": "user",
+          "turn_separator": true,
+          "content": "Continuation of the assistant response follows."
+        },
+        {
+          "type": "model",
+          "content": "Two"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "7e31e46f233daa72198e2af90676d167057f11a15610551b88aa7aefa919601f",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "652ff05543b82b815bec2ea9bc7042a79e814603b39ec20b1f4530da2da743b5"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "answers_replaced",
+      "stamped": [
+        "[[\"One\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Two\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "Two"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ]
+    },
+    {
+      "scenario": "two_users",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "content": "alice: The second request\nbob: Bob asks\nalice: Alice asks"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900005,
+        "user_id": 900001,
+        "rows_digest": "09e315328adfcf97358e44c2031903e3bc4a144124b2d23307b939e8956adb19",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001,
+            900002
+          ],
+          []
+        ],
+        "digest": "5ab108665b999e0a8a53124835800567475def0a8c49c1927e0daa0f1b52bd94"
+      },
+      "turns": 4,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "checkpoint",
+      "stamped": [
+        "[[\"\\u003ccompressed_context\\u003eWhat was said before\\u003c/compressed_context\\u003e\",null,\"user\",null,null,null,{\"version\":2,\"kind\":\"post\",\"source_id\":900001,\"user_id\":900001,\"rows_digest\":\"6cea0102328dc3b18fb6e18b7e3fe41703390e90805c9aec91dd03706001326b\",\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"membership\":[[900001],[]],\"digest\":\"1f2af6d3e08db865a9b3ae44657994ef5a82677755daffcd2c3f6cae771293fc\"},{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Understood, I have the context.\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "content": "<compressed_context>What was said before</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "f12ac569e23acee7a0f8253ceb47eac6c0687eb0a8cd76f781b3e77f304b0b2d",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "35939db4aea063a5527cd58da4685eca8b188e36c68bd2c284fa23916a1aee67"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "checkpoint_kept",
+      "stamped": [
+        "[[\"\\u003ccompressed_context\\u003eWhat was said before\\u003c/compressed_context\\u003e\",null,\"user\",null,null,null,{\"version\":2,\"kind\":\"post\",\"source_id\":900003,\"user_id\":900001,\"rows_digest\":\"e31156170c16e77a71915a9aa3eb7ab0390703b35f2f27221d6b1708bbb1b5ca\",\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"membership\":[[900001],[]],\"digest\":\"21e23b33707df20ee264b0c1833e9daead1be3909e34416489fca1f12d3e416a\"},{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Understood, I have the context.\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The request at hand\",\"alice\",\"user\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "content": "<compressed_context>What was said before</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The request at hand"
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The third request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900005,
+        "user_id": 900001,
+        "rows_digest": "fdc691ddb591c8bb2e5da9b81cd51ad578f5122e8fe2812397674a76a920768d",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "5c3e9eec1d65c1e0201d7fd82e206c5d259fdfbb82bb1f277c8c3c76bb02f7bd"
+      },
+      "turns": 3,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "checkpoint_late",
+      "stamped": [
+        "[[\"\\u003ccompressed_context\\u003eWhat was said before\\u003c/compressed_context\\u003e\",null,\"user\",null,null,null,{\"version\":2,\"kind\":\"post\",\"source_id\":900001,\"user_id\":900001,\"rows_digest\":\"6cea0102328dc3b18fb6e18b7e3fe41703390e90805c9aec91dd03706001326b\",\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"membership\":[[900001],[]],\"digest\":\"1f2af6d3e08db865a9b3ae44657994ef5a82677755daffcd2c3f6cae771293fc\"},{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Understood, I have the context.\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The late answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "content": "<compressed_context>What was said before</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context.\nThe first answer"
+        },
+        {
+          "type": "user",
+          "content": "alice: The second request\nalice: Said meanwhile"
+        },
+        {
+          "type": "model",
+          "content": "The late answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The next request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900106,
+        "user_id": 900001,
+        "rows_digest": "467dff7d10908f0a5f1b44fb4d3f736936e4bda750819f835403014705de3a86",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "380eae62fceb550c4e24e15017768ca30ca9d2006ae161552bd05580581f15c3"
+      },
+      "turns": 4,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "checkpoint_edited",
+      "stamped": [
+        "[[\"\\u003ccompressed_context\\u003eWhat was said before\\u003c/compressed_context\\u003e\",null,\"user\",null,null,null,{\"version\":2,\"kind\":\"post\",\"source_id\":900001,\"user_id\":900001,\"rows_digest\":\"6cea0102328dc3b18fb6e18b7e3fe41703390e90805c9aec91dd03706001326b\",\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"membership\":[[900001],[]],\"digest\":\"1f2af6d3e08db865a9b3ae44657994ef5a82677755daffcd2c3f6cae771293fc\"},{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Understood, I have the context.\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "Edited"
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "9a14397beab4a24219d81165a9310186eb4127b570f9d979e480ecbeacb1a6b4",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "03945a92b659e7eb641794877d6b6eaea04b0b6652a88aeea74d38a7972c3b6a"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "checkpoint_other_reader",
+      "stamped": [
+        "[[\"\\u003ccompressed_context\\u003eWhat was said before\\u003c/compressed_context\\u003e\",null,\"user\",null,null,null,{\"version\":2,\"kind\":\"post\",\"source_id\":900001,\"user_id\":900001,\"rows_digest\":\"6cea0102328dc3b18fb6e18b7e3fe41703390e90805c9aec91dd03706001326b\",\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"membership\":[[900001],[]],\"digest\":\"1f2af6d3e08db865a9b3ae44657994ef5a82677755daffcd2c3f6cae771293fc\"},{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Understood, I have the context.\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        },
+        {
+          "type": "model",
+          "content": "The second answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The third request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900005,
+        "user_id": 900002,
+        "rows_digest": "a1f7495630168cacedb015d47d098fb56ea12be11bb30b1a01532c4f290fcf33",
+        "authorization": [
+          [],
+          0,
+          false,
+          []
+        ],
+        "membership": [
+          [
+            900001,
+            900002
+          ],
+          []
+        ],
+        "digest": "a903fd7340ce598a60573684731782383827812455eb8025746093977c647a75"
+      },
+      "turns": 3,
+      "compressed_scope": {
+        "user_id": 900002,
+        "authorization": [
+          [],
+          0,
+          false,
+          []
+        ]
+      }
+    },
+    {
+      "scenario": "checkpoint_joined",
+      "stamped": [
+        "[[\"\\u003ccompressed_context\\u003eWhat was said before\\u003c/compressed_context\\u003e\",null,\"user\",null,null,null,{\"version\":2,\"kind\":\"post\",\"source_id\":900001,\"user_id\":900001,\"rows_digest\":\"6cea0102328dc3b18fb6e18b7e3fe41703390e90805c9aec91dd03706001326b\",\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"membership\":[[900001],[]],\"digest\":\"1f2af6d3e08db865a9b3ae44657994ef5a82677755daffcd2c3f6cae771293fc\"},{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Understood, I have the context.\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "content": "<compressed_context>What was said before</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        },
+        {
+          "type": "model",
+          "content": "The second answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The third request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900005,
+        "user_id": 900001,
+        "rows_digest": "a1f7495630168cacedb015d47d098fb56ea12be11bb30b1a01532c4f290fcf33",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001,
+            900002
+          ],
+          []
+        ],
+        "digest": "5260f488a56624a85e8641f844309cc18e92db59020796cd8fbb2823a19c0694"
+      },
+      "turns": 3,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "checkpoint_alone",
+      "stamped": [
+        "[[\"\\u003ccompressed_context\\u003eWhat was said before\\u003c/compressed_context\\u003e\",null,\"user\",null,null,null,{\"version\":2,\"kind\":\"post\",\"source_id\":900001,\"user_id\":900001,\"rows_digest\":\"6cea0102328dc3b18fb6e18b7e3fe41703390e90805c9aec91dd03706001326b\",\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"membership\":[[900001],[]],\"digest\":\"1f2af6d3e08db865a9b3ae44657994ef5a82677755daffcd2c3f6cae771293fc\"},{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Understood, I have the context.\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "content": "<compressed_context>What was said before</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context.\nThe first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "3615b1cf240da9630aa7d0c4ef5324b58251e0cd4a1a711bb616689f8c27673e",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "c6ce1bda2775bfc349c7c94fe42c8fd9390948772ecda9cc6ce947c388a0effc"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "checkpoint_public",
+      "stamped": [
+        "[[\"\\u003ccompressed_context\\u003eWhat was said before\\u003c/compressed_context\\u003e\",null,\"user\",null,null,null,{\"version\":2,\"kind\":\"post\",\"source_id\":900012,\"user_id\":900004,\"rows_digest\":\"9efbe61e92836aa9442c005b8c004011cbb2e058ed4e7aee0d32ebb7eb234ca9\",\"authorization\":[[],4,true,[]],\"membership\":null,\"digest\":\"5822584e5c894b1f20b6e9d5663059ff1bf51299624330ba935bc0319351622c\"},{\"user_id\":900004,\"authorization\":[[],4,true,[]]}],[\"Understood, I have the context.\",null,\"model\",null,null,null,null,{\"user_id\":900004,\"authorization\":[[],4,true,[]]}],[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900004,\"authorization\":[[],4,true,[]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900004,\"authorization\":[[],4,true,[]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900004,\"authorization\":[[],4,true,[]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "content": "alice: Public context is scoped to the latest 40 visible source messages. Earlier public history is not included.\nOpening <b>words</b>\nbob: A reply"
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "carol",
+          "content": "@helper_bot help"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900014,
+        "user_id": 900004,
+        "rows_digest": "cb5cab134d42a69b8d77481601f9da2a7966f0ee1e05c29b63d55cff9ca03f7a",
+        "authorization": [
+          [],
+          4,
+          true,
+          []
+        ],
+        "membership": null,
+        "digest": "103240f7bd9fb070fdf99cc8c5b20c7b76aebd531a90ca5d3f6c0754284c0d00"
+      },
+      "turns": 3,
+      "compressed_scope": {
+        "user_id": 900004,
+        "authorization": [
+          [],
+          4,
+          true,
+          []
+        ]
+      }
+    },
+    {
+      "scenario": "two_checkpoints",
+      "stamped": [
+        "[[\"\\u003ccompressed_context\\u003eWhat was said before\\u003c/compressed_context\\u003e\",null,\"user\",null,null,null,{\"version\":2,\"kind\":\"post\",\"source_id\":900001,\"user_id\":900001,\"rows_digest\":\"6cea0102328dc3b18fb6e18b7e3fe41703390e90805c9aec91dd03706001326b\",\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"membership\":[[900001],[]],\"digest\":\"1f2af6d3e08db865a9b3ae44657994ef5a82677755daffcd2c3f6cae771293fc\"},{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Understood, I have the context.\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]",
+        "[[\"\\u003ccompressed_context\\u003eNewer\\u003c/compressed_context\\u003e\",null,\"user\",null,null,null,{\"version\":2,\"kind\":\"post\",\"source_id\":900003,\"user_id\":900001,\"rows_digest\":\"f12ac569e23acee7a0f8253ceb47eac6c0687eb0a8cd76f781b3e77f304b0b2d\",\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"membership\":[[900001],[]],\"digest\":\"35939db4aea063a5527cd58da4685eca8b188e36c68bd2c284fa23916a1aee67\"},{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Understood, I have the context.\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[\"Newest\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "content": "<compressed_context>Newer</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context.\nNewest"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The third request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900005,
+        "user_id": 900001,
+        "rows_digest": "00f53888806161b295a3052ee278e9a44b5114661f03cbf6ac92fc68b26cdb6c",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "26be2e2eacee39d492d91066890c7188544b9efd1721fb557989e5bf620c083d"
+      },
+      "turns": 3,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "tags",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "f68b201d03a5a18f824ba408fd0144e66841f90a0e0f65cd8138c53248161249",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "e225444b7a5e4b6961733283a403c939834998bc0bd4ca3e25718064a3a0654b",
+        "tag_ids": [
+          900001
+        ]
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "tag_ids": [
+          900001
+        ]
+      }
+    },
+    {
+      "scenario": "tags_lost",
+      "stamped": [
+        "[[\"\\u003ccompressed_context\\u003eWhat was said before\\u003c/compressed_context\\u003e\",null,\"user\",null,null,null,{\"version\":2,\"kind\":\"post\",\"source_id\":900001,\"user_id\":900001,\"rows_digest\":\"6cea0102328dc3b18fb6e18b7e3fe41703390e90805c9aec91dd03706001326b\",\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"membership\":[[900001],[]],\"digest\":\"1f2af6d3e08db865a9b3ae44657994ef5a82677755daffcd2c3f6cae771293fc\",\"tag_ids\":[900001]},{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001]}],[\"Understood, I have the context.\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001]}],[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "0119a3970d17fee4f337b32509279294dbd57af4b88136bf6f6734d8b89342c0",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "0c02d9ee55e0a41cb5fdce5c7a80264086a0b01f7a977b4fe63eafb87a0367b8"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "tags_off",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "f68b201d03a5a18f824ba408fd0144e66841f90a0e0f65cd8138c53248161249",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "e225444b7a5e4b6961733283a403c939834998bc0bd4ca3e25718064a3a0654b"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "pm_tags",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001],\"pm_topic_ids\":[900004]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001],\"pm_topic_ids\":[900004]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001],\"pm_topic_ids\":[900004]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "ac1d95fdd550cee41a326b37d2bd10ee51fb784a97a424f898aecc0d670a5b52",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "44b839c03f0da77f83a2bddff104c72bbddad07369c50a57b73729246950adc4",
+        "tag_ids": [
+          900001
+        ],
+        "pm_topic_ids": [
+          900004
+        ]
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "tag_ids": [
+          900001
+        ],
+        "pm_topic_ids": [
+          900004
+        ]
+      }
+    },
+    {
+      "scenario": "pm_tags_not_allowed",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001],\"pm_topic_ids\":[900004]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001],\"pm_topic_ids\":[900004]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001],\"pm_topic_ids\":[900004]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "ac1d95fdd550cee41a326b37d2bd10ee51fb784a97a424f898aecc0d670a5b52",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "44b839c03f0da77f83a2bddff104c72bbddad07369c50a57b73729246950adc4"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "pm_tags_left",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001],\"pm_topic_ids\":[900004]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001],\"pm_topic_ids\":[900004]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"tag_ids\":[900001],\"pm_topic_ids\":[900004]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "ac1d95fdd550cee41a326b37d2bd10ee51fb784a97a424f898aecc0d670a5b52",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "44b839c03f0da77f83a2bddff104c72bbddad07369c50a57b73729246950adc4"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "categories",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"category_ids\":[900001,900002]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"category_ids\":[900001,900002]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"category_ids\":[900001,900002]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "tool_call",
+          "id": "c1",
+          "name": "read",
+          "thinking": "Let me look",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "sig"
+            }
+          },
+          "provider_data": {
+            "batch_id": "b"
+          },
+          "content": "{\"arguments\":{\"q\":\"<x>\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "c1",
+          "name": "read",
+          "content": "{\"found\":\"the evidence\"}"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "01f57d94c67a8037b191dbcf187e2029ed5f6d3a8f85bafe00ec09e26c3ac9c8",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "5073a2d9dba33b359feed5ee6b93bda64f0210074fc8b9ecc9688c9cb839a65c",
+        "category_ids": [
+          900001,
+          900002
+        ]
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "category_ids": [
+          900001,
+          900002
+        ]
+      }
+    },
+    {
+      "scenario": "categories_lost",
+      "stamped": [
+        "[[\"{\\\"arguments\\\":{\\\"q\\\":\\\"\\u003cx\\u003e\\\"}}\",\"c1\",\"tool_call\",\"read\",{\"message\":\"Let me look\",\"provider_info\":{\"anthropic\":{\"signature\":\"sig\"}}},{\"batch_id\":\"b\"},null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"category_ids\":[900001,900002]}],[\"{\\\"found\\\":\\\"the evidence\\\"}\",\"c1\",\"tool\",\"read\",null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"category_ids\":[900001,900002]}],[\"The first answer\",\"helper_bot\",null,null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]],\"category_ids\":[900001,900002]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "01f57d94c67a8037b191dbcf187e2029ed5f6d3a8f85bafe00ec09e26c3ac9c8",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "5073a2d9dba33b359feed5ee6b93bda64f0210074fc8b9ecc9688c9cb839a65c"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "hidden_own",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "e31156170c16e77a71915a9aa3eb7ab0390703b35f2f27221d6b1708bbb1b5ca",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "21e23b33707df20ee264b0c1833e9daead1be3909e34416489fca1f12d3e416a"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "hidden_other",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "turn_separator": true,
+          "content": "The following is retained conversation history; earlier user context is unavailable."
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        },
+        {
+          "type": "model",
+          "content": "The second answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The third request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900005,
+        "user_id": 900002,
+        "rows_digest": "7522aa2ac95fc3007e40059f4a064639bbe4fbf03ad96381ae70e76245603579",
+        "authorization": [
+          [],
+          0,
+          false,
+          []
+        ],
+        "membership": [
+          [
+            900001,
+            900002
+          ],
+          []
+        ],
+        "digest": "46802291fc17112faf92ea1c2a5ceb8d010179f472dc0b357c524b085ee047c0"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900002,
+        "authorization": [
+          [],
+          0,
+          false,
+          []
+        ]
+      }
+    },
+    {
+      "scenario": "hidden_moderated",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "content": "alice: Public context is scoped to the latest 40 visible source messages. Earlier public history is not included.\nOpening <b>words</b>\nbob: A reply"
+        },
+        {
+          "type": "model",
+          "content": "The bot speaks"
+        },
+        {
+          "type": "user",
+          "id": "carol",
+          "content": "@helper_bot help"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900014,
+        "user_id": 900002,
+        "rows_digest": "9f7f2324ec4b0a4939f7818d635f322a306a0a42e97ea8da0aa8b296bd9173a6",
+        "authorization": [
+          [
+            900002
+          ],
+          0,
+          false,
+          []
+        ],
+        "membership": null,
+        "digest": "b047a46210d772cbb6e9ce22b57de651db46a2133009321c44da8094e3913e9c"
+      },
+      "turns": 3,
+      "compressed_scope": {
+        "user_id": 900002,
+        "authorization": [
+          [
+            900002
+          ],
+          0,
+          false,
+          []
+        ]
+      }
+    },
+    {
+      "scenario": "not_visible",
+      "stamped": [],
+      "error": "history_changed"
+    },
+    {
+      "scenario": "uploads",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": [
+            "The first request",
+            {
+              "upload_id": 900001
+            },
+            {
+              "upload_id": 900002
+            },
+            {
+              "upload_id": 900003
+            }
+          ]
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "e31156170c16e77a71915a9aa3eb7ab0390703b35f2f27221d6b1708bbb1b5ca",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "21e23b33707df20ee264b0c1833e9daead1be3909e34416489fca1f12d3e416a"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "uploads_images_only",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": [
+            "The first request",
+            {
+              "upload_id": 900001
+            },
+            {
+              "upload_id": 900003
+            }
+          ]
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "e31156170c16e77a71915a9aa3eb7ab0390703b35f2f27221d6b1708bbb1b5ca",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "21e23b33707df20ee264b0c1833e9daead1be3909e34416489fca1f12d3e416a"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "uploads_none",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The first request"
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "e31156170c16e77a71915a9aa3eb7ab0390703b35f2f27221d6b1708bbb1b5ca",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "21e23b33707df20ee264b0c1833e9daead1be3909e34416489fca1f12d3e416a"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "uploads_hidden",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": [
+            "The first request",
+            {
+              "upload_id": 900001
+            },
+            {
+              "upload_id": 900002
+            }
+          ]
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        },
+        {
+          "type": "model",
+          "content": "The second answer"
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The third request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900005,
+        "user_id": 900002,
+        "rows_digest": "0276ccfa7789b9f9c46ea0738b74b449e89bf526e0e9a122d64b90075ba3a725",
+        "authorization": [
+          [],
+          0,
+          false,
+          []
+        ],
+        "membership": [
+          [
+            900001,
+            900002
+          ],
+          []
+        ],
+        "digest": "3574eab9f3130a15732396e018a0af82987a9eacc17e4015f3dbb3e8ced46155"
+      },
+      "turns": 3,
+      "compressed_scope": {
+        "user_id": 900002,
+        "authorization": [
+          [],
+          0,
+          false,
+          []
+        ]
+      }
+    },
+    {
+      "scenario": "uploads_in_answers",
+      "stamped": [
+        "[[\"See ![x](upload://olMOWjQ1gwr4rUXkagIpjisE5l0.png)\",null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}],[[\"Look\",{\"upload_id\":900005},{\"upload_id\":900001}],null,\"model\",null,null,null,null,{\"user_id\":900001,\"authorization\":[[900001],1,false,[[900002,900001,1]]]}]]"
+      ],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": [
+            "The first request",
+            {
+              "upload_id": 900001
+            },
+            {
+              "upload_id": 900002
+            },
+            {
+              "upload_id": 900003
+            }
+          ]
+        },
+        {
+          "type": "model",
+          "content": [
+            "See ![x](upload://olMOWjQ1gwr4rUXkagIpjisE5l0.png)",
+            {
+              "upload_id": 900001
+            },
+            "\nLook",
+            {
+              "upload_id": 900001
+            }
+          ]
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": "The second request"
+        }
+      ],
+      "metadata": {
+        "version": 2,
+        "kind": "post",
+        "source_id": 900003,
+        "user_id": 900001,
+        "rows_digest": "8843e3be5ce3ba851fc29b7b3e3b5712200130e140242f4a7ceebf8037a146e2",
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ],
+        "membership": [
+          [
+            900001
+          ],
+          []
+        ],
+        "digest": "0578585b42cc570c27280ed7beceec749ae1aa514950ff6bd857881cdccf6828"
+      },
+      "turns": 2,
+      "compressed_scope": {
+        "user_id": 900001,
+        "authorization": [
+          [
+            900001
+          ],
+          1,
+          false,
+          [
+            [
+              900002,
+              900001,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "many_uploads",
+      "stamped": [],
+      "messages": [
+        {
+          "type": "user",
+          "id": "alice",
+          "content": [
+            "The first request",
+            {
+              "upload_id": 900001
+            },
+            {
+              "upload_id": 900002
+            },
+            {
+              "upload_id": 900003
+            }
+          ]
+        },
+        {
+          "type": "model",
+          "content": "The first answer"
+        },
+        {
+          "type": "user",
+          "content": [
+            "alice: The second request\nalice: More pictures",
+            {
+              "upload_id": 900011
+            },
+            {
+              "upload_id": 900012
+            },
+            {
+              "upload_id": 900013
+            },
+            {
+              "upload_id": 900014
+            },
+            {
+              "upload_id": 900015
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 pub const VALUES: [&str; 7] = ["none", "minimal", "low", "medium", "high", "xhigh", "max"];
 
 /// `RESPONSE_ALLOWANCES`. "none" has one too: some models think anyway.
-fn response_allowance(effort: &str) -> i64 {
+pub fn response_allowance(effort: &str) -> i64 {
     match effort {
         "minimal" => 1024,
         "none" | "low" => 4096,

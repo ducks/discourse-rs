@@ -13,12 +13,16 @@
 pub mod anthropic_message_processor;
 pub mod best_effort_json;
 pub mod cancel_manager;
+pub mod capacity;
+pub mod checkpoint;
+pub mod context_preparation;
 pub mod converse_message_processor;
 pub mod dialects;
 pub mod document_text;
 pub mod endpoints;
 pub mod execution_context;
 pub mod gemini_interactions_message_processor;
+pub mod history_snapshot;
 pub mod json_completer;
 pub mod json_stream_decoder;
 pub mod json_streaming_tracker;
@@ -28,6 +32,7 @@ pub mod open_ai_responses_message_processor;
 pub mod partials;
 pub mod prompt;
 pub mod prompt_hints;
+pub mod prompt_messages_builder;
 pub mod response_limit;
 pub mod smarter_json;
 pub mod structured_output;
@@ -35,8 +40,10 @@ pub mod thinking_config;
 pub mod tool_arguments;
 pub mod tool_call_batch;
 pub mod tool_definition;
+pub mod tool_result_guard;
 pub mod upload_encoder;
 pub mod uploads;
+pub mod work_budget;
 pub mod xml_tag_stripper;
 pub mod xml_tool_processor;
 pub mod xml_tools;
@@ -53,6 +60,9 @@ use crate::{AppError, Unsupported};
 
 pub use partials::{Output, Partial};
 pub use prompt::Prompt;
+
+use context_preparation::ContextError;
+use execution_context::{ExecutionContext, Settling, Turn};
 
 use super::llm_model::LlmModel;
 use super::tokenizer::Tokenizer;
@@ -92,6 +102,9 @@ pub struct GenerateOptions<'a> {
     pub extra_model_params: endpoints::Params,
     /// The prompt's uploads, encoded; read from the store when not given.
     pub uploads: Option<&'a dialects::Uploads>,
+    /// `work_generation_admitted:`: the caller has already counted it
+    /// against its turn.
+    pub admitted: bool,
     /// `cancel_manager:`
     pub cancel_manager: Option<&'a cancel_manager::CancelManager>,
     /// `execution_context:`
@@ -242,6 +255,13 @@ pub fn provider_capabilities(env: RailsEnv) -> Value {
     Value::Object(out)
 }
 
+/// A model's endpoint: Converse makes its request itself, any other through
+/// Base.
+type Gateway<'a> = (
+    Option<endpoints::aws_bedrock_converse::AwsBedrockConverse<'a>>,
+    Option<Box<dyn endpoints::Provider + 'a>>,
+);
+
 /// `Llm.proxy(model)`: the model with its dialect and endpoint.
 pub struct Llm<'a> {
     pub model: &'a LlmModel,
@@ -260,6 +280,183 @@ impl<'a> Llm<'a> {
         })
     }
 
+    /// The model's provider params, resolved, and its key.
+    async fn credentials(
+        &self,
+        cx: &Cx<'_>,
+    ) -> Result<(endpoints::CustomParams, Option<String>), AppError> {
+        let mut conn = cx.pool.acquire().await?;
+        let mut custom = serde_json::Map::new();
+        for key in endpoints::CUSTOM_PARAMS {
+            if let Some(v) = self
+                .model
+                .lookup_custom_param(&mut conn, cx.settings, key)
+                .await?
+            {
+                custom.insert(key.to_string(), v);
+            }
+        }
+        Ok((
+            endpoints::CustomParams(custom),
+            self.model.resolved_api_key(&mut conn).await?,
+        ))
+    }
+
+    /// `gateway_klass.new(llm_model)`. Without `connect` it is only asked
+    /// what it would send: no server is looked up, nor a token fetched.
+    async fn gateway<'b>(
+        &'b self,
+        cx: &Cx<'_>,
+        custom: &'b endpoints::CustomParams,
+        api_key: Option<String>,
+        tokenizer: Tokenizer,
+        connect: bool,
+    ) -> Result<Gateway<'b>, AppError> {
+        use endpoints::open_ai::{Flavor, OpenAi};
+        // OpenAiShared's `model_uri`: an `srv://` URL resolved to the
+        // server its SRV records elect, for every endpoint built on OpenAi.
+        let srv_url = match (self.endpoint, self.model.url.as_deref()) {
+            (
+                EndpointKind::OpenAi
+                | EndpointKind::OpenAiResponses
+                | EndpointKind::OpenRouter
+                | EndpointKind::Mistral
+                | EndpointKind::Vllm,
+                Some(url),
+            ) if connect && url.starts_with("srv://") => {
+                let flavor = if self.endpoint == EndpointKind::OpenAiResponses {
+                    Flavor::Responses
+                } else {
+                    Flavor::OpenAi
+                };
+                Some(
+                    super::dns_srv::endpoint_url(
+                        cx.pool,
+                        cx.config,
+                        cx.settings,
+                        url,
+                        OpenAi::srv_fallback_path(flavor),
+                    )
+                    .await?,
+                )
+            }
+            _ => None,
+        };
+        let open_ai = |api_key, flavor, base_url| {
+            OpenAi::new(self.model, custom, api_key, tokenizer)
+                .flavored(flavor, base_url)
+                .resolved_url(srv_url.clone())
+        };
+        // AwsBedrockConverse makes its request through its own perform_completion!
+        // (the AWS SDK's), the others through Base's.
+        let mut converse = None;
+        let provider: Option<Box<dyn endpoints::Provider + 'b>> = if self.endpoint
+            == EndpointKind::AwsBedrockConverse
+        {
+            converse = Some(endpoints::aws_bedrock_converse::AwsBedrockConverse::new(
+                self.model, custom, api_key, tokenizer,
+            ));
+            None
+        } else {
+            Some(match self.endpoint {
+                EndpointKind::OpenAi => Box::new(open_ai(api_key, Flavor::OpenAi, String::new())),
+                EndpointKind::OpenAiResponses => {
+                    Box::new(open_ai(api_key, Flavor::Responses, String::new()))
+                }
+                EndpointKind::OpenRouter => {
+                    Box::new(open_ai(api_key, Flavor::OpenRouter, String::new()))
+                }
+                EndpointKind::Mistral => Box::new(open_ai(api_key, Flavor::Mistral, String::new())),
+                EndpointKind::Vllm => {
+                    // `llm_model&.api_key || SiteSetting.ai_vllm_api_key`: the
+                    // setting is gone from the plugin, so Rails raises for a
+                    // model without a key.
+                    let Some(key) = api_key else {
+                        return Err(Unsupported(
+                        "a vLLM model without an API key (Rails reads ai_vllm_api_key, a setting it no longer has)",
+                    )
+                    .into());
+                    };
+                    let key = Some(key);
+                    let urls = crate::url::Urls {
+                        config: cx.config,
+                        settings: cx.settings,
+                    };
+                    let base_url = urls.base_url()?;
+                    Box::new(open_ai(key, Flavor::Vllm, base_url))
+                }
+                EndpointKind::Anthropic => Box::new(endpoints::anthropic::Anthropic::new(
+                    self.model, custom, api_key, tokenizer,
+                )),
+                EndpointKind::AwsBedrock => {
+                    use endpoints::aws_bedrock::AwsBedrock;
+                    // `llm_model.aws_bedrock_credentials`: a role's, assumed
+                    // through STS, else the static key pair.
+                    let region = custom.to_s("region").unwrap_or_default();
+                    let credentials = match custom
+                        .to_s("role_arn")
+                        .filter(|a| connect && !crate::ruby::is_blank(a))
+                    {
+                        Some(role_arn) => {
+                            super::aws::assume_role(
+                                cx.config,
+                                &role_arn,
+                                &format!("discourse-bedrock-{}", std::process::id()),
+                                &region,
+                            )
+                            .await?
+                        }
+                        None => AwsBedrock::static_credentials(custom, api_key),
+                    };
+                    Box::new(AwsBedrock::new(
+                        self.model,
+                        custom,
+                        credentials,
+                        tokenizer,
+                        super::t(cx.i18n, "discourse_ai.llm_models.bedrock_invalid_url", &[]),
+                        self.dialect,
+                    ))
+                }
+                EndpointKind::Gemini => Box::new(endpoints::gemini::Gemini::new(
+                    self.model, custom, api_key, tokenizer,
+                )),
+                EndpointKind::GeminiInteractions => {
+                    Box::new(endpoints::gemini_interactions::GeminiInteractions::new(
+                        self.model, custom, api_key, tokenizer,
+                    ))
+                }
+                EndpointKind::GoogleVertexAi => {
+                    // `llm_model.api_key.presence || adc_token`
+                    let token = match api_key.filter(|k| !crate::ruby::is_blank(k)) {
+                        Some(k) => Some(k),
+                        None if connect => endpoints::gemini::adc_token(cx.config).await,
+                        None => None,
+                    };
+                    Box::new(
+                        endpoints::gemini::Gemini::new(self.model, custom, None, tokenizer)
+                            .vertex(token.unwrap_or_default()),
+                    )
+                }
+                EndpointKind::SambaNova => Box::new(endpoints::samba_nova::SambaNova::new(
+                    self.model, custom, api_key, tokenizer,
+                )),
+                EndpointKind::Ollama => Box::new(endpoints::ollama::Ollama::new(
+                    self.model, custom, tokenizer,
+                )),
+                EndpointKind::HuggingFace => Box::new(endpoints::hugging_face::HuggingFace::new(
+                    self.model, custom, api_key, tokenizer,
+                )),
+                EndpointKind::Cohere => Box::new(endpoints::cohere::Cohere::new(
+                    self.model, custom, api_key, tokenizer,
+                )),
+                EndpointKind::Fake | EndpointKind::AwsBedrockConverse => {
+                    unreachable!("answered above")
+                }
+            })
+        };
+        Ok((converse, provider))
+    }
+
     /// `Llm#generate`: the prompt's completion, streamed to `partial` as it
     /// arrives when one is given (Rails' block). A provider failure is the
     /// inner error, as Rails raises CompletionFailed; an exceeded quota or
@@ -269,7 +466,88 @@ impl<'a> Llm<'a> {
         cx: &Cx<'_>,
         prompt: &Prompt,
         opts: &GenerateOptions<'_>,
+        partial: Option<endpoints::base::PartialFn<'_>>,
+    ) -> Result<Result<Output, CompletionFailed>, AppError> {
+        let Some(turn) = opts.execution_context.and_then(ExecutionContext::turn) else {
+            return self.complete(cx, prompt, opts, partial, None).await;
+        };
+        let mut opts = opts.clone();
+        opts.max_tokens_is_total = true;
+        // Summaries are kept out of the budget they make room in.
+        if opts.feature_name == Some("context_compression") {
+            return self.complete(cx, prompt, &opts, partial, None).await;
+        }
+        let held = if opts.admitted {
+            None
+        } else {
+            Some(self.admit(cx, prompt, &mut opts, turn).await?)
+        };
+        let tokenizer = Tokenizer::for_class(&self.model.tokenizer, &cx.config.ai_tokenizers_dir)?;
+        let settling = Settling::new(turn.budget.clone(), tokenizer);
+        let result = self
+            .complete(cx, prompt, &opts, partial, Some(&settling))
+            .await;
+        settling.settle(None, true);
+        if let Some(held) = held {
+            turn.budget.release(held);
+        }
+        result
+    }
+
+    /// Output set aside for a completion a tool makes, from what is left of
+    /// the turn that called it.
+    async fn admit(
+        &self,
+        cx: &Cx<'_>,
+        prompt: &Prompt,
+        opts: &mut GenerateOptions<'_>,
+        turn: &Turn,
+    ) -> Result<work_budget::Reservation, AppError> {
+        let mut measure = capacity::Measure::new(cx, self).await?;
+        let allowance = thinking_config::ThinkingConfig::response_allowance_for(
+            &measure.custom,
+            opts.thinking_effort.as_deref(),
+        );
+        let asked = work_budget::Ceilings {
+            max_response_tokens: opts.max_response_tokens,
+            thinking_effort: opts.thinking_effort.clone(),
+            ..work_budget::Ceilings::default()
+        };
+        let maximum = opts
+            .max_tokens
+            .or(self.model.max_output_tokens.map(i64::from))
+            .unwrap_or_else(|| turn.budget.remaining());
+        let generation = work_budget::Generation::default();
+        let ceilings = turn
+            .budget
+            .ceilings(&asked, Some(allowance), Some(maximum), generation);
+        if ceilings.max_tokens.is_some_and(|max| max <= 0) {
+            return Err(ContextError::new("turn_budget_exhausted").into());
+        }
+        opts.max_tokens = ceilings.max_tokens;
+        measure.response_format.clone_from(&opts.response_format);
+        measure.ceilings = ceilings;
+        let output = measure.capacity(cx, prompt).await?.output;
+        let held = turn
+            .budget
+            .reserve_generation(output, opts.max_tokens, generation)
+            .map_err(|refused| ContextError::new(refused.reason()))?
+            .ok_or_else(|| ContextError::new("turn_budget_exhausted"))?;
+        if !turn.completions.reserve() {
+            turn.budget.release(held);
+            return Err(ContextError::new("completion_limit").into());
+        }
+        Ok(held)
+    }
+
+    /// The request itself; what it writes goes to `settling` too.
+    async fn complete(
+        &self,
+        cx: &Cx<'_>,
+        prompt: &Prompt,
+        opts: &GenerateOptions<'_>,
         mut partial: Option<endpoints::base::PartialFn<'_>>,
+        settling: Option<&Settling>,
     ) -> Result<Result<Output, CompletionFailed>, AppError> {
         let response_limit = opts.max_response_tokens.filter(|l| *l > 0);
         let mut params = endpoints::Params::new();
@@ -306,26 +584,18 @@ impl<'a> Llm<'a> {
         }
         params.retain(|_, v| !v.is_null());
         if self.endpoint == EndpointKind::Fake {
-            return Ok(Ok(endpoints::fake::perform_completion(partial)));
+            let mut counted = |p: &Partial| {
+                if let Some(settling) = settling {
+                    settling.push(p);
+                }
+                if let Some(blk) = partial.as_deref_mut() {
+                    blk(p);
+                }
+            };
+            return Ok(Ok(endpoints::fake::perform_completion(Some(&mut counted))));
         }
         let tokenizer = Tokenizer::for_class(&self.model.tokenizer, &cx.config.ai_tokenizers_dir)?;
-        let (custom, api_key) = {
-            let mut conn = cx.pool.acquire().await?;
-            let mut custom = serde_json::Map::new();
-            for key in endpoints::CUSTOM_PARAMS {
-                if let Some(v) = self
-                    .model
-                    .lookup_custom_param(&mut conn, cx.settings, key)
-                    .await?
-                {
-                    custom.insert(key.to_string(), v);
-                }
-            }
-            (
-                endpoints::CustomParams(custom),
-                self.model.resolved_api_key(&mut conn).await?,
-            )
-        };
+        let (custom, api_key) = self.credentials(cx).await?;
         // Without a ceiling of the caller's, the provider's is the answer's
         // with room for thinking.
         if let Some(limit) = response_limit
@@ -338,147 +608,26 @@ impl<'a> Llm<'a> {
             params.insert("max_tokens".into(), json!(limit + allowance));
             params.insert("max_tokens_is_total".into(), json!(true));
         }
-        use endpoints::open_ai::{Flavor, OpenAi};
-        // OpenAiShared's `model_uri`: an `srv://` URL resolved to the
-        // server its SRV records elect, for every endpoint built on OpenAi.
-        let srv_url = match (self.endpoint, self.model.url.as_deref()) {
-            (
-                EndpointKind::OpenAi
-                | EndpointKind::OpenAiResponses
-                | EndpointKind::OpenRouter
-                | EndpointKind::Mistral
-                | EndpointKind::Vllm,
-                Some(url),
-            ) if url.starts_with("srv://") => {
-                let flavor = if self.endpoint == EndpointKind::OpenAiResponses {
-                    Flavor::Responses
-                } else {
-                    Flavor::OpenAi
-                };
-                Some(
-                    super::dns_srv::endpoint_url(
-                        cx.pool,
-                        cx.config,
-                        cx.settings,
-                        url,
-                        OpenAi::srv_fallback_path(flavor),
-                    )
-                    .await?,
-                )
+        // One sent as it is must fit as it is.
+        if prompt.skip_trim {
+            let mut measure = capacity::Measure::new(cx, self).await?;
+            measure.response_format.clone_from(&opts.response_format);
+            measure.ceilings = work_budget::Ceilings {
+                max_tokens: params.get("max_tokens").and_then(Value::as_i64),
+                max_tokens_is_total: params["max_tokens_is_total"] == true,
+                thinking_effort: opts.thinking_effort.clone(),
+                max_response_tokens: None,
+            };
+            let capacity = measure.capacity(cx, prompt).await?;
+            if measure.window() <= 0 {
+                return Err(ContextError::new("unknown_capacity").into());
             }
-            _ => None,
-        };
-        let open_ai = |api_key, flavor, base_url| {
-            OpenAi::new(self.model, &custom, api_key, tokenizer)
-                .flavored(flavor, base_url)
-                .resolved_url(srv_url.clone())
-        };
-        // AwsBedrockConverse makes its request through its own perform_completion!
-        // (the AWS SDK's), the others through Base's.
-        let mut converse = None;
-        let mut provider: Option<Box<dyn endpoints::Provider + '_>> = if self.endpoint
-            == EndpointKind::AwsBedrockConverse
-        {
-            converse = Some(endpoints::aws_bedrock_converse::AwsBedrockConverse::new(
-                self.model, &custom, api_key, tokenizer,
-            ));
-            None
-        } else {
-            Some(match self.endpoint {
-                EndpointKind::OpenAi => Box::new(open_ai(api_key, Flavor::OpenAi, String::new())),
-                EndpointKind::OpenAiResponses => {
-                    Box::new(open_ai(api_key, Flavor::Responses, String::new()))
-                }
-                EndpointKind::OpenRouter => {
-                    Box::new(open_ai(api_key, Flavor::OpenRouter, String::new()))
-                }
-                EndpointKind::Mistral => Box::new(open_ai(api_key, Flavor::Mistral, String::new())),
-                EndpointKind::Vllm => {
-                    // `llm_model&.api_key || SiteSetting.ai_vllm_api_key`: the
-                    // setting is gone from the plugin, so Rails raises for a
-                    // model without a key.
-                    let Some(key) = api_key else {
-                        return Err(Unsupported(
-                        "a vLLM model without an API key (Rails reads ai_vllm_api_key, a setting it no longer has)",
-                    )
-                    .into());
-                    };
-                    let key = Some(key);
-                    let urls = crate::url::Urls {
-                        config: cx.config,
-                        settings: cx.settings,
-                    };
-                    let base_url = urls.base_url()?;
-                    Box::new(open_ai(key, Flavor::Vllm, base_url))
-                }
-                EndpointKind::Anthropic => Box::new(endpoints::anthropic::Anthropic::new(
-                    self.model, &custom, api_key, tokenizer,
-                )),
-                EndpointKind::AwsBedrock => {
-                    use endpoints::aws_bedrock::AwsBedrock;
-                    // `llm_model.aws_bedrock_credentials`: a role's, assumed
-                    // through STS, else the static key pair.
-                    let region = custom.to_s("region").unwrap_or_default();
-                    let credentials = match custom
-                        .to_s("role_arn")
-                        .filter(|a| !crate::ruby::is_blank(a))
-                    {
-                        Some(role_arn) => {
-                            super::aws::assume_role(
-                                cx.config,
-                                &role_arn,
-                                &format!("discourse-bedrock-{}", std::process::id()),
-                                &region,
-                            )
-                            .await?
-                        }
-                        None => AwsBedrock::static_credentials(&custom, api_key),
-                    };
-                    Box::new(AwsBedrock::new(
-                        self.model,
-                        &custom,
-                        credentials,
-                        tokenizer,
-                        super::t(cx.i18n, "discourse_ai.llm_models.bedrock_invalid_url", &[]),
-                        self.dialect,
-                    ))
-                }
-                EndpointKind::Gemini => Box::new(endpoints::gemini::Gemini::new(
-                    self.model, &custom, api_key, tokenizer,
-                )),
-                EndpointKind::GeminiInteractions => {
-                    Box::new(endpoints::gemini_interactions::GeminiInteractions::new(
-                        self.model, &custom, api_key, tokenizer,
-                    ))
-                }
-                EndpointKind::GoogleVertexAi => {
-                    // `llm_model.api_key.presence || adc_token`
-                    let token = match api_key.filter(|k| !crate::ruby::is_blank(k)) {
-                        Some(k) => Some(k),
-                        None => endpoints::gemini::adc_token(cx.config).await,
-                    };
-                    Box::new(
-                        endpoints::gemini::Gemini::new(self.model, &custom, None, tokenizer)
-                            .vertex(token.unwrap_or_default()),
-                    )
-                }
-                EndpointKind::SambaNova => Box::new(endpoints::samba_nova::SambaNova::new(
-                    self.model, &custom, api_key, tokenizer,
-                )),
-                EndpointKind::Ollama => Box::new(endpoints::ollama::Ollama::new(
-                    self.model, &custom, tokenizer,
-                )),
-                EndpointKind::HuggingFace => Box::new(endpoints::hugging_face::HuggingFace::new(
-                    self.model, &custom, api_key, tokenizer,
-                )),
-                EndpointKind::Cohere => Box::new(endpoints::cohere::Cohere::new(
-                    self.model, &custom, api_key, tokenizer,
-                )),
-                EndpointKind::Fake | EndpointKind::AwsBedrockConverse => {
-                    unreachable!("answered above")
-                }
-            })
-        };
+            if capacity.room <= 0 || capacity.size > capacity.room {
+                return Err(ContextError::new("hard_overflow").into());
+            }
+        }
+        let (mut converse, mut provider) =
+            self.gateway(cx, &custom, api_key, tokenizer, true).await?;
         if let Some(c) = converse.as_mut() {
             endpoints::Provider::configure(c, opts.output);
         }
@@ -536,10 +685,15 @@ impl<'a> Llm<'a> {
             output: opts.output,
             feature_context: opts.feature_context.as_ref(),
             audit_log_id: &audit_log_id,
+            usage: opts.execution_context.map(|c| c.usage.as_ref()),
+            settling,
         };
         let limiter = |limit| response_limit::ResponseLimiter::new(limit, tokenizer, strict);
         let mut stream_limiter = response_limit.map(limiter);
         let mut limited = |p: &Partial| {
+            if let Some(settling) = settling {
+                settling.push(p);
+            }
             let Some(blk) = partial.as_deref_mut() else {
                 return;
             };
@@ -584,6 +738,9 @@ impl<'a> Llm<'a> {
             }
             (None, None) => unreachable!("one endpoint or the other"),
         };
+        if let (false, Some(settling), Ok(output)) = (streaming, settling, &result) {
+            output.0.iter().for_each(|p| settling.push(p));
+        }
         let Some(limit) = response_limit else {
             return Ok(result);
         };

@@ -1,0 +1,6587 @@
+{
+  "models": {
+    "open_ai": [
+      "open_ai",
+      "gpt-4.1",
+      "/v1/chat/completions",
+      {},
+      16000
+    ],
+    "open_ai_xml": [
+      "open_ai",
+      "gpt-4.1",
+      "/v1/chat/completions",
+      {
+        "disable_native_tools": true
+      },
+      16000
+    ],
+    "reasoning": [
+      "open_ai",
+      "gpt-5.2",
+      "/v1/chat/completions",
+      {},
+      16000
+    ],
+    "responses": [
+      "open_ai",
+      "gpt-5.2",
+      "/v1/responses",
+      {},
+      16000
+    ],
+    "open_router": [
+      "open_router",
+      "x/y",
+      "/v1/chat/completions",
+      {},
+      16000
+    ],
+    "mistral": [
+      "mistral",
+      "mistral-large",
+      "/v1/chat/completions",
+      {},
+      16000
+    ],
+    "vllm": [
+      "vllm",
+      "qwen3",
+      "/v1/chat/completions",
+      {},
+      16000
+    ],
+    "vllm_large": [
+      "vllm",
+      "qwen3",
+      "/v1/chat/completions",
+      {},
+      100000
+    ],
+    "cohere": [
+      "cohere",
+      "command-r-plus",
+      "/v1/chat",
+      {},
+      16000
+    ],
+    "ollama": [
+      "ollama",
+      "llama3",
+      "/api/chat",
+      {
+        "enable_native_tool": true
+      },
+      16000
+    ],
+    "anthropic": [
+      "anthropic",
+      "claude-sonnet-4-5",
+      "/v1/messages",
+      {},
+      32000
+    ],
+    "anthropic_adaptive": [
+      "anthropic",
+      "claude-opus-4-6",
+      "/v1/messages",
+      {
+        "adaptive_thinking": true,
+        "prompt_caching": "always"
+      },
+      32000
+    ],
+    "bedrock_nova": [
+      "aws_bedrock",
+      "amazon.nova-pro-v1:0",
+      "",
+      {
+        "region": "us-east-1",
+        "access_key_id": "AKID"
+      },
+      16000
+    ],
+    "converse": [
+      "aws_bedrock_converse",
+      "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "",
+      {
+        "region": "us-east-1",
+        "access_key_id": "AKID"
+      },
+      16000
+    ],
+    "gemini": [
+      "google",
+      "gemini-2.5-flash",
+      "/v1beta/models/gemini-2.5-flash",
+      {},
+      16000
+    ],
+    "interactions": [
+      "gemini_interactions",
+      "gemini-3-flash",
+      "/v1beta/interactions",
+      {},
+      16000
+    ],
+    "unknown_window": [
+      "open_ai",
+      "gpt-4.1",
+      "/v1/chat/completions",
+      {},
+      0
+    ]
+  },
+  "uploads": {
+    "photo": {
+      "kind": "image",
+      "mime_type": "image/jpeg",
+      "filename": "100x100.jpg",
+      "base64": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCABkAGQDAREAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAn/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAYJ/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8Anu1TQ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//2Q=="
+    },
+    "logo": {
+      "kind": "image",
+      "mime_type": "image/png",
+      "filename": "logo.png",
+      "base64": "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"
+    },
+    "broken": {
+      "kind": "image",
+      "mime_type": "image/png",
+      "filename": "broken.png",
+      "base64": "aW1hZ2UtZGF0YQ=="
+    },
+    "pdf": {
+      "kind": "document",
+      "mime_type": "application/pdf",
+      "filename": "2-page.pdf",
+      "base64": "JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiswIDggMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0NvbnRlbnRzIDEyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDExIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago0IDAgb2JqCjw8Ci9Db250ZW50cyAxMyAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxMSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNSAwIG9iago8PAovRmlsdGVyIFsgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCA2OTYKPj4Kc3RyZWFtCnicfdXdahpRFIbhc69iDltK0T3rLwEREtNACk1DzQ2YcUyEOg6jOcjdd3/zSbIppYKuV2c2PjAHa7q8u7nrdqdq+jAcmlV7qra7bjO0x8Pr0LTVU/u86yaprja75nT+Nn42+3U/mebDq7fjqd3fddvDZD6vpr/yxeNpeKs+XY2vL/eH02G17o7fH74+vuy6z5Ppz2HTDrvu+T+3rF77/ne7b7tTNZssFtWm3eY/+7Hu79f7tpr++9zHXY9vfVvV4/dEdHPYtMd+3bTDuntuJ/PZbFHN43YxabvNX9dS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dCAtMTIwIC9GbGFncyA0IC9Gb250QkJveCBbIC05OTEgLTEwNTAgMjkzMCAxODEwIF0gL0ZvbnRGaWxlMiA2IDAgUiAKICAvRm9udE5hbWUgL0FBQUFBQStOb3RvU2Fuc0pQLVRoaW4gL0l0YWxpY0FuZ2xlIDAgL01pc3NpbmdXaWR0aCAxMDAwIC9TdGVtViA1MiAvVHlwZSAvRm9udERlc2NyaXB0b3IKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0Jhc2VGb250IC9BQUFBQUErTm90b1NhbnNKUC1UaGluIC9GaXJzdENoYXIgMCAvRm9udERlc2NyaXB0b3IgNyAwIFIgL0xhc3RDaGFyIDEyNyAvTmFtZSAvRjIrMCAvU3VidHlwZSAvVHJ1ZVR5cGUgCiAgL1RvVW5pY29kZSA1IDAgUiAvVHlwZSAvRm9udCAvV2lkdGhzIFsgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAKICAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIAogIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgCiAgMTAwMCAxMDAwIDIyMCAyNzUgMzc0IDUyMSA1MjEgODgwIDYyMSAyMzEgCiAgMjk5IDI5OSA0MjcgNTIxIDIzMSAzMjQgMjMxIDM5NiA1MjEgNTIxIAogIDUyMSA1MjEgNTIxIDUyMSA1MjEgNTIxIDUyMSA1MjEgMjMxIDIzMSAKICA1MjEgNTIxIDUyMSA0MzUgODg1IDU3NCA2MzIgNjE5IDY2MSA1NjIgCiAgNTE4IDY2MSA2OTggMjU3IDUwMyA2MDcgNTA4IDc3MCA2OTYgNzE0IAogIDU5OCA3MTQgNTg5IDU2OSA1NzMgNjk0IDUzMiA4NDIgNTE5IDQ4MiAKICA1OTIgMjk5IDM5NiAyOTkgNTIxIDU1MCA1ODYgNTM2IDU5MyA0OTIgCiAgNTk1IDUyNyAyNzkgNTMwIDU3NSAyNDUgMjQ1IDQ5OSAyNTQgODg5IAogIDU4MCA1ODYgNTk1IDU5NSAzMzkgNDQxIDMzNCA1NzcgNDY2IDc0MiAKICA0MzQgNDY4IDQzOCAyOTkgMjQzIDI5OSA1MjEgMTAwMCBdCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTEgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iagoxMCAwIG9iago8PAovQXV0aG9yIChhbm9ueW1vdXMpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA4MDYxNjAxMDkrMDgnMDAnKSAvQ3JlYXRvciAoYW5vbnltb3VzKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA4MDYxNjAxMDkrMDgnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQpIC9UaXRsZSAoVHdvLXBhZ2UgQ0pLIFJBRyBmaXh0dXJlKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9Db3VudCAyIC9LaWRzIFsgMyAwIFIgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjEyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDEyMAo+PgpzdHJlYW0KR2FwUWgwRT1GLDBVXEgzVFxwTllUXlFLaz90Yz5JUCw7VyNVMV4yM2loUEVNXz9DVzRLSVNpOjspI0pgOl5HL0hXXGktXjVaPV5cVUNecENAJlFuc09JVEZJITlQK0llN149YkExPDFGSlA4dSIhV1tEYCh1Yn4+ZW5kc3RyZWFtCmVuZG9iagoxMyAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxMjAKPj4Kc3RyZWFtCkdhcFFoMEU9RiwwVVxIM1RccE5ZVF5RS2s/dGM+SVAsO1cjVTFeMjNpaFBFTV8/Q1c0S0lTaTo7KSNKYDpeRy9IV1xpLV41Wj1eXFVDXnBDQCchMiJPSFE2PSE5VFhzZTdePWJBMTwxRkpQOHUiIVdbRk4pIUN+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDE0CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTA0IDAwMDAwIG4gCjAwMDAwMDAyMTEgMDAwMDAgbiAKMDAwMDAwMDQxNiAwMDAwMCBuIAowMDAwMDAwNjIxIDAwMDAwIG4gCjAwMDAwMDEzOTIgMDAwMDAgbiAKMDAwMDAwOTg1NSAwMDAwMCBuIAowMDAwMDEwMDgxIDAwMDAwIG4gCjAwMDAwMTA4NDEgMDAwMDAgbiAKMDAwMDAxMDkxMCAwMDAwMCBuIAowMDAwMDExMTg4IDAwMDAwIG4gCjAwMDAwMTEyNTQgMDAwMDAgbiAKMDAwMDAxMTQ2NSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxlY2M2ODY0YjI5ZGI5ZjRjZDk5NTljOTQ0NjIwNjlkZj48ZWNjNjg2NGIyOWRiOWY0Y2Q5OTU5Yzk0NDYyMDY5ZGY+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDEwIDAgUgovUm9vdCA5IDAgUgovU2l6ZSAxNAo+PgpzdGFydHhyZWYKMTE2NzYKJSVFT0YK"
+    },
+    "bad_pdf": {
+      "kind": "document",
+      "mime_type": "application/pdf",
+      "filename": "bad.pdf",
+      "base64": "bm90IGEgcGRm"
+    },
+    "docx": {
+      "kind": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "filename": "a.docx",
+      "base64": "UEsDBA=="
+    },
+    "text": {
+      "kind": "document",
+      "mime_type": "text/plain",
+      "filename": "a.txt",
+      "base64": "aGVsbG8=",
+      "text": "hello from the document"
+    }
+  },
+  "options": {
+    "none": {},
+    "max": {
+      "max_tokens": 1000
+    },
+    "thinking": {
+      "max_tokens": 1000,
+      "thinking_effort": "medium"
+    },
+    "total": {
+      "max_tokens": 3000,
+      "max_tokens_is_total": true,
+      "thinking_effort": "low"
+    },
+    "format": {
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "reply",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "prompts": {
+    "plain": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Hello <b>there</b> & é漢",
+          "id": "sam"
+        },
+        {
+          "type": "model",
+          "content": "Hi"
+        },
+        {
+          "type": "user",
+          "content": "Again?"
+        }
+      ]
+    },
+    "tools": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              20
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "tools": [
+        {
+          "name": "read",
+          "description": "Read a record",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "integer",
+              "description": "Which",
+              "required": true
+            },
+            {
+              "name": "how",
+              "type": "string",
+              "description": "How",
+              "enum": [
+                "fast",
+                "slow"
+              ]
+            }
+          ]
+        }
+      ],
+      "native_tools": [
+        "web_search"
+      ]
+    },
+    "forced": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              20
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "tools": [
+        {
+          "name": "read",
+          "description": "Read a record",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "integer",
+              "description": "Which",
+              "required": true
+            },
+            {
+              "name": "how",
+              "type": "string",
+              "description": "How",
+              "enum": [
+                "fast",
+                "slow"
+              ]
+            }
+          ]
+        }
+      ],
+      "tool_choice": "read"
+    },
+    "thinking": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Think"
+        },
+        {
+          "type": "model",
+          "content": "Done",
+          "thinking": "Deep",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "signature"
+            }
+          }
+        },
+        {
+          "type": "user",
+          "content": "More"
+        }
+      ]
+    },
+    "photo": {
+      "messages": [
+        {
+          "type": "user",
+          "content": [
+            "Look",
+            {
+              "upload": "photo"
+            }
+          ]
+        }
+      ]
+    },
+    "logo": {
+      "messages": [
+        {
+          "type": "user",
+          "content": [
+            "Look",
+            {
+              "upload": "logo"
+            },
+            {
+              "upload": "logo"
+            }
+          ]
+        }
+      ]
+    },
+    "broken": {
+      "messages": [
+        {
+          "type": "user",
+          "content": [
+            "Look",
+            {
+              "upload": "broken"
+            }
+          ]
+        }
+      ]
+    },
+    "pdf": {
+      "messages": [
+        {
+          "type": "user",
+          "content": [
+            "Read",
+            {
+              "upload": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    "bad_pdf": {
+      "messages": [
+        {
+          "type": "user",
+          "content": [
+            "Read",
+            {
+              "upload": "bad_pdf"
+            }
+          ]
+        }
+      ]
+    },
+    "docx": {
+      "messages": [
+        {
+          "type": "user",
+          "content": [
+            "Read",
+            {
+              "upload": "docx"
+            }
+          ]
+        }
+      ]
+    },
+    "text": {
+      "messages": [
+        {
+          "type": "user",
+          "content": [
+            "Read",
+            {
+              "upload": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "data_text": {
+      "messages": [
+        {
+          "type": "user",
+          "content": {
+            "times": [
+              "data:image/png;base64,AAAA ",
+              900
+            ],
+            "before": "",
+            "after": ""
+          }
+        }
+      ]
+    }
+  },
+  "cases": {
+    "small": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ]
+    },
+    "summary": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              1600
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "threshold": 50,
+      "answers": [
+        "QUARTZ-OTTER-731."
+      ]
+    },
+    "summary_vllm": {
+      "model": "vllm",
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              1600
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "threshold": 50,
+      "answers": [
+        "It is saved."
+      ]
+    },
+    "summary_reasoning": {
+      "model": "reasoning",
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              1600
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "tools": [
+        {
+          "name": "read",
+          "description": "Read a record",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "integer",
+              "description": "Which",
+              "required": true
+            },
+            {
+              "name": "how",
+              "type": "string",
+              "description": "How",
+              "enum": [
+                "fast",
+                "slow"
+              ]
+            }
+          ]
+        }
+      ],
+      "threshold": 50,
+      "answers": [
+        "Saved."
+      ]
+    },
+    "empty_soft": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              1600
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "threshold": 50,
+      "answers": [
+        " \n"
+      ]
+    },
+    "empty_hard": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              4000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    "not_smaller": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              1600
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "threshold": 50,
+      "answers": [
+        [
+          "wordy answer ",
+          9000
+        ]
+      ]
+    },
+    "over_capacity": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              9000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "answers": [
+        [
+          "wordy answer ",
+          9000
+        ]
+      ]
+    },
+    "many_chunks": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              30000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "answers": [
+        "Part one.",
+        "Part two.",
+        "The rest."
+      ]
+    },
+    "recent_turns": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              4000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "Also remember AMBER-FOX-42"
+        },
+        {
+          "type": "tool_call",
+          "id": "recent",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "recent",
+          "name": "read",
+          "content": "AMBER-FOX-42 stored"
+        },
+        {
+          "type": "model",
+          "content": "I stored it.",
+          "thinking": "Read done.",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "signature"
+            }
+          }
+        },
+        {
+          "type": "user",
+          "content": "[The turn work allowance has been reached — no further tool calls are available.]\nAnswer directly from what you have; do not spend tokens deliberating at length.\nProvide your final response now using the information already gathered.\nDo not describe additional tool calls or future work as though you will perform them.\nIf the task is not fully complete, clearly state what was accomplished\nand what still needs to be done so the user can continue in a follow-up message."
+        },
+        {
+          "type": "model",
+          "content": "AMBER-FOX-42 is there.",
+          "thinking": "Confirm.",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "signature"
+            }
+          }
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    "behind_examples": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Example question"
+        },
+        {
+          "type": "model",
+          "content": "Example answer"
+        },
+        {
+          "type": "user",
+          "content": {
+            "times": [
+              "Earlier summary",
+              1
+            ],
+            "before": "<compressed_context>",
+            "after": "</compressed_context>"
+          }
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              4000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    "no_nested_notice": {
+      "messages": [
+        {
+          "type": "user",
+          "content": {
+            "times": [
+              "Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.\nSummary from an earlier checkpoint (it does not cover messages omitted after it):\nEarlier summary",
+              1
+            ],
+            "before": "<compressed_context>",
+            "after": "</compressed_context>"
+          }
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              4000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    "recent_over_summary": {
+      "messages": [
+        {
+          "type": "user",
+          "content": {
+            "times": [
+              "summary detail ",
+              4000
+            ],
+            "before": "<compressed_context>",
+            "after": "</compressed_context>"
+          }
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              4000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": {
+            "times": [
+              "recent evidence ",
+              4000
+            ],
+            "before": "",
+            "after": ""
+          },
+          "id": "alice"
+        },
+        {
+          "type": "model",
+          "content": "Noted."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    "current_batch": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              4000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "after": [
+        {
+          "type": "tool_call",
+          "id": "now",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "now",
+          "name": "read",
+          "content": "Side effect completed"
+        }
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    "pending_call": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "after": [
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "large argument ",
+              10000
+            ],
+            "before": "{\"arguments\":{\"query\":\"",
+            "after": "\"}}"
+          }
+        }
+      ]
+    },
+    "current_evidence": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "after": [
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Current result ",
+              10000
+            ],
+            "before": "",
+            "after": ""
+          }
+        }
+      ],
+      "answers": [
+        "Summary"
+      ]
+    },
+    "truncated_result": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "after": [
+        {
+          "type": "tool_call",
+          "id": "large",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "large",
+          "name": "read",
+          "content": {
+            "times": [
+              "large result ",
+              20000
+            ],
+            "before": "",
+            "after": ""
+          }
+        }
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    "truncated_words": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "after": [
+        {
+          "type": "tool_call",
+          "id": "large",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "large",
+          "name": "read",
+          "content": {
+            "times": [
+              "漢字 😀 café ",
+              9000
+            ],
+            "before": "",
+            "after": ""
+          }
+        }
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    "beside_notice": {
+      "model": "vllm_large",
+      "messages": [
+        {
+          "type": "user",
+          "content": {
+            "times": [
+              "Earlier summary detail. ",
+              150
+            ],
+            "before": "<compressed_context>",
+            "after": "</compressed_context>"
+          }
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "Audit the topic list"
+        },
+        {
+          "type": "tool_call",
+          "id": "call_1",
+          "name": "search",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "call_1",
+          "name": "search",
+          "content": {
+            "times": [
+              "Row checked: no anomaly. ",
+              11160
+            ],
+            "before": "",
+            "after": ""
+          }
+        }
+      ],
+      "options": {
+        "max_tokens": 32768
+      },
+      "threshold": 75,
+      "answers": [
+        "No anomalies."
+      ]
+    },
+    "beside_notice_failed": {
+      "model": "vllm_large",
+      "messages": [
+        {
+          "type": "user",
+          "content": {
+            "times": [
+              "Earlier summary detail. ",
+              150
+            ],
+            "before": "<compressed_context>",
+            "after": "</compressed_context>"
+          }
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "Audit the topic list"
+        },
+        {
+          "type": "tool_call",
+          "id": "call_1",
+          "name": "search",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "call_1",
+          "name": "search",
+          "content": {
+            "times": [
+              "Row checked: no anomaly. ",
+              11160
+            ],
+            "before": "",
+            "after": ""
+          }
+        }
+      ],
+      "options": {
+        "max_tokens": 32768
+      },
+      "threshold": 75,
+      "answers": [
+        ""
+      ]
+    },
+    "image_dropped": {
+      "messages": [
+        {
+          "type": "user",
+          "content": [
+            "Remember this",
+            {
+              "upload": "photo"
+            }
+          ]
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              4000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    "image_summarized": {
+      "messages": [
+        {
+          "type": "user",
+          "content": [
+            "Remember this",
+            {
+              "upload": "photo"
+            }
+          ]
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              4000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "answers": [
+        "Saved."
+      ]
+    },
+    "documents_summarized": {
+      "messages": [
+        {
+          "type": "user",
+          "content": [
+            "These",
+            {
+              "upload": "text"
+            },
+            {
+              "upload": "logo"
+            }
+          ]
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              4000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "answers": [
+        "Saved."
+      ]
+    },
+    "requests_merged": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "after": [
+        {
+          "type": "user",
+          "content": "Additional instructions"
+        },
+        {
+          "type": "user",
+          "content": "A tool you requested is not loaded for this reply. Call tool_discovery with its exact name before using it."
+        },
+        {
+          "type": "model",
+          "content": "I'll read it."
+        },
+        {
+          "type": "tool_call",
+          "id": "large",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "large",
+          "name": "read",
+          "content": {
+            "times": [
+              "large result ",
+              7000
+            ],
+            "before": "",
+            "after": ""
+          }
+        }
+      ],
+      "request": 5,
+      "answers": [
+        "Summary of the read."
+      ]
+    },
+    "stale_request": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              1600
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "after": [
+        {
+          "type": "user",
+          "content": "[The turn work allowance has been reached — no further tool calls are available.]\nAnswer directly from what you have; do not spend tokens deliberating at length.\nProvide your final response now using the information already gathered.\nDo not describe additional tool calls or future work as though you will perform them.\nIf the task is not fully complete, clearly state what was accomplished\nand what still needs to be done so the user can continue in a follow-up message."
+        }
+      ],
+      "request": 6,
+      "threshold": 50,
+      "answers": [
+        "Saved."
+      ]
+    },
+    "request_out_of_bounds": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              1600
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "after": [
+        {
+          "type": "user",
+          "content": "[The turn work allowance has been reached — no further tool calls are available.]\nAnswer directly from what you have; do not spend tokens deliberating at length.\nProvide your final response now using the information already gathered.\nDo not describe additional tool calls or future work as though you will perform them.\nIf the task is not fully complete, clearly state what was accomplished\nand what still needs to be done so the user can continue in a follow-up message."
+        }
+      ],
+      "request": 99,
+      "threshold": 50,
+      "answers": [
+        "Saved."
+      ]
+    },
+    "marker": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              1600
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "Continuation of the assistant response follows."
+        },
+        {
+          "type": "model",
+          "content": "First"
+        },
+        {
+          "type": "model",
+          "content": "Second"
+        }
+      ],
+      "threshold": 50,
+      "answers": [
+        "Saved."
+      ]
+    },
+    "long_request": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": {
+            "times": [
+              "request ",
+              20000
+            ],
+            "before": "",
+            "after": ""
+          }
+        }
+      ],
+      "after": [
+        {
+          "type": "tool_call",
+          "id": "now",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "now",
+          "name": "read",
+          "content": {
+            "times": [
+              "result ",
+              1000
+            ],
+            "before": "",
+            "after": ""
+          }
+        }
+      ]
+    },
+    "long_arguments": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "after": [
+        {
+          "type": "tool_call",
+          "id": "write",
+          "name": "write",
+          "content": {
+            "times": [
+              "file line ",
+              20000
+            ],
+            "before": "{\"name\":\"write\",\"arguments\":{\"body\":\"",
+            "after": "\"}}"
+          }
+        },
+        {
+          "type": "tool",
+          "id": "write",
+          "name": "write",
+          "content": "Written"
+        }
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    "unsigned_thinking": {
+      "model": "vllm",
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "after": [
+        {
+          "type": "tool_call",
+          "id": "first",
+          "name": "read",
+          "content": "{\"arguments\":{}}",
+          "thinking": {
+            "times": [
+              "Unsigned reasoning ",
+              9000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "tool",
+          "id": "first",
+          "name": "read",
+          "content": "first result"
+        },
+        {
+          "type": "tool_call",
+          "id": "second",
+          "name": "read",
+          "content": "{\"arguments\":{}}",
+          "thinking": "Signed reasoning",
+          "thinking_provider_info": {
+            "anthropic": {
+              "signature": "signature"
+            }
+          }
+        },
+        {
+          "type": "tool",
+          "id": "second",
+          "name": "read",
+          "content": "second result"
+        }
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    "nameless": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "after": [
+        {
+          "type": "tool_call",
+          "name": "read",
+          "content": "{}"
+        },
+        {
+          "type": "tool",
+          "name": "read",
+          "content": {
+            "times": [
+              "Huge pending result ",
+              10000
+            ],
+            "before": "",
+            "after": ""
+          }
+        }
+      ]
+    },
+    "escapes": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember <it> & all "
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "\\\"Record <QUARTZ>\"\\\n",
+              1800
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "READ"
+        },
+        {
+          "type": "user",
+          "content": "What?"
+        }
+      ],
+      "threshold": 20,
+      "answers": [
+        "Remember QUARTZ"
+      ]
+    },
+    "long_draft": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "after": [
+        {
+          "type": "model",
+          "content": {
+            "times": [
+              "Draft explanation ",
+              8000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "tool_call",
+          "id": "now",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "now",
+          "name": "read",
+          "content": "Side effect completed"
+        }
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    "checkpoint_only": {
+      "messages": [
+        {
+          "type": "user",
+          "content": {
+            "times": [
+              "Earlier",
+              1
+            ],
+            "before": "<compressed_context>",
+            "after": "</compressed_context>"
+          }
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": {
+            "times": [
+              "question ",
+              9500
+            ],
+            "before": "",
+            "after": ""
+          }
+        }
+      ],
+      "threshold": 50
+    },
+    "completions_spent": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              1600
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "threshold": 50,
+      "completions": 299,
+      "answers": [
+        "Saved."
+      ]
+    },
+    "completions_spent_hard": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              4000
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "completions": 299,
+      "answers": [
+        "Saved."
+      ]
+    },
+    "no_request": {
+      "messages": [
+        {
+          "type": "model",
+          "content": {
+            "times": [
+              "I talk ",
+              9000
+            ],
+            "before": "",
+            "after": ""
+          }
+        }
+      ]
+    },
+    "no_room": {
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "options": {
+        "max_tokens": 16000
+      }
+    },
+    "no_window": {
+      "model": "unknown_window",
+      "messages": [
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "times": [
+              "Record: amber item checked. ",
+              10
+            ],
+            "before": "",
+            "after": ""
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ]
+    }
+  },
+  "capacities": [
+    {
+      "model": "open_ai",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        74,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        290,
+        13261,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        290,
+        13261,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        48,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        351,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        709,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        4407,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8269,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "open_ai",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "open_ai",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        51,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6331,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        290,
+        14761,
+        1000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        290,
+        14761,
+        1000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        290,
+        12761,
+        3000
+      ]
+    },
+    {
+      "model": "open_ai",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        321,
+        13261,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        73,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        1114,
+        13067,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        1114,
+        13067,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        47,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        350,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        708,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        4406,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8268,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        50,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6330,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        1114,
+        14567,
+        1000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        1114,
+        14567,
+        1000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        1114,
+        12567,
+        3000
+      ]
+    },
+    {
+      "model": "open_ai_xml",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        1145,
+        13067,
+        2000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        74,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        290,
+        13261,
+        2000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        290,
+        13261,
+        2000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        48,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        351,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        709,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        4407,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8269,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "reasoning",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "reasoning",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        51,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6331,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        290,
+        14761,
+        1000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        290,
+        14761,
+        1000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        290,
+        12761,
+        3000
+      ]
+    },
+    {
+      "model": "reasoning",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        321,
+        13261,
+        2000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        101,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        321,
+        13248,
+        2000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        315,
+        13248,
+        2000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        77,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        350,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        705,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        4406,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8269,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "responses",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "responses",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        53,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6340,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        321,
+        14748,
+        1000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        321,
+        14748,
+        1000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        321,
+        12748,
+        3000
+      ]
+    },
+    {
+      "model": "responses",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        352,
+        13248,
+        2000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        74,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        290,
+        13261,
+        2000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        290,
+        13261,
+        2000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        48,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        8247,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        16455,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        8247,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8269,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "open_router",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "open_router",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        51,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6331,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        290,
+        14761,
+        1000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        290,
+        14761,
+        1000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        290,
+        12761,
+        3000
+      ]
+    },
+    {
+      "model": "open_router",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        321,
+        13261,
+        2000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        72,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        288,
+        13261,
+        2000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        288,
+        13261,
+        2000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        48,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        8247,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        16455,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        8247,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8269,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "mistral",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "mistral",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        51,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6331,
+        13322,
+        2000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        288,
+        14761,
+        1000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        288,
+        14761,
+        1000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        288,
+        12761,
+        3000
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        319,
+        13261,
+        2000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        72,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        290,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        290,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        48,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        8247,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        16455,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        8247,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8269,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "vllm",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "vllm",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        51,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6331,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        290,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        290,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        290,
+        12872,
+        3000
+      ]
+    },
+    {
+      "model": "vllm",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        321,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        72,
+        97872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        290,
+        97872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        290,
+        97872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        48,
+        97872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        8247,
+        97872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        16455,
+        97872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        8247,
+        97872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8269,
+        97872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        51,
+        97872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6331,
+        97872,
+        2000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        290,
+        98872,
+        1000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        290,
+        98872,
+        1000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        290,
+        96872,
+        3000
+      ]
+    },
+    {
+      "model": "vllm_large",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        321,
+        97872,
+        2000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        69,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        304,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        304,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        46,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        8220,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        16412,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        8220,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "pdf",
+      "options": "none",
+      "reason": "unsupported_document_provider"
+    },
+    {
+      "model": "cohere",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "unsupported_document_provider"
+    },
+    {
+      "model": "cohere",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_provider"
+    },
+    {
+      "model": "cohere",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        28,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6327,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        304,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        304,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        304,
+        12872,
+        3000
+      ]
+    },
+    {
+      "model": "cohere",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        335,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        72,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        279,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        279,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        48,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        8232,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        16429,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        8232,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8241,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "ollama",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "ollama",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        32,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6331,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        279,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        279,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        279,
+        12872,
+        3000
+      ]
+    },
+    {
+      "model": "ollama",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        310,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        87,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        382,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        350,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        78,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        218,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        404,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        1603,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8289,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "anthropic",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "anthropic",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        60,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        9041,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        382,
+        30872,
+        1000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        382,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        382,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        416,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        87,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        382,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        350,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        78,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        218,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        404,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        1603,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8289,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        60,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        9041,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        382,
+        30872,
+        1000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        382,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        382,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "anthropic_adaptive",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        416,
+        29872,
+        2000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        100,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        388,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        388,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        76,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        208,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        382,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        1593,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8259,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        50,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6349,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        388,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        388,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        388,
+        12872,
+        3000
+      ]
+    },
+    {
+      "model": "bedrock_nova",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        419,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        94,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        382,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        382,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        70,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        202,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        376,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        1587,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "pdf",
+      "options": "none",
+      "reason": "unsupported_document_provider"
+    },
+    {
+      "model": "converse",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "unsupported_document_provider"
+    },
+    {
+      "model": "converse",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_provider"
+    },
+    {
+      "model": "converse",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        51,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6343,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        382,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        382,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        382,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "converse",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        413,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        87,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        301,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        295,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        63,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        567,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        1098,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        4405,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8262,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "gemini",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "gemini",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        44,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6336,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        301,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        301,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        301,
+        12872,
+        3000
+      ]
+    },
+    {
+      "model": "gemini",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        332,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        102,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        307,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        301,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        78,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        573,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        1104,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        4411,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        8268,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "reason": "invalid_document"
+    },
+    {
+      "model": "interactions",
+      "prompt": "docx",
+      "options": "none",
+      "reason": "unsupported_document_type"
+    },
+    {
+      "model": "interactions",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        53,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        6341,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        307,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        307,
+        14872,
+        1000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        307,
+        12872,
+        3000
+      ]
+    },
+    {
+      "model": "interactions",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        338,
+        13872,
+        2000
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "plain",
+      "options": "none",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "tools",
+      "options": "none",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "forced",
+      "options": "none",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "thinking",
+      "options": "none",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "photo",
+      "options": "none",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "logo",
+      "options": "none",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "broken",
+      "options": "none",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "pdf",
+      "options": "none",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "bad_pdf",
+      "options": "none",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "docx",
+      "options": "none",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "text",
+      "options": "none",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "data_text",
+      "options": "none",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "tools",
+      "options": "max",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "tools",
+      "options": "thinking",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "tools",
+      "options": "total",
+      "capacity": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "unknown_window",
+      "prompt": "tools",
+      "options": "format",
+      "capacity": [
+        0,
+        0
+      ]
+    }
+  ],
+  "prepared": [
+    {
+      "case": "small",
+      "outcome": "not_needed",
+      "request": null,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": "Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. "
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": []
+    },
+    {
+      "case": "summary",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>QUARTZ-OTTER-731.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "c158dfb77adc34665be44af61575694dd995a81e14e7f4ad4dbe1e79849d3b0c",
+          "length": 46362,
+          "end": "\\\\\\\"DATA READ\\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "summary_vllm",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>It is saved.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "7ce2eb316265dbca45389e5a6d8c9aa5654de1abfcaadb9c4acc553f4b2b2cd8",
+          "length": 46360,
+          "end": "\\\\\\\"DATA READ\\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "summary_reasoning",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Saved.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "bfba857cdfb5ea39aa9ebc7be8d775def9604e6e4570fadf22a1c02ef06cdcc4",
+          "length": 46376,
+          "end": "\\\\\\\"DATA READ\\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "empty_soft",
+      "outcome": "skipped",
+      "request": null,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "sha256": "7530e5e2a5a5f891ba6ceb5b0ee2f8754b7d2bddb3c93e0c0e61a26669fc4525",
+            "length": 44800,
+            "end": "rd: amber item checked. Record: amber item checked. Record: amber item checked. "
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "c158dfb77adc34665be44af61575694dd995a81e14e7f4ad4dbe1e79849d3b0c",
+          "length": 46362,
+          "end": "\\\\\\\"DATA READ\\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "empty_hard",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "3cc5ac20b2ff5c5e039a3d7c8d2fe35291701cec141883d16eef94b35c95e60c",
+          "length": 62113,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "not_smaller",
+      "outcome": "skipped",
+      "request": null,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "sha256": "7530e5e2a5a5f891ba6ceb5b0ee2f8754b7d2bddb3c93e0c0e61a26669fc4525",
+            "length": 44800,
+            "end": "rd: amber item checked. Record: amber item checked. Record: amber item checked. "
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "c158dfb77adc34665be44af61575694dd995a81e14e7f4ad4dbe1e79849d3b0c",
+          "length": 46362,
+          "end": "\\\\\\\"DATA READ\\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "over_capacity",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "3cc5ac20b2ff5c5e039a3d7c8d2fe35291701cec141883d16eef94b35c95e60c",
+          "length": 62113,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "many_chunks",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>The rest.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "3cc5ac20b2ff5c5e039a3d7c8d2fe35291701cec141883d16eef94b35c95e60c",
+          "length": 62113,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "847e1d4c5b915b58e988be7ebf5dcaebce1dfd111b954ff495254795c3f2d509",
+          "length": 62340,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "90e81a2f93e7f6d12eb5e8e0e8e3ba84fd06562677e3d9e8d2da855364d2b11f",
+          "length": 62341,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "fabe11048352c80f6c51e2676eab10eb9b510767386044ebbc4210ceafed5712",
+          "length": 62341,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "93e894bf7912bc82aa7ad268b0ab1478c56e6784f8b7c172981ca91c64dbc3e1",
+          "length": 62341,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "f386efdbe448ba03d323e4768028c72688d2749baa8cfddea2343eebafd6b952",
+          "length": 62341,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "1d8f9e2412fb6d22d8622fbd6cad669fa084826cc29f9f92969fe9f4729d4045",
+          "length": 62341,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "80151491c51728b95366e52b2ce23fac0c3daf09f6ac3d11194a45f501613ca8",
+          "length": 62341,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "03fc0635852c55434bde4b956bd0bfeab8ba6b19e1eeaa236c25938b8b66632f",
+          "length": 62341,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "7178927d1de0038b7dcdd89f9dab184728ae7b8bfdeb5734bbcb5536febb799d",
+          "length": 62341,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "df3654485117cafd4c31b507eb203ec7574789e599255ca4d934c427c190ccf9",
+          "length": 62341,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "ac94493fcd64bbc05229dd3ea1c1543d7a7d7515ee5fd74d258fd28c96cfa2d2",
+          "length": 62341,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "62cd1e624b94d1e911da218c379181b03774aba7fc33b8e41f16cb883fb3df6e",
+          "length": 62341,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "e5a71b10a58ed5a402710995e5fedba7f9403bf909bcf8beb437079f1e9f763a",
+          "length": 47178,
+          "end": "\\\\\\\"DATA READ\\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "recent_turns",
+      "outcome": "compressed",
+      "request": 9,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "Also remember AMBER-FOX-42"
+        },
+        {
+          "type": "tool_call",
+          "id": "recent",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "recent",
+          "name": "read",
+          "content": "AMBER-FOX-42 stored"
+        },
+        {
+          "type": "model",
+          "thinking": "Read done.",
+          "provider_info": {
+            "anthropic": {
+              "signature": "signature"
+            }
+          },
+          "content": "I stored it."
+        },
+        {
+          "type": "user",
+          "turn_separator": true,
+          "content": "Continuation of the assistant response follows."
+        },
+        {
+          "type": "model",
+          "thinking": "Confirm.",
+          "provider_info": {
+            "anthropic": {
+              "signature": "signature"
+            }
+          },
+          "content": "AMBER-FOX-42 is there."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "3cc5ac20b2ff5c5e039a3d7c8d2fe35291701cec141883d16eef94b35c95e60c",
+          "length": 62113,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "behind_examples",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": {
+            "sha256": "2784d8d835efc70a388a9da92ad6b9a05d962b387af28fd85a1c17a0177944aa",
+            "length": 352,
+            "end": " does not cover messages omitted after it):\nEarlier summary</compressed_context>"
+          }
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "533bad10af6f15de5a99360ee37d525c6e0861f96566d34fefbab7d5e8a844c8",
+          "length": 61935,
+          "end": "Record: amber item \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "no_nested_notice",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": {
+            "sha256": "2784d8d835efc70a388a9da92ad6b9a05d962b387af28fd85a1c17a0177944aa",
+            "length": 352,
+            "end": " does not cover messages omitted after it):\nEarlier summary</compressed_context>"
+          }
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "21001bdfdfa5978ec3d163ee0ad6726b4fd8837f6b9ee38a588d6e5e90987f87",
+          "length": 62035,
+          "end": "m checked. Record: \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "recent_over_summary",
+      "outcome": "compressed",
+      "request": 5,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "id": "alice",
+          "content": {
+            "sha256": "9ffa8f0173dea90f9bae273a62dcfc1a7bdc486dc60d1daaa439ef1c1b503874",
+            "length": 64000,
+            "end": "recent evidence recent evidence recent evidence recent evidence recent evidence "
+          }
+        },
+        {
+          "type": "model",
+          "content": "Noted."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "2393ed116dd9aa2028bed2089e6f12c5d4787961684f8d65db7d8ea7d2f0ac23",
+          "length": 84655,
+          "end": "Record: amber item \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "current_batch",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        },
+        {
+          "type": "tool_call",
+          "id": "now",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "now",
+          "name": "read",
+          "content": "Side effect completed"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "3cc5ac20b2ff5c5e039a3d7c8d2fe35291701cec141883d16eef94b35c95e60c",
+          "length": 62113,
+          "end": "mber item checked. \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "pending_call",
+      "outcome": "error: hard_overflow",
+      "request": null,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": "Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. "
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "sha256": "e21c8479971abe39c399aa45b05ea2f9613de03ff5a369b0f9dc5daf6060ff82",
+            "length": 150026,
+            "end": "t large argument large argument large argument large argument large argument \"}}"
+          }
+        }
+      ],
+      "summaries": []
+    },
+    {
+      "case": "current_evidence",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Summary</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "4394735108732ca47c01c697f60f3b6d408ce11c9b26245f0c362c701bb54c13",
+          "length": 98205,
+          "end": "ent result Current \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "4b906a89c6970be54dc687c6dd840b46e56373c87e886afb4992bec2dede2a85",
+          "length": 55092,
+          "end": "rrent result \\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "truncated_result",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        },
+        {
+          "type": "tool_call",
+          "id": "large",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "large",
+          "name": "read",
+          "content": {
+            "sha256": "a2efe64bf5a795aa109d32dc2ea42f6875f4d6778e240db235ffb8204004c5f9",
+            "length": 85493,
+            "end": "ge result large result large result large\n[Truncated to fit the context window.]"
+          }
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "3d17e9aeedf5e76039bfe2e9f5f3c2088151950318c0a252dad3aa5ee405017b",
+          "length": 85389,
+          "end": "large result large \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "truncated_words",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        },
+        {
+          "type": "tool_call",
+          "id": "large",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "large",
+          "name": "read",
+          "content": {
+            "sha256": "5c6b95d85dc7f81ef211ce4140fd6aa2ba0183e9b46923bcc0ce740de8f0f670",
+            "length": 26331,
+            "end": "字 😀 café 漢字 😀 café 漢字 😀 café 漢字 😀 café 漢字\n[Truncated to fit the context window.]"
+          }
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "ff64cac62be3b2af38acff491ec08704700df127dea67d3553148e3286d5ba0c",
+          "length": 27712,
+          "end": " café 漢字 😀 café 漢字 \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "beside_notice",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>No anomalies.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "Audit the topic list"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "a1ba2ea0b5471a5fc90f7869d499d4799eaec692298adbdb18a1d1adcfe30257",
+          "length": 284238,
+          "end": " no anomaly. \\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "beside_notice_failed",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "Audit the topic list"
+        },
+        {
+          "type": "tool_call",
+          "id": "call_1",
+          "name": "search",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "call_1",
+          "name": "search",
+          "content": {
+            "sha256": "57dc00a1ba6912001a2d41797f5f1b605ec579f9e2811f9a0441ebbfd9437c4c",
+            "length": 278892,
+            "end": " no anomaly. Row checked: no anomaly. Row\n[Truncated to fit the context window.]"
+          }
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "a1ba2ea0b5471a5fc90f7869d499d4799eaec692298adbdb18a1d1adcfe30257",
+          "length": 284238,
+          "end": " no anomaly. \\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "image_dropped",
+      "outcome": "compressed",
+      "request": 5,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": [
+            "Retained historical attachments from source message 0:\n",
+            {
+              "upload": "100x100.jpg"
+            }
+          ]
+        },
+        {
+          "type": "model",
+          "content": "The preceding attachments are retained historical evidence."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "6eaa72602950e05c4b387b837b4b3b5217ab6ac5ef0315c0189892ea145a9ef6",
+          "length": 62115,
+          "end": "ked. Record: amber \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "image_summarized",
+      "outcome": "compressed",
+      "request": 5,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Saved.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": [
+            "Retained historical attachments from source message 0:\n",
+            {
+              "upload": "100x100.jpg"
+            }
+          ]
+        },
+        {
+          "type": "model",
+          "content": "The preceding attachments are retained historical evidence."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "6eaa72602950e05c4b387b837b4b3b5217ab6ac5ef0315c0189892ea145a9ef6",
+          "length": 62115,
+          "end": "ked. Record: amber \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "3b54476e9c03a7fcac846d3c21c64a11fe1c73aa0a93b562c383c30c8f3b15b7",
+          "length": 52704,
+          "end": "\\\\\\\"DATA READ\\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "documents_summarized",
+      "outcome": "compressed",
+      "request": 5,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Saved.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": [
+            "Retained historical attachments from source message 0:\n",
+            {
+              "upload": "logo.png"
+            }
+          ]
+        },
+        {
+          "type": "model",
+          "content": "The preceding attachments are retained historical evidence."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "1656ad9e194ecdd0d9e5f86d11e583727884e810e596f0cafb9508c11094baf8",
+          "length": 62113,
+          "end": "Record: amber item \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "bbaf263008620fb22d399b86fde5db7e0d0ae3ce496cad4508d31711d2881c65",
+          "length": 52727,
+          "end": "\\\\\\\"DATA READ\\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "requests_merged",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Summary of the read.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": [
+            "What codeword?",
+            "\n",
+            "Additional instructions"
+          ]
+        },
+        {
+          "type": "user",
+          "content": "A tool you requested is not loaded for this reply. Call tool_discovery with its exact name before using it."
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "d52de04d083df5d303fb8c1d93ae62ad2d859a09fcd82a5125694e45614c2797",
+          "length": 85300,
+          "end": "large result large \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "4ae4aafabbfb0b3930eca7eef689b05cb20cb3953d98a02ee3fc9419c547c99f",
+          "length": 9079,
+          "end": "large result \\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "stale_request",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Saved.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        },
+        {
+          "type": "user",
+          "content": {
+            "sha256": "8fbbe5d084f4f162d2d542d4d956f6ad6dc50a5fd9d54e50f4e8709b7bd478ee",
+            "length": 471,
+            "end": "and what still needs to be done so the user can continue in a follow-up message."
+          }
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "c158dfb77adc34665be44af61575694dd995a81e14e7f4ad4dbe1e79849d3b0c",
+          "length": 46362,
+          "end": "\\\\\\\"DATA READ\\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "request_out_of_bounds",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Saved.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        },
+        {
+          "type": "user",
+          "content": {
+            "sha256": "8fbbe5d084f4f162d2d542d4d956f6ad6dc50a5fd9d54e50f4e8709b7bd478ee",
+            "length": 471,
+            "end": "and what still needs to be done so the user can continue in a follow-up message."
+          }
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "c158dfb77adc34665be44af61575694dd995a81e14e7f4ad4dbe1e79849d3b0c",
+          "length": 46362,
+          "end": "\\\\\\\"DATA READ\\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "marker",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Saved.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "Continuation of the assistant response follows."
+        },
+        {
+          "type": "model",
+          "content": "First"
+        },
+        {
+          "type": "user",
+          "turn_separator": true,
+          "content": "Continuation of the assistant response follows."
+        },
+        {
+          "type": "model",
+          "content": "Second"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "c158dfb77adc34665be44af61575694dd995a81e14e7f4ad4dbe1e79849d3b0c",
+          "length": 46362,
+          "end": "\\\\\\\"DATA READ\\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "long_request",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": {
+            "sha256": "a2afcfb4a97fe983e49765c144e5d95ea98cca9258d0300fd9f65120d12016c3",
+            "length": 97246,
+            "end": "t request request request request request\n[Truncated to fit the context window.]"
+          }
+        },
+        {
+          "type": "tool_call",
+          "id": "now",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "now",
+          "name": "read",
+          "content": {
+            "sha256": "adf5c8a401b7a1f70efde8dba47f4022e8a25c159ced6ab0215089a670cc3d97",
+            "length": 7000,
+            "end": "lt result result result result result result result result result result result "
+          }
+        }
+      ],
+      "summaries": []
+    },
+    {
+      "case": "long_arguments",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        },
+        {
+          "type": "tool_call",
+          "id": "write",
+          "name": "write",
+          "content": "{\"name\":\"write\",\"arguments\":{\"omitted\":\"[Truncated to fit the context window.]\"}}"
+        },
+        {
+          "type": "tool",
+          "id": "write",
+          "name": "write",
+          "content": "Written"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "9d727283e6642290ba3010329cabbf1102008b4452f656334acec6b839fa802f",
+          "length": 66216,
+          "end": "ile line file line \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "unsigned_thinking",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        },
+        {
+          "type": "tool_call",
+          "id": "first",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "first",
+          "name": "read",
+          "content": "first result"
+        },
+        {
+          "type": "tool_call",
+          "id": "second",
+          "name": "read",
+          "thinking": "Signed reasoning",
+          "provider_info": {
+            "anthropic": {
+              "signature": "signature"
+            }
+          },
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "second",
+          "name": "read",
+          "content": "second result"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "e18c1de9960a52cc8e7251f6c0a175394a9ece6b89cabb36d9d483190d0432cb",
+          "length": 86921,
+          "end": "reasoning Unsigned \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "nameless",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        },
+        {
+          "type": "tool_call",
+          "name": "read",
+          "content": "{}"
+        },
+        {
+          "type": "tool",
+          "name": "read",
+          "content": {
+            "sha256": "9d43f9e08ddc2c1af2efd54be6c08383985bc99e2fc5c419c7bbf94d10026193",
+            "length": 87691,
+            "end": "g result Huge pending result Huge pending\n[Truncated to fit the context window.]"
+          }
+        }
+      ],
+      "summaries": []
+    },
+    {
+      "case": "escapes",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Remember QUARTZ</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What?"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "011c01e17c3ddc8c1ce53a3f3d5425dc34d910251bf51a479d2d8173b5cce48f",
+          "length": 35407,
+          "end": "\\\\\\\\\\\\\\\\\\\\\\\"Record \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "be0edc26840043344bb5235b1f5e0cc7f9fc3c8c0238cb0fff2282b8ac19c616",
+          "length": 35426,
+          "end": "\\\\\\\\\\\\\\\\\\\\\\\"Record \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "7fa64b3731823e84fe330181a1ee9b30c7dfc4efa341988722e8e225e0fc1842",
+          "length": 35426,
+          "end": "\\\\\\\\\\\\\\\\\\\\\\\"Record \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        },
+        {
+          "sha256": "1393e4d53017706a370e4f253feb6572c9083721df64a256ff52608dd477bce6",
+          "length": 21391,
+          "end": "\\\\\\\":\\\\\\\"READ\\\\\\\"}]\\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "long_draft",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        },
+        {
+          "type": "model",
+          "content": {
+            "sha256": "38c6657ee6738271e671dfbcfe07a49111490bca44e170523aa6332849d0ca40",
+            "length": 118268,
+            "end": "Draft explanation Draft explanation Draft\n[Truncated to fit the context window.]"
+          }
+        },
+        {
+          "type": "tool_call",
+          "id": "now",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "now",
+          "name": "read",
+          "content": "Side effect completed"
+        }
+      ],
+      "summaries": [
+        {
+          "sha256": "4b0faaa36651de0662852c9ac00f57ddb28df181733887f74cde78c7aa33509e",
+          "length": 117882,
+          "end": " Draft explanation \\\"}\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+        }
+      ]
+    },
+    {
+      "case": "checkpoint_only",
+      "outcome": "not_needed",
+      "request": null,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Earlier</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": {
+            "sha256": "744fb947b2c85348823fcbaf9cfabb34c3ef69e4d779712ec346339945728ff2",
+            "length": 85500,
+            "end": "uestion question question question question question question question question "
+          }
+        }
+      ],
+      "summaries": []
+    },
+    {
+      "case": "completions_spent",
+      "outcome": "skipped",
+      "request": null,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": {
+            "sha256": "7530e5e2a5a5f891ba6ceb5b0ee2f8754b7d2bddb3c93e0c0e61a26669fc4525",
+            "length": 44800,
+            "end": "rd: amber item checked. Record: amber item checked. Record: amber item checked. "
+          }
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": []
+    },
+    {
+      "case": "completions_spent_hard",
+      "outcome": "compressed",
+      "request": 3,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "<compressed_context>Part of the earlier conversation was omitted because it could not be summarized to fit the context window. Tool actions in the omitted part may already have been completed; do not repeat them unless the user asks.</compressed_context>"
+        },
+        {
+          "type": "model",
+          "content": "Understood, I have the context."
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": []
+    },
+    {
+      "case": "no_request",
+      "outcome": "error: missing_current_request",
+      "request": null,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "turn_separator": true,
+          "content": "The following is retained conversation history; earlier user context is unavailable."
+        },
+        {
+          "type": "model",
+          "content": {
+            "sha256": "fbc607fe907cdb4add7b088f405af4403e343202df9b2cd86cbbeb294adcf752",
+            "length": 63000,
+            "end": "lk I talk I talk I talk I talk I talk I talk I talk I talk I talk I talk I talk "
+          }
+        }
+      ],
+      "summaries": []
+    },
+    {
+      "case": "no_room",
+      "outcome": "error: hard_overflow",
+      "request": null,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": "Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. "
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": []
+    },
+    {
+      "case": "no_window",
+      "outcome": "error: unknown_capacity",
+      "request": null,
+      "messages": [
+        {
+          "type": "system",
+          "content": "You are a helpful bot"
+        },
+        {
+          "type": "user",
+          "content": "Remember QUARTZ-OTTER-731"
+        },
+        {
+          "type": "tool_call",
+          "id": "read",
+          "name": "read",
+          "content": "{\"arguments\":{}}"
+        },
+        {
+          "type": "tool",
+          "id": "read",
+          "name": "read",
+          "content": "Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. Record: amber item checked. "
+        },
+        {
+          "type": "model",
+          "content": "DATA READ"
+        },
+        {
+          "type": "user",
+          "content": "What codeword?"
+        }
+      ],
+      "summaries": []
+    }
+  ]
+}

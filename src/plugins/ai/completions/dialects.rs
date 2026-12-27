@@ -199,7 +199,7 @@ fn compact(mut v: Value) -> Value {
 }
 
 /// A message's content as it is written into JSON untranslated.
-fn content_json(content: &Content) -> Value {
+pub fn content_json(content: &Content) -> Value {
     match content {
         Content::Text(s) => json!(s),
         Content::Parts(parts) => parts
@@ -387,6 +387,47 @@ impl Dialect<'_> {
         out
     }
 
+    /// Converse's and Nova's `translated_tools`.
+    fn bedrock_tools(&self) -> Option<Value> {
+        let tools = &self.prompt.tools;
+        if !self.native_tool_support() || tools.is_empty() {
+            return None;
+        }
+        let specs: Vec<Value> = tools
+            .iter()
+            .map(|t| {
+                let schema = json!({ "json": t.parameters_json_schema() });
+                if self.kind == DialectKind::Converse {
+                    json!({ "tool_spec": {
+                        "name": t.name, "description": t.description, "input_schema": schema,
+                    }})
+                } else {
+                    json!({ "toolSpec": {
+                        "name": t.name, "description": t.description, "inputSchema": schema,
+                    }})
+                }
+            })
+            .collect();
+        Some(json!({ "tools": specs }))
+    }
+
+    /// `tools` as Rails has them before the payload leaves empty ones out:
+    /// the XML ones are text.
+    pub fn listed_tools(&self) -> Value {
+        match self.kind {
+            DialectKind::Gemini | DialectKind::GeminiInteractions => {
+                self.tools().unwrap_or(Value::Null)
+            }
+            _ if !self.native_tool_support() => {
+                json!(xml_tools::translated_tools(&self.prompt.tools))
+            }
+            DialectKind::Converse | DialectKind::Nova => {
+                self.bedrock_tools().unwrap_or(Value::Null)
+            }
+            _ => self.tools().unwrap_or_else(|| json!([])),
+        }
+    }
+
     /// The tools' tokens, which OpenAI's windows make room for.
     fn tools_size(&self) -> i64 {
         let tools = if self.native_tool_support() {
@@ -548,6 +589,9 @@ impl Dialect<'_> {
     /// to what is left. A tool call is never cut, and a result never kept
     /// without its call.
     fn trim_messages(&self, messages: Vec<Message>) -> Vec<Message> {
+        if self.prompt.skip_trim {
+            return messages;
+        }
         let prompt_limit = self.max_prompt_tokens();
         let overhead = self.per_message_overhead();
         let mut current: i64 = 0;
@@ -1296,25 +1340,7 @@ impl Dialect<'_> {
             }
             out.push(json!({ "role": role, "content": content }));
         }
-        let tools = &self.prompt.tools;
-        let tool_config = (self.native_tool_support() && !tools.is_empty()).then(|| {
-            let specs: Vec<Value> = tools
-                .iter()
-                .map(|t| {
-                    let schema = json!({ "json": t.parameters_json_schema() });
-                    if converse {
-                        json!({ "tool_spec": {
-                            "name": t.name, "description": t.description, "input_schema": schema,
-                        }})
-                    } else {
-                        json!({ "toolSpec": {
-                            "name": t.name, "description": t.description, "inputSchema": schema,
-                        }})
-                    }
-                })
-                .collect();
-            json!({ "tools": specs })
-        });
+        let tool_config = self.bedrock_tools();
         Ok(Translated::Bedrock {
             system: system
                 .filter(|s| !crate::ruby::is_blank(s))

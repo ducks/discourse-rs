@@ -4599,20 +4599,41 @@ route table has been made, so this list may be short.
     model, until 202b6; a custom tool with customContext or
     customSystemMessage, until 202b8; an agent with MCP servers, until
     202f; the agents of other plugins. An agent's subagents are not
-    offered before the reply loop (202b5b). Known differences: Rails
+    offered before SpawnAgent (202b6). Known differences: Rails
     drops every character outside ASCII from docx, xlsx, odt and ods
     files and the port keeps them; without Landlock in the kernel Rails
     converts documents unconfined, and the port does not convert them.
     Measured: tests/ai_prompts_recorded.rs and
     tests/ai_documents_recorded.rs against Rails' recorded prompts and
     documents (scripts/record-ai-prompts, scripts/record-ai-documents)
-202b5b. `feat/ai-bot-replies` L: the bot answers PMs: Agents::Bot's
-    reply loop with tool calls and approvals, AiBot::Playground,
-    PostStreamer, ReplyLock, the create_ai_reply job, EntryPoint (the
-    bot users, the modifiers), BotController's stop-streaming and retry
+202b5b. The bot answers PMs and mentions, two branches:
+202b5b1. `feat/ai-bot-replies` L: the reply loop: Agents::Bot#reply
+    (src/plugins/ai/agents/bot.rs) with its tool calls, forced tools,
+    tool limits, final answers and recovery through tool discovery,
+    PromptMessagesBuilder's messages from posts, HistorySnapshot,
+    TurnWorkBudget and SubagentExecutionState's completion count,
+    ContextPreparation (summarizing what outgrows the model) and
+    ToolResultGuard. What a tool does is behind a trait whose only
+    implementation outside the tests refuses, so what belongs to the
+    tools comes with them: approvals (their rules, the review item,
+    stopping on a pending one), partial tool calls, ViewImage's
+    work_evidence and a subagent's side of the loop with 202b6, MCP's
+    failure limit and connector follow-ups with 202f. Chat's messages
+    are 202b7's. Known difference: a PDF's control characters are read
+    differently, a token a page. Rails' RandomPicker raises whenever it
+    is called (its `options` hides Tool's, which the loop asks for
+    max_invocations, at 9b0e0572db0); the port is to run it. Measured:
+    tests/ai_contexts_recorded.rs, tests/ai_histories_recorded.rs and
+    tests/ai_replies_recorded.rs against Rails' recorded measurements,
+    histories and replies (scripts/record-ai-contexts,
+    scripts/record-ai-histories, scripts/record-ai-replies)
+202b5b2. `feat/ai-bot-pm-replies` L: answering on the site:
+    AiBot::Playground, ConversationRoute, PostStreamer, ReplyLock, the
+    create_ai_reply job, EntryPoint (the bot users, the modifiers),
+    BotController's stop-streaming and retry
 202b5c. `feat/ai-conversations-page` M: ConversationsController with
-    stars, ConversationTitler, ConversationRoute, the rest of
-    BotController (bot-username, check-access, debug info)
+    stars, ConversationTitler, the rest of BotController
+    (bot-username, check-access, debug info)
 202b5d. `feat/ai-bot-api` L: external bots in conversations
     (title_external_bot_conversation, their protocol) and stream_reply
     (ResponseHttpStreamer, StreamReplyCustomToolsSession)

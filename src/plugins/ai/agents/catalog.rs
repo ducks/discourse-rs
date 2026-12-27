@@ -6,7 +6,7 @@
 //! names custom tools may not take (`AiTool.reserved_tool_names`), the
 //! provider-native tools (`Completions::NativeTools`) and AiToolSerializer.
 //!
-//! What a tool does when invoked is the AI bot's (ROADMAP 202b5).
+//! What a tool does when invoked is the AI bot's (ROADMAP 202b6).
 
 use std::sync::LazyLock;
 

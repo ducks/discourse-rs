@@ -8,12 +8,15 @@ use crate::AppError;
 use crate::site_settings::SiteSettings;
 
 const MAX_PROMPT_CATALOG_BYTES: usize = 3072;
+const MAX_QUERIES: usize = 6;
+const MAX_LOADED_TOOLS: usize = 16;
 
 #[derive(Debug, Clone)]
 pub struct ToolDiscovery {
     eager: Vec<RuntimeTool>,
     /// Every tool under its function name, downcased.
     catalog: Vec<(String, RuntimeTool)>,
+    loaded: Vec<RuntimeTool>,
 }
 
 impl ToolDiscovery {
@@ -46,12 +49,39 @@ impl ToolDiscovery {
             return Ok(None);
         }
         eager.push(own);
-        Ok(Some(ToolDiscovery { eager, catalog }))
+        Ok(Some(ToolDiscovery {
+            eager,
+            catalog,
+            loaded: Vec::new(),
+        }))
     }
 
     /// `active_tools`
-    pub fn active_tools(&self) -> &[RuntimeTool] {
-        &self.eager
+    pub fn active_tools(&self) -> Vec<RuntimeTool> {
+        self.eager.iter().chain(&self.loaded).cloned().collect()
+    }
+
+    fn active(&self, tool: &RuntimeTool) -> bool {
+        self.eager.contains(tool) || self.loaded.contains(tool)
+    }
+
+    /// `load_requested_tools(names)`: the deferred tools of those names, as
+    /// many as may be; whether there was any.
+    pub fn load_requested_tools(&mut self, names: &[String]) -> bool {
+        let slots = MAX_QUERIES.min(MAX_LOADED_TOOLS.saturating_sub(self.loaded.len()));
+        let mut new: Vec<RuntimeTool> = Vec::new();
+        for name in names {
+            let name = name.to_lowercase();
+            if let Some((_, tool)) = self.catalog.iter().find(|(n, _)| *n == name)
+                && !self.active(tool)
+                && !new.contains(tool)
+            {
+                new.push(tool.clone());
+            }
+        }
+        new.truncate(slots);
+        self.loaded.extend(new.iter().cloned());
+        !new.is_empty()
     }
 
     /// `prompt_catalog`: the deferred tools' names, as many as fit.
@@ -60,7 +90,7 @@ impl ToolDiscovery {
             .catalog
             .iter()
             .filter(|(name, tool)| {
-                !self.eager.contains(tool)
+                !self.active(tool)
                     && !name.is_empty()
                     && name.bytes().all(|b| {
                         b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-')

@@ -160,7 +160,18 @@ impl Message {
         self
     }
 
-    fn separator(content: &str) -> Message {
+    /// `Prompt.transient_user?`: a turn put there for the provider, or a
+    /// hint to the model.
+    pub fn transient(&self) -> bool {
+        self.turn_separator || super::prompt_hints::transient_hint(self)
+    }
+
+    /// `Prompt.user_request?`
+    pub fn user_request(&self) -> bool {
+        self.kind == MessageType::User && !self.transient()
+    }
+
+    pub fn separator(content: &str) -> Message {
         Message {
             turn_separator: true,
             ..Message::new(MessageType::User, content)
@@ -169,10 +180,10 @@ impl Message {
 }
 
 /// `HISTORY_PREAMBLE`
-const HISTORY_PREAMBLE: &str =
+pub const HISTORY_PREAMBLE: &str =
     "The following is retained conversation history; earlier user context is unavailable.";
 /// `ASSISTANT_CONTINUATION`
-const ASSISTANT_CONTINUATION: &str = "Continuation of the assistant response follows.";
+pub const ASSISTANT_CONTINUATION: &str = "Continuation of the assistant response follows.";
 
 /// `to_json` under Rails: the HTML characters escaped.
 pub fn rails_json(v: &Value) -> String {
@@ -205,6 +216,8 @@ pub struct Prompt {
     /// The provider's own tools (`NativeTools` ids).
     pub native_tools: Vec<String>,
     pub max_pixels: i64,
+    /// It is sent as it is, whatever its size.
+    pub skip_trim: bool,
     /// The topic and post it is about, for the audit log.
     pub topic_id: Option<i64>,
     pub post_id: Option<i64>,
@@ -227,6 +240,7 @@ impl Prompt {
             tool_choice: None,
             native_tools: Vec::new(),
             max_pixels: 1_048_576,
+            skip_trim: false,
             topic_id: None,
             post_id: None,
             original_count: messages.len(),
@@ -255,17 +269,16 @@ impl Prompt {
         prompt
     }
 
+    pub fn original_message_count(&self) -> usize {
+        self.original_count
+    }
+
     /// `user_request_index(preferred)`: the message that is what the user
     /// asked, that one when it is, else the last that is.
     pub fn user_request_index(&self, preferred: Option<usize>) -> Option<usize> {
-        let request = |m: &Message| {
-            m.kind == MessageType::User
-                && !m.turn_separator
-                && !super::prompt_hints::transient_hint(m)
-        };
         preferred
-            .filter(|p| self.messages.get(*p).is_some_and(request))
-            .or_else(|| self.messages.iter().rposition(request))
+            .filter(|p| self.messages.get(*p).is_some_and(Message::user_request))
+            .or_else(|| self.messages.iter().rposition(Message::user_request))
     }
 
     /// `normalized_user_request_index(offset)`: the same, by the position
@@ -291,6 +304,21 @@ impl Prompt {
             .rev()
             .find(|(boundary, _)| offset >= *boundary)
             .map_or(offset, |(_, moved)| offset + moved)
+    }
+
+    /// `copy_prompt(prompt, messages)`: other messages, the system one
+    /// among them, for the same model and tools; sent as they are.
+    pub fn with_messages(&self, messages: Vec<Message>) -> Prompt {
+        Prompt {
+            tools: self.tools.clone(),
+            tool_choice: self.tool_choice.clone(),
+            native_tools: self.native_tools.clone(),
+            max_pixels: self.max_pixels,
+            skip_trim: true,
+            topic_id: self.topic_id,
+            post_id: self.post_id,
+            ..Prompt::new(None, messages)
+        }
     }
 
     /// What `Llm#generate` makes of a string prompt: the user's text under
@@ -490,7 +518,7 @@ fn with_thinking(mut message: Message, thinking: Option<Thinking>) -> Message {
 }
 
 /// `merge_thinking_text`
-fn merge_text(existing: Option<String>, incoming: Option<String>) -> Option<String> {
+pub fn merge_text(existing: Option<String>, incoming: Option<String>) -> Option<String> {
     let blank = |s: &Option<String>| s.as_deref().is_none_or(crate::ruby::is_blank);
     if blank(&incoming) {
         return existing;
@@ -518,7 +546,7 @@ pub fn deep_merge(mut a: Map<String, Value>, b: &Map<String, Value>) -> Map<Stri
 }
 
 /// `Prompt.historical_tool_evidence(message)`
-fn historical_tool_evidence(message: &Message) -> Message {
+pub fn historical_tool_evidence(message: &Message) -> Message {
     let mut details = Map::new();
     details.insert("type".into(), json!(message.kind.as_str()));
     if let Some(id) = &message.id {

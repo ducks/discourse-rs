@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Record tests/fixtures/ai_histories.json: how discourse-ai reads a topic back
+# as messages, and to whom (scripts/record_ai_histories.rb),
+# on the reference agent, which it leaves unchanged.
+#
+# Usage: scripts/record-ai-histories <agent-name>
+set -euo pipefail
+
+if [ $# -ne 1 ]; then
+  echo "usage: $0 <agent-name>" >&2
+  exit 64
+fi
+
+agent="$1"
+root="$(cd "$(dirname "$0")/.." && pwd)"
+dv copy "$root/scripts/record_ai_histories.rb" "$agent:/tmp/record_ai_histories.rb" > /dev/null
+dv run --name "$agent" -- bin/rails runner /tmp/record_ai_histories.rb /tmp/ai_histories.json
+dv copy "$agent:/tmp/ai_histories.json" "$root/tests/fixtures/ai_histories.json" > /dev/null
