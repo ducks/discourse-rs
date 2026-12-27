@@ -11,9 +11,8 @@
 //! provider wants hidden, and fills the structured output when a format was
 //! asked for; a file in it is stored as an upload.
 //!
-//! Not ported here: execution
-//! contexts and their loggers, and `LlmMetric`, which reports
-//! to Prometheus only where discourse-prometheus runs.
+//! Not ported here: the execution context's loggers, and `LlmMetric`,
+//! which reports to Prometheus only where discourse-prometheus runs.
 
 use std::time::{Duration, Instant};
 
@@ -67,6 +66,10 @@ pub struct Call<'a> {
     pub cancel: Option<&'a CancelManager>,
     /// `partial_tool_calls:` and `output_thinking:`
     pub output: OutputOptions,
+    /// `feature_context:`
+    pub feature_context: Option<&'a Value>,
+    /// `execution_context.audit_log_id`: the log's row, once written.
+    pub audit_log_id: &'a std::sync::atomic::AtomicI64,
 }
 
 impl Call<'_> {
@@ -195,6 +198,9 @@ async fn request_with_retries(
         feature_name: call.feature_name.map(str::to_string),
         llm_id: (call.model.id != 0).then_some(call.model.id),
         language_model: call.model.name.clone(),
+        topic_id: dialect.prompt.topic_id,
+        post_id: dialect.prompt.post_id,
+        feature_context: call.feature_context.cloned(),
         ..AuditLog::default()
     };
     loop {
@@ -384,6 +390,7 @@ async fn attempt<'b>(
             return network_error(provider, log, state, message, retry_count_transient);
         }
     };
+    let max_body_bytes = provider.max_response_bytes();
     let status = response.status().as_u16() as i32;
     log.response_status = Some(status);
     if status != 200 {
@@ -392,12 +399,13 @@ async fn attempt<'b>(
             .get("retry-after")
             .and_then(|v| v.to_str().ok())
             .map(str::to_string);
-        let Some(read) = within(call.cancel, response.bytes()).await else {
+        let Some(read) = within(call.cancel, read_body(response, max_body_bytes)).await else {
             return Attempt::Cancelled;
         };
         let body = match read {
-            Ok(b) => b.to_vec(),
-            Err(e) => {
+            Ok(b) => b,
+            Err(ReadError::TooLarge(e)) => return Attempt::Raised(e.into()),
+            Err(ReadError::Network(e)) => {
                 let message = network_message(&e, url);
                 return network_error(provider, log, state, message, retry_count_transient);
             }
@@ -450,12 +458,13 @@ async fn attempt<'b>(
 
     let Some(blk) = partial else {
         // `non_streaming_response`
-        let Some(read) = within(call.cancel, response.bytes()).await else {
+        let Some(read) = within(call.cancel, read_body(response, max_body_bytes)).await else {
             return Attempt::Cancelled;
         };
         let raw = match read {
-            Ok(b) => b.to_vec(),
-            Err(e) => {
+            Ok(b) => b,
+            Err(ReadError::TooLarge(e)) => return Attempt::Raised(e.into()),
+            Err(ReadError::Network(e)) => {
                 let message = network_message(&e, url);
                 return network_error(provider, log, state, message, retry_count_transient);
             }
@@ -547,6 +556,9 @@ async fn attempt<'b>(
                 return network_error(provider, log, state, message, retry_count_transient);
             }
         };
+        if state.response_raw.len() + chunk.len() > max_body_bytes {
+            return Attempt::Raised(ResponseTooLarge(max_body_bytes).into());
+        }
         state.response_raw.extend_from_slice(&chunk);
         let decoded = if provider.binary_stream() {
             provider.decode_chunk_bytes(&chunk)
@@ -618,6 +630,35 @@ async fn attempt<'b>(
     }
     handler.finish(state, &mut record_first_token, blk);
     Attempt::Success(Output(vec![Partial::Text(response_data)]))
+}
+
+/// `FinalDestination::ResponseTooLarge`, which is not retried.
+#[derive(Debug)]
+struct ResponseTooLarge(usize);
+
+impl std::fmt::Display for ResponseTooLarge {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "response body exceeded {} bytes", self.0)
+    }
+}
+
+impl std::error::Error for ResponseTooLarge {}
+
+enum ReadError {
+    Network(reqwest::Error),
+    TooLarge(ResponseTooLarge),
+}
+
+/// A whole body of at most that many bytes.
+async fn read_body(mut response: reqwest::Response, max: usize) -> Result<Vec<u8>, ReadError> {
+    let mut body = Vec::new();
+    while let Some(chunk) = response.chunk().await.map_err(ReadError::Network)? {
+        if body.len() + chunk.len() > max {
+            return Err(ReadError::TooLarge(ResponseTooLarge(max)));
+        }
+        body.extend_from_slice(&chunk);
+    }
+    Ok(body)
 }
 
 /// `build_structured_output(model_params)`
@@ -993,7 +1034,9 @@ pub(super) async fn persist_completion_log(
     // `(Time.now - start_time) * 1000` into an integer column: truncated.
     log.duration_msecs = Some((started.elapsed().as_secs_f64() * 1000.0) as i64);
     log.time_to_first_token_msecs = ttft;
-    log.insert(&mut conn).await?;
+    let id = log.insert(&mut conn).await?;
+    call.audit_log_id
+        .store(id, std::sync::atomic::Ordering::SeqCst);
     log.record_request_stat(&mut conn, call.model).await?;
     quotas::log_usage(
         &mut conn,

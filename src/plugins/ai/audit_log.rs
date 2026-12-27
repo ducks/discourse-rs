@@ -56,6 +56,28 @@ pub struct AuditLog {
     pub updated_at: Option<NaiveDateTime>,
     pub duration_msecs: Option<i64>,
     pub time_to_first_token_msecs: Option<i64>,
+    pub topic_id: Option<i64>,
+    pub post_id: Option<i64>,
+    pub feature_context: Option<Value>,
+}
+
+/// A log's answer cut short after it was written.
+pub async fn mark_truncated(
+    pool: &sqlx::PgPool,
+    id: i64,
+    stop_reason: &str,
+) -> Result<(), sqlx::Error> {
+    sqlx::query(
+        "UPDATE ai_api_audit_logs SET completion_state = $2, stop_reason = $3, updated_at = $4 \
+         WHERE id = $1",
+    )
+    .bind(id)
+    .bind(completion_state::TRUNCATED as i16)
+    .bind(stop_reason)
+    .bind(crate::clock::now_naive())
+    .execute(pool)
+    .await?;
+    Ok(())
 }
 
 /// `llm_model.estimated_cost_for_tokens(...)`: the cost of the tokens at
@@ -106,7 +128,7 @@ impl AuditLog {
                 estimated_cost, created_at, updated_at, duration_msecs, \
                 time_to_first_token_msecs, topic_id, post_id, feature_context) \
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14::jsonb, $15, \
-                $16, $17::numeric, $18, $19, $20, $21, NULL, NULL, NULL) RETURNING id",
+                $16, $17::numeric, $18, $19, $20, $21, $22, $23, $24::jsonb) RETURNING id",
         )
         .bind(self.provider_id)
         .bind(self.user_id.map(|u| u as i32))
@@ -129,6 +151,15 @@ impl AuditLog {
         .bind(self.updated_at)
         .bind(self.duration_msecs.map(|v| v as i32))
         .bind(self.time_to_first_token_msecs.map(|v| v as i32))
+        .bind(self.topic_id.map(|v| v as i32))
+        .bind(self.post_id.map(|v| v as i32))
+        // `feature_context.presence`
+        .bind(
+            self.feature_context
+                .as_ref()
+                .filter(|c| c.as_object().is_none_or(|o| !o.is_empty()))
+                .map(Value::to_string),
+        )
         .fetch_one(conn)
         .await?;
         Ok(id)

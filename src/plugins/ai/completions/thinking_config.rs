@@ -5,6 +5,18 @@
 /// `VALUES`
 pub const VALUES: [&str; 7] = ["none", "minimal", "low", "medium", "high", "xhigh", "max"];
 
+/// `RESPONSE_ALLOWANCES`. "none" has one too: some models think anyway.
+fn response_allowance(effort: &str) -> i64 {
+    match effort {
+        "minimal" => 1024,
+        "none" | "low" => 4096,
+        "medium" => 8192,
+        "high" => 16_384,
+        "xhigh" | "max" => 32_768,
+        _ => 0,
+    }
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ThinkingConfig {
     pub canonical_effort: Option<String>,
@@ -30,6 +42,34 @@ impl ThinkingConfig {
             return None;
         }
         VALUES.contains(&v).then(|| v.to_string())
+    }
+
+    /// `response_allowance_for(llm_model:, effort:)`: room for thinking on
+    /// top of a capped answer, by the call's effort, else the model's params.
+    pub fn response_allowance_for(
+        custom: &super::endpoints::CustomParams,
+        effort: Option<&str>,
+    ) -> i64 {
+        if let Some(effort) = ThinkingConfig::normalize_effort(effort) {
+            return response_allowance(&effort);
+        }
+        let tokens = custom
+            .to_s("reasoning_tokens")
+            .map_or(0, |t| crate::ruby::to_i(&t));
+        if tokens > 0 {
+            return tokens.clamp(1024, 32_768);
+        }
+        if let Some(effort) =
+            ThinkingConfig::normalize_effort(custom.to_s("reasoning_effort").as_deref())
+        {
+            return response_allowance(&effort);
+        }
+        let reasons = ["enable_reasoning", "adaptive_thinking", "reasoning_mode"];
+        if reasons.iter().any(|p| custom.truthy(p)) {
+            response_allowance("medium")
+        } else {
+            0
+        }
     }
 
     /// `disabled`

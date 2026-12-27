@@ -181,6 +181,11 @@ pub trait Provider: Send + Sync {
         false
     }
 
+    /// `max_response_bytes`, else FinalDestination::HTTP's `MAX_BODY_BYTES`.
+    fn max_response_bytes(&self) -> usize {
+        5 * 1024 * 1024
+    }
+
     /// `prepare_payload(prompt, model_params, dialect)`
     fn prepare_payload(
         &mut self,

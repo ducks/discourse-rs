@@ -15,6 +15,8 @@ use tokio::time::Instant;
 pub struct CancelManager {
     deadline: Option<Instant>,
     cancelled: Arc<AtomicBool>,
+    /// The caller's, whose cancel cancels this one.
+    parent: Option<Arc<CancelManager>>,
 }
 
 impl CancelManager {
@@ -23,6 +25,16 @@ impl CancelManager {
         CancelManager {
             deadline: timeout.map(|t| Instant::now() + t),
             cancelled: Arc::default(),
+            parent: None,
+        }
+    }
+
+    /// One cancelled with the caller's, which it can be without.
+    pub fn child(parent: Option<&CancelManager>) -> CancelManager {
+        CancelManager {
+            deadline: parent.and_then(|p| p.deadline),
+            cancelled: Arc::default(),
+            parent: parent.cloned().map(Arc::new),
         }
     }
 
@@ -47,7 +59,7 @@ impl CancelManager {
         if self.expired() {
             self.cancel();
         }
-        self.cancelled.load(Ordering::SeqCst)
+        self.cancelled.load(Ordering::SeqCst) || self.parent.as_ref().is_some_and(|p| p.cancelled())
     }
 
     /// The future's output, or none when the deadline passed (or the call

@@ -6,9 +6,9 @@
 //! The checks that read Rails' environment answer about the port itself:
 //! `rails_env` its configured RAILS_ENV, `host_names` the hostname it
 //! serves, `ram` /proc/meminfo, the email checks its job queue.
-//! `landlock` never fires, since the port runs no
-//! external commands (images are drawn in src/images.rs), and
-//! `email_polling_errored_recently` and `github_onebox_backoff` neither,
+//! `landlock` whether the kernel can confine the commands that read old
+//! Word and Excel files (src/safe_exec.rs).
+//! `email_polling_errored_recently` and `github_onebox_backoff` never fire,
 //! since the port polls no mailbox and never backs off GitHub.
 //! `twitter_login` asks Twitter for a request token, as Rails does. A
 //! group's SMTP credentials check is refused when it would run.
@@ -390,8 +390,14 @@ pub async fn call(
             }
             Ok(problem(&[]))
         }
-        // The port runs no external command.
-        "landlock" => none,
+        "landlock" => {
+            if env.config.rails_env != RailsEnv::Production
+                || crate::safe_exec::landlock_supported()
+            {
+                return none;
+            }
+            Ok(problem(&[]))
+        }
         "missing_aws_sns_topic_arn" => {
             if !env.blank("aws_sns_topic_arn_allowlist")? {
                 return none;

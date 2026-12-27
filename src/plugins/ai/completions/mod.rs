@@ -8,15 +8,16 @@
 //! endpoint, which never leaves the process, and the endpoints of
 //! endpoints::* with their dialects, tools, structured output and
 //! thinking included. A dialect takes the uploads of a prompt as they were
-//! encoded; reading them from the store comes with the AI bot's
-//! conversations (ROADMAP 202b5).
+//! encoded by upload_encoder.
 
 pub mod anthropic_message_processor;
 pub mod best_effort_json;
 pub mod cancel_manager;
 pub mod converse_message_processor;
 pub mod dialects;
+pub mod document_text;
 pub mod endpoints;
+pub mod execution_context;
 pub mod gemini_interactions_message_processor;
 pub mod json_completer;
 pub mod json_stream_decoder;
@@ -26,12 +27,15 @@ pub mod open_ai_message_processor;
 pub mod open_ai_responses_message_processor;
 pub mod partials;
 pub mod prompt;
+pub mod prompt_hints;
+pub mod response_limit;
 pub mod smarter_json;
 pub mod structured_output;
 pub mod thinking_config;
 pub mod tool_arguments;
 pub mod tool_call_batch;
 pub mod tool_definition;
+pub mod upload_encoder;
 pub mod uploads;
 pub mod xml_tag_stripper;
 pub mod xml_tool_processor;
@@ -72,6 +76,9 @@ pub struct GenerateOptions<'a> {
     pub temperature: Option<f64>,
     pub top_p: Option<f64>,
     pub max_tokens: Option<i64>,
+    /// `max_response_tokens:`: a cap on the text answered, which is trimmed
+    /// at it (response_limit.rs).
+    pub max_response_tokens: Option<i64>,
     pub stop_sequences: Option<Vec<String>>,
     /// `partial_tool_calls:` and `output_thinking:`
     pub output: endpoints::OutputOptions,
@@ -83,10 +90,14 @@ pub struct GenerateOptions<'a> {
     pub max_tokens_is_total: bool,
     /// `extra_model_params:`, as the provider spells them.
     pub extra_model_params: endpoints::Params,
-    /// The prompt's uploads, encoded.
+    /// The prompt's uploads, encoded; read from the store when not given.
     pub uploads: Option<&'a dialects::Uploads>,
     /// `cancel_manager:`
     pub cancel_manager: Option<&'a cancel_manager::CancelManager>,
+    /// `execution_context:`
+    pub execution_context: Option<&'a execution_context::ExecutionContext>,
+    /// `feature_context:`, for the audit log.
+    pub feature_context: Option<Value>,
 }
 
 /// `Endpoints::Base::CompletionFailed`: the provider refused or failed,
@@ -258,8 +269,9 @@ impl<'a> Llm<'a> {
         cx: &Cx<'_>,
         prompt: &Prompt,
         opts: &GenerateOptions<'_>,
-        partial: Option<endpoints::base::PartialFn<'_>>,
+        mut partial: Option<endpoints::base::PartialFn<'_>>,
     ) -> Result<Result<Output, CompletionFailed>, AppError> {
+        let response_limit = opts.max_response_tokens.filter(|l| *l > 0);
         let mut params = endpoints::Params::new();
         if let Some(max_tokens) = opts.max_tokens {
             params.insert("max_tokens".into(), json!(max_tokens));
@@ -314,6 +326,18 @@ impl<'a> Llm<'a> {
                 self.model.resolved_api_key(&mut conn).await?,
             )
         };
+        // Without a ceiling of the caller's, the provider's is the answer's
+        // with room for thinking.
+        if let Some(limit) = response_limit
+            && !params.contains_key("max_tokens")
+        {
+            let allowance = thinking_config::ThinkingConfig::response_allowance_for(
+                &custom,
+                opts.thinking_effort.as_deref(),
+            );
+            params.insert("max_tokens".into(), json!(limit + allowance));
+            params.insert("max_tokens_is_total".into(), json!(true));
+        }
         use endpoints::open_ai::{Flavor, OpenAi};
         // OpenAiShared's `model_uri`: an `srv://` URL resolved to the
         // server its SRV records elect, for every endpoint built on OpenAi.
@@ -466,48 +490,117 @@ impl<'a> Llm<'a> {
             (None, Some(p)) => p.prepare_model_params(&params),
             (None, None) => unreachable!("one endpoint or the other"),
         };
+        let read_uploads;
+        let uploads = match opts.uploads {
+            Some(uploads) => uploads,
+            None => {
+                let mut skips = Vec::new();
+                // Ollama's dialect sends images whatever the model.
+                let images =
+                    self.model.native_vision() || self.dialect == dialects::DialectKind::Ollama;
+                read_uploads =
+                    upload_encoder::for_prompt(cx, prompt, images, self.model, &mut skips).await?;
+                if let Some(context) = opts.execution_context {
+                    context.record_skips(skips);
+                }
+                &read_uploads
+            }
+        };
+        let strict = cx.settings.get("ai_strict_token_counting")?.truthy();
         let dialect = dialects::Dialect {
             kind: self.dialect,
             prompt,
             model: self.model,
             opts: &params,
             tokenizer,
-            uploads: opts.uploads.unwrap_or(&dialects::NO_UPLOADS),
-            strict: cx.settings.get("ai_strict_token_counting")?.truthy(),
+            uploads,
+            strict,
             disable_native_tools: custom.truthy("disable_native_tools"),
             enable_native_tool: custom.truthy("enable_native_tool"),
             disable_system_prompt: custom.truthy("disable_system_prompt"),
         };
+        // A stream is ended at the limit by a cancel of its own, so that the
+        // caller's is never tripped.
+        let streaming = partial.is_some();
+        let own_cancel = response_limit
+            .filter(|_| partial.is_some())
+            .map(|_| cancel_manager::CancelManager::child(opts.cancel_manager));
+        let audit_log_id = std::sync::atomic::AtomicI64::new(0);
         let call = endpoints::base::Call {
             cx,
             model: self.model,
             user_id: opts.user_id,
             feature_name: opts.feature_name,
             tokenizer,
-            cancel: opts.cancel_manager,
+            cancel: own_cancel.as_ref().or(opts.cancel_manager),
             output: opts.output,
+            feature_context: opts.feature_context.as_ref(),
+            audit_log_id: &audit_log_id,
         };
-        if let Some(c) = converse.as_mut() {
-            return endpoints::aws_bedrock_converse::perform_completion(
-                &call,
-                c,
-                &dialect,
-                params.clone(),
-                partial,
-            )
-            .await;
+        let limiter = |limit| response_limit::ResponseLimiter::new(limit, tokenizer, strict);
+        let mut stream_limiter = response_limit.map(limiter);
+        let mut limited = |p: &Partial| {
+            let Some(blk) = partial.as_deref_mut() else {
+                return;
+            };
+            let (Partial::Text(text), Some(limiter)) = (p, stream_limiter.as_mut()) else {
+                return blk(p);
+            };
+            // An empty text says that structured output was broken.
+            if text.is_empty() {
+                return blk(p);
+            }
+            if let Some(kept) = limiter.push(text) {
+                blk(&Partial::Text(kept));
+            }
+            if limiter.tripped
+                && let Some(cancel) = &own_cancel
+            {
+                cancel.cancel();
+            }
+        };
+        let blk: Option<endpoints::base::PartialFn<'_>> =
+            if streaming { Some(&mut limited) } else { None };
+        let result = match (converse.as_mut(), provider.as_mut()) {
+            (Some(c), _) => {
+                endpoints::aws_bedrock_converse::perform_completion(
+                    &call,
+                    c,
+                    &dialect,
+                    params.clone(),
+                    blk,
+                )
+                .await?
+            }
+            (None, Some(p)) => {
+                endpoints::base::perform_completion(
+                    &call,
+                    p.as_mut(),
+                    &dialect,
+                    params.clone(),
+                    blk,
+                )
+                .await?
+            }
+            (None, None) => unreachable!("one endpoint or the other"),
+        };
+        let Some(limit) = response_limit else {
+            return Ok(result);
+        };
+        // Structured output is exempt: cut, it would not be JSON.
+        let (result, truncated) = match result {
+            Ok(output) if opts.response_format.is_none() => {
+                let (output, truncated) = limiter(limit).truncate(output);
+                (Ok(output), truncated)
+            }
+            other => (other, false),
+        };
+        // The log was written before the answer was cut.
+        let id = audit_log_id.into_inner();
+        if (truncated || stream_limiter.is_some_and(|l| l.tripped)) && id != 0 {
+            super::audit_log::mark_truncated(cx.pool, id, "max_response_tokens").await?;
         }
-        let Some(provider) = provider.as_mut() else {
-            unreachable!("one endpoint or the other");
-        };
-        endpoints::base::perform_completion(
-            &call,
-            provider.as_mut(),
-            &dialect,
-            params.clone(),
-            partial,
-        )
-        .await
+        Ok(result)
     }
 }
 

@@ -1344,7 +1344,7 @@ pub fn mime_type(filename: &str) -> Option<&'static str> {
     let ext = filename.rsplit_once('.')?.1.to_lowercase();
     Some(match ext.as_str() {
         "png" => "image/png",
-        "jpg" | "jpeg" | "jpe" => "image/jpeg",
+        "jpg" | "jpeg" | "jpe" | "jfif" => "image/jpeg",
         "gif" => "image/gif",
         "webp" => "image/webp",
         "avif" => "image/avif",
@@ -1354,6 +1354,7 @@ pub fn mime_type(filename: &str) -> Option<&'static str> {
         "heif" => "image/heif",
         "jxl" => "image/jxl",
         "bmp" => "image/bmp",
+        "psd" => "image/vnd.adobe.photoshop",
         "tif" | "tiff" => "image/tiff",
         "pdf" => "application/pdf",
         "txt" => "text/plain",
@@ -1377,6 +1378,10 @@ pub fn mime_type(filename: &str) -> Option<&'static str> {
         "xlsx" => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "ppt" => "application/vnd.ms-powerpoint",
         "pptx" => "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "rtf" => "application/rtf",
+        "odt" => "application/vnd.oasis.opendocument.text",
+        "ods" => "application/vnd.oasis.opendocument.spreadsheet",
+        "md" | "markdown" => "text/markdown",
         "html" | "htm" => "text/html",
         "xml" => "application/xml",
         "js" => "application/javascript",

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Record tests/fixtures/ai_prompts.json: the prompts discourse-ai's agents
+# make of a conversation (scripts/record_ai_prompts.rb), on the reference
+# agent, which it leaves unchanged.
+#
+# Usage: scripts/record-ai-prompts <agent-name>
+set -euo pipefail
+
+if [ $# -ne 1 ]; then
+  echo "usage: $0 <agent-name>" >&2
+  exit 64
+fi
+
+agent="$1"
+root="$(cd "$(dirname "$0")/.." && pwd)"
+dv copy "$root/scripts/record_ai_prompts.rb" "$agent:/tmp/record_ai_prompts.rb" > /dev/null
+dv run --name "$agent" -- bin/rails runner /tmp/record_ai_prompts.rb /tmp/ai_prompts.json
+dv copy "$agent:/tmp/ai_prompts.json" "$root/tests/fixtures/ai_prompts.json" > /dev/null
