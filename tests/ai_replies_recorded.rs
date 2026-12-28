@@ -310,9 +310,8 @@ async fn reply(
         settings: &settings,
         i18n: &state.i18n,
     };
-    let defs = &state.site_setting_defs;
     let row = agent_row(db, spec).await;
-    let agent = Agent::load(&cx, defs, &mut conn, row).await.unwrap();
+    let agent = Agent::load(&cx, &mut conn, row).await.unwrap();
     let model = site.models[spec["model"].as_str().unwrap_or("open_ai")];
     let model = LlmModel::find(&mut conn, model).await.unwrap().unwrap();
     *provider.lock().unwrap() = Provider {
@@ -405,14 +404,7 @@ async fn reply(
         });
     };
     let outcome = bot
-        .reply(
-            &cx,
-            defs,
-            &mut context,
-            snapshot.as_mut(),
-            &args,
-            &mut update,
-        )
+        .reply(&cx, &mut context, snapshot.as_mut(), &args, &mut update)
         .await;
     let (error, raw_context) = match outcome {
         Ok(raw_context) => (None, raw_context),

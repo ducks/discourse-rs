@@ -599,6 +599,15 @@ impl TopicView<'_> {
                 crate::plugins::reactions::Reactions::load(self.settings)?.valid_json(),
             );
         }
+        crate::plugins::ai::ai_bot::keys::topic_view_keys(
+            &mut *self.conn,
+            self.settings,
+            self.i18n,
+            self.guardian,
+            topic.id,
+            &mut out,
+        )
+        .await?;
         if let Some(can_vote) = self.topic_can_vote(&topic).await? {
             crate::plugins::topic_voting::topic_view_keys(
                 &mut *self.conn,

@@ -1,0 +1,361 @@
+{
+  "name": "new_topic_refused",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "general_bot",
+        "topic_custom_fields": {
+          "ai_agent_id": "three"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "general_bot",
+        "topic_custom_fields": {
+          "ai_agent_id": "123456789012345678901"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "general_bot",
+        "topic_custom_fields": {
+          "ai_agent_id": "999"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "closed_bot",
+        "topic_custom_fields": {
+          "ai_agent_id": "402"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "general_bot",
+        "topic_custom_fields": {
+          "ai_agent_id": "401"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "helper_bot",
+        "topic_custom_fields": {
+          "ai_agent_id": "401",
+          "ai_llm_model_id": "301"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "general_bot",
+        "topic_custom_fields": {
+          "ai_llm_model_id": "303"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "general_bot",
+        "topic_custom_fields": {
+          "ai_llm_model_id": "0"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "outside_bot",
+        "topic_custom_fields": {
+          "ai_agent_id": "403",
+          "ai_llm_model_id": "301"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "model_bot"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "closed_bot"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "general_bot",
+        "topic_custom_fields": {
+          "ai_agent_id": "-1",
+          "colour": "red"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A question for the machine",
+        "raw": "What do you make of this forum, then?",
+        "archetype": "private_message",
+        "target_recipients": "general_bot",
+        "meta_data": {
+          "colour": "red"
+        }
+      }
+    }
+  ],
+  "started_at": "2026-12-27T22:58:42.303775",
+  "transaction_started_at": "2026-12-27T22:58:37.274339",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "The specified AI agent does not exist or you do not have access to it"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "Maximum length for a custom field value has been reached (20)"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "The specified AI agent does not exist or you do not have access to it"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "The specified AI agent does not exist or you do not have access to it",
+          "You cannot send personal messages to this AI agent"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "The selected AI agent does not match the conversation recipient"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "This AI agent is locked to a different model"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "The selected AI model is not available"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "The specified AI model is invalid"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "The selected AI model is not available"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "Language models cannot be personal message recipients. Select an AI agent instead."
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "You cannot send personal messages to this AI agent"
+        ]
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: The following keys in :topic_custom_fields are not permitted: colour"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: The following keys in :meta_data are not permitted: colour"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "fcJZRlzCERWrie6RwnmlOMXfnV0=",
+            "created_at": "2026-12-27T22:58:38.139345",
+            "rotated_at": "2026-12-27T22:58:38.138107",
+            "updated_at": "2026-12-27T22:58:38.139345",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "fcJZRlzCERWrie6RwnmlOMXfnV0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-27T22:58:42.314539",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "fcJZRlzCERWrie6RwnmlOMXfnV0=",
+            "created_at": "2026-12-27T22:58:38.139345",
+            "rotated_at": "2026-12-27T22:58:38.138107",
+            "updated_at": "2026-12-27T22:58:38.139345",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "fcJZRlzCERWrie6RwnmlOMXfnV0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "discourse_ai_enabled": true,
+    "ai_bot_enabled": true,
+    "ai_bot_allowed_groups": "10",
+    "ai_default_llm_model": "301",
+    "ai_bot_enabled_llms": "301|302"
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9201, 'general_bot', 'general_bot', 'General', 4, false, false, true, true, true, now(), now()), (-9202, 'Helper_bot', 'helper_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9203, 'model_bot', 'model_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9204, 'closed_bot', 'closed_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9205, 'outside_bot', 'outside_bot', NULL, 1, false, false, true, true, true, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) SELECT id, now() FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_options (user_id, timezone) SELECT id, NULL FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_profiles (user_id) SELECT id FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_emails (user_id, email, \"primary\", created_at, updated_at) SELECT id, username_lower || '@example.invalid', TRUE, now(), now() FROM users WHERE id BETWEEN -9205 AND -9201",
+    "UPDATE ai_agents SET enabled = FALSE",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, user_id, created_at, updated_at) VALUES (301, 'Fake', 'fake', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', FALSE, NULL, now(), now()), (302, 'Another fake', 'fake-2', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', TRUE, NULL, now(), now()), (303, 'Old', 'fake-3', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', FALSE, -9203, now(), now())",
+    "UPDATE ai_agents SET user_id = -9201, enabled = TRUE, allow_personal_messages = TRUE, allow_topic_mentions = TRUE, allowed_group_ids = '{10}', tools = '[]' WHERE id = -1",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, allow_topic_mentions, allow_chat_direct_messages, allow_chat_channel_mentions, external_bot, user_id, default_llm_id, force_default_llm) VALUES (401, 'Helper', 'Helps', 'You help.', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, FALSE, -9202, 302, TRUE), (402, 'Closed', 'For staff', 'You help.', '{3}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, FALSE, -9204, 301, FALSE), (403, 'Outside', 'Answers itself', '', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, TRUE, -9205, NULL, FALSE)"
+  ],
+  "recorded_from": {
+    "case": "b8000a3cfdfc6880996181f37d1e83d8b3f3f65d6584ec17aa06589f389f7d6a",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

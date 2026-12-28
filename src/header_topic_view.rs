@@ -278,6 +278,7 @@ mod tests {
             solved: None,
             presence: false,
             poll: None,
+            ai_bot: None,
             assign: None,
             user_notes: None,
             cakeday: None,

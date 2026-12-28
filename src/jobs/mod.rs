@@ -130,6 +130,43 @@ impl From<AppError> for JobError {
     }
 }
 
+/// Jobs with `sidekiq_options retry: false`: a failure is their last, and
+/// one whose worker died is not run again.
+const NO_RETRY: &[&str] = &[crate::plugins::ai::ai_bot::schedule::CREATE_AI_REPLY];
+
+/// Keeps a running job's lock ahead of the clock, for as long as it is
+/// held: a job may run longer than `LOCK_SECONDS`.
+struct Heartbeat(tokio::task::JoinHandle<()>);
+
+impl Heartbeat {
+    fn start(pool: PgPool, id: i64) -> Heartbeat {
+        Heartbeat(tokio::spawn(async move {
+            let every = Duration::from_secs(LOCK_SECONDS as u64 / 5);
+            loop {
+                tokio::time::sleep(every).await;
+                let kept = sqlx::query(
+                    "UPDATE discourse_rs.jobs SET \
+                       locked_until = clock_timestamp() + make_interval(secs => $2) \
+                     WHERE id = $1 AND locked_until IS NOT NULL",
+                )
+                .bind(id)
+                .bind(LOCK_SECONDS as f64)
+                .execute(&pool)
+                .await;
+                if let Err(error) = kept {
+                    tracing::warn!(id, %error, "could not extend a job's lock");
+                }
+            }
+        }))
+    }
+}
+
+impl Drop for Heartbeat {
+    fn drop(&mut self) {
+        self.0.abort();
+    }
+}
+
 /// Claims the next due job, if any.
 pub async fn claim(pool: &PgPool) -> Result<Option<Job>, sqlx::Error> {
     sqlx::query_as(
@@ -153,8 +190,16 @@ pub async fn perform(state: &AppState, job: Job) -> Result<(), sqlx::Error> {
         .i18n
         .refresh_overrides(&mut *state.pool.acquire().await?)
         .await?;
-    let result = handlers::run(state, &job).await;
     let pool = &state.pool;
+    let no_retry = NO_RETRY.contains(&job.name.as_str());
+    let result = if no_retry && job.attempts > 1 {
+        Err(JobError::Failed(
+            "its worker stopped before it ended".into(),
+        ))
+    } else {
+        let _lock = Heartbeat::start(pool.clone(), job.id);
+        handlers::run(state, &job).await
+    };
     match result {
         Ok(()) => {
             sqlx::query("DELETE FROM discourse_rs.jobs WHERE id = $1")
@@ -166,7 +211,7 @@ pub async fn perform(state: &AppState, job: Job) -> Result<(), sqlx::Error> {
             tracing::warn!(job = %job.name, id = job.id, %reason, "job not ported");
             fail(pool, job.id, &reason).await?;
         }
-        Err(JobError::Failed(reason)) if job.attempts >= MAX_ATTEMPTS => {
+        Err(JobError::Failed(reason)) if no_retry || job.attempts >= MAX_ATTEMPTS => {
             tracing::error!(job = %job.name, id = job.id, %reason, "job failed for good");
             fail(pool, job.id, &reason).await?;
         }

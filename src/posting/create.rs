@@ -98,6 +98,15 @@ pub struct NewPost {
     /// `is_warning`: a new message as an official warning to its one
     /// recipient (TopicCreator#create_warning).
     pub is_warning: bool,
+    /// `skip_guardian:` PostCreator called by the site itself: the author
+    /// may post whatever the guardian says, and no review queue is asked.
+    pub skip_guardian: bool,
+    /// `skip_jobs:` no PostJobsEnqueuer; the caller revises the post later.
+    pub skip_jobs: bool,
+    /// `custom_fields:` the post's.
+    pub custom_fields: Vec<(String, String)>,
+    /// The AI agent and model the composer asked to be answered by.
+    pub ai_requested: crate::plugins::ai::ai_bot::schedule::Requested,
 }
 
 /// What Email::Receiver#create_post adds to a post: the mail's date as
@@ -381,7 +390,9 @@ pub async fn create_with(
         || reply_topic
             .as_ref()
             .is_some_and(|t| t.archetype == "private_message");
-    if args.reviewed_queued_post {
+    if args.skip_guardian {
+        // PostCreator itself, not NewPostManager.
+    } else if args.reviewed_queued_post {
         if user.staged {
             return Err(Unsupported("approving a staged user's queued post").into());
         }
@@ -584,6 +595,18 @@ pub async fn create_with(
             {
                 errors.extend(selection.errors);
             }
+            // on(:after_validate_topic)
+            errors.extend(
+                crate::plugins::ai::ai_bot::topic_agent_validator::validate(
+                    &mut conn,
+                    ctx,
+                    guardian,
+                    private_message,
+                    &args.topic_custom_fields,
+                    args.pm_recipients.as_deref().unwrap_or_default(),
+                )
+                .await?,
+            );
         }
         if !errors.is_empty() && !args.skip_validations {
             return Ok(Outcome::Invalid(errors));
@@ -629,7 +652,11 @@ pub async fn create_with(
         };
         // A reviewed queued post: the reviewer's guardian, which slow mode
         // doesn't hold back, and no can_create?(Post, topic).
-        if topic.slow_mode_seconds > 0 && !guardian.is_staff() && !args.reviewed_queued_post {
+        if topic.slow_mode_seconds > 0
+            && !guardian.is_staff()
+            && !args.reviewed_queued_post
+            && !args.skip_guardian
+        {
             return Err(Unsupported("slow mode").into());
         }
         let topic_ctx = TopicCtx::load(&mut conn, s, guardian, topic.id).await?;
@@ -646,7 +673,7 @@ pub async fn create_with(
             }
             None => false,
         };
-        if !can && !args.reviewed_queued_post {
+        if !can && !args.reviewed_queued_post && !args.skip_guardian {
             return Ok(Outcome::Invalid(vec![ctx.t("topic_not_found")]));
         }
         // update_topic_auto_close's timers, which import mode skips.
@@ -1271,6 +1298,18 @@ pub async fn create_with(
         .await?;
     }
 
+    for (name, value) in &args.custom_fields {
+        sqlx::query(
+            "INSERT INTO post_custom_fields (post_id, name, value, created_at, updated_at) \
+             VALUES ($1, $2, $3, clock_timestamp(), clock_timestamp())",
+        )
+        .bind(post_id)
+        .bind(name)
+        .bind(value)
+        .execute(&mut *tx)
+        .await?;
+    }
+
     // UserActionManager.post_created: a reply, or in a message one row per
     // allowed user (the poster's NEW_PRIVATE_MESSAGE, the others'
     // GOT_PRIVATE_MESSAGE).
@@ -1568,7 +1607,7 @@ pub async fn create_with(
     } else if plan.as_ref().is_some_and(|p| p.visible) {
         // PostJobsEnqueuer#after_topic_create, not for an invisible topic.
         if private_message {
-            crate::pm_tracking_state::publish_new(ctx.bus, &mut tx, topic_id).await?;
+            crate::pm_tracking_state::publish_new(ctx.bus, ctx.settings, &mut tx, topic_id).await?;
         } else {
             crate::topic_tracking_state::publish_new(ctx.bus, ctx.settings, &mut tx, topic_id)
                 .await?;
@@ -1579,11 +1618,19 @@ pub async fn create_with(
     // Email::Receiver skips them and triggers both after the jobs.
     if args.email.is_none() && !args.import_mode {
         after_events(&mut tx, ctx, new_topic, topic_id, post_id).await?;
+        // ... and to discourse-ai: the AI bot's answer.
+        Box::pin(crate::plugins::ai::ai_bot::schedule::post_created(
+            &mut tx,
+            ctx,
+            post_id,
+            &args.ai_requested,
+        ))
+        .await?;
     }
     // PostJobsEnqueuer#enqueue_jobs, committed with the post (none in
     // import mode, unless the caller enqueues them: then only
     // trigger_post_post_process).
-    if !args.import_mode {
+    if !args.import_mode && !args.skip_jobs {
         crate::jobs::enqueue(
             &mut tx,
             "post_alert",
@@ -1597,7 +1644,7 @@ pub async fn create_with(
         )
         .await?;
     }
-    if !args.import_mode || args.import_mode_jobs {
+    if !args.skip_jobs && (!args.import_mode || args.import_mode_jobs) {
         crate::jobs::enqueue(
         &mut tx,
         "process_post",
@@ -1605,7 +1652,7 @@ pub async fn create_with(
     )
     .await?;
     }
-    if !args.import_mode {
+    if !args.import_mode && !args.skip_jobs {
         crate::jobs::enqueue(
             &mut tx,
             "post_update_topic_tracking_state",
@@ -1679,6 +1726,17 @@ pub async fn create_with(
         crate::plugins::assign::lifecycle::post_saved(&mut conn, ctx, post_id).await?;
         // ... and to discourse-narrative-bot: the author's reply.
         crate::plugins::narrative_bot::post_created(&mut conn, s, post_id, args.skip_bot).await?;
+        // ... and to discourse-ai, for a post by email, whose events come
+        // after the jobs.
+        if args.email.is_some() {
+            Box::pin(crate::plugins::ai::ai_bot::schedule::post_created(
+                &mut conn,
+                ctx,
+                post_id,
+                &args.ai_requested,
+            ))
+            .await?;
+        }
     }
     let posts_count: i32 = sqlx::query_scalar("SELECT posts_count FROM topics WHERE id = $1")
         .bind(topic_id)
@@ -1742,6 +1800,8 @@ async fn after_events(
             None,
         )
         .await?;
+        crate::plugins::ai::ai_bot::schedule::topic_created(&mut *conn, ctx.settings, topic_id)
+            .await?;
         // documentation's HandleAutoIndex.
         let category_id: Option<i32> =
             sqlx::query_scalar("SELECT category_id FROM topics WHERE id = $1")

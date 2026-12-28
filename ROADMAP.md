@@ -4629,11 +4629,28 @@ route table has been made, so this list may be short.
     scripts/record-ai-histories, scripts/record-ai-replies)
 202b5b2. `feat/ai-bot-pm-replies` L: answering on the site:
     AiBot::Playground, ConversationRoute, PostStreamer, ReplyLock, the
-    create_ai_reply job, EntryPoint (the bot users, the modifiers),
-    BotController's stop-streaming and retry
+    create_ai_reply job, EntryPoint (what it adds to topics, posts, the
+    current user, the site and user cards, and the bot's conversations
+    kept out of the inbox), TopicAgentValidator, BotController's
+    stop-streaming and retry, and ConversationTitler, which every first
+    reply ends with. On the topic page: the reply as it is written, Stop
+    and Retry, and the agent's name (static/js/discourse-ai-bot.js; the
+    text is cooked by GET /live and comes in every half second, where
+    Ember types it out). A tool the bot calls is refused until 202b6.
+    What its replies show elsewhere comes with what it opens: the header
+    icon, the docked composer (and hiding the suggested topics and footer
+    for it), the ai-conversations homepage, the debug button and an
+    admin's link from the avatar to the agent with 202b5c, a
+    conversation an external bot starts with 202b5d, the share button
+    with 202b5e, chat's keys and chat_allowed_bot_user_ids with 202b7.
+    Known difference: the titler leaves an upload out of the
+    conversation it is shown, where Rails writes its id. Measured:
+    parity/writes/ai_bot (its cases skip the current user's keys of
+    202c to 202f) and tests/browser/ai-bot.spec.js
 202b5c. `feat/ai-conversations-page` M: ConversationsController with
-    stars, ConversationTitler, the rest of BotController
-    (bot-username, check-access, debug info)
+    stars, the rest of BotController (bot-username, check-access,
+    debug info), and the header icon, docked composer, homepage option
+    and debug button that open them
 202b5d. `feat/ai-bot-api` L: external bots in conversations
     (title_external_bot_conversation, their protocol) and stream_reply
     (ResponseHttpStreamer, StreamReplyCustomToolsSession)

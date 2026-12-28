@@ -55,6 +55,8 @@ pub struct PostSettings {
     pub presence: bool,
     /// discourse-poll's settings, when it is on.
     pub poll: Option<crate::plugins::poll::view::PollUi>,
+    /// discourse-ai's, when it is on: its bot's posts.
+    pub ai_bot: Option<crate::plugins::ai::ai_bot::view::AiBotUi>,
     /// discourse-assign's settings, when it is on.
     pub assign: Option<crate::plugins::assign::view::AssignUi>,
     /// discourse-user-notes' settings, when it is on (what it draws is
@@ -124,6 +126,7 @@ impl PostSettings {
             solved: crate::plugins::solved::view::SolvedUi::load(settings)?,
             presence: flag("presence_enabled")?,
             poll: crate::plugins::poll::view::PollUi::load(settings)?,
+            ai_bot: crate::plugins::ai::ai_bot::view::AiBotUi::load(settings)?,
             assign: crate::plugins::assign::view::AssignUi::load(settings)?,
             user_notes: crate::plugins::user_notes::view::UserNotesUi::load(settings, true)?,
             cakeday: crate::plugins::cakeday::view::CakedayUi::load(
@@ -186,6 +189,8 @@ pub struct TopicInfo {
     /// The plugins' post menu buttons (`api.addPostMenuButton`), by post
     /// id: plugin_api::post_menu_buttons.
     pub plugin_menu: HashMap<i64, String>,
+    /// discourse-ai's agents the viewer may talk to.
+    pub ai_agents: crate::plugins::ai::ai_bot::view::ViewerAgents,
     /// discourse-assign's keys of the topic view (view::topic_assign).
     pub assign: Value,
     /// discourse-post-voting's state of a post voting topic.
@@ -373,6 +378,7 @@ impl TopicInfo {
                 ..StaffMenus::default()
             },
             plugin_menu: HashMap::new(),
+            ai_agents: Default::default(),
             assign: crate::plugins::assign::view::topic_assign(view),
             post_voting: crate::plugins::post_voting::view::TopicState::from_view(view),
             bookmark_viewer: BookmarkViewer::default(),
@@ -1154,6 +1160,7 @@ fn meta_data(cx: &PostContext, p: &Value, reply_tab: &str) -> String {
     } else {
         date(&p["created_at"])
     };
+    infos.push_str(&crate::plugins::ai::ai_bot::view::cancel_info(cx, p));
     if let Some(at) = shown_at {
         infos.push_str(&format!(
             "<div class=\"post-info post-date\"><a{} class=\"post-date{}\" href=\"{}\" title=\"{}\"><span aria-hidden=\"true\">{}</span></a></div>",
@@ -1389,6 +1396,12 @@ fn poster_name(cx: &PostContext, p: &Value) -> String {
             out.push_str(&icons);
         }
     }
+    // discourse-ai's, in the poster name outlet's place.
+    let opening = "<div class=\"names trigger-user-card\">".len();
+    if let Some(flair) = crate::plugins::ai::ai_bot::view::flair(cx, p, &out[opening..]) {
+        out.truncate(opening);
+        out.push_str(&flair);
+    }
     // discourse-user-notes' icon by the name: before it on the mobile
     // view, after it on the desktop's. Its connector wraps the poster
     // name outlet, so it lands outside the poster icons on either side.
@@ -1578,6 +1591,7 @@ fn menu(cx: &PostContext, p: &Value) -> String {
     let collapsed = available > 1 && renderable > 1;
 
     let mut actions = String::new();
+    actions.push_str(&crate::plugins::ai::ai_bot::view::menu_buttons(cx, p));
     // The plugins' buttons, first.
     if let Some(html) = p["id"]
         .as_i64()
@@ -2802,7 +2816,13 @@ fn number(p: &Value) -> i64 {
 }
 
 /// A DButton with an icon and no label.
-fn button(class: &str, label: &str, title: &str, icon_name: &str, attrs: &str) -> String {
+pub(crate) fn button(
+    class: &str,
+    label: &str,
+    title: &str,
+    icon_name: &str,
+    attrs: &str,
+) -> String {
     format!(
         "<button aria-label=\"{}\" class=\"{class}\"{attrs} title=\"{}\" type=\"button\">{}<span aria-hidden=\"true\">&#8203;</span></button>",
         escape(label),
@@ -4892,6 +4912,7 @@ mod tests {
             solved: None,
             presence: false,
             poll: None,
+            ai_bot: None,
             assign: None,
             user_notes: None,
             cakeday: None,
@@ -4923,6 +4944,7 @@ mod tests {
             poll_viewer: None,
             menus: StaffMenus::default(),
             plugin_menu: HashMap::new(),
+            ai_agents: Default::default(),
             assign: Value::Null,
             post_voting: None,
             bookmark_viewer: BookmarkViewer::default(),
@@ -5179,6 +5201,7 @@ mod tests {
             solved: None,
             presence: false,
             poll: None,
+            ai_bot: None,
             assign: None,
             user_notes: None,
             cakeday: None,
@@ -5210,6 +5233,7 @@ mod tests {
             poll_viewer: None,
             menus: StaffMenus::default(),
             plugin_menu: HashMap::new(),
+            ai_agents: Default::default(),
             assign: Value::Null,
             post_voting: None,
             bookmark_viewer: BookmarkViewer::default(),

@@ -41,7 +41,7 @@
 //! Messages that arrive together are handled as one batch: the lists are
 //! counted once for it, and nothing is sent when nothing changed.
 
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use std::convert::Infallible;
 use std::time::Duration;
 
@@ -58,6 +58,7 @@ use serde_json::Value;
 
 use crate::guardian::Guardian;
 use crate::html::PostFragment;
+use crate::plugins::ai::ai_bot::playground;
 use crate::posting::revisions::find_post_with_deleted;
 use crate::session::current::AuthGuardian;
 use crate::site_settings::SiteSettings;
@@ -187,6 +188,10 @@ pub async fn page(
         channels.push(crate::bus::topic_channel(id));
         // discourse-poll's changes to the topic's polls.
         channels.push(format!("/polls/{id}"));
+        // discourse-ai's replies as its bot writes them.
+        if crate::plugins::ai::enabled(&settings)? && user_id.is_some() {
+            channels.push(playground::reply_channel(id));
+        }
     }
     if lists {
         channels.extend(TRACKING_CHANNELS.iter().map(|c| c.to_string()));
@@ -247,6 +252,7 @@ pub async fn page(
         browse_more,
         topic_channel: topic_id.map(crate::bus::topic_channel),
         polls_channel: topic_id.map(|id| format!("/polls/{id}")),
+        ai_channel: topic_id.map(playground::reply_channel),
         tail: params.tail.as_deref() == Some("1"),
         posts: params.posts.as_deref().and_then(|r| {
             let (first, last) = r.split_once('-')?;
@@ -334,6 +340,9 @@ struct Live {
     /// `/polls/<topic_id>`: a post's polls changed (PollsUpdater, votes,
     /// toggle_status), for static/js/poll.js to draw them again.
     polls_channel: Option<String>,
+    /// The topic's AI bot's reply as it is written, for
+    /// static/js/discourse-ai-bot.js.
+    ai_channel: Option<String>,
     /// New posts are appended (the topic's last page).
     tail: bool,
     /// The page's posts, by post number.
@@ -449,6 +458,17 @@ async fn handle_batch(
     let mut chat = false;
     let mut pm_tracking = false;
     let mut last: Option<Position> = None;
+    // Only what each AI reply reads last is cooked.
+    let mut ai_last: HashMap<i64, Position> = HashMap::new();
+    for item in &batch {
+        if let Ok(Item::Message(message)) = item
+            && live.ai_channel.as_ref() == Some(&message.channel)
+            && message.data["noop"] != true
+            && let Some(post_id) = message.data["post_id"].as_i64()
+        {
+            ai_last.insert(post_id, message.position);
+        }
+    }
     for item in batch {
         let message = match item? {
             Item::Message(message) => message,
@@ -467,6 +487,17 @@ async fn handle_batch(
             let data = serde_json::json!({ "post_id": message.data["post_id"] });
             live.pending
                 .push_back(Event::default().event("poll").id(id).data(data.to_string()));
+        } else if live.ai_channel.as_ref() == Some(&message.channel) {
+            let post_id = message.data["post_id"].as_i64();
+            if post_id.and_then(|id| ai_last.get(&id)) == Some(&message.position) {
+                let data = ai_reply(live, &message.data).await?;
+                live.pending.push_back(
+                    Event::default()
+                        .event("ai-bot")
+                        .id(id)
+                        .data(data.to_string()),
+                );
+            }
         } else if message.channel == crate::topics::banner::CHANNEL {
             // BannerInit#onMessage: the banner made, or null.
             live.pending.push_back(
@@ -577,6 +608,18 @@ async fn handle_batch(
         crate::plugins::chat::list_bypass::scope(bypassed, chat_chrome(live, last)).await?;
     }
     Ok(())
+}
+
+/// onAIBotStreamedReply: what the bot wrote so far, cooked here where Ember
+/// cooks it in the browser, or the finished reply.
+async fn ai_reply(live: &Live, data: &Value) -> Result<Value, AppError> {
+    let done = data["done"] == true;
+    let cooked = match (data["cooked"].as_str(), data["raw"].as_str()) {
+        (Some(cooked), _) => cooked.to_string(),
+        (None, Some(raw)) => playground::cook(&live.state, raw).await?,
+        (None, None) => String::new(),
+    };
+    Ok(serde_json::json!({ "post_id": data["post_id"], "cooked": cooked, "done": done }))
 }
 
 /// A message's page, for the member reading it: what its browse more line
@@ -1295,6 +1338,10 @@ async fn render_post(
             )?
         },
         plugin_menu,
+        ai_agents: crate::plugins::ai::ai_bot::view::ViewerAgents::load(
+            &mut conn, settings, guardian,
+        )
+        .await?,
         assign: crate::plugins::assign::view::topic_assign_for(
             &mut conn,
             settings,
@@ -1725,6 +1772,9 @@ pub async fn gap(
     topic.menus = crate::post_view::StaffMenus::load(&guardian, &settings, json)?;
     topic.bookmark_viewer =
         crate::post_view::BookmarkViewer::load(&mut conn, guardian.user_id()).await?;
+    topic.ai_agents =
+        crate::plugins::ai::ai_bot::view::ViewerAgents::load(&mut conn, &settings, &guardian)
+            .await?;
     topic.plugin_menu = crate::plugin_api::post_menu_buttons(
         &mut crate::plugin_api::Ctx {
             conn: &mut conn,

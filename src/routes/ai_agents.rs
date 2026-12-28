@@ -300,7 +300,7 @@ pub async fn index(
     }
     let image_tools = catalog::custom_image_tools_exist(&mut conn).await?;
     let mut tools: Vec<Value> = Vec::new();
-    for tool in catalog::all_available_tools(&state.site_setting_defs, &settings, image_tools)? {
+    for tool in catalog::all_available_tools(&settings, image_tools)? {
         tools.push(catalog::serialize_tool(tool, &settings, i18n)?);
     }
     let custom: Vec<AiTool> = sqlx::query_as(&format!(

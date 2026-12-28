@@ -515,11 +515,23 @@ pub(crate) async fn card_doc(
         .map(crate::ruby::to_i)
         .unwrap_or(0) as i32;
     let count = users.topic_post_count(&user, topic_id).await?;
-    let doc = if !guardian.is_staff() && !user.active {
+    let mut doc = if !guardian.is_staff() && !user.active {
         users.inactive_card(&user, count).await?
     } else {
         users.card(&user, count).await?
     };
+    // discourse-ai's key.
+    if let Some(ids) = crate::plugins::ai::ai_bot::keys::card_agent_ids(
+        &mut *users.conn,
+        &settings,
+        guardian,
+        user.id,
+    )
+    .await?
+        && let Some(card) = doc.get_mut("user").and_then(Value::as_object_mut)
+    {
+        card.insert("ai_agent_ids".into(), serde_json::json!(ids));
+    }
     if params.skip_track_visit.is_none() && !guardian.is_me(user.id) {
         let ip = crate::remote_ip::remote_ip(headers, peer)?;
         users.track_view(&user, &ip).await?;

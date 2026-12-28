@@ -506,10 +506,7 @@ impl Definitions {
     /// `Plugin::Instance#enabled?` for a bundled plugin: its
     /// `enabled_site_setting` is on, or it names none.
     pub fn plugin_enabled(&self, plugin: &str, settings: &SiteSettings) -> bool {
-        match self.parsed.plugin_enabled_settings.get(plugin) {
-            Some(Some(setting)) => settings.get(setting).is_ok_and(Value::truthy),
-            _ => true,
-        }
+        settings.plugin_enabled(plugin)
     }
 
     /// A bundled plugin's `enabled_site_setting`, None when it names none.
@@ -866,6 +863,8 @@ pub struct SiteSettings {
     values: std::sync::Arc<HashMap<String, Value>>,
     /// The emoji settings with `Emoji.custom` and `Emoji.denied`.
     emojis: std::sync::Arc<crate::emojis::Emojis>,
+    /// Each bundled plugin's `enabled_site_setting`.
+    plugins: std::sync::Arc<HashMap<String, Option<String>>>,
 }
 
 impl SiteSettings {
@@ -877,6 +876,16 @@ impl SiteSettings {
         SiteSettings {
             values: std::sync::Arc::new(values),
             emojis: self.emojis.clone(),
+            plugins: self.plugins.clone(),
+        }
+    }
+
+    /// `Plugin::Instance#enabled?` for a bundled plugin: its
+    /// `enabled_site_setting` is on, or it names none.
+    pub fn plugin_enabled(&self, plugin: &str) -> bool {
+        match self.plugins.get(plugin) {
+            Some(Some(setting)) => self.get(setting).is_ok_and(Value::truthy),
+            _ => true,
         }
     }
 
@@ -968,6 +977,7 @@ impl SiteSettings {
         Ok(SiteSettings {
             values: std::sync::Arc::new(values),
             emojis: std::sync::Arc::new(emojis),
+            plugins: std::sync::Arc::new(defs.parsed.plugin_enabled_settings.clone()),
         })
     }
 

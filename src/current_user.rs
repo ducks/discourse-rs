@@ -863,6 +863,18 @@ pub async fn serialize(
         out.insert("can_edit_any_boards".into(), json!(false));
         out.insert("can_see_any_boards".into(), json!(false));
     }
+    // discourse-ai's keys.
+    if crate::plugins::ai::enabled(settings)? {
+        let guardian = crate::guardian::Guardian::for_user(&mut *conn, user).await?;
+        crate::plugins::ai::ai_bot::keys::current_user_keys(
+            &mut *conn,
+            settings,
+            &state.i18n,
+            &guardian,
+            &mut out,
+        )
+        .await?;
+    }
     // chat's keys.
     if crate::plugins::chat::enabled(settings)? {
         let guardian = crate::guardian::Guardian::for_user(&mut *conn, user).await?;

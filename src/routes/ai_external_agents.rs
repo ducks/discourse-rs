@@ -443,7 +443,7 @@ pub(super) async fn external(
     let Some(agent) = find(&mut conn, &id).await?.filter(|a| a.external_bot) else {
         return Ok(not_found_response(&state));
     };
-    let feature = external_bot::bot_feature(&mut conn, &state, &settings).await?;
+    let feature = external_bot::bot_feature(&mut conn, &settings).await?;
     drop(conn);
     let extra = Some(("ai_bot_feature", feature));
     render(&state, &settings, &guardian, &agent, StatusCode::OK, extra).await
@@ -460,7 +460,7 @@ pub(super) async fn bot_candidates(
         return Ok(r);
     }
     let bots = external_bot::candidates(&mut conn, &urls(&state, &settings)).await?;
-    let feature = external_bot::bot_feature(&mut conn, &state, &settings).await?;
+    let feature = external_bot::bot_feature(&mut conn, &settings).await?;
     Ok(Json(json!({ "bot_candidates": bots, "ai_bot_feature": feature })).into_response())
 }
 

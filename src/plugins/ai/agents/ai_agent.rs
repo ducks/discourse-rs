@@ -1201,7 +1201,7 @@ async fn configured_tool_function_names(
                 out.push(tool.function_call_name().to_string());
             }
         } else if let Some(def) = catalog::builtin_tool_by_name(&name)
-            .or_else(|| catalog::external_tool_by_name(cx.defs, cx.settings, &name))
+            .or_else(|| catalog::external_tool_by_name(cx.settings, &name))
         {
             out.push(def.function_name(cx.settings)?);
         }

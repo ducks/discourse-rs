@@ -569,6 +569,10 @@ impl Site<'_> {
         crate::plugins::gamification::site_keys(&mut *self.conn, self.settings, &mut out)
             .await
             .map_err(crate::AppError::from)?;
+        // discourse-ai's, for visitors.
+        if crate::plugins::ai::ai_bot::keys::anonymous_preview(self.settings, &self.guardian)? {
+            out.insert("ai_bot_anonymous_preview".into(), json!(true));
+        }
         // discourse-math's, while it is on.
         if crate::plugins::math::enabled(self.settings)? {
             out.insert(

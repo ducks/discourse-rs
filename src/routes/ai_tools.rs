@@ -133,7 +133,6 @@ pub async fn index(
             "settings": {
                 "rag_images_enabled": settings.get("ai_rag_images_enabled")?.truthy(),
                 "reserved_tool_names": catalog::reserved_tool_names(
-                    &state.site_setting_defs,
                     &settings,
                     image_tools,
                 )?,
@@ -330,15 +329,8 @@ async fn save_tool(
     actor: i32,
 ) -> Result<Saved, AppError> {
     if editor
-        && let Some(message) = ai_tool::validate_editor_tool_name(
-            conn,
-            &state.site_setting_defs,
-            settings,
-            &state.i18n,
-            &tool,
-            saved,
-        )
-        .await?
+        && let Some(message) =
+            ai_tool::validate_editor_tool_name(conn, settings, &state.i18n, &tool, saved).await?
     {
         return Ok(Saved::Invalid(vec![message]));
     }

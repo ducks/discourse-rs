@@ -64,6 +64,7 @@
         "css/topic-voting.css",
         "css/discourse-reactions.css",
         "css/discourse-solved.css",
+        "css/discourse-ai-bot.css",
         "css/discourse-assign.css",
         "css/post-voting.css",
         "css/discourse-presence.css",
@@ -808,6 +809,13 @@
       "content_type": "js",
       "files": [
         "js/discourse-solved.js"
+      ]
+    },
+    {
+      "name": "discourse-ai-bot.js",
+      "content_type": "js",
+      "files": [
+        "js/discourse-ai-bot.js"
       ]
     },
     {

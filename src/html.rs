@@ -3058,6 +3058,9 @@ pub struct TopicPage {
     /// discourse-solved is on: its script runs the Solved button and the
     /// accepted answers.
     pub solved: bool,
+    /// discourse-ai is on: its script shows the bot's replies as they are
+    /// written.
+    pub ai_bot: bool,
     /// discourse-assign is on: its script runs the assign controls.
     pub assign: bool,
     /// `currentUser.ignored_users`, comma separated, whose quotes
@@ -3721,6 +3724,10 @@ pub async fn topic_page(
             topic.menus = crate::post_view::StaffMenus::load(&guardian, settings, view)?;
         }
     }
+    topic.ai_agents =
+        crate::plugins::ai::ai_bot::view::ViewerAgents::load(&mut *conn, settings, &guardian)
+            .await
+            .map_err(HtmlError::Plugin)?;
     topic.plugin_menu = crate::plugin_api::post_menu_buttons(
         &mut crate::plugin_api::Ctx {
             conn: &mut *conn,
@@ -4026,6 +4033,7 @@ pub async fn topic_page(
             _ => String::new(),
         },
         solved: post_settings.solved.is_some(),
+        ai_bot: post_settings.ai_bot.is_some(),
         assign: post_settings.assign.is_some(),
         ignored_users: ignored_users.join(","),
         quote_config,

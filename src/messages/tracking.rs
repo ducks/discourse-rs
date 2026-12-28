@@ -1,7 +1,7 @@
 //! `PrivateMessageTopicTrackingState`'s publishing: what keeps the
 //! messages' inbox counts live, on
 //! `/private-message-topic-tracking-state/user/<id>` and `.../group/<id>`.
-//! `tracked_topic?` is always true (no plugin narrows it).
+//! `tracked_topic?` leaves out discourse-ai's bot conversations.
 
 use serde_json::{Value, json};
 use sqlx::PgConnection;
@@ -66,10 +66,28 @@ async fn allowed_groups(conn: &mut PgConnection, topic_id: i32) -> Result<Vec<i3
     .await
 }
 
+/// `tracked_topic?(topic)`
+async fn tracked(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    topic_id: i32,
+) -> Result<bool, AppError> {
+    let Some(sql) = crate::plugins::ai::ai_bot::keys::not_bot_pm_sql(settings)? else {
+        return Ok(true);
+    };
+    Ok(sqlx::query_scalar(&format!(
+        "SELECT EXISTS (SELECT 1 FROM topics WHERE topics.id = $1 AND {sql})"
+    ))
+    .bind(topic_id)
+    .fetch_one(conn)
+    .await?)
+}
+
 /// `publish_new(topic)`: a new message, to each allowed user but its
 /// author, then each allowed group.
 pub async fn publish_new(
     bus: &pg_bus::Bus,
+    settings: &SiteSettings,
     conn: &mut PgConnection,
     topic_id: i32,
 ) -> Result<(), AppError> {
@@ -81,7 +99,7 @@ pub async fn publish_new(
     let Some((archetype, author)) = topic else {
         return Ok(());
     };
-    if archetype != "private_message" {
+    if archetype != "private_message" || !tracked(&mut *conn, settings, topic_id).await? {
         return Ok(());
     }
     let groups = allowed_groups(conn, topic_id).await?;
@@ -149,7 +167,10 @@ pub async fn publish_unread(
     let Some((topic_id, post_number, author, post_type, archetype, topic_created_at)) = post else {
         return Ok(());
     };
-    if archetype != "private_message" || post_type == post_types::SMALL_ACTION {
+    if archetype != "private_message"
+        || post_type == post_types::SMALL_ACTION
+        || !tracked(&mut *conn, settings, topic_id).await?
+    {
         return Ok(());
     }
     let groups = if post_type == post_types::WHISPER {
@@ -324,6 +345,10 @@ pub async fn report(
     } else {
         " AND $6::timestamp IS NULL"
     };
+    // topics_filter_sql
+    let filter = crate::plugins::ai::ai_bot::keys::not_bot_pm_sql(settings)?
+        .map(|sql| format!(" AND {sql}"))
+        .unwrap_or_default();
     let raw = |new: bool| {
         let unread = if new {
             "1=0".to_string()
@@ -364,7 +389,7 @@ pub async fn report(
              {dismissed} \
              WHERE (tau.topic_id IS NOT NULL OR tag.topic_id IS NOT NULL) AND \
              topics.archetype = 'private_message' AND (({unread}) OR ({new_filter})) AND \
-             topics.deleted_at IS NULL{}",
+             topics.deleted_at IS NULL{}{filter}",
             if guardian.is_staff() {
                 ""
             } else {

@@ -31,7 +31,8 @@ async fn a_new_message_reaches_its_recipients_not_its_author() {
     let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
     let from = st.bus.now().await.unwrap();
     let mut tx = db.pool.begin().await.unwrap();
-    pm::publish_new(&st.bus, &mut tx, 42).await.unwrap();
+    let s = settings(&st).await;
+    pm::publish_new(&st.bus, &s, &mut tx, 42).await.unwrap();
     tx.commit().await.unwrap();
     let (c0, c1) = (channel(USER0), channel(USER1));
     let messages = bus_messages(&st, from, &[&c0, &c1]).await;

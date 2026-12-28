@@ -37,7 +37,7 @@ use crate::plugins::ai::completions::{
     Cx, GenerateOptions, Llm, Partial, checkpoint, dialects, prompt_hints as hints,
 };
 use crate::plugins::ai::llm_model::LlmModel;
-use crate::site_settings::{Definitions, SiteSettings};
+use crate::site_settings::SiteSettings;
 use crate::{AppError, Unsupported};
 
 const DEFAULT_MAX_TURN_TOKENS: i64 = 500_000;
@@ -170,7 +170,6 @@ impl Bot<'_> {
     pub async fn reply(
         &self,
         cx: &Cx<'_>,
-        defs: &Definitions,
         context: &mut BotContext,
         mut snapshot: Option<&mut HistorySnapshot<'_>>,
         llm_args: &GenerateOptions<'_>,
@@ -180,7 +179,6 @@ impl Bot<'_> {
         let ran = self
             .run(
                 cx,
-                defs,
                 context,
                 snapshot.as_deref_mut(),
                 llm_args,
@@ -219,7 +217,6 @@ impl Bot<'_> {
     async fn run(
         &self,
         cx: &Cx<'_>,
-        defs: &Definitions,
         context: &mut BotContext,
         mut snapshot: Option<&mut HistorySnapshot<'_>>,
         llm_args: &GenerateOptions<'_>,
@@ -252,7 +249,7 @@ impl Bot<'_> {
         let mut prompt = {
             let mut conn = cx.pool.acquire().await?;
             self.agent
-                .craft_prompt(cx, defs, &mut conn, context, Some(self.model))
+                .craft_prompt(cx, &mut conn, context, Some(self.model))
                 .await?
         };
         let protected = context
