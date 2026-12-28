@@ -337,13 +337,9 @@ async fn missing_record_level(
     user_id: i32,
     topic_id: i32,
 ) -> Result<Option<(i32, i32)>, AppError> {
-    let (category_level, tag_level, pm, auto_track_after): (
-        Option<i32>,
-        Option<i32>,
-        bool,
-        Option<i32>,
-    ) = sqlx::query_as(
-        "SELECT \
+    let (category_level, tag_level, pm, auto_track_after): (Option<i32>, Option<i32>, bool, i32) =
+        sqlx::query_as(
+            "SELECT \
            (SELECT notification_level FROM category_users WHERE user_id = $1 \
               AND category_id IN (SELECT category_id FROM topics WHERE id = $2) \
               AND notification_level IN (3, 2) ORDER BY notification_level DESC LIMIT 1), \
@@ -351,12 +347,14 @@ async fn missing_record_level(
               AND tag_id IN (SELECT tag_id FROM topic_tags WHERE topic_id = $2) \
               AND notification_level IN (3, 2) ORDER BY notification_level DESC LIMIT 1), \
            EXISTS (SELECT 1 FROM topics WHERE id = $2 AND archetype = 'private_message'), \
-           (SELECT auto_track_topics_after_msecs FROM user_options WHERE user_id = $1)",
-    )
-    .bind(user_id)
-    .bind(topic_id)
-    .fetch_one(&mut *conn)
-    .await?;
+           COALESCE((SELECT auto_track_topics_after_msecs FROM user_options WHERE user_id = $1), \
+             (SELECT value::int FROM site_settings \
+               WHERE name = 'default_other_auto_track_topics_after_msecs'), 300000)",
+        )
+        .bind(user_id)
+        .bind(topic_id)
+        .fetch_one(&mut *conn)
+        .await?;
     if let Some(c) = category_level
         && tag_level.is_none_or(|t| t <= c)
     {
@@ -406,11 +404,7 @@ async fn missing_record_level(
         }
     }
     // auto_track_topics_after_msecs <= total_msecs_viewed (0): immediately.
-    let after = match auto_track_after {
-        Some(a) => a,
-        None => return Err(crate::Unsupported("users without user_options").into()),
-    };
-    if after == 0 {
+    if auto_track_after == 0 {
         return Ok(Some((notification_levels::TRACKING, 0)));
     }
     Ok(None)

@@ -12,6 +12,7 @@
 //! (`Configuration::Module`), each a submodule here.
 
 pub mod agents;
+pub mod ai_bot;
 pub mod audit_log;
 pub mod aws;
 pub mod aws_credentials;

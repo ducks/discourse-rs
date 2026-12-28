@@ -9,12 +9,15 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
+use tokio::sync::Notify;
 use tokio::time::Instant;
 
 #[derive(Debug, Clone, Default)]
 pub struct CancelManager {
     deadline: Option<Instant>,
     cancelled: Arc<AtomicBool>,
+    /// Wakes what waits in `run` when it is cancelled.
+    woken: Arc<Notify>,
     /// The caller's, whose cancel cancels this one.
     parent: Option<Arc<CancelManager>>,
 }
@@ -25,6 +28,7 @@ impl CancelManager {
         CancelManager {
             deadline: timeout.map(|t| Instant::now() + t),
             cancelled: Arc::default(),
+            woken: Arc::default(),
             parent: None,
         }
     }
@@ -34,6 +38,7 @@ impl CancelManager {
         CancelManager {
             deadline: parent.and_then(|p| p.deadline),
             cancelled: Arc::default(),
+            woken: Arc::default(),
             parent: parent.cloned().map(Arc::new),
         }
     }
@@ -46,6 +51,7 @@ impl CancelManager {
     /// `cancel!`
     pub fn cancel(&self) {
         self.cancelled.store(true, Ordering::SeqCst);
+        self.woken.notify_waiters();
     }
 
     /// `expired?`
@@ -68,16 +74,41 @@ impl CancelManager {
         if self.cancelled() {
             return None;
         }
-        match self.deadline {
-            None => Some(fut.await),
-            Some(at) => match tokio::time::timeout_at(at, fut).await {
-                Ok(out) => Some(out),
-                Err(_) => {
-                    self.cancel();
-                    None
-                }
-            },
+        let deadline = async {
+            match self.deadline {
+                Some(at) => tokio::time::sleep_until(at).await,
+                None => std::future::pending().await,
+            }
+        };
+        tokio::select! {
+            biased;
+            out = fut => Some(out),
+            () = self.wait_cancelled() => None,
+            () = deadline => {
+                self.cancel();
+                None
+            }
         }
+    }
+
+    /// Until it, or a caller's above it, is cancelled.
+    async fn wait_cancelled(&self) {
+        let mut managers = vec![self];
+        while let Some(parent) = managers.last().and_then(|m| m.parent.as_deref()) {
+            managers.push(parent);
+        }
+        let mut woken: Vec<_> = managers
+            .iter()
+            .map(|m| Box::pin(m.woken.notified()))
+            .collect();
+        // Listening before looking, so a cancel between the two is heard.
+        for waiting in &mut woken {
+            waiting.as_mut().enable();
+        }
+        if self.cancelled() {
+            return;
+        }
+        futures_util::future::select_all(woken).await;
     }
 
     /// `sleep_before_retry(delay, cancel_manager)`: the wait, cut short by
@@ -95,5 +126,21 @@ pub async fn within<F: std::future::Future>(
     match manager {
         Some(m) => m.run(fut).await,
         None => Some(fut.await),
+    }
+}
+
+#[cfg(test)]
+mod cancel_tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn a_cancel_interrupts_what_is_waiting() {
+        let caller = CancelManager::new(None);
+        let call = CancelManager::child(Some(&caller));
+        let waiting = tokio::spawn(async move { call.run(std::future::pending::<()>()).await });
+        tokio::time::sleep(Duration::from_millis(20)).await;
+        caller.cancel();
+        let ended = tokio::time::timeout(Duration::from_secs(5), waiting).await;
+        assert_eq!(ended.expect("cancelled").expect("joined"), None);
     }
 }

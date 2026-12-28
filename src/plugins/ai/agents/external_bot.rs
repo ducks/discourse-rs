@@ -277,11 +277,21 @@ fn required_tools(class: &str) -> &'static [&'static str] {
     }
 }
 
+/// `required_tools_available?`: a system agent only with the tools it
+/// cannot do without.
+pub fn required_tools_available(agent: &AiAgent, tools: &[&'static catalog::ToolDef]) -> bool {
+    !agent.system
+        || ai_agent::system_agent(agent.id).is_some_and(|class| {
+            required_tools(&class.class)
+                .iter()
+                .all(|id| tools.iter().any(|t| t.id == *id))
+        })
+}
+
 /// `BotFeature#as_json`: whether the AI bot is on, and while it is off
 /// what turning it on would do.
 pub async fn bot_feature(
     conn: &mut PgConnection,
-    state: &AppState,
     settings: &SiteSettings,
 ) -> Result<Value, AppError> {
     let enabled = feature_enabled(settings)?;
@@ -305,20 +315,14 @@ pub async fn bot_feature(
         .await?;
     let has_user = |a: &AiAgent| a.user_id.is_some_and(|id| users.contains(&id));
     let image_tools = catalog::custom_image_tools_exist(&mut *conn).await?;
-    let tools = catalog::all_available_tools(&state.site_setting_defs, settings, image_tools)?;
+    let tools = catalog::all_available_tools(settings, image_tools)?;
     // enabled_llm_agents_for_personal_messages, with the groups of each
     let mut talkers: Vec<(&AiAgent, BTreeSet<i32>)> = Vec::new();
     for agent in &agents {
         if !agent.allow_personal_messages || !(has_user(agent) || agent.provisions_bot_user()) {
             continue;
         }
-        let available = !agent.system
-            || ai_agent::system_agent(agent.id).is_some_and(|class| {
-                required_tools(&class.class)
-                    .iter()
-                    .all(|id| tools.iter().any(|t| t.id == *id))
-            });
-        if available {
+        if required_tools_available(agent, &tools) {
             let ids = agent.effective_allowed_group_ids(settings)?;
             talkers.push((agent, ids.into_iter().collect()));
         }

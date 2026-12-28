@@ -914,6 +914,15 @@ impl TopicView<'_> {
                 .collect::<Vec<_>>()),
         );
         self.board_memberships(topic.id, &mut out).await?;
+        crate::plugins::ai::ai_bot::keys::topic_view_keys(
+            &mut *self.conn,
+            self.settings,
+            self.i18n,
+            self.guardian,
+            topic.id,
+            &mut out,
+        )
+        .await?;
         if let Some(assign) = crate::plugins::assign::keys::TopicView::load(
             &mut *self.conn,
             self.settings,
@@ -2389,6 +2398,13 @@ impl TopicView<'_> {
             &post_ids,
         )
         .await?;
+        // discourse-ai's, of the bots' posts.
+        let ai_posts = crate::plugins::ai::ai_bot::keys::PostsData::load(
+            &mut *self.conn,
+            self.settings,
+            &post_ids,
+        )
+        .await?;
         // discourse-policy's keys for the page.
         let policies = if crate::plugins::policy::enabled(self.settings)? {
             Some(
@@ -2855,6 +2871,10 @@ impl TopicView<'_> {
                     post.post_number
                 )),
             );
+            // discourse-ai's post keys.
+            if let Some(ai_posts) = &ai_posts {
+                ai_posts.post_keys(post.id, &mut p);
+            }
             // discourse-assign's post keys.
             if let Some(assign) = &assign {
                 let cx = crate::plugins::assign::keys::Cx {

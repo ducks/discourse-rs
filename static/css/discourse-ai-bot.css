@@ -1,0 +1,121 @@
+/* discourse-ai's bot on the topic page: modules/ai-bot/common/bot-replies.scss
+   and common/streaming.scss, the parts its replies use. */
+nav.post-controls .actions button.cancel-streaming {
+  display: none;
+}
+
+.ai-cancel-streaming-container {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+article.streaming .post-info.post-date {
+  opacity: 0;
+  position: absolute;
+  pointer-events: none;
+}
+
+article.streaming .ai-cancel-streaming-container {
+  display: flex;
+  opacity: 1;
+}
+
+article.streaming nav.post-controls .actions button.ai-retry-streaming {
+  display: none;
+}
+
+.topic-body .agent-flair,
+.topic-body .agent-flair__model {
+  order: 2;
+  transform: translateY(0.04em);
+}
+
+.topic-body .agent-flair {
+  font-weight: bold;
+}
+
+.agent-flair__model {
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
+@media (width < 40rem) {
+  article.streaming .agent-flair {
+    display: none;
+  }
+
+  .topic-body .agent-flair,
+  .topic-body .agent-flair__model {
+    transform: translateY(0.1em);
+  }
+}
+
+.ai-details {
+  background-color: var(--primary-very-low);
+  padding: 0.25rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.ai-details:not([open]):is(:hover, :focus-within) {
+  background-color: var(--d-hover);
+}
+
+.ai-details > .ai-details__summary {
+  display: block;
+  cursor: pointer;
+}
+
+.ai-details > .ai-details__summary .d-icon {
+  color: var(--primary-medium);
+}
+
+.ai-details > .ai-details__summary::before {
+  content: none;
+}
+
+.ai-details > .ai-details__summary::-webkit-details-marker {
+  display: none;
+}
+
+.ai-details__caret {
+  font-size: var(--font-down-1);
+  margin-inline-end: 0.25em;
+}
+
+.ai-details__caret.--expanded,
+.ai-details[open] > .ai-details__summary .ai-details__caret.--collapsed {
+  display: none;
+}
+
+.ai-details[open] > .ai-details__summary .ai-details__caret.--expanded {
+  display: inline-block;
+}
+
+@keyframes flashing {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+article.streaming .cooked .progress-dot::after {
+  content: "\25CF";
+  font-family:
+    "Söhne Circle", system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+  line-height: normal;
+  margin-left: 0.25rem;
+  vertical-align: baseline;
+  animation: flashing 1.5s 3s infinite;
+  display: inline-block;
+  font-size: 1rem;
+  color: var(--tertiary-medium);
+}
+
+article.streaming .cooked > .progress-dot:only-child::after {
+  animation: flashing 1.5s infinite;
+}

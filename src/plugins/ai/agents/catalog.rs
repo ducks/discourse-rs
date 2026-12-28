@@ -15,7 +15,7 @@ use serde_json::{Map, Value, json};
 
 use crate::AppError;
 use crate::i18n::I18n;
-use crate::site_settings::{Definitions, SiteSettings};
+use crate::site_settings::SiteSettings;
 
 /// A tool class's recorded metadata.
 #[derive(Debug, Deserialize)]
@@ -205,14 +205,14 @@ pub fn builtin_tool_by_name(name: &str) -> Option<&'static ToolDef> {
 /// registered features' agents (whatever their plugin's state), then the
 /// standalone ones of enabled plugins; a built-in class registered again
 /// is not external.
-pub fn external_tools(defs: &Definitions, settings: &SiteSettings) -> Vec<&'static ToolDef> {
+pub fn external_tools(settings: &SiteSettings) -> Vec<&'static ToolDef> {
     let mut out: Vec<&'static ToolDef> = Vec::new();
     for tool in &RECORDED.external {
         if tool.via.as_deref() == Some("standalone")
             && !tool
                 .plugin
                 .as_deref()
-                .is_some_and(|p| defs.plugin_enabled(p, settings))
+                .is_some_and(|p| settings.plugin_enabled(p))
         {
             continue;
         }
@@ -228,14 +228,8 @@ pub fn external_tools(defs: &Definitions, settings: &SiteSettings) -> Vec<&'stat
 }
 
 /// `Agent.external_tool_by_name(name)`
-pub fn external_tool_by_name(
-    defs: &Definitions,
-    settings: &SiteSettings,
-    name: &str,
-) -> Option<&'static ToolDef> {
-    external_tools(defs, settings)
-        .into_iter()
-        .find(|t| t.id == name)
+pub fn external_tool_by_name(settings: &SiteSettings, name: &str) -> Option<&'static ToolDef> {
+    external_tools(settings).into_iter().find(|t| t.id == name)
 }
 
 /// The built-in tools every site has, in `all_available_tools`' order.
@@ -352,7 +346,6 @@ pub async fn custom_image_tools_exist(conn: &mut sqlx::PgConnection) -> Result<b
 /// registered plugins' after the built-in ones. Assign and MarkAsSolved
 /// come with their plugins' code, which the bundle always loads.
 pub fn all_available_tools(
-    defs: &Definitions,
     settings: &SiteSettings,
     custom_image_tools: bool,
 ) -> Result<Vec<&'static ToolDef>, AppError> {
@@ -389,7 +382,7 @@ pub fn all_available_tools(
             tools.push(tool);
         }
     }
-    for tool in external_tools(defs, settings) {
+    for tool in external_tools(settings) {
         if !tools.iter().any(|t| t.class == tool.class) {
             tools.push(tool);
         }
@@ -400,11 +393,10 @@ pub fn all_available_tools(
 /// `AiTool.reserved_tool_names`: every available or optional built-in
 /// tool's function name, downcased, and the native tools' ids.
 pub fn reserved_tool_names(
-    defs: &Definitions,
     settings: &SiteSettings,
     custom_image_tools: bool,
 ) -> Result<Vec<String>, AppError> {
-    let mut tools = all_available_tools(defs, settings, custom_image_tools)?;
+    let mut tools = all_available_tools(settings, custom_image_tools)?;
     for id in [
         "ViewImage",
         "SpawnAgent",

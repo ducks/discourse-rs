@@ -1444,6 +1444,14 @@ impl Mover<'_, '_> {
         .await?;
         // ... and to discourse-narrative-bot.
         crate::plugins::narrative_bot::post_created(&mut *conn, s, new_id, false).await?;
+        // ... and to discourse-ai.
+        Box::pin(crate::plugins::ai::ai_bot::schedule::post_created(
+            &mut *conn,
+            ctx,
+            new_id,
+            &Default::default(),
+        ))
+        .await?;
         crate::badge_granter::queue(
             &mut *conn,
             s,

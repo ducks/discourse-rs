@@ -17,6 +17,7 @@ use sqlx::PgConnection;
 
 use crate::guardian::Guardian;
 use crate::params;
+use crate::plugins::ai::ai_bot::playground::historical_bot_user_ids;
 use crate::session::current::{AuthGuardian, SessionUser};
 use crate::site_settings::SiteSettings;
 use crate::{AppError, AppState};
@@ -192,7 +193,19 @@ impl Mentions<'_> {
             None
         };
         // Others than staff learn only that the topic is out of reach.
-        Ok(reason.filter(|r| self.guardian.is_staff() || *r == "private" || *r == "category"))
+        let reason =
+            reason.filter(|r| self.guardian.is_staff() || *r == "private" || *r == "category");
+        // discourse-ai's composer_mention_user_reason: its bots answer where
+        // they can't see.
+        if reason.is_some()
+            && crate::plugins::ai::enabled(self.settings)?
+            && historical_bot_user_ids(&mut *self.conn, None)
+                .await?
+                .contains(&user_id)
+        {
+            return Ok(None);
+        }
+        Ok(reason)
     }
 
     /// `group_reason(group)`

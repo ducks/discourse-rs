@@ -206,6 +206,12 @@ impl PmQuery<'_> {
                 }
             }
         }
+        // apply_personal_inbox_modifier: discourse-ai's bot conversations.
+        if matches!(list, PmList::Inbox | PmList::New | PmList::Unread)
+            && let Some(sql) = crate::plugins::ai::ai_bot::keys::not_bot_pm_sql(self.settings)?
+        {
+            wheres.push(sql);
+        }
         self.fetch(&joins, &wheres, per_page).await
     }
 

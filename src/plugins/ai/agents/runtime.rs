@@ -28,7 +28,7 @@ use crate::plugins::ai::completions::tool_definition::ToolDefinition;
 use crate::plugins::ai::completions::upload_encoder::supported_image;
 use crate::plugins::ai::llm_model::LlmModel;
 use crate::pretty_text::helpers::sha1_from_short_url;
-use crate::site_settings::{Definitions, SiteSettings};
+use crate::site_settings::SiteSettings;
 use crate::topics::guardian::PostCtx;
 use crate::{AppError, Unsupported};
 
@@ -152,7 +152,6 @@ impl Agent {
     /// off, are left out.
     pub async fn load(
         cx: &Cx<'_>,
-        defs: &Definitions,
         conn: &mut PgConnection,
         row: AiAgent,
     ) -> Result<Agent, AppError> {
@@ -192,7 +191,7 @@ impl Agent {
                 .unwrap_or_default(),
             row,
         };
-        agent.read_row_tools(cx, defs, conn).await?;
+        agent.read_row_tools(cx, conn).await?;
         if let Some(system) = system_agent(agent.row.id) {
             if system.id == ADMIN_ASSISTANT {
                 return Err(Unsupported("the admin assistant (ROADMAP 202b6)").into());
@@ -208,7 +207,6 @@ impl Agent {
     async fn read_row_tools(
         &mut self,
         cx: &Cx<'_>,
-        defs: &Definitions,
         conn: &mut PgConnection,
     ) -> Result<(), AppError> {
         let elements = self.row.tools.as_array().cloned().unwrap_or_default();
@@ -236,7 +234,7 @@ impl Agent {
                     .map(|t| RuntimeTool::Custom(Box::new(t)))
             } else {
                 let found = catalog::builtin_tool_by_name(name)
-                    .or_else(|| catalog::external_tool_by_name(defs, cx.settings, name));
+                    .or_else(|| catalog::external_tool_by_name(cx.settings, name));
                 if let (Some(tool), Some(options)) = (found, options) {
                     self.options.push((tool.class.clone(), options));
                 }
@@ -309,14 +307,13 @@ impl Agent {
     async fn available_tools(
         &self,
         cx: &Cx<'_>,
-        defs: &Definitions,
         conn: &mut PgConnection,
     ) -> Result<Vec<RuntimeTool>, AppError> {
         if self.row.id == SHORT_SUMMARIZER {
             return Ok(self.tools.clone());
         }
         let images = catalog::custom_image_tools_exist(&mut *conn).await?;
-        let site = catalog::all_available_tools(defs, cx.settings, images)?;
+        let site = catalog::all_available_tools(cx.settings, images)?;
         let mut tools: Vec<RuntimeTool> = site
             .into_iter()
             .map(RuntimeTool::Recorded)
@@ -354,7 +351,6 @@ impl Agent {
     async fn runtime_tools(
         &self,
         cx: &Cx<'_>,
-        defs: &Definitions,
         conn: &mut PgConnection,
         context: &BotContext,
         delegated_vision: bool,
@@ -362,7 +358,7 @@ impl Agent {
         let mut availability = Availability::new(&mut *conn, cx.settings, context).await?;
         let mut tools: Vec<RuntimeTool> = Vec::new();
         let mut names = HashSet::new();
-        for tool in self.available_tools(cx, defs, &mut *conn).await? {
+        for tool in self.available_tools(cx, &mut *conn).await? {
             if let RuntimeTool::Recorded(def) = &tool
                 && !availability.check(&mut *conn, def).await?
             {
@@ -386,7 +382,6 @@ impl Agent {
     pub async fn craft_prompt(
         &self,
         cx: &Cx<'_>,
-        defs: &Definitions,
         conn: &mut PgConnection,
         context: &mut BotContext,
         model: Option<&LlmModel>,
@@ -399,7 +394,7 @@ impl Agent {
                 None => false,
             };
         let all = self
-            .runtime_tools(cx, defs, &mut *conn, context, delegated)
+            .runtime_tools(cx, &mut *conn, context, delegated)
             .await?;
         let hidden: Vec<String> = self
             .force_tool_use

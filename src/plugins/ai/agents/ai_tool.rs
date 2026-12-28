@@ -14,7 +14,7 @@ use super::catalog;
 use super::errors::{Errors, Numericality};
 use crate::i18n::I18n;
 use crate::plugins::ai::llm_model::{cast_integer, cast_string, permitted_scalar, value_to_s};
-use crate::site_settings::{Definitions, SiteSettings};
+use crate::site_settings::SiteSettings;
 use crate::url::Urls;
 use crate::{AppError, Unsupported};
 
@@ -544,7 +544,6 @@ fn validate_secret_contracts(e: &mut Errors<'_>, i18n: &I18n, contracts: &Value)
 /// The message when it is.
 pub async fn validate_editor_tool_name(
     conn: &mut PgConnection,
-    defs: &Definitions,
     settings: &SiteSettings,
     i18n: &I18n,
     tool: &AiTool,
@@ -570,7 +569,7 @@ pub async fn validate_editor_tool_name(
         .await?;
     let image_tools = catalog::custom_image_tools_exist(conn).await?;
     let mut e = Errors::new(i18n, "ai_tool");
-    if catalog::reserved_tool_names(defs, settings, image_tools)?.contains(&normalized) {
+    if catalog::reserved_tool_names(settings, image_tools)?.contains(&normalized) {
         e.add("tool_name", "reserved", &[]);
     } else {
         let taken: bool = sqlx::query_scalar(

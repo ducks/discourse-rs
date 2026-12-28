@@ -415,7 +415,7 @@ struct MetaPost {
 }
 
 /// ActiveSupport's `String#truncate(length, separator: /\s/)`.
-fn truncate_at_space(s: &str, length: usize) -> String {
+pub(crate) fn truncate_at_space(s: &str, length: usize) -> String {
     let chars: Vec<char> = s.chars().collect();
     if chars.len() <= length {
         return s.to_string();

@@ -23,7 +23,7 @@ use crate::url::Urls;
 use crate::{AppError, AppState, Unsupported};
 
 /// `create_params` that this slice does not write: refused, not ignored.
-const UNPORTED_CREATE_PARAMS: [&str; 15] = [
+const UNPORTED_CREATE_PARAMS: [&str; 13] = [
     "target_usernames",
     "shared_draft",
     "is_warning",
@@ -34,8 +34,6 @@ const UNPORTED_CREATE_PARAMS: [&str; 15] = [
     "auto_track",
     "visible",
     "locale",
-    "topic_custom_fields",
-    "meta_data",
     "nested_post",
     "skip_validations",
     "featured_link",
@@ -50,6 +48,56 @@ fn form_pairs(map: &Map<String, Value>) -> Vec<(String, String)> {
     map.iter()
         .filter_map(|(k, v)| params::scalar(v).map(|v| (k.clone(), v)))
         .collect()
+}
+
+/// `editable_topic_custom_fields` of `meta_data`, then of
+/// `topic_custom_fields`: the fields plugins let anyone set, or the message
+/// refusing the rest.
+fn editable_topic_custom_fields(
+    settings: &SiteSettings,
+    p: &Map<String, Value>,
+) -> Result<Result<Vec<(String, String)>, String>, AppError> {
+    use crate::plugins::ai::ai_bot::{TOPIC_AI_LLM_MODEL_ID_FIELD, topic_agent_validator};
+    let editable: &[&str] = if crate::plugins::ai::enabled(settings)? {
+        &topic_agent_validator::EDITABLE_FIELDS
+    } else {
+        &[]
+    };
+    let mut out: Vec<(String, String)> = Vec::new();
+    for key in ["meta_data", "topic_custom_fields"] {
+        let fields = match p.get(key) {
+            None | Some(Value::Null) => continue,
+            Some(Value::String(s)) if crate::ruby::is_blank(s) => continue,
+            Some(Value::Object(fields)) => fields,
+            Some(_) => return Err(Unsupported("topic custom fields that aren't a hash").into()),
+        };
+        let refused: Vec<&str> = fields
+            .keys()
+            .map(String::as_str)
+            .filter(|k| !editable.contains(k))
+            .collect();
+        if !refused.is_empty() {
+            return Ok(Err(format!(
+                "The following keys in :{key} are not permitted: {}",
+                refused.join(", ")
+            )));
+        }
+        for (name, value) in fields {
+            if let Some(value) = params::scalar(value) {
+                out.retain(|(n, _)| n != name);
+                out.push((name.clone(), value));
+            }
+        }
+    }
+    // An integer field is kept as one; the validator refuses the rest.
+    for (name, value) in &mut out {
+        if name == TOPIC_AI_LLM_MODEL_ID_FIELD
+            && crate::plugins::ai::ai_bot::conversation_route::parse_id(value).is_some()
+        {
+            *value = crate::ruby::to_i(value).to_string();
+        }
+    }
+    Ok(Ok(out))
 }
 
 /// POST /posts(.json)
@@ -126,7 +174,12 @@ pub async fn create(
         }
         Some(_) => return Err(Unsupported("archetypes other than private messages").into()),
     };
+    let topic_custom_fields = match editable_topic_custom_fields(&settings, &p)? {
+        Ok(fields) => fields,
+        Err(refused) => return Ok(super::search::invalid_parameters(&state, &refused)),
+    };
     let args = NewPost {
+        topic_custom_fields,
         raw: params::string(&p, "raw").unwrap_or_default(),
         topic_id: integer("topic_id").map(|v| v as i32),
         title: params::string(&p, "title"),
@@ -160,6 +213,11 @@ pub async fn create(
         whisper,
         no_bump,
         visible,
+        // discourse-ai's permitted post create params.
+        ai_requested: crate::plugins::ai::ai_bot::schedule::Requested {
+            agent_id: params::string(&p, "ai_agent_id"),
+            llm_model_id: params::string(&p, "ai_llm_model_id"),
+        },
         // discourse-post-voting's NewPostManager handler, on its permitted
         // create_as_post_voting param.
         subtype: if crate::plugins::post_voting::enabled(&settings)? {

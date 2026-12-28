@@ -276,6 +276,8 @@ def reset_plugin_caches
   Category.reset_voting_cache if Category.respond_to?(:reset_voting_cache)
   # discourse-solved's in-memory list of categories that take answers.
   DiscourseSolved::AcceptedAnswerCache.reset_accepted_answer_cache if defined?(DiscourseSolved::AcceptedAnswerCache)
+  # discourse-ai's in-memory agents, which setup SQL never bumps.
+  AiAgent.agent_cache.flush! if defined?(AiAgent)
   # WordWatcher's word lists (Discourse.cache, in Redis).
   WordWatcher.clear_cache!
   # PostActionType's flag caches (FlagSettings in process, Redis keys),

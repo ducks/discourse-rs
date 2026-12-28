@@ -114,11 +114,8 @@ async fn craft(
         settings: &settings,
         i18n: &state.i18n,
     };
-    let defs = &state.site_setting_defs;
-    let agent = Agent::load(&cx, defs, &mut conn, row).await?;
-    agent
-        .craft_prompt(&cx, defs, &mut conn, context, model)
-        .await
+    let agent = Agent::load(&cx, &mut conn, row).await?;
+    agent.craft_prompt(&cx, &mut conn, context, model).await
 }
 
 fn shown(prompt: &Prompt) -> Value {
