@@ -931,8 +931,7 @@ pub async fn create_with(
         .fetch_all(&mut *conn)
         .await?;
         // can_send_private_messages?
-        let sender_can =
-            user.id == -1 || guardian.in_setting_groups(s, "personal_message_enabled_groups")?;
+        let sender_can = guardian.can_send_private_messages(s)?;
         // guardian_can_send_private_message_to_target
         let ai_bots = if args.ai_personal_message {
             crate::plugins::ai::ai_bot::keys::personal_message_bots(&mut conn, s, guardian).await?

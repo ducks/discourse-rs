@@ -1,0 +1,600 @@
+{
+  "name": "external_starts_not_everyone",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "headers": {
+        "Api-Key": "key-9601",
+        "Api-Username": "outside_bot"
+      },
+      "params": {
+        "title": "Your parcel is on its way",
+        "raw": "It should be with you by Friday.",
+        "archetype": "private_message",
+        "target_recipients": "user1,user2"
+      }
+    }
+  ],
+  "started_at": "2026-12-29T19:02:40.277643",
+  "transaction_started_at": "2026-12-29T19:02:35.47161",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "id": 53,
+        "name": null,
+        "username": "outside_bot",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/o/7ea924/{size}.png",
+        "created_at": "2026-12-29T19:02:40.490Z",
+        "cooked": "<p>It should be with you by Friday.</p>",
+        "post_number": 1,
+        "post_type": 1,
+        "posts_count": 1,
+        "updated_at": "2026-12-29T19:02:40.490Z",
+        "reply_count": 0,
+        "reply_to_post_number": null,
+        "quote_count": 0,
+        "incoming_link_count": 0,
+        "reads": 0,
+        "readers_count": 0,
+        "score": 0,
+        "yours": true,
+        "topic_id": 45,
+        "topic_slug": "your-parcel-is-on-its-way",
+        "display_username": null,
+        "primary_group_name": null,
+        "flair_name": null,
+        "flair_url": null,
+        "flair_bg_color": null,
+        "flair_color": null,
+        "flair_group_id": null,
+        "badges_granted": [],
+        "version": 1,
+        "can_edit": false,
+        "can_delete": false,
+        "can_recover": false,
+        "can_see_hidden_post": true,
+        "can_wiki": false,
+        "user_title": null,
+        "bookmarked": false,
+        "raw": "It should be with you by Friday.",
+        "actions_summary": [
+          {
+            "id": 3,
+            "can_act": true
+          },
+          {
+            "id": 4,
+            "can_act": true
+          },
+          {
+            "id": 8,
+            "can_act": true
+          },
+          {
+            "id": 10,
+            "can_act": true
+          },
+          {
+            "id": 7,
+            "can_act": true
+          }
+        ],
+        "moderator": false,
+        "admin": false,
+        "staff": false,
+        "user_id": -9205,
+        "draft_sequence": 0,
+        "hidden": false,
+        "trust_level": 1,
+        "deleted_at": null,
+        "user_deleted": false,
+        "edit_reason": null,
+        "can_view_edit_history": true,
+        "wiki": false,
+        "post_url": "/t/your-parcel-is-on-its-way/45/1",
+        "reactions": [],
+        "current_user_reaction": null,
+        "reaction_users_count": 0,
+        "current_user_used_main_reaction": false,
+        "can_accept_answer": false,
+        "can_unaccept_answer": false,
+        "accepted_answer": false,
+        "topic_accepted_answer": null,
+        "can_vote": false
+      }
+    }
+  ],
+  "changes": {
+    "api_keys": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9601,
+            "hidden": false,
+            "user_id": -9205,
+            "key_hash": "0fa721c6949bc33ef554978d816e223b75843824d19127c89a073306735da1b9",
+            "created_at": "2026-12-29T19:02:35.47161",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-12-29T19:02:35.47161",
+            "allowed_ips": null,
+            "description": "the bot",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "key-",
+            "allowed_ips_include_default": true
+          },
+          "after": {
+            "id": 9601,
+            "hidden": false,
+            "user_id": -9205,
+            "key_hash": "0fa721c6949bc33ef554978d816e223b75843824d19127c89a073306735da1b9",
+            "created_at": "2026-12-29T19:02:35.47161",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-12-29T19:02:35.47161",
+            "allowed_ips": null,
+            "description": "the bot",
+            "last_used_at": "2026-12-29T19:02:40.623979",
+            "created_by_id": 1,
+            "truncated_key": "key-",
+            "allowed_ips_include_default": true
+          }
+        }
+      ]
+    },
+    "post_search_data": {
+      "inserted": [
+        {
+          "locale": "en",
+          "post_id": 53,
+          "version": 5,
+          "raw_data": "It should be with you by Friday.",
+          "search_data": "'friday':13 'parcel':2A 'way':6A",
+          "private_message": true
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_stats": {
+      "inserted": [
+        {
+          "id": 52,
+          "post_id": 53,
+          "created_at": "2026-12-29T19:02:40.515655",
+          "updated_at": "2026-12-29T19:02:40.515655",
+          "drafts_saved": 0,
+          "writing_device": "unknown",
+          "composer_version": null,
+          "typing_duration_msecs": 0,
+          "writing_device_user_agent": null,
+          "composer_open_duration_msecs": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_timings": {
+      "inserted": [
+        {
+          "msecs": 5000,
+          "user_id": -9205,
+          "topic_id": 45,
+          "post_number": 1
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "posts": {
+      "inserted": [
+        {
+          "id": 53,
+          "raw": "It should be with you by Friday.",
+          "wiki": false,
+          "reads": 1,
+          "score": null,
+          "cooked": "<p>It should be with you by Friday.</p>",
+          "hidden": false,
+          "locale": null,
+          "user_id": -9205,
+          "version": 1,
+          "baked_at": "2026-12-29T19:02:40.490748",
+          "topic_id": 45,
+          "hidden_at": null,
+          "post_type": 1,
+          "raw_email": null,
+          "via_email": false,
+          "created_at": "2026-12-29T19:02:40.490838",
+          "deleted_at": null,
+          "like_count": 0,
+          "like_score": 0,
+          "self_edits": 0,
+          "sort_order": 1,
+          "spam_count": 0,
+          "updated_at": "2026-12-29T19:02:40.490838",
+          "word_count": 7,
+          "action_code": null,
+          "cook_method": 1,
+          "edit_reason": null,
+          "post_number": 1,
+          "quote_count": 0,
+          "reply_count": 0,
+          "locked_by_id": null,
+          "percent_rank": 1,
+          "reply_quoted": false,
+          "user_deleted": false,
+          "baked_version": 2,
+          "deleted_by_id": null,
+          "illegal_count": 0,
+          "qa_vote_count": 0,
+          "bookmark_count": 0,
+          "last_editor_id": -9205,
+          "public_version": 1,
+          "image_upload_id": null,
+          "last_version_at": "2026-12-29T19:02:40.513053",
+          "off_topic_count": 0,
+          "hidden_reason_id": null,
+          "reply_to_user_id": null,
+          "notify_user_count": 0,
+          "inappropriate_count": 0,
+          "incoming_link_count": 0,
+          "outbound_message_id": null,
+          "reply_to_post_number": null,
+          "notify_moderators_count": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "topic_allowed_users": {
+      "inserted": [
+        {
+          "id": 9,
+          "user_id": 3,
+          "topic_id": 45,
+          "created_at": "2026-12-29T19:02:40.429397",
+          "updated_at": "2026-12-29T19:02:40.429397"
+        },
+        {
+          "id": 10,
+          "user_id": 4,
+          "topic_id": 45,
+          "created_at": "2026-12-29T19:02:40.431684",
+          "updated_at": "2026-12-29T19:02:40.431684"
+        },
+        {
+          "id": 11,
+          "user_id": -9205,
+          "topic_id": 45,
+          "created_at": "2026-12-29T19:02:40.433887",
+          "updated_at": "2026-12-29T19:02:40.433887"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "topic_search_data": {
+      "inserted": [
+        {
+          "locale": "en",
+          "version": 4,
+          "raw_data": "Your parcel is on its way It should be with you by Friday.",
+          "topic_id": 45,
+          "search_data": "'friday':13B 'parcel':2A 'way':6A"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "topic_users": {
+      "inserted": [
+        {
+          "id": 56,
+          "liked": false,
+          "posted": false,
+          "user_id": 3,
+          "topic_id": 45,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-12-29T19:02:40.453276",
+          "first_visited_at": "2026-12-29T19:02:40.453276",
+          "cleared_pinned_at": null,
+          "notification_level": 3,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": null,
+          "notifications_reason_id": 2,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": "2026-12-29T19:02:40.451818"
+        },
+        {
+          "id": 57,
+          "liked": false,
+          "posted": false,
+          "user_id": 4,
+          "topic_id": 45,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-12-29T19:02:40.457647",
+          "first_visited_at": "2026-12-29T19:02:40.457647",
+          "cleared_pinned_at": null,
+          "notification_level": 3,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": null,
+          "notifications_reason_id": 2,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": "2026-12-29T19:02:40.456228"
+        },
+        {
+          "id": 55,
+          "liked": false,
+          "posted": true,
+          "user_id": -9205,
+          "topic_id": 45,
+          "bookmarked": false,
+          "last_posted_at": "2026-12-29T19:02:40.519934",
+          "last_visited_at": "2026-12-29T19:02:40.445095",
+          "first_visited_at": "2026-12-29T19:02:40.445095",
+          "cleared_pinned_at": null,
+          "notification_level": 3,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": 1,
+          "notifications_reason_id": 1,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": "2026-12-29T19:02:40.444003"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "topics": {
+      "inserted": [
+        {
+          "id": 45,
+          "slug": "your-parcel-is-on-its-way",
+          "score": null,
+          "title": "Your parcel is on its way",
+          "views": 0,
+          "closed": false,
+          "locale": null,
+          "excerpt": "It should be with you by Friday.",
+          "subtype": "user_to_user",
+          "user_id": -9205,
+          "visible": true,
+          "archived": false,
+          "archetype": "private_message",
+          "bumped_at": "2026-12-29T19:02:40.490838",
+          "pinned_at": null,
+          "created_at": "2026-12-29T19:02:40.424823",
+          "deleted_at": null,
+          "like_count": 0,
+          "spam_count": 0,
+          "updated_at": "2026-12-29T19:02:40.525956",
+          "word_count": 7,
+          "category_id": null,
+          "external_id": null,
+          "fancy_title": "Your parcel is on its way",
+          "has_summary": false,
+          "posts_count": 1,
+          "reply_count": 0,
+          "percent_rank": 1,
+          "pinned_until": null,
+          "deleted_by_id": null,
+          "featured_link": null,
+          "bannered_until": null,
+          "last_posted_at": "2026-12-29T19:02:40.490838",
+          "image_upload_id": null,
+          "pinned_globally": false,
+          "reviewable_score": 0,
+          "featured_user1_id": null,
+          "featured_user2_id": null,
+          "featured_user3_id": null,
+          "featured_user4_id": null,
+          "last_post_user_id": -9205,
+          "participant_count": 1,
+          "slow_mode_seconds": 0,
+          "og_image_upload_id": null,
+          "highest_post_number": 1,
+          "incoming_link_count": 0,
+          "visibility_reason_id": null,
+          "moderator_posts_count": 0,
+          "notify_moderators_count": 0,
+          "highest_staff_post_number": 1
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_actions": {
+      "inserted": [
+        {
+          "id": 65,
+          "user_id": -9205,
+          "created_at": "2026-12-29T19:02:40.424823",
+          "updated_at": "2026-12-29T19:02:40.466279",
+          "action_type": 12,
+          "acting_user_id": -9205,
+          "target_post_id": -1,
+          "target_user_id": null,
+          "target_topic_id": 45
+        },
+        {
+          "id": 66,
+          "user_id": 3,
+          "created_at": "2026-12-29T19:02:40.424823",
+          "updated_at": "2026-12-29T19:02:40.473395",
+          "action_type": 13,
+          "acting_user_id": -9205,
+          "target_post_id": -1,
+          "target_user_id": null,
+          "target_topic_id": 45
+        },
+        {
+          "id": 67,
+          "user_id": 4,
+          "created_at": "2026-12-29T19:02:40.424823",
+          "updated_at": "2026-12-29T19:02:40.479846",
+          "action_type": 13,
+          "acting_user_id": -9205,
+          "target_post_id": -1,
+          "target_user_id": null,
+          "target_topic_id": 45
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_stats": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "user_id": -9205,
+            "read_faq": null,
+            "new_since": "2026-12-29T19:02:35.47161",
+            "time_read": 0,
+            "post_count": 0,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 0,
+            "bounce_score": 0,
+            "days_visited": 0,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-12-29T19:02:35.47161",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 0,
+            "first_unread_pm_at": "2026-12-29T19:02:35.47161",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 0,
+            "first_post_created_at": null,
+            "reset_bounce_score_after": null
+          },
+          "after": {
+            "user_id": -9205,
+            "read_faq": null,
+            "new_since": "2026-12-29T19:02:35.47161",
+            "time_read": 0,
+            "post_count": 0,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 0,
+            "bounce_score": 0,
+            "days_visited": 0,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-12-29T19:02:35.47161",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 0,
+            "first_unread_pm_at": "2026-12-29T19:02:35.47161",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 0,
+            "first_post_created_at": "2026-12-29T19:02:40.490838",
+            "reset_bounce_score_after": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    [
+      "bot_input",
+      {
+        "user_id": 3,
+        "topic_id": 45,
+        "input": "topic_notification_level_changed"
+      }
+    ],
+    [
+      "bot_input",
+      {
+        "user_id": 4,
+        "topic_id": 45,
+        "input": "topic_notification_level_changed"
+      }
+    ],
+    [
+      "post_alert",
+      {
+        "post_id": 53,
+        "new_record": true,
+        "options": null
+      }
+    ],
+    [
+      "feature_topic_users",
+      {
+        "topic_id": 45
+      }
+    ],
+    [
+      "process_post",
+      {
+        "bypass_bump": false,
+        "cooking_options": null,
+        "rendering_user_id": null,
+        "new_post": true,
+        "post_id": 53,
+        "skip_pull_hotlinked_images": false
+      }
+    ],
+    [
+      "post_update_topic_tracking_state",
+      {
+        "post_id": 53
+      }
+    ]
+  ],
+  "next_ids": {
+    "post_stats": 52,
+    "posts": 53,
+    "topic_allowed_users": 9,
+    "topic_users": 55,
+    "topics": 45,
+    "user_actions": 65
+  },
+  "settings": {
+    "discourse_ai_enabled": true,
+    "ai_bot_enabled": true,
+    "ai_bot_allowed_groups": "9401",
+    "ai_default_llm_model": "301",
+    "ai_bot_enabled_llms": "301|302"
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9201, 'general_bot', 'general_bot', 'General', 4, false, false, true, true, true, now(), now()), (-9202, 'Helper_bot', 'helper_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9203, 'model_bot', 'model_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9204, 'closed_bot', 'closed_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9205, 'outside_bot', 'outside_bot', NULL, 1, false, false, true, true, true, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) SELECT id, now() FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_options (user_id, timezone) SELECT id, NULL FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_profiles (user_id) SELECT id FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_emails (user_id, email, \"primary\", created_at, updated_at) SELECT id, username_lower || '@example.invalid', TRUE, now(), now() FROM users WHERE id BETWEEN -9205 AND -9201",
+    "UPDATE ai_agents SET enabled = FALSE",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, user_id, created_at, updated_at) VALUES (301, 'Fake', 'fake', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', FALSE, NULL, now(), now()), (302, 'Another fake', 'fake-2', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', TRUE, NULL, now(), now()), (303, 'Old', 'fake-3', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', FALSE, -9203, now(), now())",
+    "UPDATE ai_agents SET user_id = -9201, enabled = TRUE, allow_personal_messages = TRUE, allow_topic_mentions = TRUE, allowed_group_ids = '{10}', tools = '[]' WHERE id = -1",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, allow_topic_mentions, allow_chat_direct_messages, allow_chat_channel_mentions, external_bot, user_id, default_llm_id, force_default_llm) VALUES (401, 'Helper', 'Helps', 'You help.', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, FALSE, -9202, 302, TRUE), (402, 'Closed', 'For staff', 'You help.', '{3}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, FALSE, -9204, 301, FALSE), (403, 'Outside', 'Answers itself', '', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, TRUE, -9205, NULL, FALSE)",
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode, hidden) VALUES (9601, -9205, 1, now(), now(), 'the bot', encode(sha256(convert_to('key-9601', 'UTF8')), 'hex'), 'key-', 0, false)",
+    "UPDATE ai_agents SET title_llm_model_id = 301 WHERE id = 403",
+    "INSERT INTO groups (id, name, created_at, updated_at) VALUES (9401, 'bot_users', now(), now())",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (9401, 3, now(), now())"
+  ],
+  "recorded_from": {
+    "case": "16cae2f5766d6f07d16f53daceaeaf15a6280a14d35ed3485a3c0db13d60fa93",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

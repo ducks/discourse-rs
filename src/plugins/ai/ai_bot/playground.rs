@@ -638,6 +638,7 @@ impl Playground<'_> {
                 speaker: self.speaker,
                 user_id: author,
                 vision: self.agent.row.vision_enabled,
+                expected_title: None,
             };
             titler.title(id).await;
         }

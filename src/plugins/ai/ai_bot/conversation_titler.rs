@@ -38,6 +38,8 @@ pub struct ConversationTitler<'a> {
     /// `user:`, whom the completion is counted against.
     pub user_id: Option<i32>,
     pub vision: bool,
+    /// Leaves a topic alone whose title is no longer this one.
+    pub expected_title: Option<&'a str>,
 }
 
 impl ConversationTitler<'_> {
@@ -72,6 +74,16 @@ impl ConversationTitler<'_> {
         }
         if crate::ruby::is_blank(&title) {
             return Ok(());
+        }
+        if let Some(expected) = self.expected_title {
+            let current: Option<String> =
+                sqlx::query_scalar("SELECT title FROM topics WHERE id = $1")
+                    .bind(source.topic_id)
+                    .fetch_optional(&mut *conn)
+                    .await?;
+            if current.as_deref() != Some(expected) {
+                return Ok(());
+            }
         }
         let longest = settings.get("max_topic_title_length")?.to_i().max(0) as usize;
         let fields = revise_topic::TopicFields {
