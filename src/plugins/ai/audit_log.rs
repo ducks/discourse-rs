@@ -222,3 +222,83 @@ impl AuditLog {
         Ok(())
     }
 }
+
+/// What a request to a model cost in dollars, over `ai_api_audit_logs logs`
+/// and `llm_models`: the log's own estimate, else its tokens at the model's
+/// prices.
+const SPENDING: &str = "(COALESCE(logs.request_tokens, 0) * COALESCE(llm_models.input_cost, 0) \
+     + COALESCE(logs.response_tokens, 0) * COALESCE(llm_models.output_cost, 0) \
+     + COALESCE(logs.cache_read_tokens, 0) * COALESCE(llm_models.cached_input_cost, 0) \
+     + COALESCE(logs.cache_write_tokens, 0) * COALESCE(llm_models.cache_write_cost, 0)) \
+     / 1000000.0";
+
+/// AiApiAuditLogSerializer, for the debug window.
+pub async fn serialize(conn: &mut PgConnection, id: i64) -> Result<Value, AppError> {
+    let mut log: Value = sqlx::query_scalar(
+        "SELECT to_jsonb(log) FROM (SELECT logs.id, logs.provider_id, logs.user_id, \
+            logs.request_tokens, logs.response_tokens, logs.cache_read_tokens, \
+            logs.cache_write_tokens, logs.raw_request_payload, logs.raw_response_payload, \
+            logs.topic_id, logs.post_id, logs.feature_name, logs.llm_id, logs.language_model, \
+            logs.response_status, logs.request_attempts, logs.duration_msecs, \
+            logs.time_to_first_token_msecs, \
+            (SELECT max(o.id) FROM ai_api_audit_logs o \
+              WHERE o.id < logs.id AND o.topic_id = logs.topic_id) AS prev_log_id, \
+            (SELECT min(o.id) FROM ai_api_audit_logs o \
+              WHERE o.id > logs.id AND o.topic_id = logs.topic_id) AS next_log_id \
+          FROM ai_api_audit_logs logs WHERE logs.id = $1) log",
+    )
+    .bind(id)
+    .fetch_one(&mut *conn)
+    .await?;
+    let (created_at, spending): (NaiveDateTime, Option<f64>) = sqlx::query_as(&format!(
+        "SELECT logs.created_at, CASE \
+            WHEN logs.estimated_cost IS NOT NULL THEN round(logs.estimated_cost, 6)::float8 \
+            WHEN llm_models.input_cost IS NOT NULL OR llm_models.output_cost IS NOT NULL \
+              OR llm_models.cached_input_cost IS NOT NULL \
+              OR COALESCE(llm_models.cache_write_cost, 0) <> 0 THEN {SPENDING} END \
+         FROM ai_api_audit_logs logs LEFT JOIN llm_models ON llm_models.id = logs.llm_id \
+         WHERE logs.id = $1"
+    ))
+    .bind(id)
+    .fetch_one(&mut *conn)
+    .await?;
+    let dollars = |v: Option<f64>| {
+        v.map_or(Value::Null, |v| {
+            crate::reports::float_json(crate::reports::round_to(v, 6))
+        })
+    };
+    let decoded = super::audit_log_decoder::decode(log["raw_response_payload"].as_str());
+    log["decoded_response"] = decoded.unwrap_or(Value::Null);
+    log["created_at"] = crate::topic_list::time_json(created_at).into();
+    log["spending"] = dollars(spending);
+
+    // token_and_spending_stats
+    let mut stats: (Value, Value, Value, Value, Value) = Default::default();
+    if let Some(topic_id) = log["topic_id"].as_i64() {
+        let sums: (i64, i64, i64, i64, Option<f64>) = sqlx::query_as(&format!(
+            "SELECT COALESCE(SUM(logs.request_tokens), 0), COALESCE(SUM(logs.response_tokens), 0), \
+                COALESCE(SUM(logs.cache_read_tokens), 0), \
+                COALESCE(SUM(logs.cache_write_tokens), 0), \
+                SUM(COALESCE(logs.estimated_cost, \
+                  CASE WHEN llm_models.id IS NULL THEN NULL ELSE {SPENDING} END)) \
+             FROM ai_api_audit_logs logs LEFT JOIN llm_models ON llm_models.id = logs.llm_id \
+             WHERE logs.topic_id = $1"
+        ))
+        .bind(topic_id as i32)
+        .fetch_one(conn)
+        .await?;
+        stats = (
+            sums.0.into(),
+            sums.1.into(),
+            sums.2.into(),
+            sums.3.into(),
+            dollars(sums.4),
+        );
+    }
+    log["conversation_request_tokens"] = stats.0;
+    log["conversation_response_tokens"] = stats.1;
+    log["conversation_cache_read_tokens"] = stats.2;
+    log["conversation_cache_write_tokens"] = stats.3;
+    log["conversation_spending"] = stats.4;
+    Ok(log)
+}

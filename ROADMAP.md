@@ -4640,17 +4640,27 @@ route table has been made, so this list may be short.
     What its replies show elsewhere comes with what it opens: the header
     icon, the docked composer (and hiding the suggested topics and footer
     for it), the ai-conversations homepage, the debug button and an
-    admin's link from the avatar to the agent with 202b5c, a
-    conversation an external bot starts with 202b5d, the share button
-    with 202b5e, chat's keys and chat_allowed_bot_user_ids with 202b7.
+    admin's link from the avatar to the agent with 202b5c2 and
+    202b5c3, a conversation an external bot starts with 202b5d, the
+    share button with 202b5e, chat's keys and chat_allowed_bot_user_ids with 202b7.
     Known difference: the titler leaves an upload out of the
     conversation it is shown, where Rails writes its id. Measured:
     parity/writes/ai_bot (its cases skip the current user's keys of
     202c to 202f) and tests/browser/ai-bot.spec.js
-202b5c. `feat/ai-conversations-page` M: ConversationsController with
-    stars, the rest of BotController (bot-username, check-access,
-    debug info), and the header icon, docked composer, homepage option
-    and debug button that open them
+202b5c1. `feat/ai-conversations-api` M: the server side of the bot's
+    conversations: ConversationsController (list, create, star) and the
+    rest of BotController (bot-username, check-access, debug info).
+    The conversations page's HTML at the list's path is 202b5c2's.
+    Known difference: the first reply is indexed for search before the
+    conversation gets its title, where Rails indexes it after, so its
+    entry has the placeholder title.
+    Measured: parity/writes/ai_bot (conversations_*)
+202b5c2. `feat/ai-conversations-page` L: the conversations page with its
+    agent and model pickers, its sidebar (starred, by date), the header
+    icon, the homepage option and the anonymous preview
+202b5c3. `feat/ai-docked-composer` L: the docked composer in a bot's
+    conversation, the debug button and its modal, and an admin's link
+    from a bot's avatar to its agent
 202b5d. `feat/ai-bot-api` L: external bots in conversations
     (title_external_bot_conversation, their protocol) and stream_reply
     (ResponseHttpStreamer, StreamReplyCustomToolsSession)
