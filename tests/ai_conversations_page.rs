@@ -225,3 +225,95 @@ async fn the_conversations_can_be_the_homepage() {
     exec(&db, "UPDATE ai_agents SET enabled = false").await;
     assert!(!user.page("/").await.1.contains(index));
 }
+
+#[tokio::test]
+async fn a_conversation_has_the_docked_composer_and_links_the_bot_to_its_agent() {
+    let (db, st) = site().await;
+    let mut user = Client::logged_in(st.clone(), "user1").await;
+    let (status, post) = user
+        .request(
+            "POST",
+            &format!("{PATH}.json"),
+            "raw=What+is+a+good+question+to+ask&target_username=spec_bot&ai_agent_id=9501&ai_llm_model_id=9501",
+        )
+        .await;
+    assert_eq!(status, 200, "{post}");
+    let topic = &post["topic_id"];
+    let path = format!("/t/{}/{topic}", post["topic_slug"].as_str().unwrap());
+    let reply: i32 = sqlx::query_scalar(
+        "INSERT INTO posts (user_id, topic_id, post_number, sort_order, raw, cooked, last_version_at, created_at, updated_at)
+           VALUES (-9501, $1, 2, 2, 'An answer', '<p>An answer</p>', now(), now(), now()) RETURNING id",
+    )
+    .bind(topic.as_i64().unwrap() as i32)
+    .fetch_one(&db.pool)
+    .await
+    .unwrap();
+    exec(
+        &db,
+        &format!("UPDATE topics SET highest_post_number = 2, highest_staff_post_number = 2, posts_count = 2 WHERE id = {topic}"),
+    )
+    .await;
+
+    let (_, html) = user.page(&path).await;
+    assert!(html.contains("An answer"));
+    assert!(html.contains("has-ai-bot-docked-composer"));
+    assert!(html.contains("ai-bot-reply-placeholder-template"));
+    assert!(!html.contains("id=\"topic-footer-buttons\""));
+    assert!(!html.contains("has-external-bot-pm"));
+    let data = html
+        .split("id=\"ai-docked-composer-data\">")
+        .nth(1)
+        .unwrap();
+    let data: serde_json::Value =
+        serde_json::from_str(data.split("</script>").next().unwrap()).unwrap();
+    assert_eq!(&data["topic_id"], topic);
+    assert_eq!(data["agent_id"], 9501);
+    assert_eq!(data["llm_model_id"], 9501);
+    assert_eq!(data["external"], false);
+
+    // What the composer sends, and how it is answered with nested_post.
+    let form = format!(
+        "raw=And+what+is+a+good+answer&topic_id={topic}&ai_agent_id=9501&topic_custom_fields[ai_agent_id]=9501"
+    );
+    let (status, sent) = user
+        .request("POST", "/posts.json", &format!("{form}&nested_post=true"))
+        .await;
+    assert_eq!(status, 200, "{sent}");
+    assert_eq!(sent["action"], "create_post");
+    assert_eq!(sent["success"], true);
+    assert_eq!(sent["post"]["post_number"], 3);
+    let (_, sent) = user
+        .request("POST", "/posts.json", &form.replace("answer", "reply"))
+        .await;
+    assert_eq!(sent["post_number"], 4, "{sent}");
+
+    // Any other message keeps its footer.
+    exec(
+        &db,
+        "DELETE FROM topic_custom_fields WHERE name = 'is_ai_bot_pm'",
+    )
+    .await;
+    let (_, html) = user.page(&path).await;
+    assert!(!html.contains("docked-composer"));
+    assert!(html.contains("id=\"topic-footer-buttons\""));
+
+    // The debug button: for the allowed groups.
+    let debug = "post-action-menu__debug-ai";
+    set_setting(&db.pool, "ai_bot_debugging_allowed_groups", 20, "").await;
+    assert!(!user.page(&path).await.1.contains(debug));
+    set_setting(&db.pool, "ai_bot_debugging_allowed_groups", 20, "10").await;
+    let (_, html) = user.page(&path).await;
+    assert_eq!(html.matches(debug).count(), 1);
+    assert!(html.contains("ai-debug-modal-strings"));
+
+    // An admin's card of the bot, in the message only.
+    let agent = "/admin/plugins/discourse-ai/ai-agents/9501/edit";
+    let card = format!("/user-card/spec_bot?include_post_count_for={topic}");
+    let mut admin = Client::logged_in(st, "admin").await;
+    assert!(admin.page(&card).await.1.contains(agent));
+    let (_, html) = admin.page(&format!("{card}&post_id={reply}")).await;
+    assert!(html.contains(agent));
+    assert!(html.contains("title=\"Edit AI agent\""));
+    assert!(!admin.page("/user-card/spec_bot").await.1.contains(agent));
+    assert!(!user.page(&card).await.1.contains(agent));
+}

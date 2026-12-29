@@ -4668,8 +4668,16 @@ route table has been made, so this list may be short.
     Measured: tests/ai_conversations_page.rs and
     tests/browser/ai-bot.spec.js
 202b5c3. `feat/ai-docked-composer` L: the docked composer in a bot's
-    conversation, the debug button and its modal, and an admin's link
-    from a bot's avatar to its agent
+    conversation (AiBotDockedComposer over core's DockedComposer), in the
+    footer's and the floating composer's place: drafts, uploads, edits,
+    quotes, stop, the waiting row, the scroll button and the on-screen
+    keyboard; the debug button with its modal; an admin's link from a
+    bot's avatar to its agent; and posts#create's nested_post. With the
+    keyboard up a short draft keeps its height, where Ember's styles let
+    it collapse to a line, its two buttons overlapping. Not ported: images made
+    smaller before they are sent (composer_media_optimization_image_*),
+    which no composer here does. Measured: tests/ai_conversations_page.rs
+    and tests/browser/ai-bot.spec.js
 202b5d. `feat/ai-bot-api` L: external bots in conversations
     (title_external_bot_conversation, their protocol) and stream_reply
     (ResponseHttpStreamer, StreamReplyCustomToolsSession)

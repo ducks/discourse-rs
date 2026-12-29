@@ -24,6 +24,8 @@ pub struct Viewer {
     /// The topic the card was opened on (`viewingTopic`), whose post
     /// count `include_post_count_for` asked for.
     pub topic_id: Option<i32>,
+    /// The agent an admin's link from a bot's avatar edits.
+    pub agent: Option<i64>,
 }
 
 /// The site settings the card reads.
@@ -279,9 +281,16 @@ pub fn render(
         } else {
             String::new()
         };
-        out.push_str(&format!(
-            "<a class=\"card-huge-avatar\" href=\"{href}\" tabindex=\"-1\">{huge}{pencil}</a>"
-        ));
+        if let Some(agent) = viewer.agent {
+            let label = escape(&t(cx, "discourse_ai.ai_agent.edit_agent"));
+            out.push_str(&format!(
+                "<a aria-label=\"{label}\" class=\"card-huge-avatar\" href=\"{base}/admin/plugins/discourse-ai/ai-agents/{agent}/edit\" title=\"{label}\">{huge}{pencil}</a>"
+            ));
+        } else {
+            out.push_str(&format!(
+                "<a class=\"card-huge-avatar\" href=\"{href}\" tabindex=\"-1\">{huge}{pencil}</a>"
+            ));
+        }
     }
     if u["flair_group_id"].is_number()
         && let Some(flair) = flair(u)

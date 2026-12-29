@@ -188,6 +188,11 @@
     var topic = state.kind === "user" && topicId();
     if (topic) {
       url += "?include_post_count_for=" + encodeURIComponent(topic);
+      // The post it was opened from, for a bot's link to its agent.
+      var post = state.target.closest("article[data-post-id]");
+      if (post) {
+        url += "&post_id=" + encodeURIComponent(post.dataset.postId);
+      }
     }
     fetch(url, { credentials: "same-origin", headers: { "X-Requested-With": "XMLHttpRequest" } })
       .then(function (response) {

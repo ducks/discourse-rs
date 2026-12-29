@@ -1354,7 +1354,10 @@ async fn render_post(
         },
         plugin_menu,
         ai_agents: crate::plugins::ai::ai_bot::view::ViewerAgents::load(
-            &mut conn, settings, guardian,
+            &mut conn,
+            settings,
+            guardian,
+            topic_ctx.archetype == "private_message",
         )
         .await?,
         assign: crate::plugins::assign::view::topic_assign_for(
@@ -1788,9 +1791,13 @@ pub async fn gap(
     topic.menus = crate::post_view::StaffMenus::load(&guardian, &settings, json)?;
     topic.bookmark_viewer =
         crate::post_view::BookmarkViewer::load(&mut conn, guardian.user_id()).await?;
-    topic.ai_agents =
-        crate::plugins::ai::ai_bot::view::ViewerAgents::load(&mut conn, &settings, &guardian)
-            .await?;
+    topic.ai_agents = crate::plugins::ai::ai_bot::view::ViewerAgents::load(
+        &mut conn,
+        &settings,
+        &guardian,
+        json["archetype"] == "private_message",
+    )
+    .await?;
     topic.plugin_menu = crate::plugin_api::post_menu_buttons(
         &mut crate::plugin_api::Ctx {
             conn: &mut conn,

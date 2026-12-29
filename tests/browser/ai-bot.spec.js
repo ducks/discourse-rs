@@ -10,6 +10,9 @@
 // conversation, the panel lists the conversations by date and stars them,
 // the pickers remember the agent and the model, and a visitor's draft waits
 // for them to log in.
+// Last the docked composer in a conversation (static/js/
+// ai-docked-composer.js) and the debug modal (static/js/ai-debug-modal.js),
+// after spec/system/ai_bot/docked_composer_spec.rb.
 const { test, expect, login, api, sql, label, member } = require("./helpers");
 
 const BOT = -9501;
@@ -17,7 +20,7 @@ const AGENT = 9501;
 const MODEL = 9501;
 const PAGE = "/discourse-ai/ai-bot/conversations";
 const NAMES =
-  "'discourse_ai_enabled', 'ai_bot_enabled', 'ai_bot_allowed_groups', 'ai_bot_enabled_llms', 'ai_bot_add_to_header', 'ai_default_llm_model'";
+  "'discourse_ai_enabled', 'ai_bot_enabled', 'ai_bot_allowed_groups', 'ai_bot_enabled_llms', 'ai_bot_add_to_header', 'ai_bot_debugging_allowed_groups', 'ai_default_llm_model'";
 
 function bot(id, username, agent, name) {
   return `
@@ -50,6 +53,7 @@ test.beforeAll(() => {
       ('ai_bot_allowed_groups', 20, '4|10', now(), now()),
       ('ai_bot_enabled_llms', 8, '${MODEL}|${MODEL + 1}', now(), now()),
       ('ai_bot_add_to_header', 5, 't', now(), now()),
+      ('ai_bot_debugging_allowed_groups', 20, '1', now(), now()),
       ('ai_default_llm_model', 7, '${MODEL}', now(), now())
     ON CONFLICT (name) DO UPDATE SET value = EXCLUDED.value;
   `);
@@ -355,4 +359,279 @@ test("a visitor's draft waits for them to log in", async ({ page, context }) => 
   await expect(input(page)).toHaveValue("What I wanted to know");
   await page.reload();
   await expect(input(page)).toHaveValue("");
+});
+
+const composer = (page) => page.locator(".ai-bot-docked-composer");
+const editor = (page) => composer(page).locator("textarea.d-editor-input");
+const submit = (page) => composer(page).locator(".docked-composer__submit-btn");
+const toggle = (page) => composer(page).locator(".ai-bot-docked-composer__toolbar-toggle");
+
+async function converse(page, context, user = member()) {
+  await login(context, user.name);
+  const post = await start(context, label("Something to talk about"));
+  const path = await settled(`/t/${post.topic_slug}/${post.topic_id}`);
+  await page.goto(path);
+  await expect(composer(page)).toBeVisible();
+  return post;
+}
+
+// The visual viewport as the on-screen keyboard leaves it.
+function keyboard(page, sizes) {
+  return page.evaluate((values) => {
+    for (const name of ["height", "width", "offsetTop", "offsetLeft", "scale"]) {
+      if (values && name in values) {
+        Object.defineProperty(visualViewport, name, { configurable: true, value: values[name] });
+      } else {
+        delete visualViewport[name];
+      }
+    }
+    visualViewport.dispatchEvent(new Event("resize"));
+  }, sizes);
+}
+
+test("the docked composer stands in for the footer, and Enter sends", async ({ page, context }) => {
+  await converse(page, context);
+  await expect(page.locator("#topic-footer-buttons")).toHaveCount(0);
+  await expect(page.locator(".more-topics__container")).toHaveCount(0);
+  await expect(page.locator("#reply-control")).toBeHidden();
+  await expect(submit(page)).toBeDisabled();
+
+  await expect(composer(page)).toHaveClass(/docked-composer--toolbar-hidden/);
+  await toggle(page).click();
+  await expect(composer(page)).not.toHaveClass(/docked-composer--toolbar-hidden/);
+  await expect(toggle(page)).toHaveAttribute("title", "Hide formatting toolbar");
+  await editor(page).fill("strong");
+  await editor(page).selectText();
+  await composer(page).locator(".toolbar__button.bold").click();
+  await expect(editor(page)).toHaveValue("**strong**");
+
+  const raw = label("And from the docked composer");
+  await editor(page).fill(raw);
+  const sent = page.waitForRequest((r) => r.method() === "POST" && r.url().endsWith("/posts.json"));
+  await editor(page).press("Enter");
+  const form = new URLSearchParams((await sent).postData());
+  expect(form.get("ai_agent_id")).toBe(String(AGENT));
+  expect(form.get("topic_custom_fields[ai_llm_model_id]")).toBe(String(MODEL));
+  await expect(answer(page, 3).locator(".cooked")).toHaveText(raw);
+  await expect(editor(page)).toHaveValue("");
+  await expect(answer(page, 4).locator(".cooked h1")).toBeVisible();
+  await expect(page.locator(".ai-bot-reply-placeholder")).toHaveCount(0);
+});
+
+test("a draft is kept, and cleared once sent", async ({ page, context }) => {
+  await converse(page, context);
+  const raw = label("Half a thought");
+  await editor(page).fill(raw);
+  await page.reload();
+  await expect(editor(page)).toHaveValue(raw);
+  await editor(page).press("Shift+Enter");
+  await expect(editor(page)).toHaveValue(`${raw}\n`);
+  await submit(page).click();
+  await expect(answer(page, 3).locator(".cooked")).toHaveText(raw);
+  await expect(editor(page)).toHaveValue("");
+  await page.reload();
+  await expect(composer(page)).toBeVisible();
+  await expect(editor(page)).toHaveValue("");
+});
+
+test("Enter is a new line where the member sends with a modifier", async ({ page, context }) => {
+  const user = member();
+  sql("UPDATE user_options SET send_shortcut = 1 WHERE user_id = (SELECT id FROM users WHERE username = :'p1')", user.name);
+  await converse(page, context, user);
+  const raw = label("With a modifier");
+  await editor(page).fill(raw);
+  await editor(page).press("Enter");
+  await expect(editor(page)).toHaveValue(`${raw}\n`);
+  await editor(page).press("Control+Enter");
+  await expect(answer(page, 3).locator(".cooked")).toHaveText(raw);
+});
+
+test("the rich editor sends too, but for Enter in a list", async ({ page, context }) => {
+  const user = member();
+  sql("UPDATE user_options SET composition_mode = 1 WHERE user_id = (SELECT id FROM users WHERE username = :'p1')", user.name);
+  await converse(page, context, user);
+  const rich = composer(page).locator(".ProseMirror.d-editor-input");
+  await rich.click();
+  await page.keyboard.type("- one");
+  await page.keyboard.press("Enter");
+  await page.keyboard.type("two");
+  await expect(rich.locator("li")).toHaveCount(2);
+  await rich.selectText();
+  await page.keyboard.press("Backspace");
+  await page.keyboard.press("Backspace");
+  const raw = label("Richly put");
+  await page.keyboard.type(raw);
+  await expect(rich.locator("li")).toHaveCount(0);
+  await page.keyboard.press("Enter");
+  await expect(answer(page, 3).locator(".cooked")).toHaveText(raw);
+  await expect(rich).toHaveText("");
+});
+
+test("a post is edited in the docked composer", async ({ page, context }) => {
+  await converse(page, context);
+  const menu = answer(page, 1).locator("nav.post-controls");
+  const more = menu.locator(".post-action-menu__show-more");
+  if (await more.count()) {
+    await more.click();
+  }
+  await menu.locator(".post-action-menu__edit").click();
+  const editing = composer(page).locator(".ai-bot-docked-composer__editing");
+  await expect(editing).toBeVisible();
+  await expect(editor(page)).toHaveValue(/Something to talk about/);
+  await editing.locator("button").click();
+  await expect(editing).toHaveCount(0);
+  await expect(editor(page)).toHaveValue("");
+
+  await menu.locator(".post-action-menu__edit").click();
+  await expect(editor(page)).toHaveValue(/Something to talk about/);
+  const raw = label("Something else instead");
+  await editor(page).fill(raw);
+  await submit(page).click();
+  await expect(editing).toHaveCount(0);
+  await expect(answer(page, 1).locator(".cooked")).toHaveText(raw);
+});
+
+test("a quote goes into the docked composer", async ({ page, context }) => {
+  await converse(page, context);
+  await answer(page, 2).locator(".cooked li em").first().selectText();
+  await page.locator(".quote-button .insert-quote").click();
+  await expect(editor(page)).toHaveValue(/^\[quote="spec_bot, post:2, [^"]*"\]\n.*Italic Text.*\n\[\/quote\]/);
+  await expect(editor(page)).toBeFocused();
+});
+
+test("a file goes with the reply", async ({ page, context }) => {
+  await converse(page, context);
+  await page.locator("#ai-bot-docked-file-uploader").setInputFiles({
+    name: "dot.gif",
+    mimeType: "image/gif",
+    buffer: Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64"),
+  });
+  const upload = composer(page).locator(".docked-composer__upload:not(.docked-composer__upload--in-progress)");
+  await expect(upload).toContainText("dot.gif");
+  await editor(page).fill(label("What is on this one"));
+  await submit(page).click();
+  await expect(answer(page, 3).locator(".cooked img")).toBeVisible();
+  await expect(upload).toHaveCount(0);
+});
+
+test("what is under way turns send into stop, and is pointed to from above", async ({ page, context }) => {
+  await converse(page, context);
+  const reply = answer(page);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const indicator = composer(page).locator(".ai-bot-scroll-indicator");
+  await expect(indicator).toHaveAttribute("aria-label", "Scroll to bottom");
+
+  await reply.evaluate((el) => {
+    const event = { type: "ai-bot", data: JSON.stringify({ post_id: Number(el.dataset.postId), cooked: el.querySelector(".cooked").innerHTML }) };
+    document.body.dispatchEvent(
+      new CustomEvent("htmx:sseBeforeMessage", { bubbles: true, cancelable: true, detail: event }),
+    );
+  });
+  await expect(indicator).toHaveClass(/ai-bot-scroll-indicator--streaming/);
+  await expect(submit(page)).toHaveAttribute("title", "Stop reply");
+  await indicator.click();
+  await expect(indicator).toHaveCount(0);
+  await expect(composer(page)).toHaveClass(/docked-composer--at-bottom/);
+
+  const stopped = page.waitForResponse((r) => r.url().includes("/stop-streaming"));
+  await submit(page).click();
+  expect((await stopped).status()).toBe(200);
+  await expect(submit(page)).toHaveAttribute("title", /^(?!Stop)/);
+  await expect(reply).not.toHaveClass(/(^| )streaming( |$)/);
+});
+
+test("the docked composer stays in its conversation", async ({ page, context }) => {
+  await converse(page, context);
+  await expect(page.locator("body")).toHaveClass(/has-ai-bot-docked-composer/);
+  await page.locator(".d-header a[href='/']").first().click();
+  await expect(composer(page)).toHaveCount(0);
+  await expect(page.locator("body")).not.toHaveClass(/has-ai-bot-docked-composer/);
+  await page.locator("#create-topic").click();
+  await expect(page.locator("#reply-control")).toBeVisible();
+});
+
+test.describe("on a phone", () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    userAgent:
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  });
+
+  test("Enter is a new line, and the button sends", async ({ page, context }) => {
+    await converse(page, context);
+    const raw = label("First line");
+    await editor(page).fill(raw);
+    await editor(page).press("Enter");
+    await page.keyboard.type("Second line");
+    await expect(editor(page)).toHaveValue(`${raw}\nSecond line`);
+    await submit(page).click();
+    await expect(answer(page, 3).locator(".cooked")).toContainText("Second line");
+  });
+
+  test("the draft stays above the keyboard, and the posts scroll behind it", async ({ page, context }) => {
+    // No live stream: nothing takes the waiting row's place.
+    await page.route("**/live?*", (route) => route.abort());
+    await converse(page, context);
+    const box = () => composer(page).evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return { top: rect.top, bottom: Math.round(rect.bottom), position: getComputedStyle(el).position };
+    });
+    await editor(page).fill("A long draft ".repeat(200));
+    await keyboard(page, { height: 425 });
+    await expect.poll(async () => (await box()).position).toBe("fixed");
+    await expect.poll(async () => (await box()).bottom).toBe(425);
+    expect((await box()).top).toBeGreaterThanOrEqual(0);
+    const stream = page.locator(".post-stream.ai-bot-keyboard-scroll__posts");
+    await expect(stream).toBeVisible();
+
+    await editor(page).fill(label("Waiting for a reply"));
+    const [plus, send] = await Promise.all([toggle(page).boundingBox(), submit(page).boundingBox()]);
+    expect(plus.y + plus.height).toBeLessThanOrEqual(send.y);
+    await submit(page).click();
+    const waiting = page.locator(".ai-bot-reply-placeholder__username");
+    await expect(stream.locator(".ai-bot-reply-placeholder__username")).toBeInViewport();
+    await keyboard(page, null);
+    await expect(stream).toHaveCount(0);
+    await expect(page.locator(".post-stream .ai-bot-reply-placeholder")).toHaveCount(0);
+    await expect(waiting).toHaveCount(1);
+    await expect.poll(async () => (await box()).position).toBe("sticky");
+  });
+});
+
+test("staff see what the model was asked and answered", async ({ page, context }) => {
+  const post = await converse(page, context);
+  await expect(page.locator(".post-action-menu__debug-ai")).toHaveCount(0);
+
+  // The fake model leaves no log.
+  sql(
+    `INSERT INTO ai_api_audit_logs (provider_id, user_id, topic_id, post_id, request_tokens, response_tokens,
+        cache_read_tokens, duration_msecs, time_to_first_token_msecs, raw_request_payload, raw_response_payload, created_at, updated_at)
+      SELECT 1, p.user_id, p.topic_id, p.id, 100 + n, 20, 7, 2500, 400, '{"asked":' || n || '}',
+        '{"choices":[{"message":{"role":"assistant","content":"Said ' || n || '"}}]}', now() + n * interval '1 second', now()
+      FROM posts p, generate_series(1, 2) n WHERE p.topic_id = :'p1'::int AND p.post_number = 2 ORDER BY n`,
+    String(post.topic_id),
+  );
+  await context.clearCookies();
+  await login(context, "admin");
+  await page.goto(`/t/${post.topic_slug}/${post.topic_id}`);
+  const menu = answer(page).locator("nav.post-controls");
+  const more = menu.locator(".post-action-menu__show-more");
+  if (await more.count()) {
+    await more.click();
+  }
+  await menu.locator(".post-action-menu__debug-ai").click();
+  const modal = page.locator(".ai-debug-modal");
+  await expect(modal.locator(".ai-debug-modal__stats")).toContainText("This turn: 102 in → 20 out (cache 7 read)");
+  await expect(modal.locator(".ai-debug-modal__duration")).toHaveText("Duration: 2.5 secs (first token: 0.4 secs)");
+  await expect(modal.locator(".ai-payload-viewer__content")).toHaveText('{\n  "asked": 2\n}');
+  await expect(modal.locator(".ai-debug-modal__nav a.active")).toHaveText("Request");
+  await modal.locator(".ai-debug-modal__nav a", { hasText: "Response" }).click();
+  await expect(modal.locator(".ai-debug-modal__nav a.active")).toHaveText("Response");
+  await expect(modal.locator(".ai-debug-modal__preview")).toContainText("Said 2");
+  await expect(modal.locator(".ai-debug-modal__copy")).toContainText("Copy response");
+  await modal.locator(".ai-debug-modal__previous").click();
+  await expect(modal.locator(".ai-debug-modal__preview")).toContainText("Said 1");
+  await expect(modal.locator(".ai-debug-modal__next")).toBeVisible();
 });

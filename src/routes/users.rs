@@ -24,6 +24,9 @@ use crate::{AppError, AppState, Unsupported};
 pub struct ShowParams {
     pub(crate) skip_track_visit: Option<String>,
     pub(crate) include_post_count_for: Option<String>,
+    /// The post a card (/user-card) was opened from, for discourse-ai's
+    /// avatar link.
+    pub(crate) post_id: Option<String>,
 }
 
 #[derive(Deserialize, Default)]

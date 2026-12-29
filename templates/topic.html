@@ -28,6 +28,7 @@
       <div id="topic-bottom"></div>{% if live %}{{ reply_where|safe }}{% else if !reply_where.is_empty() %}<template class="loaded-all-posts">{{ reply_where|safe }}</template>{% endif %}
       {# The pending posts, SlowModeInfo and TopicTimerInfo, in the loadingFilter spinner once every post is in. #}
       <div class="loading-container">{% if live %}{{ pending_posts|safe }}{{ slow_mode_info|safe }}{{ timer_info|safe }}{% else %}<template class="loaded-all-posts">{{ pending_posts|safe }}{{ slow_mode_info|safe }}{{ timer_info|safe }}</template>{% endif %}</div>
+      {{ docked_composer|safe }}
     </section>
   </div>
 </div>
@@ -64,6 +65,8 @@
 {% if reactions %}<script src="{{ crate::assets::url(base_path, "discourse-reactions.js") }}"></script>{% endif %}
 {% if solved %}<script src="{{ crate::assets::url(base_path, "discourse-solved.js") }}"></script>{% endif %}
 {% if ai_bot %}<script src="{{ crate::assets::url(base_path, "discourse-ai-bot.js") }}"></script>{% endif %}
+{% if !docked_composer.is_empty() %}<script src="{{ crate::assets::url(base_path, "ai-docked-composer.js") }}"></script>{% endif %}
+{% if ai_debug %}<script src="{{ crate::assets::url(base_path, "ai-debug-modal.js") }}"></script>{% endif %}
 {% if assign %}<script src="{{ crate::assets::url(base_path, "discourse-assign.js") }}"></script>{% endif %}
 {{ poll_scripts|safe }}
 {% if viewer.is_some() %}<script src="{{ crate::assets::url(base_path, "screen-track.js") }}" defer></script>{% endif %}

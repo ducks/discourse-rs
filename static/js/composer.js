@@ -1186,21 +1186,25 @@
     return textareaTextManipulation();
   }
 
-  // The textarea's, which cooks with the preview's engine to tell its
-  // autocompletes the caret is in code.
   function textareaTextManipulation() {
     if (!textareaManipulation) {
-      textareaManipulation = Discourse.editorToolbar.textarea(textarea, {
-        i18n: richI18n,
-        siteSettings: richContextSettings(),
-        cook: function (raw) {
-          return loadRenderer().then(function (render) {
-            return render(raw);
-          });
-        },
-      });
+      textareaManipulation = manipulationOf(textarea);
     }
     return textareaManipulation;
+  }
+
+  // A textarea's, which cooks with the preview's engine to tell its
+  // autocompletes the caret is in code.
+  function manipulationOf(area) {
+    return Discourse.editorToolbar.textarea(area, {
+      i18n: richI18n,
+      siteSettings: richContextSettings(),
+      cook: function (raw) {
+        return loadRenderer().then(function (render) {
+          return render(raw);
+        });
+      },
+    });
   }
   // d-editor's showLinkModal: UpsertHyperlink (upsert-hyperlink.js) over
   // the toolbar event, the focus back in `host`'s editor once it closes.
@@ -1293,13 +1297,14 @@
   // textarea's once and the rich editor's each time it opens.
   var DEFAULT_EMOJIS = ["slight_smile", "smile", "wink", "sunny", "blush"];
 
-  function applyAutocompletes(tm) {
+  // `context` gives what the mentions are searched with (mentionContext).
+  function applyAutocompletes(tm, context) {
     if (!Discourse.autocomplete) {
       return;
     }
     applyEmojiAutocomplete(tm);
     applyHashtagAutocomplete(tm);
-    applyMentionAutocomplete(tm);
+    applyMentionAutocomplete(tm, context || mentionContext);
   }
 
   // afterComplete: schedule("afterRender", tm, tm.blurAndFocus)
@@ -1431,7 +1436,8 @@
   function showEmojiPickerAtCaret(tm, term) {
     var handler = tm.autocompleteHandler;
     var coords = handler.getCaretCoords(handler.getCaretPosition());
-    var rect = (tm.textarea || tm.view.dom).getBoundingClientRect();
+    var input = tm.textarea || tm.view.dom;
+    var rect = input.getBoundingClientRect();
     if (caretAnchor) {
       caretAnchor.remove();
     }
@@ -1443,7 +1449,7 @@
       "px; top: " +
       (rect.top + coords.top + 10) +
       "px;";
-    control.appendChild(caretAnchor);
+    (input.closest(".d-editor") || control).appendChild(caretAnchor);
     Discourse.emojiPicker.open(caretAnchor, {
       context: "topic",
       term: term,
@@ -1490,7 +1496,7 @@
       });
   }
 
-  function applyMentionAutocomplete(tm) {
+  function applyMentionAutocomplete(tm, mentionContext) {
     if (!richContextSettings().enable_mentions) {
       return;
     }
@@ -2242,23 +2248,37 @@
       });
     },
     failed: alertRichFailure,
-    // The host's toolbar (editor-toolbar.js) over `textarea`, or the editor
-    // `rich()` gives while it is open, with the composer's strings.
-    toolbar: function (host, textarea, rich) {
-      var plain = Discourse.editorToolbar.textarea(textarea, { i18n: richI18n, siteSettings: richContextSettings() });
-      return Discourse.editorToolbar.bind(host, {
-        textManipulation: function () {
-          var editor = rich();
-          return editor ? editor.textManipulation : plain;
-        },
+    // The composer's autocompletes on an editor's TextManipulation.
+    autocompletes: applyAutocompletes,
+    // insertBlock in a textarea, the cursor after it.
+    insertBlock: insertBlockInto,
+    // The host's toolbar (editor-toolbar.js) over `textarea` (whose
+    // TextManipulation is `plain`), or the editor `rich()` gives while it
+    // is open, with the composer's strings. `actions` are the host's own.
+    toolbar: function (host, textarea, rich, actions) {
+      var plain = manipulationOf(textarea);
+      var current = function () {
+        var editor = rich();
+        return editor ? editor.textManipulation : plain;
+      };
+      var bar = Discourse.editorToolbar.bind(host, {
+        textManipulation: current,
         i18n: richI18n,
         listOptions: Discourse.editorToolbar.pluginListOptions(richContext().plugins || []),
-        actions: {
-          link: function (e) {
-            showLinkModal(e, host);
+        actions: Object.assign(
+          {
+            link: function (e) {
+              showLinkModal(e, host);
+            },
+            emoji: function () {
+              showEmojiPicker(host, current());
+            },
           },
-        },
+          actions
+        ),
       });
+      bar.plain = plain;
+      return bar;
     },
   };
 
@@ -4854,6 +4874,16 @@
       richEditor.textManipulation.insertBlock(text);
       return;
     }
+    insertBlockInto(textarea, text);
+    textarea.blur();
+    syncRichEditor();
+    focusEditor({ preventScroll: true });
+    updatePreview();
+    scheduleDraft();
+  }
+
+  function insertBlockInto(textarea, text) {
+    text = text.trim();
     var value = textarea.value;
     var start = textarea.selectionStart;
     var end = textarea.selectionEnd;
@@ -4870,11 +4900,6 @@
     text = post.length > 0 ? text + "\n\n" : text + "\n";
     textarea.setRangeText(text, start, end, "end");
     textarea.setSelectionRange(start + text.length, start + text.length);
-    textarea.blur();
-    syncRichEditor();
-    focusEditor({ preventScroll: true });
-    updatePreview();
-    scheduleDraft();
   }
 
   // TopicController#selectText from quote-button.js: into the open
@@ -5109,7 +5134,8 @@
     );
   }
 
-  // For the pages with an input of their own (ai-conversations.js).
+  // For the pages with an input of their own (ai-conversations.js,
+  // ai-docked-composer.js).
   Discourse.uploadMarkdown = uploadMarkdown;
 
   // The progress line: the uploads' combined progress while they send,
