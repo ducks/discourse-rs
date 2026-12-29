@@ -232,10 +232,20 @@ pub async fn create(
         },
         ..Default::default()
     };
-    let cook_host = Host::from_state(&state);
+    create_with(&state, &settings, &guardian, args).await
+}
+
+/// NewPostManager over the arguments, answered with NewPostResultSerializer.
+pub(super) async fn create_with(
+    state: &AppState,
+    settings: &SiteSettings,
+    guardian: &crate::guardian::Guardian,
+    args: NewPost,
+) -> Result<Response, AppError> {
+    let cook_host = Host::from_state(state);
     let ctx = Ctx {
         host: &cook_host,
-        settings: &settings,
+        settings,
         config: &state.config,
         i18n: &state.i18n,
         bus: &state.bus,
@@ -251,10 +261,9 @@ pub async fn create(
         }
         None => None,
     };
-    match create::create(&state.pool, &ctx, &guardian, args).await? {
+    match create::create(&state.pool, &ctx, guardian, args).await? {
         Outcome::Created { post_id } => {
-            let mut post =
-                serialize_post(&state, &settings, &guardian, post_id, false, true).await?;
+            let mut post = serialize_post(state, settings, guardian, post_id, false, true).await?;
             if let (Some(count), Value::Object(p)) = (stale_posts_count, &mut post) {
                 p.insert("posts_count".into(), json!(count));
             }
@@ -289,8 +298,8 @@ pub async fn create(
             };
             Ok((status, Json(enqueued.json())).into_response())
         }
-        Outcome::Forbidden => Ok(super::search::invalid_access(&state)),
-        Outcome::InvalidParameter(name) => Ok(super::search::invalid_parameters(&state, name)),
+        Outcome::Forbidden => Ok(super::search::invalid_access(state)),
+        Outcome::InvalidParameter(name) => Ok(super::search::invalid_parameters(state, name)),
         Outcome::RateLimited(refused) => Ok(refused.into_response(&state.i18n)),
     }
 }

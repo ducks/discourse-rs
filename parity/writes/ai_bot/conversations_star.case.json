@@ -1,0 +1,121 @@
+{
+  "user": "user1",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "ai_bot_enabled": true,
+    "ai_bot_allowed_groups": "10",
+    "ai_default_llm_model": "301",
+    "ai_bot_enabled_llms": "301|302"
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9201, 'general_bot', 'general_bot', 'General', 4, false, false, true, true, true, now(), now()), (-9202, 'Helper_bot', 'helper_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9203, 'model_bot', 'model_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9204, 'closed_bot', 'closed_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9205, 'outside_bot', 'outside_bot', NULL, 1, false, false, true, true, true, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) SELECT id, now() FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_options (user_id, timezone) SELECT id, NULL FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_profiles (user_id) SELECT id FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_emails (user_id, email, \"primary\", created_at, updated_at) SELECT id, username_lower || '@example.invalid', TRUE, now(), now() FROM users WHERE id BETWEEN -9205 AND -9201",
+    "UPDATE ai_agents SET enabled = FALSE",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, user_id, created_at, updated_at) VALUES (301, 'Fake', 'fake', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', FALSE, NULL, now(), now()), (302, 'Another fake', 'fake-2', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', TRUE, NULL, now(), now()), (303, 'Old', 'fake-3', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', FALSE, -9203, now(), now())",
+    "UPDATE ai_agents SET user_id = -9201, enabled = TRUE, allow_personal_messages = TRUE, allow_topic_mentions = TRUE, allowed_group_ids = '{10}', tools = '[]' WHERE id = -1",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, allow_topic_mentions, allow_chat_direct_messages, allow_chat_channel_mentions, external_bot, user_id, default_llm_id, force_default_llm) VALUES (401, 'Helper', 'Helps', 'You help.', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, FALSE, -9202, 302, TRUE), (402, 'Closed', 'For staff', 'You help.', '{3}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, FALSE, -9204, 301, FALSE), (403, 'Outside', 'Answers itself', '', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, TRUE, -9205, NULL, FALSE)",
+    "INSERT INTO topics (id, title, fancy_title, slug, user_id, last_post_user_id, archetype, subtype, bumped_at, last_posted_at, created_at, updated_at, posts_count, highest_post_number, highest_staff_post_number, participant_count) VALUES (9301, 'A talk with the bot', 'A talk with the bot', 'a-talk-with-the-bot', 3, -9201, 'private_message', 'user_to_user', now() - interval '1 hour', now() - interval '1 hour', now() - interval '1 day', now() - interval '1 hour', 2, 2, 2, 2)",
+    "INSERT INTO topic_allowed_users (topic_id, user_id, created_at, updated_at) VALUES (9301, 3, now(), now()), (9301, -9201, now(), now())",
+    "INSERT INTO posts (id, user_id, topic_id, post_number, raw, cooked, sort_order, post_type, cook_method, last_version_at, created_at, updated_at) VALUES (9311, 3, 9301, 1, 'Hello there, bot', '<p>Hello there, bot</p>', 1, 1, 1, now() - interval '1 day', now() - interval '1 day', now() - interval '1 day'), (9312, -9201, 9301, 2, 'Hello yourself', '<p>Hello yourself</p>', 2, 1, 1, now() - interval '1 hour', now() - interval '1 hour', now() - interval '1 hour')",
+    "INSERT INTO topic_custom_fields (topic_id, name, value, created_at, updated_at) VALUES (9301, 'is_ai_bot_pm', 't', now(), now()), (9301, 'ai_agent_id', '-1', now(), now()), (9301, 'ai_llm_model_id', '301', now(), now())",
+    "INSERT INTO post_custom_fields (post_id, name, value, created_at, updated_at) VALUES (9312, 'ai_llm_name', 'Fake', now(), now()), (9312, 'ai_llm_model_id', '301', now(), now()), (9312, 'ai_agent_id', '-1', now(), now())",
+    "INSERT INTO topic_users (user_id, topic_id, notification_level, last_read_post_number, first_visited_at, last_visited_at) VALUES (3, 9301, 3, 1, now() - interval '1 day', now() - interval '1 day')",
+    "INSERT INTO topics (id, title, fancy_title, slug, user_id, last_post_user_id, archetype, subtype, bumped_at, last_posted_at, created_at, updated_at, posts_count, highest_post_number, highest_staff_post_number, participant_count) SELECT 9301 + n, 'Another talk ' || n || CASE WHEN n = 1 THEN ' :wave:' ELSE '' END, 'Another talk ' || n, 'another-talk-' || n, CASE WHEN n = 2 THEN -9201 WHEN n = 3 THEN 4 ELSE 3 END, -9201, 'private_message', 'user_to_user', now() - interval '1 day' * n, now() - interval '1 day' * n, now() - interval '9 days', now() - interval '1 day' * n, 1, 1, 1, 1 FROM generate_series(1, 6) n",
+    "UPDATE topics SET deleted_at = now() - interval '1 hour' WHERE id = 9305",
+    "INSERT INTO topic_allowed_users (topic_id, user_id, created_at, updated_at) SELECT 9301 + n, u, now(), now() FROM generate_series(1, 6) n, unnest(ARRAY[3, -9201]) u WHERE n <> 3",
+    "INSERT INTO topic_allowed_users (topic_id, user_id, created_at, updated_at) VALUES (9304, 4, now(), now()), (9304, -9201, now(), now())",
+    "INSERT INTO topic_custom_fields (topic_id, name, value, created_at, updated_at) SELECT 9301 + n, 'is_ai_bot_pm', 't', now(), now() FROM generate_series(1, 5) n",
+    "INSERT INTO discourse_ai_ai_bot_conversation_stars (user_id, topic_id, created_at, updated_at) VALUES (3, 9303, '2026-05-06 07:08:09', now()), (3, 9306, '2026-05-07 07:08:09.5', now()), (4, 9304, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/discourse-ai/ai-bot/conversations/9301/starred.json",
+      "params": {
+        "starred": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/discourse-ai/ai-bot/conversations/9301/starred.json",
+      "params": {
+        "starred": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/discourse-ai/ai-bot/conversations/9303/starred.json",
+      "params": {
+        "starred": "false"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/discourse-ai/ai-bot/conversations/9303/starred.json",
+      "params": {
+        "starred": "false"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/discourse-ai/ai-bot/conversations.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/discourse-ai/ai-bot/conversations/9301/starred.json",
+      "params": {}
+    },
+    {
+      "method": "PUT",
+      "path": "/discourse-ai/ai-bot/conversations/9301/starred.json",
+      "params": {
+        "starred": ""
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/discourse-ai/ai-bot/conversations/9304/starred.json",
+      "params": {
+        "starred": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/discourse-ai/ai-bot/conversations/9305/starred.json",
+      "params": {
+        "starred": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/discourse-ai/ai-bot/conversations/9307/starred.json",
+      "params": {
+        "starred": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/discourse-ai/ai-bot/conversations/35/starred.json",
+      "params": {
+        "starred": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/discourse-ai/ai-bot/conversations/999999/starred.json",
+      "params": {
+        "starred": "false"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/discourse-ai/ai-bot/conversations/abc/starred.json",
+      "params": {
+        "starred": "true"
+      }
+    }
+  ]
+}

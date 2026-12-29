@@ -4,6 +4,7 @@ mod about;
 pub(crate) mod accounts;
 mod ai_agents;
 mod ai_bot;
+mod ai_conversations;
 mod ai_external_agents;
 mod ai_llms;
 mod ai_tools;
@@ -3544,6 +3545,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
     router = ai_tools::routes(router);
     router = ai_agents::routes(router);
     router = ai_bot::routes(router);
+    router = ai_conversations::routes(router);
     // The push notifications' icons (app/assets/images/push-notifications),
     // undigested.
     if let Some(src) = &config.discourse_src {

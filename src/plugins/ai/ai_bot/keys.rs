@@ -398,3 +398,25 @@ pub async fn card_agent_ids(
             .collect(),
     ))
 }
+
+/// `EntryPoint.personal_message_bot_user_ids(user)`, for
+/// `can_send_pm_to_ai_bot?`
+pub async fn personal_message_bots(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    guardian: &Guardian,
+) -> Result<Vec<i32>, AppError> {
+    if !crate::plugins::ai::enabled(settings)?
+        || !settings.get("ai_bot_enabled")?.truthy()
+        || !guardian.is_authenticated()
+        || !guardian.in_setting_groups(settings, "ai_bot_allowed_groups")?
+    {
+        return Ok(Vec::new());
+    }
+    Ok(agent_users(conn, settings, guardian)
+        .await?
+        .into_iter()
+        .filter(|(agent, _, _)| agent.allow_personal_messages)
+        .map(|(_, user_id, _)| user_id)
+        .collect())
+}

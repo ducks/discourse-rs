@@ -14,6 +14,7 @@
 pub mod agents;
 pub mod ai_bot;
 pub mod audit_log;
+pub mod audit_log_decoder;
 pub mod aws;
 pub mod aws_credentials;
 pub mod aws_login;

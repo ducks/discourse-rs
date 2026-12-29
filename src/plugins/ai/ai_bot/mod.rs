@@ -3,6 +3,7 @@
 
 pub mod conversation_route;
 pub mod conversation_titler;
+pub mod conversations;
 pub mod job;
 pub mod keys;
 pub mod playground;

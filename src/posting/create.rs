@@ -105,6 +105,9 @@ pub struct NewPost {
     pub skip_jobs: bool,
     /// `custom_fields:` the post's.
     pub custom_fields: Vec<(String, String)>,
+    /// `private_message_context:` the bot's conversations page: a bot the
+    /// sender may talk to takes the message whatever the message settings.
+    pub ai_personal_message: bool,
     /// The AI agent and model the composer asked to be answered by.
     pub ai_requested: crate::plugins::ai::ai_bot::schedule::Requested,
 }
@@ -930,12 +933,19 @@ pub async fn create_with(
         // can_send_private_messages?
         let sender_can =
             user.id == -1 || guardian.in_setting_groups(s, "personal_message_enabled_groups")?;
+        // guardian_can_send_private_message_to_target
+        let ai_bots = if args.ai_personal_message {
+            crate::plugins::ai::ai_bot::keys::personal_message_bots(&mut conn, s, guardian).await?
+        } else {
+            Vec::new()
+        };
         for t in &targets {
             // can_send_private_message?(target)
             let ok = sender_can
                 && (guardian.is_staff() || t.allow_private_messages.unwrap_or(true))
                 && (guardian.is_staff() || !t.suspended)
-                && (!guardian.is_silenced() || t.staff);
+                && (!guardian.is_silenced() || t.staff)
+                || ai_bots.contains(&t.id);
             if !ok && !args.skip_validations {
                 return Ok(Outcome::Invalid(vec![
                     ctx.t(&format!("{base}.cant_send_pm")),
