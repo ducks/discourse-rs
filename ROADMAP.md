@@ -4641,7 +4641,7 @@ route table has been made, so this list may be short.
     icon, the docked composer (and hiding the suggested topics and footer
     for it), the ai-conversations homepage, the debug button and an
     admin's link from the avatar to the agent with 202b5c2 and
-    202b5c3, a conversation an external bot starts with 202b5d, the
+    202b5c3, a conversation an external bot starts with 202b5d1, the
     share button with 202b5e, chat's keys and chat_allowed_bot_user_ids with 202b7.
     Known difference: the titler leaves an upload out of the
     conversation it is shown, where Rails writes its id. Measured:
@@ -4674,13 +4674,30 @@ route table has been made, so this list may be short.
     keyboard; the debug button with its modal; an admin's link from a
     bot's avatar to its agent; and posts#create's nested_post. With the
     keyboard up a short draft keeps its height, where Ember's styles let
-    it collapse to a line, its two buttons overlapping. Not ported: images made
-    smaller before they are sent (composer_media_optimization_image_*),
-    which no composer here does. Measured: tests/ai_conversations_page.rs
-    and tests/browser/ai-bot.spec.js
-202b5d. `feat/ai-bot-api` L: external bots in conversations
-    (title_external_bot_conversation, their protocol) and stream_reply
-    (ResponseHttpStreamer, StreamReplyCustomToolsSession)
+    it collapse to a line, its two buttons overlapping. Not ported:
+    images made smaller before they are sent
+    (composer_media_optimization_image_*), which no composer here does.
+    Measured: tests/ai_conversations_page.rs and
+    tests/browser/ai-bot.spec.js
+202b5d. External bots on the site and the bot over the API, three
+    branches:
+202b5d1. `feat/ai-external-conversations` S: external bots in conversations: one a
+    bot starts with people who may all use it is an AI conversation
+    (external_agent_conversation_starter), and one still untitled is
+    named after the bot's first reply (title_external_bot_conversation,
+    src/plugins/ai/ai_bot/external_title.rs). Measured:
+    parity/writes/ai_bot/external_*
+202b5d2. `feat/interactive-bots` M: core's interactive bots, which the
+    port creates and then never tells of anything: PostAlerter's
+    notifications and live alerts for them (mentions, replies and
+    messages from people), their notification state, no emails, their
+    own rate limits (posts, chat messages) and the validators they skip,
+    turning interactivity on and off (User::UpdateBotInteractivity), and
+    chat's alerts. With it the whole protocol of an external bot
+    (external_bot_protocol_spec.rb), over /bus/poll in
+    /message-bus/:client_id/poll's place (100)
+202b5d3. `feat/ai-stream-reply` L: stream_reply (ResponseHttpStreamer,
+    StreamReplyCustomToolsSession)
 202b5e. `feat/ai-shared-conversations` M: SharedAiConversation, its
     controller, pages and assets, and the security of shared uploads
 202b6. `feat/ai-bot-tools` L: the built-in tools' `invoke`, one branch

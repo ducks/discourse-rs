@@ -1,0 +1,550 @@
+{
+  "name": "external_title_second_reply",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "headers": {
+        "Api-Key": "key-9601",
+        "Api-Username": "outside_bot"
+      },
+      "params": {
+        "topic_id": 9301,
+        "raw": "It is on its way to you."
+      }
+    }
+  ],
+  "started_at": "2026-12-29T19:02:54.020403",
+  "transaction_started_at": "2026-12-29T19:02:51.127522",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "id": 53,
+        "name": null,
+        "username": "outside_bot",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/o/7ea924/{size}.png",
+        "created_at": "2026-12-29T19:02:54.077Z",
+        "cooked": "<p>It is on its way to you.</p>",
+        "post_number": 3,
+        "post_type": 1,
+        "posts_count": 2,
+        "updated_at": "2026-12-29T19:02:54.077Z",
+        "reply_count": 0,
+        "reply_to_post_number": null,
+        "quote_count": 0,
+        "incoming_link_count": 0,
+        "reads": 0,
+        "readers_count": 0,
+        "score": 0,
+        "yours": true,
+        "topic_id": 9301,
+        "topic_slug": "a-talk",
+        "display_username": null,
+        "primary_group_name": null,
+        "flair_name": null,
+        "flair_url": null,
+        "flair_bg_color": null,
+        "flair_color": null,
+        "flair_group_id": null,
+        "badges_granted": [],
+        "version": 1,
+        "can_edit": false,
+        "can_delete": true,
+        "can_recover": false,
+        "can_see_hidden_post": true,
+        "can_wiki": false,
+        "user_title": null,
+        "bookmarked": false,
+        "raw": "It is on its way to you.",
+        "actions_summary": [
+          {
+            "id": 3,
+            "can_act": true
+          },
+          {
+            "id": 4,
+            "can_act": true
+          },
+          {
+            "id": 8,
+            "can_act": true
+          },
+          {
+            "id": 10,
+            "can_act": true
+          },
+          {
+            "id": 7,
+            "can_act": true
+          }
+        ],
+        "moderator": false,
+        "admin": false,
+        "staff": false,
+        "user_id": -9205,
+        "draft_sequence": 0,
+        "hidden": false,
+        "trust_level": 1,
+        "deleted_at": null,
+        "user_deleted": false,
+        "edit_reason": null,
+        "can_view_edit_history": true,
+        "wiki": false,
+        "post_url": "/t/a-talk/9301/3",
+        "reactions": [],
+        "current_user_reaction": null,
+        "reaction_users_count": 0,
+        "current_user_used_main_reaction": false,
+        "can_accept_answer": false,
+        "can_unaccept_answer": false,
+        "accepted_answer": false,
+        "topic_accepted_answer": null
+      }
+    }
+  ],
+  "changes": {
+    "api_keys": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9601,
+            "hidden": false,
+            "user_id": -9205,
+            "key_hash": "0fa721c6949bc33ef554978d816e223b75843824d19127c89a073306735da1b9",
+            "created_at": "2026-12-29T19:02:51.127522",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-12-29T19:02:51.127522",
+            "allowed_ips": null,
+            "description": "the bot",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "key-",
+            "allowed_ips_include_default": true
+          },
+          "after": {
+            "id": 9601,
+            "hidden": false,
+            "user_id": -9205,
+            "key_hash": "0fa721c6949bc33ef554978d816e223b75843824d19127c89a073306735da1b9",
+            "created_at": "2026-12-29T19:02:51.127522",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2026-12-29T19:02:51.127522",
+            "allowed_ips": null,
+            "description": "the bot",
+            "last_used_at": "2026-12-29T19:02:54.192204",
+            "created_by_id": 1,
+            "truncated_key": "key-",
+            "allowed_ips_include_default": true
+          }
+        }
+      ]
+    },
+    "post_search_data": {
+      "inserted": [
+        {
+          "locale": "en",
+          "post_id": 53,
+          "version": 5,
+          "raw_data": "It is on its way to you.",
+          "search_data": "'ai':2A 'bot':3A 'pm':4A 'untitl':1A 'way':9",
+          "private_message": true
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_stats": {
+      "inserted": [
+        {
+          "id": 52,
+          "post_id": 53,
+          "created_at": "2026-12-29T19:02:54.093627",
+          "updated_at": "2026-12-29T19:02:54.093627",
+          "drafts_saved": 0,
+          "writing_device": "unknown",
+          "composer_version": null,
+          "typing_duration_msecs": 0,
+          "writing_device_user_agent": null,
+          "composer_open_duration_msecs": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_timings": {
+      "inserted": [
+        {
+          "msecs": 5000,
+          "user_id": -9205,
+          "topic_id": 9301,
+          "post_number": 3
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "posts": {
+      "inserted": [
+        {
+          "id": 53,
+          "raw": "It is on its way to you.",
+          "wiki": false,
+          "reads": 1,
+          "score": null,
+          "cooked": "<p>It is on its way to you.</p>",
+          "hidden": false,
+          "locale": null,
+          "user_id": -9205,
+          "version": 1,
+          "baked_at": "2026-12-29T19:02:54.076986",
+          "topic_id": 9301,
+          "hidden_at": null,
+          "post_type": 1,
+          "raw_email": null,
+          "via_email": false,
+          "created_at": "2026-12-29T19:02:54.077046",
+          "deleted_at": null,
+          "like_count": 0,
+          "like_score": 0,
+          "self_edits": 0,
+          "sort_order": 3,
+          "spam_count": 0,
+          "updated_at": "2026-12-29T19:02:54.077046",
+          "word_count": 7,
+          "action_code": null,
+          "cook_method": 1,
+          "edit_reason": null,
+          "post_number": 3,
+          "quote_count": 0,
+          "reply_count": 0,
+          "locked_by_id": null,
+          "percent_rank": 1,
+          "reply_quoted": false,
+          "user_deleted": false,
+          "baked_version": 2,
+          "deleted_by_id": null,
+          "illegal_count": 0,
+          "qa_vote_count": 0,
+          "bookmark_count": 0,
+          "last_editor_id": -9205,
+          "public_version": 1,
+          "image_upload_id": null,
+          "last_version_at": "2026-12-29T19:02:54.091241",
+          "off_topic_count": 0,
+          "hidden_reason_id": null,
+          "reply_to_user_id": null,
+          "notify_user_count": 0,
+          "inappropriate_count": 0,
+          "incoming_link_count": 0,
+          "outbound_message_id": null,
+          "reply_to_post_number": null,
+          "notify_moderators_count": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "topic_users": {
+      "inserted": [
+        {
+          "id": 55,
+          "liked": false,
+          "posted": true,
+          "user_id": -9205,
+          "topic_id": 9301,
+          "bookmarked": false,
+          "last_posted_at": "2026-12-29T19:02:54.109521",
+          "last_visited_at": "2026-12-29T19:02:54.11048",
+          "first_visited_at": "2026-12-29T19:02:54.11048",
+          "cleared_pinned_at": null,
+          "notification_level": 1,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": 3,
+          "notifications_reason_id": null,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "topics": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9301,
+            "slug": "a-talk",
+            "score": null,
+            "title": "[Untitled AI bot PM]",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": null,
+            "subtype": "user_to_user",
+            "user_id": 3,
+            "visible": true,
+            "archived": false,
+            "archetype": "private_message",
+            "bumped_at": "2026-12-29T18:02:51.127522",
+            "pinned_at": null,
+            "created_at": "2026-12-28T19:02:51.127522",
+            "deleted_at": null,
+            "like_count": 0,
+            "spam_count": 0,
+            "updated_at": "2026-12-29T18:02:51.127522",
+            "word_count": null,
+            "category_id": null,
+            "external_id": null,
+            "fancy_title": "[Untitled AI bot PM]",
+            "has_summary": false,
+            "posts_count": 1,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-29T18:02:51.127522",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": null,
+            "featured_user2_id": null,
+            "featured_user3_id": null,
+            "featured_user4_id": null,
+            "last_post_user_id": 3,
+            "participant_count": 1,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 2,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 2
+          },
+          "after": {
+            "id": 9301,
+            "slug": "a-talk",
+            "score": null,
+            "title": "[Untitled AI bot PM]",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": null,
+            "subtype": "user_to_user",
+            "user_id": 3,
+            "visible": true,
+            "archived": false,
+            "archetype": "private_message",
+            "bumped_at": "2026-12-29T19:02:54.077046",
+            "pinned_at": null,
+            "created_at": "2026-12-28T19:02:51.127522",
+            "deleted_at": null,
+            "like_count": 0,
+            "spam_count": 0,
+            "updated_at": "2026-12-29T19:02:54.119313",
+            "word_count": 7,
+            "category_id": null,
+            "external_id": null,
+            "fancy_title": "[Untitled AI bot PM]",
+            "has_summary": false,
+            "posts_count": 2,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-29T19:02:54.077046",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": null,
+            "featured_user2_id": null,
+            "featured_user3_id": null,
+            "featured_user4_id": null,
+            "last_post_user_id": -9205,
+            "participant_count": 1,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 3,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 3
+          }
+        }
+      ]
+    },
+    "user_actions": {
+      "inserted": [
+        {
+          "id": 65,
+          "user_id": 3,
+          "created_at": "2026-12-29T19:02:54.077046",
+          "updated_at": "2026-12-29T19:02:54.097445",
+          "action_type": 13,
+          "acting_user_id": -9205,
+          "target_post_id": 53,
+          "target_user_id": null,
+          "target_topic_id": 9301
+        },
+        {
+          "id": 66,
+          "user_id": -9205,
+          "created_at": "2026-12-29T19:02:54.077046",
+          "updated_at": "2026-12-29T19:02:54.103557",
+          "action_type": 12,
+          "acting_user_id": -9205,
+          "target_post_id": 53,
+          "target_user_id": null,
+          "target_topic_id": 9301
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_stats": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "user_id": -9205,
+            "read_faq": null,
+            "new_since": "2026-12-29T19:02:51.127522",
+            "time_read": 0,
+            "post_count": 0,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 0,
+            "bounce_score": 0,
+            "days_visited": 0,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-12-29T19:02:51.127522",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 0,
+            "first_unread_pm_at": "2026-12-29T19:02:51.127522",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 0,
+            "first_post_created_at": null,
+            "reset_bounce_score_after": null
+          },
+          "after": {
+            "user_id": -9205,
+            "read_faq": null,
+            "new_since": "2026-12-29T19:02:51.127522",
+            "time_read": 0,
+            "post_count": 0,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 0,
+            "bounce_score": 0,
+            "days_visited": 0,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-12-29T19:02:51.127522",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 0,
+            "first_unread_pm_at": "2026-12-29T19:02:51.127522",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 0,
+            "first_post_created_at": "2026-12-29T19:02:54.077046",
+            "reset_bounce_score_after": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    [
+      "post_alert",
+      {
+        "post_id": 53,
+        "new_record": true,
+        "options": null
+      }
+    ],
+    [
+      "feature_topic_users",
+      {
+        "topic_id": 9301
+      }
+    ],
+    [
+      "process_post",
+      {
+        "bypass_bump": false,
+        "cooking_options": null,
+        "rendering_user_id": null,
+        "new_post": true,
+        "post_id": 53,
+        "skip_pull_hotlinked_images": false
+      }
+    ],
+    [
+      "post_update_topic_tracking_state",
+      {
+        "post_id": 53
+      }
+    ]
+  ],
+  "next_ids": {
+    "post_stats": 52,
+    "posts": 53,
+    "topic_users": 55,
+    "user_actions": 65
+  },
+  "settings": {
+    "discourse_ai_enabled": true,
+    "ai_bot_enabled": true,
+    "ai_bot_allowed_groups": "10",
+    "ai_default_llm_model": "301",
+    "ai_bot_enabled_llms": "301|302"
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9201, 'general_bot', 'general_bot', 'General', 4, false, false, true, true, true, now(), now()), (-9202, 'Helper_bot', 'helper_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9203, 'model_bot', 'model_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9204, 'closed_bot', 'closed_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9205, 'outside_bot', 'outside_bot', NULL, 1, false, false, true, true, true, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) SELECT id, now() FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_options (user_id, timezone) SELECT id, NULL FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_profiles (user_id) SELECT id FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_emails (user_id, email, \"primary\", created_at, updated_at) SELECT id, username_lower || '@example.invalid', TRUE, now(), now() FROM users WHERE id BETWEEN -9205 AND -9201",
+    "UPDATE ai_agents SET enabled = FALSE",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, user_id, created_at, updated_at) VALUES (301, 'Fake', 'fake', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', FALSE, NULL, now(), now()), (302, 'Another fake', 'fake-2', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', TRUE, NULL, now(), now()), (303, 'Old', 'fake-3', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', FALSE, -9203, now(), now())",
+    "UPDATE ai_agents SET user_id = -9201, enabled = TRUE, allow_personal_messages = TRUE, allow_topic_mentions = TRUE, allowed_group_ids = '{10}', tools = '[]' WHERE id = -1",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, allow_topic_mentions, allow_chat_direct_messages, allow_chat_channel_mentions, external_bot, user_id, default_llm_id, force_default_llm) VALUES (401, 'Helper', 'Helps', 'You help.', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, FALSE, -9202, 302, TRUE), (402, 'Closed', 'For staff', 'You help.', '{3}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, FALSE, -9204, 301, FALSE), (403, 'Outside', 'Answers itself', '', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, TRUE, -9205, NULL, FALSE)",
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode, hidden) VALUES (9601, -9205, 1, now(), now(), 'the bot', encode(sha256(convert_to('key-9601', 'UTF8')), 'hex'), 'key-', 0, false)",
+    "UPDATE ai_agents SET title_llm_model_id = 301 WHERE id = 403",
+    "INSERT INTO topics (id, title, fancy_title, slug, user_id, last_post_user_id, archetype, subtype, bumped_at, last_posted_at, created_at, updated_at, posts_count, highest_post_number, highest_staff_post_number, participant_count) VALUES (9301, '[Untitled AI bot PM]', '[Untitled AI bot PM]', 'a-talk', 3, 3, 'private_message', 'user_to_user', now() - interval '1 hour', now() - interval '1 hour', now() - interval '1 day', now() - interval '1 hour', 1, 1, 1, 1)",
+    "INSERT INTO topic_allowed_users (topic_id, user_id, created_at, updated_at) VALUES (9301, 3, now(), now()), (9301, -9205, now(), now())",
+    "INSERT INTO posts (id, user_id, topic_id, post_number, raw, cooked, sort_order, post_type, cook_method, last_version_at, created_at, updated_at) VALUES (9311, 3, 9301, 1, 'Where is my parcel?', '<p>Where is my parcel?</p>', 1, 1, 1, now() - interval '1 day', now() - interval '1 day', now() - interval '1 day')",
+    "INSERT INTO topic_custom_fields (topic_id, name, value, created_at, updated_at) VALUES (9301, 'is_ai_bot_pm', 't', now(), now()), (9301, 'ai_agent_id', '403', now(), now())",
+    "INSERT INTO posts (id, user_id, topic_id, post_number, raw, cooked, sort_order, post_type, cook_method, last_version_at, created_at, updated_at, deleted_at) VALUES (9312, -9205, 9301, 2, 'Let me look', '<p>Let me look</p>', 2, 1, 1, now(), now() - interval '2 hours', now(), now())",
+    "UPDATE topics SET highest_post_number = 2, highest_staff_post_number = 2 WHERE id = 9301"
+  ],
+  "recorded_from": {
+    "case": "8e1e05c8451d3895fe314413e34753aa6f35a66d9bdfd501c004bf7b74b15f74",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

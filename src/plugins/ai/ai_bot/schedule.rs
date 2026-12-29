@@ -11,6 +11,7 @@ use sqlx::PgConnection;
 use super::conversation_route::{
     self, Modality, Request, Route, RouteError, Source, agents_for, may_use, topic_field,
 };
+use super::external_title;
 use super::playground::{BotReplyError, add_to_private_message, historical_bot_user_ids};
 use super::{
     BOT_USER_PREF_ID_CUSTOM_FIELD, BYPASS_AI_REPLY_CUSTOM_FIELD, POST_AI_AGENT_ID_FIELD,
@@ -132,19 +133,10 @@ pub async fn topic_created(
         return Ok(());
     };
     if author <= 0 {
-        // external_agent_conversation_starter
-        let starts: bool = sqlx::query_scalar(
-            "SELECT EXISTS (SELECT 1 FROM ai_agents \
-             WHERE user_id = $1 AND external_bot AND enabled)",
-        )
-        .bind(author)
-        .fetch_one(&mut *conn)
-        .await?;
-        if starts {
-            return Err(crate::Unsupported(
-                "a conversation an external bot starts (ROADMAP 202b5d)",
-            )
-            .into());
+        if let Some(agent) = external_agent_starter(&mut *conn, settings, topic_id, author).await? {
+            let id = agent.id.to_string();
+            set_topic_field(&mut *conn, topic_id, TOPIC_AI_AGENT_ID_FIELD, Some(&id)).await?;
+            set_topic_field(conn, topic_id, TOPIC_AI_BOT_PM_FIELD, Some("t")).await?;
         }
         return Ok(());
     }
@@ -175,6 +167,53 @@ pub async fn topic_created(
         set_topic_field(conn, topic_id, TOPIC_AI_BOT_PM_FIELD, Some("t")).await?;
     }
     Ok(())
+}
+
+/// `external_agent_conversation_starter(topic)`: the external agent whose
+/// bot wrote to people who may all use it. Its message leaves the inbox, so
+/// everyone in it has to be able to open the conversations.
+async fn external_agent_starter(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    topic_id: i32,
+    author: i32,
+) -> Result<Option<AiAgent>, AppError> {
+    let agent_id: Option<i64> = sqlx::query_scalar(
+        "SELECT id FROM ai_agents WHERE user_id = $1 AND external_bot AND enabled \
+           AND NOT EXISTS (SELECT 1 FROM topic_allowed_groups WHERE topic_id = $2) \
+         ORDER BY id LIMIT 1",
+    )
+    .bind(author)
+    .bind(topic_id)
+    .fetch_optional(&mut *conn)
+    .await?;
+    let Some(agent_id) = agent_id else {
+        return Ok(None);
+    };
+    let Some(agent) = AiAgent::find(&mut *conn, agent_id).await? else {
+        return Ok(None);
+    };
+    let humans: Vec<i32> = sqlx::query_scalar(
+        "SELECT DISTINCT user_id FROM topic_allowed_users WHERE topic_id = $1 AND user_id > 0",
+    )
+    .bind(topic_id)
+    .fetch_all(&mut *conn)
+    .await?;
+    if humans.is_empty() {
+        return Ok(None);
+    }
+    for id in humans {
+        let Some(user) = SessionUser::load(&mut *conn, id).await? else {
+            continue;
+        };
+        let user = Guardian::for_user(&mut *conn, &user).await?;
+        if !user.in_setting_groups(settings, "ai_bot_allowed_groups")?
+            || !may_use(&user, settings, &agent)?
+        {
+            return Ok(None);
+        }
+    }
+    Ok(Some(agent))
 }
 
 async fn set_topic_field(
@@ -240,7 +279,7 @@ pub async fn post_created(
         return Ok(());
     };
     let Some(author_id) = post.user_id.filter(|id| *id > 0) else {
-        return external_reply(conn, &post).await;
+        return external_title::enqueue_for(conn, ctx, post.id).await;
     };
     if post.bypassed
         || matches!(
@@ -263,25 +302,6 @@ pub async fn post_created(
             report_route_error(conn, ctx, &post, &message, authorized, &user).await
         }
     }
-}
-
-/// A post by an external bot whose conversations are given titles.
-async fn external_reply(conn: &mut PgConnection, post: &Post) -> Result<(), AppError> {
-    let titled: bool = sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM ai_agents a JOIN users u ON u.id = a.user_id \
-         WHERE a.user_id = $1 AND a.enabled AND a.external_bot \
-           AND a.title_llm_model_id IS NOT NULL AND u.interactive_bot)",
-    )
-    .bind(post.user_id)
-    .fetch_one(conn)
-    .await?;
-    if titled {
-        return Err(crate::Unsupported(
-            "the title of an external bot's conversation (ROADMAP 202b5d)",
-        )
-        .into());
-    }
-    Ok(())
 }
 
 async fn schedule(
