@@ -109,6 +109,9 @@ struct Opts {
     revision_number: Option<i32>,
     /// `group`: the group mentioned (id, name).
     group: Option<(i32, String)>,
+    /// `new_mention_on_edit`: an interactive bot hears of it whatever the
+    /// post already told it.
+    new_mention_on_edit: bool,
 }
 
 /// The post and what create_notification reads about it; None when it or
@@ -237,14 +240,35 @@ pub async fn run(ctx: &Ctx<'_>, conn: &mut PgConnection, args: &Value) -> Result
     }
     let s = ctx.settings;
     let private_message = post.archetype == "private_message";
-    // allowed_users and allowed_group_users, neither the author nor a bot
-    // (not_allowed?); the group members once per membership, as the join
+    // `last_editor`, or who made the edit this is about (`editor_id`): the
+    // post may have been edited again since.
+    let editor: Option<(i32, String)> = if new_record {
+        None
+    } else {
+        sqlx::query_as("SELECT id, username FROM users WHERE id = $1")
+            .bind(
+                args.get("editor_id")
+                    .and_then(Value::as_i64)
+                    .and_then(|id| i32::try_from(id).ok())
+                    .or(post.last_editor_id),
+            )
+            .fetch_optional(&mut *conn)
+            .await?
+    };
+    let interactive_bots: Vec<i32> = sqlx::query_scalar(
+        "SELECT id FROM users WHERE id <= 0 AND id <> -1 AND interactive_bot ORDER BY id",
+    )
+    .fetch_all(&mut *conn)
+    .await?;
+    // allowed_users, neither the author nor a bot that is not interactive
+    // (not_allowed?), and allowed_group_users, neither the author nor any
+    // bot; the group members once per membership, as the join
     // gives them. `topic.allowed_users` (and `group.users` below) have no
     // ORDER BY, and Postgres 18 reads the small users table in heap order.
     // Kept in that order because the notifications' ids follow it and the
     // jobs they enqueue carry those ids (notification_id), which no
     // comparison marker can pair up.
-    let not_allowed = |u: i32| u <= 0 || Some(u) == post.user_id;
+    let not_allowed = |u: i32| u <= 0 && !interactive_bots.contains(&u) || Some(u) == post.user_id;
     let (allowed_users, allowed_group_users): (Vec<(i32, bool)>, Vec<i32>) = if private_message {
         let users: Vec<(i32, bool)> = sqlx::query_as(
             "SELECT u.id, u.staged FROM topic_allowed_users tau JOIN users u ON u.id = tau.user_id \
@@ -267,7 +291,7 @@ pub async fn run(ctx: &Ctx<'_>, conn: &mut PgConnection, args: &Value) -> Result
                 .collect(),
             group_users
                 .into_iter()
-                .filter(|u| !not_allowed(*u))
+                .filter(|u| *u > 0 && !not_allowed(*u))
                 .collect(),
         )
     } else {
@@ -317,16 +341,20 @@ pub async fn run(ctx: &Ctx<'_>, conn: &mut PgConnection, args: &Value) -> Result
                 sqlx::query_scalar("SELECT id FROM users WHERE moderator ORDER BY id")
                     .fetch_all(&mut *conn)
                     .await?;
-            all_allowed.extend(moderators.into_iter().filter(|u| !not_allowed(*u)));
+            all_allowed.extend(
+                moderators
+                    .into_iter()
+                    .filter(|u| *u > 0 && !not_allowed(*u)),
+            );
         }
     }
     let mut alerter = Alerter::new(ctx, &post);
     alerter.skip_send_email = skip_send_email;
     alerter.notified.extend(post.user_id);
-    if let Some(editor) = post.last_editor_id
-        && !alerter.notified.contains(&editor)
+    if let Some((editor, _)) = &editor
+        && !alerter.notified.contains(editor)
     {
-        alerter.notified.push(editor);
+        alerter.notified.push(*editor);
     }
 
     // mentions
@@ -355,11 +383,15 @@ pub async fn run(ctx: &Ctx<'_>, conn: &mut PgConnection, args: &Value) -> Result
         .collect();
     if !mentions.is_empty() || !mentioned_groups.is_empty() {
         let mut opts = Opts::default();
-        if post.last_editor_id != post.user_id {
-            opts.user_id = post.last_editor_id;
-            opts.original_username = post.editor_username.clone();
-            opts.display_username = post.editor_username.clone();
+        if let Some((id, username)) = &editor
+            && Some(*id) != post.user_id
+        {
+            opts.user_id = Some(*id);
+            opts.original_username = Some(username.clone());
+            opts.display_username = Some(username.clone());
         }
+        let new_mention = !new_record && added_mentions.as_ref().is_some_and(|a| !a.is_empty());
+        alerter.mentions = mentions.clone();
         // An edit's `added_mentions` (Discourse 1cb76a9fd1d): only the users,
         // groups and here mention it added are notified.
         let added = |name: &str| {
@@ -368,23 +400,31 @@ pub async fn run(ctx: &Ctx<'_>, conn: &mut PgConnection, args: &Value) -> Result
                 .is_none_or(|a| a.iter().any(|m| m == name))
         };
         let user_mentions: Vec<&String> = mentions.iter().filter(|m| added(m)).collect();
+        // No ORDER BY in Rails: the table's order, bots after the people
+        // who were there before them.
         let users: Vec<i32> = sqlx::query_scalar(
-            "SELECT id FROM users WHERE username_lower = ANY($1) AND id IS DISTINCT FROM $2 ORDER BY id",
+            "SELECT id FROM users WHERE username_lower = ANY($1) AND id IS DISTINCT FROM $2 \
+             ORDER BY id <= 0, abs(id)",
         )
         .bind(&user_mentions)
         .bind(post.user_id)
         .fetch_all(&mut *conn)
         .await?;
-        // only_allowed_users and, in a message, not its watchers.
+        // only_allowed_users and, in a message, not its watchers, though a
+        // bot watching it hears of a mention an edit adds.
         let targets: Vec<i32> = users
             .into_iter()
             .filter(|u| !private_message || all_allowed.contains(u))
-            .filter(|u| !pm_watching.contains(u))
+            .filter(|u| !pm_watching.contains(u) || new_mention && interactive_bots.contains(u))
             .filter(|u| !alerter.notified.contains(u))
             .collect();
+        let mention_opts = Opts {
+            new_mention_on_edit: new_mention,
+            ..opts.clone()
+        };
         for user_id in targets {
             if alerter
-                .create_notification(conn, user_id, types::MENTIONED, &opts)
+                .create_notification(conn, user_id, types::MENTIONED, &mention_opts)
                 .await?
             {
                 alerter.notified.push(user_id);
@@ -966,6 +1006,8 @@ struct Alerter<'a> {
     notified: Vec<i32>,
     /// The job's options (`@default_opts`): only `skip_send_email`.
     skip_send_email: bool,
+    /// `post.raw_mentions`, less the groups.
+    mentions: Vec<String>,
 }
 
 impl<'a> Alerter<'a> {
@@ -975,11 +1017,70 @@ impl<'a> Alerter<'a> {
             post,
             notified: Vec::new(),
             skip_send_email: false,
+            mentions: Vec::new(),
         }
     }
 }
 
 impl Alerter<'_> {
+    /// `direct_interactive_bot_notification?`: a bot hears only of what a
+    /// person wrote to it: a mention by name, a reply to its own post, a
+    /// message it was itself added to.
+    async fn directly_to_bot(
+        &self,
+        conn: &mut PgConnection,
+        bot: &Guardian,
+        bot_id: i32,
+        notification_type: i32,
+        opts: &Opts,
+    ) -> Result<bool, AppError> {
+        let post = self.post;
+        if ![types::MENTIONED, types::REPLIED, types::PRIVATE_MESSAGE].contains(&notification_type)
+        {
+            return Ok(false);
+        }
+        let actor: Option<i32> = sqlx::query_scalar("SELECT id FROM users WHERE id = $1")
+            .bind(opts.user_id.or(post.user_id))
+            .fetch_optional(&mut *conn)
+            .await?;
+        if actor.is_none_or(|id| id <= 0) {
+            return Ok(false);
+        }
+        let whisper = post.post_type == crate::posting::post_types::WHISPER;
+        if post.post_type != crate::posting::post_types::REGULAR
+            && !(whisper && post.action_code.is_none())
+            || whisper && !bot.can_see_whispers(self.ctx.settings)?
+        {
+            return Ok(false);
+        }
+        let private_message = post.archetype == "private_message";
+        let (allowed, watching, replied_to): (bool, bool, bool) = sqlx::query_as(
+            "SELECT EXISTS (SELECT 1 FROM topic_allowed_users WHERE topic_id = $1 AND user_id = $2), \
+                    EXISTS (SELECT 1 FROM topic_users WHERE topic_id = $1 AND user_id = $2 \
+                              AND notification_level = 3), \
+                    EXISTS (SELECT 1 FROM posts WHERE topic_id = $1 AND user_id = $2 \
+                              AND post_number = $3 AND deleted_at IS NULL)",
+        )
+        .bind(post.topic_id)
+        .bind(bot_id)
+        .bind(post.reply_to_post_number)
+        .fetch_one(&mut *conn)
+        .await?;
+        if private_message && !allowed {
+            return Ok(false);
+        }
+        Ok(match notification_type {
+            types::MENTIONED => match bot.user() {
+                Some(user) => self
+                    .mentions
+                    .contains(&crate::accounts::normalize_username(&user.username)?),
+                None => false,
+            },
+            types::REPLIED => replied_to,
+            _ => private_message && (watching || replied_to),
+        })
+    }
+
     /// `notify_post_users`: topic watchers (`topic`), or category watchers
     /// as watching_category_or_tag (`category`).
     async fn notify_post_users(
@@ -1051,12 +1152,21 @@ impl Alerter<'_> {
     ) -> Result<bool, AppError> {
         let post = self.post;
         let ctx = self.ctx;
-        if user_id <= 0 {
-            return Ok(false);
-        }
         let Some(user) = SessionUser::load(&mut *conn, user_id).await? else {
             return Ok(false);
         };
+        let interactive_bot = user.is_interactive_bot();
+        if user_id <= 0 && !interactive_bot {
+            return Ok(false);
+        }
+        let guardian = Guardian::for_user(&mut *conn, &user).await?;
+        if interactive_bot
+            && !self
+                .directly_to_bot(&mut *conn, &guardian, user_id, notification_type, opts)
+                .await?
+        {
+            return Ok(false);
+        }
         // like_notification_frequency: always 0, first_time_and_daily 1,
         // first_time 2, never 3.
         let like_frequency: i32 = if [types::LIKED, types::REACTION].contains(&notification_type) {
@@ -1086,7 +1196,6 @@ impl Alerter<'_> {
             }
         }
         // can_receive_post_notifications?
-        let guardian = Guardian::for_user(&mut *conn, &user).await?;
         if guardian.is_admin()
             && ctx
                 .settings
@@ -1203,13 +1312,16 @@ impl Alerter<'_> {
                 return Ok(false);
             }
         }
-        if [
-            types::QUOTED,
-            types::LINKED,
-            types::MENTIONED,
-            types::CHAT_QUOTED,
-        ]
-        .contains(&notification_type)
+        let new_bot_mention =
+            interactive_bot && notification_type == types::MENTIONED && opts.new_mention_on_edit;
+        if !new_bot_mention
+            && [
+                types::QUOTED,
+                types::LINKED,
+                types::MENTIONED,
+                types::CHAT_QUOTED,
+            ]
+            .contains(&notification_type)
             && existing.contains(&types::REPLIED)
         {
             return Ok(false);
@@ -1226,7 +1338,9 @@ impl Alerter<'_> {
         // (the post it answers, or the root: Notification::TOPIC_ROOT_BUCKET).
         let mut bucket: Option<i32> = None;
         let mut consolidated_count: Option<i64> = None;
-        let nested = COLLAPSED.contains(&notification_type) && nested_view(ctx, conn, post).await?;
+        // A bot's stay apart, each at its own post.
+        let collapses = !interactive_bot && COLLAPSED.contains(&notification_type);
+        let nested = collapses && nested_view(ctx, conn, post).await?;
         if notification_type == types::REPLIED && nested {
             let b = post.reply_to_post_number.unwrap_or(1);
             bucket = Some(b);
@@ -1275,7 +1389,7 @@ impl Alerter<'_> {
                         .unwrap_or_else(|| format!("{count} replies")),
                 );
             }
-        } else if COLLAPSED.contains(&notification_type) {
+        } else if collapses {
             // destroy_notifications(user, COLLAPSED, topic) when the user can
             // see the topic (checked above), less replied in a nested topic,
             // then the first unread post.
@@ -1439,7 +1553,7 @@ impl Alerter<'_> {
                 listed(&to) || listed(&cc)
             }
             None => self.skip_send_email,
-        };
+        } || interactive_bot;
         crate::notification_create::consolidate_or_create(
             &mut *conn,
             ctx.bus,
@@ -1450,7 +1564,10 @@ impl Alerter<'_> {
         // create_notification_alert for a first notification of a notifiable
         // type: the live alert (to users seen in the last 30 days), then
         // push notifications, refused for users who have push set up.
-        if existing.is_empty() && NOTIFIABLE.contains(&notification_type) && !user.suspended() {
+        if (existing.is_empty() || new_bot_mention)
+            && NOTIFIABLE.contains(&notification_type)
+            && !user.suspended()
+        {
             let slug: Option<String> = sqlx::query_scalar("SELECT slug FROM topics WHERE id = $1")
                 .bind(post.topic_id)
                 .fetch_one(&mut *conn)

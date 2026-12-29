@@ -1,0 +1,717 @@
+{
+  "name": "mention_added_by_editor",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/35.json",
+      "params": {
+        "post": {
+          "raw": "A question that an editor passes on to @helper_bot and to @user2 as well."
+        }
+      }
+    }
+  ],
+  "started_at": "2026-12-29T21:12:41.656626",
+  "transaction_started_at": "2026-12-29T21:12:40.880564",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "post": {
+          "id": 35,
+          "name": "User0",
+          "username": "user0",
+          "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+          "created_at": "2026-12-23T17:19:55.584Z",
+          "cooked": "<p>A question that an editor passes on to <a class=\"mention\" href=\"/u/helper_bot\">@helper_bot</a> and to <a class=\"mention\" href=\"/u/user2\">@user2</a> as well.</p>",
+          "post_number": 1,
+          "post_type": 1,
+          "posts_count": 5,
+          "updated_at": "2026-12-29T21:12:41.724Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 1,
+          "readers_count": 0,
+          "score": 0,
+          "yours": false,
+          "topic_id": 35,
+          "topic_slug": "parity-fixture-replies-and-posters",
+          "display_username": "User0",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 2,
+          "can_edit": true,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": true,
+          "can_wiki": true,
+          "user_title": null,
+          "bookmarked": false,
+          "raw": "A question that an editor passes on to @helper_bot and to @user2 as well.",
+          "actions_summary": [
+            {
+              "id": 2,
+              "can_act": true
+            },
+            {
+              "id": 6,
+              "can_act": true
+            },
+            {
+              "id": 3,
+              "can_act": true
+            },
+            {
+              "id": 4,
+              "can_act": true
+            },
+            {
+              "id": 8,
+              "can_act": true
+            },
+            {
+              "id": 10,
+              "can_act": true
+            },
+            {
+              "id": 7,
+              "can_act": true
+            }
+          ],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 2,
+          "draft_sequence": 1,
+          "hidden": false,
+          "trust_level": 1,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "notice": {
+            "type": "new_user"
+          },
+          "reviewable_id": null,
+          "reviewable_score_count": 0,
+          "reviewable_score_pending_count": 0,
+          "post_url": "/t/parity-fixture-replies-and-posters/35/1",
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null,
+          "can_vote": false
+        }
+      }
+    }
+  ],
+  "changes": {
+    "draft_sequences": {
+      "inserted": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "sequence": 1,
+          "draft_key": "topic_35"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "notifications": {
+      "inserted": [
+        {
+          "id": 35,
+          "data": "{\"topic_title\":\"Parity fixture: replies and posters\",\"original_post_id\":35,\"original_post_type\":1,\"original_username\":\"admin\",\"revision_number\":null,\"display_username\":\"admin\",\"display_name\":\"User0\"}",
+          "read": false,
+          "user_id": 4,
+          "topic_id": 35,
+          "created_at": "2026-12-29T21:12:41.834731",
+          "updated_at": "2026-12-29T21:12:41.834731",
+          "post_number": 1,
+          "high_priority": false,
+          "post_action_id": null,
+          "notification_type": 1
+        },
+        {
+          "id": 36,
+          "data": "{\"topic_title\":\"Parity fixture: replies and posters\",\"original_post_id\":35,\"original_post_type\":1,\"original_username\":\"admin\",\"revision_number\":null,\"display_username\":\"admin\",\"display_name\":\"User0\"}",
+          "read": false,
+          "user_id": -9301,
+          "topic_id": 35,
+          "created_at": "2026-12-29T21:12:41.850172",
+          "updated_at": "2026-12-29T21:12:41.850172",
+          "post_number": 1,
+          "high_priority": false,
+          "post_action_id": null,
+          "notification_type": 1
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_custom_fields": {
+      "inserted": [
+        {
+          "id": 5,
+          "name": "rendering_user_id",
+          "value": "1",
+          "post_id": 35,
+          "created_at": "2026-12-29T21:12:41.728251",
+          "updated_at": "2026-12-29T21:12:41.728251"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_revisions": {
+      "inserted": [
+        {
+          "id": 1,
+          "hidden": false,
+          "number": 2,
+          "post_id": 35,
+          "user_id": 1,
+          "unlisted": false,
+          "created_at": "2026-12-29T21:12:41.733278",
+          "updated_at": "2026-12-29T21:12:41.733278",
+          "modifications": "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\nraw:\n- First post of a topic with several repliers, long enough to be a real post body\n  for the excerpt.\n- A question that an editor passes on to @helper_bot and to @user2 as well.\ncooked:\n- \"<p>First post of a topic with several repliers, long enough to be a real post body\n  for the excerpt.</p>\"\n- <p>A question that an editor passes on to <a class=\"mention\" href=\"/u/helper_bot\">@helper_bot</a>\n  and to <a class=\"mention\" href=\"/u/user2\">@user2</a> as well.</p>\n"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_search_data": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 35,
+            "version": 5,
+            "raw_data": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "search_data": "'bodi':23 'enough':17 'excerpt':26 'first':8 'fixtur':2A 'general':6B 'guid':7C 'long':16 'pariti':1A 'post':9,22 'poster':5A 'real':21 'repli':3A 'replier':15 'sever':14 'topic':12",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 35,
+            "version": 5,
+            "raw_data": "A question that an editor passes on to @helper_bot and to @user2 as well.",
+            "search_data": "'bot':17 'editor':12 'fixtur':2A 'general':6B 'guid':7C 'helper':16 'pariti':1A 'pass':13 'poster':5A 'question':9 'repli':3A 'user2':20 'well':22",
+            "private_message": false
+          }
+        }
+      ]
+    },
+    "posts": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 35,
+            "raw": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "wiki": false,
+            "reads": 1,
+            "score": null,
+            "cooked": "<p>First post of a topic with several repliers, long enough to be a real post body for the excerpt.</p>",
+            "hidden": false,
+            "locale": null,
+            "user_id": 2,
+            "version": 1,
+            "baked_at": "2026-12-23T17:19:55.584644",
+            "topic_id": 35,
+            "hidden_at": null,
+            "post_type": 1,
+            "raw_email": null,
+            "via_email": false,
+            "created_at": "2026-12-23T17:19:55.584705",
+            "deleted_at": null,
+            "like_count": 0,
+            "like_score": 0,
+            "self_edits": 0,
+            "sort_order": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:19:55.584705",
+            "word_count": 19,
+            "action_code": null,
+            "cook_method": 1,
+            "edit_reason": null,
+            "post_number": 1,
+            "quote_count": 0,
+            "reply_count": 0,
+            "locked_by_id": null,
+            "percent_rank": 1,
+            "reply_quoted": false,
+            "user_deleted": false,
+            "baked_version": 2,
+            "deleted_by_id": null,
+            "illegal_count": 0,
+            "qa_vote_count": 0,
+            "bookmark_count": 0,
+            "last_editor_id": 2,
+            "public_version": 1,
+            "image_upload_id": null,
+            "last_version_at": "2026-12-23T17:19:55.598818",
+            "off_topic_count": 0,
+            "hidden_reason_id": null,
+            "reply_to_user_id": null,
+            "notify_user_count": 0,
+            "inappropriate_count": 0,
+            "incoming_link_count": 0,
+            "outbound_message_id": null,
+            "reply_to_post_number": null,
+            "notify_moderators_count": 0
+          },
+          "after": {
+            "id": 35,
+            "raw": "A question that an editor passes on to @helper_bot and to @user2 as well.",
+            "wiki": false,
+            "reads": 1,
+            "score": null,
+            "cooked": "<p>A question that an editor passes on to <a class=\"mention\" href=\"/u/helper_bot\">@helper_bot</a> and to <a class=\"mention\" href=\"/u/user2\">@user2</a> as well.</p>",
+            "hidden": false,
+            "locale": null,
+            "user_id": 2,
+            "version": 2,
+            "baked_at": "2026-12-29T21:12:41.724321",
+            "topic_id": 35,
+            "hidden_at": null,
+            "post_type": 1,
+            "raw_email": null,
+            "via_email": false,
+            "created_at": "2026-12-23T17:19:55.584705",
+            "deleted_at": null,
+            "like_count": 0,
+            "like_score": 0,
+            "self_edits": 0,
+            "sort_order": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-29T21:12:41.724465",
+            "word_count": 14,
+            "action_code": null,
+            "cook_method": 1,
+            "edit_reason": null,
+            "post_number": 1,
+            "quote_count": 0,
+            "reply_count": 0,
+            "locked_by_id": null,
+            "percent_rank": 1,
+            "reply_quoted": false,
+            "user_deleted": false,
+            "baked_version": 2,
+            "deleted_by_id": null,
+            "illegal_count": 0,
+            "qa_vote_count": 0,
+            "bookmark_count": 0,
+            "last_editor_id": 1,
+            "public_version": 2,
+            "image_upload_id": null,
+            "last_version_at": "2026-12-29T21:12:41.670592",
+            "off_topic_count": 0,
+            "hidden_reason_id": null,
+            "reply_to_user_id": null,
+            "notify_user_count": 0,
+            "inappropriate_count": 0,
+            "incoming_link_count": 0,
+            "outbound_message_id": null,
+            "reply_to_post_number": null,
+            "notify_moderators_count": 0
+          }
+        }
+      ]
+    },
+    "topic_search_data": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "locale": "en",
+            "version": 4,
+            "raw_data": "Parity fixture: replies and posters First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "topic_id": 35,
+            "search_data": "'bodi':21B 'enough':15B 'excerpt':24B 'first':6B 'fixtur':2A 'long':14B 'pariti':1A 'post':7B,20B 'poster':5A 'real':19B 'repli':3A 'replier':13B 'sever':12B 'topic':10B"
+          },
+          "after": {
+            "locale": "en",
+            "version": 4,
+            "raw_data": "Parity fixture: replies and posters A question that an editor passes on to @helper_bot and to @user2 as well.",
+            "topic_id": 35,
+            "search_data": "'bot':15B 'editor':10B 'fixtur':2A 'helper':14B 'pariti':1A 'pass':11B 'poster':5A 'question':7B 'repli':3A 'user2':18B 'well':20B"
+          }
+        }
+      ]
+    },
+    "topics": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": null,
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:20:16.122007",
+            "word_count": 68,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": "Parity fixture: replies and posters",
+            "has_summary": false,
+            "posts_count": 5,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          },
+          "after": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "A question that an editor passes on to @helper_bot and to @user2 as well.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": null,
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:20:16.122007",
+            "word_count": 63,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": "Parity fixture: replies and posters",
+            "has_summary": false,
+            "posts_count": 5,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          }
+        }
+      ]
+    },
+    "user_actions": {
+      "inserted": [
+        {
+          "id": 65,
+          "user_id": 4,
+          "created_at": "2026-12-29T21:12:41.830068",
+          "updated_at": "2026-12-29T21:12:41.830068",
+          "action_type": 7,
+          "acting_user_id": 2,
+          "target_post_id": 35,
+          "target_user_id": null,
+          "target_topic_id": 35
+        },
+        {
+          "id": 66,
+          "user_id": -9301,
+          "created_at": "2026-12-29T21:12:41.846495",
+          "updated_at": "2026-12-29T21:12:41.846495",
+          "action_type": 7,
+          "acting_user_id": 2,
+          "target_post_id": 35,
+          "target_user_id": null,
+          "target_topic_id": 35
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "RKmL9BCXpEwUCnGRfgyczAxkZyQ=",
+            "created_at": "2026-12-29T21:12:41.185989",
+            "rotated_at": "2026-12-29T21:12:41.18546",
+            "updated_at": "2026-12-29T21:12:41.185989",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "RKmL9BCXpEwUCnGRfgyczAxkZyQ=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-29T21:12:41.663868",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "RKmL9BCXpEwUCnGRfgyczAxkZyQ=",
+            "created_at": "2026-12-29T21:12:41.185989",
+            "rotated_at": "2026-12-29T21:12:41.18546",
+            "updated_at": "2026-12-29T21:12:41.185989",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "RKmL9BCXpEwUCnGRfgyczAxkZyQ=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 66,
+          "email": null,
+          "action": 53,
+          "context": null,
+          "details": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.\n\n---\n\nA question that an editor passes on to @helper_bot and to @user2 as well.",
+          "post_id": 35,
+          "subject": null,
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": false,
+          "created_at": "2026-12-29T21:12:41.74489",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-29T21:12:41.74489",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_stats": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "user_id": 1,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:07:59.663488",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 1,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:07:59.53259",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 6,
+            "first_unread_pm_at": "2026-11-03T05:07:59.53259",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": "2026-12-23T17:19:55.906372",
+            "reset_bounce_score_after": null
+          },
+          "after": {
+            "user_id": 1,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:07:59.663488",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 1,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:07:59.53259",
+            "flags_disagreed": 0,
+            "post_edits_count": 1,
+            "posts_read_count": 6,
+            "first_unread_pm_at": "2026-11-03T05:07:59.53259",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": "2026-12-23T17:19:55.906372",
+            "reset_bounce_score_after": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    [
+      "notify_post_revision",
+      {
+        "user_ids": [
+          2
+        ],
+        "post_revision_id": 1
+      }
+    ],
+    [
+      "process_post",
+      {
+        "bypass_bump": false,
+        "cooking_options": null,
+        "rendering_user_id": 1,
+        "new_post": false,
+        "post_id": 35,
+        "skip_pull_hotlinked_images": false,
+        "invalidate_oneboxes": true
+      }
+    ],
+    [
+      "bot_input",
+      {
+        "user_id": 2,
+        "post_id": 35,
+        "input": "edit"
+      }
+    ],
+    [
+      "post_alert",
+      {
+        "post_id": 35,
+        "added_mentions": [
+          "helper_bot",
+          "user2"
+        ],
+        "editor_id": 1
+      }
+    ]
+  ],
+  "next_ids": {
+    "draft_sequences": 1,
+    "notifications": 35,
+    "post_custom_fields": 5,
+    "post_revisions": 1,
+    "user_actions": 65,
+    "user_histories": 66
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9301, 'Helper_bot', 'helper_bot', NULL, 1, false, false, true, true, true, now(), now()), (-9302, 'quiet_bot', 'quiet_bot', NULL, 1, false, false, true, true, false, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) VALUES (-9301, now()), (-9302, now())",
+    "INSERT INTO user_options (user_id, timezone) VALUES (-9301, NULL), (-9302, NULL)",
+    "INSERT INTO user_profiles (user_id) VALUES (-9301), (-9302)",
+    "INSERT INTO user_emails (user_id, email, normalized_email, \"primary\", created_at, updated_at) VALUES (-9301, 'helper_bot@example.invalid', 'helper_bot@example.invalid', TRUE, now(), now()), (-9302, 'quiet_bot@example.invalid', 'quiet_bot@example.invalid', TRUE, now(), now())",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) SELECT g, u, now(), now() FROM unnest(ARRAY[10, 11]) g, unnest(ARRAY[-9301, -9302]) u",
+    "INSERT INTO user_avatars (user_id, last_gravatar_download_attempt, created_at, updated_at) VALUES (-9301, now(), now(), now()), (-9302, now(), now(), now())",
+    "INSERT INTO user_search_data (user_id, search_data, raw_data, locale, version) SELECT id, setweight(to_tsvector('simple', replace(username_lower, '_', ' ')), 'A'), username_lower, 'en', 3 FROM users WHERE id IN (-9301, -9302)",
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode, hidden) VALUES (9701, -9301, 1, now(), now(), 'the bot', encode(sha256(convert_to('key-9701', 'UTF8')), 'hex'), 'key-', 0, false)"
+  ],
+  "jobs_from_jobs": [
+    [
+      "user_email in 600s",
+      {
+        "type": "user_mentioned",
+        "user_id": 4,
+        "notification_id": 35,
+        "notification_data_hash": {
+          "topic_title": "Parity fixture: replies and posters",
+          "original_post_id": 35,
+          "original_post_type": 1,
+          "original_username": "admin",
+          "revision_number": null,
+          "display_username": "admin",
+          "display_name": "User0"
+        },
+        "notification_type": "mentioned",
+        "post_id": 35
+      }
+    ]
+  ],
+  "recorded_from": {
+    "case": "2e1211d403f873eaaef206fd6a047659669039f453454c9a85a67e9355781b80",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

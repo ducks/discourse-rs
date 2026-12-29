@@ -1894,6 +1894,14 @@ pub fn router(state: &AppState) -> Router<AppState> {
             put(admin::users::trust_level_lock),
         )
         .route(
+            "/admin/users/{user_id}/interactive_bot",
+            put(admin::users::interactive_bot),
+        )
+        .route(
+            "/admin/users/{user_id}/interactive_bot.json",
+            put(admin::users::interactive_bot),
+        )
+        .route(
             "/admin/users/{user_id}/sso_record",
             delete(discourse_connect::destroy_sso_record),
         )

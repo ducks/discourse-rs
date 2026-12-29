@@ -130,6 +130,8 @@ pub struct SessionUser {
     pub uploaded_avatar_id: Option<i32>,
     pub name: Option<String>,
     pub previous_visit_at: Option<NaiveDateTime>,
+    /// The column; `is_interactive_bot` is `interactive_bot?`.
+    pub interactive_bot: bool,
     /// Set on the puppet of a live impersonation (`is_impersonating` and
     /// `impersonation_expires_at`): the user an admin acts as.
     #[sqlx(skip)]
@@ -138,7 +140,7 @@ pub struct SessionUser {
 
 pub const SESSION_USER_COLUMNS: &str = "users.id, users.username, users.trust_level, users.admin, users.moderator, users.staged, users.active, \
     users.suspended_till, users.last_seen_at, host(users.ip_address) AS ip_address, \
-    users.uploaded_avatar_id, users.name, users.previous_visit_at";
+    users.uploaded_avatar_id, users.name, users.previous_visit_at, users.interactive_bot";
 
 impl SessionUser {
     /// The session user columns for a user id.
@@ -156,6 +158,12 @@ impl SessionUser {
     pub fn suspended(&self) -> bool {
         self.suspended_till
             .is_some_and(|t| t > crate::clock::now_naive())
+    }
+
+    /// `interactive_bot?`: a bot other than the system user that hears of
+    /// what is written to it.
+    pub fn is_interactive_bot(&self) -> bool {
+        self.interactive_bot && self.id <= 0 && self.id != -1
     }
 
     /// `is_impersonating`

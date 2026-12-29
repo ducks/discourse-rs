@@ -600,7 +600,8 @@ pub async fn create_message(
 /// counts too): not for staff, nor when the trust level's allowance is
 /// 0. The message that finds none left silences its sender
 /// (chat_auto_silence_duration minutes, by the system user) and is
-/// refused.
+/// refused. An interactive bot has a limit of its own, and is never
+/// silenced.
 async fn message_rate_limiter(
     state: &AppState,
     settings: &SiteSettings,
@@ -611,6 +612,22 @@ async fn message_rate_limiter(
     };
     if guardian.is_staff() {
         return Ok(None);
+    }
+    if user.is_interactive_bot() {
+        let limiter = crate::rate_limiter::RateLimiter::new(
+            Some(crate::rate_limiter::LimitUser {
+                id: user.id,
+                staff: false,
+            }),
+            "create_interactive_bot_chat_message",
+            60,
+            30,
+        );
+        return Ok(limiter
+            .performed(&state.pool, state.config.rate_limits)
+            .await?
+            .err()
+            .map(|refused| refused.into_response(&state.i18n)));
     }
     let allowed = if user.trust_level == 0 {
         settings.get("chat_allowed_messages_for_trust_level_0")?

@@ -4688,14 +4688,17 @@ route table has been made, so this list may be short.
     src/plugins/ai/ai_bot/external_title.rs). Measured:
     parity/writes/ai_bot/external_*
 202b5d2. `feat/interactive-bots` M: core's interactive bots, which the
-    port creates and then never tells of anything: PostAlerter's
+    port created and then never told of anything: PostAlerter's
     notifications and live alerts for them (mentions, replies and
     messages from people), their notification state, no emails, their
     own rate limits (posts, chat messages) and the validators they skip,
     turning interactivity on and off (User::UpdateBotInteractivity), and
     chat's alerts. With it the whole protocol of an external bot
     (external_bot_protocol_spec.rb), over /bus/poll in
-    /message-bus/:client_id/poll's place (100)
+    /message-bus/:client_id/poll's place (100). Not ported: the switch
+    on the admin's user page and the bots list's column, whose pages
+    don't show bots yet. Measured: tests/external_bot.rs and
+    parity/writes/interactive_bots/
 202b5d3. `feat/ai-stream-reply` L: stream_reply (ResponseHttpStreamer,
     StreamReplyCustomToolsSession)
 202b5e. `feat/ai-shared-conversations` M: SharedAiConversation, its

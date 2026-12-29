@@ -1,0 +1,105 @@
+{
+  "name": "interactivity_archived",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9301/interactive_bot.json",
+      "params": {
+        "interactive_bot": false
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/3/interactive_bot.json",
+      "params": {
+        "interactive_bot": false
+      }
+    }
+  ],
+  "started_at": "2026-12-29T21:12:36.6559",
+  "transaction_started_at": "2026-12-29T21:12:35.829259",
+  "responses": [
+    {
+      "status": 503,
+      "body": {
+        "errors": [
+          "This site is in archive mode. Interactions are disabled."
+        ],
+        "error_type": "site_archived"
+      }
+    },
+    {
+      "status": 503,
+      "body": {
+        "errors": [
+          "This site is in archive mode. Interactions are disabled."
+        ],
+        "error_type": "site_archived"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "oyXlGbapduF2MsVkaegbxCPVfac=",
+            "created_at": "2026-12-29T21:12:36.140356",
+            "rotated_at": "2026-12-29T21:12:36.139808",
+            "updated_at": "2026-12-29T21:12:36.140356",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "oyXlGbapduF2MsVkaegbxCPVfac=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-29T21:12:36.664966",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "oyXlGbapduF2MsVkaegbxCPVfac=",
+            "created_at": "2026-12-29T21:12:36.140356",
+            "rotated_at": "2026-12-29T21:12:36.139808",
+            "updated_at": "2026-12-29T21:12:36.140356",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "oyXlGbapduF2MsVkaegbxCPVfac=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "site_archived": true
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9301, 'Helper_bot', 'helper_bot', NULL, 1, false, false, true, true, true, now(), now()), (-9302, 'quiet_bot', 'quiet_bot', NULL, 1, false, false, true, true, false, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) VALUES (-9301, now()), (-9302, now())",
+    "INSERT INTO user_options (user_id, timezone) VALUES (-9301, NULL), (-9302, NULL)",
+    "INSERT INTO user_profiles (user_id) VALUES (-9301), (-9302)",
+    "INSERT INTO user_emails (user_id, email, normalized_email, \"primary\", created_at, updated_at) VALUES (-9301, 'helper_bot@example.invalid', 'helper_bot@example.invalid', TRUE, now(), now()), (-9302, 'quiet_bot@example.invalid', 'quiet_bot@example.invalid', TRUE, now(), now())",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) SELECT g, u, now(), now() FROM unnest(ARRAY[10, 11]) g, unnest(ARRAY[-9301, -9302]) u",
+    "INSERT INTO user_avatars (user_id, last_gravatar_download_attempt, created_at, updated_at) VALUES (-9301, now(), now(), now()), (-9302, now(), now(), now())",
+    "INSERT INTO user_search_data (user_id, search_data, raw_data, locale, version) SELECT id, setweight(to_tsvector('simple', replace(username_lower, '_', ' ')), 'A'), username_lower, 'en', 3 FROM users WHERE id IN (-9301, -9302)",
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode, hidden) VALUES (9701, -9301, 1, now(), now(), 'the bot', encode(sha256(convert_to('key-9701', 'UTF8')), 'hex'), 'key-', 0, false)"
+  ],
+  "recorded_from": {
+    "case": "7425597a4f4feea020a0c7f29f657108b2662050cb9a183f505a73933488ccc1",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

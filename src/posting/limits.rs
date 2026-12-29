@@ -20,6 +20,8 @@ pub struct Poster {
     pub trust_level: i32,
     pub admin: bool,
     pub staff: bool,
+    /// `interactive_bot?`
+    pub interactive_bot: bool,
     pub created_at: NaiveDateTime,
 }
 
@@ -35,6 +37,7 @@ impl Poster {
             trust_level: user.trust_level,
             admin: user.admin,
             staff: user.admin || user.moderator,
+            interactive_bot: user.is_interactive_bot(),
             created_at,
         })
     }
@@ -59,7 +62,10 @@ impl Poster {
 
     /// `User#new_user_posting_on_first_day?`
     fn posting_on_first_day(&self) -> bool {
-        !self.staff && self.trust_level < 2 && self.created_at > Self::day_ago()
+        !self.staff
+            && !self.interactive_bot
+            && self.trust_level < 2
+            && self.created_at > Self::day_ago()
     }
 }
 
@@ -110,7 +116,33 @@ pub fn topic_limiters(
     Ok(limiters)
 }
 
-/// `Post#default_rate_limiter` and `limit_posts_per_day`.
+/// `Post#enforce_interactive_bot_post_limits`: an interactive bot's own
+/// limits, which hold when validations are skipped, too, and are not given
+/// back when the post is not created.
+pub async fn interactive_bot_limits(
+    pool: &PgPool,
+    s: &SiteSettings,
+    poster: &Poster,
+    enabled: bool,
+) -> Result<Result<(), LimitExceeded>, AppError> {
+    if !poster.interactive_bot || poster.staff {
+        return Ok(Ok(()));
+    }
+    let user = poster.limit_user();
+    let daily = s.get("max_interactive_bot_posts_per_day")?.to_i();
+    for limiter in [
+        RateLimiter::new(user, "create_interactive_bot_post", 1, 1),
+        RateLimiter::new(user, "interactive_bot_posts_per_day", daily, DAY),
+    ] {
+        if let Err(refused) = limiter.performed(pool, enabled).await? {
+            return Ok(Err(refused));
+        }
+    }
+    Ok(Ok(()))
+}
+
+/// `Post#default_rate_limiter` (none for an interactive bot) and
+/// `limit_posts_per_day`.
 pub fn post_limiters(
     s: &SiteSettings,
     poster: &Poster,
@@ -122,7 +154,10 @@ pub fn post_limiters(
     } else {
         s.get("rate_limit_create_post")?.to_i()
     };
-    let mut limiters = vec![RateLimiter::new(user, "create_post", 1, secs)];
+    let mut limiters = Vec::new();
+    if !poster.interactive_bot {
+        limiters.push(RateLimiter::new(user, "create_post", 1, secs));
+    }
     if poster.posting_on_first_day() && post_number > 1 {
         let max = if poster.trust_level == 1 {
             "tl1_max_replies_in_first_day"

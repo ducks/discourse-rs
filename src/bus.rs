@@ -119,7 +119,7 @@ pub fn notification_channel(user_id: i32) -> String {
 
 /// `User#publish_notifications_state`: the counts the header and the user
 /// menu show, to the user alone. Skipped for users not seen in 30 days
-/// (`allow_live_notifications?`).
+/// (`allow_live_notifications?`) who are not interactive bots.
 pub async fn publish_notifications_state(
     bus: &pg_bus::Bus,
     conn: &mut PgConnection,
@@ -128,7 +128,8 @@ pub async fn publish_notifications_state(
 ) -> Result<(), AppError> {
     let user: Option<(i64, bool, bool)> = sqlx::query_as(
         "SELECT u.seen_notification_id, \
-                COALESCE(u.last_seen_at >= now() - interval '30 days', FALSE), \
+                COALESCE(u.last_seen_at >= now() - interval '30 days', FALSE) \
+                  OR (u.interactive_bot AND u.id <= 0 AND u.id <> -1), \
                 COALESCE(o.skip_new_user_tips, FALSE) \
          FROM users u LEFT JOIN user_options o ON o.user_id = u.id WHERE u.id = $1",
     )
@@ -482,7 +483,8 @@ pub async fn publish_notification_level_change(
 
 /// The live half of `PostAlerter.create_notification_alert`: the alert
 /// the browser pops up, to the user alone when they were seen in the last
-/// 30 days (`allow_live_notifications?`).
+/// 30 days (`allow_live_notifications?`) or are an interactive bot, which
+/// listens for it over the API.
 pub async fn publish_notification_alert(
     bus: &pg_bus::Bus,
     conn: &mut PgConnection,
@@ -490,7 +492,8 @@ pub async fn publish_notification_alert(
     payload: &Value,
 ) -> Result<(), AppError> {
     let live: Option<bool> = sqlx::query_scalar(
-        "SELECT COALESCE(last_seen_at >= now() - interval '30 days', FALSE) FROM users WHERE id = $1",
+        "SELECT COALESCE(last_seen_at >= now() - interval '30 days', FALSE) \
+                OR (interactive_bot AND id <= 0 AND id <> -1) FROM users WHERE id = $1",
     )
     .bind(user_id)
     .fetch_optional(&mut *conn)

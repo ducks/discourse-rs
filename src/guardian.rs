@@ -600,6 +600,11 @@ impl Guardian {
         self.in_setting_groups(settings, "shared_drafts_allowed_groups")
     }
 
+    /// `user.interactive_bot?`
+    pub fn is_interactive_bot(&self) -> bool {
+        self.user().is_some_and(|u| u.is_interactive_bot())
+    }
+
     /// `can_see_whispers?`: whisperers (and staff within the whisper groups).
     pub fn can_see_whispers(&self, settings: &SiteSettings) -> Result<bool, SettingError> {
         self.is_whisperer(settings)
