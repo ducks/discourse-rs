@@ -1059,8 +1059,9 @@ pub async fn create_with(
 
     // The limits after_create performs (disable_rate_limits! with
     // skip_validations), rolled back when the create fails.
+    let limits_pool = db.pool_or(&ctx.host.pool).clone();
     let mut performed = Performed::new(
-        db.pool_or(&ctx.host.pool),
+        &limits_pool,
         ctx.config.rate_limits && !args.skip_validations,
     );
     // PostCreator#create's transaction.
@@ -1239,6 +1240,14 @@ pub async fn create_with(
     }
     // setup_post's extract_quoted_post_numbers: the quote_count.
     let quoted = super::quotes::quoted_post_numbers(&raw, topic_id, post_number);
+    // Post's before_create.
+    if let Err(refused) =
+        limits::interactive_bot_limits(&limits_pool, s, &poster, ctx.config.rate_limits).await?
+    {
+        tx.rollback().await?;
+        performed.undo().await?;
+        return Ok(Outcome::RateLimited(refused));
+    }
     let (post_id, created_at): (i32, NaiveDateTime) = sqlx::query_as(
         "INSERT INTO posts (user_id, topic_id, post_number, raw, cooked, created_at, updated_at, \
                             reply_to_post_number, reply_to_user_id, last_editor_id, word_count, \

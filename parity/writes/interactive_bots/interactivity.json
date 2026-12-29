@@ -1,0 +1,437 @@
+{
+  "name": "interactivity",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9301/interactive_bot.json",
+      "params": {
+        "interactive_bot": false
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9301/interactive_bot.json",
+      "params": {
+        "interactive_bot": "off"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9302/interactive_bot.json",
+      "params": {
+        "interactive_bot": "1"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9302/interactive_bot.json",
+      "params": {
+        "interactive_bot": "garbage"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9302/interactive_bot.json",
+      "params": {
+        "interactive_bot": ""
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9302/interactive_bot.json",
+      "params": {}
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-9302/interactive_bot.json",
+      "params": {
+        "interactive_bot": [
+          true
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-1/interactive_bot.json",
+      "params": {
+        "interactive_bot": true
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/3/interactive_bot.json",
+      "params": {
+        "interactive_bot": true
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/users/-99999/interactive_bot.json",
+      "params": {
+        "interactive_bot": true
+      }
+    }
+  ],
+  "started_at": "2026-12-29T21:12:38.996976",
+  "transaction_started_at": "2026-12-29T21:12:38.068648",
+  "responses": [
+    {
+      "status": 204,
+      "body": ""
+    },
+    {
+      "status": 204,
+      "body": ""
+    },
+    {
+      "status": 204,
+      "body": ""
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Interactive bot is not included in the list"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Interactive bot is not included in the list"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Interactive bot is not included in the list"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Interactive bot is not included in the list"
+        ]
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "vyEWq02OORDsujf8akleJfguB8I=",
+            "created_at": "2026-12-29T21:12:38.44592",
+            "rotated_at": "2026-12-29T21:12:38.443752",
+            "updated_at": "2026-12-29T21:12:38.44592",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "vyEWq02OORDsujf8akleJfguB8I=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-29T21:12:39.00457",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "vyEWq02OORDsujf8akleJfguB8I=",
+            "created_at": "2026-12-29T21:12:38.44592",
+            "rotated_at": "2026-12-29T21:12:38.443752",
+            "updated_at": "2026-12-29T21:12:38.44592",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "vyEWq02OORDsujf8akleJfguB8I=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 66,
+          "email": null,
+          "action": 139,
+          "context": null,
+          "details": null,
+          "post_id": null,
+          "subject": "Helper_bot",
+          "topic_id": null,
+          "new_value": "false",
+          "admin_only": true,
+          "created_at": "2026-12-29T21:12:39.01887",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-29T21:12:39.01887",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": "true",
+          "target_user_id": -9301
+        },
+        {
+          "id": 67,
+          "email": null,
+          "action": 139,
+          "context": null,
+          "details": null,
+          "post_id": null,
+          "subject": "quiet_bot",
+          "topic_id": null,
+          "new_value": "true",
+          "admin_only": true,
+          "created_at": "2026-12-29T21:12:39.05908",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-29T21:12:39.05908",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": "false",
+          "target_user_id": -9302
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "users": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": -9301,
+            "name": null,
+            "admin": false,
+            "title": null,
+            "views": 0,
+            "active": true,
+            "locale": null,
+            "staged": false,
+            "approved": true,
+            "username": "Helper_bot",
+            "moderator": false,
+            "created_at": "2026-12-29T21:12:38.068648",
+            "flag_level": 0,
+            "ip_address": null,
+            "updated_at": "2026-12-29T21:12:38.068648",
+            "approved_at": null,
+            "trust_level": 1,
+            "last_seen_at": null,
+            "suspended_at": null,
+            "date_of_birth": null,
+            "first_seen_at": null,
+            "silenced_till": null,
+            "approved_by_id": null,
+            "flair_group_id": null,
+            "last_posted_at": null,
+            "suspended_till": null,
+            "username_lower": "helper_bot",
+            "interactive_bot": true,
+            "last_emailed_at": null,
+            "primary_group_id": null,
+            "previous_visit_at": null,
+            "secure_identifier": null,
+            "uploaded_avatar_id": null,
+            "seen_notification_id": 0,
+            "last_seen_reviewable_id": null,
+            "registration_ip_address": null,
+            "required_fields_version": null,
+            "group_locked_trust_level": null,
+            "manual_locked_trust_level": null
+          },
+          "after": {
+            "id": -9301,
+            "name": null,
+            "admin": false,
+            "title": null,
+            "views": 0,
+            "active": true,
+            "locale": null,
+            "staged": false,
+            "approved": true,
+            "username": "Helper_bot",
+            "moderator": false,
+            "created_at": "2026-12-29T21:12:38.068648",
+            "flag_level": 0,
+            "ip_address": null,
+            "updated_at": "2026-12-29T21:12:39.014198",
+            "approved_at": null,
+            "trust_level": 1,
+            "last_seen_at": null,
+            "suspended_at": null,
+            "date_of_birth": null,
+            "first_seen_at": null,
+            "silenced_till": null,
+            "approved_by_id": null,
+            "flair_group_id": null,
+            "last_posted_at": null,
+            "suspended_till": null,
+            "username_lower": "helper_bot",
+            "interactive_bot": false,
+            "last_emailed_at": null,
+            "primary_group_id": null,
+            "previous_visit_at": null,
+            "secure_identifier": null,
+            "uploaded_avatar_id": null,
+            "seen_notification_id": 0,
+            "last_seen_reviewable_id": null,
+            "registration_ip_address": null,
+            "required_fields_version": null,
+            "group_locked_trust_level": null,
+            "manual_locked_trust_level": null
+          }
+        },
+        {
+          "before": {
+            "id": -9302,
+            "name": null,
+            "admin": false,
+            "title": null,
+            "views": 0,
+            "active": true,
+            "locale": null,
+            "staged": false,
+            "approved": true,
+            "username": "quiet_bot",
+            "moderator": false,
+            "created_at": "2026-12-29T21:12:38.068648",
+            "flag_level": 0,
+            "ip_address": null,
+            "updated_at": "2026-12-29T21:12:38.068648",
+            "approved_at": null,
+            "trust_level": 1,
+            "last_seen_at": null,
+            "suspended_at": null,
+            "date_of_birth": null,
+            "first_seen_at": null,
+            "silenced_till": null,
+            "approved_by_id": null,
+            "flair_group_id": null,
+            "last_posted_at": null,
+            "suspended_till": null,
+            "username_lower": "quiet_bot",
+            "interactive_bot": false,
+            "last_emailed_at": null,
+            "primary_group_id": null,
+            "previous_visit_at": null,
+            "secure_identifier": null,
+            "uploaded_avatar_id": null,
+            "seen_notification_id": 0,
+            "last_seen_reviewable_id": null,
+            "registration_ip_address": null,
+            "required_fields_version": null,
+            "group_locked_trust_level": null,
+            "manual_locked_trust_level": null
+          },
+          "after": {
+            "id": -9302,
+            "name": null,
+            "admin": false,
+            "title": null,
+            "views": 0,
+            "active": true,
+            "locale": null,
+            "staged": false,
+            "approved": true,
+            "username": "quiet_bot",
+            "moderator": false,
+            "created_at": "2026-12-29T21:12:38.068648",
+            "flag_level": 0,
+            "ip_address": null,
+            "updated_at": "2026-12-29T21:12:39.054825",
+            "approved_at": null,
+            "trust_level": 1,
+            "last_seen_at": null,
+            "suspended_at": null,
+            "date_of_birth": null,
+            "first_seen_at": null,
+            "silenced_till": null,
+            "approved_by_id": null,
+            "flair_group_id": null,
+            "last_posted_at": null,
+            "suspended_till": null,
+            "username_lower": "quiet_bot",
+            "interactive_bot": true,
+            "last_emailed_at": null,
+            "primary_group_id": null,
+            "previous_visit_at": null,
+            "secure_identifier": null,
+            "uploaded_avatar_id": null,
+            "seen_notification_id": 0,
+            "last_seen_reviewable_id": null,
+            "registration_ip_address": null,
+            "required_fields_version": null,
+            "group_locked_trust_level": null,
+            "manual_locked_trust_level": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "user_histories": 66
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9301, 'Helper_bot', 'helper_bot', NULL, 1, false, false, true, true, true, now(), now()), (-9302, 'quiet_bot', 'quiet_bot', NULL, 1, false, false, true, true, false, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) VALUES (-9301, now()), (-9302, now())",
+    "INSERT INTO user_options (user_id, timezone) VALUES (-9301, NULL), (-9302, NULL)",
+    "INSERT INTO user_profiles (user_id) VALUES (-9301), (-9302)",
+    "INSERT INTO user_emails (user_id, email, normalized_email, \"primary\", created_at, updated_at) VALUES (-9301, 'helper_bot@example.invalid', 'helper_bot@example.invalid', TRUE, now(), now()), (-9302, 'quiet_bot@example.invalid', 'quiet_bot@example.invalid', TRUE, now(), now())",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) SELECT g, u, now(), now() FROM unnest(ARRAY[10, 11]) g, unnest(ARRAY[-9301, -9302]) u",
+    "INSERT INTO user_avatars (user_id, last_gravatar_download_attempt, created_at, updated_at) VALUES (-9301, now(), now(), now()), (-9302, now(), now(), now())",
+    "INSERT INTO user_search_data (user_id, search_data, raw_data, locale, version) SELECT id, setweight(to_tsvector('simple', replace(username_lower, '_', ' ')), 'A'), username_lower, 'en', 3 FROM users WHERE id IN (-9301, -9302)",
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode, hidden) VALUES (9701, -9301, 1, now(), now(), 'the bot', encode(sha256(convert_to('key-9701', 'UTF8')), 'hex'), 'key-', 0, false)"
+  ],
+  "recorded_from": {
+    "case": "70a0162761ad601d808d9431a29151fe2ae7b7ce3405695a0ff04535b9e1d28d",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

@@ -380,6 +380,10 @@ pub async fn notify_group_summary(
     topic_id: i32,
     acting_user_id: Option<i32>,
 ) -> Result<bool, AppError> {
+    // user.bot?
+    if user_id <= 0 {
+        return Ok(false);
+    }
     let group_id: Option<i32> = sqlx::query_scalar(
         "SELECT group_id FROM topic_allowed_groups WHERE topic_id = $1 \
          AND group_id IN (SELECT group_id FROM group_users WHERE user_id = $2) \

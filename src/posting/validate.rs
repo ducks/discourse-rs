@@ -901,7 +901,11 @@ pub async fn body_errors(
     // stored for a post created with this raw (an edit's new raw included)
     // naming another post.
     let unique_mins = s.get("unique_posts_mins")?.to_i();
-    if unique_mins > 0 && !acting.is_staff() && !post.raw.trim().is_empty() {
+    if unique_mins > 0
+        && !acting.is_staff()
+        && !acting.is_interactive_bot()
+        && !post.raw.trim().is_empty()
+    {
         let key = unique_post_key(post.user_id, post.private_message, post.raw);
         let recent = crate::owned_schema::cached_get(&mut *conn, &key).await?;
         if recent.is_some_and(|id| Some(crate::ruby::to_i(&id) as i32) != post.post_id) {
@@ -1028,7 +1032,11 @@ pub async fn base_errors(
         }
     }
     // force_edit_last_validator
-    if post.new_record && !post.private_message && !acting.is_staff() {
+    if post.new_record
+        && !post.private_message
+        && !acting.is_staff()
+        && !acting.is_interactive_bot()
+    {
         let max_replies = s.get("max_consecutive_replies")?.to_i();
         if max_replies > 0
             && let Some(topic_id) = post.topic_id

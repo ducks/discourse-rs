@@ -1,0 +1,73 @@
+{
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "release_helper",
+          "trust_level": 0,
+          "interactive_bot": "garbage"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "release_helper",
+          "trust_level": 0,
+          "interactive_bot": ""
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "release_helper",
+          "trust_level": 0,
+          "interactive_bot": null
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "release_helper",
+          "trust_level": 0,
+          "interactive_bot": "on"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "release_helper",
+          "trust_level": 0,
+          "interactive_bot": 2
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/bots.json",
+      "params": {
+        "bot": {
+          "username": "release_helper",
+          "trust_level": 0,
+          "interactive_bot": [
+            true
+          ]
+        }
+      }
+    }
+  ]
+}

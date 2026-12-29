@@ -897,6 +897,18 @@ pub async fn trust_level(
     .await
 }
 
+/// PUT /admin/users/:id/interactive_bot (crate::admin::routes::bots)
+pub async fn interactive_bot(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    Path(user_id): Path<String>,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    super::bots::update_interactivity(state, guardian, &user_id, headers, uri, body).await
+}
+
 /// PUT /admin/users/:id/trust_level_lock
 pub async fn trust_level_lock(
     State(state): State<AppState>,

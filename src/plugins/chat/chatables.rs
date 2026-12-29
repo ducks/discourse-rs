@@ -204,6 +204,22 @@ impl Context<'_> {
             (String::new(), "TRUE".to_string(), Some(ids))
         };
         drop(search);
+        // chat_allowed_bot_user_ids: the interactive bots. discourse-ai
+        // takes out those of its agents and models, whose groups and
+        // modalities decide; the ones they allow come with ROADMAP 202b7.
+        let mut bots: Vec<i32> = sqlx::query_scalar(
+            "SELECT id FROM users WHERE id <= 0 AND id <> -1 AND interactive_bot",
+        )
+        .fetch_all(&mut *self.conn)
+        .await?;
+        if !bots.is_empty() && crate::plugins::ai::enabled(settings)? {
+            let ai = crate::plugins::ai::ai_bot::playground::historical_bot_user_ids(
+                &mut *self.conn,
+                None,
+            )
+            .await?;
+            bots.retain(|id| !ai.contains(id));
+        }
         let mut extra = String::new();
         if let Some(channel_id) = excluded_channel {
             let channel: Option<ChannelRow> = sqlx::query_as(&format!(
@@ -226,10 +242,11 @@ impl Context<'_> {
                         (SELECT chat_enabled FROM user_options WHERE user_id = users.id) AS chat_enabled, users.username_lower \
                  FROM users {joins} \
                  WHERE {condition} AND ($1::int[] IS NULL OR users.id = ANY($1)) \
-                   AND users.id > 0 \
+                   AND (users.id > 0 OR users.id = ANY($2)) \
                    AND NOT EXISTS (SELECT 1 FROM anonymous_users a WHERE a.user_id = users.id){extra}"
             ))
             .bind(&ids)
+            .bind(&bots)
             .fetch_all(&mut *self.conn)
             .await?;
         let mut users: Vec<(DmUser, i32, String)> = rows

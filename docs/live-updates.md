@@ -105,6 +105,19 @@ arrives within 25 seconds (and any that came with it), else empty:
 Poll again with `position` set to the answer's `position`. `gap: true`
 means the same as the stream's `gap` event.
 
+## Bots
+
+A bot account that is not interactive is never notified of anything. An
+interactive one (the `interactive_bot` of `POST /admin/users/bots.json`, or
+`PUT /admin/users/:id/interactive_bot.json`) hears of what a person writes to
+it: a mention by name, a reply to its own post, a post in a message it was
+itself added to. Follow these with the bot's API key:
+
+- `/notification-alert/<bot id>`: each such post, with its `topic_id` and
+  `post_number`;
+- `/chat/notification-alert/<bot id>`: the same for chat, in channels the
+  bot is a member of, with `channel_id` and `chat_message_id`.
+
 ## Delivery
 
 Messages are published inside the transaction that makes the change and

@@ -64,6 +64,7 @@ mod demo_smoke;
 mod direct_uploads;
 mod discourse_diff;
 mod external_auth;
+mod external_bot;
 mod fancy_title;
 mod finish_installation;
 mod flag_modal_rest;

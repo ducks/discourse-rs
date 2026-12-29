@@ -75,14 +75,22 @@ fn cast_string(v: Option<&Value>) -> Option<String> {
     }
 }
 
-/// `ActiveModel::Type::Boolean#cast`: nil for nil or "", false for the
-/// false values (0 among them), else true.
-fn cast_boolean(v: &Value) -> Option<bool> {
+/// `ActiveSupportTypeExtensions::Boolean#cast`, strict: nil for what is
+/// neither one of the true values nor of the false ones.
+fn cast_strict_boolean(v: &Value) -> Option<bool> {
     match v {
-        Value::Null => None,
         Value::Bool(b) => Some(*b),
-        Value::Number(n) => Some(n.as_f64() != Some(0.0)),
-        other => crate::ruby::cast_boolean(crate::params::scalar(other).as_deref()),
+        Value::Number(n) => match n.as_i64() {
+            Some(1) => Some(true),
+            Some(0) => Some(false),
+            _ => None,
+        },
+        Value::String(s) => match s.as_str() {
+            "1" | "t" | "T" | "true" | "TRUE" | "on" | "ON" => Some(true),
+            "0" | "f" | "F" | "false" | "FALSE" | "off" | "OFF" => Some(false),
+            _ => None,
+        },
+        _ => None,
     }
 }
 
@@ -133,7 +141,7 @@ pub(crate) struct Contract {
     name: Option<String>,
     username: String,
     trust_level: i32,
-    /// `attribute :interactive_bot, :boolean, default: false`
+    /// `attribute :interactive_bot, :boolean, default: false, strict: true`
     interactive_bot: bool,
     api_key: Option<KeyContract>,
 }
@@ -175,6 +183,18 @@ pub(crate) fn contract(
             None,
         ));
     }
+    let interactive_bot = match bot.get("interactive_bot") {
+        None => Some(false),
+        Some(v) => cast_strict_boolean(v),
+    };
+    if interactive_bot.is_none() {
+        errors.push(message(
+            state,
+            "interactive_bot",
+            "errors.messages.inclusion",
+            None,
+        ));
+    }
     let api_key = key.map(|k| KeyContract {
         description: cast_string(k.get("description")),
         scope_mode: cast_string(k.get("scope_mode")).unwrap_or_default(),
@@ -208,10 +228,7 @@ pub(crate) fn contract(
         name,
         username: username.unwrap_or_default(),
         trust_level: trust_level.unwrap_or_default() as i32,
-        interactive_bot: bot
-            .get("interactive_bot")
-            .and_then(cast_boolean)
-            .unwrap_or(false),
+        interactive_bot: interactive_bot.unwrap_or_default(),
         api_key,
     }))
 }
@@ -456,6 +473,83 @@ pub(crate) async fn persist(
     Ok(Ok((user_id, key)))
 }
 
+/// PUT /admin/users/:id/interactive_bot(.json): User::UpdateBotInteractivity
+pub(crate) async fn update_interactivity(
+    state: AppState,
+    guardian: crate::guardian::Guardian,
+    user_id: &str,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    // AdminConstraint: nobody else has the route.
+    if !guardian.is_admin() {
+        return Ok(crate::routes::topics::not_found_response(&state));
+    }
+    let Some(p) = super::config_about::params_of(&state, &headers, &uri, &body, "PUT") else {
+        return Ok(crate::routes::session::bad_csrf());
+    };
+    let actor = super::mcp::acting(&guardian)?;
+    let mut tx = state.pool.begin().await?;
+    let s = settings(&state, &mut tx).await?;
+    // block_if_archived, ahead of the action.
+    if let Some(r) = archived(&state, &s)? {
+        return Ok(r);
+    }
+    let Some(interactive) = p.get("interactive_bot").and_then(cast_strict_boolean) else {
+        return Ok(json_errors(vec![message(
+            &state,
+            "interactive_bot",
+            "errors.messages.inclusion",
+            None,
+        )]));
+    };
+    let user_id = crate::ruby::to_i(user_id);
+    let user: Option<(i32, String, bool)> =
+        sqlx::query_as("SELECT id, username, interactive_bot FROM users WHERE id = $1 FOR UPDATE")
+            .bind(user_id)
+            .fetch_optional(&mut *tx)
+            .await?;
+    let Some((id, username, before)) = user else {
+        return Ok(crate::routes::topics::not_found_response(&state));
+    };
+    // can_update_bot_interactivity?
+    if id > 0 || id == -1 {
+        return Ok(crate::routes::search::invalid_access(&state));
+    }
+    if before != interactive {
+        sqlx::query(
+            "UPDATE users SET interactive_bot = $2, updated_at = clock_timestamp() WHERE id = $1",
+        )
+        .bind(id)
+        .bind(interactive)
+        .execute(&mut *tx)
+        .await?;
+        // StaffActionLogger#log_bot_interactivity_change
+        sqlx::query(
+            "INSERT INTO user_histories (action, acting_user_id, target_user_id, subject, \
+                                         previous_value, new_value, admin_only, created_at, updated_at) \
+             VALUES ($1, $2, $3, $4, $5, $6, $7, clock_timestamp(), clock_timestamp())",
+        )
+        .bind(crate::staff_action_logs::action_id(
+            "change_bot_interactivity",
+        ))
+        .bind(actor)
+        .bind(id)
+        .bind(&username)
+        .bind(before.to_string())
+        .bind(interactive.to_string())
+        .bind(crate::staff_action_logs::admin_only(
+            "change_bot_interactivity",
+            &s,
+        )?)
+        .execute(&mut *tx)
+        .await?;
+        tx.commit().await?;
+    }
+    Ok(StatusCode::NO_CONTENT.into_response())
+}
+
 /// POST /admin/users/bots(.json)
 pub(crate) async fn create_bot(
     state: AppState,
@@ -478,7 +572,7 @@ pub(crate) async fn create_bot(
     // `params.expect(bot: %i[name username trust_level interactive_bot] +
     // plugin params)` (chat registers none since d51d71902f6):
     // a hash with a permitted scalar, else ParameterMissing.
-    let bot: Map<String, Value> = match p.get("bot") {
+    let mut bot: Map<String, Value> = match p.get("bot") {
         Some(Value::Object(m)) => m
             .iter()
             .filter(|(k, v)| {
@@ -493,6 +587,13 @@ pub(crate) async fn create_bot(
     };
     if bot.is_empty() {
         return Ok(super::mcp::param_missing("bot"));
+    }
+    // Strong parameters drop what is not a scalar; it is refused, not
+    // taken as left out.
+    if p.get("bot")
+        .is_some_and(|b| b.get("interactive_bot").is_some())
+    {
+        bot.entry("interactive_bot").or_insert(Value::Null);
     }
     // `key`, since `api_key` would be read as a credential.
     let key = match p.get("key") {

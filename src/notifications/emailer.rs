@@ -118,12 +118,15 @@ pub async fn process_notification(
         active: bool,
         staged: bool,
         approved: bool,
+        interactive_bot: bool,
         email_level: Option<i32>,
         email_messages_level: Option<i32>,
         has_options: bool,
     }
     let user: Option<Recipient> = sqlx::query_as(
-        "SELECT u.active, u.staged, u.approved, o.email_level, o.email_messages_level, \
+        "SELECT u.active, u.staged, u.approved, \
+                u.interactive_bot AND u.id <= 0 AND u.id <> -1 AS interactive_bot, \
+                o.email_level, o.email_messages_level, \
                 o.user_id IS NOT NULL AS has_options \
          FROM users u LEFT JOIN user_options o ON o.user_id = u.id WHERE u.id = $1",
     )
@@ -134,6 +137,7 @@ pub async fn process_notification(
         active,
         staged,
         approved,
+        interactive_bot,
         email_level,
         email_messages_level,
         has_options,
@@ -141,6 +145,9 @@ pub async fn process_notification(
     else {
         return Err(Unsupported("a notification email for a user that is gone").into());
     };
+    if interactive_bot {
+        return Ok(());
+    }
     let delay = |private: bool| -> Result<i64, AppError> {
         Ok(if no_delay {
             0

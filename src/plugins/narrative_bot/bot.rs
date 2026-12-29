@@ -327,6 +327,7 @@ impl<'a> Bot<'a> {
                 trust_level: user.trust_level,
                 admin: user.admin,
                 staff,
+                interactive_bot: false,
                 created_at: user.created_at,
             };
             drop(conn);

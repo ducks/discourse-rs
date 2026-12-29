@@ -1,0 +1,29 @@
+{
+  "user": "user1",
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9301, 'Helper_bot', 'helper_bot', NULL, 1, false, false, true, true, true, now(), now()), (-9302, 'quiet_bot', 'quiet_bot', NULL, 1, false, false, true, true, false, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) VALUES (-9301, now()), (-9302, now())",
+    "INSERT INTO user_options (user_id, timezone) VALUES (-9301, NULL), (-9302, NULL)",
+    "INSERT INTO user_profiles (user_id) VALUES (-9301), (-9302)",
+    "INSERT INTO user_emails (user_id, email, normalized_email, \"primary\", created_at, updated_at) VALUES (-9301, 'helper_bot@example.invalid', 'helper_bot@example.invalid', TRUE, now(), now()), (-9302, 'quiet_bot@example.invalid', 'quiet_bot@example.invalid', TRUE, now(), now())",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) SELECT g, u, now(), now() FROM unnest(ARRAY[10, 11]) g, unnest(ARRAY[-9301, -9302]) u",
+    "INSERT INTO user_avatars (user_id, last_gravatar_download_attempt, created_at, updated_at) VALUES (-9301, now(), now(), now()), (-9302, now(), now(), now())",
+    "INSERT INTO user_search_data (user_id, search_data, raw_data, locale, version) SELECT id, setweight(to_tsvector('simple', replace(username_lower, '_', ' ')), 'A'), username_lower, 'en', 3 FROM users WHERE id IN (-9301, -9302)",
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, description, key_hash, truncated_key, scope_mode, hidden) VALUES (9701, -9301, 1, now(), now(), 'the bot', encode(sha256(convert_to('key-9701', 'UTF8')), 'hex'), 'key-', 0, false)",
+    "INSERT INTO user_chat_channel_memberships (user_id, chat_channel_id, following, muted, notification_level, created_at, updated_at) VALUES (-9301, 2, true, false, 1, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/chat/2.json",
+      "params": {
+        "message": "Hello @helper_bot and @quiet_bot"
+      }
+    }
+  ],
+  "run_jobs": [
+    "Jobs::Chat::ProcessMessage",
+    "Jobs::Chat::NotifyMentioned",
+    "Jobs::Chat::NotifyWatching"
+  ]
+}
