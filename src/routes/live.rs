@@ -58,6 +58,7 @@ use serde_json::Value;
 
 use crate::guardian::Guardian;
 use crate::html::PostFragment;
+use crate::plugins::ai::ai_bot::conversation_titler::TITLES_CHANNEL;
 use crate::plugins::ai::ai_bot::playground;
 use crate::posting::revisions::find_post_with_deleted;
 use crate::session::current::AuthGuardian;
@@ -120,6 +121,9 @@ pub struct Params {
     /// header icon is kept current but not its sidebar sections, which
     /// the page doesn't draw.
     admin_panel: Option<String>,
+    /// A page with the AI bot's conversations panel: the titles the bot
+    /// gives them.
+    ai: Option<String>,
 }
 
 /// GET /live
@@ -202,6 +206,9 @@ pub async fn page(
         channels.push(format!("/notification-alert/{id}"));
         channels.push(format!("/reviewable_counts/{id}"));
         channels.push(format!("/do-not-disturb/{id}"));
+        if params.ai.is_some() && crate::plugins::ai::enabled(&settings)? {
+            channels.push(TITLES_CHANNEL.to_string());
+        }
     }
     // Chat's unread state: its followed channels' new messages and the
     // member's mentions in them, and their own read tracking.
@@ -498,6 +505,14 @@ async fn handle_batch(
                         .data(data.to_string()),
                 );
             }
+        } else if message.channel == TITLES_CHANNEL {
+            // static/js/ai-conversations.js's _applyTitleUpdate.
+            live.pending.push_back(
+                Event::default()
+                    .event("ai-title")
+                    .id(id)
+                    .data(message.data.to_string()),
+            );
         } else if message.channel == crate::topics::banner::CHANNEL {
             // BannerInit#onMessage: the banner made, or null.
             live.pending.push_back(
@@ -1553,6 +1568,7 @@ async fn list_state(live: &Live) -> Result<String, AppError> {
                 member: member.as_ref(),
                 plugin_sections: "",
                 color_selector: "",
+                ai_bot_link: false,
             },
         )?;
         out.push_str(&links.concat());
@@ -2116,6 +2132,7 @@ async fn chat_chrome(live: &mut Live, id: Option<Position>) -> Result<(), AppErr
         member: member.as_ref(),
         plugin_sections: "",
         color_selector: "",
+        ai_bot_link: false,
     };
     let Some(chat) = crate::plugins::chat::view::load(
         &mut conn,

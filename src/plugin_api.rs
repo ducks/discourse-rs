@@ -365,10 +365,12 @@ pub fn enabled(settings: &SiteSettings) -> Result<Vec<&'static Arc<dyn Plugin>>,
 }
 
 /// Who registered a homepage option: the bundled chat plugin
-/// (crate::plugins::chat::homepage) or a plugin on this API.
+/// (crate::plugins::chat::homepage), discourse-ai
+/// (crate::plugins::ai::ai_bot::page) or a plugin on this API.
 #[derive(Clone, Copy)]
 pub enum HomepageOwner {
     Chat,
+    AiConversations,
     Plugin(&'static Arc<dyn Plugin>),
 }
 
@@ -376,13 +378,19 @@ pub enum HomepageOwner {
 pub type HomepageOption = (HomepageOwner, Homepage);
 
 /// `DiscoursePluginRegistry.homepage_options`: the enabled plugins', chat's
-/// first as the bundled plugins load first.
+/// then discourse-ai's first as the bundled plugins load first.
 pub fn homepages(settings: &SiteSettings) -> Result<Vec<HomepageOption>, AppError> {
     let mut out = Vec::new();
     if crate::plugins::chat::enabled(settings)? {
         out.push((
             HomepageOwner::Chat,
             crate::plugins::chat::homepage::HOMEPAGE,
+        ));
+    }
+    if crate::plugins::ai::enabled(settings)? {
+        out.push((
+            HomepageOwner::AiConversations,
+            crate::plugins::ai::ai_bot::page::HOMEPAGE,
         ));
     }
     out.extend(enabled(settings)?.into_iter().filter_map(|plugin| {
@@ -400,6 +408,9 @@ pub fn offered_homepages(settings: &SiteSettings) -> Result<Vec<HomepageOption>,
     for option in homepages(settings)? {
         let offered = match option.0 {
             HomepageOwner::Chat => crate::plugins::chat::homepage::offered(settings)?,
+            HomepageOwner::AiConversations => {
+                crate::plugins::ai::ai_bot::page::homepage_offered(settings)?
+            }
             HomepageOwner::Plugin(_) => true,
         };
         if offered {
@@ -409,8 +420,7 @@ pub fn offered_homepages(settings: &SiteSettings) -> Result<Vec<HomepageOption>,
     Ok(out)
 }
 
-/// The option's `path`: a plugin's as it gives it, chat's from its
-/// channel.
+/// The option's `path`: as the plugin gives it, chat's from its channel.
 pub async fn homepage_path(
     conn: &mut PgConnection,
     settings: &SiteSettings,
@@ -418,7 +428,7 @@ pub async fn homepage_path(
 ) -> Result<String, AppError> {
     match option.0 {
         HomepageOwner::Chat => crate::plugins::chat::homepage::path(conn, settings).await,
-        HomepageOwner::Plugin(_) => Ok(option.1.path.to_string()),
+        HomepageOwner::AiConversations | HomepageOwner::Plugin(_) => Ok(option.1.path.to_string()),
     }
 }
 
@@ -439,6 +449,10 @@ pub async fn homepage_available(
     let checked = match owner {
         HomepageOwner::Chat => {
             crate::plugins::chat::homepage::available(conn, settings, guardian, crawler).await
+        }
+        HomepageOwner::AiConversations => {
+            crate::plugins::ai::ai_bot::page::homepage_available(conn, settings, guardian, crawler)
+                .await
         }
         HomepageOwner::Plugin(plugin) => plugin.homepage_available(conn, settings, guardian).await,
     };

@@ -1,7 +1,7 @@
 //! discourse-ai's AiBot::ConversationsController
 //! (app/controllers/discourse_ai/ai_bot/conversations_controller.rb): a
-//! member's conversations with the bot, a new one, and starring them. The
-//! page that shows them is ROADMAP 202b5c2.
+//! member's conversations with the bot, a new one, and starring them, and
+//! the page that shows them.
 
 use axum::Json;
 use axum::body::Bytes;
@@ -15,7 +15,7 @@ use crate::params;
 use crate::plugins::ai::agents::errors::{Errors, Numericality};
 use crate::plugins::ai::ai_bot::conversation_route::{self, Modality, RouteError, Source};
 use crate::plugins::ai::ai_bot::{
-    TOPIC_AI_AGENT_ID_FIELD, TOPIC_AI_LLM_MODEL_ID_FIELD, conversations,
+    TOPIC_AI_AGENT_ID_FIELD, TOPIC_AI_LLM_MODEL_ID_FIELD, conversations, page,
 };
 use crate::posting::create::NewPost;
 use crate::session::current::AuthGuardian;
@@ -24,7 +24,7 @@ use crate::topic_list::{Mode, TopicListSerializer};
 use crate::url::Urls;
 use crate::{AppError, AppState};
 
-const BASE: &str = "/discourse-ai/ai-bot/conversations";
+const BASE: &str = page::PATH;
 
 /// The actions' `requires_plugin` and `requires_login`: the site's settings
 /// and the member.
@@ -146,6 +146,53 @@ pub async fn index(
         "conversations": out,
     }))
     .into_response())
+}
+
+/// GET /discourse-ai/ai-bot/conversations: the page (the route and
+/// controller discourse-ai-bot-conversations), or the list when JSON is
+/// asked for. Visitors get the preview, or the login page without one.
+pub async fn page(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    headers: HeaderMap,
+    uri: Uri,
+) -> Result<Response, AppError> {
+    if super::wants_json(uri.query(), &headers) {
+        return index(State(state), AuthGuardian(guardian), headers, uri).await;
+    }
+    let mut conn = state.pool.acquire().await?;
+    let settings =
+        SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
+    if !crate::plugins::ai::enabled(&settings)? {
+        return Ok(super::topics::not_found_response(&state));
+    }
+    if guardian.is_anonymous()
+        && !crate::plugins::ai::ai_bot::keys::anonymous_preview(&settings, &guardian)?
+    {
+        drop(conn);
+        return super::login_required::login_page(&state, &settings, &headers, &uri).await;
+    }
+    let mut frame = super::groups::frame(
+        &state,
+        &mut conn,
+        &settings,
+        &guardian,
+        &headers,
+        &uri,
+        crate::sidebar::Active::Route(page::ROUTE.into()),
+    )
+    .await?;
+    let panel = page::Panel::load(&mut conn, &settings, &state.i18n, &guardian, None).await?;
+    let base_path = state.config.globals.relative_url_root();
+    let chrome = &mut frame.site.chrome;
+    chrome.use_ai_conversations_panel(base_path, &panel);
+    chrome.add_body_class("ai-bot-conversations-page");
+    let main = if guardian.is_anonymous() {
+        page::preview_html(&state.i18n)
+    } else {
+        page::page_html(&mut conn, &settings, &state.i18n, &guardian).await?
+    };
+    super::groups::finish(frame, &settings, String::new(), main)
 }
 
 /// POST /discourse-ai/ai-bot/conversations
@@ -287,10 +334,10 @@ pub async fn update_starred(
 }
 
 pub(crate) fn routes(mut router: axum::Router<AppState>) -> axum::Router<AppState> {
-    use axum::routing::{get, post, put};
+    use axum::routing::{get, put};
     router = router
         .route(&format!("{BASE}.json"), get(index).post(create))
-        .route(BASE, post(create));
+        .route(BASE, get(self::page).post(create));
     for suffix in ["", ".json"] {
         router = router.route(
             &format!("{BASE}/{{topic_id}}/starred{suffix}"),

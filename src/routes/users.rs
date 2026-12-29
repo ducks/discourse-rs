@@ -1370,6 +1370,7 @@ async fn messages_page(
         route,
         group: group_name.as_deref().map(|name| (name, group_level)),
         viewing_self,
+        ai_bot: crate::plugins::ai::ai_bot::page::homepage_offered(&settings)?,
         viewer_admin: guardian.is_admin(),
         show_new_pm: viewing_self && can_send_private_messages,
         can_send_private_messages,

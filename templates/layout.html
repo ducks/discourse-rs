@@ -288,6 +288,7 @@
                   <ul class="icons d-header-icons">
                     {#- Header::Icons' interface-color-selector, ahead of search. -#}
                     {{- chrome.color_head.header_item|safe }}
+                    {{- chrome.ai_bot_header_icon|safe }}
                     {%- call search_button() %}
                     {{- chrome.chat_header_icon|safe }}
                     {%- if mobile && !chrome.hamburger.is_empty() %}{% call hamburger_button() %}{% endif %}
@@ -361,6 +362,16 @@
               paints, then handles the toggles. -#}
           <script src="{{ crate::assets::url(base_path, "sidebar.js") }}"></script>
           {%- if chrome.docs_sidebar %}<script src="{{ crate::assets::url(base_path, "docs-sidebar.js") }}" defer></script>{% endif %}
+          {%- endif %}
+          {%- if !chrome.ai_conversations.is_empty() %}
+          <script type="application/json" id="ai-conversations-data">{{ chrome.ai_conversations|safe }}</script>
+          {%- if chrome.chat_dialog_strings.is_empty() %}
+          <script type="application/json" id="dialog-strings">{{ chrome.dialog_strings()|safe }}</script>
+          {%- endif %}
+          <script src="{{ crate::assets::url(base_path, "dialog.js") }}" defer></script>
+          <script src="{{ crate::assets::url(base_path, "autocomplete.js") }}" defer></script>
+          <script src="{{ crate::assets::url(base_path, "combo-box.js") }}" defer></script>
+          <script src="{{ crate::assets::url(base_path, "ai-conversations.js") }}" defer></script>
           {%- endif %}
           <div id="main-outlet"{% block main_outlet_attrs %}{% endblock %}>
             {#- The application template's main container on every page:

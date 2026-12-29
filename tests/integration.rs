@@ -20,6 +20,7 @@ mod ai_aws_credentials;
 mod ai_completions;
 mod ai_completions_recorded;
 mod ai_contexts_recorded;
+mod ai_conversations_page;
 mod ai_documents_recorded;
 mod ai_histories_recorded;
 mod ai_prompts_recorded;

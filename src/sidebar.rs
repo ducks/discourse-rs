@@ -150,6 +150,8 @@ pub struct Context<'a> {
     /// The interface color selector's footer button (crate::color_mode),
     /// empty when not shown there.
     pub color_selector: &'a str,
+    /// The community section links to the AI bot's conversations.
+    pub ai_bot_link: bool,
 }
 
 impl Context<'_> {
@@ -703,7 +705,8 @@ fn custom_section(section: &Value, cx: &Context) -> Result<String, SettingError>
             more.push(generated);
         }
     }
-    // The plugins' secondary links, after the section's own.
+    // The plugins' links, after the section's own.
+    primary.extend(crate::plugins::ai::ai_bot::page::community_link(cx));
     more.extend(crate::plugins::cakeday::view::community_more_links(cx)?);
     let mut html = String::new();
     for link in &primary {

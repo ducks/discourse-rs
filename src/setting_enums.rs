@@ -130,23 +130,7 @@ pub async fn runtime(
             for choice in homepage_choices(cx)? {
                 values.push(json!({ "name": format!("filters.{choice}.title"), "value": choice }));
             }
-            // In load order: chat, discourse-ai, then the plugins on the API.
-            let offered = crate::plugin_api::offered_homepages(cx.settings)?;
-            let (chat, others): (Vec<_>, Vec<_>) = offered
-                .into_iter()
-                .partition(|(owner, _)| matches!(owner, crate::plugin_api::HomepageOwner::Chat));
-            for (_, homepage) in chat {
-                values.push(json!({ "name": homepage.name, "value": homepage.id }));
-            }
-            if cx.defs.plugin_enabled("discourse-ai", cx.settings)
-                && cx.settings.get("ai_bot_enabled")?.truthy()
-            {
-                values.push(json!({
-                    "name": "discourse_ai.ai_bot.conversations.homepage_option",
-                    "value": "ai-conversations",
-                }));
-            }
-            for (_, homepage) in others {
+            for (_, homepage) in crate::plugin_api::offered_homepages(cx.settings)? {
                 values.push(json!({ "name": homepage.name, "value": homepage.id }));
             }
             (json!(values), true)

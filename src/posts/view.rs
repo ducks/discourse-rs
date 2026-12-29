@@ -1976,12 +1976,15 @@ fn admin_post_menu(cx: &PostContext, p: &Value) -> String {
 /// What static/js/add-pm-participants.js needs for the message's
 /// AddPmParticipants modal (InvitePanel), which the topic map's add
 /// participant button opens: empty unless the viewer may invite to the
-/// message (details.can_invite_to).
+/// message (details.can_invite_to) or it is with discourse-ai's bot, whose
+/// Invite button shows to everyone in it.
 pub fn add_pm_participants_config(cx: &PostContext, view: &Value) -> String {
     let Some(username) = cx.viewer else {
         return String::new();
     };
-    if view["archetype"] != "private_message" || view["details"]["can_invite_to"] != true {
+    if view["archetype"] != "private_message"
+        || (view["details"]["can_invite_to"] != true && view["is_bot_pm"] != true)
+    {
         return String::new();
     }
     let l = cx.list;
@@ -1996,6 +1999,7 @@ pub fn add_pm_participants_config(cx: &PostContext, view: &Value) -> String {
             // routes/topic.js#showInvite: the route has no isPM, so the
             // forum invite's title.
             "title": tr("user.invited.create"),
+            "aiTitle": tr("discourse_ai.ai_bot.invite_ai_conversation.title"),
             "instructions": tr(if can_invite_via_email {
                 "topic.invite_private.email_or_username"
             } else {
@@ -3364,6 +3368,12 @@ pub fn topic_map(cx: &PostContext, view: &Value, modifier: &str) -> String {
             ));
         }
         stats.push_str("</div>");
+    }
+    // The topic-map-participants-after outlet.
+    if view["is_bot_pm"] == true {
+        stats.push_str(&crate::plugins::ai::ai_bot::view::conversation_invite(
+            cx, view,
+        ));
     }
     // The estimated read time, past three minutes.
     let read_minutes = ((n("word_count") as f64 / cx.settings.read_time_word_count.max(1) as f64)
