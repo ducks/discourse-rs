@@ -807,6 +807,10 @@ pub async fn root(
             "/chat/c/{slug}/{id}",
             axum::routing::get(super::chat_pages::channel),
         ),
+        crate::plugin_api::HomepageOwner::AiConversations => axum::Router::new().route(
+            crate::plugins::ai::ai_bot::page::PATH,
+            axum::routing::get(super::ai_conversations::page),
+        ),
         crate::plugin_api::HomepageOwner::Plugin(plugin) => plugin.routes(),
     };
     let request = axum::extract::Request::from_parts(parts, body);

@@ -168,6 +168,27 @@
     }
   });
 
+  // The topic map's Participants open their cards, as the header's do
+  // (static/js/header-topic-info.js).
+  document.addEventListener(
+    "click",
+    function (event) {
+      var link = event.target.closest(".ai-conversation__participants a.icon");
+      if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      var group = link.parentNode.classList.contains("trigger-group-card");
+      var card = group ? Discourse.showGroupCard : Discourse.showUserCard;
+      if (!card) {
+        return;
+      }
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      card(link.getAttribute("title"), link);
+    },
+    true
+  );
+
   function caret(name, state) {
     return (
       '<svg class="fa d-icon d-icon-' +

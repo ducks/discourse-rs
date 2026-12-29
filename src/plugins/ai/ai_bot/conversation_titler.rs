@@ -20,6 +20,10 @@ use crate::{AppError, AppState, Unsupported};
 const FALLBACK_TITLE_LENGTH: usize = 80;
 const MAX_POSTS: i64 = 5;
 
+/// `TITLE_CHANNEL`: the titles of a member's conversations, for the list of
+/// them.
+pub const TITLES_CHANNEL: &str = "/discourse-ai/ai-bot/topic-titles";
+
 const SYSTEM_PROMPT: &str = "You are titlebot. Given a conversation, you will suggest a title.
 
 - You will never respond with anything but the suggested title.
@@ -190,13 +194,8 @@ impl ConversationTitler<'_> {
         bus.publish(&mut conn, &channel, &json!({ "title": title }), Some(&tags))
             .await?;
         let told = json!({ "title": title, "topic_id": topic_id });
-        bus.publish(
-            &mut conn,
-            "/discourse-ai/ai-bot/topic-titles",
-            &told,
-            Some(&tags),
-        )
-        .await?;
+        bus.publish(&mut conn, TITLES_CHANNEL, &told, Some(&tags))
+            .await?;
         Ok(())
     }
 }

@@ -66,6 +66,8 @@ pub struct Messages<'a> {
     /// (`group.group_user.notification_level`).
     pub group: Option<(&'a str, Option<i64>)>,
     pub viewing_self: bool,
+    /// discourse-ai's `ai_bot_enabled`: AiBotChatsTab.
+    pub ai_bot: bool,
     /// `currentUser.isAdmin`
     pub viewer_admin: bool,
     /// `showNewPM`
@@ -255,6 +257,15 @@ fn sub_nav(cx: &ListContext, m: &Messages) -> String {
                 t(cx, "user.messages.archive"),
                 m.route == Route::Archive,
             ));
+            if m.viewing_self && m.ai_bot {
+                out.push_str(&item(
+                    "user-nav__messages-ai-bot-chats",
+                    format!("{}{}", cx.base_path, crate::plugins::ai::ai_bot::page::PATH),
+                    "discobot",
+                    t(cx, "discourse_ai.bot_chats.tab_label"),
+                    false,
+                ));
+            }
         }
         Some((name, _)) => {
             let group = format!("{base}/messages/group/{}", uri_component(name));

@@ -6,6 +6,7 @@ pub mod conversation_titler;
 pub mod conversations;
 pub mod job;
 pub mod keys;
+pub mod page;
 pub mod playground;
 pub mod reply_lock;
 pub mod schedule;

@@ -131,13 +131,37 @@ fn categories_wrapper(cx: &PostContext, category: &ListCategory) -> String {
     out
 }
 
+/// Participant (components/header/topic/participant.gjs): one of a
+/// message's allowed users or groups, whose card its link opens.
+pub(crate) fn participant_html(cx: &PostContext, participant: &Value, avatar_size: i64) -> String {
+    let base = cx.list.base_path;
+    match participant["username"].as_str() {
+        Some(username) => format!(
+            "<span class=\"trigger-user-card\"><a class=\"icon\" data-auto-route=\"true\" href=\"{base}/u/{}\" title=\"{}\">{}</a></span>",
+            escape(&username.to_lowercase()),
+            escape(username),
+            avatar_img(
+                s(&participant["avatar_template"]),
+                avatar_size,
+                &format!(" title=\"{}\"", escape(username))
+            )
+        ),
+        None => {
+            let name = escape(s(&participant["name"]));
+            format!(
+                "<span class=\"trigger-group-card\"><a class=\"icon\" data-auto-route=\"true\" href=\"{base}/g/{name}\" title=\"{name}\"><span>{} {name}</span></a></span>",
+                icon("users", None)
+            )
+        }
+    }
+}
+
 /// `.topic-header-participants`: the message's users then its groups, up
 /// to maxExtraItems (5 beside tags, else 10), and a link to the top for
 /// the rest. As Ember counts them, the rest are the allowed users and the
 /// topic's own `allowed_groups` (which the topic view document leaves
 /// out), not the details' groups.
 fn participants(cx: &PostContext, view: &Value, url: &str) -> String {
-    let list = cx.list;
     let details = &view["details"];
     let empty = Vec::new();
     let users = details["allowed_users"].as_array().unwrap_or(&empty);
@@ -148,30 +172,11 @@ fn participants(cx: &PostContext, view: &Value, url: &str) -> String {
 
     let mut out = String::from("<div class=\"topic-header-participants\">");
     for participant in users.iter().chain(groups.iter()).take(max_extra_items) {
-        match participant["username"].as_str() {
-            Some(username) => out.push_str(&format!(
-                "<span class=\"trigger-user-card\"><a class=\"icon\" data-auto-route=\"true\" href=\"{}/u/{}\" title=\"{}\">{}</a></span>",
-                list.base_path,
-                escape(&username.to_lowercase()),
-                escape(username),
-                avatar_img(
-                    s(&participant["avatar_template"]),
-                    cx.settings.avatar_size_24,
-                    &format!(" title=\"{}\"", escape(username))
-                )
-            )),
-            None => {
-                let name = s(&participant["name"]);
-                out.push_str(&format!(
-                    "<span class=\"trigger-group-card\"><a class=\"icon\" data-auto-route=\"true\" href=\"{}/g/{}\" title=\"{}\"><span>{} {}</span></a></span>",
-                    list.base_path,
-                    escape(name),
-                    escape(name),
-                    icon("users", None),
-                    escape(name)
-                ));
-            }
-        }
+        out.push_str(&participant_html(
+            cx,
+            participant,
+            cx.settings.avatar_size_24,
+        ));
     }
     if total > max_extra_items {
         out.push_str(&format!(

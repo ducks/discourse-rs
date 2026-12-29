@@ -4657,7 +4657,16 @@ route table has been made, so this list may be short.
     Measured: parity/writes/ai_bot (conversations_*)
 202b5c2. `feat/ai-conversations-page` L: the conversations page with its
     agent and model pickers, its sidebar (starred, by date), the header
-    icon, the homepage option and the anonymous preview
+    icon, the homepage option, the anonymous preview, the community
+    section's link, My messages' Bot chats tab and the Invite button in a
+    conversation's topic map.
+    Not here: the page's own list of conversations under the mobile tab
+    bar (AiBotMobileConversationList) and its tab, as the port has no such
+    bar; disabling the input once a hosted model's credits are used up,
+    which needs AiCreditsController#status (the client lets the member ask
+    when that check fails); sharing from a conversation's menu, 202b5e's.
+    Measured: tests/ai_conversations_page.rs and
+    tests/browser/ai-bot.spec.js
 202b5c3. `feat/ai-docked-composer` L: the docked composer in a bot's
     conversation, the debug button and its modal, and an admin's link
     from a bot's avatar to its agent

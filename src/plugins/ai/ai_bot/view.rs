@@ -1,10 +1,11 @@
 //! What discourse-ai's bot draws on the topic page
 //! (initializers/ai-bot-replies.js): the agent's name in the poster's
-//! place (AiAgentFlair) and a reply's Stop and Retry buttons, which
+//! place (AiAgentFlair), a conversation's Invite button and participants in
+//! the topic map, and a reply's Stop and Retry buttons, which
 //! static/js/discourse-ai-bot.js runs. The rest of that initializer comes
-//! with what it opens: the header icon and the docked composer with
-//! ROADMAP 202b5c, the share button with 202b5e, the debug button with
-//! 202b5c.
+//! with what it opens: the docked composer and the debug button with
+//! ROADMAP 202b5c3, the share button with 202b5e. The header icon is
+//! page.rs's.
 
 use std::collections::HashMap;
 
@@ -14,6 +15,7 @@ use sqlx::PgConnection;
 use super::keys::enabled_agents;
 use crate::AppError;
 use crate::guardian::Guardian;
+use crate::header_topic_view::participant_html;
 use crate::plugins::ai::enabled;
 use crate::post_view::{PostContext, button, d_icon, user_link_attrs};
 use crate::site_settings::{SettingError, SiteSettings};
@@ -37,6 +39,28 @@ impl AiBotUi {
             show_model_name: settings.get("ai_bot_show_model_name")?.truthy(),
         }))
     }
+}
+
+/// AiConversationInvite (connectors/topic-map-participants-after): a
+/// conversation's Invite button, which opens AddPmParticipants
+/// (static/js/add-pm-participants.js), and who is in it. The panel's
+/// stylesheet hides the map's own participants for it.
+pub fn conversation_invite(cx: &PostContext, view: &Value) -> String {
+    let details = &view["details"];
+    let participants: String = ["allowed_users", "allowed_groups"]
+        .iter()
+        .filter_map(|key| details[key].as_array())
+        .flatten()
+        .map(|p| participant_html(cx, p, cx.settings.avatar_size_48))
+        .collect();
+    format!(
+        "<div class=\"ai-conversation__participants\"><button class=\"btn btn-icon-text btn-default ai-conversations__invite-button\" type=\"button\">{}<span class=\"d-button-label\">{}</span></button>{participants}</div>",
+        d_icon("user-plus", None),
+        escape(&t(
+            cx.list,
+            "discourse_ai.ai_bot.invite_ai_conversation.button"
+        ))
+    )
 }
 
 /// `currentUser.ai_enabled_agents`, by the user each speaks as

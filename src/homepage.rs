@@ -130,7 +130,7 @@ pub async fn option_path(
     option: &plugin_api::HomepageOption,
 ) -> Result<Option<String>, AppError> {
     let (owner, homepage) = option;
-    if let plugin_api::HomepageOwner::Plugin(_) = owner {
+    if !matches!(owner, plugin_api::HomepageOwner::Chat) {
         return Ok(Some(homepage.path.to_string()));
     }
     let effective = if guardian.is_anonymous() {
@@ -151,6 +151,23 @@ pub async fn option_path(
             Ok(None)
         }
     }
+}
+
+/// `discoveryHomepageRoute`: the way back to the topics for a visitor whose
+/// homepage (`current`) this is, the top menu's first list when a plugin's
+/// page has `/`.
+pub fn discovery_path(
+    settings: &SiteSettings,
+    guardian: &Guardian,
+    current: &str,
+) -> Result<String, AppError> {
+    if plugin_homepage(settings, current)?.is_none() {
+        return Ok("/".to_string());
+    }
+    let first = top_menu_names(settings)?
+        .into_iter()
+        .find(|n| guardian.is_authenticated() || ANONYMOUS_MENU_ITEMS.contains(&n.as_str()));
+    Ok(format!("/{}", first.as_deref().unwrap_or("latest")))
 }
 
 /// The plugin homepage this visitor's homepage is, if any.

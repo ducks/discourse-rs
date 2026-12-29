@@ -858,6 +858,18 @@ async fn show(
             )),
         );
     }
+    // discourse-ai: the conversations panel for one of the member's own.
+    if crate::plugins::ai::ai_bot::page::is_conversation_of(&rendered.json, guardian.user_id()) {
+        let panel = crate::plugins::ai::ai_bot::page::Panel::load(
+            &mut conn,
+            &settings,
+            &state.i18n,
+            guardian,
+            rendered.json["id"].as_i64(),
+        )
+        .await?;
+        site.chrome.use_ai_conversations_panel(&base_path, &panel);
+    }
     // TopicRoute#setupController: the topic's searchContext.
     site.chrome
         .set_search_context("topic", &rendered.json["id"].to_string());

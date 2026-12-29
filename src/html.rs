@@ -434,6 +434,12 @@ pub struct Chrome {
     /// The documentation plugin's docs panel replaced the sidebar's
     /// sections (use_docs_panel): docs-sidebar.js runs.
     pub docs_sidebar: bool,
+    /// The AI bot's header icon (plugins::ai::ai_bot::page), empty when
+    /// not shown.
+    pub ai_bot_header_icon: String,
+    /// ai-conversations.js's data, on a page with the conversations panel
+    /// (use_ai_conversations_panel).
+    pub ai_conversations: String,
     /// Rails' admin stylesheet, which staff are served on every page.
     pub admin_stylesheet: bool,
     /// The wizard stylesheet's fonts (/assets/wizard_fonts.css), which
@@ -551,6 +557,37 @@ impl Chrome {
     }
 }
 
+impl Chrome {
+    /// The AI bot's conversations panel in place of the forum's sections
+    /// (AiConversationsSidebarManager#forceCustomSidebar), on its page and
+    /// the member's conversations. The titles the bot gives them arrive
+    /// live.
+    pub fn use_ai_conversations_panel(
+        &mut self,
+        base_path: &str,
+        panel: &crate::plugins::ai::ai_bot::page::Panel,
+    ) {
+        let Some(i18n) = self.i18n.clone() else {
+            return;
+        };
+        let html = panel.html(&i18n, base_path, &self.color_head.footer_button);
+        if !self.sidebar.is_empty() {
+            self.sidebar = crate::sidebar::wrap_sidebar(&i18n, &html);
+        }
+        if !self.hamburger.is_empty() {
+            self.hamburger = crate::sidebar::wrap_hamburger(&html);
+        }
+        if !self.ai_bot_header_icon.is_empty() {
+            self.ai_bot_header_icon =
+                crate::plugins::ai::ai_bot::page::header_icon(&i18n, base_path, Some(&panel.exit));
+        }
+        self.live_params = remove_param(&self.live_params, "sidebar");
+        self.live_param("ai", "1");
+        self.add_body_class("has-ai-conversations-sidebar");
+        self.ai_conversations = panel.data.clone();
+    }
+}
+
 /// `params` (`&a=1&b=2`) less the `name` parameter.
 fn remove_param(params: &str, name: &str) -> String {
     params
@@ -572,6 +609,11 @@ impl Chrome {
             Some(i18n) => i18n,
             None => vendored_i18n(),
         }
+    }
+
+    /// dialog.js's #dialog-strings.
+    pub fn dialog_strings(&self) -> String {
+        dialog_strings(self.i18n())
     }
 
     /// The Ember client's `i18n(key)`: the `js.` string, an admin's site
@@ -1415,6 +1457,13 @@ impl Site {
             )?;
         }
         let color_selector = self.chrome.color_head.footer_button.clone();
+        let ai_bot =
+            crate::plugins::ai::ai_bot::page::entry(&mut *conn, settings, &state.i18n, guardian)
+                .await?;
+        if ai_bot.header {
+            self.chrome.ai_bot_header_icon =
+                crate::plugins::ai::ai_bot::page::header_icon(&state.i18n, &self.base_path, None);
+        }
         let sidebar_cx = |plugin_sections| {
             inputs.as_ref().map(|(_, member)| crate::sidebar::Context {
                 i18n: &state.i18n,
@@ -1424,6 +1473,7 @@ impl Site {
                 member: member.as_ref(),
                 plugin_sections,
                 color_selector: &color_selector,
+                ai_bot_link: ai_bot.community,
             })
         };
         // Chat's header icon and sidebar sections (chat-setup.js adds the

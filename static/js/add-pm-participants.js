@@ -61,7 +61,7 @@
     return helpers().row(item, index);
   }
 
-  function show(cfg) {
+  function show(cfg, title) {
     var s = cfg.strings;
     var state = {
       invitee: null,
@@ -214,8 +214,9 @@
         })
         .then(function (html) {
           var doc = new DOMParser().parseFromString(html, "text/html");
-          var fresh = doc.querySelectorAll(".topic-map .participants");
-          document.querySelectorAll(".topic-map .participants").forEach(function (el, i) {
+          var lists = ".topic-map .participants, .topic-map .ai-conversation__participants";
+          var fresh = doc.querySelectorAll(lists);
+          document.querySelectorAll(lists).forEach(function (el, i) {
             if (fresh[i]) {
               el.replaceWith(document.importNode(fresh[i], true));
             }
@@ -300,7 +301,7 @@
 
     Discourse.modal.show({
       className: "add-pm-participants",
-      title: s.title,
+      title: title,
       body: function (body, close) {
         body.classList.add("invite", "modal-panel");
         panel = document.createElement("div");
@@ -392,13 +393,16 @@
   }
 
   document.addEventListener("click", function (event) {
-    var button = event.target.closest(".topic-map .add-participant-btn");
+    var button = event.target.closest(
+      ".topic-map .add-participant-btn, .topic-map .ai-conversations__invite-button"
+    );
     if (!button || !window.Discourse || !Discourse.modal) {
       return;
     }
     var cfg = config();
     if (cfg) {
-      show(cfg);
+      // discourse-ai's AiConversationInvite has a title of its own.
+      show(cfg, button.classList.contains("ai-conversations__invite-button") ? cfg.strings.aiTitle : cfg.strings.title);
     }
   });
 })();

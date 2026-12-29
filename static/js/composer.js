@@ -5109,6 +5109,9 @@
     );
   }
 
+  // For the pages with an input of their own (ai-conversations.js).
+  Discourse.uploadMarkdown = uploadMarkdown;
+
   // The progress line: the uploads' combined progress while they send,
   // "Processing upload" while the server stores them.
   function showProgress() {
