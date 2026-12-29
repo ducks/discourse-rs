@@ -399,6 +399,51 @@ pub async fn card_agent_ids(
     ))
 }
 
+/// The agent an admin's link from a bot's avatar edits, on the card opened
+/// in a message (`user-card-avatar-link` in ai-bot-replies.js): the one
+/// that wrote the post, else the conversation's, else the bot's only one.
+pub async fn card_agent(
+    conn: &mut PgConnection,
+    agent_ids: &[i64],
+    user_id: Option<i64>,
+    topic_id: i32,
+    post_id: Option<i64>,
+) -> Result<Option<i64>, AppError> {
+    let message: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM topics WHERE id = $1 AND archetype = 'private_message')",
+    )
+    .bind(topic_id)
+    .fetch_one(&mut *conn)
+    .await?;
+    if !message {
+        return Ok(None);
+    }
+    let wrote: Option<String> = sqlx::query_scalar(
+        "SELECT f.value FROM post_custom_fields f JOIN posts p ON p.id = f.post_id \
+         WHERE p.id = $1 AND p.topic_id = $2 AND p.user_id = $3 AND f.name = $4 \
+         ORDER BY f.id LIMIT 1",
+    )
+    .bind(post_id)
+    .bind(topic_id)
+    .bind(user_id)
+    .bind(POST_AI_AGENT_ID_FIELD)
+    .fetch_optional(&mut *conn)
+    .await?;
+    let wrote = wrote.map(|id| crate::ruby::to_i(&id));
+    let topics = topic_field(conn, topic_id, TOPIC_AI_AGENT_ID_FIELD)
+        .await?
+        .map(|id| crate::ruby::to_i(&id));
+    Ok(pick_card_agent(agent_ids, wrote, topics))
+}
+
+fn pick_card_agent(agent_ids: &[i64], wrote: Option<i64>, topics: Option<i64>) -> Option<i64> {
+    match wrote.or(topics) {
+        Some(id) if agent_ids.contains(&id) => Some(id),
+        _ if wrote.is_none() && agent_ids.len() == 1 => Some(agent_ids[0]),
+        _ => None,
+    }
+}
+
 /// `EntryPoint.personal_message_bot_user_ids(user)`, for
 /// `can_send_pm_to_ai_bot?`
 pub async fn personal_message_bots(
@@ -419,4 +464,20 @@ pub async fn personal_message_bots(
         .filter(|(agent, _, _)| agent.allow_personal_messages)
         .map(|(_, user_id, _)| user_id)
         .collect())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::pick_card_agent;
+
+    #[test]
+    fn a_card_links_the_agent_that_spoke() {
+        assert_eq!(pick_card_agent(&[1, 2], Some(2), Some(1)), Some(2));
+        assert_eq!(pick_card_agent(&[1, 2], None, Some(1)), Some(1));
+        assert_eq!(pick_card_agent(&[1, 2], None, None), None);
+        // Another agent's conversation, or none's, and a bot with one.
+        assert_eq!(pick_card_agent(&[1], None, Some(9)), Some(1));
+        assert_eq!(pick_card_agent(&[1], None, None), Some(1));
+        assert_eq!(pick_card_agent(&[1], Some(9), Some(1)), None);
+    }
 }

@@ -66,6 +66,9 @@
         "css/discourse-solved.css",
         "css/discourse-ai-bot.css",
         "css/ai-conversations.css",
+        "css/docked-composer.css",
+        "css/ai-docked-composer.css",
+        "css/ai-debug-modal.css",
         "css/discourse-assign.css",
         "css/post-voting.css",
         "css/discourse-presence.css",
@@ -817,6 +820,20 @@
       "content_type": "js",
       "files": [
         "js/ai-conversations.js"
+      ]
+    },
+    {
+      "name": "ai-docked-composer.js",
+      "content_type": "js",
+      "files": [
+        "js/ai-docked-composer.js"
+      ]
+    },
+    {
+      "name": "ai-debug-modal.js",
+      "content_type": "js",
+      "files": [
+        "js/ai-debug-modal.js"
       ]
     },
     {

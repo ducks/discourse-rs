@@ -53,7 +53,24 @@ pub async fn show(
         .map(crate::ruby::to_i)
         .filter(|id| *id != 0)
         .map(|id| id as i32);
+    // discourse-ai's user-card-avatar-link: a bot's agent, for admins.
+    let agent = match (topic_id, doc["user"]["ai_agent_ids"].as_array()) {
+        (Some(topic), Some(ids)) if guardian.is_admin() => {
+            let ids: Vec<i64> = ids.iter().filter_map(|id| id.as_i64()).collect();
+            let post = params.post_id.as_deref().map(crate::ruby::to_i);
+            crate::plugins::ai::ai_bot::keys::card_agent(
+                &mut conn,
+                &ids,
+                doc["user"]["id"].as_i64(),
+                topic,
+                post,
+            )
+            .await?
+        }
+        _ => None,
+    };
     let viewer = Viewer {
+        agent,
         id: guardian.user_id(),
         can_direct_message: crate::plugins::chat::user_can_direct_message(
             &mut conn, &settings, guardian,

@@ -321,12 +321,6 @@ pub async fn check_access(
     Ok(Json(json!({ "allowed": allowed })).into_response())
 }
 
-/// The rest of `can_debug_ai_bot_conversation?`, once the target is seen.
-fn may_debug(settings: &SiteSettings, guardian: &Guardian) -> Result<bool, AppError> {
-    Ok(settings.get("ai_bot_enabled")?.truthy()
-        && guardian.in_setting_groups(settings, "ai_bot_debugging_allowed_groups")?)
-}
-
 /// GET /discourse-ai/ai-bot/post/:post_id/show-debug-info: the request that
 /// wrote a post, else the latest one of what comes before it.
 pub async fn debug_info(
@@ -344,7 +338,7 @@ pub async fn debug_info(
         return Ok(super::topics::not_found_response(&state));
     };
     if !sees(&mut tx, &settings, &guardian, id, topic_id).await?
-        || !may_debug(&settings, &guardian)?
+        || !crate::plugins::ai::ai_bot::view::may_debug(&settings, &guardian)?
     {
         return Ok(super::search::invalid_access(&state));
     }
@@ -404,7 +398,7 @@ pub async fn debug_info_by_id(
             .await?
             .is_empty(),
     };
-    if !seen || !may_debug(&settings, &guardian)? {
+    if !seen || !crate::plugins::ai::ai_bot::view::may_debug(&settings, &guardian)? {
         return Ok(super::search::invalid_access(&state));
     }
     Ok(Json(audit_log::serialize(&mut tx, id).await?).into_response())

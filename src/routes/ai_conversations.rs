@@ -286,7 +286,7 @@ pub async fn create(
         from_composer: true,
         ..Default::default()
     };
-    super::posts::create_with(&state, &settings, &guardian, args).await
+    super::posts::create_with(&state, &settings, &guardian, args, false).await
 }
 
 /// PUT /discourse-ai/ai-bot/conversations/:topic_id/starred

@@ -2,10 +2,10 @@
 //! (initializers/ai-bot-replies.js): the agent's name in the poster's
 //! place (AiAgentFlair), a conversation's Invite button and participants in
 //! the topic map, and a reply's Stop and Retry buttons, which
-//! static/js/discourse-ai-bot.js runs. The rest of that initializer comes
-//! with what it opens: the docked composer and the debug button with
-//! ROADMAP 202b5c3, the share button with 202b5e. The header icon is
-//! page.rs's.
+//! static/js/discourse-ai-bot.js runs, and its debug button, which
+//! static/js/ai-debug-modal.js does. The rest of that initializer: the
+//! header icon is page.rs's, the docked composer docked.rs's, and the
+//! share button comes with ROADMAP 202b5e.
 
 use std::collections::HashMap;
 
@@ -64,30 +64,45 @@ pub fn conversation_invite(cx: &PostContext, view: &Value) -> String {
 }
 
 /// `currentUser.ai_enabled_agents`, by the user each speaks as
-/// (`agentForUser`): whether it is an external bot.
+/// (`agentForUser`): its id and whether it is an external bot; and
+/// whether the debug button shows, which it does in messages only.
 #[derive(Debug, Default, Clone)]
-pub struct ViewerAgents(HashMap<i64, bool>);
+pub struct ViewerAgents {
+    by_user: HashMap<i64, (i64, bool)>,
+    pub can_debug: bool,
+}
 
 impl ViewerAgents {
     pub async fn load(
         conn: &mut PgConnection,
         settings: &SiteSettings,
         guardian: &Guardian,
+        private_message: bool,
     ) -> Result<ViewerAgents, AppError> {
         if !enabled(settings)? || !guardian.is_authenticated() {
             return Ok(ViewerAgents::default());
         }
-        Ok(ViewerAgents(
-            enabled_agents(conn, settings, guardian)
+        Ok(ViewerAgents {
+            by_user: enabled_agents(conn, settings, guardian)
                 .await?
                 .into_iter()
-                .map(|(agent, user_id, _)| (user_id.into(), agent.external_bot))
+                .map(|(agent, user_id, _)| (user_id.into(), (agent.id, agent.external_bot)))
                 .collect(),
-        ))
+            can_debug: private_message && may_debug(settings, guardian)?,
+        })
     }
 
     fn external(&self, p: &Value) -> Option<bool> {
-        self.0.get(&p["user_id"].as_i64()?).copied()
+        Some(self.by_user.get(&p["user_id"].as_i64()?)?.1)
+    }
+
+    pub fn is_agent(&self, user_id: i64) -> bool {
+        self.by_user.contains_key(&user_id)
+    }
+
+    /// An agent of the viewer's, by its own id, that is an external bot.
+    pub fn is_external_agent(&self, agent_id: i64) -> bool {
+        self.by_user.values().any(|a| *a == (agent_id, true))
     }
 }
 
@@ -131,7 +146,15 @@ pub fn cancel_info(cx: &PostContext, p: &Value) -> String {
     )
 }
 
-/// The post menu's AiCancelStreamingButton and AiRetryStreamingButton.
+/// `can_debug_ai_bot_conversations`, and what is left of
+/// `can_debug_ai_bot_conversation?` once its target is seen.
+pub fn may_debug(settings: &SiteSettings, guardian: &Guardian) -> Result<bool, AppError> {
+    Ok(settings.get("ai_bot_enabled")?.truthy()
+        && guardian.in_setting_groups(settings, "ai_bot_debugging_allowed_groups")?)
+}
+
+/// The post menu's AiDebugButton (static/js/ai-debug-modal.js),
+/// AiCancelStreamingButton and AiRetryStreamingButton.
 pub fn menu_buttons(cx: &PostContext, p: &Value) -> String {
     if cx.settings.ai_bot.is_none() || cx.viewer.is_none() {
         return String::new();
@@ -143,6 +166,16 @@ pub fn menu_buttons(cx: &PostContext, p: &Value) -> String {
         || p["user_id"]
             .as_i64()
             .is_some_and(|id| id <= MAX_AGENT_USER_ID);
+    if from_bot && cx.topic.ai_agents.can_debug {
+        let title = t(cx.list, "discourse_ai.ai_bot.debug_ai");
+        out.push_str(&button(
+            "btn no-text btn-icon post-action-menu__debug-ai btn-flat",
+            &title,
+            &title,
+            "info",
+            "",
+        ));
+    }
     if from_bot {
         let title = t(cx.list, "discourse_ai.ai_bot.cancel_streaming");
         out.push_str(&button(

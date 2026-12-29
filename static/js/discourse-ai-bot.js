@@ -2,7 +2,9 @@
 // reply shown as it is written, from the page's stream's `ai-bot` events
 // (GET /live, which cooks what the model wrote so far), its Stop and Retry
 // buttons, and the look of its thinking (decorate-ai-thinking.js). Ember
-// types the new letters out between updates; here they land together.
+// types the new letters out between updates; here they land together. Its
+// app events bot-reply-started and bot-reply-finished are ai-bot:started
+// and ai-bot:finished, for ai-docked-composer.js.
 (function () {
   "use strict";
 
@@ -68,6 +70,10 @@
     );
   }
 
+  function announce(name, postId) {
+    document.dispatchEvent(new CustomEvent("ai-bot:" + name, { detail: { postId: Number(postId) } }));
+  }
+
   function finish(article) {
     clearTimeout(timers[article.dataset.postId]);
     delete timers[article.dataset.postId];
@@ -75,6 +81,7 @@
     article.querySelectorAll(".cooked .progress-dot").forEach(function (dot) {
       dot.remove();
     });
+    announce("finished", article.dataset.postId);
   }
 
   document.addEventListener("click", function (event) {
@@ -118,7 +125,9 @@
   function show(data) {
     var article = document.querySelector('article[data-post-id="' + Number(data.post_id) + '"]');
     var cooked = article && article.querySelector(".cooked");
+    // Its post may be on its way still.
     if (!cooked) {
+      announce(data.done ? "finished" : "started", data.post_id);
       return;
     }
     // The sections a reader opened stay open.
@@ -149,6 +158,7 @@
       return;
     }
     article.classList.add("streaming");
+    announce("started", data.post_id);
     clearTimeout(timers[data.post_id]);
     timers[data.post_id] = setTimeout(function () {
       finish(article);

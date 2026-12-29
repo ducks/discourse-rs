@@ -1,0 +1,200 @@
+/* The docked composer: common/components/docked-composer.scss. */
+.docked-composer {
+  --docked-composer-input-min-height: 2.5em;
+  --docked-composer-max-width: 100%;
+  --docked-composer-content-offset: 0;
+  --docked-composer-drag-offset: 0px;
+  position: sticky;
+  bottom: 0;
+  z-index: 50;
+  background: var(--secondary);
+  padding: 0.75em 0 max(env(safe-area-inset-bottom), 0.75em);
+  margin-top: 1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.docked-composer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2.5em;
+  height: 2.5em;
+  background: linear-gradient(to bottom, transparent, var(--secondary));
+  pointer-events: none;
+}
+html.keyboard-visible .docked-composer {
+  padding-bottom: 0.5em;
+}
+.docked-composer__resize-handle {
+  width: 100%;
+  max-width: var(--docked-composer-max-width);
+  padding-left: var(--docked-composer-content-offset);
+  margin: 0 auto;
+  box-sizing: border-box;
+  height: 0.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+.docked-composer__resize-handle::after {
+  content: "";
+  width: 2em;
+  height: 3px;
+  background: var(--primary-low);
+  border-radius: 3px;
+  transition: background 0.15s ease-in-out;
+}
+.docked-composer__resize-handle:hover::after, .docked-composer__resize-handle:active::after, .docked-composer__resize-handle:focus-visible::after {
+  background: var(--primary-medium);
+}
+.docked-composer__resize-handle:focus-visible {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 2px;
+}
+.docked-composer__header {
+  width: 100%;
+  max-width: var(--docked-composer-max-width);
+  padding-left: var(--docked-composer-content-offset);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.docked-composer__inner {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5em;
+  width: 100%;
+  max-width: var(--docked-composer-max-width);
+  box-sizing: border-box;
+}
+.docked-composer__editor {
+  flex: 1 1 auto;
+  min-width: 0;
+  contain: inline-size;
+  position: relative;
+}
+.docked-composer__editor .d-editor-container {
+  background: transparent;
+}
+.docked-composer__editor .d-editor-button-bar__scroll-btn {
+  --fade-color: var(--d-input-bg-color);
+}
+.docked-composer__editor .d-editor-textarea-column {
+  position: relative;
+  border: var(--d-input-border);
+  border-radius: var(--d-input-border-radius);
+  background: var(--d-input-bg-color);
+  transition: border-color 0.15s ease-in-out;
+}
+.docked-composer__editor .d-editor-textarea-column:focus-within {
+  border-color: var(--d-input-focused-color);
+  outline: 2px solid var(--d-input-focused-color);
+  outline-offset: -2px;
+}
+.docked-composer__editor .d-editor-textarea-column:has(.d-editor-input[disabled]) {
+  background: var(--d-input-bg-color--disabled);
+}
+.docked-composer__editor .d-editor-preview-wrapper {
+  display: none;
+}
+.docked-composer__editor .d-editor-textarea-wrapper {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.docked-composer__editor .d-editor-textarea-wrapper.in-focus {
+  outline: none;
+}
+.docked-composer__editor .d-editor-input {
+  border: none;
+  background: transparent;
+  max-height: 70vh;
+  min-height: calc(var(--docked-composer-input-min-height) + var(--docked-composer-drag-offset, 0px));
+  resize: none;
+  padding-right: 3.5em;
+}
+.docked-composer__editor .d-editor-input:focus-visible {
+  outline: none;
+}
+.docked-composer--auto-resize {
+  --docked-composer-auto-resize-max-height: min(
+    70vh,
+    calc(
+      var(--docked-composer-input-min-height) +
+        var(--docked-composer-max-resize-offset, 400px)
+    )
+  );
+}
+.docked-composer--auto-resize .docked-composer__editor .d-editor-input {
+  flex: none;
+  height: auto;
+  max-height: var(--docked-composer-auto-resize-max-height);
+  min-height: var(--docked-composer-input-min-height);
+  overflow-y: auto;
+}
+.docked-composer--auto-resize .docked-composer__editor textarea.d-editor-input {
+  field-sizing: content;
+}
+.docked-composer--auto-resize .docked-composer__editor .ProseMirror-container {
+  height: auto;
+  max-height: var(--docked-composer-auto-resize-max-height);
+}
+.docked-composer--auto-resize .docked-composer__editor .ProseMirror.d-editor-input {
+  flex: none;
+  overflow-y: visible;
+}
+.docked-composer__submit-btn.btn {
+  position: absolute;
+  right: 0.5em;
+  bottom: 0.5em;
+  z-index: 2;
+  min-width: auto;
+  min-height: auto;
+  padding: 0.35em 0.5em;
+  border-radius: var(--d-button-border-radius);
+  background: transparent !important;
+}
+.docked-composer__submit-btn.btn .d-icon {
+  color: var(--tertiary) !important;
+  font-size: var(--font-up-1);
+}
+.docked-composer__submit-btn.btn:hover:not(:disabled), .docked-composer__submit-btn.btn:focus-visible {
+  background: var(--primary-very-low) !important;
+}
+.docked-composer__submit-btn.btn:hover:not(:disabled) .d-icon, .docked-composer__submit-btn.btn:focus-visible .d-icon {
+  color: var(--tertiary-hover, var(--tertiary)) !important;
+}
+.docked-composer__submit-btn.btn:disabled, .docked-composer__submit-btn.btn[disabled] {
+  cursor: not-allowed;
+}
+.docked-composer__submit-btn.btn:disabled .d-icon, .docked-composer__submit-btn.btn[disabled] .d-icon {
+  color: var(--primary-low-mid) !important;
+}
+.docked-composer__uploads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  width: 100%;
+  max-width: var(--docked-composer-max-width);
+  padding-block: 1rem;
+  padding-left: var(--docked-composer-content-offset);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.docked-composer__upload {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--primary-low);
+  border-radius: 10em;
+  padding-left: 0.75em;
+  color: var(--primary-high);
+  font-size: var(--font-down-2);
+}
+.docked-composer__upload-progress {
+  margin-left: 0.5em;
+}
+.docked-composer__upload-remove:hover .d-icon, .docked-composer__upload-cancel:hover .d-icon {
+  color: var(--danger);
+}

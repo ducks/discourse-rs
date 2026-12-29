@@ -23,7 +23,7 @@ use crate::url::Urls;
 use crate::{AppError, AppState, Unsupported};
 
 /// `create_params` that this slice does not write: refused, not ignored.
-const UNPORTED_CREATE_PARAMS: [&str; 13] = [
+const UNPORTED_CREATE_PARAMS: [&str; 12] = [
     "target_usernames",
     "shared_draft",
     "is_warning",
@@ -34,7 +34,6 @@ const UNPORTED_CREATE_PARAMS: [&str; 13] = [
     "auto_track",
     "visible",
     "locale",
-    "nested_post",
     "skip_validations",
     "featured_link",
 ];
@@ -232,15 +231,19 @@ pub async fn create(
         },
         ..Default::default()
     };
-    create_with(&state, &settings, &guardian, args).await
+    let nested = params::string(&p, "nested_post")
+        .is_some_and(|v| v != "false" && !crate::ruby::is_blank(&v));
+    create_with(&state, &settings, &guardian, args, nested).await
 }
 
-/// NewPostManager over the arguments, answered with NewPostResultSerializer.
+/// NewPostManager over the arguments, answered with NewPostResultSerializer:
+/// a post on its own unless `nested` (backwards_compatible_json).
 pub(super) async fn create_with(
     state: &AppState,
     settings: &SiteSettings,
     guardian: &crate::guardian::Guardian,
     args: NewPost,
+    nested: bool,
 ) -> Result<Response, AppError> {
     let cook_host = Host::from_state(state);
     let ctx = Ctx {
@@ -272,6 +275,9 @@ pub(super) async fn create_with(
             if let Value::Object(p) = &mut post {
                 p.insert("reads".into(), json!(0));
                 p.insert("readers_count".into(), json!(0));
+            }
+            if nested {
+                post = json!({"action": "create_post", "post": post, "success": true});
             }
             Ok((StatusCode::OK, Json(post)).into_response())
         }

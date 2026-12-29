@@ -458,6 +458,13 @@ pub struct EmojiPickerUi {
     pub template: String,
 }
 
+/// The upload button an editor's extraButtons add.
+pub struct ToolbarUpload {
+    pub class: &'static str,
+    pub icon: &'static str,
+    pub title: &'static str,
+}
+
 /// The composer's and the About me's bar (lib/composer/toolbar.ts, the
 /// composer's extraButtons and enable-emoji.js' button): fontStyles (bold,
 /// italic, the heading menu), insertions (link, blockquote, code, upload)
@@ -465,7 +472,7 @@ pub struct EmojiPickerUi {
 /// static/js/editor-toolbar.js.
 pub(crate) fn editor_toolbar(
     list: &ListContext,
-    upload: Option<&UploadUi>,
+    upload: Option<&ToolbarUpload>,
     options: Option<(&[PopupOption], &[&str])>,
     emoji: Option<&EmojiPickerUi>,
 ) -> String {
@@ -492,7 +499,13 @@ pub(crate) fn editor_toolbar(
     ));
     out.push_str(&toolbar_button(list, "code", "code", "composer.code_title"));
     if let Some(upload) = upload {
-        out.push_str(&toolbar_button(list, "upload", upload.icon, "upload"));
+        out.push_str(
+            &toolbar_button(list, "upload", upload.icon, upload.title).replacen(
+                "toolbar__button upload",
+                &format!("toolbar__button {}", upload.class),
+                1,
+            ),
+        );
     }
     out.push_str(&menu_trigger(
         list,
@@ -1244,7 +1257,18 @@ pub fn render(
             "xmark",
             "composer.save_and_close"
         ),
-        editor_toolbar(list, upload, options, route.emoji_picker.as_ref()),
+        editor_toolbar(
+            list,
+            upload
+                .map(|u| ToolbarUpload {
+                    class: "upload",
+                    icon: u.icon,
+                    title: "upload",
+                })
+                .as_ref(),
+            options,
+            route.emoji_picker.as_ref()
+        ),
         title = escape(&t(list, "composer.title_or_link_placeholder")),
         body = escape(&t(list, "composer.reply_placeholder")),
         save_or_cancel = save_or_cancel,

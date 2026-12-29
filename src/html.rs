@@ -3079,6 +3079,7 @@ pub struct TopicPage {
     /// the footer buttons and the suggested topics.
     pub bottom_map: String,
     pub timeline: String,
+    pub docked_composer: String,
     pub footer_buttons: String,
     /// The viewer's queued posts and the count of the topic's for staff,
     /// under the posts (post_view::pending_posts, queued_posts_notice).
@@ -3111,6 +3112,7 @@ pub struct TopicPage {
     /// discourse-ai is on: its script shows the bot's replies as they are
     /// written.
     pub ai_bot: bool,
+    pub ai_debug: bool,
     /// discourse-assign is on: its script runs the assign controls.
     pub assign: bool,
     /// `currentUser.ignored_users`, comma separated, whose quotes
@@ -3774,10 +3776,14 @@ pub async fn topic_page(
             topic.menus = crate::post_view::StaffMenus::load(&guardian, settings, view)?;
         }
     }
-    topic.ai_agents =
-        crate::plugins::ai::ai_bot::view::ViewerAgents::load(&mut *conn, settings, &guardian)
-            .await
-            .map_err(HtmlError::Plugin)?;
+    topic.ai_agents = crate::plugins::ai::ai_bot::view::ViewerAgents::load(
+        &mut *conn,
+        settings,
+        &guardian,
+        view["archetype"] == "private_message",
+    )
+    .await
+    .map_err(HtmlError::Plugin)?;
     topic.plugin_menu = crate::plugin_api::post_menu_buttons(
         &mut crate::plugin_api::Ctx {
             conn: &mut *conn,
@@ -3863,7 +3869,28 @@ pub async fn topic_page(
     } else {
         String::new()
     };
-    let footer_buttons = crate::post_view::footer_buttons(&cx, view);
+    // discourse-ai's topic-area-bottom connector, which stands in the
+    // footer's and the more topics' place (topic-show-footer-buttons,
+    // more-topics-tabs).
+    let docked = crate::plugins::ai::ai_bot::docked::shown(settings, view, viewer.is_some())?;
+    let docked_composer = if docked {
+        let options =
+            crate::plugins::ai::ai_bot::docked::Options::load(&mut *conn, settings, &guardian)
+                .await
+                .map_err(HtmlError::Plugin)?;
+        site.chrome.add_body_class("has-ai-bot-docked-composer");
+        if crate::plugins::ai::ai_bot::docked::external(&cx, view) {
+            site.chrome.add_body_class("has-external-bot-pm");
+        }
+        crate::plugins::ai::ai_bot::docked::html(&cx, view, &options)
+    } else {
+        String::new()
+    };
+    let footer_buttons = if docked {
+        String::new()
+    } else {
+        crate::post_view::footer_buttons(&cx, view)
+    };
     let pending_posts = format!(
         "{}{}",
         crate::post_view::pending_posts(
@@ -3911,6 +3938,9 @@ pub async fn topic_page(
     if staff {
         flag_menus.push_str(&delete_replies_strings(i18n));
     }
+    if topic.ai_agents.can_debug {
+        flag_menus.push_str(&crate::plugins::ai::ai_bot::docked::debug_strings(i18n));
+    }
     let topic_menus = format!(
         "{topic_admin_menu}{topic_bookmarks_menu}{}{}{flag_menus}",
         crate::post_view::add_pm_participants_config(&cx, view),
@@ -3935,7 +3965,11 @@ pub async fn topic_page(
         t.update_seen(id as i32, highest_seen as i32);
         t
     });
-    let more_topics = crate::post_view::more_topics(&cx, view, tracking.as_ref(), pm_counts)?;
+    let more_topics = if docked {
+        String::new()
+    } else {
+        crate::post_view::more_topics(&cx, view, tracking.as_ref(), pm_counts)?
+    };
     let quote_config = quote_button_config(conn, i18n, settings, view, viewer).await?;
     // A message's participant removal asks first; a poll and the flag
     // modal report their errors in a dialog; staff deleting a post with
@@ -4057,6 +4091,7 @@ pub async fn topic_page(
         posts,
         bottom_map,
         timeline,
+        docked_composer,
         footer_buttons,
         pending_posts,
         slow_mode_info,
@@ -4084,6 +4119,7 @@ pub async fn topic_page(
         },
         solved: post_settings.solved.is_some(),
         ai_bot: post_settings.ai_bot.is_some(),
+        ai_debug: topic.ai_agents.can_debug,
         assign: post_settings.assign.is_some(),
         ignored_users: ignored_users.join(","),
         quote_config,
