@@ -52,6 +52,8 @@ fn exempt(path: &str) -> bool {
         || path.starts_with("/email/unsubscribe")
         // OmniAuth's middleware and Users::OmniauthCallbacksController
         || path.starts_with("/auth/")
+        // SharedAiConversationsController#asset
+        || path.starts_with("/discourse-ai/ai-bot/shared-ai-conversations/asset/")
         // Plugins' public files, served statically.
         || path.starts_with("/plugins/")
         // discourse-captcha's CaptchaController

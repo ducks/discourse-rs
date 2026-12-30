@@ -4711,8 +4711,15 @@ route table has been made, so this list may be short.
     back with (StreamReplyCustomToolsSession). Measured:
     tests/ai_stream_reply_tools.rs and
     parity/writes/ai_agents/stream_reply_tools_refused
-202b5e. `feat/ai-shared-conversations` M: SharedAiConversation, its
-    controller, pages and assets, and the security of shared uploads
+202b5e1. `feat/ai-shared-conversations` M: SharedAiConversation and its
+    controller: sharing a conversation, taking it back, a member's
+    shares, the public page with its assets, its onebox, and publishing
+    the artifacts it shows. Secure uploads aren't ported, so the job for
+    their security refuses a conversation that has some. Measured:
+    parity/writes/ai_bot/share_* and tests/ai_shared_conversations.rs
+202b5e2. `feat/ai-share-dialogs` M: the share dialogs (a selection of
+    posts copied, the whole conversation shared), the post's and the
+    sidebar's share buttons, and the shares in a member's activity
 202b6. `feat/ai-bot-tools` L: the built-in tools' `invoke`, one branch
     per family when started: forum reading and search (Search, Read,
     ReadPost, ListCategories, ...), moderation and admin (CloseTopic,
