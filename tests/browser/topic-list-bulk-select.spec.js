@@ -558,9 +558,16 @@ test("an admin adds, removes and replaces the selected topics' tags", async ({ p
   const to = chooserOf(page, "replace_rows-0-to");
   await to.locator("summary").click();
   await expect(to.locator(".filter-input")).toHaveAttribute("placeholder", "Replacement tag");
-  const blocked = page.waitForResponse(
-    (r) => r.url().includes("/tags/filter/search") && new URL(r.url()).searchParams.get("q") === kept.name,
-  );
+  // This chooser's own request (it has the category): the one before may
+  // still be waiting for its answer to the same search.
+  const blocked = page.waitForRequest((r) => {
+    const { pathname, searchParams } = new URL(r.url());
+    return (
+      pathname.endsWith("/tags/filter/search") &&
+      searchParams.get("q") === kept.name &&
+      searchParams.get("categoryId") === String(cat.id)
+    );
+  });
   await to.locator(".filter-input").fill(kept.name);
   expect(new URL((await blocked).url()).searchParams.getAll("selected_tag_ids[]")).toEqual([String(kept.id)]);
   await expect(to.locator(`.select-kit-row[data-name="${kept.name}"]`)).toHaveCount(0);
