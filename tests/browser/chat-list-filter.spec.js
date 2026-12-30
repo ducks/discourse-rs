@@ -5,7 +5,7 @@
 // set the filter aside and apply it again without saving, and choosing a
 // filter applies it. Full page with the sidebar, in the drawer and in the
 // mobile view. Every test has members and direct messages of its own.
-const { test, expect, login, api, sql, member } = require("./helpers");
+const { test, expect, login, api, sql, member, label } = require("./helpers");
 
 const prefer = (page, mode) =>
   page.evaluate((mode) => localStorage.setItem("discourse_chat_preferred_mode", JSON.stringify(mode)), mode);
@@ -211,7 +211,7 @@ test("the drawer's lists show all channels and apply the filter in place", async
   expect(savedFilters(me)).toEqual(["0", "2", "3"]);
 });
 
-test("a chat event after the drawer's show all keeps the sidebar's channels", async ({ page, context }) => {
+test("a chat event after the drawer's show all keeps the sidebar's channels", async ({ page, context, session }) => {
   const me = member();
   const other = member();
   const later = member();
@@ -225,16 +225,32 @@ test("a chat event after the drawer's show all keeps the sidebar's channels", as
   const drawer = page.locator(".chat-drawer");
   await drawer.locator("#c-footer-direct-messages").click();
   const dms = drawer.locator(".c-drawer-routes.--direct-messages");
+  // The page is asked for again for its sidebar: once that is in, only the
+  // live stream changes the sections.
+  const refetched = page.waitForResponse((r) => new URL(r.url()).pathname === "/latest");
   await dms.locator(".empty-state__cta .btn-primary").click();
+  await (await refetched).finished();
   const link = (channel) =>
     page.locator(`.sidebar-section[data-section-name='chat-dms'] .sidebar-section-link.channel-${channel}`);
   await expect(link(id)).toBeVisible();
 
   // The live stream draws the sections again for a new channel, with the
-  // filter still set aside.
-  const laterId = await directMessage(context, later);
+  // filter still set aside. A direct message is announced with its first
+  // message (PublishAndFollowDirectMessageChannel), not as it is created.
+  // A stream with the filter still applied would only hide the channel until
+  // its next connection, so every change of the sidebar is looked at.
+  await page.evaluate((channel) => {
+    window.channelHidden = false;
+    new MutationObserver(() => {
+      window.channelHidden ||= !document.querySelector(`.sidebar-section-link.channel-${channel}`);
+    }).observe(document.querySelector(".sidebar-sections"), { childList: true, subtree: true });
+  }, id);
+  const theirs = await session(later.name);
+  const laterId = await directMessage(theirs, me);
+  await api(theirs, "POST", `/chat/${laterId}.json`, { message: label("hello"), staged_id: label("staged") });
   await expect(link(laterId)).toBeVisible();
   await expect(link(id)).toBeVisible();
+  expect(await page.evaluate(() => window.channelHidden)).toBe(false);
   await expect(page).toHaveURL(/\/latest$/);
 });
 
