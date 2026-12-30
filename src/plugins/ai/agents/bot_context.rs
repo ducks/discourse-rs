@@ -19,6 +19,16 @@ use crate::plugins::ai::completions::prompt::Message;
 use crate::session::current::SessionUser;
 use crate::site_settings::SiteSettings;
 
+/// What the tools read of the forum as a user, which the reply's history is
+/// to be marked with (`HistorySnapshot#record_forum_reads`).
+#[derive(Debug, Clone, Default)]
+pub struct ForumReads {
+    pub reader: Option<i64>,
+    pub tags: BTreeSet<i64>,
+    pub pm_topics: BTreeSet<i64>,
+    pub categories: BTreeSet<i64>,
+}
+
 #[derive(Debug, Clone)]
 pub struct BotContext {
     pub messages: Vec<Message>,
@@ -68,6 +78,7 @@ pub struct BotContext {
     /// The forced tools the model was already told to call.
     pub chosen_tools: Vec<String>,
     pub tool_invocations: HashMap<String, i64>,
+    pub forum_reads: ForumReads,
 }
 
 impl Default for BotContext {
@@ -110,6 +121,7 @@ impl Default for BotContext {
             completion_limit_reached: false,
             chosen_tools: Vec::new(),
             tool_invocations: HashMap::new(),
+            forum_reads: ForumReads::default(),
         }
     }
 }

@@ -4,10 +4,10 @@
 //! completions or its tools' limits run out, when it is asked for a last
 //! answer.
 //!
-//! What a tool does is the caller's to say (`Tools`): Discourse's own come
-//! with ROADMAP 202b6, with those that need an approval, those that stream
-//! their arguments and the subagents; the custom ones with 202b8, and MCP
-//! servers' with 202f. `Unported` refuses them all.
+//! What a tool does is the caller's to say (`Tools`): `Builtin` runs the
+//! site's own that are ported. The rest come with ROADMAP 202b6, with those
+//! that need an approval, those that stream their arguments and the
+//! subagents; the custom ones with 202b8, and MCP servers' with 202f.
 
 use std::sync::Arc;
 
@@ -18,6 +18,7 @@ use tokio::sync::mpsc;
 
 use super::bot_context::BotContext;
 use super::runtime::{Agent, RuntimeTool};
+use crate::AppError;
 use crate::plugins::ai::completions::cancel_manager::CancelManager;
 use crate::plugins::ai::completions::capacity::Measure;
 use crate::plugins::ai::completions::context_preparation::{
@@ -37,8 +38,8 @@ use crate::plugins::ai::completions::{
     Cx, GenerateOptions, Llm, Partial, checkpoint, dialects, prompt_hints as hints,
 };
 use crate::plugins::ai::llm_model::LlmModel;
+use crate::plugins::ai::tokenizer::Tokenizer;
 use crate::site_settings::SiteSettings;
-use crate::{AppError, Unsupported};
 
 pub const DEFAULT_MAX_TURN_TOKENS: i64 = 500_000;
 const MAX_TOOL_CALLS_PER_COMPLETION: usize = 50;
@@ -79,6 +80,9 @@ pub struct Invocation {
     pub provider_data: Map<String, Value>,
     /// The options the agent gives it.
     pub options: Value,
+    /// The model's, which say how much it may be told.
+    pub tokenizer: Tokenizer,
+    pub max_prompt_tokens: i64,
 }
 
 /// What a tool found.
@@ -110,29 +114,6 @@ pub trait Tools: Send + Sync {
         context: &'t mut BotContext,
         progress: &'t mut (dyn for<'p> FnMut(Progress<'p>) + Send),
     ) -> BoxFuture<'t, Result<Found, AppError>>;
-}
-
-/// No tool is ported yet.
-pub struct Unported;
-
-impl Tools for Unported {
-    fn summary(&self, _: &Cx<'_>, call: &Invocation) -> String {
-        call.name.clone()
-    }
-
-    fn invoke<'t>(
-        &'t self,
-        _: &'t Cx<'_>,
-        call: &'t Invocation,
-        _: &'t mut BotContext,
-        _: &'t mut (dyn for<'p> FnMut(Progress<'p>) + Send),
-    ) -> BoxFuture<'t, Result<Found, AppError>> {
-        let refused = match call.tool {
-            RuntimeTool::Recorded(_) => "a built-in agent tool called by the bot (ROADMAP 202b6)",
-            RuntimeTool::Custom(_) => "a custom tool called by the bot (ROADMAP 202b8)",
-        };
-        Box::pin(async move { Err(Unsupported(refused).into()) })
-    }
 }
 
 /// A reply that ended in an error, and what there was of it
@@ -420,6 +401,7 @@ impl Bot<'_> {
                 bot: self,
                 cx,
                 context: &mut *context,
+                tokenizer: measure.tokenizer,
                 cancel: &cancel,
                 raw: &mut *raw,
                 update: &mut *update,
@@ -474,6 +456,10 @@ impl Bot<'_> {
                 ..
             } = batch;
             needs_newlines = newlines;
+            if let Some(snapshot) = snapshot.as_deref_mut() {
+                let reads = std::mem::take(&mut context.forum_reads);
+                snapshot.record(&reads);
+            }
             let whole = measure.capacity(cx, &probe).await?.room;
             let room = if whole > 0 { whole } else { measure.window() };
             let guard = ToolResultGuard::new(measure.tokenizer, room);
@@ -690,6 +676,7 @@ struct Batch<'a, 'b> {
     bot: &'a Bot<'b>,
     cx: &'a Cx<'a>,
     context: &'a mut BotContext,
+    tokenizer: Tokenizer,
     cancel: &'a CancelManager,
     raw: &'a mut Vec<Raw>,
     update: OnUpdate<'a>,
@@ -790,6 +777,8 @@ impl Batch<'_, '_> {
                 provider_data: call.provider_data.clone(),
                 options: self.bot.agent.tool_options(tool),
                 tool: tool.clone(),
+                tokenizer: self.tokenizer,
+                max_prompt_tokens: self.bot.model.max_prompt_tokens.unwrap_or_default().into(),
             }));
         }
         Ok(None)

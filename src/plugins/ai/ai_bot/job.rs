@@ -10,7 +10,8 @@ use super::schedule::{active_user, can_post, tell_failure};
 use crate::db::Db;
 use crate::guardian::Guardian;
 use crate::plugins::ai::agents::ai_agent::AiAgent;
-use crate::plugins::ai::agents::bot::{Tools, Unported};
+use crate::plugins::ai::agents::bot::Tools;
+use crate::plugins::ai::agents::builtin::Builtin;
 use crate::plugins::ai::agents::runtime::Agent;
 use crate::plugins::ai::completions::Cx;
 use crate::plugins::ai::t;
@@ -34,7 +35,7 @@ fn id(args: &Value, key: &str) -> Option<i32> {
 }
 
 pub async fn run(state: &AppState, args: &Value) -> Result<(), AppError> {
-    run_with(state, args, &Unported).await
+    run_with(state, args, &Builtin).await
 }
 
 struct Post {

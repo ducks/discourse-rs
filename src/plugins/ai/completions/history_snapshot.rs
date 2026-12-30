@@ -4,7 +4,7 @@
 //! given again only to who may still see all it came from. Chat's half
 //! comes with the bot in chat (ROADMAP 202b7).
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
@@ -16,6 +16,7 @@ use super::prompt::rails_json;
 use super::prompt_messages_builder::PUBLIC_CONTEXT_MESSAGES;
 use crate::AppError;
 use crate::guardian::Guardian;
+use crate::plugins::ai::agents::bot_context::ForumReads;
 use crate::site_settings::SiteSettings;
 
 const VERSION: i64 = 2;
@@ -256,6 +257,19 @@ impl<'a> HistorySnapshot<'a> {
             add_ids(&mut scope, key, ids);
         }
         scope
+    }
+
+    /// What a reply's tools read since they were last asked.
+    pub fn record(&mut self, reads: &ForumReads) {
+        if reads.reader.is_some() {
+            self.record_forum_reader(reads.reader);
+        }
+        let ids = |ids: &BTreeSet<i64>| ids.iter().copied().collect::<Vec<_>>();
+        self.record_forum_reads(
+            &ids(&reads.tags),
+            &ids(&reads.pm_topics),
+            &ids(&reads.categories),
+        );
     }
 
     /// `record_forum_reader(user_id)`: automation can read as system while

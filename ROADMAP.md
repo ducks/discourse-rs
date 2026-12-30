@@ -4724,8 +4724,13 @@ route table has been made, so this list may be short.
     parity/writes/topics/posts_include_raw*,
     tests/ai_shared_conversations.rs and tests/browser/ai-bot.spec.js
 202b6. `feat/ai-bot-tools` L: the built-in tools' `invoke`, one branch
-    per family when started: forum reading and search (Search, Read,
-    ReadPost, ListCategories, ...), moderation and admin (CloseTopic,
+    per family when started. Done: Search, Read, ReadPost,
+    ListCategories, ListTags, Time and RandomPicker
+    (feat/ai-tools-forum-reading: src/plugins/ai/agents/builtin, what
+    they read as a user kept with the reply; measured:
+    tests/ai_tools_forum_reading.rs). Left: the readers over an MCP
+    operation (GetUser, ListTopics, ListLatestPosts, ListGroups, ...),
+    moderation and admin (CloseTopic,
     SuspendUser, ChangeSiteSetting, ...), appearance changes, GitHub and
     the web (WebBrowser, Google, DiscourseMetaSearch), artifacts (with
     the AiArtifacts and artifact share controllers), images, SpawnAgent
@@ -4745,7 +4750,10 @@ route table has been made, so this list may be short.
     (feat/ai-review-assessments) left: the assessment jobs and the
     before_reviewable_action listener
 202e. `feat/ai-embeddings` L: embeddings, semantic search and related
-    topics (pgvector is in structure.sql and on staging)
+    topics (pgvector is in structure.sql and on staging). The agents'
+    search tool answers with keyword results alone, and logs it, where
+    semantic search is on: mix its results in, and leave them their
+    quarter (agents/builtin/search.rs)
 202f. `feat/ai-features-rest` L: translation and localization
     backfill, sentiment, AI moderation (spam), discoveries, inferred
     concepts, MCP, the admin dashboards. Automation stays skipped:
