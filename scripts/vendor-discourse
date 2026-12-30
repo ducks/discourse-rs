@@ -115,6 +115,9 @@ FILES=(
   plugins/discourse-ai/lib/ai_tool_scripts/presets/image_generation/gemini.js
   plugins/discourse-ai/lib/ai_tool_scripts/presets/image_generation/openai.js
   plugins/discourse-ai/lib/ai_tool_scripts/presets/stock_quote.js
+  # The shared conversations' page (crate::plugins::ai::ai_bot::sharing).
+  plugins/discourse-ai/public/ai-share/highlight.min.js
+  plugins/discourse-ai/public/ai-share/share.css
 )
 
 if [ $# -lt 1 ]; then

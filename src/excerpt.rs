@@ -26,6 +26,8 @@ pub struct Options {
     /// `Emoji.denied`, which remapped emoji consult (lookup_unicode).
     pub denied_emojis: Vec<String>,
     pub image_mode: ImageMode,
+    /// discourse-ai's reduce_excerpt handler: `details` removed.
+    pub strip_details: bool,
     pub plain_hashtags: bool,
     /// `options[:post]`'s url (Post#excerpt passes the post), for the poll
     /// plugin's link.
@@ -251,6 +253,9 @@ impl Parser {
                         self.characters(&text, true, true, true)?;
                     }
                     return self.end_element(&tag);
+                }
+                if self.options.strip_details && tag == "details" {
+                    return Ok(());
                 }
                 // strip_image_wrapping / strip_oneboxed_media
                 if (tag == "div" && class_includes(&attrs, "meta") && inside_lightbox(node))

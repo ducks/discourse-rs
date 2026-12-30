@@ -113,6 +113,8 @@ pub enum Route {
     Upload,
     /// A list of a category: `route[:category_slug_path_with_id]`.
     Category { slug_path_with_id: String },
+    /// discourse-ai's shared conversations: `route[:share_key]`.
+    SharedAiConversation { share_key: String },
     /// A page whose controller has no local onebox.
     Other,
 }
@@ -177,6 +179,14 @@ pub fn recognize(path: &str) -> Option<Route> {
         }
         ["uploads" | "secure-uploads", ..] => Some(Route::Upload),
         ["c", rest @ ..] if !rest.is_empty() => Some(recognize_category(rest)),
+        [
+            "discourse-ai",
+            "ai-bot",
+            "shared-ai-conversations",
+            share_key,
+        ] => Some(Route::SharedAiConversation {
+            share_key: share_key.to_string(),
+        }),
         [first, ..] if OTHER_PAGES.contains(first) => Some(Route::Other),
         _ => None,
     }
@@ -902,6 +912,25 @@ fn local_upload_html(settings: &SiteSettings, url: &str) -> Result<Option<String
     })
 }
 
+/// discourse-ai's local handler: a share anyone may open.
+async fn shared_ai_conversation_html(
+    conn: &mut PgConnection,
+    site: &Site<'_>,
+    share_key: &str,
+) -> Result<Option<String>, AppError> {
+    use crate::plugins::ai::ai_bot::sharing::Shared;
+    let Some(shared) = Shared::by_key(&mut *conn, share_key).await? else {
+        return Ok(None);
+    };
+    if !shared.publicly_visible(&mut *conn, site.settings).await? {
+        return Ok(None);
+    }
+    let html = shared
+        .onebox(conn, site.settings, site.i18n, site.base_path)
+        .await?;
+    Ok(Some(html))
+}
+
 /// `Oneboxer.onebox_raw(url, user_id:, category_id:)`: the site's own
 /// pages' HTML (a plain link when there is none), else another site's
 /// onebox (`external_onebox`).
@@ -926,6 +955,9 @@ async fn onebox_raw(
         Route::User { username } => local_user_html(conn, site, url, &username, opts).await?,
         Route::Category { slug_path_with_id } => {
             local_category_html(conn, site, &slug_path_with_id).await?
+        }
+        Route::SharedAiConversation { share_key } => {
+            shared_ai_conversation_html(conn, site, &share_key).await?
         }
         Route::Other => None,
     };
@@ -1202,7 +1234,7 @@ fn insert_after(anchor: &Handle, nodes: Vec<Handle>) {
     children.splice(index..index, nodes);
 }
 
-fn replace_node(old: &Handle, nodes: Vec<Handle>) {
+pub(crate) fn replace_node(old: &Handle, nodes: Vec<Handle>) {
     let Some(parent) = parent_of(old) else {
         return;
     };
