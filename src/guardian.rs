@@ -546,13 +546,7 @@ impl Guardian {
                 u.id
             );
         }
-        // can_see_all_hidden_posts?(nil)
-        let all_hidden = !(self.is_anonymous()
-            && !settings
-                .get("granular_anonymous_and_logged_in_groups_permissions")?
-                .truthy())
-            && self.in_setting_groups(settings, "hidden_post_visible_groups")?;
-        if all_hidden {
+        if self.all_hidden_posts_seen(settings)? {
             return Ok(deleted);
         }
         let hidden = match self.user_id() {
@@ -560,6 +554,36 @@ impl Guardian {
             None => format!("{posts}.hidden = FALSE"),
         };
         Ok(format!("{deleted} AND {hidden}"))
+    }
+
+    /// `can_see_all_hidden_posts?(nil)`, no category asked about.
+    fn all_hidden_posts_seen(&self, settings: &SiteSettings) -> Result<bool, GuardianError> {
+        Ok(!(self.is_anonymous()
+            && !settings
+                .get("granular_anonymous_and_logged_in_groups_permissions")?
+                .truthy())
+            && self.in_setting_groups(settings, "hidden_post_visible_groups")?)
+    }
+
+    /// `filter_hidden_posts(records)` as a condition over `posts` and
+    /// `topics`; None where the records are left as they are.
+    pub fn hidden_posts_clause(
+        &self,
+        settings: &SiteSettings,
+    ) -> Result<Option<String>, GuardianError> {
+        if self.all_hidden_posts_seen(settings)? {
+            return Ok(None);
+        }
+        let Some(uid) = self.user_id() else {
+            return Ok(Some("posts.hidden = FALSE".into()));
+        };
+        let mut seen = format!("posts.hidden = FALSE OR posts.user_id = {uid}");
+        if self.category_group_moderation_allowed(settings)?
+            && let Some(moderated) = self.category_group_moderator_sql()
+        {
+            seen.push_str(&format!(" OR topics.category_id IN ({moderated})"));
+        }
+        Ok(Some(format!("({seen})")))
     }
 
     /// `can_see_topic_ids(topic_ids:)`: the given ids the guardian may

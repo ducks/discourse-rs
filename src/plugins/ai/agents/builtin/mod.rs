@@ -1,9 +1,10 @@
 //! What discourse-ai's built-in tools do when the model calls them
-//! (lib/agents/tools/). Ported so far: those that read the forum without an
-//! MCP operation, the clock and the random picker. The others are refused
+//! (lib/agents/tools/). Ported so far: those that read the forum, some by
+//! an MCP operation, the clock and the random picker. The others are refused
 //! (ROADMAP 202b6), as the custom ones are (202b8).
 
 mod forum;
+mod operations;
 mod read_post;
 mod search;
 mod small;
@@ -56,6 +57,9 @@ impl Tools for Builtin {
                 "ReadPost" => read_post::read_post(cx, call, context).await,
                 "Search" => search::search(cx, call, context, progress).await,
                 "Time" => Ok(small::time(cx, call)),
+                class @ ("GetGroup" | "GetPostReplies" | "GetTopicViewStats" | "ListGroupMembers"
+                | "ListGroupPosts" | "ListGroups" | "ListLatestPosts" | "ListTopics"
+                | "SearchTagGroups") => operations::run(cx, call, context, class).await,
                 _ => Err(Unsupported(
                     "a built-in agent tool that is not ported yet, called by the bot (ROADMAP 202b6)",
                 )

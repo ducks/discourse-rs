@@ -56,7 +56,7 @@ mod post_admin;
 mod post_destroy;
 mod post_merge;
 mod post_voting;
-mod posts;
+pub(crate) mod posts;
 mod presence;
 mod read_tracking;
 mod recent_searches;

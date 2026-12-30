@@ -72,7 +72,112 @@ CASES = [
   ["time nowhere", "Time", { timezone: "Nowhere/Else" }],
   ["pick one", "RandomPicker", { options: ["apple"] }],
   ["pick of each", "RandomPicker", { options: ["apple", "3-3", "tue, tue"] }],
+]
+
+# Groups 9701 (its members seen by members), 9702 (seen by its owners) and
+# 9703 (open to all, with a flair and a bio), with posts by their members.
+GROUPS = [
+  "UPDATE topics SET created_at = '2026-03-04 15:06:07', last_posted_at = '2026-03-06 15:06:07', bumped_at = '2026-03-06 15:06:07'::timestamp + id * interval '1 minute' WHERE id BETWEEN 9701 AND 9705",
+  "INSERT INTO groups (id, name, full_name, title, visibility_level, members_visibility_level, public_admission, public_exit, allow_membership_requests, bio_raw, bio_cooked, flair_icon, user_count, created_at, updated_at) VALUES " \
+    "(9701, 'Gardeners', 'The gardeners', NULL, 0, 2, false, false, true, NULL, NULL, NULL, 2, now(), now()), " \
+    "(9702, 'keepers', NULL, 'Keeper', 4, 4, false, false, false, NULL, NULL, NULL, 1, now(), now()), " \
+    "(9703, 'walkers', 'Dog walkers', NULL, 0, 0, true, true, false, 'We **walk** :dog:', '<p>We <strong>walk</strong> dogs, ' || repeat('far and wide ', 30) || '</p>', 'paw', 3, now(), now())",
+  "INSERT INTO group_users (group_id, user_id, owner, created_at, updated_at) SELECT g.id, u.id, g.owner, '2026-03-01 10:00:00'::timestamp + u.id * interval '1 hour', now() " \
+    "FROM users u, (VALUES (9701, 'user1', false), (9701, 'admin', true), (9702, 'admin', true), (9703, 'user1', true), (9703, 'admin', false), (9703, 'system', false)) g (id, username, owner) WHERE u.username = g.username",
+  "UPDATE users SET last_seen_at = '2026-03-07 01:02:03', last_posted_at = '2026-03-06 01:02:03' WHERE username IN ('user1', 'admin')",
 ].freeze
+REPLIES = [
+  *GROUPS,
+  "INSERT INTO posts (id, topic_id, user_id, post_number, reply_to_post_number, raw, cooked, post_type, reply_count, created_at, updated_at, last_version_at, sort_order) " \
+    "SELECT p.id, 9701, u.id, p.number, p.to_number, p.raw, '<p>' || p.raw || '</p>', p.type, 0, '2026-03-08 15:06:07', '2026-03-08 15:06:07', now(), p.number " \
+    "FROM (VALUES (97014, 4, 1, 'first answer', 1, 'user1'), (97015, 5, 4, 'answer to the answer', 1, 'admin'), (97016, 6, 1, 'staff answer', 4, 'admin')) p (id, number, to_number, raw, type, username) JOIN users u ON u.username = p.username",
+  "INSERT INTO post_replies (post_id, reply_post_id, created_at, updated_at) VALUES (97011, 97014, now(), now()), (97014, 97015, now(), now()), (97011, 97016, now(), now())",
+].freeze
+VIEWS =
+  "INSERT INTO topic_view_stats (topic_id, viewed_at, anonymous_views, logged_in_views) VALUES " \
+    "(9701, '2026-03-04', 5, 2), (9701, '2026-03-05', 0, 1), (9701, '2026-03-09', 7, 0), (9702, '2026-03-04', 1, 1)"
+AS_USER = { user: "user1", options: PRIVATE }.freeze
+AS_ADMIN = { user: "admin", options: PRIVATE }.freeze
+
+CASES.push(
+  ["latest topics", "ListTopics", {}, { sql: GROUPS }],
+  ["latest topics, two", "ListTopics", { limit: 2 }, { sql: GROUPS }],
+  ["latest topics as a member", "ListTopics", {}, { **AS_USER, sql: [JOIN, *GROUPS] }],
+  ["latest topics as an admin", "ListTopics", {}, { **AS_ADMIN, sql: GROUPS }],
+  ["too many topics", "ListTopics", { limit: 51 }],
+  ["no topics", "ListTopics", { limit: 0 }],
+  ["topics by a word", "ListTopics", { limit: "ten" }],
+  ["topics with more", "ListTopics", { page: 2 }],
+  ["latest posts", "ListLatestPosts", {}, { sql: REPLIES }],
+  ["latest replies", "ListLatestPosts", { replies_only: true }, { sql: REPLIES }],
+  ["latest posts before", "ListLatestPosts", { before_post_id: 97014 }, { sql: REPLIES }],
+  ["latest posts as an admin", "ListLatestPosts", {}, { **AS_ADMIN, sql: REPLIES }],
+  ["latest posts without names", "ListLatestPosts", { before_post_id: 97012 }, { sql: REPLIES, settings: { enable_names: false } }],
+  ["reply ids", "GetPostReplies", { post_id: 97011 }, { sql: REPLIES }],
+  ["reply ids as an admin", "GetPostReplies", { post_id: 97011 }, { **AS_ADMIN, sql: REPLIES }],
+  ["direct replies", "GetPostReplies", { post_id: 97011, mode: "direct_replies" }, { sql: REPLIES }],
+  ["direct replies after", "GetPostReplies", { post_id: 97011, mode: "direct_replies", after_post_number: 4 }, { **AS_ADMIN, sql: REPLIES }],
+  ["reply history", "GetPostReplies", { post_id: 97015, mode: "reply_history" }, { sql: REPLIES }],
+  ["replies in no mode", "GetPostReplies", { post_id: 97011, mode: "sideways" }, { sql: REPLIES }],
+  ["replies to a hidden post", "GetPostReplies", { post_id: 97012 }, { sql: REPLIES }],
+  ["replies to a private post", "GetPostReplies", { post_id: 97021 }],
+  ["replies to nothing", "GetPostReplies", { post_id: 1_234_567 }],
+  ["view stats", "GetTopicViewStats", { topic_id: 9701, from: "2026-03-01", to: "2026-03-08" }, { sql: [VIEWS] }],
+  ["view stats since", "GetTopicViewStats", { topic_id: 9701, from: "2026-03-05" }, { sql: [VIEWS] }],
+  ["view stats on no day", "GetTopicViewStats", { topic_id: 9701, from: "2026-02-31" }],
+  ["view stats backwards", "GetTopicViewStats", { topic_id: 9701, from: "2026-03-08", to: "2026-03-01" }, { sql: [VIEWS] }],
+  ["view stats of a private topic", "GetTopicViewStats", { topic_id: 9702 }],
+  ["view stats of a deleted topic", "GetTopicViewStats", { topic_id: 9704 }, AS_ADMIN],
+  ["tag groups", "SearchTagGroups", {}],
+  ["tag groups as an admin", "SearchTagGroups", {}, AS_ADMIN],
+  ["tag groups by name", "SearchTagGroups", { q: " STAFF ", names: ["staff only"], limit: 1 }, AS_ADMIN],
+  ["tag groups by a pattern", "SearchTagGroups", { q: "s%y" }, AS_ADMIN],
+  ["tag groups by no names", "SearchTagGroups", { names: [] }],
+  ["tag groups without tags", "SearchTagGroups", {}, { settings: { tagging_enabled: false } }],
+  ["groups", "ListGroups", {}, { sql: GROUPS }],
+  ["groups as a member", "ListGroups", {}, { **AS_USER, sql: GROUPS }],
+  ["groups as an admin", "ListGroups", { limit: 4, page: 1, order: "name", ascending: false }, { **AS_ADMIN, sql: GROUPS }],
+  ["groups by size", "ListGroups", { order: "user_count", ascending: false }, { **AS_ADMIN, sql: GROUPS }],
+  ["groups by a hidden size", "ListGroups", { order: "user_count", ascending: false }, { sql: GROUPS }],
+  ["groups filtered", "ListGroups", { filter: "WALK", type: "public" }, { sql: GROUPS }],
+  ["groups of a user", "ListGroups", { username: "USER1" }, { sql: GROUPS }],
+  ["groups of nobody", "ListGroups", { username: "nobody" }],
+  ["my groups", "ListGroups", { type: "owner" }, { **AS_USER, sql: GROUPS }],
+  ["my groups as nobody", "ListGroups", { type: "my" }],
+  ["groups of no type", "ListGroups", { type: "secret", order: "size" }],
+  ["groups without a directory", "ListGroups", {}, { settings: { enable_group_directory: false } }],
+  ["a group", "GetGroup", { name: " WALKERS " }, { sql: GROUPS }],
+  ["a group by id", "GetGroup", { id: 9703 }, { **AS_USER, sql: GROUPS }],
+  ["a group as an admin", "GetGroup", { id: 9701 }, { **AS_ADMIN, sql: GROUPS }],
+  ["an automatic group", "GetGroup", { name: "moderators" }],
+  ["a hidden group", "GetGroup", { name: "keepers" }, { **AS_USER, sql: GROUPS }],
+  ["a group by both", "GetGroup", { id: 9703, name: "walkers" }, { sql: GROUPS }],
+  ["no group", "GetGroup", {}],
+  ["a group by a word", "GetGroup", { id: "walkers", name: 7 }],
+  ["group members", "ListGroupMembers", { name: "walkers" }, { sql: GROUPS }],
+  ["group members as a member", "ListGroupMembers", { name: "gardeners", order: "added_at", ascending: false }, { **AS_USER, sql: GROUPS }],
+  ["group members filtered", "ListGroupMembers", { name: "walkers", filter: "user1,nobody" }, { **AS_ADMIN, sql: GROUPS }],
+  ["group members by last seen", "ListGroupMembers", { name: "walkers", order: "last_seen_at", limit: 1, offset: 1 }, { sql: GROUPS }],
+  ["group members unseen", "ListGroupMembers", { name: "gardeners" }, { sql: GROUPS }],
+  ["group members of nothing", "ListGroupMembers", {}],
+  ["group members with hidden profiles", "ListGroupMembers", { name: "walkers" }, { sql: [*GROUPS, "UPDATE user_options SET hide_profile = true"] }],
+  ["group members inactive", "ListGroupMembers", { name: "walkers" }, { sql: [*GROUPS, "UPDATE users SET active = false WHERE username = 'user1'"] }],
+  ["group posts", "ListGroupPosts", { name: "walkers" }, { sql: REPLIES }],
+  ["group posts, a page", "ListGroupPosts", { name: "walkers", limit: 2, before_post_id: 97015 }, { sql: REPLIES }],
+  ["group posts in a category", "ListGroupPosts", { name: "walkers", category_id: 9702 }, { **AS_USER, sql: [JOIN, *REPLIES] }],
+  ["group posts before a time", "ListGroupPosts", { name: "walkers", before: "2026-03-05T00:00:00Z", limit: 3 }, { sql: REPLIES }],
+  ["group posts before both", "ListGroupPosts", { name: "walkers", before_post_id: 5, before: "2026-03-05T00:00:00Z" }, { sql: REPLIES }],
+  ["group posts before no time", "ListGroupPosts", { name: "walkers", before: "soon" }, { sql: REPLIES }],
+  ["group posts unseen", "ListGroupPosts", { name: "gardeners" }, { sql: REPLIES }],
+  ["everything wrong", "ListGroupMembers", { limit: 0, extra: 1, order: 5, filter: "", "a/b~c" => 2 }],
+  ["more than five wrong", "ListGroups", { page: -1, limit: 101, order: "x", ascending: "yes", filter: "", type: 3 }],
+  ["names wrong", "SearchTagGroups", { names: ["", 5, "x" * 101], q: "q" * 251 }],
+  ["a whole float", "ListTopics", { limit: 2.0 }, { sql: GROUPS }],
+  ["a null", "ListTopics", { limit: nil }],
+  ["group posts before a local time", "ListGroupPosts", { name: "walkers", before: "2026-03-08t17:06:08.5+02:00", limit: 1 }, { sql: REPLIES }],
+  ["group posts before a day", "ListGroupPosts", { name: "walkers", before: "2026-03-05" }],
+  ["reply history from the end", "GetPostReplies", { post_id: 97015, mode: "reply_history" }, { **AS_ADMIN, sql: REPLIES, settings: { max_reply_history: 5 } }],
+)
 
 class Reads
   attr_reader :reads
@@ -111,7 +216,7 @@ ActiveRecord::Base.transaction do
     spec ||= {}
     ActiveRecord::Base.transaction(requires_new: true) do
       (spec[:sql] || []).each { |sql| DB.exec(sql) }
-      settings = { tagging_enabled: true, enable_names: true, pm_tags_allowed_for_groups: "" }
+      settings = { tagging_enabled: true, enable_group_directory: true, enable_names: true, pm_tags_allowed_for_groups: "" }
       settings.merge(spec[:settings] || {}).each { |key, value| SiteSetting.set(key, value) }
       reads = Reads.new
       context =

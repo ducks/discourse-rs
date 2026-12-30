@@ -8,6 +8,8 @@
 //! (DiscourseMcp::AuthorizationStatus) and the activity report
 //! (McpActivityReport).
 
+pub mod operations;
+
 use std::collections::{BTreeSet, HashMap};
 use std::sync::OnceLock;
 
