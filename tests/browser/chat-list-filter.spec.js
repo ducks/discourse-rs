@@ -211,6 +211,33 @@ test("the drawer's lists show all channels and apply the filter in place", async
   expect(savedFilters(me)).toEqual(["0", "2", "3"]);
 });
 
+test("a chat event after the drawer's show all keeps the sidebar's channels", async ({ page, context }) => {
+  const me = member();
+  const other = member();
+  const later = member();
+  await login(context, me.name);
+  const id = await directMessage(context, other);
+  saveFilter(me, "chat_channel_list_filter_dms", 3);
+
+  await page.goto("/latest");
+  await prefer(page, "DRAWER_CHAT");
+  await page.locator(".d-header .chat-header-icon a").first().click();
+  const drawer = page.locator(".chat-drawer");
+  await drawer.locator("#c-footer-direct-messages").click();
+  const dms = drawer.locator(".c-drawer-routes.--direct-messages");
+  await dms.locator(".empty-state__cta .btn-primary").click();
+  const link = (channel) =>
+    page.locator(`.sidebar-section[data-section-name='chat-dms'] .sidebar-section-link.channel-${channel}`);
+  await expect(link(id)).toBeVisible();
+
+  // The live stream draws the sections again for a new channel, with the
+  // filter still set aside.
+  const laterId = await directMessage(context, later);
+  await expect(link(laterId)).toBeVisible();
+  await expect(link(id)).toBeVisible();
+  await expect(page).toHaveURL(/\/latest$/);
+});
+
 test("the mobile lists' navbar toggles the filter", async ({ page, context }) => {
   const me = member();
   const other = member();

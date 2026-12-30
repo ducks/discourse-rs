@@ -46,39 +46,6 @@
     }
   }
 
-  // The page's live stream connected again from the last event it had,
-  // with the posts the page now draws (their changes are redrawn) and,
-  // once they reach the end, the tail (new posts appended).
-  var lastEventId = null;
-  document.addEventListener("htmx:sseMessage", function (event) {
-    if (event.detail && event.detail.lastEventId) {
-      lastEventId = event.detail.lastEventId;
-    }
-  });
-
-  function reconnectLive(range, tail) {
-    var sink = document.querySelector('[sse-connect*="/live?"][sse-connect*="topic="]');
-    if (!sink || !window.htmx) {
-      return;
-    }
-    var url = new URL(sink.getAttribute("sse-connect"), location.href);
-    if (lastEventId) {
-      url.searchParams.set("position", lastEventId);
-    }
-    if (tail) {
-      url.searchParams.set("tail", "1");
-    }
-    if (range) {
-      url.searchParams.set("posts", range);
-    }
-    var fresh = sink.cloneNode(false);
-    fresh.setAttribute("sse-connect", url.pathname + url.search);
-    // The extension closes the old element's EventSource on its cleanup.
-    window.htmx.trigger(sink, "htmx:beforeCleanupElement");
-    sink.replaceWith(fresh);
-    window.htmx.process(fresh);
-  }
-
   Discourse.onPage(function () {
     var posts = document.getElementById("posts");
     var topic = document.getElementById("topic");
@@ -352,7 +319,10 @@
             watch("above");
           }
           if (loaded) {
-            reconnectLive(range(), loadedAll());
+            // The live stream goes on with the posts the page now draws
+            // (their changes are redrawn) and, once they reach the end,
+            // the tail (new posts appended).
+            Discourse.reconnectLive({ posts: range(), tail: loadedAll() ? "1" : null });
           }
         });
     }
