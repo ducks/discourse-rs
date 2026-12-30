@@ -17,10 +17,9 @@ use common::{TestDb, config, state};
 use discourse_rs::config::RailsEnv;
 use discourse_rs::guardian::Guardian;
 use discourse_rs::plugins::ai::agents::ai_agent::AiAgent;
-use discourse_rs::plugins::ai::agents::bot::{
-    Bot, Found, Invocation, Progress, Tools, Unported, Update,
-};
+use discourse_rs::plugins::ai::agents::bot::{Bot, Found, Invocation, Progress, Tools, Update};
 use discourse_rs::plugins::ai::agents::bot_context::BotContext;
+use discourse_rs::plugins::ai::agents::builtin::Builtin;
 use discourse_rs::plugins::ai::agents::runtime::Agent;
 use discourse_rs::plugins::ai::completions::execution_context::ExecutionContext;
 use discourse_rs::plugins::ai::completions::history_snapshot::{HistorySnapshot, Source};
@@ -381,7 +380,7 @@ async fn reply(
         agent: &agent,
         model: &model,
         username: Some("reply_bot"),
-        tools: if unported { &Unported } else { &tools },
+        tools: if unported { &Builtin } else { &tools },
     };
     let mut updates = Vec::new();
     let mut title = None::<String>;
@@ -493,22 +492,19 @@ async fn agents_reply_as_rails_does() {
     );
 }
 
-/// No tool is ported yet, and the reply says so.
+/// A reply that calls a tool that is not ported says so.
 #[tokio::test]
 async fn a_tool_that_is_not_ported_is_refused() {
     let fixture: Value = serde_json::from_str(include_str!("fixtures/ai_replies.json")).unwrap();
     let db = TestDb::new().await;
     let (provider, base) = stub().await;
     let site = site(&db, &fixture, &base).await;
-    let refused = reply(
-        &db,
-        &site,
-        &provider,
-        &fixture["cases"]["a tool"],
-        true,
-        None,
-    )
-    .await;
+    let spec = fixture["cases"]["a tool"].to_string();
+    let spec = spec
+        .replace(r#""Search""#, r#""WebBrowser""#)
+        .replace(r#""search""#, r#""web_browser""#);
+    let spec: Value = serde_json::from_str(&spec).unwrap();
+    let refused = reply(&db, &site, &provider, &spec, true, None).await;
     assert!(refused.unwrap_err().is_unsupported());
 }
 

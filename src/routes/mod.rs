@@ -97,7 +97,7 @@ mod sidebar_sections;
 mod site;
 pub(crate) mod site_texts;
 mod sitemap;
-mod slugs;
+pub(crate) mod slugs;
 mod solved;
 mod srv;
 mod static_pages;

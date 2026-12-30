@@ -6,6 +6,7 @@ pub mod ai_agent;
 pub mod ai_tool;
 pub mod bot;
 pub mod bot_context;
+pub mod builtin;
 pub mod catalog;
 pub mod date_placeholders;
 pub mod errors;
