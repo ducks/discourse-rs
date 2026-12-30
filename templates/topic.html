@@ -66,6 +66,7 @@
 {% if solved %}<script src="{{ crate::assets::url(base_path, "discourse-solved.js") }}"></script>{% endif %}
 {% if ai_bot %}<script src="{{ crate::assets::url(base_path, "discourse-ai-bot.js") }}"></script>{% endif %}
 {% if !docked_composer.is_empty() %}<script src="{{ crate::assets::url(base_path, "ai-docked-composer.js") }}"></script>{% endif %}
+{% if ai_share %}<script src="{{ crate::assets::url(base_path, "ai-share.js") }}"></script>{% endif %}
 {% if ai_debug %}<script src="{{ crate::assets::url(base_path, "ai-debug-modal.js") }}"></script>{% endif %}
 {% if assign %}<script src="{{ crate::assets::url(base_path, "discourse-assign.js") }}"></script>{% endif %}
 {{ poll_scripts|safe }}

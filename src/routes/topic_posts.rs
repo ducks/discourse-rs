@@ -5,11 +5,14 @@
 //! stream, its gaps or the timeline lookup, then the suggested topics when
 //! asked for, and the topic's id.
 
+use std::collections::HashMap;
+
 use axum::Json;
 use axum::extract::{Path, State};
 use axum::response::{IntoResponse, Response};
 use serde_json::{Map, Value};
 
+use crate::guardian::Guardian;
 use crate::session::current::AuthGuardian;
 use crate::site_settings::SiteSettings;
 use crate::topic_view::{Options, TopicView, TopicViewError};
@@ -23,6 +26,8 @@ pub struct PostsParams {
     /// `post_number` with `asc` (filter_post_number).
     pub filter_post_number: Option<(i64, bool)>,
     pub include_suggested: bool,
+    /// `!!params[:include_raw]`: any value, "false" too.
+    pub include_raw: bool,
     /// `filter`: discourse-post-voting's `activity`, the one ported.
     pub filter: Option<String>,
 }
@@ -45,15 +50,10 @@ impl PostsParams {
         }) {
             return Err("topics#posts with a filter");
         }
-        for (key, what) in [
-            ("username_filters", "topics#posts with username filters"),
-            ("include_raw", "topics#posts with include_raw"),
-        ] {
-            if p.get(key)
-                .is_some_and(|v| v != &Value::String(String::new()))
-            {
-                return Err(what);
-            }
+        if p.get("username_filters")
+            .is_some_and(|v| v != &Value::String(String::new()))
+        {
+            return Err("topics#posts with username filters");
         }
         // post_ids.present?: a list of ids, or one (Post.where(id: "5")).
         let post_ids = match p.get("post_ids") {
@@ -79,6 +79,7 @@ impl PostsParams {
             filter_post_number,
             include_suggested: crate::params::string(&p, "include_suggested").as_deref()
                 == Some("true"),
+            include_raw: p.get("include_raw").is_some_and(|v| !v.is_null()),
             filter: crate::params::string(&p, "filter").filter(|f| !f.is_empty()),
         })
     }
@@ -123,7 +124,7 @@ pub async fn posts(
         post_types: Vec::new(),
         logo_small_url: None,
     };
-    let rendered = match view.render(topic_id).await {
+    let mut rendered = match view.render(topic_id).await {
         Ok(r) => r,
         Err(TopicViewError::NotFound) => return Ok(super::topics::not_found_response(&state)),
         // hide_inaccessible_topic_when_detailed_404_disabled: a topic the
@@ -140,7 +141,50 @@ pub async fn posts(
         }
         Err(e) => return Err(e.into()),
     };
+    if params.include_raw
+        && let Some(posts) = rendered.json["post_stream"]["posts"].as_array_mut()
+    {
+        add_raw(&mut conn, &guardian, posts).await?;
+    }
     Ok(Json(posts_json(rendered.json)).into_response())
+}
+
+/// PostSerializer#raw, before the actions: a hidden post's is for staff
+/// and its author (`include_raw?`).
+async fn add_raw(
+    conn: &mut sqlx::PgConnection,
+    guardian: &Guardian,
+    posts: &mut [Value],
+) -> Result<(), AppError> {
+    let ids: Vec<i32> = posts
+        .iter()
+        .filter_map(|p| i32::try_from(p["id"].as_i64()?).ok())
+        .collect();
+    let raws: HashMap<i32, String> = sqlx::query_as::<_, (i32, String)>(
+        "SELECT id, raw FROM posts \
+         WHERE id = ANY($1) AND (NOT hidden OR $2 OR user_id = $3)",
+    )
+    .bind(&ids)
+    .bind(guardian.is_staff())
+    .bind(guardian.user_id())
+    .fetch_all(conn)
+    .await?
+    .into_iter()
+    .collect();
+    for post in posts {
+        let raw = post["id"]
+            .as_i64()
+            .and_then(|id| raws.get(&i32::try_from(id).ok()?));
+        let (Some(raw), Some(fields)) = (raw, post.as_object_mut()) else {
+            continue;
+        };
+        let at = fields
+            .keys()
+            .position(|k| k == "actions_summary")
+            .unwrap_or(fields.len());
+        fields.shift_insert(at, "raw".into(), Value::String(raw.clone()));
+    }
+    Ok(())
 }
 
 /// TopicViewPostsSerializer from the full topic view: post_stream with its
@@ -190,6 +234,8 @@ mod tests {
         );
         assert_eq!(PostsParams::parse("").unwrap(), PostsParams::default());
         assert!(PostsParams::parse("filter=summary").is_err());
+        assert!(PostsParams::parse("include_raw=true").unwrap().include_raw);
+        assert!(PostsParams::parse("include_raw=false").unwrap().include_raw);
     }
 
     #[test]

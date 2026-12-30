@@ -916,3 +916,54 @@ pub async fn adjust_upload_security(state: &AppState, args: &Value) -> Result<()
     }
     Ok(())
 }
+
+/// `currentUser.can_share_ai_bot_conversations`
+pub fn may_share(settings: &SiteSettings, guardian: &Guardian) -> Result<bool, AppError> {
+    Ok(guardian.is_authenticated()
+        && guardian.in_setting_groups(settings, "ai_bot_public_sharing_allowed_groups")?)
+}
+
+/// What static/js/ai-share.js reads: the dialogs' strings, and whether the
+/// member may share a conversation publicly. A topic page with the
+/// conversations panel has it twice, so it goes by its class.
+pub fn dialogs_config(i18n: &I18n, may_share: bool) -> String {
+    let strings: Map<String, Value> = [
+        "ai_bot.conversation_shared",
+        "ai_bot.ai_label",
+        "ai_bot.ai_title",
+        "ai_bot.share_modal.title",
+        "ai_bot.share_modal.copy",
+        "ai_bot.share_modal.context",
+        "ai_bot.share_modal.share_tip",
+        "ai_bot.share_full_topic_modal.title",
+        "ai_bot.share_full_topic_modal.share",
+        "ai_bot.share_full_topic_modal.update",
+        "ai_bot.share_full_topic_modal.delete",
+        "ai_artifact.confirm_revoke_conversation_title",
+        "ai_artifact.confirm_revoke_conversation_message",
+        "ai_artifact.revoke_conversation",
+        "ai_artifact.copied",
+        "ai_artifact.copy_link",
+        "ai_artifact.newest_first",
+        "ai_artifact.oldest_first",
+        "ai_artifact.retry_loading",
+        "shared_ai_conversations.title",
+        "shared_ai_conversations.empty",
+        "shared_ai_conversations.unavailable",
+    ]
+    .into_iter()
+    .map(|key| {
+        let text = i18n
+            .t(&format!("js.discourse_ai.{key}"))
+            .unwrap_or(key)
+            .to_string();
+        (key.to_string(), json!(text))
+    })
+    .collect();
+    format!(
+        "<script type=\"application/json\" class=\"ai-share-config\">{}</script>",
+        json!({ "may_share": may_share, "strings": strings })
+            .to_string()
+            .replace('<', "\\u003c")
+    )
+}

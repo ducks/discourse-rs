@@ -12,7 +12,10 @@
 // for them to log in.
 // Last the docked composer in a conversation (static/js/
 // ai-docked-composer.js) and the debug modal (static/js/ai-debug-modal.js),
-// after spec/system/ai_bot/docked_composer_spec.rb.
+// after spec/system/ai_bot/docked_composer_spec.rb, and sharing
+// (static/js/ai-share.js), after share_spec.rb and
+// ai_conversation_sidebar_share_spec.rb beside it and the components'
+// integration tests.
 const { test, expect, login, api, sql, label, member } = require("./helpers");
 
 const BOT = -9501;
@@ -20,7 +23,7 @@ const AGENT = 9501;
 const MODEL = 9501;
 const PAGE = "/discourse-ai/ai-bot/conversations";
 const NAMES =
-  "'discourse_ai_enabled', 'ai_bot_enabled', 'ai_bot_allowed_groups', 'ai_bot_enabled_llms', 'ai_bot_add_to_header', 'ai_bot_debugging_allowed_groups', 'ai_default_llm_model'";
+  "'discourse_ai_enabled', 'ai_bot_enabled', 'ai_bot_allowed_groups', 'ai_bot_enabled_llms', 'ai_bot_add_to_header', 'ai_bot_debugging_allowed_groups', 'ai_bot_public_sharing_allowed_groups', 'ai_default_llm_model'";
 
 function bot(id, username, agent, name) {
   return `
@@ -54,6 +57,7 @@ test.beforeAll(() => {
       ('ai_bot_enabled_llms', 8, '${MODEL}|${MODEL + 1}', now(), now()),
       ('ai_bot_add_to_header', 5, 't', now(), now()),
       ('ai_bot_debugging_allowed_groups', 20, '1', now(), now()),
+      ('ai_bot_public_sharing_allowed_groups', 20, '10', now(), now()),
       ('ai_default_llm_model', 7, '${MODEL}', now(), now())
     ON CONFLICT (name) DO UPDATE SET value = EXCLUDED.value;
   `);
@@ -634,4 +638,217 @@ test("staff see what the model was asked and answered", async ({ page, context }
   await modal.locator(".ai-debug-modal__previous").click();
   await expect(modal.locator(".ai-debug-modal__preview")).toContainText("Said 1");
   await expect(modal.locator(".ai-debug-modal__next")).toBeVisible();
+});
+
+const SHARES = "/discourse-ai/ai-bot/shared-ai-conversations";
+
+function clipboard(page) {
+  return page.evaluate(() => navigator.clipboard.readText());
+}
+
+// The conversation with two more questions, their answers written as given.
+function talk(topicId) {
+  sql(
+    `UPDATE posts SET raw = 'Answer 1', cooked = '<p>Answer 1</p>' WHERE topic_id = :'p1'::int AND post_number = 2;
+    INSERT INTO posts (topic_id, user_id, post_number, raw, cooked, created_at, updated_at, last_version_at, sort_order)
+      SELECT t.id, CASE n % 2 WHEN 1 THEN t.user_id ELSE ${BOT} END, n,
+        CASE n % 2 WHEN 1 THEN 'Question ' ELSE 'Answer ' END || (n + 1) / 2,
+        '<p>' || CASE n % 2 WHEN 1 THEN 'Question ' ELSE 'Answer ' END || (n + 1) / 2 || '</p>', now(), now(), now(), n
+      FROM topics t, generate_series(3, 6) n WHERE t.id = :'p1'::int;
+    UPDATE topics SET highest_post_number = 6, highest_staff_post_number = 6, posts_count = 6 WHERE id = :'p1'::int`,
+    String(topicId),
+  );
+}
+
+function quoted(title, posts) {
+  return [
+    "<details class='ai-quote' data-ai-generated='true'>",
+    "<summary>",
+    `<span>${title}</span>`,
+    "<span title='Conversation with AI'>AI</span>",
+    "</summary>",
+    ...posts.flatMap(([name, raw]) => ["", `**${name}:**`, "", raw]),
+    "</details>",
+  ].join("\n");
+}
+
+async function shareButton(page, number) {
+  const menu = answer(page, number).locator("nav.post-controls");
+  const more = menu.locator(".post-action-menu__show-more");
+  if (await more.count()) {
+    await more.click();
+  }
+  return menu.locator(".post-action-menu__share-ai");
+}
+
+test("an exchange is copied at once, and further on as many as asked for", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const me = member();
+  const post = await converse(page, context, me);
+  talk(post.topic_id);
+  await page.reload();
+  const [[title, question]] = sql(
+    "SELECT t.title, p.raw FROM topics t JOIN posts p ON p.topic_id = t.id AND p.post_number = 1 WHERE t.id = :'p1'::int",
+    String(post.topic_id),
+  );
+
+  await expect(answer(page, 1).locator(".post-action-menu__share-ai")).toHaveCount(0);
+  const first = await shareButton(page, 2);
+  await first.click();
+  await expect(first.locator(".post-action-feedback-alert")).toHaveText("Conversation copied");
+  expect(await clipboard(page)).toBe(quoted(title, [[me.name, question], ["spec_bot", "Answer 1"]]));
+
+  await (await shareButton(page, 6)).click();
+  const modal = page.locator(".ai-share-modal");
+  const preview = modal.locator(".ai-share-modal__preview");
+  await expect(preview).toHaveText(`${me.name}:Question 3spec_bot:Answer 3`);
+  await modal.locator(".ai-share-modal__slider input").fill("2");
+  await expect(modal.locator(".ai-share-modal__context")).toHaveText("Interactions to share: 2");
+  await expect(preview).toContainText("Question 2");
+  await expect(preview).not.toContainText("Answer 1");
+  await modal.locator("button.btn-primary").click();
+  await expect(modal.locator(".ai-share-modal__just-copied")).toHaveText("Conversation copied");
+  expect(await clipboard(page)).toBe(
+    quoted(title, [[me.name, "Question 2"], ["spec_bot", "Answer 2"], [me.name, "Question 3"], ["spec_bot", "Answer 3"]]),
+  );
+
+  await modal.locator(".ai-share-modal__share-tip").click();
+  await expect(page.locator(".ai-share-full-topic-modal")).toContainText("Answer 1");
+  await expect(modal).toHaveCount(0);
+});
+
+test("a conversation is shared from its menu, and taken back", async ({ page, context, browser }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const post = await converse(page, context);
+  const link = page.locator(`.ai-conversations-panel .ai-conversation-${post.topic_id}`);
+  const share = page.locator(".ai-conversation-sidebar-link-menu__share-conversation");
+
+  // A right click opens the menu; Escape gives the link the focus, and a
+  // click on it closes the menu.
+  await link.click({ button: "right" });
+  await expect(share).toHaveText("Share AI conversation");
+  await page.keyboard.press("Escape");
+  await expect(share).toHaveCount(0);
+  await expect(link).toBeFocused();
+  await link.click({ button: "right" });
+  await expect(share).toBeVisible();
+  await link.click();
+  await expect(share).toHaveCount(0);
+
+  // A member who may only copy has no Share there.
+  const may = (value) =>
+    page.evaluate((v) => {
+      for (const el of document.querySelectorAll(".ai-share-config")) {
+        el.textContent = JSON.stringify({ ...JSON.parse(el.textContent), may_share: v });
+      }
+    }, value);
+  await may(false);
+  await link.click({ button: "right" });
+  await expect(page.locator(".ai-conversation-sidebar-link-menu__star-conversation")).toBeVisible();
+  await expect(share).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await may(true);
+
+  await link.hover();
+  await link.locator(".sidebar-section-hover-button").click();
+  await share.click();
+  const modal = page.locator(".ai-share-full-topic-modal");
+  const copy = modal.locator(".confirm");
+  const remove = modal.locator(".btn-danger");
+  await expect(copy).toHaveText("Share and copy link");
+  await expect(remove).toHaveCount(0);
+  await copy.click();
+  await expect(page.locator(".fk-d-toast")).toContainText("Conversation copied");
+  await expect(copy).toHaveText("Update and copy link");
+  const url = await clipboard(page);
+  expect(url).toMatch(new RegExp(`^http.*${SHARES}/[\\w-]+$`));
+  const visitor = await browser.newContext();
+  expect((await visitor.request.get(url)).status()).toBe(200);
+
+  // Cancelled, the share stays; confirmed, it goes.
+  const dialog = page.locator(".dialog-container");
+  await remove.click();
+  await expect(dialog.locator("#dialog-title")).toHaveText("Revoke conversation share?");
+  await expect(copy).toBeDisabled();
+  await dialog.locator(".dialog-footer .btn-default").click();
+  await expect(copy).toBeEnabled();
+  expect((await visitor.request.get(url)).status()).toBe(200);
+  await remove.click();
+  await dialog.locator(".dialog-footer .btn-danger").click();
+  await expect(remove).toHaveCount(0);
+  await expect(copy).toHaveText("Share and copy link");
+  expect((await visitor.request.get(url)).status()).toBe(404);
+  await visitor.close();
+});
+
+test("a conversation is shared from the narrow hamburger", async ({ page, context }) => {
+  const post = await converse(page, context);
+  await page.setViewportSize({ width: 700, height: 800 });
+  await page.reload();
+  await page.locator(".btn-sidebar-toggle, .hamburger-dropdown button").first().click();
+  const link = page.locator(`.ai-conversation-${post.topic_id}:visible`);
+  await link.click({ button: "right" });
+  await expect(page.locator(".ai-conversation-sidebar-link-menu__star-conversation")).toBeVisible();
+  await page.locator(".ai-conversation-sidebar-link-menu__share-conversation").click();
+  await expect(page.locator(".ai-share-full-topic-modal")).toBeVisible();
+});
+
+test("a member's shares are listed, sorted, copied and revoked", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const me = member();
+  const post = await converse(page, context, me);
+  const { share_key: key } = await api(context, "POST", `${SHARES}.json`, { topic_id: post.topic_id });
+  // Older ones, whose conversations are gone: two pages with the first.
+  sql(
+    `INSERT INTO shared_ai_conversations (user_id, target_id, target_type, title, llm_name, context, share_key, excerpt, created_at, updated_at)
+      SELECT u.id, -(u.id * 100 + n), 'Topic', 'Gone ' || n, 'Fake', '[]', 'gone-' || u.id || '-' || n, '', now() - n * interval '1 day', now()
+      FROM users u, generate_series(1, 24) n WHERE u.username = :'p1'`,
+    me.name,
+  );
+
+  // The second page fails, and is asked for again only by hand.
+  let failing = true;
+  await page.route(/shared-ai-conversations\.json\?.*cursor=/, (route) =>
+    failing ? route.fulfill({ status: 500, json: { errors: ["Unavailable"] } }) : route.continue(),
+  );
+  await page.goto(`/u/${me.name}/activity/shared-ai-conversations`);
+  await expect(page).toHaveTitle(/^Shared AI conversations - Activity/);
+  const tab = page.locator(".user-nav__activity-shared-conversations");
+  await expect(tab.locator("a.active")).toHaveText("Shared AI conversations");
+  const cards = page.locator(".shared-conversations__card");
+  await expect(cards).toHaveCount(20);
+  await expect(cards.first().locator("h3 a")).toHaveAttribute("href", new RegExp(`${key}$`));
+  await expect(cards.nth(1).locator("h3 a")).toHaveCount(0);
+  await expect(cards.nth(1)).toContainText("This conversation link is no longer available.");
+  await expect(cards.nth(1).locator("button")).toHaveText(["Revoke conversation share"]);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const retry = page.locator(".shared-conversations__retry");
+  await expect(retry).toHaveText("Retry loading");
+  failing = false;
+  await retry.click();
+  await expect(cards).toHaveCount(25);
+
+  await cards.first().locator(".shared-conversations__copy-link").click();
+  await expect(page.locator(".fk-d-toast")).toHaveCount(1);
+  expect(await clipboard(page)).toBe(new URL(`${SHARES}/${key}`, page.url()).href);
+
+  await page.locator(".shared-conversations__sort").click();
+  await expect(page.locator(".shared-conversations__sort")).toHaveText("Oldest first");
+  await expect(cards.first()).toContainText("Gone 24");
+  await cards.first().locator(".shared-conversations__revoke").click();
+  await page.locator(".dialog-footer .btn-danger").click();
+  await expect(cards.first()).toContainText("Gone 23");
+
+  // An admin sees what is still public, without the controls; nobody else
+  // has the page.
+  await context.clearCookies();
+  await login(context, "admin");
+  await page.goto(`/u/${me.name}/activity/shared-ai-conversations`);
+  await expect(cards).toHaveCount(1);
+  await expect(page.locator(".shared-conversations__actions")).toHaveCount(0);
+  await context.clearCookies();
+  await login(context, member().name);
+  await page.goto(`/u/${me.name}/activity/shared-ai-conversations`);
+  await expect(page).toHaveURL(new RegExp(`/u/${me.name}/activity$`));
+  await expect(tab).toHaveCount(0);
 });

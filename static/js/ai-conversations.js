@@ -121,8 +121,10 @@
   // The page before had the panel too, so where it leads out stays.
   var inPanel = false;
   // A conversation's menu is open: the list is redrawn once it closes, as a
-  // float left without its trigger never finishes closing.
+  // float left without its trigger never finishes closing. Only when it
+  // changed: the link the menu gives the focus back to would go too.
   var menuOpen = false;
+  var changedMeanwhile = false;
 
   function str(name) {
     return (data && data.strings[name]) || "";
@@ -251,7 +253,11 @@
   }
 
   function draw() {
-    if (!data || !data.user_id || !loaded || menuOpen) {
+    if (menuOpen) {
+      changedMeanwhile = true;
+      return;
+    }
+    if (!data || !data.user_id || !loaded) {
       return;
     }
     var html = sections().map(sectionHtml).join("");
@@ -328,9 +334,9 @@
     );
   }
 
-  // AiConversationSidebarContextMenu
-  function openMenu(button) {
-    var id = Number(button.dataset.topicId);
+  // AiConversationSidebarContextMenu, by its button or, for a right click
+  // (showSidebarLinkMenu), by the link.
+  function openMenu(id, trigger, options) {
     var topic = topics.find(function (t) {
       return t.id === id;
     });
@@ -345,6 +351,20 @@
       '<li class="dropdown-menu__item"><button class="btn btn-icon-text ai-conversation-sidebar-link-menu__star-conversation" title="' +
       label + '" type="button">' + icon(starred ? "star" : "far-star") + '<span class="d-button-label">' + label +
       "</span></button></li>";
+    // canShare
+    if (Discourse.aiShare && Discourse.aiShare.allowed()) {
+      menu.insertAdjacentHTML(
+        "beforeend",
+        '<li class="dropdown-menu__item"><button class="btn btn-icon-text ai-conversation-sidebar-link-menu__share-conversation" title="' +
+          escapeHtml(str("share_title")) + '" type="button">' + icon("share-nodes") + '<span class="d-button-label">' +
+          escapeHtml(str("share_name")) + "</span></button></li>"
+      );
+      menu.querySelector(".ai-conversation-sidebar-link-menu__share-conversation").addEventListener("click", function () {
+        instance.close().then(function () {
+          Discourse.aiShare.conversation(topic.id);
+        });
+      });
+    }
     var instance;
     menu.querySelector("button").addEventListener("click", function () {
       instance.close().then(function () {
@@ -352,17 +372,20 @@
       });
     });
     menuOpen = true;
-    instance = Discourse.float.menu(button, {
+    changedMeanwhile = false;
+    instance = Discourse.float.menu(trigger, Object.assign({
       identifier: "ai-conversation-menu",
       ariaLabel: str("open_conversation_menu"),
       modalForMobile: true,
       placement: "right",
       onClose: function () {
         menuOpen = false;
-        draw();
+        if (changedMeanwhile) {
+          draw();
+        }
       },
       content: menu,
-    });
+    }, options));
   }
 
   function isForum(url) {
@@ -1024,7 +1047,7 @@
       // The button is inside the conversation's link.
       event.preventDefault();
       event.stopPropagation();
-      openMenu(menu);
+      openMenu(Number(menu.dataset.topicId), menu);
       return;
     }
     if (event.target.closest(".ai-new-question-button")) {
@@ -1040,6 +1063,28 @@
       }
     }
   }, true);
+
+  document.addEventListener("contextmenu", function (event) {
+    var link = event.target.closest(PANEL + " .sidebar-section-link");
+    var button = link && link.querySelector(".sidebar-section-hover-button");
+    if (!button || event.defaultPrevented) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    var trigger = {
+      contextElement: link,
+      getBoundingClientRect: function () {
+        return link.getBoundingClientRect();
+      },
+    };
+    openMenu(Number(button.dataset.topicId), trigger, {
+      autofocus: true,
+      focusTarget: function () {
+        return link;
+      },
+    });
+  });
 
   // The older conversations, as the end of the list nears.
   var scrolled = null;

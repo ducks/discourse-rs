@@ -4719,7 +4719,10 @@ route table has been made, so this list may be short.
     parity/writes/ai_bot/share_* and tests/ai_shared_conversations.rs
 202b5e2. `feat/ai-share-dialogs` M: the share dialogs (a selection of
     posts copied, the whole conversation shared), the post's and the
-    sidebar's share buttons, and the shares in a member's activity
+    sidebar's share buttons, and the shares in a member's activity,
+    with `include_raw` on a topic's posts, which copying reads. Measured:
+    parity/writes/topics/posts_include_raw*,
+    tests/ai_shared_conversations.rs and tests/browser/ai-bot.spec.js
 202b6. `feat/ai-bot-tools` L: the built-in tools' `invoke`, one branch
     per family when started: forum reading and search (Search, Read,
     ReadPost, ListCategories, ...), moderation and admin (CloseTopic,
