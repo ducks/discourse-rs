@@ -190,6 +190,9 @@ pub async fn run_with(state: &AppState, args: &Value, tools: &dyn Tools) -> Resu
         existing_reply_post_id: retried,
         authorization_user_id: user.user_id(),
         visibility_user: &reader,
+        custom_instructions: None,
+        add_user_to_pm: true,
+        partials: None,
     };
     playground.reply_to(post.id, &options).await?;
     Ok(())

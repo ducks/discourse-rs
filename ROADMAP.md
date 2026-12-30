@@ -4679,7 +4679,7 @@ route table has been made, so this list may be short.
     (composer_media_optimization_image_*), which no composer here does.
     Measured: tests/ai_conversations_page.rs and
     tests/browser/ai-bot.spec.js
-202b5d. External bots on the site and the bot over the API, three
+202b5d. External bots on the site and the bot over the API, four
     branches:
 202b5d1. `feat/ai-external-conversations` S: external bots in conversations: one a
     bot starts with people who may all use it is an AI conversation
@@ -4699,8 +4699,16 @@ route table has been made, so this list may be short.
     on the admin's user page and the bots list's column, whose pages
     don't show bots yet. Measured: tests/external_bot.rs and
     parity/writes/interactive_bots/
-202b5d3. `feat/ai-stream-reply` L: stream_reply (ResponseHttpStreamer,
-    StreamReplyCustomToolsSession)
+202b5d3. `feat/ai-stream-reply` M: stream_reply: a question asked over
+    the API in a user's name, a staged one if need be, in a new
+    conversation or one of theirs with the agent's bot, and the answer
+    sent as it is written (ResponseHttpStreamer). A caller who stops
+    listening doesn't fail the reply, where Rails writes the socket's
+    error into it. Measured: tests/ai_stream_reply.rs and
+    parity/writes/ai_agents/stream_reply_refused
+202b5d4. `feat/ai-stream-reply-tools` L: the tools a caller of
+    stream_reply runs itself, and the resume tokens its results come
+    back with (StreamReplyCustomToolsSession); refused until then
 202b5e. `feat/ai-shared-conversations` M: SharedAiConversation, its
     controller, pages and assets, and the security of shared uploads
 202b6. `feat/ai-bot-tools` L: the built-in tools' `invoke`, one branch

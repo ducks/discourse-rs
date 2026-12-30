@@ -1,0 +1,22 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "ai_bot_enabled": true
+  },
+  "setup": [
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, created_at, updated_at) VALUES (9601, 'Fake', 'fake', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', '2026-01-01', '2026-01-01')",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, tools, default_llm_id, user_id, created_at, updated_at) VALUES (9601, 'Has Nobody', 'd', 'p', '{10}', true, '[]', 9601, NULL, '2026-01-01', '2026-01-01'), (9602, 'Off', 'd', 'p', '{10}', false, '[]', 9601, NULL, '2026-01-01', '2026-01-01'), (9603, 'No Model', 'd', 'p', '{10}', true, '[]', NULL, NULL, '2026-01-01', '2026-01-01'), (9604, 'Speaks', 'd', 'p', '{10}', true, '[]', 9601, -1, '2026-01-01', '2026-01-01')"
+  ],
+  "requests": [
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json" },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "agent_name": "Off", "query": "hi" } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "agent_name": "No such one", "agent_id": "9603", "query": "hi" } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "agent_id": "9601", "query": " " } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "agent_id": "9601", "query": "hi", "username": "user1" } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "agent_id": "9604", "query": "hi" } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "agent_id": "9604", "query": "hi", "username": "nobody_here" } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "agent_id": "9604", "query": "hi", "username": "user1", "topic_id": "99999999" } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "agent_id": "9604", "query": "hi", "user_unique_id": "site:1", "preferred_username": "from_afar", "topic_id": "99999999" } }
+  ]
+}

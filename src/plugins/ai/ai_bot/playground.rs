@@ -9,6 +9,7 @@ use std::time::Duration;
 
 use serde_json::{Map, Value, json};
 use sqlx::PgConnection;
+use tokio::sync::mpsc::UnboundedSender;
 
 use super::conversation_titler::ConversationTitler;
 use super::reply_lock::ReplyLock;
@@ -110,6 +111,20 @@ pub struct ReplyOptions<'a> {
     pub authorization_user_id: Option<i32>,
     /// `visibility_user:`, whom the conversation is read as.
     pub visibility_user: &'a SessionUser,
+    pub custom_instructions: Option<String>,
+    /// Whether the speaker joins the message when not in it.
+    pub add_user_to_pm: bool,
+    /// The block: the answer's text as it comes, without the thinking.
+    pub partials: Option<UnboundedSender<String>>,
+}
+
+impl ReplyOptions<'_> {
+    /// One who no longer listens does not stop the reply.
+    fn tell(&self, partial: &str) {
+        if let Some(partials) = &self.partials {
+            let _ = partials.send(partial.to_string());
+        }
+    }
 }
 
 pub struct Playground<'a> {
@@ -608,8 +623,11 @@ impl Playground<'_> {
         context.user_turn_count = Some(snapshot.user_turn_count(&mut conn).await?);
         context.protected_message_count = Some(1);
         context.skip_show_thinking = Some(!self.agent.row.show_thinking);
+        context
+            .custom_instructions
+            .clone_from(&options.custom_instructions);
 
-        if source.private_message {
+        if source.private_message && options.add_user_to_pm {
             add_to_private_message(&mut conn, source.topic_id, reply_user.id).await?;
         }
         drop(conn);
@@ -718,7 +736,19 @@ impl Run<'_> {
         let thinking_title = t(cx.i18n, "discourse_ai.ai_bot.thinking", &[]);
         let skip_thinking = context.skip_show_thinking == Some(true);
         let written = Arc::clone(&self.written);
+        let options = self.options;
         let mut update = move |update: Update| {
+            match &update {
+                Update::Text(text) | Update::CustomRaw(text) => options.tell(text),
+                Update::Structured(output) => {
+                    let output = output.lock();
+                    if output.finished() {
+                        options.tell(output.raw());
+                    }
+                }
+                Update::Thinking(_) | Update::ThinkingPlaceholder(_) | Update::PartialInvoke(_) => {
+                }
+            }
             lock(&written).add(update, skip_thinking, &thinking_title);
         };
         let bot = Bot {
@@ -859,6 +889,9 @@ impl Run<'_> {
             let raw = playground.reload(post.id).await?.raw;
             let kept = with_failure(entries, &raw, &playground.speaker.username);
             save_custom_prompt(&playground.state.pool, post.id, &kept).await?;
+        }
+        if error.downcast_ref::<ContextError>().is_some() {
+            self.options.tell(&message);
         }
         if raises { Err(error) } else { Ok(None) }
     }

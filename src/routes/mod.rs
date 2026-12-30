@@ -7,6 +7,7 @@ mod ai_bot;
 mod ai_conversations;
 mod ai_external_agents;
 mod ai_llms;
+mod ai_stream_reply;
 mod ai_tools;
 mod archive_message;
 mod assign;
