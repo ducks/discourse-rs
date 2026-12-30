@@ -1,6 +1,7 @@
 //! The agents' tools that read the forum, the clock and the random picker
 //! (spec/lib/agents/tools/{search,read,read_post,list_categories,list_tags,
-//! time,random_picker}_spec.rb): what each finds, and for whom.
+//! time,random_picker}_spec.rb): what each finds, and for whom, as
+//! scripts/record-ai-tool-results records it from Rails.
 
 use crate::ai_stream_reply::{Model, ask, exec, pieces, posts, said, site, topic_id};
 use crate::common;
@@ -22,46 +23,7 @@ use serde_json::{Map, Value, json};
 /// one the group 9700 may read, 9703 a message to user1, 9704 deleted.
 async fn forum() -> (common::TestDb, AppState, Model) {
     let (db, st, model) = site().await;
-    exec(
-        &st,
-        "INSERT INTO groups (id, name, created_at, updated_at) VALUES (9700, 'readers', now(), now());
-         INSERT INTO categories (id, name, name_lower, slug, user_id, topic_id, read_restricted, parent_category_id, posts_year, created_at, updated_at) VALUES
-           (9700, 'animals', 'animals', 'animals', -1, NULL, false, NULL, 0, now(), now()),
-           (9701, 'amazing-cat', 'amazing-cat', 'amazing-cat', -1, NULL, false, 9700, 999, now(), now()),
-           (9702, 'inner room', 'inner room', 'inner-room', -1, NULL, true, NULL, 0, now(), now()),
-           (9703, 'open door', 'open door', 'open-door', -1, NULL, false, 9702, 0, now(), now());
-         INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (9702, 9700, 3, now(), now());
-         INSERT INTO tags (id, name, slug, public_topic_count, staff_topic_count, created_at, updated_at) VALUES
-           (9701, 'funny', 'funny', 7, 7, now(), now()), (9702, 'sad', 'sad', 9, 9, now(), now()),
-           (9703, 'secret-staff', 'secret-staff', 8, 8, now(), now()), (9704, 'unused', 'unused', 0, 0, now(), now());
-         INSERT INTO tag_groups (id, name, created_at, updated_at) VALUES (9700, 'Staff only', now(), now());
-         INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9700, 3, 1, now(), now());
-         INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9703, 9700, now(), now());
-         INSERT INTO topics (id, title, fancy_title, slug, user_id, last_post_user_id, category_id, archetype, subtype, bumped_at, created_at, updated_at, deleted_at, posts_count, highest_post_number, highest_staff_post_number, views, like_count)
-           SELECT t.id, t.title, t.title, t.slug, u.id, u.id, t.category, t.archetype, t.subtype, now(), now(), now(), t.gone, 2, 3, 3, 100, 10
-           FROM users u, (VALUES
-             (9701, 'Pistachios in the park', 'pistachios-in-the-park', 9701, 'regular', NULL, NULL::timestamp),
-             (9702, 'Pistachios indoors', 'pistachios-indoors', 9702, 'regular', NULL, NULL),
-             (9703, 'Pistachios between us', 'pistachios-between-us', NULL, 'private_message', 'user_to_user', NULL),
-             (9704, 'Pistachios thrown away', 'pistachios-thrown-away', 9701, 'regular', NULL, now())
-           ) t (id, title, slug, category, archetype, subtype, gone) WHERE u.username = 'user1';
-         INSERT INTO topic_allowed_users (topic_id, user_id, created_at, updated_at)
-           SELECT 9703, id, now(), now() FROM users WHERE username = 'user1';
-         INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) VALUES
-           (9701, 9701, now(), now()), (9701, 9702, now(), now()), (9701, 9703, now(), now()),
-           (9702, 9701, now(), now()), (9703, 9701, now(), now());
-         INSERT INTO posts (id, topic_id, user_id, post_number, raw, cooked, hidden, post_type, like_count, created_at, updated_at, last_version_at, sort_order)
-           SELECT p.id, p.topic, u.id, p.number, p.raw, '<p>' || p.raw || '</p>', p.hidden, p.type, 1, '2026-03-04 15:06:07.123', '2026-03-05 15:06:07.123', now(), p.number
-           FROM users u, (VALUES
-             (97011, 9701, 1, 'pistachio shells everywhere', false, 1),
-             (97012, 9701, 2, 'somebody hid this one', true, 1),
-             (97013, 9701, 3, 'whispered among staff', false, 4),
-             (97021, 9702, 1, 'pistachio secrets indoors', false, 1),
-             (97031, 9703, 1, 'pistachio gossip', false, 1),
-             (97041, 9704, 1, 'pistachio rubbish', false, 1)
-           ) p (id, topic, number, raw, hidden, type) WHERE u.username = 'user1';",
-    )
-    .await;
+    exec(&st, include_str!("fixtures/ai_tools_forum.sql")).await;
     set_setting(&db.pool, "tagging_enabled", 5, "t").await;
     discourse_rs::jobs::search_jobs::reindex_search(&st)
         .await
@@ -460,6 +422,96 @@ async fn the_time_and_a_random_pick() {
         each.details,
         r#"Picking from ["apple", "3-3", "tue, tue"], picked: ["Invalid format: apple", 3, "tue"]"#
     );
+}
+
+/// The clock's reading, which is not the same twice.
+fn without_time(text: &str) -> String {
+    regex::Regex::new(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d")
+        .unwrap()
+        .replace_all(text, "NOW")
+        .into_owned()
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn the_tools_find_what_rails_does() {
+    let fixture: Value =
+        serde_json::from_str(include_str!("fixtures/ai_tool_results.json")).unwrap();
+    let (db, st, _) = forum().await;
+    let mut differences = Vec::new();
+    let cases = fixture["cases"].as_array().unwrap();
+    for (case, rails) in cases.iter().zip(fixture["recorded"].as_array().unwrap()) {
+        // Each case's changes are undone after it.
+        let changed = case.get("sql").is_some();
+        let mut own = None;
+        let st = if changed {
+            let (db, st, _) = own.insert(forum().await);
+            for sql in case["sql"].as_array().unwrap() {
+                exec(st, sql.as_str().unwrap()).await;
+            }
+            set_setting(&db.pool, "tagging_enabled", 5, "t").await;
+            &*st
+        } else {
+            &st
+        };
+        let setting = |name: &str| case["settings"].get(name).cloned();
+        if !changed {
+            let names = setting("enable_names") != Some(json!(false));
+            set_setting(&db.pool, "enable_names", 5, if names { "t" } else { "f" }).await;
+            let groups = setting("pm_tags_allowed_for_groups").unwrap_or(json!(""));
+            let groups = groups.as_str().unwrap();
+            set_setting(&db.pool, "pm_tags_allowed_for_groups", 20, groups).await;
+        }
+        let asked = Call {
+            tool: case["tool"].as_str().unwrap(),
+            parameters: case["parameters"].clone(),
+            options: case.get("options").cloned().unwrap_or(json!({})),
+            user: case["user"].as_str(),
+        };
+        let (found, context) = asked.run(st).await.unwrap();
+        let reads = context.forum_reads;
+        let mut ours = json!({ "result": found.result, "details": found.details });
+        let mut read = Map::new();
+        if let Some(reader) = reads.reader {
+            read.insert("reader".into(), json!(reader));
+        }
+        for (key, ids) in [
+            ("tag_ids", reads.tags),
+            ("pm_topic_ids", reads.pm_topics),
+            ("category_ids", reads.categories),
+        ] {
+            if !ids.is_empty() {
+                read.insert(key.into(), json!(ids));
+            }
+        }
+        ours["reads"] = json!(read);
+        let ours = ours
+            .to_string()
+            .replace("http://test.localhost", "BASE_URL");
+        let ours: Value = serde_json::from_str(&without_time(&ours)).unwrap();
+        let rails: Value = serde_json::from_str(&without_time(&rails.to_string())).unwrap();
+        for key in ["result", "details", "reads"] {
+            let mut rails = rails[key].clone();
+            if let Some(reads) = rails.as_object_mut().filter(|_| key == "reads") {
+                reads.retain(|_, ids| *ids != json!([]));
+            }
+            // Rails lists categories in no order; ours are by id.
+            if key == "result"
+                && case["tool"] == "ListCategories"
+                && let Some(rows) = rails["rows"].as_array_mut()
+            {
+                rows.sort_by_key(|row| row[6].as_i64());
+            }
+            // As the model reads it: the keys' order counts.
+            let (ours, rails) = (ours[key].to_string(), rails.to_string());
+            if ours != rails {
+                differences.push(format!(
+                    "{} {key}\n  rails {rails}\n  ours  {ours}",
+                    case["name"]
+                ));
+            }
+        }
+    }
+    assert!(differences.is_empty(), "{}", differences.join("\n\n"));
 }
 
 /// The whole way: the model asks for the tool, is told what it found, and
