@@ -1,0 +1,26 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE posts SET hidden = TRUE, hidden_at = now(), hidden_reason_id = 1 WHERE id IN (36, 37)",
+    "UPDATE posts SET user_id = (SELECT id FROM users WHERE username = 'user1') WHERE id = 37",
+    "UPDATE posts SET user_id = (SELECT id FROM users WHERE username = 'user2') WHERE id = 36"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/t/35/posts.json?post_ids[]=36&post_ids[]=37&post_ids[]=38&include_raw=true"
+    },
+    {
+      "method": "GET",
+      "path": "/t/35/posts.json?post_ids[]=38&include_raw=false"
+    },
+    {
+      "method": "GET",
+      "path": "/t/35/posts.json?post_ids[]=38&include_raw="
+    },
+    {
+      "method": "GET",
+      "path": "/t/35/posts.json?post_ids[]=38"
+    }
+  ]
+}

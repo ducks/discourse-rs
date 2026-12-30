@@ -371,6 +371,10 @@
           <script src="{{ crate::assets::url(base_path, "dialog.js") }}" defer></script>
           <script src="{{ crate::assets::url(base_path, "autocomplete.js") }}" defer></script>
           <script src="{{ crate::assets::url(base_path, "combo-box.js") }}" defer></script>
+          {%- if !chrome.ai_share.is_empty() %}
+          {{ chrome.ai_share|safe }}
+          <script src="{{ crate::assets::url(base_path, "ai-share.js") }}" defer></script>
+          {%- endif %}
           <script src="{{ crate::assets::url(base_path, "ai-conversations.js") }}" defer></script>
           {%- endif %}
           <div id="main-outlet"{% block main_outlet_attrs %}{% endblock %}>

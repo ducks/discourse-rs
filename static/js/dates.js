@@ -737,6 +737,7 @@
     },
     humanize: humanize,
     longDate: longDate,
+    shortDate: shortDate,
     timelineDate: timelineDate,
     i18n: i18n,
   };

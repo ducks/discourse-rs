@@ -17,6 +17,7 @@ use super::list::ListParams;
 use super::session::{bad_csrf, csrf_ok};
 use crate::html::Crawler;
 use crate::params;
+use crate::plugins::ai::ai_bot::sharing;
 use crate::session::current::{AuthGuardian, Incoming};
 use crate::site_settings::SiteSettings;
 use crate::topic_list_view::{icon, t, t_with};
@@ -36,6 +37,8 @@ pub enum Page {
     Bookmarks,
     /// `userActivity.bookmarksWithReminders`: redirects to the bookmarks.
     BookmarksWithReminders,
+    /// discourse-ai's `userActivity.sharedAiConversations`.
+    SharedAiConversations,
 }
 
 impl Page {
@@ -48,6 +51,7 @@ impl Page {
             "pending" => Page::Pending,
             "bookmarks" => Page::Bookmarks,
             "bookmarks-with-reminders" => Page::BookmarksWithReminders,
+            "shared-ai-conversations" => Page::SharedAiConversations,
             _ => return None,
         })
     }
@@ -59,6 +63,7 @@ impl Page {
             Page::Drafts => "drafts",
             Page::Pending => "pending",
             Page::Bookmarks | Page::BookmarksWithReminders => "bookmarks",
+            Page::SharedAiConversations => "shared-ai-conversations",
         }
     }
 
@@ -70,6 +75,7 @@ impl Page {
             Page::Drafts => "user_action_groups.15",
             Page::Pending => "user.activity_stream",
             Page::Bookmarks | Page::BookmarksWithReminders => "user_action_groups.3",
+            Page::SharedAiConversations => "discourse_ai.shared_ai_conversations.title",
         }
     }
 }
@@ -498,6 +504,17 @@ pub async fn page(
             Some(_) => {}
         }
     }
+    // UserActivitySharedAiConversations#beforeModel
+    if page == Page::SharedAiConversations
+        && (!crate::plugins::ai::enabled(&settings)?
+            || user.id <= 0
+            || !(guardian.is_me(user.id) || guardian.is_admin()))
+    {
+        return Ok(found(
+            &headers,
+            format!("{base_path}/u/{username}/activity"),
+        ));
+    }
     let urls = Urls {
         config: &state.config,
         settings: &settings,
@@ -716,6 +733,26 @@ pub async fn page(
                 zone,
                 crate::mobile::mobile_view(),
                 next_page,
+            )
+        }
+        Page::SharedAiConversations => {
+            let mut list = sharing::list(
+                &mut conn,
+                &settings,
+                &base_path,
+                user.id,
+                true,
+                None,
+                !viewing_self,
+            )
+            .await?;
+            list["user_id"] = json!(user.id);
+            list["can_manage"] = json!(viewing_self);
+            // SharedConversationsList, which static/js/ai-share.js draws.
+            format!(
+                "<section aria-labelledby=\"shared-conversations-heading\" class=\"shared-conversations\"></section><script type=\"application/json\" id=\"shared-conversations-data\">{}</script>{}",
+                list.to_string().replace('<', "\\u003c"),
+                sharing::dialogs_config(&state.i18n, false)
             )
         }
     };

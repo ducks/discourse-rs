@@ -2,10 +2,10 @@
 //! (initializers/ai-bot-replies.js): the agent's name in the poster's
 //! place (AiAgentFlair), a conversation's Invite button and participants in
 //! the topic map, and a reply's Stop and Retry buttons, which
-//! static/js/discourse-ai-bot.js runs, and its debug button, which
-//! static/js/ai-debug-modal.js does. The rest of that initializer: the
-//! header icon is page.rs's, the docked composer docked.rs's, and the
-//! share button comes with ROADMAP 202b5e.
+//! static/js/discourse-ai-bot.js runs, its debug button, which
+//! static/js/ai-debug-modal.js does, and its share button, which
+//! static/js/ai-share.js does. The rest of that initializer: the header
+//! icon is page.rs's and the docked composer docked.rs's.
 
 use std::collections::HashMap;
 
@@ -65,10 +65,14 @@ pub fn conversation_invite(cx: &PostContext, view: &Value) -> String {
 
 /// `currentUser.ai_enabled_agents`, by the user each speaks as
 /// (`agentForUser`): its id and whether it is an external bot; and
-/// whether the debug button shows, which it does in messages only.
+/// whether the share and debug buttons show, which they do in messages
+/// only.
 #[derive(Debug, Default, Clone)]
 pub struct ViewerAgents {
     by_user: HashMap<i64, (i64, bool)>,
+    pub can_copy: bool,
+    /// `can_share_ai_bot_conversations`
+    pub may_share: bool,
     pub can_debug: bool,
 }
 
@@ -88,6 +92,8 @@ impl ViewerAgents {
                 .into_iter()
                 .map(|(agent, user_id, _)| (user_id.into(), (agent.id, agent.external_bot)))
                 .collect(),
+            can_copy: private_message,
+            may_share: super::sharing::may_share(settings, guardian)?,
             can_debug: private_message && may_debug(settings, guardian)?,
         })
     }
@@ -153,8 +159,9 @@ pub fn may_debug(settings: &SiteSettings, guardian: &Guardian) -> Result<bool, A
         && guardian.in_setting_groups(settings, "ai_bot_debugging_allowed_groups")?)
 }
 
-/// The post menu's AiDebugButton (static/js/ai-debug-modal.js),
-/// AiCancelStreamingButton and AiRetryStreamingButton.
+/// The post menu's AiShareButton (static/js/ai-share.js), AiDebugButton
+/// (static/js/ai-debug-modal.js), AiCancelStreamingButton and
+/// AiRetryStreamingButton.
 pub fn menu_buttons(cx: &PostContext, p: &Value) -> String {
     if cx.settings.ai_bot.is_none() || cx.viewer.is_none() {
         return String::new();
@@ -166,6 +173,16 @@ pub fn menu_buttons(cx: &PostContext, p: &Value) -> String {
         || p["user_id"]
             .as_i64()
             .is_some_and(|id| id <= MAX_AGENT_USER_ID);
+    if from_bot && cx.topic.ai_agents.can_copy {
+        let title = t(cx.list, "discourse_ai.ai_bot.share");
+        out.push_str(&button(
+            "btn no-text btn-icon post-action-menu__share-ai btn-flat",
+            &title,
+            &title,
+            "far-copy",
+            "",
+        ));
+    }
     if from_bot && cx.topic.ai_agents.can_debug {
         let title = t(cx.list, "discourse_ai.ai_bot.debug_ai");
         out.push_str(&button(

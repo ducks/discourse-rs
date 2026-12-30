@@ -69,6 +69,7 @@
         "css/docked-composer.css",
         "css/ai-docked-composer.css",
         "css/ai-debug-modal.css",
+        "css/ai-share.css",
         "css/discourse-assign.css",
         "css/post-voting.css",
         "css/discourse-presence.css",
@@ -827,6 +828,13 @@
       "content_type": "js",
       "files": [
         "js/ai-docked-composer.js"
+      ]
+    },
+    {
+      "name": "ai-share.js",
+      "content_type": "js",
+      "files": [
+        "js/ai-share.js"
       ]
     },
     {

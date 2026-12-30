@@ -176,6 +176,8 @@ pub struct Panel {
     pub exit: String,
     /// ai-conversations.js's `#ai-conversations-data`.
     pub data: String,
+    /// ai-share.js's, for the menu's Share.
+    pub share: String,
 }
 
 impl Panel {
@@ -189,6 +191,7 @@ impl Panel {
     ) -> Result<Panel, AppError> {
         let homepage = crate::homepage::current(&mut *conn, settings, guardian).await?;
         let exit = crate::homepage::discovery_path(settings, guardian, &homepage)?;
+        let may_share = super::sharing::may_share(settings, guardian)?;
         let strings: Map<String, Value> = [
             "sidebar.toggle_section",
             "discourse_ai.ai_bot.sidebar_empty",
@@ -199,15 +202,26 @@ impl Panel {
             "discourse_ai.ai_bot.conversations.today",
             "discourse_ai.ai_bot.conversations.last_7_days",
             "discourse_ai.ai_bot.conversations.last_30_days",
+            "discourse_ai.ai_bot.share_ai_conversation.name",
+            "discourse_ai.ai_bot.share_ai_conversation.title",
         ]
         .into_iter()
         .map(|key| {
             let name = key.rsplit('.').next().unwrap_or(key);
-            (name.to_string(), json!(t(i18n, key)))
+            let name = match name {
+                "name" | "title" => format!("share_{name}"),
+                _ => name.to_string(),
+            };
+            (name, json!(t(i18n, key)))
         })
         .collect();
         Ok(Panel {
             member: guardian.is_authenticated(),
+            share: if may_share {
+                super::sharing::dialogs_config(i18n, true)
+            } else {
+                String::new()
+            },
             back_to_forum: !settings.get("ai_bot_add_to_header")?.truthy(),
             data: script_json(&json!({
                 "user_id": guardian.user_id(),

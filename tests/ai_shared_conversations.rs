@@ -157,3 +157,65 @@ async fn the_upload_security_job_refuses_only_secure_uploads() {
         .await
         .unwrap();
 }
+
+/// The activity tab, and `userActivity.sharedAiConversations`' guard.
+#[tokio::test]
+async fn the_shares_are_in_their_owners_activity() {
+    let (db, st) = site(false).await;
+    let path = "/u/user1/activity/shared-ai-conversations";
+    let tab = "user-nav__activity-shared-conversations";
+    let mut user = Client::logged_in(st.clone(), "user1").await;
+    let key = share(&mut user).await;
+    let (status, _, page) = user.page_with_headers(path).await;
+    assert_eq!(status, 200);
+    for part in [tab, "id=\"shared-conversations-data\"", "ai-share.js", &key] {
+        assert!(page.contains(part), "{part}");
+    }
+
+    // An admin has the list without the keys to take shares back.
+    let mut admin = Client::logged_in(st.clone(), "admin").await;
+    let (status, _, page) = admin.page_with_headers(path).await;
+    assert_eq!(status, 200);
+    assert!(page.contains("\"can_manage\":false") && !page.contains("\"share_key\""));
+
+    for name in ["user2", "nobody_by_this_name"] {
+        let mut other = Client::logged_in(st.clone(), name).await;
+        let (status, headers, _) = other.page_with_headers(path).await;
+        assert_eq!(status, 302, "{name}");
+        let to = headers["location"].to_str().unwrap();
+        assert!(to.ends_with("/u/user1/activity"), "{to}");
+        let (_, _, page) = other.page_with_headers("/u/user1/activity").await;
+        assert!(!page.contains(tab), "{name}");
+    }
+
+    set_setting(&db.pool, "discourse_ai_enabled", 5, "f").await;
+    assert_eq!(user.page_with_headers(path).await.0, 302);
+    assert!(
+        !user
+            .page_with_headers("/u/user1/activity")
+            .await
+            .2
+            .contains(tab)
+    );
+}
+
+/// AiShareButton is on the bot's posts in a message, for anyone in it;
+/// the sidebar's Share only for those who may share publicly.
+#[tokio::test]
+async fn a_reply_has_the_share_button() {
+    let (db, st) = site(false).await;
+    let mut user = Client::logged_in(st.clone(), "user1").await;
+    let (status, _, page) = user.page_with_headers("/t/a-talk/99501").await;
+    assert_eq!(status, 200);
+    assert_eq!(page.matches("post-action-menu__share-ai").count(), 1);
+    assert!(page.contains("\"may_share\":true"));
+
+    set_setting(&db.pool, "ai_bot_public_sharing_allowed_groups", 20, "").await;
+    let (_, _, page) = user.page_with_headers("/t/a-talk/99501").await;
+    assert_eq!(page.matches("post-action-menu__share-ai").count(), 1);
+    assert!(page.contains("\"may_share\":false"));
+    let (_, _, page) = user
+        .page_with_headers("/discourse-ai/ai-bot/conversations")
+        .await;
+    assert!(!page.contains("ai-share.js"));
+}

@@ -440,6 +440,8 @@ pub struct Chrome {
     /// ai-conversations.js's data, on a page with the conversations panel
     /// (use_ai_conversations_panel).
     pub ai_conversations: String,
+    /// ai-share.js's, for a member who may share them.
+    pub ai_share: String,
     /// Rails' admin stylesheet, which staff are served on every page.
     pub admin_stylesheet: bool,
     /// The wizard stylesheet's fonts (/assets/wizard_fonts.css), which
@@ -585,6 +587,7 @@ impl Chrome {
         self.live_param("ai", "1");
         self.add_body_class("has-ai-conversations-sidebar");
         self.ai_conversations = panel.data.clone();
+        self.ai_share = panel.share.clone();
     }
 }
 
@@ -3113,6 +3116,7 @@ pub struct TopicPage {
     /// written.
     pub ai_bot: bool,
     pub ai_debug: bool,
+    pub ai_share: bool,
     /// discourse-assign is on: its script runs the assign controls.
     pub assign: bool,
     /// `currentUser.ignored_users`, comma separated, whose quotes
@@ -3938,6 +3942,12 @@ pub async fn topic_page(
     if staff {
         flag_menus.push_str(&delete_replies_strings(i18n));
     }
+    if topic.ai_agents.can_copy {
+        flag_menus.push_str(&crate::plugins::ai::ai_bot::sharing::dialogs_config(
+            i18n,
+            topic.ai_agents.may_share,
+        ));
+    }
     if topic.ai_agents.can_debug {
         flag_menus.push_str(&crate::plugins::ai::ai_bot::docked::debug_strings(i18n));
     }
@@ -4120,6 +4130,7 @@ pub async fn topic_page(
         solved: post_settings.solved.is_some(),
         ai_bot: post_settings.ai_bot.is_some(),
         ai_debug: topic.ai_agents.can_debug,
+        ai_share: topic.ai_agents.can_copy,
         assign: post_settings.assign.is_some(),
         ignored_users: ignored_users.join(","),
         quote_config,

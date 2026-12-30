@@ -165,6 +165,8 @@ pub struct ProfileSettings {
     /// discourse-assign is on: whether the viewer may assign anywhere
     /// (its Assigned tab's link).
     pub assign: Option<bool>,
+    /// discourse-ai is on, and these are shares the viewer may list.
+    pub shared_ai_conversations: bool,
     /// discourse-user-notes, when it is on: its notes button.
     pub user_notes: Option<crate::plugins::user_notes::view::UserNotesUi>,
     /// discourse-cakeday's, when it is on: its user-post-names connector.
@@ -904,6 +906,16 @@ pub(crate) fn activity_nav(
             "votes",
             "check-to-slot",
             &t(cx, "topic_voting.vote_title_plural"),
+        ));
+    }
+    // AiSharingActivityTabs: the shared artifacts' comes with them.
+    if settings.shared_ai_conversations {
+        let current = current == "shared-ai-conversations";
+        out.push_str(&format!(
+            "<li{} class=\"user-nav__activity-shared-conversations\"><a class=\"{}\" href=\"{user_path}/activity/shared-ai-conversations\">{}</a></li>",
+            if current { " aria-current=\"location\"" } else { "" },
+            if current { "active" } else { "" },
+            escape(&t(cx, "discourse_ai.shared_ai_conversations.title"))
         ));
     }
     out.push_str("</ul></div></nav></div>");

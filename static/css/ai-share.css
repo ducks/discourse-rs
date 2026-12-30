@@ -1,0 +1,118 @@
+/* discourse-ai's share dialogs and a member's shared conversations:
+   modules/ai-bot/common/bot-replies.scss and ai-artifact.scss. */
+.ai-share-modal .d-modal__footer {
+  position: relative;
+  padding: 10px 20px 25px;
+}
+.ai-share-modal .d-modal__footer .btn-primary {
+  margin-left: auto;
+}
+.ai-share-modal__just-copied {
+  position: absolute;
+  font-size: var(--font-down-1);
+  right: 20px;
+  bottom: 5px;
+  color: var(--success);
+}
+
+.shared-conversations {
+  container-type: inline-size;
+  container-name: ai-shares;
+}
+.shared-conversations__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75em;
+  margin-block-end: 1em;
+}
+.shared-conversations__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius);
+}
+.shared-conversations__card {
+  display: grid;
+  gap: 1em;
+  padding: 1.25em;
+}
+.shared-conversations__card + .shared-conversations__card {
+  border-block-start: 1px solid var(--primary-low);
+}
+.shared-conversations__details {
+  min-width: 0;
+}
+.shared-conversations__details h3 {
+  margin: 0 0 0.35em;
+  font-size: var(--font-up-1);
+  overflow-wrap: anywhere;
+}
+.shared-conversations__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 0.75em;
+  color: var(--primary-medium);
+}
+.shared-conversations__unavailable {
+  margin: 0.5em 0 0;
+  color: var(--danger);
+}
+.shared-conversations__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0.5em;
+}
+.shared-conversations__actions .btn {
+  min-height: 2.75rem;
+  white-space: normal;
+}
+.shared-conversations__revoke {
+  --d-button-danger-text-color: var(--danger);
+  --d-button-danger-icon-color: var(--danger);
+  --d-button-danger-bg-color: transparent;
+  --d-button-danger-text-color--hover: var(--danger);
+  --d-button-danger-icon-color--hover: var(--danger);
+  --d-button-danger-bg-color--hover: var(--danger-low);
+}
+.shared-conversations__revoke:only-child {
+  grid-column: 1 / -1;
+}
+.shared-conversations__empty {
+  padding: 1.25em;
+  color: var(--primary-medium);
+}
+.shared-conversations__loading {
+  display: flex;
+  justify-content: center;
+  padding: 1em;
+}
+@container ai-shares (width < 40rem) {
+  .shared-conversations__actions .btn {
+    padding-inline: 0.5em;
+    font-size: var(--font-down-1);
+  }
+}
+@container ai-shares (width >= 40rem) {
+  .shared-conversations__actions {
+    grid-template-columns: max-content 16em;
+  }
+  .shared-conversations__revoke,
+  .shared-conversations__revoke:only-child {
+    grid-column: 2;
+  }
+}
+@container ai-shares (width >= 48rem) {
+  .shared-conversations__card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+@container ai-shares (width >= 64rem) {
+  .shared-conversations__revoke {
+    justify-content: flex-start;
+  }
+}

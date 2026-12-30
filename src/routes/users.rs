@@ -1606,6 +1606,9 @@ pub(crate) async fn profile_page(
         } else {
             None
         },
+        shared_ai_conversations: crate::plugins::ai::enabled(settings)?
+            && user.id > 0
+            && (guardian.is_me(user.id) || guardian.is_admin()),
         user_notes: crate::plugins::user_notes::view::UserNotesUi::load(
             settings,
             guardian.is_staff(),
