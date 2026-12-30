@@ -34,6 +34,15 @@ pub struct ExecutionContext {
 }
 
 impl ExecutionContext {
+    /// That of a turn taken up again, with what it had cost.
+    pub fn resumed(turn: Turn, usage: TokenUsage) -> ExecutionContext {
+        ExecutionContext {
+            usage: Arc::new(usage),
+            turn: OnceLock::from(turn),
+            ..ExecutionContext::default()
+        }
+    }
+
     /// `for_new_turn`: the tokens go on being counted, the budget is new.
     pub fn for_new_turn(&self) -> ExecutionContext {
         ExecutionContext {
@@ -88,6 +97,15 @@ struct Tokens {
 pub struct TokenUsage(Mutex<Tokens>);
 
 impl TokenUsage {
+    /// `new(base_request:, base_response:, base_preparation:)`
+    pub fn starting_at(request: i64, response: i64, preparation: i64) -> TokenUsage {
+        TokenUsage(Mutex::new(Tokens {
+            request,
+            response,
+            preparation,
+        }))
+    }
+
     /// `add_from_audit_log(log, preparation:)`
     pub fn add(&self, log: &AuditLog, preparation: bool) {
         let count = |v: Option<i64>| v.unwrap_or(0);

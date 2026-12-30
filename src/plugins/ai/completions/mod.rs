@@ -33,6 +33,7 @@ pub mod partials;
 pub mod prompt;
 pub mod prompt_hints;
 pub mod prompt_messages_builder;
+pub mod prompt_state;
 pub mod response_limit;
 pub mod smarter_json;
 pub mod structured_output;

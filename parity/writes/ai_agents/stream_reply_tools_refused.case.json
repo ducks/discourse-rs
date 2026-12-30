@@ -1,0 +1,24 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "ai_bot_enabled": true
+  },
+  "requests": [
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "custom_tools": "weather" } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "custom_tools": ["weather"] } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "custom_tools": [] } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "custom_tools": [{ "name": "a", "description": "d" }, { "name": "b", "description": "d" }, { "name": "a", "description": "d" }] } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "custom_tools": [{ "name": "a", "description": "d", "nope": 1 }] } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "custom_tools": [{ "name": "a", "description": "d", "parameters": [{ "name": "p", "description": "d", "type": "date" }] }] } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "custom_tools": [{ "name": "a" }] } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "tool_results": [{ "id": "one", "content": "x" }], "tool_result": { "id": "one", "content": "x" } } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "tool_result": { "tool_call_id": "one", "id": "two", "content": "x" } } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "tool_results": [{ "content": "x" }] } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "tool_results": [{ "id": "one" }] } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "tool_results": ["x"] } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "resume_token": "nope" } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "resume_token": "nope", "tool_results": [{ "id": "one", "content": "x" }] } },
+    { "method": "POST", "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json", "params": { "tool_result": { "id": "one", "content": "x" }, "resume_token": "nope" } }
+  ]
+}

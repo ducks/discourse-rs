@@ -26,6 +26,7 @@ mod ai_histories_recorded;
 mod ai_prompts_recorded;
 mod ai_replies_recorded;
 mod ai_stream_reply;
+mod ai_stream_reply_tools;
 mod ai_uploads;
 mod anonymous_cache;
 mod assign;

@@ -5,6 +5,8 @@
 use std::collections::HashSet;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
+use serde_json::{Value, json};
+
 use super::thinking_config::response_allowance;
 
 pub const MAX_FINAL_ANSWER_TOKENS: i64 = 2048;
@@ -131,6 +133,36 @@ impl WorkBudget {
             tree: Arc::clone(&self.tree),
             node: tree.nodes.len() - 1,
         }
+    }
+
+    /// `snapshot`, of a turn's own budget with nothing under way.
+    pub fn snapshot(&self) -> Value {
+        let tree = self.lock();
+        let root = &tree.nodes[0];
+        json!({
+            "limit": root.limit,
+            "used": root.used,
+            "event_ids": tree.events,
+            "final_answer_claimed": tree.final_answer_claimed,
+        })
+    }
+
+    /// `new(**snapshot)`; None when it is not one.
+    pub fn restore(snapshot: &Value) -> Option<WorkBudget> {
+        let limit = snapshot["limit"].as_i64().filter(|l| *l > 0)?;
+        let used = snapshot["used"].as_i64().filter(|u| *u >= 0)?;
+        let events = snapshot["event_ids"].as_array()?;
+        let budget = WorkBudget::new(limit);
+        {
+            let mut tree = budget.lock();
+            tree.nodes[0].used = used;
+            tree.events = events
+                .iter()
+                .filter_map(|e| e.as_str().map(str::to_string))
+                .collect();
+            tree.final_answer_claimed = snapshot["final_answer_claimed"].as_bool()?;
+        }
+        Some(budget)
     }
 
     fn lock(&self) -> MutexGuard<'_, Tree> {
@@ -302,7 +334,17 @@ pub struct CompletionCount(Mutex<u32>);
 const MAX_COMPLETIONS: u32 = 300;
 
 impl CompletionCount {
+    /// Those of a turn taken up again.
+    pub fn starting_at(count: u32) -> CompletionCount {
+        CompletionCount(Mutex::new(count))
+    }
+
     /// `completion_count`
+    /// `completion_available?`: one besides the last.
+    pub fn available(&self) -> bool {
+        self.get() < MAX_COMPLETIONS - 1
+    }
+
     pub fn get(&self) -> u32 {
         *self.0.lock().unwrap_or_else(PoisonError::into_inner)
     }
