@@ -67,6 +67,41 @@ test("the direct messages list's options start a direct message or a group chat"
   await expect(modal.locator(".chat-message-creator__members-count")).toHaveText("0/20 members");
 });
 
+test("a members filter typed while the next page loads still applies", async ({ page, context }) => {
+  const me = member();
+  const other = member();
+  await login(context, me.name);
+  const id = await directMessage(context, other);
+  // The next page's answer waits until the filter's has been drawn.
+  let release;
+  const held = new Promise((resolve) => (release = resolve));
+  await page.route(
+    (url) => url.pathname.endsWith("/info/members/page") && !url.searchParams.has("username"),
+    async (route) => {
+      await held;
+      await route.continue();
+    },
+  );
+  const nextPage = (event) =>
+    page.waitForEvent(event, (r) => r.url().includes("/info/members/page") && !r.url().includes("username="));
+  const asked = nextPage("request");
+  await page.goto(`/chat/c/-/${id}/info/members`);
+  await asked;
+
+  const list = page.locator(".c-routes.--channel-info-members .c-channel-members");
+  const members = list.locator(".c-channel-members__list-item.-member");
+  await expect(members).toHaveCount(2);
+  await list.locator(".c-channel-members__filter input").fill(other.name);
+  await expect(members).toHaveCount(1);
+  await expect(members).toHaveAttribute("data-username", other.name);
+
+  // The late page adds nothing to the filter's results.
+  const late = nextPage("requestfinished");
+  release();
+  await late;
+  await expect(members).toHaveCount(1);
+});
+
 test("add member on a direct message's members adds the chosen members and opens the channel", async ({
   page,
   context,

@@ -876,7 +876,9 @@
   // The members list: the filter's results, the next page as the list
   // scrolls, a profile, a removal.
   var filterTimer = null;
-  var loading = false;
+  // The load under way. A filter's takes its place, and its answer is
+  // left out.
+  var membersLoad = null;
   var done = false;
 
   function membersRoot() {
@@ -885,7 +887,7 @@
 
   function loadMembers(replace) {
     var root = membersRoot();
-    if (!root || loading || (done && !replace)) {
+    if (!root || (!replace && (membersLoad || done))) {
       return Promise.resolve();
     }
     var list = root.querySelector(".c-channel-members__list");
@@ -896,12 +898,15 @@
     if (filter && filter.value) {
       params.set("username", filter.value);
     }
-    loading = true;
+    var load = (membersLoad = {});
     return fetch(root.dataset.pageUrl + "?" + params.toString(), { credentials: "same-origin" })
       .then(function (r) {
         return r.text();
       })
       .then(function (html) {
+        if (membersLoad !== load) {
+          return;
+        }
         if (replace) {
           // The add member item is the route's, not a page's.
           var add = list.querySelector(".-add-member");
@@ -918,7 +923,9 @@
       })
       .catch(function () {})
       .finally(function () {
-        loading = false;
+        if (membersLoad === load) {
+          membersLoad = null;
+        }
       });
   }
 
@@ -1014,6 +1021,7 @@
     if (!root || !window.IntersectionObserver) {
       return null;
     }
+    membersLoad = null;
     done = false;
     var observer = new IntersectionObserver(function (entries) {
       if (entries.some(function (e) { return e.isIntersecting; })) {
