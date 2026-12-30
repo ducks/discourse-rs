@@ -546,7 +546,8 @@ test("a thread's date separator goes to its day's first message", async ({ page,
   const channel = await threadedChannel(session, ["user0", "user1"]);
   const { threadId } = await makeThread(channel, "user0", "user1", label("days thread"));
   // The original message and the first reply three days ago, then a
-  // reply two days ago and twenty today.
+  // reply two days ago and twenty in the last two hours, from the top of an
+  // hour so that they can't fall on both sides of midnight.
   sql(
     "UPDATE chat_messages SET created_at = now() - interval '3 days' WHERE thread_id = :'p1'",
     threadId,
@@ -562,7 +563,7 @@ test("a thread's date separator goes to its day's first message", async ({ page,
   );
   sql(
     `INSERT INTO chat_messages (chat_channel_id, user_id, created_at, updated_at, message, cooked, cooked_version, last_editor_id, thread_id)
-     SELECT :'p1', u.id, now() - interval '1 hour' + n * interval '1 second', now(), :'p2' || ' ' || n, '<p>' || :'p2' || ' ' || n || '</p>', 1, u.id, :'p3'
+     SELECT :'p1', u.id, date_trunc('hour', now() - interval '1 hour') + n * interval '1 second', now(), :'p2' || ' ' || n, '<p>' || :'p2' || ' ' || n || '</p>', 1, u.id, :'p3'
      FROM generate_series(1, 20) AS n, users u WHERE u.username = 'user1'`,
     channel.id,
     marker,
