@@ -101,6 +101,9 @@ pub struct NewPost {
     /// `skip_guardian:` PostCreator called by the site itself: the author
     /// may post whatever the guardian says, and no review queue is asked.
     pub skip_guardian: bool,
+    /// PostCreator called by the site itself for a user, whose guardian is
+    /// asked as ever: only what NewPostManager does is left out.
+    pub post_creator: bool,
     /// `skip_jobs:` no PostJobsEnqueuer; the caller revises the post later.
     pub skip_jobs: bool,
     /// `custom_fields:` the post's.
@@ -393,7 +396,7 @@ pub async fn create_with(
         || reply_topic
             .as_ref()
             .is_some_and(|t| t.archetype == "private_message");
-    if args.skip_guardian {
+    if args.skip_guardian || args.post_creator {
         // PostCreator itself, not NewPostManager.
     } else if args.reviewed_queued_post {
         if user.staged {
@@ -1990,7 +1993,11 @@ pub(crate) async fn post_notice(
     ctx: &Ctx<'_>,
     user_id: i32,
 ) -> Result<Option<serde_json::Value>, AppError> {
-    if user_id <= 0 {
+    let staged = sqlx::query_scalar("SELECT staged FROM users WHERE id = $1")
+        .bind(user_id)
+        .fetch_optional(&mut *conn)
+        .await?;
+    if user_id <= 0 || staged == Some(true) {
         return Ok(None);
     }
     let last: Option<NaiveDateTime> = sqlx::query_scalar(

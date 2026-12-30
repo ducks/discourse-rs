@@ -5,9 +5,11 @@
 //! agent, create, update, destroy, its bot user, export and import.
 //! External bots' actions are in ai_external_agents.rs.
 //!
-//! Refused, each with its ROADMAP item: stream_reply (the bot, 202b5),
-//! MCP server assignments (202f) and RAG sources (202e). `files/remove` and
-//! `files/status` are routes to actions Rails does not have: 404.
+//! stream_reply is in ai_stream_reply.rs.
+//!
+//! Refused, each with its ROADMAP item: MCP server assignments (202f) and
+//! RAG sources (202e). `files/remove` and `files/status` are routes to
+//! actions Rails does not have: 404.
 
 use axum::Json;
 use axum::body::Bytes;
@@ -939,20 +941,6 @@ pub async fn destroy(
     Ok(StatusCode::NO_CONTENT.into_response())
 }
 
-/// The actions of a later slice, refused after the admin gate.
-async fn later(
-    state: &AppState,
-    guardian: &crate::guardian::Guardian,
-    what: &'static str,
-) -> Result<Response, AppError> {
-    let mut conn = state.pool.acquire().await?;
-    let settings = load_settings(state, &mut conn).await?;
-    if let Some(r) = gate(state, guardian, &settings)? {
-        return Ok(r);
-    }
-    Err(Unsupported(what).into())
-}
-
 /// POST .../ai-agents/:id/create-user: the agent's bot user.
 pub async fn create_user(
     State(state): State<AppState>,
@@ -1094,18 +1082,6 @@ pub async fn import(
     agent_response(&state, &mut conn, &settings, &agent, status).await
 }
 
-pub async fn stream_reply(
-    State(state): State<AppState>,
-    AuthGuardian(guardian): AuthGuardian,
-) -> Result<Response, AppError> {
-    later(
-        &state,
-        &guardian,
-        "streaming an agent's reply (the AI bot, ROADMAP 202b5)",
-    )
-    .await
-}
-
 /// No route: GET of an agent (the resource has no show).
 async fn no_route(State(state): State<AppState>) -> Response {
     super::topics::not_found_response(&state)
@@ -1122,7 +1098,10 @@ pub(crate) fn routes(mut router: axum::Router<AppState>) -> axum::Router<AppStat
                 &format!("{BASE}/bot-candidates{suffix}"),
                 get(ai_external_agents::bot_candidates),
             )
-            .route(&format!("{BASE}/stream-reply{suffix}"), post(stream_reply))
+            .route(
+                &format!("{BASE}/stream-reply{suffix}"),
+                post(super::ai_stream_reply::stream_reply),
+            )
             .route(&format!("{BASE}/import{suffix}"), post(import))
             .route(&format!("{BASE}/{{id}}/edit{suffix}"), get(edit))
             .route(

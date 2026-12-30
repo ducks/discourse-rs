@@ -12,6 +12,7 @@ pub mod page;
 pub mod playground;
 pub mod reply_lock;
 pub mod schedule;
+pub mod stream_reply;
 pub mod topic_agent_validator;
 pub mod view;
 
