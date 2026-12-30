@@ -169,8 +169,14 @@ pub async fn refused(st: &AppState, params: Value) -> String {
     body["errors"][0].as_str().unwrap().to_string()
 }
 
+/// The topic of an answer, as the type the app binds: a statement cached
+/// for the same query would refuse a bigint.
+pub fn topic_id(told: &[Value]) -> i32 {
+    told[0]["topic_id"].as_i64().unwrap().try_into().unwrap()
+}
+
 /// (author, raw) of a topic's posts.
-pub async fn posts(st: &AppState, topic_id: i64) -> Vec<(i32, String)> {
+pub async fn posts(st: &AppState, topic_id: i32) -> Vec<(i32, String)> {
     sqlx::query_as("SELECT user_id, raw FROM posts WHERE topic_id = $1 ORDER BY post_number")
         .bind(topic_id)
         .fetch_all(&st.pool)
@@ -207,7 +213,7 @@ async fn a_new_conversation_and_its_next_question() {
     assert!(whole, "{told:?} {written:?}");
     assert_eq!(said(&told), "This is a test!");
     assert!(told.len() > 2, "in pieces: {told:?}");
-    let topic_id = told[0]["topic_id"].as_i64().unwrap();
+    let topic_id = topic_id(&told);
     assert_eq!(
         told[0],
         json!({ "topic_id": topic_id, "bot_user_id": BOT, "agent_id": 9501, "llm_model_id": 9501 })
@@ -282,7 +288,7 @@ async fn only_a_message_with_both_of_them_goes_on() {
     model.lock().unwrap().answers = [vec!["One"], vec!["A title for it"]].into();
     let ask_user1 = |topic: Value| json!({ "agent_id": 9501, "username": "user1", "query": "hello there", "topic_id": topic });
     let (told, _) = pieces(ask(&st, "admin", ask_user1(Value::Null)).await).await;
-    let topic_id = told[0]["topic_id"].as_i64().unwrap();
+    let topic_id = topic_id(&told);
 
     let not_allowed = "The user is not allowed to participate in the topic.";
     let mut other = ask_user1(json!(topic_id));
@@ -304,7 +310,7 @@ async fn a_failed_reply_cuts_the_response_short() {
     let (told, whole) = pieces(ask(&st, "admin", question).await).await;
     assert!(!whole);
     assert_eq!(said(&told), "");
-    let topic_id = told[0]["topic_id"].as_i64().unwrap();
+    let topic_id = topic_id(&told);
     let posts = posts(&st, topic_id).await;
     assert_eq!((posts.len(), posts[1].0), (2, BOT));
     assert!(!posts[1].1.trim().is_empty(), "the failure is told");
