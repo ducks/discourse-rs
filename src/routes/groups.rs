@@ -571,7 +571,7 @@ struct ShowExtra {
 
 /// GroupShowSerializer (root nil) for the viewer.
 pub(crate) async fn show_json(
-    state: &AppState,
+    i18n: &crate::i18n::I18n,
     conn: &mut PgConnection,
     settings: &SiteSettings,
     guardian: &Guardian,
@@ -580,7 +580,7 @@ pub(crate) async fn show_json(
 ) -> Result<Value, AppError> {
     let owner = membership == Some(true);
     let mut out = match group.json(
-        &state.i18n,
+        i18n,
         guardian,
         settings,
         Some((membership.is_some(), owner)),
@@ -828,7 +828,15 @@ async fn show_inner(
     let Some((group, membership)) = find_visible(&mut conn, &guardian, name, id).await? else {
         return Ok(not_found(state));
     };
-    let doc = show_json(state, &mut conn, &settings, &guardian, &group, membership).await?;
+    let doc = show_json(
+        &state.i18n,
+        &mut conn,
+        &settings,
+        &guardian,
+        &group,
+        membership,
+    )
+    .await?;
     let names = visible_group_names(&mut conn, &guardian).await?;
     Ok(Json(json!({"group": doc, "extras": {"visible_group_names": names}})).into_response())
 }
@@ -851,7 +859,15 @@ pub async fn card(
     else {
         return Ok(not_found(&state));
     };
-    let doc = show_json(&state, &mut conn, &settings, &guardian, &group, membership).await?;
+    let doc = show_json(
+        &state.i18n,
+        &mut conn,
+        &settings,
+        &guardian,
+        &group,
+        membership,
+    )
+    .await?;
     let members = if doc["can_see_members"] == true {
         let mut query = Map::new();
         query.insert("offset".into(), json!("0"));
@@ -929,7 +945,7 @@ struct MemberRow {
 
 /// The filter clause of `filter_by_username` (members) or, for admins,
 /// `filter_by_username_or_email`.
-async fn member_filter(
+pub(crate) async fn member_filter(
     conn: &mut PgConnection,
     guardian: &Guardian,
     filter: &str,
@@ -1706,7 +1722,15 @@ async fn show_page(
     let Some((group, membership)) = find_visible(&mut conn, &guardian, name, id).await? else {
         return Ok(not_found(state));
     };
-    let doc = show_json(state, &mut conn, &settings, &guardian, &group, membership).await?;
+    let doc = show_json(
+        &state.i18n,
+        &mut conn,
+        &settings,
+        &guardian,
+        &group,
+        membership,
+    )
+    .await?;
     let names = visible_group_names(&mut conn, &guardian).await?;
     // GroupIndexController's query params, as Group.loadMembers sends them.
     let filter = params::string(&p, "filter").unwrap_or_default();

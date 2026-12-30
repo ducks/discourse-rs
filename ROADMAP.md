@@ -4728,8 +4728,13 @@ route table has been made, so this list may be short.
     ListCategories, ListTags, Time and RandomPicker
     (feat/ai-tools-forum-reading: src/plugins/ai/agents/builtin, what
     they read as a user kept with the reply; measured:
-    tests/ai_tools_forum_reading.rs). Left: the readers over an MCP
-    operation (GetUser, ListTopics, ListLatestPosts, ListGroups, ...),
+    tests/ai_tools_forum_reading.rs), and ListTopics, ListLatestPosts,
+    GetPostReplies, GetTopicViewStats, SearchTagGroups, GetGroup,
+    ListGroups, ListGroupMembers and ListGroupPosts
+    (feat/ai-tools-topics-groups: the MCP tools' own operations in
+    src/mcp/operations, for 202f's server too). Left: the readers of
+    users (GetUser, GetUserSummary, ListUserPosts, ListUserActions,
+    ListDirectoryItems, ListUsers),
     moderation and admin (CloseTopic,
     SuspendUser, ChangeSiteSetting, ...), appearance changes, GitHub and
     the web (WebBrowser, Google, DiscourseMetaSearch), artifacts (with

@@ -1,4 +1,5 @@
-//! The agents' tools that read the forum, the clock and the random picker
+//! The agents' tools that read the forum, its topics and its groups, the
+//! clock and the random picker
 //! (spec/lib/agents/tools/{search,read,read_post,list_categories,list_tags,
 //! time,random_picker}_spec.rb): what each finds, and for whom, as
 //! scripts/record-ai-tool-results records it from Rails.
@@ -432,34 +433,40 @@ fn without_time(text: &str) -> String {
         .into_owned()
 }
 
-#[tokio::test(flavor = "multi_thread")]
-async fn the_tools_find_what_rails_does() {
+/// A quarter of the recorded calls: most take a forum of their own.
+async fn compare_with_rails(part: usize) {
     let fixture: Value =
         serde_json::from_str(include_str!("fixtures/ai_tool_results.json")).unwrap();
     let (db, st, _) = forum().await;
     let mut differences = Vec::new();
     let cases = fixture["cases"].as_array().unwrap();
-    for (case, rails) in cases.iter().zip(fixture["recorded"].as_array().unwrap()) {
+    let recorded = fixture["recorded"].as_array().unwrap();
+    for (case, rails) in cases.iter().zip(recorded).skip(part).step_by(4) {
         // Each case's changes are undone after it.
         let changed = case.get("sql").is_some();
         let mut own = None;
-        let st = if changed {
+        let (db, st) = if changed {
             let (db, st, _) = own.insert(forum().await);
             for sql in case["sql"].as_array().unwrap() {
                 exec(st, sql.as_str().unwrap()).await;
             }
-            set_setting(&db.pool, "tagging_enabled", 5, "t").await;
-            &*st
+            (&*db, &*st)
         } else {
-            &st
+            (&db, &st)
         };
-        let setting = |name: &str| case["settings"].get(name).cloned();
-        if !changed {
-            let names = setting("enable_names") != Some(json!(false));
-            set_setting(&db.pool, "enable_names", 5, if names { "t" } else { "f" }).await;
-            let groups = setting("pm_tags_allowed_for_groups").unwrap_or(json!(""));
-            let groups = groups.as_str().unwrap();
-            set_setting(&db.pool, "pm_tags_allowed_for_groups", 20, groups).await;
+        for (name, kind, default) in [
+            ("tagging_enabled", 5, json!(true)),
+            ("enable_names", 5, json!(true)),
+            ("enable_group_directory", 5, json!(true)),
+            ("pm_tags_allowed_for_groups", 20, json!("")),
+            ("max_reply_history", 3, json!(1)),
+        ] {
+            let value = match case["settings"].get(name).unwrap_or(&default) {
+                Value::Bool(on) => if *on { "t" } else { "f" }.to_string(),
+                Value::String(s) => s.clone(),
+                other => other.to_string(),
+            };
+            set_setting(&db.pool, name, kind, &value).await;
         }
         let asked = Call {
             tool: case["tool"].as_str().unwrap(),
@@ -512,6 +519,44 @@ async fn the_tools_find_what_rails_does() {
         }
     }
     assert!(differences.is_empty(), "{}", differences.join("\n\n"));
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn the_tools_find_what_rails_does_1() {
+    compare_with_rails(0).await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn the_tools_find_what_rails_does_2() {
+    compare_with_rails(1).await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn the_tools_find_what_rails_does_3() {
+    compare_with_rails(2).await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn the_tools_find_what_rails_does_4() {
+    compare_with_rails(3).await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_topics_views_are_those_of_the_last_thirty_days() {
+    let (_db, st, _) = forum().await;
+    exec(
+        &st,
+        "INSERT INTO topic_view_stats (topic_id, viewed_at, anonymous_views, logged_in_views)
+           SELECT 9701, (now() AT TIME ZONE 'UTC')::date - ago, ago, 1 FROM unnest(ARRAY[0, 29, 32]) ago",
+    )
+    .await;
+    let asked = call("GetTopicViewStats", json!({ "topic_id": 9701 }));
+    let result = asked.result(&st).await;
+    let views = result["view_stats"].as_array().unwrap();
+    let views: Vec<&Value> = views.iter().map(|day| &day["views"]).collect();
+    assert_eq!(views, [30, 1]);
+    assert_eq!(result["meta"]["default_range_days"], 30);
+    assert_eq!(result["meta"]["from"], Value::Null);
 }
 
 /// The whole way: the model asks for the tool, is told what it found, and

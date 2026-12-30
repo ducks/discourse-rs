@@ -1028,6 +1028,60 @@ pub async fn raw(
     Ok(([(header::CONTENT_TYPE, "text/plain; charset=utf-8")], raw).into_response())
 }
 
+/// `Post#reply_ids(guardian)`: each reply's id and level. `secured` is
+/// `Post.secured` over `p`.
+pub(crate) async fn reply_levels(
+    conn: &mut sqlx::PgConnection,
+    secured: &str,
+    post_id: i32,
+    topic_id: i32,
+) -> Result<Vec<(i32, i32)>, sqlx::Error> {
+    /// `Post::MAX_REPLY_LEVEL`
+    const MAX_REPLY_LEVEL: i32 = 1000;
+    sqlx::query_as(&format!(
+        "WITH RECURSIVE breadcrumb(id, level) AS ( \
+           SELECT $1::int, 0 \
+           UNION \
+           SELECT reply_post_id, level + 1 FROM post_replies AS r \
+             JOIN posts AS p ON p.id = reply_post_id \
+             JOIN breadcrumb AS b ON (r.post_id = b.id) \
+           WHERE r.post_id <> r.reply_post_id AND b.level < $2 AND p.topic_id = $3 \
+         ), breadcrumb_with_count AS ( \
+           SELECT id, level, COUNT(*) AS count FROM post_replies AS r \
+             JOIN breadcrumb AS b ON (r.reply_post_id = b.id) \
+           WHERE r.reply_post_id <> r.post_id GROUP BY id, level \
+         ) \
+         SELECT b.id, MIN(b.level) FROM breadcrumb_with_count b JOIN posts p ON p.id = b.id \
+         WHERE b.level > 0 AND b.count = 1 AND p.deleted_at IS NULL AND {secured} \
+         GROUP BY b.id ORDER BY b.id"
+    ))
+    .bind(post_id)
+    .bind(MAX_REPLY_LEVEL)
+    .bind(topic_id)
+    .fetch_all(conn)
+    .await
+}
+
+/// The first 20 direct replies after a post number, `secured` over `p`.
+pub(crate) async fn direct_reply_ids(
+    conn: &mut sqlx::PgConnection,
+    secured: &str,
+    post_id: i32,
+    after: i64,
+) -> Result<Vec<i32>, sqlx::Error> {
+    const MAX_POST_REPLIES: i64 = 20;
+    sqlx::query_scalar(&format!(
+        "SELECT p.id FROM post_replies r JOIN posts p ON p.id = r.reply_post_id \
+         WHERE r.post_id = $1 AND p.deleted_at IS NULL AND p.post_number >= $2 AND {secured} \
+         ORDER BY p.post_number LIMIT $3"
+    ))
+    .bind(post_id)
+    .bind(after.saturating_add(1))
+    .bind(MAX_POST_REPLIES)
+    .fetch_all(conn)
+    .await
+}
+
 /// GET /posts/:id/reply-ids(.json) (posts#reply_ids): `Post#reply_ids`,
 /// the replies to the post and theirs up to MAX_REPLY_LEVEL deep, each
 /// with its level, by id. A post that replies to more than one post is
@@ -1037,8 +1091,6 @@ pub async fn reply_ids(
     AuthGuardian(guardian): AuthGuardian,
     Path(id): Path<String>,
 ) -> Result<Response, AppError> {
-    /// `Post::MAX_REPLY_LEVEL`
-    const MAX_REPLY_LEVEL: i32 = 1000;
     let Ok(post_id) = strip_format(&id).parse::<i32>() else {
         return Ok(super::topics::not_found_response(&state));
     };
@@ -1062,28 +1114,7 @@ pub async fn reply_ids(
         .visible_posts_clause(&mut conn, &settings, "p")
         .await?
         .unwrap_or_else(|| "TRUE".to_string());
-    let replies: Vec<(i32, i32)> = sqlx::query_as(&format!(
-        "WITH RECURSIVE breadcrumb(id, level) AS ( \
-           SELECT $1::int, 0 \
-           UNION \
-           SELECT reply_post_id, level + 1 FROM post_replies AS r \
-             JOIN posts AS p ON p.id = reply_post_id \
-             JOIN breadcrumb AS b ON (r.post_id = b.id) \
-           WHERE r.post_id <> r.reply_post_id AND b.level < $2 AND p.topic_id = $3 \
-         ), breadcrumb_with_count AS ( \
-           SELECT id, level, COUNT(*) AS count FROM post_replies AS r \
-             JOIN breadcrumb AS b ON (r.reply_post_id = b.id) \
-           WHERE r.reply_post_id <> r.post_id GROUP BY id, level \
-         ) \
-         SELECT b.id, MIN(b.level) FROM breadcrumb_with_count b JOIN posts p ON p.id = b.id \
-         WHERE b.level > 0 AND b.count = 1 AND p.deleted_at IS NULL AND {secured} \
-         GROUP BY b.id ORDER BY b.id"
-    ))
-    .bind(post_id)
-    .bind(MAX_REPLY_LEVEL)
-    .bind(access.topic_id)
-    .fetch_all(&mut *conn)
-    .await?;
+    let replies = reply_levels(&mut conn, &secured, post_id, access.topic_id).await?;
     let replies: Vec<Value> = replies
         .into_iter()
         .map(|(id, level)| json!({ "id": id, "level": level }))
@@ -1100,7 +1131,6 @@ pub async fn replies(
     Path(id): Path<String>,
     uri: Uri,
 ) -> Result<Response, AppError> {
-    const MAX_POST_REPLIES: i64 = 20;
     let Ok(post_id) = strip_format(&id).parse::<i32>() else {
         return Ok(super::topics::not_found_response(&state));
     };
@@ -1128,16 +1158,7 @@ pub async fn replies(
         .visible_posts_clause(&mut conn, &settings, "p")
         .await?
         .unwrap_or_else(|| "TRUE".to_string());
-    let post_ids: Vec<i32> = sqlx::query_scalar(&format!(
-        "SELECT p.id FROM post_replies r JOIN posts p ON p.id = r.reply_post_id \
-         WHERE r.post_id = $1 AND p.deleted_at IS NULL AND p.post_number >= $2 AND {secured} \
-         ORDER BY p.post_number LIMIT $3"
-    ))
-    .bind(post_id)
-    .bind(after + 1)
-    .bind(MAX_POST_REPLIES)
-    .fetch_all(&mut *conn)
-    .await?;
+    let post_ids = direct_reply_ids(&mut conn, &secured, post_id, after).await?;
     if post_ids.is_empty() {
         return Ok(Json(json!([])).into_response());
     }
