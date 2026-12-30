@@ -5,7 +5,7 @@
 use discourse_rs::AppState;
 use serde_json::{Value, json};
 
-use crate::ai_stream_reply::{BOT, Model, ask, exec, pieces, posts, refused, said, site};
+use crate::ai_stream_reply::{BOT, Model, ask, exec, pieces, posts, refused, said, site, topic_id};
 
 const STALE: &str = "The resume_token is invalid or has expired.";
 
@@ -83,7 +83,7 @@ async fn the_reply_goes_on_with_what_the_caller_found() {
         ],
     );
     let told = stream(&st, question()).await;
-    let topic_id = told[0]["topic_id"].as_i64().unwrap();
+    let topic_id = topic_id(&told);
     assert_eq!(said(&told), "Let me look.");
     let first = token(&told);
     let calls = &told.last().unwrap()["tool_calls"];
@@ -208,7 +208,7 @@ async fn results_outlive_a_history_that_changed() {
         &[&["Looking", r#"call:one:weather:{"city":"Austin"}"#]],
     );
     let told = stream(&st, question()).await;
-    let topic_id = told[0]["topic_id"].as_i64().unwrap();
+    let topic_id = topic_id(&told);
     let first = token(&told);
     exec(
         &st,
@@ -246,7 +246,7 @@ async fn results_wait_for_a_user_taken_out_of_the_message() {
         ],
     );
     let told = stream(&st, question()).await;
-    let topic_id = told[0]["topic_id"].as_i64().unwrap();
+    let topic_id = topic_id(&told);
     let first = token(&told);
     exec(
         &st,
@@ -282,7 +282,7 @@ async fn a_bot_invited_again_does_not_revive_a_token() {
     let (_db, st, model) = site().await;
     answers(&model, &[&["call:one:weather:{}"]]);
     let told = stream(&st, question()).await;
-    let topic_id = told[0]["topic_id"].as_i64().unwrap();
+    let topic_id = topic_id(&told);
     let first = token(&told);
     exec(
         &st,
