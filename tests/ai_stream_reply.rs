@@ -1,7 +1,7 @@
 //! `stream_reply` (spec/requests/admin/ai_agents_controller_spec.rb,
 //! "#stream_reply"): a question asked over the API in a user's name and the
 //! answer as it is written. The model is a stand-in that says what it is
-//! told to, in pieces.
+//! told to, in pieces. The tools a caller runs are ai_stream_reply_tools.rs's.
 
 use crate::common;
 
@@ -20,16 +20,17 @@ use http_body_util::BodyExt;
 use serde_json::{Value, json};
 use tower::ServiceExt;
 
-const BOT: i32 = -9501;
+pub const BOT: i32 = -9501;
 
 #[derive(Default)]
-struct Provider {
-    /// The pieces of each answer; none is a failure.
-    answers: VecDeque<Vec<&'static str>>,
-    requests: Vec<Value>,
+pub struct Provider {
+    /// The pieces of each answer; none is a failure. `call:id:tool:{...}` is
+    /// a tool called.
+    pub answers: VecDeque<Vec<&'static str>>,
+    pub requests: Vec<Value>,
 }
 
-type Model = Arc<Mutex<Provider>>;
+pub type Model = Arc<Mutex<Provider>>;
 
 async fn answer(State(model): State<Model>, body: String) -> Response {
     let mut model = model.lock().unwrap();
@@ -46,16 +47,33 @@ async fn answer(State(model): State<Model>, body: String) -> Response {
             .to_string()
             .into_response();
     }
+    let mut calls = 0;
     let mut events: String = pieces
         .iter()
-        .map(|p| json!({ "choices": [{ "delta": { "content": p } }] }))
+        .map(|p| {
+            let delta = match p.strip_prefix("call:") {
+                None => json!({ "content": p }),
+                Some(call) => {
+                    let call: Vec<&str> = call.splitn(3, ':').collect();
+                    calls += 1;
+                    json!({ "tool_calls": [{
+                        "index": calls - 1, "id": call[0], "type": "function",
+                        "function": { "name": call[1], "arguments": call[2] },
+                    }] })
+                }
+            };
+            json!({ "choices": [{ "delta": delta }] })
+        })
         .map(|e| format!("data: {e}\n\n"))
         .collect();
+    let reason = if calls > 0 { "tool_calls" } else { "stop" };
+    let last = json!({ "choices": [{ "delta": {}, "finish_reason": reason }] });
+    events.push_str(&format!("data: {last}\n\n"));
     events.push_str("data: [DONE]\n\n");
     events.into_response()
 }
 
-async fn site() -> (TestDb, AppState, Model) {
+pub async fn site() -> (TestDb, AppState, Model) {
     let model = Model::default();
     let app = Router::new()
         .fallback(axum::routing::any(answer))
@@ -93,7 +111,7 @@ async fn site() -> (TestDb, AppState, Model) {
     (db, state, model)
 }
 
-async fn ask(st: &AppState, username: &str, params: Value) -> Response {
+pub async fn ask(st: &AppState, username: &str, params: Value) -> Response {
     ask_for(st, username, params, "identity").await
 }
 
@@ -115,7 +133,7 @@ async fn ask_for(st: &AppState, username: &str, params: Value, encoding: &str) -
 }
 
 /// The pieces of a response, and whether it ended as it should.
-async fn pieces(response: Response) -> (Vec<Value>, bool) {
+pub async fn pieces(response: Response) -> (Vec<Value>, bool) {
     assert_eq!(response.status(), 200);
     let mut body = response.into_body();
     let (mut text, mut whole) = (Vec::new(), true);
@@ -136,14 +154,14 @@ async fn pieces(response: Response) -> (Vec<Value>, bool) {
     (pieces, whole)
 }
 
-fn said(pieces: &[Value]) -> String {
+pub fn said(pieces: &[Value]) -> String {
     pieces
         .iter()
         .filter_map(|p| p["partial"].as_str())
         .collect()
 }
 
-async fn refused(st: &AppState, params: Value) -> String {
+pub async fn refused(st: &AppState, params: Value) -> String {
     let response = ask(st, "admin", params).await;
     assert_eq!(response.status(), 422);
     let bytes = response.into_body().collect().await.unwrap().to_bytes();
@@ -152,7 +170,7 @@ async fn refused(st: &AppState, params: Value) -> String {
 }
 
 /// (author, raw) of a topic's posts.
-async fn posts(st: &AppState, topic_id: i64) -> Vec<(i32, String)> {
+pub async fn posts(st: &AppState, topic_id: i64) -> Vec<(i32, String)> {
     sqlx::query_as("SELECT user_id, raw FROM posts WHERE topic_id = $1 ORDER BY post_number")
         .bind(topic_id)
         .fetch_all(&st.pool)
@@ -160,7 +178,7 @@ async fn posts(st: &AppState, topic_id: i64) -> Vec<(i32, String)> {
         .unwrap()
 }
 
-async fn exec(st: &AppState, sql: &str) {
+pub async fn exec(st: &AppState, sql: &str) {
     sqlx::raw_sql(sql).execute(&st.pool).await.unwrap();
 }
 

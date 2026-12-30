@@ -419,7 +419,10 @@ impl Playground<'_> {
     }
 
     /// `ai_custom_fields`
-    fn custom_fields(&self, authorization_user_id: Option<i32>) -> Vec<(String, String)> {
+    pub(super) fn custom_fields(
+        &self,
+        authorization_user_id: Option<i32>,
+    ) -> Vec<(String, String)> {
         let mut fields = vec![
             (
                 POST_AI_LLM_NAME_FIELD.to_string(),
@@ -979,7 +982,7 @@ fn with_failure(mut entries: Vec<Entry>, raw: &str, username: &str) -> Vec<Entry
     entries
 }
 
-async fn save_custom_prompt(
+pub(super) async fn save_custom_prompt(
     pool: &sqlx::PgPool,
     post_id: i32,
     entries: &[Entry],

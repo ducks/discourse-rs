@@ -189,6 +189,33 @@ pub async fn cached_incr(
     .await
 }
 
+/// Puts `new` in the place of `current`, its time left unchanged, or takes
+/// it away for None; false when the key holds something else by now.
+pub async fn cached_swap(
+    conn: &mut sqlx::PgConnection,
+    key: &str,
+    current: &str,
+    new: Option<&str>,
+) -> Result<bool, sqlx::Error> {
+    let sql = match new {
+        Some(_) => {
+            "UPDATE discourse_rs.cached_values SET value = $3 \
+             WHERE key = $1 AND value = $2 AND expires_at > clock_timestamp()"
+        }
+        None => {
+            "DELETE FROM discourse_rs.cached_values \
+             WHERE key = $1 AND value = $2 AND expires_at > clock_timestamp() AND $3::text IS NULL"
+        }
+    };
+    let changed = sqlx::query(sql)
+        .bind(key)
+        .bind(current)
+        .bind(new)
+        .execute(conn)
+        .await?;
+    Ok(changed.rows_affected() == 1)
+}
+
 /// Redis's `DEL key` for a value set with `setex`.
 pub async fn cached_del(conn: &mut sqlx::PgConnection, key: &str) -> Result<(), sqlx::Error> {
     sqlx::query("DELETE FROM discourse_rs.cached_values WHERE key = $1")

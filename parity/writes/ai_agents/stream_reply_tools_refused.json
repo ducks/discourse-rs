@@ -1,0 +1,358 @@
+{
+  "name": "stream_reply_tools_refused",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "custom_tools": "weather"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "custom_tools": [
+          "weather"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "custom_tools": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "custom_tools": [
+          {
+            "name": "a",
+            "description": "d"
+          },
+          {
+            "name": "b",
+            "description": "d"
+          },
+          {
+            "name": "a",
+            "description": "d"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "custom_tools": [
+          {
+            "name": "a",
+            "description": "d",
+            "nope": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "custom_tools": [
+          {
+            "name": "a",
+            "description": "d",
+            "parameters": [
+              {
+                "name": "p",
+                "description": "d",
+                "type": "date"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "custom_tools": [
+          {
+            "name": "a"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "tool_results": [
+          {
+            "id": "one",
+            "content": "x"
+          }
+        ],
+        "tool_result": {
+          "id": "one",
+          "content": "x"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "tool_result": {
+          "tool_call_id": "one",
+          "id": "two",
+          "content": "x"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "tool_results": [
+          {
+            "content": "x"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "tool_results": [
+          {
+            "id": "one"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "tool_results": [
+          "x"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "resume_token": "nope"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "resume_token": "nope",
+        "tool_results": [
+          {
+            "id": "one",
+            "content": "x"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/plugins/discourse-ai/ai-agents/stream-reply.json",
+      "params": {
+        "tool_result": {
+          "id": "one",
+          "content": "x"
+        },
+        "resume_token": "nope"
+      }
+    }
+  ],
+  "started_at": "2026-12-30T03:46:35.756687",
+  "transaction_started_at": "2026-12-30T03:46:30.496175",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The custom_tools parameter is invalid: expected an array"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The custom_tools parameter is invalid: expected an object"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The agent specified does not exist. Check the agent_name or agent_id params (legacy: persona_name or persona_id)."
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The custom_tools parameter contains duplicate tool names: a"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The custom_tools parameter is invalid: Unexpected keys in tool definition: [:nope]"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The custom_tools parameter is invalid: type must be one of: string, boolean, integer, array, number"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The custom_tools parameter is invalid: description must be a string"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Specify either tool_results or tool_result, not both."
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The tool_results parameter is invalid: tool_call_id"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The tool_results parameter is invalid: tool_call_id"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The tool_results parameter is invalid: content"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The tool_results parameter is invalid: expected an object"
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The resume_token is invalid or has expired."
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The resume_token is invalid or has expired."
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The resume_token is invalid or has expired."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "vMQzPVsgYAi/tEjkpMbXn0mfa4Q=",
+            "created_at": "2026-12-30T03:46:31.532815",
+            "rotated_at": "2026-12-30T03:46:31.528499",
+            "updated_at": "2026-12-30T03:46:31.532815",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "vMQzPVsgYAi/tEjkpMbXn0mfa4Q=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-30T03:46:35.812703",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "vMQzPVsgYAi/tEjkpMbXn0mfa4Q=",
+            "created_at": "2026-12-30T03:46:31.532815",
+            "rotated_at": "2026-12-30T03:46:31.528499",
+            "updated_at": "2026-12-30T03:46:31.532815",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "vMQzPVsgYAi/tEjkpMbXn0mfa4Q=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "discourse_ai_enabled": true,
+    "ai_bot_enabled": true
+  },
+  "recorded_from": {
+    "case": "3ddd6872772daeff3523f34f0d240cdce87260b51d03e10d22b4a5a561b6fe99",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

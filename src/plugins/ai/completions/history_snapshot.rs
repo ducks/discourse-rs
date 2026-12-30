@@ -247,7 +247,11 @@ impl<'a> HistorySnapshot<'a> {
 
     /// `compressed_evidence_scope`: with what a summary's sources had read.
     pub fn compressed_evidence_scope(&self) -> Map<String, Value> {
-        let mut scope = self.evidence_scope.clone();
+        self.with_history_reads(self.evidence_scope.clone())
+    }
+
+    /// `compressed_evidence_scope(scope)`
+    pub fn with_history_reads(&self, mut scope: Map<String, Value>) -> Map<String, Value> {
         for (key, ids) in &self.history_reads {
             add_ids(&mut scope, key, ids);
         }

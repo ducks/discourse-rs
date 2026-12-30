@@ -4708,7 +4708,9 @@ route table has been made, so this list may be short.
     parity/writes/ai_agents/stream_reply_refused
 202b5d4. `feat/ai-stream-reply-tools` L: the tools a caller of
     stream_reply runs itself, and the resume tokens its results come
-    back with (StreamReplyCustomToolsSession); refused until then
+    back with (StreamReplyCustomToolsSession). Measured:
+    tests/ai_stream_reply_tools.rs and
+    parity/writes/ai_agents/stream_reply_tools_refused
 202b5e. `feat/ai-shared-conversations` M: SharedAiConversation, its
     controller, pages and assets, and the security of shared uploads
 202b6. `feat/ai-bot-tools` L: the built-in tools' `invoke`, one branch

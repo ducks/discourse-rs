@@ -40,7 +40,7 @@ use crate::plugins::ai::llm_model::LlmModel;
 use crate::site_settings::SiteSettings;
 use crate::{AppError, Unsupported};
 
-const DEFAULT_MAX_TURN_TOKENS: i64 = 500_000;
+pub const DEFAULT_MAX_TURN_TOKENS: i64 = 500_000;
 const MAX_TOOL_CALLS_PER_COMPLETION: usize = 50;
 const SUBAGENT_FEATURE_CONTEXT_KEYS: [&str; 4] = [
     "workflow_id",
@@ -1040,6 +1040,11 @@ fn thinking_entry(message: Option<&str>, info: Option<&Map<String, Value>>) -> V
         out.insert("provider_info".into(), json!(info));
     }
     Value::Object(out)
+}
+
+/// `raw_context_for(prompt, start_index:)`, of the messages from there.
+pub fn raw_context(messages: &[Message]) -> Vec<Entry> {
+    embed_thinking(messages_to_raw(messages))
 }
 
 /// `messages_to_raw_context(messages)`: a prompt's turns as a reply's.

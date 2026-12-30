@@ -11,13 +11,23 @@ use sqlx::PgConnection;
 
 use super::ai_agents::actor_of;
 use super::ai_llms::{gate, load_settings, unprocessable, write_params};
+use crate::i18n::I18n;
 use crate::plugins::ai::agents::ai_agent::AiAgent;
 use crate::plugins::ai::ai_bot::conversation_route::{Modality, Request, RouteError, Source};
-use crate::plugins::ai::ai_bot::stream_reply::{Question, bot_membership_id, queue};
+use crate::plugins::ai::ai_bot::stream_reply::{Asked, Question, bot_membership_id, queue};
+use crate::plugins::ai::ai_bot::stream_reply_tools::{
+    MAX_TOOL_RESULTS, Resume, ToolResult, resume_state_exists, tool_result_id,
+};
+use crate::plugins::ai::completions::prompt::rails_json;
+use crate::plugins::ai::completions::tool_definition::ToolDefinition;
 use crate::plugins::ai::t;
 use crate::session::current::AuthGuardian;
 use crate::site_settings::SiteSettings;
 use crate::{AppError, AppState, Unsupported, params};
+
+const MAX_CUSTOM_TOOLS: usize = 20;
+const MAX_TOOL_DEFINITION_BYTES: usize = 10_000;
+const MAX_TOOL_RESULT_BYTES: usize = 100 * 1024;
 
 const AI_STREAM_CONVERSATION_UNIQUE_ID: &str = "ai-stream-conversation-unique-id";
 
@@ -110,6 +120,114 @@ async fn stage_user(
     Ok(Some(id))
 }
 
+/// `value.blank?`
+fn blank(value: &Value) -> bool {
+    match value {
+        Value::Null | Value::Bool(false) => true,
+        Value::String(s) => crate::ruby::is_blank(s),
+        Value::Array(items) => items.is_empty(),
+        Value::Object(map) => map.is_empty(),
+        Value::Bool(true) | Value::Number(_) => false,
+    }
+}
+
+fn error(i18n: &I18n, key: &str, args: &[(&str, &str)]) -> String {
+    t(i18n, &format!("discourse_ai.errors.{key}"), args)
+}
+
+/// `normalize_hash_param`
+fn hash<'v>(i18n: &I18n, raw: &'v Value, key: &str) -> Result<&'v Map<String, Value>, String> {
+    raw.as_object().ok_or_else(|| {
+        let details = error(i18n, "expected_object", &[]);
+        let args = [("key", key), ("details", details.as_str())];
+        error(i18n, "invalid_stream_param", &args)
+    })
+}
+
+/// `stream_reply_custom_tools`
+fn custom_tools(i18n: &I18n, p: &Map<String, Value>) -> Result<Vec<ToolDefinition>, String> {
+    let Some(raw) = p.get("custom_tools").filter(|v| !blank(v)) else {
+        return Ok(Vec::new());
+    };
+    let invalid = |details: &str| error(i18n, "invalid_custom_tools", &[("details", details)]);
+    let raw = raw
+        .as_array()
+        .ok_or_else(|| invalid(&error(i18n, "expected_array", &[])))?;
+    if raw.len() > MAX_CUSTOM_TOOLS {
+        let max = MAX_CUSTOM_TOOLS.to_string();
+        return Err(error(i18n, "too_many_custom_tools", &[("max", &max)]));
+    }
+    let mut tools: Vec<ToolDefinition> = Vec::with_capacity(raw.len());
+    let mut twice: Vec<String> = Vec::new();
+    for tool in raw {
+        let mut tool = hash(i18n, tool, "custom_tools")?.clone();
+        // A form's empty array has an empty string in it.
+        if let Some(Value::Array(parameters)) = tool.get_mut("parameters") {
+            parameters.retain(|p| !blank(p));
+        }
+        let tool = ToolDefinition::from_hash(&tool).map_err(|e| invalid(&e.0))?;
+        if rails_json(&tool.to_h()).len() > MAX_TOOL_DEFINITION_BYTES {
+            let max = MAX_TOOL_DEFINITION_BYTES.to_string();
+            return Err(error(
+                i18n,
+                "custom_tool_definition_too_large",
+                &[("max", &max)],
+            ));
+        }
+        if tools.iter().any(|t| t.name == tool.name) && !twice.contains(&tool.name) {
+            twice.push(tool.name.clone());
+        }
+        tools.push(tool);
+    }
+    if !twice.is_empty() {
+        let names = twice.join(", ");
+        return Err(error(i18n, "duplicate_custom_tools", &[("names", &names)]));
+    }
+    Ok(tools)
+}
+
+/// `stream_reply_tool_results`
+fn tool_results(i18n: &I18n, p: &Map<String, Value>) -> Result<Vec<ToolResult>, String> {
+    let raw = match (p.get("tool_results"), p.get("tool_result")) {
+        (Some(_), Some(_)) => return Err(error(i18n, "ambiguous_tool_results", &[])),
+        (raw, None) | (None, raw) => raw,
+    };
+    let raw = match raw {
+        None => return Ok(Vec::new()),
+        Some(raw) if blank(raw) => return Ok(Vec::new()),
+        Some(Value::Array(results)) => results.as_slice(),
+        Some(one) => std::slice::from_ref(one),
+    };
+    if raw.len() > MAX_TOOL_RESULTS {
+        let max = MAX_TOOL_RESULTS.to_string();
+        return Err(error(i18n, "too_many_tool_results", &[("max", &max)]));
+    }
+    let invalid = |details: &str| error(i18n, "invalid_tool_results", &[("details", details)]);
+    raw.iter()
+        .map(|result| {
+            let result = hash(i18n, result, "tool_results")?;
+            let id = tool_result_id(result).ok_or_else(|| invalid("tool_call_id"))?;
+            let content = match result.get("content") {
+                None | Some(Value::Null) => return Err(invalid("content")),
+                Some(content) => content.clone(),
+            };
+            let bytes = match &content {
+                Value::String(s) => s.len(),
+                other => rails_json(other).len(),
+            };
+            if bytes > MAX_TOOL_RESULT_BYTES {
+                let max = MAX_TOOL_RESULT_BYTES.to_string();
+                return Err(error(
+                    i18n,
+                    "tool_result_content_too_large",
+                    &[("max", &max)],
+                ));
+            }
+            Ok(ToolResult { id, content })
+        })
+        .collect()
+}
+
 pub async fn stream_reply(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
@@ -131,22 +249,27 @@ pub async fn stream_reply(
         let message = t(&state.i18n, &format!("discourse_ai.errors.{key}"), &[]);
         Ok(unprocessable(vec![message]))
     };
-    let given = |key: &str| match p.get(key) {
-        None | Some(Value::Null) => false,
-        Some(Value::String(s)) => !crate::ruby::is_blank(s),
-        Some(Value::Array(items)) => !items.is_empty(),
-        Some(_) => true,
+    let read = custom_tools(&state.i18n, &p).and_then(|t| Ok((t, tool_results(&state.i18n, &p)?)));
+    let (tools, results) = match read {
+        Ok(read) => read,
+        Err(message) => return Ok(unprocessable(vec![message])),
     };
-    if [
-        "custom_tools",
-        "resume_token",
-        "tool_results",
-        "tool_result",
-    ]
-    .into_iter()
-    .any(given)
-    {
-        return Err(Unsupported("tools the caller of stream_reply runs (ROADMAP 202b5d4)").into());
+    if let Some(token) = present(&p, "resume_token") {
+        // It may still go before its turn comes, which the stream tells.
+        if !resume_state_exists(&mut conn, &token).await? {
+            return refuse("invalid_stream_resume_token");
+        }
+        if results.is_empty() {
+            return refuse("no_tool_results_specified");
+        }
+        let authorization_user_id = actor_of(&guardian)?;
+        drop(conn);
+        let resume = Resume {
+            token,
+            results,
+            authorization_user_id,
+        };
+        return Ok(streamed(queue(state, Asked::Resume(resume))));
     }
 
     let Some(agent) = find_agent(&mut conn, &p).await? else {
@@ -244,7 +367,7 @@ pub async fn stream_reply(
     drop(conn);
     let chunks = queue(
         state,
-        Question {
+        Asked::Question(Box::new(Question {
             agent: route.agent,
             model,
             speaker_id: route.speaker_id,
@@ -253,7 +376,8 @@ pub async fn stream_reply(
             query,
             custom_instructions: text(&p, "custom_instructions").unwrap_or_default(),
             authorization_user_id: actor_of(&guardian)?,
-        },
+            tools,
+        })),
     );
     Ok(streamed(chunks))
 }
