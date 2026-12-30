@@ -158,6 +158,8 @@
   function redrawLists() {
     var drawer = Discourse.chatDrawer;
     if (drawer && drawer.isActive && drawer.isActive() && Discourse.chat && Discourse.chat.refresh) {
+      // The live stream draws the sections by the cookie it connected with.
+      Discourse.reconnectLive();
       Discourse.chat.refresh().catch(popupError);
       return;
     }

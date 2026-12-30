@@ -14,6 +14,9 @@
 //                         came by a navigation inside the app, not a load.
 //   Discourse.refresh()   the router's refresh(): this page asked for again
 //                         and swapped in where it stands, no history entry.
+//   Discourse.reconnectLive(params) the page's live stream connected again
+//                         from the last event it had, with these
+//                         parameters set and the cookies as they are now.
 //   Discourse.showFooter() the page footer a list or topic held back until
 //                         it loaded to its end.
 //
@@ -85,6 +88,35 @@
     if (!swapping) {
       run(entry);
     }
+  };
+
+  // The last event each page's live stream had, kept on its sink.
+  document.addEventListener("htmx:sseMessage", function (event) {
+    if (event.detail && event.detail.lastEventId) {
+      event.target.livePosition = event.detail.lastEventId;
+    }
+  });
+
+  Discourse.reconnectLive = function (params) {
+    var sink = document.querySelector('[sse-connect*="/live?"]');
+    if (!sink || !window.htmx) {
+      return;
+    }
+    var url = new URL(sink.getAttribute("sse-connect"), location.href);
+    if (sink.livePosition) {
+      url.searchParams.set("position", sink.livePosition);
+    }
+    Object.keys(params || {}).forEach(function (name) {
+      if (params[name]) {
+        url.searchParams.set(name, params[name]);
+      }
+    });
+    var fresh = sink.cloneNode(false);
+    fresh.setAttribute("sse-connect", url.pathname + url.search);
+    // The extension closes the old element's EventSource on its cleanup.
+    window.htmx.trigger(sink, "htmx:beforeCleanupElement");
+    sink.replaceWith(fresh);
+    window.htmx.process(fresh);
   };
 
   function parse(html) {
