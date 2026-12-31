@@ -100,7 +100,16 @@ pub async fn page(
     }
     // The stream routes' user actions.
     let stream = match route.action_type() {
-        Some(kind) => users.actions(&user, &[kind], 0, 30, None).await?,
+        Some(kind) => {
+            let query = crate::users::ActionQuery {
+                action_types: &[kind],
+                offset: 0,
+                limit: 30,
+                acting_username: None,
+                private_messages: true,
+            };
+            users.actions(&user, &query).await?
+        }
         None => Vec::new(),
     };
 

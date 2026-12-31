@@ -16,6 +16,6 @@ pub mod views;
 
 pub(crate) use model::website_name;
 pub use model::{
-    EDIT, LIKE, MENTION, NEW_TOPIC, PRIVATE_TYPES, PUBLIC_TYPES, QUOTE, REPLY, RESPONSE, SideLoads,
-    User, Users, UsersError, WAS_LIKED,
+    ActionQuery, EDIT, LIKE, MENTION, NEW_TOPIC, PRIVATE_TYPES, PUBLIC_TYPES, QUOTE, REPLY,
+    RESPONSE, SideLoads, User, Users, UsersError, WAS_LIKED,
 };

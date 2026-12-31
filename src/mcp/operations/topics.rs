@@ -217,8 +217,9 @@ async fn reply_history(
     topic_id: i32,
 ) -> Result<Vec<i32>, crate::AppError> {
     let most = reader.settings.get("max_reply_history")?.to_i();
-    // Staff read a deleted first post.
-    let deleted = match reader.guardian.can_see_deleted_posts() {
+    // Those who see deleted posts read a deleted first one.
+    let guardian = reader.guardian;
+    let deleted = match guardian.can_delete_all_posts_and_topics(reader.settings)? {
         true => "(p.deleted_at IS NULL OR p.post_number = 1)",
         false => "p.deleted_at IS NULL",
     };

@@ -646,11 +646,6 @@ impl Guardian {
         Ok(u.user.admin || groups.iter().any(|g| u.group_ids.contains(g)))
     }
 
-    /// `can_see_deleted_posts?`: staff.
-    pub fn can_see_deleted_posts(&self) -> bool {
-        self.is_staff()
-    }
-
     /// `can_see_unlisted_topics?`: staff or TL4.
     pub fn can_see_unlisted_topics(&self) -> bool {
         self.is_staff() || self.has_trust_level(4)

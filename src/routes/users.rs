@@ -17,7 +17,7 @@ use crate::session::current::AuthGuardian;
 use crate::site_settings::SiteSettings;
 use crate::url::Urls;
 use crate::user_profile_view::{ActivityFilter, Tab};
-use crate::users::{PRIVATE_TYPES, PUBLIC_TYPES, User, Users};
+use crate::users::{ActionQuery, PRIVATE_TYPES, PUBLIC_TYPES, User, Users};
 use crate::{AppError, AppState, Unsupported};
 
 #[derive(Deserialize, Default)]
@@ -850,10 +850,15 @@ async fn respond(
             | ActivityFilter::Solved
             | ActivityFilter::Assigned,
         ) => Vec::new(),
-        Some(filter) if visible && !settings.get("hide_user_activity_tab")?.truthy() => {
-            users
-                .actions(&user, filter.action_types(), 0, 30, None)
-                .await?
+        Some(filter) if visible && users.can_see_actions(&user, filter.action_types())? => {
+            let query = ActionQuery {
+                action_types: filter.action_types(),
+                offset: 0,
+                limit: 30,
+                acting_username: None,
+                private_messages: true,
+            };
+            users.actions(&user, &query).await?
         }
         _ => Vec::new(),
     };
@@ -1485,23 +1490,6 @@ pub async fn actions(
     if limit < 0 {
         return Err(Unsupported("negative user_actions limit").into());
     }
-    // ensure_user_actions_visible!: hidden profiles 404, and so do private
-    // types and a hidden activity tab, except to the user themself and
-    // admins (can_see_user_actions?).
-    let sees_private =
-        guardian.is_authenticated() && (guardian.is_me(user.id) || guardian.is_admin());
-    if !user.visible_to(&settings, &guardian)?
-        || (!sees_private
-            && (settings.get("hide_user_activity_tab")?.truthy()
-                || action_types.iter().any(|t| PRIVATE_TYPES.contains(t))))
-    {
-        return Ok(super::topics::not_found_response(&state));
-    }
-    // No filter: every type for those who see the private ones, else the
-    // public types.
-    if action_types.is_empty() && !sees_private {
-        action_types = PUBLIC_TYPES.to_vec();
-    }
     let urls = Urls {
         config: &state.config,
         settings: &settings,
@@ -1515,15 +1503,28 @@ pub async fn actions(
         base_path: state.config.globals.relative_url_root(),
         auth_token: None,
     };
-    let list = users
-        .actions(
-            &user,
-            &action_types,
-            offset,
-            limit,
-            params.acting_username.as_deref().filter(|u| !u.is_empty()),
-        )
-        .await?;
+    // ensure_user_actions_visible!: hidden profiles 404, and so do private
+    // types and a hidden activity tab, except to the user themself and
+    // admins.
+    if !user.visible_to(&settings, &guardian)? || !users.can_see_actions(&user, &action_types)? {
+        return Ok(super::topics::not_found_response(&state));
+    }
+    // No filter: every type for those who see the private ones, else the
+    // public types.
+    if action_types.is_empty() && !users.can_see_actions(&user, PRIVATE_TYPES)? {
+        action_types = PUBLIC_TYPES.to_vec();
+    }
+    let query = ActionQuery {
+        action_types: &action_types,
+        offset,
+        limit,
+        acting_username: params.acting_username.as_deref().filter(|u| !u.is_empty()),
+        private_messages: params
+            .filter
+            .as_deref()
+            .is_some_and(|f| !crate::ruby::is_blank(f)),
+    };
+    let list = users.actions(&user, &query).await?;
     Ok(Json(json!({"user_actions": list})).into_response())
 }
 

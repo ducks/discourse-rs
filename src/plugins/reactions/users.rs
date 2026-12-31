@@ -483,7 +483,10 @@ impl Reader<'_> {
              LEFT JOIN categories c ON c.id = t.category_id \
              WHERE ru.user_id = $1 AND r.reaction_users_count IS NOT NULL AND t.deleted_at IS NULL"
         );
-        if !self.guardian.can_see_deleted_posts() {
+        if !self
+            .guardian
+            .can_delete_all_posts_and_topics(self.settings)?
+        {
             sql.push_str(
                 " AND p.deleted_at IS NULL AND p2.deleted_at IS NULL \
                  AND (NOT COALESCE(p.hidden, p2.hidden, false) \
