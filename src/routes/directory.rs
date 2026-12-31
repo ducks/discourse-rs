@@ -27,6 +27,13 @@ fn int_param(p: &Map<String, Value>, key: &str, default: i64, max: i64) -> Resul
     }
 }
 
+/// A parameter's names, none for a blank one.
+fn listed(value: Option<String>, separator: char) -> Vec<String> {
+    let value = value.filter(|v| !v.trim().is_empty());
+    let names = value.iter().flat_map(|v| v.split(separator));
+    names.map(str::to_string).collect()
+}
+
 /// `Hash#to_query`: keys sorted, values form-encoded.
 fn to_query(pairs: &mut [(String, String)]) -> String {
     pairs.sort();
@@ -73,8 +80,9 @@ pub async fn index(
     let query = Query {
         period: period.clone(),
         group: s("group"),
-        exclude_groups: s("exclude_groups"),
-        exclude_usernames: s("exclude_usernames"),
+        exclude_groups: listed(s("exclude_groups"), '|'),
+        exclude_usernames: listed(s("exclude_usernames"), ','),
+        prioritize_user: true,
         order: s("order"),
         ascending: s("asc").is_some_and(|v| !v.trim().is_empty()),
         name: s("name"),
@@ -266,8 +274,9 @@ pub async fn page(
         let query = Query {
             period: period.clone(),
             group: s("group"),
-            exclude_groups: s("exclude_groups"),
-            exclude_usernames: s("exclude_usernames"),
+            exclude_groups: listed(s("exclude_groups"), '|'),
+            exclude_usernames: listed(s("exclude_usernames"), ','),
+            prioritize_user: true,
             order: Some(order.clone()),
             ascending: asc.is_some(),
             name: Some(name.clone()).filter(|n| !n.is_empty()),

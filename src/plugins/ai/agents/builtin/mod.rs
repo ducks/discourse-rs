@@ -8,6 +8,7 @@ mod operations;
 mod read_post;
 mod search;
 mod small;
+mod users;
 
 use chrono::NaiveDateTime;
 use futures_util::future::BoxFuture;
@@ -57,9 +58,11 @@ impl Tools for Builtin {
                 "ReadPost" => read_post::read_post(cx, call, context).await,
                 "Search" => search::search(cx, call, context, progress).await,
                 "Time" => Ok(small::time(cx, call)),
-                class @ ("GetGroup" | "GetPostReplies" | "GetTopicViewStats" | "ListGroupMembers"
+                "ListUsers" => users::users(cx, call, context).await,
+                class @ ("GetGroup" | "GetPostReplies" | "GetTopicViewStats" | "GetUser"
+                | "GetUserSummary" | "ListDirectoryItems" | "ListGroupMembers"
                 | "ListGroupPosts" | "ListGroups" | "ListLatestPosts" | "ListTopics"
-                | "SearchTagGroups") => operations::run(cx, call, context, class).await,
+                | "ListUserActions" | "ListUserPosts" | "SearchTagGroups") => operations::run(cx, call, context, class).await,
                 _ => Err(Unsupported(
                     "a built-in agent tool that is not ported yet, called by the bot (ROADMAP 202b6)",
                 )

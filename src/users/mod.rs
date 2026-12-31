@@ -14,8 +14,8 @@ pub mod search;
 pub mod status;
 pub mod views;
 
-pub(crate) use model::website_name;
 pub use model::{
     ActionQuery, EDIT, LIKE, MENTION, NEW_TOPIC, PRIVATE_TYPES, PUBLIC_TYPES, QUOTE, REPLY,
     RESPONSE, SideLoads, User, Users, UsersError, WAS_LIKED,
 };
+pub(crate) use model::{ActionRow, website_name};

@@ -36,6 +36,11 @@ const AUTOMATIC_GROUPS: [(i32, &str, Option<&str>); 11] = [
     (13, "trust_level_3", Some("trust_level >= 3")),
     (14, "trust_level_4", Some("trust_level >= 4")),
 ];
+/// `Group::AUTO_GROUPS[name]`
+pub fn automatic_group_id(name: &str) -> Option<i32> {
+    AUTOMATIC_GROUPS.iter().find(|g| g.1 == name).map(|g| g.0)
+}
+
 /// `Group::AUTO_GROUP_IDS`: every automatic group.
 const AUTO_GROUP_IDS: &str = "0,1,2,3,4,5,10,11,12,13,14";
 

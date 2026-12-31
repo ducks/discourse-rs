@@ -6,6 +6,7 @@
 
 use std::collections::HashMap;
 
+use chrono::NaiveDateTime;
 use serde_json::{Map, Value, json};
 use sqlx::PgConnection;
 
@@ -29,7 +30,7 @@ pub const PAGE_SIZE: i64 = 50;
 pub const PAGE_LIMIT: i64 = 10;
 
 /// `DirectoryColumn.automatic_column_names`
-const AUTOMATIC_COLUMNS: [&str; 7] = [
+pub const AUTOMATIC_COLUMNS: [&str; 7] = [
     "likes_received",
     "likes_given",
     "topics_entered",
@@ -305,14 +306,16 @@ pub async fn refresh_job(state: &crate::AppState) -> Result<(), AppError> {
 pub struct Query {
     pub period: String,
     pub group: Option<String>,
-    pub exclude_groups: Option<String>,
-    pub exclude_usernames: Option<String>,
+    pub exclude_groups: Vec<String>,
+    pub exclude_usernames: Vec<String>,
     pub order: Option<String>,
     pub ascending: bool,
     pub name: Option<String>,
     pub username: Option<String>,
     pub page: i64,
     pub limit: i64,
+    /// The viewer comes first when they are not near the top.
+    pub prioritize_user: bool,
     /// `params[:user_field_ids]`, `|`-separated.
     pub user_field_ids: Option<String>,
 }
@@ -329,8 +332,22 @@ fn present(s: &Option<String>) -> Option<&str> {
     s.as_deref().filter(|v| !v.trim().is_empty())
 }
 
-/// DirectoryItemsQuery#call with prioritize_user, serialized: the items,
-/// the total, and when the period was last refreshed.
+/// `DirectoryItemsQuery::Result`
+pub struct Listed {
+    /// The items' ids, each with its user's.
+    pub items: Vec<(i32, i32)>,
+    pub total: i64,
+    /// When the period was last refreshed.
+    pub last_updated_at: Option<NaiveDateTime>,
+    /// `active_column_names`
+    pub active: Vec<String>,
+}
+
+/// `UserField::NUMBER_VALUE_PATTERN`
+const NUMBER_VALUE_PATTERN: &str = r"-?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][-+]?\d{1,3})?";
+
+/// DirectoryItemsQuery#call, serialized: the items, the total, and when
+/// the period was last refreshed.
 pub async fn index(
     conn: &mut PgConnection,
     settings: &SiteSettings,
@@ -338,6 +355,40 @@ pub async fn index(
     guardian: &Guardian,
     q: &Query,
 ) -> Result<Result<(Vec<Value>, i64, Value), Refused>, AppError> {
+    let found = match find(conn, settings, guardian, q).await? {
+        Ok(found) => found,
+        Err(refused) => return Ok(Err(refused)),
+    };
+    let field_map = match &q.user_field_ids {
+        Some(ids) => Some(user_field_map(conn, guardian, ids).await?),
+        None => None,
+    };
+    let mut items = Vec::new();
+    for (id, _) in &found.items {
+        items.push(
+            serialize(
+                conn,
+                settings,
+                urls,
+                guardian,
+                &found.active,
+                field_map.as_ref(),
+                *id,
+            )
+            .await?,
+        );
+    }
+    let last_updated_at = json!(found.last_updated_at.map(crate::topic_list::time_json));
+    Ok(Ok((items, found.total, last_updated_at)))
+}
+
+/// DirectoryItemsQuery#call
+pub async fn find(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    guardian: &Guardian,
+    q: &Query,
+) -> Result<Result<Listed, Refused>, AppError> {
     let ptype = period_type(&q.period).expect("checked by the controller");
     let mut filters = vec![format!("di.period_type = {ptype}")];
     if let Some(name) = present(&q.group) {
@@ -360,12 +411,11 @@ pub async fn index(
         ));
     }
     let mut excluded_user_ids: Vec<i32> = Vec::new();
-    if let Some(names) = present(&q.exclude_groups) {
-        let names: Vec<String> = names.split('|').map(str::to_string).collect();
+    if !q.exclude_groups.is_empty() {
         let groups: Vec<(i32, i32, i32)> = sqlx::query_as(
             "SELECT id, visibility_level, members_visibility_level FROM groups WHERE name = ANY($1)",
         )
-        .bind(&names)
+        .bind(&q.exclude_groups)
         .fetch_all(&mut *conn)
         .await?;
         let mut visible = Vec::new();
@@ -388,8 +438,12 @@ pub async fn index(
                 .join(",")
         ));
     }
-    if let Some(names) = present(&q.exclude_usernames) {
-        let lower: Vec<String> = names.split(',').map(str::to_lowercase).collect();
+    if !q.exclude_usernames.is_empty() {
+        let lower: Vec<String> = q
+            .exclude_usernames
+            .iter()
+            .map(|n| n.to_lowercase())
+            .collect();
         let ids: Vec<i32> =
             sqlx::query_scalar("SELECT id FROM users WHERE username_lower = ANY($1)")
                 .bind(&lower)
@@ -427,7 +481,7 @@ pub async fn index(
                     .collect::<Vec<_>>()
                     .join(", ")
             };
-            if let Some(viewer) = guardian.user_id() {
+            if let Some(viewer) = guardian.user_id().filter(|_| q.prioritize_user) {
                 let listed: bool = sqlx::query_scalar(&format!(
                     "SELECT EXISTS (SELECT 1 FROM directory_items di WHERE {} AND di.user_id IN ({}))",
                     filters.join(" AND "),
@@ -467,10 +521,10 @@ pub async fn index(
             format!("ou.username {direction}, di.id ASC"),
         )
     } else {
-        let field: Option<i32> = sqlx::query_scalar(if guardian.is_staff() {
-            "SELECT id FROM user_fields WHERE name = $1 LIMIT 1"
+        let field: Option<(i32, bool)> = sqlx::query_as(if guardian.is_staff() {
+            "SELECT id, field_type_enum = 6 FROM user_fields WHERE name = $1 LIMIT 1"
         } else {
-            "SELECT id FROM user_fields WHERE name = $1 AND (show_on_profile OR show_on_user_card) LIMIT 1"
+            "SELECT id, field_type_enum = 6 FROM user_fields WHERE name = $1 AND (show_on_profile OR show_on_user_card) LIMIT 1"
         })
         .bind(order)
         .fetch_optional(&mut *conn)
@@ -482,7 +536,7 @@ pub async fn index(
             // order_by_user_field: a row per value (a multiselect's user
             // comes once per value, and counts as many), users without one
             // or whose profile the viewer can't see last, then by id.
-            Some(id) => (
+            Some((id, number)) => (
                 {
                     let mut visible = guardian.can_see_profile_sql(settings)?;
                     if guardian.is_anonymous() {
@@ -494,10 +548,17 @@ pub async fn index(
                          AND user_custom_fields.name = 'user_field_{id}' AND {visible}"
                     )
                 },
-                format!(
-                    "user_custom_fields.name = 'user_field_{id}' ASC, \
-                     user_custom_fields.value {direction}, di.id ASC"
-                ),
+                {
+                    let value = "user_custom_fields.value";
+                    let value = match number {
+                        true => format!(
+                            "(CASE WHEN {value} ~ '^{NUMBER_VALUE_PATTERN}$' THEN {value}::numeric END) \
+                             {direction} NULLS LAST"
+                        ),
+                        false => format!("{value} {direction}"),
+                    };
+                    format!("user_custom_fields.name = 'user_field_{id}' ASC, {value}, di.id ASC")
+                },
             ),
             None => (
                 String::new(),
@@ -521,7 +582,7 @@ pub async fn index(
     .await?;
     // prioritize_user!: the viewer first on the first page when they are
     // not among its first ten.
-    if let Some(me) = guardian.user_id()
+    if let Some(me) = guardian.user_id().filter(|_| q.prioritize_user)
         && !ids.is_empty()
         && q.page == 0
         && present(&q.group).is_none()
@@ -540,34 +601,17 @@ pub async fn index(
             }
         }
     }
-    let field_map = match &q.user_field_ids {
-        Some(ids) => Some(user_field_map(conn, guardian, ids).await?),
-        None => None,
-    };
-    let mut items = Vec::new();
-    for (id, _) in &ids {
-        items.push(
-            serialize(
-                conn,
-                settings,
-                urls,
-                guardian,
-                &active,
-                field_map.as_ref(),
-                *id,
-            )
-            .await?,
-        );
-    }
-    let last_updated_at = match crate::owned_schema::cached_get(conn, &format!("directory_{ptype}"))
+    let last_updated_at = crate::owned_schema::cached_get(conn, &format!("directory_{ptype}"))
         .await?
         .and_then(|v| v.parse::<i64>().ok())
         .and_then(|t| chrono::DateTime::from_timestamp(t, 0))
-    {
-        Some(at) => json!(crate::topic_list::time_json(at.naive_utc())),
-        None => Value::Null,
-    };
-    Ok(Ok((items, total, last_updated_at)))
+        .map(|at| at.naive_utc());
+    Ok(Ok(Listed {
+        items: ids,
+        total,
+        last_updated_at,
+        active,
+    }))
 }
 
 /// `DirectoryColumn.active_column_names`

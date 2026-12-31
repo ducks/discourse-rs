@@ -38,6 +38,8 @@ fn validate(
         "maxLength",
         "minItems",
         "maxItems",
+        "uniqueItems",
+        "pattern",
         "required",
         "properties",
         "additionalProperties",
@@ -139,6 +141,21 @@ fn validate(
         if wrong {
             found.push(format!("{what} at {place} is {compared} than: {limit}"));
         }
+    }
+    if let (Some(pattern), Some(value)) = (rules.get("pattern"), instance.as_str()) {
+        let pattern = pattern.as_str().unwrap_or_default();
+        let regex =
+            Regex::new(pattern).map_err(|_| Unsupported("a tool argument schema's pattern"))?;
+        if !regex.is_match(value) {
+            found.push(format!(
+                "string at {place} does not match pattern: {pattern}"
+            ));
+        }
+    }
+    if let (Some(Value::Bool(true)), Some(list)) = (rules.get("uniqueItems"), instance.as_array())
+        && (1..list.len()).any(|i| list[..i].contains(&list[i]))
+    {
+        found.push(format!("array items at {place} are not unique"));
     }
     if let (Some(required), Some(given)) = (rules.get("required"), instance.as_object()) {
         let required = required.as_array().into_iter().flatten();
