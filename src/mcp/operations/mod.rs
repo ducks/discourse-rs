@@ -1,11 +1,12 @@
 //! What core's MCP tools do (lib/discourse_mcp/tools/), as the AI bot's
-//! tools of the same names run them. Ported so far: the topic, group and
-//! tag group readers. The MCP server itself is ROADMAP 202f.
+//! tools of the same names run them. Ported so far: the topic, group,
+//! tag group and user readers. The MCP server itself is ROADMAP 202f.
 
 pub mod arguments;
 pub mod groups;
 pub mod tag_groups;
 pub mod topics;
+pub mod users;
 
 use chrono::NaiveDateTime;
 use serde_json::{Value, json};

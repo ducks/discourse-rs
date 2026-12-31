@@ -6,7 +6,7 @@ use serde_json::{Map, Value, json};
 use super::{details, flag, forum_guardian};
 use crate::AppError;
 use crate::mcp::operations::{OperationError, Outcome, Reader, arguments};
-use crate::mcp::operations::{groups, tag_groups, topics};
+use crate::mcp::operations::{groups, tag_groups, topics, users};
 use crate::plugins::ai::agents::bot::{Found, Invocation, integer};
 use crate::plugins::ai::agents::bot_context::BotContext;
 use crate::plugins::ai::agents::runtime::RuntimeTool;
@@ -24,7 +24,7 @@ pub(super) async fn run(
         Some(Value::String(s)) => s.clone(),
         Some(other) => crate::plugins::ai::ruby_inspect(other),
     };
-    let args = ["post_id", "topic_id", "name"].map(|name| (name, said(name)));
+    let args = ["post_id", "topic_id", "name", "username"].map(|name| (name, said(name)));
     let args = args.each_ref().map(|(name, value)| (*name, value.as_str()));
     let result = match outcome(cx, call, context, class).await {
         Ok(result) => result,
@@ -99,6 +99,11 @@ async fn outcome(cx: &Cx<'_>, call: &Invocation, context: &mut BotContext, class
         "ListGroups" => groups::list(reader, given).await,
         "ListGroupMembers" => groups::members(reader, given).await,
         "ListGroupPosts" => groups::posts(reader, given).await,
+        "GetUser" => users::read(reader, given).await,
+        "GetUserSummary" => users::summary(reader, given).await,
+        "ListUserPosts" => users::posts(reader, given).await,
+        "ListUserActions" => users::actions(reader, given).await,
+        "ListDirectoryItems" => users::directory_items(reader, given).await,
         _ => Err(crate::Unsupported("an MCP operation (ROADMAP 202b6)").into()),
     }
 }

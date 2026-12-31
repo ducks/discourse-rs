@@ -179,6 +179,126 @@ CASES.push(
   ["reply history from the end", "GetPostReplies", { post_id: 97015, mode: "reply_history" }, { **AS_ADMIN, sql: REPLIES, settings: { max_reply_history: 5 } }],
 )
 
+# What user1 and user2 did: in the open, in the inner room, in a message, in
+# an unlisted topic, by whisper, and in posts since hidden or deleted.
+ACTIONS = [
+  "DELETE FROM user_actions",
+  "INSERT INTO topics (id, title, fancy_title, slug, user_id, last_post_user_id, category_id, archetype, visible, bumped_at, created_at, updated_at, posts_count, highest_post_number, highest_staff_post_number) " \
+    "SELECT 9706, 'Kept off the lists', 'Kept off the lists', 'kept-off-the-lists', id, id, 9701, 'regular', false, now(), now(), now(), 1, 1, 1 FROM users WHERE username = 'user1'",
+  "INSERT INTO posts (id, topic_id, user_id, post_number, raw, cooked, post_type, deleted_at, created_at, updated_at, last_version_at, sort_order) " \
+    "SELECT p.id, p.topic, u.id, p.number, p.raw, '<p>' || p.raw || '</p>', 1, p.gone, now(), now(), now(), p.number " \
+    "FROM (VALUES (97061, 9706, 1, 'unlisted words', NULL::timestamp), (97054, 9705, 4, 'thrown away', '2026-03-20 00:00:00'), (97055, 9705, 5, 'thanks @user1 :dog:', NULL)) p (id, topic, number, raw, gone) " \
+    "JOIN users u ON u.username = CASE p.id WHEN 97055 THEN 'user2' ELSE 'user1' END",
+  "UPDATE posts SET created_at = '2026-03-04 15:06:07'::timestamp + (id - 97000) * interval '1 minute' WHERE topic_id BETWEEN 9701 AND 9706",
+  "INSERT INTO user_actions (id, action_type, user_id, target_topic_id, target_post_id, acting_user_id, created_at, updated_at) " \
+    "SELECT 9700 + a.hour, a.type, u.id, a.topic, a.post, acting.id, '2026-03-10 00:00:00'::timestamp + a.hour * interval '1 hour', now() " \
+    "FROM (VALUES (4, 'user1', 9701, -1, 'user1', 1), (5, 'user1', 9705, 97052, 'user1', 2), (5, 'user1', 9701, 97012, 'user1', 3), (5, 'user1', 9701, 97013, 'user1', 4), " \
+    "(4, 'user1', 9702, -1, 'user1', 5), (12, 'user1', 9703, -1, 'user1', 6), (4, 'user1', 9704, -1, 'user1', 7), (2, 'user1', 9701, 97011, 'admin', 8), " \
+    "(2, 'user1', 9705, 97051, 'user2', 9), (1, 'user1', 9705, 97055, 'user1', 10), (4, 'user1', 9706, -1, 'user1', 11), (5, 'user1', 9705, 97054, 'user1', 12), " \
+    "(7, 'user1', 9705, 97055, 'user2', 13), (11, 'user1', 9705, 97053, 'admin', 14), (5, 'user2', 9705, 97055, 'user2', 15), (1, 'user2', 9705, 97051, 'user2', 16), (2, 'user1', 9705, 97052, 'admin', 17)) " \
+    "a (type, username, topic, post, acting, hour) JOIN users u ON u.username = a.username JOIN users acting ON acting.username = a.acting",
+].freeze
+IGNORING =
+  "INSERT INTO ignored_users (user_id, ignored_user_id, expiring_at, created_at, updated_at) " \
+    "SELECT u.id, i.id, '2100-01-01', now(), now() FROM users u, users i WHERE u.username = 'user1' AND i.username = 'user2'"
+MODERATING = [
+  "UPDATE users SET moderator = true WHERE username = 'user2'",
+  "INSERT INTO group_users (group_id, user_id, created_at, updated_at) SELECT g.id, u.id, now(), now() FROM groups g, users u WHERE g.id IN (2, 3) AND u.username = 'user2'",
+].freeze
+HIDING = "UPDATE user_options SET hide_profile = true WHERE user_id = (SELECT id FROM users WHERE username = 'user1')"
+PROFILE = [
+  "UPDATE users SET created_at = '2026-01-02 03:04:05.678', name = 'One, the First' WHERE username = 'user1'",
+  "UPDATE user_profiles SET bio_raw = 'I **walk** dogs. ' || repeat('Far and wide. ', 50) WHERE user_id = (SELECT id FROM users WHERE username = 'user1')",
+].freeze
+DIRECTORY = [
+  "DELETE FROM directory_items",
+  "INSERT INTO directory_items (period_type, user_id, likes_received, likes_given, topics_entered, topic_count, post_count, days_visited, posts_read, created_at, updated_at) " \
+    "SELECT p.type, u.id, d.received, d.given, 3, 4, d.posts, 6, 7, now(), now() FROM (VALUES (1), (4)) p (type), " \
+    "(VALUES ('admin', 5, 1, 30), ('user1', 9, 2, 20), ('user2', 1, 3, 10)) d (username, received, given, posts) JOIN users u ON u.username = d.username ORDER BY p.type, u.id",
+].freeze
+HEIGHTS = [
+  "INSERT INTO user_fields (id, name, description, field_type_enum, show_on_profile, created_at, updated_at) VALUES (9700, 'height', 'How tall', 6, true, now(), now())",
+  "INSERT INTO user_custom_fields (user_id, name, value, created_at, updated_at) SELECT u.id, 'user_field_9700', h.value, now(), now() " \
+    "FROM (VALUES ('admin', '10'), ('user1', 'tall'), ('user2', '9')) h (username, value) JOIN users u ON u.username = h.username",
+].freeze
+AS_OTHER = { user: "user2", options: PRIVATE }.freeze
+
+CASES.push(
+  ["a user", "GetUser", { username: "USER1" }, { sql: PROFILE }],
+  ["a user without names", "GetUser", { username: "user1" }, { sql: PROFILE, settings: { enable_names: false } }],
+  ["an admin's profile", "GetUser", { username: "admin" }, { sql: ["UPDATE users SET created_at = '2026-01-01 00:00:00'"] }],
+  ["nobody", "GetUser", { username: "nobody" }],
+  ["a hidden profile", "GetUser", { username: "user1" }, { sql: [*PROFILE, HIDING] }],
+  ["my hidden profile", "GetUser", { username: "user1" }, { **AS_USER, sql: [*PROFILE, HIDING] }],
+  ["a hidden profile as an admin", "GetUser", { username: "user1" }, { **AS_ADMIN, sql: [*PROFILE, HIDING] }],
+  ["an inactive user", "GetUser", { username: "user1" }, { sql: [*PROFILE, "UPDATE users SET active = false WHERE username = 'user1'"] }],
+  ["profiles closed to the public", "GetUser", { username: "user1" }, { sql: PROFILE, settings: { hide_user_profiles_from_public: true } }],
+  ["a user by a number", "GetUser", { username: 5 }],
+  ["a summary", "GetUserSummary", { username: "user1" }, { sql: ACTIONS }],
+  ["my summary", "GetUserSummary", { username: "user1" }, { **AS_USER, sql: [JOIN, *ACTIONS] }],
+  ["a summary as an admin", "GetUserSummary", { username: "user1" }, { **AS_ADMIN, sql: ACTIONS }],
+  ["a summary without the tab", "GetUserSummary", { username: "user1" }, { sql: ACTIONS, settings: { hide_user_activity_tab: true } }],
+  ["a summary as an admin without the tab", "GetUserSummary", { username: "user1" }, { **AS_ADMIN, sql: ACTIONS, settings: { hide_user_activity_tab: true } }],
+  ["a summary without badges", "GetUserSummary", { username: "user2" }, { sql: ACTIONS, settings: { enable_badges: false, enable_names: false } }],
+  ["a hidden summary", "GetUserSummary", { username: "user1" }, { sql: [HIDING] }],
+  ["a user's posts", "ListUserPosts", { username: "user1" }, { sql: ACTIONS }],
+  ["a user's posts, a page", "ListUserPosts", { username: "user1", limit: 1, page: 1 }, { sql: ACTIONS }],
+  ["my posts", "ListUserPosts", { username: "user1" }, { **AS_USER, sql: [JOIN, *ACTIONS] }],
+  ["a user's posts as another", "ListUserPosts", { username: "user1" }, { **AS_OTHER, sql: ACTIONS }],
+  ["a user's posts as a moderator", "ListUserPosts", { username: "user1" }, { **AS_OTHER, sql: [*MODERATING, *ACTIONS] }],
+  ["a user's posts as an admin", "ListUserPosts", { username: "user1" }, { **AS_ADMIN, sql: ACTIONS }],
+  ["an ignored user's posts", "ListUserPosts", { username: "user2" }, { **AS_USER, sql: [IGNORING, *ACTIONS] }],
+  ["posts without the tab", "ListUserPosts", { username: "user1" }, { sql: ACTIONS, settings: { hide_user_activity_tab: true } }],
+  ["a user's posts wrong", "ListUserPosts", { username: "", limit: 51, page: -1 }],
+  ["activity", "ListUserActions", { username: "user1" }, { sql: ACTIONS }],
+  ["my activity", "ListUserActions", { username: "user1" }, { **AS_USER, sql: [JOIN, *ACTIONS] }],
+  ["my activity, ignoring", "ListUserActions", { username: "user1" }, { **AS_USER, sql: [IGNORING, *ACTIONS] }],
+  ["activity as another", "ListUserActions", { username: "user1" }, { **AS_OTHER, sql: ACTIONS }],
+  ["activity as a moderator", "ListUserActions", { username: "user1" }, { **AS_OTHER, sql: [*MODERATING, *ACTIONS] }],
+  ["activity as an admin", "ListUserActions", { username: "user1" }, { **AS_ADMIN, sql: ACTIONS }],
+  ["activity, a page", "ListUserActions", { username: "user1", limit: 3, offset: 2 }, { **AS_ADMIN, sql: ACTIONS }],
+  ["activity by another", "ListUserActions", { username: "user1", acting_username: "ADMIN" }, { **AS_USER, sql: ACTIONS }],
+  ["activity of two types", "ListUserActions", { username: "user1", action_types: %w[topics likes] }, { sql: ACTIONS }],
+  ["private activity", "ListUserActions", { username: "user1", action_types: %w[was_liked] }, { sql: ACTIONS }],
+  ["my messages", "ListUserActions", { username: "user1", action_types: %w[private_messages_sent] }, { **AS_USER, sql: ACTIONS }],
+  ["messages as an admin", "ListUserActions", { username: "user1", action_types: %w[private_messages_sent topics] }, { **AS_ADMIN, sql: ACTIONS }],
+  ["activity without mentions", "ListUserActions", { username: "user1" }, { **AS_USER, sql: ACTIONS, settings: { enable_mentions: false } }],
+  ["activity without the tab", "ListUserActions", { username: "user1" }, { **AS_OTHER, sql: ACTIONS, settings: { hide_user_activity_tab: true } }],
+  ["activity wrong", "ListUserActions", { username: "user1", action_types: %w[likes likes secrets], limit: 101 }],
+  ["activity of no types", "ListUserActions", { action_types: [] }],
+  ["the directory", "ListDirectoryItems", { period: "weekly" }, { sql: DIRECTORY }],
+  ["the directory of all time", "ListDirectoryItems", { period: "all", limit: 2 }, { **AS_USER, sql: DIRECTORY }],
+  ["the directory's end", "ListDirectoryItems", { period: "all", limit: 2, page: 1, order: "post_count", ascending: true }, { sql: DIRECTORY }],
+  ["the directory of a group", "ListDirectoryItems", { period: "weekly", group: "walkers" }, { sql: [*GROUPS, *DIRECTORY] }],
+  ["the directory of an unseen group", "ListDirectoryItems", { period: "weekly", group: "Gardeners" }, { sql: [*GROUPS, *DIRECTORY] }],
+  ["the directory of no group", "ListDirectoryItems", { period: "weekly", group: "nothing" }, { sql: DIRECTORY }],
+  ["the directory without some", "ListDirectoryItems", { period: "weekly", exclude_groups: %w[walkers Gardeners], exclude_usernames: ["USER2", "a,b"] }, { sql: [*GROUPS, *DIRECTORY] }],
+  ["the directory by name", "ListDirectoryItems", { period: "weekly", name: "user", order: "username" }, { sql: DIRECTORY }],
+  ["the directory by username", "ListDirectoryItems", { period: "weekly", username: "User2" }, { sql: DIRECTORY, settings: { enable_names: false } }],
+  ["the directory without a column", "ListDirectoryItems", { period: "weekly", order: "likes_given" }, { sql: [*DIRECTORY, "UPDATE directory_columns SET enabled = false WHERE name = 'likes_given'"] }],
+  ["the directory by a number", "ListDirectoryItems", { period: "weekly", order: "height", ascending: true }, { sql: [*DIRECTORY, *HEIGHTS] }],
+  ["no directory", "ListDirectoryItems", { period: "weekly" }, { settings: { enable_user_directory: false } }],
+  ["the directory wrong", "ListDirectoryItems", { period: "hourly", order: "Likes!", page: 11, limit: 0 }],
+  ["users", "ListUsers", { limit: 3 }],
+  ["users by a word", "ListUsers", { query: " USER1 " }],
+  ["users by a pattern", "ListUsers", { query: "user_" }],
+  ["users by a name", "ListUsers", { query: "the first" }, { sql: PROFILE }],
+  ["users by a name without names", "ListUsers", { query: "the first" }, { sql: PROFILE, settings: { enable_names: false } }],
+  ["users of groups", "ListUsers", { groups: ["walkers", "9703,moderators"] }, { sql: GROUPS }],
+  ["users of an unseen group", "ListUsers", { groups: %w[walkers Gardeners nothing 9702] }, { sql: GROUPS }],
+  ["users of an unseen group as an admin", "ListUsers", { groups: %w[Gardeners keepers] }, { **AS_ADMIN, sql: GROUPS }],
+  ["users who may post", "ListUsers", { category_name: "amazing-cat", limit: 2 }],
+  ["users who may post indoors", "ListUsers", { category_name: "inner room" }, { **AS_ADMIN, sql: [JOIN] }],
+  ["users of a hidden category", "ListUsers", { category_name: "inner room" }],
+  ["users of no category", "ListUsers", { category_name: "nowhere" }],
+  ["users suspended", "ListUsers", { suspended: true }, { sql: ["UPDATE users SET suspended_till = '2100-01-01', suspended_at = now() WHERE username = 'user2'"] }],
+  ["users inactive", "ListUsers", { active: "false" }, { sql: ["UPDATE users SET active = false WHERE username = 'user2'"] }],
+  ["users staged", "ListUsers", { staged: true, suspended: false }, { sql: ["UPDATE users SET staged = true WHERE username = 'user2'"] }],
+  ["users unreal", "ListUsers", { real: false }, { sql: ["INSERT INTO anonymous_users (user_id, master_user_id, active, created_at, updated_at) SELECT u.id, m.id, true, now(), now() FROM users u, users m WHERE u.username = 'user2' AND m.username = 'user1'"] }],
+  ["no users", "ListUsers", { limit: 0 }],
+  ["users by a wordy limit", "ListUsers", { limit: "2 or so" }],
+)
+
 class Reads
   attr_reader :reads
 
@@ -216,7 +336,17 @@ ActiveRecord::Base.transaction do
     spec ||= {}
     ActiveRecord::Base.transaction(requires_new: true) do
       (spec[:sql] || []).each { |sql| DB.exec(sql) }
-      settings = { tagging_enabled: true, enable_group_directory: true, enable_names: true, pm_tags_allowed_for_groups: "" }
+      settings = {
+        tagging_enabled: true,
+        enable_group_directory: true,
+        enable_names: true,
+        pm_tags_allowed_for_groups: "",
+        enable_user_directory: true,
+        enable_badges: true,
+        enable_mentions: true,
+        hide_user_activity_tab: false,
+        hide_user_profiles_from_public: false,
+      }
       settings.merge(spec[:settings] || {}).each { |key, value| SiteSetting.set(key, value) }
       reads = Reads.new
       context =

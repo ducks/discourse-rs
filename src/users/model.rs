@@ -1487,7 +1487,10 @@ impl Users<'_> {
         for row in rows {
             let mut ub = self.user_badge(&row, side).await?;
             if summary && let Value::Object(map) = &mut ub {
-                map.insert("is_favorite".into(), json!(row.is_favorite));
+                // An attribute: before the associations' ids.
+                let at = map.keys().position(|k| k == "badge_id");
+                let at = at.unwrap_or(map.len());
+                map.shift_insert(at, "is_favorite".into(), json!(row.is_favorite));
             }
             out.push(ub);
         }
@@ -2316,6 +2319,7 @@ struct TopCategory {
 
 #[derive(Debug, sqlx::FromRow)]
 pub(crate) struct ActionRow {
+    pub id: i32,
     pub action_type: i32,
     pub created_at: NaiveDateTime,
     pub title: Option<String>,

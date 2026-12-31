@@ -460,6 +460,11 @@ async fn compare_with_rails(part: usize) {
             ("enable_group_directory", 5, json!(true)),
             ("pm_tags_allowed_for_groups", 20, json!("")),
             ("max_reply_history", 3, json!(1)),
+            ("enable_user_directory", 5, json!(true)),
+            ("enable_badges", 5, json!(true)),
+            ("enable_mentions", 5, json!(true)),
+            ("hide_user_activity_tab", 5, json!(false)),
+            ("hide_user_profiles_from_public", 5, json!(false)),
         ] {
             let value = match case["settings"].get(name).unwrap_or(&default) {
                 Value::Bool(on) => if *on { "t" } else { "f" }.to_string(),
