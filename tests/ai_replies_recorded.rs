@@ -380,6 +380,7 @@ async fn reply(
         agent: &agent,
         model: &model,
         username: Some("reply_bot"),
+        user_id: -1,
         tools: if unported { &Builtin } else { &tools },
     };
     let mut updates = Vec::new();

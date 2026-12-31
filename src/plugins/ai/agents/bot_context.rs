@@ -79,6 +79,8 @@ pub struct BotContext {
     pub chosen_tools: Vec<String>,
     pub tool_invocations: HashMap<String, i64>,
     pub forum_reads: ForumReads,
+    /// The reply is a whisper.
+    pub whisper_reply: bool,
 }
 
 impl Default for BotContext {
@@ -122,6 +124,7 @@ impl Default for BotContext {
             chosen_tools: Vec::new(),
             tool_invocations: HashMap::new(),
             forum_reads: ForumReads::default(),
+            whisper_reply: false,
         }
     }
 }

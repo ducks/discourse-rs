@@ -935,6 +935,7 @@ fn item(p: &Page, store: &Store, r: &Value) -> String {
         crate::reviewables::CHAT_MESSAGE => {
             chat_message_body(p, r, store, target_created_by, &after_user)
         }
+        crate::reviewables::AI_TOOL_ACTION => tool_action_body(cx, r),
         // review_list refuses the others before they get here.
         _ => format!(
             "<div class=\"alert alert-error review-item__no-component\">{}</div>",
@@ -1056,6 +1057,12 @@ fn outcome(p: &Page, status: i64, r: &Value) -> Option<Outcome> {
     let kind = s(&r["type"]);
     let approval_style = r["approval_style"] == true;
     let approved = status == APPROVED;
+    // registerReviewableStatusName: named so whichever answers the site has.
+    let registered = (kind == crate::reviewables::AI_TOOL_ACTION).then_some(if approved {
+        "approved_tool_action"
+    } else {
+        "rejected_tool_action"
+    });
     let confirmed = approved != approval_style;
     // answersProblem: core types, flags and approval queues.
     let answers_problem =
@@ -1070,9 +1077,25 @@ fn outcome(p: &Page, status: i64, r: &Value) -> Option<Outcome> {
             (false, _) => "rejected_flag",
         };
         return Some(Outcome {
-            name,
+            name: registered.unwrap_or(name),
             icon: if approved { "check" } else { "xmark" },
             class: if approved { "approved" } else { "rejected" },
+            timeline_key: if approved {
+                "review.timeline.approved_by"
+            } else {
+                "review.timeline.rejected_by"
+            },
+        });
+    }
+    if let Some(name) = registered {
+        return Some(Outcome {
+            name,
+            icon: if confirmed { "xmark" } else { "check" },
+            class: if confirmed {
+                "problem-confirmed"
+            } else {
+                "no-problem-found"
+            },
             timeline_key: if approved {
                 "review.timeline.approved_by"
             } else {
@@ -1202,7 +1225,7 @@ fn user_context_question(
     };
     if !core {
         let key = format!(
-            "review.types.{}.approval_heading",
+            "js.review.types.{}.approval_heading",
             crate::email_logs::underscore(s(&r["type"]))
         );
         return p
@@ -1567,6 +1590,46 @@ fn post_body(
         ));
     }
     out.push_str("<span></span></div></div>");
+    out
+}
+
+/// discourse-ai's reviewable/ai-tool-action.gjs: who asks for which tool,
+/// what it is given, and the post it was asked in.
+fn tool_action_body(cx: &ListContext, r: &Value) -> String {
+    let label = |key: &str| {
+        let key = format!("discourse_ai.reviewables.ai_tool_action.{key}");
+        format!(
+            "<div class=\"review-item__meta-label\">{}</div>",
+            escape(&t(cx, &key))
+        )
+    };
+    let value = |html: &str| format!("<div class=\"review-item__meta-value\">{html}</div>");
+    let mut out = String::from("<div class=\"review-item__meta-content\">");
+    out.push_str(&label("agent"));
+    out.push_str(&value(&escape(s(&r["payload"]["agent_name"]))));
+    out.push_str(&label("tool"));
+    out.push_str(&value(&escape(s(&r["tool_name"]))));
+    if let Some(parameters) = r["tool_parameters"].as_object().filter(|p| !p.is_empty()) {
+        let items: String = parameters
+            .iter()
+            .map(|(key, v)| {
+                let text = v.as_str().map_or_else(|| v.to_string(), str::to_string);
+                format!(
+                    "<li><strong>{}</strong>: {}</li>",
+                    escape(key),
+                    escape(&text)
+                )
+            })
+            .collect();
+        out.push_str(&label("parameters"));
+        out.push_str(&value(&format!("<ul>{items}</ul>")));
+    }
+    out.push_str("</div>");
+    if let Some(cooked) = r["cooked"].as_str().filter(|c| !c.is_empty()) {
+        out.push_str(&format!(
+            "<div class=\"review-item__post\"><div class=\"review-item__post-content-wrapper\"><div class=\"review-item__post-content\">{cooked}</div></div></div>"
+        ));
+    }
     out
 }
 

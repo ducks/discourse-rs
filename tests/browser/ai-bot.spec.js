@@ -857,3 +857,103 @@ test("a member's shares are listed, sorted, copied and revoked", async ({ page, 
   await expect(page).toHaveURL(new RegExp(`/u/${me.name}/activity$`));
   await expect(tab).toHaveCount(0);
 });
+
+// A tool the bot waits to use, on its reply in a conversation: what it
+// would close, the conversation's address, the reviewable.
+async function waiting(page, context) {
+  const post = await converse(page, context);
+  const other = sql(
+    `INSERT INTO topics (title, fancy_title, slug, user_id, last_post_user_id, category_id, archetype, bumped_at, created_at, updated_at)
+       SELECT 'Something that is over', 'Something that is over', 'something-that-is-over', 1, 1,
+         (SELECT min(id) FROM categories WHERE NOT read_restricted), 'regular', now(), now(), now() RETURNING id`,
+  )[0][0];
+  sql(
+    `INSERT INTO posts (topic_id, user_id, post_number, sort_order, raw, cooked, created_at, updated_at, last_version_at)
+       VALUES (:'p1'::int, 1, 1, 1, 'Over.', '<p>Over.</p>', now(), now(), now())`,
+    other,
+  );
+  const id = sql(
+    `WITH asked AS (
+       INSERT INTO ai_tool_actions (tool_name, tool_parameters, tool_options, ai_agent_id, bot_user_id, post_id, created_at, updated_at)
+         SELECT 'close_topic', jsonb_build_object('topic_id', :'p2'::int, 'closed', true, 'reason', 'It is over'), '{}', ${AGENT}, ${BOT}, id, now(), now()
+         FROM posts WHERE topic_id = :'p1'::int AND post_number = 1 RETURNING id)
+     INSERT INTO reviewables (type, type_source, status, created_by_id, reviewable_by_moderator, topic_id, score, target_id, target_type, payload, force_review, created_at, updated_at)
+       SELECT 'ReviewableAiToolAction', 'discourse-ai', 0, ${BOT}, true, :'p1'::int, 1, asked.id, 'AiToolAction',
+         json_build_object('agent_name', 'Spec Helper', 'reason', 'It is over', 'llm_model_id', ${MODEL},
+           'visibility_user_id', (SELECT user_id FROM topics WHERE id = :'p1'::int)), true, now(), now()
+       FROM asked RETURNING id`,
+    String(post.topic_id),
+    other,
+  )[0][0];
+  sql(
+    `UPDATE posts SET raw = 'I have asked.' || E'\\n\\n' || '<div data-ai-tool-approval-reviewable-id=''' || :'p2' || '''></div>',
+         cooked = '<p>I have asked.</p><div data-ai-tool-approval-reviewable-id="' || :'p2' || '"></div>'
+       WHERE topic_id = :'p1'::int AND post_number IN (1, 2)`,
+    String(post.topic_id),
+    id,
+  );
+  return { other, id, path: `/t/${post.topic_slug}/${post.topic_id}` };
+}
+
+const isClosed = (topic) => sql(`SELECT closed FROM topics WHERE id = :'p1'::int`, topic)[0][0];
+
+test("staff approve a tool from its card, and the reply goes on", async ({ page, context }) => {
+  const { other, id, path } = await waiting(page, context);
+  // Whoever asked is told that it waits; their own post has no card.
+  await page.goto(path);
+  const card = answer(page).locator(".ai-tool-approval");
+  await expect(card).toHaveText("Awaiting staff approval");
+  await expect(answer(page, 1).locator(".ai-tool-approval")).toHaveCount(0);
+
+  await context.clearCookies();
+  await login(context, "admin");
+  await page.goto(path);
+  await expect(card.locator(".ai-tool-approval__title")).toHaveText("Close topic");
+  await expect(card.locator(".ai-tool-approval__summary")).toContainText("Spec Helper");
+  await expect(card.locator(".ai-tool-approval__summary")).toContainText("It is over");
+  await card.locator(".btn-primary").click();
+  await expect(card.locator(".ai-tool-approval__badge")).toHaveText("Approved");
+  await expect(card.locator("button")).toHaveCount(0);
+  expect(isClosed(other)).toBe("t");
+
+  // The fake model's stock answer, after the card, which stays settled.
+  await expect(answer(page).locator(".cooked h1")).toBeVisible({ timeout: 30_000 });
+  await expect(answer(page, 3)).toHaveCount(0);
+  await expect(answer(page).locator(".ai-tool-approval__badge")).toHaveText("Approved");
+  await card.locator("summary").click();
+  await expect(card.locator(".ai-tool-approval__summary")).toBeVisible();
+  expect(sql(`SELECT status FROM reviewables WHERE id = :'p1'::int`, id)[0][0]).toBe("1");
+});
+
+test("a tool turned down does not run, and one that fails still waits", async ({ page, context }) => {
+  const { other, id, path } = await waiting(page, context);
+  await context.clearCookies();
+  await login(context, "admin");
+  sql(`UPDATE topics SET deleted_at = now() WHERE id = :'p1'::int`, other);
+  await page.goto(path);
+  const card = answer(page).locator(".ai-tool-approval");
+  await card.locator(".btn-primary").click();
+  await expect(page.locator(".dialog-body")).toContainText("Tool execution failed");
+  await page.locator(".dialog-footer .btn-primary").click();
+  await expect(card.locator(".btn-danger")).toBeEnabled();
+  sql(`UPDATE topics SET deleted_at = NULL WHERE id = :'p1'::int`, other);
+  await card.locator(".btn-danger").click();
+  await expect(card.locator(".ai-tool-approval__badge")).toHaveText("Rejected");
+  expect(isClosed(other)).toBe("f");
+  expect(sql(`SELECT status FROM reviewables WHERE id = :'p1'::int`, id)[0][0]).toBe("2");
+});
+
+test("a tool is approved in the review queue", async ({ page, context }) => {
+  const { other, id } = await waiting(page, context);
+  await context.clearCookies();
+  await login(context, "admin");
+  await page.goto(`/review?status=all&ids=${id}`);
+  const item = page.locator(`.review-item[data-reviewable-id="${id}"]`);
+  await expect(item).toContainText("Spec Helper");
+  await expect(item).toContainText("close_topic");
+  await expect(item.locator(".review-item__meta-value li").first()).toBeVisible();
+  await item.locator("button", { hasText: /^\s*Approve\s*$/ }).click();
+  await expect.poll(() => isClosed(other)).toBe("t");
+  await page.goto(`/review?status=all&ids=${id}`);
+  await expect(item.locator(".review-item__status")).toHaveText("Tool approved");
+});

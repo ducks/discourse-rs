@@ -11,7 +11,7 @@ use crate::db::Db;
 use crate::guardian::Guardian;
 use crate::plugins::ai::agents::ai_agent::AiAgent;
 use crate::plugins::ai::agents::bot::Tools;
-use crate::plugins::ai::agents::builtin::Builtin;
+use crate::plugins::ai::agents::builtin::actions::Acting;
 use crate::plugins::ai::agents::runtime::Agent;
 use crate::plugins::ai::completions::Cx;
 use crate::plugins::ai::t;
@@ -35,7 +35,7 @@ fn id(args: &Value, key: &str) -> Option<i32> {
 }
 
 pub async fn run(state: &AppState, args: &Value) -> Result<(), AppError> {
-    run_with(state, args, &Builtin).await
+    run_with(state, args, &Acting { state }).await
 }
 
 struct Post {
@@ -193,6 +193,10 @@ pub async fn run_with(state: &AppState, args: &Value, tools: &dyn Tools) -> Resu
         visibility_user: &reader,
         custom_instructions: None,
         add_user_to_pm: true,
+        attributed_user: None,
+        additional_messages: Vec::new(),
+        append: false,
+        auto_title: true,
         partials: None,
     };
     playground.reply_to(post.id, &options).await?;

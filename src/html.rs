@@ -3948,6 +3948,11 @@ pub async fn topic_page(
             topic.ai_agents.may_share,
         ));
     }
+    if cx.settings.ai_bot.is_some() {
+        flag_menus.push_str(&crate::plugins::ai::ai_bot::view::approval_config(
+            i18n, staff,
+        ));
+    }
     if topic.ai_agents.can_debug {
         flag_menus.push_str(&crate::plugins::ai::ai_bot::docked::debug_strings(i18n));
     }

@@ -85,6 +85,9 @@ fn handler<'a>(
         crate::plugins::ai::ai_bot::schedule::CREATE_AI_REPLY => {
             Box::pin(async move { crate::plugins::ai::ai_bot::job::run(state, &job.args).await })
         }
+        crate::plugins::ai::ai_bot::tool_approval::RESUME => Box::pin(async move {
+            crate::plugins::ai::ai_bot::tool_approval::resume(state, &job.args).await
+        }),
         crate::plugins::ai::ai_bot::external_title::TITLE_EXTERNAL_BOT_CONVERSATION => {
             Box::pin(async move {
                 crate::plugins::ai::ai_bot::external_title::run(state, &job.args).await

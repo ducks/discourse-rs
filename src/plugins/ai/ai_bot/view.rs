@@ -16,6 +16,7 @@ use super::keys::enabled_agents;
 use crate::AppError;
 use crate::guardian::Guardian;
 use crate::header_topic_view::participant_html;
+use crate::i18n::I18n;
 use crate::plugins::ai::enabled;
 use crate::post_view::{PostContext, button, d_icon, user_link_attrs};
 use crate::site_settings::{SettingError, SiteSettings};
@@ -110,6 +111,30 @@ impl ViewerAgents {
     pub fn is_external_agent(&self, agent_id: i64) -> bool {
         self.by_user.values().any(|a| *a == (agent_id, true))
     }
+}
+
+/// What static/js/ai-tool-approval.js draws a tool's card with.
+pub fn approval_config(i18n: &I18n, staff: bool) -> String {
+    let mut strings = serde_json::Map::new();
+    for name in [
+        "loading",
+        "load_error",
+        "agent",
+        "user",
+        "approve",
+        "reject",
+        "approved",
+        "rejected",
+        "awaiting_staff",
+    ] {
+        let key = format!("js.discourse_ai.ai_tool_approval.{name}");
+        strings.insert(name.into(), i18n.t(&key).unwrap_or(name).into());
+    }
+    let config = serde_json::json!({ "staff": staff, "strings": strings });
+    format!(
+        "<script type=\"application/json\" id=\"ai-tool-approval-config\">{}</script>",
+        config.to_string().replace('<', "\\u003c")
+    )
 }
 
 /// AiAgentFlair, which stands in the poster name's place: None when it

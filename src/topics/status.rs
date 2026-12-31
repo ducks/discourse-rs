@@ -73,6 +73,9 @@ pub struct StatusOpts<'a> {
     /// `visibility_reason_id:` for a visibility change (manually unlisted
     /// or relisted when not given).
     pub visibility_reason_id: Option<i32>,
+    /// TopicStatusUpdater called by itself: no staff action log, and a
+    /// closed message stays in its groups' inboxes.
+    pub updater_only: bool,
 }
 
 /// How a status update ends when it isn't a server error.
@@ -407,6 +410,10 @@ pub async fn apply(
             enabled,
         )
         .await?;
+    }
+
+    if opts.updater_only {
+        return Ok(());
     }
 
     // StaffActionLogger

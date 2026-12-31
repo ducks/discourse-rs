@@ -15,6 +15,7 @@ pub mod schedule;
 pub mod sharing;
 pub mod stream_reply;
 pub mod stream_reply_tools;
+pub mod tool_approval;
 pub mod topic_agent_validator;
 pub mod view;
 

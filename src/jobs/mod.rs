@@ -132,7 +132,10 @@ impl From<AppError> for JobError {
 
 /// Jobs with `sidekiq_options retry: false`: a failure is their last, and
 /// one whose worker died is not run again.
-const NO_RETRY: &[&str] = &[crate::plugins::ai::ai_bot::schedule::CREATE_AI_REPLY];
+const NO_RETRY: &[&str] = &[
+    crate::plugins::ai::ai_bot::schedule::CREATE_AI_REPLY,
+    crate::plugins::ai::ai_bot::tool_approval::RESUME,
+];
 
 /// Keeps a running job's lock ahead of the clock, for as long as it is
 /// held: a job may run longer than `LOCK_SECONDS`.

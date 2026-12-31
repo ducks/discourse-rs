@@ -23,6 +23,7 @@ use sqlx::PgConnection;
 
 use crate::guardian::Guardian;
 use crate::params;
+use crate::plugins::ai::ai_bot::tool_approval::ToolAction;
 use crate::pretty_text::Host;
 use crate::topic_list::{Mode, TopicListSerializer, time_json};
 use crate::topic_query::{TOPIC_COLUMNS, TopicRow};
@@ -495,16 +496,7 @@ pub async fn index(
         meta.insert(key.into(), p.get(key).cloned().unwrap_or(Value::Null));
     }
     meta.insert("total_rows_reviewables".into(), json!(total));
-    meta.insert(
-        "types".into(),
-        json!({
-            "created_by": "user",
-            "target_created_by": "user",
-            "target_deleted_by": "user",
-            "reviewed_by": "user",
-            "claimed_by": "claimed_by",
-        }),
-    );
+    meta.insert("types".into(), meta_types());
     meta.insert(
         "reviewable_types".into(),
         json!(
@@ -560,28 +552,12 @@ pub async fn index(
         );
     }
 
-    // A root appears once a serializer adds to it: the reviewable's own
-    // associations with any reviewable, score types with a score, actions
-    // with a bundle.
     let any = !reviewables.is_empty();
     let mut doc = Map::new();
     doc.insert("reviewables".into(), Value::Array(reviewables));
     doc.insert("meta".into(), Value::Object(meta));
     if any {
-        doc.insert("users".into(), Value::Array(out.users));
-        doc.insert("topics".into(), Value::Array(out.topics));
-        doc.insert("reviewable_scores".into(), Value::Array(out.scores));
-        if !out.score_types.is_empty() {
-            doc.insert("score_types".into(), Value::Array(out.score_types));
-        }
-        let bundled = !out.bundles.is_empty();
-        doc.insert("bundled_actions".into(), Value::Array(out.bundles));
-        if bundled {
-            doc.insert("actions".into(), Value::Array(out.actions));
-        }
-        doc.insert("reviewable_notes".into(), Value::Array(out.notes));
-        doc.insert("reviewable_histories".into(), Value::Array(out.histories));
-        doc.insert("claimed_bies".into(), Value::Array(out.claims));
+        out.side_load(&mut doc);
     }
     doc.insert("__rest_serializer".into(), json!("1"));
     doc.insert(
@@ -589,6 +565,42 @@ pub async fn index(
         json!({ "dsa_classification": crate::review::dsa::classification_options(ctx)? }),
     );
     Ok(Listed::Page(Value::Object(doc)))
+}
+
+/// `meta_types`
+fn meta_types() -> Value {
+    json!({
+        "created_by": "user",
+        "target_created_by": "user",
+        "target_deleted_by": "user",
+        "reviewed_by": "user",
+        "claimed_by": "claimed_by",
+    })
+}
+
+/// ReviewablesController#show, of one the viewer may see.
+pub async fn show(
+    conn: &mut PgConnection,
+    ctx: &Ctx<'_>,
+    host: &Host,
+    guardian: &Guardian,
+    id: i64,
+) -> Result<Value, AppError> {
+    if ctx.settings.get("content_localization_enabled")?.truthy() {
+        return Err(Unsupported("content localization in the review queue").into());
+    }
+    let mut out = Out::default();
+    let reviewable = serialize(conn, ctx, guardian, id, &mut out, false, Some(host)).await?;
+    let mut doc = Map::new();
+    out.side_load(&mut doc);
+    doc.insert("reviewable".into(), reviewable);
+    doc.insert("meta".into(), json!({ "types": meta_types() }));
+    doc.insert("__rest_serializer".into(), json!("1"));
+    doc.insert(
+        "extras".into(),
+        json!({ "dsa_classification": crate::review::dsa::classification_options(ctx)? }),
+    );
+    Ok(Value::Object(doc))
 }
 
 /// `blank?` for a parsed JSON value.
@@ -706,14 +718,15 @@ fn type_title(ctx: &Ctx<'_>, t: &ScoreType) -> String {
 }
 
 /// The reviewable types the queue serializes: ReviewableFlaggedPost,
-/// ReviewableQueuedPost, ReviewablePost (review_every_post) and chat's
-/// Chat::ReviewableMessage.
+/// ReviewableQueuedPost, ReviewablePost (review_every_post), chat's
+/// Chat::ReviewableMessage and discourse-ai's ReviewableAiToolAction.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Kind {
     Flagged,
     Queued,
     Post,
     ChatMessage,
+    ToolAction,
 }
 
 /// A Chat::ReviewableMessage's message (`chat_message`, with deleted).
@@ -729,6 +742,9 @@ struct ChatMessage {
 const CHAT_MESSAGE_PAYLOAD: [&str; 3] =
     ["transcript_topic_id", "message_cooked", "message_uploads"];
 
+/// `ReviewableAiToolActionSerializer.payload_attributes`
+const TOOL_ACTION_PAYLOAD: [&str; 3] = ["agent_name", "reason", "llm_model_id"];
+
 /// What a page side-loads, in the order the serializers add it.
 #[derive(Default)]
 struct Out {
@@ -741,6 +757,28 @@ struct Out {
     notes: Vec<Value>,
     histories: Vec<Value>,
     claims: Vec<Value>,
+}
+
+impl Out {
+    /// The roots beside the reviewables. One appears once a serializer adds
+    /// to it: the reviewable's own associations with any reviewable, score
+    /// types with a score, actions with a bundle.
+    fn side_load(self, doc: &mut Map<String, Value>) {
+        doc.insert("users".into(), Value::Array(self.users));
+        doc.insert("topics".into(), Value::Array(self.topics));
+        doc.insert("reviewable_scores".into(), Value::Array(self.scores));
+        if !self.score_types.is_empty() {
+            doc.insert("score_types".into(), Value::Array(self.score_types));
+        }
+        let bundled = !self.bundles.is_empty();
+        doc.insert("bundled_actions".into(), Value::Array(self.bundles));
+        if bundled {
+            doc.insert("actions".into(), Value::Array(self.actions));
+        }
+        doc.insert("reviewable_notes".into(), Value::Array(self.notes));
+        doc.insert("reviewable_histories".into(), Value::Array(self.histories));
+        doc.insert("claimed_bies".into(), Value::Array(self.claims));
+    }
 }
 
 /// One reviewable's side-loads: each user and topic once (AMS's
@@ -830,6 +868,7 @@ async fn serialize(
         "ReviewableQueuedPost" => Kind::Queued,
         "ReviewablePost" => Kind::Post,
         crate::reviewables::CHAT_MESSAGE => Kind::ChatMessage,
+        crate::reviewables::AI_TOOL_ACTION => Kind::ToolAction,
         "ReviewableUser" => {
             return Err(Unsupported(
                 "user reviewables (must_approve_users, suspect users) in the queue",
@@ -839,7 +878,7 @@ async fn serialize(
         // The list holds the registered types alone.
         _ => return Err(Unsupported("reviewable types the port does not register").into()),
     };
-    if web_hook && kind != Kind::Flagged {
+    if web_hook && !matches!(kind, Kind::Flagged | Kind::ToolAction) {
         return Err(Unsupported("web hook payloads of queued and reviewed posts").into());
     }
     // A flagged post's delete user actions (only it reads the flags).
@@ -872,6 +911,10 @@ async fn serialize(
             .await?,
             _ => None,
         };
+    let tool_action = match kind {
+        Kind::ToolAction => ToolAction::of(&mut *conn, r.id).await?,
+        _ => None,
+    };
     // `target`: Chat::Message is Trashable, so a trashed one is none.
     let chat_target = chat_message.as_ref().filter(|m| m.deleted_at.is_none());
     // target_deleted_by / target_deleted_at read target_post_with_deleted.
@@ -1107,6 +1150,29 @@ async fn serialize(
                 d.insert("cooked".into(), json!(cooked));
             }
         }
+        // target_attributes, each when present, then the post's cooked.
+        Kind::ToolAction => {
+            let mut cooked: Option<String> = None;
+            if let Some(a) = &tool_action {
+                d.insert("tool_name".into(), json!(a.tool_name));
+                if a.tool_parameters.as_object().is_some_and(|p| !p.is_empty()) {
+                    d.insert("tool_parameters".into(), a.tool_parameters.clone());
+                }
+                if let Some(post_id) = a.post_id {
+                    d.insert("post_id".into(), json!(post_id));
+                    cooked = sqlx::query_scalar(
+                        "SELECT cooked FROM posts WHERE id = $1 AND (NOT $2 OR deleted_at IS NULL)",
+                    )
+                    .bind(post_id)
+                    .bind(web_hook)
+                    .fetch_optional(&mut *conn)
+                    .await?;
+                }
+                d.insert("bot_user_id".into(), json!(a.bot_user_id));
+                d.insert("ai_agent_id".into(), json!(a.ai_agent_id));
+            }
+            d.insert("cooked".into(), json!(cooked));
+        }
     }
     if topic.is_none() {
         d.insert("removed_topic_id".into(), json!(r.topic_id));
@@ -1117,6 +1183,9 @@ async fn serialize(
     }
     if let Some(m) = chat_target {
         d.insert("chatmessage_id".into(), json!(m.id));
+    }
+    if tool_action.is_some() {
+        d.insert("aitoolaction_id".into(), json!(r.target_id));
     }
     // payload_attributes, sliced in their order; raw_email for those who
     // may see raw emails.
@@ -1146,9 +1215,14 @@ async fn serialize(
         }
         d.insert("payload".into(), Value::Object(payload));
     }
-    if kind == Kind::ChatMessage {
+    let sliced: Option<&[&str]> = match kind {
+        Kind::ChatMessage => Some(&CHAT_MESSAGE_PAYLOAD),
+        Kind::ToolAction => Some(&TOOL_ACTION_PAYLOAD),
+        _ => None,
+    };
+    if let Some(keys) = sliced {
         let stored = r.payload.as_ref().and_then(Value::as_object);
-        let payload: Map<String, Value> = CHAT_MESSAGE_PAYLOAD
+        let payload: Map<String, Value> = keys
             .iter()
             .filter_map(|key| Some((key.to_string(), stored?.get(*key)?.clone())))
             .collect();
@@ -1258,6 +1332,7 @@ async fn serialize(
         Kind::ChatMessage => {
             chat_actions(&mut *conn, ctx, guardian, &r, !penalties.is_empty(), out).await?
         }
+        Kind::ToolAction => tool_actions(ctx, &r, out),
     };
     d.insert("bundled_action_ids".into(), json!(bundle_ids));
     // has_many :reviewable_notes, oldest first (ReviewableNoteSerializer,
@@ -1396,6 +1471,34 @@ async fn serialize(
         d.insert("chat_channel".into(), channel);
     }
     Ok(Value::Object(d))
+}
+
+/// `ReviewableAiToolAction#build_actions`; the bundles' ids.
+fn tool_actions(ctx: &Ctx<'_>, r: &Reviewable, out: &mut Out) -> Vec<String> {
+    let mut b = Actions::new(ctx, r);
+    if r.status == crate::reviewables::PENDING {
+        for (id, icon, label) in [
+            (
+                "approve",
+                "check",
+                "discourse_ai.reviewables.ai_tool_action.approve.title",
+            ),
+            (
+                "reject",
+                "xmark",
+                "discourse_ai.reviewables.ai_tool_action.reject.title",
+            ),
+        ] {
+            let bundle = b.add_bundle(id, Some(icon), label);
+            let spec = ActionSpec {
+                icon: Some(icon),
+                label: label.to_string(),
+                ..ActionSpec::default()
+            };
+            b.push(id, spec, Some(bundle), false);
+        }
+    }
+    b.finish(out)
 }
 
 /// `Chat::ReviewableMessage#build_combined_actions` through
@@ -1919,6 +2022,7 @@ impl<'a> Actions<'a> {
             target: match r.target_type.as_deref() {
                 Some("Post") => Some("post"),
                 Some("ChatMessage") => Some("chat_message"),
+                Some("AiToolAction") => Some("ai_tool_action"),
                 _ => None,
             },
             bundles: Vec::new(),
@@ -2783,10 +2887,6 @@ impl UserRow {
 }
 
 async fn load_user(conn: &mut PgConnection, ctx: &Ctx<'_>, id: i32) -> Result<UserRow, AppError> {
-    // The system user (watched word flags) is ported; bots are not.
-    if id < crate::avatar::SYSTEM_USER_ID || id == 0 {
-        return Err(Unsupported("bot users in the review queue").into());
-    }
     Ok(sqlx::query_as(
         "SELECT id, username, name, uploaded_avatar_id, admin, moderator, trust_level, created_at, \
                 host(ip_address) AS ip_address, silenced_till, suspended_till, \
@@ -3010,7 +3110,7 @@ pub async fn web_hook_json(
         .fetch_one(&mut *conn)
         .await?;
     match kind.as_str() {
-        "ReviewableFlaggedPost" => {
+        "ReviewableFlaggedPost" | crate::reviewables::AI_TOOL_ACTION => {
             let mut out = Out::default();
             let mut v = serialize(conn, ctx, guardian, id, &mut out, true, None).await?;
             if let Some(m) = v.as_object_mut() {
@@ -3020,7 +3120,7 @@ pub async fn web_hook_json(
         }
         "ReviewableUser" => user_json(conn, ctx, guardian, id).await,
         _ => Err(Unsupported(
-            "web hook payloads of reviewables other than flagged posts and users",
+            "web hook payloads of reviewables other than flagged posts, users and bots' tools",
         )
         .into()),
     }

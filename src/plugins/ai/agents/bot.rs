@@ -5,9 +5,9 @@
 //! answer.
 //!
 //! What a tool does is the caller's to say (`Tools`): `Builtin` runs the
-//! site's own that are ported. The rest come with ROADMAP 202b6, with those
-//! that need an approval, those that stream their arguments and the
-//! subagents; the custom ones with 202b8, and MCP servers' with 202f.
+//! site's own that are ported, once approved when they need it (`approvals`).
+//! The rest come with ROADMAP 202b6, with those that stream their arguments
+//! and the subagents; the custom ones with 202b8, and MCP servers' with 202f.
 
 use std::sync::Arc;
 
@@ -16,6 +16,7 @@ use serde_json::{Map, Value, json};
 use sqlx::PgConnection;
 use tokio::sync::mpsc;
 
+use super::approvals;
 use super::bot_context::BotContext;
 use super::runtime::{Agent, RuntimeTool};
 use crate::AppError;
@@ -80,6 +81,8 @@ pub struct Invocation {
     pub provider_data: Map<String, Value>,
     /// The options the agent gives it.
     pub options: Value,
+    /// `bot_user`, which it acts as.
+    pub bot_user_id: i32,
     /// The model's, which say how much it may be told.
     pub tokenizer: Tokenizer,
     pub max_prompt_tokens: i64,
@@ -142,6 +145,8 @@ pub struct Bot<'a> {
     pub agent: &'a Agent,
     pub model: &'a LlmModel,
     pub username: Option<&'a str>,
+    /// `bot_user`, who asks for a tool's approval.
+    pub user_id: i32,
     pub tools: &'a dyn Tools,
 }
 
@@ -776,6 +781,7 @@ impl Batch<'_, '_> {
                 parameters: coerce_arguments(&signature, &call.parameters),
                 provider_data: call.provider_data.clone(),
                 options: self.bot.agent.tool_options(tool),
+                bot_user_id: self.bot.user_id,
                 tool: tool.clone(),
                 tokenizer: self.tokenizer,
                 max_prompt_tokens: self.bot.model.max_prompt_tokens.unwrap_or_default().into(),
@@ -852,6 +858,17 @@ impl Batch<'_, '_> {
     /// hidden or it shows its own in the reply.
     async fn invoke(&mut self, call: &Invocation) -> Result<Found, AppError> {
         let (cx, tools) = (self.cx, self.bot.tools);
+        if approvals::required(self.bot.agent, &call.tool) {
+            let bot = self.bot;
+            let asked =
+                approvals::enqueue(cx, bot.agent, bot.model.id, bot.user_id, call, self.context);
+            let (card, result) = Box::pin(asked).await?;
+            (self.update)(Update::CustomRaw(card));
+            return Ok(Found {
+                result,
+                ..Found::default()
+            });
+        }
         let limit = max_invocations(&call.tool, &call.options);
         if limit > 0 && !self.context.reserve_tool_invocation(&call.name, limit) {
             let error = crate::plugins::ai::t(

@@ -2741,7 +2741,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .route("/review/user-menu-list.json", get(review::user_menu_list))
         .route(
             "/review/{reviewable_id}",
-            get(permalinks::show)
+            get(review::show)
                 .put(review::update)
                 .delete(user_activity::destroy_reviewable),
         )

@@ -56,6 +56,11 @@ pub async fn perform(
     else {
         return Ok(super::topics::not_found_response(&state));
     };
+    // (.:format)
+    let action_id = match action_id.strip_suffix(".json") {
+        Some(action) => action.to_string(),
+        None => action_id,
+    };
     // version_required
     let Some(version) = p
         .get("version")
@@ -122,6 +127,9 @@ pub async fn perform(
         post_version: (action_id == "agree_and_edit")
             .then(|| param("post_version"))
             .flatten(),
+        post_id: param("post_id")
+            .filter(|id| !id.trim().is_empty())
+            .map(|id| crate::ruby::to_i(&id)),
     };
     let outcome = review::perform(
         &mut tx,
@@ -140,6 +148,7 @@ pub async fn perform(
         }
         Outcome::NotFound => super::topics::not_found_response(&state),
         Outcome::Forbidden => super::search::invalid_access(&state),
+        Outcome::Refused(message) => super::search::invalid_access_saying(&message),
         Outcome::Conflict => json_error(&state, StatusCode::CONFLICT, "reviewables.conflict"),
         Outcome::ClaimError(key) => json_error(&state, StatusCode::UNPROCESSABLE_ENTITY, key),
         Outcome::InvalidParameters(name) => super::search::invalid_parameters(&state, name),
@@ -207,6 +216,52 @@ fn wrapped_reviewable(headers: &HeaderMap, body: &[u8]) -> Option<Value> {
             .filter(|(k, _)| REVIEWABLE_ATTRIBUTES.contains(&k.as_str()))
             .collect(),
     ))
+}
+
+/// GET /review/:reviewable_id: ReviewablesController#show, its JSON. The
+/// page is not ported (ROADMAP 194f): that request goes to the permalinks.
+pub async fn show(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    Path(reviewable_id): Path<String>,
+    headers: HeaderMap,
+    uri: Uri,
+) -> Result<Response, AppError> {
+    let digits = reviewable_id
+        .strip_suffix(".json")
+        .unwrap_or(&reviewable_id);
+    let json = digits != reviewable_id || super::wants_json(uri.query(), &headers);
+    // :reviewable_id is constrained to digits.
+    let id = digits
+        .parse::<i64>()
+        .ok()
+        .filter(|_| digits.bytes().all(|b| b.is_ascii_digit()));
+    let (true, Some(id)) = (json, id) else {
+        return super::permalinks::show(State(state), AuthGuardian(guardian), headers, uri).await;
+    };
+    // requires_login
+    if guardian.is_anonymous() {
+        return Ok(super::login_required::not_logged_in(&state));
+    }
+    let mut tx = state.pool.begin().await?;
+    let settings =
+        SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals).await?;
+    // ensure_can_see: can_see_review_queue?
+    if !crate::notifications::feed::can_see_review_queue(&mut tx, &settings, &guardian).await? {
+        return Ok(super::search::invalid_access(&state));
+    }
+    // find_reviewable
+    if !crate::reviewables::is_viewable(&mut tx, &settings, &guardian, id).await? {
+        return Ok(super::topics::not_found_response(&state));
+    }
+    let host = Host::from_state(&state);
+    let hooks = crate::web_hooks::Payloads {
+        settings: &settings,
+        i18n: &state.i18n,
+        config: &state.config,
+    };
+    let doc = crate::review_list::show(&mut tx, &hooks, &host, &guardian, id).await?;
+    Ok(Json(doc).into_response())
 }
 
 /// PUT /review/:reviewable_id: ReviewablesController#update.
