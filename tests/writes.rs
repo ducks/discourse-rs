@@ -653,6 +653,10 @@ struct Comparison {
     /// is chance: the rows compare without those columns, and the values
     /// the columns took compare as a sorted list.
     unordered: Map<String, Value>,
+    /// `unordered_jobs`: every job is compared, whatever the order: Rails
+    /// queues some once its transaction commits, which the port queues
+    /// inside it.
+    unordered_jobs: bool,
 }
 
 impl Comparison {
@@ -680,6 +684,7 @@ impl Comparison {
             ignore: strings("ignore"),
             unordered_responses,
             unordered,
+            unordered_jobs: definition["unordered_jobs"] == true,
         })
     }
 }
@@ -687,6 +692,15 @@ impl Comparison {
 fn unordered_responses(doc: &mut Value, comparison: &Comparison) {
     for spec in &comparison.unordered_responses {
         spec.apply(doc);
+    }
+    if comparison.unordered_jobs
+        && let Some(jobs) = doc["jobs"].as_array_mut()
+    {
+        jobs.sort_by_cached_key(|job| {
+            let args: std::collections::BTreeMap<_, _> =
+                job[1].as_object().into_iter().flatten().collect();
+            format!("{} {args:?}", job[0])
+        });
     }
 }
 

@@ -143,7 +143,7 @@ pub const DESCRIPTION_MODE_SIMPLE: i32 = 1;
 /// `Post::CATEGORY_DESCRIPTION_PROMPT_PREFIX`
 pub const CATEGORY_DESCRIPTION_PROMPT_PREFIX: &str = "category_description_prompt_prefix";
 /// `Topic.visibility_reasons[:unknown]`
-const VISIBILITY_REASON_UNKNOWN: i32 = 99;
+pub const VISIBILITY_REASON_UNKNOWN: i32 = 99;
 /// `HasCustomFields::CUSTOM_FIELDS_MAX_ITEMS`
 const CUSTOM_FIELDS_MAX_ITEMS: usize = 100;
 /// `Group::AUTO_GROUPS`

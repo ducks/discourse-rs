@@ -6,15 +6,22 @@ use serde_json::{Map, Value, json};
 use sqlx::PgConnection;
 
 use super::Builtin;
+use crate::categories::writes::VISIBILITY_REASON_UNKNOWN;
+use crate::db::Db;
 use crate::guardian::Guardian;
 use crate::plugins::ai::agents::bot::{Found, Invocation, Tools};
 use crate::plugins::ai::agents::bot_context::BotContext;
 use crate::plugins::ai::agents::runtime::RuntimeTool;
 use crate::plugins::ai::completions::Cx;
 use crate::plugins::ai::t;
+use crate::post_destroyer;
 use crate::posting::Ctx;
+use crate::posting::revise::{Changes, Outcome, revise_with};
+use crate::posting::revise_topic::TopicFields;
 use crate::session::current::SessionUser;
+use crate::topic_guardian::{PostCtx, TopicCtx};
 use crate::topic_status::{self, Status, StatusOpts};
+use crate::topic_timer::{SetOptions, SetOutcome, When, set_or_create_timer, types};
 use crate::{AppError, AppState, Unsupported};
 
 /// `error_response(message)`
@@ -30,7 +37,8 @@ fn truthy(parameters: &Map<String, Value>, name: &str) -> bool {
     )
 }
 
-/// Runs the tool called `name`; None when no ported one is.
+/// Runs the tool called `name`; None when no ported one is, or Rails raises
+/// InvalidAccess rather than say why not.
 pub async fn run(
     conn: &mut PgConnection,
     ctx: &Ctx<'_>,
@@ -39,12 +47,27 @@ pub async fn run(
     name: &str,
     parameters: &Map<String, Value>,
 ) -> Result<Option<Value>, AppError> {
-    match name {
-        "close_topic" => close_topic(conn, ctx, guardian, acting_user_id, parameters)
-            .await
-            .map(Some),
-        _ => Ok(None),
-    }
+    let call = Call {
+        ctx,
+        guardian,
+        bot: acting_user_id,
+        name,
+        parameters,
+    };
+    Ok(Some(match name {
+        "close_topic" => close_topic(conn, ctx, guardian, acting_user_id, parameters).await?,
+        "unlist_topic" => call.unlist_topic(conn).await?,
+        "change_topic_category" => call.change_topic_category(conn).await?,
+        // Not a tool the site has without tagging.
+        "change_topic_tags" if ctx.settings.get("tagging_enabled")?.truthy() => {
+            call.change_topic_tags(conn).await?
+        }
+        "edit_post" => call.edit_post(conn).await?,
+        "lock_post" => return call.lock_post(conn).await,
+        "delete_topic" => call.delete_topic(conn).await?,
+        "set_topic_timer" => call.set_topic_timer(conn).await?,
+        _ => return Ok(None),
+    }))
 }
 
 /// Tools::CloseTopic. The topic is closed by the bot, for whoever
@@ -128,7 +151,7 @@ impl Tools for Acting<'_> {
             RuntimeTool::Recorded(tool) => tool.class.strip_prefix("DiscourseAi::Agents::Tools::"),
             RuntimeTool::Custom(_) => None,
         };
-        let Some("CloseTopic") = class else {
+        let Some(name) = class.and_then(name_of) else {
             return Builtin.invoke(cx, call, context, progress);
         };
         Box::pin(async move {
@@ -154,22 +177,552 @@ impl Tools for Acting<'_> {
                 &ctx,
                 &guardian,
                 call.bot_user_id,
-                "close_topic",
+                name,
                 &call.parameters,
             )
             .await?;
-            tx.commit().await?;
+            // Refused halfway, it leaves nothing behind.
+            if result.as_ref().is_some_and(|r| r["status"] == "success") {
+                tx.commit().await?;
+            } else {
+                tx.rollback().await?;
+            }
             let filled = |name: &str| match call.parameters.get(name) {
                 Some(Value::String(s)) => s.clone(),
+                Some(Value::Array(tags)) => {
+                    let tags: Vec<&str> = tags.iter().filter_map(Value::as_str).collect();
+                    tags.join(", ")
+                }
                 None | Some(Value::Null) => String::new(),
                 Some(other) => other.to_string(),
             };
-            let (topic_id, closed) = (filled("topic_id"), filled("closed"));
+            // description_args
+            let args: Vec<(&str, String)> = described(name)
+                .iter()
+                .map(|arg| (*arg, filled(arg)))
+                .collect();
+            let args: Vec<(&str, &str)> = args.iter().map(|(k, v)| (*k, v.as_str())).collect();
+            let refused = || {
+                let key = format!("discourse_ai.ai_bot.{name}.errors.not_allowed");
+                error(&t(cx.i18n, &key, &[]))
+            };
             Ok(Found {
-                details: super::details(cx, call, &[("topic_id", &topic_id), ("closed", &closed)]),
-                result: result.unwrap_or_default(),
+                details: super::details(cx, call, &args),
+                result: result.unwrap_or_else(refused),
                 ..Found::default()
             })
         })
+    }
+}
+
+/// The tools that change topics and posts: the name of each, by which
+/// `run` knows it, and its class.
+pub const PORTED: &[(&str, &str)] = &[
+    ("close_topic", "CloseTopic"),
+    ("unlist_topic", "UnlistTopic"),
+    ("change_topic_category", "ChangeTopicCategory"),
+    ("change_topic_tags", "ChangeTopicTags"),
+    ("edit_post", "EditPost"),
+    ("lock_post", "LockPost"),
+    ("delete_topic", "DeleteTopic"),
+    ("set_topic_timer", "SetTopicTimer"),
+];
+
+/// One call: who it is for (`guardian`), and the bot it is done by.
+struct Call<'a> {
+    ctx: &'a Ctx<'a>,
+    guardian: &'a Guardian,
+    bot: i32,
+    name: &'a str,
+    parameters: &'a Map<String, Value>,
+}
+
+/// A topic, and whether the guardian sees it.
+struct Seen {
+    topic: TopicCtx,
+    sees: bool,
+}
+
+impl Call<'_> {
+    fn say(&self, key: &str) -> String {
+        let key = format!("discourse_ai.ai_bot.{}.{key}", self.name);
+        t(self.ctx.i18n, &key, &[])
+    }
+
+    fn fail(&self, key: &str) -> Value {
+        error(&self.say(&format!("errors.{key}")))
+    }
+
+    fn success(&self) -> Value {
+        json!({ "status": "success", "message": self.say("success") })
+    }
+
+    fn id(&self, name: &str) -> Option<i32> {
+        i32::try_from(super::int(self.parameters, name)).ok()
+    }
+
+    fn text(&self, name: &str) -> &str {
+        let text = self.parameters.get(name).and_then(Value::as_str);
+        text.unwrap_or_default()
+    }
+
+    /// `reason`, None when blank.
+    fn reason(&self, name: &str) -> Option<&str> {
+        Some(self.text(name).trim()).filter(|r| !crate::ruby::is_blank(r))
+    }
+
+    fn truthy(&self, name: &str) -> bool {
+        truthy(self.parameters, name)
+    }
+
+    async fn seen(
+        &self,
+        conn: &mut PgConnection,
+        guardian: &Guardian,
+        id: Option<i32>,
+    ) -> Result<Option<Seen>, AppError> {
+        let Some(id) = id else { return Ok(None) };
+        let s = self.ctx.settings;
+        let Some(topic) = TopicCtx::load(&mut *conn, s, guardian, id).await? else {
+            return Ok(None);
+        };
+        let secure = guardian.secure_category_ids(&mut *conn, s).await?;
+        let sees = guardian.can_see_topic(s, &topic, true, &secure)?;
+        Ok(Some(Seen { topic, sees }))
+    }
+
+    /// `Topic.find_by(id: parameters[:topic_id])`
+    async fn topic(&self, conn: &mut PgConnection) -> Result<Option<Seen>, AppError> {
+        let seen = self.seen(conn, self.guardian, self.id("topic_id")).await?;
+        Ok(seen.filter(|t| !t.topic.trashed()))
+    }
+
+    /// The bot's own guardian, for what Rails asks of who acts.
+    async fn bot_guardian(&self, conn: &mut PgConnection) -> Result<Guardian, AppError> {
+        let bot = SessionUser::load(&mut *conn, self.bot)
+            .await?
+            .ok_or(Unsupported("a tool run by a bot without its user"))?;
+        Ok(Guardian::for_user(conn, &bot).await?)
+    }
+
+    /// `can_moderate_topic?`
+    fn moderates(&self, guardian: &Guardian, seen: &Seen) -> Result<bool, AppError> {
+        Ok(guardian.is_staff()
+            || guardian
+                .can_perform_action_available_to_group_moderators(self.ctx.settings, seen.sees)?)
+    }
+
+    /// `PostRevisor.new(post, topic).revise!(editor, fields)`: the errors
+    /// when it is refused.
+    async fn revise(
+        &self,
+        conn: &mut PgConnection,
+        editor: &Guardian,
+        post_id: i32,
+        mut changes: Changes,
+    ) -> Result<Result<(), Vec<String>>, AppError> {
+        changes.no_raw_key = true;
+        let done = Box::pin(revise_with(
+            Db::Conn(conn),
+            self.ctx,
+            editor,
+            post_id,
+            changes,
+        ))
+        .await?;
+        Ok(match done {
+            Outcome::Revised => Ok(()),
+            Outcome::Invalid(errors) => Err(errors),
+            Outcome::EditConflict => Err(Vec::new()),
+            Outcome::RateLimited(_) => {
+                return Err(Unsupported("a bot's edit past the edit rate limit").into());
+            }
+        })
+    }
+
+    /// Tools::UnlistTopic
+    async fn unlist_topic(&self, conn: &mut PgConnection) -> Result<Value, AppError> {
+        let Some(seen) = self.topic(conn).await? else {
+            return Ok(self.fail("not_found"));
+        };
+        if !(self.guardian.can_moderate(seen.sees) || self.moderates(self.guardian, &seen)?) {
+            return Ok(self.fail("not_allowed"));
+        }
+        let Some(reason) = self.reason("reason") else {
+            return Ok(self.fail("no_reason"));
+        };
+        let opts = StatusOpts {
+            message: self.truthy("public_reason").then_some(reason),
+            visibility_reason_id: Some(VISIBILITY_REASON_UNKNOWN),
+            updater_only: true,
+            ..StatusOpts::default()
+        };
+        let listed = !self.truthy("unlisted");
+        topic_status::apply(
+            conn,
+            self.ctx,
+            seen.topic.id,
+            self.bot,
+            Status::Visible,
+            listed,
+            &opts,
+        )
+        .await?;
+        Ok(self.success())
+    }
+
+    /// Tools::ChangeTopicCategory, whose revision is by who allowed it
+    /// (`attribute_to_approver?`), not the bot.
+    async fn change_topic_category(&self, conn: &mut PgConnection) -> Result<Value, AppError> {
+        let Some(seen) = self.topic(conn).await? else {
+            return Ok(self.fail("not_found"));
+        };
+        let Some(first) = first_post(conn, seen.topic.id, false).await? else {
+            return Ok(self.fail("not_found"));
+        };
+        let category: Option<i32> = sqlx::query_scalar("SELECT id FROM categories WHERE id = $1")
+            .bind(self.id("category_id"))
+            .fetch_optional(&mut *conn)
+            .await?;
+        let Some(category) = category else {
+            return Ok(self.fail("category_not_found"));
+        };
+        let Some(reason) = self.reason("reason") else {
+            return Ok(self.fail("no_reason"));
+        };
+        if !self.edits_topic(conn, &seen).await? {
+            return Ok(self.fail("not_allowed"));
+        }
+        let changes = Changes {
+            edit_reason: self
+                .truthy("public_edit_reason")
+                .then(|| reason.to_string()),
+            topic: TopicFields {
+                category_id: Some(category),
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        Ok(
+            match self.revise(conn, self.guardian, first, changes).await? {
+                Ok(()) => self.success(),
+                Err(_) => self.fail("revision_failed"),
+            },
+        )
+    }
+
+    /// `can_edit_topic?`
+    async fn edits_topic(&self, conn: &mut PgConnection, seen: &Seen) -> Result<bool, AppError> {
+        let s = self.ctx.settings;
+        let anywhere = self.guardian.can_create_post_anywhere(conn, s).await?;
+        Ok(self
+            .guardian
+            .can_edit_topic(s, &seen.topic, seen.sees, anywhere)?)
+    }
+
+    /// Tools::ChangeTopicTags: the bot's revision, of tags whoever allowed
+    /// it may use.
+    async fn change_topic_tags(&self, conn: &mut PgConnection) -> Result<Value, AppError> {
+        let s = self.ctx.settings;
+        let Some(seen) = self.topic(conn).await? else {
+            return Ok(self.fail("not_found"));
+        };
+        let edits = self.edits_topic(conn, &seen).await?;
+        let anywhere = self
+            .guardian
+            .can_create_post_anywhere(&mut *conn, s)
+            .await?;
+        let posts = self.guardian.can_create_post(s, &seen.topic, anywhere)?;
+        if !self.guardian.can_edit_tags(s, &seen.topic, edits, posts)? {
+            return Ok(self.fail("not_allowed"));
+        }
+        let Some(reason) = self.reason("reason") else {
+            return Ok(self.fail("no_reason"));
+        };
+        let mut tags: Vec<String> = Vec::new();
+        if !self.truthy("replace") {
+            tags = sqlx::query_scalar(
+                "SELECT tags.name FROM tags JOIN topic_tags ON topic_tags.tag_id = tags.id \
+                 WHERE topic_tags.topic_id = $1 ORDER BY topic_tags.id",
+            )
+            .bind(seen.topic.id)
+            .fetch_all(&mut *conn)
+            .await?;
+        }
+        let had = tags.clone();
+        for tag in self
+            .parameters
+            .get("tags")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+        {
+            let tag = tag.as_str().unwrap_or_default().to_string();
+            if !tags.contains(&tag) {
+                tags.push(tag);
+            }
+        }
+        let Some(first) = first_post(conn, seen.topic.id, false).await? else {
+            return Ok(self.fail("not_found"));
+        };
+        // tag_change_noop?: nothing to revise, which has no error to give.
+        if !self.truthy("replace") && tags == had {
+            return Ok(error(""));
+        }
+        let bot = self.bot_guardian(conn).await?;
+        let changes = Changes {
+            edit_reason: self
+                .truthy("public_edit_reason")
+                .then(|| reason.to_string()),
+            topic: TopicFields {
+                tags: Some(tags),
+                guardian: Some(self.guardian.clone()),
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        Ok(match self.revise(conn, &bot, first, changes).await? {
+            Ok(()) => self.success(),
+            Err(errors) => error(&errors.join(", ")),
+        })
+    }
+
+    /// `Post.find_by(id: parameters[:post_id])` with its topic, and
+    /// whether the guardian sees the post.
+    async fn post(&self, conn: &mut PgConnection) -> Result<Option<(PostCtx, Seen)>, AppError> {
+        let row: Option<(i32, i32)> =
+            sqlx::query_as("SELECT id, topic_id FROM posts WHERE id = $1 AND deleted_at IS NULL")
+                .bind(self.id("post_id"))
+                .fetch_optional(&mut *conn)
+                .await?;
+        let Some((id, topic_id)) = row else {
+            return Ok(None);
+        };
+        let Some(post) = PostCtx::load(&mut *conn, id).await? else {
+            return Ok(None);
+        };
+        let seen = self.seen(conn, self.guardian, Some(topic_id)).await?;
+        Ok(seen.map(|seen| (post, seen)))
+    }
+
+    /// Tools::EditPost
+    async fn edit_post(&self, conn: &mut PgConnection) -> Result<Value, AppError> {
+        let s = self.ctx.settings;
+        let Some((post, seen)) = self.post(conn).await? else {
+            return Ok(self.fail("not_found"));
+        };
+        if seen.topic.trashed() {
+            return Err(Unsupported("a bot editing a post of a deleted topic").into());
+        }
+        let anywhere = self
+            .guardian
+            .can_create_post_anywhere(&mut *conn, s)
+            .await?;
+        let posts = self.guardian.can_create_post(s, &seen.topic, anywhere)?;
+        if !self
+            .guardian
+            .can_edit_post(s, &seen.topic, &post, seen.sees, posts)?
+        {
+            return Ok(self.fail("not_allowed"));
+        }
+        let present = |name| Some(self.text(name)).filter(|v| !crate::ruby::is_blank(v));
+        let (raw, title) = (present("raw"), present("title"));
+        if let Some(title) = title {
+            let current: String = sqlx::query_scalar("SELECT title FROM topics WHERE id = $1")
+                .bind(seen.topic.id)
+                .fetch_one(&mut *conn)
+                .await?;
+            if title != current && !self.edits_topic(conn, &seen).await? {
+                return Ok(self.fail("title_not_allowed"));
+            }
+        }
+        if raw.is_none() && title.is_none() {
+            return Ok(self.fail("nothing_to_edit"));
+        }
+        let Some(reason) = self.reason("edit_reason") else {
+            return Ok(self.fail("no_reason"));
+        };
+        let bot = self.bot_guardian(conn).await?;
+        let changes = Changes {
+            raw: raw.map(str::to_string),
+            edit_reason: self
+                .truthy("public_edit_reason")
+                .then(|| reason.to_string()),
+            topic: TopicFields {
+                title: title.map(str::to_string),
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        Ok(match self.revise(conn, &bot, post.id, changes).await? {
+            Ok(()) => self.success(),
+            Err(_) => self.fail("revision_failed"),
+        })
+    }
+
+    /// Tools::LockPost. None when PostLocker refuses the bot, which must
+    /// be staff itself.
+    async fn lock_post(&self, conn: &mut PgConnection) -> Result<Option<Value>, AppError> {
+        let s = self.ctx.settings;
+        let Some((post, seen)) = self.post(conn).await? else {
+            return Ok(Some(self.fail("not_found")));
+        };
+        if !(self.guardian.is_staff() && self.guardian.can_see_post(s, &post, seen.sees)?) {
+            return Ok(Some(self.fail("not_allowed")));
+        }
+        if self.reason("reason").is_none() {
+            return Ok(Some(self.fail("no_reason")));
+        }
+        let bot = self.bot_guardian(conn).await?;
+        let sees = match self.seen(conn, &bot, Some(seen.topic.id)).await? {
+            Some(seen) => bot.can_see_post(s, &post, seen.sees)?,
+            None => false,
+        };
+        if !(bot.is_staff() && sees) {
+            return Ok(None);
+        }
+        let locked = self.truthy("locked");
+        crate::posts::admin::set_locked(conn, self.ctx, post.id, self.bot, locked).await?;
+        Ok(Some(self.success()))
+    }
+
+    /// Tools::DeleteTopic. PostDestroyer does nothing for a bot that may
+    /// not moderate the topic (nor for any but staff restoring one, as no
+    /// one else sees it), and Rails still answers success, so the approval
+    /// is spent on nothing. Here it is refused, and stays pending.
+    async fn delete_topic(&self, conn: &mut PgConnection) -> Result<Value, AppError> {
+        let s = self.ctx.settings;
+        let id = self.id("topic_id");
+        let Some(seen) = self.seen(conn, self.guardian, id).await? else {
+            return Ok(self.fail("not_found"));
+        };
+        let delete = self.truthy("deleted");
+        let allowed = if delete {
+            self.guardian.can_delete_topic(s, &seen.topic)?
+        } else {
+            let secure = self.guardian.secure_category_ids(&mut *conn, s).await?;
+            self.guardian
+                .can_recover_topic(&mut *conn, s, &seen.topic, &secure)
+                .await?
+        };
+        if !allowed {
+            return Ok(self.fail("not_allowed"));
+        }
+        let Some(reason) = self.reason("reason") else {
+            return Ok(self.fail("no_reason"));
+        };
+        let Some(first) = first_post(conn, seen.topic.id, true).await? else {
+            return Ok(self.fail("not_found"));
+        };
+        let bot = self.bot_guardian(conn).await?;
+        let Some(by_bot) = self.seen(conn, &bot, id).await? else {
+            return Ok(self.fail("not_found"));
+        };
+        let moderates = self.moderates(&bot, &by_bot)? || bot.can_delete_all_posts_and_topics(s)?;
+        let at_once = delete && s.get("delete_removed_posts_after")?.to_i() < 1;
+        if !moderates && !at_once {
+            return Ok(self.fail("not_allowed"));
+        }
+        if delete {
+            let prepared =
+                post_destroyer::prepare(&mut *conn, self.ctx, &bot, first, by_bot.sees).await?;
+            let request = post_destroyer::Request {
+                context: Some(reason),
+                reviewable_id: None,
+                deferred: None,
+            };
+            post_destroyer::destroy_prepared(conn, self.ctx, &bot, &prepared, &request).await?;
+        } else {
+            let trashed: bool =
+                sqlx::query_scalar("SELECT deleted_at IS NOT NULL FROM posts WHERE id = $1")
+                    .bind(first)
+                    .fetch_one(&mut *conn)
+                    .await?;
+            if !trashed {
+                return Err(
+                    Unsupported("a bot restoring a topic whose first post isn't deleted").into(),
+                );
+            }
+            post_destroyer::staff_recover_topic_in(conn, self.ctx, self.bot, first, Some(reason))
+                .await?;
+        }
+        Ok(self.success())
+    }
+
+    /// Tools::SetTopicTimer
+    async fn set_topic_timer(&self, conn: &mut PgConnection) -> Result<Value, AppError> {
+        let Some(seen) = self.topic(conn).await? else {
+            return Ok(self.fail("not_found"));
+        };
+        if !self.moderates(self.guardian, &seen)? {
+            return Ok(self.fail("not_allowed"));
+        }
+        if self.reason("reason").is_none() {
+            return Ok(self.fail("no_reason"));
+        }
+        let status_type = match self.text("timer_type") {
+            "close" => types::CLOSE,
+            "open" => types::OPEN,
+            "delete" => types::DELETE,
+            "silent_close" => types::SILENT_CLOSE,
+            "bump" => types::BUMP,
+            _ => return Ok(self.fail("invalid_timer_type")),
+        };
+        let when = match self.parameters.get("duration_hours") {
+            None | Some(Value::Null) => When::Blank,
+            Some(Value::Number(n)) => When::Hours(n.as_f64().unwrap_or_default()),
+            Some(Value::String(text)) => When::Text(text),
+            Some(_) => return Err(Unsupported("a timer's duration that isn't a number").into()),
+        };
+        let opts = SetOptions {
+            by_user: Some(self.bot),
+            ..Default::default()
+        };
+        let set =
+            set_or_create_timer(conn, self.ctx, seen.topic.id, status_type, when, &opts).await?;
+        match set {
+            SetOutcome::Nothing | SetOutcome::Saved { .. } => Ok(self.success()),
+            SetOutcome::Invalid(message) => Ok(error(&message)),
+            SetOutcome::InvalidParameters => {
+                Err(Unsupported("a bot's timer set for a time that has passed").into())
+            }
+        }
+    }
+}
+
+/// The topic's first post, deleted ones only `with_deleted`.
+async fn first_post(
+    conn: &mut PgConnection,
+    topic_id: i32,
+    with_deleted: bool,
+) -> Result<Option<i32>, sqlx::Error> {
+    sqlx::query_scalar(
+        "SELECT id FROM posts WHERE topic_id = $1 AND post_number = 1 \
+           AND ($2 OR deleted_at IS NULL)",
+    )
+    .bind(topic_id)
+    .bind(with_deleted)
+    .fetch_optional(conn)
+    .await
+}
+
+/// The name of the tool of a class, when it is ported.
+pub fn name_of(class: &str) -> Option<&'static str> {
+    let (name, _) = PORTED.iter().find(|(_, of)| *of == class)?;
+    Some(name)
+}
+
+/// The parameters a tool's description has.
+fn described(name: &str) -> &'static [&'static str] {
+    match name {
+        "close_topic" => &["topic_id", "closed"],
+        "unlist_topic" => &["topic_id", "unlisted"],
+        "change_topic_category" => &["topic_id", "category_id"],
+        "change_topic_tags" => &["topic_id", "tags"],
+        "edit_post" => &["post_id"],
+        "lock_post" => &["post_id", "locked"],
+        "delete_topic" => &["topic_id", "deleted"],
+        "set_topic_timer" => &["topic_id", "timer_type", "duration_hours"],
+        _ => &[],
     }
 }

@@ -38,6 +38,8 @@ pub struct TopicFields {
     /// The `tags` param the names came from, which TagSelection reads
     /// (tag objects resolve to the tags the editor sees, 87173b82dd7).
     pub tags_param: Option<crate::tagging::TagsParam>,
+    /// `guardian:` whose tag permissions count, when not the editor's.
+    pub guardian: Option<Guardian>,
 }
 
 impl TopicFields {
@@ -814,7 +816,8 @@ pub async fn update_topic(
     let mut tags_saved = false;
     if !errored
         && let Some(tags) = &fields.tags
-        && editor.can_tag_topics(s)?
+        && let tagger = fields.guardian.as_ref().unwrap_or(editor)
+        && tagger.can_tag_topics(s)?
     {
         let mut previous: Vec<String> = sqlx::query_scalar(
             "SELECT tags.name FROM topic_tags JOIN tags ON tags.id = topic_tags.tag_id \
@@ -832,12 +835,12 @@ pub async fn update_topic(
             };
             let tagging = match &fields.tags_param {
                 Some(param) => {
-                    crate::tagging::tag_topic(&mut *conn, s, ctx.i18n, editor, &tagged, param)
+                    crate::tagging::tag_topic(&mut *conn, s, ctx.i18n, tagger, &tagged, param)
                         .await?
                 }
                 None => {
                     crate::tagging::tag_topic_by_names(
-                        &mut *conn, s, ctx.i18n, editor, &tagged, tags, false,
+                        &mut *conn, s, ctx.i18n, tagger, &tagged, tags, false,
                     )
                     .await?
                 }

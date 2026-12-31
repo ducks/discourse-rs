@@ -4335,7 +4335,7 @@ route table has been made, so this list may be short.
     directory columns (routes/directory.rs:200), unsubscribe keys
     (email/unsubscribe.rs:108) and the keys parity ignores. One branch
     per plugin when started
-202a. `feat/ai-foundation` L: discourse-ai, ported in Rust (src/plugins/ai,
+202a. ~~`feat/ai-foundation`~~ (done) L: discourse-ai, ported in Rust (src/plugins/ai,
     PLUGINS.md 2026-12-19), first slice: its settings (vendored with the
     other bundled plugins'), the LLM admin (AiLlmsController: index,
     edit, new, create, update, deletion, destroy, test, with
@@ -4343,7 +4343,7 @@ route table has been made, so this list may be short.
     the completions layer (endpoint and dialect selection, the Fake
     endpoint). Measured: parity/writes/ai_llms. The rest of the slice is
     202a2
-202a2. `feat/ai-provider-endpoints` L: the OpenAI (Chat Completions:
+202a2. ~~`feat/ai-provider-endpoints`~~ (done) L: the OpenAI (Chat Completions:
     open_ai, azure) and Anthropic endpoints with the ChatGpt and Claude
     dialects for text prompts (trimmed to the context window), their
     thinking and reasoning params, and Endpoints::Base's request loop
@@ -4360,7 +4360,7 @@ route table has been made, so this list may be short.
     test_anthropic, test_token_counts, test_failures, default_model,
     default_model_invalid, llm_dependency) against provider stubs on the
     fixtures server (a page's `streamed` answer). The rest is 202a3
-202a3. `feat/ai-provider-endpoints-rest` M: seeded models' credit admin
+202a3. ~~`feat/ai-provider-endpoints-rest`~~ (done) M: seeded models' credit admin
     (LlmCreditAllocationSerializer and LlmFeatureCreditCostSerializer in
     LlmModelSerializer, the update's handle_credit_allocation_update and
     handle_feature_credit_costs_update, src/plugins/ai/credits.rs);
@@ -4379,7 +4379,7 @@ route table has been made, so this list may be short.
     test_open_ai_compatible, test_ollama_cohere),
     scheduled/run_problem_check_ai_llm_status, run_problem_checks_ai and
     admin_dashboard/problems_ai. The rest is 202a4
-202a4. `feat/ai-provider-endpoints-more` M: what 202a3 left of the
+202a4. ~~`feat/ai-provider-endpoints-more`~~ (done) M: what 202a3 left of the
     provider layer: OpenAI's Responses API (the OpenAiResponses dialect,
     endpoint and message processor, its reasoning mode); DNS SRV URLs
     (`srv://`, DnsSrv's election, health checks and five minute cache;
@@ -4405,7 +4405,7 @@ route table has been made, so this list may be short.
     DiscordSearchAgentValidator, ImageCaptionAgentValidator,
     ImageCaptionEnabledValidator, EmbeddingsModuleValidator,
     EmbeddingDefsValidator, EmbeddingsDependencyValidator)
-202a5. `feat/ai-aws-credentials` S: the rest of the AWS SDK's default
+202a5. ~~`feat/ai-aws-credentials`~~ (done) S: the rest of the AWS SDK's default
     credential chain (aws-sdk-core 3.269.0's CredentialProviderChain),
     which a Bedrock role's STS client and a keyless Converse model reach
     after the environment's, in the SDK's order and with its errors: web
@@ -4491,7 +4491,7 @@ route table has been made, so this list may be short.
     sign handler runs under its retry handler, so a source refreshed in
     the background between attempts signs the next one); here every
     attempt of one call is signed with the credentials it started with
-202b. `feat/ai-agents` L: the agents admin (AiAgentsController, tools,
+202b. ~~`feat/ai-agents`~~ (done) L: the agents admin (AiAgentsController, tools,
     the agent validations, with them moving a deleted model's agents to
     the site default), the AI bot's PM conversations and its tools. Split
     by dependency into 202b..202b7; this first slice: the built-in tool
@@ -4526,7 +4526,7 @@ route table has been made, so this list may be short.
     and invoking a custom tool from the bot wait on it, as 202b8, which
     goes last so nothing else waits on the choice.
     The rest is 202b2..202b8
-202b2. `feat/ai-agents-rest` M: what 202b left of the agents and tools
+202b2. ~~`feat/ai-agents-rest`~~ (done) M: what 202b left of the agents and tools
     admin: AgentExporter and AgentImporter (src/plugins/ai/agents/
     transfer.rs: conflicts, custom tools, subagents by name),
     create_user and bot user provisioning (AiAgent#ensure_user!,
@@ -4547,7 +4547,7 @@ route table has been made, so this list may be short.
     searches, is ported. Measured: parity/writes/ai_agents,
     parity/writes/ai_tools, parity/writes/ai_llms (destroy_default_*),
     parity/writes/scheduled (run_problem_check_ai_image_caption_*)
-202b2a. `feat/bot-roles` M: core bot roles (157bde306cf), which 202b3
+202b2a. ~~`feat/bot-roles`~~ (done) M: core bot roles (157bde306cf), which 202b3
     needs: BotRoles::Manager, timed admin and moderator grants, the admin
     confirmation by second factor or emailed link, expiry by the job and
     on the bot's own requests, the audit of the API keys a bot made while
@@ -4557,7 +4557,7 @@ route table has been made, so this list may be short.
     (at 9b0e0572db0); the port sends it. Measured:
     parity/writes/admin_users/bot_role_*, parity/writes/api/bot_role_*,
     tests/bot_roles.rs, tests/browser/admin-bot-roles.spec.js
-202b3. `feat/ai-external-bots` M: external bot agents:
+202b3. ~~`feat/ai-external-bots`~~ (done) M: external bot agents:
     AiBot::ExternalBotConnection (connect an existing bot, a new one
     through User::CreateBot, disconnect with its revocations),
     ExternalAiAgentSerializer with its setups and bot roles, BotFeature,
@@ -4566,7 +4566,7 @@ route table has been made, so this list may be short.
     and the index (src/plugins/ai/agents/external_bot.rs,
     src/routes/ai_external_agents.rs). External bots in conversations are
     202b5's. Measured: parity/writes/ai_agents/external_*
-202b4. `feat/ai-dialect-tools` L: the dialects' tools and the rest of
+202b4. ~~`feat/ai-dialect-tools`~~ (done) L: the dialects' tools and the rest of
     the provider layer the bot needs (from 202a4): Prompt with tool calls,
     their results and turn repair (ToolCallBatch), tool definitions and
     XmlTools, native tools and tool choice in every provider's request,
@@ -4586,7 +4586,7 @@ route table has been made, so this list may be short.
 202b5. The AI bot's PM conversations, one branch per part, each merged
     before the next starts; a custom tool called here is refused, naming
     202b8, and a built-in one, naming 202b6:
-202b5a. `feat/ai-bot-conversations` L: preparing a prompt:
+202b5a. ~~`feat/ai-bot-conversations`~~ (done) L: preparing a prompt:
     Agents::Agent#craft_prompt, BotContext, a prompt's uploads read and
     encoded for the dialects (UploadEncoder with its image resizing,
     DocumentEncoder and its text converters, the skips recorded), the
@@ -4608,7 +4608,7 @@ route table has been made, so this list may be short.
     tests/ai_documents_recorded.rs against Rails' recorded prompts and
     documents (scripts/record-ai-prompts, scripts/record-ai-documents)
 202b5b. The bot answers PMs and mentions, two branches:
-202b5b1. `feat/ai-bot-replies` L: the reply loop: Agents::Bot#reply
+202b5b1. ~~`feat/ai-bot-replies`~~ (done) L: the reply loop: Agents::Bot#reply
     (src/plugins/ai/agents/bot.rs) with its tool calls, forced tools,
     tool limits, final answers and recovery through tool discovery,
     PromptMessagesBuilder's messages from posts, HistorySnapshot,
@@ -4628,7 +4628,7 @@ route table has been made, so this list may be short.
     tests/ai_replies_recorded.rs against Rails' recorded measurements,
     histories and replies (scripts/record-ai-contexts,
     scripts/record-ai-histories, scripts/record-ai-replies)
-202b5b2. `feat/ai-bot-pm-replies` L: answering on the site:
+202b5b2. ~~`feat/ai-bot-pm-replies`~~ (done) L: answering on the site:
     AiBot::Playground, ConversationRoute, PostStreamer, ReplyLock, the
     create_ai_reply job, EntryPoint (what it adds to topics, posts, the
     current user, the site and user cards, and the bot's conversations
@@ -4648,7 +4648,7 @@ route table has been made, so this list may be short.
     conversation it is shown, where Rails writes its id. Measured:
     parity/writes/ai_bot (its cases skip the current user's keys of
     202c to 202f) and tests/browser/ai-bot.spec.js
-202b5c1. `feat/ai-conversations-api` M: the server side of the bot's
+202b5c1. ~~`feat/ai-conversations-api`~~ (done) M: the server side of the bot's
     conversations: ConversationsController (list, create, star) and the
     rest of BotController (bot-username, check-access, debug info).
     The conversations page's HTML at the list's path is 202b5c2's.
@@ -4656,7 +4656,7 @@ route table has been made, so this list may be short.
     conversation gets its title, where Rails indexes it after, so its
     entry has the placeholder title.
     Measured: parity/writes/ai_bot (conversations_*)
-202b5c2. `feat/ai-conversations-page` L: the conversations page with its
+202b5c2. ~~`feat/ai-conversations-page`~~ (done) L: the conversations page with its
     agent and model pickers, its sidebar (starred, by date), the header
     icon, the homepage option, the anonymous preview, the community
     section's link, My messages' Bot chats tab and the Invite button in a
@@ -4668,7 +4668,7 @@ route table has been made, so this list may be short.
     when that check fails); sharing from a conversation's menu, 202b5e's.
     Measured: tests/ai_conversations_page.rs and
     tests/browser/ai-bot.spec.js
-202b5c3. `feat/ai-docked-composer` L: the docked composer in a bot's
+202b5c3. ~~`feat/ai-docked-composer`~~ (done) L: the docked composer in a bot's
     conversation (AiBotDockedComposer over core's DockedComposer), in the
     footer's and the floating composer's place: drafts, uploads, edits,
     quotes, stop, the waiting row, the scroll button and the on-screen
@@ -4682,13 +4682,13 @@ route table has been made, so this list may be short.
     tests/browser/ai-bot.spec.js
 202b5d. External bots on the site and the bot over the API, four
     branches:
-202b5d1. `feat/ai-external-conversations` S: external bots in conversations: one a
+202b5d1. ~~`feat/ai-external-conversations`~~ (done) S: external bots in conversations: one a
     bot starts with people who may all use it is an AI conversation
     (external_agent_conversation_starter), and one still untitled is
     named after the bot's first reply (title_external_bot_conversation,
     src/plugins/ai/ai_bot/external_title.rs). Measured:
     parity/writes/ai_bot/external_*
-202b5d2. `feat/interactive-bots` M: core's interactive bots, which the
+202b5d2. ~~`feat/interactive-bots`~~ (done) M: core's interactive bots, which the
     port created and then never told of anything: PostAlerter's
     notifications and live alerts for them (mentions, replies and
     messages from people), their notification state, no emails, their
@@ -4700,25 +4700,25 @@ route table has been made, so this list may be short.
     on the admin's user page and the bots list's column, whose pages
     don't show bots yet. Measured: tests/external_bot.rs and
     parity/writes/interactive_bots/
-202b5d3. `feat/ai-stream-reply` M: stream_reply: a question asked over
+202b5d3. ~~`feat/ai-stream-reply`~~ (done) M: stream_reply: a question asked over
     the API in a user's name, a staged one if need be, in a new
     conversation or one of theirs with the agent's bot, and the answer
     sent as it is written (ResponseHttpStreamer). A caller who stops
     listening doesn't fail the reply, where Rails writes the socket's
     error into it. Measured: tests/ai_stream_reply.rs and
     parity/writes/ai_agents/stream_reply_refused
-202b5d4. `feat/ai-stream-reply-tools` L: the tools a caller of
+202b5d4. ~~`feat/ai-stream-reply-tools`~~ (done) L: the tools a caller of
     stream_reply runs itself, and the resume tokens its results come
     back with (StreamReplyCustomToolsSession). Measured:
     tests/ai_stream_reply_tools.rs and
     parity/writes/ai_agents/stream_reply_tools_refused
-202b5e1. `feat/ai-shared-conversations` M: SharedAiConversation and its
+202b5e1. ~~`feat/ai-shared-conversations`~~ (done) M: SharedAiConversation and its
     controller: sharing a conversation, taking it back, a member's
     shares, the public page with its assets, its onebox, and publishing
     the artifacts it shows. Secure uploads aren't ported, so the job for
     their security refuses a conversation that has some. Measured:
     parity/writes/ai_bot/share_* and tests/ai_shared_conversations.rs
-202b5e2. `feat/ai-share-dialogs` M: the share dialogs (a selection of
+202b5e2. ~~`feat/ai-share-dialogs`~~ (done) M: the share dialogs (a selection of
     posts copied, the whole conversation shared), the post's and the
     sidebar's share buttons, and the shares in a member's activity,
     with `include_raw` on a topic's posts, which copying reads. Measured:
@@ -4739,9 +4739,16 @@ route table has been made, so this list may be short.
     CloseTopic, the first tool that asks (feat/ai-tool-approvals:
     ReviewableAiToolAction, its card and its place in the queue,
     resume_ai_tool_approval; src/plugins/ai/agents/approvals.rs,
-    ai_bot/tool_approval.rs, builtin/actions.rs). Left: the rest of
-    moderation and admin (UnlistTopic, SuspendUser, ChangeSiteSetting,
-    ...), appearance changes, GitHub and the web (WebBrowser, Google,
+    ai_bot/tool_approval.rs, builtin/actions.rs), and UnlistTopic,
+    ChangeTopicCategory, ChangeTopicTags, EditPost, LockPost,
+    DeleteTopic and SetTopicTimer (feat/ai-tools-topics-posts). On
+    purpose unlike Rails: a DeleteTopic the bot's own rights don't
+    reach is refused, where Rails does nothing and answers success; and
+    a topic it restores counts again for its posters, which Rails skips.
+    Left: SetSlowMode (Topic::SetSlowMode's allowed groups and notice
+    are not ported, 136) and MovePosts (PostMover on a caller's
+    connection); the rest of moderation and admin (SuspendUser,
+    ChangeSiteSetting, ...), appearance changes, GitHub and the web (WebBrowser, Google,
     DiscourseMetaSearch), artifacts (with the AiArtifacts and artifact
     share controllers), images, SpawnAgent (SubagentRunner) and
     ToolDiscovery; an approval's DSA statement (approving is refused

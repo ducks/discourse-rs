@@ -39,6 +39,9 @@ const MAX_EDIT_REASON_LENGTH: usize = 1000;
 #[derive(Default)]
 pub struct Changes {
     pub raw: Option<String>,
+    /// Without a raw the revisor isn't handed the key at all, as
+    /// posts#update always does: not a staff edit to log or lock.
+    pub no_raw_key: bool,
     pub edit_reason: Option<String>,
     /// `force_new_version:` a new version even within the grace period.
     pub force_new_version: bool,
@@ -292,7 +295,8 @@ pub async fn revise_with(
 
     // posts#update always hands over the raw key (nil without one); the
     // wiki and post type endpoints hand over their field alone.
-    let has_raw = raw.is_some() || (changes.wiki.is_none() && changes.post_type.is_none());
+    let has_raw = raw.is_some()
+        || !(changes.no_raw_key || changes.wiki.is_some() || changes.post_type.is_some());
     let new_wiki = changes.wiki.unwrap_or(post.wiki);
     let new_post_type = changes.post_type.unwrap_or(post.post_type);
     let post_changed = raw.as_ref().is_some_and(|r| *r != post.raw)
