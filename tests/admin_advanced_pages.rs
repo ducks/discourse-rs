@@ -582,7 +582,12 @@ async fn the_email_pages() {
         .await;
     assert_eq!(status, StatusCode::MOVED_PERMANENTLY);
     // The email preview: a summary a week back, for the viewer, its html
-    // shown sandboxed, with its subject and the message types.
+    // shown sandboxed, with its subject and the message types. The seed's
+    // topics are as old as the seed, so they move into that week.
+    sqlx::query("UPDATE topics SET created_at = now() - interval '2 days'")
+        .execute(&db.pool)
+        .await
+        .unwrap();
     let (status, html) = admin.page("/admin/email/preview").await;
     assert_eq!(status, StatusCode::OK, "{html}");
     assert!(html.contains(&tabs("/admin/email/preview")));
