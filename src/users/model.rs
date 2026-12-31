@@ -430,6 +430,17 @@ pub struct SideLoads {
     topic_ids: Vec<i32>,
 }
 
+/// What `UserAction.stream` is asked for.
+pub struct ActionQuery<'a> {
+    /// All of them when empty.
+    pub action_types: &'a [i32],
+    pub offset: i64,
+    pub limit: i64,
+    pub acting_username: Option<&'a str>,
+    /// Not `ignore_private_messages`: those the viewer may read.
+    pub private_messages: bool,
+}
+
 pub struct Users<'a> {
     pub conn: &'a mut PgConnection,
     pub settings: &'a SiteSettings,
@@ -1879,7 +1890,7 @@ impl Users<'_> {
         s.insert("can_see_summary_stats".into(), json!(true));
         s.insert(
             "can_see_user_actions".into(),
-            json!(!self.settings.get("hide_user_activity_tab")?.truthy()),
+            json!(self.can_see_actions(user, &[])?),
         );
         s.insert("topic_ids".into(), json!(own_ids));
         s.insert("replies".into(), Value::Array(replies_json));
@@ -2013,15 +2024,21 @@ impl Users<'_> {
         Ok(out)
     }
 
-    /// `UserAction.stream` + UserActionSerializer.
-    pub async fn actions(
+    /// `guardian.can_see_user_actions?(user, action_types)`
+    pub fn can_see_actions(&self, user: &User, action_types: &[i32]) -> Result<bool, SettingError> {
+        if self.guardian.is_me(user.id) || self.guardian.is_admin() {
+            return Ok(true);
+        }
+        Ok(!self.settings.get("hide_user_activity_tab")?.truthy()
+            && !action_types.iter().any(|t| PRIVATE_TYPES.contains(t)))
+    }
+
+    /// `UserAction.stream`
+    pub(crate) async fn stream(
         &mut self,
         user: &User,
-        action_types: &[i32],
-        offset: i64,
-        limit: i64,
-        acting_username: Option<&str>,
-    ) -> Result<Vec<Value>, UsersError> {
+        q: &ActionQuery<'_>,
+    ) -> Result<Vec<ActionRow>, UsersError> {
         let mut sql = String::from(
             "SELECT a.id, t.title, t.slug, a.action_type, a.created_at, t.id AS topic_id, \
                     t.closed AS topic_closed, t.archived AS topic_archived, \
@@ -2045,11 +2062,37 @@ impl Users<'_> {
              LEFT JOIN post_custom_fields pc ON pc.post_id = a.target_post_id AND pc.name = 'action_code_who' \
              LEFT JOIN post_custom_fields pc2 ON pc2.post_id = a.target_post_id AND pc2.name = 'action_code_path' \
              WHERE (t.deleted_at IS NULL) \
-             AND (p.deleted_at IS NULL AND p2.deleted_at IS NULL) \
-             AND (NOT COALESCE(p.hidden, p2.hidden, false)) \
-             AND (COALESCE(p.post_type, p2.post_type) IN (1, 2, 3)) \
-             AND (t.visible) AND (t.archetype <> 'private_message') \
+             AND (COALESCE(p.post_type, p2.post_type) = ANY($6)) \
              AND (a.user_id = $1)",
+        );
+        let guardian = self.guardian;
+        let viewer = guardian.user_id();
+        if !guardian.can_delete_all_posts_and_topics(self.settings)? {
+            sql.push_str(
+                " AND (p.deleted_at IS NULL AND p2.deleted_at IS NULL) \
+                 AND (NOT COALESCE(p.hidden, p2.hidden, false) \
+                      OR CASE WHEN p.id IS NULL THEN p2.user_id ELSE p.user_id END = $7)",
+            );
+        }
+        if !guardian.is_staff() && !guardian.is_me(user.id) {
+            sql.push_str(" AND (t.visible)");
+        }
+        // filter_private_messages
+        if !q.private_messages || !(guardian.is_admin() || guardian.is_me(user.id)) {
+            sql.push_str(" AND (t.archetype <> 'private_message')");
+        } else if !guardian.is_admin() {
+            sql.push_str(
+                " AND (t.archetype <> 'private_message' \
+                 OR EXISTS (SELECT 1 FROM topic_allowed_users tu WHERE tu.topic_id = t.id AND tu.user_id = $7) \
+                 OR EXISTS (SELECT 1 FROM topic_allowed_groups tg WHERE tg.topic_id = t.id AND tg.group_id IN \
+                      (SELECT group_id FROM group_users gu WHERE gu.user_id = $7)))",
+            );
+        }
+        // filter_ignored_users
+        sql.push_str(
+            " AND NOT EXISTS (SELECT 1 FROM ignored_users ig \
+             INNER JOIN users iu ON iu.id = ig.ignored_user_id \
+             WHERE ig.user_id = $7 AND ig.ignored_user_id = a.acting_user_id AND ig.ignored_user_id <> $7)",
         );
         // filter_categories: admins see every category, others their
         // secure ones besides the open.
@@ -2067,10 +2110,10 @@ impl Users<'_> {
                  OR c.id = ANY(ARRAY[{secure}]::int[]))"
             ));
         }
-        if !action_types.is_empty() {
+        if !q.action_types.is_empty() {
             sql.push_str(" AND (a.action_type = ANY($4))");
         }
-        if acting_username.is_some() {
+        if q.acting_username.is_some() {
             sql.push_str(" AND (u.username_lower = $5)");
         }
         if !self.settings.get("enable_mentions")?.truthy() {
@@ -2090,14 +2133,25 @@ impl Users<'_> {
             sql.push_str(crate::plugins::reactions::STREAM_WHERE);
         }
         sql.push_str(" ORDER BY a.created_at DESC OFFSET $2 LIMIT $3");
-        let rows: Vec<ActionRow> = sqlx::query_as(&sql)
+        Ok(sqlx::query_as(&sql)
             .bind(user.id)
-            .bind(offset)
-            .bind(limit)
-            .bind(action_types)
-            .bind(acting_username.map(|u| u.to_lowercase()))
+            .bind(q.offset)
+            .bind(q.limit)
+            .bind(q.action_types)
+            .bind(q.acting_username.map(|u| u.to_lowercase()))
+            .bind(guardian.visible_post_types(self.settings)?)
+            .bind(viewer.unwrap_or(-2))
             .fetch_all(&mut *self.conn)
-            .await?;
+            .await?)
+    }
+
+    /// `UserAction.stream` + UserActionSerializer.
+    pub async fn actions(
+        &mut self,
+        user: &User,
+        q: &ActionQuery<'_>,
+    ) -> Result<Vec<Value>, UsersError> {
+        let rows = self.stream(user, q).await?;
         let enable_names = self.settings.get("enable_names")?.truthy();
         let mut out = Vec::new();
         let plugins = crate::excerpt::Plugins::from_settings(self.settings)?;
@@ -2261,29 +2315,29 @@ struct TopCategory {
 }
 
 #[derive(Debug, sqlx::FromRow)]
-struct ActionRow {
-    action_type: i32,
-    created_at: NaiveDateTime,
-    title: Option<String>,
+pub(crate) struct ActionRow {
+    pub action_type: i32,
+    pub created_at: NaiveDateTime,
+    pub title: Option<String>,
     slug: Option<String>,
-    topic_id: i32,
+    pub topic_id: i32,
     topic_closed: bool,
     topic_archived: bool,
     target_user_id: i32,
     target_name: Option<String>,
-    target_username: String,
-    post_number: i32,
-    post_id: Option<i32>,
+    pub target_username: String,
+    pub post_number: i32,
+    pub post_id: Option<i32>,
     reply_to_post_number: Option<i32>,
-    username: String,
+    pub username: String,
     name: Option<String>,
     user_id: i32,
     uploaded_avatar_id: Option<i32>,
     acting_user_id: i32,
     acting_name: Option<String>,
-    acting_username: String,
+    pub acting_username: String,
     acting_uploaded_avatar_id: Option<i32>,
-    cooked: Option<String>,
+    pub cooked: Option<String>,
     deleted: bool,
     hidden: Option<bool>,
     post_type: Option<i32>,
@@ -2291,7 +2345,7 @@ struct ActionRow {
     action_code_who: Option<String>,
     action_code_path: Option<String>,
     edit_reason: Option<String>,
-    category_id: Option<i32>,
+    pub category_id: Option<i32>,
 }
 
 /// `UserSerializer#website_name`: the host without `www.` plus the path.
