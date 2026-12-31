@@ -732,8 +732,13 @@ test("a conversation is shared from its menu, and taken back", async ({ page, co
   await expect(link).toBeFocused();
   await link.click({ button: "right" });
   await expect(share).toBeVisible();
+  await page.locator(".ai-share-config").evaluateAll((els) => els.forEach((el) => (el.dataset.stale = "")));
   await link.click();
   await expect(share).toHaveCount(0);
+  // The click also loads the page again, with its own share config: what
+  // follows changes that one.
+  await expect(page.locator(".ai-share-config[data-stale]")).toHaveCount(0);
+  await expect(page.locator(".ai-share-config")).not.toHaveCount(0);
 
   // A member who may only copy has no Share there.
   const may = (value) =>
