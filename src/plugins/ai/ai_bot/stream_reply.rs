@@ -17,7 +17,7 @@ use super::stream_reply_tools::{self, ProtocolError, Resume};
 use super::{BYPASS_AI_REPLY_CUSTOM_FIELD, TOPIC_AI_AGENT_ID_FIELD, TOPIC_AI_LLM_MODEL_ID_FIELD};
 use crate::guardian::Guardian;
 use crate::plugins::ai::agents::ai_agent::AiAgent;
-use crate::plugins::ai::agents::builtin::Builtin;
+use crate::plugins::ai::agents::builtin::actions::Acting;
 use crate::plugins::ai::agents::runtime::Agent;
 use crate::plugins::ai::completions::Cx;
 use crate::plugins::ai::completions::context_preparation::ContextError;
@@ -256,6 +256,10 @@ async fn stream(
         custom_instructions: Some(question.custom_instructions.clone()),
         // One removed from the message is not added again.
         add_user_to_pm: question.topic_id.is_none(),
+        attributed_user: None,
+        additional_messages: Vec::new(),
+        append: false,
+        auto_title: true,
         partials: Some(partials),
     };
     let playground = Playground {
@@ -264,7 +268,7 @@ async fn stream(
         agent: &agent,
         model: &question.model,
         speaker: &speaker,
-        tools: &Builtin,
+        tools: &Acting { state },
     };
     let reply = async move {
         // The options, and the sender with them, go when it is done.

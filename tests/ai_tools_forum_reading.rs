@@ -88,6 +88,7 @@ impl<'a> Call<'a> {
             parameters: self.parameters.as_object().unwrap().clone(),
             provider_data: Map::new(),
             options: self.options,
+            bot_user_id: -1,
             tokenizer: Tokenizer::OpenAi,
             max_prompt_tokens: 32_000,
         };

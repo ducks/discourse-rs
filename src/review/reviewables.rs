@@ -12,16 +12,21 @@ use crate::site_settings::SiteSettings;
 use crate::{AppError, Unsupported};
 
 /// `Reviewable.types`, each class with its `sti_name` (the type column's
-/// value): the core types, then the one chat registers on the reference
-/// (`register_reviewable_type`), stored under Chat::ReviewableExtension's
-/// `ReviewableChatMessage`.
-const TYPES: [(&str, &str); 5] = [
+/// value): the core types, then those plugins register
+/// (`register_reviewable_type`): chat's, stored under
+/// Chat::ReviewableExtension's `ReviewableChatMessage`, and discourse-ai's
+/// tool actions (its flagged posts and chat messages are not ported).
+const TYPES: [(&str, &str); 6] = [
     ("ReviewableFlaggedPost", "ReviewableFlaggedPost"),
     ("ReviewableQueuedPost", "ReviewableQueuedPost"),
     ("ReviewableUser", "ReviewableUser"),
     ("ReviewablePost", "ReviewablePost"),
     ("Chat::ReviewableMessage", CHAT_MESSAGE),
+    (AI_TOOL_ACTION, AI_TOOL_ACTION),
 ];
+
+/// discourse-ai's, a tool its bot waits to be allowed to use.
+pub const AI_TOOL_ACTION: &str = "ReviewableAiToolAction";
 
 /// `Chat::ReviewableMessage.sti_name`
 pub const CHAT_MESSAGE: &str = "ReviewableChatMessage";
@@ -30,9 +35,14 @@ pub const CHAT_MESSAGE: &str = "ReviewableChatMessage";
 /// register): (class name, sti_name).
 pub fn types(s: &SiteSettings) -> Result<Vec<(&'static str, &'static str)>, AppError> {
     let chat = s.get("chat_enabled")?.truthy();
+    let ai = crate::plugins::ai::enabled(s)?;
     Ok(TYPES
         .into_iter()
-        .filter(|(_, sti)| chat || *sti != CHAT_MESSAGE)
+        .filter(|(_, sti)| match *sti {
+            CHAT_MESSAGE => chat,
+            AI_TOOL_ACTION => ai,
+            _ => true,
+        })
         .collect())
 }
 
@@ -51,7 +61,7 @@ pub fn sti_names_sql(s: &SiteSettings) -> Result<String, AppError> {
 pub fn approval_style(sti_name: &str) -> bool {
     matches!(
         sti_name,
-        "ReviewableQueuedPost" | "ReviewableUser" | "ReviewablePost"
+        "ReviewableQueuedPost" | "ReviewableUser" | "ReviewablePost" | AI_TOOL_ACTION
     )
 }
 
@@ -82,10 +92,10 @@ pub async fn consistent_answers_for(
 
 /// `Reviewable.source_for(type)`: the registering plugin, else core.
 pub fn source_for(sti_name: &str) -> &'static str {
-    if sti_name == CHAT_MESSAGE {
-        "chat"
-    } else {
-        "core"
+    match sti_name {
+        CHAT_MESSAGE => "chat",
+        AI_TOOL_ACTION => "discourse-ai",
+        _ => "core",
     }
 }
 
@@ -229,6 +239,12 @@ pub async fn viewable_by(
            WHERE reviewables.target_type = 'Post' AND reviewable_target.id = reviewables.target_id \
              AND NOT EXISTS (SELECT posts.id FROM posts WHERE {posts} AND posts.id = reviewable_target.id))"
     ));
+    if crate::plugins::ai::enabled(s)? {
+        let whispers = guardian.can_see_whispers(s)?;
+        clauses.push(crate::plugins::ai::ai_bot::tool_approval::viewable_clause(
+            &posts, whispers,
+        ));
+    }
     Ok(Some(Viewable {
         joins: VIEWABLE_JOINS,
         clause: clauses.join(" AND "),
@@ -989,6 +1005,66 @@ async fn create_flagged_post(
     )
     .await?;
     Ok(id)
+}
+
+/// An AiToolAction to be approved.
+pub struct NewToolAction {
+    pub action_id: i64,
+    pub created_by_id: i32,
+    pub topic_id: Option<i32>,
+    pub category_id: Option<i32>,
+    pub payload: serde_json::Value,
+}
+
+/// `ReviewableAiToolAction.needs_review!` of an action just made, as
+/// `create_flagged_post`. `needs_review!` calls it potential spam unless told
+/// otherwise, and the bot does not.
+pub async fn create_tool_action(
+    conn: &mut PgConnection,
+    p: &crate::web_hooks::Payloads<'_>,
+    r: &NewToolAction,
+) -> Result<InReview, AppError> {
+    let id: i64 = sqlx::query_scalar(
+        "INSERT INTO reviewables (type, type_source, status, created_by_id, reviewable_by_moderator, \
+                                  category_id, topic_id, score, potential_spam, target_id, target_type, \
+                                  payload, version, force_review, potentially_illegal, created_at, updated_at) \
+         VALUES ($1, 'discourse-ai', $2, $3, TRUE, $4, $5, 0, TRUE, $6, 'AiToolAction', $7, 0, FALSE, FALSE, \
+                 clock_timestamp(), clock_timestamp()) \
+         RETURNING id",
+    )
+    .bind(AI_TOOL_ACTION)
+    .bind(PENDING)
+    .bind(r.created_by_id)
+    .bind(r.category_id)
+    .bind(r.topic_id)
+    .bind(r.action_id as i32)
+    .bind(&r.payload)
+    .fetch_one(&mut *conn)
+    .await?;
+    sqlx::query(
+        "INSERT INTO reviewable_histories (reviewable_id, reviewable_history_type, status, created_by_id, \
+                                           edited, created_at, updated_at) \
+         VALUES ($1, $2, $3, $4, NULL, clock_timestamp(), clock_timestamp())",
+    )
+    .bind(id)
+    .bind(HISTORY_CREATED)
+    .bind(PENDING)
+    .bind(r.created_by_id)
+    .execute(&mut *conn)
+    .await?;
+    crate::web_hooks::enqueue_reviewable_hooks(&mut *conn, p, "reviewable_created", id).await?;
+    crate::jobs::enqueue(
+        &mut *conn,
+        "notify_reviewable",
+        json!({ "reviewable_id": id }),
+    )
+    .await?;
+    Ok(InReview {
+        id,
+        loaded_score: 0.0,
+        topic_id: r.topic_id,
+        reopened: false,
+    })
 }
 
 /// A flag's score: its type, when it was made, and whether staff took

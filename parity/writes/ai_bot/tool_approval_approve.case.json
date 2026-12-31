@@ -1,0 +1,40 @@
+{
+  "user": "admin",
+  "settings": {
+    "discourse_ai_enabled": true,
+    "ai_bot_enabled": true,
+    "ai_bot_allowed_groups": "4|10",
+    "ai_default_llm_model": "301",
+    "ai_bot_enabled_llms": "301|302"
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9201, 'general_bot', 'general_bot', 'General', 4, false, false, true, true, true, now(), now()), (-9202, 'Helper_bot', 'helper_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9203, 'model_bot', 'model_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9204, 'closed_bot', 'closed_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9205, 'outside_bot', 'outside_bot', NULL, 1, false, false, true, true, true, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) SELECT id, now() FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_options (user_id, timezone) SELECT id, NULL FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_profiles (user_id) SELECT id FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_emails (user_id, email, \"primary\", created_at, updated_at) SELECT id, username_lower || '@example.invalid', TRUE, now(), now() FROM users WHERE id BETWEEN -9205 AND -9201",
+    "UPDATE ai_agents SET enabled = FALSE",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, user_id, created_at, updated_at) VALUES (301, 'Fake', 'fake', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', FALSE, NULL, now(), now()), (302, 'Another fake', 'fake-2', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', TRUE, NULL, now(), now()), (303, 'Old', 'fake-3', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', FALSE, -9203, now(), now())",
+    "UPDATE ai_agents SET user_id = -9201, enabled = TRUE, allow_personal_messages = TRUE, allow_topic_mentions = TRUE, allowed_group_ids = '{10}', tools = '[]' WHERE id = -1",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, allow_topic_mentions, allow_chat_direct_messages, allow_chat_channel_mentions, external_bot, user_id, default_llm_id, force_default_llm) VALUES (401, 'Helper', 'Helps', 'You help.', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, FALSE, -9202, 302, TRUE), (402, 'Closed', 'For staff', 'You help.', '{3}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, FALSE, -9204, 301, FALSE), (403, 'Outside', 'Answers itself', '', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, TRUE, -9205, NULL, FALSE)",
+    "INSERT INTO topics (id, title, fancy_title, slug, user_id, last_post_user_id, category_id, archetype, bumped_at, created_at, updated_at, last_posted_at, highest_post_number, highest_staff_post_number, posts_count) VALUES (9701, 'Close it for me', 'Close it for me', 'close-it-for-me', 2, -9202, 4, 'regular', '2026-10-02 10:00:00', '2026-10-02 10:00:00', '2026-10-02 10:00:00', '2026-10-02 10:00:00', 2, 2, 2)",
+    "INSERT INTO posts (id, topic_id, user_id, post_number, sort_order, raw, cooked, created_at, updated_at, last_version_at) VALUES (9701, 9701, 2, 1, 1, 'Close it, please', '<p>Close it, please</p>', '2026-10-02 10:00:00', '2026-10-02 10:00:00', '2026-10-02 10:00:00'), (9702, 9701, -9202, 2, 2, '<div data-ai-tool-approval-reviewable-id=''9701''></div>', '<div data-ai-tool-approval-reviewable-id=\"9701\"></div>', '2026-10-02 10:00:00', '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "INSERT INTO ai_tool_actions (id, tool_name, tool_parameters, tool_options, ai_agent_id, bot_user_id, post_id, created_at, updated_at) VALUES (9801, 'close_topic', '{\"topic_id\": 35, \"closed\": true, \"reason\": \"It is over\", \"public_reason\": true}', '{}', 401, -9202, 9701, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "INSERT INTO reviewables (id, type, type_source, status, created_by_id, reviewable_by_moderator, category_id, topic_id, score, potential_spam, target_id, target_type, payload, version, latest_score, force_review, potentially_illegal, created_at, updated_at) VALUES (9701, 'ReviewableAiToolAction', 'discourse-ai', 0, -9202, TRUE, 4, 9701, 3, FALSE, 9801, 'AiToolAction', '{\"agent_name\":\"Helper\",\"reason\":\"It is over\",\"llm_model_id\":302,\"chat_message_id\":null,\"context_post_ids\":null,\"visibility_user_id\":2,\"whisper\":false}', 0, '2026-10-02 10:00:00', TRUE, FALSE, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "INSERT INTO reviewable_scores (id, reviewable_id, user_id, reviewable_score_type, status, score, take_action_bonus, user_accuracy_bonus, created_at, updated_at) VALUES (9701, 9701, -1, 9, 0, 3, 0, 0, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "INSERT INTO reviewable_histories (id, reviewable_id, reviewable_history_type, status, created_by_id, created_at, updated_at) VALUES (9701, 9701, 0, 0, -9202, '2026-10-02 10:00:00', '2026-10-02 10:00:00')"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/review/9701/perform/approve.json",
+      "params": {
+        "version": 0
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/review/9701.json"
+    }
+  ]
+}

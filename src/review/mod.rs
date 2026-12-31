@@ -73,6 +73,8 @@ pub enum Outcome {
     /// `Reviewable::InvalidAction` or not being able to see the queue:
     /// `Discourse::InvalidAccess`.
     Forbidden,
+    /// `Discourse::InvalidAccess` with a message of its own.
+    Refused(String),
     /// `Reviewable::UpdateConflict`
     Conflict,
     /// `Discourse::NotFound` with a message: a handled account review
@@ -96,6 +98,8 @@ pub struct ExtraArgs<'a> {
     pub mailer: &'a crate::email::Mailer,
     /// ReviewableFlaggedPost's `post_version`, sent with agree_and_edit.
     pub post_version: Option<String>,
+    /// ReviewableAiToolAction's `post_id`: the post its card is in.
+    pub post_id: Option<i64>,
 }
 
 /// `ReviewableActionBuilder.penalty_args`: the penalty dialog's fields,
@@ -395,6 +399,18 @@ pub async fn perform(
             reviewable.id,
             action_id,
             version,
+        )
+        .await;
+    }
+    if reviewable.kind == reviewables::AI_TOOL_ACTION {
+        return crate::plugins::ai::ai_bot::tool_approval::perform(
+            conn,
+            ctx,
+            guardian,
+            reviewable.id,
+            action_id,
+            version,
+            extra.post_id,
         )
         .await;
     }

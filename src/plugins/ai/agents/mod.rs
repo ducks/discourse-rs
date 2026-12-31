@@ -4,6 +4,7 @@
 
 pub mod ai_agent;
 pub mod ai_tool;
+pub mod approvals;
 pub mod bot;
 pub mod bot_context;
 pub mod builtin;

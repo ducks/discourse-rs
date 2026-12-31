@@ -25,6 +25,7 @@ use crate::plugins::ai::agents::runtime::Agent;
 use crate::plugins::ai::completions::cancel_manager::CancelManager;
 use crate::plugins::ai::completions::context_preparation::ContextError;
 use crate::plugins::ai::completions::history_snapshot::{Entry, HistorySnapshot, Source, at, put};
+use crate::plugins::ai::completions::prompt::Message;
 use crate::plugins::ai::completions::prompt_messages_builder::{
     MAX_CONTEXT_MESSAGES, PostOptions, messages_from_post,
 };
@@ -111,9 +112,17 @@ pub struct ReplyOptions<'a> {
     pub authorization_user_id: Option<i32>,
     /// `visibility_user:`, whom the conversation is read as.
     pub visibility_user: &'a SessionUser,
+    /// Whom the agent answers, when not who the conversation is read as.
+    pub attributed_user: Option<&'a SessionUser>,
     pub custom_instructions: Option<String>,
+    /// Turns after the conversation's.
+    pub additional_messages: Vec<Message>,
+    /// `append_to_existing_reply:`, what is written goes after what the
+    /// existing post says.
+    pub append: bool,
     /// Whether the speaker joins the message when not in it.
     pub add_user_to_pm: bool,
+    pub auto_title: bool,
     /// The block: the answer's text as it comes, without the thinking.
     pub partials: Option<UnboundedSender<String>>,
 }
@@ -604,11 +613,20 @@ impl Playground<'_> {
             source: &source,
             options,
             original: existing.as_ref().map(|p| p.raw.clone()),
+            earlier: Vec::new(),
             reply_post: None,
             written: Shared::default(),
             streams: false,
             told_last: false,
         };
+        let mut whisper = source.post_type == post_types::WHISPER;
+        if let Some(post) = &existing {
+            whisper = sqlx::query_scalar("SELECT post_type = $2 FROM posts WHERE id = $1")
+                .bind(post.id)
+                .bind(post_types::WHISPER)
+                .fetch_one(&mut *conn)
+                .await?;
+        }
         let messages = match messages {
             Ok(messages) => messages,
             Err(error) => {
@@ -619,19 +637,38 @@ impl Playground<'_> {
             }
         };
         let mut context = BotContext::for_post(&mut conn, source.id).await?;
-        context.user = Some(options.visibility_user.clone());
+        let attributed = options.attributed_user.unwrap_or(options.visibility_user);
+        context.user = Some(attributed.clone());
         context.guardian = Some(guardian);
         context.messages = messages;
+        context
+            .messages
+            .extend(options.additional_messages.iter().cloned());
         context.allow_tool_discovery = true;
         context.user_turn_count = Some(snapshot.user_turn_count(&mut conn).await?);
-        context.protected_message_count = Some(1);
+        context.protected_message_count = Some(options.additional_messages.len() + 1);
         context.skip_show_thinking = Some(!self.agent.row.show_thinking);
+        context.whisper_reply = whisper;
         context
             .custom_instructions
             .clone_from(&options.custom_instructions);
 
         if source.private_message && options.add_user_to_pm {
             add_to_private_message(&mut conn, source.topic_id, reply_user.id).await?;
+        }
+        if let Some(post) = existing.as_ref().filter(|_| options.append) {
+            lock(&run.written).reply = format!("{}\n\n", post.raw);
+            let prompt: Option<Option<Value>> = sqlx::query_scalar(
+                "SELECT custom_prompt::jsonb FROM post_custom_prompts WHERE post_id = $1",
+            )
+            .bind(post.id)
+            .fetch_optional(&mut *conn)
+            .await?;
+            run.earlier = prompt
+                .flatten()
+                .and_then(|p| serde_json::from_value(p).ok())
+                .filter(|entries: &Vec<Entry>| !entries.is_empty())
+                .unwrap_or_else(|| vec![vec![json!(post.raw), json!(reply_user.username)]]);
         }
         drop(conn);
 
@@ -644,6 +681,7 @@ impl Playground<'_> {
         let replied = replied?;
         settled?;
         if let Some(id) = replied
+            && options.auto_title
             && source.private_message
             && source.post_number == 1
             && !context.cancel.cancelled()
@@ -693,6 +731,8 @@ struct Run<'r> {
     options: &'r ReplyOptions<'r>,
     /// What the post said, when it is one written again.
     original: Option<String>,
+    /// The turns kept with the post that is written on.
+    earlier: Vec<Entry>,
     reply_post: Option<ReplyPost>,
     written: Shared,
     streams: bool,
@@ -722,7 +762,8 @@ impl Run<'_> {
             };
             self.reply_post = Some(post.clone());
             playground.save_custom_fields(post.id, &fields).await?;
-            publish_update(state, &post, payload(json!({ "raw": "" }))).await?;
+            let said = lock(&self.written).reply.clone();
+            publish_update(state, &post, payload(json!({ "raw": said }))).await?;
             let key = cancel_key(post.id);
             let mut conn = state.pool.acquire().await?;
             cached_setex(&mut conn, &key, MAX_STREAM_DELAY_SECONDS, "1").await?;
@@ -758,6 +799,7 @@ impl Run<'_> {
             agent: playground.agent,
             model: playground.model,
             username: Some(&playground.speaker.username),
+            user_id: playground.speaker.id,
             tools: playground.tools,
         };
         let replied = bot
@@ -835,8 +877,10 @@ impl Run<'_> {
             }
         };
         let thought = entries.iter().any(|entry| !blank(at(entry, 4)));
-        if thought || entries.len() > 1 {
-            save_custom_prompt(&playground.state.pool, id, &entries).await?;
+        if thought || entries.len() > 1 || !self.earlier.is_empty() {
+            let mut kept = std::mem::take(&mut self.earlier);
+            kept.extend(entries);
+            save_custom_prompt(&playground.state.pool, id, &kept).await?;
         } else {
             sqlx::query("DELETE FROM post_custom_prompts WHERE post_id = $1")
                 .bind(id)
@@ -890,7 +934,8 @@ impl Run<'_> {
             && !entries.is_empty()
         {
             let raw = playground.reload(post.id).await?.raw;
-            let kept = with_failure(entries, &raw, &playground.speaker.username);
+            let mut kept = std::mem::take(&mut self.earlier);
+            kept.extend(with_failure(entries, &raw, &playground.speaker.username));
             save_custom_prompt(&playground.state.pool, post.id, &kept).await?;
         }
         if error.downcast_ref::<ContextError>().is_some() {

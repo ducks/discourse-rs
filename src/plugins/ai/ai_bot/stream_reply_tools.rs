@@ -16,7 +16,7 @@ use crate::guardian::Guardian;
 use crate::owned_schema::{cached_get, cached_setex, cached_swap};
 use crate::plugins::ai::agents::bot::{DEFAULT_MAX_TURN_TOKENS, raw_context};
 use crate::plugins::ai::agents::bot_context::BotContext;
-use crate::plugins::ai::agents::builtin::Builtin;
+use crate::plugins::ai::agents::builtin::actions::Acting;
 use crate::plugins::ai::agents::runtime::Agent;
 use crate::plugins::ai::completions::capacity::Measure;
 use crate::plugins::ai::completions::context_preparation::{
@@ -1086,7 +1086,7 @@ impl<'a> Session<'a> {
             agent: &self.agent,
             model: &self.model,
             speaker: &self.speaker,
-            tools: &Builtin,
+            tools: &Acting { state },
         }
         .custom_fields(Some(self.authorization_user_id));
         let author = Guardian::for_user(&mut *state.pool.acquire().await?, &self.speaker).await?;

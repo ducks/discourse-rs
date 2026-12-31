@@ -28,6 +28,7 @@ mod ai_replies_recorded;
 mod ai_shared_conversations;
 mod ai_stream_reply;
 mod ai_stream_reply_tools;
+mod ai_tool_approvals;
 mod ai_tools_forum_reading;
 mod ai_uploads;
 mod anonymous_cache;

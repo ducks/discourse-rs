@@ -95,6 +95,11 @@ pub(crate) fn invalid_access_with(state: &AppState, message_key: &str) -> Respon
         .i18n
         .t(message_key)
         .unwrap_or("You are not permitted to view the requested resource.");
+    invalid_access_saying(text)
+}
+
+/// The same, its message already filled in.
+pub(crate) fn invalid_access_saying(text: &str) -> Response {
     (
         StatusCode::FORBIDDEN,
         [(header::CACHE_CONTROL, "no-cache, no-store")],

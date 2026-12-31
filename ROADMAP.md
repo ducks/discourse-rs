@@ -2517,7 +2517,8 @@ have handlers now.
     the reviewable events), the single reviewable page (review.show,
     ReviewablesController#show: GET /review/:id is the permalink route),
     the /reviewable_action publish (Reviewable#notify_users), the page's
-    warning of unknown reviewable types (meta has the list). Plugin
+    warning of unknown reviewable types (meta has the list). (Since:
+    GET /review/:id.json answers as #show; its page is 194f's.) Plugin
     reviewables are 148a's and 148b's
 148a. ~~`feat/plugin-reviewables`~~ (done) M: plugin reviewables in the
     queue, chat's first. Chat::ReviewableMessage is stored as Rails stores
@@ -4734,12 +4735,19 @@ route table has been made, so this list may be short.
     (feat/ai-tools-topics-groups: the MCP tools' own operations in
     src/mcp/operations, for 202f's server too), and GetUser,
     GetUserSummary, ListUserPosts, ListUserActions, ListDirectoryItems
-    and ListUsers (feat/ai-tools-users). Left: moderation and admin
-    (CloseTopic, SuspendUser, ChangeSiteSetting, ...), appearance changes, GitHub and
-    the web (WebBrowser, Google, DiscourseMetaSearch), artifacts (with
-    the AiArtifacts and artifact share controllers), images, SpawnAgent
-    (SubagentRunner) and ToolDiscovery, tool approvals
-    (ReviewableAiToolAction, resume_ai_tool_approval, chat approvals)
+    and ListUsers (feat/ai-tools-users), and tool approvals with
+    CloseTopic, the first tool that asks (feat/ai-tool-approvals:
+    ReviewableAiToolAction, its card and its place in the queue,
+    resume_ai_tool_approval; src/plugins/ai/agents/approvals.rs,
+    ai_bot/tool_approval.rs, builtin/actions.rs). Left: the rest of
+    moderation and admin (UnlistTopic, SuspendUser, ChangeSiteSetting,
+    ...), appearance changes, GitHub and the web (WebBrowser, Google,
+    DiscourseMetaSearch), artifacts (with the AiArtifacts and artifact
+    share controllers), images, SpawnAgent (SubagentRunner) and
+    ToolDiscovery; an approval's DSA statement (approving is refused
+    while dsa_reporting_enabled); chat approvals (202b7);
+    ReviewableAiPost, ReviewableAiChatMessage and the triage filter,
+    which the queue's meta leaves out
 202b7. `feat/ai-bot-chat` M: the bot in chat (create_ai_chat_reply,
     ChatStreamer, mentions and DMs) and the Discord bot
 202b8. `feat/ai-custom-tools-runtime` L: running custom AI tools, done

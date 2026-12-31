@@ -130,8 +130,8 @@
       announce(data.done ? "finished" : "started", data.post_id);
       return;
     }
-    // The sections a reader opened stay open.
-    var open = Array.prototype.map.call(cooked.querySelectorAll("details"), function (el) {
+    // The sections a reader opened stay open (a tool's card sees to its own).
+    var open = Array.prototype.map.call(cooked.querySelectorAll("details:not(.ai-tool-approval__details)"), function (el) {
       return el.open;
     });
     var barrier = cooked.querySelector(":scope > .cooked-selection-barrier");

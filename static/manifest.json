@@ -70,6 +70,7 @@
         "css/ai-docked-composer.css",
         "css/ai-debug-modal.css",
         "css/ai-share.css",
+        "css/ai-tool-approval.css",
         "css/discourse-assign.css",
         "css/post-voting.css",
         "css/discourse-presence.css",
@@ -842,6 +843,13 @@
       "content_type": "js",
       "files": [
         "js/ai-debug-modal.js"
+      ]
+    },
+    {
+      "name": "ai-tool-approval.js",
+      "content_type": "js",
+      "files": [
+        "js/ai-tool-approval.js"
       ]
     },
     {

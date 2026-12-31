@@ -3,6 +3,7 @@
 //! an MCP operation, the clock and the random picker. The others are refused
 //! (ROADMAP 202b6), as the custom ones are (202b8).
 
+pub mod actions;
 mod forum;
 mod operations;
 mod read_post;
