@@ -19,6 +19,8 @@ async function openGeneral(drawer) {
   await drawer.locator(".chat-channel-row", { hasText: "General" }).first().click();
   const composer = drawer.locator(".chat-composer__input");
   await expect(composer).toBeVisible();
+  // Another test may have left user1 a draft here.
+  await composer.fill("");
   return composer;
 }
 
@@ -102,6 +104,7 @@ test("the last message's actions menu stays above the composer; edit from it", a
   const composer = page.locator(".full-page-chat .chat-composer__input");
   await expect(composer).toBeVisible();
   const typo = label("message with a tpyo");
+  await composer.fill("");
   await composer.pressSequentially(typo, { delay: 5 });
   await composer.press("Enter");
   const sent = page.locator(".chat-message-container[data-id]", { hasText: typo });
