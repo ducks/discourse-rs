@@ -84,7 +84,8 @@ async fn fetch_tag(
     }
 }
 
-/// `can_edit_tag?`: edit_tags_allowed_groups (the tag seen already).
+/// `can_edit_tag_names?`: edit_tags_allowed_groups. Whether one tag may be
+/// edited is `Tag::editable_by`.
 fn can_edit_tags(guardian: &Guardian, settings: &SiteSettings) -> Result<bool, AppError> {
     Ok(settings.get("tagging_enabled")?.truthy()
         && guardian.user_id().is_some()
@@ -152,7 +153,7 @@ pub async fn get_sub(
             let Some(t) = found else {
                 return Ok(Some(not_found(state)));
             };
-            if !(can_edit_tags(guardian, &s)? && t.visible_to(&mut conn, guardian).await?) {
+            if !t.editable_by(&mut conn, guardian, &s).await? {
                 return Ok(Some(not_found(state)));
             }
             Ok(Some(
@@ -240,7 +241,7 @@ pub async fn put(
                     ],
                 ));
             }
-            if !can_edit_tags(&guardian, &s)? {
+            if !t.editable_by(&mut conn, &guardian, &s).await? {
                 return Ok(forbidden(&state));
             }
             let name = params
@@ -316,7 +317,7 @@ pub async fn put(
             let Some(t) = found else {
                 return Ok(not_found(&state));
             };
-            if !(can_edit_tags(&guardian, &s)? && t.visible_to(&mut conn, &guardian).await?) {
+            if !t.editable_by(&mut conn, &guardian, &s).await? {
                 return Ok(not_found(&state));
             }
             let Some(Value::Object(params)) = p.get("tag_settings") else {
@@ -375,7 +376,7 @@ pub async fn put(
             }
             // remove_synonyms: the editable ones of the tag's synonyms named.
             let removed = int_list(params.get("removed_synonym_ids"));
-            if !removed.is_empty() && can_edit_tags(&guardian, &s)? {
+            if !removed.is_empty() {
                 let candidates: Vec<i32> = sqlx::query_scalar(
                     "SELECT id FROM tags WHERE id = ANY($1) AND target_tag_id = $2 ORDER BY ctid",
                 )
@@ -386,7 +387,7 @@ pub async fn put(
                 let mut editable = Vec::new();
                 for id in candidates {
                     if let Some(syn) = Tag::find(&mut tx, id).await?
-                        && syn.visible_to(&mut tx, &guardian).await?
+                        && syn.editable_by(&mut tx, &guardian, &s).await?
                     {
                         editable.push(id);
                     }
@@ -406,7 +407,7 @@ pub async fn put(
                     .collect(),
                 _ => Vec::new(),
             };
-            if !new_ids.is_empty() && can_edit_tags(&guardian, &s)? {
+            if !new_ids.is_empty() {
                 let mut editable = Vec::new();
                 let rows: Vec<i32> =
                     sqlx::query_scalar("SELECT id FROM tags WHERE id = ANY($1) ORDER BY ctid")
@@ -415,7 +416,7 @@ pub async fn put(
                         .await?;
                 for id in rows {
                     if let Some(syn) = Tag::find(&mut tx, id).await?
-                        && syn.visible_to(&mut tx, &guardian).await?
+                        && syn.editable_by(&mut tx, &guardian, &s).await?
                     {
                         editable.push(id);
                     }
@@ -487,7 +488,12 @@ pub async fn delete(
     };
     match (action.as_str(), synonym) {
         ("", None) => {
-            if !can_admin_tags(&guardian, &s)? {
+            // can_delete_tag?
+            if !can_admin_tags(&guardian, &s)?
+                || !t
+                    .visible_in_accessible_categories(&mut conn, &guardian, &s)
+                    .await?
+            {
                 return Ok(forbidden(&state));
             }
             let mut tx = state.pool.begin().await?;
@@ -505,7 +511,7 @@ pub async fn delete(
             let Some(syn) = synonym else {
                 return Ok(not_found(&state));
             };
-            if !(can_edit_tags(&guardian, &s)? && syn.visible_to(&mut conn, &guardian).await?) {
+            if !syn.editable_by(&mut conn, &guardian, &s).await? {
                 return Ok(forbidden(&state));
             }
             if syn.target_tag_id != Some(t.id) {
@@ -556,7 +562,7 @@ pub async fn post(
     let Some(t) = fetch_tag(&mut conn, &guardian, &s, tag_ref(&tag)).await? else {
         return Ok(not_found(&state));
     };
-    if !can_edit_tags(&guardian, &s)? {
+    if !t.editable_by(&mut conn, &guardian, &s).await? {
         return Ok(forbidden(&state));
     }
     // params[:tags].try(:values) || params[:tags]
@@ -600,7 +606,7 @@ pub async fn post(
     let mut synonym_names = Vec::new();
     for id in synonyms {
         if let Some(syn) = Tag::find(&mut tx, id).await? {
-            if syn.visible_to(&mut tx, &guardian).await? {
+            if syn.editable_by(&mut tx, &guardian, &s).await? {
                 editable.push(id);
             }
             synonym_names.push(syn.name);
@@ -929,7 +935,7 @@ async fn settings_json(
     out.insert("category_restricted".into(), json!(restricted));
     out.insert(
         "can_edit".into(),
-        json!(can_edit_tags(guardian, s)? && t.visible_to(&mut *conn, guardian).await?),
+        json!(t.editable_by(&mut *conn, guardian, s).await?),
     );
     out.insert("can_admin".into(), json!(can_admin_tags(guardian, s)?));
     out.insert("category_ids".into(), json!(category_ids));
@@ -1315,21 +1321,27 @@ pub async fn unused(
     if !can_admin_tags(&guardian, &s)? {
         return Ok(forbidden(&state));
     }
-    let tags: Vec<(i32, String)> = unused_tags(&mut conn).await?;
+    let tags: Vec<(i32, String)> = unused_tags(&mut conn, &guardian, &s).await?;
     Ok(Json(json!({"tags": tags.iter().map(|(_, n)| n).collect::<Vec<_>>()})).into_response())
 }
 
-/// `Tag.unused`: base tags without staff or message topics, outside tag
-/// groups.
-async fn unused_tags(conn: &mut PgConnection) -> Result<Vec<(i32, String)>, sqlx::Error> {
-    sqlx::query_as(
+/// `deletable_unused_tags`: `Tag.unused`, base tags without staff or
+/// message topics and outside tag groups, less those restricted to
+/// categories the guardian can't see.
+async fn unused_tags(
+    conn: &mut PgConnection,
+    guardian: &Guardian,
+    settings: &SiteSettings,
+) -> Result<Vec<(i32, String)>, AppError> {
+    let visible = crate::tags::in_accessible_categories_where(guardian, settings)?;
+    Ok(sqlx::query_as(&format!(
         "SELECT tags.id, tags.name FROM tags \
          LEFT JOIN tag_group_memberships tgm ON tags.id = tgm.tag_id \
          WHERE tags.target_tag_id IS NULL AND tags.staff_topic_count = 0 AND tags.pm_topic_count = 0 \
-           AND tgm.tag_id IS NULL ORDER BY tags.ctid",
-    )
+           AND tgm.tag_id IS NULL AND {visible} ORDER BY tags.ctid"
+    ))
     .fetch_all(conn)
-    .await
+    .await?)
 }
 
 /// `inspect` of a string, for a logged tag list.
@@ -1365,7 +1377,7 @@ pub async fn destroy_unused(
         .ok_or(Unsupported("anonymous tag writes"))?;
     drop(conn);
     let mut tx = state.pool.begin().await?;
-    let tags = unused_tags(&mut tx).await?;
+    let tags = unused_tags(&mut tx, &guardian, &s).await?;
     let list = tags
         .iter()
         .map(|(_, n)| inspect(n))
