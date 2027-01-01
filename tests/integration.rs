@@ -100,6 +100,7 @@ mod new_topic;
 mod not_found_page;
 mod object_storage;
 mod onebox_engines;
+mod outgoing_requests;
 mod parity;
 mod plugin_api;
 mod plugin_cakeday;

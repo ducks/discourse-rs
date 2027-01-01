@@ -927,6 +927,7 @@ async fn a_registered_site_sends_discourse_id_its_new_name() {
     let provider = format!("http://{}", listener.local_addr().unwrap());
     tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
     common::set_setting(&db.pool, "discourse_id_provider_url", 1, &provider).await;
+    common::set_setting(&db.pool, "allowed_internal_hosts", 8, "127.0.0.1").await;
 
     let st = admin_state(&db).await;
     let mut admin = Client::logged_in(st.clone(), "admin").await;
@@ -1016,6 +1017,7 @@ async fn the_about_page_and_the_wizard_run_the_change_handlers() {
     let provider = format!("http://{}", listener.local_addr().unwrap());
     tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
     common::set_setting(&db.pool, "discourse_id_provider_url", 1, &provider).await;
+    common::set_setting(&db.pool, "allowed_internal_hosts", 8, "127.0.0.1").await;
     common::set_setting(&db.pool, "discourse_id_client_id", 1, "cid-0").await;
     common::set_setting(&db.pool, "discourse_id_client_secret", 1, "sec-0").await;
 

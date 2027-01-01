@@ -990,6 +990,7 @@ async fn skipping_email_setup_registers_with_discourse_id() {
     login_hint_on(&db.pool).await;
     let provider = discourse_id_provider().await;
     set_setting(&db.pool, "discourse_id_provider_url", STRING, &provider).await;
+    set_setting(&db.pool, "allowed_internal_hosts", 8, "127.0.0.1").await;
     let st = state(
         db.pool.clone(),
         skipping_email(&[("developer_emails", DEVELOPERS)]),
