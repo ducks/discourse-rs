@@ -42,6 +42,27 @@ impl Poster {
         })
     }
 
+    /// A poster who isn't the one asking.
+    pub async fn find(conn: &mut PgConnection, user_id: i32) -> Result<Option<Poster>, AppError> {
+        let row: Option<(i32, bool, bool, bool, NaiveDateTime)> = sqlx::query_as(
+            "SELECT trust_level, admin, moderator, interactive_bot AND id <= 0 AND id <> -1, created_at \
+             FROM users WHERE id = $1",
+        )
+        .bind(user_id)
+        .fetch_optional(conn)
+        .await?;
+        Ok(row.map(
+            |(trust_level, admin, moderator, interactive_bot, created_at)| Poster {
+                id: user_id,
+                trust_level,
+                admin,
+                staff: admin || moderator,
+                interactive_bot,
+                created_at,
+            },
+        ))
+    }
+
     fn limit_user(&self) -> Option<LimitUser> {
         Some(LimitUser {
             id: self.id,

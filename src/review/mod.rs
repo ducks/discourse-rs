@@ -88,6 +88,8 @@ pub enum Outcome {
     Errors(Vec<String>),
     /// `ActiveRecord::RecordInvalid` out of the action (422).
     RecordInvalid(Vec<String>),
+    /// `RateLimiter::LimitExceeded` out of the action (429).
+    RateLimited(crate::rate_limiter::LimitExceeded),
 }
 
 /// The type's `additional_args` from the request (ReviewableUser's and

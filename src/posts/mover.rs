@@ -25,6 +25,7 @@ use sqlx::PgConnection;
 
 use crate::db::Db;
 use crate::guardian::Guardian;
+use crate::posting::limits::{self, Performed, Poster};
 use crate::posting::revise_topic::Deferred;
 use crate::posting::small_action::{self, SmallAction};
 use crate::posting::text::{EmojiEscape, TitleOptions, clean_title, fancy_title, slug_for};
@@ -32,6 +33,7 @@ use crate::posting::validate::{self, Persisted, TopicInput};
 use crate::posting::{
     Ctx, TopicUserAttr, change_topic_user, notification_levels, notification_reasons, post_types,
 };
+use crate::rate_limiter::LimitExceeded;
 use crate::topic_guardian::TopicCtx;
 use crate::{AppError, Unsupported};
 
@@ -70,6 +72,8 @@ pub enum Moved {
     InvalidParameters(&'static str),
     /// `ActiveRecord::RecordInvalid` creating the new topic.
     Invalid(Vec<String>),
+    /// `RateLimiter::LimitExceeded`, of the new topic's author.
+    RateLimited(LimitExceeded),
 }
 
 #[derive(sqlx::FromRow, Clone)]
@@ -164,9 +168,6 @@ pub async fn move_posts(
     let user_id = moved_by
         .user_id()
         .ok_or(Unsupported("moving posts anonymously"))?;
-    if ctx.config.rate_limits && args.destination_topic_id.is_none() && args.title.is_some() {
-        return Err(Unsupported("the topic rate limits of a split's new topic").into());
-    }
     let (original_title, original_category_id, original_archetype): (String, Option<i32>, String) =
         sqlx::query_as("SELECT title, category_id, archetype FROM topics WHERE id = $1")
             .bind(original_id)
@@ -326,19 +327,29 @@ impl Mover<'_, '_> {
         let Some((author_id, created_at)) = post else {
             return Ok(Moved::InvalidParameters("Discourse::InvalidParameters"));
         };
+        let mut performed =
+            Performed::new(db.pool_or(&self.ctx.host.pool), self.ctx.config.rate_limits);
         let mut tx = db.begin().await?;
         // The original's row before the new topic's category is counted
         // (move_posts_to locks it after): a topic's row goes before its
         // category's everywhere else, as when the original closes.
         lock_topics(&mut tx, &[self.original_id]).await?;
         let topic_id = match self
-            .create_topic(&mut tx, title, category_id, author_id, created_at)
+            .create_topic(
+                &mut tx,
+                title,
+                category_id,
+                author_id,
+                created_at,
+                &mut performed,
+            )
             .await?
         {
             Ok(id) => id,
-            Err(errors) => {
+            Err(refused) => {
                 tx.rollback().await?;
-                return Ok(Moved::Invalid(errors));
+                performed.undo().await?;
+                return Ok(refused);
             }
         };
         if let Some(tags) = tags {
@@ -347,6 +358,7 @@ impl Mover<'_, '_> {
         let dest = load_dest(&mut tx, topic_id).await?;
         if let Some(refused) = self.move_posts_to(&mut tx, &dest).await? {
             tx.rollback().await?;
+            performed.undo().await?;
             return Ok(refused);
         }
         self.watch_new_topic(&mut tx, topic_id).await?;
@@ -382,6 +394,7 @@ impl Mover<'_, '_> {
         let deferred = std::mem::take(&mut self.deferred);
         deferred.enqueue(&mut tx, self.ctx).await?;
         tx.commit().await?;
+        performed.commit();
         let mut conn = db.acquire().await?;
         self.enqueue_jobs(&mut conn, topic_id).await?;
         // DiscourseEvent :topic_created: its web hooks.
@@ -423,7 +436,8 @@ async fn load_dest(conn: &mut PgConnection, topic_id: i32) -> Result<Dest, sqlx:
 impl Mover<'_, '_> {
     /// `Topic.create!(user: post.user, acting_user:, title:, category_id:,
     /// created_at: post.created_at, archetype:)`: the topic's validations
-    /// and callbacks; Err with its errors when it isn't valid.
+    /// and callbacks; Err when it isn't valid, or its author has made too
+    /// many.
     async fn create_topic(
         &self,
         conn: &mut PgConnection,
@@ -431,7 +445,8 @@ impl Mover<'_, '_> {
         category_id: Option<i32>,
         author_id: Option<i32>,
         created_at: NaiveDateTime,
-    ) -> Result<Result<i32, Vec<String>>, AppError> {
+        performed: &mut Performed,
+    ) -> Result<Result<i32, Moved>, AppError> {
         let ctx = self.ctx;
         let s = ctx.settings;
         let author_id = author_id.ok_or(Unsupported("splitting off a post without its author"))?;
@@ -466,7 +481,7 @@ impl Mover<'_, '_> {
         )
         .await?;
         if !errors.is_empty() {
-            return Ok(Err(errors));
+            return Ok(Err(Moved::Invalid(errors)));
         }
         if s.get("slug_generation_method")?.to_s() != "ascii" {
             return Err(Unsupported("slug_generation_method other than ascii").into());
@@ -507,6 +522,14 @@ impl Mover<'_, '_> {
         .bind(archetype)
         .fetch_one(&mut *conn)
         .await?;
+        // Topic's after_create: its limits, before the other callbacks.
+        if let Some(poster) = Poster::find(&mut *conn, author_id).await? {
+            let subtype = self.move_to_pm.then_some("user_to_user");
+            let limiters = limits::topic_limiters(s, &poster, self.move_to_pm, subtype)?;
+            if let Err(refused) = performed.perform(limiters).await? {
+                return Ok(Err(Moved::RateLimited(refused)));
+            }
+        }
         let Some(category_id) = category_id else {
             return Ok(Ok(topic_id));
         };

@@ -207,6 +207,7 @@ pub async fn perform(
             Ran::Answered(ran) => ran,
             Ran::Forbidden => return Ok(Outcome::Forbidden),
             Ran::Invalid(errors) => return Ok(Outcome::RecordInvalid(errors)),
+            Ran::RateLimited(refused) => return Ok(Outcome::RateLimited(refused)),
         };
         // ensure_tool_succeeded!
         if ran["status"] == "error" {

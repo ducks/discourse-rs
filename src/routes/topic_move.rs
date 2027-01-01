@@ -76,6 +76,7 @@ pub(crate) async fn moved_response(state: &AppState, moved: Moved) -> Result<Res
         Moved::Forbidden => super::search::invalid_access(state),
         Moved::InvalidParameters(what) => super::search::invalid_parameters(state, what),
         Moved::Invalid(errors) => json_error(StatusCode::UNPROCESSABLE_ENTITY, errors),
+        Moved::RateLimited(refused) => refused.into_response(&state.i18n),
     })
 }
 

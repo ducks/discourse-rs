@@ -49,6 +49,8 @@ pub enum Ran {
     Forbidden,
     /// `ActiveRecord::RecordInvalid`, raised likewise.
     Invalid(Vec<String>),
+    /// `RateLimiter::LimitExceeded`, raised likewise.
+    RateLimited(crate::rate_limiter::LimitExceeded),
 }
 
 /// Runs the tool called `name`.
@@ -203,6 +205,7 @@ impl Tools for Acting<'_> {
                     error(&t(cx.i18n, &key, &[]))
                 }
                 Ran::Invalid(errors) => error(&errors.join(", ")),
+                Ran::RateLimited(refused) => error(&refused.description(cx.i18n)),
             };
             // Refused halfway, it leaves nothing behind.
             if result["status"] == "success" {
@@ -738,6 +741,7 @@ impl Call<'_> {
             }
             Moved::Forbidden => Ran::Forbidden,
             Moved::Invalid(errors) => Ran::Invalid(errors),
+            Moved::RateLimited(refused) => Ran::RateLimited(refused),
             Moved::Nothing | Moved::InvalidParameters(_) => Ran::Answered(self.fail("move_failed")),
         })
     }
