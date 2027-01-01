@@ -178,6 +178,30 @@ pub struct Tag {
     pub target_tag_id: Option<i32>,
 }
 
+/// `DiscourseTagging.filter_visible_in_accessible_categories` as a
+/// condition on `tags`.
+pub fn in_accessible_categories_where(
+    guardian: &Guardian,
+    settings: &SiteSettings,
+) -> Result<String, GuardianError> {
+    if guardian.is_admin() {
+        return Ok("TRUE".to_string());
+    }
+    let allowed = guardian.allowed_category_ids_sql(settings)?;
+    Ok(format!(
+        "( \
+           tags.id NOT IN ( \
+             SELECT tag_id FROM category_tags \
+             UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
+             JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id) \
+           OR tags.id IN ( \
+             SELECT tag_id FROM category_tags WHERE category_id IN ({allowed}) \
+             UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
+             JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id \
+             AND ctg.category_id IN ({allowed})))"
+    ))
+}
+
 const COLUMNS: &str = "id, name, slug, description, description_cooked, public_topic_count, staff_topic_count, pm_topic_count, target_tag_id";
 
 impl Tag {
@@ -264,25 +288,30 @@ impl Tag {
         guardian: &Guardian,
         settings: &SiteSettings,
     ) -> Result<bool, GuardianError> {
-        if guardian.is_admin() {
-            return Ok(true);
-        }
-        let allowed = guardian.allowed_category_ids_sql(settings)?;
+        let visible = in_accessible_categories_where(guardian, settings)?;
         Ok(sqlx::query_scalar(&format!(
-            "SELECT EXISTS (SELECT 1 FROM tags WHERE tags.id = $1 AND ( \
-               tags.id NOT IN ( \
-                 SELECT tag_id FROM category_tags \
-                 UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
-                 JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id) \
-               OR tags.id IN ( \
-                 SELECT tag_id FROM category_tags WHERE category_id IN ({allowed}) \
-                 UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
-                 JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id \
-                 AND ctg.category_id IN ({allowed}))))"
+            "SELECT EXISTS (SELECT 1 FROM tags WHERE tags.id = $1 AND {visible})"
         ))
         .bind(self.id)
         .fetch_one(conn)
         .await?)
+    }
+
+    /// `can_edit_tag?`: in edit_tags_allowed_groups, seeing the tag and
+    /// one of the categories it is restricted to, if any (cb61730b4bb).
+    pub async fn editable_by(
+        &self,
+        conn: &mut PgConnection,
+        guardian: &Guardian,
+        settings: &SiteSettings,
+    ) -> Result<bool, GuardianError> {
+        Ok(settings.get("tagging_enabled")?.truthy()
+            && guardian.user_id().is_some()
+            && guardian.in_setting_groups(settings, "edit_tags_allowed_groups")?
+            && self.visible_to(&mut *conn, guardian).await?
+            && self
+                .visible_in_accessible_categories(conn, guardian, settings)
+                .await?)
     }
 
     /// `DiscourseTagging.staff_tag_names.include?(name)`: in a group that is
