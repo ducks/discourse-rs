@@ -152,14 +152,29 @@ pub async fn ip_blocked(conn: &mut PgConnection, ip: &str) -> Result<bool, AppEr
 
 /// `ScreenedIpAddress.block_admin_login?(user, ip)`: with the allowlist on
 /// and any allow_admin screening, an admin logs in only from an address
-/// whose most specific screening is allow_admin.
+/// whose most specific screening is allow_admin. So does an account with a
+/// developer's email, which logging in makes an admin (3b829579941).
 pub async fn block_admin_login(
     conn: &mut PgConnection,
     settings: &crate::site_settings::SiteSettings,
-    admin: bool,
+    globals: &crate::config::GlobalSettings,
+    user_id: i32,
     ip: &str,
 ) -> Result<bool, AppError> {
-    if !admin || !settings.get("use_admin_ip_allowlist")?.truthy() {
+    if !settings.get("use_admin_ip_allowlist")?.truthy() {
+        return Ok(false);
+    }
+    let user: Option<(bool, Option<String>)> = sqlx::query_as(
+        "SELECT admin, (SELECT email FROM user_emails WHERE user_id = u.id AND \"primary\") \
+         FROM users u WHERE id = $1",
+    )
+    .bind(user_id)
+    .fetch_optional(&mut *conn)
+    .await?;
+    let Some((admin, email)) = user else {
+        return Ok(false);
+    };
+    if !admin && !email.is_some_and(|e| crate::roles::is_developer(globals, &e)) {
         return Ok(false);
     }
     let any_allowed: bool = sqlx::query_scalar(
@@ -179,6 +194,31 @@ pub async fn block_admin_login(
     .fetch_optional(&mut *conn)
     .await?;
     Ok(closest != Some(crate::screened::ALLOW_ADMIN))
+}
+
+/// `login_error_check(user)` but for the suspension: the error a blocked
+/// address, or an admin outside the allowlist, logs in with.
+pub async fn login_address_error(
+    state: &crate::AppState,
+    settings: &crate::site_settings::SiteSettings,
+    conn: &mut PgConnection,
+    user_id: i32,
+    username: &str,
+    ip: &str,
+) -> Result<Option<String>, AppError> {
+    let key = if ip_blocked(conn, ip).await? {
+        "login.not_allowed_from_ip_address"
+    } else if block_admin_login(conn, settings, &state.config.globals, user_id, ip).await? {
+        "login.admin_not_allowed_from_ip_address"
+    } else {
+        return Ok(None);
+    };
+    Ok(Some(
+        state
+            .i18n
+            .t_with(key, &[("username", username)])
+            .unwrap_or_default(),
+    ))
 }
 
 /// `EmailLoginCode.purposes`

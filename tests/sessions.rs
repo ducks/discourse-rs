@@ -4337,6 +4337,7 @@ async fn the_user_menu_pauses_notifications() {
     let event = common::next_sse_event(&mut body, &mut buffer, "notification-alert").await;
     assert_eq!(excerpt(event), "shown");
     drop(body);
+    let from = client.state.bus.now().await.unwrap();
     let reply = client
         .send(Method::POST, "/do-not-disturb.json", &xhr, "duration=30")
         .await;
@@ -4344,6 +4345,16 @@ async fn the_user_menu_pauses_notifications() {
     let current = client.get("/session/current.json").await.json();
     assert!(current["current_user"]["do_not_disturb_until"].is_string());
     assert!(!client.get("/latest").await.body.contains("data-modal"));
+    // The pause's message is waited for before its end is changed below: a
+    // stream it reached after opening would take the later end from it.
+    common::heard(
+        &client.state,
+        from,
+        &format!("/do-not-disturb/{user_id}"),
+        user_id,
+        1,
+    )
+    .await;
 
     // The notifications service's timer: the moon goes as the timing ends,
     // with no message.

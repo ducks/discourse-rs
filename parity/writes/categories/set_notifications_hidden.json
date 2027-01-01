@@ -1,0 +1,78 @@
+{
+  "name": "set_notifications_hidden",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/category/3/notifications.json",
+      "params": {
+        "notification_level": "3"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T12:45:07.991068",
+  "transaction_started_at": "2027-01-01T12:45:07.012018",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "RsIdusawjcRTxy9g3IN3xLG97UI=",
+            "created_at": "2027-01-01T12:45:07.372776",
+            "rotated_at": "2027-01-01T12:45:07.372189",
+            "updated_at": "2027-01-01T12:45:07.372776",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "RsIdusawjcRTxy9g3IN3xLG97UI=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T12:45:08.011973",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "RsIdusawjcRTxy9g3IN3xLG97UI=",
+            "created_at": "2027-01-01T12:45:07.372776",
+            "rotated_at": "2027-01-01T12:45:07.372189",
+            "updated_at": "2027-01-01T12:45:07.372776",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "RsIdusawjcRTxy9g3IN3xLG97UI=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO category_users (user_id, category_id, notification_level) VALUES (3, 3, 1)"
+  ],
+  "recorded_from": {
+    "case": "7621329fa85f68f30cb65f4b8304f6b83934e814e3e1bb8c33b1ba92bd1a2f10",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

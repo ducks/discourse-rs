@@ -104,8 +104,7 @@ pub fn info(cx: &PostContext, view: &Value) -> String {
     if show_pm {
         extra.push_str(&participants(cx, view, &url));
     }
-    // FeaturedLink: a topic with a featured link refuses before here, at
-    // its featured_link_root_domain (topic_view.rs).
+    extra.push_str(&crate::topic_list_view::featured_link(list, view));
 
     format!(
         "<div class=\"{two_rows_class}extra-info-wrapper\"><div class=\"{two_rows_class}extra-info\"><div class=\"title-wrapper\"><h1 class=\"header-title\">{title}</h1>{categories}<div class=\"topic-header-extra\">{extra}</div></div></div></div>"
@@ -258,6 +257,7 @@ mod tests {
                     ..Default::default()
                 }),
                 support_mixed_text_direction: false,
+                nofollow_exempt_domains: Vec::new(),
                 assign: None,
             },
         };

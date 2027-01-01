@@ -674,12 +674,11 @@ impl TopicView<'_> {
         out.insert("user_id".into(), json!(topic.user_id));
         if self.settings.get("topic_featured_link_enabled")?.truthy() {
             out.insert("featured_link".into(), json!(topic.featured_link));
-            if topic
-                .featured_link
-                .as_deref()
-                .is_some_and(|l| !l.is_empty())
-            {
-                return Err(Unsupported("featured_link_root_domain").into());
+            if let Some(link) = topic.featured_link.as_deref().filter(|l| !l.is_empty()) {
+                out.insert(
+                    "featured_link_root_domain".into(),
+                    json!(crate::topics::featured_link::root_domain(link)),
+                );
             }
         }
         out.insert("pinned_globally".into(), json!(topic.pinned_globally));
@@ -2226,16 +2225,93 @@ impl TopicView<'_> {
             self.basic_user(topic.last_post_user_id, logo_small_url.as_deref())
                 .await?,
         );
-        let links: i64 = sqlx::query_scalar(
-            "SELECT count(*) FROM topic_links WHERE topic_id = $1 AND clicks > 0",
-        )
-        .bind(topic.id)
-        .fetch_one(&mut *self.conn)
-        .await?;
-        if links > 0 {
-            return Err(Unsupported("topic links with clicks (TopicLink.topic_map)").into());
+        let links = self.links(topic.id).await?;
+        if !links.is_empty() {
+            out.insert("links".into(), Value::Array(links));
         }
         Ok(Value::Object(out))
+    }
+
+    /// `TopicLink.topic_map`, by TopicLinkSerializer: the topic's clicked
+    /// links, the most clicked first, without those in posts or to topics
+    /// the viewer can't see.
+    async fn links(&mut self, topic_id: i32) -> Result<Vec<Value>, TopicViewError> {
+        let secure = self
+            .guardian
+            .secure_category_ids(&mut *self.conn, self.settings)
+            .await?;
+        let post_types = self.guardian.visible_post_types(self.settings)?;
+        #[derive(sqlx::FromRow)]
+        struct Link {
+            url: String,
+            title: Option<String>,
+            internal: bool,
+            reflection: Option<bool>,
+            domain: String,
+            user_id: Option<i32>,
+            clicks: i64,
+        }
+        let links: Vec<Link> = sqlx::query_as(
+            "SELECT ftl.url, COALESCE(ft.title, ftl.title) AS title, ftl.internal, ftl.reflection, \
+                    ftl.domain, MIN(ftl.user_id) AS user_id, SUM(ftl.clicks) AS clicks \
+             FROM topic_links ftl \
+             JOIN posts source_posts ON ftl.post_id = source_posts.id \
+             LEFT JOIN topics ft ON ftl.link_topic_id = ft.id \
+             LEFT JOIN categories c ON c.id = ft.category_id \
+             LEFT JOIN posts target_posts ON ftl.link_post_id = target_posts.id \
+             WHERE ftl.topic_id = $1 \
+               AND source_posts.deleted_at IS NULL \
+               AND source_posts.post_type = ANY($2) \
+               AND ($3 OR source_posts.hidden = false) \
+               AND ft.deleted_at IS NULL \
+               AND (ft.id IS NULL OR ft.visible = true) \
+               AND (ft.category_id IS NULL OR c.id IS NOT NULL) \
+               AND (ftl.internal = false OR ft.id IS NOT NULL) \
+               AND (ftl.link_post_id IS NULL OR (target_posts.id IS NOT NULL AND target_posts.deleted_at IS NULL)) \
+               AND (ftl.link_post_id IS NULL OR target_posts.post_type = ANY($2)) \
+               AND ($3 OR ftl.link_post_id IS NULL OR target_posts.hidden = false) \
+               AND (ftl.extension IS NULL OR ftl.extension NOT IN ('png', 'jpg', 'gif')) \
+               AND COALESCE(ft.archetype, 'regular') <> 'private_message' \
+               AND ftl.clicks > 0 \
+               AND (NOT COALESCE(c.read_restricted, false) OR c.id = ANY($4)) \
+             GROUP BY ftl.url, ft.title, ftl.title, ftl.link_topic_id, ftl.reflection, ftl.internal, ftl.domain \
+             ORDER BY SUM(ftl.clicks) DESC, count(*) DESC LIMIT 51",
+        )
+        .bind(topic_id)
+        .bind(&post_types)
+        .bind(self.guardian.is_staff())
+        .bind(&secure)
+        .fetch_all(&mut *self.conn)
+        .await?;
+        if links.is_empty() {
+            return Ok(Vec::new());
+        }
+        let store = crate::file_store::FileStore::for_site(self.urls.config, self.settings)
+            .map_err(crate::AppError::from)?;
+        let https = self.settings.get("force_https")?.truthy();
+        Ok(links
+            .into_iter()
+            .map(|l| {
+                let mut out = Map::new();
+                let url = match l.url.strip_prefix("http://") {
+                    Some(rest) if l.internal && https => format!("https://{rest}"),
+                    _ => l.url.clone(),
+                };
+                out.insert("url".into(), json!(url));
+                out.insert("title".into(), json!(l.title));
+                out.insert("internal".into(), json!(l.internal));
+                out.insert("attachment".into(), json!(store.has_been_uploaded(&l.url)));
+                out.insert("reflection".into(), json!(l.reflection));
+                out.insert("clicks".into(), json!(l.clicks));
+                if let Some(user_id) = l.user_id {
+                    out.insert("user_id".into(), json!(user_id));
+                }
+                out.insert("domain".into(), json!(l.domain));
+                // MiniSuffix.domain
+                out.insert("root_domain".into(), json!(psl::domain_str(&l.domain)));
+                Value::Object(out)
+            })
+            .collect())
     }
 
     fn avatar(

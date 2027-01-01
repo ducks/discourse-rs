@@ -988,10 +988,20 @@ async fn post_fragment(live: &Live, message: &Message) -> Result<Option<String>,
             html.push_str(
                 r#"<span hx-swap-oob="beforeend:#topic-title h1 .topic-statuses"><span class="topic-status --solved"></span></span><div hx-swap-oob="delete:#topic-title .topic-status.--solved"></div>"#,
             );
-            if data["accepted_answers"]
-                .as_array()
-                .is_some_and(|a| !a.is_empty())
-            {
+            // The message only says they changed: read as this viewer may
+            // see them.
+            let answers = {
+                let mut conn = live.state.pool.acquire().await?;
+                super::solved::serialize(
+                    &live.state,
+                    &mut conn,
+                    &live.settings,
+                    &live.guardian,
+                    topic_id,
+                )
+                .await?
+            };
+            if answers.as_array().is_some_and(|a| !a.is_empty()) {
                 html.push_str(&format!(
                     r#"<span hx-swap-oob="beforeend:#topic-title h1 .topic-statuses"><span class="topic-status --solved" title="{}">{}</span></span>"#,
                     crate::topic_list_view::escape(

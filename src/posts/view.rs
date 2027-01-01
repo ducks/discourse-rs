@@ -594,12 +594,13 @@ pub fn topic_title(list: &ListContext, view: &Value, url: &str, glyph: &str) -> 
     let title = s(&view["title"]);
     let fancy = view["fancy_title"].as_str().unwrap_or(title);
     format!(
-        "<div class=\"title-wrapper\"><h1 data-topic-id=\"{}\">{glyph}<span class=\"topic-statuses\">{}</span><a class=\"fancy-title\" href=\"{}\">{}{pencil}</a></h1><div class=\"topic-category\">{badge}<div class=\"topic-header-extra\"><div class=\"list-tags\">{}</div></div></div></div>",
+        "<div class=\"title-wrapper\"><h1 data-topic-id=\"{}\">{glyph}<span class=\"topic-statuses\">{}</span><a class=\"fancy-title\" href=\"{}\">{}{pencil}</a></h1><div class=\"topic-category\">{badge}<div class=\"topic-header-extra\"><div class=\"list-tags\">{}</div>{}</div></div></div>",
         view["id"],
         crate::topic_list_view::topic_statuses(list, view),
         escape(url),
         crate::topic_list_view::emoji_unescape(fancy, &list.settings.emojis, list.base_path),
-        crate::topic_list_view::tags_html(list, view, title, &[])
+        crate::topic_list_view::tags_html(list, view, title, &[]),
+        crate::topic_list_view::featured_link(list, view)
     )
 }
 
@@ -3771,6 +3772,7 @@ fn fullscreen_title(cx: &PostContext, view: &Value, url: &str) -> String {
                 crate::topic_list_view::tags_html(l, view, "", &[])
             ));
         }
+        out.push_str(&crate::topic_list_view::featured_link(l, view));
         out.push_str("</div>");
     }
     if view["archetype"] != "private_message"
@@ -4891,6 +4893,7 @@ mod tests {
                     ..Default::default()
                 }),
                 support_mixed_text_direction: false,
+                nofollow_exempt_domains: Vec::new(),
                 assign: None,
             },
         };
@@ -5180,6 +5183,7 @@ mod tests {
                     ..Default::default()
                 }),
                 support_mixed_text_direction: false,
+                nofollow_exempt_domains: Vec::new(),
                 assign: None,
             },
         };

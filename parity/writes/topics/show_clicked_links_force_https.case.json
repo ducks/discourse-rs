@@ -1,0 +1,15 @@
+{
+  "user": "user1",
+  "settings": {
+    "force_https": true
+  },
+  "setup": [
+    "INSERT INTO topic_links (topic_id, post_id, user_id, url, domain, internal, link_topic_id, link_post_id, title, extension, reflection, quote, clicks, created_at, updated_at) VALUES (35, 35, 2, 'https://blog.example.co.uk/a', 'blog.example.co.uk', FALSE, NULL, NULL, 'A blog', NULL, FALSE, FALSE, 9, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 36, 3, 'https://blog.example.co.uk/a', 'blog.example.co.uk', FALSE, NULL, NULL, 'A blog', NULL, FALSE, FALSE, 2, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 35, 2, 'http://localhost:3042/t/x/41', 'localhost', TRUE, 41, NULL, NULL, NULL, FALSE, FALSE, 8, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 35, 2, 'https://someone.github.io/page', 'someone.github.io', FALSE, NULL, NULL, NULL, NULL, FALSE, FALSE, 7, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 35, 2, 'https://example.com/pic.png', 'example.com', FALSE, NULL, NULL, NULL, 'png', FALSE, FALSE, 6, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 35, 2, 'http://127.0.0.1/x', '127.0.0.1', FALSE, NULL, NULL, NULL, NULL, FALSE, FALSE, 5, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 37, 4, 'https://hidden.example.com/', 'hidden.example.com', FALSE, NULL, NULL, NULL, NULL, FALSE, FALSE, 4, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 35, 2, 'https://unclicked.example.com/', 'unclicked.example.com', FALSE, NULL, NULL, NULL, NULL, FALSE, FALSE, 0, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 35, 2, 'http://localhost:3042/uploads/default/original/1X/a.pdf', 'localhost', TRUE, NULL, NULL, NULL, 'pdf', FALSE, FALSE, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 35, 2, 'http://localhost:3042/t/x/42', 'localhost', TRUE, 42, NULL, NULL, NULL, FALSE, FALSE, 12, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 35, 2, '/uploads/default/original/1X/b.zip', 'localhost', FALSE, NULL, NULL, NULL, 'zip', FALSE, FALSE, 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/t/35.json"
+    }
+  ]
+}

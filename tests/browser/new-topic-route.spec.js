@@ -137,3 +137,30 @@ test("a category the member can't post in is read-only in the chooser", async ({
   await expect(control(page).locator(`.category-row[data-value='${id}']`)).toHaveCount(0);
   await expect(control(page).locator("details.category-chooser summary .select-kit-selected-name")).toContainText("General");
 });
+
+// The order is read before the page is drawn: a category created in
+// between is among the rows and not in it.
+test("a category the chooser's order doesn't know stays after the others", async ({ page, context, session }) => {
+  const admin = await session("admin");
+  const create = (what) => api(admin, "POST", "/categories.json", { name: label(what), color: "0088CC", text_color: "FFFFFF" });
+  const id = String((await create("Asked for")).category.id);
+  const late = String((await create("Created late")).category.id);
+  await login(context, member().name);
+
+  let dropped = false;
+  await page.route("**/new-topic?*", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/("|&quot;|&#34;)order\1:\[([\d,]+)\]/, (all, quote, ids) => {
+      const kept = ids.split(",").filter((i) => i !== late);
+      dropped = kept.length < ids.split(",").length;
+      return `${quote}order${quote}:[${kept.join(",")}]`;
+    });
+    await route.fulfill({ response, body });
+  });
+  await page.goto(`/new-topic?category_id=${id}&title=${encodeURIComponent(label("Ordered"))}`);
+  await expect(control(page)).toHaveClass(/\bopen\b/);
+  expect(dropped).toBe(true);
+  const rows = control(page).locator("details.category-chooser .category-row");
+  await expect(rows.first()).toHaveAttribute("data-value", id);
+  await expect(rows.last()).toHaveAttribute("data-value", late);
+});

@@ -756,3 +756,51 @@ async fn the_2fa_page_offers_security_keys() {
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     assert_eq!(reply.json()["ok"], true);
 }
+
+/// `login_error_check`: with the admin IP allowlist on, a passkey doesn't
+/// let an admin in from elsewhere.
+#[tokio::test]
+async fn a_passkey_keeps_to_the_admin_ip_allowlist() {
+    let db = TestDb::new().await;
+    insert_reference_keys(&db.pool).await;
+    common::set_setting(&db.pool, "use_admin_ip_allowlist", 5, "t").await;
+    sqlx::query(
+        "INSERT INTO screened_ip_addresses (ip_address, action_type, created_at, updated_at) \
+         VALUES ('203.0.113.9', 3, now(), now())",
+    )
+    .execute(&db.pool)
+    .await
+    .unwrap();
+    let r = reference();
+    let app = state(db.pool.clone(), config(RailsEnv::Development, &[])).await;
+    for (admin, refused) in [(true, true), (false, false)] {
+        sqlx::query("UPDATE users SET admin = $1 WHERE username = 'user1'")
+            .bind(admin)
+            .execute(&db.pool)
+            .await
+            .unwrap();
+        let mut client = Client::new(app.clone()).await;
+        let reply = client
+            .send(Method::GET, "/session/passkey/challenge.json", "")
+            .await;
+        let challenge = reply.json()["challenge"].as_str().unwrap().to_string();
+        let handle = r["secure_identifier"].as_str().unwrap();
+        let assertion = assert_with(&credential(&r, "passkey"), &challenge, 0x05, Some(handle));
+        let reply = client
+            .send(
+                Method::POST,
+                "/session/passkey/auth.json",
+                &nested("publicKeyCredential", &assertion),
+            )
+            .await;
+        assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+        if refused {
+            assert_eq!(
+                reply.json(),
+                json!({"error": "You can't log in as admin from that IP address."})
+            );
+        } else {
+            assert_eq!(reply.json()["user"]["username"], "user1");
+        }
+    }
+}

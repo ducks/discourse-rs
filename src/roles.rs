@@ -66,13 +66,15 @@ pub fn is_developer(globals: &GlobalSettings, email: &str) -> bool {
 
 /// `make_developer_admin(user)`, from log_on_user: an active user whose
 /// email is a developer's becomes an admin (how the account registered on
-/// the finish installation page gets its role once activated). True when
-/// it granted.
-pub async fn make_developer_admin(
+/// the finish installation page gets its role once activated), unless the
+/// admin IP allowlist leaves the address out. True when it granted.
+async fn make_developer_admin(
     conn: &mut PgConnection,
     i18n: &I18n,
     globals: &GlobalSettings,
+    settings: &crate::site_settings::SiteSettings,
     user_id: i32,
+    ip: &str,
 ) -> Result<bool, AppError> {
     let developers = developer_emails(globals);
     if developers.is_empty() {
@@ -88,7 +90,9 @@ pub async fn make_developer_admin(
     let Some((true, false, Some(email))) = row else {
         return Ok(false);
     };
-    if !developers.contains(&email) {
+    if !developers.contains(&email)
+        || crate::accounts::block_admin_login(&mut *conn, settings, globals, user_id, ip).await?
+    {
         return Ok(false);
     }
     // user.admin = true; user.save, then
@@ -118,10 +122,12 @@ pub async fn bootstrap_first_admin(
     i18n: &I18n,
     globals: &GlobalSettings,
     defs: &crate::site_settings::Definitions,
+    settings: &crate::site_settings::SiteSettings,
     user_id: i32,
+    ip: &str,
 ) -> Result<LogOnGrants, AppError> {
     let mut grants = LogOnGrants {
-        admin: make_developer_admin(conn, i18n, globals, user_id).await?,
+        admin: make_developer_admin(conn, i18n, globals, settings, user_id, ip).await?,
         moderator: false,
     };
     let (admin, moderator, never_seen): (bool, bool, bool) =

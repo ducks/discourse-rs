@@ -13,9 +13,8 @@ use crate::posting::post_types;
 use crate::site_settings::SiteSettings;
 use crate::topic_list::time_json;
 
-/// `Group::AUTO_GROUPS[:admins]`, `[:staff]`
+/// `Group::AUTO_GROUPS[:admins]`
 const ADMINS: i32 = 1;
-const STAFF: i32 = 3;
 /// `Group::AUTO_GROUPS[:logged_in_users]`
 const LOGGED_IN_USERS: i32 = 5;
 
@@ -80,12 +79,22 @@ async fn load(conn: &mut PgConnection, topic_id: i32) -> Result<Option<Topic>, A
     ))
 }
 
-/// `secure_category_group_ids` as tags: admins alone without a
-/// category, admins and the category's groups when it is read
-/// restricted, everyone (`None`) otherwise.
+/// `secure_category_group_ids` as tags.
 async fn audience(conn: &mut PgConnection, topic: &Topic) -> Result<Option<Vec<String>>, AppError> {
+    Ok(secure_category_group_ids(conn, topic)
+        .await?
+        .map(|ids| ids.into_iter().map(group_tag).collect()))
+}
+
+/// `secure_category_group_ids`: admins alone without a category, admins
+/// and the category's groups when it is read restricted, everyone
+/// (`None`) otherwise.
+async fn secure_category_group_ids(
+    conn: &mut PgConnection,
+    topic: &Topic,
+) -> Result<Option<Vec<i32>>, AppError> {
     let Some(category_id) = topic.category_id else {
-        return Ok(Some(vec![group_tag(ADMINS)]));
+        return Ok(Some(vec![ADMINS]));
     };
     if topic.read_restricted != Some(true) {
         return Ok(None);
@@ -102,7 +111,54 @@ async fn audience(conn: &mut PgConnection, topic: &Topic) -> Result<Option<Vec<S
             ids.push(g);
         }
     }
-    Ok(Some(ids.into_iter().map(group_tag).collect()))
+    Ok(Some(ids))
+}
+
+/// `User.whisperers`, as a condition on a column of user ids: admins and
+/// the members of whispers_allowed_groups, nobody without such groups.
+pub(crate) fn whisperers_sql(
+    settings: &SiteSettings,
+    user_id: &str,
+) -> Result<String, crate::site_settings::SettingError> {
+    let groups = settings.group_ids("whispers_allowed_groups")?;
+    if groups.is_empty() {
+        return Ok("FALSE".into());
+    }
+    let groups: Vec<String> = groups.iter().map(i64::to_string).collect();
+    Ok(format!(
+        "{user_id} IN (SELECT id FROM users WHERE admin \
+           UNION SELECT user_id FROM group_users WHERE group_id::bigint IN ({}))",
+        groups.join(", ")
+    ))
+}
+
+/// `restrict_to_audience`, as a condition on a column of user ids: those
+/// who may see the topic, and whispers for a whisper. A notification
+/// level outlasts the access it was set with.
+async fn restrict_to_audience(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    topic: &Topic,
+    user_id: &str,
+    whisper: bool,
+) -> Result<String, AppError> {
+    let mut conditions = Vec::new();
+    if whisper {
+        conditions.push(whisperers_sql(settings, user_id)?);
+    }
+    if let Some(groups) = secure_category_group_ids(conn, topic).await?
+        && !groups.contains(&LOGGED_IN_USERS)
+    {
+        let groups: Vec<String> = groups.iter().map(i32::to_string).collect();
+        conditions.push(format!(
+            "{user_id} IN (SELECT user_id FROM group_users WHERE group_id IN ({}))",
+            groups.join(", ")
+        ));
+    }
+    if conditions.is_empty() {
+        return Ok("TRUE".into());
+    }
+    Ok(conditions.join(" AND "))
 }
 
 /// `payload[:tags]` with tagging on: the topic's tag ids.
@@ -203,36 +259,43 @@ pub async fn publish_latest(
 }
 
 /// `publish_muted`: to up to 100 users seen in the last week who muted
-/// the topic.
+/// the topic and may still see it.
 pub async fn publish_muted(
     bus: &pg_bus::Bus,
+    settings: &SiteSettings,
     conn: &mut PgConnection,
     topic_id: i32,
+    whisper: bool,
 ) -> Result<(), AppError> {
     publish_to_recent_users(
         bus,
+        settings,
         conn,
         topic_id,
+        whisper,
         "muted",
-        "SELECT tu.user_id FROM topic_users tu JOIN users u ON u.id = tu.user_id \
-         WHERE tu.topic_id = $1 AND tu.notification_level = 0 \
-           AND u.last_seen_at > now() - interval '7 days' \
-         ORDER BY u.last_seen_at DESC LIMIT 100",
+        "SELECT u.id FROM topic_users tu JOIN users u ON u.id = tu.user_id \
+         WHERE tu.topic_id = $1 AND tu.notification_level = 0",
     )
     .await
 }
 
 /// `publish_unmuted`: to up to 100 users seen in the last week who watch
-/// or track the topic, its category or one of its tags (User.watching_topic).
+/// or track the topic, its category or one of its tags (User.watching_topic)
+/// and may see it.
 pub async fn publish_unmuted(
     bus: &pg_bus::Bus,
+    settings: &SiteSettings,
     conn: &mut PgConnection,
     topic_id: i32,
+    whisper: bool,
 ) -> Result<(), AppError> {
     publish_to_recent_users(
         bus,
+        settings,
         conn,
         topic_id,
+        whisper,
         "unmuted",
         "SELECT u.id FROM users u \
          LEFT JOIN category_users cu ON cu.user_id = u.id \
@@ -240,17 +303,18 @@ pub async fn publish_unmuted(
          LEFT JOIN topic_users tu ON tu.user_id = u.id AND tu.topic_id = $1 \
          LEFT JOIN tag_users tgu ON tgu.user_id = u.id \
            AND tgu.tag_id IN (SELECT tag_id FROM topic_tags WHERE topic_id = $1) \
-         WHERE (cu.notification_level > 0 OR tu.notification_level > 0 OR tgu.notification_level > 0) \
-           AND u.last_seen_at > now() - interval '7 days' \
-         ORDER BY u.last_seen_at DESC LIMIT 100",
+         WHERE (cu.notification_level > 0 OR tu.notification_level > 0 OR tgu.notification_level > 0)",
     )
     .await
 }
 
+/// `users_sql` ends in conditions on `users u`.
 async fn publish_to_recent_users(
     bus: &pg_bus::Bus,
+    settings: &SiteSettings,
     conn: &mut PgConnection,
     topic_id: i32,
+    whisper: bool,
     message_type: &str,
     users_sql: &str,
 ) -> Result<(), AppError> {
@@ -260,10 +324,14 @@ async fn publish_to_recent_users(
     if !topic.regular() {
         return Ok(());
     }
-    let users: Vec<i32> = sqlx::query_scalar(users_sql)
-        .bind(topic_id)
-        .fetch_all(&mut *conn)
-        .await?;
+    let audience = restrict_to_audience(conn, settings, &topic, "u.id", whisper).await?;
+    let users: Vec<i32> = sqlx::query_scalar(&format!(
+        "{users_sql} AND u.last_seen_at > now() - interval '7 days' AND {audience} \
+         ORDER BY u.last_seen_at DESC LIMIT 100"
+    ))
+    .bind(topic_id)
+    .fetch_all(&mut *conn)
+    .await?;
     if users.is_empty() {
         return Ok(());
     }
@@ -285,8 +353,7 @@ fn dedup_user_tags(mut users: Vec<i32>) -> Vec<String> {
 }
 
 /// `publish_unread`: a reply, to the users tracking or watching the
-/// topic other than its author; for a whisper only those in staff or the
-/// whisperer groups, in a restricted category only its groups' members.
+/// topic other than its author who may see it.
 pub async fn publish_unread(
     bus: &pg_bus::Bus,
     settings: &SiteSettings,
@@ -308,40 +375,17 @@ pub async fn publish_unread(
     if !topic.regular() || post_type == post_types::SMALL_ACTION {
         return Ok(());
     }
-    let groups: Vec<i32> = if post_type == post_types::WHISPER {
-        let mut ids = vec![STAFF];
-        ids.extend(
-            settings
-                .group_ids("whispers_allowed_groups")?
-                .into_iter()
-                .map(|id| id as i32),
-        );
-        ids
-    } else if topic.read_restricted == Some(true) {
-        sqlx::query_scalar("SELECT group_id FROM category_groups WHERE category_id = $1")
-            .bind(topic.category_id)
-            .fetch_all(&mut *conn)
-            .await?
-    } else {
-        Vec::new()
-    };
-    // A logged_in_users grant reaches every tracking user.
-    let groups = if groups.contains(&LOGGED_IN_USERS) {
-        Vec::new()
-    } else {
-        groups
-    };
+    let whisper = post_type == post_types::WHISPER;
+    let audience = restrict_to_audience(conn, settings, &topic, "tu.user_id", whisper).await?;
     // TopicUser.tracking(topic_id): COALESCE(level, regular) >= tracking.
-    let users: Vec<i32> = sqlx::query_scalar(
+    let users: Vec<i32> = sqlx::query_scalar(&format!(
         "SELECT tu.user_id FROM topic_users tu \
          WHERE tu.topic_id = $1 AND COALESCE(tu.notification_level, 1) >= 2 \
            AND tu.user_id IS DISTINCT FROM $2 \
-           AND (cardinality($3::int[]) = 0 OR EXISTS (SELECT 1 FROM group_users gu \
-                WHERE gu.user_id = tu.user_id AND gu.group_id = ANY($3::int[])))",
-    )
+           AND {audience}"
+    ))
     .bind(topic_id)
     .bind(author)
-    .bind(&groups)
     .fetch_all(&mut *conn)
     .await?;
     if users.is_empty() {
@@ -398,24 +442,20 @@ pub async fn publish_read(
 }
 
 /// `publish_read_message`'s highest post number: the staff one for a
-/// whisperer (staff, or in whispers_allowed_groups).
+/// whisperer.
 pub async fn highest_for_reader(
     settings: &SiteSettings,
     conn: &mut PgConnection,
     topic_id: i32,
     user_id: i32,
 ) -> Result<Option<i32>, AppError> {
-    let groups = settings.group_ids("whispers_allowed_groups")?;
-    let whisperer: bool = sqlx::query_scalar(
-        "SELECT (admin OR moderator) OR EXISTS (SELECT 1 FROM group_users \
-           WHERE user_id = $1 AND group_id::bigint = ANY($2::bigint[])) \
-         FROM users WHERE id = $1",
-    )
+    let whisperers = whisperers_sql(settings, "users.id")?;
+    let whisperer: bool = sqlx::query_scalar(&format!(
+        "SELECT EXISTS (SELECT 1 FROM users WHERE id = $1 AND {whisperers})"
+    ))
     .bind(user_id)
-    .bind(&groups)
-    .fetch_optional(&mut *conn)
-    .await?
-    .unwrap_or(false);
+    .fetch_one(&mut *conn)
+    .await?;
     let column = if whisperer {
         "highest_staff_post_number"
     } else {

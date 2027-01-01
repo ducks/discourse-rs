@@ -98,7 +98,7 @@ pub async fn accepted_answers(
 }
 
 /// `AcceptedAnswersHelper.serialize(topic, guardian)`
-async fn serialize(
+pub(super) async fn serialize(
     state: &AppState,
     conn: &mut sqlx::PgConnection,
     settings: &SiteSettings,

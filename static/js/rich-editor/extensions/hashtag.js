@@ -3,7 +3,7 @@
 // valid one is drawn with its type's icon (static/js/hashtags.js
 // generateIconHtml) and its text, an invalid one goes back to text.
 import { emojiUnescape } from "discourse/rich-editor/engine";
-import { isBoundary } from "discourse/rich-editor/plugin-utils";
+import { escapeExpression, isBoundary } from "discourse/rich-editor/plugin-utils";
 
 var VALID_HASHTAGS = new Map();
 var INVALID_HASHTAGS = new Set();
@@ -248,7 +248,7 @@ export default {
 
                 // drawn by its type
                 var displayText = validHashtag.text || name;
-                var tagText = typeof displayText === "string" ? emojiUnescape(displayText) : displayText;
+                var tagText = typeof displayText === "string" ? emojiUnescape(escapeExpression(displayText)) : displayText;
                 var hashtagIconHTML = validHashtag.iconHtml || iconHtml(validHashtag);
 
                 domNode.innerHTML = hashtagIconHTML + tagText;

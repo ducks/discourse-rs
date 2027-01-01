@@ -893,7 +893,9 @@ async fn log_on_user(
         &state.i18n,
         &state.config.globals,
         &state.site_setting_defs,
+        s,
         user_id,
+        &ip,
     )
     .await?;
     crate::session::token::enforce_session_count_limit(
@@ -2243,13 +2245,23 @@ pub async fn verify_login_code(
     }
     // process_verified_invite_login_code
     let must_approve = s.get("must_approve_users")?.truthy();
-    if let Some((_, approved, suspended)) = matched {
+    if let Some((id, approved, suspended)) = matched {
         if must_approve && !approved {
             tx.commit().await?;
             return Ok(Json(json!({"error": t(&state, "login.not_approved")})).into_response());
         }
         if suspended {
             return Err(Unsupported("a suspended user verifying an invite login code").into());
+        }
+        let username: String = sqlx::query_scalar("SELECT username FROM users WHERE id = $1")
+            .bind(id)
+            .fetch_one(&mut *tx)
+            .await?;
+        if let Some(error) =
+            crate::accounts::login_address_error(&state, &s, &mut tx, id, &username, &ip).await?
+        {
+            tx.commit().await?;
+            return Ok(Json(json!({ "error": error })).into_response());
         }
     }
     let name = string("name")
