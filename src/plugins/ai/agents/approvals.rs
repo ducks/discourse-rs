@@ -23,18 +23,27 @@ const NEEDS_APPROVAL: i64 = 9;
 
 /// The ported tools whose `requires_approval?` is true. One that is not
 /// ported is refused when it is called, before anyone is asked about it.
-fn asks(tool: &RuntimeTool) -> bool {
+fn asks(tool: &RuntimeTool) -> Option<&'static str> {
     let RuntimeTool::Recorded(tool) = tool else {
-        return false;
+        return None;
     };
     let class = tool.class.strip_prefix("DiscourseAi::Agents::Tools::");
-    class.is_some_and(|class| actions::name_of(class).is_some())
+    class.and_then(actions::name_of)
 }
 
 /// `tool_requires_approval?(tool)`. The one agent with a limit to how many
 /// a request may ask for is the admin assistant, which is not ported.
 pub fn required(agent: &Agent, tool: &RuntimeTool) -> bool {
-    agent.row.require_approval && asks(tool)
+    asks(tool).is_some_and(|name| agent.row.require_approval || actions::mandatory(name))
+}
+
+/// `tool.validation_error`: what keeps a call from being asked about.
+pub async fn invalid(cx: &Cx<'_>, call: &Invocation) -> Result<Option<Value>, AppError> {
+    let Some(name) = asks(&call.tool) else {
+        return Ok(None);
+    };
+    let mut conn = cx.pool.acquire().await?;
+    actions::validation_error(&mut conn, cx.i18n, name, &call.parameters).await
 }
 
 /// `enqueue_tool_for_approval`: the card for the reply, and the result the

@@ -4752,8 +4752,8 @@ route table has been made, so this list may be short.
     reach is refused, where Rails does nothing and answers success; and
     a topic it restores counts again for its posters, which Rails skips.
     SetSlowMode and MovePosts (feat/ai-tools-slow-mode-move).
-    Left: the rest of moderation and admin (SuspendUser,
-    ChangeSiteSetting, ...), appearance changes, GitHub and the web (WebBrowser, Google,
+    SuspendUser and SilenceUser (feat/ai-tools-suspend-silence).
+    Left: the rest of moderation and admin (ChangeSiteSetting, ...), appearance changes, GitHub and the web (WebBrowser, Google,
     DiscourseMetaSearch), artifacts (with the AiArtifacts and artifact
     share controllers), images, SpawnAgent (SubagentRunner) and
     ToolDiscovery; an approval's DSA statement (approving is refused

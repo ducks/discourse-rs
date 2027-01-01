@@ -642,3 +642,35 @@ async fn without_asking_a_tool_does_what_who_it_answers_may() {
         }
     }
 }
+
+#[tokio::test(flavor = "multi_thread")]
+async fn suspending_someone_is_always_asked_about_once_it_makes_sense() {
+    // An agent that need not ask for its other tools.
+    let (_db, st, model, _) = forum(false).await;
+    let asked = async |arguments: Value| -> i64 {
+        equip(&st, &model, "SuspendUser", "suspend_user", arguments).await;
+        let question = json!({ "agent_id": 9501, "query": "Suspend them", "username": "user2" });
+        let (told, whole) = pieces(ask(&st, "admin", question).await).await;
+        assert!(whole, "{told:?}");
+        sqlx::query_scalar("SELECT count(*) FROM reviewables")
+            .fetch_one(&st.pool)
+            .await
+            .unwrap()
+    };
+    for wrong in [
+        json!({ "username": "nobody_here", "duration_days": 3, "reason": "Spam" }),
+        json!({ "username": "user1", "duration_days": 3, "reason": " " }),
+        json!({ "username": "user1", "duration_days": 0, "reason": "Spam" }),
+        json!({ "username": "user1", "duration_days": 36501, "reason": "Spam" }),
+    ] {
+        assert_eq!(asked(wrong.clone()).await, 0, "{wrong}");
+    }
+    let right = json!({ "username": "user1", "duration_days": 3, "reason": "Spam" });
+    assert_eq!(asked(right).await, 1);
+    let suspended: i64 =
+        sqlx::query_scalar("SELECT count(*) FROM users WHERE suspended_till IS NOT NULL")
+            .fetch_one(&st.pool)
+            .await
+            .unwrap();
+    assert_eq!(suspended, 0);
+}

@@ -201,6 +201,7 @@ pub async fn perform(
             bot,
             &action.tool_name,
             parameters,
+            Some(reviewable_id),
         )
         .await?;
         let ran = match ran {

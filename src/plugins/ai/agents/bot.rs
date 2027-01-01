@@ -859,6 +859,12 @@ impl Batch<'_, '_> {
     async fn invoke(&mut self, call: &Invocation) -> Result<Found, AppError> {
         let (cx, tools) = (self.cx, self.bot.tools);
         if approvals::required(self.bot.agent, &call.tool) {
+            if let Some(result) = approvals::invalid(cx, call).await? {
+                return Ok(Found {
+                    result,
+                    ..Found::default()
+                });
+            }
             let bot = self.bot;
             let asked =
                 approvals::enqueue(cx, bot.agent, bot.model.id, bot.user_id, call, self.context);
