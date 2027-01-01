@@ -126,8 +126,8 @@ test("a thread message's actions: react, edit from the menu, no reply", async ({
   await expect(async () => {
     await page.mouse.move(0, 0);
     await message.hover();
-    await page.locator(".chat-thread .chat-message-actions .more-buttons summary").click({ timeout: 2000 });
-    await page.locator(".chat-thread .more-actions-chat .select-kit-row[data-value='edit']").click({ timeout: 2000 });
+    await message.locator(".chat-message-actions .more-buttons summary").click({ timeout: 2000 });
+    await message.locator(".more-actions-chat .select-kit-row[data-value='edit']").click({ timeout: 2000 });
   }).toPass({ timeout: 20_000 });
   const composer = page.locator(".chat-thread #thread-composer");
   await expect(composer).toHaveValue(own);
@@ -154,11 +154,12 @@ test("a thread message's actions: react, edit from the menu, no reply", async ({
   const target = page.locator(".chat-thread .chat-message-container", { hasText: edited });
   // The edit's bus messages may still draw the message again (and its
   // toolbar with it): open the menu until the pick lands.
+  // From its own toolbar: without it the pointer is over the message above.
   await expect(async () => {
     await page.mouse.move(0, 0);
     await target.hover();
-    await page.locator(".chat-thread .chat-message-actions .more-buttons summary").click({ timeout: 2000 });
-    await page.locator(".chat-thread .more-actions-chat .select-kit-row[data-value='select']").click({ timeout: 2000 });
+    await target.locator(".chat-message-actions .more-buttons summary").click({ timeout: 2000 });
+    await target.locator(".more-actions-chat .select-kit-row[data-value='select']").click({ timeout: 2000 });
   }).toPass({ timeout: 20_000 });
   const bar = page.locator(".chat-thread .chat-selection-management");
   await expect(bar).toBeVisible();
