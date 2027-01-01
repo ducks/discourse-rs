@@ -209,11 +209,10 @@ impl Context<'_> {
                 crate::search::ts_query_sql(crate::search::ts_config(&locale), 2)
             ));
             // Search.prepare_data: URLs lose their query.
-            crate::search::ts_query_value(
-                &crate::search::uri::strip_url_queries(&processed),
-                "",
-                true,
-            )
+            let term = crate::search::uri::strip_url_queries(&processed);
+            crate::search::limits::check(&mut *self.conn, crate::search::ts_config(&locale), &term)
+                .await?;
+            crate::search::ts_query_value(&term, "", true)
         };
         if ts_value.is_empty() {
             sql.push_str(" AND $2::text IS NOT NULL");

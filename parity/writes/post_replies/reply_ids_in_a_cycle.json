@@ -1,0 +1,155 @@
+{
+  "name": "reply_ids_in_a_cycle",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/posts/35/reply-ids.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/36/reply-ids.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/37/reply-ids.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/38/reply-ids.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/52/reply-ids.json"
+    }
+  ],
+  "started_at": "2027-01-01T19:04:49.047557",
+  "transaction_started_at": "2027-01-01T19:04:48.296666",
+  "responses": [
+    {
+      "status": 200,
+      "body": [
+        {
+          "id": 35,
+          "level": 4
+        },
+        {
+          "id": 37,
+          "level": 2
+        },
+        {
+          "id": 52,
+          "level": 3
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "body": [
+        {
+          "id": 35,
+          "level": 3
+        },
+        {
+          "id": 37,
+          "level": 1
+        },
+        {
+          "id": 52,
+          "level": 2
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "body": [
+        {
+          "id": 35,
+          "level": 2
+        },
+        {
+          "id": 37,
+          "level": 3
+        },
+        {
+          "id": 52,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "body": []
+    },
+    {
+      "status": 200,
+      "body": [
+        {
+          "id": 35,
+          "level": 1
+        },
+        {
+          "id": 37,
+          "level": 2
+        },
+        {
+          "id": 52,
+          "level": 3
+        }
+      ]
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "39CotkJEI9FCD2QT7+tR8VEmtQM=",
+            "created_at": "2027-01-01T19:04:48.588214",
+            "rotated_at": "2027-01-01T19:04:48.587609",
+            "updated_at": "2027-01-01T19:04:48.588214",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "39CotkJEI9FCD2QT7+tR8VEmtQM=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T19:04:49.058072",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "39CotkJEI9FCD2QT7+tR8VEmtQM=",
+            "created_at": "2027-01-01T19:04:48.588214",
+            "rotated_at": "2027-01-01T19:04:48.587609",
+            "updated_at": "2027-01-01T19:04:48.588214",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "39CotkJEI9FCD2QT7+tR8VEmtQM=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {},
+  "setup": [
+    "INSERT INTO post_replies (post_id, reply_post_id, created_at, updated_at) VALUES (35, 36, now(), now()), (36, 37, now(), now()), (35, 38, now(), now()), (37, 38, now(), now()), (37, 52, now(), now()), (52, 36, now(), now()), (52, 35, now(), now()), (36, 36, now(), now()) ON CONFLICT DO NOTHING"
+  ],
+  "recorded_from": {
+    "case": "4ffc33b0ec06fc9d4c7f97624f5ef063183d75fb7575d331ac5ffd04ab8f26b8",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

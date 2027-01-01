@@ -1,0 +1,866 @@
+{
+  "name": "term_limits",
+  "user": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/search/query.json?term=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "method": "GET",
+      "path": "/search/query.json?term=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16%20word17-part17"
+    },
+    {
+      "method": "GET",
+      "path": "/search/query.json?term=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16"
+    },
+    {
+      "method": "GET",
+      "path": "/search/query.json?term=word1%20word2%20word3%20word4%20word5%20word6%20word7%20word8%20word9%20word10%20word11%20word12%20word13%20word14%20word15%20word16%20word17%20word18%20word19%20word20%20word21%20word22%20word23%20word24%20word25%20word26%20word27%20word28%20word29%20word30%20word31%20word32%20word33%20word34%20word35%20word36%20word37%20word38%20word39%20word40%20word41%20word42%20word43%20word44%20word45%20word46%20word47%20word48%20word49%20word50%20word51"
+    },
+    {
+      "method": "GET",
+      "path": "/search/query.json?term=order%3Alatest%20word1%20word2%20word3%20word4%20word5%20word6%20word7%20word8%20word9%20word10%20word11%20word12%20word13%20word14%20word15%20word16%20word17%20word18%20word19%20word20%20word21%20word22%20word23%20word24%20word25%20word26%20word27%20word28%20word29%20word30%20word31%20word32%20word33%20word34%20word35%20word36%20word37%20word38%20word39%20word40%20word41%20word42%20word43%20word44%20word45%20word46%20word47%20word48%20word49%20word50%20word51"
+    },
+    {
+      "method": "GET",
+      "path": "/search/query.json?term=caf%C3%A91%20caf%C3%A92%20caf%C3%A93%20caf%C3%A94%20caf%C3%A95%20caf%C3%A96%20caf%C3%A97%20caf%C3%A98%20caf%C3%A99%20caf%C3%A910%20caf%C3%A911%20caf%C3%A912%20caf%C3%A913%20caf%C3%A914%20caf%C3%A915%20caf%C3%A916%20caf%C3%A917%20caf%C3%A918%20caf%C3%A919%20caf%C3%A920%20caf%C3%A921%20caf%C3%A922%20caf%C3%A923%20caf%C3%A924%20caf%C3%A925%20caf%C3%A926%20caf%C3%A927%20caf%C3%A928%20caf%C3%A929%20caf%C3%A930%20caf%C3%A931%20caf%C3%A932%20caf%C3%A933%20caf%C3%A934%20caf%C3%A935%20caf%C3%A936%20caf%C3%A937%20caf%C3%A938%20caf%C3%A939%20caf%C3%A940%20caf%C3%A941%20caf%C3%A942%20caf%C3%A943%20caf%C3%A944%20caf%C3%A945%20caf%C3%A946%20caf%C3%A947%20caf%C3%A948%20caf%C3%A949%20caf%C3%A950%20caf%C3%A951"
+    },
+    {
+      "method": "GET",
+      "path": "/search/query.json?term=word1%20word2%20word3%20word4%20word5%20word6%20word7%20word8%20word9%20word10%20word11%20word12%20word13%20word14%20word15%20word16%20word17%20word18%20word19%20word20%20word21%20word22%20word23%20word24%20word25%20word26%20word27%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the"
+    },
+    {
+      "method": "GET",
+      "path": "/search/query.json?term=what%20is%20this%3Fhowto"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16%20word17-part17"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=word1%20word2%20word3%20word4%20word5%20word6%20word7%20word8%20word9%20word10%20word11%20word12%20word13%20word14%20word15%20word16%20word17%20word18%20word19%20word20%20word21%20word22%20word23%20word24%20word25%20word26%20word27%20word28%20word29%20word30%20word31%20word32%20word33%20word34%20word35%20word36%20word37%20word38%20word39%20word40%20word41%20word42%20word43%20word44%20word45%20word46%20word47%20word48%20word49%20word50%20word51"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=order%3Alatest%20word1%20word2%20word3%20word4%20word5%20word6%20word7%20word8%20word9%20word10%20word11%20word12%20word13%20word14%20word15%20word16%20word17%20word18%20word19%20word20%20word21%20word22%20word23%20word24%20word25%20word26%20word27%20word28%20word29%20word30%20word31%20word32%20word33%20word34%20word35%20word36%20word37%20word38%20word39%20word40%20word41%20word42%20word43%20word44%20word45%20word46%20word47%20word48%20word49%20word50%20word51"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=caf%C3%A91%20caf%C3%A92%20caf%C3%A93%20caf%C3%A94%20caf%C3%A95%20caf%C3%A96%20caf%C3%A97%20caf%C3%A98%20caf%C3%A99%20caf%C3%A910%20caf%C3%A911%20caf%C3%A912%20caf%C3%A913%20caf%C3%A914%20caf%C3%A915%20caf%C3%A916%20caf%C3%A917%20caf%C3%A918%20caf%C3%A919%20caf%C3%A920%20caf%C3%A921%20caf%C3%A922%20caf%C3%A923%20caf%C3%A924%20caf%C3%A925%20caf%C3%A926%20caf%C3%A927%20caf%C3%A928%20caf%C3%A929%20caf%C3%A930%20caf%C3%A931%20caf%C3%A932%20caf%C3%A933%20caf%C3%A934%20caf%C3%A935%20caf%C3%A936%20caf%C3%A937%20caf%C3%A938%20caf%C3%A939%20caf%C3%A940%20caf%C3%A941%20caf%C3%A942%20caf%C3%A943%20caf%C3%A944%20caf%C3%A945%20caf%C3%A946%20caf%C3%A947%20caf%C3%A948%20caf%C3%A949%20caf%C3%A950%20caf%C3%A951"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=word1%20word2%20word3%20word4%20word5%20word6%20word7%20word8%20word9%20word10%20word11%20word12%20word13%20word14%20word15%20word16%20word17%20word18%20word19%20word20%20word21%20word22%20word23%20word24%20word25%20word26%20word27%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=what%20is%20this%3Fhowto"
+    },
+    {
+      "method": "GET",
+      "path": "/search/query.json?type_filter=user&term=word1%20word2%20word3%20word4%20word5%20word6%20word7%20word8%20word9%20word10%20word11%20word12%20word13%20word14%20word15%20word16%20word17%20word18%20word19%20word20%20word21%20word22%20word23%20word24%20word25%20word26%20word27%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the"
+    },
+    {
+      "method": "GET",
+      "path": "/search/query.json?type_filter=exclude_topics&term=word1%20word2%20word3%20word4%20word5%20word6%20word7%20word8%20word9%20word10%20word11%20word12%20word13%20word14%20word15%20word16%20word17%20word18%20word19%20word20%20word21%20word22%20word23%20word24%20word25%20word26%20word27%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the"
+    },
+    {
+      "method": "GET",
+      "path": "/search/query.json?type_filter=topic&term=word1%20word2%20word3%20word4%20word5%20word6%20word7%20word8%20word9%20word10%20word11%20word12%20word13%20word14%20word15%20word16%20word17%20word18%20word19%20word20%20word21%20word22%20word23%20word24%20word25%20word26%20word27%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the%20the"
+    },
+    {
+      "method": "GET",
+      "path": "/search/query.json?type_filter=category&term=word1%20word2%20word3%20word4%20word5%20word6%20word7%20word8%20word9%20word10%20word11%20word12%20word13%20word14%20word15%20word16%20word17%20word18%20word19%20word20%20word21%20word22%20word23%20word24%20word25%20word26%20word27%20word28%20word29%20word30%20word31%20word32%20word33%20word34%20word35%20word36%20word37%20word38%20word39%20word40%20word41%20word42%20word43%20word44%20word45%20word46%20word47%20word48%20word49%20word50%20word51"
+    },
+    {
+      "method": "GET",
+      "path": "/search/query.json?search_context%5Btype%5D=topic&search_context%5Bid%5D=35&term=word1%20word2%20word3%20word4%20word5%20word6%20word7%20word8%20word9%20word10%20word11%20word12%20word13%20word14%20word15%20word16%20word17%20word18%20word19%20word20%20word21%20word22%20word23%20word24%20word25%20word26%20word27%20word28%20word29%20word30%20word31%20word32%20word33%20word34%20word35%20word36%20word37%20word38%20word39%20word40%20word41%20word42%20word43%20word44%20word45%20word46%20word47%20word48%20word49%20word50%20word51"
+    }
+  ],
+  "started_at": "2027-01-01T19:04:54.230122",
+  "transaction_started_at": "2027-01-01T19:04:53.475962",
+  "responses": [
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "posts": [],
+        "users": [],
+        "categories": [],
+        "tags": [],
+        "groups": [],
+        "grouped_search_result": {
+          "more_posts": null,
+          "more_users": null,
+          "more_categories": null,
+          "term": "word1-part1 word2-part2 word3-part3 word4-part4 word5-part5 word6-part6 word7-part7 word8-part8 word9-part9 word10-part10 word11-part11 word12-part12 word13-part13 word14-part14 word15-part15 word16-part16",
+          "search_log_id": 3,
+          "more_full_page_results": null,
+          "can_create_topic": false,
+          "error": null,
+          "extra": {},
+          "post_ids": [],
+          "user_ids": [],
+          "category_ids": [],
+          "tag_ids": [],
+          "group_ids": []
+        }
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "posts": [
+          {
+            "id": 42,
+            "name": "User1",
+            "username": "user1",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+            "created_at": "2026-12-23T17:19:56.447Z",
+            "like_count": 0,
+            "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
+            "post_number": 1,
+            "topic_id": 38
+          },
+          {
+            "id": 46,
+            "name": "User0",
+            "username": "user0",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+            "created_at": "2026-12-23T17:19:56.905Z",
+            "like_count": 1,
+            "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
+            "post_number": 1,
+            "topic_id": 41
+          }
+        ],
+        "topics": [
+          {
+            "fancy_title": "Parity fixture: tagged in a subcategory",
+            "id": 38,
+            "title": "Parity fixture: tagged in a subcategory",
+            "slug": "parity-fixture-tagged-in-a-subcategory",
+            "posts_count": 1,
+            "reply_count": 0,
+            "highest_post_number": 1,
+            "created_at": "2026-12-23T17:19:56.412Z",
+            "last_posted_at": "2026-12-23T17:19:56.447Z",
+            "bumped": true,
+            "bumped_at": "2026-12-23T17:19:56.447Z",
+            "archetype": "regular",
+            "unseen": false,
+            "pinned": false,
+            "unpinned": null,
+            "visible": true,
+            "closed": false,
+            "archived": false,
+            "bookmarked": null,
+            "liked": null,
+            "tags": [
+              {
+                "id": 1,
+                "name": "howto",
+                "slug": "howto"
+              }
+            ],
+            "tags_descriptions": {},
+            "category_id": 34,
+            "has_accepted_answer": false,
+            "can_have_answer": false
+          },
+          {
+            "fancy_title": "Parity fixture: liked and archived",
+            "id": 41,
+            "title": "Parity fixture: liked and archived",
+            "slug": "parity-fixture-liked-and-archived",
+            "posts_count": 1,
+            "reply_count": 0,
+            "highest_post_number": 1,
+            "created_at": "2026-12-23T17:19:56.872Z",
+            "last_posted_at": "2026-12-23T17:19:56.905Z",
+            "bumped": true,
+            "bumped_at": "2026-12-23T17:19:56.905Z",
+            "archetype": "regular",
+            "unseen": false,
+            "pinned": false,
+            "unpinned": null,
+            "visible": true,
+            "closed": false,
+            "archived": true,
+            "bookmarked": null,
+            "liked": null,
+            "tags": [
+              {
+                "id": 2,
+                "name": "guide",
+                "slug": "guide"
+              },
+              {
+                "id": 1,
+                "name": "howto",
+                "slug": "howto"
+              }
+            ],
+            "tags_descriptions": {},
+            "category_id": 4,
+            "has_accepted_answer": false,
+            "can_have_answer": false
+          }
+        ],
+        "users": [],
+        "categories": [],
+        "tags": [
+          {
+            "id": 1,
+            "name": "howto",
+            "slug": "howto",
+            "topic_count": 2,
+            "staff": false,
+            "description": null,
+            "description_cooked": null
+          }
+        ],
+        "groups": [],
+        "grouped_search_result": {
+          "more_posts": null,
+          "more_users": null,
+          "more_categories": null,
+          "term": "what is this?howto",
+          "search_log_id": 8,
+          "more_full_page_results": null,
+          "can_create_topic": false,
+          "error": null,
+          "extra": {},
+          "post_ids": [
+            42,
+            46
+          ],
+          "user_ids": [],
+          "category_ids": [],
+          "tag_ids": [
+            1
+          ],
+          "group_ids": []
+        }
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "posts": [],
+        "users": [],
+        "categories": [],
+        "tags": [],
+        "groups": [],
+        "grouped_search_result": {
+          "more_posts": null,
+          "more_users": null,
+          "more_categories": null,
+          "term": "word1-part1 word2-part2 word3-part3 word4-part4 word5-part5 word6-part6 word7-part7 word8-part8 word9-part9 word10-part10 word11-part11 word12-part12 word13-part13 word14-part14 word15-part15 word16-part16",
+          "search_log_id": 11,
+          "more_full_page_results": null,
+          "can_create_topic": false,
+          "error": null,
+          "extra": {},
+          "post_ids": [],
+          "user_ids": [],
+          "category_ids": [],
+          "tag_ids": [],
+          "group_ids": []
+        }
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "posts": [],
+        "users": [],
+        "categories": [],
+        "tags": [],
+        "groups": [],
+        "grouped_search_result": {
+          "more_posts": null,
+          "more_users": null,
+          "more_categories": null,
+          "term": "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+          "search_log_id": 15,
+          "more_full_page_results": null,
+          "can_create_topic": false,
+          "error": null,
+          "extra": {},
+          "post_ids": [],
+          "user_ids": [],
+          "category_ids": [],
+          "tag_ids": [],
+          "group_ids": []
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "posts": [
+          {
+            "id": 42,
+            "name": "User1",
+            "username": "user1",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+            "created_at": "2026-12-23T17:19:56.447Z",
+            "like_count": 0,
+            "blurb": "A topic in a subcategory carrying a tag, so tags and category ids show up.",
+            "post_number": 1,
+            "topic_id": 38
+          },
+          {
+            "id": 46,
+            "name": "User0",
+            "username": "user0",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+            "created_at": "2026-12-23T17:19:56.905Z",
+            "like_count": 1,
+            "blurb": "An archived topic whose first post got a like, for like_count and op_like_count.",
+            "post_number": 1,
+            "topic_id": 41
+          }
+        ],
+        "topics": [
+          {
+            "fancy_title": "Parity fixture: tagged in a subcategory",
+            "id": 38,
+            "title": "Parity fixture: tagged in a subcategory",
+            "slug": "parity-fixture-tagged-in-a-subcategory",
+            "posts_count": 1,
+            "reply_count": 0,
+            "highest_post_number": 1,
+            "created_at": "2026-12-23T17:19:56.412Z",
+            "last_posted_at": "2026-12-23T17:19:56.447Z",
+            "bumped": true,
+            "bumped_at": "2026-12-23T17:19:56.447Z",
+            "archetype": "regular",
+            "unseen": false,
+            "pinned": false,
+            "unpinned": null,
+            "visible": true,
+            "closed": false,
+            "archived": false,
+            "bookmarked": null,
+            "liked": null,
+            "tags": [
+              {
+                "id": 1,
+                "name": "howto",
+                "slug": "howto"
+              }
+            ],
+            "tags_descriptions": {},
+            "category_id": 34,
+            "has_accepted_answer": false,
+            "can_have_answer": false
+          },
+          {
+            "fancy_title": "Parity fixture: liked and archived",
+            "id": 41,
+            "title": "Parity fixture: liked and archived",
+            "slug": "parity-fixture-liked-and-archived",
+            "posts_count": 1,
+            "reply_count": 0,
+            "highest_post_number": 1,
+            "created_at": "2026-12-23T17:19:56.872Z",
+            "last_posted_at": "2026-12-23T17:19:56.905Z",
+            "bumped": true,
+            "bumped_at": "2026-12-23T17:19:56.905Z",
+            "archetype": "regular",
+            "unseen": false,
+            "pinned": false,
+            "unpinned": null,
+            "visible": true,
+            "closed": false,
+            "archived": true,
+            "bookmarked": null,
+            "liked": null,
+            "tags": [
+              {
+                "id": 2,
+                "name": "guide",
+                "slug": "guide"
+              },
+              {
+                "id": 1,
+                "name": "howto",
+                "slug": "howto"
+              }
+            ],
+            "tags_descriptions": {},
+            "category_id": 4,
+            "has_accepted_answer": false,
+            "can_have_answer": false
+          }
+        ],
+        "users": [],
+        "categories": [],
+        "tags": [],
+        "groups": [],
+        "grouped_search_result": {
+          "more_posts": null,
+          "more_users": null,
+          "more_categories": null,
+          "term": "what is this?howto",
+          "search_log_id": 16,
+          "more_full_page_results": null,
+          "can_create_topic": false,
+          "error": null,
+          "extra": {},
+          "post_ids": [
+            42,
+            46
+          ],
+          "user_ids": [],
+          "category_ids": [],
+          "tag_ids": [],
+          "group_ids": []
+        }
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "posts": [],
+        "users": [],
+        "categories": [],
+        "tags": [],
+        "groups": [],
+        "grouped_search_result": {
+          "more_posts": null,
+          "more_users": null,
+          "more_categories": null,
+          "term": "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+          "search_log_id": 17,
+          "more_full_page_results": null,
+          "can_create_topic": false,
+          "error": null,
+          "extra": {},
+          "post_ids": [],
+          "user_ids": [],
+          "category_ids": [],
+          "tag_ids": [],
+          "group_ids": []
+        }
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Your search query is too long. Please shorten it and try again."
+        ],
+        "error_type": "invalid_parameters"
+      }
+    }
+  ],
+  "changes": {
+    "search_logs": {
+      "inserted": [
+        {
+          "id": 8,
+          "term": "what is this?howto",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.345146",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 1,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 9,
+          "term": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.457735",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 2,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 1,
+          "term": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.240098",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 1,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 2,
+          "term": "word1-part1 word2-part2 word3-part3 word4-part4 word5-part5 word6-part6 word7-part7 word8-part8 word9-part9 word10-part10 word11-part11 word12-part12 word13-part13 word14-part14 word15-part15 word16-part16 word17-part17",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.253665",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 1,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 3,
+          "term": "word1-part1 word2-part2 word3-part3 word4-part4 word5-part5 word6-part6 word7-part7 word8-part8 word9-part9 word10-part10 word11-part11 word12-part12 word13-part13 word14-part14 word15-part15 word16-part16",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.264604",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 1,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 4,
+          "term": "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30 word31 word32 word33 word34 word35 word36 word37 word38 word39 word40 word41 word42 word43 word44 word45 word46 word47 word48 word49 word50 word51",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.297953",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 1,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 5,
+          "term": "order:latest word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30 word31 word32 word33 word34 word35 word36 word37 word38 word39 word40 word41 word42 word43 word44 word45 word46 word47 word48 word49 word50 word51",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.309903",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 1,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 6,
+          "term": "café1 café2 café3 café4 café5 café6 café7 café8 café9 café10 café11 café12 café13 café14 café15 café16 café17 café18 café19 café20 café21 café22 café23 café24 café25 café26 café27 café28 café29 café30 café31 café32 café33 café34 café35 café36 café37 café38 café39 café40 café41 café42 café43 café44 café45 café46 café47 café48 café49 café50 café51",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.322017",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 1,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 7,
+          "term": "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.334441",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 1,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 10,
+          "term": "word1-part1 word2-part2 word3-part3 word4-part4 word5-part5 word6-part6 word7-part7 word8-part8 word9-part9 word10-part10 word11-part11 word12-part12 word13-part13 word14-part14 word15-part15 word16-part16 word17-part17",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.467741",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 2,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 11,
+          "term": "word1-part1 word2-part2 word3-part3 word4-part4 word5-part5 word6-part6 word7-part7 word8-part8 word9-part9 word10-part10 word11-part11 word12-part12 word13-part13 word14-part14 word15-part15 word16-part16",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.47701",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 2,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 12,
+          "term": "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30 word31 word32 word33 word34 word35 word36 word37 word38 word39 word40 word41 word42 word43 word44 word45 word46 word47 word48 word49 word50 word51",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.49462",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 2,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 13,
+          "term": "order:latest word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30 word31 word32 word33 word34 word35 word36 word37 word38 word39 word40 word41 word42 word43 word44 word45 word46 word47 word48 word49 word50 word51",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.505762",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 2,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 14,
+          "term": "café1 café2 café3 café4 café5 café6 café7 café8 café9 café10 café11 café12 café13 café14 café15 café16 café17 café18 café19 café20 café21 café22 café23 café24 café25 café26 café27 café28 café29 café30 café31 café32 café33 café34 café35 café36 café37 café38 café39 café40 café41 café42 café43 café44 café45 café46 café47 café48 café49 café50 café51",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.518242",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 2,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 15,
+          "term": "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.529693",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 2,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 16,
+          "term": "what is this?howto",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.584518",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 2,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 17,
+          "term": "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.631127",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 1,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        },
+        {
+          "id": 18,
+          "term": "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30 word31 word32 word33 word34 word35 word36 word37 word38 word39 word40 word41 word42 word43 word44 word45 word46 word47 word48 word49 word50 word51",
+          "crawler": false,
+          "user_id": null,
+          "created_at": "2027-01-01T19:04:54.659985",
+          "ip_address": "127.0.0.1",
+          "session_id": null,
+          "user_agent": null,
+          "search_type": 1,
+          "likely_crawler": false,
+          "search_result_id": null,
+          "search_result_type": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "search_logs": 1
+  },
+  "settings": {},
+  "setup": [],
+  "recorded_from": {
+    "case": "9e24de806a206986afa54150ef180ad8e06fc4a65ed6cc24f933f38349ec1c28",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

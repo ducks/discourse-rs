@@ -481,7 +481,7 @@ pub async fn suspend(
         first.get_or_insert(done);
     }
     let (full_reason, suspended_at) = first.unwrap_or_default();
-    trigger_post_action(db.reborrow(), ctx, guardian, p).await?;
+    Box::pin(trigger_post_action(db.reborrow(), ctx, guardian, p)).await?;
     let mut conn = db.acquire().await?;
     Ok(Outcome::Done(json!({
         "suspension": {
@@ -551,7 +551,7 @@ async fn trigger_post_action(
             };
             // reply_ids, read before the post goes.
             let replies = if action == "delete_replies" {
-                reply_ids(&mut conn, post_id, topic_id).await?
+                Box::pin(reply_ids(&mut conn, post_id, topic_id)).await?
             } else {
                 Vec::new()
             };
@@ -674,36 +674,15 @@ async fn delete_post(
 }
 
 /// `Post#reply_ids(guardian, only_replies_to_single_post: false)` for
-/// staff (who see every post): the replies, and theirs, up to
-/// MAX_REPLY_LEVEL, by id.
+/// staff (who see every post): the replies, and theirs, by id.
 async fn reply_ids(
     conn: &mut PgConnection,
     post_id: i32,
     topic_id: i32,
 ) -> Result<Vec<i32>, sqlx::Error> {
-    /// `Post::MAX_REPLY_LEVEL`
-    const MAX_REPLY_LEVEL: i32 = 1000;
-    sqlx::query_scalar(
-        "WITH RECURSIVE breadcrumb(id, level) AS ( \
-           SELECT $1::int, 0 \
-           UNION \
-           SELECT reply_post_id, level + 1 FROM post_replies AS r \
-             JOIN posts AS p ON p.id = reply_post_id \
-             JOIN breadcrumb AS b ON (r.post_id = b.id) \
-           WHERE r.post_id <> r.reply_post_id AND b.level < $2 AND p.topic_id = $3 \
-         ), breadcrumb_with_count AS ( \
-           SELECT id, level, COUNT(*) AS count FROM post_replies AS r \
-             JOIN breadcrumb AS b ON (r.reply_post_id = b.id) \
-           WHERE r.reply_post_id <> r.post_id GROUP BY id, level \
-         ) \
-         SELECT b.id FROM breadcrumb_with_count b JOIN posts p ON p.id = b.id \
-         WHERE b.level > 0 AND p.deleted_at IS NULL GROUP BY b.id ORDER BY b.id",
-    )
-    .bind(post_id)
-    .bind(MAX_REPLY_LEVEL)
-    .bind(topic_id)
-    .fetch_all(conn)
-    .await
+    let replies =
+        crate::routes::posts::reply_levels(conn, "TRUE", post_id, topic_id, false).await?;
+    Ok(replies.into_iter().map(|(id, _)| id).collect())
 }
 
 /// `Admin::UsersController#unsuspend` -> `UserSuspender.unsuspend`
@@ -920,7 +899,7 @@ pub async fn silence(
     }
     let primary = first.flatten();
     let primary_till = users.first().and_then(|u| u.silenced_till);
-    trigger_post_action(db.reborrow(), ctx, guardian, p).await?;
+    Box::pin(trigger_post_action(db.reborrow(), ctx, guardian, p)).await?;
     let mut conn = db.acquire().await?;
     let silenced_by = basic_user(&mut conn, ctx, actor.id).await?;
     let body = match primary {

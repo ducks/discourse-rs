@@ -62,7 +62,14 @@ impl std::fmt::Display for BookmarksError {
     }
 }
 
-impl std::error::Error for BookmarksError {}
+impl std::error::Error for BookmarksError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            BookmarksError::Db(e) => Some(e),
+            _ => None,
+        }
+    }
+}
 
 impl From<sqlx::Error> for BookmarksError {
     fn from(e: sqlx::Error) -> Self {
@@ -279,7 +286,11 @@ impl Bookmarks<'_> {
         let search = q.search_term.filter(|t| !crate::ruby::is_blank(t));
         let union = self.list_queries(user_id, search.is_some()).await?;
         let (ts_value, pattern) = match search {
-            Some(term) => (ts_query_value(term, "", true), format!("%{term}%")),
+            Some(term) => {
+                let config = ts_config(&self.settings.get("default_locale")?.to_s());
+                crate::search::limits::check(&mut *self.conn, config, term).await?;
+                (ts_query_value(term, "", true), format!("%{term}%"))
+            }
             None => (String::new(), String::new()),
         };
 

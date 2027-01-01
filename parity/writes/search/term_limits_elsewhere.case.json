@@ -1,0 +1,81 @@
+{
+  "user": "user1",
+  "settings": {
+    "minimum_topics_similar": 0
+  },
+  "setup": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/directory_items.json?period=all&order=likes_received&name=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "method": "GET",
+      "path": "/directory_items.json?period=all&order=likes_received&name=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16"
+    },
+    {
+      "method": "GET",
+      "path": "/directory_items.json?period=all&order=likes_received&name=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16%20word17-part17"
+    },
+    {
+      "method": "GET",
+      "path": "/latest.json?search=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "method": "GET",
+      "path": "/latest.json?search=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16"
+    },
+    {
+      "method": "GET",
+      "path": "/latest.json?search=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16%20word17-part17"
+    },
+    {
+      "method": "GET",
+      "path": "/topics/similar_to.json?title=Parity%20fixture%3A%20replies%20and%20posters&raw=caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20caf%C3%A9%20"
+    },
+    {
+      "method": "GET",
+      "path": "/topics/similar_to.json?title=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&raw=body"
+    },
+    {
+      "method": "GET",
+      "path": "/topics/similar_to.json?title=titlew1%20titlew2%20titlew3%20titlew4%20titlew5%20titlew6%20titlew7%20titlew8%20titlew9%20titlew10%20titlew11%20titlew12%20titlew13%20titlew14%20titlew15%20titlew16%20titlew17%20titlew18%20titlew19%20titlew20%20titlew21%20titlew22%20titlew23%20titlew24%20titlew25%20titlew26%20titlew27%20titlew28%20titlew29%20titlew30%20replies&raw=b1%20b2%20b3%20b4%20b5%20b6%20b7%20b8%20b9%20b10%20b11%20b12%20b13%20b14%20b15%20b16%20b17%20b18%20b19%20b20%20b21%20b22%20b23%20b24%20b25%20posters"
+    },
+    {
+      "method": "GET",
+      "path": "/topics/similar_to.json?title=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16%20word17-part17&raw=body"
+    },
+    {
+      "method": "GET",
+      "path": "/topics/similar_to.json?title=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16&raw=body"
+    },
+    {
+      "method": "GET",
+      "path": "/u/search/users.json?term=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "method": "GET",
+      "path": "/u/search/users.json?term=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16"
+    },
+    {
+      "method": "GET",
+      "path": "/u/search/users.json?term=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16%20word17-part17"
+    },
+    {
+      "method": "GET",
+      "path": "/u/user1/bookmarks.json?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "method": "GET",
+      "path": "/u/user1/bookmarks.json?q=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16"
+    },
+    {
+      "method": "GET",
+      "path": "/u/user1/bookmarks.json?q=word1-part1%20word2-part2%20word3-part3%20word4-part4%20word5-part5%20word6-part6%20word7-part7%20word8-part8%20word9-part9%20word10-part10%20word11-part11%20word12-part12%20word13-part13%20word14-part14%20word15-part15%20word16-part16%20word17-part17"
+    },
+    {
+      "method": "GET",
+      "path": "/u/user1/user-menu-bookmarks.json"
+    }
+  ]
+}

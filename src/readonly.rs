@@ -332,6 +332,21 @@ pub async fn gate(
     if response.extensions().get::<Raised>().is_some() {
         return refused(&state, &guardian, &headers, &uri, json).await;
     }
+    // The InvalidParameters rescue: its message, or the not-found page with
+    // a 400.
+    let invalid = response
+        .extensions()
+        .get::<crate::invalid_parameters::InvalidParameters>()
+        .copied();
+    if let Some(invalid) = invalid {
+        response = if json || writes {
+            invalid.response(&state)
+        } else {
+            let mut page = crate::routes::ember_not_found_page(&state, &guardian, &headers).await?;
+            *page.status_mut() = StatusCode::BAD_REQUEST;
+            page
+        };
+    }
     if mode.readonly {
         response
             .headers_mut()

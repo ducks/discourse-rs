@@ -140,7 +140,7 @@ impl Search<'_> {
     }
 
     /// `search_tags`: `tags:a,b` any of them, `tags:a+b` all of them
-    /// (synonyms read as their target); `-tags:` none of them.
+    /// (synonyms read as their target); `-tags:` not any, or not all.
     pub(super) async fn tags_filter(
         &mut self,
         q: &mut Query,
@@ -152,17 +152,26 @@ impl Search<'_> {
         // Only the tags the searcher may see (Discourse 452a0dadea5).
         let visible = crate::tags::visible_tags_where(self.guardian, self.settings)?;
         if lower.contains('+') {
-            let names = self
-                .resolve_tag_synonyms(crate::ruby::split(&lower, "+"))
+            let groups = self
+                .resolve_all_tag_groups(&visible, crate::ruby::split(&lower, "+"))
                 .await?;
-            let config = super::ts_config(&self.settings.get("default_locale")?.to_s());
+            let Some(groups) = groups else {
+                if positive {
+                    q.none();
+                }
+                return Ok(());
+            };
+            let matched: Vec<String> = groups
+                .iter()
+                .enumerate()
+                .flat_map(|(i, ids)| ids.iter().map(move |id| format!("({id}, {i})")))
+                .collect();
             q.and(format!(
-                "topics.id {modifier} IN (SELECT tt.topic_id FROM topic_tags tt, \
-                   (SELECT * FROM tags WHERE {visible}) tags \
-                 WHERE tt.tag_id = tags.id GROUP BY tt.topic_id \
-                 HAVING to_tsvector('{config}', array_to_string(array_agg(lower(tags.name)), ' ')) \
-                 @@ to_tsquery('{config}', {}))",
-                crate::user_search::quote(&names.join("&"))
+                "topics.id {modifier} IN (SELECT tt.topic_id FROM topic_tags tt \
+                 JOIN (VALUES {}) AS matched(tag_id, group_index) ON matched.tag_id = tt.tag_id \
+                 GROUP BY tt.topic_id HAVING COUNT(DISTINCT matched.group_index) = {})",
+                matched.join(", "),
+                groups.len()
             ));
             return Ok(());
         }
@@ -190,29 +199,48 @@ impl Search<'_> {
         Ok(())
     }
 
-    /// `resolve_tag_synonyms`: each name that is a synonym the searcher may
-    /// see becomes its target's, lowercased.
-    async fn resolve_tag_synonyms(&mut self, names: Vec<&str>) -> Result<Vec<String>, SearchError> {
-        let lowered: Vec<String> = names.iter().map(|n| n.to_lowercase()).collect();
-        let visible = crate::tags::visible_tags_where(self.guardian, self.settings)?;
-        let synonyms: Vec<(String, String)> = sqlx::query_as(&format!(
-            "SELECT lower(s.name), lower(t.name) FROM tags s JOIN tags t ON t.id = s.target_tag_id \
-             WHERE lower(s.name) = ANY($1) AND s.target_tag_id IS NOT NULL \
-               AND s.id IN (SELECT tags.id FROM tags WHERE {visible})"
+    /// `resolve_all_tag_groups`: for each name asked for, the ids of the
+    /// visible tags it stands for (a synonym's target); none when a name
+    /// stands for no tag.
+    async fn resolve_all_tag_groups(
+        &mut self,
+        visible: &str,
+        names: Vec<&str>,
+    ) -> Result<Option<Vec<Vec<i32>>>, SearchError> {
+        let mut requested: Vec<String> = Vec::new();
+        for name in names {
+            if !crate::ruby::is_blank(name) && !requested.iter().any(|n| n == name) {
+                requested.push(name.to_string());
+            }
+        }
+        if requested.is_empty() {
+            return Ok(None);
+        }
+        let rows: Vec<(String, i32)> = sqlx::query_as(&format!(
+            "WITH visible AS (SELECT tags.id, tags.name, tags.target_tag_id FROM tags WHERE {visible}) \
+             SELECT lower(named.name), canonical.id FROM visible named \
+             JOIN visible canonical ON canonical.id = COALESCE(named.target_tag_id, named.id) \
+             WHERE lower(named.name) = ANY($1) ORDER BY canonical.id"
         ))
-        .bind(&lowered)
+        .bind(&requested)
         .fetch_all(&mut *self.conn)
         .await?;
-        Ok(names
-            .iter()
-            .map(|n| {
-                synonyms
-                    .iter()
-                    .find(|(s, _)| s == n)
-                    .map(|(_, t)| t.clone())
-                    .unwrap_or_else(|| n.to_string())
-            })
-            .collect())
+        let mut groups: Vec<Vec<i32>> = Vec::new();
+        for name in &requested {
+            let mut ids: Vec<i32> = rows
+                .iter()
+                .filter(|(n, _)| n == name)
+                .map(|(_, id)| *id)
+                .collect();
+            ids.dedup();
+            if ids.is_empty() {
+                return Ok(None);
+            }
+            if !groups.contains(&ids) {
+                groups.push(ids);
+            }
+        }
+        Ok(Some(groups))
     }
 
     /// `status:public`: the topics in categories everyone can read.

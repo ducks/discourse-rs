@@ -143,7 +143,14 @@ impl std::fmt::Display for TopicQueryError {
     }
 }
 
-impl std::error::Error for TopicQueryError {}
+impl std::error::Error for TopicQueryError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            TopicQueryError::Db(e) => Some(e),
+            _ => None,
+        }
+    }
+}
 
 impl From<sqlx::Error> for TopicQueryError {
     fn from(e: sqlx::Error) -> Self {
@@ -356,6 +363,10 @@ impl TopicQuery<'_> {
             return Err(Unsupported("login-only list for anonymous").into());
         }
         self.check_unported_filters()?;
+        if let Some(term) = &self.options.search {
+            let config = crate::search::ts_config(&self.settings.get("default_locale")?.to_s());
+            crate::search::limits::check(&mut *self.conn, config, term).await?;
+        }
         self.options.assigned_clause = self.assigned_clause().await?;
         self.filter = filter;
         self.category = self.category_scope().await?;

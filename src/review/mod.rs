@@ -182,10 +182,24 @@ pub(crate) async fn penalize(
     };
     let outcome = match kind {
         PenaltyKind::Suspend => {
-            user_penalties::suspend(Db::Conn(conn), ctx, guardian, user_id, &penalty).await?
+            Box::pin(user_penalties::suspend(
+                Db::Conn(conn),
+                ctx,
+                guardian,
+                user_id,
+                &penalty,
+            ))
+            .await?
         }
         PenaltyKind::Silence => {
-            user_penalties::silence(Db::Conn(conn), ctx, guardian, user_id, &penalty).await?
+            Box::pin(user_penalties::silence(
+                Db::Conn(conn),
+                ctx,
+                guardian,
+                user_id,
+                &penalty,
+            ))
+            .await?
         }
     };
     Ok(match outcome {

@@ -1,0 +1,66 @@
+{
+  "user": "user1",
+  "settings": {},
+  "setup": [
+    "INSERT INTO groups (id, name, visibility_level, members_visibility_level, mentionable_level, messageable_level, user_count, created_at, updated_at) VALUES (9001, 'testers', 0, 0, 99, 99, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (group_id, user_id, owner, created_at, updated_at) VALUES (9001, 2, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9001, 3, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9001, 4, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=%28%2Ca"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=user0%2C%28"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=user0%2Cuser1"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=user.%2Cx"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=%25%2Czzz"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=ser_%2Czzz"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=%2C"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=%2C%20%2C"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=USER0%2Czzz"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=user0%40example.com%2Czzz"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=USER1%40example.com%2Cnobody"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=u1%2Cu2%2Cu3%2Cu4%2Cu5%2Cu6%2Cu7%2Cu8%2Cu9%2Cu10%2Cu11%2Cu12%2Cu13%2Cu14%2Cu15%2Cu16%2Cu17%2Cu18%2Cu19%2Cu20%2Cu21%2Cu22%2Cu23%2Cu24%2Cu25%2Cu26%2Cu27%2Cu28%2Cu29%2Cu30%2Cu31%2Cu32%2Cu33%2Cu34%2Cu35%2Cu36%2Cu37%2Cu38%2Cu39%2Cu40%2Cu41%2Cu42%2Cu43%2Cu44%2Cu45%2Cu46%2Cu47%2Cu48%2Cu49%2Cu50"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=u1%2Cu2%2Cu3%2Cu4%2Cu5%2Cu6%2Cu7%2Cu8%2Cu9%2Cu10%2Cu11%2Cu12%2Cu13%2Cu14%2Cu15%2Cu16%2Cu17%2Cu18%2Cu19%2Cu20%2Cu21%2Cu22%2Cu23%2Cu24%2Cu25%2Cu26%2Cu27%2Cu28%2Cu29%2Cu30%2Cu31%2Cu32%2Cu33%2Cu34%2Cu35%2Cu36%2Cu37%2Cu38%2Cu39%2Cu40%2Cu41%2Cu42%2Cu43%2Cu44%2Cu45%2Cu46%2Cu47%2Cu48%2Cu49%2Cu50%2Cu51"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?filter=u1%2Cu2%2Cu3%2Cu4%2Cu5%2Cu6%2Cu7%2Cu8%2Cu9%2Cu10%2Cu11%2Cu12%2Cu13%2Cu14%2Cu15%2Cu16%2Cu17%2Cu18%2Cu19%2Cu20%2Cu21%2Cu22%2Cu23%2Cu24%2Cu25%2Cu26%2Cu27%2Cu28%2Cu29%2Cu30%2Cu31%2Cu32%2Cu33%2Cu34%2Cu35%2Cu36%2Cu37%2Cu38%2Cu39%2Cu40%2Cu41%2Cu42%2Cu43%2Cu44%2Cu45%2Cu46%2Cu47%2Cu48%2Cu49%2Cu50%2C%2C%20"
+    }
+  ]
+}

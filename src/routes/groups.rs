@@ -14,6 +14,7 @@ use sqlx::PgConnection;
 
 use crate::groups::{BasicGroup, can_edit_group, can_see_level, insert_before};
 use crate::guardian::Guardian;
+use crate::invalid_parameters::InvalidParameters;
 use crate::params;
 use crate::session::current::AuthGuardian;
 use crate::site_settings::SiteSettings;
@@ -953,7 +954,23 @@ pub(crate) async fn member_filter(
     filter: &str,
 ) -> Result<String, sqlx::Error> {
     use crate::user_search::quote;
-    let list: Option<Vec<&str>> = filter.contains(',').then(|| filter.split(',').collect());
+    /// `User::MAX_FILTER_TERMS`
+    const MAX_FILTER_TERMS: usize = 50;
+    let list: Option<Vec<&str>> = filter.contains(',').then(|| {
+        filter
+            .split(',')
+            .filter(|t| !crate::ruby::is_blank(t))
+            .collect()
+    });
+    if list.as_ref().is_some_and(|l| l.len() > MAX_FILTER_TERMS) {
+        return Err(InvalidParameters::Named("filter").into());
+    }
+    let patterns = |list: &[&str]| {
+        list.iter()
+            .map(|t| quote(&format!("%{}%", crate::ruby::sanitize_sql_like(t))))
+            .collect::<Vec<_>>()
+            .join(", ")
+    };
     if guardian.is_admin() {
         if list.is_none() && regex::Regex::new(r".+@.+").unwrap().is_match(filter) {
             let user_id: Option<i32> = sqlx::query_scalar(
@@ -968,11 +985,14 @@ pub(crate) async fn member_filter(
         }
         let primary = "(SELECT lower(email) FROM user_emails WHERE user_emails.user_id = users.id AND user_emails.primary LIMIT 1)";
         return Ok(match list {
+            Some(list) if list.is_empty() => format!("{primary} IS NOT NULL"),
             Some(list) => {
-                let pattern = quote(&format!("({})", list.join("|")));
+                let emails: Vec<String> = list.iter().map(|t| quote(&t.to_lowercase())).collect();
                 format!(
                     "EXISTS (SELECT 1 FROM user_emails pe WHERE pe.user_id = users.id AND pe.primary) \
-                     AND (users.username_lower ~* {pattern} OR {primary} SIMILAR TO {pattern})"
+                     AND (users.username_lower ILIKE ANY (ARRAY[{}]) OR {primary} IN ({}))",
+                    patterns(&list),
+                    emails.join(", ")
                 )
             }
             None => {
@@ -985,9 +1005,10 @@ pub(crate) async fn member_filter(
         });
     }
     Ok(match list {
+        Some(list) if list.is_empty() => "TRUE".to_string(),
         Some(list) => format!(
-            "users.username_lower ~* {}",
-            quote(&format!("({})", list.join("|")))
+            "users.username_lower ILIKE ANY (ARRAY[{}])",
+            patterns(&list)
         ),
         None => format!(
             "users.username_lower ILIKE {}",

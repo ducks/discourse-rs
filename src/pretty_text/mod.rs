@@ -362,7 +362,10 @@ async fn markdown_with(
         });
         lookups.topics.insert(*id, info);
     }
-    for slug in &needs.hashtags {
+    /// `HashtagAutocompleteService::HASHTAGS_PER_REQUEST`: the rest stay
+    /// text.
+    const HASHTAGS_PER_COOK: usize = 20;
+    for slug in needs.hashtags.iter().take(HASHTAGS_PER_COOK) {
         let found = helpers
             .hashtag_lookup(&json!(slug), &json!(opts.user_id), &hashtag_types)
             .await?;

@@ -8,6 +8,7 @@ pub mod advanced_view;
 pub mod blurb;
 mod dates;
 mod filters;
+pub(crate) mod limits;
 pub mod logs;
 pub mod menu_view;
 mod posts_query;
@@ -70,7 +71,14 @@ impl std::fmt::Display for SearchError {
     }
 }
 
-impl std::error::Error for SearchError {}
+impl std::error::Error for SearchError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            SearchError::Db(e) => Some(e),
+            _ => None,
+        }
+    }
+}
 
 impl From<sqlx::Error> for SearchError {
     fn from(e: sqlx::Error) -> Self {
@@ -234,12 +242,12 @@ pub fn squish(s: &str) -> String {
 /// `filter_short_terms`: words shorter than min_search_term_length go,
 /// quoted phrases stay; the split ignores whitespace inside quotes.
 pub fn filter_short_terms(term: &str, min_length: usize) -> String {
-    let chars: Vec<char> = term.chars().collect();
+    let mut quotes_after = term.matches('"').count();
     let mut pieces: Vec<String> = Vec::new();
     let mut current = String::new();
-    for (i, &c) in chars.iter().enumerate() {
-        let quotes_after = chars[i + 1..].iter().filter(|&&q| q == '"').count();
-        if c.is_whitespace() && quotes_after % 2 == 0 {
+    for c in term.chars() {
+        quotes_after -= usize::from(c == '"');
+        if c.is_whitespace() && quotes_after.is_multiple_of(2) {
             pieces.push(std::mem::take(&mut current));
         } else {
             current.push(c);
@@ -259,11 +267,12 @@ fn escape_string(s: &str) -> String {
 }
 
 /// The literal handed to TO_TSQUERY after Rails' two rounds of escaping
-/// and the SQL quoting collapse: `'<term>':*<weights>`.
+/// and the SQL quoting collapse: `'<term>':*<weights>`. A `?` is a space
+/// (normalize_tsquery_term!).
 pub(crate) fn ts_query_value(term: &str, weights: &str, prefix: bool) -> String {
     let inner = format!(
         "'{}':{}{weights}",
-        escape_string(term),
+        escape_string(&term.replace('?', " ")),
         if prefix { "*" } else { "" }
     );
     // The second escape_string doubles the backslashes again; the quotes
@@ -637,6 +646,10 @@ impl Search<'_> {
     ) -> Result<(), SearchError> {
         let term = run.term.clone();
         let present = !term.trim().is_empty();
+        if present {
+            self.validate_term(type_filter, run.context.is_some(), &term)
+                .await?;
+        }
         match type_filter {
             Some(TypeFilter::User) => {
                 // Rails reads the nil @original_term of a term that was
@@ -683,6 +696,35 @@ impl Search<'_> {
                 }
                 self.topic_search(run, results).await?;
             }
+        }
+        Ok(())
+    }
+
+    /// `validate_grouped_search_term!`: the term within its limits in each
+    /// config the search reads it with.
+    async fn validate_term(
+        &mut self,
+        type_filter: Option<TypeFilter>,
+        in_context: bool,
+        term: &str,
+    ) -> Result<(), SearchError> {
+        let users = !self.guardian.is_anonymous()
+            || !self
+                .settings
+                .get("hide_user_profiles_from_public")?
+                .truthy();
+        let (site, simple) = match type_filter {
+            Some(TypeFilter::User) => (false, true),
+            Some(TypeFilter::ExcludeTopics) => (true, true),
+            Some(_) => (true, false),
+            None => (true, !in_context),
+        };
+        if site {
+            let config = self.config()?;
+            limits::check(&mut *self.conn, config, term).await?;
+        }
+        if simple && users {
+            limits::check(&mut *self.conn, "simple", term).await?;
         }
         Ok(())
     }
