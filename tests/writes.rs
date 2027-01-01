@@ -850,9 +850,11 @@ fn decrypt_user_api_payloads(doc: &mut Value) {
         let bytes = base64::engine::general_purpose::STANDARD
             .decode(compact)
             .ok()?;
+        // OAEP first: it checks a hash, where PKCS#1 v1.5 reads garbage out
+        // of one OAEP payload in a few hundred.
         let plain = key
-            .decrypt(rsa::Pkcs1v15Encrypt, &bytes)
-            .or_else(|_| key.decrypt(rsa::Oaep::new::<sha1::Sha1>(), &bytes))
+            .decrypt(rsa::Oaep::new::<sha1::Sha1>(), &bytes)
+            .or_else(|_| key.decrypt(rsa::Pkcs1v15Encrypt, &bytes))
             .ok()?;
         String::from_utf8(plain).ok()
     };
