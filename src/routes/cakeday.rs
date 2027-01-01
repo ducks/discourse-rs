@@ -117,16 +117,16 @@ async fn serve(
         if !crate::plugins::cakeday::enabled(&settings)? {
             return Ok(super::topics::not_found_response(state));
         }
-        let Some(viewer_id) = guardian.user_id() else {
+        if guardian.is_anonymous() {
             return Ok(super::login_required::not_logged_in(state));
-        };
+        }
         if !kind_enabled(&settings, kind)? {
             return Ok(super::topics::not_found_response(state));
         }
         // The path's filter over the query's.
         let filter = segment.or_else(|| param("filter"));
         let params = Params::parse(filter, param("page").as_deref(), param("month").as_deref());
-        let page = lists::page(&mut conn, &settings, &urls, viewer_id, kind, &params).await?;
+        let page = lists::page(&mut conn, &settings, &urls, guardian, kind, &params).await?;
         return Ok(Json(lists::document(kind, page)).into_response());
     }
 
@@ -158,7 +158,7 @@ async fn serve(
         page: param("page").map_or(0, |v| crate::ruby::to_i(&v).max(0)),
         month,
     };
-    let list = lists::page(&mut conn, &settings, &urls, viewer_id, kind, &params).await?;
+    let list = lists::page(&mut conn, &settings, &urls, guardian, kind, &params).await?;
     let doc = lists::document(kind, list);
 
     let frame = super::groups::frame(

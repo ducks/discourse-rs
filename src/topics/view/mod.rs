@@ -2928,7 +2928,7 @@ impl TopicView<'_> {
             }
             // discourse-cakeday's post keys.
             if let Some(cakeday) = &cakeday {
-                cakeday.post_keys(g, post.user_id, &mut p);
+                cakeday.post_keys(post.user_id, &mut p);
             }
             // discourse-policy's post keys.
             if let Some(policies) = &policies {

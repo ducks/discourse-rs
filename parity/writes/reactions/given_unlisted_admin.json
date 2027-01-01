@@ -1,0 +1,247 @@
+{
+  "name": "given_unlisted_admin",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/discourse-reactions/posts/reactions.json",
+      "params": {
+        "username": "user1"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T09:15:05.387617",
+  "transaction_started_at": "2027-01-01T09:15:04.262027",
+  "responses": [
+    {
+      "status": 200,
+      "body": [
+        {
+          "id": 3,
+          "user_id": 3,
+          "post_id": 52,
+          "created_at": "2026-10-03T10:00:00.000Z",
+          "user": {
+            "id": 3,
+            "username": "user1",
+            "name": "User1",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+            "title": null,
+            "primary_group_name": null
+          },
+          "post": {
+            "excerpt": "Reply from user0 mentioning <a class=\"mention\" href=\"/u/user1\">@user1</a> so a mention notification exists.",
+            "id": 52,
+            "created_at": "2026-12-23T17:20:16.050Z",
+            "topic_id": 35,
+            "topic_title": "Parity fixture: replies and posters",
+            "topic_slug": "parity-fixture-replies-and-posters",
+            "topic_html_title": "Parity fixture: replies and posters",
+            "url": "/t/parity-fixture-replies-and-posters/35/5",
+            "category_id": 4,
+            "post_number": 5,
+            "posts_count": 5,
+            "post_type": 1,
+            "user_id": 2,
+            "username": "user0",
+            "name": "User0",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+            "user_title": null,
+            "primary_group_name": null,
+            "user": {
+              "id": 2,
+              "username": "user0",
+              "name": "User0",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+              "title": null,
+              "primary_group_name": null
+            },
+            "topic": {
+              "fancy_title": "Parity fixture: replies and posters",
+              "id": 35,
+              "title": "Parity fixture: replies and posters",
+              "slug": "parity-fixture-replies-and-posters",
+              "posts_count": 5
+            }
+          },
+          "reaction": {
+            "id": 9003,
+            "post_id": 52,
+            "reaction_type": "emoji",
+            "reaction_value": "hugs",
+            "reaction_users_count": 1,
+            "created_at": "2026-10-03T10:00:00.000Z"
+          }
+        },
+        {
+          "id": 2,
+          "user_id": 3,
+          "post_id": 48,
+          "created_at": "2026-10-02T10:00:00.000Z",
+          "user": {
+            "id": 3,
+            "username": "user1",
+            "name": "User1",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+            "title": null,
+            "primary_group_name": null
+          },
+          "post": {
+            "excerpt": "A private message from user1 to user0, long enough to be a real post body.",
+            "id": 48,
+            "created_at": "2026-12-23T17:20:15.220Z",
+            "topic_id": 42,
+            "topic_title": "Parity fixture: PM user1 to user0",
+            "topic_slug": "parity-fixture-pm-user1-to-user0",
+            "topic_html_title": "Parity fixture: PM user1 to user0",
+            "url": "/t/parity-fixture-pm-user1-to-user0/42/1",
+            "category_id": null,
+            "post_number": 1,
+            "posts_count": 2,
+            "post_type": 1,
+            "user_id": 3,
+            "username": "user1",
+            "name": "User1",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+            "user_title": null,
+            "primary_group_name": null,
+            "user": {
+              "id": 3,
+              "username": "user1",
+              "name": "User1",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+              "title": null,
+              "primary_group_name": null
+            },
+            "topic": {
+              "fancy_title": "Parity fixture: PM user1 to user0",
+              "id": 42,
+              "title": "Parity fixture: PM user1 to user0",
+              "slug": "parity-fixture-pm-user1-to-user0",
+              "posts_count": 2
+            }
+          },
+          "reaction": {
+            "id": 9002,
+            "post_id": 48,
+            "reaction_type": "emoji",
+            "reaction_value": "clap",
+            "reaction_users_count": 1,
+            "created_at": "2026-10-02T10:00:00.000Z"
+          }
+        },
+        {
+          "id": 1,
+          "user_id": 3,
+          "post_id": 35,
+          "created_at": "2026-10-01T10:00:00.000Z",
+          "user": {
+            "id": 3,
+            "username": "user1",
+            "name": "User1",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+            "title": null,
+            "primary_group_name": null
+          },
+          "post": {
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "id": 35,
+            "created_at": "2026-12-23T17:19:55.584Z",
+            "topic_id": 35,
+            "topic_title": "Parity fixture: replies and posters",
+            "topic_slug": "parity-fixture-replies-and-posters",
+            "topic_html_title": "Parity fixture: replies and posters",
+            "url": "/t/parity-fixture-replies-and-posters/35/1",
+            "category_id": 4,
+            "post_number": 1,
+            "posts_count": 5,
+            "post_type": 1,
+            "user_id": 2,
+            "username": "user0",
+            "name": "User0",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+            "user_title": null,
+            "primary_group_name": null,
+            "user": {
+              "id": 2,
+              "username": "user0",
+              "name": "User0",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+              "title": null,
+              "primary_group_name": null
+            },
+            "topic": {
+              "fancy_title": "Parity fixture: replies and posters",
+              "id": 35,
+              "title": "Parity fixture: replies and posters",
+              "slug": "parity-fixture-replies-and-posters",
+              "posts_count": 5
+            }
+          },
+          "reaction": {
+            "id": 9001,
+            "post_id": 35,
+            "reaction_type": "emoji",
+            "reaction_value": "clap",
+            "reaction_users_count": 1,
+            "created_at": "2026-10-01T10:00:00.000Z"
+          }
+        }
+      ]
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "t1x8EVt2Aj5/IJMiWZ334bjptUc=",
+            "created_at": "2027-01-01T09:15:04.703183",
+            "rotated_at": "2027-01-01T09:15:04.701779",
+            "updated_at": "2027-01-01T09:15:04.703183",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "t1x8EVt2Aj5/IJMiWZ334bjptUc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T09:15:05.409576",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "t1x8EVt2Aj5/IJMiWZ334bjptUc=",
+            "created_at": "2027-01-01T09:15:04.703183",
+            "rotated_at": "2027-01-01T09:15:04.701779",
+            "updated_at": "2027-01-01T09:15:04.703183",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "t1x8EVt2Aj5/IJMiWZ334bjptUc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO discourse_reactions_reactions (id, post_id, reaction_type, reaction_value, reaction_users_count, created_at, updated_at) VALUES (9001, 35, 0, 'clap', 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9002, 48, 0, 'clap', 1, '2026-10-02 10:00:00', '2026-10-02 10:00:00'), (9003, 52, 0, 'hugs', 1, '2026-10-03 10:00:00', '2026-10-03 10:00:00')",
+    "INSERT INTO discourse_reactions_reaction_users (reaction_id, user_id, post_id, created_at, updated_at) VALUES (9001, 3, 35, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9002, 3, 48, '2026-10-02 10:00:00', '2026-10-02 10:00:00'), (9003, 3, 52, '2026-10-03 10:00:00', '2026-10-03 10:00:00')",
+    "UPDATE topics SET visible = FALSE WHERE id = 35"
+  ],
+  "recorded_from": {
+    "case": "9c19154aa6a93c8f84001b6b55f18958544be369e9026b27ede422d60c51916c",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

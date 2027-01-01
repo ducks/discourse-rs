@@ -1,0 +1,17 @@
+{
+  "user": "user1",
+  "setup": [
+    "INSERT INTO discourse_reactions_reactions (id, post_id, reaction_type, reaction_value, reaction_users_count, created_at, updated_at) VALUES (9001, 35, 0, 'clap', 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9002, 48, 0, 'clap', 1, '2026-10-02 10:00:00', '2026-10-02 10:00:00'), (9003, 52, 0, 'hugs', 1, '2026-10-03 10:00:00', '2026-10-03 10:00:00')",
+    "INSERT INTO discourse_reactions_reaction_users (reaction_id, user_id, post_id, created_at, updated_at) VALUES (9001, 3, 35, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9002, 3, 48, '2026-10-02 10:00:00', '2026-10-02 10:00:00'), (9003, 3, 52, '2026-10-03 10:00:00', '2026-10-03 10:00:00')",
+    "UPDATE topics SET visible = FALSE WHERE id = 35"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/discourse-reactions/posts/reactions.json",
+      "params": {
+        "username": "user1"
+      }
+    }
+  ]
+}

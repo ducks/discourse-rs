@@ -1,0 +1,18 @@
+{
+  "user": "user1",
+  "settings": {
+    "moderators_manage_groups": false
+  },
+  "setup": [
+    "INSERT INTO groups (id, name, visibility_level, created_at, updated_at) VALUES (9001, 'testers', 0, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_histories (group_id, acting_user_id, action, subject, prev_value, new_value, created_at, updated_at) VALUES (9001, 1, 1, 'name', 'old name', 'new name', '2026-10-01 10:00:01', '2026-10-01 10:00:01'), (9001, 1, 1, 'title', 'old title', 'new title', '2026-10-01 10:00:02', '2026-10-01 10:00:02'), (9001, 1, 1, 'bio_raw', 'old bio_raw', 'new bio_raw', '2026-10-01 10:00:03', '2026-10-01 10:00:03'), (9001, 1, 1, 'incoming_email', 'old incoming_email', 'new incoming_email', '2026-10-01 10:00:04', '2026-10-01 10:00:04'), (9001, 1, 1, 'has_messages', 'old has_messages', 'new has_messages', '2026-10-01 10:00:05', '2026-10-01 10:00:05'), (9001, 1, 1, 'automatic_membership_email_domains', 'old automatic_membership_email_domains', 'new automatic_membership_email_domains', '2026-10-01 10:00:06', '2026-10-01 10:00:06'), (9001, 1, 1, 'email_password', 'old email_password', 'new email_password', '2026-10-01 10:00:07', '2026-10-01 10:00:07'), (9001, 1, 1, 'smtp_server', 'old smtp_server', 'new smtp_server', '2026-10-01 10:00:08', '2026-10-01 10:00:08'), (9001, 1, 1, 'imap_server', 'old imap_server', 'new imap_server', '2026-10-01 10:00:09', '2026-10-01 10:00:09'), (9001, 1, 1, 'retired_setting', 'old retired_setting', 'new retired_setting', '2026-10-01 10:00:10', '2026-10-01 10:00:10')",
+    "INSERT INTO group_users (group_id, user_id, owner, created_at, updated_at) VALUES (9001, 3, TRUE, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "UPDATE users SET moderator = TRUE WHERE id = 3"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/groups/testers/logs.json"
+    }
+  ]
+}

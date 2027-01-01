@@ -1,0 +1,223 @@
+{
+  "name": "history_owner",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/groups/testers/logs.json"
+    }
+  ],
+  "started_at": "2027-01-01T09:15:03.957724",
+  "transaction_started_at": "2027-01-01T09:15:03.068841",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "actions": [
+          "change_group_setting",
+          "add_user_to_group",
+          "remove_user_from_group",
+          "make_user_group_owner",
+          "remove_user_as_group_owner"
+        ],
+        "logs": [
+          {
+            "action": "change_group_setting",
+            "subject": "retired_setting",
+            "prev_value": "[content not visible]",
+            "new_value": "[content not visible]",
+            "created_at": "2026-10-01T10:00:10.000Z",
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action": "change_group_setting",
+            "subject": "imap_server",
+            "prev_value": "[content not visible]",
+            "new_value": "[content not visible]",
+            "created_at": "2026-10-01T10:00:09.000Z",
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action": "change_group_setting",
+            "subject": "smtp_server",
+            "prev_value": "[content not visible]",
+            "new_value": "[content not visible]",
+            "created_at": "2026-10-01T10:00:08.000Z",
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action": "change_group_setting",
+            "subject": "email_password",
+            "prev_value": "[content not visible]",
+            "new_value": "[content not visible]",
+            "created_at": "2026-10-01T10:00:07.000Z",
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action": "change_group_setting",
+            "subject": "automatic_membership_email_domains",
+            "prev_value": "[content not visible]",
+            "new_value": "[content not visible]",
+            "created_at": "2026-10-01T10:00:06.000Z",
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action": "change_group_setting",
+            "subject": "has_messages",
+            "prev_value": "[content not visible]",
+            "new_value": "[content not visible]",
+            "created_at": "2026-10-01T10:00:05.000Z",
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action": "change_group_setting",
+            "subject": "incoming_email",
+            "prev_value": "[content not visible]",
+            "new_value": "[content not visible]",
+            "created_at": "2026-10-01T10:00:04.000Z",
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action": "change_group_setting",
+            "subject": "bio_raw",
+            "prev_value": "old bio_raw",
+            "new_value": "new bio_raw",
+            "created_at": "2026-10-01T10:00:03.000Z",
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action": "change_group_setting",
+            "subject": "title",
+            "prev_value": "old title",
+            "new_value": "new title",
+            "created_at": "2026-10-01T10:00:02.000Z",
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          },
+          {
+            "action": "change_group_setting",
+            "subject": "name",
+            "prev_value": "old name",
+            "new_value": "new name",
+            "created_at": "2026-10-01T10:00:01.000Z",
+            "acting_user": {
+              "id": 1,
+              "username": "admin",
+              "name": "Admin",
+              "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png"
+            },
+            "target_user": null
+          }
+        ],
+        "all_loaded": true
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "geWnLGhrFAPCMcKG2a6poe0BqQo=",
+            "created_at": "2027-01-01T09:15:03.407674",
+            "rotated_at": "2027-01-01T09:15:03.407133",
+            "updated_at": "2027-01-01T09:15:03.407674",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "geWnLGhrFAPCMcKG2a6poe0BqQo=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T09:15:03.965872",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "geWnLGhrFAPCMcKG2a6poe0BqQo=",
+            "created_at": "2027-01-01T09:15:03.407674",
+            "rotated_at": "2027-01-01T09:15:03.407133",
+            "updated_at": "2027-01-01T09:15:03.407674",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "geWnLGhrFAPCMcKG2a6poe0BqQo=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO groups (id, name, visibility_level, created_at, updated_at) VALUES (9001, 'testers', 0, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_histories (group_id, acting_user_id, action, subject, prev_value, new_value, created_at, updated_at) VALUES (9001, 1, 1, 'name', 'old name', 'new name', '2026-10-01 10:00:01', '2026-10-01 10:00:01'), (9001, 1, 1, 'title', 'old title', 'new title', '2026-10-01 10:00:02', '2026-10-01 10:00:02'), (9001, 1, 1, 'bio_raw', 'old bio_raw', 'new bio_raw', '2026-10-01 10:00:03', '2026-10-01 10:00:03'), (9001, 1, 1, 'incoming_email', 'old incoming_email', 'new incoming_email', '2026-10-01 10:00:04', '2026-10-01 10:00:04'), (9001, 1, 1, 'has_messages', 'old has_messages', 'new has_messages', '2026-10-01 10:00:05', '2026-10-01 10:00:05'), (9001, 1, 1, 'automatic_membership_email_domains', 'old automatic_membership_email_domains', 'new automatic_membership_email_domains', '2026-10-01 10:00:06', '2026-10-01 10:00:06'), (9001, 1, 1, 'email_password', 'old email_password', 'new email_password', '2026-10-01 10:00:07', '2026-10-01 10:00:07'), (9001, 1, 1, 'smtp_server', 'old smtp_server', 'new smtp_server', '2026-10-01 10:00:08', '2026-10-01 10:00:08'), (9001, 1, 1, 'imap_server', 'old imap_server', 'new imap_server', '2026-10-01 10:00:09', '2026-10-01 10:00:09'), (9001, 1, 1, 'retired_setting', 'old retired_setting', 'new retired_setting', '2026-10-01 10:00:10', '2026-10-01 10:00:10')",
+    "INSERT INTO group_users (group_id, user_id, owner, created_at, updated_at) VALUES (9001, 3, TRUE, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+  ],
+  "recorded_from": {
+    "case": "82c4fc885871ab1e9440132cebde57c53c7bcb6c19a915f283fd257de7d6459a",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

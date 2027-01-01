@@ -1,0 +1,47 @@
+{
+  "name": "hidden_profiles_public_grants",
+  "user": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/badges/41/x.rss"
+    },
+    {
+      "method": "GET",
+      "path": "/user_badges.json?badge_id=41"
+    }
+  ],
+  "started_at": "2027-01-01T09:14:51.468974",
+  "transaction_started_at": "2027-01-01T09:14:50.616576",
+  "responses": [
+    {
+      "status": 200,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<rss version=\"2.0\" xmlns:discourse=\"http://www.discourse.org/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n  <channel>\n    <title>First Emoji badge on Discourse</title>\n    <link>http://localhost:3042/badges/41/first-emoji</link>\n    <description><![CDATA[This badge is granted the first time you add an Emoji to your post :thumbsup:. Emoji let you convey emotion in your posts, from happiness :smiley: to sadness :anguished: to anger :angry: and everything in between :sunglasses:. Just type a : (colon) or press the Emoji toolbar button in the editor to select from hundreds of choices :ok_hand:\n]]></description>\n  </channel>\n</rss>\n"
+    },
+    {
+      "status": 200,
+      "body": {
+        "user_badge_info": {
+          "grant_count": null,
+          "username": null,
+          "user_badges": []
+        }
+      }
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "hide_user_profiles_from_public": true
+  },
+  "setup": [
+    "DELETE FROM user_badges WHERE badge_id = 41",
+    "INSERT INTO user_badges (badge_id, user_id, granted_at, granted_by_id, created_at, seq) VALUES (41, 2, '2026-10-01 10:00:00', -1, '2026-10-01 10:00:00', 0), (41, 3, '2026-10-02 10:00:00', -1, '2026-10-02 10:00:00', 0), (41, 4, '2026-10-03 10:00:00', -1, '2026-10-03 10:00:00', 0)"
+  ],
+  "recorded_from": {
+    "case": "6736e05b1936ccc6c6e655e7a91811d822b06eff34aa7bcb9b521fe0259755b1",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

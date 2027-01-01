@@ -232,13 +232,17 @@ pub fn cakedate(created_at: NaiveDateTime, zone: Tz) -> String {
         .to_string()
 }
 
-/// The include condition every key shares: a viewer, and a profile not
-/// hidden from them (`hide_profile` alone, whatever
-/// allow_users_to_hide_profile says).
-fn shown_to(guardian: &Guardian, user_id: i32, hide_profile: bool) -> bool {
-    guardian
-        .user_id()
-        .is_some_and(|viewer| !hide_profile || viewer == user_id)
+/// `can_see_cakeday_dates?` as a condition over `users`: one's own, or a
+/// profile the viewer can see and not hidden (`hide_profile` alone,
+/// whatever allow_users_to_hide_profile says).
+fn dates_shown_sql(guardian: &Guardian, settings: &SiteSettings) -> Result<String, PluginError> {
+    let Some(viewer) = guardian.user_id() else {
+        return Ok("FALSE".into());
+    };
+    Ok(format!(
+        "(users.id = {viewer} OR (NOT COALESCE(uo.hide_profile, FALSE) AND {}))",
+        guardian.can_see_profile_sql(settings)?
+    ))
 }
 
 /// The user and user card serializers' keys: `cakedate` and, with
@@ -253,19 +257,17 @@ pub async fn user_keys(
     if !enabled(settings)? {
         return Ok(());
     }
-    let row: Option<(NaiveDateTime, Option<NaiveDate>, Option<bool>)> = sqlx::query_as(
-        "SELECT u.created_at, u.date_of_birth, uo.hide_profile FROM users u \
-         LEFT JOIN user_options uo ON uo.user_id = u.id WHERE u.id = $1",
-    )
+    let row: Option<(NaiveDateTime, Option<NaiveDate>)> = sqlx::query_as(&format!(
+        "SELECT users.created_at, users.date_of_birth FROM users \
+         LEFT JOIN user_options uo ON uo.user_id = users.id WHERE users.id = $1 AND {}",
+        dates_shown_sql(guardian, settings)?
+    ))
     .bind(user_id)
     .fetch_optional(&mut *conn)
     .await?;
-    let Some((created_at, date_of_birth, hide_profile)) = row else {
+    let Some((created_at, date_of_birth)) = row else {
         return Ok(());
     };
-    if !shown_to(guardian, user_id, hide_profile.unwrap_or(false)) {
-        return Ok(());
-    }
     let zone = viewer_zone(conn, guardian.user_id()).await?;
     out.insert("cakedate".into(), json!(cakedate(created_at, zone)));
     if birthday_enabled(settings)? {
@@ -280,13 +282,13 @@ pub fn date_json(d: NaiveDate) -> String {
 }
 
 /// What the post serializer's keys read for a page of posts: each
-/// poster's join date, date of birth and hidden profile, the viewer's
-/// zone.
+/// poster's join date and date of birth, for those shown to the viewer,
+/// and the viewer's zone.
 #[derive(Debug)]
 pub struct PostsData {
     zone: Tz,
     birthdays: bool,
-    users: HashMap<i32, (NaiveDateTime, Option<NaiveDate>, bool)>,
+    users: HashMap<i32, (NaiveDateTime, Option<NaiveDate>)>,
 }
 
 impl PostsData {
@@ -301,40 +303,28 @@ impl PostsData {
         if !enabled(settings)? || guardian.user_id().is_none() {
             return Ok(None);
         }
-        let rows: Vec<(i32, NaiveDateTime, Option<NaiveDate>, Option<bool>)> = sqlx::query_as(
-            "SELECT u.id, u.created_at, u.date_of_birth, uo.hide_profile FROM users u \
-             LEFT JOIN user_options uo ON uo.user_id = u.id WHERE u.id = ANY($1)",
-        )
+        let rows: Vec<(i32, NaiveDateTime, Option<NaiveDate>)> = sqlx::query_as(&format!(
+            "SELECT users.id, users.created_at, users.date_of_birth FROM users \
+             LEFT JOIN user_options uo ON uo.user_id = users.id WHERE users.id = ANY($1) AND {}",
+            dates_shown_sql(guardian, settings)?
+        ))
         .bind(user_ids)
         .fetch_all(&mut *conn)
         .await?;
         Ok(Some(PostsData {
             zone: viewer_zone(conn, guardian.user_id()).await?,
             birthdays: birthday_enabled(settings)?,
-            users: rows
-                .into_iter()
-                .map(|(id, c, d, h)| (id, (c, d, h.unwrap_or(false))))
-                .collect(),
+            users: rows.into_iter().map(|(id, c, d)| (id, (c, d))).collect(),
         }))
     }
 
     /// The post's keys, in the order the plugin adds them:
     /// `user_cakedate`, then `user_birthdate` for a poster with a date of
     /// birth.
-    pub fn post_keys(
-        &self,
-        guardian: &Guardian,
-        user_id: Option<i32>,
-        out: &mut Map<String, Value>,
-    ) {
-        let Some((user_id, (created_at, date_of_birth, hide_profile))) =
-            user_id.and_then(|id| self.users.get(&id).map(|u| (id, u)))
-        else {
+    pub fn post_keys(&self, user_id: Option<i32>, out: &mut Map<String, Value>) {
+        let Some((created_at, date_of_birth)) = user_id.and_then(|id| self.users.get(&id)) else {
             return;
         };
-        if !shown_to(guardian, user_id, *hide_profile) {
-            return;
-        }
         out.insert(
             "user_cakedate".into(),
             json!(cakedate(*created_at, self.zone)),

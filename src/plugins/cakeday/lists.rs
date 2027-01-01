@@ -86,13 +86,13 @@ pub async fn page(
     conn: &mut PgConnection,
     settings: &SiteSettings,
     urls: &Urls<'_>,
-    viewer_id: i32,
+    guardian: &crate::guardian::Guardian,
     kind: Kind,
     params: &Params,
 ) -> Result<Page, AppError> {
     let timezone: Option<String> =
         sqlx::query_scalar("SELECT timezone FROM user_options WHERE user_id = $1")
-            .bind(viewer_id)
+            .bind(guardian.user_id())
             .fetch_optional(&mut *conn)
             .await?
             .flatten();
@@ -128,6 +128,7 @@ pub async fn page(
         "(users.silenced_till IS NULL OR users.silenced_till <= $1)".to_string(),
         "(users.suspended_till IS NULL OR users.suspended_till <= $1)".to_string(),
         "user_options.hide_profile = FALSE".to_string(),
+        guardian.can_see_profile_sql(settings)?,
     ];
     // $1 is now; the rest are text, in order.
     let mut binds: Vec<String> = Vec::new();

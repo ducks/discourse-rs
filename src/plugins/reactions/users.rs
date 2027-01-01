@@ -467,7 +467,7 @@ pub struct ReceivedParams<'a> {
 impl Reader<'_> {
     /// GET /discourse-reactions/posts/reactions: the user's reactions, as
     /// the viewer may see their posts (UserAction.apply_common_filters for
-    /// the viewer).
+    /// the user).
     pub async fn reactions_given(
         &mut self,
         user_id: i32,
@@ -502,15 +502,21 @@ impl Reader<'_> {
                 .collect::<Vec<_>>()
                 .join(",")
         ));
-        // The filters run for the viewer's own id: t.visible never applies,
-        // and messages are theirs to see when they take part.
+        let own = self.guardian.is_me(user_id);
+        if !self.guardian.is_staff() && !own {
+            sql.push_str(" AND t.visible");
+        }
+        // filter_private_messages: another's are an admin's to see, one's
+        // own those one still takes part in.
         if !self.guardian.is_admin() {
-            sql.push_str(
+            sql.push_str(if !own {
+                " AND t.archetype <> 'private_message'"
+            } else {
                 " AND (t.archetype <> 'private_message' \
                    OR EXISTS (SELECT 1 FROM topic_allowed_users tu WHERE tu.topic_id = t.id AND tu.user_id = $2) \
                    OR EXISTS (SELECT 1 FROM topic_allowed_groups tg WHERE tg.topic_id = t.id AND tg.group_id IN ( \
-                        SELECT group_id FROM group_users gu WHERE gu.user_id = $2)))",
-            );
+                        SELECT group_id FROM group_users gu WHERE gu.user_id = $2)))"
+            });
             let secure = self
                 .guardian
                 .secure_category_ids(&mut *self.conn, self.settings)

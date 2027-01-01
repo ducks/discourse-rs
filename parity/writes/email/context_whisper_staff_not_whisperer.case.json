@@ -1,0 +1,29 @@
+{
+  "user": "user1",
+  "settings": {
+    "whispers_allowed_groups": "1|2"
+  },
+  "setup": [
+    "INSERT INTO posts (id, topic_id, user_id, post_number, raw, cooked, created_at, updated_at, last_version_at, sort_order, post_type) VALUES (950, 35, 5, 6, 'A whisper from user3 about this topic.', '<p>A whisper from user3 about this topic.</p>', '2026-12-24 10:00:00', '2026-12-24 10:00:00', '2026-12-24 10:00:00', 6, 4)",
+    "UPDATE topics SET highest_post_number = 6, highest_staff_post_number = 6 WHERE id = 35",
+    "UPDATE user_options SET email_previous_replies = 0 WHERE user_id = 2",
+    "DELETE FROM topic_users WHERE topic_id = 35 AND user_id = 2",
+    "UPDATE users SET moderator = TRUE WHERE id = 2",
+    "DELETE FROM group_users WHERE user_id = 2 AND group_id IN (1, 2, 3)",
+    "INSERT INTO topic_users (user_id, topic_id, notification_level) VALUES (2, 35, 1)"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "raw": "Hello @user0, this one should reach you by email."
+      }
+    }
+  ],
+  "run_jobs": [
+    "post_alert",
+    "user_email"
+  ]
+}
