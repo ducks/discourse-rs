@@ -1,0 +1,13 @@
+{
+  "user": "user2",
+  "setup": [
+    "UPDATE users SET moderator = true WHERE id = 4",
+    "INSERT INTO uploads (id, user_id, original_filename, filesize, url, sha1, extension, secure, access_control_post_id, created_at, updated_at) SELECT 900000 + n, 3, 'a.png', 10, '/uploads/default/original/1X/' || repeat(n::text, 40) || '.png', repeat(n::text, 40), 'png', n < 4, CASE n WHEN 2 THEN (SELECT id FROM posts WHERE topic_id = 35 AND post_number = 1) WHEN 3 THEN (SELECT id FROM posts WHERE topic_id = 42 AND post_number = 1) END, '2026-01-01', '2026-01-01' FROM generate_series(1, 4) n"
+  ],
+  "requests": [
+    { "method": "PUT", "path": "/u/user1/preferences/avatar/pick.json", "params": { "upload_id": "900001", "type": "custom" } },
+    { "method": "PUT", "path": "/u/user1/preferences/avatar/pick.json", "params": { "upload_id": "900003", "type": "custom" } },
+    { "method": "PUT", "path": "/u/user1/preferences/avatar/pick.json", "params": { "upload_id": "900002", "type": "custom" } },
+    { "method": "PUT", "path": "/u/user1/preferences/avatar/pick.json", "params": { "upload_id": "900004", "type": "custom" } }
+  ]
+}

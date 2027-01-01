@@ -1,0 +1,14 @@
+{
+  "user": "admin",
+  "settings": { "allowed_iframes": "https://*.example.com/|https://bob.com/abc/def" },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": "35",
+        "raw": "Frames whose address a browser would read differently:\n\n<iframe src='https://bob.com/abc/def?a=1&amp;b=2'></iframe>\n<iframe src='https://a.example.com/x'></iframe>\n<iframe src='https://evil.com&sol;x.example.com/'></iframe>\n<iframe src='https://bob.com/abc/def/&#46;&#46;&#47;ghi'></iframe>\n<iframe src='https://bob.com/abc/def/.&#46#;'></iframe>\n<iframe src='https://bob.com/abc/def?a=1&#038;b=2'></iframe>\n<iframe src='https://bob.com/abc/def/.\t./ghi'></iframe>\n<iframe src='https://bob.com/abc/def\\..\\ghi'></iframe>"
+      }
+    }
+  ]
+}

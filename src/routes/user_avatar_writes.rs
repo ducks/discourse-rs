@@ -200,12 +200,13 @@ pub async fn pick(
                     return Ok(failed());
                 }
             }
-            let upload: Option<Option<i32>> =
-                sqlx::query_scalar("SELECT user_id FROM uploads WHERE id = $1")
-                    .bind(id)
-                    .fetch_optional(&mut *tx)
-                    .await?;
-            let Some(upload_owner) = upload else {
+            let upload: Option<PickedUpload> = sqlx::query_as(
+                "SELECT id, user_id, secure, access_control_post_id FROM uploads WHERE id = $1",
+            )
+            .bind(id)
+            .fetch_optional(&mut *tx)
+            .await?;
+            let Some(upload) = upload else {
                 let message = state.i18n.t("avatar.missing").unwrap_or_default();
                 return Ok((
                     StatusCode::UNPROCESSABLE_ENTITY,
@@ -213,7 +214,7 @@ pub async fn pick(
                 )
                     .into_response());
             };
-            if !can_pick_avatar(&mut tx, &guardian, user.id, id, upload_owner).await? {
+            if !can_pick_avatar(&mut tx, &settings, &guardian, user.id, &upload).await? {
                 return Ok(super::search::invalid_access(&state));
             }
             crate::user_avatar::pick_for_user(&mut tx, &state, &settings, &user, Some(id), k)
@@ -276,33 +277,57 @@ async fn can_pick_avatar_source(
     })
 }
 
-/// `guardian.can_pick_avatar?(user_avatar, upload)`
+#[derive(sqlx::FromRow)]
+struct PickedUpload {
+    id: i32,
+    user_id: Option<i32>,
+    secure: bool,
+    access_control_post_id: Option<i64>,
+}
+
+/// `guardian.can_pick_avatar?(user_avatar, upload)`: an avatar is public,
+/// so what the member uploaded elsewhere is for staff to pick only if they
+/// can see it (`can_see_upload?`).
 async fn can_pick_avatar(
     conn: &mut PgConnection,
+    settings: &SiteSettings,
     guardian: &Guardian,
     user_id: i32,
-    upload_id: i32,
-    upload_owner: Option<i32>,
+    upload: &PickedUpload,
 ) -> Result<bool, AppError> {
     if guardian.is_admin() {
         return Ok(true);
     }
     let contains: bool = sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM user_avatars WHERE user_id = $1 \
-         AND (gravatar_upload_id = $2 OR custom_upload_id = $2))",
+         AND (gravatar_upload_id = $2 OR custom_upload_id = $2)) \
+         OR EXISTS (SELECT 1 FROM users WHERE id = $1 AND uploaded_avatar_id = $2)",
     )
     .bind(user_id)
-    .bind(upload_id)
+    .bind(upload.id)
     .fetch_one(&mut *conn)
     .await?;
     let me = guardian.user_id();
-    if contains || upload_owner == Some(user_id) || (upload_owner.is_some() && upload_owner == me) {
+    if contains || (upload.user_id.is_some() && upload.user_id == me) {
         return Ok(true);
+    }
+    if upload.user_id == Some(user_id) {
+        let visible = match upload.access_control_post_id {
+            None => !upload.secure,
+            Some(post_id) => {
+                let post_id = i32::try_from(post_id).unwrap_or(0);
+                crate::composer::messages::can_see_post(&mut *conn, settings, guardian, post_id)
+                    .await?
+            }
+        };
+        if visible {
+            return Ok(true);
+        }
     }
     Ok(sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM user_uploads WHERE upload_id = $1 AND user_id = $2)",
     )
-    .bind(upload_id)
+    .bind(upload.id)
     .bind(me.unwrap_or(0))
     .fetch_one(conn)
     .await?)
