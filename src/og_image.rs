@@ -583,6 +583,8 @@ async fn fetch_as_data_uri(
     };
     let opts = crate::final_destination::Options {
         timeout: std::time::Duration::from_secs(10),
+        total_timeout: crate::final_destination::BACKGROUND_TIMEOUT,
+        validate_uri: true,
         max_redirects: 5,
         https_redirect_ignore_limit: false,
         stop_at_blocked_pages: false,
@@ -592,9 +594,11 @@ async fn fetch_as_data_uri(
         .get(conn, &absolute, &opts, |_| MAX_ASSET_BYTES, |_| false)
         .await;
     let bytes = match read {
-        Ok(crate::final_destination::Read::Page { body, .. }) if body.len() <= MAX_ASSET_BYTES => {
-            body
-        }
+        Ok(crate::final_destination::Read::Page {
+            body,
+            cut_short: false,
+            ..
+        }) if body.len() <= MAX_ASSET_BYTES => body,
         Ok(_) => return Ok(None),
         Err(e) => {
             tracing::warn!(url, error = %e, "Failed to fetch image for OG generation");
