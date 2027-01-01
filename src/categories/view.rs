@@ -1272,6 +1272,10 @@ fn latest_item(cx: &ListContext, topic: &Value, users: &[&Value]) -> String {
             escape(&t(cx, "topic.sr_read"))
         ));
     }
+    let featured = match crate::topic_list_view::featured_link(cx, topic) {
+        link if link.is_empty() => link,
+        link => format!(" &nbsp;{link} "),
+    };
     let badges = crate::topic_list_view::topic_post_badges(cx, topic, &last_unread_url);
     let tags = tags_html(
         cx,
@@ -1303,7 +1307,7 @@ fn latest_item(cx: &ListContext, topic: &Value, users: &[&Value]) -> String {
 
     format!(
         "<div class=\"{}\" data-topic-id=\"{id}\"><div class=\"topic-poster\">{poster}</div>\
-         <div class=\"main-link\"><div class=\"top-row\"><span class=\"topic-statuses\">{}</span> <a href=\"{last_unread_url}\" class=\"title\" data-topic-id=\"{id}\">{title_html}</a>{badges}</div>\
+         <div class=\"main-link\"><div class=\"top-row\"><span class=\"topic-statuses\">{}</span> <a href=\"{last_unread_url}\" class=\"title\" data-topic-id=\"{id}\">{title_html}</a>{featured}{badges}</div>\
          <div class=\"bottom-row\">{category_link}{tags}</div></div>\
          <div class=\"topic-stats\"><div class=\"num posts-map posts topic-list-data\"><a aria-label=\"{}\" class=\"badge-posts\" href=\"{url}/1\"><span class=\"number\">{}</span></a></div>\
          <div class=\"topic-last-activity\"><a href=\"{url}/{highest}\"{bumped_title}>{age}</a></div></div></div>",

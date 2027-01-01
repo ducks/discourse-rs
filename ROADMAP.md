@@ -1981,11 +1981,10 @@ have handlers now.
     jobs/consistency.rs's preflight), secure uploads in topic thumbnails
     (topic_view.rs:1179), topic images behind a CDN (topic_list.rs:46),
     topic images in digests (email/digest.rs:657)
-126. `feat/featured-links` S: featured_link_root_domain
-    (topic_view.rs:558; topic_list.rs:650,758;
-    topic_view/web_hook.rs:436; email/digest.rs:660)
-127. `feat/topic-links` S: TopicLink.topic_map with clicks
-    (topic_view.rs:1655; its root_domain needs MiniSuffix, as 126 does),
+126. `feat/featured-links` S: ~~featured_link_root_domain, and the link where
+    Ember and the digest draw it~~ (done), creating a topic with a
+    featured_link (routes/posts.rs UNPORTED_CREATE_PARAMS)
+127. `feat/topic-links` S: ~~TopicLink.topic_map with clicks~~ (done),
     links to topic and site paths the router isn't ported for
     (posting/links.rs:65,481)
 128. `feat/category-lists-rest` M: ~~the subcategories_with_featured_topics
@@ -8111,8 +8110,8 @@ how often a backup trips them.
       121, 123
 - [x] Watched words (`WordWatcher` regexps and actions and regular
       expression mode)
-- [ ] Topic timers (done: 60-62), topic links with clicks
-      (`TopicLink.topic_map`): 127
+- [x] Topic timers (60-62), topic links with clicks
+      (`TopicLink.topic_map`)
 - [ ] Featured links (`featured_link_root_domain`): 126
 - [ ] `subcategory_list` styles, paginated category lists: 128
 - [x] Performance: batch the list serializer's per-topic queries (99 to

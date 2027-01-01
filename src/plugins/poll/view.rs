@@ -1991,6 +1991,7 @@ mod tests {
             prioritize_name: false,
             emojis: std::sync::Arc::new(crate::emojis::Emojis::default()),
             support_mixed_text_direction: false,
+            nofollow_exempt_domains: Vec::new(),
             assign: None,
         }
     }

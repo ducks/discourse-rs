@@ -763,8 +763,11 @@ impl TopicListSerializer<'_> {
         out.insert("pinned_globally".into(), json!(t.pinned_globally));
         if self.settings.get("topic_featured_link_enabled")?.truthy() {
             out.insert("featured_link".into(), json!(t.featured_link));
-            if t.featured_link.as_deref().is_some_and(|l| !l.is_empty()) {
-                return Err(Unsupported("featured_link_root_domain").into());
+            if let Some(link) = t.featured_link.as_deref().filter(|l| !l.is_empty()) {
+                out.insert(
+                    "featured_link_root_domain".into(),
+                    json!(crate::topics::featured_link::root_domain(link)),
+                );
             }
         }
         let pm = t.archetype == "private_message";
@@ -871,8 +874,11 @@ impl TopicListSerializer<'_> {
         out.insert("category_id".into(), json!(t.category_id));
         if self.settings.get("topic_featured_link_enabled")?.truthy() {
             out.insert("featured_link".into(), json!(t.featured_link));
-            if t.featured_link.as_deref().is_some_and(|l| !l.is_empty()) {
-                return Err(Unsupported("featured_link_root_domain").into());
+            if let Some(link) = t.featured_link.as_deref().filter(|l| !l.is_empty()) {
+                out.insert(
+                    "featured_link_root_domain".into(),
+                    json!(crate::topics::featured_link::root_domain(link)),
+                );
             }
         }
         out.insert("op_like_count".into(), self.op_like_count(t.id).await?);

@@ -3309,3 +3309,38 @@ async fn a_members_topic_page_carries_the_flag_modal() {
     let (_, _, visitor) = get(&db.pool, "/t/parity-fixture-replies-and-posters/35").await;
     assert!(!visitor.contains("flag-modal-config"));
 }
+
+// A featured link by its root domain, wherever Ember draws it: the lists'
+// rows, the categories page's latest column, and the topic's title and
+// header; nofollow unless the domain is excluded from it.
+#[tokio::test]
+async fn featured_links_are_drawn_beside_their_topics() {
+    let db = TestDb::new().await;
+    sqlx::query(
+        "UPDATE topics SET featured_link = 'https://blog.example.co.uk/a?b=c&d=e' WHERE id = 35",
+    )
+    .execute(&db.pool)
+    .await
+    .unwrap();
+    let link = |rel: &str| {
+        format!(
+            r#"<a class="topic-featured-link" href="https://blog.example.co.uk/a?b&#x3D;c&amp;d&#x3D;e" rel="{rel}" target="">"#
+        )
+    };
+    let (_, _, html) = get(&db.pool, "/latest").await;
+    assert!(html.contains(&format!("</a>&nbsp;{}", link("nofollow ugc"))));
+    assert!(html.contains(" example.co.uk</a>"));
+    let (_, _, html) = get(&db.pool, "/categories").await;
+    assert!(html.contains(&format!("</a> &nbsp;{}", link("nofollow ugc"))));
+    let (status, _, html) = get(&db.pool, "/t/parity-fixture-replies-and-posters/35").await;
+    assert_eq!(status, 200);
+    // The title, the header and the fullscreen timeline.
+    assert_eq!(html.matches(&link("nofollow ugc")).count(), 3);
+
+    common::set_setting(&db.pool, "exclude_rel_nofollow_domains", 8, "example.co.uk").await;
+    let (_, _, html) = get(&db.pool, "/latest").await;
+    assert!(html.contains(&link("ugc")));
+    common::set_setting(&db.pool, "topic_featured_link_enabled", 5, "f").await;
+    let (_, _, html) = get(&db.pool, "/latest").await;
+    assert!(!html.contains("topic-featured-link"));
+}
