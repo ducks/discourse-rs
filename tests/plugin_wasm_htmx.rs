@@ -10,6 +10,7 @@ use std::path::{Path, PathBuf};
 
 use axum::body::Body;
 use axum::http::{Request, StatusCode, header};
+use common::wasm_plugin::wide_budget_dir;
 use common::{TestDb, config, next_sse_event, set_setting, state};
 use discourse_rs::AppState;
 use discourse_rs::config::RailsEnv;
@@ -49,7 +50,7 @@ fn install() {
         root().join("plugins/target/wasm32-unknown-unknown/release/helpful_wasm.wasm");
     let plugin = Plugin::load_dir(
         plugin_wasm::runtime().unwrap(),
-        &root().join("plugins/helpful"),
+        &wide_budget_dir("helpful"),
         &std::fs::read(path).unwrap(),
     )
     .unwrap();

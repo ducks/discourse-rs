@@ -15,7 +15,8 @@ test("logging in from a topic comes back to the topic", async ({ page }) => {
   await page.locator("#login-account-password").fill(PASSWORD);
   await page.locator("#login-button").click();
 
-  await expect(page.locator("#current-user")).toBeVisible();
+  // The password check alone can take seconds on a busy machine.
+  await expect(page.locator("#current-user")).toBeVisible({ timeout: 30_000 });
   await expect(page).toHaveURL(/\/t\/parity-fixture-replies-and-posters\/35/);
   await expect(page.locator(".topic-post").first()).toBeVisible();
 });

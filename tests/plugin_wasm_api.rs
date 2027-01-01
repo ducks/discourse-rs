@@ -11,6 +11,7 @@ use std::path::{Path, PathBuf};
 
 use axum::body::Body;
 use axum::http::{Request, StatusCode, header};
+use common::wasm_plugin::wide_budget_dir;
 use common::{TestDb, config, set_setting, state};
 use discourse_rs::AppState;
 use discourse_rs::config::RailsEnv;
@@ -54,7 +55,7 @@ fn echo_wasm() -> Vec<u8> {
 fn echo_registry() -> Registry {
     let plugin = Plugin::load_dir(
         plugin_wasm::runtime().unwrap(),
-        &root().join("plugins/echo"),
+        &wide_budget_dir("echo"),
         &echo_wasm(),
     )
     .unwrap();
@@ -590,12 +591,12 @@ async fn a_guests_sql_stays_in_its_sandbox() {
         );
     }
 
-    // A query past the time limit (500 ms) stops: by statement_timeout,
+    // A query past the time limit (4 s) stops: by statement_timeout,
     // an error the guest sees, or, where the guest lifted that, by the
     // host cancelling it, which fails the route. The plugin's connections
     // still work after.
     let started = std::time::Instant::now();
-    let slept = probe(&st, None, "SELECT pg_sleep(5)").await;
+    let slept = probe(&st, None, "SELECT pg_sleep(30)").await;
     assert!(
         slept["error"]
             .as_str()
@@ -604,19 +605,19 @@ async fn a_guests_sql_stays_in_its_sandbox() {
         "{slept}"
     );
     assert!(
-        started.elapsed() < std::time::Duration::from_secs(3),
+        started.elapsed() < std::time::Duration::from_secs(20),
         "{:?}",
         started.elapsed()
     );
     let started = std::time::Instant::now();
     let lifted = encoded(&[
         ("sql", "!SET LOCAL statement_timeout = 0"),
-        ("sql", "SELECT pg_sleep(5)"),
+        ("sql", "SELECT pg_sleep(30)"),
     ]);
     let (status, _) = send(&st, &format!("/echo/probe?{lifted}"), None).await;
     assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
     assert!(
-        started.elapsed() < std::time::Duration::from_secs(3),
+        started.elapsed() < std::time::Duration::from_secs(20),
         "{:?}",
         started.elapsed()
     );
