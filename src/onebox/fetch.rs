@@ -12,16 +12,17 @@ use std::time::{Duration, Instant};
 use sqlx::PgConnection;
 
 use super::uri::RubyUri;
-use crate::final_destination::{Fetcher, ResolveOptions, Status, Uri};
+use crate::final_destination::{Fetcher, MAX_BODY_BYTES, ResolveOptions, Status, Uri, read_body};
 use crate::{AppError, Unsupported};
 
 /// `Onebox.options.max_download_kb`
 const MAX_DOWNLOAD_BYTES: usize = 2048 * 1024;
 /// `Onebox.options.redirect_limit`, as Discourse sets it.
 const REDIRECT_LIMIT: u32 = 3;
-/// `Onebox.options.connect_timeout` and `timeout`.
-const CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
-const TIMEOUT: Duration = Duration::from_secs(10);
+/// `FinalDestination::HTTP::OPEN_TIMEOUT` and `READ_TIMEOUT`.
+const STEP_TIMEOUT: Duration = Duration::from_secs(5);
+/// `BACKGROUND_TIMEOUT`, a request's whole time.
+const TIMEOUT: Duration = crate::final_destination::BACKGROUND_TIMEOUT;
 
 /// What a fetch raised.
 #[derive(Debug)]
@@ -74,7 +75,8 @@ pub trait Fetch {
         url: &str,
     ) -> impl Future<Output = Result<Option<String>, AppError>> + Send;
 
-    /// `URI.parse(url).open(headers).read` (OpenURI).
+    /// `fetch_response(url, headers:)`, as the engines that once read
+    /// through OpenURI call it.
     fn open(
         &mut self,
         url: &str,
@@ -140,7 +142,7 @@ pub struct Live<'a> {
 
 impl Live<'_> {
     /// A client that connects only to an address the SSRF guard allows,
-    /// without checking certificates (`verify_mode = VERIFY_NONE`).
+    /// under FinalDestination::HTTP's limits.
     async fn client(&self, uri: &Uri) -> Result<Result<reqwest::Client, FetchError>, AppError> {
         let addrs = self.fetcher.lookup(uri).await?;
         let Some(addr) = addrs.first() else {
@@ -151,9 +153,9 @@ impl Live<'_> {
         };
         Ok(Ok(reqwest::Client::builder()
             .redirect(reqwest::redirect::Policy::none())
-            .connect_timeout(CONNECT_TIMEOUT)
-            .read_timeout(TIMEOUT)
-            .danger_accept_invalid_certs(true)
+            .connect_timeout(STEP_TIMEOUT)
+            .read_timeout(STEP_TIMEOUT)
+            .timeout(TIMEOUT)
             .resolve(&uri.host, *addr)
             .build()?))
     }
@@ -198,6 +200,9 @@ impl Fetch for Live<'_> {
             let Some(uri) = absolute.and_then(|u| Uri::parse(&u.to_s())) else {
                 return Ok(Err(FetchError::Other(format!("bad location: {location}"))));
             };
+            if !self.fetcher.valid(&uri)? {
+                return Ok(Err(FetchError::Other("FinalDestination::SSRFError".into())));
+            }
             let client = match self.client(&uri).await? {
                 Ok(c) => c,
                 Err(e) => return Ok(Err(e)),
@@ -256,7 +261,7 @@ impl Fetch for Live<'_> {
                     return Ok(Err(FetchError::Other("redirect without a location".into())));
                 };
                 location = next;
-                domain = Some(format!("{}://{}", uri.scheme, uri.host));
+                domain = Some(uri.to_s());
                 headers = if opts.allow_cross_domain_cookies {
                     Some(request_headers)
                 } else {
@@ -315,48 +320,11 @@ impl Fetch for Live<'_> {
         url: &str,
         headers: &[(String, String)],
     ) -> Result<Result<String, FetchError>, AppError> {
-        let mut location = url.to_string();
-        for _ in 0..64 {
-            let Some(uri) = Uri::parse(&location) else {
-                return Ok(Err(FetchError::Other(format!("bad URI: {location}"))));
-            };
-            let client = match self.client(&uri).await? {
-                Ok(c) => c,
-                Err(e) => return Ok(Err(e)),
-            };
-            let mut request = client.get(uri.to_s().split('#').next().unwrap_or("").to_string());
-            for (k, v) in headers {
-                request = request.header(k.as_str(), v.as_str());
-            }
-            let response = match tokio::time::timeout(TIMEOUT, request.send()).await {
-                Err(_) => return Ok(Err(FetchError::Web("timeout".into()))),
-                Ok(Err(e)) => return Ok(Err(client_error(&e))),
-                Ok(Ok(r)) => r,
-            };
-            let code = response.status().as_u16();
-            if response.status().is_redirection()
-                && let Some(next) = header(&response, "location")
-            {
-                let next = RubyUri::parse(&location)
-                    .and_then(|u| u.merge(&next))
-                    .map(|u| u.to_s())
-                    .unwrap_or(next);
-                // OpenURI refuses a redirect from https to http.
-                if uri.scheme == "https" && next.starts_with("http:") {
-                    return Ok(Err(FetchError::Other("redirection forbidden".into())));
-                }
-                location = next;
-                continue;
-            }
-            if !(200..300).contains(&code) {
-                return Ok(Err(FetchError::Web(format!("{code}"))));
-            }
-            return Ok(match response.bytes().await {
-                Ok(b) => utf8(b.to_vec()),
-                Err(e) => Err(client_error(&e)),
-            });
-        }
-        Ok(Err(FetchError::Other("too many redirects".into())))
+        let opts = FetchOpts {
+            headers: headers.to_vec(),
+            ..FetchOpts::default()
+        };
+        self.fetch_response(url, &opts).await
     }
 
     async fn content_length(
@@ -424,9 +392,9 @@ impl Fetch for Live<'_> {
                 response.status().as_u16()
             ))));
         }
-        Ok(match response.bytes().await {
-            Ok(b) => utf8(b.to_vec()),
-            Err(e) => Err(FetchError::Web(e.to_string())),
+        Ok(match read_body(response, MAX_BODY_BYTES).await {
+            Ok(body) => utf8(body),
+            Err(_) => Err(FetchError::Web("GitHub API request failed".into())),
         })
     }
 

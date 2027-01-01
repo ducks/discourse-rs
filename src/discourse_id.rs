@@ -7,6 +7,7 @@
 use serde_json::{Value, json};
 use sqlx::PgConnection;
 
+use crate::final_destination::{Fetcher, Post, Posted};
 use crate::site_settings::{Definitions, SiteSettings};
 use crate::url::Urls;
 use crate::{AppError, Unsupported};
@@ -82,29 +83,34 @@ async fn post_json(
     body: &Value,
 ) -> Result<Result<Value, String>, AppError> {
     let url = format!("{}{path}", cx.provider_url()?);
-    // Net::HTTP's default open and read timeouts.
-    let client = reqwest::Client::builder()
-        .redirect(reqwest::redirect::Policy::none())
-        .connect_timeout(std::time::Duration::from_secs(60))
-        .timeout(std::time::Duration::from_secs(120))
-        .build()
-        .map_err(std::io::Error::other)?;
-    let response = match client
-        .post(&url)
-        .header(reqwest::header::CONTENT_TYPE, "application/json")
-        .body(body.to_string())
-        .send()
-        .await
-    {
-        Ok(r) => r,
+    // FinalDestination::HTTP's limits in a web request.
+    let fetcher = Fetcher {
+        settings: cx.settings,
+        urls: cx.urls(),
+    };
+    let posted = fetcher
+        .post(&Post {
+            url: &url,
+            headers: &[("Content-Type".into(), "application/json".into())],
+            body: body.to_string().as_bytes(),
+            verify_certificate: true,
+            timeout: std::time::Duration::from_secs(5),
+            user_agent: &crate::schema::user_agent(),
+        })
+        .await?;
+    let failed = match posted {
+        Posted::Response { status, body, .. } => Ok((status, body)),
+        Posted::Blocked => Err("FinalDestination: all resolved IPs were disallowed".to_string()),
+        Posted::Failed(e) => Err(e),
+    };
+    let (status, text) = match failed {
+        Ok(response) => response,
         Err(e) => {
             let error = format!("Request to '{url}' failed: {e}.");
             log_error(path, &error);
             return Ok(Err(error));
         }
     };
-    let status = response.status().as_u16();
-    let text = response.text().await.unwrap_or_default();
     if status != 200 {
         let error = format!("Request to '{path}' failed: {status}\nError: {text}");
         log_error(path, &error);
