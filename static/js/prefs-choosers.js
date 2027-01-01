@@ -517,6 +517,7 @@
   }
 
   var searchTimer = null;
+  var searchSeq = 0;
 
   function refresh(chooser) {
     var input = chooser.querySelector(".select-kit-body .filter-input");
@@ -531,11 +532,13 @@
       return;
     }
     clearTimeout(searchTimer);
+    // Only the last search draws its rows, whichever answers last.
+    var seq = ++searchSeq;
     searchTimer = setTimeout(
       function () {
         (kind === "tag" ? tagRows(chooser, term) : userRows(chooser, term))
           .then(function (rows) {
-            if (chooser.open) {
+            if (seq === searchSeq && chooser.open) {
               render(chooser, rows, kind !== "tag" && rows !== null);
             }
           })

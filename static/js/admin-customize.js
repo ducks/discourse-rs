@@ -89,6 +89,7 @@
   }
 
   var searchTimer = null;
+  var searchSeq = 0;
 
   function search(details, term) {
     var kind = details.dataset.search;
@@ -198,10 +199,12 @@
     float(details);
     if (details.dataset.search && results === undefined) {
       clearTimeout(searchTimer);
+      // Only the last search draws its rows, whichever answers last.
+      var seq = ++searchSeq;
       searchTimer = setTimeout(function () {
         search(details, trimmed)
           .then(function (found) {
-            if (details.open) {
+            if (seq === searchSeq && details.open) {
               drawBody(details, found);
             }
           })

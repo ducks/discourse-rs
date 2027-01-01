@@ -57,3 +57,40 @@ test("an empty name is refused before saving", async ({ page, context }) => {
   await page.locator("[data-tag-group-save]").click();
   await expect(page.locator(".dialog-body")).toContainText("Make sure the tag group name is not empty");
 });
+
+// The search an opened picker makes is held until the typed one is drawn.
+async function lateSearchIsDropped(page, path, field, makesRow) {
+  const tag = label("tg").replace(/\s+/g, "-").toLowerCase();
+  let release;
+  const held = new Promise((resolve) => (release = resolve));
+  await page.route(/\/tags\/filter\/search\.json\?q=&/, async (route) => {
+    await held;
+    await route.continue();
+  });
+
+  await page.goto(path);
+  const tags = page.locator(field);
+  const first = page.waitForRequest(/\/tags\/filter\/search\.json\?q=&/);
+  await tags.locator("summary").click();
+  await first;
+  await tags.locator(".filter-input").fill(makesRow ? tag : "howto");
+  const row = tags.locator(makesRow ? `.select-kit-row[data-name="${tag}"]` : ".select-kit-row");
+  await expect(row).toHaveCount(1);
+  await expect(row).toContainText(makesRow ? tag : "howto");
+
+  const late = page.waitForResponse(/\/tags\/filter\/search\.json\?q=&/);
+  release();
+  await (await late).finished();
+  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 200)));
+  await expect(row).toHaveCount(1);
+}
+
+test("a tag search answered late doesn't draw over the one typed since", async ({ page, context }) => {
+  await login(context, "admin");
+  await lateSearchIsDropped(page, "/tag_groups/new", 'details[data-field="tags"]', true);
+});
+
+test("nor in the watched words' tag picker", async ({ page, context }) => {
+  await login(context, "admin");
+  await lateSearchIsDropped(page, "/admin/customize/watched_words/action/tag", "details#watched-tag", false);
+});
