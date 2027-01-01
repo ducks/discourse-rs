@@ -795,7 +795,15 @@ pub async fn password_reset_update(
     let mut login_error: Option<String> = None;
     let message = if !can_access {
         "password_reset.success_unapproved"
-    } else if crate::accounts::block_admin_login(&mut tx, &settings, owner.admin, &ip).await? {
+    } else if crate::accounts::block_admin_login(
+        &mut tx,
+        &settings,
+        &state.config.globals,
+        user_id,
+        &ip,
+    )
+    .await?
+    {
         login_error = state.i18n.t_with(
             "login.admin_not_allowed_from_ip_address",
             &[("username", owner.username.as_str())],
@@ -830,7 +838,9 @@ pub async fn password_reset_update(
             &state.i18n,
             &state.config.globals,
             &state.site_setting_defs,
+            &settings,
             user_id,
+            &ip,
         )
         .await?;
         crate::session::token::enforce_session_count_limit(
@@ -1522,13 +1532,12 @@ pub async fn perform_account_activation(
             ],
         ));
     };
-    let (username, admin): (String, bool) =
-        sqlx::query_as("SELECT username, admin FROM users WHERE id = $1")
-            .bind(user_id)
-            .fetch_one(&mut *tx)
-            .await?;
+    let username: String = sqlx::query_scalar("SELECT username FROM users WHERE id = $1")
+        .bind(user_id)
+        .fetch_one(&mut *tx)
+        .await?;
     let ip = crate::remote_ip::remote_ip(&headers, peer)?;
-    if accounts::block_admin_login(&mut tx, &settings, admin, &ip).await? {
+    if accounts::block_admin_login(&mut tx, &settings, &state.config.globals, user_id, &ip).await? {
         tx.commit().await?;
         return Ok(json_error(
             StatusCode::FORBIDDEN,
@@ -1586,7 +1595,9 @@ pub async fn perform_account_activation(
         &state.i18n,
         &state.config.globals,
         &state.site_setting_defs,
+        &settings,
         user_id,
+        &ip,
     )
     .await?;
     crate::session::token::enforce_session_count_limit(

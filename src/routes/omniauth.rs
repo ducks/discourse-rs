@@ -1662,7 +1662,9 @@ async fn blocked_message(
     if crate::accounts::ip_blocked(&mut *conn, &ip).await? {
         return Ok(Some(named("login.not_allowed_from_ip_address")));
     }
-    if crate::accounts::block_admin_login(&mut *conn, settings, admin, &ip).await? {
+    if crate::accounts::block_admin_login(&mut *conn, settings, &state.config.globals, user_id, &ip)
+        .await?
+    {
         return Ok(Some(named("login.admin_not_allowed_from_ip_address")));
     }
     // !user.guardian.can_access_forum?
@@ -2385,7 +2387,9 @@ async fn user_found(
         result.not_allowed_from_ip_address = true;
         return Ok(None);
     }
-    if crate::accounts::block_admin_login(&mut *conn, settings, user.admin, &ip).await? {
+    if crate::accounts::block_admin_login(&mut *conn, settings, &state.config.globals, user_id, &ip)
+        .await?
+    {
         result.admin_not_allowed_from_ip_address = true;
         return Ok(None);
     }

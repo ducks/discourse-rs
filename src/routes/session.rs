@@ -408,26 +408,16 @@ pub async fn create(
     if user.suspended() {
         return Err(Unsupported("suspended users at login (staff reason sanitizing)").into());
     }
-    if crate::accounts::ip_blocked(&mut conn, &ip).await? {
-        let error = state
-            .i18n
-            .t_with(
-                "login.not_allowed_from_ip_address",
-                &[("username", &user.username)],
-            )
-            .unwrap_or_else(|| {
-                format!(
-                    "You can't log in as {} from that IP address.",
-                    user.username
-                )
-            });
-        return Ok(json_response(json!({"error": error})));
-    }
-    if crate::accounts::block_admin_login(&mut conn, &settings, user.admin, &ip).await? {
-        let error = state
-            .i18n
-            .t("login.admin_not_allowed_from_ip_address")
-            .unwrap_or("You can't log in as admin from that IP address.");
+    if let Some(error) = crate::accounts::login_address_error(
+        &state,
+        &settings,
+        &mut conn,
+        user.id,
+        &user.username,
+        &ip,
+    )
+    .await?
+    {
         return Ok(json_response(json!({"error": error})));
     }
     // authenticate_second_factor
@@ -627,7 +617,9 @@ pub(super) async fn complete_login(
         &state.i18n,
         &state.config.globals,
         &state.site_setting_defs,
+        settings,
         user.id,
+        &ip,
     )
     .await?;
     user.admin |= grants.admin;

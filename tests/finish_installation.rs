@@ -1130,3 +1130,60 @@ async fn skipping_email_setup_shows_what_stops_it() {
     );
     assert_eq!(setting(&db.pool, "enable_discourse_id").await, None);
 }
+
+/// Logging in makes a developer's account an admin, but not from outside
+/// the admin IP allowlist, whichever way it logs in.
+#[tokio::test]
+async fn a_developer_is_made_an_admin_only_from_an_allowed_address() {
+    let db = TestDb::new().await;
+    let st = state(
+        db.pool.clone(),
+        config(RailsEnv::Test, &[("developer_emails", "user1@example.com")]),
+    )
+    .await;
+    common::set_setting(&db.pool, "use_admin_ip_allowlist", 5, "t").await;
+    sqlx::query(
+        "INSERT INTO screened_ip_addresses (ip_address, action_type, created_at, updated_at) \
+         VALUES ('203.0.113.9', 3, now(), now())",
+    )
+    .execute(&db.pool)
+    .await
+    .unwrap();
+    let mut conn = db.pool.acquire().await.unwrap();
+    let globals = &st.config.globals;
+    let settings =
+        discourse_rs::site_settings::SiteSettings::load(&mut conn, &st.site_setting_defs, globals)
+            .await
+            .unwrap();
+    for (ip, blocked) in [("198.51.100.4", true), ("203.0.113.9", false)] {
+        // user1, the developer; user2 is nobody's.
+        for (user_id, refused) in [(3, blocked), (4, false)] {
+            assert_eq!(
+                discourse_rs::accounts::block_admin_login(
+                    &mut conn, &settings, globals, user_id, ip
+                )
+                .await
+                .unwrap(),
+                refused,
+                "{user_id} from {ip}"
+            );
+        }
+        let grants = discourse_rs::roles::bootstrap_first_admin(
+            &mut conn,
+            &st.i18n,
+            globals,
+            &st.site_setting_defs,
+            &settings,
+            3,
+            ip,
+        )
+        .await
+        .unwrap();
+        assert_eq!(grants.admin, !blocked, "{ip}");
+        let admin: bool = sqlx::query_scalar("SELECT admin FROM users WHERE id = 3")
+            .fetch_one(&mut *conn)
+            .await
+            .unwrap();
+        assert_eq!(admin, !blocked, "{ip}");
+    }
+}

@@ -79,7 +79,9 @@ pub async fn log_on_user_with_token(
         &state.i18n,
         &state.config.globals,
         &state.site_setting_defs,
+        settings,
         user_id,
+        &ip,
     )
     .await?;
     crate::session::token::enforce_session_count_limit(
