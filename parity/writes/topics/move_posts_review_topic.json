@@ -1,0 +1,82 @@
+{
+  "name": "move_posts_review_topic",
+  "user": "user3",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/t/35/move-posts.json",
+      "params": {
+        "post_ids": [
+          "37"
+        ],
+        "title": "Parity fixture: replies split off",
+        "category_id": "4"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T01:12:25.861431",
+  "transaction_started_at": "2027-01-01T01:12:24.950408",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 5,
+            "client_ip": "127.0.0.1",
+            "auth_token": "QKuJ+Y3ZUfV1LCc+1X5ZuK6zQCE=",
+            "created_at": "2027-01-01T01:12:25.263614",
+            "rotated_at": "2027-01-01T01:12:25.263126",
+            "updated_at": "2027-01-01T01:12:25.263614",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "QKuJ+Y3ZUfV1LCc+1X5ZuK6zQCE=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T01:12:25.868345",
+            "user_id": 5,
+            "client_ip": "127.0.0.1",
+            "auth_token": "QKuJ+Y3ZUfV1LCc+1X5ZuK6zQCE=",
+            "created_at": "2027-01-01T01:12:25.263614",
+            "rotated_at": "2027-01-01T01:12:25.263126",
+            "updated_at": "2027-01-01T01:12:25.263614",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "QKuJ+Y3ZUfV1LCc+1X5ZuK6zQCE=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE category_settings SET topic_posting_review_mode = 1 WHERE category_id = 4"
+  ],
+  "recorded_from": {
+    "case": "f4654a854ddff477d2801bbf852de8badc5dcbe4edab301a2a0b3cfd580a5424",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "user": "admin",
+  "setup": [
+    "UPDATE category_settings SET reply_posting_review_mode = 1 WHERE category_id = 4"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/t/39/merge-topic.json",
+      "params": {
+        "destination_topic_id": "35"
+      }
+    }
+  ]
+}
