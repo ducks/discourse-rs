@@ -1981,9 +1981,9 @@ have handlers now.
     jobs/consistency.rs's preflight), secure uploads in topic thumbnails
     (topic_view.rs:1179), topic images behind a CDN (topic_list.rs:46),
     topic images in digests (email/digest.rs:657)
-126. `feat/featured-links` S: featured_link_root_domain
-    (psl::domain_str, as the clicked links use; topic_view.rs:558; topic_list.rs:650,758;
-    topic_view/web_hook.rs:436; email/digest.rs:660)
+126. `feat/featured-links` S: ~~featured_link_root_domain, and the link where
+    Ember and the digest draw it~~ (done), creating a topic with a
+    featured_link (routes/posts.rs UNPORTED_CREATE_PARAMS)
 127. `feat/topic-links` S: ~~TopicLink.topic_map with clicks~~ (done),
     links to topic and site paths the router isn't ported for
     (posting/links.rs:65,481)

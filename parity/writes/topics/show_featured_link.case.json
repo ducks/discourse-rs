@@ -1,0 +1,20 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE topics SET featured_link = CASE id WHEN 35 THEN 'https://blog.example.co.uk/a?b=c&d=e' WHEN 41 THEN 'http://localhost:3000/x' WHEN 38 THEN 'https://www.example.com/caf%C3%A9' ELSE featured_link END WHERE id IN (35, 38, 41)"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/latest.json"
+    },
+    {
+      "method": "GET",
+      "path": "/t/35.json"
+    },
+    {
+      "method": "GET",
+      "path": "/t/38.json"
+    }
+  ]
+}
