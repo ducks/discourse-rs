@@ -873,10 +873,14 @@ impl TopicView<'_> {
                 json!(tu.last_posted_at.map(time_json)),
             );
         }
-        out.insert(
-            "slow_mode_enabled_until".into(),
-            self.slow_mode_enabled_until(topic.id).await?,
-        );
+        let until = match extra.slow_mode_seconds > 0 {
+            true => self.slow_mode_enabled_until(topic.id).await?,
+            false => Value::Null,
+        };
+        out.insert("slow_mode_enabled_until".into(), until);
+        if extra.slow_mode_seconds > 0 {
+            self.slow_mode_rules(topic.id, &mut out).await?;
+        }
         out.insert(
             "details".into(),
             self.details(&topic, participants, &viewer, &topic_actions)
@@ -1927,6 +1931,44 @@ impl TopicView<'_> {
             }
         }
         Ok(timer.serialize())
+    }
+
+    /// slow_mode_allowed_groups, slow_mode_notice, its raw for who may
+    /// moderate the topic, and slow_mode_restricted.
+    async fn slow_mode_rules(
+        &mut self,
+        topic_id: i32,
+        out: &mut Map<String, Value>,
+    ) -> Result<(), TopicViewError> {
+        let (s, g) = (self.settings, self.guardian);
+        let Some(ctx) = TopicCtx::load(&mut *self.conn, s, g, topic_id).await? else {
+            return Err(TopicViewError::NotFound);
+        };
+        let secure = g.secure_category_ids(&mut *self.conn, s).await?;
+        let can_see = g.can_see_topic(s, &ctx, true, &secure)?;
+        let ids = ctx.slow_mode_groups.as_deref().unwrap_or_default();
+        let groups: Vec<Value> = crate::topic_slow_mode::visible_groups(&mut *self.conn, g, ids)
+            .await?
+            .into_iter()
+            .map(|(id, name)| json!({ "id": id, "name": name }))
+            .collect();
+        let notice: Option<(Option<String>, Option<String>)> = sqlx::query_as(
+            "SELECT notice, cooked_notice FROM topic_slow_modes WHERE topic_id = $1",
+        )
+        .bind(topic_id)
+        .fetch_optional(&mut *self.conn)
+        .await?;
+        let (raw, cooked) = notice.unwrap_or_default();
+        out.insert("slow_mode_allowed_groups".into(), json!(groups));
+        out.insert("slow_mode_notice".into(), json!(cooked));
+        if g.is_staff() || g.can_perform_action_available_to_group_moderators(s, can_see)? {
+            out.insert("slow_mode_notice_raw".into(), json!(raw));
+        }
+        out.insert(
+            "slow_mode_restricted".into(),
+            json!(!g.can_reply_in_slow_mode(s, &ctx)?),
+        );
+        Ok(())
     }
 
     /// The clear_slow_mode timer's execute_at, if any (status_type 9).

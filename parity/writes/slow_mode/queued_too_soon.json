@@ -1,0 +1,87 @@
+{
+  "name": "queued_too_soon",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "raw": "A reply while the topic is in slow mode.",
+        "topic_id": "35"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T01:38:59.589372",
+  "transaction_started_at": "2027-01-01T01:38:58.837839",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "action": "enqueued",
+        "errors": [
+          "This topic is in slow mode. You can post again in 1 hour."
+        ],
+        "pending_count": 0,
+        "pending_post": {
+          "id": null,
+          "raw": "A reply while the topic is in slow mode.",
+          "created_at": null
+        }
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "VE71lVLUYEoUqqAz9msnLDa6/1Y=",
+            "created_at": "2027-01-01T01:38:59.146851",
+            "rotated_at": "2027-01-01T01:38:59.146045",
+            "updated_at": "2027-01-01T01:38:59.146851",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "VE71lVLUYEoUqqAz9msnLDa6/1Y=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T01:38:59.595942",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "VE71lVLUYEoUqqAz9msnLDa6/1Y=",
+            "created_at": "2027-01-01T01:38:59.146851",
+            "rotated_at": "2027-01-01T01:38:59.146045",
+            "updated_at": "2027-01-01T01:38:59.146851",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "VE71lVLUYEoUqqAz9msnLDa6/1Y=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE topics SET slow_mode_seconds = 10800 WHERE id = 35",
+    "UPDATE category_settings SET reply_posting_review_mode = 1 WHERE category_id = 4",
+    "UPDATE posts SET created_at = now() - interval '90 minutes', last_version_at = now() - interval '90 minutes' WHERE topic_id = 35 AND user_id = 3"
+  ],
+  "recorded_from": {
+    "case": "f384fcaf75bb32959dc89bd2c20ad36790409d5e84cd67f76c408237ce4655be",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

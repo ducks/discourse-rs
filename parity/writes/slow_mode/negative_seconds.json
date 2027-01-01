@@ -1,0 +1,75 @@
+{
+  "name": "negative_seconds",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/t/35/slow_mode",
+      "params": {
+        "seconds": "-5"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T01:11:08.77583",
+  "transaction_started_at": "2027-01-01T01:11:07.95424",
+  "responses": [
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "Seconds must be greater than or equal to 0"
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "sfbvBk68OuRDBTLPdn+9nEySOV4=",
+            "created_at": "2027-01-01T01:11:08.269861",
+            "rotated_at": "2027-01-01T01:11:08.26855",
+            "updated_at": "2027-01-01T01:11:08.269861",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "sfbvBk68OuRDBTLPdn+9nEySOV4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T01:11:08.784537",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "sfbvBk68OuRDBTLPdn+9nEySOV4=",
+            "created_at": "2027-01-01T01:11:08.269861",
+            "rotated_at": "2027-01-01T01:11:08.26855",
+            "updated_at": "2027-01-01T01:11:08.269861",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "sfbvBk68OuRDBTLPdn+9nEySOV4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [],
+  "recorded_from": {
+    "case": "7bc1efd4597d6456fa1c10302f821bb0531634daf5128b9a673b3f6483f6e105",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

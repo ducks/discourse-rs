@@ -1254,6 +1254,9 @@ async fn save_topic(
         .execute(&mut *conn)
         .await?;
     }
+    if old.slow_mode_seconds > 0 && new.slow_mode_seconds <= 0 {
+        crate::topic_slow_mode::clear(&mut *conn, topic_id).await?;
+    }
     // after_save :regenerate_og_image: a generated card follows the new
     // title or category, or goes when the topic is no longer eligible.
     if (title_changed || category_changed) && old.og_image_upload_id.is_some() {

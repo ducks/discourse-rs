@@ -603,6 +603,23 @@ async fn without_asking_a_tool_does_what_who_it_answers_may() {
             format!("SELECT EXISTS (SELECT 1 FROM topic_timers WHERE timerable_id = {topic})"),
         ),
         (
+            "SetSlowMode",
+            "set_slow_mode",
+            json!({ "topic_id": topic, "slow_mode_seconds": 600, "notice": "Calm", "reason": "Heated" }),
+            format!(
+                "SELECT slow_mode_seconds = 600 AND EXISTS \
+                   (SELECT 1 FROM topic_slow_modes WHERE topic_id = {topic} AND notice = 'Calm') {of_topic}"
+            ),
+        ),
+        (
+            "MovePosts",
+            "move_posts",
+            json!({ "topic_id": topic, "post_ids": [post], "new_title": "A discussion of its own",
+                    "category_id": 4, "reason": "Off topic" }),
+            "SELECT EXISTS (SELECT 1 FROM topics WHERE title = 'A discussion of its own')"
+                .to_string(),
+        ),
+        (
             "UnlistTopic",
             "unlist_topic",
             json!({ "topic_id": topic, "unlisted": true, "reason": "Quiet" }),

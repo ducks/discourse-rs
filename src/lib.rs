@@ -193,9 +193,10 @@ pub use themes::{
 pub mod topics;
 pub use topics::{
     bulk as topics_bulk, converter as topic_converter, guardian as topic_guardian,
-    list as topic_list, list_view as topic_list_view, query as topic_query, status as topic_status,
-    timer as topic_timer, tracking_report as topic_tracking_report,
-    tracking_state as topic_tracking_state, view as topic_view,
+    list as topic_list, list_view as topic_list_view, query as topic_query,
+    slow_mode as topic_slow_mode, status as topic_status, timer as topic_timer,
+    tracking_report as topic_tracking_report, tracking_state as topic_tracking_state,
+    view as topic_view,
 };
 pub mod upcoming_changes;
 pub mod upload_references;

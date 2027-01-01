@@ -11,7 +11,7 @@ use sqlx::PgConnection;
 use crate::guardian::Guardian;
 use crate::plugins::ai::agents::ai_agent::AiAgent;
 use crate::plugins::ai::agents::bot::Tools;
-use crate::plugins::ai::agents::builtin::actions::{self, Acting};
+use crate::plugins::ai::agents::builtin::actions::{self, Acting, Ran};
 use crate::plugins::ai::agents::runtime::{Agent, sees_post};
 use crate::plugins::ai::completions::Cx;
 use crate::plugins::ai::completions::prompt::{Message, MessageType, rails_json};
@@ -203,8 +203,10 @@ pub async fn perform(
             parameters,
         )
         .await?;
-        let Some(ran) = ran else {
-            return Ok(Outcome::Forbidden);
+        let ran = match ran {
+            Ran::Answered(ran) => ran,
+            Ran::Forbidden => return Ok(Outcome::Forbidden),
+            Ran::Invalid(errors) => return Ok(Outcome::RecordInvalid(errors)),
         };
         // ensure_tool_succeeded!
         if ran["status"] == "error" {

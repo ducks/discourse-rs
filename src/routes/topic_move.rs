@@ -10,14 +10,13 @@ use axum::response::{IntoResponse, Response};
 use serde_json::{Map, Value, json};
 
 use super::session::{bad_csrf, csrf_ok};
-use crate::guardian::Guardian;
+use crate::db::Db;
 use crate::params;
 use crate::post_mover::{self, MoveArgs, Moved};
 use crate::posting::Ctx;
 use crate::pretty_text::Host;
 use crate::session::current::AuthGuardian;
 use crate::site_settings::SiteSettings;
-use crate::topic_guardian::TopicCtx;
 use crate::{AppError, AppState, Unsupported};
 
 fn form_pairs(map: &Map<String, Value>) -> Vec<(String, String)> {
@@ -55,27 +54,6 @@ fn id_list(p: &Map<String, Value>, key: &str) -> Result<Option<Vec<i32>>, AppErr
         Some(Value::String(s)) if s.is_empty() => Ok(None),
         Some(_) => Err(Unsupported("post ids that aren't a list").into()),
     }
-}
-
-/// `guardian.can_move_posts?(topic)`
-pub(crate) async fn can_move_posts(
-    conn: &mut sqlx::PgConnection,
-    s: &SiteSettings,
-    guardian: &Guardian,
-    topic_id: i32,
-) -> Result<bool, AppError> {
-    if guardian.is_silenced() {
-        return Ok(false);
-    }
-    let Some(topic) = TopicCtx::load(&mut *conn, s, guardian, topic_id).await? else {
-        return Ok(false);
-    };
-    let secure = guardian.secure_category_ids(&mut *conn, s).await?;
-    let can_see = guardian.can_see_topic(s, &topic, true, &secure)?;
-    if !guardian.can_perform_action_available_to_group_moderators(s, can_see)? {
-        return Ok(false);
-    }
-    Ok(!(topic.private_message() && !guardian.is_staff()))
 }
 
 /// The answer to a move: render_topic_changes, or the error a raise
@@ -125,7 +103,7 @@ pub async fn move_posts(
     let settings =
         SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
     let s = &settings;
-    if !can_move_posts(&mut conn, s, &guardian, topic_id).await? {
+    if !post_mover::can_move_posts(&mut conn, s, &guardian, topic_id).await? {
         return Ok(super::search::invalid_access(&state));
     }
     let title = present(&p, "title");
@@ -218,7 +196,15 @@ pub async fn move_posts(
         i18n: &state.i18n,
         bus: &state.bus,
     };
-    let moved = post_mover::move_posts(&state.pool, &ctx, &guardian, topic_id, &args).await?;
+    let moved = post_mover::move_posts(
+        Db::Pool(&state.pool),
+        &ctx,
+        &guardian,
+        &guardian,
+        topic_id,
+        &args,
+    )
+    .await?;
     moved_response(&state, moved).await
 }
 
@@ -280,7 +266,7 @@ pub async fn merge_topic(
     .bind(topic_id)
     .fetch_one(&mut *conn)
     .await?;
-    if !exists || !can_move_posts(&mut conn, &settings, &guardian, topic_id).await? {
+    if !exists || !post_mover::can_move_posts(&mut conn, &settings, &guardian, topic_id).await? {
         return Ok(super::search::invalid_access(&state));
     }
     // topic.posts.pluck(:id)
@@ -313,6 +299,14 @@ pub async fn merge_topic(
         i18n: &state.i18n,
         bus: &state.bus,
     };
-    let moved = post_mover::move_posts(&state.pool, &ctx, &guardian, topic_id, &args).await?;
+    let moved = post_mover::move_posts(
+        Db::Pool(&state.pool),
+        &ctx,
+        &guardian,
+        &guardian,
+        topic_id,
+        &args,
+    )
+    .await?;
     moved_response(&state, moved).await
 }

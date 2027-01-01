@@ -2230,10 +2230,16 @@ have handlers now.
     job, the selected text's quote toolbar (Quote, Edit with the fast edit
     modal, Copy Quote, the share sources) and the composer's "Quote whole
     post"
-136. `feat/slow-mode` S: slow mode when creating, enqueueing, editing and
-    changing owners (posting/create.rs:542; posting/enqueue.rs:137;
-    posting/revise.rs:263,448; post_owner_changer.rs:457), slow mode
-    without seconds (routes/topic_timer.rs:252)
+136. ~~`feat/slow-mode`~~ (done, in feat/ai-tools-slow-mode-move) S: slow
+    mode when creating, enqueueing and editing, and its rules
+    (Topic::SetSlowMode, TopicSlowMode: 7548e51bbc7; src/topics/slow_mode.rs).
+    Measured: parity/writes/slow_mode. Left: 136b
+136b. `feat/slow-mode-ui` M: 7548e51bbc7's client side: groups and notice in
+    the slow mode dialog, the notice and who may reply shown in the topic,
+    the composer's wait and eligibility; and changing a post's owner in
+    slow mode by someone who isn't staff (posts/owner_changer.rs)
+136c. `feat/split-topic-rate-limits` S: moving posts to a new topic while rate
+    limits are on, refused for everyone (posts/mover.rs), so in production
 137. `feat/post-edit-rest` L (rewritten 2026-10-20: edits within the
     grace period, posts#update's title, repeated edit notifications and
     the notify_post_revision job landed with 188i1 and 188i2; a username
@@ -4745,9 +4751,8 @@ route table has been made, so this list may be short.
     purpose unlike Rails: a DeleteTopic the bot's own rights don't
     reach is refused, where Rails does nothing and answers success; and
     a topic it restores counts again for its posters, which Rails skips.
-    Left: SetSlowMode (Topic::SetSlowMode's allowed groups and notice
-    are not ported, 136) and MovePosts (PostMover on a caller's
-    connection); the rest of moderation and admin (SuspendUser,
+    SetSlowMode and MovePosts (feat/ai-tools-slow-mode-move).
+    Left: the rest of moderation and admin (SuspendUser,
     ChangeSiteSetting, ...), appearance changes, GitHub and the web (WebBrowser, Google,
     DiscourseMetaSearch), artifacts (with the AiArtifacts and artifact
     share controllers), images, SpawnAgent (SubagentRunner) and

@@ -1,0 +1,256 @@
+{
+  "name": "set_rules",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/t/35/slow_mode",
+      "params": {
+        "seconds": "600",
+        "allowed_group_ids": [
+          "951",
+          "10"
+        ],
+        "notice": "Keep it **civil**.<script>alert(1)</script>"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T01:11:19.950851",
+  "transaction_started_at": "2027-01-01T01:11:19.144928",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "slow_mode_seconds": 600,
+        "slow_mode_enabled_until": null,
+        "slow_mode_allowed_groups": [
+          {
+            "id": 951,
+            "name": "calm_ones"
+          },
+          {
+            "id": 10,
+            "name": "trust_level_0"
+          }
+        ],
+        "slow_mode_notice": "<p>Keep it <strong>civil</strong>.</p>",
+        "slow_mode_notice_raw": "Keep it **civil**.<script>alert(1)</script>",
+        "slow_mode_restricted": false,
+        "can_create_post": true
+      }
+    }
+  ],
+  "changes": {
+    "topic_slow_modes": {
+      "inserted": [
+        {
+          "id": 1,
+          "notice": "Keep it **civil**.<script>alert(1)</script>",
+          "topic_id": 35,
+          "created_at": "2027-01-01T01:11:20.007619",
+          "updated_at": "2027-01-01T01:11:20.007619",
+          "cooked_notice": "<p>Keep it <strong>civil</strong>.</p>",
+          "allowed_group_ids": [
+            951,
+            10
+          ]
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "topics": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": null,
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:20:16.122007",
+            "word_count": 68,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": "Parity fixture: replies and posters",
+            "has_summary": false,
+            "posts_count": 5,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          },
+          "after": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": null,
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2027-01-01T01:11:20.011159",
+            "word_count": 68,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": null,
+            "has_summary": false,
+            "posts_count": 5,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 600,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          }
+        }
+      ]
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "Cnlygdg8Qgma0nvLlZoWnRokNUQ=",
+            "created_at": "2027-01-01T01:11:19.461644",
+            "rotated_at": "2027-01-01T01:11:19.461012",
+            "updated_at": "2027-01-01T01:11:19.461644",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "Cnlygdg8Qgma0nvLlZoWnRokNUQ=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T01:11:19.958463",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "Cnlygdg8Qgma0nvLlZoWnRokNUQ=",
+            "created_at": "2027-01-01T01:11:19.461644",
+            "rotated_at": "2027-01-01T01:11:19.461012",
+            "updated_at": "2027-01-01T01:11:19.461644",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "Cnlygdg8Qgma0nvLlZoWnRokNUQ=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 66,
+          "email": null,
+          "action": 110,
+          "context": null,
+          "details": "interval: 600\nuntil: \nallowed_groups: calm_ones, trust_level_0\nnotice: Keep it **civil**.<script>alert(1)</script>",
+          "post_id": null,
+          "subject": null,
+          "topic_id": 35,
+          "new_value": null,
+          "admin_only": false,
+          "created_at": "2027-01-01T01:11:20.013536",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2027-01-01T01:11:20.013536",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "topic_slow_modes": 1,
+    "user_histories": 66
+  },
+  "setup": [
+    "INSERT INTO groups (id, name, created_at, updated_at, visibility_level) VALUES (951, 'calm_ones', now(), now(), 0), (952, 'hidden_ones', now(), now(), 4)"
+  ],
+  "recorded_from": {
+    "case": "4f4d28db03447bdab03412e5ca689a0a05b36b9f7f4e15914b255f31df341a57",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

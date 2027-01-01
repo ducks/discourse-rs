@@ -528,7 +528,8 @@ pub async fn destroy(
         .execute(&mut *tx)
         .await?;
     crate::web_hooks::enqueue_group_destroyed(&mut tx, id, destroyed_payload).await?;
-    // after_destroy: clear_acls
+    // after_destroy: remove_from_topic_slow_modes, clear_acls
+    crate::topic_slow_mode::remove_group(&mut tx, id).await?;
     crate::jobs::enqueue(
         &mut tx,
         "cleanup_acls_for_deleted",

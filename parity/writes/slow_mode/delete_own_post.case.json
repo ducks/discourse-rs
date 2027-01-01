@@ -1,0 +1,14 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE topics SET slow_mode_seconds = 10800 WHERE id = 35",
+    "UPDATE posts SET created_at = now() - interval '90 minutes', last_version_at = now() - interval '90 minutes' WHERE topic_id = 35 AND user_id = 3"
+  ],
+  "requests": [
+    {
+      "method": "DELETE",
+      "path": "/posts/36.json",
+      "params": {}
+    }
+  ]
+}

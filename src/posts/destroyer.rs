@@ -708,6 +708,7 @@ async fn mark_for_deletion(
             raw: Some(ctx.t(key)),
             edit_reason: None,
             force_new_version: true,
+            bypass_slow_mode: true,
             skip_validations: true,
             skip_revision: false,
             ..Default::default()

@@ -14,6 +14,8 @@ use crate::posting::Ctx;
 use crate::pretty_text::Host;
 use crate::session::current::AuthGuardian;
 use crate::site_settings::SiteSettings;
+use crate::topic_guardian::TopicCtx;
+use crate::topic_slow_mode::{self, Outcome};
 use crate::topic_timer::{self, SetOptions, SetOutcome, When};
 use crate::{AppError, AppState, Unsupported};
 
@@ -204,12 +206,8 @@ pub async fn timer(
     .into_response())
 }
 
-/// `UserHistory.actions`
-const TOPIC_SLOW_MODE_SET: i32 = 110;
-const TOPIC_SLOW_MODE_REMOVED: i32 = 111;
-
 /// PUT /t/:topic_id/slow_mode: TopicsController#set_slow_mode, the
-/// topic's slow mode and the timer that clears it.
+/// topic's slow mode, its rules and the timer that clears it.
 pub async fn slow_mode(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
@@ -229,44 +227,17 @@ pub async fn slow_mode(
         return Ok(super::topics::not_found_response(&state));
     }
     let param = |key: &str| p.get(key).and_then(params::scalar);
+    let group_ids: Vec<String> = match p.get("allowed_group_ids") {
+        None | Some(Value::Null) => Vec::new(),
+        Some(Value::Array(ids)) => ids.iter().filter_map(params::scalar).collect(),
+        Some(one) => params::scalar(one).into_iter().collect(),
+    };
+    let (seconds, until, notice) = (param("seconds"), param("enabled_until"), param("notice"));
     let mut tx = state.pool.begin().await?;
     let settings =
         SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals).await?;
     let s = &settings;
     let topic_id = crate::ruby::to_i(&topic_id) as i32;
-    // Topic.find
-    let Some(topic) =
-        crate::topic_guardian::TopicCtx::load(&mut tx, s, &guardian, topic_id).await?
-    else {
-        return Ok(super::topics::not_found_response(&state));
-    };
-    if topic.trashed() {
-        return Ok(super::topics::not_found_response(&state));
-    }
-    let secure = guardian.secure_category_ids(&mut tx, s).await?;
-    let can_see = guardian.can_see_topic(s, &topic, true, &secure)?;
-    if !guardian.can_moderate(can_see) {
-        // hide_inaccessible_topic_when_detailed_404_disabled
-        if s.get("detailed_404")?.truthy() {
-            return Ok(super::search::invalid_access(&state));
-        }
-        return Ok(super::topics::not_found_response(&state));
-    }
-    let Some(seconds_param) = param("seconds") else {
-        return Err(Unsupported("slow mode without seconds").into());
-    };
-    let seconds = crate::ruby::to_i(&seconds_param);
-    crate::jobs::topic_timers::set_slow_mode_seconds(&mut tx, s, topic_id, seconds as i32).await?;
-    let enabled = seconds > 0;
-    let time = param("enabled_until").filter(|t| enabled && !t.trim().is_empty());
-    let existing_user: Option<i32> = sqlx::query_scalar(
-        "SELECT user_id FROM topic_timers WHERE timerable_id = $1 AND type = 'TopicTimer' \
-           AND status_type = $2 AND deleted_at IS NULL ORDER BY id LIMIT 1",
-    )
-    .bind(topic_id)
-    .bind(topic_timer::types::CLEAR_SLOW_MODE)
-    .fetch_optional(&mut *tx)
-    .await?;
     let host = Host::from_state(&state);
     let ctx = Ctx {
         host: &host,
@@ -275,59 +246,75 @@ pub async fn slow_mode(
         i18n: &state.i18n,
         bus: &state.bus,
     };
-    let when = match &time {
-        Some(t) => When::Text(t),
-        None => When::Blank,
+    let params = topic_slow_mode::Params {
+        seconds: seconds.as_deref(),
+        enabled_until: until.as_deref(),
+        allowed_group_ids: topic_slow_mode::group_ids(&group_ids)?,
+        notice: notice.as_deref(),
     };
-    let outcome = topic_timer::set_or_create_timer(
-        &mut tx,
-        &ctx,
-        topic_id,
-        topic_timer::types::CLEAR_SLOW_MODE,
-        when,
-        &SetOptions {
-            by_user: existing_user,
-            ..Default::default()
-        },
-    )
-    .await?;
-    match outcome {
-        SetOutcome::InvalidParameters => {
+    let refused =
+        |status, errors: Vec<String>| (status, Json(json!({ "errors": errors }))).into_response();
+    let groups = match topic_slow_mode::set(&mut tx, &ctx, &guardian, topic_id, &params).await? {
+        Outcome::Set { groups } => groups,
+        Outcome::Invalid(errors) => return Ok(refused(StatusCode::BAD_REQUEST, errors)),
+        Outcome::NotFound => return Ok(super::topics::not_found_response(&state)),
+        Outcome::Forbidden => {
+            // hide_inaccessible_topic_when_detailed_404_disabled
+            if s.get("detailed_404")?.truthy() {
+                return Ok(super::search::invalid_access(&state));
+            }
+            return Ok(super::topics::not_found_response(&state));
+        }
+        Outcome::HiddenRules => {
+            let error = ctx.t("slow_mode.staff_only_groups");
+            return Ok(refused(StatusCode::FORBIDDEN, vec![error]));
+        }
+        Outcome::UnknownGroups => {
+            let error = ctx.t("slow_mode.invalid_groups");
+            return Ok(refused(StatusCode::UNPROCESSABLE_ENTITY, vec![error]));
+        }
+        Outcome::InvalidTime => {
             return Ok(super::search::invalid_parameters(
                 &state,
                 "Discourse::InvalidParameters",
             ));
         }
-        SetOutcome::Invalid(message) => {
-            return Err(
-                std::io::Error::other(format!("ActiveRecord::RecordInvalid: {message}")).into(),
-            );
-        }
-        SetOutcome::Nothing | SetOutcome::Saved { .. } => {}
-    }
-    // StaffActionLogger#log_topic_slow_mode
-    let details = if enabled {
-        format!(
-            "interval: {seconds_param}\nuntil: {}",
-            time.as_deref().unwrap_or("")
-        )
-    } else {
-        String::new()
     };
-    sqlx::query(
-        "INSERT INTO user_histories (action, acting_user_id, topic_id, details, admin_only, created_at, updated_at) \
-         VALUES ($1, $2, $3, $4, FALSE, clock_timestamp(), clock_timestamp())",
+    let topic = TopicCtx::load(&mut tx, s, &guardian, topic_id)
+        .await?
+        .ok_or(Unsupported("a topic gone while its slow mode is set"))?;
+    let secure = guardian.secure_category_ids(&mut tx, s).await?;
+    let anywhere = guardian.can_create_post_anywhere(&mut tx, s).await?;
+    let can_create_post = guardian.can_see_topic(s, &topic, true, &secure)?
+        && guardian.can_create_post(s, &topic, anywhere)?;
+    let (seconds, notice, cooked, until): (
+        i32,
+        Option<String>,
+        Option<String>,
+        Option<chrono::NaiveDateTime>,
+    ) = sqlx::query_as(
+        "SELECT t.slow_mode_seconds, m.notice, m.cooked_notice, \
+                (SELECT execute_at FROM topic_timers WHERE timerable_id = t.id AND type = 'TopicTimer' \
+                   AND status_type = $2 AND deleted_at IS NULL ORDER BY id LIMIT 1) \
+         FROM topics t LEFT JOIN topic_slow_modes m ON m.topic_id = t.id WHERE t.id = $1",
     )
-    .bind(if enabled {
-        TOPIC_SLOW_MODE_SET
-    } else {
-        TOPIC_SLOW_MODE_REMOVED
-    })
-    .bind(guardian.user_id())
     .bind(topic_id)
-    .bind(&details)
-    .execute(&mut *tx)
+    .bind(topic_timer::types::CLEAR_SLOW_MODE)
+    .fetch_one(&mut *tx)
     .await?;
     tx.commit().await?;
-    Ok(StatusCode::OK.into_response())
+    let groups: Vec<Value> = groups
+        .iter()
+        .map(|(id, name)| json!({ "id": id, "name": name }))
+        .collect();
+    Ok(Json(json!({
+        "slow_mode_seconds": seconds,
+        "slow_mode_enabled_until": until.map(crate::topic_list::time_json),
+        "slow_mode_allowed_groups": groups,
+        "slow_mode_notice": cooked,
+        "slow_mode_notice_raw": notice,
+        "slow_mode_restricted": !guardian.can_reply_in_slow_mode(s, &topic)?,
+        "can_create_post": can_create_post,
+    }))
+    .into_response())
 }

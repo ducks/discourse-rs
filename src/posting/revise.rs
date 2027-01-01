@@ -45,6 +45,8 @@ pub struct Changes {
     pub edit_reason: Option<String>,
     /// `force_new_version:` a new version even within the grace period.
     pub force_new_version: bool,
+    /// `bypass_slow_mode:` revised past slow_mode_prevents_editing.
+    pub bypass_slow_mode: bool,
     /// `skip_validations:` the post is saved without PostValidator.
     pub skip_validations: bool,
     /// `skip_revision:` the edit goes into the current version: no new
@@ -361,9 +363,6 @@ pub async fn revise_with(
         .await?;
     let last_version_at = post.last_version_at;
     let grace = s.get("editing_grace_period")?.to_i();
-    if slow_mode_seconds > 0 && !editor.is_staff() {
-        return Err(Unsupported("editing in slow mode").into());
-    }
     // expected_raw is checked first in Rails' transaction, before
     // revise_post validates: here before the validations too, and again
     // under the row lock below.
@@ -402,6 +401,16 @@ pub async fn revise_with(
         if size_change > max_diff || diff > max_diff {
             grace_period_edit = false;
         }
+    }
+    // affected_by_slow_mode?
+    if slow_mode_seconds > 0
+        && editor_user.id > 0
+        && !editor.is_staff()
+        && !grace_period_edit
+        && !changes.bypass_slow_mode
+        && s.get("slow_mode_prevents_editing")?.truthy()
+    {
+        return Ok(Outcome::Invalid(vec![ctx.t("cannot_edit_on_slow_mode")]));
     }
     let flagged: bool = sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM post_actions WHERE post_id = $1 AND deleted_at IS NULL \
