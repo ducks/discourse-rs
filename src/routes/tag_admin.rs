@@ -79,7 +79,7 @@ async fn fetch_tag(
         tag = Tag::find_by_name(&mut *conn, reference).await?;
     }
     match tag {
-        Some(t) if t.visible_to(&mut *conn, guardian).await? => Ok(Some(t)),
+        Some(t) if t.visible_to(&mut *conn, guardian, settings).await? => Ok(Some(t)),
         _ => Ok(None),
     }
 }
@@ -305,7 +305,7 @@ pub async fn put(
                 ))?;
             let mut tx = state.pool.begin().await?;
             crate::tag_writes::change_tag_user(&mut tx, user_id, t.id, level).await?;
-            let body = user_tag_notifications(&mut tx, user_id).await?;
+            let body = user_tag_notifications(&mut tx, &guardian, &s).await?;
             tx.commit().await?;
             Ok(Json(body).into_response())
         }
@@ -641,22 +641,14 @@ pub async fn post(
 
 /// UserTagNotificationsSerializer: the user's tags by level, as
 /// TagUser.notification_levels_for lists them.
-async fn user_tag_notifications(conn: &mut PgConnection, user_id: i32) -> Result<Value, AppError> {
-    let rows: Vec<(i32, String, String, i32)> = sqlx::query_as(
-        "SELECT DISTINCT ON (tag_users.id) tags.id, tags.name, tags.slug, tag_users.notification_level \
-         FROM tag_users JOIN tags ON tags.id = tag_users.tag_id \
-         LEFT OUTER JOIN tag_group_memberships ON tag_users.tag_id = tag_group_memberships.tag_id \
-         LEFT OUTER JOIN tag_group_permissions ON tag_group_memberships.tag_group_id = tag_group_permissions.tag_group_id \
-         LEFT OUTER JOIN group_users ON group_users.user_id = tag_users.user_id \
-         WHERE tag_users.user_id = $1 \
-           AND (tag_group_permissions.group_id IS NULL \
-                OR tag_group_permissions.group_id IN (0, group_users.group_id) \
-                OR group_users.group_id = 3) \
-         ORDER BY tag_users.id",
-    )
-    .bind(user_id)
-    .fetch_all(&mut *conn)
-    .await?;
+async fn user_tag_notifications(
+    conn: &mut PgConnection,
+    guardian: &Guardian,
+    settings: &SiteSettings,
+) -> Result<Value, AppError> {
+    let rows =
+        crate::tags::notification_levels_for(conn, guardian, guardian, settings, "tag_users.id")
+            .await?;
     let level = |l: i32| -> Value {
         Value::Array(
             rows.iter()
@@ -902,7 +894,7 @@ async fn settings_json(
     let mut synonyms = Vec::new();
     for id in synonym_rows {
         if let Some(syn) = Tag::find(&mut *conn, id).await?
-            && syn.visible_to(&mut *conn, guardian).await?
+            && syn.visible_to(&mut *conn, guardian, s).await?
         {
             synonyms.push(json!({"id": syn.id, "name": syn.name}));
         }

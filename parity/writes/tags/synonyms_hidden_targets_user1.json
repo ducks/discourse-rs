@@ -1,0 +1,209 @@
+{
+  "name": "synonyms_hidden_targets_user1",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/tag/hush-alias.json"
+    },
+    {
+      "method": "GET",
+      "path": "/tag/vault-alias.json"
+    },
+    {
+      "method": "GET",
+      "path": "/tag/plain-alias.json"
+    },
+    {
+      "method": "GET",
+      "path": "/tag/open-alias.json"
+    },
+    {
+      "method": "GET",
+      "path": "/latest.json?tags[]=hush-alias"
+    },
+    {
+      "method": "GET",
+      "path": "/tags/filter/search.json?q=alias&limit=5"
+    },
+    {
+      "method": "GET",
+      "path": "/tag/hush-alias/info.json"
+    },
+    {
+      "method": "GET",
+      "path": "/hashtags/search.json?term=alias&order[]=tag"
+    }
+  ],
+  "started_at": "2027-01-01T12:26:05.981881",
+  "transaction_started_at": "2027-01-01T12:26:05.070145",
+  "responses": [
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 301,
+      "body": ""
+    },
+    {
+      "status": 200,
+      "body": {
+        "topic_list": {
+          "can_create_topic": true,
+          "filter": "latest",
+          "per_page": 30,
+          "top_tags": [
+            {
+              "id": 2,
+              "name": "guide",
+              "slug": "guide",
+              "count": 2
+            },
+            {
+              "id": 1,
+              "name": "howto",
+              "slug": "howto",
+              "count": 2
+            }
+          ],
+          "topics": []
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "id": 9607,
+            "text": "open-alias",
+            "name": "open-alias",
+            "slug": "open-alias",
+            "description": null,
+            "count": 0,
+            "pm_only": false,
+            "target_tag": {
+              "id": 9605,
+              "name": "plain",
+              "slug": "plain"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "results": [
+          {
+            "relative_url": "/tag/open-alias/9607",
+            "text": "open-alias",
+            "description": null,
+            "style_type": "icon",
+            "icon": "tag",
+            "emoji": null,
+            "colors": null,
+            "type": "tag",
+            "ref": "open-alias",
+            "slug": "open-alias",
+            "id": 9607,
+            "secondary_text": "x0"
+          }
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "PhUP235LiwrGKwW7EeXXkY0l+9U=",
+            "created_at": "2027-01-01T12:26:05.39647",
+            "rotated_at": "2027-01-01T12:26:05.395876",
+            "updated_at": "2027-01-01T12:26:05.39647",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "PhUP235LiwrGKwW7EeXXkY0l+9U=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T12:26:05.989242",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "PhUP235LiwrGKwW7EeXXkY0l+9U=",
+            "created_at": "2027-01-01T12:26:05.39647",
+            "rotated_at": "2027-01-01T12:26:05.395876",
+            "updated_at": "2027-01-01T12:26:05.39647",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "PhUP235LiwrGKwW7EeXXkY0l+9U=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {},
+  "setup": [
+    "INSERT INTO tags (id, name, slug, target_tag_id, created_at, updated_at) VALUES (9601, 'hush', 'hush', NULL, now(), now()), (9602, 'hush-alias', 'hush-alias', 9601, now(), now()), (9603, 'vault', 'vault', NULL, now(), now()), (9604, 'vault-alias', 'vault-alias', 9603, now(), now()), (9605, 'plain', 'plain', NULL, now(), now()), (9606, 'plain-alias', 'plain-alias', 9605, now(), now()), (9607, 'open-alias', 'open-alias', 9605, now(), now())",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at, one_per_topic) VALUES (9601, 'Staff only', now(), now(), false)",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9601, 9601, now(), now()), (9606, 9601, now(), now())",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9601, 3, 1, now(), now())",
+    "INSERT INTO category_tags (category_id, tag_id, created_at, updated_at) VALUES (3, 9603, now(), now())",
+    "DELETE FROM topic_tags WHERE topic_id = 35",
+    "INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) VALUES (35, 9605, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 9603, '2026-10-01 10:00:01', '2026-10-01 10:00:01'), (35, 9601, '2026-10-01 10:00:02', '2026-10-01 10:00:02')"
+  ],
+  "recorded_from": {
+    "case": "68e62513bdae69a6a349f29af9ba1de6dfb9965b8890e5bc8df0657eef58cc6d",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

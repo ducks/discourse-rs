@@ -1,0 +1,212 @@
+{
+  "name": "owner_hidden_default_tags",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/groups/testers.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/groups/9001.json",
+      "params": {
+        "group": {
+          "watching_tags": [
+            "plain-alias",
+            "hush-alias",
+            "plain"
+          ],
+          "tracking_tags": [
+            "hush",
+            "vault",
+            "open-alias"
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/groups/9001.json",
+      "params": {
+        "group": {
+          "watching_tags": [
+            ""
+          ]
+        },
+        "update_existing_users": "true"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T12:24:37.314211",
+  "transaction_started_at": "2027-01-01T12:24:34.939157",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "group": {
+          "id": 9001,
+          "automatic": false,
+          "name": "testers",
+          "user_count": 2,
+          "mentionable_level": 0,
+          "messageable_level": 0,
+          "visibility_level": 0,
+          "primary_group": false,
+          "title": null,
+          "grant_trust_level": null,
+          "has_messages": false,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "bio_raw": null,
+          "bio_cooked": null,
+          "bio_excerpt": null,
+          "public_admission": false,
+          "public_exit": false,
+          "allow_membership_requests": false,
+          "full_name": null,
+          "default_notification_level": 3,
+          "membership_request_template": null,
+          "is_group_user": true,
+          "is_group_owner": true,
+          "members_visibility_level": 0,
+          "can_see_members": true,
+          "can_edit_group": true,
+          "publish_read_state": false,
+          "is_group_owner_display": true,
+          "mentionable": true,
+          "messageable": false,
+          "watching_category_ids": [],
+          "tracking_category_ids": [],
+          "watching_first_post_category_ids": [],
+          "regular_category_ids": [],
+          "muted_category_ids": [],
+          "watching_tags": [
+            {
+              "id": 9605,
+              "name": "plain",
+              "slug": "plain"
+            }
+          ],
+          "watching_first_post_tags": [],
+          "tracking_tags": [],
+          "regular_tags": [],
+          "muted_tags": []
+        },
+        "extras": {
+          "visible_group_names": [
+            "moderators",
+            "testers"
+          ]
+        }
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Each category or tag can have only one default notification level."
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "flair_url": null,
+        "flair_type": null,
+        "flair_icon": null,
+        "flair_upload_id": null,
+        "flair_bg_color": null,
+        "flair_color": null
+      }
+    }
+  ],
+  "changes": {
+    "group_tag_notification_defaults": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 3,
+          "tag_id": 9605,
+          "group_id": 9001,
+          "notification_level": 3
+        }
+      ],
+      "updated": []
+    },
+    "tag_users": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 3,
+          "tag_id": 9605,
+          "user_id": 2,
+          "created_at": "2026-10-01T10:00:00",
+          "updated_at": "2026-10-01T10:00:00",
+          "notification_level": 3
+        }
+      ],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "ePw32M6VfgDzLIAr0n8ZLJ55ITA=",
+            "created_at": "2027-01-01T12:24:36.013881",
+            "rotated_at": "2027-01-01T12:24:36.008536",
+            "updated_at": "2027-01-01T12:24:36.013881",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "ePw32M6VfgDzLIAr0n8ZLJ55ITA=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T12:24:37.349915",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "ePw32M6VfgDzLIAr0n8ZLJ55ITA=",
+            "created_at": "2027-01-01T12:24:36.013881",
+            "rotated_at": "2027-01-01T12:24:36.008536",
+            "updated_at": "2027-01-01T12:24:36.013881",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "ePw32M6VfgDzLIAr0n8ZLJ55ITA=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {},
+  "setup": [
+    "INSERT INTO tags (id, name, slug, target_tag_id, created_at, updated_at) VALUES (9601, 'hush', 'hush', NULL, now(), now()), (9602, 'hush-alias', 'hush-alias', 9601, now(), now()), (9603, 'vault', 'vault', NULL, now(), now()), (9604, 'vault-alias', 'vault-alias', 9603, now(), now()), (9605, 'plain', 'plain', NULL, now(), now()), (9606, 'plain-alias', 'plain-alias', 9605, now(), now()), (9607, 'open-alias', 'open-alias', 9605, now(), now())",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at, one_per_topic) VALUES (9601, 'Staff only', now(), now(), false)",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9601, 9601, now(), now()), (9606, 9601, now(), now())",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9601, 3, 1, now(), now())",
+    "INSERT INTO category_tags (category_id, tag_id, created_at, updated_at) VALUES (3, 9603, now(), now())",
+    "INSERT INTO groups (id, name, user_count, created_at, updated_at) VALUES (9001, 'testers', 2, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (id, group_id, user_id, owner, notification_level, created_at, updated_at) VALUES (90001, 9001, 3, TRUE, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (90002, 9001, 2, FALSE, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_tag_notification_defaults (group_id, tag_id, notification_level) VALUES (9001, 9601, 3), (9001, 9603, 3), (9001, 9605, 3), (9001, 9606, 3)",
+    "INSERT INTO tag_users (user_id, tag_id, notification_level, created_at, updated_at) SELECT 2, id, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00' FROM tags WHERE id IN (9601, 9603, 9605, 9606) ORDER BY id"
+  ],
+  "recorded_from": {
+    "case": "a52b3167f275fac5937722cbef65d0df836f51dda5d430b3cbd032723670709e",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

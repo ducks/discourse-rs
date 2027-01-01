@@ -1,0 +1,55 @@
+{
+  "user": "admin",
+  "settings": {
+    "create_post_for_category_and_tag_changes": true,
+    "whispers_allowed_groups": "9001"
+  },
+  "setup": [
+    "INSERT INTO tags (id, name, slug, target_tag_id, created_at, updated_at) VALUES (9601, 'hush', 'hush', NULL, now(), now()), (9602, 'hush-alias', 'hush-alias', 9601, now(), now()), (9603, 'vault', 'vault', NULL, now(), now()), (9604, 'vault-alias', 'vault-alias', 9603, now(), now()), (9605, 'plain', 'plain', NULL, now(), now()), (9606, 'plain-alias', 'plain-alias', 9605, now(), now()), (9607, 'open-alias', 'open-alias', 9605, now(), now())",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at, one_per_topic) VALUES (9601, 'Staff only', now(), now(), false)",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9601, 9601, now(), now()), (9606, 9601, now(), now())",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9601, 3, 1, now(), now())",
+    "INSERT INTO category_tags (category_id, tag_id, created_at, updated_at) VALUES (3, 9603, now(), now())",
+    "INSERT INTO groups (id, name, user_count, created_at, updated_at) VALUES (9001, 'testers', 2, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (id, group_id, user_id, owner, notification_level, created_at, updated_at) VALUES (90001, 9001, 3, TRUE, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (90002, 9001, 2, FALSE, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (34, 9001, 1, now(), now())",
+    "UPDATE categories SET read_restricted = TRUE WHERE id = 34"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/t/35.json",
+      "params": {
+        "category_id": 34,
+        "tags": [
+          "hush",
+          "guide",
+          "howto"
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/t/35.json",
+      "params": {
+        "category_id": 4,
+        "tags": [
+          "hush",
+          "plain"
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/t/35.json",
+      "params": {
+        "tags": [
+          "howto"
+        ]
+      }
+    }
+  ],
+  "ignore": [
+    "/changes/post_search_data"
+  ]
+}

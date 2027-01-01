@@ -1,0 +1,1310 @@
+{
+  "name": "whispers_odd_tag_names",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/t/35.json",
+      "params": {
+        "tags": [
+          {
+            "id": 9611,
+            "name": "#general"
+          },
+          {
+            "id": 9612,
+            "name": "first tag"
+          },
+          {
+            "id": 9613,
+            "name": "general"
+          },
+          {
+            "id": 9614,
+            "name": "_a"
+          },
+          {
+            "id": 9615,
+            "name": "`tick"
+          }
+        ]
+      }
+    }
+  ],
+  "started_at": "2027-01-01T12:24:50.932701",
+  "transaction_started_at": "2027-01-01T12:24:50.093678",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "basic_topic": {
+          "fancy_title": "Parity fixture: replies and posters",
+          "id": 35,
+          "title": "Parity fixture: replies and posters",
+          "slug": "parity-fixture-replies-and-posters",
+          "posts_count": 5
+        },
+        "tags": [
+          {
+            "id": 9611,
+            "name": "#general",
+            "slug": "9611-tag"
+          },
+          {
+            "id": 9612,
+            "name": "first tag",
+            "slug": "first-tag"
+          },
+          {
+            "id": 9613,
+            "name": "general",
+            "slug": "general"
+          },
+          {
+            "id": 9614,
+            "name": "_a",
+            "slug": "a"
+          },
+          {
+            "id": 9615,
+            "name": "`tick",
+            "slug": "tick"
+          }
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "categories": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 4,
+            "icon": null,
+            "name": "General",
+            "slug": "general",
+            "color": "25AAE2",
+            "emoji": "blue_book",
+            "locale": null,
+            "user_id": -1,
+            "email_in": null,
+            "position": 3,
+            "topic_id": 3,
+            "posts_day": 6,
+            "created_at": "2026-11-03T05:07:13.024318",
+            "name_lower": "general",
+            "post_count": 7,
+            "posts_week": 6,
+            "posts_year": 7,
+            "sort_order": null,
+            "style_type": 2,
+            "text_color": "FFFFFF",
+            "topics_day": 2,
+            "updated_at": "2026-12-23T17:20:34.292374",
+            "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+            "posts_month": 6,
+            "topic_count": 3,
+            "topics_week": 2,
+            "topics_year": 3,
+            "allow_badges": true,
+            "default_view": null,
+            "topics_month": 2,
+            "latest_post_id": 52,
+            "sort_ascending": null,
+            "topic_template": null,
+            "all_topics_wiki": false,
+            "latest_topic_id": 41,
+            "read_restricted": false,
+            "search_priority": 0,
+            "auto_close_hours": null,
+            "description_mode": 0,
+            "read_only_banner": null,
+            "uploaded_logo_id": null,
+            "allow_global_tags": false,
+            "contains_messages": null,
+            "default_top_period": "all",
+            "mailinglist_mirror": false,
+            "parent_category_id": null,
+            "simple_description": null,
+            "default_list_filter": "all",
+            "num_featured_topics": 3,
+            "minimum_required_tags": 0,
+            "show_subcategory_list": false,
+            "uploaded_logo_dark_id": null,
+            "reviewable_by_group_id": null,
+            "subcategory_list_style": "rows_with_featured_topics",
+            "uploaded_background_id": null,
+            "topic_title_placeholder": null,
+            "email_in_allow_strangers": false,
+            "default_slow_mode_seconds": null,
+            "topic_featured_link_allowed": true,
+            "uploaded_background_dark_id": null,
+            "auto_close_based_on_last_post": false,
+            "navigate_to_first_post_after_read": false,
+            "allow_unlimited_owner_edits_on_first_post": false
+          },
+          "after": {
+            "id": 4,
+            "icon": null,
+            "name": "General",
+            "slug": "general",
+            "color": "25AAE2",
+            "emoji": "blue_book",
+            "locale": null,
+            "user_id": -1,
+            "email_in": null,
+            "position": 3,
+            "topic_id": 3,
+            "posts_day": 6,
+            "created_at": "2026-11-03T05:07:13.024318",
+            "name_lower": "general",
+            "post_count": 7,
+            "posts_week": 6,
+            "posts_year": 7,
+            "sort_order": null,
+            "style_type": 2,
+            "text_color": "FFFFFF",
+            "topics_day": 2,
+            "updated_at": "2026-12-23T17:20:34.292374",
+            "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+            "posts_month": 6,
+            "topic_count": 3,
+            "topics_week": 2,
+            "topics_year": 3,
+            "allow_badges": true,
+            "default_view": null,
+            "topics_month": 2,
+            "latest_post_id": 53,
+            "sort_ascending": null,
+            "topic_template": null,
+            "all_topics_wiki": false,
+            "latest_topic_id": 41,
+            "read_restricted": false,
+            "search_priority": 0,
+            "auto_close_hours": null,
+            "description_mode": 0,
+            "read_only_banner": null,
+            "uploaded_logo_id": null,
+            "allow_global_tags": false,
+            "contains_messages": null,
+            "default_top_period": "all",
+            "mailinglist_mirror": false,
+            "parent_category_id": null,
+            "simple_description": null,
+            "default_list_filter": "all",
+            "num_featured_topics": 3,
+            "minimum_required_tags": 0,
+            "show_subcategory_list": false,
+            "uploaded_logo_dark_id": null,
+            "reviewable_by_group_id": null,
+            "subcategory_list_style": "rows_with_featured_topics",
+            "uploaded_background_id": null,
+            "topic_title_placeholder": null,
+            "email_in_allow_strangers": false,
+            "default_slow_mode_seconds": null,
+            "topic_featured_link_allowed": true,
+            "uploaded_background_dark_id": null,
+            "auto_close_based_on_last_post": false,
+            "navigate_to_first_post_after_read": false,
+            "allow_unlimited_owner_edits_on_first_post": false
+          }
+        }
+      ]
+    },
+    "category_tag_stats": {
+      "inserted": [
+        {
+          "id": 4,
+          "tag_id": 9611,
+          "category_id": 4,
+          "topic_count": 1
+        },
+        {
+          "id": 5,
+          "tag_id": 9612,
+          "category_id": 4,
+          "topic_count": 1
+        },
+        {
+          "id": 6,
+          "tag_id": 9613,
+          "category_id": 4,
+          "topic_count": 1
+        },
+        {
+          "id": 7,
+          "tag_id": 9614,
+          "category_id": 4,
+          "topic_count": 1
+        },
+        {
+          "id": 8,
+          "tag_id": 9615,
+          "category_id": 4,
+          "topic_count": 1
+        }
+      ],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 2,
+            "tag_id": 2,
+            "category_id": 4,
+            "topic_count": 2
+          },
+          "after": {
+            "id": 2,
+            "tag_id": 2,
+            "category_id": 4,
+            "topic_count": 1
+          }
+        }
+      ]
+    },
+    "draft_sequences": {
+      "inserted": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "sequence": 1,
+          "draft_key": "topic_35"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_custom_fields": {
+      "inserted": [
+        {
+          "id": 5,
+          "name": "tags_added",
+          "value": "#general",
+          "post_id": 53,
+          "created_at": "2027-01-01T12:24:51.089574",
+          "updated_at": "2027-01-01T12:24:51.089574"
+        },
+        {
+          "id": 6,
+          "name": "tags_added",
+          "value": "first tag",
+          "post_id": 53,
+          "created_at": "2027-01-01T12:24:51.090498",
+          "updated_at": "2027-01-01T12:24:51.090498"
+        },
+        {
+          "id": 7,
+          "name": "tags_added",
+          "value": "general",
+          "post_id": 53,
+          "created_at": "2027-01-01T12:24:51.091115",
+          "updated_at": "2027-01-01T12:24:51.091115"
+        },
+        {
+          "id": 8,
+          "name": "tags_added",
+          "value": "_a",
+          "post_id": 53,
+          "created_at": "2027-01-01T12:24:51.091828",
+          "updated_at": "2027-01-01T12:24:51.091828"
+        },
+        {
+          "id": 9,
+          "name": "tags_added",
+          "value": "`tick",
+          "post_id": 53,
+          "created_at": "2027-01-01T12:24:51.09247",
+          "updated_at": "2027-01-01T12:24:51.09247"
+        },
+        {
+          "id": 10,
+          "name": "tags_removed",
+          "value": "guide",
+          "post_id": 53,
+          "created_at": "2027-01-01T12:24:51.093079",
+          "updated_at": "2027-01-01T12:24:51.093079"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_revisions": {
+      "inserted": [
+        {
+          "id": 1,
+          "hidden": false,
+          "number": 2,
+          "post_id": 35,
+          "user_id": 1,
+          "unlisted": false,
+          "created_at": "2027-01-01T12:24:50.997719",
+          "updated_at": "2027-01-01T12:24:50.997719",
+          "modifications": "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\ntags:\n- - guide\n- - \"#general\"\n  - _a\n  - \"`tick\"\n  - first tag\n  - general\n"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_search_data": {
+      "inserted": [
+        {
+          "locale": "en",
+          "post_id": 53,
+          "version": 5,
+          "raw_data": "Added #general , _a , `tick , first tag, /tag/general/9613 #square-full general and removed /tag/guide/2 #square-full guide",
+          "search_data": "'/tag/general/9613':19 '/tag/guide/2':26 'add':13 'first':8C,17 'fixtur':2A 'full':22,29 'general':6B,7C,10C,14,23 'guid':30 'pariti':1A 'poster':5A 'remov':25 'repli':3A 'squar':21,28 'square-ful':20,27 'tag':9C,18 'tick':12C,16",
+          "private_message": false
+        }
+      ],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 38,
+            "version": 5,
+            "raw_data": "Reply three from admin, also long enough to pass the minimum length check.",
+            "search_data": "'admin':11 'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'three':9",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 38,
+            "version": 0,
+            "raw_data": "Reply three from admin, also long enough to pass the minimum length check.",
+            "search_data": "'admin':11 'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'three':9",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 52,
+            "version": 5,
+            "raw_data": "Reply from user0 mentioning @user1 so a mention notification exists.",
+            "search_data": "'exist':17 'fixtur':2A 'general':6B 'guid':7C 'mention':11,15 'notif':16 'pariti':1A 'poster':5A 'repli':3A,8 'user0':10 'user1':12",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 52,
+            "version": 0,
+            "raw_data": "Reply from user0 mentioning @user1 so a mention notification exists.",
+            "search_data": "'exist':17 'fixtur':2A 'general':6B 'guid':7C 'mention':11,15 'notif':16 'pariti':1A 'poster':5A 'repli':3A,8 'user0':10 'user1':12",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 35,
+            "version": 5,
+            "raw_data": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "search_data": "'bodi':23 'enough':17 'excerpt':26 'first':8 'fixtur':2A 'general':6B 'guid':7C 'long':16 'pariti':1A 'post':9,22 'poster':5A 'real':21 'repli':3A 'replier':15 'sever':14 'topic':12",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 35,
+            "version": 0,
+            "raw_data": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "search_data": "'bodi':23 'enough':17 'excerpt':26 'first':8 'fixtur':2A 'general':6B 'guid':7C 'long':16 'pariti':1A 'post':9,22 'poster':5A 'real':21 'repli':3A 'replier':15 'sever':14 'topic':12",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 36,
+            "version": 5,
+            "raw_data": "Reply one from user1, also long enough to pass the minimum length check.",
+            "search_data": "'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'one':9 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'user1':11",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 36,
+            "version": 0,
+            "raw_data": "Reply one from user1, also long enough to pass the minimum length check.",
+            "search_data": "'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'one':9 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'user1':11",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 37,
+            "version": 5,
+            "raw_data": "Reply two from user2, also long enough to pass the minimum length check.",
+            "search_data": "'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'two':9 'user2':11",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 37,
+            "version": 0,
+            "raw_data": "Reply two from user2, also long enough to pass the minimum length check.",
+            "search_data": "'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'two':9 'user2':11",
+            "private_message": false
+          }
+        }
+      ]
+    },
+    "post_stats": {
+      "inserted": [
+        {
+          "id": 52,
+          "post_id": 53,
+          "created_at": "2027-01-01T12:24:51.087798",
+          "updated_at": "2027-01-01T12:24:51.087798",
+          "drafts_saved": 0,
+          "writing_device": null,
+          "composer_version": null,
+          "typing_duration_msecs": 0,
+          "writing_device_user_agent": null,
+          "composer_open_duration_msecs": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_timings": {
+      "inserted": [
+        {
+          "msecs": 5000,
+          "user_id": 1,
+          "topic_id": 35,
+          "post_number": 6
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "posts": {
+      "inserted": [
+        {
+          "id": 53,
+          "raw": "Added ` #general `, ` _a `, `` `tick ``, first tag, #general::tag and removed #guide",
+          "wiki": false,
+          "reads": 1,
+          "score": null,
+          "cooked": "<p>Added <code>#general</code>, <code>_a</code>, <code>`tick</code>, first tag, <a class=\"hashtag-cooked\" href=\"/tag/general/9613\" data-type=\"tag\" data-slug=\"general\" data-id=\"9613\" data-style-type=\"icon\" data-icon=\"tag\" data-ref=\"general::tag\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>general</span></a> and removed <a class=\"hashtag-cooked\" href=\"/tag/guide/2\" data-type=\"tag\" data-slug=\"guide\" data-id=\"2\" data-style-type=\"icon\" data-icon=\"tag\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>guide</span></a></p>",
+          "hidden": false,
+          "locale": null,
+          "user_id": 1,
+          "version": 1,
+          "baked_at": "2027-01-01T12:24:51.048906",
+          "topic_id": 35,
+          "hidden_at": null,
+          "post_type": 4,
+          "raw_email": null,
+          "via_email": false,
+          "created_at": "2027-01-01T12:24:51.048945",
+          "deleted_at": null,
+          "like_count": 0,
+          "like_score": 0,
+          "self_edits": 0,
+          "sort_order": 6,
+          "spam_count": 0,
+          "updated_at": "2027-01-01T12:24:51.048945",
+          "word_count": 11,
+          "action_code": "tags_changed",
+          "cook_method": 1,
+          "edit_reason": null,
+          "post_number": 6,
+          "quote_count": 0,
+          "reply_count": 0,
+          "locked_by_id": null,
+          "percent_rank": 1,
+          "reply_quoted": false,
+          "user_deleted": false,
+          "baked_version": 2,
+          "deleted_by_id": null,
+          "illegal_count": 0,
+          "qa_vote_count": 0,
+          "bookmark_count": 0,
+          "last_editor_id": 1,
+          "public_version": 1,
+          "image_upload_id": null,
+          "last_version_at": "2027-01-01T12:24:51.085744",
+          "off_topic_count": 0,
+          "hidden_reason_id": null,
+          "reply_to_user_id": null,
+          "notify_user_count": 0,
+          "inappropriate_count": 0,
+          "incoming_link_count": 0,
+          "outbound_message_id": null,
+          "reply_to_post_number": null,
+          "notify_moderators_count": 0
+        }
+      ],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 35,
+            "raw": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "wiki": false,
+            "reads": 1,
+            "score": null,
+            "cooked": "<p>First post of a topic with several repliers, long enough to be a real post body for the excerpt.</p>",
+            "hidden": false,
+            "locale": null,
+            "user_id": 2,
+            "version": 1,
+            "baked_at": "2026-12-23T17:19:55.584644",
+            "topic_id": 35,
+            "hidden_at": null,
+            "post_type": 1,
+            "raw_email": null,
+            "via_email": false,
+            "created_at": "2026-12-23T17:19:55.584705",
+            "deleted_at": null,
+            "like_count": 0,
+            "like_score": 0,
+            "self_edits": 0,
+            "sort_order": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:19:55.584705",
+            "word_count": 19,
+            "action_code": null,
+            "cook_method": 1,
+            "edit_reason": null,
+            "post_number": 1,
+            "quote_count": 0,
+            "reply_count": 0,
+            "locked_by_id": null,
+            "percent_rank": 1,
+            "reply_quoted": false,
+            "user_deleted": false,
+            "baked_version": 2,
+            "deleted_by_id": null,
+            "illegal_count": 0,
+            "qa_vote_count": 0,
+            "bookmark_count": 0,
+            "last_editor_id": 2,
+            "public_version": 1,
+            "image_upload_id": null,
+            "last_version_at": "2026-12-23T17:19:55.598818",
+            "off_topic_count": 0,
+            "hidden_reason_id": null,
+            "reply_to_user_id": null,
+            "notify_user_count": 0,
+            "inappropriate_count": 0,
+            "incoming_link_count": 0,
+            "outbound_message_id": null,
+            "reply_to_post_number": null,
+            "notify_moderators_count": 0
+          },
+          "after": {
+            "id": 35,
+            "raw": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "wiki": false,
+            "reads": 1,
+            "score": null,
+            "cooked": "<p>First post of a topic with several repliers, long enough to be a real post body for the excerpt.</p>",
+            "hidden": false,
+            "locale": null,
+            "user_id": 2,
+            "version": 2,
+            "baked_at": "2026-12-23T17:19:55.584644",
+            "topic_id": 35,
+            "hidden_at": null,
+            "post_type": 1,
+            "raw_email": null,
+            "via_email": false,
+            "created_at": "2026-12-23T17:19:55.584705",
+            "deleted_at": null,
+            "like_count": 0,
+            "like_score": 0,
+            "self_edits": 0,
+            "sort_order": 1,
+            "spam_count": 0,
+            "updated_at": "2027-01-01T12:24:50.955559",
+            "word_count": 19,
+            "action_code": null,
+            "cook_method": 1,
+            "edit_reason": null,
+            "post_number": 1,
+            "quote_count": 0,
+            "reply_count": 0,
+            "locked_by_id": null,
+            "percent_rank": 1,
+            "reply_quoted": false,
+            "user_deleted": false,
+            "baked_version": 2,
+            "deleted_by_id": null,
+            "illegal_count": 0,
+            "qa_vote_count": 0,
+            "bookmark_count": 0,
+            "last_editor_id": 1,
+            "public_version": 2,
+            "image_upload_id": null,
+            "last_version_at": "2027-01-01T12:24:50.948056",
+            "off_topic_count": 0,
+            "hidden_reason_id": null,
+            "reply_to_user_id": null,
+            "notify_user_count": 0,
+            "inappropriate_count": 0,
+            "incoming_link_count": 0,
+            "outbound_message_id": null,
+            "reply_to_post_number": null,
+            "notify_moderators_count": 0
+          }
+        }
+      ]
+    },
+    "tags": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9613,
+            "name": "general",
+            "slug": "general",
+            "locale": null,
+            "created_at": "2027-01-01T12:24:50.093678",
+            "updated_at": "2027-01-01T12:24:50.093678",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 0,
+            "description_cooked": null,
+            "public_topic_count": 0,
+            "description_cooked_version": null
+          },
+          "after": {
+            "id": 9613,
+            "name": "general",
+            "slug": "general",
+            "locale": null,
+            "created_at": "2027-01-01T12:24:50.093678",
+            "updated_at": "2027-01-01T12:24:50.093678",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 1,
+            "description_cooked": null,
+            "public_topic_count": 1,
+            "description_cooked_version": null
+          }
+        },
+        {
+          "before": {
+            "id": 9614,
+            "name": "_a",
+            "slug": "a",
+            "locale": null,
+            "created_at": "2027-01-01T12:24:50.093678",
+            "updated_at": "2027-01-01T12:24:50.093678",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 0,
+            "description_cooked": null,
+            "public_topic_count": 0,
+            "description_cooked_version": null
+          },
+          "after": {
+            "id": 9614,
+            "name": "_a",
+            "slug": "a",
+            "locale": null,
+            "created_at": "2027-01-01T12:24:50.093678",
+            "updated_at": "2027-01-01T12:24:50.093678",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 1,
+            "description_cooked": null,
+            "public_topic_count": 1,
+            "description_cooked_version": null
+          }
+        },
+        {
+          "before": {
+            "id": 9615,
+            "name": "`tick",
+            "slug": "tick",
+            "locale": null,
+            "created_at": "2027-01-01T12:24:50.093678",
+            "updated_at": "2027-01-01T12:24:50.093678",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 0,
+            "description_cooked": null,
+            "public_topic_count": 0,
+            "description_cooked_version": null
+          },
+          "after": {
+            "id": 9615,
+            "name": "`tick",
+            "slug": "tick",
+            "locale": null,
+            "created_at": "2027-01-01T12:24:50.093678",
+            "updated_at": "2027-01-01T12:24:50.093678",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 1,
+            "description_cooked": null,
+            "public_topic_count": 1,
+            "description_cooked_version": null
+          }
+        },
+        {
+          "before": {
+            "id": 2,
+            "name": "guide",
+            "slug": "guide",
+            "locale": null,
+            "created_at": "2026-12-23T17:19:57.120956",
+            "updated_at": "2026-12-23T17:19:57.120956",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 2,
+            "description_cooked": null,
+            "public_topic_count": 2,
+            "description_cooked_version": null
+          },
+          "after": {
+            "id": 2,
+            "name": "guide",
+            "slug": "guide",
+            "locale": null,
+            "created_at": "2026-12-23T17:19:57.120956",
+            "updated_at": "2026-12-23T17:19:57.120956",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 1,
+            "description_cooked": null,
+            "public_topic_count": 1,
+            "description_cooked_version": null
+          }
+        },
+        {
+          "before": {
+            "id": 9611,
+            "name": "#general",
+            "slug": "",
+            "locale": null,
+            "created_at": "2027-01-01T12:24:50.093678",
+            "updated_at": "2027-01-01T12:24:50.093678",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 0,
+            "description_cooked": null,
+            "public_topic_count": 0,
+            "description_cooked_version": null
+          },
+          "after": {
+            "id": 9611,
+            "name": "#general",
+            "slug": "",
+            "locale": null,
+            "created_at": "2027-01-01T12:24:50.093678",
+            "updated_at": "2027-01-01T12:24:50.093678",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 1,
+            "description_cooked": null,
+            "public_topic_count": 1,
+            "description_cooked_version": null
+          }
+        },
+        {
+          "before": {
+            "id": 9612,
+            "name": "first tag",
+            "slug": "first-tag",
+            "locale": null,
+            "created_at": "2027-01-01T12:24:50.093678",
+            "updated_at": "2027-01-01T12:24:50.093678",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 0,
+            "description_cooked": null,
+            "public_topic_count": 0,
+            "description_cooked_version": null
+          },
+          "after": {
+            "id": 9612,
+            "name": "first tag",
+            "slug": "first-tag",
+            "locale": null,
+            "created_at": "2027-01-01T12:24:50.093678",
+            "updated_at": "2027-01-01T12:24:50.093678",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 1,
+            "description_cooked": null,
+            "public_topic_count": 1,
+            "description_cooked_version": null
+          }
+        }
+      ]
+    },
+    "topic_tags": {
+      "inserted": [
+        {
+          "id": 5,
+          "tag_id": 9611,
+          "topic_id": 35,
+          "created_at": "2027-01-01T12:24:50.973442",
+          "updated_at": "2027-01-01T12:24:50.973442"
+        },
+        {
+          "id": 6,
+          "tag_id": 9612,
+          "topic_id": 35,
+          "created_at": "2027-01-01T12:24:50.976904",
+          "updated_at": "2027-01-01T12:24:50.976904"
+        },
+        {
+          "id": 7,
+          "tag_id": 9613,
+          "topic_id": 35,
+          "created_at": "2027-01-01T12:24:50.979882",
+          "updated_at": "2027-01-01T12:24:50.979882"
+        },
+        {
+          "id": 8,
+          "tag_id": 9614,
+          "topic_id": 35,
+          "created_at": "2027-01-01T12:24:50.982645",
+          "updated_at": "2027-01-01T12:24:50.982645"
+        },
+        {
+          "id": 9,
+          "tag_id": 9615,
+          "topic_id": 35,
+          "created_at": "2027-01-01T12:24:50.986087",
+          "updated_at": "2027-01-01T12:24:50.986087"
+        }
+      ],
+      "deleted": [
+        {
+          "id": 2,
+          "tag_id": 2,
+          "topic_id": 35,
+          "created_at": "2026-12-23T17:19:57.136764",
+          "updated_at": "2026-12-23T17:19:57.136764"
+        }
+      ],
+      "updated": []
+    },
+    "topic_users": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 37,
+            "liked": false,
+            "posted": true,
+            "user_id": 1,
+            "topic_id": 35,
+            "bookmarked": false,
+            "last_posted_at": "2026-12-23T17:19:55.928693",
+            "last_visited_at": "2026-12-23T17:19:55.929187",
+            "first_visited_at": "2026-12-23T17:19:55.929187",
+            "cleared_pinned_at": null,
+            "notification_level": 2,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 4,
+            "notifications_reason_id": 4,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-12-23T17:19:55.936197"
+          },
+          "after": {
+            "id": 37,
+            "liked": false,
+            "posted": true,
+            "user_id": 1,
+            "topic_id": 35,
+            "bookmarked": false,
+            "last_posted_at": "2027-01-01T12:24:51.100599",
+            "last_visited_at": "2026-12-23T17:19:55.929187",
+            "first_visited_at": "2026-12-23T17:19:55.929187",
+            "cleared_pinned_at": null,
+            "notification_level": 2,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 5,
+            "notifications_reason_id": 4,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-12-23T17:19:55.936197"
+          }
+        }
+      ]
+    },
+    "topics": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": null,
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:20:16.122007",
+            "word_count": 68,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": "Parity fixture: replies and posters",
+            "has_summary": false,
+            "posts_count": 5,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          },
+          "after": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": null,
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2027-01-01T12:24:51.105045",
+            "word_count": 68,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": "Parity fixture: replies and posters",
+            "has_summary": false,
+            "posts_count": 5,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 1,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 6
+          }
+        }
+      ]
+    },
+    "user_actions": {
+      "inserted": [
+        {
+          "id": 65,
+          "user_id": 1,
+          "created_at": "2027-01-01T12:24:51.048945",
+          "updated_at": "2027-01-01T12:24:51.096577",
+          "action_type": 5,
+          "acting_user_id": 1,
+          "target_post_id": 53,
+          "target_user_id": null,
+          "target_topic_id": 35
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "jeh3FMVB5xZi2eqf5Ilc8Y5LAEw=",
+            "created_at": "2027-01-01T12:24:50.445764",
+            "rotated_at": "2027-01-01T12:24:50.445182",
+            "updated_at": "2027-01-01T12:24:50.445764",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "jeh3FMVB5xZi2eqf5Ilc8Y5LAEw=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T12:24:50.940087",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "jeh3FMVB5xZi2eqf5Ilc8Y5LAEw=",
+            "created_at": "2027-01-01T12:24:50.445764",
+            "rotated_at": "2027-01-01T12:24:50.445182",
+            "updated_at": "2027-01-01T12:24:50.445764",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "jeh3FMVB5xZi2eqf5Ilc8Y5LAEw=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_stats": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "user_id": 1,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:07:59.663488",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 1,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:07:59.53259",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 6,
+            "first_unread_pm_at": "2026-11-03T05:07:59.53259",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": "2026-12-23T17:19:55.906372",
+            "reset_bounce_score_after": null
+          },
+          "after": {
+            "user_id": 1,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:07:59.663488",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 1,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:07:59.53259",
+            "flags_disagreed": 0,
+            "post_edits_count": 1,
+            "posts_read_count": 7,
+            "first_unread_pm_at": "2026-11-03T05:07:59.53259",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": "2026-12-23T17:19:55.906372",
+            "reset_bounce_score_after": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    [
+      "notify_tag_change",
+      {
+        "post_id": 35,
+        "notified_user_ids": [
+          2,
+          1
+        ],
+        "diff_tags": [
+          "#general",
+          "first tag",
+          "general",
+          "_a",
+          "`tick",
+          "guide"
+        ]
+      }
+    ],
+    [
+      "bot_input",
+      {
+        "user_id": 1,
+        "post_id": 53,
+        "input": "reply"
+      }
+    ],
+    [
+      "post_alert",
+      {
+        "post_id": 53,
+        "new_record": true,
+        "options": null
+      }
+    ],
+    [
+      "feature_topic_users",
+      {
+        "topic_id": 35
+      }
+    ],
+    [
+      "process_post",
+      {
+        "bypass_bump": false,
+        "cooking_options": null,
+        "rendering_user_id": null,
+        "new_post": true,
+        "post_id": 53,
+        "skip_pull_hotlinked_images": false
+      }
+    ],
+    [
+      "post_update_topic_tracking_state",
+      {
+        "post_id": 53
+      }
+    ],
+    [
+      "notify_mailing_list_subscribers in 600s",
+      {
+        "post_id": 53
+      }
+    ],
+    [
+      "notify_post_revision",
+      {
+        "user_ids": [
+          2
+        ],
+        "post_revision_id": 1
+      }
+    ],
+    [
+      "process_post",
+      {
+        "bypass_bump": false,
+        "cooking_options": null,
+        "rendering_user_id": null,
+        "new_post": false,
+        "post_id": 35,
+        "skip_pull_hotlinked_images": false,
+        "invalidate_oneboxes": true
+      }
+    ],
+    [
+      "bot_input",
+      {
+        "user_id": 2,
+        "post_id": 35,
+        "input": "edit"
+      }
+    ],
+    [
+      "post_alert",
+      {
+        "post_id": 35,
+        "added_mentions": [],
+        "editor_id": 1
+      }
+    ]
+  ],
+  "next_ids": {
+    "category_tag_stats": 4,
+    "draft_sequences": 1,
+    "post_custom_fields": 5,
+    "post_revisions": 1,
+    "post_stats": 52,
+    "posts": 53,
+    "topic_tags": 5,
+    "user_actions": 65
+  },
+  "settings": {
+    "create_post_for_category_and_tag_changes": true,
+    "whispers_allowed_groups": "3",
+    "max_tags_per_topic": 10
+  },
+  "setup": [
+    "INSERT INTO tags (id, name, slug, target_tag_id, created_at, updated_at) VALUES (9601, 'hush', 'hush', NULL, now(), now()), (9602, 'hush-alias', 'hush-alias', 9601, now(), now()), (9603, 'vault', 'vault', NULL, now(), now()), (9604, 'vault-alias', 'vault-alias', 9603, now(), now()), (9605, 'plain', 'plain', NULL, now(), now()), (9606, 'plain-alias', 'plain-alias', 9605, now(), now()), (9607, 'open-alias', 'open-alias', 9605, now(), now())",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at, one_per_topic) VALUES (9601, 'Staff only', now(), now(), false)",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9601, 9601, now(), now()), (9606, 9601, now(), now())",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9601, 3, 1, now(), now())",
+    "INSERT INTO category_tags (category_id, tag_id, created_at, updated_at) VALUES (3, 9603, now(), now())",
+    "INSERT INTO tags (id, name, slug, created_at, updated_at) VALUES (9611, '#general', '', now(), now()), (9612, 'first tag', 'first-tag', now(), now()), (9613, 'general', 'general', now(), now()), (9614, '_a', 'a', now(), now()), (9615, '`tick', 'tick', now(), now())"
+  ],
+  "recorded_from": {
+    "case": "c1e36203ed3fb33033729065e896706cf172c7f12306b96976bb53ca498cc4bc",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

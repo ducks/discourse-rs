@@ -757,7 +757,8 @@ async fn topic_info(
         .await?;
         if !tags.is_empty() {
             let hidden =
-                crate::tags::tagging::hidden_tag_names(conn, &Guardian::anonymous()).await?;
+                crate::tags::tagging::hidden_tag_names(conn, cx.settings, &Guardian::anonymous())
+                    .await?;
             tags.retain(|t| !hidden.contains(t));
         }
         if !tags.is_empty() {

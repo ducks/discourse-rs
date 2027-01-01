@@ -1,0 +1,421 @@
+{
+  "name": "synonyms_hidden_targets_admin",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/tag/hush-alias.json"
+    },
+    {
+      "method": "GET",
+      "path": "/tag/vault-alias.json"
+    },
+    {
+      "method": "GET",
+      "path": "/tag/plain-alias.json"
+    },
+    {
+      "method": "GET",
+      "path": "/tag/open-alias.json"
+    },
+    {
+      "method": "GET",
+      "path": "/latest.json?tags[]=hush-alias"
+    },
+    {
+      "method": "GET",
+      "path": "/tags/filter/search.json?q=alias&limit=5"
+    },
+    {
+      "method": "GET",
+      "path": "/tag/hush-alias/info.json"
+    },
+    {
+      "method": "GET",
+      "path": "/hashtags/search.json?term=alias&order[]=tag"
+    }
+  ],
+  "started_at": "2027-01-01T12:26:04.576488",
+  "transaction_started_at": "2027-01-01T12:26:02.421679",
+  "responses": [
+    {
+      "status": 301,
+      "body": ""
+    },
+    {
+      "status": 301,
+      "body": ""
+    },
+    {
+      "status": 301,
+      "body": ""
+    },
+    {
+      "status": 301,
+      "body": ""
+    },
+    {
+      "status": 200,
+      "body": {
+        "users": [
+          {
+            "id": 2,
+            "username": "user0",
+            "name": "User0",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/94ad74/{size}.png",
+            "trust_level": 1
+          },
+          {
+            "id": 3,
+            "username": "user1",
+            "name": "User1",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+            "trust_level": 2
+          },
+          {
+            "id": 1,
+            "username": "admin",
+            "name": "Admin",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/a/3ec8ea/{size}.png",
+            "admin": true,
+            "trust_level": 4
+          },
+          {
+            "id": 4,
+            "username": "user2",
+            "name": "User2",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/u/ecb155/{size}.png",
+            "trust_level": 2
+          }
+        ],
+        "primary_groups": [],
+        "flair_groups": [],
+        "topic_list": {
+          "can_create_topic": true,
+          "filter": "latest",
+          "per_page": 30,
+          "top_tags": [
+            {
+              "id": 2,
+              "name": "guide",
+              "slug": "guide",
+              "count": 2
+            },
+            {
+              "id": 1,
+              "name": "howto",
+              "slug": "howto",
+              "count": 2
+            }
+          ],
+          "tags": [
+            {
+              "id": 9601,
+              "name": "hush",
+              "slug": "hush",
+              "topic_count": 0,
+              "staff": false,
+              "description": null,
+              "description_cooked": null
+            }
+          ],
+          "topics": [
+            {
+              "fancy_title": "Parity fixture: replies and posters",
+              "id": 35,
+              "title": "Parity fixture: replies and posters",
+              "slug": "parity-fixture-replies-and-posters",
+              "posts_count": 5,
+              "reply_count": 0,
+              "highest_post_number": 5,
+              "image_url": null,
+              "created_at": "2026-12-23T17:19:55.537Z",
+              "last_posted_at": "2026-12-23T17:20:16.050Z",
+              "bumped": true,
+              "bumped_at": "2026-12-23T17:20:16.050Z",
+              "archetype": "regular",
+              "unseen": false,
+              "last_read_post_number": 4,
+              "unread": 0,
+              "new_posts": 1,
+              "unread_posts": 1,
+              "pinned": false,
+              "unpinned": null,
+              "visible": true,
+              "closed": false,
+              "archived": false,
+              "notification_level": 2,
+              "bookmarked": false,
+              "liked": false,
+              "tags": [
+                {
+                  "id": 9605,
+                  "name": "plain",
+                  "slug": "plain"
+                },
+                {
+                  "id": 9603,
+                  "name": "vault",
+                  "slug": "vault"
+                },
+                {
+                  "id": 9601,
+                  "name": "hush",
+                  "slug": "hush"
+                }
+              ],
+              "tags_descriptions": {},
+              "views": 0,
+              "like_count": 1,
+              "has_summary": false,
+              "last_poster_username": "user0",
+              "category_id": 4,
+              "op_like_count": 0,
+              "pinned_globally": false,
+              "featured_link": null,
+              "has_accepted_answer": false,
+              "can_have_answer": false,
+              "can_vote": false,
+              "posters": [
+                {
+                  "extras": "latest",
+                  "description": "Original Poster, Most Recent Poster",
+                  "user_id": 2,
+                  "primary_group_id": null,
+                  "flair_group_id": null
+                },
+                {
+                  "extras": null,
+                  "description": "Frequent Poster",
+                  "user_id": 3,
+                  "primary_group_id": null,
+                  "flair_group_id": null
+                },
+                {
+                  "extras": null,
+                  "description": "Recent Poster",
+                  "user_id": 1,
+                  "primary_group_id": null,
+                  "flair_group_id": null
+                },
+                {
+                  "extras": null,
+                  "description": "Recent Poster",
+                  "user_id": 4,
+                  "primary_group_id": null,
+                  "flair_group_id": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "id": 9602,
+            "text": "hush-alias",
+            "name": "hush-alias",
+            "slug": "hush-alias",
+            "description": null,
+            "count": 0,
+            "pm_only": false,
+            "target_tag": {
+              "id": 9601,
+              "name": "hush",
+              "slug": "hush"
+            }
+          },
+          {
+            "id": 9607,
+            "text": "open-alias",
+            "name": "open-alias",
+            "slug": "open-alias",
+            "description": null,
+            "count": 0,
+            "pm_only": false,
+            "target_tag": {
+              "id": 9605,
+              "name": "plain",
+              "slug": "plain"
+            }
+          },
+          {
+            "id": 9606,
+            "text": "plain-alias",
+            "name": "plain-alias",
+            "slug": "plain-alias",
+            "description": null,
+            "count": 0,
+            "pm_only": false,
+            "target_tag": {
+              "id": 9605,
+              "name": "plain",
+              "slug": "plain"
+            }
+          },
+          {
+            "id": 9604,
+            "text": "vault-alias",
+            "name": "vault-alias",
+            "slug": "vault-alias",
+            "description": null,
+            "count": 0,
+            "pm_only": false,
+            "target_tag": {
+              "id": 9603,
+              "name": "vault",
+              "slug": "vault"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "categories": [],
+        "tag_info": {
+          "id": 9602,
+          "name": "hush-alias",
+          "slug": "hush-alias",
+          "topic_count": 0,
+          "staff": false,
+          "description": null,
+          "description_cooked": null,
+          "synonyms": [],
+          "tag_group_names": [],
+          "category_restricted": false,
+          "category_ids": []
+        },
+        "__rest_serializer": "1"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "results": [
+          {
+            "relative_url": "/tag/hush-alias/9602",
+            "text": "hush-alias",
+            "description": null,
+            "style_type": "icon",
+            "icon": "tag",
+            "emoji": null,
+            "colors": null,
+            "type": "tag",
+            "ref": "hush-alias",
+            "slug": "hush-alias",
+            "id": 9602,
+            "secondary_text": "x0"
+          },
+          {
+            "relative_url": "/tag/open-alias/9607",
+            "text": "open-alias",
+            "description": null,
+            "style_type": "icon",
+            "icon": "tag",
+            "emoji": null,
+            "colors": null,
+            "type": "tag",
+            "ref": "open-alias",
+            "slug": "open-alias",
+            "id": 9607,
+            "secondary_text": "x0"
+          },
+          {
+            "relative_url": "/tag/plain-alias/9606",
+            "text": "plain-alias",
+            "description": null,
+            "style_type": "icon",
+            "icon": "tag",
+            "emoji": null,
+            "colors": null,
+            "type": "tag",
+            "ref": "plain-alias",
+            "slug": "plain-alias",
+            "id": 9606,
+            "secondary_text": "x0"
+          },
+          {
+            "relative_url": "/tag/vault-alias/9604",
+            "text": "vault-alias",
+            "description": null,
+            "style_type": "icon",
+            "icon": "tag",
+            "emoji": null,
+            "colors": null,
+            "type": "tag",
+            "ref": "vault-alias",
+            "slug": "vault-alias",
+            "id": 9604,
+            "secondary_text": "x0"
+          }
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "c0a0ezlGDHqKnhYi1VVPPk9DVWU=",
+            "created_at": "2027-01-01T12:26:03.319435",
+            "rotated_at": "2027-01-01T12:26:03.31565",
+            "updated_at": "2027-01-01T12:26:03.319435",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "c0a0ezlGDHqKnhYi1VVPPk9DVWU=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T12:26:04.592379",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "c0a0ezlGDHqKnhYi1VVPPk9DVWU=",
+            "created_at": "2027-01-01T12:26:03.319435",
+            "rotated_at": "2027-01-01T12:26:03.31565",
+            "updated_at": "2027-01-01T12:26:03.319435",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "c0a0ezlGDHqKnhYi1VVPPk9DVWU=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {},
+  "setup": [
+    "INSERT INTO tags (id, name, slug, target_tag_id, created_at, updated_at) VALUES (9601, 'hush', 'hush', NULL, now(), now()), (9602, 'hush-alias', 'hush-alias', 9601, now(), now()), (9603, 'vault', 'vault', NULL, now(), now()), (9604, 'vault-alias', 'vault-alias', 9603, now(), now()), (9605, 'plain', 'plain', NULL, now(), now()), (9606, 'plain-alias', 'plain-alias', 9605, now(), now()), (9607, 'open-alias', 'open-alias', 9605, now(), now())",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at, one_per_topic) VALUES (9601, 'Staff only', now(), now(), false)",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9601, 9601, now(), now()), (9606, 9601, now(), now())",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9601, 3, 1, now(), now())",
+    "INSERT INTO category_tags (category_id, tag_id, created_at, updated_at) VALUES (3, 9603, now(), now())",
+    "DELETE FROM topic_tags WHERE topic_id = 35",
+    "INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) VALUES (35, 9605, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 9603, '2026-10-01 10:00:01', '2026-10-01 10:00:01'), (35, 9601, '2026-10-01 10:00:02', '2026-10-01 10:00:02')"
+  ],
+  "recorded_from": {
+    "case": "6ffebd4e9f844ad89ea6143d8367740fc393f60dd406d3a4f37bb0d3d93ffdaf",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

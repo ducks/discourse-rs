@@ -133,7 +133,7 @@ async fn update_tags(
     let incoming = Value::Array(revise_topic::tag_items(
         p.get("tags").unwrap_or(&Value::Null),
     )?);
-    if !revise_topic::tag_change_noop(&mut conn, topic_id, &incoming).await? {
+    if !revise_topic::tag_change_noop(&mut conn, s, &guardian, topic_id, &incoming).await? {
         // DiscourseTagging.tag_topic's names: a new tag's own, then those
         // of the ids.
         let param = crate::tagging::parse_param(Some(&incoming))?;
@@ -276,7 +276,8 @@ async fn update(
         let mut ids = original_tag_ids(original_tags)?;
         if !ids.is_empty() {
             ids.sort_unstable();
-            let current = topic_tag_ids(&mut conn, topic_id).await?;
+            let current =
+                revise_topic::visible_topic_tag_ids(&mut conn, s, &guardian, topic_id).await?;
             if ids != current {
                 return Ok(json_error(
                     StatusCode::CONFLICT,
@@ -323,10 +324,11 @@ async fn update(
         let present = !is_blank(&incoming);
         let keep = if !tags_submitted {
             true
-        } else if present {
-            !revise_topic::tag_change_noop(&mut conn, topic_id, &incoming).await?
         } else {
-            !topic_tag_ids(&mut conn, topic_id).await?.is_empty()
+            // A moving topic's tags are always looked at again.
+            fields.category_id.is_some()
+                || !revise_topic::tag_change_noop(&mut conn, s, &guardian, topic_id, &incoming)
+                    .await?
         };
         if keep {
             fields.tags_param = if present {
@@ -484,7 +486,7 @@ async fn category_change_error(
     )
     .await?;
     let allowed: Vec<String> = allowed.into_iter().map(|t| t.name).collect();
-    let hidden = crate::tagging::hidden_tag_names(&mut *conn, guardian).await?;
+    let hidden = crate::tagging::hidden_tag_names(&mut *conn, s, guardian).await?;
     let invalid: Vec<String> = tag_names
         .iter()
         .filter(|n| !allowed.contains(n) && (tags_changed || !hidden.contains(n)))
@@ -601,7 +603,7 @@ pub(crate) async fn resolve_tag_names(
     }
     if !ids.is_empty() {
         // Tag.visible(guardian): not one of the tags hidden from them.
-        let hidden = crate::tagging::hidden_tag_names(&mut *conn, guardian).await?;
+        let hidden = crate::tagging::hidden_tag_names(&mut *conn, s, guardian).await?;
         let found: Vec<String> =
             sqlx::query_scalar("SELECT name FROM tags WHERE id = ANY($1) ORDER BY ctid")
                 .bind(&ids)
@@ -668,21 +670,18 @@ pub(crate) async fn visible_tags(
     guardian: &Guardian,
     topic_id: i32,
 ) -> Result<Vec<Value>, AppError> {
-    let tags: Vec<crate::tags::Tag> = sqlx::query_as(
+    let visible = crate::tags::visible_tags_where(guardian, s)?;
+    let tags: Vec<crate::tags::Tag> = sqlx::query_as(&format!(
         "SELECT tags.id, tags.name, tags.slug, tags.description, tags.description_cooked, \
                 tags.public_topic_count, tags.staff_topic_count, tags.pm_topic_count, tags.target_tag_id \
          FROM tags JOIN topic_tags ON topic_tags.tag_id = tags.id \
-         WHERE topic_tags.topic_id = $1 ORDER BY tags.id",
-    )
+         WHERE topic_tags.topic_id = $1 AND {visible} ORDER BY tags.id"
+    ))
     .bind(topic_id)
     .fetch_all(&mut *conn)
     .await?;
-    let _ = s;
-    let mut out = Vec::new();
-    for tag in tags {
-        if tag.visible_to(&mut *conn, guardian).await? {
-            out.push(json!({"id": tag.id, "name": tag.name, "slug": tag.slug_for_url()}));
-        }
-    }
-    Ok(out)
+    Ok(tags
+        .iter()
+        .map(|tag| json!({"id": tag.id, "name": tag.name, "slug": tag.slug_for_url()}))
+        .collect())
 }

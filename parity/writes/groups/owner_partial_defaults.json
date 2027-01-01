@@ -1,0 +1,334 @@
+{
+  "name": "owner_partial_defaults",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/groups/9001.json",
+      "params": {
+        "group": {
+          "full_name": "Renamed"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/groups/9001.json",
+      "params": {
+        "group": {
+          "tracking_tags": [
+            "howto"
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/groups/9001.json",
+      "params": {
+        "group": {
+          "watching_category_ids": [
+            "4"
+          ],
+          "muted_category_ids": [
+            "4"
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/groups/9001.json",
+      "params": {
+        "group": {
+          "watching_category_ids": [
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/groups/9001.json",
+      "params": {
+        "group": {
+          "watching_tags": [
+            ""
+          ],
+          "tracking_category_ids": [
+            "999999"
+          ]
+        },
+        "update_existing_users": "false"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T12:46:59.443245",
+  "transaction_started_at": "2027-01-01T12:46:57.306109",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "flair_url": null,
+        "flair_type": null,
+        "flair_icon": null,
+        "flair_upload_id": null,
+        "flair_bg_color": null,
+        "flair_color": null
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "flair_url": null,
+        "flair_type": null,
+        "flair_icon": null,
+        "flair_upload_id": null,
+        "flair_bg_color": null,
+        "flair_color": null
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Each category or tag can have only one default notification level."
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "user_count": 2,
+        "errors": [
+          "This change affects 2 existing group members. You must specify the 'update_existing_users' parameter (true or false) to indicate whether to apply the new notification defaults to existing members."
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "flair_url": null,
+        "flair_type": null,
+        "flair_icon": null,
+        "flair_upload_id": null,
+        "flair_bg_color": null,
+        "flair_color": null
+      }
+    }
+  ],
+  "changes": {
+    "group_histories": {
+      "inserted": [
+        {
+          "id": 1,
+          "action": 1,
+          "subject": "full_name",
+          "group_id": 9001,
+          "new_value": "Renamed",
+          "created_at": "2027-01-01T12:46:59.529756",
+          "prev_value": null,
+          "updated_at": "2027-01-01T12:46:59.529756",
+          "acting_user_id": 3,
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "group_tag_notification_defaults": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 1,
+          "tag_id": 9605,
+          "group_id": 9001,
+          "notification_level": 3
+        }
+      ],
+      "updated": []
+    },
+    "groups": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9001,
+            "name": "testers",
+            "title": null,
+            "bio_raw": null,
+            "imap_ssl": null,
+            "automatic": false,
+            "full_name": null,
+            "imap_port": null,
+            "smtp_port": null,
+            "bio_cooked": null,
+            "created_at": "2026-10-01T10:00:00",
+            "flair_icon": null,
+            "updated_at": "2026-10-01T10:00:00",
+            "user_count": 2,
+            "flair_color": null,
+            "imap_server": null,
+            "public_exit": false,
+            "smtp_server": null,
+            "has_messages": false,
+            "imap_enabled": false,
+            "smtp_enabled": false,
+            "imap_last_uid": 0,
+            "primary_group": false,
+            "smtp_ssl_mode": 0,
+            "email_password": null,
+            "email_username": null,
+            "flair_bg_color": null,
+            "incoming_email": null,
+            "flair_upload_id": null,
+            "imap_last_error": null,
+            "imap_new_emails": null,
+            "imap_old_emails": null,
+            "imap_updated_at": null,
+            "smtp_updated_at": null,
+            "assignable_level": 0,
+            "email_from_alias": null,
+            "public_admission": false,
+            "visibility_level": 0,
+            "grant_trust_level": null,
+            "imap_mailbox_name": "",
+            "imap_uid_validity": 0,
+            "mentionable_level": 0,
+            "messageable_level": 0,
+            "imap_updated_by_id": null,
+            "publish_read_state": false,
+            "smtp_updated_by_id": null,
+            "members_visibility_level": 0,
+            "allow_membership_requests": false,
+            "default_notification_level": 3,
+            "membership_request_template": null,
+            "allow_unknown_sender_topic_replies": false,
+            "automatic_membership_email_domains": null
+          },
+          "after": {
+            "id": 9001,
+            "name": "testers",
+            "title": null,
+            "bio_raw": null,
+            "imap_ssl": null,
+            "automatic": false,
+            "full_name": "Renamed",
+            "imap_port": null,
+            "smtp_port": null,
+            "bio_cooked": null,
+            "created_at": "2026-10-01T10:00:00",
+            "flair_icon": null,
+            "updated_at": "2027-01-01T12:46:59.519271",
+            "user_count": 2,
+            "flair_color": null,
+            "imap_server": null,
+            "public_exit": false,
+            "smtp_server": null,
+            "has_messages": false,
+            "imap_enabled": false,
+            "smtp_enabled": false,
+            "imap_last_uid": 0,
+            "primary_group": false,
+            "smtp_ssl_mode": 0,
+            "email_password": null,
+            "email_username": null,
+            "flair_bg_color": null,
+            "incoming_email": null,
+            "flair_upload_id": null,
+            "imap_last_error": null,
+            "imap_new_emails": null,
+            "imap_old_emails": null,
+            "imap_updated_at": null,
+            "smtp_updated_at": null,
+            "assignable_level": 0,
+            "email_from_alias": null,
+            "public_admission": false,
+            "visibility_level": 0,
+            "grant_trust_level": null,
+            "imap_mailbox_name": "",
+            "imap_uid_validity": 0,
+            "mentionable_level": 0,
+            "messageable_level": 0,
+            "imap_updated_by_id": null,
+            "publish_read_state": false,
+            "smtp_updated_by_id": null,
+            "members_visibility_level": 0,
+            "allow_membership_requests": false,
+            "default_notification_level": 3,
+            "membership_request_template": null,
+            "allow_unknown_sender_topic_replies": false,
+            "automatic_membership_email_domains": null
+          }
+        }
+      ]
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "550G2FmK34Zrp0lspsfI3B3urV0=",
+            "created_at": "2027-01-01T12:46:58.199127",
+            "rotated_at": "2027-01-01T12:46:58.19538",
+            "updated_at": "2027-01-01T12:46:58.199127",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "550G2FmK34Zrp0lspsfI3B3urV0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T12:46:59.484409",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "550G2FmK34Zrp0lspsfI3B3urV0=",
+            "created_at": "2027-01-01T12:46:58.199127",
+            "rotated_at": "2027-01-01T12:46:58.19538",
+            "updated_at": "2027-01-01T12:46:58.199127",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "550G2FmK34Zrp0lspsfI3B3urV0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "group_histories": 1
+  },
+  "settings": {},
+  "setup": [
+    "INSERT INTO tags (id, name, slug, target_tag_id, created_at, updated_at) VALUES (9601, 'hush', 'hush', NULL, now(), now()), (9602, 'hush-alias', 'hush-alias', 9601, now(), now()), (9603, 'vault', 'vault', NULL, now(), now()), (9604, 'vault-alias', 'vault-alias', 9603, now(), now()), (9605, 'plain', 'plain', NULL, now(), now()), (9606, 'plain-alias', 'plain-alias', 9605, now(), now()), (9607, 'open-alias', 'open-alias', 9605, now(), now())",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at, one_per_topic) VALUES (9601, 'Staff only', now(), now(), false)",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9601, 9601, now(), now()), (9606, 9601, now(), now())",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9601, 3, 1, now(), now())",
+    "INSERT INTO category_tags (category_id, tag_id, created_at, updated_at) VALUES (3, 9603, now(), now())",
+    "INSERT INTO groups (id, name, user_count, created_at, updated_at) VALUES (9001, 'testers', 2, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (id, group_id, user_id, owner, notification_level, created_at, updated_at) VALUES (90001, 9001, 3, TRUE, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (90002, 9001, 2, FALSE, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_tag_notification_defaults (group_id, tag_id, notification_level) VALUES (9001, 9605, 3), (9001, 1, 2)",
+    "INSERT INTO group_category_notification_defaults (group_id, category_id, notification_level) VALUES (9001, 4, 3)",
+    "INSERT INTO tag_users (user_id, tag_id, notification_level, created_at, updated_at) VALUES (2, 9605, 3, now(), now())",
+    "INSERT INTO category_users (user_id, category_id, notification_level) VALUES (2, 4, 3) ON CONFLICT DO NOTHING"
+  ],
+  "recorded_from": {
+    "case": "d166313fffaecef660f281eac8b33c006df444c6caaa6c05678a685fec50d989",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

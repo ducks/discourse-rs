@@ -287,7 +287,15 @@ impl<'a, 'b> BulkAction<'a, 'b> {
         }
         for topic_id in self.topics().await? {
             let names = if matches!(op, TagOp::Append) {
-                let mut merged = self.topic_tag_names(topic_id).await?;
+                // Only the tags the user sees: the revision keeps the rest.
+                let visible = crate::tags::visible_tags_where(self.guardian, self.ctx.settings)?;
+                let mut merged: Vec<String> = sqlx::query_scalar(&format!(
+                    "SELECT tags.name FROM tags JOIN topic_tags ON topic_tags.tag_id = tags.id \
+                     WHERE topic_tags.topic_id = $1 AND {visible} ORDER BY topic_tags.id"
+                ))
+                .bind(topic_id)
+                .fetch_all(&mut *self.conn)
+                .await?;
                 for t in &tags {
                     if !merged.contains(t) {
                         merged.push(t.clone());
@@ -411,18 +419,6 @@ impl<'a, 'b> BulkAction<'a, 'b> {
         Ok(Ok(()))
     }
 
-    /// The topic's tag names as topics_with_tags preloads them: by its topic
-    /// tags, in the order they were added.
-    async fn topic_tag_names(&mut self, topic_id: i32) -> Result<Vec<String>, sqlx::Error> {
-        sqlx::query_scalar(
-            "SELECT tags.name FROM tags JOIN topic_tags ON topic_tags.tag_id = tags.id \
-             WHERE topic_tags.topic_id = $1 ORDER BY topic_tags.id",
-        )
-        .bind(topic_id)
-        .fetch_all(&mut *self.conn)
-        .await
-    }
-
     /// `apply_tag_revision(topic, tag_names)`: for those who may edit the
     /// topic's tags, its first post revised with the tags (no bump, no
     /// rate limit, silent unless asked); a failure counted against the
@@ -467,8 +463,14 @@ impl<'a, 'b> BulkAction<'a, 'b> {
         };
         // PostRevisor drops tags that stay the same, then has nothing to
         // revise: only the draft sequence moves on, and revise is false.
-        if crate::posting::revise_topic::tag_change_noop(&mut *self.conn, topic_id, &json!(names))
-            .await?
+        if crate::posting::revise_topic::tag_change_noop(
+            &mut *self.conn,
+            self.ctx.settings,
+            self.guardian,
+            topic_id,
+            &json!(names),
+        )
+        .await?
         {
             if let Some(editor) = last_editor_id {
                 crate::posting::next_draft_sequence(
@@ -541,7 +543,15 @@ impl<'a, 'b> BulkAction<'a, 'b> {
             names,
         )
         .await?;
-        if category.is_some() && !not_allowed.is_empty() {
+        // A tag the user can't see isn't named to them.
+        let hidden = crate::tagging::invisible_tag_names(
+            &mut *self.conn,
+            self.ctx.settings,
+            Some(self.guardian),
+            &not_allowed,
+        )
+        .await?;
+        if category.is_some() && !not_allowed.is_empty() && hidden.is_empty() {
             let mut sorted = not_allowed;
             sorted.sort();
             let key = (category_id, sorted);

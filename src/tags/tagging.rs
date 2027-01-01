@@ -486,29 +486,18 @@ pub async fn permitted_tag_names(
     Ok(uniq(names))
 }
 
-/// `DiscourseTagging.hidden_tag_names(guardian)`: tags in a permissioned
-/// group none of whose permissions are for the user's groups.
+/// `DiscourseTagging.hidden_tag_names(guardian)`, in the table's order.
 pub async fn hidden_tag_names(
     conn: &mut PgConnection,
+    settings: &SiteSettings,
     guardian: &Guardian,
-) -> Result<Vec<String>, sqlx::Error> {
-    if guardian.is_admin() {
-        return Ok(Vec::new());
-    }
-    sqlx::query_scalar(
-        "SELECT name FROM tags \
-         WHERE id IN (SELECT tgm.tag_id FROM tag_group_memberships tgm \
-                      JOIN tag_groups tg ON tg.id = tgm.tag_group_id \
-                      JOIN tag_group_permissions tgp ON tgp.tag_group_id = tg.id) \
-           AND id NOT IN (SELECT tgm.tag_id FROM tag_group_permissions tgp \
-                          JOIN tag_groups tg ON tg.id = tgp.tag_group_id \
-                          JOIN tag_group_memberships tgm ON tgm.tag_group_id = tg.id \
-                          WHERE tgp.group_id = ANY($1)) \
-         ORDER BY ctid",
-    )
-    .bind(permitted_group_ids(guardian))
+) -> Result<Vec<String>, AppError> {
+    let hidden = crate::tags::hidden_tags_where(guardian, settings)?;
+    Ok(sqlx::query_scalar(&format!(
+        "SELECT name FROM tags WHERE {hidden} ORDER BY ctid"
+    ))
     .fetch_all(conn)
-    .await
+    .await?)
 }
 
 /// `DiscourseTagging.invisible_tag_names(tag_names, guardian)`: the tags

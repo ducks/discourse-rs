@@ -1135,17 +1135,14 @@ impl Site<'_> {
             public_topic_count: i32,
             pm_topic_count: i32,
         }
-        let tags: Vec<Tag> = sqlx::query_as(
+        let visible = crate::tags::visible_tags_where(
+            &crate::guardian::Guardian::anonymous(),
+            self.settings,
+        )?;
+        let tags: Vec<Tag> = sqlx::query_as(&format!(
             "SELECT id, name, slug, description, public_topic_count, pm_topic_count FROM tags \
-             WHERE name = ANY($1) AND id NOT IN ( \
-               SELECT tgm.tag_id FROM tag_group_memberships tgm \
-               JOIN tag_group_permissions tgp ON tgp.tag_group_id = tgm.tag_group_id \
-               WHERE tgm.tag_id NOT IN ( \
-                 SELECT tgm2.tag_id FROM tag_group_memberships tgm2 \
-                 JOIN tag_group_permissions tgp2 ON tgp2.tag_group_id = tgm2.tag_group_id \
-                 WHERE tgp2.group_id = 0)) \
-             ORDER BY name",
-        )
+             WHERE name = ANY($1) AND {visible} ORDER BY name"
+        ))
         .bind(&names)
         .fetch_all(&mut *self.conn)
         .await?;

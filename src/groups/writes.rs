@@ -13,6 +13,7 @@
 use serde_json::{Map, Value, json};
 use sqlx::PgConnection;
 
+use crate::guardian::Guardian;
 use crate::i18n::I18n;
 use crate::site_settings::SiteSettings;
 use crate::{AppError, Unsupported};
@@ -665,24 +666,26 @@ pub fn assign(row: &mut Map<String, Value>, attrs: &Map<String, Value>) {
 
 /// `GroupCategoryNotificationDefault.batch_set` /
 /// `GroupTagNotificationDefault.batch_set` for one level: the group's
-/// defaults at that level made exactly these categories (or tags).
+/// defaults at that level made exactly these categories (or tags, less
+/// those the acting user can't see, which stay as they are: 5cdc47bdb1d).
 pub async fn batch_set(
     conn: &mut PgConnection,
+    settings: &SiteSettings,
+    guardian: &Guardian,
     group_id: i32,
     level: i32,
     tags: bool,
     values: &[String],
-) -> Result<(), sqlx::Error> {
+) -> Result<(), AppError> {
     let (table, column) = if tags {
         ("group_tag_notification_defaults", "tag_id")
     } else {
         ("group_category_notification_defaults", "category_id")
     };
     let ids: Vec<i32> = if tags {
-        sqlx::query_scalar("SELECT id FROM tags WHERE name = ANY($1) ORDER BY id")
-            .bind(values)
-            .fetch_all(&mut *conn)
-            .await?
+        let mut ids = crate::tags::resolve_tag_ids(&mut *conn, guardian, settings, values).await?;
+        ids.sort_unstable();
+        ids
     } else {
         let wanted: Vec<i32> = values
             .iter()
@@ -704,8 +707,17 @@ pub async fn batch_set(
         .execute(&mut *conn)
         .await?;
     }
+    let seen = if tags {
+        format!(
+            " AND tag_id IN {}",
+            crate::tags::visible_tag_ids_subquery(guardian, settings)?
+        )
+    } else {
+        String::new()
+    };
     sqlx::query(&format!(
-        "DELETE FROM {table} WHERE group_id = $1 AND notification_level = $3 AND NOT ({column} = ANY($2))"
+        "DELETE FROM {table} WHERE group_id = $1 AND notification_level = $3 \
+         AND NOT ({column} = ANY($2)){seen}"
     ))
     .bind(group_id)
     .bind(&ids)

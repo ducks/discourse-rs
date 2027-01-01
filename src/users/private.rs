@@ -250,34 +250,19 @@ impl Private<'_> {
         out.insert("muted_category_ids".into(), json!(with_level(0)));
         out.insert("regular_category_ids".into(), json!(with_level(1)));
 
-        // TagUser.notification_levels_for(target): the user's tag_users
-        // rows, visible-tag filtered.
-        #[derive(sqlx::FromRow)]
-        struct TagLevel {
-            id: i32,
-            name: String,
-            slug: Option<String>,
-            notification_level: i32,
-        }
-        let tag_rows: Vec<TagLevel> = sqlx::query_as(
-            "SELECT DISTINCT tags.id, tags.name, tags.slug, tag_users.notification_level FROM tag_users \
-             LEFT OUTER JOIN tag_group_memberships ON tag_users.tag_id = tag_group_memberships.tag_id \
-             LEFT OUTER JOIN tag_group_permissions ON tag_group_memberships.tag_group_id = tag_group_permissions.tag_group_id \
-             LEFT OUTER JOIN group_users ON group_users.user_id = tag_users.user_id \
-             INNER JOIN tags ON tags.id = tag_users.tag_id \
-             WHERE (tag_group_permissions.group_id IS NULL OR tag_group_permissions.group_id IN (0, group_users.group_id) \
-                    OR group_users.group_id = 3) \
-             AND tag_users.user_id = $1 ORDER BY tags.id",
-        )
-        .bind(uid)
-        .fetch_all(&mut *self.conn)
-        .await?;
+        // TagUser.notification_levels_for(target, guardian:)
+        let owner = crate::session::current::SessionUser::load(&mut *self.conn, uid)
+            .await?
+            .ok_or(Unsupported("a user that vanished"))?;
+        let owner = Guardian::for_user(&mut *self.conn, &owner).await?;
+        let tag_rows =
+            crate::tags::notification_levels_for(&mut *self.conn, &owner, g, s, "tags.id").await?;
         let tags_at = |level: i32| -> Value {
             json!(
                 tag_rows
                     .iter()
-                    .filter(|t| t.notification_level == level)
-                    .map(|t| json!({"id": t.id, "name": t.name, "slug": t.slug}))
+                    .filter(|(.., l)| *l == level)
+                    .map(|(id, name, slug, _)| json!({"id": id, "name": name, "slug": slug}))
                     .collect::<Vec<_>>()
             )
         };

@@ -13,10 +13,72 @@ use sqlx::PgConnection;
 use crate::guardian::{Guardian, GuardianError};
 use crate::site_settings::{SettingError, SiteSettings};
 
+/// `permitted_tags_for_groups`: the tag in `column` is in no permissioned
+/// tag group, or in one granting a group of `groups` (SQL for their ids).
+fn permitted_for_groups(column: &str, groups: &str) -> String {
+    format!(
+        "({column} NOT IN ( \
+            SELECT tgm.tag_id FROM tag_group_memberships tgm \
+            JOIN tag_group_permissions tgp ON tgp.tag_group_id = tgm.tag_group_id) \
+          OR {column} IN ( \
+            SELECT tgm.tag_id FROM tag_group_permissions tgp \
+            JOIN tag_group_memberships tgm ON tgm.tag_group_id = tgp.tag_group_id \
+            WHERE tgp.group_id IN ({groups})))"
+    )
+}
+
+/// `tags_in_accessible_categories`: the tag in `column` is restricted to
+/// no category, or to one of `categories` (SQL for their ids).
+fn in_categories(column: &str, categories: &str) -> String {
+    format!(
+        "({column} NOT IN ( \
+            SELECT tag_id FROM category_tags \
+            UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
+            JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id) \
+          OR {column} IN ( \
+            SELECT tag_id FROM category_tags WHERE category_id IN ({categories}) \
+            UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
+            JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id \
+            AND ctg.category_id IN ({categories})))"
+    )
+}
+
+/// `where_row_and_target_in`: `tags` passing, a synonym only with its
+/// target (addf3c4b641).
+fn with_target(condition: impl Fn(&str) -> String) -> String {
+    format!(
+        "({} AND (tags.target_tag_id IS NULL OR {}))",
+        condition("tags.id"),
+        condition("tags.target_tag_id")
+    )
+}
+
+/// `DiscourseTagging.visible_tags_for_groups(group_ids:, category_ids:)`
+/// as a condition on `tags`, each list SQL for its ids.
+pub fn visible_tags_for_groups(groups: &str, categories: &str) -> String {
+    with_target(|column| {
+        format!(
+            "{} AND {}",
+            permitted_for_groups(column, groups),
+            in_categories(column, categories)
+        )
+    })
+}
+
+/// `DiscourseTagging.permitted_group_ids_query`: everyone, and the user's
+/// groups.
+fn permitted_groups_sql(guardian: &Guardian) -> String {
+    match guardian.user_id() {
+        Some(id) => format!("SELECT 0 UNION SELECT group_id FROM group_users WHERE user_id = {id}"),
+        None => "SELECT 0".to_string(),
+    }
+}
+
 /// `DiscourseTagging.visible_tags(guardian)` as a WHERE fragment over
 /// `tags`: everything for admins; otherwise not in a permissioned tag
 /// group unless one grants a permitted group (everyone, or one of the
-/// user's), and not restricted to categories outside the allowed ones.
+/// user's), and not restricted to categories outside the allowed ones; a
+/// synonym only with its target.
 pub fn visible_tags_where(
     guardian: &Guardian,
     settings: &SiteSettings,
@@ -24,32 +86,66 @@ pub fn visible_tags_where(
     if guardian.is_admin() {
         return Ok("TRUE".to_string());
     }
-    let permitted_groups = match guardian.user_id() {
-        Some(id) => format!("SELECT 0 UNION SELECT group_id FROM group_users WHERE user_id = {id}"),
-        None => "SELECT 0".to_string(),
-    };
-    let allowed = guardian.allowed_category_ids_sql(settings)?;
-    Ok(format!(
-        "(tags.id NOT IN ( \
-            SELECT tgm.tag_id FROM tag_group_memberships tgm \
-            JOIN tag_groups tg ON tg.id = tgm.tag_group_id \
-            JOIN tag_group_permissions tgp ON tgp.tag_group_id = tg.id) \
-         OR tags.id IN ( \
-            SELECT tgm.tag_id FROM tag_group_permissions tgp \
-            JOIN tag_groups tg ON tg.id = tgp.tag_group_id \
-            JOIN tag_group_memberships tgm ON tgm.tag_group_id = tg.id \
-            WHERE tgp.group_id IN ({permitted_groups}))) \
-        AND (tags.id NOT IN ( \
-            SELECT tag_id FROM category_tags \
-            UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
-            JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id) \
-         OR tags.id IN ( \
-            SELECT tag_id FROM category_tags \
-            WHERE category_id IN ({allowed}) \
-            UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
-            JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id \
-            AND ctg.category_id IN ({allowed})))"
+    Ok(visible_tags_for_groups(
+        &permitted_groups_sql(guardian),
+        &guardian.allowed_category_ids_sql(settings)?,
     ))
+}
+
+/// `DiscourseTagging.hidden_tags(guardian)` as a condition on `tags`: in
+/// permissioned tag groups none of which grants a permitted group, or a
+/// synonym that isn't visible with its target. None for admins.
+pub fn hidden_tags_where(
+    guardian: &Guardian,
+    settings: &SiteSettings,
+) -> Result<String, SettingError> {
+    if guardian.is_admin() {
+        return Ok("FALSE".to_string());
+    }
+    let groups = permitted_groups_sql(guardian);
+    Ok(format!(
+        "(NOT {} OR (tags.target_tag_id IS NOT NULL AND NOT {}))",
+        permitted_for_groups("tags.id", &groups),
+        visible_tags_for_groups(&groups, &guardian.allowed_category_ids_sql(settings)?)
+    ))
+}
+
+/// `TagUser.visible_tags_for(user, guardian)` as a condition on `tags`:
+/// those `user` sees, and for another viewer who isn't an admin those
+/// they see too.
+pub fn tag_user_visible_where(
+    user: &Guardian,
+    viewer: &Guardian,
+    settings: &SiteSettings,
+) -> Result<String, SettingError> {
+    let visible = visible_tags_where(user, settings)?;
+    if viewer.user_id() == user.user_id() || viewer.is_admin() {
+        return Ok(visible);
+    }
+    Ok(format!(
+        "({visible} AND {})",
+        visible_tags_where(viewer, settings)?
+    ))
+}
+
+/// `TagUser.notification_levels_for(user, guardian:)`: id, name, slug and
+/// level of each, in `order`.
+pub async fn notification_levels_for(
+    conn: &mut PgConnection,
+    user: &Guardian,
+    viewer: &Guardian,
+    settings: &SiteSettings,
+    order: &str,
+) -> Result<Vec<(i32, String, Option<String>, i32)>, GuardianError> {
+    let visible = tag_user_visible_where(user, viewer, settings)?;
+    Ok(sqlx::query_as(&format!(
+        "SELECT tags.id, tags.name, tags.slug, tag_users.notification_level \
+         FROM tag_users JOIN tags ON tags.id = tag_users.tag_id \
+         WHERE tag_users.user_id = $1 AND {visible} ORDER BY {order}"
+    ))
+    .bind(user.user_id())
+    .fetch_all(conn)
+    .await?)
 }
 
 /// `TagGroup.visible(guardian)` as a WHERE fragment over `tag_groups` (its
@@ -188,18 +284,7 @@ pub fn in_accessible_categories_where(
         return Ok("TRUE".to_string());
     }
     let allowed = guardian.allowed_category_ids_sql(settings)?;
-    Ok(format!(
-        "( \
-           tags.id NOT IN ( \
-             SELECT tag_id FROM category_tags \
-             UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
-             JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id) \
-           OR tags.id IN ( \
-             SELECT tag_id FROM category_tags WHERE category_id IN ({allowed}) \
-             UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
-             JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id \
-             AND ctg.category_id IN ({allowed})))"
-    ))
+    Ok(with_target(|column| in_categories(column, &allowed)))
 }
 
 const COLUMNS: &str = "id, name, slug, description, description_cooked, public_topic_count, staff_topic_count, pm_topic_count, target_tag_id";
@@ -248,34 +333,21 @@ impl Tag {
         format!("{base_path}/tag/{}/{}", self.slug_for_url(), self.id)
     }
 
-    /// `guardian.can_see_tag?`: not among hidden_tag_names, the tags in a
-    /// permissioned tag group with no permission for everyone or one of
-    /// the user's groups. Admins see every tag.
+    /// `guardian.can_see_tag?`: not among hidden_tag_names. Admins see
+    /// every tag.
     pub async fn visible_to(
         &self,
         conn: &mut PgConnection,
         guardian: &Guardian,
-    ) -> Result<bool, sqlx::Error> {
-        if guardian.is_admin() {
-            return Ok(true);
-        }
-        // permitted_group_ids_query: everyone, plus the user's groups.
-        let mut permitted: Vec<i64> = vec![0];
-        permitted.extend_from_slice(guardian.group_ids());
-        let hidden: bool = sqlx::query_scalar(
-            "SELECT EXISTS ( \
-               SELECT 1 FROM tags WHERE tags.id = $1 \
-               AND tags.id IN (SELECT tgm.tag_id FROM tag_group_memberships tgm \
-                               JOIN tag_group_permissions tgp ON tgp.tag_group_id = tgm.tag_group_id) \
-               AND tags.id NOT IN (SELECT tgm.tag_id FROM tag_group_memberships tgm \
-                                   JOIN tag_group_permissions tgp ON tgp.tag_group_id = tgm.tag_group_id \
-                                   WHERE tgp.group_id = ANY($2::int[])))",
-        )
+        settings: &SiteSettings,
+    ) -> Result<bool, GuardianError> {
+        let hidden = hidden_tags_where(guardian, settings)?;
+        Ok(sqlx::query_scalar(&format!(
+            "SELECT EXISTS (SELECT 1 FROM tags WHERE tags.id = $1 AND NOT {hidden})"
+        ))
         .bind(self.id)
-        .bind(&permitted)
         .fetch_one(conn)
-        .await?;
-        Ok(!hidden)
+        .await?)
     }
 
     /// `Tag#visible_in_accessible_categories?`
@@ -308,7 +380,7 @@ impl Tag {
         Ok(settings.get("tagging_enabled")?.truthy()
             && guardian.user_id().is_some()
             && guardian.in_setting_groups(settings, "edit_tags_allowed_groups")?
-            && self.visible_to(&mut *conn, guardian).await?
+            && self.visible_to(&mut *conn, guardian, settings).await?
             && self
                 .visible_in_accessible_categories(conn, guardian, settings)
                 .await?)
