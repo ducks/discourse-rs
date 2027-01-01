@@ -1491,7 +1491,7 @@ pub async fn recover_topic(
 /// category's and its tags' counts, the row, the topic_recovered
 /// listeners), the statistics, the user actions and the staff log. An
 /// embedded topic and the boards plugin's sync are refused.
-async fn staff_recover_topic_in(
+pub(crate) async fn staff_recover_topic_in(
     conn: &mut PgConnection,
     ctx: &Ctx<'_>,
     user_id: i32,

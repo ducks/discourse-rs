@@ -1,0 +1,408 @@
+{
+  "name": "tool_run_recover",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/review/9701/perform/approve.json",
+      "params": {
+        "version": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-31T22:43:00.826597",
+  "transaction_started_at": "2026-12-31T22:42:56.506132",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "reviewable_perform_result": {
+          "success": true,
+          "remove_reviewable_ids": [
+            9701
+          ],
+          "version": 1,
+          "reviewable_count": 0,
+          "unseen_reviewable_count": 0
+        }
+      }
+    }
+  ],
+  "changes": {
+    "reviewable_histories": {
+      "inserted": [
+        {
+          "id": 1,
+          "edited": null,
+          "status": 1,
+          "created_at": "2026-12-31T22:43:01.040432",
+          "updated_at": "2026-12-31T22:43:01.040432",
+          "created_by_id": 1,
+          "reviewable_id": 9701,
+          "reviewable_history_type": 1
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "reviewable_scores": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9701,
+            "score": 3,
+            "reason": null,
+            "status": 0,
+            "context": null,
+            "user_id": -1,
+            "created_at": "2026-10-02T10:00:00",
+            "updated_at": "2026-10-02T10:00:00",
+            "reviewed_at": null,
+            "meta_topic_id": null,
+            "reviewable_id": 9701,
+            "reviewed_by_id": null,
+            "take_action_bonus": 0,
+            "user_accuracy_bonus": 0,
+            "reviewable_score_type": 9
+          },
+          "after": {
+            "id": 9701,
+            "score": 3,
+            "reason": null,
+            "status": 1,
+            "context": null,
+            "user_id": -1,
+            "created_at": "2026-10-02T10:00:00",
+            "updated_at": "2026-10-02T10:00:00",
+            "reviewed_at": "2026-12-31T22:43:01.050236",
+            "meta_topic_id": null,
+            "reviewable_id": 9701,
+            "reviewed_by_id": 1,
+            "take_action_bonus": 0,
+            "user_accuracy_bonus": 0,
+            "reviewable_score_type": 9
+          }
+        }
+      ]
+    },
+    "reviewables": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9701,
+            "type": "ReviewableAiToolAction",
+            "score": 3,
+            "status": 0,
+            "payload": {
+              "reason": "It is over",
+              "whisper": false,
+              "agent_name": "Helper",
+              "llm_model_id": 302,
+              "chat_message_id": null,
+              "context_post_ids": null,
+              "visibility_user_id": 2
+            },
+            "version": 0,
+            "topic_id": 9701,
+            "target_id": 9801,
+            "created_at": "2026-10-02T10:00:00",
+            "updated_at": "2026-10-02T10:00:00",
+            "category_id": 4,
+            "target_type": "AiToolAction",
+            "type_source": "discourse-ai",
+            "force_review": true,
+            "latest_score": "2026-10-02T10:00:00",
+            "created_by_id": -9202,
+            "reject_reason": null,
+            "potential_spam": false,
+            "potentially_illegal": false,
+            "target_created_by_id": null,
+            "reviewable_by_group_id": null,
+            "reviewable_by_moderator": true
+          },
+          "after": {
+            "id": 9701,
+            "type": "ReviewableAiToolAction",
+            "score": 3,
+            "status": 1,
+            "payload": {
+              "reason": "It is over",
+              "whisper": false,
+              "agent_name": "Helper",
+              "llm_model_id": 302,
+              "chat_message_id": null,
+              "context_post_ids": null,
+              "visibility_user_id": 2
+            },
+            "version": 1,
+            "topic_id": 9701,
+            "target_id": 9801,
+            "created_at": "2026-10-02T10:00:00",
+            "updated_at": "2026-12-31T22:43:01.039027",
+            "category_id": 4,
+            "target_type": "AiToolAction",
+            "type_source": "discourse-ai",
+            "force_review": true,
+            "latest_score": "2026-10-02T10:00:00",
+            "created_by_id": -9202,
+            "reject_reason": null,
+            "potential_spam": false,
+            "potentially_illegal": false,
+            "target_created_by_id": null,
+            "reviewable_by_group_id": null,
+            "reviewable_by_moderator": true
+          }
+        }
+      ]
+    },
+    "topics": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": "2026-10-02T10:00:00",
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:20:16.122007",
+            "word_count": 68,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": "Parity fixture: replies and posters",
+            "has_summary": false,
+            "posts_count": 5,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": 1,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          },
+          "after": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": "2026-10-02T10:00:00",
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:20:16.122007",
+            "word_count": 49,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": "Parity fixture: replies and posters",
+            "has_summary": false,
+            "posts_count": 4,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": 1,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          }
+        }
+      ]
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "M0/EvM9+rkpXq5Trbh2/WdIE5ws=",
+            "created_at": "2026-12-31T22:42:57.372239",
+            "rotated_at": "2026-12-31T22:42:57.367588",
+            "updated_at": "2026-12-31T22:42:57.372239",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "M0/EvM9+rkpXq5Trbh2/WdIE5ws=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2026-12-31T22:43:00.857232",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "M0/EvM9+rkpXq5Trbh2/WdIE5ws=",
+            "created_at": "2026-12-31T22:42:57.372239",
+            "rotated_at": "2026-12-31T22:42:57.367588",
+            "updated_at": "2026-12-31T22:42:57.372239",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "M0/EvM9+rkpXq5Trbh2/WdIE5ws=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 66,
+          "email": null,
+          "action": 55,
+          "context": "It is over",
+          "details": "id: 35\ncreated_at: 2026-12-23 17:19:55 UTC\nuser: user0 (User0)\ntitle: Parity fixture: replies and posters\nraw: First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+          "post_id": null,
+          "subject": null,
+          "topic_id": 35,
+          "new_value": null,
+          "admin_only": false,
+          "created_at": "2026-12-31T22:43:01.031827",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2026-12-31T22:43:01.031827",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": -9202,
+          "previous_value": null,
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [
+    [
+      "sync_topic_user_bookmarked",
+      {
+        "topic_id": 35
+      }
+    ],
+    [
+      "notify_mailing_list_subscribers",
+      {
+        "post_id": 35
+      }
+    ],
+    [
+      "Jobs::DiscourseTopicVoting::VoteReclaim",
+      {
+        "topic_id": 35
+      }
+    ],
+    [
+      "notify_reviewable",
+      {
+        "reviewable_id": 9701,
+        "performing_username": "admin",
+        "updated_reviewable_ids": [
+          9701
+        ]
+      }
+    ]
+  ],
+  "next_ids": {
+    "reviewable_histories": 1,
+    "user_histories": 66
+  },
+  "settings": {
+    "discourse_ai_enabled": true,
+    "ai_bot_enabled": true,
+    "ai_bot_allowed_groups": "4|10",
+    "ai_default_llm_model": "301",
+    "ai_bot_enabled_llms": "301|302"
+  },
+  "setup": [
+    "INSERT INTO users (id, username, username_lower, name, trust_level, admin, moderator, active, approved, interactive_bot, created_at, updated_at) VALUES (-9201, 'general_bot', 'general_bot', 'General', 4, false, false, true, true, true, now(), now()), (-9202, 'Helper_bot', 'helper_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9203, 'model_bot', 'model_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9204, 'closed_bot', 'closed_bot', NULL, 4, false, false, true, true, true, now(), now()), (-9205, 'outside_bot', 'outside_bot', NULL, 1, false, false, true, true, true, now(), now())",
+    "INSERT INTO user_stats (user_id, new_since) SELECT id, now() FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_options (user_id, timezone) SELECT id, NULL FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_profiles (user_id) SELECT id FROM users WHERE id BETWEEN -9205 AND -9201",
+    "INSERT INTO user_emails (user_id, email, \"primary\", created_at, updated_at) SELECT id, username_lower || '@example.invalid', TRUE, now(), now() FROM users WHERE id BETWEEN -9205 AND -9201",
+    "UPDATE ai_agents SET enabled = FALSE",
+    "INSERT INTO llm_models (id, display_name, name, provider, tokenizer, max_prompt_tokens, url, api_key, provider_params, vision_enabled, user_id, created_at, updated_at) VALUES (301, 'Fake', 'fake', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', FALSE, NULL, now(), now()), (302, 'Another fake', 'fake-2', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', TRUE, NULL, now(), now()), (303, 'Old', 'fake-3', 'fake', 'DiscourseAi::Tokenizer::OpenAiTokenizer', 32000, 'fake', 'sk', '{}', FALSE, -9203, now(), now())",
+    "UPDATE ai_agents SET user_id = -9201, enabled = TRUE, allow_personal_messages = TRUE, allow_topic_mentions = TRUE, allowed_group_ids = '{10}', tools = '[]' WHERE id = -1",
+    "INSERT INTO ai_agents (id, name, description, system_prompt, allowed_group_ids, enabled, created_at, updated_at, tools, subagent_ids, allow_personal_messages, allow_topic_mentions, allow_chat_direct_messages, allow_chat_channel_mentions, external_bot, user_id, default_llm_id, force_default_llm) VALUES (401, 'Helper', 'Helps', 'You help.', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, FALSE, -9202, 302, TRUE), (402, 'Closed', 'For staff', 'You help.', '{3}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, FALSE, -9204, 301, FALSE), (403, 'Outside', 'Answers itself', '', '{10}', TRUE, now(), now(), '[]', '{}', TRUE, TRUE, FALSE, FALSE, TRUE, -9205, NULL, FALSE)",
+    "INSERT INTO topics (id, title, fancy_title, slug, user_id, last_post_user_id, category_id, archetype, bumped_at, created_at, updated_at, last_posted_at, highest_post_number, highest_staff_post_number, posts_count) VALUES (9701, 'Close it for me', 'Close it for me', 'close-it-for-me', 2, -9202, 4, 'regular', '2026-10-02 10:00:00', '2026-10-02 10:00:00', '2026-10-02 10:00:00', '2026-10-02 10:00:00', 2, 2, 2)",
+    "INSERT INTO posts (id, topic_id, user_id, post_number, sort_order, raw, cooked, created_at, updated_at, last_version_at) VALUES (9701, 9701, 2, 1, 1, 'Close it, please', '<p>Close it, please</p>', '2026-10-02 10:00:00', '2026-10-02 10:00:00', '2026-10-02 10:00:00'), (9702, 9701, -9202, 2, 2, '<div data-ai-tool-approval-reviewable-id=''9701''></div>', '<div data-ai-tool-approval-reviewable-id=\"9701\"></div>', '2026-10-02 10:00:00', '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "INSERT INTO ai_tool_actions (id, tool_name, tool_parameters, tool_options, ai_agent_id, bot_user_id, post_id, created_at, updated_at) VALUES (9801, 'delete_topic', '{\"topic_id\": 35, \"deleted\": false, \"reason\": \"It is over\"}', '{}', 401, -9202, 9701, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "INSERT INTO reviewables (id, type, type_source, status, created_by_id, reviewable_by_moderator, category_id, topic_id, score, potential_spam, target_id, target_type, payload, version, latest_score, force_review, potentially_illegal, created_at, updated_at) VALUES (9701, 'ReviewableAiToolAction', 'discourse-ai', 0, -9202, TRUE, 4, 9701, 3, FALSE, 9801, 'AiToolAction', '{\"agent_name\":\"Helper\",\"reason\":\"It is over\",\"llm_model_id\":302,\"chat_message_id\":null,\"context_post_ids\":null,\"visibility_user_id\":2,\"whisper\":false}', 0, '2026-10-02 10:00:00', TRUE, FALSE, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "INSERT INTO reviewable_scores (id, reviewable_id, user_id, reviewable_score_type, status, score, take_action_bonus, user_accuracy_bonus, created_at, updated_at) VALUES (9701, 9701, -1, 9, 0, 3, 0, 0, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "INSERT INTO reviewable_histories (id, reviewable_id, reviewable_history_type, status, created_by_id, created_at, updated_at) VALUES (9701, 9701, 0, 0, -9202, '2026-10-02 10:00:00', '2026-10-02 10:00:00')",
+    "UPDATE topics SET deleted_at = '2026-10-02 10:00:00', deleted_by_id = 1 WHERE id = 35",
+    "UPDATE posts SET deleted_at = '2026-10-02 10:00:00', deleted_by_id = 1 WHERE id = 35"
+  ],
+  "recorded_from": {
+    "case": "f57b4687f75cc522c9baf56d1e73a3e5a01d151e67a34e387df9e15feab6ad3b",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

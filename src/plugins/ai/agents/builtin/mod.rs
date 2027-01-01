@@ -1,6 +1,7 @@
 //! What discourse-ai's built-in tools do when the model calls them
 //! (lib/agents/tools/). Ported so far: those that read the forum, some by
-//! an MCP operation, the clock and the random picker. The others are refused
+//! an MCP operation, the clock and the random picker, and in actions.rs
+//! those that change topics and posts. The others are refused
 //! (ROADMAP 202b6), as the custom ones are (202b8).
 
 pub mod actions;

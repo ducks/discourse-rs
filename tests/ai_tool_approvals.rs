@@ -509,3 +509,119 @@ async fn an_agent_that_need_not_ask_closes_what_who_it_answers_may() {
         .unwrap();
     assert_eq!(waiting, 0);
 }
+
+/// The agent is given `class`, and its next call is of `name`.
+async fn equip(st: &AppState, model: &Model, class: &str, name: &str, arguments: Value) {
+    exec(
+        st,
+        &format!(
+            "UPDATE ai_agents SET tools = '[[\"{class}\", {{}}, false]]', updated_at = now() WHERE id = 9501"
+        ),
+    )
+    .await;
+    let call = Box::leak(format!("call:c1:{name}:{arguments}").into_boxed_str());
+    model.lock().unwrap().answers = [
+        vec![&*call],
+        vec!["That is that."],
+        vec!["A title of its own"],
+    ]
+    .into();
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_topic_the_bot_may_not_delete_is_not_said_to_be_gone() {
+    let (_db, st, model, topic) = forum(true).await;
+    exec(
+        &st,
+        &format!("UPDATE users SET trust_level = 2 WHERE id = {BOT}"),
+    )
+    .await;
+    let arguments = json!({ "topic_id": topic, "deleted": true, "reason": "Spam" });
+    equip(&st, &model, "DeleteTopic", "delete_topic", arguments).await;
+    let question = json!({ "agent_id": 9501, "query": "Delete it, please", "username": USER });
+    let (told, whole) = pieces(ask(&st, "admin", question).await).await;
+    assert!(whole, "{told:?}");
+    let id: i64 = sqlx::query_scalar("SELECT id FROM reviewables ORDER BY id DESC LIMIT 1")
+        .fetch_one(&st.pool)
+        .await
+        .unwrap();
+    let gone = async || -> bool {
+        sqlx::query_scalar("SELECT deleted_at IS NOT NULL FROM topics WHERE id = $1")
+            .bind(topic)
+            .fetch_one(&st.pool)
+            .await
+            .unwrap()
+    };
+    let (status, body) = decide(&st, "admin", id, "approve", None).await;
+    assert_eq!(status, 403, "{body}");
+    assert!(!gone().await);
+    assert_eq!(reviewable(&st, id).await.0, 0);
+    // Once the bot may, the same request goes through.
+    exec(
+        &st,
+        &format!("UPDATE users SET trust_level = 4 WHERE id = {BOT}"),
+    )
+    .await;
+    let (status, body) = decide(&st, "admin", id, "approve", None).await;
+    assert_eq!(status, 200, "{body}");
+    assert!(gone().await);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn without_asking_a_tool_does_what_who_it_answers_may() {
+    let (_db, st, model, topic) = forum(false).await;
+    exec(
+        &st,
+        &format!("UPDATE users SET moderator = true WHERE id = {BOT}"),
+    )
+    .await;
+    let post: i32 = sqlx::query_scalar("SELECT id FROM posts WHERE topic_id = $1")
+        .bind(topic)
+        .fetch_one(&st.pool)
+        .await
+        .unwrap();
+    let raw = "That is all, as the bot has put it.";
+    let of_topic = format!("FROM topics WHERE id = {topic}");
+    let of_post = format!("FROM posts WHERE id = {post}");
+    for (class, name, arguments, done) in [
+        (
+            "EditPost",
+            "edit_post",
+            json!({ "post_id": post, "raw": raw, "edit_reason": "Clearer" }),
+            format!("SELECT raw = '{raw}' {of_post}"),
+        ),
+        (
+            "LockPost",
+            "lock_post",
+            json!({ "post_id": post, "locked": true, "reason": "Heated" }),
+            format!("SELECT locked_by_id IS NOT NULL {of_post}"),
+        ),
+        (
+            "SetTopicTimer",
+            "set_topic_timer",
+            json!({ "topic_id": topic, "timer_type": "close", "duration_hours": 2, "reason": "Soon" }),
+            format!("SELECT EXISTS (SELECT 1 FROM topic_timers WHERE timerable_id = {topic})"),
+        ),
+        (
+            "UnlistTopic",
+            "unlist_topic",
+            json!({ "topic_id": topic, "unlisted": true, "reason": "Quiet" }),
+            format!("SELECT NOT visible {of_topic}"),
+        ),
+        (
+            "DeleteTopic",
+            "delete_topic",
+            json!({ "topic_id": topic, "deleted": true, "reason": "Spam" }),
+            format!("SELECT deleted_at IS NOT NULL {of_topic}"),
+        ),
+    ] {
+        for (who, may) in [(USER, false), ("user2", true)] {
+            equip(&st, &model, class, name, arguments.clone()).await;
+            let question = json!({ "agent_id": 9501, "query": "Do it, please", "username": who });
+            let (told, whole) = pieces(ask(&st, "admin", question).await).await;
+            assert!(whole, "{name}: {told:?}");
+            let is: bool = sqlx::query_scalar(&done).fetch_one(&st.pool).await.unwrap();
+            assert_eq!(is, may, "{name} for {who}");
+        }
+    }
+}

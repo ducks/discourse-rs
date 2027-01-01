@@ -295,6 +295,7 @@ async fn update(
         featured_link: scalar(&p, "featured_link")?,
         tags: None,
         tags_param: None,
+        guardian: None,
     };
     if fields.title.as_deref() == Some(current_title.as_str()) {
         fields.title = None;

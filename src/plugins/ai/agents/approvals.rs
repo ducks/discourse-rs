@@ -10,6 +10,7 @@ use sqlx::PgConnection;
 
 use super::bot::Invocation;
 use super::bot_context::BotContext;
+use super::builtin::actions;
 use super::runtime::{Agent, RuntimeTool};
 use crate::plugins::ai::completions::Cx;
 use crate::plugins::ai::t;
@@ -26,10 +27,8 @@ fn asks(tool: &RuntimeTool) -> bool {
     let RuntimeTool::Recorded(tool) = tool else {
         return false;
     };
-    matches!(
-        tool.class.strip_prefix("DiscourseAi::Agents::Tools::"),
-        Some("CloseTopic")
-    )
+    let class = tool.class.strip_prefix("DiscourseAi::Agents::Tools::");
+    class.is_some_and(|class| actions::name_of(class).is_some())
 }
 
 /// `tool_requires_approval?(tool)`. The one agent with a limit to how many
