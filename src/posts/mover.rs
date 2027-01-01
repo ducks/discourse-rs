@@ -152,7 +152,13 @@ pub async fn can_move_posts(
     if !guardian.can_perform_action_available_to_group_moderators(s, can_see)? {
         return Ok(false);
     }
-    Ok(!(topic.private_message() && !guardian.is_staff()))
+    if guardian.is_staff() {
+        return Ok(true);
+    }
+    // A category group moderator, whom the check above refuses as not
+    // ported, could do without.
+    let anywhere = guardian.can_create_post_anywhere(&mut *conn, s).await?;
+    Ok(!topic.private_message() && guardian.can_create_post(s, &topic, anywhere)?)
 }
 
 /// `Topic#move_posts(moved_by, post_ids, opts)`, `guardian` being
@@ -1817,10 +1823,28 @@ impl Mover<'_, '_> {
         };
         let count = posts.len() as i64;
         let form = if count == 1 { "one" } else { "other" };
+        // original_topic_readers_can_see_destination?: whoever reads the
+        // original topic reads this notice.
+        let named: bool = sqlx::query_scalar(
+            "SELECT NOT COALESCE(d.read_restricted, FALSE) \
+                 OR (COALESCE(o.read_restricted, FALSE) \
+                     AND (o.id = d.id OR NOT EXISTS \
+                       (SELECT 1 FROM category_groups g WHERE g.category_id = o.id \
+                          AND g.group_id NOT IN \
+                            (SELECT group_id FROM category_groups WHERE category_id = d.id)))) \
+             FROM topics dt LEFT JOIN categories d ON d.id = dt.category_id \
+             JOIN topics ot ON ot.id = $2 LEFT JOIN categories o ON o.id = ot.category_id \
+             WHERE dt.id = $1",
+        )
+        .bind(dest.id)
+        .bind(self.original_id)
+        .fetch_one(&mut *conn)
+        .await?;
+        let no_link = if named { "" } else { "_no_link" };
         let message = ctx
             .i18n
             .t_with(
-                &format!("move_posts.{kind}_moderator_post.{form}"),
+                &format!("move_posts.{kind}_moderator_post{no_link}.{form}"),
                 &[("count", &count.to_string()), ("topic_link", &link)],
             )
             .ok_or(Unsupported("move_posts moderator post text"))?;

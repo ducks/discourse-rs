@@ -443,16 +443,7 @@ async fn category_change_error(
             uncategorized
         }
     };
-    let can_move = guardian.is_staff()
-        || (revise_topic::can_create_topic_on_category(&mut *conn, s, guardian, target).await?
-            && !crate::posting::validate::posting_review_required(
-                &mut *conn,
-                guardian,
-                target,
-                crate::posting::validate::REVIEW_TOPIC,
-            )
-            .await?);
-    if !can_move {
+    if !revise_topic::can_move_topic_to_category(&mut *conn, s, guardian, target).await? {
         return Ok(CategoryCheck::Error(
             StatusCode::FORBIDDEN,
             ctx.t("category.errors.move_topic_to_category_disallowed"),

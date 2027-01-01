@@ -1,0 +1,131 @@
+{
+  "name": "revision_after_hidden_staff",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/posts/36/revisions/5.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/36/revisions/latest.json"
+    }
+  ],
+  "started_at": "2027-01-01T06:06:49.07644",
+  "transaction_started_at": "2027-01-01T06:06:47.204017",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "created_at": "2027-01-01T06:06:47.204Z",
+        "post_id": 36,
+        "previous_hidden": false,
+        "current_hidden": false,
+        "unlisted": false,
+        "unlisted_revision_count": 0,
+        "first_revision": 2,
+        "previous_revision": 4,
+        "current_revision": 5,
+        "next_revision": null,
+        "last_revision": 5,
+        "current_version": 5,
+        "version_count": 5,
+        "username": "user1",
+        "display_username": "user1",
+        "acting_user_name": "User1",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+        "edit_reason": null,
+        "body_changes": {
+          "inline": "<div class=\"inline-diff\"><p><ins>Reply </ins><ins>one </ins><ins>from </ins><ins>user1</ins><ins>,</ins><ins> </ins><ins>also </ins><ins>long </ins><ins>enough </ins><ins>to </ins><ins>pass </ins><ins>the </ins><ins>minimum </ins><ins>length </ins><ins>check</ins><ins>.</ins><del>Hidden </del><del>historical </del><del>content</del></p></div>",
+          "inline_markdown": "<div class=\"raw-diff\"><del><span>Hidden historical content of reply one</span></del><ins><span>Reply one from user1, also long enough to pass the minimum length check.</span></ins></div>",
+          "side_by_side": "<div class=\"revision-content --previous\"><p><del>Hidden </del><del>historical </del><del>content</del></p></div><div class=\"revision-content --current\"><p><ins>Reply </ins><ins>one </ins><ins>from </ins><ins>user1</ins><ins>,</ins><ins> </ins><ins>also </ins><ins>long </ins><ins>enough </ins><ins>to </ins><ins>pass </ins><ins>the </ins><ins>minimum </ins><ins>length </ins><ins>check</ins><ins>.</ins></p></div>",
+          "side_by_side_markdown": "<table class=\"markdown\"><tr><td class=\"--previous\"><del>Hidden historical content of reply one</del></td><td class=\"--current\"><ins>Reply one from user1, also long enough to pass the minimum length check.</ins></td></tr></table>"
+        },
+        "can_edit": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "created_at": "2027-01-01T06:06:47.204Z",
+        "post_id": 36,
+        "previous_hidden": false,
+        "current_hidden": false,
+        "unlisted": false,
+        "unlisted_revision_count": 0,
+        "first_revision": 2,
+        "previous_revision": 4,
+        "current_revision": 5,
+        "next_revision": null,
+        "last_revision": 5,
+        "current_version": 5,
+        "version_count": 5,
+        "username": "user1",
+        "display_username": "user1",
+        "acting_user_name": "User1",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+        "edit_reason": null,
+        "body_changes": {
+          "inline": "<div class=\"inline-diff\"><p><ins>Reply </ins><ins>one </ins><ins>from </ins><ins>user1</ins><ins>,</ins><ins> </ins><ins>also </ins><ins>long </ins><ins>enough </ins><ins>to </ins><ins>pass </ins><ins>the </ins><ins>minimum </ins><ins>length </ins><ins>check</ins><ins>.</ins><del>Hidden </del><del>historical </del><del>content</del></p></div>",
+          "inline_markdown": "<div class=\"raw-diff\"><del><span>Hidden historical content of reply one</span></del><ins><span>Reply one from user1, also long enough to pass the minimum length check.</span></ins></div>",
+          "side_by_side": "<div class=\"revision-content --previous\"><p><del>Hidden </del><del>historical </del><del>content</del></p></div><div class=\"revision-content --current\"><p><ins>Reply </ins><ins>one </ins><ins>from </ins><ins>user1</ins><ins>,</ins><ins> </ins><ins>also </ins><ins>long </ins><ins>enough </ins><ins>to </ins><ins>pass </ins><ins>the </ins><ins>minimum </ins><ins>length </ins><ins>check</ins><ins>.</ins></p></div>",
+          "side_by_side_markdown": "<table class=\"markdown\"><tr><td class=\"--previous\"><del>Hidden historical content of reply one</del></td><td class=\"--current\"><ins>Reply one from user1, also long enough to pass the minimum length check.</ins></td></tr></table>"
+        },
+        "can_edit": true
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "RjY9/PnaBHZHTJICtuRVKcyieM0=",
+            "created_at": "2027-01-01T06:06:47.918618",
+            "rotated_at": "2027-01-01T06:06:47.917442",
+            "updated_at": "2027-01-01T06:06:47.918618",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "RjY9/PnaBHZHTJICtuRVKcyieM0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T06:06:49.089024",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "RjY9/PnaBHZHTJICtuRVKcyieM0=",
+            "created_at": "2027-01-01T06:06:47.918618",
+            "rotated_at": "2027-01-01T06:06:47.917442",
+            "updated_at": "2027-01-01T06:06:47.918618",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "RjY9/PnaBHZHTJICtuRVKcyieM0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO post_revisions (id, user_id, post_id, modifications, number, created_at, updated_at, hidden) VALUES (9401, 3, 36, E'---\\nraw:\\n- An earlier text of reply one from user1\\n- Hidden historical content of reply one\\ncooked:\\n- <p>An earlier text</p>\\n- <p>Hidden historical content</p>\\n', 2, now(), now(), TRUE), (9402, 3, 36, E'---\\nwiki:\\n- false\\n- true\\n', 3, now(), now(), FALSE), (9403, 3, 36, E'---\\nwiki:\\n- true\\n- false\\n', 4, now(), now(), FALSE), (9404, 3, 36, E'---\\nraw:\\n- Hidden historical content of reply one\\n- A later text of reply one from user1\\ncooked:\\n- <p>Hidden historical content</p>\\n- <p>A later text</p>\\n', 5, now(), now(), FALSE)",
+    "UPDATE posts SET version = 5, public_version = 4 WHERE id = 36"
+  ],
+  "recorded_from": {
+    "case": "11a18a175867d90cf99089714162e4f4848abcc5c49aed5e610f87288151d2b6",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

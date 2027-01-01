@@ -10,7 +10,9 @@ use sqlx::{PgConnection, PgPool};
 
 use crate::guardian::Guardian;
 use crate::posting::Ctx;
-use crate::posting::revise_topic::{self, Applied, Deferred, Opts, TopicFields};
+use crate::posting::revise_topic::{
+    self, Applied, Deferred, Opts, TopicFields, can_move_topic_to_category,
+};
 use crate::posting::small_action::{self, SmallAction};
 use crate::posting::{TopicUserAttr, change_topic_user, notification_levels, notification_reasons};
 use crate::{AppError, Unsupported};
@@ -73,6 +75,14 @@ pub async fn to_public(
     let (category_id, read_restricted) = category.ok_or(Unsupported(
         "converting to a public topic without a category",
     ))?;
+    // The revision would skip a category the user may not move it to, and
+    // publish the message in the default one.
+    if !can_move_topic_to_category(&mut tx, s, user, category_id).await? {
+        tx.rollback().await?;
+        return Ok(Converted::Invalid(vec![
+            ctx.t("category.errors.move_topic_to_category_disallowed"),
+        ]));
+    }
     let fields = TopicFields {
         category_id: Some(category_id),
         archetype: Some("regular".into()),

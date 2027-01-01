@@ -1,0 +1,17 @@
+{
+  "user": "admin",
+  "setup": [
+    "INSERT INTO post_revisions (id, user_id, post_id, modifications, number, created_at, updated_at, hidden) VALUES (9401, 3, 36, E'---\\nraw:\\n- An earlier text of reply one from user1\\n- Hidden historical content of reply one\\ncooked:\\n- <p>An earlier text</p>\\n- <p>Hidden historical content</p>\\n', 2, now(), now(), TRUE), (9402, 3, 36, E'---\\nwiki:\\n- false\\n- true\\n', 3, now(), now(), FALSE), (9403, 3, 36, E'---\\nwiki:\\n- true\\n- false\\n', 4, now(), now(), FALSE), (9404, 3, 36, E'---\\nraw:\\n- Hidden historical content of reply one\\n- A later text of reply one from user1\\ncooked:\\n- <p>Hidden historical content</p>\\n- <p>A later text</p>\\n', 5, now(), now(), FALSE)",
+    "UPDATE posts SET version = 5, public_version = 4 WHERE id = 36"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/posts/36/revisions/5.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/36/revisions/latest.json"
+    }
+  ]
+}

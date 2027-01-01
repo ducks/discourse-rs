@@ -15,9 +15,11 @@ use serde_json::{Map, Value, json};
 
 use super::list::ListParams;
 use super::session::{bad_csrf, csrf_ok};
+use crate::guardian::Guardian;
 use crate::html::Crawler;
 use crate::params;
 use crate::plugins::ai::ai_bot::sharing;
+use crate::review::reviewables;
 use crate::session::current::{AuthGuardian, Incoming};
 use crate::site_settings::SiteSettings;
 use crate::topic_list_view::{icon, t, t_with};
@@ -103,8 +105,21 @@ fn form_pairs(map: &Map<String, Value>) -> Vec<(String, String)> {
 async fn pending_posts(
     conn: &mut sqlx::PgConnection,
     urls: &Urls<'_>,
+    guardian: &Guardian,
     user_id: i32,
 ) -> Result<Vec<Value>, AppError> {
+    // Another's: only those the viewer could review.
+    let viewable = if guardian.is_me(user_id) {
+        None
+    } else {
+        reviewables::viewable_by(&mut *conn, urls.settings, guardian).await?
+    };
+    let viewable = viewable.map_or(String::new(), |v| {
+        format!(
+            "AND r.id IN (SELECT reviewables.id FROM reviewables{} WHERE {}) ",
+            v.joins, v.clause
+        )
+    });
     type Row = (
         i64,
         Option<i32>,
@@ -118,15 +133,15 @@ async fn pending_posts(
         Option<String>,
         Option<i32>,
     );
-    let rows: Vec<Row> = sqlx::query_as(
+    let rows: Vec<Row> = sqlx::query_as(&format!(
         "SELECT r.id, r.category_id, r.created_at, r.target_created_by_id, r.payload, \
                 t.id, t.title, t.slug, u.username, u.name, u.uploaded_avatar_id \
          FROM reviewables r \
          LEFT JOIN topics t ON t.id = r.topic_id AND t.deleted_at IS NULL \
          LEFT JOIN users u ON u.id = r.target_created_by_id \
          WHERE r.type = 'ReviewableQueuedPost' AND r.status = 0 AND r.target_created_by_id = $1 \
-         ORDER BY r.created_at DESC",
-    )
+         {viewable}ORDER BY r.created_at DESC",
+    ))
     .bind(user_id)
     .fetch_all(&mut *conn)
     .await?;
@@ -231,7 +246,7 @@ pub async fn pending(
         config: &state.config,
         settings: &settings,
     };
-    let posts = pending_posts(&mut conn, &urls, user_id).await?;
+    let posts = pending_posts(&mut conn, &urls, &guardian, user_id).await?;
     Ok(Json(json!({ "pending_posts": posts })).into_response())
 }
 
@@ -664,7 +679,7 @@ pub async fn page(
         Page::Pending => {
             let host = crate::pretty_text::Host::from_state(&state);
             let mut posts = Vec::new();
-            for post in pending_posts(&mut conn, &urls, user.id).await? {
+            for post in pending_posts(&mut conn, &urls, &guardian, user.id).await? {
                 let raw = post["raw_text"].as_str().unwrap_or_default();
                 let cooked = crate::pretty_text::markdown(&host, raw, &Default::default()).await?;
                 posts.push((post, cooked));

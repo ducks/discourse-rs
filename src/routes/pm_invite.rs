@@ -293,7 +293,9 @@ pub async fn remove_allowed_user(
             .bind(topic_id)
             .fetch_one(&mut *tx)
             .await?;
-    if !guardian.can_remove_allowed_users(&topic, Some(user_id), allowed_users) {
+    let secure = guardian.secure_category_ids(&mut tx, &settings).await?;
+    let can_see = guardian.can_see_topic(&settings, &topic, true, &secure)?;
+    if !guardian.can_remove_allowed_users(&topic, Some(user_id), allowed_users, can_see) {
         return Ok(super::search::invalid_access(&state));
     }
     let host = Host::from_state(&state);
@@ -446,7 +448,9 @@ pub async fn remove_allowed_group(
     let topic = TopicCtx::load(&mut tx, &settings, &guardian, topic_id)
         .await?
         .ok_or(Unsupported("loading a message to remove a group from"))?;
-    if !guardian.can_remove_allowed_users(&topic, None, 0) {
+    let secure = guardian.secure_category_ids(&mut tx, &settings).await?;
+    let can_see = guardian.can_see_topic(&settings, &topic, true, &secure)?;
+    if !guardian.can_remove_allowed_users(&topic, None, 0, can_see) {
         return Ok(super::search::invalid_access(&state));
     }
     let host = Host::from_state(&state);

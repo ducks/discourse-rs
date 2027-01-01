@@ -14,6 +14,7 @@ use sqlx::PgConnection;
 use super::reviewables::{self, PENDING};
 use crate::guardian::Guardian;
 use crate::posting::Ctx;
+use crate::posting::revise_topic::can_move_topic_to_category;
 use crate::{AppError, Unsupported};
 
 /// `ReviewableHistory.types[:edited]`
@@ -127,6 +128,15 @@ pub async fn update(
         if !allowed {
             return Ok(Updated::Forbidden);
         }
+    }
+
+    // update_fields: nor may a topic be sent where the reviewer could not
+    // move one.
+    if let Some(value) = edit.get("category_id")
+        && let Some(id) = category_cast(value)?
+        && !can_move_topic_to_category(&mut *conn, s, guardian, id).await?
+    {
+        return Ok(Updated::Forbidden);
     }
 
     let mut payload = row.payload.clone();

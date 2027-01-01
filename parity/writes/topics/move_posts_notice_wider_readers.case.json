@@ -1,0 +1,24 @@
+{
+  "user": "admin",
+  "setup": [
+    "UPDATE categories SET read_restricted = TRUE WHERE id = 34",
+    "DELETE FROM category_groups WHERE category_id = 34",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (34, 1, 1, now(), now())",
+    "UPDATE topics SET category_id = 34 WHERE id = 41",
+    "UPDATE categories SET read_restricted = TRUE WHERE id = 4",
+    "DELETE FROM category_groups WHERE category_id = 4",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (4, 1, 1, now(), now()), (4, 2, 1, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/t/35/move-posts.json",
+      "params": {
+        "post_ids": [
+          "52"
+        ],
+        "destination_topic_id": "41"
+      }
+    }
+  ]
+}

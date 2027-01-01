@@ -1,0 +1,24 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 3",
+    "UPDATE categories SET read_restricted = TRUE WHERE id = 34",
+    "DELETE FROM category_groups WHERE category_id = 34",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (34, 1, 1, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/topics/bulk.json",
+      "params": {
+        "topic_ids": [
+          "42"
+        ],
+        "operation": {
+          "type": "convert_to_public_topic",
+          "category_id": "34"
+        }
+      }
+    }
+  ]
+}

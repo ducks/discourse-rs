@@ -1,0 +1,24 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE users SET trust_level = 2 WHERE id = 3",
+    "DELETE FROM topic_allowed_users WHERE topic_id = 42 AND user_id = 3",
+    "INSERT INTO topic_allowed_users (user_id, topic_id, created_at, updated_at) VALUES (4, 42, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/t/42/remove-allowed-user.json",
+      "params": {
+        "username": "user0"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/t/42/remove-allowed-group.json",
+      "params": {
+        "name": "staff"
+      }
+    }
+  ]
+}
