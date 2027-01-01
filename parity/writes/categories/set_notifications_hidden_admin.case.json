@@ -1,0 +1,13 @@
+{
+  "user": "admin",
+  "setup": [],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/category/3/notifications.json",
+      "params": {
+        "notification_level": "3"
+      }
+    }
+  ]
+}

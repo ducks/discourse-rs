@@ -172,6 +172,7 @@ const HASHTAGS = {
     { type: "category", ref: "coffee", emoji: "coffee", style_type: "emoji", id: 3 },
     { type: "category", ref: "discuss", icon: "comment", style_type: "icon", id: 4 },
     { type: "category", ref: "welcome", text: "hello :wave:", style_type: "square", id: 5 },
+    { type: "category", ref: "markup", text: "<img src=x onerror=window.hashtagRan=true> :wave:", style_type: "square", id: 6 },
   ],
   tags: [{ type: "tag", ref: "dev", icon: "tag", id: 1 }],
 };
@@ -215,6 +216,11 @@ test.describe("rich editor hashtags", () => {
         "#welcome",
         '<p><a class="hashtag-cooked" data-name="welcome" data-processed="true" contenteditable="false" draggable="true"><span class="hashtag-category-square hashtag-color--category-5"></span>hello <img width="20" height="20" src="/images/emoji/twitter/wave.png?v=${v}" title="wave" alt="wave" class="emoji"></a></p>',
         "#welcome",
+      ],
+      "markup in a hashtag's text is drawn as text": [
+        "#markup",
+        '<p><a class="hashtag-cooked" data-name="markup" data-processed="true" contenteditable="false" draggable="true"><span class="hashtag-category-square hashtag-color--category-6"></span>&lt;img src=x onerror=window.hashtagRan=true&gt; <img width="20" height="20" src="/images/emoji/twitter/wave.png?v=${v}" title="wave" alt="wave" class="emoji"></a></p>',
+        "#markup",
       ],
       "anchor in link matching hashtag is not converted": [
         "[Docs](https://example.com/docs/#product)",

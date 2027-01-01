@@ -33,6 +33,21 @@ function isWhiteSpaceCode(code) {
   return false;
 }
 
+// discourse/lib/utilities escapeExpression
+export function escapeExpression(string) {
+  return String(string).replace(/[&<>"'`=]/g, function (c) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#x27;",
+      "`": "&#x60;",
+      "=": "&#x3D;",
+    }[c];
+  });
+}
+
 export function isWhiteSpace(str, index) {
   return !str || isWhiteSpaceCode(str.charCodeAt(index));
 }

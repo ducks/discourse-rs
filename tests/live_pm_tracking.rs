@@ -129,3 +129,46 @@ async fn a_read_goes_to_the_reader() {
         Value::Null
     );
 }
+
+/// Someone removed from a message still tracks it, and hears nothing of
+/// its replies.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_reply_is_not_told_to_someone_removed() {
+    let db = TestDb::new().await;
+    sqlx::query("DELETE FROM topic_allowed_users WHERE topic_id = 42 AND user_id = $1")
+        .bind(USER1)
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    let s = settings(&st).await;
+    let from = st.bus.now().await.unwrap();
+    let mut tx = db.pool.begin().await.unwrap();
+    pm::publish_unread(&st.bus, &s, &mut tx, 49).await.unwrap();
+    tx.commit().await.unwrap();
+    assert!(bus_messages(&st, from, &[&channel(USER1)]).await.is_empty());
+}
+
+/// A whisper in a message: staff still in it who see whispers.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_whisper_is_told_to_staff_who_see_whispers() {
+    let db = TestDb::new().await;
+    for sql in [
+        "UPDATE users SET moderator = TRUE WHERE id = 3",
+        "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (2, 3, now(), now()), (3, 3, now(), now())",
+        "UPDATE posts SET post_type = 4 WHERE id = 49",
+    ] {
+        sqlx::query(sql).execute(&db.pool).await.unwrap();
+    }
+    let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    for (groups, heard) in [("3", 1), ("1", 0), ("", 0)] {
+        common::set_setting(&db.pool, "whispers_allowed_groups", 20, groups).await;
+        let s = settings(&st).await;
+        let from = st.bus.now().await.unwrap();
+        let mut tx = db.pool.begin().await.unwrap();
+        pm::publish_unread(&st.bus, &s, &mut tx, 49).await.unwrap();
+        tx.commit().await.unwrap();
+        let messages = bus_messages(&st, from, &[&channel(USER1)]).await;
+        assert_eq!(messages.len(), heard, "{groups:?}");
+    }
+}

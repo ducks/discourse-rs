@@ -5,6 +5,7 @@
 // buildTranscriptHeader heads one, and written back from its attributes
 // and the markdown between its tags.
 import { emojiUnescape } from "discourse/rich-editor/engine";
+import { escapeExpression } from "discourse/rich-editor/plugin-utils";
 import { iconHtml } from "discourse/rich-editor/toolbar";
 
 // toDOM has no params: the context of the editor last created, as the
@@ -18,21 +19,6 @@ function i18n(context, key) {
 function basePath() {
   var meta = document.querySelector('meta[name="discourse-base-uri"]');
   return meta ? meta.content : "";
-}
-
-// discourse/lib/utilities escapeExpression
-function escapeExpression(string) {
-  return String(string).replace(/[&<>"'`=]/g, function (c) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#x27;",
-      "`": "&#x60;",
-      "=": "&#x3D;",
-    }[c];
-  });
 }
 
 // transcript-source-types.js: how a source type is presented; unknown

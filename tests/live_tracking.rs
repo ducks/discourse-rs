@@ -488,3 +488,116 @@ async fn topic_user_change_announces_the_level_it_sets() {
             .is_empty()
     );
 }
+
+/// Who hears a reply to topic 35, seen lately by user0 (its category's
+/// group), user1 (neither), user2 (a moderator), user3 (its category's and
+/// the whisperers' groups) and the admin, all tracking or muting it.
+async fn heard(db: &TestDb, st: &AppState, level: i32, whisper: bool) -> Vec<i32> {
+    for (sql, value) in [
+        ("DELETE FROM topic_users WHERE topic_id = 35 AND $1 = $1", 0),
+        (
+            "INSERT INTO topic_users (user_id, topic_id, notification_level) \
+             SELECT id, 35, $1 FROM users WHERE id BETWEEN 1 AND 5",
+            level,
+        ),
+        (
+            "UPDATE users SET last_seen_at = now() WHERE id BETWEEN 1 AND 5 AND $1 = $1",
+            0,
+        ),
+    ] {
+        sqlx::query(sql)
+            .bind(value)
+            .execute(&db.pool)
+            .await
+            .unwrap();
+    }
+    let post_id: i32 = sqlx::query_scalar(
+        "INSERT INTO posts (topic_id, post_number, user_id, post_type, raw, cooked, created_at, updated_at, last_version_at) \
+         SELECT 35, max(post_number) + 1, NULL, $1, 'A reply', '<p>A reply</p>', now(), now(), now() \
+         FROM posts WHERE topic_id = 35 RETURNING id",
+    )
+    .bind(if whisper { 4 } else { 1 })
+    .fetch_one(&db.pool)
+    .await
+    .unwrap();
+    let s = settings(st).await;
+    let from = st.bus.now().await.unwrap();
+    let mut tx = db.pool.begin().await.unwrap();
+    let (channel, kind) = match level {
+        0 => {
+            tracking::publish_muted(&st.bus, &s, &mut tx, 35, whisper)
+                .await
+                .unwrap();
+            ("/latest", "muted")
+        }
+        _ => {
+            tracking::publish_unmuted(&st.bus, &s, &mut tx, 35, whisper)
+                .await
+                .unwrap();
+            tracking::publish_unread(&st.bus, &s, &mut tx, post_id)
+                .await
+                .unwrap();
+            ("/unread", "unread")
+        }
+    };
+    tx.commit().await.unwrap();
+    let messages = bus_messages(st, from, &["/latest", "/unread"]).await;
+    let audience = |channel: &str, kind: &str| -> Vec<i32> {
+        messages
+            .iter()
+            .filter(|m| m.channel == channel && m.data["message_type"] == kind)
+            .flat_map(|m| m.audience.clone().expect("only named users"))
+            .map(|tag| tag.strip_prefix("user:").unwrap().parse().unwrap())
+            .collect()
+    };
+    let heard = audience(channel, kind);
+    if level > 0 {
+        assert_eq!(audience("/latest", "unmuted"), heard);
+    }
+    heard
+}
+
+/// A notification level outlasts the access it was set with, and gives
+/// none (restrict_to_audience).
+#[tokio::test(flavor = "multi_thread")]
+async fn only_those_who_see_a_topic_hear_of_its_replies() {
+    let db = TestDb::new().await;
+    for sql in [
+        "INSERT INTO groups (id, name, created_at, updated_at) VALUES (9001, 'insiders', now(), now()), (9002, 'whisperers', now(), now())",
+        "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (9001, 2, now(), now()), (9001, 5, now(), now()), (9002, 5, now(), now()), (2, 4, now(), now()), (3, 4, now(), now())",
+        "UPDATE users SET moderator = TRUE WHERE id = 4",
+        "DELETE FROM category_users",
+        "DELETE FROM tag_users",
+        "DELETE FROM category_groups WHERE category_id = 4",
+    ] {
+        sqlx::query(sql).execute(&db.pool).await.unwrap();
+    }
+    let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    let set = |name, value: &'static str| common::set_setting(&db.pool, name, 20, value);
+    let exec = async |sql: &str| {
+        sqlx::query(sql).execute(&db.pool).await.unwrap();
+    };
+    for level in [0, 2] {
+        exec("UPDATE categories SET read_restricted = FALSE WHERE id = 4").await;
+        exec("DELETE FROM category_groups WHERE category_id = 4").await;
+        set("whispers_allowed_groups", "9002").await;
+        assert_eq!(heard(&db, &st, level, false).await, [1, 2, 3, 4, 5]);
+        // The moderator is outside the whisper groups.
+        assert_eq!(heard(&db, &st, level, true).await, [1, 5]);
+        set("whispers_allowed_groups", "3|9002").await;
+        assert_eq!(heard(&db, &st, level, true).await, [1, 4, 5]);
+        set("whispers_allowed_groups", "").await;
+        assert!(heard(&db, &st, level, true).await.is_empty());
+
+        // No group sees the category: its admins do.
+        exec("UPDATE categories SET read_restricted = TRUE WHERE id = 4").await;
+        assert_eq!(heard(&db, &st, level, false).await, [1]);
+        exec("INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (4, 9001, 1, now(), now())").await;
+        assert_eq!(heard(&db, &st, level, false).await, [1, 2, 5]);
+        set("whispers_allowed_groups", "3|9002").await;
+        assert_eq!(heard(&db, &st, level, true).await, [1, 5]);
+        // logged_in_users
+        exec("UPDATE category_groups SET group_id = 5 WHERE category_id = 4").await;
+        assert_eq!(heard(&db, &st, level, false).await, [1, 2, 3, 4, 5]);
+    }
+}

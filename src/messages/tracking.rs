@@ -147,7 +147,8 @@ pub async fn publish_new(
 }
 
 /// `publish_unread(post)`: a reply, to each user tracking or watching the
-/// message but its author, each with their own read state. With allowed
+/// message but its author who is still in it (and sees whispers, for
+/// one), each with their own read state. With allowed
 /// groups (or staff, for a whisper) only their members, once per
 /// membership as Rails' join gives them; a user who never read a message
 /// older than their new-topic start date is left out.
@@ -178,16 +179,35 @@ pub async fn publish_unread(
     } else {
         allowed_groups(conn, topic_id).await?
     };
-    // TopicUser.tracking(topic_id), joined to the groups' members.
-    let rows: Vec<(i32, Option<i32>, i32)> = sqlx::query_as(
+    let whisperers = if post_type == post_types::WHISPER {
+        crate::topic_tracking_state::whisperers_sql(settings, "topic_users.user_id")?
+    } else {
+        "TRUE".into()
+    };
+    let min_score = crate::reviewables::min_score_for_priority(&mut *conn, settings).await?;
+    // TopicUser.tracking(topic_id), joined to the groups' members, among
+    // all_allowed_users: moderators too on a message that has_flags? or is
+    // an official warning.
+    let rows: Vec<(i32, Option<i32>, i32)> = sqlx::query_as(&format!(
         "SELECT topic_users.user_id, topic_users.last_read_post_number, topic_users.notification_level \
          FROM topic_users \
          LEFT JOIN group_users gu ON gu.user_id = topic_users.user_id AND cardinality($2::int[]) > 0 \
          WHERE topic_users.topic_id = $1 AND COALESCE(topic_users.notification_level, 1) >= 2 \
-           AND (cardinality($2::int[]) = 0 OR gu.group_id = ANY($2::int[]))",
-    )
+           AND (cardinality($2::int[]) = 0 OR gu.group_id = ANY($2::int[])) \
+           AND topic_users.user_id IN ( \
+             SELECT user_id FROM topic_allowed_users WHERE topic_id = $1 \
+             UNION SELECT members.user_id FROM topic_allowed_groups allowed \
+               JOIN group_users members ON members.group_id = allowed.group_id \
+               WHERE allowed.topic_id = $1 \
+             UNION SELECT id FROM users WHERE moderator AND ( \
+               EXISTS (SELECT 1 FROM topics WHERE id = $1 AND subtype = 'moderator_warning') \
+               OR EXISTS (SELECT 1 FROM reviewables WHERE topic_id = $1 \
+                          AND type = 'ReviewableFlaggedPost' AND status = 0 AND score >= $3))) \
+           AND {whisperers}"
+    ))
     .bind(topic_id)
     .bind(&groups)
+    .bind(min_score)
     .fetch_all(&mut *conn)
     .await?;
     for (user_id, last_read, level) in rows {
