@@ -128,10 +128,19 @@ pub async fn undo_revoke(
         Ok(id) => id,
         Err(refused) => return Ok(refused),
     };
+    let mut tx = state.pool.begin().await?;
+    let settings =
+        SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals).await?;
+    if !crate::session::credentials::revalidated(&mut tx, &state, &settings, &headers, user_id)
+        .await?
+    {
+        return Ok(super::search::invalid_access(&state));
+    }
     sqlx::query("UPDATE user_api_keys SET revoked_at = NULL WHERE id = $1")
         .bind(key)
-        .execute(&state.pool)
+        .execute(&mut *tx)
         .await?;
+    tx.commit().await?;
     Ok(success())
 }
 

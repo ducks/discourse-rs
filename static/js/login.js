@@ -2342,6 +2342,7 @@
       token: "",
       credential: null,
       isDeveloper: !!model.is_developer,
+      revokeApps: true,
       errorMessage: null,
       loading: false,
       rejected: {},
@@ -2465,6 +2466,13 @@
         "</div></div>" +
         maskButton(true) +
         "</div></div>" +
+        (model.has_connected_apps
+          ? '<label class="checkbox-label change-password-form__revoke-apps"><input class="ember-checkbox ember-view change-password-form__revoke-apps-checkbox" type="checkbox"' +
+            (state.revokeApps ? " checked" : "") +
+            "> " +
+            escape(t("user.change_password.revoke_apps")) +
+            "</label>"
+          : "") +
         submitButton(t("user.change_password.set_password"));
       bindPassword(value);
     }
@@ -2547,6 +2555,10 @@
       if (state.loading) {
         return;
       }
+      var revokeApps = form.querySelector(".change-password-form__revoke-apps-checkbox");
+      if (revokeApps) {
+        state.revokeApps = revokeApps.checked;
+      }
       var password = form.querySelector("#new-account-password");
       var accountPassword = password ? password.value : state.password;
       if (password) {
@@ -2562,6 +2574,7 @@
         second_factor_token: state.credential || state.token,
         second_factor_method: state.method,
         timezone: timezone(),
+        revoke_connected_apps: state.revokeApps,
       })
         .then(function (r) {
           state.loading = false;

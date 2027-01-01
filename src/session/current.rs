@@ -209,7 +209,7 @@ fn user_agent(headers: &HeaderMap) -> Option<String> {
 
 /// `find_auth_token`: the unhashed token in the cookie, if it is one of
 /// ours and not past maximum_session_age.
-fn find_auth_token(keys: &Keys, raw: &str, max_age_hours: i64) -> Option<String> {
+pub(super) fn find_auth_token(keys: &Keys, raw: &str, max_age_hours: i64) -> Option<String> {
     // v0 cookies carried the unhashed token itself.
     if raw.len() == 32 && raw.bytes().all(|b| b.is_ascii_hexdigit()) {
         return Some(raw.to_string());

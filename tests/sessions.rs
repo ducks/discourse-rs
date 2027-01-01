@@ -4535,3 +4535,63 @@ async fn admin_api_keys_check_source_ip_and_expiry() {
         assert_eq!(reply.status == StatusCode::OK, ok, "{key}: {}", reply.body);
     }
 }
+
+/// A password change that commits while a key is being asked for: the key's
+/// request waits for the same lock, then finds its session revoked
+/// (`with_revalidated_credential`).
+#[tokio::test(flavor = "multi_thread")]
+async fn a_key_asked_for_during_a_password_change_is_refused() {
+    let db = TestDb::new().await;
+    let app_state = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    let mut member = Client::new(app_state.clone());
+    let reply = member.login("user1", "password").await;
+    assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+    member.fetch_csrf().await;
+
+    let mut change = db.pool.begin().await.unwrap();
+    let revoked =
+        discourse_rs::session::credentials::revoke_after_password_change(&mut change, 3, true)
+            .await
+            .unwrap();
+    assert_eq!(revoked.details(), None);
+    let asking = tokio::spawn(async move {
+        member
+            .send(Method::POST, "/calendar-subscriptions.json", &[], "")
+            .await
+    });
+    let started = std::time::Instant::now();
+    loop {
+        let waiting: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM pg_stat_activity \
+               WHERE datname = current_database() AND wait_event_type = 'Lock')",
+        )
+        .fetch_one(&db.pool)
+        .await
+        .unwrap();
+        if waiting {
+            break;
+        }
+        assert!(!asking.is_finished(), "the request waits for the change");
+        assert!(started.elapsed().as_secs() < 30, "never waited");
+        tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+    }
+    change.commit().await.unwrap();
+    let reply = asking.await.unwrap();
+    assert_eq!(reply.status, StatusCode::FORBIDDEN, "{}", reply.body);
+    let keys: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM user_api_keys WHERE user_id = 3 AND revoked_at IS NULL",
+    )
+    .fetch_one(&db.pool)
+    .await
+    .unwrap();
+    assert_eq!(keys, 0);
+
+    // A session of its own gets one.
+    let mut member = Client::new(app_state);
+    member.login("user1", "password").await;
+    member.fetch_csrf().await;
+    let reply = member
+        .send(Method::POST, "/calendar-subscriptions.json", &[], "")
+        .await;
+    assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+}
