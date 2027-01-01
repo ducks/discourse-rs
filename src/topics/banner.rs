@@ -192,7 +192,7 @@ pub async fn banner(
 
 /// `ApplicationLayoutPreloader#banner_json`: nothing for a visitor while
 /// login is required, else the first banner topic's banner unless its
-/// category is read restricted (an empty object for none). Rails caches it
+/// category is read restricted or gone (an empty object for none). Rails caches it
 /// per locale until a banner topic is saved; it is read each time here.
 pub async fn preloaded(
     conn: &mut PgConnection,
@@ -205,7 +205,7 @@ pub async fn preloaded(
     }
     // Topic.where(archetype: banner).first, by id.
     let topic: Option<(i32, bool)> = sqlx::query_as(
-        "SELECT t.id, COALESCE(c.read_restricted, false) FROM topics t \
+        "SELECT t.id, COALESCE(c.read_restricted, t.category_id IS NOT NULL) FROM topics t \
          LEFT JOIN categories c ON c.id = t.category_id \
          WHERE t.archetype = 'banner' AND t.deleted_at IS NULL ORDER BY t.id LIMIT 1",
     )

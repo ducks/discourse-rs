@@ -58,13 +58,22 @@ pub async fn invite_email(state: &AppState, args: &Value) -> Result<(), AppError
         settings: &s,
     };
     // The first topic they were invited to, by when it was created.
-    let first_topic: Option<(i32, String, Option<String>)> = sqlx::query_as(
-        "SELECT t.id, t.title, t.excerpt FROM topic_invites ti JOIN topics t ON t.id = ti.topic_id \
-         WHERE ti.invite_id = $1 AND t.deleted_at IS NULL ORDER BY t.created_at LIMIT 1",
-    )
+    let first_topic: Option<(i32, String, Option<String>)> = sqlx::query_as(&format!(
+        "SELECT topics.id, topics.title, CASE WHEN {} THEN NULL ELSE topics.excerpt END \
+         FROM topic_invites ti JOIN topics ON topics.id = ti.topic_id \
+         WHERE ti.invite_id = $1 AND topics.deleted_at IS NULL ORDER BY topics.created_at LIMIT 1",
+        crate::topics::excerpt::FIRST_POST_HIDDEN
+    ))
     .bind(invite.id)
     .fetch_optional(&mut *conn)
     .await?;
+    // Only while whoever invited them can still see it.
+    let first_topic = match first_topic {
+        Some(topic) if invited_by_sees(&mut conn, &s, invite.invited_by_id, topic.0).await? => {
+            Some(topic)
+        }
+        _ => None,
+    };
     let (username, name): (String, Option<String>) =
         sqlx::query_as("SELECT username, name FROM users WHERE id = $1")
             .bind(invite.invited_by_id)
@@ -145,6 +154,24 @@ pub async fn invite_email(state: &AppState, args: &Value) -> Result<(), AppError
     }
     tx.commit().await?;
     Ok(())
+}
+
+/// `invite.invited_by.guardian.can_see?(topic)`
+async fn invited_by_sees(
+    conn: &mut sqlx::PgConnection,
+    s: &crate::site_settings::SiteSettings,
+    invited_by_id: i32,
+    topic_id: i32,
+) -> Result<bool, AppError> {
+    let Some(user) = crate::session::current::SessionUser::load(&mut *conn, invited_by_id).await?
+    else {
+        return Ok(false);
+    };
+    let guardian = crate::guardian::Guardian::for_user(&mut *conn, &user).await?;
+    Ok(!guardian
+        .can_see_topic_ids(&mut *conn, s, &[topic_id])
+        .await?
+        .is_empty())
 }
 
 pub const INVITE_PASSWORD_INSTRUCTIONS_EMAIL: &str = "invite_password_instructions_email";

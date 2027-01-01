@@ -232,6 +232,19 @@ pub async fn apply(
         .execute(&mut *conn)
         .await?;
     }
+    if status == Status::Visible && enabled {
+        // Listed again, its first post still hidden.
+        let hidden: bool = sqlx::query_scalar(&format!(
+            "SELECT EXISTS (SELECT 1 FROM topics WHERE id = $1 AND {})",
+            super::excerpt::FIRST_POST_HIDDEN
+        ))
+        .bind(topic.id)
+        .fetch_one(&mut *conn)
+        .await?;
+        if hidden {
+            super::excerpt::clear(&mut *conn, topic.id).await?;
+        }
+    }
     if status == Status::Visible && updated {
         // update_category_topic_count_by, but not for the category's
         // definition topic.

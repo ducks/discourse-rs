@@ -38,6 +38,9 @@ pub async fn unhide(conn: &mut PgConnection, ctx: &Ctx<'_>, post_id: i32) -> Res
     .bind(post_id)
     .execute(&mut *conn)
     .await?;
+    if post_number == 1 {
+        crate::topics::excerpt::restore(&mut *conn, ctx.settings, topic_id).await?;
+    }
     let (highest, archetype, visibility_reason_id): (i32, String, Option<i32>) = sqlx::query_as(
         "SELECT highest_post_number, archetype, visibility_reason_id FROM topics WHERE id = $1",
     )

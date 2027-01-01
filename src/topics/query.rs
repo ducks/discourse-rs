@@ -55,7 +55,11 @@ pub struct TopicRow {
 pub const TOPIC_COLUMNS: &str = "topics.id, topics.title, topics.fancy_title, topics.slug, topics.posts_count, \
     topics.reply_count, topics.highest_post_number, topics.highest_staff_post_number, topics.image_upload_id, topics.created_at, \
     topics.last_posted_at, topics.bumped_at, topics.archetype, topics.pinned_at, \
-    topics.pinned_globally, topics.excerpt, topics.visible, topics.closed, topics.archived, \
+    topics.pinned_globally, \
+    CASE WHEN topics.excerpt <> '' AND EXISTS (SELECT 1 FROM posts first_posts \
+      WHERE first_posts.topic_id = topics.id AND first_posts.post_number = 1 \
+        AND first_posts.deleted_at IS NULL AND first_posts.hidden) \
+    THEN NULL ELSE topics.excerpt END AS excerpt, topics.visible, topics.closed, topics.archived, \
     topics.views, topics.like_count, topics.has_summary, topics.user_id, topics.last_post_user_id, \
     topics.featured_user1_id, topics.featured_user2_id, topics.featured_user3_id, \
     topics.featured_user4_id, topics.category_id, topics.featured_link, topics.visibility_reason_id, \
@@ -877,7 +881,7 @@ impl TopicQuery<'_> {
                 .truthy();
         if !admin_sees_all {
             clauses.push(format!(
-                "(categories.id IS NULL OR categories.id IN ({}))",
+                "(topics.category_id IS NULL OR categories.id IN ({}))",
                 self.guardian.allowed_category_ids_sql(self.settings)?
             ));
         }
@@ -1390,7 +1394,7 @@ impl TopicQuery<'_> {
             "topics.id <> ALL(ARRAY[{excluded}]::int[]) AND topics.visible \
              AND NOT topics.closed AND NOT topics.archived \
              AND topics.created_at > '{}' \
-             AND (categories.id IS NULL OR NOT categories.read_restricted \
+             AND (topics.category_id IS NULL OR NOT categories.read_restricted \
                   OR categories.id IN (WITH RECURSIVE own(id) AS ( \
                     SELECT id FROM categories WHERE id = {category} \
                     UNION SELECT c.id FROM categories c JOIN own ON c.parent_category_id = own.id) \

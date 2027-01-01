@@ -1,0 +1,25 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 3",
+    "INSERT INTO groups (id, name, visibility_level, members_visibility_level, created_at, updated_at) VALUES (9001, 'secretive', 3, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (9001, 4, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO topic_allowed_groups (group_id, topic_id) VALUES (9001, 42)",
+    "INSERT INTO groups (id, name, mentionable_level, user_count, created_at, updated_at) VALUES (9002, 'callable', 99, 2, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (9002, 4, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9002, 5, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/composer/mentions.json?names[]=user2&names[]=user3&names[]=callable&topic_id=42"
+    },
+    {
+      "method": "GET",
+      "path": "/composer/mentions.json?names[]=user2&names[]=user3&topic_id=42&allowed_names[]=secretive&allowed_names[]=user3"
+    },
+    {
+      "method": "GET",
+      "path": "/composer/mentions.json?names[]=user2&allowed_names[]=secretive"
+    }
+  ]
+}

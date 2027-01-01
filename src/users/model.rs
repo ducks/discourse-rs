@@ -2122,7 +2122,7 @@ impl Users<'_> {
                 .collect::<Vec<_>>()
                 .join(",");
             sql.push_str(&format!(
-                " AND (c.read_restricted IS NULL OR NOT c.read_restricted \
+                " AND (t.category_id IS NULL OR NOT c.read_restricted \
                  OR c.id = ANY(ARRAY[{secure}]::int[]))"
             ));
         }

@@ -777,21 +777,7 @@ async fn update_post(
     if post_number == 1 {
         // sync_first_post_caches: topic&.update_excerpt(excerpt_for_topic)
         if live_topic {
-            let excerpt = crate::excerpt::excerpt(
-                &cooked,
-                s.get("topic_excerpt_maxlength")?.to_i().max(0) as usize,
-                &crate::excerpt::Options {
-                    strip_links: true,
-                    image_mode: crate::excerpt::ImageMode::Strip,
-                    ..Default::default()
-                },
-                crate::excerpt::Plugins::from_settings(s)?,
-            );
-            sqlx::query("UPDATE topics SET excerpt = $2 WHERE id = $1")
-                .bind(topic_id)
-                .bind(excerpt)
-                .execute(&mut *conn)
-                .await?;
+            crate::topics::excerpt::sync(&mut *conn, s, topic_id, &cooked).await?;
         }
         crate::posting::revise_topic::sync_category_description(
             &mut *conn, ctx, topic_id, &cooked, true,

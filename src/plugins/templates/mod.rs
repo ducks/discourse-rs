@@ -360,7 +360,7 @@ pub async fn list(
             "TRUE".to_string()
         } else {
             format!(
-                "(categories.id IS NULL OR categories.id IN ({}))",
+                "(topics.category_id IS NULL OR categories.id IN ({}))",
                 guardian.allowed_category_ids_sql(settings)?
             )
         };

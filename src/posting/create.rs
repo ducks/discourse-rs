@@ -1459,16 +1459,7 @@ pub async fn create_with(
     }
     // update_topic_stats
     let excerpt = if new_topic {
-        Some(crate::excerpt::excerpt(
-            &cooked,
-            s.get("topic_excerpt_maxlength")?.to_i().max(0) as usize,
-            &crate::excerpt::Options {
-                strip_links: true,
-                image_mode: crate::excerpt::ImageMode::Strip,
-                ..Default::default()
-            },
-            crate::excerpt::Plugins::from_settings(s)?,
-        ))
+        Some(crate::topics::excerpt::for_topic(s, &cooked)?)
     } else {
         None
     };

@@ -662,21 +662,7 @@ pub async fn apply(
         }
     }
     // revise_topic: the excerpt and a category's description.
-    let excerpt = crate::excerpt::excerpt(
-        &post.cooked,
-        s.get("topic_excerpt_maxlength")?.to_i().max(0) as usize,
-        &crate::excerpt::Options {
-            strip_links: true,
-            image_mode: crate::excerpt::ImageMode::Strip,
-            ..Default::default()
-        },
-        crate::excerpt::Plugins::from_settings(s)?,
-    );
-    sqlx::query("UPDATE topics SET excerpt = $2 WHERE id = $1")
-        .bind(topic_id)
-        .bind(excerpt)
-        .execute(&mut *conn)
-        .await?;
+    crate::topics::excerpt::sync(&mut *conn, s, topic_id, &post.cooked).await?;
     if !sync_category_description(&mut *conn, ctx, topic_id, &post.cooked, true).await? {
         return Ok(Applied::Invalid(vec![
             ctx.t("category.errors.description_incomplete"),

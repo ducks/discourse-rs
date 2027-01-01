@@ -147,7 +147,8 @@ pub async fn similar_to(
         "similarity(topics.title, $2) + similarity(p.raw, $3)"
     };
     let sql = format!(
-        "SELECT topics.id, LEFT(p.cooked, {SIMILAR_TOPIC_MAX_BLURB_LENGTH}) AS blurb \
+        "SELECT topics.id, CASE WHEN p.hidden THEN NULL \
+                ELSE LEFT(p.cooked, {SIMILAR_TOPIC_MAX_BLURB_LENGTH}) END AS blurb \
          FROM topics JOIN posts AS p ON p.topic_id = topics.id AND p.post_number = 1 \
          WHERE topics.deleted_at IS NULL AND topics.id = ANY($1) \
            AND {similarity} > 0.2 \

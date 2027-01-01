@@ -1110,6 +1110,9 @@ async fn hide(
     .bind(reason)
     .execute(&mut *conn)
     .await?;
+    if post.post_number == 1 {
+        crate::topics::excerpt::clear(&mut *conn, post.topic_id).await?;
+    }
     let any_visible: bool = sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM posts WHERE topic_id = $1 AND NOT hidden AND post_type = $2 \
                         AND deleted_at IS NULL)",

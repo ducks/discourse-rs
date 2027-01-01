@@ -138,21 +138,7 @@ pub async fn rebake_with(
     .await?;
     // sync_first_post_caches: the topic's excerpt.
     if post.post_number == 1 {
-        let excerpt = crate::excerpt::excerpt(
-            &cooked,
-            s.get("topic_excerpt_maxlength")?.to_i().max(0) as usize,
-            &crate::excerpt::Options {
-                strip_links: true,
-                image_mode: crate::excerpt::ImageMode::Strip,
-                ..Default::default()
-            },
-            crate::excerpt::Plugins::from_settings(s)?,
-        );
-        sqlx::query("UPDATE topics SET excerpt = $2 WHERE id = $1")
-            .bind(post.topic_id)
-            .bind(excerpt)
-            .execute(&mut *tx)
-            .await?;
+        crate::topics::excerpt::sync(&mut tx, s, post.topic_id, &cooked).await?;
     }
     if opts.invalidate_broken_images {
         sqlx::query(

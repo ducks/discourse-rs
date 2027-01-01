@@ -1,0 +1,25 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 3"
+  ],
+  "run_jobs": [
+    "invite_email"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/t/42/invite.json",
+      "params": {
+        "email": "outsider@example.com"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/t/42/remove-allowed-user.json",
+      "params": {
+        "username": "user1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "name": "mention_hidden_group_moderator",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/composer/mentions.json?names[]=user2&names[]=user3&names[]=callable&topic_id=42"
+    },
+    {
+      "method": "GET",
+      "path": "/composer/mentions.json?names[]=user2&names[]=user3&topic_id=42&allowed_names[]=secretive&allowed_names[]=user3"
+    },
+    {
+      "method": "GET",
+      "path": "/composer/mentions.json?names[]=user2&allowed_names[]=secretive"
+    }
+  ],
+  "started_at": "2027-01-01T09:53:09.733424",
+  "transaction_started_at": "2027-01-01T09:53:08.756807",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "users": [
+          "user3",
+          "user2"
+        ],
+        "user_reasons": {
+          "user3": "private"
+        },
+        "groups": {
+          "callable": {
+            "user_count": 2,
+            "notified_count": 1
+          }
+        },
+        "group_reasons": {
+          "callable": "some_not_allowed"
+        },
+        "here_count": null,
+        "max_users_notified_per_group_mention": 100
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "users": [
+          "user3",
+          "user2"
+        ],
+        "user_reasons": {
+          "user3": "private"
+        },
+        "groups": {},
+        "group_reasons": {},
+        "here_count": null,
+        "max_users_notified_per_group_mention": 100
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "users": [
+          "user2"
+        ],
+        "user_reasons": {
+          "user2": "private"
+        },
+        "groups": {},
+        "group_reasons": {},
+        "here_count": null,
+        "max_users_notified_per_group_mention": 100
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "uI26R9YlxT94MyL9zFTdi7qo1Nk=",
+            "created_at": "2027-01-01T09:53:09.066701",
+            "rotated_at": "2027-01-01T09:53:09.065995",
+            "updated_at": "2027-01-01T09:53:09.066701",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "uI26R9YlxT94MyL9zFTdi7qo1Nk=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T09:53:09.742505",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "uI26R9YlxT94MyL9zFTdi7qo1Nk=",
+            "created_at": "2027-01-01T09:53:09.066701",
+            "rotated_at": "2027-01-01T09:53:09.065995",
+            "updated_at": "2027-01-01T09:53:09.066701",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "uI26R9YlxT94MyL9zFTdi7qo1Nk=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 3",
+    "INSERT INTO groups (id, name, visibility_level, members_visibility_level, created_at, updated_at) VALUES (9001, 'secretive', 3, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (9001, 4, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO topic_allowed_groups (group_id, topic_id) VALUES (9001, 42)",
+    "INSERT INTO groups (id, name, mentionable_level, user_count, created_at, updated_at) VALUES (9002, 'callable', 99, 2, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (9002, 4, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9002, 5, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+  ],
+  "recorded_from": {
+    "case": "5af47d656012ccebecbef5c8dd04ead2869abad1810e1966965ee1b0264f3f76",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}
