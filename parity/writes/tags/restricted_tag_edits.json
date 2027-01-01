@@ -1,0 +1,243 @@
+{
+  "name": "restricted_tag_edits",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/tags/unused.json"
+    },
+    {
+      "method": "GET",
+      "path": "/tag/9901/settings.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/tag/secret-plan.json",
+      "params": {
+        "tag": {
+          "name": "mine-now"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/tag/9901/settings.json",
+      "params": {
+        "tag_settings": {
+          "description": "Mine"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/tag/secret-plan/synonyms.json",
+      "params": {
+        "tags": [
+          {
+            "name": "plot"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/tag/9902/synonyms.json",
+      "params": {
+        "tags": [
+          {
+            "id": "9901"
+          }
+        ]
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/tag/secret-plan.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/tags/unused.json"
+    }
+  ],
+  "started_at": "2027-01-01T03:49:52.445758",
+  "transaction_started_at": "2027-01-01T03:49:50.462454",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "tags": [
+          "open-tag"
+        ]
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK"
+      }
+    }
+  ],
+  "changes": {
+    "tags": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 9902,
+          "name": "open-tag",
+          "slug": "open-tag",
+          "locale": null,
+          "created_at": "2027-01-01T03:49:50.462454",
+          "updated_at": "2027-01-01T03:49:50.462454",
+          "description": null,
+          "target_tag_id": null,
+          "pm_topic_count": 0,
+          "staff_topic_count": 0,
+          "description_cooked": null,
+          "public_topic_count": 0,
+          "description_cooked_version": null
+        }
+      ],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "BitxKNVo+bTAEwZIaNSY82Cxk/Q=",
+            "created_at": "2027-01-01T03:49:51.260493",
+            "rotated_at": "2027-01-01T03:49:51.257544",
+            "updated_at": "2027-01-01T03:49:51.260493",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "BitxKNVo+bTAEwZIaNSY82Cxk/Q=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T03:49:52.459125",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "BitxKNVo+bTAEwZIaNSY82Cxk/Q=",
+            "created_at": "2027-01-01T03:49:51.260493",
+            "rotated_at": "2027-01-01T03:49:51.257544",
+            "updated_at": "2027-01-01T03:49:51.260493",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "BitxKNVo+bTAEwZIaNSY82Cxk/Q=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 66,
+          "email": null,
+          "action": 23,
+          "context": null,
+          "details": "tags: [\"open-tag\"]",
+          "post_id": null,
+          "subject": null,
+          "topic_id": null,
+          "new_value": null,
+          "admin_only": true,
+          "created_at": "2027-01-01T03:49:52.594013",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2027-01-01T03:49:52.594013",
+          "category_id": null,
+          "custom_type": "deleted_unused_tags",
+          "reviewable_id": null,
+          "acting_user_id": 3,
+          "previous_value": null,
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "user_histories": 66
+  },
+  "settings": {
+    "edit_tags_allowed_groups": "10"
+  },
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 3",
+    "INSERT INTO groups (id, name, created_at, updated_at, visibility_level) VALUES (951, 'planners', now(), now(), 0)",
+    "UPDATE categories SET read_restricted = TRUE WHERE id = 4",
+    "DELETE FROM category_groups WHERE category_id = 4",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (4, 951, 1, now(), now())",
+    "INSERT INTO tags (id, name, slug, created_at, updated_at) VALUES (9901, 'secret-plan', 'secret-plan', now(), now()), (9902, 'open-tag', 'open-tag', now(), now())",
+    "INSERT INTO category_tags (category_id, tag_id, created_at, updated_at) VALUES (4, 9901, now(), now())"
+  ],
+  "recorded_from": {
+    "case": "6f5e7683c9dddc476050b19cb9147d65d663edbf15e035d82eb8ce0e9698e1a6",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}
