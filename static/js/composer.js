@@ -2788,12 +2788,17 @@
       template.innerHTML = scope.readOnlyRow;
       list.appendChild(template.content.firstElementChild);
     }
-    scope.order.forEach(function (id) {
-      var row = list.querySelector('.category-row[data-value="' + id + '"]');
-      if (row) {
-        list.appendChild(row);
-      }
-    });
+    // Each to the front, the last first: a category the order doesn't know
+    // (created since) stays after the others.
+    scope.order
+      .slice()
+      .reverse()
+      .forEach(function (id) {
+        var row = list.querySelector('.category-row[data-value="' + id + '"]');
+        if (row) {
+          list.insertBefore(row, list.querySelector(".category-row"));
+        }
+      });
   }
 
   // A topic's category that isn't among those the chooser lists (one
