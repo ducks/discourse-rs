@@ -1,0 +1,27 @@
+{
+  "user": "admin",
+  "setup": [
+    "INSERT INTO web_hooks (id, payload_url, content_type, last_delivery_status, status, secret, wildcard_web_hook, verify_certificate, active, created_at, updated_at) VALUES (9001, 'http://fixtures.localhost:8099/hook', 1, 1, 1, '', false, true, true, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO web_hook_event_types_hooks (web_hook_id, web_hook_event_type_id) VALUES (9001, 103)",
+    "UPDATE topics SET featured_link = CASE id WHEN 35 THEN 'https://blog.example.co.uk/a?b=c&d=e' WHEN 41 THEN 'http://localhost:3000/x' WHEN 38 THEN 'https://www.example.com/caf%C3%A9' ELSE featured_link END WHERE id IN (35, 38, 41)"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/t/35/status",
+      "params": {
+        "status": "closed",
+        "enabled": "true"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/t/35/status",
+      "params": {
+        "status": "pinned",
+        "enabled": "true",
+        "until": ""
+      }
+    }
+  ]
+}

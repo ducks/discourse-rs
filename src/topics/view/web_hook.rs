@@ -441,12 +441,11 @@ impl TopicView<'_> {
         out.insert("user_id".into(), json!(topic.user_id));
         if self.settings.get("topic_featured_link_enabled")?.truthy() {
             out.insert("featured_link".into(), json!(topic.featured_link));
-            if topic
-                .featured_link
-                .as_deref()
-                .is_some_and(|l| !l.is_empty())
-            {
-                return Err(Unsupported("featured_link_root_domain").into());
+            if let Some(link) = topic.featured_link.as_deref().filter(|l| !l.is_empty()) {
+                out.insert(
+                    "featured_link_root_domain".into(),
+                    json!(crate::topics::featured_link::root_domain(link)),
+                );
             }
         }
         out.insert("pinned_globally".into(), json!(topic.pinned_globally));

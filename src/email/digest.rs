@@ -657,9 +657,6 @@ pub async fn build(
         if topic.image_upload_id.is_some() {
             return Err(Unsupported("topic images in digests").into());
         }
-        if topic.featured_link.is_some() {
-            return Err(Unsupported("featured links in digests").into());
-        }
         if topic.user_id.is_none() {
             return Err(Unsupported("digest topics of deleted users").into());
         }
@@ -898,6 +895,15 @@ pub async fn build(
     let email_image_url = |name: &str| format!("{base_url}/images/emails/{name}");
     let digest_title =
         |t: &DigestTopic| html_escape(&emojis.gsub_to_unicode(&truncate(&t.title, 100)));
+    let show_featured = s.get("show_topic_featured_link_in_digest")?.truthy();
+    let featured = |t: &DigestTopic, indent: &str| match &t.featured_link {
+        Some(link) if show_featured => format!(
+            "{indent}<a class='topic-featured-link' href='{}'>{}</a>\n",
+            html_escape(link),
+            crate::topics::featured_link::digest_domain(link)
+        ),
+        _ => String::new(),
+    };
     let join = html_escape(&t("join_the_discussion", &[])?);
 
     // digest.html.erb
@@ -968,11 +974,12 @@ pub async fn build(
                 topic.id
             );
             let mut p = format!(
-                "<table class=\"digest-topic popular-topic with-dir\" style=\"width:100%\">\n  <tbody>\n    <tr>\n      <td class=\"digest-topic-category with-dir\" style=\"margin:0;padding:0 0 0 16px;vertical-align:top;\">\n        <p style=\"color:#8f8f8f;line-height:1.3;margin: 20px 0 0 0;\">\n          {}\n        </p>\n      </td>\n      <td class=\"with-dir\" style=\"margin:0;padding:0 16px 0 0;text-align:right;vertical-align:top;\">\n        <p class=\"text-right digest-created-at\" style=\"color:#8f8f8f;line-height:1.3;margin:20px 0 0 0;font-weight:400;\">\n          {}\n        </p>\n      </td>\n    </tr>\n  </tbody>\n</table>\n<table class=\"digest-topic-title-wrapper with-dir\" style=\"vertical-align:top;width:100%\">\n  <tbody>\n    <tr>\n      <td class=\"with-dir\" style=\"padding:0 8px 8px 16px;width:100%;\">\n        <h2 class=\"digest-topic-title\" style=\"font-size:18px;font-weight:400;line-height:1.3;margin:0;padding:0;word-wrap:normal\">\n          <a href=\"{}\" style=\"font-weight:400;line-height:1.3;margin:0;padding:0;text-decoration:none\">\n            <strong>{}</strong>\n          </a>\n        </h2>\n      </td>\n    </tr>\n  </tbody>\n</table>\n<table class=\"digest-topic-title-wrapper with-dir\" style=\"padding:0;position:relative;vertical-align:top;width:100%\">\n  <tbody>\n    <tr>\n      <td class=\"digest-topic-op\" style=\"color:#0a0a0a;line-height:1.3;margin:0 auto;padding:0 0 0 16px;width:50px;vertical-align:top;\">\n        <img src=\"{}\" style=\"border-radius:50%;clear:both;display:block;float:none;height:50px;width:50px;margin:0;max-width:100%;outline:0;text-align:center;text-decoration:none;\" align=\"center\" alt=\"{}\">\n      </td>\n      <td style=\"color:#0a0a0a;padding:0 16px 0 8px;vertical-align:top;\">\n",
+                "<table class=\"digest-topic popular-topic with-dir\" style=\"width:100%\">\n  <tbody>\n    <tr>\n      <td class=\"digest-topic-category with-dir\" style=\"margin:0;padding:0 0 0 16px;vertical-align:top;\">\n        <p style=\"color:#8f8f8f;line-height:1.3;margin: 20px 0 0 0;\">\n          {}\n        </p>\n      </td>\n      <td class=\"with-dir\" style=\"margin:0;padding:0 16px 0 0;text-align:right;vertical-align:top;\">\n        <p class=\"text-right digest-created-at\" style=\"color:#8f8f8f;line-height:1.3;margin:20px 0 0 0;font-weight:400;\">\n          {}\n        </p>\n      </td>\n    </tr>\n  </tbody>\n</table>\n<table class=\"digest-topic-title-wrapper with-dir\" style=\"vertical-align:top;width:100%\">\n  <tbody>\n    <tr>\n      <td class=\"with-dir\" style=\"padding:0 8px 8px 16px;width:100%;\">\n        <h2 class=\"digest-topic-title\" style=\"font-size:18px;font-weight:400;line-height:1.3;margin:0;padding:0;word-wrap:normal\">\n          <a href=\"{}\" style=\"font-weight:400;line-height:1.3;margin:0;padding:0;text-decoration:none\">\n            <strong>{}</strong>\n          </a>\n        </h2>\n{}      </td>\n    </tr>\n  </tbody>\n</table>\n<table class=\"digest-topic-title-wrapper with-dir\" style=\"padding:0;position:relative;vertical-align:top;width:100%\">\n  <tbody>\n    <tr>\n      <td class=\"digest-topic-op\" style=\"color:#0a0a0a;line-height:1.3;margin:0 auto;padding:0 0 0 16px;width:50px;vertical-align:top;\">\n        <img src=\"{}\" style=\"border-radius:50%;clear:both;display:block;float:none;height:50px;width:50px;margin:0;max-width:100%;outline:0;text-align:center;text-decoration:none;\" align=\"center\" alt=\"{}\">\n      </td>\n      <td style=\"color:#0a0a0a;padding:0 16px 0 8px;vertical-align:top;\">\n",
                 badge(topic),
                 html_escape(&short_date(topic.created_at)),
                 html_escape(&url),
                 digest_title(topic),
+                featured(topic, "          "),
                 html_escape(&small_avatar_url(
                     topic.user_id.unwrap_or_default(),
                     poster
@@ -1082,9 +1089,10 @@ pub async fn build(
                 topic.id
             );
             h.push_str(&format!(
-                "              <tr style=\"vertical-align:top;\">\n  <td class=\"digest-new-topic-title with-dir\" style=\"padding:8px;\">\n    <a href=\"{}\" style=\"font-weight:400;line-height:1.3;margin:0;padding:0;text-decoration:none;\">\n      <strong>{}</strong>\n    </a>\n    <p class=\"digest-new-topic-category\" style=\"color:#0a0a0a;line-height:1.3;margin:0 0 10px 0;padding:0;\">\n      {}\n    </p>\n  </td>\n  <td class=\"digest-new-topic-stat with-dir\" style=\"padding:8px;\">\n    <img class=\"digest-icon\" src=\"{}\" style=\"clear:both;display:inline-block;float:left;height:20px;width:20px;margin:0;max-width:100%;outline:0;text-decoration:none;\" alt=\"likes\">\n    <p style=\"color:#8f8f8f;float:left;line-height:1.3;margin:0 5px 10px 5px;padding:0;font-weight:400;\">{}</p>\n  </td>\n  <td class=\"digest-new-topic-stat digest-replies with-dir\" style=\"padding:8px;\">\n    <img class=\"digest-icon\" src=\"{}\" style=\"clear:none;display:inline-block;float:left;height:20px;width:20px;margin:0;max-width:100%;outline:0;text-decoration:none;\" alt=\"replies\">\n    <p style=\"color:#8f8f8f;float:left;line-height:1.3;margin:0 5px 10px 5px;padding:0;font-weight:400;\">{}</p>\n  </td>\n</tr>\n\n<tr class=\"digest-new-topic-spacer\"><td colspan=\"6\" height=\"10px\" style=\"border-collapse:collapse!important;line-height:10px;margin:0;mso-line-height-rule:exactly;padding:0;\">&#xA0;</td></tr>\n",
+                "              <tr style=\"vertical-align:top;\">\n  <td class=\"digest-new-topic-title with-dir\" style=\"padding:8px;\">\n    <a href=\"{}\" style=\"font-weight:400;line-height:1.3;margin:0;padding:0;text-decoration:none;\">\n      <strong>{}</strong>\n    </a>\n{}    <p class=\"digest-new-topic-category\" style=\"color:#0a0a0a;line-height:1.3;margin:0 0 10px 0;padding:0;\">\n      {}\n    </p>\n  </td>\n  <td class=\"digest-new-topic-stat with-dir\" style=\"padding:8px;\">\n    <img class=\"digest-icon\" src=\"{}\" style=\"clear:both;display:inline-block;float:left;height:20px;width:20px;margin:0;max-width:100%;outline:0;text-decoration:none;\" alt=\"likes\">\n    <p style=\"color:#8f8f8f;float:left;line-height:1.3;margin:0 5px 10px 5px;padding:0;font-weight:400;\">{}</p>\n  </td>\n  <td class=\"digest-new-topic-stat digest-replies with-dir\" style=\"padding:8px;\">\n    <img class=\"digest-icon\" src=\"{}\" style=\"clear:none;display:inline-block;float:left;height:20px;width:20px;margin:0;max-width:100%;outline:0;text-decoration:none;\" alt=\"replies\">\n    <p style=\"color:#8f8f8f;float:left;line-height:1.3;margin:0 5px 10px 5px;padding:0;font-weight:400;\">{}</p>\n  </td>\n</tr>\n\n<tr class=\"digest-new-topic-spacer\"><td colspan=\"6\" height=\"10px\" style=\"border-collapse:collapse!important;line-height:10px;margin:0;mso-line-height-rule:exactly;padding:0;\">&#xA0;</td></tr>\n",
                 html_escape(&url),
                 digest_title(topic),
+                featured(topic, "      "),
                 badge(topic),
                 html_escape(&email_image_url("heart_lightdark.png")),
                 topic.like_count,

@@ -136,6 +136,8 @@ pub struct ListSettings {
     /// The emoji settings, custom emoji and deny list `emojiUnescape` reads.
     pub emojis: std::sync::Arc<crate::emojis::Emojis>,
     pub support_mixed_text_direction: bool,
+    /// `exclude_rel_nofollow_domains`, for the featured links.
+    pub nofollow_exempt_domains: Vec<String>,
     /// discourse-assign's settings, when it is on (its tags callback).
     pub assign: Option<crate::plugins::assign::view::AssignUi>,
 }
@@ -194,6 +196,13 @@ impl ListSettings {
             prioritize_name: flag("enable_names")? && !flag("prioritize_username_in_ux")?,
             emojis: settings.emojis().clone(),
             support_mixed_text_direction: flag("support_mixed_text_direction")?,
+            nofollow_exempt_domains: settings
+                .get("exclude_rel_nofollow_domains")?
+                .to_s()
+                .split('|')
+                .filter(|d| !d.is_empty())
+                .map(str::to_string)
+                .collect(),
             assign: crate::plugins::assign::view::AssignUi::load(settings)?,
         })
     }
@@ -685,6 +694,32 @@ pub(crate) fn last_unread_url(cx: &ListContext, topic: &Value) -> String {
     }
 }
 
+/// renderTopicFeaturedLink: the topic's featured link by its root domain;
+/// empty without one (the serializers leave it out while the setting is
+/// off).
+pub(crate) fn featured_link(cx: &ListContext, topic: &Value) -> String {
+    let Some(href) = topic["featured_link"].as_str().filter(|l| !l.is_empty()) else {
+        return String::new();
+    };
+    let domain = s(&topic["featured_link_root_domain"]);
+    let rel = if cx
+        .settings
+        .nofollow_exempt_domains
+        .iter()
+        .any(|d| d == domain)
+    {
+        "ugc"
+    } else {
+        "nofollow ugc"
+    };
+    format!(
+        "<a class=\"topic-featured-link\" href=\"{}\" rel=\"{rel}\" target=\"\">{} {}</a>",
+        escape(href),
+        icon("up-right-from-square", None),
+        escape(domain)
+    )
+}
+
 /// TopicPostBadges: the unread count and the new dot, each to the first
 /// unread post; empty without either.
 pub(crate) fn topic_post_badges(cx: &ListContext, topic: &Value, url: &str) -> String {
@@ -893,6 +928,11 @@ fn row_for(
         String::new()
     };
 
+    let featured = match featured_link(cx, topic) {
+        link if link.is_empty() => link,
+        link => format!("&nbsp;{link}"),
+    };
+
     // TopicPostBadges, for a member.
     let mut badges = String::new();
     if cx.member_trust_level.is_some() {
@@ -967,7 +1007,7 @@ fn row_for(
         _ => String::new(),
     };
     let topic_cell = format!(
-        "<td class=\"main-link topic-list-data\" colspan=\"1\"><span aria-level=\"2\" class=\"link-top-line\" role=\"heading\"><span class=\"topic-statuses\">{statuses}</span><a class=\"title raw-link raw-topic-link\" data-topic-id=\"{id}\" href=\"{last_unread_url}\">{title_html}{read_suffix}</a>{badges}</span><div class=\"link-bottom-line\">{badge}{tags}{participant_groups}</div>{excerpt_html}</td>"
+        "<td class=\"main-link topic-list-data\" colspan=\"1\"><span aria-level=\"2\" class=\"link-top-line\" role=\"heading\"><span class=\"topic-statuses\">{statuses}</span><a class=\"title raw-link raw-topic-link\" data-topic-id=\"{id}\" href=\"{last_unread_url}\">{title_html}{read_suffix}</a>{featured}{badges}</span><div class=\"link-bottom-line\">{badge}{tags}{participant_groups}</div>{excerpt_html}</td>"
     );
 
     // PostersCell: each poster's avatar, linked.
@@ -1045,7 +1085,7 @@ fn row_for(
                 id,
                 statuses: &statuses,
                 title: &format!(
-                    "<a class=\"title raw-link raw-topic-link\" data-topic-id=\"{id}\" href=\"{last_unread_url}\">{title_html}{read_suffix}</a>"
+                    "<a class=\"title raw-link raw-topic-link\" data-topic-id=\"{id}\" href=\"{last_unread_url}\">{title_html}{read_suffix}</a>{featured}"
                 ),
                 excerpt: &excerpt_html,
                 last_unread_url: &last_unread_url,
@@ -1484,6 +1524,7 @@ mod tests {
             prioritize_name: false,
             emojis: std::sync::Arc::new(emojis(inline)),
             support_mixed_text_direction: false,
+            nofollow_exempt_domains: Vec::new(),
             assign: None,
         }
     }
