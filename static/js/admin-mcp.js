@@ -546,7 +546,7 @@
     };
     if (blocked) {
       Discourse.dialog.confirm({
-        message: t("admin.config.mcp.confirm_block_client", { name: name }),
+        message: t("admin.config.mcp.confirm_block_client", { name: ui().escapeHtml(name) }),
         didConfirm: function () {
           update().catch(ui().failed);
         },
@@ -611,7 +611,7 @@
     var id = rowIds[Array.prototype.indexOf.call(tbody().children, row)];
     Discourse.dialog.confirm({
       message: t("admin.config.mcp.confirm_revoke_authorization", {
-        name: row.querySelector(".d-table__overview-name").textContent,
+        name: ui().escapeHtml(row.querySelector(".d-table__overview-name").textContent),
       }),
       didConfirm: function () {
         ui()

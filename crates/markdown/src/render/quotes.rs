@@ -199,7 +199,7 @@ pub fn allow(list: &mut AllowList) {
             && (value == "quote no-group"
                 || value
                     .strip_prefix("quote group-")
-                    .is_some_and(|group| !group.is_empty()))
+                    .is_some_and(super::one_class))
     });
 }
 

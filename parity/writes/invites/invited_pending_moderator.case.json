@@ -1,0 +1,17 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 3",
+    "INSERT INTO invites (id, invite_key, email, invited_by_id, created_at, updated_at, emailed_status, max_redemptions_allowed, redemption_count, expires_at, email_token) VALUES (900, 'Fixture900', NULL, 1, now() - interval '3 days', now() - interval '3 days', 0, 5, 0, now() + interval '30 days', NULL), (901, 'Fixture901', NULL, 3, now() - interval '2 days', now() - interval '2 days', 0, 5, 0, now() + interval '30 days', NULL)"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/u/admin/invited/pending.json"
+    },
+    {
+      "method": "GET",
+      "path": "/u/user1/invited/pending.json"
+    }
+  ]
+}

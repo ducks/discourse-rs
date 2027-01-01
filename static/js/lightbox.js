@@ -208,7 +208,7 @@
             );
           }
           if (details && details.textContent) {
-            parts.push("<div class='pswp__caption-details'>" + details.textContent + "</div>");
+            parts.push("<div class='pswp__caption-details'>" + escapeExpression(details.textContent) + "</div>");
           }
           caption.innerHTML = parts.join("");
         });

@@ -1076,9 +1076,12 @@ pub async fn serialize(
     let has_email = invite.email().is_some();
     let mut out = Map::new();
     out.insert("id".into(), json!(invite.id));
-    if details {
+    // can_see_invite_key?: a key is as good as what its invite grants.
+    if guardian.is_admin() || guardian.is_me(invite.invited_by_id) {
         out.insert("invite_key".into(), json!(invite.invite_key));
         out.insert("link".into(), json!(invite.link(base_url, false)));
+    }
+    if details {
         out.insert("description".into(), json!(invite.description));
     }
     if opts.show_emails && details && !invite.redeemed(&mut *conn).await? {

@@ -478,7 +478,13 @@ async fn an_unknown_host_is_not_found_but_the_status_check_answers() {
 /// are dropped (ConnectionManagement#host).
 #[tokio::test]
 async fn an_asset_host_request_names_its_site_in_ws() {
-    let (a, b) = two_sites(|| config(RailsEnv::Test, &[])).await;
+    let (a, b) = two_sites(|| {
+        config(
+            RailsEnv::Test,
+            &[("cdn_origin_hostname", "cdn.example.com")],
+        )
+    })
+    .await;
     set_title(&b, "Forum B").await;
     let mut on_b = Client::new(&b, "127.0.0.1");
     on_b.login("user1").await;
@@ -486,21 +492,31 @@ async fn an_asset_host_request_names_its_site_in_ws() {
         on_b.get("/session/current.json").await.status,
         StatusCode::OK
     );
-    // The default site's host names are the asset hosts without a CDN.
+    let cdn = [("host", "cdn.example.com")];
     let reply = Client::new(&a, "127.0.0.1")
-        .get("/site/basic-info.json?__ws=b.example")
+        .send(
+            Method::GET,
+            "/site/basic-info.json?__ws=b.example",
+            &cdn,
+            "",
+        )
         .await;
     assert_eq!(json(&reply)["title"], "Forum B");
     let reply = on_b
         .send(
             Method::GET,
             "/session/current.json?__ws=b.example",
-            &[("host", a.host)],
+            &cdn,
             "",
         )
         .await;
     assert_eq!(reply.status, StatusCode::NOT_FOUND, "cookies dropped");
-    // `__ws` is only honoured on an asset host.
+    // `__ws` is only honoured on an asset host, which a site's own never
+    // is: the other site's pages would run on its origin.
+    let reply = Client::new(&a, "127.0.0.1")
+        .get("/site/basic-info.json?__ws=b.example")
+        .await;
+    assert_ne!(json(&reply)["title"], "Forum B");
     let reply = Client::new(&b, "127.0.0.1")
         .get("/site/basic-info.json?__ws=test.localhost")
         .await;

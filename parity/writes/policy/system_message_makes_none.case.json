@@ -1,0 +1,19 @@
+{
+  "user": "admin",
+  "setup": [
+    "UPDATE topics SET subtype = 'system_message' WHERE id = 42",
+    "UPDATE posts SET user_id = -1, last_editor_id = -1, raw = E'[policy group=trust_level_0]\\nYou wrote this.\\n[/policy]' WHERE id = 48"
+  ],
+  "settings": {
+    "policy_enabled": true
+  },
+  "run_jobs": [
+    "process_post"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/48/rebake.json"
+    }
+  ]
+}

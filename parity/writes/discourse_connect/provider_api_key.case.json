@@ -1,0 +1,29 @@
+{
+  "user": null,
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9601, 3, 1, now(), now(), NULL, 'global', encode(sha256(convert_to('global-9601', 'UTF8')), 'hex'), 'glob', 0, NULL, false)"
+  ],
+  "settings": {
+    "enable_discourse_connect_provider": true,
+    "discourse_connect_provider_secrets": "provider.example.com|prov-secret"
+  },
+  "keep_headers": [
+    "Location"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/session/sso_provider",
+      "headers": {
+        "Api-Key": "global-9601"
+      },
+      "discourse_connect": {
+        "secret": "prov-secret",
+        "fields": {
+          "nonce": "provider-nonce-1",
+          "return_sso_url": "https://provider.example.com/sso_return"
+        }
+      }
+    }
+  ]
+}

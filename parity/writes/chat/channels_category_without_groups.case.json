@@ -1,0 +1,17 @@
+{
+  "user": "user2",
+  "setup": [
+    "UPDATE categories SET read_restricted = TRUE WHERE id = 3",
+    "DELETE FROM category_groups WHERE category_id = 3"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/chat/api/channels.json"
+    },
+    {
+      "method": "GET",
+      "path": "/chat/api/me/channels.json"
+    }
+  ]
+}

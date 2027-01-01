@@ -151,6 +151,9 @@ async fn run(
     let Some(post_policy) = PostPolicy::for_post(&mut tx, post_id).await? else {
         return Ok(json_error(&t("discourse_policy.errors.no_policy")));
     };
+    if policy::lifecycle::system_message(&mut tx, post_id).await? {
+        return Ok(json_error(&t("discourse_policy.errors.no_policy")));
+    }
     let group_ids = post_policy.group_ids(&mut tx).await?;
     if group_ids.is_empty() {
         return Ok(json_error(&t("discourse_policy.errors.group_not_found")));

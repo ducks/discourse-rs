@@ -1,0 +1,18 @@
+{
+  "user": "user2",
+  "setup": [
+    "UPDATE categories SET read_restricted = TRUE WHERE id = 34",
+    "DELETE FROM category_groups WHERE category_id = 34"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "title": "A topic where nobody may post now",
+        "raw": "This is long enough to be a topic of its own.",
+        "category": "34"
+      }
+    }
+  ]
+}

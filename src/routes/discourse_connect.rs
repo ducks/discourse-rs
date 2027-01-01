@@ -1046,6 +1046,14 @@ pub async fn sso_provider(
     let settings =
         SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
     drop(conn);
+    // is_api? || is_user_api?: a key, whatever its scopes, is not a login
+    // to vouch for.
+    if settings.get("enable_discourse_connect_provider")?.truthy()
+        && (headers.contains_key(crate::session::api_key::HEADER_API_KEY)
+            || headers.contains_key(crate::session::user_api_key::HEADER_USER_API_KEY))
+    {
+        return Ok(super::search::invalid_access(&state));
+    }
     provider(
         &state,
         &settings,

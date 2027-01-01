@@ -1,0 +1,34 @@
+{
+  "user": null,
+  "setup": [
+    "UPDATE post_search_data SET search_data = to_tsvector('simple', 'tanganyika') WHERE post_id = 52",
+    "UPDATE post_search_data SET search_data = to_tsvector('simple', 'zanzibar') WHERE post_id = 36",
+    "UPDATE post_search_data SET search_data = to_tsvector('simple', 'kilimanjaro') WHERE post_id = 37",
+    "UPDATE post_search_data SET search_data = to_tsvector('simple', 'serengeti') WHERE post_id = 38",
+    "UPDATE posts SET hidden = TRUE, hidden_at = now(), hidden_reason_id = 1 WHERE id = 36",
+    "UPDATE posts SET post_type = 4 WHERE id = 37",
+    "UPDATE posts SET deleted_at = now(), deleted_by_id = 1 WHERE id = 38"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/latest.json?search=tanganyika"
+    },
+    {
+      "method": "GET",
+      "path": "/latest.json?search=zanzibar"
+    },
+    {
+      "method": "GET",
+      "path": "/latest.json?search=kilimanjaro"
+    },
+    {
+      "method": "GET",
+      "path": "/latest.json?search=serengeti"
+    },
+    {
+      "method": "GET",
+      "path": "/latest.json?search=ta&per_page=2"
+    }
+  ]
+}

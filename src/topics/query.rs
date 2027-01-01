@@ -952,7 +952,10 @@ impl TopicQuery<'_> {
                 format!("topics.id IN ({})", join_ids(ids))
             });
         }
-        if let Some(term) = &o.search {
+        let min_length = self.settings.get("min_search_term_length")?.to_i();
+        if let Some(term) = &o.search
+            && term.chars().count() as i64 >= min_length
+        {
             let config = crate::search::ts_config(&self.settings.get("default_locale")?.to_s());
             let ts_query = format!(
                 "REGEXP_REPLACE(TO_TSQUERY('{config}', {})::text, '<->|<\\d+>', '&', 'g')::tsquery",
@@ -960,7 +963,14 @@ impl TopicQuery<'_> {
             );
             clauses.push(format!(
                 "topics.id IN (SELECT pp.topic_id FROM post_search_data pd \
-                 JOIN posts pp ON pp.id = pd.post_id WHERE pd.search_data @@ {ts_query})"
+                 JOIN posts pp ON pp.id = pd.post_id WHERE pd.search_data @@ {ts_query} \
+                 AND NOT pp.hidden AND pp.deleted_at IS NULL AND pp.post_type IN ({}))",
+                self.guardian
+                    .visible_post_types(self.settings)?
+                    .iter()
+                    .map(i32::to_string)
+                    .collect::<Vec<_>>()
+                    .join(", ")
             ));
         }
         match (o.state.as_deref(), uid) {
