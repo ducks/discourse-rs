@@ -378,7 +378,7 @@ pub async fn bus_messages(
         channels: vec!["/test-marker".into()],
         tags: vec![],
     };
-    let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(30);
+    let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(120);
     while st.bus.backlog(from, &marker, 1).await.unwrap().is_empty() {
         if tokio::time::Instant::now() >= deadline {
             // Name the open transactions holding the horizon: on another
@@ -413,14 +413,16 @@ pub async fn bus_messages(
 
 /// Reads an event stream until an event called `name` arrives; its data
 /// lines joined. What comes before it is dropped; what follows it stays in
-/// `buffer` for the next call.
+/// `buffer` for the next call. The wait is long because pg-bus
+/// holds a message until every older write transaction in the cluster
+/// ends, other tests' too.
 pub async fn next_sse_event(
     body: &mut axum::body::Body,
     buffer: &mut String,
     name: &str,
 ) -> String {
     use http_body_util::BodyExt;
-    let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(30);
+    let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(120);
     let marker = format!("event: {name}\n");
     loop {
         if let Some(start) = buffer.find(&marker)
@@ -436,7 +438,7 @@ pub async fn next_sse_event(
         }
         let frame = tokio::time::timeout_at(deadline, body.frame())
             .await
-            .unwrap_or_else(|_| panic!("a {name} event within 30 s"))
+            .unwrap_or_else(|_| panic!("a {name} event within 120 s"))
             .expect("the stream stays open")
             .unwrap();
         if let Ok(data) = frame.into_data() {
@@ -471,9 +473,9 @@ pub async fn heard(
         tags,
     };
     let mut out = Vec::new();
-    // Up to 30 seconds: pg-bus holds a message until every older write
+    // Up to 120 seconds: pg-bus holds a message until every older write
     // transaction in the cluster ends, and parallel tests hold long ones.
-    for _ in 0..300 {
+    for _ in 0..1200 {
         out = st
             .bus
             .backlog(from, &filter, 10)
