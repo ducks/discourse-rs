@@ -1,0 +1,76 @@
+{
+  "name": "no_seconds",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/t/35/slow_mode",
+      "params": {
+        "notice": "Hm"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T01:11:09.849117",
+  "transaction_started_at": "2027-01-01T01:11:09.024166",
+  "responses": [
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "Seconds can't be blank",
+          "Seconds is not a number"
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "fn121osRp7mVgYPpBBdWW8RsN7I=",
+            "created_at": "2027-01-01T01:11:09.370056",
+            "rotated_at": "2027-01-01T01:11:09.369533",
+            "updated_at": "2027-01-01T01:11:09.370056",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "fn121osRp7mVgYPpBBdWW8RsN7I=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T01:11:09.85689",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "fn121osRp7mVgYPpBBdWW8RsN7I=",
+            "created_at": "2027-01-01T01:11:09.370056",
+            "rotated_at": "2027-01-01T01:11:09.369533",
+            "updated_at": "2027-01-01T01:11:09.370056",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "fn121osRp7mVgYPpBBdWW8RsN7I=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [],
+  "recorded_from": {
+    "case": "3b08353e44c7e9c98f018ccb151a0ea8fb1078455a010c3b39fdbdeb49f1e8fa",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

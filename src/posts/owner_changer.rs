@@ -300,6 +300,13 @@ async fn save_topic(
         .bind(topic.category_id)
         .execute(&mut *conn)
         .await?;
+        sqlx::query(
+            "DELETE FROM topic_slow_modes m USING topics t \
+             WHERE m.topic_id = $1 AND t.id = $1 AND t.slow_mode_seconds <= 0",
+        )
+        .bind(topic.id)
+        .execute(&mut *conn)
+        .await?;
         // and inherit_auto_close_from_category
         crate::topic_timer::inherit_auto_close_from_category(
             &mut *conn,

@@ -8,6 +8,7 @@ pub mod list;
 pub mod list_view;
 pub mod query;
 pub mod similar;
+pub mod slow_mode;
 pub mod status;
 pub mod timer;
 pub mod timestamp;

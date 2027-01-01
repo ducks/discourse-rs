@@ -1,0 +1,17 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE topics SET slow_mode_seconds = 10800 WHERE id = 35",
+    "UPDATE posts SET created_at = now() - interval '5 hours', last_version_at = now() - interval '5 hours' WHERE topic_id = 35 AND user_id = 3"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "raw": "A reply while the topic is in slow mode.",
+        "topic_id": "35"
+      }
+    }
+  ]
+}

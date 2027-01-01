@@ -53,6 +53,8 @@ pub struct TopicCtx {
     pub pm_flagged: bool,
     /// `topic_allowed_users.count + topic_allowed_groups.count`
     pub recipients: i64,
+    /// In slow mode, the groups that may reply (none for everyone).
+    pub slow_mode_groups: Option<Vec<i32>>,
 }
 
 /// What the post predicates read about a post.
@@ -137,7 +139,9 @@ impl TopicCtx {
                     EXISTS (SELECT 1 FROM reviewables r WHERE r.topic_id = t.id AND r.type = 'ReviewableFlaggedPost' \
                             AND r.status = 0 AND r.score >= $9) AS pm_flagged, \
                     ((SELECT count(*) FROM topic_allowed_users tau WHERE tau.topic_id = t.id) \
-                     + (SELECT count(*) FROM topic_allowed_groups tag WHERE tag.topic_id = t.id)) AS recipients \
+                     + (SELECT count(*) FROM topic_allowed_groups tag WHERE tag.topic_id = t.id)) AS recipients, \
+                    (SELECT sm.allowed_group_ids FROM topic_slow_modes sm \
+                     WHERE sm.topic_id = t.id AND t.slow_mode_seconds > 0) AS slow_mode_groups \
              FROM topics t LEFT JOIN categories c ON c.id = t.category_id \
              LEFT JOIN posts fp ON fp.topic_id = t.id AND fp.post_number = 1 AND fp.deleted_at IS NULL \
              WHERE t.id = $1",
@@ -319,6 +323,50 @@ impl Guardian {
         topic: &TopicCtx,
         can_post_anywhere: bool,
     ) -> Result<bool, GuardianError> {
+        self.can_create_post_with(settings, topic, can_post_anywhere, false)
+    }
+
+    /// `can_reply_in_slow_mode?`
+    pub fn can_reply_in_slow_mode(
+        &self,
+        settings: &SiteSettings,
+        topic: &TopicCtx,
+    ) -> Result<bool, GuardianError> {
+        let groups: Vec<i64> = match &topic.slow_mode_groups {
+            Some(ids) if !ids.is_empty() => ids.iter().map(|id| i64::from(*id)).collect(),
+            _ => return Ok(true),
+        };
+        let Some(user) = self.user() else {
+            return Ok(false);
+        };
+        Ok(self.is_staff() || user.id <= 0 || self.in_any_groups(settings, &groups)?)
+    }
+
+    /// `slow_mode_prevents_reply?`, of a topic the guardian sees: only its
+    /// groups keep them from replying.
+    pub fn slow_mode_prevents_reply(
+        &self,
+        settings: &SiteSettings,
+        topic: &TopicCtx,
+        can_see: bool,
+        can_post_anywhere: bool,
+    ) -> Result<bool, GuardianError> {
+        if topic.trashed() || !can_see || self.can_reply_in_slow_mode(settings, topic)? {
+            return Ok(false);
+        }
+        let trusted = (self.is_authenticated() && self.has_trust_level(4)) || self.is_moderator();
+        Ok((!(topic.closed || topic.archived) || trusted)
+            && self.can_create_post_with(settings, topic, can_post_anywhere, true)?)
+    }
+
+    fn can_create_post_with(
+        &self,
+        settings: &SiteSettings,
+        topic: &TopicCtx,
+        can_post_anywhere: bool,
+        ignore_slow_mode: bool,
+    ) -> Result<bool, GuardianError> {
+        let slow_mode_allows = ignore_slow_mode || self.can_reply_in_slow_mode(settings, topic)?;
         // discourse-narrative-bot allows replies to the system messages
         // discobot starts.
         if crate::plugins::narrative_bot::can_reply_to_system_message(
@@ -342,12 +390,12 @@ impl Guardian {
             {
                 return Ok(false);
             }
-            return Ok(true);
+            return Ok(slow_mode_allows);
         }
         if !can_post_anywhere {
             return Ok(false);
         }
-        Ok(topic.post_create_allowed)
+        Ok(slow_mode_allows && topic.post_create_allowed)
     }
 
     /// `can_create_post_on_topic?`

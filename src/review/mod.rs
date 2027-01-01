@@ -86,6 +86,8 @@ pub enum Outcome {
     InvalidParameters(&'static str),
     /// A failed result: render_json_error with its errors (422).
     Errors(Vec<String>),
+    /// `ActiveRecord::RecordInvalid` out of the action (422).
+    RecordInvalid(Vec<String>),
 }
 
 /// The type's `additional_args` from the request (ReviewableUser's and

@@ -1,0 +1,20 @@
+{
+  "user": "admin",
+  "setup": [
+    "INSERT INTO groups (id, name, created_at, updated_at, visibility_level) VALUES (951, 'calm_ones', now(), now(), 0), (952, 'hidden_ones', now(), now(), 4)"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/t/35/slow_mode",
+      "params": {
+        "seconds": "600",
+        "allowed_group_ids": [
+          "951",
+          "10"
+        ],
+        "notice": "Keep it **civil**.<script>alert(1)</script>"
+      }
+    }
+  ]
+}

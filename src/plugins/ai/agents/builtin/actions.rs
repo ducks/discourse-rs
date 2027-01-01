@@ -9,17 +9,20 @@ use super::Builtin;
 use crate::categories::writes::VISIBILITY_REASON_UNKNOWN;
 use crate::db::Db;
 use crate::guardian::Guardian;
+use crate::params::scalar;
 use crate::plugins::ai::agents::bot::{Found, Invocation, Tools};
 use crate::plugins::ai::agents::bot_context::BotContext;
 use crate::plugins::ai::agents::runtime::RuntimeTool;
 use crate::plugins::ai::completions::Cx;
 use crate::plugins::ai::t;
 use crate::post_destroyer;
+use crate::post_mover::{self, MoveArgs, Moved};
 use crate::posting::Ctx;
 use crate::posting::revise::{Changes, Outcome, revise_with};
-use crate::posting::revise_topic::TopicFields;
+use crate::posting::revise_topic::{TopicFields, can_create_topic_on_category};
 use crate::session::current::SessionUser;
 use crate::topic_guardian::{PostCtx, TopicCtx};
+use crate::topic_slow_mode;
 use crate::topic_status::{self, Status, StatusOpts};
 use crate::topic_timer::{SetOptions, SetOutcome, When, set_or_create_timer, types};
 use crate::{AppError, AppState, Unsupported};
@@ -37,8 +40,18 @@ fn truthy(parameters: &Map<String, Value>, name: &str) -> bool {
     )
 }
 
-/// Runs the tool called `name`; None when no ported one is, or Rails raises
-/// InvalidAccess rather than say why not.
+/// How a tool ended.
+pub enum Ran {
+    /// With what it returns: its success, or an error.
+    Answered(Value),
+    /// `Discourse::InvalidAccess`, raised rather than returned; or no such
+    /// tool.
+    Forbidden,
+    /// `ActiveRecord::RecordInvalid`, raised likewise.
+    Invalid(Vec<String>),
+}
+
+/// Runs the tool called `name`.
 pub async fn run(
     conn: &mut PgConnection,
     ctx: &Ctx<'_>,
@@ -46,7 +59,7 @@ pub async fn run(
     acting_user_id: i32,
     name: &str,
     parameters: &Map<String, Value>,
-) -> Result<Option<Value>, AppError> {
+) -> Result<Ran, AppError> {
     let call = Call {
         ctx,
         guardian,
@@ -54,7 +67,7 @@ pub async fn run(
         name,
         parameters,
     };
-    Ok(Some(match name {
+    Ok(Ran::Answered(match name {
         "close_topic" => close_topic(conn, ctx, guardian, acting_user_id, parameters).await?,
         "unlist_topic" => call.unlist_topic(conn).await?,
         "change_topic_category" => call.change_topic_category(conn).await?,
@@ -66,7 +79,9 @@ pub async fn run(
         "lock_post" => return call.lock_post(conn).await,
         "delete_topic" => call.delete_topic(conn).await?,
         "set_topic_timer" => call.set_topic_timer(conn).await?,
-        _ => return Ok(None),
+        "set_slow_mode" => call.set_slow_mode(conn).await?,
+        "move_posts" => return call.move_posts(conn).await,
+        _ => return Ok(Ran::Forbidden),
     }))
 }
 
@@ -181,17 +196,25 @@ impl Tools for Acting<'_> {
                 &call.parameters,
             )
             .await?;
+            let result = match result {
+                Ran::Answered(result) => result,
+                Ran::Forbidden => {
+                    let key = format!("discourse_ai.ai_bot.{name}.errors.not_allowed");
+                    error(&t(cx.i18n, &key, &[]))
+                }
+                Ran::Invalid(errors) => error(&errors.join(", ")),
+            };
             // Refused halfway, it leaves nothing behind.
-            if result.as_ref().is_some_and(|r| r["status"] == "success") {
+            if result["status"] == "success" {
                 tx.commit().await?;
             } else {
                 tx.rollback().await?;
             }
             let filled = |name: &str| match call.parameters.get(name) {
                 Some(Value::String(s)) => s.clone(),
-                Some(Value::Array(tags)) => {
-                    let tags: Vec<&str> = tags.iter().filter_map(Value::as_str).collect();
-                    tags.join(", ")
+                Some(Value::Array(items)) => {
+                    let items: Vec<String> = items.iter().filter_map(scalar).collect();
+                    items.join(", ")
                 }
                 None | Some(Value::Null) => String::new(),
                 Some(other) => other.to_string(),
@@ -202,13 +225,9 @@ impl Tools for Acting<'_> {
                 .map(|arg| (*arg, filled(arg)))
                 .collect();
             let args: Vec<(&str, &str)> = args.iter().map(|(k, v)| (*k, v.as_str())).collect();
-            let refused = || {
-                let key = format!("discourse_ai.ai_bot.{name}.errors.not_allowed");
-                error(&t(cx.i18n, &key, &[]))
-            };
             Ok(Found {
                 details: super::details(cx, call, &args),
-                result: result.unwrap_or_else(refused),
+                result,
                 ..Found::default()
             })
         })
@@ -226,6 +245,8 @@ pub const PORTED: &[(&str, &str)] = &[
     ("lock_post", "LockPost"),
     ("delete_topic", "DeleteTopic"),
     ("set_topic_timer", "SetTopicTimer"),
+    ("set_slow_mode", "SetSlowMode"),
+    ("move_posts", "MovePosts"),
 ];
 
 /// One call: who it is for (`guardian`), and the bot it is done by.
@@ -560,18 +581,179 @@ impl Call<'_> {
         })
     }
 
-    /// Tools::LockPost. None when PostLocker refuses the bot, which must
-    /// be staff itself.
-    async fn lock_post(&self, conn: &mut PgConnection) -> Result<Option<Value>, AppError> {
-        let s = self.ctx.settings;
-        let Some((post, seen)) = self.post(conn).await? else {
-            return Ok(Some(self.fail("not_found")));
+    /// Tools::SetSlowMode, done and logged as whoever allowed it.
+    async fn set_slow_mode(&self, conn: &mut PgConnection) -> Result<Value, AppError> {
+        let Some(seen) = self.topic(conn).await? else {
+            return Ok(self.fail("not_found"));
         };
-        if !(self.guardian.is_staff() && self.guardian.can_see_post(s, &post, seen.sees)?) {
-            return Ok(Some(self.fail("not_allowed")));
+        if !self.guardian.can_moderate(seen.sees) {
+            return Ok(self.fail("not_allowed"));
         }
         if self.reason("reason").is_none() {
-            return Ok(Some(self.fail("no_reason")));
+            return Ok(self.fail("no_reason"));
+        }
+        let enabled = super::int(self.parameters, "slow_mode_seconds") > 0;
+        let mut until = None;
+        let hours = self.parameters.get("duration_hours").and_then(scalar);
+        if enabled && hours.is_some_and(|h| !crate::ruby::is_blank(&h)) {
+            let hours = super::int(self.parameters, "duration_hours");
+            let Some(hours) = chrono::Duration::try_hours(hours).filter(|_| hours > 0) else {
+                return Ok(self.fail("invalid_duration"));
+            };
+            let at = crate::clock::now() + hours;
+            until = Some(at.format("%Y-%m-%dT%H:%M:%SZ").to_string());
+        }
+        // The groups asked for, once each whatever their case.
+        let mut names: Vec<String> = Vec::new();
+        let asked = match self.parameters.get("allowed_groups") {
+            Some(Value::Array(names)) => names.iter().filter_map(scalar).collect(),
+            Some(one) => scalar(one).into_iter().collect(),
+            None => Vec::new(),
+        };
+        for name in asked {
+            let name = name.trim();
+            let name = name.strip_prefix('@').unwrap_or(name);
+            let known = |n: &String| n.to_lowercase() == name.to_lowercase();
+            if !name.is_empty() && !names.iter().any(known) {
+                names.push(name.to_string());
+            }
+        }
+        let invalid_groups = |names: &[String]| {
+            let key = "discourse_ai.ai_bot.set_slow_mode.errors.invalid_groups";
+            error(&t(self.ctx.i18n, key, &[("groups", &names.join(", "))]))
+        };
+        let mut allowed_group_ids = Vec::new();
+        if enabled && !names.is_empty() {
+            let lower: Vec<String> = names.iter().map(|n| n.to_lowercase()).collect();
+            let visible = crate::groups::visible_groups_scope(self.guardian, "g", false, false);
+            let found: Vec<(String, i32)> = sqlx::query_as(&format!(
+                "SELECT LOWER(g.name), g.id FROM groups g WHERE LOWER(g.name) = ANY($1) AND {visible}"
+            ))
+            .bind(&lower)
+            .fetch_all(&mut *conn)
+            .await?;
+            let missing: Vec<String> = names
+                .iter()
+                .filter(|n| !found.iter().any(|(name, _)| *name == n.to_lowercase()))
+                .cloned()
+                .collect();
+            if !missing.is_empty() {
+                return Ok(invalid_groups(&missing));
+            }
+            allowed_group_ids = found.into_iter().map(|(_, id)| id).collect();
+        }
+        let seconds = self.parameters.get("slow_mode_seconds").and_then(scalar);
+        let params = topic_slow_mode::Params {
+            seconds: seconds.as_deref(),
+            enabled_until: until.as_deref(),
+            allowed_group_ids,
+            notice: Some(self.text("notice")),
+        };
+        use topic_slow_mode::Outcome;
+        let id = seen.topic.id;
+        Ok(
+            match topic_slow_mode::set(conn, self.ctx, self.guardian, id, &params).await? {
+                Outcome::Set { .. } => self.success(),
+                // to_sentence, of the two a blank `seconds` has at most.
+                Outcome::Invalid(errors) => error(&errors.join(" and ")),
+                Outcome::NotFound => self.fail("not_found"),
+                Outcome::Forbidden | Outcome::HiddenRules => self.fail("not_allowed"),
+                Outcome::UnknownGroups => invalid_groups(&names),
+                Outcome::InvalidTime => self.fail("failed"),
+            },
+        )
+    }
+
+    /// Tools::MovePosts: the bot's move, with the permission of whoever
+    /// allowed it. Where a move raises InvalidParameters, for posts or a
+    /// kind of topic that can't be moved so, it is said to have failed.
+    async fn move_posts(&self, conn: &mut PgConnection) -> Result<Ran, AppError> {
+        let s = self.ctx.settings;
+        let fail = |key: &str| Ok(Ran::Answered(self.fail(key)));
+        let Some(seen) = self.topic(conn).await? else {
+            return fail("not_found");
+        };
+        let id = seen.topic.id;
+        if !post_mover::can_move_posts(&mut *conn, s, self.guardian, id).await? {
+            return fail("not_allowed");
+        }
+        if self.reason("reason").is_none() {
+            return fail("no_reason");
+        }
+        let post_ids: Vec<i32> = match self.parameters.get("post_ids") {
+            Some(Value::Array(ids)) => ids
+                .iter()
+                .filter_map(scalar)
+                .filter_map(|id| i32::try_from(crate::ruby::to_i(&id)).ok())
+                .collect(),
+            _ => Vec::new(),
+        };
+        if post_ids.is_empty() {
+            return fail("no_posts");
+        }
+        let destination = self.parameters.get("destination_topic_id").and_then(scalar);
+        let destination = destination.filter(|d| !crate::ruby::is_blank(d));
+        let title = Some(self.text("new_title")).filter(|t| !crate::ruby::is_blank(t));
+        if destination.is_none() && title.is_none() {
+            return fail("no_destination");
+        }
+        let category = self.parameters.get("category_id").and_then(scalar);
+        let category_id = match category.filter(|c| !crate::ruby::is_blank(c)) {
+            Some(_) if destination.is_none() => match self.id("category_id") {
+                // ensure_can_create_topic_on_category!
+                Some(category_id)
+                    if can_create_topic_on_category(&mut *conn, s, self.guardian, category_id)
+                        .await? =>
+                {
+                    Some(category_id)
+                }
+                _ => return Ok(Ran::Forbidden),
+            },
+            _ => None,
+        };
+        let args = MoveArgs {
+            post_ids,
+            title: title.filter(|_| destination.is_none()).map(str::to_string),
+            // An id past any topic's is of none.
+            destination_topic_id: destination
+                .map(|_| self.id("destination_topic_id").unwrap_or_default()),
+            category_id,
+            ..Default::default()
+        };
+        let bot = self.bot_guardian(conn).await?;
+        let moved = Box::pin(post_mover::move_posts(
+            Db::Conn(conn),
+            self.ctx,
+            self.guardian,
+            &bot,
+            id,
+            &args,
+        ))
+        .await?;
+        Ok(match moved {
+            Moved::Done(topic_id) => {
+                let mut done = self.success();
+                done["destination_topic_id"] = json!(topic_id);
+                Ran::Answered(done)
+            }
+            Moved::Forbidden => Ran::Forbidden,
+            Moved::Invalid(errors) => Ran::Invalid(errors),
+            Moved::Nothing | Moved::InvalidParameters(_) => Ran::Answered(self.fail("move_failed")),
+        })
+    }
+
+    /// Tools::LockPost, refused when PostLocker refuses the bot, which must
+    /// be staff itself.
+    async fn lock_post(&self, conn: &mut PgConnection) -> Result<Ran, AppError> {
+        let s = self.ctx.settings;
+        let Some((post, seen)) = self.post(conn).await? else {
+            return Ok(Ran::Answered(self.fail("not_found")));
+        };
+        if !(self.guardian.is_staff() && self.guardian.can_see_post(s, &post, seen.sees)?) {
+            return Ok(Ran::Answered(self.fail("not_allowed")));
+        }
+        if self.reason("reason").is_none() {
+            return Ok(Ran::Answered(self.fail("no_reason")));
         }
         let bot = self.bot_guardian(conn).await?;
         let sees = match self.seen(conn, &bot, Some(seen.topic.id)).await? {
@@ -579,11 +761,11 @@ impl Call<'_> {
             None => false,
         };
         if !(bot.is_staff() && sees) {
-            return Ok(None);
+            return Ok(Ran::Forbidden);
         }
         let locked = self.truthy("locked");
         crate::posts::admin::set_locked(conn, self.ctx, post.id, self.bot, locked).await?;
-        Ok(Some(self.success()))
+        Ok(Ran::Answered(self.success()))
     }
 
     /// Tools::DeleteTopic. PostDestroyer does nothing for a bot that may
@@ -722,6 +904,8 @@ fn described(name: &str) -> &'static [&'static str] {
         "edit_post" => &["post_id"],
         "lock_post" => &["post_id", "locked"],
         "delete_topic" => &["topic_id", "deleted"],
+        "set_slow_mode" => &["topic_id", "slow_mode_seconds"],
+        "move_posts" => &["topic_id", "post_ids"],
         "set_topic_timer" => &["topic_id", "timer_type", "duration_hours"],
         _ => &[],
     }

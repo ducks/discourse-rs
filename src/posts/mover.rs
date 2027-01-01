@@ -21,8 +21,9 @@
 
 use chrono::NaiveDateTime;
 use serde_json::{Value, json};
-use sqlx::{PgConnection, PgPool};
+use sqlx::PgConnection;
 
+use crate::db::Db;
 use crate::guardian::Guardian;
 use crate::posting::revise_topic::Deferred;
 use crate::posting::small_action::{self, SmallAction};
@@ -100,7 +101,10 @@ struct Dest {
 /// The state of one move as PostMover's instance variables hold it.
 struct Mover<'a, 'b> {
     ctx: &'a Ctx<'b>,
+    /// Whose permission the move has.
     guardian: &'a Guardian,
+    /// Who moves the posts (`moved_by`).
+    mover: &'a Guardian,
     user_id: i32,
     original_id: i32,
     original_title: String,
@@ -126,15 +130,38 @@ struct Mover<'a, 'b> {
     post_ids: Vec<i32>,
 }
 
-/// `Topic#move_posts(moved_by, post_ids, opts)`
+/// `guardian.can_move_posts?(topic)`
+pub async fn can_move_posts(
+    conn: &mut PgConnection,
+    s: &crate::site_settings::SiteSettings,
+    guardian: &Guardian,
+    topic_id: i32,
+) -> Result<bool, AppError> {
+    if guardian.is_silenced() {
+        return Ok(false);
+    }
+    let Some(topic) = TopicCtx::load(&mut *conn, s, guardian, topic_id).await? else {
+        return Ok(false);
+    };
+    let secure = guardian.secure_category_ids(&mut *conn, s).await?;
+    let can_see = guardian.can_see_topic(s, &topic, true, &secure)?;
+    if !guardian.can_perform_action_available_to_group_moderators(s, can_see)? {
+        return Ok(false);
+    }
+    Ok(!(topic.private_message() && !guardian.is_staff()))
+}
+
+/// `Topic#move_posts(moved_by, post_ids, opts)`, `guardian` being
+/// `opts[:guardian]`
 pub async fn move_posts(
-    pool: &PgPool,
+    mut db: Db<'_>,
     ctx: &Ctx<'_>,
     guardian: &Guardian,
+    moved_by: &Guardian,
     original_id: i32,
     args: &MoveArgs,
 ) -> Result<Moved, AppError> {
-    let user_id = guardian
+    let user_id = moved_by
         .user_id()
         .ok_or(Unsupported("moving posts anonymously"))?;
     if ctx.config.rate_limits && args.destination_topic_id.is_none() && args.title.is_some() {
@@ -143,11 +170,12 @@ pub async fn move_posts(
     let (original_title, original_category_id, original_archetype): (String, Option<i32>, String) =
         sqlx::query_as("SELECT title, category_id, archetype FROM topics WHERE id = $1")
             .bind(original_id)
-            .fetch_one(pool)
+            .fetch_one(&mut *db.acquire().await?)
             .await?;
     let mut mover = Mover {
         ctx,
         guardian,
+        mover: moved_by,
         user_id,
         original_id,
         original_title,
@@ -165,10 +193,10 @@ pub async fn move_posts(
         moving_users: Vec::new(),
     };
     if let Some(destination_id) = args.destination_topic_id {
-        mover.move_to_topic(pool, destination_id).await
+        mover.move_to_topic(&mut db, destination_id).await
     } else if let Some(title) = &args.title {
         mover
-            .move_to_new_topic(pool, title, args.category_id, args.tags.as_ref())
+            .move_to_new_topic(&mut db, title, args.category_id, args.tags.as_ref())
             .await
     } else {
         Ok(Moved::Nothing)
@@ -208,11 +236,11 @@ impl Mover<'_, '_> {
     /// `PostMover#to_topic`
     async fn move_to_topic(
         &mut self,
-        pool: &PgPool,
+        db: &mut Db<'_>,
         destination_id: i32,
     ) -> Result<Moved, AppError> {
         let s = self.ctx.settings;
-        let mut conn = pool.acquire().await?;
+        let mut conn = db.acquire().await?;
         // ensure_can_create_post_on_topic!(Topic.find_by_id(id))
         let Some(topic) = TopicCtx::load(&mut conn, s, self.guardian, destination_id).await? else {
             return Ok(Moved::Forbidden);
@@ -237,7 +265,7 @@ impl Mover<'_, '_> {
         }
         self.topic_merged(&mut conn).await?;
         drop(conn);
-        let mut tx = pool.begin().await?;
+        let mut tx = db.begin().await?;
         let dest = load_dest(&mut tx, destination_id).await?;
         if let Some(refused) = self.move_posts_to(&mut tx, &dest).await? {
             tx.rollback().await?;
@@ -246,21 +274,21 @@ impl Mover<'_, '_> {
         let deferred = std::mem::take(&mut self.deferred);
         deferred.enqueue(&mut tx, self.ctx).await?;
         tx.commit().await?;
-        let mut conn = pool.acquire().await?;
         if self.move_to_pm
             && let Some(participants) = self.participants.clone().filter(|p| !p.is_empty())
         {
-            self.add_allowed_users(pool, destination_id, &participants)
+            self.add_allowed_users(db, destination_id, &participants)
                 .await?;
         }
-        self.enqueue_jobs(&mut conn, destination_id).await?;
+        self.enqueue_jobs(&mut *db.acquire().await?, destination_id)
+            .await?;
         Ok(Moved::Done(destination_id))
     }
 
     /// `PostMover#to_new_topic`
     async fn move_to_new_topic(
         &mut self,
-        pool: &PgPool,
+        db: &mut Db<'_>,
         title: &str,
         category_id: Option<i32>,
         tags: Option<&NewTopicTags>,
@@ -275,7 +303,7 @@ impl Mover<'_, '_> {
             } else {
                 &[validate::REVIEW_TOPIC, validate::REVIEW_REPLY]
             };
-            let mut conn = pool.acquire().await?;
+            let mut conn = db.acquire().await?;
             if self
                 .bypasses_review(&mut conn, Some(category_id), post_types)
                 .await?
@@ -291,14 +319,14 @@ impl Mover<'_, '_> {
                     "SELECT user_id, created_at FROM posts WHERE id = $1 AND deleted_at IS NULL",
                 )
                 .bind(id)
-                .fetch_optional(pool)
+                .fetch_optional(&mut *db.acquire().await?)
                 .await?,
                 None => None,
             };
         let Some((author_id, created_at)) = post else {
             return Ok(Moved::InvalidParameters("Discourse::InvalidParameters"));
         };
-        let mut tx = pool.begin().await?;
+        let mut tx = db.begin().await?;
         // The original's row before the new topic's category is counted
         // (move_posts_to locks it after): a topic's row goes before its
         // category's everywhere else, as when the original closes.
@@ -354,7 +382,7 @@ impl Mover<'_, '_> {
         let deferred = std::mem::take(&mut self.deferred);
         deferred.enqueue(&mut tx, self.ctx).await?;
         tx.commit().await?;
-        let mut conn = pool.acquire().await?;
+        let mut conn = db.acquire().await?;
         self.enqueue_jobs(&mut conn, topic_id).await?;
         // DiscourseEvent :topic_created: its web hooks.
         crate::web_hooks::enqueue_topic_hooks(
@@ -423,7 +451,7 @@ impl Mover<'_, '_> {
         let errors = validate::validate_topic_with(
             &mut *conn,
             ctx,
-            self.guardian,
+            self.mover,
             &TopicInput {
                 title: &title,
                 category_id,
@@ -534,11 +562,11 @@ impl Mover<'_, '_> {
     ) -> Result<Option<Moved>, AppError> {
         let s = self.ctx.settings;
         // Guardian.new(user).ensure_can_see!(topic)
-        let topic_ctx = TopicCtx::load(&mut *conn, s, self.guardian, dest.id)
+        let topic_ctx = TopicCtx::load(&mut *conn, s, self.mover, dest.id)
             .await?
             .ok_or(Unsupported("moving posts to a missing topic"))?;
-        let secure = self.guardian.secure_category_ids(&mut *conn, s).await?;
-        if !self.guardian.can_see_topic(s, &topic_ctx, true, &secure)? {
+        let secure = self.mover.secure_category_ids(&mut *conn, s).await?;
+        if !self.mover.can_see_topic(s, &topic_ctx, true, &secure)? {
             return Ok(Some(Moved::Forbidden));
         }
         // @original_topic.lock!, and the destination's row with it in id
@@ -1922,10 +1950,10 @@ impl Mover<'_, '_> {
             .to_i();
         if days == 0 {
             let s = ctx.settings;
-            let topic = TopicCtx::load(&mut *conn, s, self.guardian, self.original_id)
+            let topic = TopicCtx::load(&mut *conn, s, self.mover, self.original_id)
                 .await?
                 .ok_or(Unsupported("deleting a merged topic that is gone"))?;
-            if self.guardian.can_delete_topic(s, &topic)? {
+            if self.mover.can_delete_topic(s, &topic)? {
                 // PostDestroyer on the first post trashes the topic; the
                 // mover's own trash! then finds it trashed and only stamps
                 // it again, as the system user.
@@ -1941,7 +1969,7 @@ impl Mover<'_, '_> {
                 crate::post_destroyer::destroy_by_staff_in(
                     &mut *conn,
                     ctx,
-                    self.guardian,
+                    self.mover,
                     first_post,
                     &crate::post_destroyer::Request {
                         context: Some(&context),
@@ -2019,7 +2047,7 @@ impl Mover<'_, '_> {
                     &mut *conn,
                     ctx.settings,
                     ctx.i18n,
-                    self.guardian,
+                    self.mover,
                     &topic,
                     names,
                     false,
@@ -2033,7 +2061,7 @@ impl Mover<'_, '_> {
                     &mut *conn,
                     ctx.settings,
                     ctx.i18n,
-                    self.guardian,
+                    self.mover,
                     &topic,
                     &ids,
                     false,
@@ -2178,12 +2206,12 @@ impl Mover<'_, '_> {
     /// destination message, then the topic saved.
     async fn add_allowed_users(
         &self,
-        pool: &PgPool,
+        db: &mut Db<'_>,
         topic_id: i32,
         usernames: &str,
     ) -> Result<(), AppError> {
         let names: Vec<&str> = usernames.split(',').collect();
-        let mut tx = pool.begin().await?;
+        let mut tx = db.begin().await?;
         let users: Vec<i32> =
             sqlx::query_scalar("SELECT id FROM users WHERE username = ANY($1) ORDER BY id")
                 .bind(&names)
@@ -2192,8 +2220,7 @@ impl Mover<'_, '_> {
         for user_id in users {
             allow_user(&mut tx, topic_id, user_id).await?;
         }
-        crate::posting::revise_topic::save_as_is(&mut tx, self.ctx, self.guardian, topic_id)
-            .await?;
+        crate::posting::revise_topic::save_as_is(&mut tx, self.ctx, self.mover, topic_id).await?;
         tx.commit().await?;
         Ok(())
     }

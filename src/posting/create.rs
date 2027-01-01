@@ -21,6 +21,7 @@ use crate::db::Db;
 use crate::guardian::Guardian;
 use crate::pretty_text::{self, MarkdownOptions};
 use crate::topic_guardian::TopicCtx;
+use crate::topic_slow_mode;
 use crate::url::Urls;
 use crate::{AppError, Unsupported};
 
@@ -161,7 +162,6 @@ struct ReplyTopic {
     title: String,
     archetype: String,
     category_id: Option<i32>,
-    slow_mode_seconds: i32,
     word_count: Option<i32>,
     closed: bool,
 }
@@ -380,17 +380,18 @@ pub async fn create_with(
     }
 
     // The reply's topic, before the review-queue check reads its category.
-    let reply_topic: Option<ReplyTopic> =
-        match args.topic_id {
-            Some(id) => sqlx::query_as(
-                "SELECT id, title, archetype, category_id, slow_mode_seconds, word_count, closed \
+    let reply_topic: Option<ReplyTopic> = match args.topic_id {
+        Some(id) => {
+            sqlx::query_as(
+                "SELECT id, title, archetype, category_id, word_count, closed \
                  FROM topics WHERE id = $1 AND deleted_at IS NULL",
             )
             .bind(id)
             .fetch_optional(&mut *conn)
-            .await?,
-            None => None,
-        };
+            .await?
+        }
+        None => None,
+    };
     // A message: a new one, or a reply in one.
     let private_message = new_pm
         || reply_topic
@@ -462,7 +463,6 @@ pub async fn create_with(
                 let topic = reply_topic.as_ref().map(|t| super::enqueue::QueueTopic {
                     id: t.id,
                     category_id: t.category_id,
-                    slow_mode_seconds: t.slow_mode_seconds,
                 });
                 return super::enqueue::enqueue(
                     db.pool_or(&ctx.host.pool),
@@ -658,15 +658,9 @@ pub async fn create_with(
         };
         // A reviewed queued post: the reviewer's guardian, which slow mode
         // doesn't hold back, and no can_create?(Post, topic).
-        if topic.slow_mode_seconds > 0
-            && !guardian.is_staff()
-            && !args.reviewed_queued_post
-            && !args.skip_guardian
-        {
-            return Err(Unsupported("slow mode").into());
-        }
         let topic_ctx = TopicCtx::load(&mut conn, s, guardian, topic.id).await?;
         let can_post_anywhere = guardian.can_create_post_anywhere(&mut conn, s).await?;
+        let mut slow_mode = false;
         let can = match &topic_ctx {
             Some(t) => {
                 let can_see = guardian.can_see_topic(
@@ -675,12 +669,24 @@ pub async fn create_with(
                     true,
                     &guardian.secure_category_ids(&mut conn, s).await?,
                 )?;
+                slow_mode = guardian.slow_mode_prevents_reply(s, t, can_see, can_post_anywhere)?;
                 can_see && guardian.can_create_post_on_topic(s, t, can_post_anywhere)?
             }
             None => false,
         };
         if !can && !args.reviewed_queued_post && !args.skip_guardian {
+            if slow_mode {
+                let error =
+                    topic_slow_mode::restricted_message(&mut conn, ctx, guardian, topic.id).await?;
+                return Ok(Outcome::Invalid(vec![error]));
+            }
             return Ok(Outcome::Invalid(vec![ctx.t("topic_not_found")]));
+        }
+        if !args.reviewed_queued_post
+            && let Some(error) =
+                topic_slow_mode::wait_message(&mut conn, ctx, guardian, topic.id).await?
+        {
+            return Ok(Outcome::Invalid(vec![error]));
         }
         // update_topic_auto_close's timers, which import mode skips.
         if topic.closed && !args.import_mode {

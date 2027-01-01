@@ -1,0 +1,15 @@
+{
+  "user": "user2",
+  "setup": [
+    "INSERT INTO groups (id, name, created_at, updated_at, visibility_level) VALUES (951, 'calm_ones', now(), now(), 0), (952, 'hidden_ones', now(), now(), 4)",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (951, 3, now(), now())",
+    "UPDATE topics SET slow_mode_seconds = 10800 WHERE id = 35",
+    "INSERT INTO topic_slow_modes (id, topic_id, allowed_group_ids, notice, cooked_notice, created_at, updated_at) VALUES (961, 35, '{951}', 'Keep it **civil**', '<p>Keep it <strong>civil</strong></p>', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/t/parity-fixture-replies-and-posters/35.json"
+    }
+  ]
+}

@@ -16,6 +16,7 @@ use super::validate::{self, Approval, PostInput, Reason, TopicInput};
 use crate::guardian::Guardian;
 use crate::pretty_text::{self, MarkdownOptions};
 use crate::topic_guardian::TopicCtx;
+use crate::topic_slow_mode;
 use crate::{AppError, Unsupported};
 
 /// `Reviewable.statuses[:pending]`
@@ -65,7 +66,6 @@ impl Enqueued {
 pub(super) struct QueueTopic {
     pub id: i32,
     pub category_id: Option<i32>,
-    pub slow_mode_seconds: i32,
 }
 
 /// `default_handler` once `post_needs_approval?` gave a reason. `polls`:
@@ -122,24 +122,27 @@ pub(super) async fn enqueue(
     }
     let new_topic = args.topic_id.is_none();
     if !new_topic {
-        let can = match reply_topic {
-            Some(topic) => can_reply(&mut conn, ctx, guardian, topic.id).await?,
-            None => false,
+        let refused = match reply_topic {
+            Some(topic) => reply_refused(&mut conn, ctx, guardian, topic.id).await?,
+            None => Some(ctx.t("topic_not_found")),
         };
-        if !can {
+        if let Some(error) = refused {
             return Ok(Outcome::Refused {
                 action: "created_post",
-                errors: vec![ctx.t("topic_not_found")],
+                errors: vec![error],
             });
         }
     }
 
     // creator.valid?: PostCreator for a reply, TopicCreator for a topic.
     let mut resolved_tags: Option<Vec<String>> = None;
-    let errors = if let Some(topic) = reply_topic {
-        if topic.slow_mode_seconds > 0 {
-            return Err(Unsupported("slow mode").into());
-        }
+    let wait = match reply_topic {
+        Some(topic) => topic_slow_mode::wait_message(&mut conn, ctx, guardian, topic.id).await?,
+        None => None,
+    };
+    let errors = if let Some(error) = wait {
+        vec![error]
+    } else if let Some(topic) = reply_topic {
         let raw = normalize_whitespaces(&args.raw.replace('\0', ""))
             .trim_end()
             .to_string();
@@ -393,21 +396,29 @@ pub(super) async fn enqueue(
     }))
 }
 
-/// `guardian.can_create_post_on_topic?(topic)` for a reply's topic.
-async fn can_reply(
+/// What `guardian.can_create_post_on_topic?(topic)` refusing a reply is
+/// told; None when it may be made.
+async fn reply_refused(
     conn: &mut sqlx::PgConnection,
     ctx: &Ctx<'_>,
     guardian: &Guardian,
     topic_id: i32,
-) -> Result<bool, AppError> {
+) -> Result<Option<String>, AppError> {
     let s = ctx.settings;
     let Some(topic) = TopicCtx::load(&mut *conn, s, guardian, topic_id).await? else {
-        return Ok(false);
+        return Ok(Some(ctx.t("topic_not_found")));
     };
     let can_post_anywhere = guardian.can_create_post_anywhere(&mut *conn, s).await?;
     let secure = guardian.secure_category_ids(&mut *conn, s).await?;
-    Ok(guardian.can_see_topic(s, &topic, true, &secure)?
-        && guardian.can_create_post_on_topic(s, &topic, can_post_anywhere)?)
+    let can_see = guardian.can_see_topic(s, &topic, true, &secure)?;
+    if can_see && guardian.can_create_post_on_topic(s, &topic, can_post_anywhere)? {
+        return Ok(None);
+    }
+    if guardian.slow_mode_prevents_reply(s, &topic, can_see, can_post_anywhere)? {
+        let error = topic_slow_mode::restricted_message(conn, ctx, guardian, topic_id).await?;
+        return Ok(Some(error));
+    }
+    Ok(Some(ctx.t("topic_not_found")))
 }
 
 /// `UserSilencer.auto_silence(user, system, keep_posts: true, reason:,

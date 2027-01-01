@@ -432,14 +432,16 @@ async fn delete_replies(state: &AppState, ctx: &Ctx<'_>, timer: &Timer) -> Resul
 }
 
 /// `Jobs::ClearSlowMode`: `topic.update!(slow_mode_seconds: 0)`, a
-/// validated save, then the timer finished.
+/// validated save, its rules gone with it, then the timer finished.
 async fn clear_slow_mode(
     conn: &mut PgConnection,
     ctx: &Ctx<'_>,
     timer: &Timer,
 ) -> Result<(), AppError> {
     set_slow_mode_seconds(conn, ctx.settings, timer.timerable_id, 0).await?;
-    topic_timer::finish(conn, timer.id, Some(SYSTEM_USER_ID)).await?;
+    crate::topic_slow_mode::clear(&mut *conn, timer.timerable_id).await?;
+    topic_timer::finish(&mut *conn, timer.id, Some(SYSTEM_USER_ID)).await?;
+    crate::topic_slow_mode::publish_change(conn, ctx, timer.timerable_id).await?;
     Ok(())
 }
 

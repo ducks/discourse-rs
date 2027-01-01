@@ -168,6 +168,7 @@ async fn destroy_topic(conn: &mut PgConnection, id: i32) -> Result<(), AppError>
         "DELETE FROM shared_drafts WHERE topic_id = $1",
         "DELETE FROM linked_topics WHERE topic_id = $1",
         "DELETE FROM nested_topics WHERE topic_id = $1",
+        "DELETE FROM topic_slow_modes WHERE topic_id = $1",
         // discourse-solved's shared_issues (delete_all)
         "DELETE FROM discourse_solved_shared_issues WHERE topic_id = $1",
     ] {

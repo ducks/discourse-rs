@@ -157,6 +157,11 @@ pub async fn perform(
             Json(json!({ "errors": errors })),
         )
             .into_response(),
+        Outcome::RecordInvalid(errors) => (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            Json(json!({ "errors": errors, "error_type": "record_invalid" })),
+        )
+            .into_response(),
         Outcome::NotFoundMessage(key) => {
             let text = state.i18n.t(key).unwrap_or(key);
             (

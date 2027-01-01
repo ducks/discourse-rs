@@ -1,0 +1,242 @@
+{
+  "name": "drop_rules",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/t/35/slow_mode",
+      "params": {
+        "seconds": "900"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T01:10:59.840618",
+  "transaction_started_at": "2027-01-01T01:10:59.050673",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "slow_mode_seconds": 900,
+        "slow_mode_enabled_until": null,
+        "slow_mode_allowed_groups": [],
+        "slow_mode_notice": null,
+        "slow_mode_notice_raw": null,
+        "slow_mode_restricted": false,
+        "can_create_post": true
+      }
+    }
+  ],
+  "changes": {
+    "topic_slow_modes": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 961,
+          "notice": "Keep it **civil**",
+          "topic_id": 35,
+          "created_at": "2027-01-01T01:10:59.050673",
+          "updated_at": "2027-01-01T01:10:59.050673",
+          "cooked_notice": "<p>Keep it <strong>civil</strong></p>",
+          "allowed_group_ids": [
+            951
+          ]
+        }
+      ],
+      "updated": []
+    },
+    "topics": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": null,
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:20:16.122007",
+            "word_count": 68,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": "Parity fixture: replies and posters",
+            "has_summary": false,
+            "posts_count": 5,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 10800,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          },
+          "after": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": null,
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2027-01-01T01:10:59.862811",
+            "word_count": 68,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": null,
+            "has_summary": false,
+            "posts_count": 5,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 900,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          }
+        }
+      ]
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "zaFiGv1pTfTUDr02pZANTwD/IH0=",
+            "created_at": "2027-01-01T01:10:59.376831",
+            "rotated_at": "2027-01-01T01:10:59.376326",
+            "updated_at": "2027-01-01T01:10:59.376831",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "zaFiGv1pTfTUDr02pZANTwD/IH0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T01:10:59.848631",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "zaFiGv1pTfTUDr02pZANTwD/IH0=",
+            "created_at": "2027-01-01T01:10:59.376831",
+            "rotated_at": "2027-01-01T01:10:59.376326",
+            "updated_at": "2027-01-01T01:10:59.376831",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "zaFiGv1pTfTUDr02pZANTwD/IH0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 66,
+          "email": null,
+          "action": 110,
+          "context": null,
+          "details": "interval: 900\nuntil: ",
+          "post_id": null,
+          "subject": null,
+          "topic_id": 35,
+          "new_value": null,
+          "admin_only": false,
+          "created_at": "2027-01-01T01:10:59.864495",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2027-01-01T01:10:59.864495",
+          "category_id": null,
+          "custom_type": null,
+          "reviewable_id": null,
+          "acting_user_id": 1,
+          "previous_value": null,
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "user_histories": 66
+  },
+  "setup": [
+    "INSERT INTO groups (id, name, created_at, updated_at, visibility_level) VALUES (951, 'calm_ones', now(), now(), 0), (952, 'hidden_ones', now(), now(), 4)",
+    "UPDATE topics SET slow_mode_seconds = 10800 WHERE id = 35",
+    "INSERT INTO topic_slow_modes (id, topic_id, allowed_group_ids, notice, cooked_notice, created_at, updated_at) VALUES (961, 35, '{951}', 'Keep it **civil**', '<p>Keep it <strong>civil</strong></p>', now(), now())"
+  ],
+  "recorded_from": {
+    "case": "673f37be4a471a2e99d084e801a73b9b163ac253ebb75834916b9c9166fc9a5b",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}
