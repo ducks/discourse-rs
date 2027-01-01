@@ -1828,6 +1828,10 @@ async fn external_session_confirmation(
         let nonce = crate::second_factor_auth::initiate_login(
             &mut tx,
             session_id,
+            crate::second_factor_auth::Initiator {
+                user_id: Some(current.user_id),
+                token_id: current.token_id,
+            },
             CONFIRM_SESSION_SECOND_FACTOR_FLOW,
             &format!("{base}/auth/confirm-session/second-factor"),
             payload,
@@ -1908,7 +1912,7 @@ pub async fn complete_confirm_session_second_factor(
         &session_id,
         &nonce,
         CONFIRM_SESSION_SECOND_FACTOR_FLOW,
-        incoming.guardian.user_id(),
+        crate::second_factor_auth::Initiator::of(&incoming),
     )
     .await?;
     let respond = |response: Response, session: &ForumSession| {
@@ -2394,7 +2398,7 @@ async fn user_found(
         return Ok(None);
     }
     let enabled = crate::second_factor::Enabled::load(&mut *conn, settings, user_id).await?;
-    if enabled.has_any()
+    if enabled.any()
         && settings
             .get("enforce_second_factor_on_external_auth")?
             .truthy()

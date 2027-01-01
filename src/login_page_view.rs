@@ -855,7 +855,7 @@ pub fn second_factor_form(cx: &Cx, method: u8, totp: bool, backup: bool, input_i
         )
     } else {
         format!(
-            "<input autocapitalize=\"off\" autocorrect=\"off\" autofocus=\"autofocus\" class=\"second-factor-token-input\" maxlength=\"32\" pattern=\"[a-z0-9]{{16}}\" type=\"text\" id=\"{input_id}\">"
+            "<input autocapitalize=\"off\" autocorrect=\"off\" autofocus=\"autofocus\" class=\"second-factor-token-input\" maxlength=\"32\" type=\"text\" id=\"{input_id}\">"
         )
     };
     let toggle = if backup && totp {

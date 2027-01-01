@@ -65,7 +65,7 @@
           html += '<form class="' + (shown === 1 ? "totp-token" : "backup-code-token") + '">' +
             (shown === 1
               ? otpMarkup()
-              : '<input autocapitalize="off" autocorrect="off" autofocus="autofocus" class="second-factor-token-input" maxlength="32" pattern="[a-z0-9]{16}" type="text" value="' + escape(token) + '">') +
+              : '<input autocapitalize="off" autocorrect="off" autofocus="autofocus" class="second-factor-token-input" maxlength="32" type="text" value="' + escape(token) + '">') +
             '<button class="btn btn-text btn-primary" type="submit"' + (token && !busy ? "" : " disabled") +
             '><span class="d-button-label">' + escape(S.submit) + "</span></button></form>";
         }
@@ -178,9 +178,6 @@
       })
         .then(function (response) {
           var params = { second_factor_nonce: data.nonce };
-          Object.keys(response.callback_params || {}).forEach(function (k) {
-            params[k] = response.callback_params[k];
-          });
           return request(response.callback_method, response.callback_path, params).then(function (callback) {
             if (callback.generated_api_key) {
               // A confirmed API key is only in this response: shown here

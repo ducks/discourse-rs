@@ -969,7 +969,7 @@
         inner = otpHtml({ className: "second-factor-token-input", id: "login-second-factor" });
       } else {
         inner =
-          '<input autocapitalize="off" autocorrect="off" autofocus="" class="second-factor-token-input" maxlength="32" pattern="[a-z0-9]{16}" type="text" id="login-second-factor" value="">';
+          '<input autocapitalize="off" autocorrect="off" autofocus="" class="second-factor-token-input" maxlength="32" type="text" id="login-second-factor" value="">';
       }
       var toggle =
         sf.backup && sf.totp && method !== SECURITY_KEY
@@ -2403,7 +2403,7 @@
           var input =
             method === TOTP
               ? otpHtml({ className: "second-factor-token-input", id: "second-factor" })
-              : '<input autocapitalize="off" autocorrect="off" autofocus="" class="second-factor-token-input" maxlength="32" pattern="[a-z0-9]{16}" type="text" id="second-factor" value="">';
+              : '<input autocapitalize="off" autocorrect="off" autofocus="" class="second-factor-token-input" maxlength="32" type="text" id="second-factor" value="">';
           html +=
             '<div id="second-factor"><h3>' +
             escape(t(method === BACKUP_CODE ? "login.second_factor_backup_title" : "login.second_factor_title")) +
