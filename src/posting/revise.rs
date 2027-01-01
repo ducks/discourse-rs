@@ -1165,8 +1165,9 @@ pub async fn revise_with(
             .execute(&mut *tx)
             .await?;
         use crate::topic_tracking_state as tracking;
-        tracking::publish_muted(ctx.bus, &mut tx, post.topic_id).await?;
-        tracking::publish_unmuted(ctx.bus, &mut tx, post.topic_id).await?;
+        let whisper = post.post_type == super::post_types::WHISPER;
+        tracking::publish_muted(ctx.bus, s, &mut tx, post.topic_id, whisper).await?;
+        tracking::publish_unmuted(ctx.bus, s, &mut tx, post.topic_id, whisper).await?;
         tracking::publish_latest(ctx.bus, s, &mut tx, post.topic_id).await?;
         tx.commit().await?;
     }

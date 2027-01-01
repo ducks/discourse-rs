@@ -47,6 +47,16 @@ pub async fn set_notifications(
     let mut tx = state.pool.begin().await?;
     let settings =
         SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals).await?;
+    // Category.find, then guardian.ensure_can_see!
+    if crate::category::Category::find(&mut tx, category_id)
+        .await?
+        .is_none()
+    {
+        return Ok(super::topics::not_found_response(&state));
+    }
+    if !crate::onebox::can_see_category(&mut tx, &settings, &guardian, category_id).await? {
+        return Ok(super::search::invalid_access(&state));
+    }
     let current: Option<i32> = sqlx::query_scalar(
         "SELECT notification_level FROM category_users WHERE user_id = $1 AND category_id = $2",
     )

@@ -942,8 +942,8 @@ pub async fn finish(
             .execute(&mut *conn)
             .await?;
         use crate::topic_tracking_state as tracking;
-        tracking::publish_muted(ctx.bus, &mut *conn, topic_id).await?;
-        tracking::publish_unmuted(ctx.bus, &mut *conn, topic_id).await?;
+        tracking::publish_muted(ctx.bus, s, &mut *conn, topic_id, false).await?;
+        tracking::publish_unmuted(ctx.bus, s, &mut *conn, topic_id, false).await?;
         tracking::publish_latest(ctx.bus, s, &mut *conn, topic_id).await?;
     }
     let urls = Urls {

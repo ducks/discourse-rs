@@ -815,12 +815,13 @@ async fn post_update_topic_tracking_state(state: &AppState, args: &Value) -> Res
         return Ok(());
     }
     use crate::topic_tracking_state as tracking;
-    tracking::publish_unmuted(&state.bus, &mut tx, topic_id).await?;
+    let whisper = post_type == crate::posting::post_types::WHISPER;
+    tracking::publish_unmuted(&state.bus, &s, &mut tx, topic_id, whisper).await?;
     if post_number > 1 {
-        tracking::publish_muted(&state.bus, &mut tx, topic_id).await?;
+        tracking::publish_muted(&state.bus, &s, &mut tx, topic_id, whisper).await?;
         tracking::publish_unread(&state.bus, &s, &mut tx, post_id as i32).await?;
     }
-    if post_type != crate::posting::post_types::WHISPER {
+    if !whisper {
         tracking::publish_latest(&state.bus, &s, &mut tx, topic_id).await?;
     }
     tx.commit().await?;
