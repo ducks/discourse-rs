@@ -76,6 +76,12 @@ pub struct PostCtx {
 }
 
 impl TopicCtx {
+    /// `category_missing?`: a deleted category leaves its topics pointing
+    /// at no row; only admins see them.
+    pub fn category_missing(&self) -> bool {
+        self.category_id.is_some() && self.read_restricted.is_none()
+    }
+
     /// Loads the context for a topic, with the category permission checks
     /// evaluated for this guardian. None when the topic doesn't exist.
     pub async fn load(
@@ -265,6 +271,9 @@ impl Guardian {
             return Ok(self.pm_allowed(topic));
         }
         if topic.shared_draft && !self.can_see_shared_draft(settings)? {
+            return Ok(false);
+        }
+        if topic.category_missing() {
             return Ok(false);
         }
         if topic.read_restricted != Some(true) {
@@ -741,11 +750,12 @@ impl Guardian {
             && self.is_staff())
     }
 
-    /// `can_banner_topic?`
+    /// `can_banner_topic?`, never for a topic whose category is gone.
     pub fn can_banner_topic(&self, topic: &TopicCtx) -> bool {
         self.is_authenticated()
             && !topic.private_message()
             && topic.read_restricted != Some(true)
+            && !topic.category_missing()
             && self.is_staff()
     }
 

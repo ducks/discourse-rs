@@ -3773,6 +3773,7 @@ impl TopicView<'_> {
              WHERE l.post_id = ANY($1) \
                AND t.deleted_at IS NULL \
                AND (t.id IS NULL OR t.visible = true) \
+               AND (t.category_id IS NULL OR c.id IS NOT NULL) \
                AND (l.internal = false OR t.id IS NOT NULL) \
                AND (l.link_post_id IS NULL OR (target_posts.id IS NOT NULL AND target_posts.deleted_at IS NULL)) \
                AND (l.link_post_id IS NULL OR target_posts.post_type = ANY($4)) \

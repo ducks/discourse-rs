@@ -375,28 +375,12 @@ impl Mover<'_, '_> {
         .bind(topic_id)
         .fetch_optional(&mut *tx)
         .await?;
-        let plugins = crate::excerpt::Plugins::from_settings(self.ctx.settings)?;
-        let excerpt = cooked.map(|c| {
-            crate::excerpt::excerpt(
-                &c,
-                self.ctx
-                    .settings
-                    .get("topic_excerpt_maxlength")
-                    .map(|v| v.to_i().max(0) as usize)
-                    .unwrap_or(220),
-                &crate::excerpt::Options {
-                    strip_links: true,
-                    image_mode: crate::excerpt::ImageMode::Strip,
-                    ..Default::default()
-                },
-                plugins,
-            )
-        });
-        sqlx::query("UPDATE topics SET excerpt = $2 WHERE id = $1")
-            .bind(topic_id)
-            .bind(excerpt)
-            .execute(&mut *tx)
-            .await?;
+        match cooked {
+            Some(cooked) => {
+                crate::topics::excerpt::sync(&mut tx, self.ctx.settings, topic_id, &cooked).await?;
+            }
+            None => crate::topics::excerpt::clear(&mut tx, topic_id).await?,
+        }
         let deferred = std::mem::take(&mut self.deferred);
         deferred.enqueue(&mut tx, self.ctx).await?;
         tx.commit().await?;
@@ -1399,21 +1383,11 @@ impl Mover<'_, '_> {
             .await?;
         }
         // update_topic_stats, without a bump.
-        let plugins = crate::excerpt::Plugins::from_settings(s)?;
-        let excerpt = (post_number == 1).then(|| {
-            crate::excerpt::excerpt(
-                &cooked,
-                s.get("topic_excerpt_maxlength")
-                    .map(|v| v.to_i().max(0) as usize)
-                    .unwrap_or(220),
-                &crate::excerpt::Options {
-                    strip_links: true,
-                    image_mode: crate::excerpt::ImageMode::Strip,
-                    ..Default::default()
-                },
-                plugins,
-            )
-        });
+        let excerpt = if post_number == 1 {
+            Some(crate::topics::excerpt::for_topic(s, &cooked)?)
+        } else {
+            None
+        };
         sqlx::query(
             "UPDATE topics SET updated_at = clock_timestamp(), last_posted_at = $2, last_post_user_id = $3, \
                     word_count = COALESCE(word_count, 0) + $4, excerpt = COALESCE($5, excerpt) WHERE id = $1",

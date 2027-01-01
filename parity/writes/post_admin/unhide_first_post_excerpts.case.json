@@ -1,0 +1,16 @@
+{
+  "user": "admin",
+  "setup": [
+    "UPDATE posts SET hidden = TRUE, hidden_at = '2026-10-02 10:00:00', hidden_reason_id = 1 WHERE id = 35",
+    "UPDATE topics SET excerpt = NULL, visible = FALSE, visibility_reason_id = 1 WHERE id = 35",
+    "INSERT INTO topic_localizations (topic_id, locale, title, fancy_title, localizer_user_id, excerpt, created_at, updated_at) VALUES (35, 'ja', 'T', 'T', 1, 'translated', '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO post_localizations (post_id, post_version, locale, raw, cooked, localizer_user_id, created_at, updated_at) VALUES (35, 1, 'ja', 'translated body', '<p>translated body</p>', 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "UPDATE topic_localizations SET excerpt = NULL WHERE topic_id = 35"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/35/unhide.json"
+    }
+  ]
+}

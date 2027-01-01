@@ -1,0 +1,29 @@
+{
+  "name": "banner_orphaned",
+  "user": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/site/banner.json"
+    }
+  ],
+  "started_at": "2027-01-01T09:53:13.523217",
+  "transaction_started_at": "2027-01-01T09:53:12.848323",
+  "responses": [
+    {
+      "status": 200,
+      "body": {}
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE topics SET archetype = 'banner', category_id = 99999 WHERE id = 35"
+  ],
+  "recorded_from": {
+    "case": "286cc6ed21c4608aae3cc25243a280fd42a4956f12d9f3a9164c5580c60cfd3c",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

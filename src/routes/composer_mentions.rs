@@ -116,16 +116,22 @@ impl Mentions<'_> {
     /// `visible_group_ids_for_allowed_check`
     async fn visible_group_ids_for_allowed_check(&mut self) -> Result<HashSet<i32>, AppError> {
         if self.visible_group_ids_for_allowed_check.is_none() {
-            let ids = if !self.allowed_names.is_empty() {
-                let sql = format!(
-                    "SELECT groups.id FROM groups WHERE {} AND LOWER(groups.name) IN ({})",
-                    crate::groups::members_visible_groups_where(self.guardian, "groups"),
+            let among = if !self.allowed_names.is_empty() {
+                format!(
+                    "LOWER(groups.name) IN ({})",
                     quote_list(&self.allowed_names)
-                );
-                self.ids(&sql).await?
+                )
             } else {
-                self.topic_allowed_group_ids().await?.unwrap_or_default()
+                let allowed = self.topic_allowed_group_ids().await?.unwrap_or_default();
+                let ids: Vec<String> = allowed.iter().map(i32::to_string).collect();
+                format!("groups.id = ANY(ARRAY[{}]::int[])", ids.join(","))
             };
+            let sql = format!(
+                "SELECT groups.id FROM groups WHERE {} AND {} AND {among}",
+                crate::users::search::visible_groups_where(self.guardian),
+                crate::groups::members_visible_groups_where(self.guardian, "groups"),
+            );
+            let ids = self.ids(&sql).await?;
             self.visible_group_ids_for_allowed_check = Some(ids);
         }
         Ok(self
@@ -150,6 +156,13 @@ impl Mentions<'_> {
         Ok(user_groups
             .iter()
             .any(|id| group_ids.contains(id) && visible.contains(id)))
+    }
+
+    /// `hidden_allowed_group_members?`
+    async fn hidden_allowed_group_members(&mut self) -> Result<bool, AppError> {
+        let visible = self.visible_group_ids_for_allowed_check().await?;
+        let allowed = self.topic_allowed_group_ids().await?.unwrap_or_default();
+        Ok(!allowed.is_subset(&visible))
     }
 
     /// `user_reason(user)`
@@ -179,11 +192,17 @@ impl Mentions<'_> {
             } else if !self.allowed_names.is_empty() && !self.is_user_allowed(user_id).await? {
                 // A new message has no topic for the check above.
                 Some("private")
+            } else if private_message && !self.is_user_allowed(user_id).await? {
+                if self.hidden_allowed_group_members().await? {
+                    // A hidden group's members look like those without access.
+                    Some("private")
+                } else {
+                    // Admins can see the message, but only invitees are
+                    // mentioned.
+                    Some("not_allowed")
+                }
             } else if muted_by.contains(&user_id) {
                 Some("muted_topic")
-            } else if private_message && !self.is_user_allowed(user_id).await? {
-                // Admins can see the message, but only invitees are mentioned.
-                Some("not_allowed")
             } else {
                 None
             }
@@ -238,11 +257,13 @@ impl Mentions<'_> {
             .unwrap_or_default()
             .into_iter()
             .collect();
+        let visible = self.visible_group_ids_for_allowed_check().await?;
         let groups: Vec<i32> = self
             .topic_allowed_group_ids()
             .await?
             .unwrap_or_default()
             .into_iter()
+            .filter(|id| visible.contains(id))
             .collect();
         Ok(sqlx::query_scalar(
             "SELECT COUNT(DISTINCT user_id) FROM group_users WHERE group_id = $1 \
@@ -396,8 +417,10 @@ pub async fn mentions(
         None => None,
     };
 
-    // allowed_names: only for a new message
+    // allowed_names: only for a new message. One that exists has its stored
+    // recipients, so that no client vouches for a hidden group's members.
     let allowed_names = match p.get("allowed_names") {
+        _ if topic.is_some() => Vec::new(),
         None | Some(Value::Null) => Vec::new(),
         Some(Value::String(s)) if s.is_empty() => Vec::new(),
         Some(value @ Value::Array(_)) => {

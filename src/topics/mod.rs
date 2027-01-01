@@ -3,6 +3,7 @@
 pub mod banner;
 pub mod bulk;
 pub mod converter;
+pub mod excerpt;
 pub mod featured_link;
 pub mod guardian;
 pub mod list;

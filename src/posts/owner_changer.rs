@@ -734,21 +734,7 @@ async fn revise_owner(
     }
     // revise_topic: the first post's excerpt.
     if post.post_number == 1 {
-        let excerpt = crate::excerpt::excerpt(
-            &post.cooked,
-            s.get("topic_excerpt_maxlength")?.to_i().max(0) as usize,
-            &crate::excerpt::Options {
-                strip_links: true,
-                image_mode: crate::excerpt::ImageMode::Strip,
-                ..Default::default()
-            },
-            crate::excerpt::Plugins::from_settings(s)?,
-        );
-        sqlx::query("UPDATE topics SET excerpt = $2 WHERE id = $1")
-            .bind(topic.id)
-            .bind(excerpt)
-            .execute(&mut *conn)
-            .await?;
+        crate::topics::excerpt::sync(&mut *conn, s, topic.id, &post.cooked).await?;
     }
     // advance_draft_sequence for the last editor.
     next_draft_sequence(&mut *conn, editor_user.id, &format!("topic_{}", topic.id)).await?;

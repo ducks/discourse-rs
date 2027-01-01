@@ -330,10 +330,10 @@ impl Search<'_> {
                 .secure_category_ids(&mut *self.conn, self.settings)
                 .await?;
             if secure_ids.is_empty() {
-                q.and("(categories.id IS NULL) OR (NOT categories.read_restricted)");
+                q.and("(topics.category_id IS NULL) OR (NOT categories.read_restricted)");
             } else {
                 q.and(format!(
-                    "(categories.id IS NULL) OR (NOT categories.read_restricted) OR (categories.id IN ({}))",
+                    "(topics.category_id IS NULL) OR (NOT categories.read_restricted) OR (categories.id IN ({}))",
                     id_list(&secure_ids)
                 ));
             }

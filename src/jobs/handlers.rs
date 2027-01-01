@@ -1451,21 +1451,7 @@ async fn process_post(state: &AppState, args: &Value) -> Result<(), AppError> {
                     Unsupported("syncing a category description after post processing").into(),
                 );
             }
-            let excerpt = crate::excerpt::excerpt(
-                &html,
-                s.get("topic_excerpt_maxlength")?.to_i().max(0) as usize,
-                &crate::excerpt::Options {
-                    strip_links: true,
-                    image_mode: crate::excerpt::ImageMode::Strip,
-                    ..Default::default()
-                },
-                crate::excerpt::Plugins::from_settings(&s)?,
-            );
-            sqlx::query("UPDATE topics SET excerpt = $2 WHERE id = $1")
-                .bind(post.topic_id)
-                .bind(excerpt)
-                .execute(&mut *conn)
-                .await?;
+            crate::topics::excerpt::sync(&mut conn, &s, post.topic_id, &html).await?;
         }
         if let Some(user_id) = post.user_id {
             let urls = Urls {

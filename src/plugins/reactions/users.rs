@@ -522,10 +522,10 @@ impl Reader<'_> {
                 .secure_category_ids(&mut *self.conn, self.settings)
                 .await?;
             if secure.is_empty() {
-                sql.push_str(" AND (c.read_restricted IS NULL OR NOT c.read_restricted)");
+                sql.push_str(" AND (t.category_id IS NULL OR NOT c.read_restricted)");
             } else {
                 sql.push_str(&format!(
-                    " AND (c.read_restricted IS NULL OR NOT c.read_restricted \
+                    " AND (t.category_id IS NULL OR NOT c.read_restricted \
                        OR (c.read_restricted AND c.id IN ({})))",
                     secure
                         .iter()
