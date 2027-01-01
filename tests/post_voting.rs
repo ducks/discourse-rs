@@ -419,7 +419,8 @@ async fn a_comment_is_cooked_notified_and_published() {
             "post_voting_vote_count",
             "user_voted",
             "available_flags",
-            "reviewable_id"
+            "reviewable_id",
+            "url"
         ]
     );
     assert_eq!(body["username"], "user1");

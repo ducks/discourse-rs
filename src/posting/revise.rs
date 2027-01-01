@@ -597,6 +597,10 @@ pub async fn revise_with(
                 new_record: false,
                 post_id: Some(post.id),
                 user_id: post.user_id.unwrap_or(editor_user.id),
+                edit: Some(validate::Edit {
+                    raw_was: &post.raw,
+                    title: (post.post_number == 1).then_some(topic_title.as_str()),
+                }),
             },
             &analysis,
         )

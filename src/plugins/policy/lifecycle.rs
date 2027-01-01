@@ -37,14 +37,14 @@ pub fn extract(cooked: &str) -> Vec<String> {
     found.iter().map(node_html).collect()
 }
 
-/// `policy_target_group_name`: the policy's `data-add-users-to-group`.
-fn target_group_name(policy_html: &str) -> Option<String> {
+/// `policy_grant_attributes`: the group the policy adds people to, and
+/// the groups that may accept it.
+fn grant_attributes(policy_html: &str) -> [Option<String>; 3] {
     let dom = parse(policy_html);
     let mut found = Vec::new();
     policies(&fragment_root(&dom), false, true, &mut found);
-    found
-        .first()
-        .and_then(|p| attr(p, "data-add-users-to-group"))
+    ["data-add-users-to-group", "data-group", "data-groups"]
+        .map(|name| found.first().and_then(|p| attr(p, name)))
 }
 
 /// What the validator reads of the post being saved.
@@ -97,16 +97,19 @@ pub async fn validate_post(
     {
         return Ok(denied);
     }
-    // acting_user_can_manage_target_groups?: a target group set or changed
-    // must be one the editor may manage, when the author may.
-    let old_targets: Vec<Option<String>> = old.iter().map(|p| target_group_name(p)).collect();
+    // acting_user_can_manage_target_groups?: where the target group or who
+    // may accept is set or changed, the editor must be able to manage the
+    // target group, when the author may.
+    let old_grants: Vec<_> = old.iter().map(|p| grant_attributes(p)).collect();
     for (index, policy) in new.iter().enumerate() {
-        let Some(target) = target_group_name(policy).filter(|t| !crate::ruby::is_blank(t)) else {
-            continue;
-        };
-        if old_targets.get(index).cloned().flatten().as_deref() == Some(target.as_str()) {
+        let grant = grant_attributes(policy);
+        if old_grants.get(index) == Some(&grant) {
             continue;
         }
+        let [target, ..] = grant;
+        let Some(target) = target.filter(|t| !crate::ruby::is_blank(t)) else {
+            continue;
+        };
         let Some(group_id) = group_id_by_name(conn, &target).await? else {
             continue;
         };
@@ -500,7 +503,7 @@ mod tests {
         let found = extract(cooked);
         assert_eq!(found.len(), 1);
         assert!(found[0].contains("data-group=\"a\""));
-        assert_eq!(target_group_name(&found[0]), None);
+        assert_eq!(grant_attributes(&found[0])[0], None);
     }
 
     #[test]

@@ -412,6 +412,36 @@ pub async fn apply_to_text(
     replace_text(&text, &words_for_action(&mut *conn, s, LINK).await?)
 }
 
+/// `adds_words_requiring_approval?(previous_text)`: the text has a word
+/// needing approval more times than it had before.
+pub async fn adds_words_requiring_approval(
+    conn: &mut PgConnection,
+    s: &SiteSettings,
+    text: &str,
+    previous: &str,
+) -> Result<bool, AppError> {
+    for c in compiled_for_action(conn, s, REQUIRE_APPROVAL).await? {
+        let re = c.regex()?;
+        // words_requiring_approval.tally
+        let tally = |text: &str| -> Result<std::collections::HashMap<String, usize>, AppError> {
+            let mut counts = std::collections::HashMap::new();
+            for m in re.find_iter(text) {
+                let m = m.map_err(|_| Unsupported("watched word regexp backtracking limit"))?;
+                *counts.entry(m.as_str().to_lowercase()).or_default() += 1;
+            }
+            Ok(counts)
+        };
+        let before = tally(previous)?;
+        if tally(text)?
+            .iter()
+            .any(|(word, count)| *count > before.get(word).copied().unwrap_or(0))
+        {
+            return Ok(true);
+        }
+    }
+    Ok(false)
+}
+
 /// `word_matches_for_action?(action, all_matches:)`: the first group of
 /// every match of each regexp (admin regexps: the first group that isn't
 /// blank, or the match when there are no groups), compacted, unique and

@@ -1,0 +1,82 @@
+{
+  "name": "replaces_media",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/36.json",
+      "params": {
+        "post": {
+          "raw": "A reply with a picture:\n\n![a picture](https://example.com/another.png)"
+        }
+      }
+    }
+  ],
+  "started_at": "2027-01-01T13:27:01.544276",
+  "transaction_started_at": "2027-01-01T13:27:00.172913",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Sorry, images, videos, or audio you add to a post need to be reviewed. Post them in a new reply instead."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "w3LwQAM7gLHm6mYtkL2odYpmeIk=",
+            "created_at": "2027-01-01T13:27:00.770834",
+            "rotated_at": "2027-01-01T13:27:00.769941",
+            "updated_at": "2027-01-01T13:27:00.770834",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "w3LwQAM7gLHm6mYtkL2odYpmeIk=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T13:27:01.56094",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "w3LwQAM7gLHm6mYtkL2odYpmeIk=",
+            "created_at": "2027-01-01T13:27:00.770834",
+            "rotated_at": "2027-01-01T13:27:00.769941",
+            "updated_at": "2027-01-01T13:27:00.770834",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "w3LwQAM7gLHm6mYtkL2odYpmeIk=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "skip_review_media_groups": "1|2"
+  },
+  "setup": [
+    "UPDATE posts SET raw = 'A reply with a picture:\n\n![a picture](https://example.com/picture.png)', cooked = '<p>A reply with a picture:</p>\n<p><img src=\"https://example.com/picture.png\" alt=\"a picture\"></p>' WHERE id = 36"
+  ],
+  "recorded_from": {
+    "case": "7274dd420d27bd8bb10d3258d664a439c1fce14d7f2d18de8b8831a8dc481828",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "adds_approval_word",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/36.json",
+      "params": {
+        "post": {
+          "raw": "Reply one from user1, now with a pending word added to it."
+        }
+      }
+    }
+  ],
+  "started_at": "2027-01-01T13:26:21.548086",
+  "transaction_started_at": "2027-01-01T13:26:18.508705",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Sorry, your edit includes words that need to be reviewed. Post them in a new reply instead."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "XcxJg+45NDtxz6vAg2YWFEy5pAM=",
+            "created_at": "2027-01-01T13:26:19.943427",
+            "rotated_at": "2027-01-01T13:26:19.937653",
+            "updated_at": "2027-01-01T13:26:19.943427",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "XcxJg+45NDtxz6vAg2YWFEy5pAM=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T13:26:21.564372",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "XcxJg+45NDtxz6vAg2YWFEy5pAM=",
+            "created_at": "2027-01-01T13:26:19.943427",
+            "rotated_at": "2027-01-01T13:26:19.937653",
+            "updated_at": "2027-01-01T13:26:19.943427",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "XcxJg+45NDtxz6vAg2YWFEy5pAM=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {},
+  "setup": [
+    "INSERT INTO watched_words (id, word, action, replacement, case_sensitive, html, created_at, updated_at) VALUES (941, 'pending', 3, NULL, FALSE, FALSE, now(), now())"
+  ],
+  "recorded_from": {
+    "case": "250b23fb992b01eca3909ceabffc2b6cf9acbfbd3bef906615cd388a6489c58a",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

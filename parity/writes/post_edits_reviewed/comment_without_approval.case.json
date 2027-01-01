@@ -1,0 +1,20 @@
+{
+  "user": "user1",
+  "settings": {
+    "post_voting_enabled": true
+  },
+  "setup": [
+    "INSERT INTO watched_words (id, word, action, replacement, case_sensitive, html, created_at, updated_at) VALUES (941, 'pending', 3, NULL, FALSE, FALSE, now(), now())",
+    "UPDATE topics SET subtype = 'question_answer' WHERE id = 35"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/post_voting/comments.json",
+      "params": {
+        "post_id": 36,
+        "raw": "This comment is quite fine."
+      }
+    }
+  ]
+}

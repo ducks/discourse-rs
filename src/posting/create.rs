@@ -807,6 +807,7 @@ pub async fn create_with(
             new_record: true,
             post_id: None,
             user_id: user.id,
+            edit: None,
         },
         &analysis,
     )
@@ -887,6 +888,7 @@ pub async fn create_with(
                 new_record: true,
                 post_id: None,
                 user_id: user.id,
+                edit: None,
             },
             &analysis,
         )

@@ -1,0 +1,81 @@
+{
+  "name": "repeats_approval_word",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/36.json",
+      "params": {
+        "post": {
+          "raw": "A reply that is pending already, and pending once more."
+        }
+      }
+    }
+  ],
+  "started_at": "2027-01-01T13:26:59.669477",
+  "transaction_started_at": "2027-01-01T13:26:58.05458",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Sorry, your edit includes words that need to be reviewed. Post them in a new reply instead."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "3f9d0TgjP9IWq24o7Hsjb3FGT1Q=",
+            "created_at": "2027-01-01T13:26:58.619591",
+            "rotated_at": "2027-01-01T13:26:58.618595",
+            "updated_at": "2027-01-01T13:26:58.619591",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "3f9d0TgjP9IWq24o7Hsjb3FGT1Q=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T13:26:59.681593",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "3f9d0TgjP9IWq24o7Hsjb3FGT1Q=",
+            "created_at": "2027-01-01T13:26:58.619591",
+            "rotated_at": "2027-01-01T13:26:58.618595",
+            "updated_at": "2027-01-01T13:26:58.619591",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "3f9d0TgjP9IWq24o7Hsjb3FGT1Q=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {},
+  "setup": [
+    "INSERT INTO watched_words (id, word, action, replacement, case_sensitive, html, created_at, updated_at) VALUES (941, 'pending', 3, NULL, FALSE, FALSE, now(), now())",
+    "UPDATE posts SET raw = 'A reply that is pending already.', cooked = '<p>A reply that is pending already.</p>' WHERE id = 36"
+  ],
+  "recorded_from": {
+    "case": "89f4d9cee6f7d9697379a58dda7dc7e6b5d91c7afa223ddbc87e46cb0c1cdbc7",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

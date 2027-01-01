@@ -1,0 +1,79 @@
+{
+  "name": "media_link_not_allowed",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "raw": "A reply with a video on its own line:\n\nhttps://example.com/clip.mp4"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T13:26:49.738653",
+  "transaction_started_at": "2027-01-01T13:26:48.266763",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "action": "create_post",
+        "errors": [
+          "Sorry, you can't include images, videos, or audio in posts. You can link to them within a sentence instead."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "mwtc2W+IJkl1vIjxCpTfKaQ5hyc=",
+            "created_at": "2027-01-01T13:26:48.704436",
+            "rotated_at": "2027-01-01T13:26:48.702966",
+            "updated_at": "2027-01-01T13:26:48.704436",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "mwtc2W+IJkl1vIjxCpTfKaQ5hyc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T13:26:49.751418",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "mwtc2W+IJkl1vIjxCpTfKaQ5hyc=",
+            "created_at": "2027-01-01T13:26:48.704436",
+            "rotated_at": "2027-01-01T13:26:48.702966",
+            "updated_at": "2027-01-01T13:26:48.704436",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "mwtc2W+IJkl1vIjxCpTfKaQ5hyc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "embedded_media_post_allowed_groups": "1|2"
+  },
+  "recorded_from": {
+    "case": "91311ae03d377fed605fd14aaa22480138ca7cbbbb0db2f636f36ae8f2412f06",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

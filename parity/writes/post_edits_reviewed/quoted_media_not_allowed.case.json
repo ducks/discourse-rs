@@ -1,0 +1,16 @@
+{
+  "user": "user1",
+  "settings": {
+    "embedded_media_post_allowed_groups": "1|2"
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "raw": "[quote=\"user0, post:1, topic:35\"]\n![a picture](https://example.com/picture.png)\n[/quote]\n\nA reply that quotes an image."
+      }
+    }
+  ]
+}

@@ -492,11 +492,25 @@ pub async fn posting_review_required(
 /// `contains_embedded_media?(args)`: the raw, cooked as `Post.new(raw:,
 /// topic_id:)` would, embeds media (PostAnalyzer#embedded_media_count).
 async fn contains_embedded_media(ctx: &Ctx<'_>, args: &ApprovalArgs<'_>) -> Result<bool, AppError> {
+    Ok(!embedded_media_keys(ctx, args.raw, args.topic_id)
+        .await?
+        .is_empty())
+}
+
+/// `PostAnalyzer.new(raw, topic_id).embedded_media_keys`
+async fn embedded_media_keys(
+    ctx: &Ctx<'_>,
+    raw: &str,
+    topic_id: Option<i32>,
+) -> Result<Vec<String>, AppError> {
+    if raw.trim().is_empty() {
+        return Ok(Vec::new());
+    }
     let cooked = crate::pretty_text::cook(
         ctx.host,
-        args.raw,
+        raw,
         &crate::pretty_text::MarkdownOptions {
-            topic_id: args.topic_id.map(i64::from),
+            topic_id: topic_id.map(i64::from),
             post_id: None,
             user_id: None,
             force_quote_link: false,
@@ -507,7 +521,141 @@ async fn contains_embedded_media(ctx: &Ctx<'_>, args: &ApprovalArgs<'_>) -> Resu
     )
     .await?;
     let base_path = ctx.config.globals.relative_url_root().to_string();
-    Ok(analyze(&cooked, &base_path)?.embedded_media > 0)
+    embedded_media(ctx, analyze(&cooked, &base_path)?.media)
+}
+
+/// An image, video or audio of a cooked post (PostAnalyzer.embedded_media).
+#[derive(Debug)]
+pub struct Media {
+    /// `embedded_media_keys`: its HTML without its cosmetic attributes.
+    key: String,
+    /// The link of one still to be oneboxed, which is media only when
+    /// `media_onebox?` says so.
+    pending: Option<String>,
+}
+
+impl Media {
+    fn embedded(&self, hostname: &str, base_path: &str) -> bool {
+        self.pending
+            .as_deref()
+            .is_none_or(|url| media_onebox(url, hostname, base_path))
+    }
+}
+
+/// The keys of what is embedded media, its pending oneboxes told apart
+/// by this site's hostname.
+fn embedded_media(ctx: &Ctx<'_>, media: Vec<Media>) -> Result<Vec<String>, AppError> {
+    let hostname = crate::url::Urls {
+        config: ctx.config,
+        settings: ctx.settings,
+    }
+    .current_hostname()?;
+    let base_path = ctx.config.globals.relative_url_root().to_string();
+    Ok(media
+        .into_iter()
+        .filter(|m| m.embedded(&hostname, &base_path))
+        .map(|m| m.key)
+        .collect())
+}
+
+/// `PostAnalyzer.media_onebox?`: a video or audio upload of this site, or
+/// a url the image, video or audio onebox engine takes.
+fn media_onebox(url: &str, hostname: &str, base_path: &str) -> bool {
+    static UPLOADED: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r"(?i)\.(mov|mp4|webm|m4v|3gp|ogv|avi|mpeg|mp3|og[ga]|opus|wav|m4[abpr]|aac|flac)\z",
+        )
+        .unwrap()
+    });
+    static ENGINES: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r"(?im)^(https?:)?//(.+\.(png|jpg|jpeg|gif|bmp|tif|tiff|webp|avif)|.*\.(mov|mp4|webm|ogv|mp3|ogg|opus|wav|m4a))(\?.*)?$",
+        )
+        .unwrap()
+    });
+    let Ok(base) = url::Url::parse(&format!("https://{hostname}/")) else {
+        return false;
+    };
+    let Ok(parsed) = base.join(url) else {
+        return false;
+    };
+    if parsed.host_str() == base.host_str()
+        && parsed.path().starts_with(&format!("{base_path}/uploads/"))
+    {
+        return UPLOADED.is_match(parsed.path());
+    }
+    ENGINES.is_match(url)
+}
+
+/// `PostAnalyzer.embedded_media` over the cooked post as it is, quotes
+/// included: nothing in a rich onebox's preview or an elided part.
+/// `outer` is the `a.onebox` or `picture` the node is in, whose HTML is
+/// its key. Takes the cosmetic attributes off what it finds.
+fn collect_media(
+    node: &Handle,
+    onebox: Option<&Handle>,
+    picture: Option<&Handle>,
+    out: &mut Vec<Media>,
+) {
+    const ALLOWED: [&str; 5] = [
+        "avatar",
+        "favicon",
+        "thumbnail",
+        "emoji",
+        "ytp-thumbnail-image",
+    ];
+    let name = element_name(node);
+    if let Some(name) = name {
+        if (name == "aside" && has_class(node, "onebox")) || has_class(node, "elided") {
+            return;
+        }
+        if (matches!(name, "img" | "video" | "audio")
+            || has_class(node, "video-placeholder-container"))
+            && !ALLOWED.iter().any(|class| has_class(node, class))
+        {
+            out.push(Media {
+                key: media_key(onebox.or(picture).unwrap_or(node)),
+                pending: None,
+            });
+        }
+        if name == "a"
+            && has_class(node, "onebox")
+            && !crate::pretty_text::cleanup::all_elements_within(node)
+                .iter()
+                .any(|n| element_name(n) == Some("img"))
+        {
+            out.push(Media {
+                key: media_key(node),
+                pending: Some(attr(node, "href").unwrap_or_default()),
+            });
+        }
+    }
+    let onebox = if name == Some("a") && has_class(node, "onebox") {
+        Some(node)
+    } else {
+        onebox
+    };
+    let picture = (name == Some("picture")).then_some(node);
+    for child in node.children.borrow().iter() {
+        collect_media(child, onebox, picture, out);
+    }
+}
+
+/// The node's HTML without COSMETIC_MEDIA_ATTRIBUTES.
+fn media_key(node: &Handle) -> String {
+    for element in
+        std::iter::once(node.clone()).chain(crate::pretty_text::cleanup::all_elements_within(node))
+    {
+        if let NodeData::Element { attrs, .. } = &element.data {
+            attrs.borrow_mut().retain(|a| {
+                !matches!(
+                    &*a.name.local,
+                    "alt" | "role" | "title" | "width" | "height"
+                )
+            });
+        }
+    }
+    crate::pretty_text::cleanup::node_html(node)
 }
 
 /// PostAnalyzer over a cooked post, after PostStripper.
@@ -516,7 +664,7 @@ pub struct Analysis {
     pub mentions: usize,
     /// `raw_mentions`: the mentioned names, lowercased, deduplicated.
     pub mention_names: Vec<String>,
-    pub embedded_media: usize,
+    pub media: Vec<Media>,
     /// The hrefs of `a.attachment` links; `attachment_count` keeps those
     /// under the store's base urls.
     pub attachment_hrefs: Vec<String>,
@@ -566,6 +714,7 @@ pub fn analyze_stripped(
     mentions.dedup();
     a.mentions = mentions.len();
     a.mention_names = mentions;
+    collect_media(&fragment_root(&dom), None, None, &mut a.media);
     Ok(a)
 }
 
@@ -636,38 +785,22 @@ fn walk(node: &Handle, bp: &str, stripped: Strip, a: &mut Analysis, mentions: &m
                 mentions.push(name.to_lowercase());
             }
         }
-        match name {
-            "img" | "video" | "audio" => {
-                let allowed = [
-                    "avatar",
-                    "favicon",
-                    "thumbnail",
-                    "emoji",
-                    "ytp-thumbnail-image",
-                ];
-                let class = attr(node, "class").unwrap_or_default();
-                if !class.split_whitespace().any(|c| allowed.contains(&c)) {
-                    a.embedded_media += 1;
-                }
+        if name == "a" {
+            let href = attr(node, "href").unwrap_or_default();
+            if has_class(node, "attachment") {
+                a.attachment_hrefs.push(href.clone());
             }
-            "a" => {
-                let href = attr(node, "href").unwrap_or_default();
-                if has_class(node, "attachment") {
-                    a.attachment_hrefs.push(href.clone());
-                }
-                let class = attr(node, "class").unwrap_or_default();
-                let is_mention = class.contains("mention")
-                    && (href.starts_with(&format!("{bp}/u/"))
-                        || href.starts_with(&format!("{bp}/users/")));
-                let is_anchor = class.contains("anchor") && href.starts_with('#');
-                let is_hashtag = class.contains("hashtag")
-                    && (href.starts_with(&format!("{bp}/c/"))
-                        || href.starts_with(&format!("{bp}/tag/")));
-                if !is_mention && !is_anchor && !is_hashtag {
-                    a.links.push(href);
-                }
+            let class = attr(node, "class").unwrap_or_default();
+            let is_mention = class.contains("mention")
+                && (href.starts_with(&format!("{bp}/u/"))
+                    || href.starts_with(&format!("{bp}/users/")));
+            let is_anchor = class.contains("anchor") && href.starts_with('#');
+            let is_hashtag = class.contains("hashtag")
+                && (href.starts_with(&format!("{bp}/c/"))
+                    || href.starts_with(&format!("{bp}/tag/")));
+            if !is_mention && !is_anchor && !is_hashtag {
+                a.links.push(href);
             }
-            _ => {}
         }
         if name == "pre" {
             for child in node.children.borrow().iter() {
@@ -722,6 +855,16 @@ pub struct PostInput<'a> {
     pub new_record: bool,
     pub post_id: Option<i32>,
     pub user_id: i32,
+    /// What an edit changes the raw from; None for a new post.
+    pub edit: Option<Edit<'a>>,
+}
+
+/// An edited post as it was.
+#[derive(Clone, Copy)]
+pub struct Edit<'a> {
+    pub raw_was: &'a str,
+    /// The topic's title, for its first post.
+    pub title: Option<&'a str>,
 }
 
 /// `PostValidator.skips_content_validation?` for a non-staged acting
@@ -915,6 +1058,21 @@ pub async fn body_errors(
     Ok(errors)
 }
 
+/// `PostAnalyzer#embedded_media_count`
+fn embedded_media_count(ctx: &Ctx<'_>, analysis: &Analysis) -> Result<usize, AppError> {
+    let hostname = crate::url::Urls {
+        config: ctx.config,
+        settings: ctx.settings,
+    }
+    .current_hostname()?;
+    let base_path = ctx.config.globals.relative_url_root().to_string();
+    Ok(analysis
+        .media
+        .iter()
+        .filter(|m| m.embedded(&hostname, &base_path))
+        .count())
+}
+
 /// PostValidator's other validators, once `raw_errors` found none:
 /// `errors.full_messages` (all on base).
 pub async fn base_errors(
@@ -943,6 +1101,7 @@ pub async fn base_errors(
             }
         };
 
+    let embedded = embedded_media_count(ctx, analysis)?;
     if !acting.is_staff() {
         // max_mention_validator
         if trusted || post.private_message {
@@ -970,7 +1129,7 @@ pub async fn base_errors(
                 &mut errors,
                 "no_embedded_media_allowed_group",
                 "no_embedded_media_allowed_group",
-                analysis.embedded_media,
+                embedded,
                 0,
             );
         } else if acting_user.trust_level == 0 {
@@ -979,9 +1138,40 @@ pub async fn base_errors(
                 &mut errors,
                 "no_embedded_media_allowed",
                 "too_many_embedded_media",
-                analysis.embedded_media,
+                embedded,
                 max,
             );
+        }
+    }
+    // regular_user_edit?
+    if let Some(edit) = post.edit
+        && edit.raw_was != post.raw
+        && !acting.is_staff()
+        && acting_user.id > 0
+        && !post.private_message
+    {
+        // media_review_edit_validator
+        if errors.is_empty()
+            && embedded > 0
+            && !acting.in_setting_groups(s, "skip_review_media_groups")?
+        {
+            let media = embedded_media_keys(ctx, post.raw, post.topic_id).await?;
+            let previous = embedded_media_keys(ctx, edit.raw_was, post.topic_id).await?;
+            if media.iter().any(|m| !previous.contains(m)) {
+                errors.push(ctx.t("edit_adds_media_needing_review"));
+            }
+        }
+        // watched_words_approval_edit_validator
+        let title = edit.title.unwrap_or("");
+        if crate::word_watcher::adds_words_requiring_approval(
+            &mut *conn,
+            s,
+            &format!("{title} {}", post.raw),
+            &format!("{title} {}", edit.raw_was),
+        )
+        .await?
+        {
+            errors.push(ctx.t("edit_adds_words_needing_approval"));
         }
     }
     // max_attachments_validator

@@ -309,7 +309,13 @@ pub async fn load_more(
         .bind(post.id)
         .fetch_all(&mut *conn)
         .await?;
-    let flagging = Flagging::load(conn, ctx.settings, guardian).await?;
+    let flagging = Flagging::load(
+        conn,
+        ctx.settings,
+        guardian,
+        ctx.config.globals.relative_url_root(),
+    )
+    .await?;
     let mut out = Vec::with_capacity(comments.len());
     for c in &comments {
         out.push(serialize(conn, &flagging, guardian, c).await?);
@@ -342,6 +348,26 @@ pub async fn create(
     if !guardian.can_create_post_on_topic(ctx.settings, &topic, can_post_anywhere)? {
         return Ok(Outcome::Forbidden);
     }
+    // comment_requires_approval?
+    let approval = crate::posting::validate::post_needs_approval(
+        &mut *conn,
+        ctx,
+        guardian,
+        &crate::posting::validate::ApprovalArgs {
+            raw: raw.unwrap_or(""),
+            title: None,
+            topic_id: Some(topic.id),
+            category_id: None,
+            typing_duration_msecs: 0,
+            first_post_checks: false,
+        },
+    )
+    .await?;
+    if approval.reason.is_some() {
+        return Ok(Outcome::Errors(vec![
+            ctx.t("post_voting.comment.errors.requires_approval"),
+        ]));
+    }
     // before_validation :cook_raw, if the raw is set and not oversized.
     let (raw, cooked) = match raw {
         Some(raw) if raw_exceeds_max_length(ctx.settings, raw)? => (Some(raw.to_string()), None),
@@ -373,7 +399,13 @@ pub async fn create(
         .await?
         .ok_or(Unsupported("a comment gone as it was created"))?;
     publish_created(conn, ctx, &post, &comment).await?;
-    let flagging = Flagging::load(conn, ctx.settings, guardian).await?;
+    let flagging = Flagging::load(
+        conn,
+        ctx.settings,
+        guardian,
+        ctx.config.globals.relative_url_root(),
+    )
+    .await?;
     Ok(Outcome::Done(
         serialize(conn, &flagging, guardian, &comment).await?,
     ))
@@ -483,7 +515,13 @@ async fn publish_created(
     comment: &Comment,
 ) -> Result<(), AppError> {
     let anonymous = Guardian::anonymous();
-    let flagging = Flagging::load(conn, ctx.settings, &anonymous).await?;
+    let flagging = Flagging::load(
+        conn,
+        ctx.settings,
+        &anonymous,
+        ctx.config.globals.relative_url_root(),
+    )
+    .await?;
     let serialized = serialize(conn, &flagging, &anonymous, comment).await?;
     let mut opts = Map::new();
     opts.insert("comment".into(), serialized);
@@ -576,7 +614,13 @@ pub async fn update(
         false,
     )
     .await?;
-    let flagging = Flagging::load(conn, ctx.settings, guardian).await?;
+    let flagging = Flagging::load(
+        conn,
+        ctx.settings,
+        guardian,
+        ctx.config.globals.relative_url_root(),
+    )
+    .await?;
     Ok(Outcome::Done(
         serialize(conn, &flagging, guardian, &comment).await?,
     ))
@@ -654,7 +698,13 @@ pub async fn flag(
         return Ok(Outcome::InvalidParameter("flag_type_id"));
     }
     // ensure_can_flag_post_voting_comment!
-    let flagging = Flagging::load(conn, ctx.settings, guardian).await?;
+    let flagging = Flagging::load(
+        conn,
+        ctx.settings,
+        guardian,
+        ctx.config.globals.relative_url_root(),
+    )
+    .await?;
     let can_see = see_post(conn, ctx, guardian, comment.post_id)
         .await?
         .is_some();

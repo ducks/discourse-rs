@@ -1,0 +1,19 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE posts SET raw = 'this is the first post', cooked = '<p>this is the first post</p>' WHERE id = 52"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "raw": "[quote=\"user0, post:5, topic:35\"]\nthis is the first post\n[/quote]\n\nand **this** is the third reply of mine"
+      }
+    }
+  ],
+  "run_jobs": [
+    "process_post"
+  ]
+}

@@ -1069,6 +1069,44 @@ fn single_quote_text(cooked: &str) -> Option<String> {
     )
 }
 
+/// `only_the_quote_is_removed?`: the cut, made without parsing the raw,
+/// leaves the rest of the post cooked as it was with the quote in place.
+/// Otherwise it took markup that held something back (a code fence).
+async fn only_the_quote_is_removed(
+    host: &crate::pretty_text::Host,
+    topic_id: i32,
+    raw: &str,
+    quoteless: &str,
+) -> Result<bool, AppError> {
+    use crate::pretty_text::cleanup::{attr, element_name, fragment_root, node_html, parse};
+    let options = crate::pretty_text::MarkdownOptions {
+        topic_id: Some(i64::from(topic_id)),
+        ..Default::default()
+    };
+    let with_quote = crate::pretty_text::cook(host, raw, &options).await?;
+    let without = crate::pretty_text::cook(host, quoteless, &options).await?;
+    // canonical_cooked
+    let canonical = |html: &str, drop_quotes: bool| {
+        static BETWEEN: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+            regex::Regex::new(r">[ \t\n\x0B\x0C\r]+<").expect("valid regex")
+        });
+        let dom = parse(html);
+        let kept: String = fragment_root(&dom)
+            .children
+            .borrow()
+            .iter()
+            .filter(|n| {
+                !(drop_quotes
+                    && element_name(n) == Some("aside")
+                    && attr(n, "class").is_some_and(|c| c.contains("quote")))
+            })
+            .map(node_html)
+            .collect();
+        crate::ruby::strip(&BETWEEN.replace_all(&kept, "><")).to_string()
+    };
+    Ok(canonical(&without, false) == canonical(&with_quote, true))
+}
+
 /// `CookedPostProcessor#remove_full_quote_on_direct_reply`: a reply whose
 /// only top-level quote holds the whole of the post before it (the last
 /// regular one shown) loses that quote, revised by the system user; the
@@ -1123,11 +1161,14 @@ async fn remove_full_quote_on_direct_reply(
     if crate::ruby::strip(raw) == quoteless {
         return Ok(None);
     }
+    let host = crate::pretty_text::Host::from_state(state);
+    if !only_the_quote_is_removed(&host, topic_id, raw, &quoteless).await? {
+        return Ok(None);
+    }
     let system = crate::session::current::SessionUser::load(&mut *conn, -1)
         .await?
         .ok_or(Unsupported("a site without its system user"))?;
     let guardian = crate::guardian::Guardian::for_user(&mut *conn, &system).await?;
-    let host = crate::pretty_text::Host::from_state(state);
     let ctx = crate::posting::Ctx {
         host: &host,
         settings: s,

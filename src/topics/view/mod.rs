@@ -580,6 +580,7 @@ impl TopicView<'_> {
                     &mut *self.conn,
                     self.settings,
                     self.guardian,
+                    self.urls.config.globals.relative_url_root(),
                     &post_ids,
                 )
                 .await?,

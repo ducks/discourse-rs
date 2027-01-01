@@ -1,0 +1,84 @@
+{
+  "name": "first_post_adds_approval_word",
+  "user": "user0",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/35.json",
+      "params": {
+        "title": "A changed title for this topic",
+        "post": {
+          "raw": "The first post of the topic, now with pending written in it."
+        }
+      }
+    }
+  ],
+  "started_at": "2027-01-01T13:26:38.788493",
+  "transaction_started_at": "2027-01-01T13:26:37.143373",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Sorry, your edit includes words that need to be reviewed. Post them in a new reply instead."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 2,
+            "client_ip": "127.0.0.1",
+            "auth_token": "BkVGnJ/iYpNUjxKFMwULOYNjvos=",
+            "created_at": "2027-01-01T13:26:37.705772",
+            "rotated_at": "2027-01-01T13:26:37.704447",
+            "updated_at": "2027-01-01T13:26:37.705772",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "BkVGnJ/iYpNUjxKFMwULOYNjvos=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T13:26:38.800813",
+            "user_id": 2,
+            "client_ip": "127.0.0.1",
+            "auth_token": "BkVGnJ/iYpNUjxKFMwULOYNjvos=",
+            "created_at": "2027-01-01T13:26:37.705772",
+            "rotated_at": "2027-01-01T13:26:37.704447",
+            "updated_at": "2027-01-01T13:26:37.705772",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "BkVGnJ/iYpNUjxKFMwULOYNjvos=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "post_edit_time_limit": 0,
+    "tl2_post_edit_time_limit": 0
+  },
+  "setup": [
+    "INSERT INTO watched_words (id, word, action, replacement, case_sensitive, html, created_at, updated_at) VALUES (941, 'pending', 3, NULL, FALSE, FALSE, now(), now())"
+  ],
+  "recorded_from": {
+    "case": "5f9268f874b2db23a032fe19dcdc43629b04ecbb05d60bd7c0680f131e7b6982",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

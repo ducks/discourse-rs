@@ -1,0 +1,113 @@
+{
+  "name": "comment_without_approval",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/post_voting/comments.json",
+      "params": {
+        "post_id": 36,
+        "raw": "This comment is quite fine."
+      }
+    }
+  ],
+  "started_at": "2027-01-01T13:26:36.743376",
+  "transaction_started_at": "2027-01-01T13:26:35.521274",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "id": 1,
+        "user_id": 3,
+        "name": "User1",
+        "username": "user1",
+        "created_at": "2027-01-01T13:26:36.821Z",
+        "raw": "This comment is quite fine.",
+        "cooked": "<p>This comment is quite fine.</p>",
+        "post_voting_vote_count": 0,
+        "user_voted": false,
+        "available_flags": [],
+        "reviewable_id": null,
+        "url": "/p/36#post-voting-comment-1"
+      }
+    }
+  ],
+  "changes": {
+    "post_voting_comments": {
+      "inserted": [
+        {
+          "id": 1,
+          "raw": "This comment is quite fine.",
+          "cooked": "<p>This comment is quite fine.</p>",
+          "post_id": 36,
+          "user_id": 3,
+          "created_at": "2027-01-01T13:26:36.821651",
+          "deleted_at": null,
+          "updated_at": "2027-01-01T13:26:36.821651",
+          "deleted_by_id": null,
+          "qa_vote_count": 0,
+          "cooked_version": 1,
+          "last_editor_id": 3
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "5SILgHzLZesUCh3H6ZdOcFOv8T0=",
+            "created_at": "2027-01-01T13:26:36.00146",
+            "rotated_at": "2027-01-01T13:26:36.000753",
+            "updated_at": "2027-01-01T13:26:36.00146",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "5SILgHzLZesUCh3H6ZdOcFOv8T0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T13:26:36.754637",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "5SILgHzLZesUCh3H6ZdOcFOv8T0=",
+            "created_at": "2027-01-01T13:26:36.00146",
+            "rotated_at": "2027-01-01T13:26:36.000753",
+            "updated_at": "2027-01-01T13:26:36.00146",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "5SILgHzLZesUCh3H6ZdOcFOv8T0=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "post_voting_comments": 1
+  },
+  "settings": {
+    "post_voting_enabled": true
+  },
+  "setup": [
+    "INSERT INTO watched_words (id, word, action, replacement, case_sensitive, html, created_at, updated_at) VALUES (941, 'pending', 3, NULL, FALSE, FALSE, now(), now())",
+    "UPDATE topics SET subtype = 'question_answer' WHERE id = 35"
+  ],
+  "recorded_from": {
+    "case": "bb2a3a548df7a7b1dcfff62b86c8277723843b110cd76d93402adbb2d3a61938",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

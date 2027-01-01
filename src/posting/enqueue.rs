@@ -114,6 +114,7 @@ pub(super) async fn enqueue(
             new_record: true,
             post_id: None,
             user_id: user.id,
+            edit: None,
         },
     )
     .await?;
@@ -188,6 +189,7 @@ pub(super) async fn enqueue(
                     new_record: true,
                     post_id: None,
                     user_id: user.id,
+                    edit: None,
                 },
                 &analysis,
             )
