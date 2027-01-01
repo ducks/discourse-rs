@@ -250,6 +250,9 @@ pub enum Read {
         body: Vec<u8>,
         content_type: Option<String>,
         uri: Uri,
+        /// The connection ended or its time ran out before the page was
+        /// read (or enough of it).
+        cut_short: bool,
     },
     /// Nothing to read: an invalid or blocked address, a page that asked
     /// not to be oneboxed, an error, too many redirects.
@@ -315,9 +318,19 @@ fn post_target(url: &str) -> Option<(String, u16)> {
     Some((host, port))
 }
 
+/// `FinalDestination::HTTP::BACKGROUND_TIMEOUT`: a request's whole time
+/// outside of a web request.
+pub const BACKGROUND_TIMEOUT: Duration = Duration::from_secs(10);
+
 /// FinalDestination's options for `get`.
 pub struct Options {
+    /// Connecting, and waiting on each read.
     pub timeout: Duration,
+    /// `total_timeout`: each request from its lookup to its last byte.
+    pub total_timeout: Duration,
+    /// `validate_uri`: false lets any port and IP addresses through (the
+    /// SSRF check still holds).
+    pub validate_uri: bool,
     pub max_redirects: u32,
     /// `initial_https_redirect_ignore_limit`
     pub https_redirect_ignore_limit: bool,
@@ -584,13 +597,19 @@ impl Fetcher<'_> {
                 uri.scheme = "https".into();
                 uri.port = 443;
             }
-            if !self.valid(&uri)? {
+            if opts.validate_uri && !self.valid(&uri)? {
                 return Ok(Read::Nothing);
             }
             if opts.stop_at_blocked_pages && self.blocked_domain(&uri.host)? {
                 return Ok(Read::Nothing);
             }
-            let addrs = self.lookup(&uri).await?;
+            let deadline = tokio::time::Instant::now() + opts.total_timeout;
+            // A step's end: its own timeout, never past the request's.
+            let step = || deadline.min(tokio::time::Instant::now() + opts.timeout);
+            let Ok(addrs) = tokio::time::timeout_at(deadline, self.lookup(&uri)).await else {
+                return Ok(Read::Nothing);
+            };
+            let addrs = addrs?;
             let Some(addr) = addrs.first() else {
                 // SSRFError: RetrieveTitle gives up quietly.
                 return Ok(Read::Nothing);
@@ -612,7 +631,7 @@ impl Fetcher<'_> {
             if let Some(c) = &cookie {
                 request = request.header("Cookie", c.as_str());
             }
-            let response = match tokio::time::timeout(opts.timeout, request.send()).await {
+            let response = match tokio::time::timeout_at(step(), request.send()).await {
                 Ok(Ok(r)) => r,
                 _ => return Ok(Read::Nothing),
             };
@@ -641,11 +660,10 @@ impl Fetcher<'_> {
                 else {
                     return Ok(Read::Nothing);
                 };
-                let location = if location.starts_with('/') {
-                    format!("{}://{}{}", uri.scheme, uri.host, location)
-                } else {
-                    location
-                };
+                // absolute_location
+                let location = crate::onebox::uri::RubyUri::parse(&uri.to_url())
+                    .and_then(|from| from.merge(&location))
+                    .map_or(location, |to| to.to_s());
                 let Some(next) = Uri::parse(&location) else {
                     return Ok(Read::Nothing);
                 };
@@ -690,12 +708,15 @@ impl Fetcher<'_> {
             let limit = max_bytes(&uri);
             let mut body = Vec::new();
             let mut response = response;
+            let mut cut_short = false;
             loop {
-                let chunk = match tokio::time::timeout(opts.timeout, response.chunk()).await {
+                let chunk = match tokio::time::timeout_at(step(), response.chunk()).await {
                     Ok(Ok(Some(chunk))) => chunk,
                     Ok(Ok(None)) => break,
-                    // A read timeout: what was read stands only if done.
-                    _ => break,
+                    _ => {
+                        cut_short = true;
+                        break;
+                    }
                 };
                 body.extend_from_slice(&chunk);
                 if done(&body) || body.len() > limit {
@@ -706,6 +727,7 @@ impl Fetcher<'_> {
                 body,
                 content_type,
                 uri,
+                cut_short,
             });
         }
     }

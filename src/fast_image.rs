@@ -1,174 +1,96 @@
-//! `FastImage.size(url)` (the fastimage gem, 2.4.1, as Discourse patches
-//! it): an image's size read from the beginning of its file over HTTP,
-//! connecting only to addresses the SSRF check allows
-//! (FinalDestination::HTTP), certificates unverified, up to four
-//! redirects, two seconds a step. None wherever FastImage gives nil (a
-//! failed request, a type it doesn't know, a file it can't parse).
+//! `RemoteImage.size_and_animated(url)`, its size: an image's size read
+//! from the beginning of its file over HTTP through FinalDestination#get,
+//! no more of it than `max_image_size_kb`, parsed as FastImage (the
+//! fastimage gem, 2.4.1) does. None wherever that gives nil (a failed
+//! request, a type it doesn't know, a file it can't parse).
+//!
+//! Not ported: whether the image is animated. A response that comes
+//! compressed though it wasn't asked to, and an IPv6 address as the host,
+//! give None.
 //!
 //! Refused: SVG, HEIC/HEIF, AVIF and JPEG XL images, and the files
 //! whose broken headers make FastImage raise past its own rescue.
 
-use std::net::{IpAddr, SocketAddr};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
-use crate::final_destination::{Fetcher, Lookup};
-use crate::onebox::uri::RubyUri;
+use sqlx::PgConnection;
+
+use crate::final_destination::{BACKGROUND_TIMEOUT, Fetcher, Options, Read};
 use crate::{AppError, Unsupported};
 
-/// `FastImage::DefaultTimeout`
+/// The connection's and each read's timeout.
 const TIMEOUT: Duration = Duration::from_secs(2);
-/// FastImage follows this many redirects.
-const MAX_REDIRECTS: u32 = 4;
-/// `FinalDestination::HTTP::MAX_ADDRESSES_PER_FAMILY`
-const MAX_ADDRESSES_PER_FAMILY: usize = 5;
+/// `MIN_BYTES_FOR_TYPE`
+const MIN_BYTES_FOR_TYPE: usize = 1024;
 
-/// `FastImage.size(url)`: `(width, height)` as displayed (a JPEG or TIFF
-/// whose EXIF orientation turns it has its sides swapped).
-pub async fn size(fetcher: &Fetcher<'_>, url: &str) -> Result<Option<(i64, i64)>, AppError> {
-    // URI.parse, http(s) only (anything else is opened as a file name,
-    // which no url of another site is).
-    let Some(mut uri) = RubyUri::parse(url) else {
+/// `(width, height)` as displayed (a JPEG or TIFF whose EXIF orientation
+/// turns it has its sides swapped).
+pub async fn remote_size(
+    conn: &mut PgConnection,
+    fetcher: &Fetcher<'_>,
+    url: &str,
+) -> Result<Option<(i64, i64)>, AppError> {
+    let max_bytes = (fetcher.settings.get("max_image_size_kb")?.to_i().max(0) * 1024) as usize;
+    let opts = Options {
+        timeout: TIMEOUT,
+        total_timeout: BACKGROUND_TIMEOUT,
+        // Images on other ports are fetched too.
+        validate_uri: false,
+        max_redirects: 5,
+        https_redirect_ignore_limit: false,
+        stop_at_blocked_pages: false,
+        headers: Vec::new(),
+    };
+    // hostname, without any userinfo.
+    let url = match crate::onebox::uri::RubyUri::parse(url) {
+        Some(mut uri) => {
+            uri.userinfo = None;
+            uri.to_s()
+        }
+        None => return Ok(None),
+    };
+    // Parsing starts again from the first byte, so only once what came
+    // has doubled.
+    let parse_at = AtomicUsize::new(0);
+    let read = fetcher
+        .get(
+            conn,
+            &url,
+            &opts,
+            |_| max_bytes,
+            |body| {
+                if body.len() < parse_at.load(Ordering::Relaxed) {
+                    return false;
+                }
+                parse_at.store(body.len() * 2, Ordering::Relaxed);
+                answered(body)
+            },
+        )
+        .await?;
+    let Read::Page { body, .. } = read else {
         return Ok(None);
     };
-    let mut redirects = 0;
-    loop {
-        if !matches!(uri.scheme.as_deref(), Some("http" | "https")) || uri.host.is_none() {
-            return Ok(None);
-        }
-        let host = uri.host.clone().unwrap_or_default();
-        let host = host
-            .trim_start_matches('[')
-            .trim_end_matches(']')
-            .to_string();
-        let port = uri
-            .port
-            .unwrap_or(if uri.scheme.as_deref() == Some("https") {
-                443
-            } else {
-                80
-            });
-        // FinalDestination::HTTP#connect: the allowed addresses, IPv6
-        // first, five of each family; none is a SocketError.
-        let ips = match fetcher.lookup_and_filter_ips(&host).await? {
-            Lookup::Allowed(ips) => ips,
-            Lookup::Disallowed | Lookup::Failed => return Ok(None),
-        };
-        let (v6, v4): (Vec<IpAddr>, Vec<IpAddr>) = ips.into_iter().partition(IpAddr::is_ipv6);
-        let addrs: Vec<SocketAddr> = v6
-            .into_iter()
-            .take(MAX_ADDRESSES_PER_FAMILY)
-            .chain(v4.into_iter().take(MAX_ADDRESSES_PER_FAMILY))
-            .map(|ip| SocketAddr::new(ip, port))
-            .collect();
-        let client = reqwest::Client::builder()
-            .redirect(reqwest::redirect::Policy::none())
-            .danger_accept_invalid_certs(true)
-            .connect_timeout(TIMEOUT)
-            .resolve_to_addrs(&host, &addrs)
-            .build()?;
-        let request = client
-            .get(uri.to_s())
-            .header("Accept-Encoding", "identity")
-            .header("Accept", "*/*")
-            .header("User-Agent", crate::schema::user_agent());
-        let response = match tokio::time::timeout(TIMEOUT, request.send()).await {
-            Ok(Ok(r)) => r,
-            _ => return Ok(None),
-        };
-        let status = response.status();
-        if status.is_redirection() && redirects < MAX_REDIRECTS {
-            redirects += 1;
-            let Some(location) = response
-                .headers()
-                .get("location")
-                .and_then(|v| v.to_str().ok())
-                .filter(|l| !l.is_empty())
-                .map(str::to_string)
-            else {
-                return Ok(None);
-            };
-            // URI.join(uri, escaped_location(location)); an invalid one
-            // leaves the redirect itself, which is no success.
-            match uri.merge(&escaped_location(&location)) {
-                Some(next) => {
-                    uri = next;
-                    continue;
-                }
-                None => return Ok(None),
-            }
-        }
-        if !status.is_success() {
-            return Ok(None);
-        }
-        let gzip = response
-            .headers()
-            .get("content-encoding")
-            .and_then(|v| v.to_str().ok())
-            .is_some_and(|e| matches!(e, "deflate" | "gzip" | "x-gzip"));
-        return read_size(response, gzip).await;
+    match parse(&body) {
+        Parsed::Size(size) => Ok(size),
+        Parsed::Refused(what) => Err(Unsupported(what).into()),
     }
 }
 
-/// The body read until its size parses (or can't).
-async fn read_size(
-    mut response: reqwest::Response,
-    gzip: bool,
-) -> Result<Option<(i64, i64)>, AppError> {
-    let mut body = Vec::new();
-    loop {
-        let chunk = match tokio::time::timeout(TIMEOUT, response.chunk()).await {
-            Ok(Ok(chunk)) => chunk,
-            // A read timeout or a broken connection.
-            _ => return Ok(None),
-        };
-        let eof = chunk.is_none();
-        if let Some(chunk) = chunk {
-            body.extend_from_slice(&chunk);
-        }
-        let parsed = if gzip {
-            // Zlib::GzipReader over what has come: what decodes so far.
-            let mut decoded = Vec::new();
-            let mut decoder = flate2::read::GzDecoder::new(&body[..]);
-            let ok = std::io::Read::read_to_end(&mut decoder, &mut decoded).is_ok();
-            if !ok && eof && decoded.is_empty() {
-                return Ok(None);
-            }
-            parse(&decoded, eof)
-        } else {
-            parse(&body, eof)
-        };
-        match parsed {
-            Parsed::More => {}
-            Parsed::Done(size) => return Ok(size),
-            Parsed::Refused(what) => return Err(Unsupported(what).into()),
-        }
+/// `Result#answered`: nothing more of the file is needed.
+fn answered(bytes: &[u8]) -> bool {
+    match image_type(&Stream { bytes, pos: 0 }) {
+        Ok(None) | Err(Stop::Short | Stop::Fail) => bytes.len() >= MIN_BYTES_FOR_TYPE,
+        Err(Stop::Refused(_)) => true,
+        Ok(Some(_)) => parse(bytes) != Parsed::Size(None),
     }
 }
 
-/// `escaped_location`: the location as given when URI takes it, else
-/// `URI::DEFAULT_PARSER.escape`d.
-fn escaped_location(location: &str) -> String {
-    if RubyUri::parse(location).is_some() {
-        return location.to_string();
-    }
-    let mut out = String::new();
-    for b in location.bytes() {
-        if b.is_ascii_alphanumeric() || b"-_.!~*'();/?:@&=+$,[]".contains(&b) {
-            out.push(b as char);
-        } else {
-            out.push_str(&format!("%{b:02X}"));
-        }
-    }
-    out
-}
-
-/// Where parsing the bytes read so far got.
+/// What the bytes read parse to.
 #[derive(Debug, PartialEq)]
 enum Parsed {
-    /// More of the file is needed.
-    More,
     /// The size, or nil.
-    Done(Option<(i64, i64)>),
+    Size(Option<(i64, i64)>),
     Refused(&'static str),
 }
 
@@ -216,14 +138,12 @@ impl<'a> Stream<'a> {
     }
 }
 
-/// `parse_packets` for the size: the type, then its parser.
-fn parse(bytes: &[u8], eof: bool) -> Parsed {
-    let mut s = Stream { bytes, pos: 0 };
-    match size_of(&mut s) {
-        Ok(size) => Parsed::Done(size),
-        Err(Stop::Short) if eof => Parsed::Done(None),
-        Err(Stop::Short) => Parsed::More,
-        Err(Stop::Fail) => Parsed::Done(None),
+/// `parse_packets` for the size: the type, then its parser. A file that
+/// ends too soon has none.
+fn parse(bytes: &[u8]) -> Parsed {
+    match size_of(&mut Stream { bytes, pos: 0 }) {
+        Ok(size) => Parsed::Size(size),
+        Err(Stop::Short | Stop::Fail) => Parsed::Size(None),
         Err(Stop::Refused(what)) => Parsed::Refused(what),
     }
 }
@@ -584,22 +504,29 @@ impl Exif {
 mod tests {
     use super::*;
 
-    fn size(bytes: &[u8]) -> Parsed {
-        parse(bytes, true)
+    #[test]
+    fn answers_once_the_size_is_read_or_no_image_can_come() {
+        let gif = b"GIF89a\x40\x01\xf0\x00\x00";
+        assert!(!answered(&gif[..8]));
+        assert!(answered(gif));
+        assert!(!answered(b"<html>"));
+        assert!(answered(&[b'a'; MIN_BYTES_FOR_TYPE]));
     }
 
     #[test]
     fn sizes_the_common_formats() {
         let mut png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
         png.extend_from_slice(&[0, 0, 1, 0x2c, 0, 0, 0, 0xc8, 8]);
-        assert_eq!(size(&png), Parsed::Done(Some((300, 200))));
-        assert_eq!(parse(&png[..20], false), Parsed::More);
-        assert_eq!(parse(&png[..20], true), Parsed::Done(None));
+        assert_eq!(parse(&png), Parsed::Size(Some((300, 200))));
+        assert_eq!(parse(&png[..20]), Parsed::Size(None));
         let gif = b"GIF89a\x40\x01\xf0\x00\x00";
-        assert_eq!(size(gif), Parsed::Done(Some((320, 240))));
-        assert_eq!(size(b"not an image at all"), Parsed::Done(None));
-        assert!(matches!(size(b"<svg xmlns='x'></svg>"), Parsed::Refused(_)));
-        assert!(matches!(size(b"  <?xml?><svg></svg>"), Parsed::Refused(_)));
+        assert_eq!(parse(gif), Parsed::Size(Some((320, 240))));
+        assert_eq!(parse(b"not an image at all"), Parsed::Size(None));
+        assert!(matches!(
+            parse(b"<svg xmlns='x'></svg>"),
+            Parsed::Refused(_)
+        ));
+        assert!(matches!(parse(b"  <?xml?><svg></svg>"), Parsed::Refused(_)));
     }
 
     #[test]
@@ -612,12 +539,6 @@ mod tests {
         jpeg.extend_from_slice(&len.to_be_bytes());
         jpeg.extend_from_slice(&exif);
         jpeg.extend_from_slice(&[0xff, 0xc0, 0, 17, 8, 0, 50, 0, 100]);
-        assert_eq!(size(&jpeg), Parsed::Done(Some((50, 100))));
-    }
-
-    #[test]
-    fn escapes_locations_as_ruby() {
-        assert_eq!(escaped_location("/a b.png"), "/a%20b.png");
-        assert_eq!(escaped_location("/ok.png"), "/ok.png");
+        assert_eq!(parse(&jpeg), Parsed::Size(Some((50, 100))));
     }
 }

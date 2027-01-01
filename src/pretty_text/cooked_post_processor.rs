@@ -416,7 +416,7 @@ pub(crate) async fn image_size(
         },
     };
     Ok(Some(
-        crate::fast_image::size(&fetcher, &absolute)
+        crate::fast_image::remote_size(&mut *conn, &fetcher, &absolute)
             .await
             .map_err(CookError::App)?,
     ))

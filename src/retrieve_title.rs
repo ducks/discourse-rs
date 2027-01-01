@@ -118,6 +118,8 @@ pub async fn crawl(
     headers.push(("Accept".into(), "text/html,*/*".into()));
     let opts = Options {
         timeout: CRAWL_TIMEOUT,
+        total_timeout: CRAWL_TIMEOUT,
+        validate_uri: true,
         max_redirects,
         https_redirect_ignore_limit,
         stop_at_blocked_pages: true,
