@@ -363,9 +363,11 @@ async fn load_request(
 }
 
 /// PUT /u/confirm-{old,new}-email/:token(.json)
+#[allow(clippy::too_many_arguments)]
 pub async fn confirm(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
+    initiator: crate::second_factor_auth::Initiator,
     link: Link,
     token: String,
     headers: HeaderMap,
@@ -401,58 +403,56 @@ pub async fn confirm(
             .get("second_factor_nonce")
             .and_then(params::scalar)
             .filter(|n| !crate::ruby::is_blank(n));
+        let action = auth::Action {
+            name: "SecondFactor::Actions::ConfirmEmail",
+            scope: json!(request.id),
+        };
         if let Some(nonce) = nonce {
-            // verify_second_factor_auth_completed
-            let challenge =
-                match auth::find(&mut tx, &session_id, &nonce, Some(request.user_id)).await? {
-                    Err(bad) => return Ok(bad.response(&state.i18n)),
-                    Ok(challenge) => challenge,
-                };
-            if challenge.get("successful") != Some(&Value::Bool(true)) {
-                return Ok(auth::BadChallenge {
-                    key: "second_factor_auth.challenge_not_completed",
-                    status: StatusCode::UNAUTHORIZED,
-                }
-                .response(&state.i18n));
+            let completed = auth::complete(
+                &mut tx,
+                &session_id,
+                &nonce,
+                initiator,
+                action,
+                request.user_id,
+            )
+            .await?;
+            if let Err(bad) = completed {
+                return Ok(bad.response(&state.i18n));
             }
-            auth::delete(&mut tx, &session_id).await?;
-        } else {
-            let mut any = false;
-            for method in auth::DEFAULT_ALLOWED_METHODS {
-                any |= auth::valid_method_for_user(&mut tx, &s, request.user_id, method).await?;
-            }
-            if any {
-                let base_path = state.config.globals.relative_url_root();
-                let nonce = auth::initiate(
-                    &mut tx,
-                    &session_id,
-                    auth::Required {
-                        callback_method: "PUT",
-                        callback_path: uri.path(),
-                        callback_params: json!({ "token": token }),
-                        target_user_id: request.user_id,
-                        description: None,
-                        redirect_url: Some(if guardian.user_id().is_some() {
-                            format!("{base_path}/my/preferences/account")
-                        } else {
-                            format!("{base_path}/login")
-                        }),
-                    },
-                )
-                .await?;
-                tx.commit().await?;
-                let xhr = headers
-                    .get("x-requested-with")
-                    .and_then(|v| v.to_str().ok())
-                    .is_some_and(|v| v.eq_ignore_ascii_case("XMLHttpRequest"));
-                let urls = crate::url::Urls {
-                    config: &state.config,
-                    settings: &s,
-                };
-                let response = auth::required_response(xhr, &urls.base_url()?, &nonce);
-                let cookie = session.set_cookie(&state, &s)?;
-                return super::accounts::with_session_cookie(response, cookie);
-            }
+        } else if auth::any_method(&mut tx, &s, request.user_id).await? {
+            let base_path = state.config.globals.relative_url_root();
+            let nonce = auth::start(
+                &mut tx,
+                &session_id,
+                initiator,
+                action,
+                auth::Required {
+                    callback_method: "PUT",
+                    callback_path: uri.path(),
+                    callback_params: json!({}),
+                    target_user_id: request.user_id,
+                    description: None,
+                    redirect_url: Some(if guardian.user_id().is_some() {
+                        format!("{base_path}/my/preferences/account")
+                    } else {
+                        format!("{base_path}/login")
+                    }),
+                },
+            )
+            .await?;
+            tx.commit().await?;
+            let xhr = headers
+                .get("x-requested-with")
+                .and_then(|v| v.to_str().ok())
+                .is_some_and(|v| v.eq_ignore_ascii_case("XMLHttpRequest"));
+            let urls = crate::url::Urls {
+                config: &state.config,
+                settings: &s,
+            };
+            let response = auth::required_response(xhr, &urls.base_url()?, &nonce);
+            let cookie = session.set_cookie(&state, &s)?;
+            return super::accounts::with_session_cookie(response, cookie);
         }
         cookie = session.set_cookie(&state, &s)?;
     }
@@ -646,21 +646,43 @@ pub async fn show_confirm_new(
 pub async fn confirm_old(
     state: State<AppState>,
     guardian: AuthGuardian,
+    initiator: crate::second_factor_auth::Initiator,
     Path(token): Path<String>,
     headers: HeaderMap,
     uri: Uri,
     body: Bytes,
 ) -> Result<Response, AppError> {
-    confirm(state, guardian, Link::Old, token, headers, uri, body).await
+    confirm(
+        state,
+        guardian,
+        initiator,
+        Link::Old,
+        token,
+        headers,
+        uri,
+        body,
+    )
+    .await
 }
 
 pub async fn confirm_new(
     state: State<AppState>,
     guardian: AuthGuardian,
+    initiator: crate::second_factor_auth::Initiator,
     Path(token): Path<String>,
     headers: HeaderMap,
     uri: Uri,
     body: Bytes,
 ) -> Result<Response, AppError> {
-    confirm(state, guardian, Link::New, token, headers, uri, body).await
+    confirm(
+        state,
+        guardian,
+        initiator,
+        Link::New,
+        token,
+        headers,
+        uri,
+        body,
+    )
+    .await
 }

@@ -378,6 +378,7 @@ async fn send(
 
 /// A change request a confirmation link belongs to.
 pub struct Request {
+    pub id: i64,
     pub user_id: i32,
     pub old_email: Option<String>,
     pub new_email: String,
@@ -415,8 +416,8 @@ pub async fn load_request(
     user_id: i32,
     old: bool,
 ) -> Result<Option<Request>, sqlx::Error> {
-    let row: Option<(Option<String>, String)> = sqlx::query_as(&format!(
-        "SELECT old_email, new_email FROM email_change_requests \
+    let row: Option<(i64, Option<String>, String)> = sqlx::query_as(&format!(
+        "SELECT id::bigint, old_email, new_email FROM email_change_requests \
          WHERE user_id = $1 AND {} = $2 AND change_state = $3 ORDER BY id LIMIT 1",
         if old {
             "old_email_token_id"
@@ -433,7 +434,8 @@ pub async fn load_request(
     })
     .fetch_optional(conn)
     .await?;
-    Ok(row.map(|(old_email, new_email)| Request {
+    Ok(row.map(|(id, old_email, new_email)| Request {
+        id,
         user_id,
         old_email,
         new_email,

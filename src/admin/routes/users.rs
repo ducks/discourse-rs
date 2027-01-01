@@ -2044,6 +2044,7 @@ pub async fn similar_users(
 pub async fn grant_admin(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
+    initiator: crate::second_factor_auth::Initiator,
     Path(user_id): Path<String>,
     headers: HeaderMap,
     uri: Uri,
@@ -2110,23 +2111,15 @@ pub async fn grant_admin(
         .get("second_factor_nonce")
         .and_then(params::scalar)
         .filter(|n| !crate::ruby::is_blank(n));
+    let action = auth::Action {
+        name: "SecondFactor::Actions::GrantAdmin",
+        scope: Value::Null,
+    };
     let response = if let Some(nonce) = nonce {
-        // verify_second_factor_auth_completed
-        match auth::find(&mut conn, &session_id, &nonce, Some(actor)).await? {
+        match auth::complete(&mut conn, &session_id, &nonce, initiator, action, actor).await? {
             Err(bad) => bad.response(&state.i18n),
-            Ok(challenge) if challenge.get("successful") != Some(&Value::Bool(true)) => {
-                auth::BadChallenge {
-                    key: "second_factor_auth.challenge_not_completed",
-                    status: StatusCode::UNAUTHORIZED,
-                }
-                .response(&state.i18n)
-            }
-            Ok(challenge) => {
-                auth::delete(&mut conn, &session_id).await?;
-                let id = challenge
-                    .get("callback_params")
-                    .and_then(|c| c.get("user_id"))
-                    .and_then(Value::as_i64);
+            Ok(callback) => {
+                let id = callback.get("user_id").and_then(Value::as_i64);
                 match find_user(&mut conn, &state, actor, id).await? {
                     Found::Stop(response) => response,
                     Found::User(id, _) => {
@@ -2138,10 +2131,7 @@ pub async fn grant_admin(
             }
         }
     } else {
-        let mut any = false;
-        for method in auth::DEFAULT_ALLOWED_METHODS {
-            any |= auth::valid_method_for_user(&mut conn, &settings, actor, method).await?;
-        }
+        let any = auth::any_method(&mut conn, &settings, actor).await?;
         let param_id = Some(i64::from(user_id));
         match find_user(&mut conn, &state, actor, param_id).await? {
             Found::Stop(response) => response,
@@ -2155,38 +2145,19 @@ pub async fn grant_admin(
             Found::User(id, username) => {
                 // second_factor_auth_required!, then the challenge staged.
                 let base_path = state.config.globals.relative_url_root();
-                let nonce = auth::new_nonce();
-                let mut challenge = Map::new();
-                challenge.insert("nonce".into(), json!(nonce));
-                challenge.insert("callback_method".into(), json!("PUT"));
-                challenge.insert("callback_path".into(), json!(uri.path()));
-                challenge.insert("callback_params".into(), json!({ "user_id": id }));
-                challenge.insert(
-                    "allowed_methods".into(),
-                    json!(auth::DEFAULT_ALLOWED_METHODS),
-                );
-                challenge.insert(
-                    "generated_at".into(),
-                    json!(crate::clock::now().timestamp()),
-                );
-                challenge.insert("target_user_id".into(), json!(actor));
-                challenge.insert(
-                    "description".into(),
-                    json!(
-                        state
-                            .i18n
-                            .t_with(
-                                "second_factor_auth.actions.grant_admin.description",
-                                &[("username", &format!("@{username}"))],
-                            )
-                            .unwrap_or_default()
+                let required = auth::Required {
+                    callback_method: "PUT",
+                    callback_path: uri.path(),
+                    callback_params: json!({ "user_id": id }),
+                    target_user_id: actor,
+                    description: state.i18n.t_with(
+                        "second_factor_auth.actions.grant_admin.description",
+                        &[("username", &format!("@{username}"))],
                     ),
-                );
-                challenge.insert(
-                    "redirect_url".into(),
-                    json!(format!("{base_path}/admin/users/{id}/{username}")),
-                );
-                auth::store(&mut conn, &session_id, &challenge).await?;
+                    redirect_url: Some(format!("{base_path}/admin/users/{id}/{username}")),
+                };
+                let nonce =
+                    auth::start(&mut conn, &session_id, initiator, action, required).await?;
                 let xhr = headers
                     .get("x-requested-with")
                     .and_then(|v| v.to_str().ok())

@@ -14,6 +14,7 @@ use sqlx::PgConnection;
 
 use crate::api_key_scopes;
 use crate::screened::Cidr;
+use crate::second_factor_auth::{Action, Initiator};
 use crate::session::current::AuthGuardian;
 use crate::site_settings::SiteSettings;
 use crate::url::Urls;
@@ -1191,6 +1192,7 @@ pub(crate) async fn second_factor_required(
     headers: &HeaderMap,
     guardian: &crate::guardian::Guardian,
     session_id: &str,
+    initiator: Initiator,
     required: crate::second_factor_auth::Required<'_>,
     action: (&str, &str),
     browser_required: &str,
@@ -1205,10 +1207,13 @@ pub(crate) async fn second_factor_required(
             browser_required,
         )));
     }
-    let nonce = crate::second_factor_auth::initiate_action(
-        &mut *conn, session_id, required, action.0, action.1,
-    )
-    .await?;
+    let action = Action {
+        name: action.0,
+        scope: json!(action.1),
+    };
+    let nonce =
+        crate::second_factor_auth::start(&mut *conn, session_id, initiator, action, required)
+            .await?;
     let base_url = Urls {
         config: &state.config,
         settings,
@@ -1232,12 +1237,17 @@ pub(crate) async fn second_factor_completed(
     guardian: &crate::guardian::Guardian,
     session_id: &str,
     nonce: &str,
+    initiator: Initiator,
     actor: i32,
     action: (&str, &str),
     browser_required: &str,
 ) -> Result<Result<Map<String, Value>, Response>, AppError> {
-    match crate::second_factor_auth::complete_action(
-        &mut *conn, session_id, nonce, actor, action.0, action.1,
+    let action = Action {
+        name: action.0,
+        scope: json!(action.1),
+    };
+    match crate::second_factor_auth::complete(
+        &mut *conn, session_id, nonce, initiator, action, actor,
     )
     .await?
     {
@@ -1261,6 +1271,7 @@ fn utc_deadline(t: chrono::DateTime<chrono::Utc>) -> String {
 pub async fn create(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
+    initiator: Initiator,
     headers: HeaderMap,
     uri: Uri,
     body: Bytes,
@@ -1293,6 +1304,7 @@ pub async fn create(
                 &guardian,
                 &session_id,
                 nonce,
+                initiator,
                 acting,
                 (CREATE_ACTION, uri.path()),
                 browser_required,
@@ -1369,6 +1381,7 @@ pub async fn create(
             &headers,
             &guardian,
             &session_id,
+            initiator,
             required,
             (CREATE_ACTION, uri.path()),
             browser_required,
@@ -1908,6 +1921,7 @@ fn iso8601_6(t: chrono::NaiveDateTime) -> String {
 pub async fn undo_revoke(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
+    initiator: Initiator,
     Path(id): Path<String>,
     headers: HeaderMap,
     uri: Uri,
@@ -1945,6 +1959,7 @@ pub async fn undo_revoke(
             &guardian,
             &session_id,
             nonce,
+            initiator,
             acting,
             (RESTORE_ACTION, scope.as_str()),
             browser_required,
@@ -2045,6 +2060,7 @@ pub async fn undo_revoke(
             &headers,
             &guardian,
             &session_id,
+            initiator,
             required,
             (RESTORE_ACTION, scope.as_str()),
             browser_required,
