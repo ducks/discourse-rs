@@ -12,9 +12,14 @@ use axum::response::{IntoResponse, Response};
 use serde_json::{Map, Value, json};
 use sqlx::{Acquire, PgConnection};
 
+use super::accounts::Confirm;
+use super::invite_grants::{
+    add_to_private_topics_if_invited, complete_private_topic_grants_for,
+    defer_private_topic_grants, email_ownership_verified, email_token_matches,
+};
 use crate::accounts::token_scopes;
 use crate::guardian::Guardian;
-use crate::invites::{self, Invite, emailed_status};
+use crate::invites::{self, Invite};
 use crate::params;
 use crate::rate_limiter::RateLimiter;
 use crate::session::current::{AuthGuardian, SessionUser};
@@ -36,6 +41,8 @@ pub(crate) struct RedeemArgs {
     pub ip: Option<String>,
     pub email_token: Option<String>,
     pub email_verified: bool,
+    /// A staged user's own password and accounts go with activation.
+    pub invalidate_unverified_password: bool,
     pub redeeming_user: Option<i32>,
 }
 
@@ -54,7 +61,10 @@ fn t(state: &AppState, key: &str) -> String {
 }
 
 /// The user's primary email.
-async fn primary_email(conn: &mut PgConnection, user_id: i32) -> Result<String, AppError> {
+pub(super) async fn primary_email(
+    conn: &mut PgConnection,
+    user_id: i32,
+) -> Result<String, AppError> {
     let email: Option<String> = sqlx::query_scalar(
         "SELECT email FROM user_emails WHERE user_id = $1 AND \"primary\" LIMIT 1",
     )
@@ -192,19 +202,6 @@ async fn redeem_in(
         .bind(invite.id)
         .execute(&mut *conn)
         .await?;
-    // delete_duplicate_invites
-    if invite.is_email_invite() {
-        sqlx::query(
-            "DELETE FROM invites WHERE id IN (SELECT invites.id FROM invites \
-             LEFT JOIN invited_users ON invites.id = invited_users.invite_id \
-             WHERE invites.deleted_at IS NULL AND invites.max_redemptions_allowed = 1 \
-             AND invited_users.user_id IS NULL AND invites.email = $1 AND invites.id <> $2)",
-        )
-        .bind(email)
-        .bind(invite.id)
-        .execute(&mut *conn)
-        .await?;
-    }
     // process_invitation: the user first (invited_user).
     let (user_id, created) = match args.redeeming_user {
         Some(id) => (id, false),
@@ -213,7 +210,27 @@ async fn redeem_in(
             Err(message) => return Ok(Err(message)),
         },
     };
-    add_to_private_topics_if_invited(&mut *conn, s, email, user_id).await?;
+    let verified = email_ownership_verified(&mut *conn, &invite, email, args, user_id).await?;
+    if verified {
+        add_to_private_topics_if_invited(&mut *conn, state, s, &invite, email, args, user_id)
+            .await?;
+    } else {
+        // An address someone typed in gives no access before it is confirmed.
+        defer_private_topic_grants(&mut *conn, &invite, email, user_id, record_id).await?;
+    }
+    // delete_duplicate_invites
+    if invite.is_email_invite() && verified {
+        sqlx::query(
+            "DELETE FROM invites WHERE id IN (SELECT invites.id FROM invites \
+             LEFT JOIN invited_users ON invites.id = invited_users.invite_id \
+             WHERE invites.deleted_at IS NULL AND invites.max_redemptions_allowed = 1 \
+             AND invited_users.id IS NULL AND invites.email = $1 AND invites.id <> $2)",
+        )
+        .bind(email)
+        .bind(invite.id)
+        .execute(&mut *conn)
+        .await?;
+    }
     add_user_to_groups(&mut *conn, state, s, &invite, user_id).await?;
     // send_welcome_message: the record gets its user.
     sqlx::query(
@@ -308,48 +325,6 @@ async fn admin_invite_grantable(
     Ok(guardian
         .upcoming_change_enabled(&mut *conn, s, "enable_invite_modal_with_roles")
         .await?)
-}
-
-/// `add_to_private_topics_if_invited`: the messages any invite to this
-/// email named, for inviters who may still invite to them.
-async fn add_to_private_topics_if_invited(
-    conn: &mut PgConnection,
-    s: &SiteSettings,
-    email: &str,
-    user_id: i32,
-) -> Result<(), AppError> {
-    let rows: Vec<(i32, i32)> = sqlx::query_as(
-        "SELECT ti.topic_id, i.invited_by_id FROM topic_invites ti \
-         JOIN invites i ON i.id = ti.invite_id AND i.deleted_at IS NULL \
-         JOIN topics t ON t.id = ti.topic_id AND t.deleted_at IS NULL \
-         WHERE t.archetype = 'private_message' AND i.email = $1 ORDER BY ti.id",
-    )
-    .bind(email)
-    .fetch_all(&mut *conn)
-    .await?;
-    for (topic_id, inviter_id) in rows {
-        let Some(inviter) = SessionUser::load(&mut *conn, inviter_id).await? else {
-            continue;
-        };
-        let guardian = Guardian::for_user(&mut *conn, &inviter).await?;
-        let allowed = match invites::topic_for(&mut *conn, s, &guardian, topic_id).await? {
-            Some((topic, can_see)) => guardian.can_invite_to(s, &topic, can_see)?,
-            None => false,
-        };
-        if !allowed {
-            continue;
-        }
-        sqlx::query(
-            "INSERT INTO topic_allowed_users (topic_id, user_id, created_at, updated_at) \
-             SELECT $1, $2, clock_timestamp(), clock_timestamp() \
-             WHERE NOT EXISTS (SELECT 1 FROM topic_allowed_users WHERE topic_id = $1 AND user_id = $2)",
-        )
-        .bind(topic_id)
-        .bind(user_id)
-        .execute(&mut *conn)
-        .await?;
-    }
-    Ok(())
 }
 
 /// `add_user_to_groups`: the invite's groups the user isn't in, those the
@@ -716,13 +691,15 @@ async fn create_user_from_invite(
         },
     )
     .await?;
-    let verified_by_token = invite.emailed_status != Some(emailed_status::NOT_REQUIRED)
-        && invite.email.as_deref() == Some(email.as_str())
-        && invite.email_token.is_some()
-        && args.email_token.is_some()
-        && args.email_token == invite.email_token;
+    let verified_by_token = invite.email.as_deref() == Some(email.as_str())
+        && email_token_matches(invite, args.email_token.as_deref());
     if args.email_verified || verified_by_token {
-        activate(&mut *conn, state, s, user_id, &email).await?;
+        let how = Confirm {
+            redeeming: true,
+            invalidate_unverified_password: args.invalidate_unverified_password,
+            ..Confirm::default()
+        };
+        activate(&mut *conn, state, s, user_id, &email, how).await?;
     }
     Ok(Ok(user_id))
 }
@@ -734,23 +711,25 @@ pub(crate) async fn activate(
     s: &SiteSettings,
     user_id: i32,
     email: &str,
+    how: Confirm,
 ) -> Result<(), AppError> {
     let token =
         crate::accounts::create_email_token(&mut *conn, user_id, email, token_scopes::SIGNUP)
             .await?;
-    Box::pin(super::accounts::confirm_email_token(
+    Box::pin(super::accounts::confirm_email_token_with(
         state,
         &mut *conn,
         s,
         &token,
         token_scopes::SIGNUP,
+        how,
     ))
     .await?;
     Ok(())
 }
 
-/// `Invite.redeem_for_existing_user(user)`: the invite to the user's
-/// email, redeemed by them when it still can be.
+/// `Invite.redeem_for_existing_user(user)`: the first invite to the user's
+/// email that can still be redeemed, redeemed by them.
 pub(crate) async fn redeem_for_existing_user(
     conn: &mut PgConnection,
     state: &AppState,
@@ -758,19 +737,23 @@ pub(crate) async fn redeem_for_existing_user(
     user_id: i32,
 ) -> Result<(), AppError> {
     let email = invites::email_downcase(&primary_email(&mut *conn, user_id).await?);
-    let invite: Option<Invite> = sqlx::query_as(&format!(
-        "SELECT {} FROM invites WHERE email = $1 AND deleted_at IS NULL ORDER BY id LIMIT 1",
+    let invites: Vec<Invite> = sqlx::query_as(&format!(
+        "SELECT {} FROM invites WHERE email = $1 AND deleted_at IS NULL ORDER BY id",
         invites::INVITE_COLUMNS
     ))
     .bind(&email)
-    .fetch_optional(&mut *conn)
+    .fetch_all(&mut *conn)
     .await?;
-    let Some(invite) = invite else {
+    let mut redeemable = None;
+    for invite in invites {
+        if invite.redeemable(&mut *conn).await? {
+            redeemable = Some(invite);
+            break;
+        }
+    }
+    let Some(invite) = redeemable else {
         return Ok(());
     };
-    if !invite.redeemable(&mut *conn).await? {
-        return Ok(());
-    }
     let args = RedeemArgs {
         redeeming_user: Some(user_id),
         ..RedeemArgs::default()
@@ -821,42 +804,57 @@ async fn topic_invite_notifications(
         if recent {
             continue;
         }
-        // Topic#create_invite_notification!
-        let screener = crate::user_comm_screener::UserCommScreener::new(
-            &mut *conn,
-            crate::user_comm_screener::Actor {
-                id: inviter.id,
-                staff: inviter.admin || inviter.moderator,
-            },
-            &[user_id],
-        )
-        .await?;
-        if screener.ignoring_or_muting_actor(user_id)? {
+        if !create_invite_notification(&mut *conn, state, s, topic_id, user_id, &inviter).await? {
             return Err(Unsupported("an invitee ignoring the inviter (NotAllowed)").into());
         }
-        let title: String = sqlx::query_scalar("SELECT title FROM topics WHERE id = $1")
-            .bind(topic_id)
-            .fetch_one(&mut *conn)
-            .await?;
-        crate::notification_create::create(
-            &mut *conn,
-            &state.bus,
-            s,
-            &crate::notification_create::NewNotification::new(
-                INVITED_TO_TOPIC,
-                user_id,
-                json!({
-                    "topic_title": title,
-                    "display_username": inviter.username,
-                    "original_user_id": inviter.id,
-                    "original_username": inviter.username,
-                }),
-            )
-            .topic(topic_id, Some(1)),
-        )
-        .await?;
     }
     Ok(())
+}
+
+/// `Topic#create_invite_notification!(user, invited_to_topic, inviter)`:
+/// false is the NotAllowed of a user who ignores or mutes the inviter.
+pub(super) async fn create_invite_notification(
+    conn: &mut PgConnection,
+    state: &AppState,
+    s: &SiteSettings,
+    topic_id: i32,
+    user_id: i32,
+    inviter: &SessionUser,
+) -> Result<bool, AppError> {
+    let screener = crate::user_comm_screener::UserCommScreener::new(
+        &mut *conn,
+        crate::user_comm_screener::Actor {
+            id: inviter.id,
+            staff: inviter.admin || inviter.moderator,
+        },
+        &[user_id],
+    )
+    .await?;
+    if screener.ignoring_or_muting_actor(user_id)? {
+        return Ok(false);
+    }
+    let title: String = sqlx::query_scalar("SELECT title FROM topics WHERE id = $1")
+        .bind(topic_id)
+        .fetch_one(&mut *conn)
+        .await?;
+    crate::notification_create::create(
+        &mut *conn,
+        &state.bus,
+        s,
+        &crate::notification_create::NewNotification::new(
+            INVITED_TO_TOPIC,
+            user_id,
+            json!({
+                "topic_title": title,
+                "display_username": inviter.username,
+                "original_user_id": inviter.id,
+                "original_username": inviter.username,
+            }),
+        )
+        .topic(topic_id, Some(1)),
+    )
+    .await?;
+    Ok(true)
 }
 
 /// `log_on_user(user)`: a new auth token, the user's logged_in hooks;
@@ -922,7 +920,7 @@ async fn log_on_user(
 
 /// The user's view of the invite's first topic: its path when they can
 /// see it.
-async fn visible_topic_path(
+pub(super) async fn visible_topic_path(
     conn: &mut PgConnection,
     state: &AppState,
     s: &SiteSettings,
@@ -1647,6 +1645,14 @@ async fn accept_page(
             "code_login.account_ready_continue",
         ),
         ("change_avatar", "code_login.change_avatar"),
+        (
+            "password_removal",
+            "email_login.password_removal_explanation",
+        ),
+        (
+            "confirm_password_removal",
+            "email_login.confirm_password_removal",
+        ),
         ("email_required", "form_kit.errors.required"),
         ("generic_error", "generic_error"),
     ] {
@@ -2146,7 +2152,16 @@ pub async fn verify_login_code(
     .bind(&email)
     .fetch_optional(&mut *tx)
     .await?;
-    // process_verified_login_code: the user's second factor first.
+    // process_verified_login_code: whoever registered the address without
+    // confirming it set its password, which goes when this login does.
+    if let Some((id, _, _)) = matched
+        && super::accounts::unverified_registration_password(&mut tx, id).await?
+        && string("confirm_password_removal").as_deref() != Some("true")
+    {
+        tx.commit().await?;
+        return Ok(Json(json!({"password_removal_required": true})).into_response());
+    }
+    // The user's second factor.
     if let Some((id, _, _)) = matched {
         let enabled = crate::second_factor::Enabled::load(&mut tx, &s, id).await?;
         if enabled.any() {
@@ -2402,6 +2417,17 @@ pub async fn verify_login_code(
         tx.commit().await?;
         return Ok(invalid_login_code(&state));
     }
+    // complete_private_topic_grants: what other invites held back.
+    if let Some((id, _, _)) = matched {
+        let active: bool = sqlx::query_scalar("SELECT active FROM users WHERE id = $1 FOR UPDATE")
+            .bind(id)
+            .fetch_one(&mut *tx)
+            .await?;
+        if active && primary_email(&mut tx, id).await? == email {
+            complete_private_topic_grants_for(&mut tx, &state, &s, id, true, Some(invite.id))
+                .await?;
+        }
+    }
     let args = match matched {
         Some((id, _, _)) => RedeemArgs {
             redeeming_user: Some(id),
@@ -2416,6 +2442,7 @@ pub async fn verify_login_code(
             user_custom_fields: p.get("user_fields").cloned(),
             ip: Some(ip.clone()),
             email_verified: true,
+            invalidate_unverified_password: true,
             ..RedeemArgs::default()
         },
     };
@@ -2440,8 +2467,12 @@ pub async fn verify_login_code(
         .fetch_one(&mut *tx)
         .await?;
     if !active {
-        let user_email = primary_email(&mut tx, user_id).await?;
-        activate(&mut tx, &state, &s, user_id, &user_email).await?;
+        // The address the code went to.
+        let how = Confirm {
+            invalidate_unverified_password: true,
+            ..Confirm::default()
+        };
+        activate(&mut tx, &state, &s, user_id, &email, how).await?;
     }
     after_redeem(&mut tx, &state, &s, &invite, user_id, false).await?;
     let redirect_url = visible_topic_path(&mut tx, &state, &s, &invite, user_id)

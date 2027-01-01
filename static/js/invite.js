@@ -347,7 +347,38 @@
       );
     }
 
+    // An earlier signup's password, never confirmed: gone once the address
+    // is shown to be this person's, which they are told first.
+    var passwordRemovalConfirmed = false;
+
+    function passwordRemovalStep() {
+      clearInterval(cooldownTimer);
+      form.innerHTML =
+        '<p class="code-login-form__password-removal" role="status">' +
+        escape(S.password_removal) +
+        '</p><div aria-live="polite" class="code-login-form__error" role="alert"></div>' +
+        button("btn-primary code-login-form__confirm-password-removal", S.confirm_password_removal) +
+        (isLink ? button("btn-flat code-login-form__change-email", S.use_different_email) : "");
+      var confirm = form.querySelector(".code-login-form__confirm-password-removal");
+      confirm.focus();
+      confirm.addEventListener("click", function () {
+        passwordRemovalConfirmed = true;
+        setError("");
+        confirm.disabled = true;
+        verify().finally(function () {
+          confirm.disabled = false;
+        });
+      });
+      var change = form.querySelector(".code-login-form__change-email");
+      if (change) {
+        change.addEventListener("click", function () {
+          window.location.reload();
+        });
+      }
+    }
+
     function codeStep() {
+      passwordRemovalConfirmed = false;
       leaveIntroduction("activate");
       form.innerHTML =
         '<input aria-hidden="true" autocomplete="username" class="code-login-form__hidden-email sr-only" name="email" readonly="" tabindex="-1" type="email" value="' +
@@ -678,9 +709,14 @@
       if (username !== undefined) {
         data.username = username;
       }
+      if (passwordRemovalConfirmed) {
+        data.confirm_password_removal = true;
+      }
       return request("POST", "/session/login-code/verify.json", data).then(function (result) {
         var b = result.body || {};
-        if (b.username_required) {
+        if (b.password_removal_required) {
+          passwordRemovalStep();
+        } else if (b.username_required) {
           // The step is drawn ready for typing.
           verifying = false;
           signupDetailsStep(b);

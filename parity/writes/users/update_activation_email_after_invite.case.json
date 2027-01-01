@@ -1,0 +1,29 @@
+{
+  "user": null,
+  "setup": [
+    "INSERT INTO invites (id, invite_key, email, invited_by_id, created_at, updated_at, emailed_status, max_redemptions_allowed, redemption_count, expires_at, email_token) VALUES (900, 'Fixture900', NULL, 3, now() - interval '3 days', now() - interval '3 days', 0, 5, 0, now() + interval '30 days', NULL)"
+  ],
+  "settings": {
+    "enable_local_logins_via_code": false
+  },
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/invites/show/Fixture900.json",
+      "params": {
+        "username": "victim",
+        "password": "a-long-enough-pass-phrase",
+        "email": "first@example.com"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/u/update-activation-email.json",
+      "params": {
+        "username": "victim",
+        "password": "a-long-enough-pass-phrase",
+        "email": "second@example.com"
+      }
+    }
+  ]
+}

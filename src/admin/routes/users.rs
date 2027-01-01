@@ -1319,6 +1319,11 @@ async fn account_route(
             let Some(email) = target.email.as_deref() else {
                 return Err(crate::Unsupported("activating a user without an email").into());
             };
+            // can_activate?: a developer's address makes its user an admin,
+            // so only its mailbox activates it.
+            if crate::roles::is_developer(&state.config.globals, email) {
+                return Ok(crate::routes::search::invalid_access(&state));
+            }
             let valid_hours = settings.get("email_token_valid_hours")?.to_i();
             let active_token: bool = sqlx::query_scalar(
                 "SELECT EXISTS (SELECT 1 FROM email_tokens WHERE user_id = $1 AND NOT expired \

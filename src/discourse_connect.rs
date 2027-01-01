@@ -506,6 +506,14 @@ pub struct Ctx<'a> {
     pub state: &'a crate::AppState,
 }
 
+/// Whether the payload's email is the user's: `user.email ==
+/// Email.downcase(sso.email)`.
+pub fn vouched_email(sso: &Sso, email: Option<&str>) -> bool {
+    sso.get("email")
+        .filter(|e| !crate::ruby::is_blank(e))
+        .is_some_and(|e| email == Some(crate::invites::email_downcase(e).as_str()))
+}
+
 #[derive(sqlx::FromRow)]
 struct Record {
     id: i32,
@@ -774,6 +782,16 @@ pub async fn lookup_or_create_user(
             .await?;
         }
         set_automatic_groups(conn, cx, user_id).await?;
+    }
+    // The provider vouches for the address: the messages it was invited to.
+    let now = load_user(conn, user_id)
+        .await?
+        .ok_or(Unsupported("a DiscourseConnect user that vanished"))?;
+    if !require_activation && now.active && vouched_email(sso, now.email.as_deref()) {
+        crate::routes::invite_grants::complete_private_topic_grants_for(
+            conn, cx.state, s, user_id, true, None,
+        )
+        .await?;
     }
     // The payload's custom fields, the ip address, admin, moderator and
     // title, then user.save!.

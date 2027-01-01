@@ -853,15 +853,26 @@ pub fn normalize_email(email: &str) -> String {
     }
 }
 
+/// `EmailValidator.email_in_restriction_setting?`
+fn email_in_domains(domains: &str, email: &str) -> bool {
+    let domains = domains.replace('.', "\\.");
+    regex::RegexBuilder::new(&format!("@(.+\\.)?({domains})$"))
+        .case_insensitive(true)
+        .build()
+        .is_ok_and(|r| r.is_match(email))
+}
+
+/// `EmailValidator.can_auto_approve_user?`
+pub(crate) fn can_auto_approve(settings: &SiteSettings, email: &str) -> Result<bool, AppError> {
+    match settings.get("auto_approve_email_domains")?.presence() {
+        Some(domains) => Ok(email_allowed(settings, email)? && email_in_domains(&domains, email)),
+        None => Ok(false),
+    }
+}
+
 /// `EmailValidator.allowed?`
 pub(crate) fn email_allowed(settings: &SiteSettings, email: &str) -> Result<bool, AppError> {
-    let matches = |setting: &str| {
-        let domains = setting.replace('.', "\\.");
-        regex::RegexBuilder::new(&format!("@(.+\\.)?({domains})$"))
-            .case_insensitive(true)
-            .build()
-            .is_ok_and(|r| r.is_match(email))
-    };
+    let matches = |setting: &str| email_in_domains(setting, email);
     if let Some(allowed) = settings.get("allowed_email_domains")?.presence() {
         return Ok(matches(&allowed));
     }

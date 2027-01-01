@@ -185,7 +185,14 @@ pub async fn show(
     );
     u.insert(
         "can_activate".into(),
-        json!(guardian.is_staff() && !r.active),
+        json!(
+            guardian.is_staff()
+                && !r.active
+                && !x
+                    .email
+                    .as_deref()
+                    .is_some_and(|e| crate::roles::is_developer(cx.globals, e))
+        ),
     );
     u.insert("can_deactivate".into(), json!(can_suspend));
     if s.get("must_approve_users")?.truthy() {
