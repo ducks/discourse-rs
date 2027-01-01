@@ -1486,6 +1486,16 @@ pub async fn create_tag(
     settings: &SiteSettings,
     name: &str,
 ) -> Result<Option<CreatedTag>, AppError> {
+    create_tag_with(conn, settings, name, None).await
+}
+
+/// `create_tag` with a description, valid already, and what cooks it.
+pub async fn create_tag_with(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    name: &str,
+    described: Option<(&crate::pretty_text::Host, &str)>,
+) -> Result<Option<CreatedTag>, AppError> {
     if name.trim().is_empty() || RESERVED_TAGS.contains(&name.trim().to_lowercase().as_str()) {
         return Ok(None);
     }
@@ -1509,12 +1519,20 @@ pub async fn create_tag(
     } else {
         slug
     };
+    let cooked = match described {
+        Some((host, d)) => Some(crate::pretty_text::cook_without_onebox(host, d).await?),
+        None => None,
+    };
     let id: i32 = sqlx::query_scalar(
-        "INSERT INTO tags (name, slug, created_at, updated_at) \
-         VALUES ($1, $2, clock_timestamp(), clock_timestamp()) RETURNING id",
+        "INSERT INTO tags (name, slug, description, description_cooked, description_cooked_version, \
+                           created_at, updated_at) \
+         VALUES ($1, $2, $3, $4, CASE WHEN $3 IS NOT NULL THEN 1 END, \
+                 clock_timestamp(), clock_timestamp()) RETURNING id",
     )
     .bind(name)
     .bind(&slug)
+    .bind(described.map(|(_, description)| description))
+    .bind(&cooked)
     .fetch_one(&mut *conn)
     .await?;
     crate::posting::search_index::index_tag(conn, settings, id, &name.to_lowercase()).await?;

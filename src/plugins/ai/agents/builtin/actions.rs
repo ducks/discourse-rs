@@ -21,6 +21,10 @@ use crate::posting::Ctx;
 use crate::posting::revise::{Changes, Outcome, revise_with};
 use crate::posting::revise_topic::{TopicFields, can_create_topic_on_category};
 use crate::session::current::SessionUser;
+use crate::site_settings::SiteSettings;
+use crate::tag_writes;
+use crate::tagging::{clean_tag, create_tag_with, enqueue_tag_created, tag_name_errors};
+use crate::tags::Tag;
 use crate::topic_guardian::{PostCtx, TopicCtx};
 use crate::topic_slow_mode;
 use crate::topic_status::{self, Status, StatusOpts};
@@ -71,19 +75,24 @@ pub async fn run(
         name,
         parameters,
     };
+    // Not tools the site has without tagging.
+    if matches!(name, "change_topic_tags" | "create_tag" | "edit_tag")
+        && !ctx.settings.get("tagging_enabled")?.truthy()
+    {
+        return Ok(Ran::Forbidden);
+    }
     Ok(Ran::Answered(match name {
         "close_topic" => close_topic(conn, ctx, guardian, acting_user_id, parameters).await?,
         "unlist_topic" => call.unlist_topic(conn).await?,
         "change_topic_category" => call.change_topic_category(conn).await?,
-        // Not a tool the site has without tagging.
-        "change_topic_tags" if ctx.settings.get("tagging_enabled")?.truthy() => {
-            call.change_topic_tags(conn).await?
-        }
+        "change_topic_tags" => call.change_topic_tags(conn).await?,
         "edit_post" => call.edit_post(conn).await?,
         "lock_post" => return call.lock_post(conn).await,
         "delete_topic" => call.delete_topic(conn).await?,
         "set_topic_timer" => call.set_topic_timer(conn).await?,
         "set_slow_mode" => call.set_slow_mode(conn).await?,
+        "create_tag" => call.create_tag(conn).await?,
+        "edit_tag" => call.edit_tag(conn).await?,
         "move_posts" => return call.move_posts(conn).await,
         "suspend_user" | "silence_user" => call.penalize(conn, reviewable_id).await?,
         _ => return Ok(Ran::Forbidden),
@@ -149,6 +158,22 @@ async fn close_topic(
     Ok(json!({ "status": "success", "message": say("success") }))
 }
 
+/// `Tool#guardian`: whoever is being answered, or the bot itself when it
+/// answers no one.
+pub async fn asker(
+    conn: &mut PgConnection,
+    context: &BotContext,
+    call: &Invocation,
+) -> Result<Guardian, AppError> {
+    let user = match &context.user {
+        Some(user) => user.clone(),
+        None => SessionUser::load(&mut *conn, call.bot_user_id)
+            .await?
+            .ok_or(Unsupported("a bot without its user"))?,
+    };
+    Ok(Guardian::for_user(conn, &user).await?)
+}
+
 /// The site's own tools with those that change it, which take the app's
 /// state.
 pub struct Acting<'a> {
@@ -184,14 +209,7 @@ impl Tools for Acting<'_> {
                 bus: &self.state.bus,
             };
             let mut tx = cx.pool.begin().await?;
-            // The bot itself, when it answers no one.
-            let user = match &context.user {
-                Some(user) => user.clone(),
-                None => SessionUser::load(&mut tx, call.bot_user_id)
-                    .await?
-                    .ok_or(Unsupported("a bot without its user"))?,
-            };
-            let guardian = Guardian::for_user(&mut tx, &user).await?;
+            let guardian = asker(&mut tx, context, call).await?;
             let result = run(
                 &mut tx,
                 &ctx,
@@ -217,7 +235,14 @@ impl Tools for Acting<'_> {
             } else {
                 tx.rollback().await?;
             }
-            let filled = |name: &str| match call.parameters.get(name) {
+            let filled = |arg: &str| match call.parameters.get(arg) {
+                _ if (name, arg) == ("edit_tag", "fields") => {
+                    edited_fields(cx.settings, &call.parameters)
+                }
+                Some(Value::String(s)) if (name, arg) == ("create_tag", "name") => {
+                    let clean = clean_tag(cx.settings, s).unwrap_or_default();
+                    Some(clean).filter(|c| !c.is_empty()).unwrap_or(s.clone())
+                }
                 Some(Value::String(s)) => s.clone(),
                 Some(Value::Array(items)) => {
                     let items: Vec<String> = items.iter().filter_map(scalar).collect();
@@ -256,6 +281,8 @@ pub const PORTED: &[(&str, &str)] = &[
     ("move_posts", "MovePosts"),
     ("suspend_user", "SuspendUser"),
     ("silence_user", "SilenceUser"),
+    ("create_tag", "CreateTag"),
+    ("edit_tag", "EditTag"),
 ];
 
 /// `mandatory_approval?`: asked about whatever the agent's setting.
@@ -291,35 +318,132 @@ async fn named_user(
     )
 }
 
+/// A parameter as a string, None when it is not there or nil.
+fn given(parameters: &Map<String, Value>, name: &str) -> Option<String> {
+    parameters.get(name).and_then(scalar)
+}
+
+/// The same, when it isn't blank.
+fn present(parameters: &Map<String, Value>, name: &str) -> Option<String> {
+    given(parameters, name).filter(|v| !crate::ruby::is_blank(v))
+}
+
 /// `validation_error`: checked before anyone is asked to approve the call,
-/// and again when it is run. Whether the approver may is for the run.
+/// for whoever it is for, and again when it is run, for the approver.
 pub async fn validation_error(
     conn: &mut PgConnection,
+    settings: &SiteSettings,
     i18n: &crate::i18n::I18n,
+    guardian: &Guardian,
     name: &str,
     parameters: &Map<String, Value>,
 ) -> Result<Option<Value>, AppError> {
-    if !mandatory(name) {
-        return Ok(None);
-    }
     let fail = |key: &str, args: &[(&str, &str)]| {
         let key = format!("discourse_ai.ai_bot.{name}.errors.{key}");
         Ok(Some(error(&t(i18n, &key, args))))
     };
-    if named_user(conn, parameters).await?.is_none() {
-        return fail("not_found", &[]);
-    }
-    let reason = parameters.get("reason").and_then(scalar);
-    if reason.is_none_or(|r| crate::ruby::is_blank(&r)) {
-        return fail("no_reason", &[]);
-    }
-    if !duration_days(parameters).is_some_and(|days| (1..=MAX_DURATION_DAYS).contains(&days)) {
-        return fail(
-            "invalid_duration",
-            &[("max", &MAX_DURATION_DAYS.to_string())],
-        );
+    let no_reason = present(parameters, "reason").is_none();
+    let tagging = settings.get("tagging_enabled")?.truthy();
+    match name {
+        "suspend_user" | "silence_user" => {
+            if named_user(conn, parameters).await?.is_none() {
+                return fail("not_found", &[]);
+            }
+            if no_reason {
+                return fail("no_reason", &[]);
+            }
+            let days = duration_days(parameters);
+            if !days.is_some_and(|days| (1..=MAX_DURATION_DAYS).contains(&days)) {
+                return fail(
+                    "invalid_duration",
+                    &[("max", &MAX_DURATION_DAYS.to_string())],
+                );
+            }
+        }
+        "change_topic_category" => {
+            let id = |name| i32::try_from(super::int(parameters, name)).ok();
+            let topic: Option<i32> =
+                sqlx::query_scalar("SELECT id FROM topics WHERE id = $1 AND deleted_at IS NULL")
+                    .bind(id("topic_id"))
+                    .fetch_optional(&mut *conn)
+                    .await?;
+            let first = match topic {
+                Some(topic) => first_post(&mut *conn, topic, false).await?,
+                None => None,
+            };
+            if first.is_none() {
+                return fail("not_found", &[]);
+            }
+            let category: bool =
+                sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM categories WHERE id = $1)")
+                    .bind(id("category_id"))
+                    .fetch_one(conn)
+                    .await?;
+            if !category {
+                return fail("category_not_found", &[]);
+            }
+            if no_reason {
+                return fail("no_reason", &[]);
+            }
+        }
+        "create_tag" | "edit_tag" if !tagging => return fail("tagging_disabled", &[]),
+        "create_tag" => {
+            let name = given(parameters, "name").unwrap_or_default();
+            let name = clean_tag(settings, &name)?;
+            if crate::ruby::is_blank(&name) {
+                return fail("no_name", &[]);
+            }
+            // Before the tag is looked for, which would give away a hidden
+            // one: can_admin_tags?
+            if !guardian.is_staff() {
+                return fail("not_allowed", &[]);
+            }
+            if Tag::find_by_name(conn, &name).await?.is_some() {
+                return fail("already_exists", &[("name", &name)]);
+            }
+            if no_reason {
+                return fail("no_reason", &[]);
+            }
+        }
+        "edit_tag" => {
+            let name = given(parameters, "name").unwrap_or_default();
+            // A hidden tag is not found, either.
+            let seen = match Tag::find_by_name(&mut *conn, &name).await? {
+                Some(tag) => tag.visible_to(conn, guardian).await?,
+                None => false,
+            };
+            if !seen {
+                return fail("not_found", &[]);
+            }
+            let new_name = present(parameters, "new_name");
+            if new_name.is_none() && given(parameters, "description").is_none() {
+                return fail("nothing_to_edit", &[]);
+            }
+            if let Some(new_name) = new_name
+                && crate::ruby::is_blank(&clean_tag(settings, &new_name)?)
+            {
+                return fail("invalid_new_name", &[("name", &new_name)]);
+            }
+            if no_reason {
+                return fail("no_reason", &[]);
+            }
+        }
+        _ => {}
     }
     Ok(None)
+}
+
+/// EditTag's `changed_fields`
+fn edited_fields(settings: &SiteSettings, parameters: &Map<String, Value>) -> String {
+    let mut fields = Vec::new();
+    if let Some(name) = present(parameters, "new_name") {
+        let name = clean_tag(settings, &name).unwrap_or_default();
+        fields.push(format!("name \u{2192} {name}"));
+    }
+    if given(parameters, "description").is_some() {
+        fields.push("description".to_string());
+    }
+    fields.join(", ")
 }
 
 /// One call: who it is for (`guardian`), and the bot it is done by.
@@ -737,6 +861,99 @@ impl Call<'_> {
         )
     }
 
+    async fn invalid(&self, conn: &mut PgConnection) -> Result<Option<Value>, AppError> {
+        let (s, i18n) = (self.ctx.settings, self.ctx.i18n);
+        validation_error(conn, s, i18n, self.guardian, self.name, self.parameters).await
+    }
+
+    /// What a tag tool that succeeded says.
+    fn tagged(&self, name: &str) -> Value {
+        let key = format!("discourse_ai.ai_bot.{}.success", self.name);
+        let message = t(self.ctx.i18n, &key, &[("name", name)]);
+        json!({ "status": "success", "tag_name": name, "message": message })
+    }
+
+    /// Who the staff log names.
+    fn actor(&self) -> Result<i32, AppError> {
+        Ok(self
+            .guardian
+            .user_id()
+            .ok_or(Unsupported("a tool run for no one"))?)
+    }
+
+    /// Tools::CreateTag, done by whoever allowed it.
+    async fn create_tag(&self, conn: &mut PgConnection) -> Result<Value, AppError> {
+        if let Some(invalid) = self.invalid(conn).await? {
+            return Ok(invalid);
+        }
+        let ctx = self.ctx;
+        let name = given(self.parameters, "name").unwrap_or_default();
+        let name = clean_tag(ctx.settings, &name)?;
+        let description = present(self.parameters, "description");
+        let mut errors = tag_name_errors(&mut *conn, ctx.i18n, &name).await?;
+        errors.extend(tag_writes::description_errors(
+            ctx.i18n,
+            description.as_deref(),
+        ));
+        if !errors.is_empty() {
+            return Ok(error(&crate::plugins::ai::deletion::to_sentence(&errors)));
+        }
+        let described = description.as_deref().map(|d| (ctx.host, d));
+        let Some(tag) = create_tag_with(&mut *conn, ctx.settings, &name, described).await? else {
+            return Err(Unsupported("a valid tag that was not created").into());
+        };
+        tag_writes::log_custom(&mut *conn, self.actor()?, "created_tag", Some(&name), "").await?;
+        enqueue_tag_created(conn, std::slice::from_ref(&tag)).await?;
+        Ok(self.tagged(&name))
+    }
+
+    /// Tools::EditTag, likewise.
+    async fn edit_tag(&self, conn: &mut PgConnection) -> Result<Value, AppError> {
+        if let Some(invalid) = self.invalid(conn).await? {
+            return Ok(invalid);
+        }
+        let ctx = self.ctx;
+        let name = given(self.parameters, "name").unwrap_or_default();
+        let Some(tag) = Tag::find_by_name(&mut *conn, &name).await? else {
+            return Ok(self.fail("not_found"));
+        };
+        if !tag
+            .editable_by(&mut *conn, self.guardian, ctx.settings)
+            .await?
+        {
+            return Ok(self.fail("not_allowed"));
+        }
+        let new_name = match present(self.parameters, "new_name") {
+            Some(name) => Some(clean_tag(ctx.settings, &name)?),
+            None => None,
+        };
+        let changes = tag_writes::TagChanges {
+            name: new_name.clone(),
+            slug: None,
+            description: given(self.parameters, "description")
+                .map(|d| Some(d).filter(|d| !crate::ruby::is_blank(d))),
+        };
+        let payloads = crate::web_hooks::Payloads {
+            settings: ctx.settings,
+            i18n: ctx.i18n,
+            config: ctx.config,
+        };
+        let saved = tag_writes::save(&mut *conn, &payloads, ctx.host, tag.id, &changes).await?;
+        let renamed_from = match saved {
+            tag_writes::Saved::Invalid(errors) => {
+                return Ok(error(&crate::plugins::ai::deletion::to_sentence(&errors)));
+            }
+            tag_writes::Saved::Saved { renamed_from } => renamed_from,
+        };
+        let name = new_name.unwrap_or(tag.name);
+        if let Some(from) = renamed_from {
+            let (from, to) = (Some(from.as_str()), Some(name.as_str()));
+            let actor = self.actor()?;
+            crate::staff_action_logs::log_custom(conn, actor, "renamed_tag", &[], from, to).await?;
+        }
+        Ok(self.tagged(&name))
+    }
+
     /// Tools::SuspendUser and Tools::SilenceUser, done by whoever
     /// approved it.
     async fn penalize(
@@ -744,8 +961,7 @@ impl Call<'_> {
         conn: &mut PgConnection,
         reviewable_id: Option<i64>,
     ) -> Result<Value, AppError> {
-        let invalid = validation_error(conn, self.ctx.i18n, self.name, self.parameters).await?;
-        if let Some(invalid) = invalid {
+        if let Some(invalid) = self.invalid(conn).await? {
             return Ok(invalid);
         }
         let (Some((user_id, username)), Some(days)) = (
@@ -1029,6 +1245,8 @@ fn described(name: &str) -> &'static [&'static str] {
         "delete_topic" => &["topic_id", "deleted"],
         "set_slow_mode" => &["topic_id", "slow_mode_seconds"],
         "move_posts" => &["topic_id", "post_ids"],
+        "create_tag" => &["name"],
+        "edit_tag" => &["name", "fields"],
         "suspend_user" | "silence_user" => &["username", "duration_days"],
         "set_topic_timer" => &["topic_id", "timer_type", "duration_hours"],
         _ => &[],
