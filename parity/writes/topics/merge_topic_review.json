@@ -1,0 +1,78 @@
+{
+  "name": "merge_topic_review",
+  "user": "user3",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/t/39/merge-topic.json",
+      "params": {
+        "destination_topic_id": "35"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T01:12:20.635062",
+  "transaction_started_at": "2027-01-01T01:12:18.794235",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 5,
+            "client_ip": "127.0.0.1",
+            "auth_token": "9kVuK5WtFgc5cHyqGxsRT8y4foA=",
+            "created_at": "2027-01-01T01:12:19.608019",
+            "rotated_at": "2027-01-01T01:12:19.604275",
+            "updated_at": "2027-01-01T01:12:19.608019",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "9kVuK5WtFgc5cHyqGxsRT8y4foA=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T01:12:20.64799",
+            "user_id": 5,
+            "client_ip": "127.0.0.1",
+            "auth_token": "9kVuK5WtFgc5cHyqGxsRT8y4foA=",
+            "created_at": "2027-01-01T01:12:19.608019",
+            "rotated_at": "2027-01-01T01:12:19.604275",
+            "updated_at": "2027-01-01T01:12:19.608019",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "9kVuK5WtFgc5cHyqGxsRT8y4foA=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE category_settings SET reply_posting_review_mode = 1 WHERE category_id = 4"
+  ],
+  "recorded_from": {
+    "case": "b616d079f54540a21794e18327cf14cd0c5365559f95168db1cc10a1ad75074d",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

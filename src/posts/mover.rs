@@ -176,6 +176,35 @@ pub async fn move_posts(
 }
 
 impl Mover<'_, '_> {
+    /// `ensure_review_not_bypassed!(category, post_types)`: whether the
+    /// move would put posts where the guardian's own wait for approval.
+    async fn bypasses_review(
+        &self,
+        conn: &mut PgConnection,
+        category_id: Option<i32>,
+        post_types: &[i32],
+    ) -> Result<bool, AppError> {
+        let Some(category_id) = category_id.filter(|_| !self.guardian.is_staff()) else {
+            return Ok(false);
+        };
+        for post_type in post_types {
+            if validate::posting_review_required(&mut *conn, self.guardian, category_id, *post_type)
+                .await?
+            {
+                // is_category_group_moderator?
+                let moderation = self.ctx.settings.get("enable_category_group_moderation")?;
+                if moderation.truthy() {
+                    return Err(Unsupported(
+                        "moving posts past category posting review with category group moderation",
+                    )
+                    .into());
+                }
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    }
+
     /// `PostMover#to_topic`
     async fn move_to_topic(
         &mut self,
@@ -192,6 +221,12 @@ impl Mover<'_, '_> {
         if !self
             .guardian
             .can_create_post_on_topic(s, &topic, can_post_anywhere)?
+        {
+            return Ok(Moved::Forbidden);
+        }
+        if self
+            .bypasses_review(&mut conn, topic.category_id, &[validate::REVIEW_REPLY])
+            .await?
         {
             return Ok(Moved::Forbidden);
         }
@@ -230,6 +265,24 @@ impl Mover<'_, '_> {
         category_id: Option<i32>,
         tags: Option<&NewTopicTags>,
     ) -> Result<Moved, AppError> {
+        if !self.move_to_pm {
+            let category_id = match category_id {
+                Some(id) => id,
+                None => self.ctx.settings.get("uncategorized_category_id")?.to_i() as i32,
+            };
+            let post_types: &[i32] = if self.post_ids.len() == 1 {
+                &[validate::REVIEW_TOPIC]
+            } else {
+                &[validate::REVIEW_TOPIC, validate::REVIEW_REPLY]
+            };
+            let mut conn = pool.acquire().await?;
+            if self
+                .bypasses_review(&mut conn, Some(category_id), post_types)
+                .await?
+            {
+                return Ok(Moved::Forbidden);
+            }
+        }
         self.creating_new_topic = true;
         let first_id = self.post_ids_after_move.first().copied();
         let post: Option<(Option<i32>, NaiveDateTime)> =
