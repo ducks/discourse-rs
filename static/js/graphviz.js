@@ -59,22 +59,133 @@
     return ["http", "https"].indexOf(scheme[1].toLowerCase()) !== -1;
   }
 
-  // sanitizeGraphvizSvg: viz.js does not sanitize its output.
+  // Graphviz interpolates DOT attribute values (font names, labels, URLs, ...)
+  // into its SVG output without escaping them, so the rendered document can hold
+  // attacker-chosen elements and attributes. Keep only the static SVG vocabulary
+  // Graphviz emits for diagrams.
+  var SVG_ELEMENTS = new Set([
+    "a",
+    "circle",
+    "defs",
+    "desc",
+    "ellipse",
+    "g",
+    "line",
+    "lineargradient",
+    "path",
+    "polygon",
+    "polyline",
+    "radialgradient",
+    "rect",
+    "stop",
+    "svg",
+    "text",
+    "title",
+    "tspan",
+  ]);
+
+  var SVG_ATTRIBUTES = new Set([
+    "baseline-shift",
+    "class",
+    "color",
+    "cx",
+    "cy",
+    "d",
+    "dominant-baseline",
+    "fill",
+    "fill-opacity",
+    "fill-rule",
+    "font-family",
+    "font-size",
+    "font-stretch",
+    "font-style",
+    "font-variant",
+    "font-weight",
+    "fx",
+    "fy",
+    "gradientunits",
+    "height",
+    "id",
+    "letter-spacing",
+    "offset",
+    "opacity",
+    "points",
+    "r",
+    "rx",
+    "ry",
+    "shape-rendering",
+    "stroke",
+    "stroke-dasharray",
+    "stroke-dashoffset",
+    "stroke-linecap",
+    "stroke-linejoin",
+    "stroke-miterlimit",
+    "stroke-opacity",
+    "stroke-width",
+    "text-anchor",
+    "text-decoration",
+    "transform",
+    "viewbox",
+    "width",
+    "word-spacing",
+    "x",
+    "x1",
+    "x2",
+    "y",
+    "y1",
+    "y2",
+  ]);
+
+  // Attributes that carry behavior or URLs are allowed only on the element that
+  // needs them. "style" on "stop" is the only CSS Graphviz emits, and it is
+  // scoped to that gradient stop.
+  var SVG_ELEMENT_ATTRIBUTES = new Map([
+    ["a", new Set(["href", "target", "xlink:href", "xlink:title"])],
+    ["stop", new Set(["style"])],
+    ["svg", new Set(["xmlns", "xmlns:xlink"])],
+  ]);
+
+  // sanitizeGraphvizSvg: viz.js does not sanitize its output, so it is cut
+  // down to what a diagram is made of.
   function sanitizeGraphvizSvg(svg) {
-    svg.querySelectorAll("script, foreignObject").forEach(function (el) {
-      el.remove();
+    // Comments and processing instructions are no part of a diagram.
+    var walker = svg.ownerDocument.createTreeWalker(
+      svg,
+      NodeFilter.SHOW_COMMENT | NodeFilter.SHOW_PROCESSING_INSTRUCTION
+    );
+    var nodes = [];
+    while (walker.nextNode()) {
+      nodes.push(walker.currentNode);
+    }
+    nodes.forEach(function (node) {
+      node.remove();
     });
-    svg.querySelectorAll("*").forEach(function (el) {
-      Array.prototype.slice.call(el.attributes).forEach(function (attr) {
-        if (attr.name.toLowerCase().startsWith("on") || /javascript:/i.test(attr.value)) {
-          el.removeAttribute(attr.name);
+    [svg].concat(Array.from(svg.querySelectorAll("*"))).forEach(function (el) {
+      var tag = el.localName.toLowerCase();
+      if (el !== svg && !SVG_ELEMENTS.has(tag)) {
+        el.remove();
+        return;
+      }
+      var own = SVG_ELEMENT_ATTRIBUTES.get(tag);
+      Array.from(el.attributes).forEach(function (attr) {
+        var name = attr.name.toLowerCase();
+        if (!SVG_ATTRIBUTES.has(name) && !(own && own.has(name))) {
+          el.removeAttributeNode(attr);
         }
       });
-    });
-    svg.querySelectorAll("a").forEach(function (anchor) {
-      var href = anchor.getAttribute("href") || anchor.getAttribute("xlink:href");
-      if (href && !hrefAllowed(href)) {
-        anchor.replaceWith.apply(anchor, Array.prototype.slice.call(anchor.childNodes));
+      // title and desc hold text only.
+      if (tag === "title" || tag === "desc") {
+        Array.from(el.children).forEach(function (child) {
+          child.remove();
+        });
+      }
+      if (tag === "a") {
+        var refused = Array.from(el.attributes).some(function (attr) {
+          return attr.localName.toLowerCase() === "href" && attr.value.trim() && !hrefAllowed(attr.value);
+        });
+        if (refused) {
+          el.replaceWith.apply(el, Array.from(el.childNodes));
+        }
       }
     });
     return svg;
@@ -90,7 +201,7 @@
       if (error) {
         throw new Error(error.textContent);
       }
-      return sanitizeGraphvizSvg(document.importNode(doc.documentElement, true));
+      return document.importNode(sanitizeGraphvizSvg(doc.documentElement), true);
     });
   }
 

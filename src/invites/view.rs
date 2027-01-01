@@ -553,13 +553,21 @@ fn redeemed_table(cx: &ListContext, invites: &[Value], details: bool) -> String 
 }
 
 /// A link invite's `user.invited.invited_via_link` (its shortKey).
-fn via_link(cx: &ListContext, invite: &Value, key: &str) -> String {
-    let short: String = key.chars().take(4).collect();
+/// Without the key for those who may not see it.
+fn via_link(cx: &ListContext, invite: &Value) -> String {
     let count = invite["redemption_count"].as_i64().unwrap_or(0).to_string();
     let max = invite["max_redemptions_allowed"]
         .as_i64()
         .unwrap_or(0)
         .to_string();
+    let Some(key) = invite["invite_key"].as_str() else {
+        return crate::topic_list_view::t_with(
+            cx,
+            "user.invited.invited_via_link_without_key",
+            &[("count", &count), ("max", &max)],
+        );
+    };
+    let short: String = key.chars().take(4).collect();
     crate::topic_list_view::t_with(
         cx,
         "user.invited.invited_via_link",
@@ -629,17 +637,12 @@ fn invite_table(cx: &ListContext, invites: &[Value], expired_tab: bool) -> Strin
                 escape(link)
             ));
         }
-        match (invite["email"].as_str(), invite["invite_key"].as_str()) {
-            (Some(email), _) => out.push_str(&format!("{} {}", icon("envelope"), escape(email))),
-            (None, Some(key)) => out.push_str(&format!(
+        match invite["email"].as_str() {
+            Some(email) => out.push_str(&format!("{} {}", icon("envelope"), escape(email))),
+            None => out.push_str(&format!(
                 "{} {}",
                 icon("link"),
-                escape(&via_link(cx, invite, key))
-            )),
-            (None, None) => out.push_str(&format!(
-                "{} <em>{}</em>",
-                icon("link"),
-                escape(&t(cx, "user.invited.generating_link"))
+                escape(&via_link(cx, invite))
             )),
         }
         out.push_str("</div><div class=\"invite-details\">");

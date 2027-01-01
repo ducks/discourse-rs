@@ -149,7 +149,6 @@ pub fn allow(list: &mut AllowList) {
     list.allow_custom(|tag, name, value| {
         tag == "code"
             && name == "class"
-            && value.len() > "lang-".len()
-            && value.starts_with("lang-")
+            && value.strip_prefix("lang-").is_some_and(super::one_class)
     });
 }

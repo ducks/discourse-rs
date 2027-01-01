@@ -1,0 +1,83 @@
+{
+  "name": "accept_system_message",
+  "user": "user0",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/policy/accept.json",
+      "params": {
+        "post_id": "48"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T07:18:34.733423",
+  "transaction_started_at": "2027-01-01T07:18:33.64301",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "No policy exists for post"
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 2,
+            "client_ip": "127.0.0.1",
+            "auth_token": "g0mhkz+g1K5dSBflbw+9z3XWokM=",
+            "created_at": "2027-01-01T07:18:34.003616",
+            "rotated_at": "2027-01-01T07:18:34.00306",
+            "updated_at": "2027-01-01T07:18:34.003616",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "g0mhkz+g1K5dSBflbw+9z3XWokM=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T07:18:34.744433",
+            "user_id": 2,
+            "client_ip": "127.0.0.1",
+            "auth_token": "g0mhkz+g1K5dSBflbw+9z3XWokM=",
+            "created_at": "2027-01-01T07:18:34.003616",
+            "rotated_at": "2027-01-01T07:18:34.00306",
+            "updated_at": "2027-01-01T07:18:34.003616",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "g0mhkz+g1K5dSBflbw+9z3XWokM=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "policy_enabled": true
+  },
+  "setup": [
+    "UPDATE topics SET subtype = 'system_message' WHERE id = 42",
+    "UPDATE posts SET user_id = -1 WHERE id = 48",
+    "INSERT INTO post_policies (id, post_id, version, private, created_at, updated_at) VALUES (900, 48, '1', FALSE, now(), now())",
+    "INSERT INTO post_policy_groups (group_id, post_policy_id, created_at, updated_at) VALUES (10, 900, now(), now())"
+  ],
+  "recorded_from": {
+    "case": "856d2a645028fb66dc0978a035f8751e31f2aaf97e495cf783b3dd4a453aed13",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

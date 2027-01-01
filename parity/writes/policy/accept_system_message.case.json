@@ -1,0 +1,21 @@
+{
+  "user": "user0",
+  "setup": [
+    "UPDATE topics SET subtype = 'system_message' WHERE id = 42",
+    "UPDATE posts SET user_id = -1 WHERE id = 48",
+    "INSERT INTO post_policies (id, post_id, version, private, created_at, updated_at) VALUES (900, 48, '1', FALSE, now(), now())",
+    "INSERT INTO post_policy_groups (group_id, post_policy_id, created_at, updated_at) VALUES (10, 900, now(), now())"
+  ],
+  "settings": {
+    "policy_enabled": true
+  },
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/policy/accept.json",
+      "params": {
+        "post_id": "48"
+      }
+    }
+  ]
+}

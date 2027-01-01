@@ -589,7 +589,7 @@ pub async fn serialize(
         let exists: bool = sqlx::query_scalar(
             "SELECT EXISTS (SELECT 1 FROM categories \
              WHERE (($2 AND LENGTH(COALESCE(email_in, '')) > 0 AND email_in_allow_strangers) \
-                    OR categories.id NOT IN (SELECT category_id FROM category_groups) \
+                    OR (NOT categories.read_restricted AND categories.id NOT IN (SELECT category_id FROM category_groups)) \
                     OR categories.id IN (SELECT category_id FROM category_groups WHERE permission_type IN (1) \
                         AND (group_id IN (0, 5) OR group_id IN (SELECT group_id FROM group_users WHERE user_id = $1)))) \
              AND (NOT $3 OR categories.id <> $4))",

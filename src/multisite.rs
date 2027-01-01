@@ -547,8 +547,9 @@ impl Sites {
     }
 
     /// Under multisite.yml: the default site first, then the others. The
-    /// asset hostnames are `GlobalSetting.cdn_hostnames`, else the default
-    /// site's host names (200-first_middlewares.rb). The sites in `down`
+    /// asset hostnames are `GlobalSetting.cdn_hostnames` and never a site's
+    /// own, where `__ws` would serve one site's pages on another's origin
+    /// (200-first_middlewares.rb). The sites in `down`
     /// failed to start: their hosts answer 503 until a restart brings them
     /// up.
     pub fn multisite(states: Vec<AppState>, down: &[Config]) -> Result<Sites, String> {
@@ -564,15 +565,7 @@ impl Sites {
             .chain(down.iter().cloned())
             .collect();
         check_distinct(&configs)?;
-        let mut asset_hostnames = cdn_hostnames(&default.config);
-        if asset_hostnames.is_empty() {
-            asset_hostnames = default
-                .config
-                .hostnames()
-                .into_iter()
-                .map(str::to_string)
-                .collect();
-        }
+        let asset_hostnames = cdn_hostnames(&default.config);
         let for_host = |state: &AppState, host: Option<&str>| {
             let mut state = state.clone();
             state.keys = Arc::new(state.keys.for_host(host));

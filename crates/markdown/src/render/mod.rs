@@ -470,3 +470,9 @@ pub fn render_post_voting_comment(
     }
     Ok(html)
 }
+
+/// What follows a class prefix when it is one class: no separator, nor an
+/// `&`, which could start a reference to one (the value is still encoded).
+fn one_class(rest: &str) -> bool {
+    !rest.is_empty() && !rest.contains(|c: char| c.is_whitespace() || c == '&')
+}

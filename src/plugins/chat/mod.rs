@@ -139,7 +139,7 @@ pub(crate) fn categories_scoped_to(guardian: &Guardian, permissions: &str) -> St
         None => "1 = 0".to_string(),
         Some(user) => format!(
             "(({staged} AND LENGTH(COALESCE(categories.email_in, '')) > 0 AND categories.email_in_allow_strangers) \
-              OR categories.id NOT IN (SELECT category_id FROM category_groups) \
+              OR (NOT categories.read_restricted AND categories.id NOT IN (SELECT category_id FROM category_groups)) \
               OR categories.id IN (SELECT category_id FROM category_groups \
                  WHERE permission_type IN ({permissions}) \
                    AND (group_id IN (0, 5) OR group_id IN (SELECT group_id FROM group_users WHERE user_id = {id}))))",

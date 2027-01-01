@@ -1,0 +1,14 @@
+{
+  "user": "user1",
+  "setup": [],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": "35",
+        "raw": "<aside class=\"quote group-staff\">one</aside>\n\n<aside class=\"quote group-x lightbox\">two</aside>\n\n<aside class=\"quote group-x&#32;lightbox\">three</aside>\n\n<code class=\"lang-ruby\">one</code> <code class=\"lang-x informations\">two</code> <code class=\"lang-x&#32;informations\">three</code>"
+      }
+    }
+  ]
+}

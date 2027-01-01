@@ -1,0 +1,94 @@
+{
+  "name": "provider_api_key",
+  "user": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/session/sso_provider",
+      "headers": {
+        "Api-Key": "global-9601"
+      },
+      "discourse_connect": {
+        "secret": "prov-secret",
+        "fields": {
+          "nonce": "provider-nonce-1",
+          "return_sso_url": "https://provider.example.com/sso_return"
+        }
+      }
+    }
+  ],
+  "started_at": "2027-01-01T07:18:30.761168",
+  "transaction_started_at": "2027-01-01T07:18:29.85878",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {
+    "api_keys": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9601,
+            "hidden": false,
+            "user_id": 3,
+            "key_hash": "4877779fafc9374649cd8efed3ab3855f9ad17f856399400514aed63ac302d82",
+            "created_at": "2027-01-01T07:18:29.85878",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2027-01-01T07:18:29.85878",
+            "allowed_ips": null,
+            "description": "global",
+            "last_used_at": null,
+            "created_by_id": 1,
+            "truncated_key": "glob",
+            "allowed_ips_include_default": true
+          },
+          "after": {
+            "id": 9601,
+            "hidden": false,
+            "user_id": 3,
+            "key_hash": "4877779fafc9374649cd8efed3ab3855f9ad17f856399400514aed63ac302d82",
+            "created_at": "2027-01-01T07:18:29.85878",
+            "expires_at": null,
+            "revoked_at": null,
+            "scope_mode": 0,
+            "updated_at": "2027-01-01T07:18:29.85878",
+            "allowed_ips": null,
+            "description": "global",
+            "last_used_at": "2027-01-01T07:18:30.792756",
+            "created_by_id": 1,
+            "truncated_key": "glob",
+            "allowed_ips_include_default": true
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "enable_discourse_connect_provider": true,
+    "discourse_connect_provider_secrets": "provider.example.com|prov-secret"
+  },
+  "setup": [
+    "INSERT INTO api_keys (id, user_id, created_by_id, created_at, updated_at, last_used_at, description, key_hash, truncated_key, scope_mode, revoked_at, hidden) VALUES (9601, 3, 1, now(), now(), NULL, 'global', encode(sha256(convert_to('global-9601', 'UTF8')), 'hex'), 'glob', 0, NULL, false)"
+  ],
+  "keep_headers": [
+    "Location"
+  ],
+  "recorded_from": {
+    "case": "feb04269803a39d016e35b35da49ca5320082c0b2cb9316db2e29adaf713dcc4",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

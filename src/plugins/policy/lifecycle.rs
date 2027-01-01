@@ -148,10 +148,23 @@ fn parse_date(value: &str) -> Result<Option<NaiveDate>, Unsupported> {
     }
 }
 
+/// `Post#system_message?`
+pub async fn system_message(conn: &mut PgConnection, post_id: i32) -> Result<bool, sqlx::Error> {
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM posts p JOIN topics t ON t.id = p.topic_id \
+         WHERE p.id = $1 AND p.post_number = 1 AND t.subtype = 'system_message' \
+           AND t.deleted_at IS NULL)",
+    )
+    .bind(post_id)
+    .fetch_one(conn)
+    .await
+}
+
 /// `on(:post_process_cooked)`: the first `.policy` outside a blockquote,
 /// for an author in `create_policy_allowed_groups`, becomes the post's
 /// policy, kept only while one of its groups exists; otherwise the
-/// post's policy and its `HasPolicy` field go.
+/// post's policy and its `HasPolicy` field go. What a system message
+/// quotes makes none: its author is the system user, its text is not.
 pub async fn post_process_cooked(
     state: &AppState,
     conn: &mut PgConnection,
@@ -176,21 +189,22 @@ pub async fn post_process_cooked(
     let mut built_unsaved = false;
     // The first policy's attributes, read before any await (the parsed
     // document is not Send).
-    let first: Option<Vec<(String, String)>> = if user_allowed(conn, settings, user_id).await? {
-        let dom = parse(cooked);
-        let mut found = Vec::new();
-        policies(&fragment_root(&dom), false, false, &mut found);
-        found.first().map(|p| match &p.data {
-            markup5ever_rcdom::NodeData::Element { attrs, .. } => attrs
-                .borrow()
-                .iter()
-                .map(|a| (a.name.local.to_string(), a.value.to_string()))
-                .collect(),
-            _ => Vec::new(),
-        })
-    } else {
-        None
-    };
+    let first: Option<Vec<(String, String)>> =
+        if user_allowed(conn, settings, user_id).await? && !system_message(conn, post_id).await? {
+            let dom = parse(cooked);
+            let mut found = Vec::new();
+            policies(&fragment_root(&dom), false, false, &mut found);
+            found.first().map(|p| match &p.data {
+                markup5ever_rcdom::NodeData::Element { attrs, .. } => attrs
+                    .borrow()
+                    .iter()
+                    .map(|a| (a.name.local.to_string(), a.value.to_string()))
+                    .collect(),
+                _ => Vec::new(),
+            })
+        } else {
+            None
+        };
     if let Some(policy) = first {
         let existing: Option<Row> = sqlx::query_as(
             "SELECT id, renew_start, renew_days, next_renew_at, reminder, last_reminded_at, \
