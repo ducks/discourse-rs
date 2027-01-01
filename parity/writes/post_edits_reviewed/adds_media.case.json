@@ -1,0 +1,18 @@
+{
+  "user": "user1",
+  "setup": [],
+  "settings": {
+    "skip_review_media_groups": "1|2"
+  },
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/36.json",
+      "params": {
+        "post": {
+          "raw": "Reply one from user1, with an image added:\n\n![a picture](https://example.com/picture.png)"
+        }
+      }
+    }
+  ]
+}

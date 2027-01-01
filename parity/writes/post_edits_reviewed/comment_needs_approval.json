@@ -1,0 +1,82 @@
+{
+  "name": "comment_needs_approval",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/post_voting/comments.json",
+      "params": {
+        "post_id": 36,
+        "raw": "This comment is pending a review."
+      }
+    }
+  ],
+  "started_at": "2027-01-01T13:26:35.142679",
+  "transaction_started_at": "2027-01-01T13:26:33.425928",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "This comment requires moderator approval and wasn’t submitted."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "PH8XakkSYZ5MYHdLs4FmneXpC+E=",
+            "created_at": "2027-01-01T13:26:34.057595",
+            "rotated_at": "2027-01-01T13:26:34.056097",
+            "updated_at": "2027-01-01T13:26:34.057595",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "PH8XakkSYZ5MYHdLs4FmneXpC+E=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T13:26:35.168023",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "PH8XakkSYZ5MYHdLs4FmneXpC+E=",
+            "created_at": "2027-01-01T13:26:34.057595",
+            "rotated_at": "2027-01-01T13:26:34.056097",
+            "updated_at": "2027-01-01T13:26:34.057595",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "PH8XakkSYZ5MYHdLs4FmneXpC+E=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "post_voting_enabled": true
+  },
+  "setup": [
+    "INSERT INTO watched_words (id, word, action, replacement, case_sensitive, html, created_at, updated_at) VALUES (941, 'pending', 3, NULL, FALSE, FALSE, now(), now())",
+    "UPDATE topics SET subtype = 'question_answer' WHERE id = 35"
+  ],
+  "recorded_from": {
+    "case": "dd9fb8780be95b264b6f25409bc58c17d1c55fc776fc68d8b252bef70d6defc5",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

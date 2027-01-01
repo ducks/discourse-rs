@@ -1,0 +1,23 @@
+{
+  "user": "user3",
+  "settings": {
+    "policy_enabled": true,
+    "create_policy_allowed_groups": "10"
+  },
+  "setup": [
+    "INSERT INTO groups (id, name, user_count, created_at, updated_at) VALUES (9001, 'target', 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (group_id, user_id, owner, created_at, updated_at) VALUES (9001, 3, TRUE, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "UPDATE posts SET raw = '[policy group=trust_level_2 add-users-to-group=target]\nI agree\n[/policy]', cooked = '<div class=\"policy\" data-group=\"trust_level_2\" data-add-users-to-group=\"target\" data-version=\"1\">\n<p>I agree</p>\n</div>' WHERE id = 36"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/36.json",
+      "params": {
+        "post": {
+          "raw": "[policy group=trust_level_2 add-users-to-group=target]\nI still agree\n[/policy]"
+        }
+      }
+    }
+  ]
+}

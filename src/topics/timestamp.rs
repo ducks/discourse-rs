@@ -152,6 +152,7 @@ pub async fn change(
                 new_record: false,
                 post_id: Some(id),
                 user_id: author,
+                edit: None,
             },
             &analysis,
         )

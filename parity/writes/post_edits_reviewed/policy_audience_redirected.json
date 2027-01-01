@@ -1,0 +1,85 @@
+{
+  "name": "policy_audience_redirected",
+  "user": "user3",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/36.json",
+      "params": {
+        "post": {
+          "raw": "[policy groups=trust_level_1 add-users-to-group=target]\nI agree\n[/policy]"
+        }
+      }
+    }
+  ],
+  "started_at": "2027-01-01T13:26:53.742277",
+  "transaction_started_at": "2027-01-01T13:26:52.217052",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "You do not have permission to modify policies in this post."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 5,
+            "client_ip": "127.0.0.1",
+            "auth_token": "A1WUWu/lsmEbLHHr+TVyJmMZMkI=",
+            "created_at": "2027-01-01T13:26:52.661712",
+            "rotated_at": "2027-01-01T13:26:52.660898",
+            "updated_at": "2027-01-01T13:26:52.661712",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "A1WUWu/lsmEbLHHr+TVyJmMZMkI=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T13:26:53.754877",
+            "user_id": 5,
+            "client_ip": "127.0.0.1",
+            "auth_token": "A1WUWu/lsmEbLHHr+TVyJmMZMkI=",
+            "created_at": "2027-01-01T13:26:52.661712",
+            "rotated_at": "2027-01-01T13:26:52.660898",
+            "updated_at": "2027-01-01T13:26:52.661712",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "A1WUWu/lsmEbLHHr+TVyJmMZMkI=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "policy_enabled": true,
+    "create_policy_allowed_groups": "10"
+  },
+  "setup": [
+    "INSERT INTO groups (id, name, user_count, created_at, updated_at) VALUES (9001, 'target', 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (group_id, user_id, owner, created_at, updated_at) VALUES (9001, 3, TRUE, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "UPDATE posts SET raw = '[policy group=trust_level_2 add-users-to-group=target]\nI agree\n[/policy]', cooked = '<div class=\"policy\" data-group=\"trust_level_2\" data-add-users-to-group=\"target\" data-version=\"1\">\n<p>I agree</p>\n</div>' WHERE id = 36"
+  ],
+  "recorded_from": {
+    "case": "207956198ceaceb8562bf49fbbd4fd85912a416a12cd586ec86caefe14f3b2e1",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

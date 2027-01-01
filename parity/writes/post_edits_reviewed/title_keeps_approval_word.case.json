@@ -1,0 +1,21 @@
+{
+  "user": "user0",
+  "settings": {
+    "post_edit_time_limit": 0,
+    "tl2_post_edit_time_limit": 0
+  },
+  "setup": [
+    "INSERT INTO watched_words (id, word, action, replacement, case_sensitive, html, created_at, updated_at) VALUES (941, 'pending', 3, NULL, FALSE, FALSE, now(), now())",
+    "UPDATE posts SET raw = 'The body already says pending, so it was reviewed.' WHERE id = 35",
+    "UPDATE topics SET title = 'A pending title for the topic' WHERE id = 35"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/t/-/35.json",
+      "params": {
+        "title": "A pending title for this old topic"
+      }
+    }
+  ]
+}

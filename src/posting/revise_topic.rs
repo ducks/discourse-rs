@@ -1170,6 +1170,30 @@ async fn save_topic(
         }),
     )
     .await?;
+    // title_edit_adds_words_needing_approval
+    if title_changed
+        && !editor.is_staff()
+        && editor.user().is_some_and(|u| u.id > 0)
+        && !private_message
+    {
+        let raw: Option<String> = sqlx::query_scalar(
+            "SELECT raw FROM posts WHERE topic_id = $1 AND post_number = 1 AND deleted_at IS NULL",
+        )
+        .bind(topic_id)
+        .fetch_optional(&mut *conn)
+        .await?;
+        let raw = raw.unwrap_or_default();
+        if crate::word_watcher::adds_words_requiring_approval(
+            &mut *conn,
+            s,
+            &format!("{} {raw}", new.title),
+            &format!("{} {raw}", old.title),
+        )
+        .await?
+        {
+            errors.push(ctx.t("edit_adds_words_needing_approval"));
+        }
+    }
     // validates :featured_link, url: true, then the guardian check and
     // normalize_featured_link.
     if let Some(link) = new.featured_link.clone() {

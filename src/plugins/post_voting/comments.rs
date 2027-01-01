@@ -342,6 +342,26 @@ pub async fn create(
     if !guardian.can_create_post_on_topic(ctx.settings, &topic, can_post_anywhere)? {
         return Ok(Outcome::Forbidden);
     }
+    // comment_requires_approval?
+    let approval = crate::posting::validate::post_needs_approval(
+        &mut *conn,
+        ctx,
+        guardian,
+        &crate::posting::validate::ApprovalArgs {
+            raw: raw.unwrap_or(""),
+            title: None,
+            topic_id: Some(topic.id),
+            category_id: None,
+            typing_duration_msecs: 0,
+            first_post_checks: false,
+        },
+    )
+    .await?;
+    if approval.reason.is_some() {
+        return Ok(Outcome::Errors(vec![
+            ctx.t("post_voting.comment.errors.requires_approval"),
+        ]));
+    }
     // before_validation :cook_raw, if the raw is set and not oversized.
     let (raw, cooked) = match raw {
         Some(raw) if raw_exceeds_max_length(ctx.settings, raw)? => (Some(raw.to_string()), None),

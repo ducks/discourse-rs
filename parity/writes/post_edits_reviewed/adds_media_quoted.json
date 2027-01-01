@@ -1,0 +1,80 @@
+{
+  "name": "adds_media_quoted",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/36.json",
+      "params": {
+        "post": {
+          "raw": "[quote=\"user0, post:1, topic:35\"]\n![a picture](https://example.com/picture.png)\n[/quote]\n\nReply one from user1, quoting an image."
+        }
+      }
+    }
+  ],
+  "started_at": "2027-01-01T13:26:32.964876",
+  "transaction_started_at": "2027-01-01T13:26:31.41904",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Sorry, images, videos, or audio you add to a post need to be reviewed. Post them in a new reply instead."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "tyCOYP4Z5jXeZMhV7gfAnC44jlc=",
+            "created_at": "2027-01-01T13:26:32.057199",
+            "rotated_at": "2027-01-01T13:26:32.055913",
+            "updated_at": "2027-01-01T13:26:32.057199",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "tyCOYP4Z5jXeZMhV7gfAnC44jlc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T13:26:32.976119",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "tyCOYP4Z5jXeZMhV7gfAnC44jlc=",
+            "created_at": "2027-01-01T13:26:32.057199",
+            "rotated_at": "2027-01-01T13:26:32.055913",
+            "updated_at": "2027-01-01T13:26:32.057199",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "tyCOYP4Z5jXeZMhV7gfAnC44jlc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "skip_review_media_groups": "1|2"
+  },
+  "setup": [],
+  "recorded_from": {
+    "case": "8b79dc3387b6a49e78563ae7f5317d473a4ceec9a81250d2f963e9cc00e554ba",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

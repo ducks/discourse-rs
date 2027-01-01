@@ -1,0 +1,22 @@
+{
+  "user": "user0",
+  "settings": {
+    "post_edit_time_limit": 0,
+    "tl2_post_edit_time_limit": 0
+  },
+  "setup": [
+    "INSERT INTO watched_words (id, word, action, replacement, case_sensitive, html, created_at, updated_at) VALUES (941, 'pending', 3, NULL, FALSE, FALSE, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/35.json",
+      "params": {
+        "title": "A changed title for this topic",
+        "post": {
+          "raw": "The first post of the topic, now with pending written in it."
+        }
+      }
+    }
+  ]
+}

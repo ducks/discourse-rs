@@ -1,0 +1,80 @@
+{
+  "name": "adds_media_link",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/36.json",
+      "params": {
+        "post": {
+          "raw": "Reply one from user1, with a video added:\n\nhttps://example.com/clip.mp4"
+        }
+      }
+    }
+  ],
+  "started_at": "2027-01-01T13:26:30.815682",
+  "transaction_started_at": "2027-01-01T13:26:29.584273",
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "Sorry, images, videos, or audio you add to a post need to be reviewed. Post them in a new reply instead."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "RCUkn0/4NPv8/Yk7UrcEDstB/Yg=",
+            "created_at": "2027-01-01T13:26:30.074211",
+            "rotated_at": "2027-01-01T13:26:30.073292",
+            "updated_at": "2027-01-01T13:26:30.074211",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "RCUkn0/4NPv8/Yk7UrcEDstB/Yg=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T13:26:30.825895",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "RCUkn0/4NPv8/Yk7UrcEDstB/Yg=",
+            "created_at": "2027-01-01T13:26:30.074211",
+            "rotated_at": "2027-01-01T13:26:30.073292",
+            "updated_at": "2027-01-01T13:26:30.074211",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "RCUkn0/4NPv8/Yk7UrcEDstB/Yg=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "skip_review_media_groups": "1|2"
+  },
+  "setup": [],
+  "recorded_from": {
+    "case": "ce39b6e7d97f00c9471ac2c23d75dfbfad9b821432f4ceb55ae19c1297f4741b",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

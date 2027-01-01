@@ -1,0 +1,20 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE posts SET raw = 'A reply with a picture:\n\n![a picture](https://example.com/picture.png)', cooked = '<p>A reply with a picture:</p>\n<p><img src=\"https://example.com/picture.png\" alt=\"a picture\"></p>' WHERE id = 36"
+  ],
+  "settings": {
+    "skip_review_media_groups": "1|2"
+  },
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/posts/36.json",
+      "params": {
+        "post": {
+          "raw": "A reply with a picture:\n\n![a picture](https://example.com/another.png)"
+        }
+      }
+    }
+  ]
+}
