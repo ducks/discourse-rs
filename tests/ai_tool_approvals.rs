@@ -674,3 +674,52 @@ async fn suspending_someone_is_always_asked_about_once_it_makes_sense() {
             .unwrap();
     assert_eq!(suspended, 0);
 }
+
+#[tokio::test(flavor = "multi_thread")]
+async fn what_could_only_fail_is_answered_and_not_queued() {
+    let (_db, st, model, topic) = forum(true).await;
+    exec(
+        &st,
+        "INSERT INTO tags (name, slug, created_at, updated_at) VALUES ('taken', 'taken', now(), now())",
+    )
+    .await;
+    exec(
+        &st,
+        "UPDATE site_settings SET value = 't', updated_at = now() WHERE name = 'tagging_enabled'",
+    )
+    .await;
+    let asked = async |who: &str, class: &str, name: &str, arguments: Value| -> i64 {
+        equip(&st, &model, class, name, arguments).await;
+        let question = json!({ "agent_id": 9501, "query": "Do it, please", "username": who });
+        let (told, whole) = pieces(ask(&st, "admin", question).await).await;
+        assert!(whole, "{told:?}");
+        sqlx::query_scalar("SELECT count(*) FROM reviewables")
+            .fetch_one(&st.pool)
+            .await
+            .unwrap()
+    };
+    let new_tag = json!({ "name": "fresh", "reason": "Wanted" });
+    let taken = json!({ "name": "Taken", "reason": "Wanted" });
+    let unchanged = json!({ "name": "taken", "reason": "Wanted" });
+    let nowhere = json!({ "topic_id": topic, "category_id": 987654, "reason": "Wanted" });
+    for (who, class, name, arguments, queued) in [
+        // A member may not make tags, and isn't told which there are.
+        (USER, "CreateTag", "create_tag", new_tag.clone(), 0),
+        ("admin", "CreateTag", "create_tag", taken, 0),
+        ("admin", "EditTag", "edit_tag", unchanged, 0),
+        (
+            "admin",
+            "ChangeTopicCategory",
+            "change_topic_category",
+            nowhere,
+            0,
+        ),
+        ("admin", "CreateTag", "create_tag", new_tag, 1),
+    ] {
+        assert_eq!(
+            asked(who, class, name, arguments.clone()).await,
+            queued,
+            "{who} {arguments}"
+        );
+    }
+}

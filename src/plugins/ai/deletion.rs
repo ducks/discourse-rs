@@ -288,7 +288,7 @@ pub async fn destroy(
 }
 
 /// `Array#to_sentence` in English.
-fn to_sentence(items: &[String]) -> String {
+pub(super) fn to_sentence(items: &[String]) -> String {
     match items {
         [] => String::new(),
         [one] => one.clone(),

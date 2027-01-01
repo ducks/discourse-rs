@@ -135,6 +135,13 @@ fn tag_error(i18n: &crate::i18n::I18n, attribute: &str, key: &str, count: Option
     format!("{attribute} {message}")
 }
 
+/// Why Tag's validations refuse a description.
+pub fn description_errors(i18n: &crate::i18n::I18n, description: Option<&str>) -> Option<String> {
+    description
+        .is_some_and(|d| d.chars().count() > 1000)
+        .then(|| tag_error(i18n, "Description", "too_long", Some(1000)))
+}
+
 /// `String#parameterize`, transliterated first.
 fn parameterize(s: &str) -> String {
     crate::site::parameterize(&crate::posting::text::transliterate(s))
@@ -221,12 +228,7 @@ pub async fn save(
     if crate::tagging::RESERVED_TAGS.contains(&name.trim().to_lowercase().as_str()) {
         errors.push(tag_error(i18n, "Name", "invalid", None));
     }
-    if description
-        .as_deref()
-        .is_some_and(|d| d.chars().count() > 1000)
-    {
-        errors.push(tag_error(i18n, "Description", "too_long", Some(1000)));
-    }
+    errors.extend(description_errors(i18n, description.as_deref()));
     if !errors.is_empty() {
         return Ok(Saved::Invalid(errors));
     }

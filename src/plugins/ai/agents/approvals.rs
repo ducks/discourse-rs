@@ -38,12 +38,25 @@ pub fn required(agent: &Agent, tool: &RuntimeTool) -> bool {
 }
 
 /// `tool.validation_error`: what keeps a call from being asked about.
-pub async fn invalid(cx: &Cx<'_>, call: &Invocation) -> Result<Option<Value>, AppError> {
+pub async fn invalid(
+    cx: &Cx<'_>,
+    call: &Invocation,
+    context: &BotContext,
+) -> Result<Option<Value>, AppError> {
     let Some(name) = asks(&call.tool) else {
         return Ok(None);
     };
     let mut conn = cx.pool.acquire().await?;
-    actions::validation_error(&mut conn, cx.i18n, name, &call.parameters).await
+    let guardian = actions::asker(&mut conn, context, call).await?;
+    actions::validation_error(
+        &mut conn,
+        cx.settings,
+        cx.i18n,
+        &guardian,
+        name,
+        &call.parameters,
+    )
+    .await
 }
 
 /// `enqueue_tool_for_approval`: the card for the reply, and the result the

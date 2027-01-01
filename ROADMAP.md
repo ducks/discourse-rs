@@ -4753,6 +4753,7 @@ route table has been made, so this list may be short.
     a topic it restores counts again for its posters, which Rails skips.
     SetSlowMode and MovePosts (feat/ai-tools-slow-mode-move).
     SuspendUser and SilenceUser (feat/ai-tools-suspend-silence).
+    CreateTag and EditTag (feat/ai-tools-tags).
     Left: the rest of moderation and admin (ChangeSiteSetting, ...), appearance changes, GitHub and the web (WebBrowser, Google,
     DiscourseMetaSearch), artifacts (with the AiArtifacts and artifact
     share controllers), images, SpawnAgent (SubagentRunner) and
