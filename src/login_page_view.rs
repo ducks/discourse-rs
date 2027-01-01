@@ -818,6 +818,8 @@ pub struct ResetView {
     pub backup: bool,
     /// multiple_second_factor_methods
     pub other_method: bool,
+    /// has_connected_apps
+    pub connected_apps: bool,
 }
 
 /// SecondFactorForm (`@isLogin` false) around DSecondFactorInput with the
@@ -899,10 +901,18 @@ pub fn security_key_form(cx: &Cx, other_method: bool) -> String {
 }
 
 /// The new password's field and Set Password (password-reset.gjs).
-pub fn new_password_form(cx: &Cx) -> String {
+pub fn new_password_form(cx: &Cx, connected_apps: bool) -> String {
     let t = cx.t;
+    let revoke_apps = if connected_apps {
+        format!(
+            "<label class=\"checkbox-label change-password-form__revoke-apps\"><input class=\"ember-checkbox ember-view change-password-form__revoke-apps-checkbox\" type=\"checkbox\" checked> {}</label>",
+            escape(&t("user.change_password.revoke_apps"))
+        )
+    } else {
+        String::new()
+    };
     format!(
-        "<h2>{}</h2><div class=\"input\"><input placeholder=\"\" autocomplete=\"new-password\" autofocus=\"autofocus\" id=\"new-account-password\" class=\"ember-text-field ember-view change-password-form__password\" type=\"password\"><div class=\"change-password__password-info\"><div class=\"change-password_tip-validation\">{}</div>{}</div></div>{}",
+        "<h2>{}</h2><div class=\"input\"><input placeholder=\"\" autocomplete=\"new-password\" autofocus=\"autofocus\" id=\"new-account-password\" class=\"ember-text-field ember-view change-password-form__password\" type=\"password\"><div class=\"change-password__password-info\"><div class=\"change-password_tip-validation\">{}</div>{}</div></div>{revoke_apps}{}",
         escape(&t("user.change_password.choose_new")),
         caps_lock_warning(cx),
         toggle_password_mask(cx, None),
@@ -947,7 +957,7 @@ pub fn password_reset_page(cx: &Cx, v: &ResetView) -> String {
             ));
         }
     } else {
-        out.push_str(&new_password_form(cx));
+        out.push_str(&new_password_form(cx, v.connected_apps));
     }
     out.push_str("</form></div>");
     out

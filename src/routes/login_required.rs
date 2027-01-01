@@ -432,6 +432,7 @@ const STRINGS: &[&str] = &[
     "user.change_password.verify_identity",
     "user.change_password.choose_new",
     "user.change_password.set_password",
+    "user.change_password.revoke_apps",
     "user.second_factor.rate_limit",
     "user.second_factor_backup.use",
     "user.second_factor.use",
@@ -1622,6 +1623,7 @@ pub async fn password_reset_show(
             security_key: flag("security_key_required"),
             backup: flag("backup_enabled"),
             other_method: flag("multiple_second_factor_methods"),
+            connected_apps: flag("has_connected_apps"),
         },
     );
     let mut extra = serde_json::Map::new();

@@ -643,12 +643,6 @@ pub async fn password_reset_update(
             }
         }
     }
-    // revoke_connected_apps_on_password_change (5d5dbbf86a7) is not ported.
-    if crate::ruby::cast_boolean(params::string(&p, "revoke_connected_apps").as_deref())
-        == Some(true)
-    {
-        return Err(crate::Unsupported("revoking connected apps with a password reset").into());
-    }
     let password = params::string(&p, "password").unwrap_or_default();
     if password.trim().is_empty() || password.chars().count() > 200 {
         errors.push(("password", "Password"));
@@ -745,15 +739,12 @@ pub async fn password_reset_update(
     )
     .await?;
     accounts::set_password(&mut tx, user_id, &password).await?;
-    // expire_tokens_if_password_changed
-    sqlx::query("DELETE FROM user_auth_tokens WHERE user_id = $1")
-        .bind(user_id)
-        .execute(&mut *tx)
-        .await?;
-    sqlx::query("UPDATE email_tokens SET expired = TRUE WHERE user_id = $1 AND NOT expired")
-        .bind(user_id)
-        .execute(&mut *tx)
-        .await?;
+    let revoke_apps =
+        crate::ruby::cast_boolean(params::string(&p, "revoke_connected_apps").as_deref())
+            == Some(true);
+    let revoked =
+        crate::session::credentials::revoke_after_password_change(&mut tx, user_id, revoke_apps)
+            .await?;
     // Invite.invalidate_for_email: the invite link can't log in anymore.
     let Some(owner_email) = owner.email.as_deref() else {
         return Err(crate::Unsupported("a password reset for a user without an email").into());
@@ -775,10 +766,11 @@ pub async fn password_reset_update(
     }
     // UserHistory.actions[:change_password]
     sqlx::query(
-        "INSERT INTO user_histories (action, acting_user_id, target_user_id, admin_only, created_at, updated_at) \
-         VALUES (67, $1, $1, FALSE, clock_timestamp(), clock_timestamp())",
+        "INSERT INTO user_histories (action, acting_user_id, target_user_id, details, admin_only, created_at, updated_at) \
+         VALUES (67, $1, $1, $2, FALSE, clock_timestamp(), clock_timestamp())",
     )
     .bind(user_id)
+    .bind(revoked.details())
     .execute(&mut *tx)
     .await?;
     // reset_csrf_token, then logon_after_password_reset.

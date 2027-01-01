@@ -614,7 +614,17 @@ pub async fn create(
     let client_id = a.param("client_id").unwrap_or_default();
     let application_name = a.param("application_name").filter(|n| !n.trim().is_empty());
     let push_url = a.param("push_url");
+    let public_key = a
+        .public_key
+        .as_ref()
+        .ok_or(Unsupported("a key request without a public key"))?;
+    let padding = a.padding();
     let mut tx = state.pool.begin().await?;
+    if !crate::session::credentials::revalidated(&mut tx, &state, &settings, &headers, user.id)
+        .await?
+    {
+        return Ok(no_store(super::search::invalid_access(&state)));
+    }
     let (key, client) = create_key(
         &mut tx,
         &NewKey {
@@ -628,14 +638,18 @@ pub async fn create(
         },
     )
     .await?;
+    let otp = if scopes.iter().any(|s| s == "one_time_password") {
+        match one_time_password(&mut tx, &settings, public_key, padding.as_deref(), user.id).await?
+        {
+            Ok(otp) => Some(otp),
+            Err(r) => return Ok(no_store(refusal(&state, r))),
+        }
+    } else {
+        None
+    };
     tx.commit().await?;
     let push = has_push(&settings, &scopes, push_url.as_deref())?;
     let payload = payload_json(&key, a.raw("nonce"), push, expires_at);
-    let public_key = a
-        .public_key
-        .as_ref()
-        .ok_or(Unsupported("a key request without a public key"))?;
-    let padding = a.padding();
     if let Some(message) =
         crate::user_api_key_crypto::payload_too_large(&payload, public_key, padding.as_deref())
     {
@@ -652,14 +666,6 @@ pub async fn create(
         )));
     };
     let payload = crate::user_api_key_crypto::encode64(&encrypted);
-    let otp = if scopes.iter().any(|s| s == "one_time_password") {
-        match one_time_password(&state, &settings, public_key, padding.as_deref(), user.id).await? {
-            Ok(otp) => Some(otp),
-            Err(r) => return Ok(no_store(refusal(&state, r))),
-        }
-    } else {
-        None
-    };
     let json = wants_json(&uri, &headers);
     let Some(auth_redirect) = a.param("auth_redirect") else {
         let application_name: String =
@@ -715,13 +721,13 @@ fn found(location: &str) -> Response {
 }
 
 /// `User::ONE_TIME_PASSWORD_LIFETIME`: 10 minutes.
-const ONE_TIME_PASSWORD_LIFETIME: i64 = 600;
+pub(super) const ONE_TIME_PASSWORD_LIFETIME: i64 = 600;
 
 /// `one_time_password`: a token the application can log the member in
 /// with once in the next 10 minutes (the `otp_<token>` Redis key, holding
 /// `User#one_time_password_payload`), encrypted to its key.
 async fn one_time_password(
-    state: &AppState,
+    conn: &mut sqlx::PgConnection,
     settings: &SiteSettings,
     public_key: &rsa::RsaPublicKey,
     padding: Option<&str>,
@@ -734,10 +740,9 @@ async fn one_time_password(
         return Ok(Err(Refusal::Access));
     }
     let otp = crate::accounts::random_hex();
-    let mut conn = state.pool.acquire().await?;
-    let payload = one_time_password_payload(&mut conn, user_id).await?;
+    let payload = one_time_password_payload(conn, user_id).await?;
     crate::owned_schema::cached_setex(
-        &mut conn,
+        conn,
         &format!("otp_{otp}"),
         ONE_TIME_PASSWORD_LIFETIME,
         &payload,
@@ -820,30 +825,6 @@ async fn one_time_password_user(
     };
     let salt = password_salt(conn, user.id).await?;
     Ok(one_time_password_payload_valid(&payload, user.id, salt.as_deref()).then_some(user))
-}
-
-/// `lock_credential_identity`: the row lock `with_credential_lock` takes,
-/// on the anonymous shadow's master when there is one.
-async fn lock_credential_identity(
-    conn: &mut sqlx::PgConnection,
-    user_id: i32,
-) -> Result<(), sqlx::Error> {
-    let master: Option<i32> =
-        sqlx::query_scalar("SELECT master_user_id FROM anonymous_users WHERE user_id = $1")
-            .bind(user_id)
-            .fetch_optional(&mut *conn)
-            .await?;
-    let identity: Option<i32> = sqlx::query_scalar("SELECT id FROM users WHERE id = $1 FOR UPDATE")
-        .bind(master.unwrap_or(user_id))
-        .fetch_optional(&mut *conn)
-        .await?;
-    if master.is_some() && identity.is_none() {
-        sqlx::query("SELECT id FROM users WHERE id = $1 FOR UPDATE")
-            .bind(user_id)
-            .execute(&mut *conn)
-            .await?;
-    }
-    Ok(())
 }
 
 /// require_params_otp, find_client_by_public_key, validate_params_otp and
@@ -938,10 +919,18 @@ pub async fn create_otp(
         return Ok(no_store(super::search::invalid_access(&state)));
     }
     let padding = params::string(&p, "padding").filter(|v| !v.trim().is_empty());
-    let otp = match one_time_password(&state, &settings, &key, padding.as_deref(), user.id).await? {
+    let mut tx = state.pool.begin().await?;
+    if !crate::session::credentials::revalidated(&mut tx, &state, &settings, &headers, user.id)
+        .await?
+    {
+        return Ok(no_store(super::search::invalid_access(&state)));
+    }
+    let otp = match one_time_password(&mut tx, &settings, &key, padding.as_deref(), user.id).await?
+    {
         Ok(otp) => otp,
         Err(r) => return Ok(no_store(refusal(&state, r))),
     };
+    tx.commit().await?;
     let auth_redirect = params::string(&p, "auth_redirect").unwrap_or_default();
     let redirect = crate::wildcard_url::append_query(
         &auth_redirect,
@@ -1216,7 +1205,7 @@ pub async fn session_otp(
                     // password change cannot commit between the check and
                     // the new session.
                     let mut tx = sqlx::Connection::begin(&mut *conn).await?;
-                    lock_credential_identity(&mut tx, user.id).await?;
+                    crate::session::credentials::lock_identity(&mut tx, user.id).await?;
                     let still = one_time_password_user(&mut tx, &token).await?;
                     if still.as_ref().is_some_and(|u| u.id == user.id) {
                         let cookie =

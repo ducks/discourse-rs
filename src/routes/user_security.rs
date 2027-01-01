@@ -1414,6 +1414,24 @@ pub async fn remove_password(
     if !other_login {
         return Ok(super::search::invalid_access(&state));
     }
+    // Without a password the account's login tokens are bound to no salt,
+    // as they were before it had one: any from then must have expired.
+    let too_soon: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM user_passwords WHERE user_id = $1 \
+            AND created_at > now() - make_interval(secs => $2))",
+    )
+    .bind(user.id)
+    .bind(super::user_api_key_auth::ONE_TIME_PASSWORD_LIFETIME as f64)
+    .fetch_one(&mut *tx)
+    .await?;
+    if too_soon {
+        let minutes = super::user_api_key_auth::ONE_TIME_PASSWORD_LIFETIME / 60;
+        let text = state
+            .i18n
+            .t_count("remove_password_too_soon", minutes, &[])
+            .unwrap_or_default();
+        return Ok(super::search::invalid_access_saying(&text));
+    }
     sqlx::query("DELETE FROM user_passwords WHERE user_id = $1")
         .bind(user.id)
         .execute(&mut *tx)
@@ -1595,6 +1613,13 @@ pub async fn calendar_subscriptions(
             let settings =
                 SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals)
                     .await?;
+            if !crate::session::credentials::revalidated(
+                &mut tx, &state, &settings, &headers, user.id,
+            )
+            .await?
+            {
+                return Ok(super::search::invalid_access(&state));
+            }
             revoke_calendar_key(&mut tx, user.id).await?;
             let client: Option<i64> =
                 sqlx::query_scalar("SELECT id FROM user_api_key_clients WHERE client_id = $1")

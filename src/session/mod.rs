@@ -2,6 +2,7 @@
 
 pub mod api_key;
 pub mod cookie;
+pub mod credentials;
 pub mod csrf;
 pub mod current;
 pub mod forum;

@@ -568,6 +568,9 @@ body.invite-page #main-outlet-wrapper {
 .password-reset-page .change-password-form .tip {
   display:block;
 }
+.password-reset-page .change-password-form__revoke-apps {
+  margin-bottom:1em;
+}
 .signup-fullpage .input-group input[type=password] {
   padding-right:3em;
 }
