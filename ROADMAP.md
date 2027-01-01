@@ -2238,8 +2238,8 @@ have handlers now.
     the slow mode dialog, the notice and who may reply shown in the topic,
     the composer's wait and eligibility; and changing a post's owner in
     slow mode by someone who isn't staff (posts/owner_changer.rs)
-136c. `feat/split-topic-rate-limits` S: moving posts to a new topic while rate
-    limits are on, refused for everyone (posts/mover.rs), so in production
+136c. ~~`fix/split-topic-rate-limits`~~ (done) S: moving posts to a new topic
+    while rate limits are on, the new topic counting for its author
 137. `feat/post-edit-rest` L (rewritten 2026-10-20: edits within the
     grace period, posts#update's title, repeated edit notifications and
     the notify_post_revision job landed with 188i1 and 188i2; a username

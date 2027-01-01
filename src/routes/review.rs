@@ -157,6 +157,7 @@ pub async fn perform(
             Json(json!({ "errors": errors })),
         )
             .into_response(),
+        Outcome::RateLimited(refused) => refused.into_response(&state.i18n),
         Outcome::RecordInvalid(errors) => (
             StatusCode::UNPROCESSABLE_ENTITY,
             Json(json!({ "errors": errors, "error_type": "record_invalid" })),

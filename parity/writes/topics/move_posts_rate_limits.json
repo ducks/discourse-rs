@@ -1,0 +1,1304 @@
+{
+  "name": "move_posts_rate_limits",
+  "user": "admin",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/t/35/move-posts.json",
+      "params": {
+        "post_ids": [
+          "36"
+        ],
+        "title": "The first discussion split off",
+        "category_id": "4"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/t/35/move-posts.json",
+      "params": {
+        "post_ids": [
+          "37"
+        ],
+        "title": "The second discussion split off",
+        "category_id": "4"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T02:19:39.006002",
+  "transaction_started_at": "2027-01-01T02:19:36.756974",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": true,
+        "url": "/t/the-first-discussion-split-off/45"
+      }
+    },
+    {
+      "status": 429,
+      "body": {
+        "errors": [
+          "You’re creating topics a bit too quickly. Please wait 15 seconds before trying again."
+        ],
+        "error_type": "rate_limit",
+        "extras": {
+          "wait_seconds": 15,
+          "time_left": "15 seconds"
+        }
+      },
+      "headers": {
+        "Retry-After": "15"
+      }
+    }
+  ],
+  "changes": {
+    "categories": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 4,
+            "icon": null,
+            "name": "General",
+            "slug": "general",
+            "color": "25AAE2",
+            "emoji": "blue_book",
+            "locale": null,
+            "user_id": -1,
+            "email_in": null,
+            "position": 3,
+            "topic_id": 3,
+            "posts_day": 6,
+            "created_at": "2026-11-03T05:07:13.024318",
+            "name_lower": "general",
+            "post_count": 7,
+            "posts_week": 6,
+            "posts_year": 7,
+            "sort_order": null,
+            "style_type": 2,
+            "text_color": "FFFFFF",
+            "topics_day": 2,
+            "updated_at": "2026-12-23T17:20:34.292374",
+            "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+            "posts_month": 6,
+            "topic_count": 3,
+            "topics_week": 2,
+            "topics_year": 3,
+            "allow_badges": true,
+            "default_view": null,
+            "topics_month": 2,
+            "latest_post_id": 52,
+            "sort_ascending": null,
+            "topic_template": null,
+            "all_topics_wiki": false,
+            "latest_topic_id": 41,
+            "read_restricted": false,
+            "search_priority": 0,
+            "auto_close_hours": null,
+            "description_mode": 0,
+            "read_only_banner": null,
+            "uploaded_logo_id": null,
+            "allow_global_tags": false,
+            "contains_messages": null,
+            "default_top_period": "all",
+            "mailinglist_mirror": false,
+            "parent_category_id": null,
+            "simple_description": null,
+            "default_list_filter": "all",
+            "num_featured_topics": 3,
+            "minimum_required_tags": 0,
+            "show_subcategory_list": false,
+            "uploaded_logo_dark_id": null,
+            "reviewable_by_group_id": null,
+            "subcategory_list_style": "rows_with_featured_topics",
+            "uploaded_background_id": null,
+            "topic_title_placeholder": null,
+            "email_in_allow_strangers": false,
+            "default_slow_mode_seconds": null,
+            "topic_featured_link_allowed": true,
+            "uploaded_background_dark_id": null,
+            "auto_close_based_on_last_post": false,
+            "navigate_to_first_post_after_read": false,
+            "allow_unlimited_owner_edits_on_first_post": false
+          },
+          "after": {
+            "id": 4,
+            "icon": null,
+            "name": "General",
+            "slug": "general",
+            "color": "25AAE2",
+            "emoji": "blue_book",
+            "locale": null,
+            "user_id": -1,
+            "email_in": null,
+            "position": 3,
+            "topic_id": 3,
+            "posts_day": 6,
+            "created_at": "2026-11-03T05:07:13.024318",
+            "name_lower": "general",
+            "post_count": 7,
+            "posts_week": 6,
+            "posts_year": 7,
+            "sort_order": null,
+            "style_type": 2,
+            "text_color": "FFFFFF",
+            "topics_day": 2,
+            "updated_at": "2026-12-23T17:20:34.292374",
+            "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+            "posts_month": 6,
+            "topic_count": 4,
+            "topics_week": 2,
+            "topics_year": 3,
+            "allow_badges": true,
+            "default_view": null,
+            "topics_month": 2,
+            "latest_post_id": 53,
+            "sort_ascending": null,
+            "topic_template": null,
+            "all_topics_wiki": false,
+            "latest_topic_id": 41,
+            "read_restricted": false,
+            "search_priority": 0,
+            "auto_close_hours": null,
+            "description_mode": 0,
+            "read_only_banner": null,
+            "uploaded_logo_id": null,
+            "allow_global_tags": false,
+            "contains_messages": null,
+            "default_top_period": "all",
+            "mailinglist_mirror": false,
+            "parent_category_id": null,
+            "simple_description": null,
+            "default_list_filter": "all",
+            "num_featured_topics": 3,
+            "minimum_required_tags": 0,
+            "show_subcategory_list": false,
+            "uploaded_logo_dark_id": null,
+            "reviewable_by_group_id": null,
+            "subcategory_list_style": "rows_with_featured_topics",
+            "uploaded_background_id": null,
+            "topic_title_placeholder": null,
+            "email_in_allow_strangers": false,
+            "default_slow_mode_seconds": null,
+            "topic_featured_link_allowed": true,
+            "uploaded_background_dark_id": null,
+            "auto_close_based_on_last_post": false,
+            "navigate_to_first_post_after_read": false,
+            "allow_unlimited_owner_edits_on_first_post": false
+          }
+        }
+      ]
+    },
+    "category_featured_topics": {
+      "inserted": [
+        {
+          "id": 55,
+          "rank": 0,
+          "topic_id": 5,
+          "created_at": "2027-01-01T02:19:40.112312",
+          "updated_at": "2027-01-01T02:19:40.112312",
+          "category_id": 4
+        },
+        {
+          "id": 56,
+          "rank": 1,
+          "topic_id": 45,
+          "created_at": "2027-01-01T02:19:40.11351",
+          "updated_at": "2027-01-01T02:19:40.11351",
+          "category_id": 4
+        },
+        {
+          "id": 57,
+          "rank": 2,
+          "topic_id": 35,
+          "created_at": "2027-01-01T02:19:40.114774",
+          "updated_at": "2027-01-01T02:19:40.114774",
+          "category_id": 4
+        },
+        {
+          "id": 58,
+          "rank": 3,
+          "topic_id": 41,
+          "created_at": "2027-01-01T02:19:40.115664",
+          "updated_at": "2027-01-01T02:19:40.115664",
+          "category_id": 4
+        },
+        {
+          "id": 59,
+          "rank": 4,
+          "topic_id": 38,
+          "created_at": "2027-01-01T02:19:40.116292",
+          "updated_at": "2027-01-01T02:19:40.116292",
+          "category_id": 4
+        }
+      ],
+      "deleted": [
+        {
+          "id": 51,
+          "rank": 0,
+          "topic_id": 5,
+          "created_at": "2026-12-23T17:20:32.535516",
+          "updated_at": "2026-12-23T17:20:32.535516",
+          "category_id": 4
+        },
+        {
+          "id": 52,
+          "rank": 1,
+          "topic_id": 35,
+          "created_at": "2026-12-23T17:20:32.536672",
+          "updated_at": "2026-12-23T17:20:32.536672",
+          "category_id": 4
+        },
+        {
+          "id": 53,
+          "rank": 2,
+          "topic_id": 41,
+          "created_at": "2026-12-23T17:20:32.537298",
+          "updated_at": "2026-12-23T17:20:32.537298",
+          "category_id": 4
+        },
+        {
+          "id": 54,
+          "rank": 3,
+          "topic_id": 38,
+          "created_at": "2026-12-23T17:20:32.53796",
+          "updated_at": "2026-12-23T17:20:32.53796",
+          "category_id": 4
+        }
+      ],
+      "updated": []
+    },
+    "moved_posts": {
+      "inserted": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "full_move": false,
+          "created_at": "2027-01-01T02:19:40.172022",
+          "updated_at": "2027-01-01T02:19:40.172022",
+          "new_post_id": 36,
+          "old_post_id": 36,
+          "new_topic_id": 45,
+          "old_topic_id": 35,
+          "post_user_id": 3,
+          "new_post_number": 1,
+          "new_topic_title": "The first discussion split off",
+          "old_post_number": 2,
+          "old_topic_title": "Parity fixture: replies and posters",
+          "created_new_topic": true
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "notifications": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 21,
+            "data": "{\"topic_title\":\"Parity fixture: replies and posters\",\"original_post_id\":38,\"original_post_type\":1,\"original_username\":\"admin\",\"revision_number\":null,\"display_username\":\"3 replies\",\"display_name\":\"User1\"}",
+            "read": false,
+            "user_id": 2,
+            "topic_id": 35,
+            "created_at": "2026-12-23T17:20:08.675459",
+            "updated_at": "2026-12-23T17:20:08.675459",
+            "post_number": 2,
+            "high_priority": false,
+            "post_action_id": null,
+            "notification_type": 2
+          },
+          "after": {
+            "id": 21,
+            "data": "{\"topic_title\": \"The first discussion split off\", \"display_name\": \"User1\", \"revision_number\": null, \"display_username\": \"3 replies\", \"original_post_id\": 38, \"original_username\": \"admin\", \"original_post_type\": 1}",
+            "read": false,
+            "user_id": 2,
+            "topic_id": 45,
+            "created_at": "2026-12-23T17:20:08.675459",
+            "updated_at": "2026-12-23T17:20:08.675459",
+            "post_number": 1,
+            "high_priority": false,
+            "post_action_id": null,
+            "notification_type": 2
+          }
+        },
+        {
+          "before": {
+            "id": 28,
+            "data": "{\"topic_title\":\"Parity fixture: replies and posters\",\"original_post_id\":36,\"original_post_type\":1,\"original_username\":\"user0\",\"revision_number\":null,\"display_username\":\"user0\",\"display_name\":\"User1\"}",
+            "read": false,
+            "user_id": 3,
+            "topic_id": 35,
+            "created_at": "2026-12-23T17:20:16.29151",
+            "updated_at": "2026-12-23T17:20:16.29151",
+            "post_number": 2,
+            "high_priority": false,
+            "post_action_id": 2,
+            "notification_type": 5
+          },
+          "after": {
+            "id": 28,
+            "data": "{\"topic_title\": \"The first discussion split off\", \"display_name\": \"User1\", \"revision_number\": null, \"display_username\": \"user0\", \"original_post_id\": 36, \"original_username\": \"user0\", \"original_post_type\": 1}",
+            "read": false,
+            "user_id": 3,
+            "topic_id": 45,
+            "created_at": "2026-12-23T17:20:16.29151",
+            "updated_at": "2026-12-23T17:20:16.29151",
+            "post_number": 1,
+            "high_priority": false,
+            "post_action_id": 2,
+            "notification_type": 5
+          }
+        }
+      ]
+    },
+    "post_search_data": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 36,
+            "version": 5,
+            "raw_data": "Reply one from user1, also long enough to pass the minimum length check.",
+            "search_data": "'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'one':9 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'user1':11",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 36,
+            "version": 5,
+            "raw_data": "Reply one from user1, also long enough to pass the minimum length check.",
+            "search_data": "'also':10 'check':18 'discuss':3A 'enough':12 'first':2A 'general':5B 'length':17 'long':11 'minimum':16 'one':7 'pass':14 'repli':6 'split':4A 'user1':9",
+            "private_message": false
+          }
+        }
+      ]
+    },
+    "post_stats": {
+      "inserted": [
+        {
+          "id": 52,
+          "post_id": 53,
+          "created_at": "2027-01-01T02:19:40.233676",
+          "updated_at": "2027-01-01T02:19:40.233676",
+          "drafts_saved": 0,
+          "writing_device": null,
+          "composer_version": null,
+          "typing_duration_msecs": 0,
+          "writing_device_user_agent": null,
+          "composer_open_duration_msecs": 0
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_timings": {
+      "inserted": [
+        {
+          "msecs": 5000,
+          "user_id": 3,
+          "topic_id": 45,
+          "post_number": 1
+        },
+        {
+          "msecs": 5000,
+          "user_id": 1,
+          "topic_id": 35,
+          "post_number": 6
+        }
+      ],
+      "deleted": [
+        {
+          "msecs": 5000,
+          "user_id": 3,
+          "topic_id": 35,
+          "post_number": 2
+        }
+      ],
+      "updated": []
+    },
+    "posts": {
+      "inserted": [
+        {
+          "id": 53,
+          "raw": "A post was split to a new topic: [The first discussion split off](/t/the-first-discussion-split-off/45)",
+          "wiki": false,
+          "reads": 1,
+          "score": null,
+          "cooked": "<p>A post was split to a new topic: <a href=\"/t/the-first-discussion-split-off/45\">The first discussion split off</a></p>",
+          "hidden": false,
+          "locale": null,
+          "user_id": 1,
+          "version": 1,
+          "baked_at": "2027-01-01T02:19:40.190665",
+          "topic_id": 35,
+          "hidden_at": null,
+          "post_type": 3,
+          "raw_email": null,
+          "via_email": false,
+          "created_at": "2027-01-01T02:19:40.190702",
+          "deleted_at": null,
+          "like_count": 0,
+          "like_score": 0,
+          "self_edits": 0,
+          "sort_order": 2,
+          "spam_count": 0,
+          "updated_at": "2027-01-01T02:19:40.28695",
+          "word_count": 20,
+          "action_code": "split_topic",
+          "cook_method": 1,
+          "edit_reason": null,
+          "post_number": 2,
+          "quote_count": 0,
+          "reply_count": 0,
+          "locked_by_id": null,
+          "percent_rank": 1,
+          "reply_quoted": false,
+          "user_deleted": false,
+          "baked_version": 2,
+          "deleted_by_id": null,
+          "illegal_count": 0,
+          "qa_vote_count": 0,
+          "bookmark_count": 0,
+          "last_editor_id": 1,
+          "public_version": 1,
+          "image_upload_id": null,
+          "last_version_at": "2027-01-01T02:19:40.231533",
+          "off_topic_count": 0,
+          "hidden_reason_id": null,
+          "reply_to_user_id": null,
+          "notify_user_count": 0,
+          "inappropriate_count": 0,
+          "incoming_link_count": 0,
+          "outbound_message_id": null,
+          "reply_to_post_number": null,
+          "notify_moderators_count": 0
+        }
+      ],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 36,
+            "raw": "Reply one from user1, also long enough to pass the minimum length check.",
+            "wiki": false,
+            "reads": 1,
+            "score": null,
+            "cooked": "<p>Reply one from user1, also long enough to pass the minimum length check.</p>",
+            "hidden": false,
+            "locale": null,
+            "user_id": 3,
+            "version": 1,
+            "baked_at": "2026-12-23T17:19:55.773938",
+            "topic_id": 35,
+            "hidden_at": null,
+            "post_type": 1,
+            "raw_email": null,
+            "via_email": false,
+            "created_at": "2026-12-23T17:19:55.773975",
+            "deleted_at": null,
+            "like_count": 1,
+            "like_score": 1,
+            "self_edits": 0,
+            "sort_order": 2,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:19:55.773975",
+            "word_count": 13,
+            "action_code": null,
+            "cook_method": 1,
+            "edit_reason": null,
+            "post_number": 2,
+            "quote_count": 0,
+            "reply_count": 0,
+            "locked_by_id": null,
+            "percent_rank": 1,
+            "reply_quoted": false,
+            "user_deleted": false,
+            "baked_version": 2,
+            "deleted_by_id": null,
+            "illegal_count": 0,
+            "qa_vote_count": 0,
+            "bookmark_count": 0,
+            "last_editor_id": 3,
+            "public_version": 1,
+            "image_upload_id": null,
+            "last_version_at": "2026-12-23T17:19:55.787097",
+            "off_topic_count": 0,
+            "hidden_reason_id": null,
+            "reply_to_user_id": null,
+            "notify_user_count": 0,
+            "inappropriate_count": 0,
+            "incoming_link_count": 0,
+            "outbound_message_id": null,
+            "reply_to_post_number": null,
+            "notify_moderators_count": 0
+          },
+          "after": {
+            "id": 36,
+            "raw": "Reply one from user1, also long enough to pass the minimum length check.",
+            "wiki": false,
+            "reads": 1,
+            "score": null,
+            "cooked": "<p>Reply one from user1, also long enough to pass the minimum length check.</p>",
+            "hidden": false,
+            "locale": null,
+            "user_id": 3,
+            "version": 1,
+            "baked_at": "2026-12-23T17:19:55.773938",
+            "topic_id": 45,
+            "hidden_at": null,
+            "post_type": 1,
+            "raw_email": null,
+            "via_email": false,
+            "created_at": "2026-12-23T17:19:55.773975",
+            "deleted_at": null,
+            "like_count": 1,
+            "like_score": 1,
+            "self_edits": 0,
+            "sort_order": 1,
+            "spam_count": 0,
+            "updated_at": "2027-01-01T02:19:40.156379",
+            "word_count": 13,
+            "action_code": null,
+            "cook_method": 1,
+            "edit_reason": null,
+            "post_number": 1,
+            "quote_count": 0,
+            "reply_count": 0,
+            "locked_by_id": null,
+            "percent_rank": 1,
+            "reply_quoted": false,
+            "user_deleted": false,
+            "baked_version": null,
+            "deleted_by_id": null,
+            "illegal_count": 0,
+            "qa_vote_count": 0,
+            "bookmark_count": 0,
+            "last_editor_id": 3,
+            "public_version": 1,
+            "image_upload_id": null,
+            "last_version_at": "2026-12-23T17:19:55.787097",
+            "off_topic_count": 0,
+            "hidden_reason_id": null,
+            "reply_to_user_id": null,
+            "notify_user_count": 0,
+            "inappropriate_count": 0,
+            "incoming_link_count": 0,
+            "outbound_message_id": null,
+            "reply_to_post_number": null,
+            "notify_moderators_count": 0
+          }
+        }
+      ]
+    },
+    "topic_links": {
+      "inserted": [
+        {
+          "id": 20,
+          "url": "http://localhost:3042/t/the-first-discussion-split-off/45",
+          "quote": false,
+          "title": null,
+          "clicks": 0,
+          "domain": "localhost",
+          "post_id": 53,
+          "user_id": 1,
+          "internal": true,
+          "topic_id": 35,
+          "extension": null,
+          "crawled_at": null,
+          "created_at": "2027-01-01T02:19:40.253445",
+          "reflection": false,
+          "updated_at": "2027-01-01T02:19:40.253445",
+          "link_post_id": 36,
+          "link_topic_id": 45
+        },
+        {
+          "id": 23,
+          "url": "http://localhost:3042/t/parity-fixture-replies-and-posters/35/2",
+          "quote": false,
+          "title": null,
+          "clicks": 0,
+          "domain": "localhost",
+          "post_id": 36,
+          "user_id": 1,
+          "internal": true,
+          "topic_id": 45,
+          "extension": null,
+          "crawled_at": null,
+          "created_at": "2027-01-01T02:19:40.2937",
+          "reflection": true,
+          "updated_at": "2027-01-01T02:19:40.2937",
+          "link_post_id": 53,
+          "link_topic_id": 35
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "topic_search_data": {
+      "inserted": [
+        {
+          "locale": "en",
+          "version": 4,
+          "raw_data": "The first discussion split off Reply one from user1, also long enough to pass the minimum length check.",
+          "topic_id": 45,
+          "search_data": "'also':9B 'check':17B 'discuss':3A 'enough':11B 'first':2A 'length':16B 'long':10B 'minimum':15B 'one':6B 'pass':13B 'repli':5B 'split':4A 'user1':8B"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "topic_users": {
+      "inserted": [
+        {
+          "id": 55,
+          "liked": false,
+          "posted": false,
+          "user_id": 4,
+          "topic_id": 45,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-12-23T17:19:55.868884",
+          "first_visited_at": "2026-12-23T17:19:55.868884",
+          "cleared_pinned_at": null,
+          "notification_level": 2,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": 1,
+          "notifications_reason_id": 4,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": "2026-12-23T17:19:55.874541"
+        },
+        {
+          "id": 56,
+          "liked": false,
+          "posted": false,
+          "user_id": 1,
+          "topic_id": 45,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-12-23T17:19:55.929187",
+          "first_visited_at": "2026-12-23T17:19:55.929187",
+          "cleared_pinned_at": null,
+          "notification_level": 2,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": 1,
+          "notifications_reason_id": 4,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": "2026-12-23T17:19:55.936197"
+        },
+        {
+          "id": 57,
+          "liked": true,
+          "posted": false,
+          "user_id": 2,
+          "topic_id": 45,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-12-23T17:19:55.773975",
+          "first_visited_at": "2026-12-23T17:19:55.773975",
+          "cleared_pinned_at": null,
+          "notification_level": 3,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": 1,
+          "notifications_reason_id": 1,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": "2026-12-23T17:19:55.565698"
+        },
+        {
+          "id": 58,
+          "liked": false,
+          "posted": true,
+          "user_id": 3,
+          "topic_id": 45,
+          "bookmarked": false,
+          "last_posted_at": null,
+          "last_visited_at": "2026-12-23T17:19:55.798659",
+          "first_visited_at": "2026-12-23T17:19:55.798659",
+          "cleared_pinned_at": null,
+          "notification_level": 3,
+          "total_msecs_viewed": 0,
+          "last_read_post_number": 1,
+          "notifications_reason_id": 1,
+          "last_emailed_post_number": null,
+          "notifications_changed_at": "2027-01-01T02:19:40.311545"
+        }
+      ],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 37,
+            "liked": false,
+            "posted": true,
+            "user_id": 1,
+            "topic_id": 35,
+            "bookmarked": false,
+            "last_posted_at": "2026-12-23T17:19:55.928693",
+            "last_visited_at": "2026-12-23T17:19:55.929187",
+            "first_visited_at": "2026-12-23T17:19:55.929187",
+            "cleared_pinned_at": null,
+            "notification_level": 2,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 4,
+            "notifications_reason_id": 4,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-12-23T17:19:55.936197"
+          },
+          "after": {
+            "id": 37,
+            "liked": false,
+            "posted": true,
+            "user_id": 1,
+            "topic_id": 35,
+            "bookmarked": false,
+            "last_posted_at": "2027-01-01T02:19:40.257765",
+            "last_visited_at": "2026-12-23T17:19:55.929187",
+            "first_visited_at": "2026-12-23T17:19:55.929187",
+            "cleared_pinned_at": null,
+            "notification_level": 2,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 5,
+            "notifications_reason_id": 4,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-12-23T17:19:55.936197"
+          }
+        },
+        {
+          "before": {
+            "id": 34,
+            "liked": true,
+            "posted": true,
+            "user_id": 2,
+            "topic_id": 35,
+            "bookmarked": false,
+            "last_posted_at": "2026-12-23T17:20:16.116528",
+            "last_visited_at": "2026-12-23T17:19:55.566606",
+            "first_visited_at": "2026-12-23T17:19:55.566606",
+            "cleared_pinned_at": null,
+            "notification_level": 3,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 5,
+            "notifications_reason_id": 1,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-12-23T17:19:55.565698"
+          },
+          "after": {
+            "id": 34,
+            "liked": false,
+            "posted": true,
+            "user_id": 2,
+            "topic_id": 35,
+            "bookmarked": false,
+            "last_posted_at": "2026-12-23T17:20:16.116528",
+            "last_visited_at": "2026-12-23T17:19:55.566606",
+            "first_visited_at": "2026-12-23T17:19:55.566606",
+            "cleared_pinned_at": null,
+            "notification_level": 3,
+            "total_msecs_viewed": 0,
+            "last_read_post_number": 5,
+            "notifications_reason_id": 1,
+            "last_emailed_post_number": null,
+            "notifications_changed_at": "2026-12-23T17:19:55.565698"
+          }
+        }
+      ]
+    },
+    "topics": {
+      "inserted": [
+        {
+          "id": 45,
+          "slug": "the-first-discussion-split-off",
+          "score": null,
+          "title": "The first discussion split off",
+          "views": 0,
+          "closed": false,
+          "locale": null,
+          "excerpt": "Reply one from user1, also long enough to pass the minimum length check.",
+          "subtype": null,
+          "user_id": 3,
+          "visible": true,
+          "archived": false,
+          "archetype": "regular",
+          "bumped_at": "2027-01-01T02:19:40.308343",
+          "pinned_at": null,
+          "created_at": "2026-12-23T17:19:55.773975",
+          "deleted_at": null,
+          "like_count": 1,
+          "spam_count": 0,
+          "updated_at": "2027-01-01T02:19:40.308344",
+          "word_count": 13,
+          "category_id": 4,
+          "external_id": null,
+          "fancy_title": "The first discussion split off",
+          "has_summary": false,
+          "posts_count": 1,
+          "reply_count": 0,
+          "percent_rank": 1,
+          "pinned_until": null,
+          "deleted_by_id": null,
+          "featured_link": null,
+          "bannered_until": null,
+          "last_posted_at": "2026-12-23T17:19:55.773975",
+          "image_upload_id": null,
+          "pinned_globally": false,
+          "reviewable_score": 0,
+          "featured_user1_id": null,
+          "featured_user2_id": null,
+          "featured_user3_id": null,
+          "featured_user4_id": null,
+          "last_post_user_id": 3,
+          "participant_count": 1,
+          "slow_mode_seconds": 0,
+          "og_image_upload_id": null,
+          "highest_post_number": 1,
+          "incoming_link_count": 0,
+          "visibility_reason_id": null,
+          "moderator_posts_count": 0,
+          "notify_moderators_count": 0,
+          "highest_staff_post_number": 1
+        }
+      ],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": null,
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:20:16.122007",
+            "word_count": 68,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": "Parity fixture: replies and posters",
+            "has_summary": false,
+            "posts_count": 5,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          },
+          "after": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": null,
+            "like_count": 0,
+            "spam_count": 0,
+            "updated_at": "2027-01-01T02:19:40.264146",
+            "word_count": 55,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": "Parity fixture: replies and posters",
+            "has_summary": false,
+            "posts_count": 4,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": null,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 3,
+            "last_post_user_id": 2,
+            "participant_count": 3,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 1,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          }
+        }
+      ]
+    },
+    "user_actions": {
+      "inserted": [
+        {
+          "id": 65,
+          "user_id": 1,
+          "created_at": "2027-01-01T02:19:40.190702",
+          "updated_at": "2027-01-01T02:19:40.240971",
+          "action_type": 5,
+          "acting_user_id": 1,
+          "target_post_id": 53,
+          "target_user_id": null,
+          "target_topic_id": 35
+        }
+      ],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 35,
+            "user_id": 3,
+            "created_at": "2026-12-23T17:19:55.773975",
+            "updated_at": "2026-12-23T17:19:55.793819",
+            "action_type": 5,
+            "acting_user_id": 3,
+            "target_post_id": 36,
+            "target_user_id": null,
+            "target_topic_id": 35
+          },
+          "after": {
+            "id": 35,
+            "user_id": 3,
+            "created_at": "2026-12-23T17:19:55.773975",
+            "updated_at": "2026-12-23T17:19:55.793819",
+            "action_type": 5,
+            "acting_user_id": 3,
+            "target_post_id": 36,
+            "target_user_id": null,
+            "target_topic_id": 45
+          }
+        },
+        {
+          "before": {
+            "id": 49,
+            "user_id": 2,
+            "created_at": "2026-12-23T17:20:07.154886",
+            "updated_at": "2026-12-23T17:20:07.154886",
+            "action_type": 6,
+            "acting_user_id": 3,
+            "target_post_id": 36,
+            "target_user_id": null,
+            "target_topic_id": 35
+          },
+          "after": {
+            "id": 49,
+            "user_id": 2,
+            "created_at": "2026-12-23T17:20:07.154886",
+            "updated_at": "2026-12-23T17:20:07.154886",
+            "action_type": 6,
+            "acting_user_id": 3,
+            "target_post_id": 36,
+            "target_user_id": null,
+            "target_topic_id": 45
+          }
+        },
+        {
+          "before": {
+            "id": 63,
+            "user_id": 2,
+            "created_at": "2026-12-23T17:20:16.237971",
+            "updated_at": "2026-12-23T17:20:16.273734",
+            "action_type": 1,
+            "acting_user_id": 2,
+            "target_post_id": 36,
+            "target_user_id": null,
+            "target_topic_id": 35
+          },
+          "after": {
+            "id": 63,
+            "user_id": 2,
+            "created_at": "2026-12-23T17:20:16.237971",
+            "updated_at": "2026-12-23T17:20:16.273734",
+            "action_type": 1,
+            "acting_user_id": 2,
+            "target_post_id": 36,
+            "target_user_id": null,
+            "target_topic_id": 45
+          }
+        },
+        {
+          "before": {
+            "id": 64,
+            "user_id": 3,
+            "created_at": "2026-12-23T17:20:16.237971",
+            "updated_at": "2026-12-23T17:20:16.277939",
+            "action_type": 2,
+            "acting_user_id": 2,
+            "target_post_id": 36,
+            "target_user_id": null,
+            "target_topic_id": 35
+          },
+          "after": {
+            "id": 64,
+            "user_id": 3,
+            "created_at": "2026-12-23T17:20:16.237971",
+            "updated_at": "2026-12-23T17:20:16.277939",
+            "action_type": 2,
+            "acting_user_id": 2,
+            "target_post_id": 36,
+            "target_user_id": null,
+            "target_topic_id": 45
+          }
+        }
+      ]
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "gwHRpAOQKpL3JHFj5cj3973PWAc=",
+            "created_at": "2027-01-01T02:19:37.685403",
+            "rotated_at": "2027-01-01T02:19:37.681049",
+            "updated_at": "2027-01-01T02:19:37.685403",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "gwHRpAOQKpL3JHFj5cj3973PWAc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T02:19:39.02107",
+            "user_id": 1,
+            "client_ip": "127.0.0.1",
+            "auth_token": "gwHRpAOQKpL3JHFj5cj3973PWAc=",
+            "created_at": "2027-01-01T02:19:37.685403",
+            "rotated_at": "2027-01-01T02:19:37.681049",
+            "updated_at": "2027-01-01T02:19:37.685403",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "gwHRpAOQKpL3JHFj5cj3973PWAc=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_stats": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "user_id": 1,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:07:59.663488",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 1,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:07:59.53259",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 6,
+            "first_unread_pm_at": "2026-11-03T05:07:59.53259",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": "2026-12-23T17:19:55.906372",
+            "reset_bounce_score_after": null
+          },
+          "after": {
+            "user_id": 1,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:07:59.663488",
+            "time_read": 0,
+            "post_count": 1,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 1,
+            "bounce_score": 0,
+            "days_visited": 1,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:07:59.53259",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 7,
+            "first_unread_pm_at": "2026-11-03T05:07:59.53259",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": "2026-12-23T17:19:55.906372",
+            "reset_bounce_score_after": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    [
+      "bot_input",
+      {
+        "user_id": 1,
+        "post_id": 53,
+        "input": "reply"
+      }
+    ],
+    [
+      "post_alert",
+      {
+        "post_id": 53,
+        "new_record": true,
+        "options": null
+      }
+    ],
+    [
+      "feature_topic_users",
+      {
+        "topic_id": 35
+      }
+    ],
+    [
+      "process_post",
+      {
+        "bypass_bump": false,
+        "cooking_options": null,
+        "rendering_user_id": null,
+        "new_post": true,
+        "post_id": 53,
+        "skip_pull_hotlinked_images": false
+      }
+    ],
+    [
+      "bot_input",
+      {
+        "user_id": 3,
+        "topic_id": 45,
+        "input": "topic_notification_level_changed"
+      }
+    ],
+    [
+      "crawl_topic_link",
+      {
+        "topic_link_id": 20
+      }
+    ],
+    [
+      "crawl_topic_link",
+      {
+        "topic_link_id": 21
+      }
+    ],
+    [
+      "crawl_topic_link",
+      {
+        "topic_link_id": 23
+      }
+    ],
+    [
+      "update_topic_upload_security",
+      {
+        "topic_id": 45
+      }
+    ],
+    [
+      "sync_topic_user_bookmarked",
+      {
+        "topic_id": 35
+      }
+    ],
+    [
+      "sync_topic_user_bookmarked",
+      {
+        "topic_id": 45
+      }
+    ],
+    [
+      "notify_moved_posts",
+      {
+        "post_ids": [
+          36
+        ],
+        "moved_by_id": 1
+      }
+    ],
+    [
+      "delete_inaccessible_notifications",
+      {
+        "topic_id": 45
+      }
+    ]
+  ],
+  "next_ids": {
+    "category_featured_topics": 55,
+    "moved_posts": 1,
+    "post_stats": 52,
+    "posts": 53,
+    "topic_links": 20,
+    "topic_users": 55,
+    "topics": 45,
+    "user_actions": 65
+  },
+  "setup": [
+    "UPDATE posts SET user_id = 3 WHERE id IN (36, 37, 38)"
+  ],
+  "rate_limits": true,
+  "recorded_from": {
+    "case": "c704ed2870fa9632723b84a39c37ddb15ef00cbe44b3701862fc2399c6c00d7a",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

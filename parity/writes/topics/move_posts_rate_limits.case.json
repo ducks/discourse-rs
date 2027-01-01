@@ -1,0 +1,31 @@
+{
+  "user": "admin",
+  "setup": [
+    "UPDATE posts SET user_id = 3 WHERE id IN (36, 37, 38)"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/t/35/move-posts.json",
+      "params": {
+        "post_ids": [
+          "36"
+        ],
+        "title": "The first discussion split off",
+        "category_id": "4"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/t/35/move-posts.json",
+      "params": {
+        "post_ids": [
+          "37"
+        ],
+        "title": "The second discussion split off",
+        "category_id": "4"
+      }
+    }
+  ],
+  "rate_limits": true
+}
