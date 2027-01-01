@@ -3,6 +3,7 @@
 
 pub mod chat_client;
 pub mod s3;
+pub mod wasm_plugin;
 
 use std::str::FromStr;
 use std::sync::Arc;

@@ -1,6 +1,8 @@
 // A bot's admin and moderator roles on its admin page (AdminBotRoleRow
 // and GrantBotRole in static/js/admin-user.js): moderation granted for a
 // time, changed and revoked at once; admin waits for an emailed link.
+// Each change reloads the page, whose buttons do nothing before its scripts
+// have run: wait for the load, not only for the new text.
 const { test, expect, login, sql, label } = require("./helpers");
 
 test("grant, change and revoke a bot's roles", async ({ page, context }) => {
@@ -33,6 +35,7 @@ test("grant, change and revoke a bot's roles", async ({ page, context }) => {
   await modal.locator("[type=submit]").click();
   await expect(moderator.locator(".value")).toContainText("Until Jan 2, 2199");
   await expect(moderator.locator(".controls")).toContainText("Granted by @admin");
+  await page.waitForLoadState("load");
 
   // The change starts from what the role has.
   await moderator.locator(".bot-role-actions__change").click();
@@ -42,9 +45,11 @@ test("grant, change and revoke a bot's roles", async ({ page, context }) => {
   await expect(modal.locator(".grant-bot-role-modal__forever")).toBeVisible();
   await modal.locator("[type=submit]").click();
   await expect(moderator.locator(".value")).toContainText("No expiry");
+  await page.waitForLoadState("load");
 
   await moderator.locator(".bot-role-actions__revoke").click();
   await expect(moderator.locator(".value")).toHaveText("No");
+  await page.waitForLoadState("load");
 
   // Admin: nothing changes until the emailed link is confirmed.
   await admin.locator(".bot-role-actions__grant").click();
@@ -61,6 +66,7 @@ test("grant, change and revoke a bot's roles", async ({ page, context }) => {
   await expect(page.locator("#simple-container")).toContainText(`${name} now has admin access.`);
   await page.locator("#simple-container a.btn-primary").click();
   await expect(admin.locator(".value")).toContainText("Until");
+  await page.waitForLoadState("load");
   await admin.locator(".bot-role-actions__revoke").click();
   await expect(admin.locator(".value")).toHaveText("No");
 });
