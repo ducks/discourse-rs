@@ -125,6 +125,7 @@ mod presence;
 mod pretty_text;
 mod rate_limiter;
 mod readonly;
+mod remote_image;
 mod reply_trimmer;
 mod request_cancellation;
 mod request_tracker;

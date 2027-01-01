@@ -524,6 +524,8 @@ pub async fn refresh(
     // fetch_metadata
     let opts = Options {
         timeout: std::time::Duration::from_secs(5),
+        total_timeout: std::time::Duration::from_secs(5),
+        validate_uri: true,
         max_redirects: 3,
         https_redirect_ignore_limit: false,
         stop_at_blocked_pages: false,

@@ -42,7 +42,7 @@ enum Downloaded {
         bytes: Vec<u8>,
         extension: String,
     },
-    /// Nothing to read, or a file over max_file_size.
+    /// Nothing to read, a file over max_file_size or one cut short.
     Nothing,
     /// The response's error status (OpenURI::HTTPError).
     HttpError(u16),
@@ -59,6 +59,8 @@ async fn download(
 ) -> Result<Downloaded, AppError> {
     let opts = Options {
         timeout: std::time::Duration::from_secs(5),
+        total_timeout: crate::final_destination::BACKGROUND_TIMEOUT,
+        validate_uri: true,
         max_redirects: 5,
         https_redirect_ignore_limit: false,
         stop_at_blocked_pages: false,
@@ -72,8 +74,9 @@ async fn download(
             body,
             content_type,
             uri,
+            cut_short,
         } => {
-            if body.len() > max_file_size {
+            if cut_short || body.len() > max_file_size {
                 return Ok(Downloaded::Nothing);
             }
             // MiniMime.lookup_by_content_type(...).extension
