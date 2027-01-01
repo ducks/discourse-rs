@@ -1113,7 +1113,12 @@ pub(crate) async fn members_doc(
         return Err(Unsupported("ordering group members by custom fields").into());
     }
     let order = match order_param.as_deref() {
-        Some(o @ ("last_posted_at" | "last_seen_at")) => format!("users.{o} {dir} NULLS LAST"),
+        // member_profile_visible_sql (9daeae2a745): the order tells nothing
+        // of the members whose times are left out below.
+        Some(o @ ("last_posted_at" | "last_seen_at")) => format!(
+            "(CASE WHEN {} THEN users.{o} END) {dir} NULLS LAST",
+            guardian.can_see_profile_sql(settings)?
+        ),
         Some("added_at") => format!("gu.created_at {dir}"),
         _ => "NOT gu.owner".to_string(),
     };

@@ -1,0 +1,20 @@
+{
+  "user": "user3",
+  "settings": {},
+  "setup": [
+    "INSERT INTO groups (id, name, visibility_level, members_visibility_level, mentionable_level, messageable_level, user_count, created_at, updated_at) VALUES (9001, 'testers', 0, 0, 99, 99, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (group_id, user_id, owner, created_at, updated_at) VALUES (9001, 2, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9001, 3, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9001, 4, FALSE, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "UPDATE users SET last_seen_at = '2026-12-20 10:00:00'::timestamp - id * interval '1 day', last_posted_at = '2026-11-20 10:00:00'::timestamp - id * interval '1 day' WHERE id IN (2, 3, 4)",
+    "UPDATE user_options SET hide_profile = TRUE WHERE user_id = 2"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?order=last_seen_at"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/testers/members.json?order=last_posted_at&asc=true"
+    }
+  ]
+}
