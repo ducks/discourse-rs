@@ -30,6 +30,12 @@ pub struct Config {
     pub public: bool,
     pub allowed_user_ids: Option<Vec<i32>>,
     pub allowed_group_ids: Option<Vec<i32>>,
+    /// Groups a viewer must be in one of as well as in an allowed one; an
+    /// empty list admits nobody.
+    pub required_group_ids: Option<Vec<i32>>,
+    /// `publish_group_ids`, as bus tags: who hears of changes in place of
+    /// the allowed groups, when that audience is an intersection.
+    pub publish_tags: Option<Vec<String>>,
     pub count_only: bool,
     pub timeout: Option<i64>,
 }
@@ -50,17 +56,18 @@ impl Config {
         {
             return true;
         }
-        if let Some(allowed) = self.allowed_group_ids.as_ref().filter(|g| !g.is_empty()) {
-            // everyone and logged_in_users have no group_users rows; either
-            // means any logged-in user.
-            if allowed.contains(&(auto_groups::EVERYONE as i32))
-                || allowed.contains(&(auto_groups::LOGGED_IN_USERS as i32))
-            {
-                return true;
-            }
-            return group_ids.iter().any(|g| allowed.contains(g));
+        // everyone and logged_in_users have no group_users rows; either
+        // means any logged-in user.
+        let member = |groups: &[i32]| {
+            groups.contains(&(auto_groups::EVERYONE as i32))
+                || groups.contains(&(auto_groups::LOGGED_IN_USERS as i32))
+                || group_ids.iter().any(|g| groups.contains(g))
+        };
+        let allowed = self.allowed_group_ids.as_deref().unwrap_or_default();
+        match &self.required_group_ids {
+            None => member(allowed),
+            Some(required) => (allowed.is_empty() || member(allowed)) && member(required),
         }
-        false
     }
 
     /// The bus audience: none for a public channel, the allowed users' and
@@ -70,13 +77,15 @@ impl Config {
             return Some(None);
         }
         let users = self.allowed_user_ids.as_deref().unwrap_or_default();
-        let groups = self.allowed_group_ids.as_deref().unwrap_or_default();
-        if users.is_empty() && groups.is_empty() {
-            return None;
-        }
         let mut tags: Vec<String> = users.iter().map(|id| crate::bus::user_tag(*id)).collect();
-        tags.extend(groups.iter().map(|id| crate::bus::group_tag(*id)));
-        Some(Some(tags))
+        match &self.publish_tags {
+            Some(publish) => tags.extend(publish.iter().cloned()),
+            None => {
+                let groups = self.allowed_group_ids.as_deref().unwrap_or_default();
+                tags.extend(groups.iter().map(|id| crate::bus::group_tag(*id)));
+            }
+        }
+        (!tags.is_empty()).then_some(Some(tags))
     }
 }
 
@@ -406,6 +415,15 @@ mod tests {
             ..Config::default()
         };
         assert!(everyone.can_view(Some(3), &[]));
+        let both = Config {
+            allowed_group_ids: Some(vec![10]),
+            required_group_ids: Some(vec![20]),
+            publish_tags: Some(vec!["both".to_string()]),
+            ..Config::default()
+        };
+        assert!(!both.can_view(Some(3), &[10]) && !both.can_view(Some(3), &[20]));
+        assert!(both.can_view(Some(3), &[10, 20]) && !both.can_view(None, &[10, 20]));
+        assert_eq!(both.audience(), Some(Some(vec!["both".to_string()])));
         let users = Config {
             allowed_user_ids: Some(vec![3]),
             ..Config::default()

@@ -141,6 +141,15 @@ impl Context<'_> {
             );
         }
         sql.push_str(" WHERE chat_messages.deleted_at IS NULL AND chat_channels.id = ANY($1)");
+        // can_see_deleted_threads?
+        let sees_deleted = match &channel {
+            Some(channel) => self.can_moderate(channel).await?,
+            None => self.guardian.is_staff(),
+        };
+        if !sees_deleted {
+            sql.push_str(" AND ");
+            sql.push_str(super::threads::EXCLUDING_DELETED_THREADS);
+        }
         for filter in &filters {
             match filter {
                 Filter::Username(name) => {

@@ -8,9 +8,6 @@ use crate::AppError;
 use crate::presence::Config;
 use crate::site_settings::SiteSettings;
 
-/// `Chat::CategoryChannel::STAFF_GROUP_IDS`: admins, moderators, staff.
-const STAFF_GROUP_IDS: [i32; 3] = [1, 2, 3];
-
 /// The config for a `chat` or `chat-reply` channel name, None for a name
 /// neither knows.
 pub async fn config(
@@ -76,33 +73,44 @@ pub async fn config(
             ..Config::default()
         }));
     }
-    // CategoryChannel: public unless its category is read restricted, then
-    // staff and the category's groups.
+    // CategoryChannel: whoever the channel's messages go to. Those who can
+    // chat (anyone while anonymous visitors may read it); for a restricted
+    // category, those of them in its groups.
     let restricted: Option<bool> =
         sqlx::query_scalar("SELECT read_restricted FROM categories WHERE id = $1")
             .bind(super::channels::category_id(chatable_id))
             .fetch_optional(&mut *conn)
             .await?;
     if restricted != Some(true) {
-        return Ok(Some(Config {
-            public: true,
-            ..Config::default()
+        let anonymous = settings.get("enable_public_channels")?.truthy()
+            && settings
+                .group_ids("chat_allowed_groups")?
+                .contains(&crate::guardian::auto_groups::ANONYMOUS_USERS);
+        return Ok(Some(if anonymous {
+            Config {
+                public: true,
+                ..Config::default()
+            }
+        } else {
+            Config {
+                allowed_group_ids: Some(super::message_bus_allowed_group_ids(settings)?),
+                ..Config::default()
+            }
         }));
     }
-    let mut groups = STAFF_GROUP_IDS.to_vec();
-    let secure: Vec<i32> = sqlx::query_scalar(
-        "SELECT group_id FROM category_groups WHERE category_id = $1 ORDER BY id",
+    let groups = super::publisher::restricted_group_ids(
+        &mut *conn,
+        super::channels::category_id(chatable_id),
     )
-    .bind(chatable_id)
-    .fetch_all(&mut *conn)
     .await?;
-    for id in secure {
-        if !groups.contains(&id) {
-            groups.push(id);
-        }
-    }
+    let publish_tags = groups
+        .iter()
+        .map(|id| crate::bus::chat_restricted_category_tag(*id))
+        .collect();
     Ok(Some(Config {
         allowed_group_ids: Some(groups),
+        required_group_ids: Some(super::message_bus_allowed_group_ids(settings)?),
+        publish_tags: Some(publish_tags),
         ..Config::default()
     }))
 }

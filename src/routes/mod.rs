@@ -687,6 +687,11 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .route("/docs", get(documentation::docs_legacy))
         .route("/docs.json", get(documentation::docs_legacy))
         .route("/knowledge-explorer", get(documentation::docs_legacy))
+        .route("/solution/accepted_answers", get(solved::accepted_answers))
+        .route(
+            "/solution/accepted_answers.json",
+            get(solved::accepted_answers),
+        )
         .route("/solution/accept", post(solved::accept))
         .route("/solution/accept.json", post(solved::accept))
         .route("/solution/unaccept", post(solved::unaccept))

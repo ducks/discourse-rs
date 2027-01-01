@@ -187,6 +187,9 @@ impl Job<'_> {
         .fetch_all(&mut *conn)
         .await?;
         for membership in memberships {
+            if !self.can_join(conn, membership.user_id).await? {
+                continue;
+            }
             let mention = self
                 .find_mention(conn, mention_type, membership.user_id)
                 .await?;
@@ -199,6 +202,33 @@ impl Job<'_> {
                 .await?;
         }
         Ok(())
+    }
+
+    /// Whether the member may still join the channel: a membership outlives
+    /// access to the channel's category.
+    async fn can_join(&self, conn: &mut PgConnection, user_id: i32) -> Result<bool, AppError> {
+        let Some(user) = crate::session::current::SessionUser::load(&mut *conn, user_id).await?
+        else {
+            return Ok(false);
+        };
+        let guardian = crate::guardian::Guardian::for_user(&mut *conn, &user).await?;
+        let channel: super::channels::ChannelRow = sqlx::query_as(&format!(
+            "SELECT {} FROM chat_channels WHERE id = $1",
+            super::channels::CHANNEL_COLUMNS
+        ))
+        .bind(self.channel_id)
+        .fetch_one(&mut *conn)
+        .await?;
+        super::channels::Context {
+            conn: &mut *conn,
+            settings: self.settings,
+            i18n: &self.state.i18n,
+            guardian: &guardian,
+            base_path: self.state.config.globals.relative_url_root(),
+            config: &self.state.config,
+        }
+        .can_join(&channel, None)
+        .await
     }
 
     /// find_mention: the message's mention of this type, a group's by its

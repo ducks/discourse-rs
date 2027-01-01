@@ -100,6 +100,15 @@ pub fn shows(channel: &ChannelRow, thread: &ThreadRow) -> bool {
     channel.threading_enabled || thread.force
 }
 
+/// `Chat::Message.excluding_deleted_threads`: the replies of a thread that
+/// shows are only reached through it, so they go with its original message.
+/// A channel without threading keeps its replies in the timeline.
+pub(crate) const EXCLUDING_DELETED_THREADS: &str = "NOT EXISTS (\
+     SELECT 1 FROM chat_threads dt INNER JOIN chat_channels dc ON dc.id = dt.channel_id \
+     WHERE dt.id = chat_messages.thread_id AND (dt.force OR dc.threading_enabled) \
+       AND NOT EXISTS (SELECT 1 FROM chat_messages dom \
+         WHERE dom.id = dt.original_message_id AND dom.deleted_at IS NULL))";
+
 /// `Chat::BaseThreadMembershipSerializer`
 pub fn membership_json(m: &ThreadMembership) -> Value {
     json!({
@@ -129,6 +138,58 @@ impl Context<'_> {
             .bind(channel_id)
             .fetch_optional(&mut *self.conn)
             .await?)
+    }
+
+    /// Whether everyone who sees the channel may see the thread
+    /// (`can_see_chat_thread?` for an anonymous guardian): its original
+    /// message is not deleted, or it does not show as a thread.
+    pub(crate) async fn thread_original_live(
+        &mut self,
+        channel: &ChannelRow,
+        thread: &ThreadRow,
+    ) -> Result<bool, AppError> {
+        if !shows(channel, thread) {
+            return Ok(true);
+        }
+        Ok(sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM chat_messages WHERE id = $1 AND deleted_at IS NULL)",
+        )
+        .bind(thread.original_message_id)
+        .fetch_one(&mut *self.conn)
+        .await?)
+    }
+
+    /// `can_see_chat_thread?`: the channel's moderators see one whose
+    /// original message is trashed; nobody one whose is gone.
+    pub(crate) async fn can_see_thread(
+        &mut self,
+        channel: &ChannelRow,
+        thread: &ThreadRow,
+    ) -> Result<bool, AppError> {
+        if self.thread_original_live(channel, thread).await? {
+            return Ok(true);
+        }
+        let kept: bool =
+            sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM chat_messages WHERE id = $1)")
+                .bind(thread.original_message_id)
+                .fetch_one(&mut *self.conn)
+                .await?;
+        Ok(kept && self.can_moderate(channel).await?)
+    }
+
+    /// `can_see_chat_message_thread?`, for a message's thread_id.
+    pub(crate) async fn can_see_message_thread(
+        &mut self,
+        channel: &ChannelRow,
+        thread_id: Option<i64>,
+    ) -> Result<bool, AppError> {
+        let Some(thread_id) = thread_id else {
+            return Ok(true);
+        };
+        let Some(thread) = self.find_thread(thread_id, None).await? else {
+            return Ok(true);
+        };
+        Ok(self.can_moderate(channel).await? || self.can_see_thread(channel, &thread).await?)
     }
 
     pub(crate) async fn threads_by_id(
@@ -426,10 +487,11 @@ impl Context<'_> {
             excerpt: Option<String>,
             chat_channel_id: i64,
             user_id: Option<i32>,
+            deleted_at: Option<NaiveDateTime>,
         }
         let om: Om = sqlx::query_as(
-            "SELECT id, message, cooked, created_at, excerpt, chat_channel_id, user_id \
-             FROM chat_messages WHERE id = $1",
+            "SELECT id, message, cooked, created_at, excerpt, chat_channel_id, user_id, \
+               deleted_at FROM chat_messages WHERE id = $1",
         )
         .bind(thread.original_message_id)
         .fetch_one(&mut *self.conn)
@@ -468,7 +530,7 @@ impl Context<'_> {
             "created_at": crate::topic_list::time_json(om.created_at),
             "excerpt": excerpt,
             "chat_channel_id": om.chat_channel_id,
-            "deleted_at": null,
+            "deleted_at": om.deleted_at.map(crate::topic_list::time_json),
             "mentioned_users": mentioned_users,
             "user": self.chat_basic_user(Some(user_id)).await?,
         }))
@@ -1010,12 +1072,7 @@ impl Context<'_> {
         if !shows(&channel, &thread) {
             return Ok(Outcome::NotFound);
         }
-        let om_deleted: bool =
-            sqlx::query_scalar("SELECT deleted_at IS NOT NULL FROM chat_messages WHERE id = $1")
-                .bind(thread.original_message_id)
-                .fetch_one(&mut *self.conn)
-                .await?;
-        if om_deleted && !self.can_moderate(&channel).await? {
+        if !self.can_see_thread(&channel, &thread).await? {
             return Ok(Outcome::NotFound);
         }
         let membership = self
@@ -1146,6 +1203,13 @@ impl Context<'_> {
         let Some((om_id, om_user, om_thread)) = original else {
             return Ok(Outcome::Unprocessable(None));
         };
+        // policy :can_see_message_thread
+        if let Some(id) = om_thread
+            && let Some(thread) = self.find_thread(id, None).await?
+            && !self.can_see_thread(&channel, &thread).await?
+        {
+            return Ok(Outcome::NotFound);
+        }
         let now = crate::clock::now_naive();
         let thread_id = match om_thread {
             Some(id) => id,

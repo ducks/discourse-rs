@@ -136,6 +136,8 @@ struct Shared {
     /// scope.
     viewer_can_chat: bool,
     threading_enabled: bool,
+    /// can_moderate_chat? on the channel.
+    moderates: bool,
     /// A direct message channel: no notify flags.
     direct_message: bool,
     users: HashMap<i32, UserRow>,
@@ -1126,7 +1128,9 @@ impl Context<'_> {
         thread_ids.sort_unstable();
         thread_ids.dedup();
         let threads = self.threads_by_id(&thread_ids).await?;
+        let moderates = self.can_moderate(channel).await?;
         Ok(Shared {
+            moderates,
             viewer_id: g.user_id(),
             enable_names: settings.get("enable_names")?.truthy(),
             pinned_setting: settings.get("chat_pinned_messages")?.truthy(),
@@ -1425,7 +1429,9 @@ impl Context<'_> {
         if edited {
             out.insert("edited".into(), json!(true));
         }
-        if let Some(t) = thread.filter(|_| thread_om) {
+        // include_thread?: with its title and last reply, hidden while the
+        // original message is trashed.
+        if let Some(t) = thread.filter(|_| thread_om && (m.deleted_at.is_none() || s.moderates)) {
             let opts = super::threads::ThreadOpts {
                 preview: true,
                 original_message: s.thread_original_message,

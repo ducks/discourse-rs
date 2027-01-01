@@ -80,12 +80,17 @@ pub async fn list_query(
     } else {
         " AND $2::text IS NOT NULL AND $3::text IS NOT NULL"
     };
+    let visible = if guardian.is_staff() {
+        "TRUE"
+    } else {
+        super::threads::EXCLUDING_DELETED_THREADS
+    };
     Ok(Some(format!(
         "SELECT bookmarks.* FROM bookmarks \
            INNER JOIN chat_messages ON chat_messages.id = bookmarks.bookmarkable_id \
              AND chat_messages.deleted_at IS NULL AND bookmarks.bookmarkable_type = '{POLYMORPHIC_NAME}' \
          WHERE bookmarks.user_id = $1 AND bookmarks.bookmarkable_type = '{POLYMORPHIC_NAME}' \
-           AND chat_messages.chat_channel_id IN ({ids}){filter}"
+           AND chat_messages.chat_channel_id IN ({ids}) AND {visible}{filter}"
     )))
 }
 
@@ -243,6 +248,18 @@ impl Context<'_> {
     pub async fn can_see_bookmarked(&mut self, m: &Message) -> Result<bool, AppError> {
         match m.channel.clone() {
             Some(channel) => self.can_join(&channel, None).await,
+            None => Ok(false),
+        }
+    }
+
+    /// `validate_before_create`: also not a reply of a thread hidden from
+    /// the member.
+    pub async fn can_bookmark(&mut self, m: &Message) -> Result<bool, AppError> {
+        match m.channel.clone() {
+            Some(channel) => Ok(self.can_join(&channel, None).await?
+                && self
+                    .can_see_message_thread(&channel, m.row.thread_id)
+                    .await?),
             None => Ok(false),
         }
     }

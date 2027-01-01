@@ -80,11 +80,18 @@ impl Context<'_> {
             return Ok(PinOutcome::Forbidden);
         }
         let membership = self.own_membership(channel.id).await?;
-        let pins: Vec<PinRow> = sqlx::query_as(
-            "SELECT p.id, p.chat_message_id, p.pinned_by_id, p.created_at, m.message, m.cooked \
-             FROM chat_pinned_messages p JOIN chat_messages m ON m.id = p.chat_message_id \
-             WHERE p.chat_channel_id = $1 AND m.deleted_at IS NULL ORDER BY p.chat_message_id",
-        )
+        let visible = if self.can_moderate(&channel).await? {
+            "TRUE"
+        } else {
+            super::threads::EXCLUDING_DELETED_THREADS
+        };
+        let pins: Vec<PinRow> = sqlx::query_as(&format!(
+            "SELECT p.id, p.chat_message_id, p.pinned_by_id, p.created_at, chat_messages.message, \
+               chat_messages.cooked \
+             FROM chat_pinned_messages p JOIN chat_messages ON chat_messages.id = p.chat_message_id \
+             WHERE p.chat_channel_id = $1 AND chat_messages.deleted_at IS NULL AND {visible} \
+             ORDER BY p.chat_message_id"
+        ))
         .bind(channel.id)
         .fetch_all(&mut *self.conn)
         .await?;
@@ -162,7 +169,7 @@ impl Context<'_> {
         &mut self,
         channel_id: Option<i64>,
         message_id: Option<i64>,
-    ) -> Result<Result<(ChannelRow, i64), PinOutcome>, AppError> {
+    ) -> Result<Result<(ChannelRow, i64, Option<i64>), PinOutcome>, AppError> {
         let mut errors = Vec::new();
         if message_id.is_none() {
             errors.push("Message can't be blank".to_string());
@@ -173,20 +180,20 @@ impl Context<'_> {
         let (Some(channel_id), Some(message_id)) = (channel_id, message_id) else {
             return Ok(Err(PinOutcome::Invalid(errors)));
         };
-        let found: Option<i64> = sqlx::query_scalar(
-            "SELECT id FROM chat_messages WHERE id = $1 AND chat_channel_id = $2 AND deleted_at IS NULL",
+        let found: Option<Option<i64>> = sqlx::query_scalar(
+            "SELECT thread_id FROM chat_messages WHERE id = $1 AND chat_channel_id = $2 AND deleted_at IS NULL",
         )
         .bind(message_id)
         .bind(channel_id)
         .fetch_optional(&mut *self.conn)
         .await?;
-        if found.is_none() {
+        let Some(thread_id) = found else {
             return Ok(Err(PinOutcome::NotFound));
-        }
+        };
         let Some(channel) = self.pins_channel(channel_id).await? else {
             return Err(Unsupported("pins in deleted chat channels").into());
         };
-        Ok(Ok((channel, message_id)))
+        Ok(Ok((channel, message_id, thread_id)))
     }
 
     /// Chat::PinMessage, by the guardian's user, and publish_pin!.
@@ -196,14 +203,18 @@ impl Context<'_> {
         channel_id: Option<i64>,
         message_id: Option<i64>,
     ) -> Result<PinOutcome, AppError> {
-        let (channel, message_id) = match self.pin_message_model(channel_id, message_id).await? {
-            Ok(found) => found,
-            Err(refused) => return Ok(refused),
-        };
+        let (channel, message_id, thread_id) =
+            match self.pin_message_model(channel_id, message_id).await? {
+                Ok(found) => found,
+                Err(refused) => return Ok(refused),
+            };
         let Some(user_id) = self.guardian.user_id() else {
             return Ok(PinOutcome::Forbidden);
         };
-        if !self.can_manage_pins(&channel).await? {
+        // can_manage_chat_message_pin?
+        if !self.can_see_message_thread(&channel, thread_id).await?
+            || !self.can_manage_pins(&channel).await?
+        {
             return Ok(PinOutcome::Forbidden);
         }
         let count = pin_count(&mut *self.conn, channel.id).await?;
@@ -254,14 +265,17 @@ impl Context<'_> {
         channel_id: Option<i64>,
         message_id: Option<i64>,
     ) -> Result<PinOutcome, AppError> {
-        let (channel, message_id) = match self.pin_message_model(channel_id, message_id).await? {
-            Ok(found) => found,
-            Err(refused) => return Ok(refused),
-        };
+        let (channel, message_id, thread_id) =
+            match self.pin_message_model(channel_id, message_id).await? {
+                Ok(found) => found,
+                Err(refused) => return Ok(refused),
+            };
         let Some(user_id) = self.guardian.user_id() else {
             return Ok(PinOutcome::Forbidden);
         };
-        if !self.can_manage_pins(&channel).await? {
+        if !self.can_see_message_thread(&channel, thread_id).await?
+            || !self.can_manage_pins(&channel).await?
+        {
             return Ok(PinOutcome::Forbidden);
         }
         let destroyed = sqlx::query("DELETE FROM chat_pinned_messages WHERE chat_message_id = $1")

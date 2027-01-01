@@ -43,20 +43,9 @@ pub async fn audience(
     if restricted {
         // CategoryChannel#allowed_group_ids: staff and the category's
         // groups, each as chat's restricted category audience id.
-        let mut groups = vec![1, 2, 3];
-        let secure: Vec<i32> = sqlx::query_scalar(
-            "SELECT group_id FROM category_groups WHERE category_id = $1 ORDER BY id",
-        )
-        .bind(chatable_id as i32)
-        .fetch_all(&mut *conn)
-        .await?;
-        for id in secure {
-            if !groups.contains(&id) {
-                groups.push(id);
-            }
-        }
         return Ok(Some(
-            groups
+            restricted_group_ids(&mut *conn, chatable_id as i32)
+                .await?
                 .into_iter()
                 .map(crate::bus::chat_restricted_category_tag)
                 .collect(),
@@ -74,6 +63,27 @@ pub async fn audience(
             .map(crate::bus::group_tag)
             .collect(),
     ))
+}
+
+/// `Chat::CategoryChannel#allowed_group_ids` for a restricted category:
+/// staff and the groups that may post in it, as a channel is joined.
+pub(crate) async fn restricted_group_ids(
+    conn: &mut PgConnection,
+    category_id: i32,
+) -> Result<Vec<i32>, AppError> {
+    let mut groups = vec![1, 2, 3];
+    let posting: Vec<i32> = sqlx::query_scalar(
+        "SELECT group_id FROM category_groups WHERE category_id = $1 AND permission_type IN (1, 2) ORDER BY id",
+    )
+    .bind(category_id)
+    .fetch_all(&mut *conn)
+    .await?;
+    for id in posting {
+        if !groups.contains(&id) {
+            groups.push(id);
+        }
+    }
+    Ok(groups)
 }
 
 /// `serialize_message_with_type`: the message as the anonymous guardian
@@ -495,6 +505,10 @@ pub async fn publish_thread_metadata(
     let Some(thread) = cx.find_thread(thread_id, None).await? else {
         return Ok(());
     };
+    // The preview carries a reply to the whole channel.
+    if !cx.thread_original_live(channel, &thread).await? {
+        return Ok(());
+    }
     let participants = cx.thread_participants(&[thread.id]).await?;
     let preview = cx
         .thread_preview(&thread, participants.get(&thread.id))

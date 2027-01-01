@@ -188,7 +188,7 @@ pub async fn create(
                 config: ctx.config,
             };
             match chat.bookmarked_message(i64::from(id)).await? {
-                Some(m) if chat.can_see_bookmarked(&m).await? => {
+                Some(m) if chat.can_bookmark(&m).await? => {
                     (None, crate::plugins::chat::bookmarks::POLYMORPHIC_NAME)
                 }
                 _ => return Ok(Outcome::Forbidden),

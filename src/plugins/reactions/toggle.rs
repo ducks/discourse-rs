@@ -256,17 +256,17 @@ pub async fn toggle(
 
     // publish_post_acted
     crate::bus::publish_post_change(ctx, &mut *conn, post_id, "acted", Map::new(), false).await?;
-    // publish_reaction_change, to the topic's audience.
+    // publish_reaction_change, to those who see the post.
     let mut changed = vec![value.to_string()];
     if let Some(previous) = previous
         && previous != value
     {
         changed.push(previous);
     }
-    crate::bus::publish_to_topic_channel(
+    crate::bus::publish_post_message(
         ctx.bus,
         &mut *conn,
-        access.topic_id,
+        post_id,
         &format!("/topic/{}/reactions", access.topic_id),
         &json!({"post_id": post_id, "reactions": changed}),
     )

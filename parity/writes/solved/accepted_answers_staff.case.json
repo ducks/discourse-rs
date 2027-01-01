@@ -1,0 +1,15 @@
+{
+  "user": "admin",
+  "settings": { "allow_solved_on_all_topics": "true" },
+  "setup": [
+    "UPDATE posts SET hidden = TRUE, hidden_at = now(), hidden_reason_id = 1 WHERE id = 36",
+    "INSERT INTO discourse_solved_solved_topics (topic_id, created_at, updated_at) VALUES (35, now(), now())",
+    "INSERT INTO discourse_solved_topic_answers (solved_topic_id, answer_post_id, accepter_user_id, created_at, updated_at) SELECT id, 36, 1, now(), now() FROM discourse_solved_solved_topics WHERE topic_id = 35"
+  ],
+  "requests": [
+    { "method": "GET", "path": "/solution/accepted_answers.json?topic_id=35" },
+    { "method": "GET", "path": "/solution/accepted_answers.json?topic_id=43" },
+    { "method": "GET", "path": "/solution/accepted_answers.json?topic_id=999999" },
+    { "method": "GET", "path": "/solution/accepted_answers.json" }
+  ]
+}
