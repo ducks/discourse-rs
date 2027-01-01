@@ -1,0 +1,23 @@
+{
+  "user": null,
+  "setup": [
+    "UPDATE users SET active = FALSE, last_seen_at = NULL WHERE id = 4",
+    "DELETE FROM email_tokens WHERE user_id = 4",
+    "DELETE FROM single_sign_on_records WHERE user_id = 4",
+    "UPDATE users SET approved = TRUE, approved_by_id = 1, approved_at = now() WHERE id = 4"
+  ],
+  "settings": {
+    "must_approve_users": true
+  },
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/u/update-activation-email.json",
+      "params": {
+        "username": "user2",
+        "password": "password",
+        "email": "second@example.com"
+      }
+    }
+  ]
+}

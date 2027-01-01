@@ -1,0 +1,17 @@
+{
+  "user": null,
+  "setup": [
+    "UPDATE users SET active = FALSE, last_seen_at = now() - interval '1 day' WHERE id = 4"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/u/update-activation-email.json",
+      "params": {
+        "username": "user2",
+        "password": "password",
+        "email": "second@example.com"
+      }
+    }
+  ]
+}

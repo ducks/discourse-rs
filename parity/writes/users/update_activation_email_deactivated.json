@@ -1,0 +1,42 @@
+{
+  "name": "update_activation_email_deactivated",
+  "user": null,
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/u/update-activation-email.json",
+      "params": {
+        "username": "user2",
+        "password": "password",
+        "email": "second@example.com"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T06:39:29.377171",
+  "transaction_started_at": "2027-01-01T06:39:28.249673",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "This account has been active before, so it can only be reactivated using its current email address."
+        ],
+        "error_type": "invalid_access"
+      }
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE users SET active = FALSE, last_seen_at = NULL WHERE id = 4",
+    "DELETE FROM email_tokens WHERE user_id = 4",
+    "DELETE FROM single_sign_on_records WHERE user_id = 4",
+    "INSERT INTO user_histories (action, acting_user_id, target_user_id, created_at, updated_at) VALUES (39, 1, 4, now(), now())"
+  ],
+  "recorded_from": {
+    "case": "04fdf73eb813e290b3b13eedec71749dff0b16b7495ec312aa38c433c26e2abc",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "user": null,
+  "setup": [
+    "UPDATE users SET active = FALSE WHERE id = 4",
+    "INSERT INTO email_tokens (user_id, email, token_hash, confirmed, expired, scope, created_at, updated_at) VALUES (4, 'user2@example.com', encode(sha256('00112233445566778899aabbccddeeff'::bytea), 'hex'), FALSE, FALSE, 1, now(), now())",
+    "INSERT INTO user_second_factors (id, user_id, method, data, enabled, name, created_at, updated_at) VALUES (9301, 4, 1, 'JBSWY3DPEHPK3PXP', true, 'parity', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/session/hp.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/u/activate-account/00112233445566778899aabbccddeeff.json",
+      "params": {
+        "password_confirmation": "{{responses.0.body.value}}",
+        "challenge": "{{responses.0.body.challenge|reverse}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/session/current.json"
+    }
+  ]
+}

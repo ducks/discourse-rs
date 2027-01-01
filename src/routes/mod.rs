@@ -80,6 +80,7 @@ mod chat_pages;
 mod checklist;
 pub(crate) mod color_schemes;
 mod impersonate;
+pub(crate) mod invite_grants;
 mod invite_redeem;
 pub(crate) use invite_redeem::create_staged_user;
 mod invites;

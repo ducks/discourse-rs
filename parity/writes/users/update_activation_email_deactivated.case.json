@@ -1,0 +1,20 @@
+{
+  "user": null,
+  "setup": [
+    "UPDATE users SET active = FALSE, last_seen_at = NULL WHERE id = 4",
+    "DELETE FROM email_tokens WHERE user_id = 4",
+    "DELETE FROM single_sign_on_records WHERE user_id = 4",
+    "INSERT INTO user_histories (action, acting_user_id, target_user_id, created_at, updated_at) VALUES (39, 1, 4, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/u/update-activation-email.json",
+      "params": {
+        "username": "user2",
+        "password": "password",
+        "email": "second@example.com"
+      }
+    }
+  ]
+}

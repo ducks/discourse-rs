@@ -1646,3 +1646,102 @@ async fn a_suspended_users_login_says_why() {
         "Account suspended until March 5, 2031: Spamming the forum"
     );
 }
+
+/// An account registered with someone else's address, its password and
+/// another provider's login with it, when the address's owner comes in by
+/// a provider that verifies it: theirs alone from then on, with the
+/// messages held back for the address.
+#[tokio::test]
+async fn a_provider_login_takes_over_an_unconfirmed_registration() {
+    let db = TestDb::new().await;
+    let (state, provider) = oidc_site(&db, "user1@example.com").await;
+    for sql in [
+        "UPDATE users SET active = FALSE, last_seen_at = NULL WHERE id = 3",
+        "DELETE FROM email_tokens WHERE user_id = 3",
+        "DELETE FROM single_sign_on_records WHERE user_id = 3",
+        "DELETE FROM topic_allowed_users WHERE topic_id = 43 AND user_id = 3",
+        "INSERT INTO user_associated_accounts (provider_name, provider_uid, user_id, last_used, info, credentials, extra, created_at, updated_at) \
+         VALUES ('github', 'someone-else', 3, now(), '{}', '{}', '{}', now(), now())",
+        "INSERT INTO invites (id, invite_key, email, invited_by_id, created_at, updated_at, emailed_status, max_redemptions_allowed, redemption_count, expires_at) \
+         VALUES (910, 'Fixture910', 'user1@example.com', 1, now(), now(), 4, 1, 0, now() + interval '9 days')",
+        "INSERT INTO topic_invites (topic_id, invite_id, deferred_recipient_id, created_at, updated_at) VALUES (43, 910, 3, now(), now())",
+        "INSERT INTO invites (id, invite_key, invited_by_id, created_at, updated_at, emailed_status, max_redemptions_allowed, redemption_count, expires_at) \
+         VALUES (900, 'Fixture900', 1, now(), now(), 0, 5, 1, now() + interval '9 days')",
+        "INSERT INTO invited_users (user_id, invite_id, redeemed_at, created_at, updated_at) VALUES (3, 900, now(), now(), now())",
+    ] {
+        sqlx::query(sql).execute(&db.pool).await.unwrap();
+    }
+    let passwords = "SELECT count(*) FROM user_passwords WHERE user_id = 3";
+    let before: i64 = sqlx::query_scalar(passwords)
+        .fetch_one(&db.pool)
+        .await
+        .unwrap();
+    assert_eq!(before, 1);
+    let mut browser = Browser {
+        state: state.clone(),
+        cookies: Vec::new(),
+    };
+    let back = round_trip(&mut browser, &provider, "/auth/oidc", "good-code").await;
+    assert_eq!(back.status, StatusCode::FOUND, "{}", back.body);
+    assert_eq!(browser.authentication_data()["authenticated"], true);
+    let after: i64 = sqlx::query_scalar(passwords)
+        .fetch_one(&db.pool)
+        .await
+        .unwrap();
+    assert_eq!(after, 0);
+    let providers: Vec<String> =
+        sqlx::query_scalar("SELECT provider_name FROM user_associated_accounts WHERE user_id = 3")
+            .fetch_all(&db.pool)
+            .await
+            .unwrap();
+    assert_eq!(providers, ["oidc"]);
+    let (active, allowed): (bool, bool) = sqlx::query_as(
+        "SELECT active, EXISTS (SELECT 1 FROM topic_allowed_users WHERE topic_id = 43 AND user_id = 3) \
+         FROM users WHERE id = 3",
+    )
+    .fetch_one(&db.pool)
+    .await
+    .unwrap();
+    assert!(active);
+    assert!(allowed);
+}
+
+/// A developer's address makes its user an admin, so staff cannot
+/// activate a signup that used it.
+#[tokio::test]
+async fn staff_do_not_activate_a_developers_address() {
+    let db = TestDb::new().await;
+    for sql in [
+        "UPDATE users SET active = FALSE WHERE id IN (3, 4)",
+        "INSERT INTO api_keys (user_id, created_by_id, created_at, updated_at, key_hash, truncated_key, scope_mode) \
+         VALUES (NULL, 1, now(), now(), encode(sha256('all-key'), 'hex'), 'all-', 0)",
+    ] {
+        sqlx::query(sql).execute(&db.pool).await.unwrap();
+    }
+    let state = state(
+        db.pool.clone(),
+        config(RailsEnv::Test, &[("developer_emails", "user1@example.com")]),
+    )
+    .await;
+    for (user, expected) in [(3, StatusCode::FORBIDDEN), (4, StatusCode::OK)] {
+        let request = Request::builder()
+            .method(Method::PUT)
+            .uri(format!("/admin/users/{user}/activate.json"))
+            .header(header::HOST, "test.localhost")
+            .header("Api-Key", "all-key")
+            .header("Api-Username", "admin")
+            .body(Body::empty())
+            .unwrap();
+        let response = discourse_rs::app(state.clone())
+            .oneshot(request)
+            .await
+            .unwrap();
+        assert_eq!(response.status(), expected, "{user}");
+        let active: bool = sqlx::query_scalar("SELECT active FROM users WHERE id = $1")
+            .bind(user)
+            .fetch_one(&db.pool)
+            .await
+            .unwrap();
+        assert_eq!(active, expected == StatusCode::OK, "{user}");
+    }
+}

@@ -1,0 +1,32 @@
+{
+  "setup": [
+    "INSERT INTO invites (id, invite_key, email, invited_by_id, created_at, updated_at, emailed_status, max_redemptions_allowed, redemption_count, expires_at, email_token) VALUES (900, 'Fixture900', NULL, 3, now() - interval '3 days', now() - interval '3 days', 0, 5, 0, now() + interval '30 days', NULL), (910, 'Fixture910', 'victim@example.com', 3, now() - interval '2 days', now() - interval '2 days', 4, 1, 0, now() + interval '60 days', '0123456789abcdef0123456789abcdef')",
+    "INSERT INTO topic_invites (id, topic_id, invite_id, created_at, updated_at) VALUES (910, 42, 910, now() - interval '2 days', now() - interval '2 days')"
+  ],
+  "settings": {
+    "enable_local_logins_via_code": false
+  },
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/invites/show/Fixture900.json",
+      "params": {
+        "username": "victim",
+        "password": "a-long-enough-pass-phrase",
+        "email": "victim@example.com"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/session/hp.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/u/activate-account/{{jobs.critical_user_email.email_token}}.json",
+      "params": {
+        "password_confirmation": "{{responses.1.body.value}}",
+        "challenge": "{{responses.1.body.challenge|reverse}}"
+      }
+    }
+  ]
+}

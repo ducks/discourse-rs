@@ -202,6 +202,7 @@ async fn validate_invitation(
 /// DiscourseConnect user. Err is
 /// the page's text: Invite::UserExists's message, or invite_redeem_failed
 /// for the RecordInvalid and RecordNotSaved it rescues.
+#[allow(clippy::too_many_arguments)]
 async fn redeem_invitation(
     conn: &mut sqlx::PgConnection,
     state: &AppState,
@@ -209,11 +210,13 @@ async fn redeem_invitation(
     sso: &discourse_connect::Sso,
     invite: &crate::invites::Invite,
     user_id: i32,
+    email_verified: bool,
     ip: &str,
 ) -> Result<Result<(), String>, AppError> {
     use super::invite_redeem::{RedeemArgs, Redeemed};
     let args = RedeemArgs {
-        email: sso.get("email").map(str::to_string),
+        email: sso.get("email").map(crate::invites::email_downcase),
+        email_verified,
         username: sso.get("username").map(str::to_string),
         name: sso.get("name").map(str::to_string),
         ip: Some(ip.to_string()),
@@ -465,24 +468,44 @@ pub async fn sso_login(
     }
     let base_path = state.config.globals.relative_url_root().to_string();
     let mut cookies: Vec<String> = Vec::new();
-    // An invite to redeem when the user has redeemed none yet (the same
-    // user visiting an invite link again keeps theirs).
+    // can_redeem_invite: not by an address still to be confirmed, and a
+    // user who has redeemed one only another to an address the provider
+    // vouches for.
+    let require_activation = sso.flag("require_activation").unwrap_or(false);
+    let email: String =
+        sqlx::query_scalar("SELECT email FROM user_emails WHERE user_id = $1 AND \"primary\"")
+            .bind(user_id)
+            .fetch_one(&mut *tx)
+            .await?;
+    let email_verified =
+        !require_activation && discourse_connect::vouched_email(&sso, Some(&email));
     let invite = match invite {
-        Some(invite) => {
+        Some(invite) if user.active || !require_activation => {
             let redeemed_one: bool = sqlx::query_scalar(
                 "SELECT EXISTS (SELECT 1 FROM invited_users WHERE user_id = $1)",
             )
             .bind(user_id)
             .fetch_one(&mut *tx)
             .await?;
-            (!redeemed_one).then_some(invite)
+            let another =
+                email_verified && invite.can_be_redeemed_by(&mut tx, user_id, &email).await?;
+            (!redeemed_one || another).then_some(invite)
         }
-        None => None,
+        _ => None,
     };
     if settings.get("must_approve_users")?.truthy() && !user.approved {
         if let Some(invite) = &invite
-            && let Err(text) =
-                redeem_invitation(&mut tx, &state, &settings, &sso, invite, user_id, &ip).await?
+            && let Err(text) = redeem_invitation(
+                &mut tx,
+                &state,
+                &settings,
+                &sso,
+                invite,
+                user_id,
+                email_verified,
+                &ip,
+            )
+            .await?
         {
             tx.commit().await?;
             return sso_error(&state, &settings, &uri, 412, &text).await;
@@ -500,41 +523,31 @@ pub async fn sso_login(
             &t(&state, "discourse_connect.account_not_approved"),
         )
         .await;
-    } else if let Some(invite) = &invite {
-        if let Err(text) =
-            redeem_invitation(&mut tx, &state, &settings, &sso, invite, user_id, &ip).await?
+    }
+    let mut active = user.active;
+    if let Some(invite) = &invite {
+        if let Err(text) = redeem_invitation(
+            &mut tx,
+            &state,
+            &settings,
+            &sso,
+            invite,
+            user_id,
+            email_verified,
+            &ip,
+        )
+        .await?
         {
             tx.commit().await?;
             return sso_error(&state, &settings, &uri, 412, &text).await;
         }
         // user.activate: the provider vouches for the account, so no
         // activation email.
-        let email: String =
-            sqlx::query_scalar("SELECT email FROM user_emails WHERE user_id = $1 AND \"primary\"")
-                .bind(user_id)
-                .fetch_one(&mut *tx)
+        if email_verified {
+            let how = super::accounts::Confirm::default();
+            super::invite_redeem::activate(&mut tx, &state, &settings, user_id, &email, how)
                 .await?;
-        super::invite_redeem::activate(&mut tx, &state, &settings, user_id, &email).await?;
-        if incoming.guardian.user_id() != Some(user_id) {
-            if verbose {
-                tracing::warn!(
-                    "Verbose SSO log: User was logged on\n\n{}",
-                    sso.diagnostics()
-                );
-            }
-            cookies.push(
-                crate::session::login::log_on_user(
-                    &state,
-                    &settings,
-                    &mut tx,
-                    &headers,
-                    peer,
-                    uri.path(),
-                    user_id,
-                    false,
-                )
-                .await?,
-            );
+            active = true;
         }
         // path(topic.relative_url), the base path given twice as Rails does.
         let topic: Option<(i32, Option<String>)> = sqlx::query_as(
@@ -554,14 +567,10 @@ pub async fn sso_login(
             }
             None => format!("{base_path}/"),
         };
-    } else if !user.active {
+    }
+    if !active {
         // UserActivator#finish: EmailActivator, its message kept for the
         // account-created page.
-        let email: String =
-            sqlx::query_scalar("SELECT email FROM user_emails WHERE user_id = $1 AND \"primary\"")
-                .bind(user_id)
-                .fetch_one(&mut *tx)
-                .await?;
         let token = crate::accounts::create_email_token(
             &mut tx,
             user_id,

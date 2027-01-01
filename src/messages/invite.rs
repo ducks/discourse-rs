@@ -308,6 +308,10 @@ pub async fn remove_allowed_user(
     if removed == 0 {
         return Ok(false);
     }
+    crate::routes::invite_grants::cancel_pending_private_topic_grants(
+        &mut *conn, topic_id, user_id,
+    )
+    .await?;
     let username: String = sqlx::query_scalar("SELECT username FROM users WHERE id = $1")
         .bind(user_id)
         .fetch_one(&mut *conn)

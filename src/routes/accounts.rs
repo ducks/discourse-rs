@@ -515,12 +515,16 @@ pub async fn password_reset_update(
     let mut tx = state.pool.begin().await?;
 
     // password_reset_find_user(token, committing_change: true)
-    let user_id = match confirm_email_token(
+    let user_id = match confirm_email_token_with(
         &state,
         &mut tx,
         &settings,
         &token,
         token_scopes::PASSWORD_RESET,
+        Confirm {
+            invalidate_unverified_password: true,
+            ..Confirm::default()
+        },
     )
     .await?
     {
@@ -897,6 +901,48 @@ pub async fn password_reset_update(
     with_session_cookie(response, cookie)
 }
 
+/// `EmailToken.confirm`'s options.
+#[derive(Debug, Clone, Copy, Default)]
+pub(crate) struct Confirm {
+    /// `invalidate_unverified_password:`: what whoever registered the
+    /// address could log in with goes, when they never confirmed it.
+    pub invalidate_unverified_password: bool,
+    /// `preserve_associated_account_id:`
+    pub preserve_associated_account_id: Option<i64>,
+    /// `InviteRedeemer.redemption_in_progress_for?(user.email)`
+    pub redeeming: bool,
+}
+
+/// `User#unverified_registration?`: an account no one has shown to be the
+/// address's owner's.
+async fn unverified_registration(
+    conn: &mut sqlx::PgConnection,
+    user_id: i32,
+) -> Result<bool, sqlx::Error> {
+    sqlx::query_scalar(
+        "SELECT NOT u.active AND u.last_seen_at IS NULL \
+            AND NOT EXISTS (SELECT 1 FROM email_tokens WHERE user_id = u.id AND confirmed) \
+            AND NOT EXISTS (SELECT 1 FROM single_sign_on_records \
+                            WHERE user_id = u.id AND external_email ~ '\\S') \
+         FROM users u WHERE u.id = $1",
+    )
+    .bind(user_id)
+    .fetch_one(conn)
+    .await
+}
+
+/// `User#unverified_registration_password?`
+pub(crate) async fn unverified_registration_password(
+    conn: &mut sqlx::PgConnection,
+    user_id: i32,
+) -> Result<bool, sqlx::Error> {
+    Ok(unverified_registration(&mut *conn, user_id).await?
+        && sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM user_passwords WHERE user_id = $1)")
+            .bind(user_id)
+            .fetch_one(conn)
+            .await?)
+}
+
 /// `EmailToken.confirm(token, scope:)`: an unconfirmed, unexpired token of
 /// the scope (or none) confirmed, its user activated; the user's id.
 pub(crate) async fn confirm_email_token(
@@ -906,24 +952,74 @@ pub(crate) async fn confirm_email_token(
     token: &str,
     scope: i32,
 ) -> Result<Option<i32>, AppError> {
+    confirm_email_token_with(state, conn, settings, token, scope, Confirm::default()).await
+}
+
+/// The same with options.
+pub(crate) async fn confirm_email_token_with(
+    state: &AppState,
+    conn: &mut sqlx::PgConnection,
+    settings: &SiteSettings,
+    token: &str,
+    scope: i32,
+    how: Confirm,
+) -> Result<Option<i32>, AppError> {
     if token.is_empty() {
         return Ok(None);
     }
     let valid_hours = settings.get("email_token_valid_hours")?.to_i();
-    let found: Option<(i32, i32, String)> = sqlx::query_as(
-        "SELECT id, user_id, email FROM email_tokens \
-         WHERE token_hash = $1 AND NOT confirmed AND NOT expired \
-           AND created_at >= now() - make_interval(hours => $2) AND (scope = $3 OR scope IS NULL) \
-         ORDER BY (scope = $3) DESC NULLS LAST LIMIT 1",
-    )
-    .bind(accounts::hash_token(token))
-    .bind(valid_hours as i32)
-    .bind(scope)
-    .fetch_optional(&mut *conn)
-    .await?;
+    // confirmable: read again once the user is locked, for the address may
+    // have been changed meanwhile, and its tokens gone with it.
+    let mut found: Option<(i32, i32, String)> = None;
+    for _ in 0..2 {
+        if let Some((_, user_id, _)) = &found {
+            sqlx::query("SELECT id FROM users WHERE id = $1 FOR UPDATE")
+                .bind(user_id)
+                .execute(&mut *conn)
+                .await?;
+        }
+        found = sqlx::query_as(
+            "SELECT id, user_id, email FROM email_tokens \
+             WHERE token_hash = $1 AND NOT confirmed AND NOT expired \
+               AND created_at >= now() - make_interval(hours => $2) AND (scope = $3 OR scope IS NULL) \
+             ORDER BY (scope = $3) DESC NULLS LAST LIMIT 1",
+        )
+        .bind(accounts::hash_token(token))
+        .bind(valid_hours as i32)
+        .bind(scope)
+        .fetch_optional(&mut *conn)
+        .await?;
+        if found.is_none() {
+            return Ok(None);
+        }
+    }
     let Some((id, user_id, email)) = found else {
         return Ok(None);
     };
+    // The address must still be one of theirs.
+    let theirs: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM user_emails WHERE user_id = $1 AND email = $2)",
+    )
+    .bind(user_id)
+    .bind(&email)
+    .fetch_one(&mut *conn)
+    .await?;
+    if !theirs {
+        return Ok(None);
+    }
+    if how.invalidate_unverified_password && unverified_registration(&mut *conn, user_id).await? {
+        sqlx::query("DELETE FROM user_passwords WHERE user_id = $1")
+            .bind(user_id)
+            .execute(&mut *conn)
+            .await?;
+        sqlx::query(
+            "DELETE FROM user_associated_accounts WHERE user_id = $1 AND id IS DISTINCT FROM $2",
+        )
+        .bind(user_id)
+        .bind(how.preserve_associated_account_id)
+        .execute(&mut *conn)
+        .await?;
+    }
     sqlx::query(
         "UPDATE email_tokens SET confirmed = TRUE, updated_at = clock_timestamp() WHERE id = $1",
     )
@@ -977,10 +1073,20 @@ pub(crate) async fn confirm_email_token(
         config: &state.config,
     };
     crate::web_hooks::enqueue_user_hooks(conn, &payloads, "user_confirmed_email", user_id).await?;
-    if scope == token_scopes::SIGNUP {
+    let invited: bool =
+        sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM invited_users WHERE user_id = $1)")
+            .bind(user_id)
+            .fetch_one(&mut *conn)
+            .await?;
+    if scope == token_scopes::SIGNUP && !how.redeeming && !invited {
         Box::pin(super::invite_redeem::redeem_for_existing_user(
             conn, state, settings, user_id,
         ))
+        .await?;
+    } else {
+        super::invite_grants::complete_private_topic_grants_for(
+            conn, state, settings, user_id, true, None,
+        )
         .await?;
     }
     Ok(Some(user_id))
@@ -1416,10 +1522,42 @@ pub async fn perform_account_activation(
             ],
         ));
     };
+    let (username, admin): (String, bool) =
+        sqlx::query_as("SELECT username, admin FROM users WHERE id = $1")
+            .bind(user_id)
+            .fetch_one(&mut *tx)
+            .await?;
+    let ip = crate::remote_ip::remote_ip(&headers, peer)?;
+    if accounts::block_admin_login(&mut tx, &settings, admin, &ip).await? {
+        tx.commit().await?;
+        return Ok(json_error(
+            StatusCode::FORBIDDEN,
+            state
+                .i18n
+                .t_with(
+                    "login.admin_not_allowed_from_ip_address",
+                    &[("username", username.as_str())],
+                )
+                .into_iter()
+                .collect(),
+        ));
+    }
+    // A second factor is asked for by the login page, not skipped here.
+    if crate::second_factor::Enabled::load(&mut tx, &settings, user_id)
+        .await?
+        .any()
+    {
+        tx.commit().await?;
+        return Ok(Json(json!({
+            "success": "OK",
+            "redirect_to": format!("{}/login", state.config.globals.relative_url_root()),
+            "needs_approval": false,
+        }))
+        .into_response());
+    }
     let session_user = crate::session::current::SessionUser::load(&mut tx, user_id)
         .await?
         .ok_or(crate::Unsupported("a user that vanished"))?;
-    let ip = crate::remote_ip::remote_ip(&headers, peer)?;
     let user_agent = headers
         .get(header::USER_AGENT)
         .and_then(|v| v.to_str().ok())
@@ -1472,6 +1610,40 @@ pub async fn perform_account_activation(
     crate::plugins::narrative_bot::user_logged_in(&mut tx, &settings, user_id).await?;
     let auth =
         crate::session::current::auth_cookie(&state.keys, &settings, &session_user, &unhashed)?;
+    // cookies.delete(:destination_url), else the topic of the invite the
+    // user came in by: a browser changed on the way loses the cookie.
+    let cookie_value = |name: &str| {
+        crate::session::current::cookie(&headers, name).map(|v| {
+            form_urlencoded::parse(format!("v={v}").as_bytes())
+                .next()
+                .map(|(_, v)| v.into_owned())
+                .unwrap_or_default()
+        })
+    };
+    let base_path = state.config.globals.relative_url_root();
+    let mut spent: Vec<&str> = Vec::new();
+    let mut destination = cookie_value("destination_url");
+    if destination.is_some() {
+        spent.push("destination_url");
+    }
+    if destination.as_deref().is_none_or(crate::ruby::is_blank) {
+        let invite_id: Option<i32> = sqlx::query_scalar(
+            "SELECT i.id FROM invites i JOIN invited_users iu ON iu.invite_id = i.id \
+             WHERE iu.user_id = $1 AND i.deleted_at IS NULL ORDER BY i.id LIMIT 1",
+        )
+        .bind(user_id)
+        .fetch_optional(&mut *tx)
+        .await?;
+        destination = None;
+        if let Some(id) = invite_id
+            && let Some(invite) = crate::invites::Invite::find(&mut tx, id).await?
+        {
+            destination = super::invite_redeem::visible_topic_path(
+                &mut tx, &state, &settings, &invite, user_id,
+            )
+            .await?;
+        }
+    }
     // Wizard.user_requires_completion?: the first admin goes to the wizard.
     let redirect_to = if crate::wizard::requires_completion(
         &mut tx,
@@ -1481,19 +1653,32 @@ pub async fn perform_account_activation(
     )
     .await?
     {
-        Some(format!(
-            "{}/wizard",
-            state.config.globals.relative_url_root()
-        ))
+        Some(format!("{base_path}/wizard"))
+    } else if destination.is_some() {
+        destination
+    } else if settings.get("enable_discourse_connect_provider")?.truthy()
+        && let Some(payload) = cookie_value("sso_payload")
+    {
+        spent.push("sso_payload");
+        Some(format!("{base_path}/session/sso_provider?{payload}"))
     } else {
         None
     };
     tx.commit().await?;
-    let response = with_session_cookie(
+    let mut response = with_session_cookie(
         Json(json!({"success": "OK", "redirect_to": redirect_to, "needs_approval": false}))
             .into_response(),
         Some(auth),
     )?;
+    for name in spent {
+        response.headers_mut().append(
+            header::SET_COOKIE,
+            header::HeaderValue::from_str(&format!(
+                "{name}=; path={}; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT",
+                if base_path.is_empty() { "/" } else { base_path }
+            ))?,
+        );
+    }
     let cookie = session.set_cookie(&state, &settings)?;
     with_session_cookie(response, cookie)
 }
@@ -1749,11 +1934,26 @@ pub async fn update_activation_email(
     drop(conn);
 
     let mut tx = state.pool.begin().await?;
-    // @user.lock!
-    sqlx::query("SELECT id FROM users WHERE id = $1 FOR UPDATE")
-        .bind(user.id)
-        .execute(&mut *tx)
-        .await?;
+    // @user.lock!: an account activated meanwhile keeps its address.
+    let (active, seen, deactivated): (bool, bool, bool) = sqlx::query_as(
+        "SELECT active, last_seen_at IS NOT NULL, \
+                EXISTS (SELECT 1 FROM user_histories WHERE action = 39 AND target_user_id = users.id) \
+         FROM users WHERE id = $1 FOR UPDATE",
+    )
+    .bind(user.id)
+    .fetch_one(&mut *tx)
+    .await?;
+    if active {
+        return Ok(super::search::invalid_access(&state));
+    }
+    // One used before (UserHistory.actions[:deactivate_user]) comes back
+    // with the address it had, whoever knows its password.
+    if seen || deactivated {
+        return Ok(super::search::invalid_access_with(
+            &state,
+            "activation.email_change_not_allowed",
+        ));
+    }
     let Some((email_id, old_email)): Option<(i32, String)> = sqlx::query_as(
         "SELECT id, email FROM user_emails WHERE user_id = $1 AND \"primary\" LIMIT 1",
     )
@@ -1814,6 +2014,18 @@ pub async fn update_activation_email(
         return Ok(json_error(StatusCode::UNPROCESSABLE_ENTITY, errors));
     }
     if changed {
+        // What an invite gave was for the address it was redeemed with.
+        let invited: bool =
+            sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM invited_users WHERE user_id = $1)")
+                .bind(user.id)
+                .fetch_one(&mut *tx)
+                .await?;
+        if invited {
+            return Ok(super::search::invalid_access_with(
+                &state,
+                "activation.email_change_not_allowed_after_invite",
+            ));
+        }
         crate::email_updater::destroy_email_tokens(&mut tx, &old_email).await?;
         let normalized = Some(crate::signup::normalize_email(&email)).filter(|n| !n.is_empty());
         sqlx::query(
@@ -1825,7 +2037,16 @@ pub async fn update_activation_email(
         .execute(&mut *tx)
         .await?;
     }
-    if revoke_approval {
+    // An automatic approval goes with an address that wouldn't get one;
+    // a staff member's stands.
+    let auto_approved: bool = settings.get("must_approve_users")?.truthy()
+        && sqlx::query_scalar(
+            "SELECT approved AND COALESCE(approved_by_id, -1) = -1 FROM users WHERE id = $1",
+        )
+        .bind(user.id)
+        .fetch_one(&mut *tx)
+        .await?;
+    if revoke_approval || (auto_approved && !crate::signup::can_auto_approve(&settings, &email)?) {
         sqlx::query(
             "UPDATE users SET approved = FALSE, approved_by_id = NULL, approved_at = NULL, \
              updated_at = clock_timestamp() WHERE id = $1",

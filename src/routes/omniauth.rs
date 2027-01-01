@@ -2432,12 +2432,33 @@ async fn user_found(
                 crate::accounts::token_scopes::SIGNUP,
             )
             .await?;
-            super::accounts::confirm_email_token(
+            // What someone else set the account up with goes, this
+            // provider's account apart.
+            let this_account: Option<i64> = match &result.extra_data {
+                Some((provider, uid)) => {
+                    sqlx::query_scalar(
+                        "SELECT id::bigint FROM user_associated_accounts \
+                         WHERE user_id = $1 AND provider_name = $2 AND provider_uid = $3",
+                    )
+                    .bind(user_id)
+                    .bind(provider)
+                    .bind(uid)
+                    .fetch_optional(&mut *conn)
+                    .await?
+                }
+                None => None,
+            };
+            super::accounts::confirm_email_token_with(
                 state,
                 conn,
                 settings,
                 &token,
                 crate::accounts::token_scopes::SIGNUP,
+                super::accounts::Confirm {
+                    invalidate_unverified_password: true,
+                    preserve_associated_account_id: this_account,
+                    redeeming: false,
+                },
             )
             .await?;
             active = true;
@@ -2480,6 +2501,12 @@ async fn user_found(
             provides_groups(settings, name)?,
         )
         .await?;
+        if result.email_valid && result.email() == user.email {
+            super::invite_grants::complete_private_topic_grants_for(
+                conn, state, settings, user_id, true, None,
+            )
+            .await?;
+        }
         let (token_id, cookie) = crate::session::login::log_on_user_with_token(
             state,
             settings,
