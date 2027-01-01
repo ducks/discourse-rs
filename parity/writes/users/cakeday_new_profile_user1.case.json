@@ -1,0 +1,33 @@
+{
+  "user": "user1",
+  "settings": {
+    "cakeday_enabled": true,
+    "cakeday_birthday_enabled": true,
+    "hide_new_user_profiles": true
+  },
+  "setup": [
+    "UPDATE users SET created_at = now() - interval '1 year', date_of_birth = (now() - interval '4 years')::date, trust_level = 0 WHERE id = 2",
+    "UPDATE users SET created_at = now() - interval '1 year', date_of_birth = (now() - interval '4 years')::date WHERE id = 5",
+    "UPDATE user_stats SET post_count = 0 WHERE user_id = 2",
+    "UPDATE users SET trust_level = 1 WHERE id = 3",
+    "UPDATE user_options SET timezone = 'UTC' WHERE user_id IN (1, 3)"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/cakeday/anniversaries.json?filter=today"
+    },
+    {
+      "method": "GET",
+      "path": "/cakeday/birthdays.json?filter=today"
+    },
+    {
+      "method": "GET",
+      "path": "/u/user0/card.json"
+    },
+    {
+      "method": "GET",
+      "path": "/t/35.json"
+    }
+  ]
+}

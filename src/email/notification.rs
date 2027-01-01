@@ -335,25 +335,32 @@ pub async fn build(
 
     // get_context_posts (TopicUser read before this email moves its
     // last_emailed_post_number): never (2) gives none; whispers only for
-    // staff with a topic user; unless_emailed (1) only those after the
+    // whisperers; unless_emailed (1) only those after the
     // last one emailed.
     let context_posts: Vec<ContextPost> = if user.email_previous_replies == 2 {
         Vec::new()
     } else {
-        let topic_user: Option<(Option<i32>, bool)> = sqlx::query_as(
-            "SELECT tu.last_emailed_post_number, (u.admin OR u.moderator) FROM topic_users tu \
-             JOIN users u ON u.id = tu.user_id WHERE tu.topic_id = $1 AND tu.user_id = $2",
+        let last_emailed: Option<i32> = sqlx::query_scalar(
+            "SELECT last_emailed_post_number FROM topic_users WHERE topic_id = $1 AND user_id = $2",
         )
         .bind(post.topic_id)
         .bind(req.user_id)
         .fetch_optional(&mut *conn)
-        .await?;
+        .await?
+        .flatten();
+        let whisperer =
+            match crate::session::current::SessionUser::load(&mut *conn, req.user_id).await? {
+                Some(user) => crate::guardian::Guardian::for_user(&mut *conn, &user)
+                    .await?
+                    .is_whisperer(s)?,
+                None => false,
+            };
         let mut types = vec![crate::posting::post_types::REGULAR];
-        if topic_user.is_some_and(|(_, staff)| staff) {
+        if whisperer {
             types.push(crate::posting::post_types::WHISPER);
         }
-        let after = match topic_user {
-            Some((Some(n), _)) if user.email_previous_replies == 1 => n,
+        let after = match last_emailed {
+            Some(n) if user.email_previous_replies == 1 => n,
             _ => i32::MIN,
         };
         sqlx::query_as(

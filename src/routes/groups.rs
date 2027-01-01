@@ -1254,6 +1254,38 @@ const GROUP_HISTORY_ACTIONS: [&str; 5] = [
     "remove_user_as_group_owner",
 ];
 
+/// `BasicGroupHistorySerializer`'s allowed subjects: whose values an owner
+/// reads in a group's history.
+const OWNER_HISTORY_SUBJECTS: [&str; 21] = [
+    "automatic",
+    "name",
+    "mentionable_level",
+    "messageable_level",
+    "visibility_level",
+    "primary_group",
+    "title",
+    "grant_trust_level",
+    "flair_upload_id",
+    "flair_icon",
+    "flair_bg_color",
+    "flair_color",
+    "bio_raw",
+    "public_admission",
+    "public_exit",
+    "allow_membership_requests",
+    "full_name",
+    "default_notification_level",
+    "membership_request_template",
+    "members_visibility_level",
+    "publish_read_state",
+];
+
+/// Staff's besides.
+const STAFF_HISTORY_SUBJECTS: [&str; 2] = ["incoming_email", "has_messages"];
+
+/// A moderator's who manages groups, besides.
+const MANAGER_HISTORY_SUBJECT: &str = "automatic_membership_email_domains";
+
 /// GET /groups/:name/logs(.json) (groups#histories)
 pub async fn histories(
     State(state): State<AppState>,
@@ -1358,23 +1390,17 @@ pub async fn histories(
         else {
             return Err(Unsupported("unknown group history actions").into());
         };
-        // redact_email_setting_value
+        // redact_setting_value: a setting not listed for the viewer, one
+        // since retired included, is an admin's to read.
+        let shown = guardian.is_admin()
+            || subject.as_deref().is_some_and(|s| {
+                OWNER_HISTORY_SUBJECTS.contains(&s)
+                    || (guardian.is_staff() && STAFF_HISTORY_SUBJECTS.contains(&s))
+                    || (can_admin && s == MANAGER_HISTORY_SUBJECT)
+            });
         let redact = |v: &Option<String>| -> Value {
             match v {
-                Some(s)
-                    if !s.trim().is_empty()
-                        && subject.as_deref().is_some_and(|s| {
-                            matches!(
-                                s,
-                                "email_password"
-                                    | "email_username"
-                                    | "smtp_server"
-                                    | "smtp_port"
-                                    | "smtp_ssl_mode"
-                            )
-                        })
-                        && !can_admin =>
-                {
+                Some(s) if !s.trim().is_empty() && !shown => {
                     json!(
                         state
                             .i18n

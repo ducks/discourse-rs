@@ -349,7 +349,7 @@ async fn show_badge(
         Format::Json => Ok(noindex(doc)),
         Format::Rss => {
             let mut conn = state.pool.acquire().await?;
-            let feed = rss(&mut conn, &settings, &doc, &rss_title, &rss_link).await?;
+            let feed = rss(&mut conn, &settings, &guardian, &doc, &rss_title, &rss_link).await?;
             Ok((
                 [
                     (header::CONTENT_TYPE, "application/rss+xml; charset=utf-8"),
@@ -395,6 +395,7 @@ fn erb_escape(s: &str) -> String {
 async fn rss(
     conn: &mut PgConnection,
     settings: &SiteSettings,
+    guardian: &Guardian,
     doc: &Value,
     title: &str,
     link: &str,
@@ -409,35 +410,30 @@ async fn rss(
         erb_escape(link),
         rss_cdata(description)
     );
-    // @badge.user_badges.first.present?
-    let any: bool =
-        sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM user_badges WHERE badge_id = $1)")
-            .bind(badge_id)
-            .fetch_one(&mut *conn)
-            .await?;
-    if any {
+    #[derive(sqlx::FromRow)]
+    struct Grant {
+        username: String,
+        name: Option<String>,
+        granted_at: chrono::NaiveDateTime,
+        by_username: Option<String>,
+        by_name: Option<String>,
+    }
+    let rows: Vec<Grant> = sqlx::query_as(&format!(
+            "SELECT users.username, users.name, ub.granted_at, g.username AS by_username, g.name AS by_name \
+                 FROM user_badges ub \
+                 JOIN users ON users.id = ub.user_id LEFT JOIN users g ON g.id = ub.granted_by_id \
+                 WHERE ub.badge_id = $1 AND {} ORDER BY ub.id DESC LIMIT 50",
+            guardian.can_see_profile_sql(settings)?
+        ))
+        .bind(badge_id)
+        .fetch_all(&mut *conn)
+        .await?;
+    if !rows.is_empty() {
         out.push_str(&format!(
             "      <atom:link href=\"{}\" rel=\"self\" type=\"application/rss+xml\" />\n",
             erb_escape(&format!("{link}.rss"))
         ));
         let enable_names = settings.get("enable_names")?.truthy();
-        #[derive(sqlx::FromRow)]
-        struct Grant {
-            username: String,
-            name: Option<String>,
-            granted_at: chrono::NaiveDateTime,
-            by_username: Option<String>,
-            by_name: Option<String>,
-        }
-        let rows: Vec<Grant> = sqlx::query_as(
-            "SELECT u.username, u.name, ub.granted_at, g.username AS by_username, g.name AS by_name \
-                 FROM user_badges ub \
-                 JOIN users u ON u.id = ub.user_id LEFT JOIN users g ON g.id = ub.granted_by_id \
-                 WHERE ub.badge_id = $1 ORDER BY ub.id DESC LIMIT 50",
-        )
-        .bind(badge_id)
-        .fetch_all(&mut *conn)
-        .await?;
         let who = |username: &str, name: Option<&str>| match name.filter(|n| !n.trim().is_empty()) {
             Some(n) if enable_names => format!("@{username} {n}"),
             _ => format!("@{username}"),
@@ -632,10 +628,18 @@ async fn user_badges_doc(
             Err(_) => return Ok(Err(super::search::invalid_parameters(state, "offset"))),
         },
     };
+    // with_visible_profiles: a named user's was asked about above.
+    let visible = match user_id {
+        Some(_) => "TRUE".to_string(),
+        None => format!(
+            "EXISTS (SELECT 1 FROM users WHERE users.id = user_badges.user_id AND {})",
+            guardian.can_see_profile_sql(settings)?
+        ),
+    };
     // granted_before is permitted but never read.
     let rows: Vec<UserBadgeRow> = sqlx::query_as(&format!(
         "SELECT {USER_BADGE_COLUMNS} FROM user_badges \
-         WHERE badge_id = $1 AND ($2::int IS NULL OR user_id = $2) \
+         WHERE badge_id = $1 AND ($2::int IS NULL OR user_id = $2) AND {visible} \
          ORDER BY granted_at DESC, id DESC LIMIT $3 OFFSET $4"
     ))
     .bind(badge_id)
@@ -662,10 +666,13 @@ async fn user_badges_doc(
     for row in &rows {
         items.push(view.user_badge_json(&mut side, row, &allowed).await?);
     }
+    // Nothing is side-loaded for no grants.
     let mut doc = Map::new();
-    doc.insert("badges".into(), Value::Array(side.badges));
-    doc.insert("badge_types".into(), Value::Array(side.badge_types));
-    doc.insert("users".into(), Value::Array(side.users));
+    if !items.is_empty() {
+        doc.insert("badges".into(), Value::Array(side.badges));
+        doc.insert("badge_types".into(), Value::Array(side.badge_types));
+        doc.insert("users".into(), Value::Array(side.users));
+    }
     if !side.topics.is_empty() {
         doc.insert("topics".into(), Value::Array(side.topics));
     }

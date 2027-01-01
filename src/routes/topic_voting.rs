@@ -201,6 +201,17 @@ pub async fn voted_by(
         Some((id, active)) if active || guardian.is_staff() || guardian.is_me(id) => id,
         _ => return Ok(super::topics::not_found_response(&state)),
     };
+    // can_see_profile?, can_see_user_actions?
+    let sees_profile = match crate::users::User::find_by_id(&mut conn, user_id).await? {
+        Some(user) => user.visible_to(&settings, &guardian)?,
+        None => false,
+    };
+    let sees_actions = guardian.is_me(user_id)
+        || guardian.is_admin()
+        || !settings.get("hide_user_activity_tab")?.truthy();
+    if !sees_actions || !sees_profile {
+        return Ok(super::topics::not_found_response(&state));
+    }
     let mut options = match super::list::build_options(&params, &settings)? {
         Ok(o) => o,
         Err(message) => return Ok(super::list::invalid_list_params(&state, &message, true)),

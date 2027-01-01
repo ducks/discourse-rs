@@ -604,7 +604,16 @@ impl Users<'_> {
         u.insert("moderator".into(), json!(user.moderator));
         u.insert("admin".into(), json!(user.admin));
         u.insert("title".into(), json!(user.title));
-        // suspend_reason, suspended_till, silence_reason, silenced_till
+        // suspend_reason, suspended_till, silence_reason, silenced_till.
+        // An anonymous shadow has its owner's dates, which would name them.
+        let till_shown = g.is_staff()
+            || !(user.suspended() || user.silenced())
+            || !sqlx::query_scalar::<_, bool>(
+                "SELECT EXISTS (SELECT 1 FROM anonymous_users WHERE user_id = $1)",
+            )
+            .bind(user.id)
+            .fetch_one(&mut *self.conn)
+            .await?;
         if user.suspended() {
             if !self.settings.get("hide_suspension_reasons")?.truthy()
                 || g.is_me(user.id)
@@ -613,10 +622,12 @@ impl Users<'_> {
                 let reason = self.penalty_reason(user.id, 10).await?;
                 u.insert("suspend_reason".into(), reason);
             }
-            u.insert(
-                "suspended_till".into(),
-                json!(user.suspended_till.map(time_json)),
-            );
+            if till_shown {
+                u.insert(
+                    "suspended_till".into(),
+                    json!(user.suspended_till.map(time_json)),
+                );
+            }
         }
         if user.silenced() {
             if !self.settings.get("hide_silencing_reasons")?.truthy()
@@ -626,10 +637,12 @@ impl Users<'_> {
                 let reason = self.penalty_reason(user.id, 30).await?;
                 u.insert("silence_reason".into(), reason);
             }
-            u.insert(
-                "silenced_till".into(),
-                json!(user.silenced_till.map(time_json)),
-            );
+            if till_shown {
+                u.insert(
+                    "silenced_till".into(),
+                    json!(user.silenced_till.map(time_json)),
+                );
+            }
         }
         u.insert(
             "badge_count".into(),

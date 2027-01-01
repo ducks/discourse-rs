@@ -1,0 +1,22 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE user_options SET hide_profile = TRUE WHERE user_id = 2",
+    "DELETE FROM user_badges WHERE badge_id = 41",
+    "INSERT INTO user_badges (badge_id, user_id, granted_at, granted_by_id, created_at, seq) VALUES (41, 2, '2026-10-01 10:00:00', -1, '2026-10-01 10:00:00', 0), (41, 3, '2026-10-02 10:00:00', -1, '2026-10-02 10:00:00', 0), (41, 4, '2026-10-03 10:00:00', -1, '2026-10-03 10:00:00', 0)"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/badges/41/x.rss"
+    },
+    {
+      "method": "GET",
+      "path": "/user_badges.json?badge_id=41"
+    },
+    {
+      "method": "GET",
+      "path": "/user_badges.json?badge_id=41&username=user0"
+    }
+  ]
+}

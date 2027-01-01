@@ -476,6 +476,45 @@ async fn groups_are_assigned_by_their_assignable_level() {
 }
 
 #[tokio::test]
+async fn a_groups_members_hear_only_of_what_they_can_see() {
+    let db = TestDb::new().await;
+    let st = site(&db).await;
+    add_to_group(&db.pool, STAFF, USER1).await;
+    sqlx::query("UPDATE groups SET assignable_level = 99 WHERE id = $1")
+        .bind(STAFF)
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    let mut admin = Client::login(st.clone(), "admin").await;
+    let (status, body) = admin
+        .put(
+            "/assign/assign.json",
+            json!({"target_type": "Topic", "target_id": TOPIC, "group_name": "staff"}),
+        )
+        .await;
+    assert_eq!(status, 200, "{body}");
+    // The topic's category closes before the job tells them.
+    sqlx::raw_sql(&format!(
+        "UPDATE categories SET read_restricted = TRUE \
+           WHERE id = (SELECT category_id FROM topics WHERE id = {TOPIC}); \
+         DELETE FROM category_groups \
+           WHERE category_id = (SELECT category_id FROM topics WHERE id = {TOPIC})"
+    ))
+    .execute(&db.pool)
+    .await
+    .unwrap();
+    discourse_rs::jobs::drain(&st).await.unwrap();
+    let told: Vec<i32> = sqlx::query_scalar(
+        "SELECT user_id FROM notifications WHERE notification_type = 34 ORDER BY user_id",
+    )
+    .fetch_all(&db.pool)
+    .await
+    .unwrap();
+    assert!(told.contains(&1), "{told:?}");
+    assert!(!told.contains(&USER1), "{told:?}");
+}
+
+#[tokio::test]
 async fn suggestions_offer_the_viewer_then_recent_assignees_and_groups() {
     let db = TestDb::new().await;
     let st = site(&db).await;

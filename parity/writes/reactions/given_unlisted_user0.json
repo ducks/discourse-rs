@@ -1,0 +1,75 @@
+{
+  "name": "given_unlisted_user0",
+  "user": "user0",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/discourse-reactions/posts/reactions.json",
+      "params": {
+        "username": "user1"
+      }
+    }
+  ],
+  "started_at": "2027-01-01T09:15:07.103182",
+  "transaction_started_at": "2027-01-01T09:15:05.755655",
+  "responses": [
+    {
+      "status": 200,
+      "body": []
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 2,
+            "client_ip": "127.0.0.1",
+            "auth_token": "RYGABREEejT/qKoNOf2s6xaWjtk=",
+            "created_at": "2027-01-01T09:15:06.403169",
+            "rotated_at": "2027-01-01T09:15:06.400857",
+            "updated_at": "2027-01-01T09:15:06.403169",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "RYGABREEejT/qKoNOf2s6xaWjtk=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T09:15:07.115782",
+            "user_id": 2,
+            "client_ip": "127.0.0.1",
+            "auth_token": "RYGABREEejT/qKoNOf2s6xaWjtk=",
+            "created_at": "2027-01-01T09:15:06.403169",
+            "rotated_at": "2027-01-01T09:15:06.400857",
+            "updated_at": "2027-01-01T09:15:06.403169",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "RYGABREEejT/qKoNOf2s6xaWjtk=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO discourse_reactions_reactions (id, post_id, reaction_type, reaction_value, reaction_users_count, created_at, updated_at) VALUES (9001, 35, 0, 'clap', 1, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9002, 48, 0, 'clap', 1, '2026-10-02 10:00:00', '2026-10-02 10:00:00'), (9003, 52, 0, 'hugs', 1, '2026-10-03 10:00:00', '2026-10-03 10:00:00')",
+    "INSERT INTO discourse_reactions_reaction_users (reaction_id, user_id, post_id, created_at, updated_at) VALUES (9001, 3, 35, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9002, 3, 48, '2026-10-02 10:00:00', '2026-10-02 10:00:00'), (9003, 3, 52, '2026-10-03 10:00:00', '2026-10-03 10:00:00')",
+    "UPDATE topics SET visible = FALSE WHERE id = 35"
+  ],
+  "recorded_from": {
+    "case": "9fa65253ea0d052f18dfeb3362714075416c3d50ecce1ad7226ab408b98c2002",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

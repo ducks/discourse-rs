@@ -123,7 +123,7 @@ pub async fn create_missing_notifications(
         .bind(assignment.id)
         .fetch_one(&mut *conn)
         .await?;
-        if exists {
+        if exists || !sees_target(&mut *conn, settings, assignment, user).await? {
             continue;
         }
         create_notification(
@@ -137,6 +137,37 @@ pub async fn create_missing_notifications(
         .await?;
     }
     Ok(())
+}
+
+/// `user.guardian.can_see?(target)`: a group's members need not all reach
+/// what it is assigned.
+async fn sees_target(
+    conn: &mut PgConnection,
+    settings: &crate::site_settings::SiteSettings,
+    assignment: &Assignment,
+    user_id: i32,
+) -> Result<bool, AppError> {
+    let Some(user) = crate::session::current::SessionUser::load(&mut *conn, user_id).await? else {
+        return Ok(false);
+    };
+    let guardian = crate::guardian::Guardian::for_user(&mut *conn, &user).await?;
+    let Some(topic) =
+        crate::topic_guardian::TopicCtx::load(&mut *conn, settings, &guardian, assignment.topic_id)
+            .await?
+    else {
+        return Ok(false);
+    };
+    let secure = guardian.secure_category_ids(&mut *conn, settings).await?;
+    let sees_topic = guardian.can_see_topic(settings, &topic, true, &secure)?;
+    if assignment.target_type != "Post" {
+        return Ok(sees_topic);
+    }
+    Ok(
+        match crate::topic_guardian::PostCtx::load(&mut *conn, assignment.target_id).await? {
+            Some(post) => guardian.can_see_post(settings, &post, sees_topic)?,
+            None => false,
+        },
+    )
 }
 
 /// DiscourseAssign::CreateNotification: the live alert (unless the user
