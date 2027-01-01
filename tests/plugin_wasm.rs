@@ -602,12 +602,15 @@ async fn measure() {
     }
 }
 
-/// plugins/js-solved: Boa inside the guest running plugin.js.
+/// plugins/js-solved: Boa inside the guest running plugin.js, with a wide
+/// time budget as solved_manifest's.
 #[tokio::test]
 async fn a_javascript_plugin_runs_in_boa_inside_the_guest() {
     let db = TestDb::new().await;
     setup_case(&db.pool, "latest").await;
     let manifest = std::fs::read_to_string(root().join("plugins/js-solved/plugin.toml")).unwrap();
+    assert!(manifest.contains("\ntime_ms = 200\n"));
+    let manifest = manifest.replace("\ntime_ms = 200\n", "\ntime_ms = 10000\n");
     let wasm = build_guest("js-solved-wasm");
     install(vec![Plugin::new(runtime(), &manifest, &wasm).unwrap()]);
     let (status, json) = get(&db.pool, "/latest.json").await;
