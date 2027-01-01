@@ -1,0 +1,16 @@
+{
+  "user": "user1",
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 3",
+    "UPDATE categories SET read_restricted = TRUE WHERE id = 34",
+    "DELETE FROM category_groups WHERE category_id = 34",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (34, 1, 1, now(), now())",
+    "INSERT INTO reviewables (id, type, type_source, status, created_by_id, reviewable_by_moderator, category_id, topic_id, score, potential_spam, target_id, target_type, target_created_by_id, payload, version, latest_score, force_review, potentially_illegal, created_at, updated_at) VALUES (9321, 'ReviewableQueuedPost', 'core', 0, 2, TRUE, 34, NULL, 6, FALSE, NULL, NULL, 2, '{\"raw\": \"A new topic from user1 waiting for approval.\", \"title\": \"A queued topic title\", \"tags\": null}', 0, '2026-10-02 10:00:00', TRUE, FALSE, '2026-10-02 10:00:00', '2026-10-02 10:00:00'), (9322, 'ReviewableQueuedPost', 'core', 0, 2, TRUE, 4, 35, 6, FALSE, NULL, NULL, 2, '{\"raw\": \"A reply from user1 waiting for approval.\"}', 0, '2026-10-02 10:00:00', TRUE, FALSE, '2026-10-03 10:00:00', '2026-10-03 10:00:00'), (9323, 'ReviewableQueuedPost', 'core', 1, 3, TRUE, 4, 35, 6, FALSE, NULL, NULL, 2, '{\"raw\": \"An approved reply.\"}', 0, '2026-10-02 10:00:00', TRUE, FALSE, '2026-10-03 10:00:00', '2026-10-03 10:00:00')"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/posts/user0/pending.json"
+    }
+  ]
+}

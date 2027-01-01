@@ -1,0 +1,19 @@
+{
+  "user": "user3",
+  "setup": [
+    "DELETE FROM category_groups WHERE category_id = 4",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (4, 0, 3, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/t/35/move-posts.json",
+      "params": {
+        "post_ids": [
+          "52"
+        ],
+        "destination_topic_id": "41"
+      }
+    }
+  ]
+}

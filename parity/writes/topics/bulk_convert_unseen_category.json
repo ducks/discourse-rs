@@ -1,0 +1,87 @@
+{
+  "name": "bulk_convert_unseen_category",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/topics/bulk.json",
+      "params": {
+        "topic_ids": [
+          "42"
+        ],
+        "operation": {
+          "type": "convert_to_public_topic",
+          "category_id": "34"
+        }
+      }
+    }
+  ],
+  "started_at": "2027-01-01T06:07:01.238648",
+  "transaction_started_at": "2027-01-01T06:06:57.671783",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "topic_ids": [],
+        "errors": {
+          "You cannot move this topic to a category where you do not have permission to create new topics.": 1
+        }
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "gNt68DMhvBqzKuvQCtcu/tH8zW4=",
+            "created_at": "2027-01-01T06:06:58.889154",
+            "rotated_at": "2027-01-01T06:06:58.887405",
+            "updated_at": "2027-01-01T06:06:58.889154",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "gNt68DMhvBqzKuvQCtcu/tH8zW4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T06:07:01.254219",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "gNt68DMhvBqzKuvQCtcu/tH8zW4=",
+            "created_at": "2027-01-01T06:06:58.889154",
+            "rotated_at": "2027-01-01T06:06:58.887405",
+            "updated_at": "2027-01-01T06:06:58.889154",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "gNt68DMhvBqzKuvQCtcu/tH8zW4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 3",
+    "UPDATE categories SET read_restricted = TRUE WHERE id = 34",
+    "DELETE FROM category_groups WHERE category_id = 34",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) VALUES (34, 1, 1, now(), now())"
+  ],
+  "recorded_from": {
+    "case": "62d9380f65fcd69b3aff25647fa6976e1b80dccf31fb71b8283fc17fd25dac0c",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

@@ -365,7 +365,13 @@ async fn serialize(
     // a viewer who can't see hidden revisions gets the diffs at all.
     let adjacent_previous = all.iter().rfind(|r| r.revision < current_revision);
     let adjacent_current = all.iter().find(|r| r.revision > current_revision);
-    let previous_side_hidden = previous.hidden || adjacent_previous.is_some_and(|r| r.hidden);
+    // can_view_post_version?: what a hidden revision held is also in the
+    // diffs of those after it, up to the next that changed the same.
+    let hidden_before = rows
+        .iter()
+        .any(|r| r.hidden && r.number <= current_revision);
+    let previous_side_hidden =
+        previous.hidden || adjacent_previous.is_some_and(|r| r.hidden) || (!staff && hidden_before);
     let current_hidden = adjacent_current.is_some_and(|r| r.hidden);
     let suppress = !staff && (previous_side_hidden || current_hidden);
 

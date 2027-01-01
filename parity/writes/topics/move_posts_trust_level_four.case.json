@@ -1,0 +1,16 @@
+{
+  "user": "user3",
+  "setup": [],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/t/35/move-posts.json",
+      "params": {
+        "post_ids": [
+          "52"
+        ],
+        "destination_topic_id": "41"
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "name": "revision_after_hidden",
+  "user": "user2",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/posts/36/revisions/5.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/36/revisions/latest.json"
+    }
+  ],
+  "started_at": "2027-01-01T06:06:46.40679",
+  "transaction_started_at": "2027-01-01T06:06:44.107473",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "created_at": "2027-01-01T06:06:44.107Z",
+        "post_id": 36,
+        "previous_hidden": true,
+        "current_hidden": false,
+        "unlisted": false,
+        "unlisted_revision_count": 0,
+        "first_revision": 3,
+        "previous_revision": 4,
+        "current_revision": 5,
+        "next_revision": null,
+        "last_revision": 5,
+        "current_version": 4,
+        "version_count": 4,
+        "username": "user1",
+        "display_username": "user1",
+        "acting_user_name": "User1",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+        "edit_reason": null,
+        "body_changes": null,
+        "can_edit": false
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "created_at": "2027-01-01T06:06:44.107Z",
+        "post_id": 36,
+        "previous_hidden": true,
+        "current_hidden": false,
+        "unlisted": false,
+        "unlisted_revision_count": 0,
+        "first_revision": 3,
+        "previous_revision": 4,
+        "current_revision": 5,
+        "next_revision": null,
+        "last_revision": 5,
+        "current_version": 4,
+        "version_count": 4,
+        "username": "user1",
+        "display_username": "user1",
+        "acting_user_name": "User1",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/u/5daacb/{size}.png",
+        "edit_reason": null,
+        "body_changes": null,
+        "can_edit": false
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 4,
+            "client_ip": "127.0.0.1",
+            "auth_token": "Bf/oLrbh0eAiZqXl6z3Bi7LCo58=",
+            "created_at": "2027-01-01T06:06:44.984779",
+            "rotated_at": "2027-01-01T06:06:44.983531",
+            "updated_at": "2027-01-01T06:06:44.984779",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "Bf/oLrbh0eAiZqXl6z3Bi7LCo58=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T06:06:46.427472",
+            "user_id": 4,
+            "client_ip": "127.0.0.1",
+            "auth_token": "Bf/oLrbh0eAiZqXl6z3Bi7LCo58=",
+            "created_at": "2027-01-01T06:06:44.984779",
+            "rotated_at": "2027-01-01T06:06:44.983531",
+            "updated_at": "2027-01-01T06:06:44.984779",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "Bf/oLrbh0eAiZqXl6z3Bi7LCo58=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO post_revisions (id, user_id, post_id, modifications, number, created_at, updated_at, hidden) VALUES (9401, 3, 36, E'---\\nraw:\\n- An earlier text of reply one from user1\\n- Hidden historical content of reply one\\ncooked:\\n- <p>An earlier text</p>\\n- <p>Hidden historical content</p>\\n', 2, now(), now(), TRUE), (9402, 3, 36, E'---\\nwiki:\\n- false\\n- true\\n', 3, now(), now(), FALSE), (9403, 3, 36, E'---\\nwiki:\\n- true\\n- false\\n', 4, now(), now(), FALSE), (9404, 3, 36, E'---\\nraw:\\n- Hidden historical content of reply one\\n- A later text of reply one from user1\\ncooked:\\n- <p>Hidden historical content</p>\\n- <p>A later text</p>\\n', 5, now(), now(), FALSE)",
+    "UPDATE posts SET version = 5, public_version = 4 WHERE id = 36"
+  ],
+  "recorded_from": {
+    "case": "5b7274e9d4fa8158da82742e93a7dbc8e49e2da4676bcdd89011c4d76f9c94d1",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}
