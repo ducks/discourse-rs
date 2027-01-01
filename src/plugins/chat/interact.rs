@@ -13,7 +13,7 @@ use crate::{AppError, Unsupported};
 /// A reacting user: id, username, name, uploaded avatar, the reaction.
 type ReactionUserRow = (i32, String, Option<String>, Option<i32>, Option<String>);
 /// A message with its blocks: id, author, text, blocks.
-type BlockMessage = (i64, Option<i32>, Option<String>, Option<Value>);
+type BlockMessage = (i64, Option<i32>, Option<String>, Option<Value>, Option<i64>);
 
 pub enum Acted {
     Done(Value),
@@ -200,14 +200,14 @@ impl Context<'_> {
             return Ok(Acted::Invalid(errors));
         };
         let message: Option<BlockMessage> = sqlx::query_as(
-            "SELECT id, user_id, message, blocks FROM chat_messages \
+            "SELECT id, user_id, message, blocks, thread_id FROM chat_messages \
              WHERE id = $1 AND chat_channel_id = $2 AND deleted_at IS NULL",
         )
         .bind(message_id)
         .bind(channel_id)
         .fetch_optional(&mut *self.conn)
         .await?;
-        let Some((id, author, text, blocks)) = message else {
+        let Some((id, author, text, blocks, thread_id)) = message else {
             return Ok(Acted::NotFound);
         };
         let sql = format!(
@@ -220,7 +220,9 @@ impl Context<'_> {
             .await?
             .ok_or(Unsupported("interactions in deleted chat channels"))?;
         // policy :can_interact_with_message
-        if !self.can_join(&channel, None).await? {
+        if !self.can_join(&channel, None).await?
+            || !self.can_see_message_thread(&channel, thread_id).await?
+        {
             return Ok(Acted::NotFound);
         }
         // model :action: the first block element with that action_id.

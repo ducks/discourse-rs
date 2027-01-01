@@ -1,0 +1,88 @@
+{
+  "name": "reply_not_allowed_to_chat",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/presence/update",
+      "params": {
+        "client_id": "tab-a",
+        "present_channels": [
+          "/chat-reply/2"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/presence/get?channels%5B%5D=%2Fchat-reply%2F2"
+    }
+  ],
+  "started_at": "2027-01-01T08:03:16.894276",
+  "transaction_started_at": "2027-01-01T08:03:15.936406",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "/chat-reply/2": false
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "/chat-reply/2": null
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "y6OMo+nrUYDkU6r2nb4+C5fciHY=",
+            "created_at": "2027-01-01T08:03:16.235791",
+            "rotated_at": "2027-01-01T08:03:16.235143",
+            "updated_at": "2027-01-01T08:03:16.235791",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "y6OMo+nrUYDkU6r2nb4+C5fciHY=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T08:03:16.918242",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "y6OMo+nrUYDkU6r2nb4+C5fciHY=",
+            "created_at": "2027-01-01T08:03:16.235791",
+            "rotated_at": "2027-01-01T08:03:16.235143",
+            "updated_at": "2027-01-01T08:03:16.235791",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "y6OMo+nrUYDkU6r2nb4+C5fciHY=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "chat_allowed_groups": "3"
+  },
+  "recorded_from": {
+    "case": "89d11b732b31743f71110c3bc9cf8924c3661cbfad1abe0a4b15276b0618ae44",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

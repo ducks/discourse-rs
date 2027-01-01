@@ -255,6 +255,12 @@ impl Context<'_> {
                 }
             }
         };
+        // policy :can_see_reply
+        if let Some(r) = reply
+            && !self.can_see_message_thread(&channel, r.3).await?
+        {
+            return Ok(Outcome::NotFound);
+        }
         // model :thread: a thread_id, or the reply's thread (made when it
         // has none).
         let thread_param = params
@@ -274,6 +280,12 @@ impl Context<'_> {
                 self.i18n,
                 "chat.errors.thread_invalid_for_channel",
             )));
+        }
+        // policy :can_see_thread
+        if let Some(thread) = &existing_thread
+            && !self.can_see_thread(&channel, thread).await?
+        {
+            return Ok(Outcome::NotFound);
         }
         // policy :ensure_thread_matches_parent
         if let (Some(thread), Some(r)) = (&existing_thread, reply)

@@ -19,8 +19,10 @@ use crate::{AppError, Unsupported};
 const QUOTATION_MARKS: [&str; 9] = ["\"\"", "''", "«»", "“”", "””", "‘’", "„“", "‚’", "‹›"];
 
 /// `serialize_attr`: the value in the first pair of marks it contains
-/// neither of, else in double quotes without its own.
+/// neither of, else in double quotes without its own. Squished and without
+/// pipes: the tag's line must stay whole and must not start a table.
 fn serialize_attr(name: &str, value: &str) -> String {
+    let value = crate::search::squish(value).replace('|', "¦");
     for pair in QUOTATION_MARKS {
         let mut chars = pair.chars();
         let (open, close) = (chars.next().unwrap_or('"'), chars.next().unwrap_or('"'));
@@ -30,6 +32,42 @@ fn serialize_attr(name: &str, value: &str) -> String {
         return format!("{name}={open}{value}{close}");
     }
     format!("{name}=\"{}\"", value.replace('"', ""))
+}
+
+/// The bytes of a `[name` or `[/name` tag at the start of `s`
+/// (`\[/?name(?![-\w])`, in any case).
+fn tag_at(s: &str, name: &str) -> Option<usize> {
+    let rest = s.strip_prefix('[')?;
+    let rest = rest.strip_prefix('/').unwrap_or(rest);
+    let named = rest.get(..name.len())?.eq_ignore_ascii_case(name);
+    let rest = &rest[name.len().min(rest.len())..];
+    let goes_on = rest.starts_with(|c: char| c == '-' || c == '_' || c.is_ascii_alphanumeric());
+    (named && !goes_on).then_some(s.len() - rest.len())
+}
+
+/// A message's markdown with what would close its quote, or open another,
+/// escaped (`ESCAPED_TAGS`): a [chat] tag alone on its line, an [excerpt]
+/// one anywhere.
+fn escape_tags(markdown: &str) -> String {
+    let markdown = markdown.replace("\r\n", "\n").replace('\r', "\n");
+    let mut out = String::with_capacity(markdown.len());
+    for (i, line) in markdown.split('\n').enumerate() {
+        if i > 0 {
+            out.push('\n');
+        }
+        let text = line.trim_start_matches([' ', '\t']);
+        let indent = line.len() - text.len();
+        let chat = tag_at(text, "chat")
+            .is_some_and(|end| text[end..].trim_end().ends_with(']'))
+            .then_some(indent);
+        for (at, c) in line.char_indices() {
+            if chat == Some(at) || (c == '[' && tag_at(&line[at..], "excerpt").is_some()) {
+                out.push('\\');
+            }
+            out.push(c);
+        }
+    }
+    out
 }
 
 /// A message as the transcript reads it.
@@ -52,6 +90,8 @@ pub(crate) const TRANSCRIPT_COLUMNS: &str = "chat_messages.id, chat_messages.use
 pub struct TranscriptOpts {
     pub no_link: bool,
     pub include_reactions: bool,
+    /// The messages' own [chat] tags kept: what a member copies to quote.
+    pub nested_transcripts: bool,
 }
 
 /// A thread as `Chat::Thread.find` gives the transcript.
@@ -66,6 +106,9 @@ struct ThreadRow {
 /// `TranscriptBBCode`: one `[chat]` block being filled.
 struct BBCode {
     channel: bool,
+    /// The channel's id without its name: a block going on from another,
+    /// with a linked timestamp.
+    channel_id: bool,
     multiquote: bool,
     chained: bool,
     no_link: bool,
@@ -85,6 +128,7 @@ impl BBCode {
     ) -> BBCode {
         BBCode {
             channel,
+            channel_id: channel,
             multiquote,
             chained,
             no_link: opts.no_link,
@@ -128,6 +172,8 @@ impl Drawn<'_> {
         )];
         if tag.channel {
             attrs.push(serialize_attr("channel", self.title));
+        }
+        if tag.channel_id {
             attrs.push(format!("channelId=\"{}\"", self.channel_id));
         }
         if tag.multiquote {
@@ -228,11 +274,16 @@ impl Context<'_> {
         channel: &ChannelRow,
         message_ids: &[i64],
     ) -> Result<String, AppError> {
+        let visible = if self.can_moderate(channel).await? {
+            "TRUE"
+        } else {
+            super::threads::EXCLUDING_DELETED_THREADS
+        };
         let messages: Vec<TranscriptMessage> = sqlx::query_as(&format!(
             "SELECT {TRANSCRIPT_COLUMNS} FROM chat_messages \
              LEFT JOIN users ON users.id = chat_messages.user_id \
              WHERE chat_messages.id = ANY($1) AND chat_messages.chat_channel_id = $2 \
-               AND chat_messages.deleted_at IS NULL \
+               AND chat_messages.deleted_at IS NULL AND {visible} \
              ORDER BY chat_messages.created_at, chat_messages.id"
         ))
         .bind(message_ids)
@@ -240,13 +291,16 @@ impl Context<'_> {
         .fetch_all(&mut *self.conn)
         .await?;
         if messages.is_empty() {
-            return Err(Unsupported("a transcript of no chat messages").into());
+            return Ok(String::new());
         }
         self.generate_transcript(
             channel,
             messages,
             &HashMap::new(),
-            TranscriptOpts::default(),
+            TranscriptOpts {
+                nested_transcripts: true,
+                ..TranscriptOpts::default()
+            },
         )
         .await
     }
@@ -294,7 +348,12 @@ impl Context<'_> {
                 .transcript_threads(messages.iter().filter_map(|m| m.thread_id))
                 .await?;
         }
-        let markdown = self.messages_markdown(&messages).await?;
+        let mut markdown = self.messages_markdown(&messages).await?;
+        if !opts.nested_transcripts {
+            for text in markdown.values_mut() {
+                *text = escape_tags(text);
+            }
+        }
         let mut reactions: HashMap<i64, Vec<String>> = HashMap::new();
         if opts.include_reactions {
             let ids: Vec<i64> = messages.iter().map(|m| m.id).collect();
@@ -379,6 +438,7 @@ impl Context<'_> {
                     rendered.push(drawn.render(&open)?);
                     thread_id = if threading { message.thread_id } else { None };
                     open = BBCode::new(false, false, chained, opts, thread_id);
+                    open.channel_id = true;
                 }
             }
             open.messages.push((message.clone(), reactions_of(message)));
@@ -484,11 +544,31 @@ impl Context<'_> {
 
 #[cfg(test)]
 mod tests {
-    use super::{serialize_attr, upload_markdown};
+    use super::{escape_tags, serialize_attr, upload_markdown};
+
+    #[test]
+    fn a_message_cannot_close_its_quote() {
+        for (raw, escaped) in [
+            ("[/chat]\nfree", "\\[/chat]\nfree"),
+            (
+                "a\r  [CHAT quote=\"x\"] \r\nb",
+                "a\n  \\[CHAT quote=\"x\"] \nb",
+            ),
+            ("> [excerpt]x[/excerpt]", "> \\[excerpt]x\\[/excerpt]"),
+            // Not a tag: not alone on its line, or another word.
+            ("see [/chat]", "see [/chat]"),
+            ("[/chat] then", "[/chat] then"),
+            ("[chat-room]", "[chat-room]"),
+            ("[é]", "[é]"),
+        ] {
+            assert_eq!(escape_tags(raw), escaped, "{raw}");
+        }
+    }
 
     #[test]
     fn serialize_attr_picks_marks_the_value_lacks() {
         assert_eq!(serialize_attr("channel", "General"), "channel=\"General\"");
+        assert_eq!(serialize_attr("channel", "a\n b|c"), "channel=\"a b¦c\"");
         assert_eq!(
             serialize_attr("channel", "say \"hi\""),
             "channel='say \"hi\"'"

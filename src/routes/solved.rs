@@ -1,7 +1,8 @@
 //! discourse-solved's AnswerController: POST /solution/accept and
 //! /solution/unaccept (`id`, the post), answering with the topic's
-//! accepted answers (AcceptedAnswersHelper.serialize) and publishing them
-//! on the topic's channel.
+//! accepted answers (AcceptedAnswersHelper.serialize) and telling the
+//! topic's channel that they changed; GET /solution/accepted_answers, for
+//! each reader to get them as they may see them.
 //!
 //! An anonymous request crashes Rails (`limit_accepts` calls `staff?` on
 //! a nil user: a 500); here the permission check refuses it with 403.
@@ -55,6 +56,76 @@ pub async fn unaccept(
     body: Bytes,
 ) -> Result<Response, AppError> {
     run(state, guardian, headers, uri, body, Kind::Unaccept).await
+}
+
+/// GET /solution/accepted_answers (`topic_id`)
+pub async fn accepted_answers(
+    State(state): State<AppState>,
+    AuthGuardian(guardian): AuthGuardian,
+    headers: HeaderMap,
+    uri: Uri,
+    body: Bytes,
+) -> Result<Response, AppError> {
+    let p = params::parse(uri.query(), &headers, &body);
+    let mut conn = state.pool.acquire().await?;
+    let settings =
+        SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
+    // requires_plugin
+    if !crate::plugins::solved::enabled(&settings)? {
+        return Ok(super::topics::not_found_response(&state));
+    }
+    let Some(topic_id) = p
+        .get("topic_id")
+        .and_then(params::scalar)
+        .filter(|v| !v.trim().is_empty())
+    else {
+        return Ok(super::accounts::param_missing("topic_id"));
+    };
+    let Ok(topic_id) = i32::try_from(crate::ruby::to_i(&topic_id)) else {
+        return Ok(super::topics::not_found_response(&state));
+    };
+    let Some(topic) =
+        crate::topic_guardian::TopicCtx::load(&mut conn, &settings, &guardian, topic_id).await?
+    else {
+        return Ok(super::topics::not_found_response(&state));
+    };
+    let secure = guardian.secure_category_ids(&mut conn, &settings).await?;
+    if !guardian.can_see_topic(&settings, &topic, true, &secure)? {
+        return Ok(super::search::invalid_access(&state));
+    }
+    let answers = serialize(&state, &mut conn, &settings, &guardian, topic_id).await?;
+    Ok(Json(answers).into_response())
+}
+
+/// `AcceptedAnswersHelper.serialize(topic, guardian)`
+async fn serialize(
+    state: &AppState,
+    conn: &mut sqlx::PgConnection,
+    settings: &SiteSettings,
+    guardian: &crate::guardian::Guardian,
+    topic_id: i32,
+) -> Result<Value, AppError> {
+    let urls = Urls {
+        config: &state.config,
+        settings,
+    };
+    let answers = TopicView {
+        conn,
+        settings,
+        i18n: &state.i18n,
+        guardian,
+        urls: &urls,
+        options: Options {
+            page: 0,
+            post_number: None,
+            ..Default::default()
+        },
+        post_types: Vec::new(),
+        logo_small_url: None,
+    }
+    .solved_accepted_answers(topic_id)
+    .await?;
+    Ok(json!(answers))
 }
 
 async fn run(
@@ -167,26 +238,7 @@ async fn run(
                 .into_response());
         }
     };
-    let urls = Urls {
-        config: &state.config,
-        settings: &settings,
-    };
-    let accepted_answers = TopicView {
-        conn: &mut tx,
-        settings: &settings,
-        i18n: &state.i18n,
-        guardian: &guardian,
-        urls: &urls,
-        options: Options {
-            page: 0,
-            post_number: None,
-            ..Default::default()
-        },
-        post_types: Vec::new(),
-        logo_small_url: None,
-    }
-    .solved_accepted_answers(topic_id)
-    .await?;
+    let accepted_answers = serialize(&state, &mut tx, &settings, &guardian, topic_id).await?;
     // publish_solution / publish_unaccepted
     if matches!(outcome, Outcome::Done(_)) {
         let message = json!({
@@ -194,7 +246,6 @@ async fn run(
                 Kind::Accept => "accepted_solution",
                 Kind::Unaccept => "unaccepted_solution",
             },
-            "accepted_answers": accepted_answers,
         });
         crate::bus::publish_to_topic(&state.bus, &mut tx, topic_id, &message).await?;
     }

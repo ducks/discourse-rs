@@ -71,9 +71,6 @@ pub struct Search {
 /// `ChannelsMembershipsController::INDEX_LIMIT`
 pub const MEMBERSHIPS_LIMIT: i64 = 50;
 
-/// `Group::AUTO_GROUPS` admins, moderators, staff: `Group::STAFF_GROUPS`.
-const STAFF_GROUP_IDS: [i32; 3] = [1, 2, 3];
-
 /// A row of user_chat_channel_memberships.
 #[derive(sqlx::FromRow, Clone)]
 pub struct MembershipRow {
@@ -607,12 +604,11 @@ impl Context<'_> {
             None
         };
         if restricted == Some(true) {
-            let mut groups: Vec<i32> =
-                sqlx::query_scalar("SELECT group_id FROM category_groups WHERE category_id = $1")
-                    .bind(channel.chatable_id as i32)
-                    .fetch_all(&mut *self.conn)
-                    .await?;
-            groups.extend(STAFF_GROUP_IDS);
+            let groups = super::publisher::restricted_group_ids(
+                &mut *self.conn,
+                category_id(channel.chatable_id),
+            )
+            .await?;
             let groups: Vec<String> = groups.iter().map(|g| g.to_string()).collect();
             sql.push_str(&format!(
                 " AND m.user_id IN (SELECT user_id FROM group_users WHERE group_id IN ({}))",

@@ -827,6 +827,7 @@ impl<'a> Service<'a> {
                 TranscriptOpts {
                     no_link: true,
                     include_reactions: true,
+                    nested_transcripts: false,
                 },
             )
             .await?;
