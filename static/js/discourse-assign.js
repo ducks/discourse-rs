@@ -229,19 +229,26 @@
     var input = modal.querySelector("#assignee");
     var list = modal.querySelector("#assign-suggestions");
     var groups = {};
-    var remember = function (body) {
-      (body.groups || []).forEach(function (g) {
-        groups[g.name] = true;
+    // Only the last query fills the list, whichever answers last.
+    var querySeq = 0;
+    var suggest = function (term) {
+      var seq = ++querySeq;
+      query(targetType, targetId, term).then(function (body) {
+        (body.groups || []).forEach(function (g) {
+          groups[g.name] = true;
+        });
+        if (seq === querySeq) {
+          fill(list, body.suggestions || body.users, body.groups);
+        }
       });
-      fill(list, body.suggestions || body.users, body.groups);
     };
-    query(targetType, targetId).then(remember);
+    suggest();
     var timer = null;
     input.addEventListener("input", function () {
       clearTimeout(timer);
       var term = input.value.trim();
       timer = setTimeout(function () {
-        query(targetType, targetId, term).then(remember);
+        suggest(term);
       }, 250);
     });
     modal.querySelectorAll(".modal-close").forEach(function (b) {
