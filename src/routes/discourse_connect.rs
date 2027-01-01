@@ -443,6 +443,7 @@ pub async fn sso_login(
         };
     #[derive(sqlx::FromRow)]
     struct U {
+        username: String,
         admin: bool,
         moderator: bool,
         active: bool,
@@ -450,7 +451,7 @@ pub async fn sso_login(
         suspended: bool,
     }
     let user: U = sqlx::query_as(
-        "SELECT admin, moderator, active, approved, \
+        "SELECT username, admin, moderator, active, approved, \
                 (suspended_till IS NOT NULL AND suspended_till > now()) AS suspended \
          FROM users WHERE id = $1",
     )
@@ -465,6 +466,19 @@ pub async fn sso_login(
             "suspended users at a DiscourseConnect login (staff reason sanitizing)",
         )
         .into());
+    }
+    if let Some(error) = crate::accounts::login_address_error(
+        &state,
+        &settings,
+        &mut tx,
+        user_id,
+        &user.username,
+        &ip,
+    )
+    .await?
+    {
+        tx.commit().await?;
+        return sso_error(&state, &settings, &uri, 403, &error).await;
     }
     let base_path = state.config.globals.relative_url_root().to_string();
     let mut cookies: Vec<String> = Vec::new();

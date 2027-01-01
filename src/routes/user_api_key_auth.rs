@@ -1264,19 +1264,7 @@ async fn login_error_check(
         let message = crate::auth::managed::suspended_message(conn, &state.i18n, user.id).await?;
         return Ok(Some(message.unwrap_or_default()));
     }
-    let key = if crate::accounts::ip_blocked(conn, ip).await? {
-        "login.not_allowed_from_ip_address"
-    } else if crate::accounts::block_admin_login(conn, settings, user.admin, ip).await? {
-        "login.admin_not_allowed_from_ip_address"
-    } else {
-        return Ok(None);
-    };
-    Ok(Some(
-        state
-            .i18n
-            .t_with(key, &[("username", &user.username)])
-            .unwrap_or_default(),
-    ))
+    crate::accounts::login_address_error(state, settings, conn, user.id, &user.username, ip).await
 }
 
 /// `log_on_user(user)`: a new auth token and its cookie, the user
@@ -1318,7 +1306,9 @@ async fn log_on_user(
         &state.i18n,
         &state.config.globals,
         &state.site_setting_defs,
+        settings,
         user.id,
+        &ip,
     )
     .await?;
     crate::session::token::enforce_session_count_limit(

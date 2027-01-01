@@ -1,0 +1,47 @@
+{
+  "user": null,
+  "settings": {
+    "discourse_connect_url": "https://idp.example.com/sso?client=parity",
+    "discourse_connect_secret": "parity-connect-secret",
+    "enable_discourse_connect": true,
+    "auth_overrides_name": true,
+    "use_admin_ip_allowlist": true
+  },
+  "keep_headers": [
+    "Location"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/session/sso"
+    },
+    {
+      "method": "GET",
+      "path": "/session/sso_login",
+      "discourse_connect": {
+        "secret": "parity-connect-secret",
+        "fields": {
+          "nonce": "{{responses.0.headers.Location|sso_nonce}}",
+          "external_id": "ext-user1",
+          "email": "user1@example.com",
+          "username": "user1",
+          "name": "User One From Connect"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/session/current.json"
+    }
+  ],
+  "ignore": [
+    "/responses/0/headers/Location",
+    "/changes/single_sign_on_records/inserted/*/last_payload"
+  ],
+  "unordered_responses": [
+    "/responses/2/body/current_user/available_notification_types"
+  ],
+  "setup": [
+    "INSERT INTO screened_ip_addresses (id, ip_address, action_type, match_count, created_at, updated_at) VALUES (9401, '111.234.23.11/32', 3, 0, now() - interval '1 day', now() - interval '1 day')"
+  ]
+}

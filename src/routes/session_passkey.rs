@@ -128,13 +128,18 @@ pub async fn login(
     if user.suspended() {
         return Err(Unsupported("suspended users at login (staff reason sanitizing)").into());
     }
-    let blocked: bool = sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM screened_ip_addresses WHERE action_type = 1)",
+    let ip = crate::remote_ip::remote_ip(&headers, peer)?;
+    if let Some(error) = crate::accounts::login_address_error(
+        &state,
+        &settings,
+        &mut conn,
+        user.id,
+        &user.username,
+        &ip,
     )
-    .fetch_one(&mut *conn)
-    .await?;
-    if blocked {
-        return Err(Unsupported("screened IP addresses").into());
+    .await?
+    {
+        return Ok(json_response(json!({ "error": error })));
     }
     let email: Option<String> =
         sqlx::query_scalar("SELECT email FROM user_emails WHERE user_id = $1 AND \"primary\"")
