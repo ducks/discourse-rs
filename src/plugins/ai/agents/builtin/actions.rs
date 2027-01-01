@@ -25,6 +25,7 @@ use crate::topic_guardian::{PostCtx, TopicCtx};
 use crate::topic_slow_mode;
 use crate::topic_status::{self, Status, StatusOpts};
 use crate::topic_timer::{SetOptions, SetOutcome, When, set_or_create_timer, types};
+use crate::user_penalties::{self as penalties, Penalty};
 use crate::{AppError, AppState, Unsupported};
 
 /// `error_response(message)`
@@ -53,7 +54,7 @@ pub enum Ran {
     RateLimited(crate::rate_limiter::LimitExceeded),
 }
 
-/// Runs the tool called `name`.
+/// Runs the tool called `name`, approved in `reviewable_id` if it was.
 pub async fn run(
     conn: &mut PgConnection,
     ctx: &Ctx<'_>,
@@ -61,6 +62,7 @@ pub async fn run(
     acting_user_id: i32,
     name: &str,
     parameters: &Map<String, Value>,
+    reviewable_id: Option<i64>,
 ) -> Result<Ran, AppError> {
     let call = Call {
         ctx,
@@ -83,6 +85,7 @@ pub async fn run(
         "set_topic_timer" => call.set_topic_timer(conn).await?,
         "set_slow_mode" => call.set_slow_mode(conn).await?,
         "move_posts" => return call.move_posts(conn).await,
+        "suspend_user" | "silence_user" => call.penalize(conn, reviewable_id).await?,
         _ => return Ok(Ran::Forbidden),
     }))
 }
@@ -196,6 +199,7 @@ impl Tools for Acting<'_> {
                 call.bot_user_id,
                 name,
                 &call.parameters,
+                None,
             )
             .await?;
             let result = match result {
@@ -250,7 +254,73 @@ pub const PORTED: &[(&str, &str)] = &[
     ("set_topic_timer", "SetTopicTimer"),
     ("set_slow_mode", "SetSlowMode"),
     ("move_posts", "MovePosts"),
+    ("suspend_user", "SuspendUser"),
+    ("silence_user", "SilenceUser"),
 ];
+
+/// `mandatory_approval?`: asked about whatever the agent's setting.
+pub fn mandatory(name: &str) -> bool {
+    matches!(name, "suspend_user" | "silence_user")
+}
+
+/// SuspendUser's and SilenceUser's MAX_DURATION_DAYS, about a century.
+const MAX_DURATION_DAYS: i64 = 36_500;
+
+/// `Integer(parameters[:duration_days], exception: false)`
+fn duration_days(parameters: &Map<String, Value>) -> Option<i64> {
+    match parameters.get("duration_days")? {
+        Value::Number(n) => n.as_i64().or_else(|| n.as_f64().map(|f| f as i64)),
+        Value::String(s) => crate::ruby::integer(s),
+        _ => None,
+    }
+}
+
+/// `User.find_by_username(parameters[:username])`
+async fn named_user(
+    conn: &mut PgConnection,
+    parameters: &Map<String, Value>,
+) -> Result<Option<(i32, String)>, AppError> {
+    let Some(name) = parameters.get("username").and_then(scalar) else {
+        return Ok(None);
+    };
+    Ok(
+        sqlx::query_as("SELECT id, username FROM users WHERE username_lower = $1")
+            .bind(crate::avatar::normalize_username(&name))
+            .fetch_optional(conn)
+            .await?,
+    )
+}
+
+/// `validation_error`: checked before anyone is asked to approve the call,
+/// and again when it is run. Whether the approver may is for the run.
+pub async fn validation_error(
+    conn: &mut PgConnection,
+    i18n: &crate::i18n::I18n,
+    name: &str,
+    parameters: &Map<String, Value>,
+) -> Result<Option<Value>, AppError> {
+    if !mandatory(name) {
+        return Ok(None);
+    }
+    let fail = |key: &str, args: &[(&str, &str)]| {
+        let key = format!("discourse_ai.ai_bot.{name}.errors.{key}");
+        Ok(Some(error(&t(i18n, &key, args))))
+    };
+    if named_user(conn, parameters).await?.is_none() {
+        return fail("not_found", &[]);
+    }
+    let reason = parameters.get("reason").and_then(scalar);
+    if reason.is_none_or(|r| crate::ruby::is_blank(&r)) {
+        return fail("no_reason", &[]);
+    }
+    if !duration_days(parameters).is_some_and(|days| (1..=MAX_DURATION_DAYS).contains(&days)) {
+        return fail(
+            "invalid_duration",
+            &[("max", &MAX_DURATION_DAYS.to_string())],
+        );
+    }
+    Ok(None)
+}
 
 /// One call: who it is for (`guardian`), and the bot it is done by.
 struct Call<'a> {
@@ -667,6 +737,55 @@ impl Call<'_> {
         )
     }
 
+    /// Tools::SuspendUser and Tools::SilenceUser, done by whoever
+    /// approved it.
+    async fn penalize(
+        &self,
+        conn: &mut PgConnection,
+        reviewable_id: Option<i64>,
+    ) -> Result<Value, AppError> {
+        let invalid = validation_error(conn, self.ctx.i18n, self.name, self.parameters).await?;
+        if let Some(invalid) = invalid {
+            return Ok(invalid);
+        }
+        let (Some((user_id, username)), Some(days)) = (
+            named_user(conn, self.parameters).await?,
+            duration_days(self.parameters),
+        ) else {
+            return Ok(self.fail("not_found"));
+        };
+        if !penalties::can_penalize(conn, self.guardian, user_id).await? {
+            return Ok(self.fail("not_allowed"));
+        }
+        let until = crate::clock::now() + chrono::Duration::days(days);
+        let until = until.to_rfc3339();
+        let penalty = Penalty {
+            reason: self.reason("reason"),
+            message: self.parameters.get("message").and_then(Value::as_str),
+            until: Some(&until),
+            reviewable_id,
+            ..Penalty::default()
+        };
+        let (db, ctx, guardian) = (Db::Conn(conn), self.ctx, self.guardian);
+        let done = if self.name == "suspend_user" {
+            Box::pin(penalties::suspend(db, ctx, guardian, user_id, &penalty)).await?
+        } else {
+            Box::pin(penalties::silence(db, ctx, guardian, user_id, &penalty)).await?
+        };
+        use penalties::Outcome;
+        Ok(match done {
+            Outcome::Done(_) => {
+                let key = format!("discourse_ai.ai_bot.{}.success", self.name);
+                let message = t(self.ctx.i18n, &key, &[("username", &username)]);
+                json!({ "status": "success", "message": message })
+            }
+            // Only the reason can be at fault, so there is one to say.
+            Outcome::Invalid(errors) => error(&errors.join(" and ")),
+            Outcome::Conflict(already) => error(&already),
+            Outcome::NotFound | Outcome::Forbidden => self.fail("failed"),
+        })
+    }
+
     /// Tools::MovePosts: the bot's move, with the permission of whoever
     /// allowed it. Where a move raises InvalidParameters, for posts or a
     /// kind of topic that can't be moved so, it is said to have failed.
@@ -910,6 +1029,7 @@ fn described(name: &str) -> &'static [&'static str] {
         "delete_topic" => &["topic_id", "deleted"],
         "set_slow_mode" => &["topic_id", "slow_mode_seconds"],
         "move_posts" => &["topic_id", "post_ids"],
+        "suspend_user" | "silence_user" => &["username", "duration_days"],
         "set_topic_timer" => &["topic_id", "timer_type", "duration_hours"],
         _ => &[],
     }

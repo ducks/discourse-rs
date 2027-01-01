@@ -211,6 +211,16 @@ fn can_silence(guardian: &Guardian, user: &Target) -> bool {
     guardian.is_staff() && !(user.admin || user.moderator)
 }
 
+/// `can_suspend?(user)` and `can_silence_user?(user)`, which ask the same.
+pub async fn can_penalize(
+    conn: &mut PgConnection,
+    guardian: &Guardian,
+    user_id: i32,
+) -> Result<bool, sqlx::Error> {
+    let user = target(conn, user_id).await?;
+    Ok(user.is_some_and(|user| can_suspend(guardian, &user)))
+}
+
 /// `StaffMessageFormat#format`: the reason, then the message.
 fn staff_message(reason: &str, message: Option<&str>) -> String {
     let mut out = reason.to_string();
