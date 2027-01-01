@@ -257,17 +257,34 @@ fn iframe_matches(pattern: &str, url: &str) -> bool {
     matches(&pattern, &url)
 }
 
-/// The iframe `src` check: no dot segment, and one allowed prefix that
-/// matches the value both as written and decoded.
+/// A `src` a browser reads differently than it is written: it strips tabs
+/// and newlines and decodes character references, of which only `&amp;` is
+/// left alone. `/[\t\n\r]|&(?:#|(?!amp;)\w+;)/`
+fn rewritten_by_browsers(value: &str) -> bool {
+    value.contains(['\t', '\n', '\r'])
+        || value.split('&').skip(1).any(|rest| {
+            rest.starts_with('#')
+                || rest.split_once(';').is_some_and(|(name, _)| {
+                    !name.is_empty() && name != "amp" && name.chars().all(is_word)
+                })
+        })
+}
+
+/// The iframe `src` check: the URL the browser loads is the one written, no
+/// dot segment, and one allowed prefix that matches the value both as
+/// written and decoded.
 fn iframe_allowed(value: &str, iframes: &[String]) -> bool {
+    if rewritten_by_browsers(value) {
+        return false;
+    }
     let Some(decoded) = decode_uri_component(value) else {
         return false;
     };
-    // `/\/\.+(?:[\/\\?#]|$)/`
+    // `/[\/\\]\.+(?:[\/\\?#]|$)/`
     let chars: Vec<char> = decoded.chars().collect();
     let mut dot_segment = false;
     for (i, c) in chars.iter().enumerate() {
-        if *c != '/' {
+        if !matches!(c, '/' | '\\') {
             continue;
         }
         let dots = chars[i + 1..].iter().take_while(|c| **c == '.').count();
@@ -921,6 +938,35 @@ mod tests {
         assert_eq!(clean("I <3 you <_<"), "I &lt;3 you &lt;_&lt;");
         assert_eq!(clean("a & b &amp; c &#35; d"), "a &amp; b &amp; c &#35; d");
         assert_eq!(clean("<br />"), "<br>");
+    }
+
+    /// pretty_text_spec "skips allowlist iframes with a src the browser
+    /// decodes or strips"
+    #[test]
+    fn iframes_load_the_url_that_was_checked() {
+        let mut list = AllowList::new();
+        list.iframes = vec![
+            "https://*.example.com/".to_string(),
+            "https://bob.com/abc/def".to_string(),
+        ];
+        let frame = |src: &str| format!("<iframe src=\"{src}\"></iframe>");
+        for src in [
+            "https://a.example.com/x",
+            "https://bob.com/abc/def?a=1&amp;b=2",
+            "https://bob.com/abc/def?a=1&b=2",
+        ] {
+            assert!(sanitize(&frame(src), &list).contains("src="), "{src}");
+        }
+        for src in [
+            "https://evil.com&sol;x.example.com/",
+            "https://bob.com/abc/def/&#46;&#46;&#47;ghi",
+            "https://bob.com/abc/def/.&#46#;",
+            "https://bob.com/abc/def?a=1&#038;b=2",
+            "https://bob.com/abc/def/.\t./ghi",
+            "https://bob.com/abc/def\\..\\ghi",
+        ] {
+            assert_eq!(sanitize(&frame(src), &list), "", "{src}");
+        }
     }
 
     #[test]
