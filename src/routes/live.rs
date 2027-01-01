@@ -1235,6 +1235,7 @@ async fn render_post(
             &mut *view.conn,
             settings,
             guardian,
+            state.config.globals.relative_url_root(),
             &[post_id],
         )
         .await?;

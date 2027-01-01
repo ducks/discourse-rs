@@ -181,6 +181,7 @@ pub struct Flagging {
     /// `PostActionType.flag_types`' names.
     flag_types: Vec<String>,
     enable_names: bool,
+    base_path: String,
 }
 
 impl Flagging {
@@ -188,6 +189,7 @@ impl Flagging {
         conn: &mut PgConnection,
         settings: &SiteSettings,
         guardian: &Guardian,
+        base_path: &str,
     ) -> Result<Self, PluginError> {
         let types = crate::post_actions::ActionTypes::load(conn).await?;
         Ok(Flagging {
@@ -201,6 +203,7 @@ impl Flagging {
                 .map(|(name, _)| name)
                 .collect(),
             enable_names: settings.get("enable_names")?.truthy(),
+            base_path: base_path.to_string(),
         })
     }
 
@@ -243,6 +246,13 @@ impl Flagging {
         };
         out.insert("available_flags".into(), json!(flags));
         out.insert("reviewable_id".into(), Value::Null);
+        out.insert(
+            "url".into(),
+            json!(format!(
+                "{}/p/{}#post-voting-comment-{}",
+                self.base_path, c.post_id, c.id
+            )),
+        );
         Value::Object(out)
     }
 }
@@ -286,6 +296,7 @@ impl Posts {
         conn: &mut PgConnection,
         settings: &SiteSettings,
         guardian: &Guardian,
+        base_path: &str,
         post_ids: &[i32],
     ) -> Result<Self, PluginError> {
         let mut out = Posts {
@@ -295,7 +306,7 @@ impl Posts {
         if post_ids.is_empty() {
             return Ok(out);
         }
-        out.flagging = Some(Flagging::load(conn, settings, guardian).await?);
+        out.flagging = Some(Flagging::load(conn, settings, guardian, base_path).await?);
         // Each post's first comments by id.
         let sql = format!(
             "{COMMENT_SELECT} WHERE c.id IN (SELECT id FROM (SELECT id, ROW_NUMBER() OVER \
