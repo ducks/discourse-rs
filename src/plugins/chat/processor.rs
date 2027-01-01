@@ -216,6 +216,7 @@ pub async fn run(
                 author_id: Some(message.user_id),
                 category_id: None,
                 topic_id: None,
+                media_limit: None,
             },
         )
         .await?
