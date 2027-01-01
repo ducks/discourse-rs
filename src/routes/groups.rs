@@ -702,10 +702,12 @@ pub(crate) async fn show_json(
         }
         let tags_shown = settings.get("tagging_enabled")?.truthy() && guardian.is_admin() || owner;
         if tags_shown {
-            let tags: Vec<(i32, i32, String, Option<String>)> = sqlx::query_as(
-                "SELECT d.notification_level, t.id, t.name, t.slug FROM group_tag_notification_defaults d \
-                 JOIN tags t ON t.id = d.tag_id WHERE d.group_id = $1 ORDER BY d.id",
-            )
+            let visible = crate::tags::visible_tags_where(guardian, settings)?;
+            let tags: Vec<(i32, i32, String, Option<String>)> = sqlx::query_as(&format!(
+                "SELECT d.notification_level, tags.id, tags.name, tags.slug \
+                 FROM group_tag_notification_defaults d JOIN tags ON tags.id = d.tag_id \
+                 WHERE d.group_id = $1 AND {visible} ORDER BY d.id"
+            ))
             .bind(group.id)
             .fetch_all(&mut *conn)
             .await?;

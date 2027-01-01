@@ -671,7 +671,7 @@ pub async fn update(
                             .collect()
                     })
                     .unwrap_or_default();
-                tag_user_batch_set(&mut *conn, user.id, level, &names).await?;
+                tag_user_batch_set(&mut *conn, s, actor, user.id, level, &names).await?;
             }
         }
     }
@@ -1043,9 +1043,12 @@ pub(crate) async fn after_save(
 }
 
 /// `TagUser.batch_set(user, level, tag_names)`: the names' tags (a
-/// synonym as its target) at the level, the level's others dropped.
+/// synonym as its target) at the level, the level's others dropped; only
+/// tags the user and the actor see (addf3c4b641).
 async fn tag_user_batch_set(
     conn: &mut PgConnection,
+    s: &SiteSettings,
+    actor: &Guardian,
     user_id: i32,
     level: i32,
     names: &[String],
@@ -1057,12 +1060,18 @@ async fn tag_user_batch_set(
     .bind(level)
     .fetch_all(&mut *conn)
     .await?;
+    let owner = crate::session::current::SessionUser::load(&mut *conn, user_id)
+        .await?
+        .ok_or(Unsupported("a user that vanished"))?;
+    let owner = Guardian::for_user(&mut *conn, &owner).await?;
+    let visible = crate::tags::tag_user_visible_where(&owner, actor, s)?;
     let lower: Vec<String> = names.iter().map(|n| n.to_lowercase()).collect();
-    let found: Vec<(i32, Option<i32>)> =
-        sqlx::query_as("SELECT id, target_tag_id FROM tags WHERE lower(name) = ANY($1)")
-            .bind(&lower)
-            .fetch_all(&mut *conn)
-            .await?;
+    let found: Vec<(i32, Option<i32>)> = sqlx::query_as(&format!(
+        "SELECT id, target_tag_id FROM tags WHERE lower(name) = ANY($1) AND {visible}"
+    ))
+    .bind(&lower)
+    .fetch_all(&mut *conn)
+    .await?;
     let mut tag_ids: Vec<i32> = Vec::new();
     for (id, target) in found {
         let id = target.unwrap_or(id);
@@ -1084,11 +1093,13 @@ async fn tag_user_batch_set(
         .rows_affected()
             > 0;
     }
-    let remove: Vec<i32> = old_ids
-        .iter()
-        .filter(|id| !tag_ids.contains(id))
-        .copied()
-        .collect();
+    let remove: Vec<i32> = sqlx::query_scalar(&format!(
+        "SELECT id FROM tags WHERE id = ANY($1) AND NOT (id = ANY($2)) AND {visible}"
+    ))
+    .bind(&old_ids)
+    .bind(&tag_ids)
+    .fetch_all(&mut *conn)
+    .await?;
     if !remove.is_empty() {
         sqlx::query(
             "DELETE FROM tag_users WHERE user_id = $1 AND notification_level = $2 AND tag_id = ANY($3)",

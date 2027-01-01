@@ -1,0 +1,793 @@
+{
+  "name": "update_tags_unseen",
+  "user": "user3",
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/t/35.json",
+      "params": {
+        "title": "Parity fixture: retitled without conflict",
+        "original_tags": [
+          {
+            "id": 9605,
+            "name": "plain"
+          }
+        ],
+        "tags": [
+          {
+            "id": 9605,
+            "name": "plain"
+          },
+          {
+            "id": 1,
+            "name": "howto"
+          }
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/t/35.json",
+      "params": {
+        "tags": [
+          "vault-alias"
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/t/35.json",
+      "params": {
+        "tags": [
+          "howto",
+          "open-alias"
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/t/35.json",
+      "params": {
+        "tags": [
+          ""
+        ]
+      }
+    }
+  ],
+  "started_at": "2027-01-01T12:26:07.30551",
+  "transaction_started_at": "2027-01-01T12:26:06.408908",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "basic_topic": {
+          "fancy_title": "Parity fixture: retitled without conflict",
+          "id": 35,
+          "title": "Parity fixture: retitled without conflict",
+          "slug": "parity-fixture-retitled-without-conflict",
+          "posts_count": 5
+        },
+        "tags": [
+          {
+            "id": 1,
+            "name": "howto",
+            "slug": "howto"
+          },
+          {
+            "id": 9605,
+            "name": "plain",
+            "slug": "plain"
+          }
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "The tag you selected cannot be used"
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "basic_topic": {
+          "fancy_title": "Parity fixture: retitled without conflict",
+          "id": 35,
+          "title": "Parity fixture: retitled without conflict",
+          "slug": "parity-fixture-retitled-without-conflict",
+          "posts_count": 5
+        },
+        "tags": [
+          {
+            "id": 1,
+            "name": "howto",
+            "slug": "howto"
+          },
+          {
+            "id": 9605,
+            "name": "plain",
+            "slug": "plain"
+          }
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "basic_topic": {
+          "fancy_title": "Parity fixture: retitled without conflict",
+          "id": 35,
+          "title": "Parity fixture: retitled without conflict",
+          "slug": "parity-fixture-retitled-without-conflict",
+          "posts_count": 5
+        },
+        "tags": []
+      }
+    }
+  ],
+  "changes": {
+    "draft_sequences": {
+      "inserted": [
+        {
+          "id": 1,
+          "user_id": 5,
+          "sequence": 2,
+          "draft_key": "topic_35"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_revisions": {
+      "inserted": [
+        {
+          "id": 1,
+          "hidden": false,
+          "number": 2,
+          "post_id": 35,
+          "user_id": 5,
+          "unlisted": false,
+          "created_at": "2027-01-01T12:26:08.441982",
+          "updated_at": "2027-01-01T12:26:08.441982",
+          "modifications": "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\ntitle:\n- 'Parity fixture: replies and posters'\n- 'Parity fixture: retitled without conflict'\ntags:\n- - hush\n  - plain\n  - vault\n- - howto\n  - hush\n  - plain\n  - vault\n"
+        },
+        {
+          "id": 2,
+          "hidden": false,
+          "number": 3,
+          "post_id": 35,
+          "user_id": 5,
+          "unlisted": false,
+          "created_at": "2027-01-01T12:26:08.651822",
+          "updated_at": "2027-01-01T12:26:08.651822",
+          "modifications": "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\ntags:\n- - howto\n  - hush\n  - plain\n  - vault\n- - hush\n  - vault\n"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "post_search_data": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 52,
+            "version": 5,
+            "raw_data": "Reply from user0 mentioning @user1 so a mention notification exists.",
+            "search_data": "'exist':17 'fixtur':2A 'general':6B 'guid':7C 'mention':11,15 'notif':16 'pariti':1A 'poster':5A 'repli':3A,8 'user0':10 'user1':12",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 52,
+            "version": 0,
+            "raw_data": "Reply from user0 mentioning @user1 so a mention notification exists.",
+            "search_data": "'exist':17 'fixtur':2A 'general':6B 'guid':7C 'mention':11,15 'notif':16 'pariti':1A 'poster':5A 'repli':3A,8 'user0':10 'user1':12",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 36,
+            "version": 5,
+            "raw_data": "Reply one from user1, also long enough to pass the minimum length check.",
+            "search_data": "'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'one':9 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'user1':11",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 36,
+            "version": 0,
+            "raw_data": "Reply one from user1, also long enough to pass the minimum length check.",
+            "search_data": "'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'one':9 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'user1':11",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 37,
+            "version": 5,
+            "raw_data": "Reply two from user2, also long enough to pass the minimum length check.",
+            "search_data": "'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'two':9 'user2':11",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 37,
+            "version": 0,
+            "raw_data": "Reply two from user2, also long enough to pass the minimum length check.",
+            "search_data": "'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'two':9 'user2':11",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 38,
+            "version": 5,
+            "raw_data": "Reply three from admin, also long enough to pass the minimum length check.",
+            "search_data": "'admin':11 'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'three':9",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 38,
+            "version": 0,
+            "raw_data": "Reply three from admin, also long enough to pass the minimum length check.",
+            "search_data": "'admin':11 'also':12 'check':20 'enough':14 'fixtur':2A 'general':6B 'guid':7C 'length':19 'long':13 'minimum':18 'pariti':1A 'pass':16 'poster':5A 'repli':3A,8 'three':9",
+            "private_message": false
+          }
+        },
+        {
+          "before": {
+            "locale": "en",
+            "post_id": 35,
+            "version": 5,
+            "raw_data": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "search_data": "'bodi':23 'enough':17 'excerpt':26 'first':8 'fixtur':2A 'general':6B 'guid':7C 'long':16 'pariti':1A 'post':9,22 'poster':5A 'real':21 'repli':3A 'replier':15 'sever':14 'topic':12",
+            "private_message": false
+          },
+          "after": {
+            "locale": "en",
+            "post_id": 35,
+            "version": 0,
+            "raw_data": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "search_data": "'alia':11C 'bodi':27 'conflict':5A 'enough':21 'excerpt':30 'first':12 'fixtur':2A 'general':6B 'howto':7C 'long':20 'open':10C 'open-alia':9C 'pariti':1A 'plain':8C 'post':13,26 'real':25 'replier':19 'retitl':3A 'sever':18 'topic':16 'without':4A",
+            "private_message": false
+          }
+        }
+      ]
+    },
+    "posts": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 35,
+            "raw": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "wiki": false,
+            "reads": 1,
+            "score": null,
+            "cooked": "<p>First post of a topic with several repliers, long enough to be a real post body for the excerpt.</p>",
+            "hidden": false,
+            "locale": null,
+            "user_id": 2,
+            "version": 1,
+            "baked_at": "2026-12-23T17:19:55.584644",
+            "topic_id": 35,
+            "hidden_at": null,
+            "post_type": 1,
+            "raw_email": null,
+            "via_email": false,
+            "created_at": "2026-12-23T17:19:55.584705",
+            "deleted_at": null,
+            "like_count": 0,
+            "like_score": 0,
+            "self_edits": 0,
+            "sort_order": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:19:55.584705",
+            "word_count": 19,
+            "action_code": null,
+            "cook_method": 1,
+            "edit_reason": null,
+            "post_number": 1,
+            "quote_count": 0,
+            "reply_count": 0,
+            "locked_by_id": null,
+            "percent_rank": 1,
+            "reply_quoted": false,
+            "user_deleted": false,
+            "baked_version": 2,
+            "deleted_by_id": null,
+            "illegal_count": 0,
+            "qa_vote_count": 0,
+            "bookmark_count": 0,
+            "last_editor_id": 2,
+            "public_version": 1,
+            "image_upload_id": null,
+            "last_version_at": "2026-12-23T17:19:55.598818",
+            "off_topic_count": 0,
+            "hidden_reason_id": null,
+            "reply_to_user_id": null,
+            "notify_user_count": 0,
+            "inappropriate_count": 0,
+            "incoming_link_count": 0,
+            "outbound_message_id": null,
+            "reply_to_post_number": null,
+            "notify_moderators_count": 0
+          },
+          "after": {
+            "id": 35,
+            "raw": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "wiki": false,
+            "reads": 1,
+            "score": null,
+            "cooked": "<p>First post of a topic with several repliers, long enough to be a real post body for the excerpt.</p>",
+            "hidden": false,
+            "locale": null,
+            "user_id": 2,
+            "version": 3,
+            "baked_at": "2026-12-23T17:19:55.584644",
+            "topic_id": 35,
+            "hidden_at": null,
+            "post_type": 1,
+            "raw_email": null,
+            "via_email": false,
+            "created_at": "2026-12-23T17:19:55.584705",
+            "deleted_at": null,
+            "like_count": 0,
+            "like_score": 0,
+            "self_edits": 0,
+            "sort_order": 1,
+            "spam_count": 0,
+            "updated_at": "2027-01-01T12:26:08.611418",
+            "word_count": 19,
+            "action_code": null,
+            "cook_method": 1,
+            "edit_reason": null,
+            "post_number": 1,
+            "quote_count": 0,
+            "reply_count": 0,
+            "locked_by_id": null,
+            "percent_rank": 1,
+            "reply_quoted": false,
+            "user_deleted": false,
+            "baked_version": 2,
+            "deleted_by_id": null,
+            "illegal_count": 0,
+            "qa_vote_count": 0,
+            "bookmark_count": 0,
+            "last_editor_id": 5,
+            "public_version": 3,
+            "image_upload_id": null,
+            "last_version_at": "2027-01-01T12:26:08.604508",
+            "off_topic_count": 0,
+            "hidden_reason_id": null,
+            "reply_to_user_id": null,
+            "notify_user_count": 0,
+            "inappropriate_count": 0,
+            "incoming_link_count": 0,
+            "outbound_message_id": null,
+            "reply_to_post_number": null,
+            "notify_moderators_count": 0
+          }
+        }
+      ]
+    },
+    "tags": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9605,
+            "name": "plain",
+            "slug": "plain",
+            "locale": null,
+            "created_at": "2027-01-01T12:26:06.408908",
+            "updated_at": "2027-01-01T12:26:06.408908",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": 0,
+            "description_cooked": null,
+            "public_topic_count": 0,
+            "description_cooked_version": null
+          },
+          "after": {
+            "id": 9605,
+            "name": "plain",
+            "slug": "plain",
+            "locale": null,
+            "created_at": "2027-01-01T12:26:06.408908",
+            "updated_at": "2027-01-01T12:26:06.408908",
+            "description": null,
+            "target_tag_id": null,
+            "pm_topic_count": 0,
+            "staff_topic_count": -1,
+            "description_cooked": null,
+            "public_topic_count": -1,
+            "description_cooked_version": null
+          }
+        }
+      ]
+    },
+    "topic_search_data": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "locale": "en",
+            "version": 4,
+            "raw_data": "Parity fixture: replies and posters First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "topic_id": 35,
+            "search_data": "'bodi':21B 'enough':15B 'excerpt':24B 'first':6B 'fixtur':2A 'long':14B 'pariti':1A 'post':7B,20B 'poster':5A 'real':19B 'repli':3A 'replier':13B 'sever':12B 'topic':10B"
+          },
+          "after": {
+            "locale": "en",
+            "version": 4,
+            "raw_data": "Parity fixture: retitled without conflict First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "topic_id": 35,
+            "search_data": "'bodi':21B 'conflict':5A 'enough':15B 'excerpt':24B 'first':6B 'fixtur':2A 'long':14B 'pariti':1A 'post':7B,20B 'real':19B 'replier':13B 'retitl':3A 'sever':12B 'topic':10B 'without':4A"
+          }
+        }
+      ]
+    },
+    "topic_tags": {
+      "inserted": [],
+      "deleted": [
+        {
+          "id": 5,
+          "tag_id": 9605,
+          "topic_id": 35,
+          "created_at": "2026-10-01T10:00:00",
+          "updated_at": "2026-10-01T10:00:00"
+        }
+      ],
+      "updated": []
+    },
+    "topics": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 35,
+            "slug": "parity-fixture-replies-and-posters",
+            "score": null,
+            "title": "Parity fixture: replies and posters",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": null,
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2026-12-23T17:20:16.122007",
+            "word_count": 68,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": "Parity fixture: replies and posters",
+            "has_summary": false,
+            "posts_count": 5,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          },
+          "after": {
+            "id": 35,
+            "slug": "parity-fixture-retitled-without-conflict",
+            "score": null,
+            "title": "Parity fixture: retitled without conflict",
+            "views": 0,
+            "closed": false,
+            "locale": null,
+            "excerpt": "First post of a topic with several repliers, long enough to be a real post body for the excerpt.",
+            "subtype": null,
+            "user_id": 2,
+            "visible": true,
+            "archived": false,
+            "archetype": "regular",
+            "bumped_at": "2026-12-23T17:20:16.050915",
+            "pinned_at": null,
+            "created_at": "2026-12-23T17:19:55.537949",
+            "deleted_at": null,
+            "like_count": 1,
+            "spam_count": 0,
+            "updated_at": "2027-01-01T12:26:08.641552",
+            "word_count": 68,
+            "category_id": 4,
+            "external_id": null,
+            "fancy_title": "Parity fixture: retitled without conflict",
+            "has_summary": false,
+            "posts_count": 5,
+            "reply_count": 0,
+            "percent_rank": 1,
+            "pinned_until": null,
+            "deleted_by_id": null,
+            "featured_link": null,
+            "bannered_until": null,
+            "last_posted_at": "2026-12-23T17:20:16.050915",
+            "image_upload_id": null,
+            "pinned_globally": false,
+            "reviewable_score": 0,
+            "featured_user1_id": 3,
+            "featured_user2_id": null,
+            "featured_user3_id": 1,
+            "featured_user4_id": 4,
+            "last_post_user_id": 2,
+            "participant_count": 4,
+            "slow_mode_seconds": 0,
+            "og_image_upload_id": null,
+            "highest_post_number": 5,
+            "incoming_link_count": 0,
+            "visibility_reason_id": null,
+            "moderator_posts_count": 0,
+            "notify_moderators_count": 0,
+            "highest_staff_post_number": 5
+          }
+        }
+      ]
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 5,
+            "client_ip": "127.0.0.1",
+            "auth_token": "xS1xEJ4MtXi4Tid6fzlqyVwh+OY=",
+            "created_at": "2027-01-01T12:26:06.719022",
+            "rotated_at": "2027-01-01T12:26:06.71841",
+            "updated_at": "2027-01-01T12:26:06.719022",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "xS1xEJ4MtXi4Tid6fzlqyVwh+OY=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-01T12:26:07.321488",
+            "user_id": 5,
+            "client_ip": "127.0.0.1",
+            "auth_token": "xS1xEJ4MtXi4Tid6fzlqyVwh+OY=",
+            "created_at": "2027-01-01T12:26:06.719022",
+            "rotated_at": "2027-01-01T12:26:06.71841",
+            "updated_at": "2027-01-01T12:26:06.719022",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "xS1xEJ4MtXi4Tid6fzlqyVwh+OY=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_stats": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "user_id": 5,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:08:01.056554",
+            "time_read": 0,
+            "post_count": 0,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 0,
+            "bounce_score": 0,
+            "days_visited": 0,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:08:00.933794",
+            "flags_disagreed": 0,
+            "post_edits_count": null,
+            "posts_read_count": 0,
+            "first_unread_pm_at": "2026-11-03T05:08:00.933794",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": null,
+            "reset_bounce_score_after": null
+          },
+          "after": {
+            "user_id": 5,
+            "read_faq": null,
+            "new_since": "2026-11-03T05:08:01.056554",
+            "time_read": 0,
+            "post_count": 0,
+            "draft_count": 0,
+            "likes_given": 0,
+            "topic_count": 0,
+            "bounce_score": 0,
+            "days_visited": 0,
+            "flags_agreed": 0,
+            "flags_ignored": 0,
+            "likes_received": 0,
+            "topics_entered": 0,
+            "first_unread_at": "2026-11-03T05:08:00.933794",
+            "flags_disagreed": 0,
+            "post_edits_count": 2,
+            "posts_read_count": 0,
+            "first_unread_pm_at": "2026-11-03T05:08:00.933794",
+            "digest_attempted_at": null,
+            "pending_posts_count": 0,
+            "distinct_badge_count": 4,
+            "first_post_created_at": null,
+            "reset_bounce_score_after": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    [
+      "notify_tag_change",
+      {
+        "post_id": 35,
+        "notified_user_ids": [
+          2,
+          5
+        ],
+        "diff_tags": [
+          "howto"
+        ]
+      }
+    ],
+    [
+      "notify_post_revision",
+      {
+        "user_ids": [
+          2
+        ],
+        "post_revision_id": 1
+      }
+    ],
+    [
+      "process_post",
+      {
+        "bypass_bump": false,
+        "cooking_options": null,
+        "rendering_user_id": null,
+        "new_post": false,
+        "post_id": 35,
+        "skip_pull_hotlinked_images": false,
+        "invalidate_oneboxes": true
+      }
+    ],
+    [
+      "bot_input",
+      {
+        "user_id": 2,
+        "post_id": 35,
+        "input": "edit"
+      }
+    ],
+    [
+      "post_alert",
+      {
+        "post_id": 35,
+        "added_mentions": [],
+        "editor_id": 5
+      }
+    ],
+    [
+      "notify_tag_change",
+      {
+        "post_id": 35,
+        "notified_user_ids": [
+          2,
+          5
+        ],
+        "diff_tags": [
+          "howto",
+          "plain"
+        ]
+      }
+    ],
+    [
+      "notify_post_revision",
+      {
+        "user_ids": [
+          2
+        ],
+        "post_revision_id": 2
+      }
+    ],
+    [
+      "process_post",
+      {
+        "bypass_bump": false,
+        "cooking_options": null,
+        "rendering_user_id": null,
+        "new_post": false,
+        "post_id": 35,
+        "skip_pull_hotlinked_images": false,
+        "invalidate_oneboxes": true
+      }
+    ],
+    [
+      "bot_input",
+      {
+        "user_id": 2,
+        "post_id": 35,
+        "input": "edit"
+      }
+    ],
+    [
+      "post_alert",
+      {
+        "post_id": 35,
+        "added_mentions": [],
+        "editor_id": 5
+      }
+    ]
+  ],
+  "next_ids": {
+    "draft_sequences": 1,
+    "post_revisions": 1
+  },
+  "settings": {},
+  "setup": [
+    "INSERT INTO tags (id, name, slug, target_tag_id, created_at, updated_at) VALUES (9601, 'hush', 'hush', NULL, now(), now()), (9602, 'hush-alias', 'hush-alias', 9601, now(), now()), (9603, 'vault', 'vault', NULL, now(), now()), (9604, 'vault-alias', 'vault-alias', 9603, now(), now()), (9605, 'plain', 'plain', NULL, now(), now()), (9606, 'plain-alias', 'plain-alias', 9605, now(), now()), (9607, 'open-alias', 'open-alias', 9605, now(), now())",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at, one_per_topic) VALUES (9601, 'Staff only', now(), now(), false)",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9601, 9601, now(), now()), (9606, 9601, now(), now())",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9601, 3, 1, now(), now())",
+    "INSERT INTO category_tags (category_id, tag_id, created_at, updated_at) VALUES (3, 9603, now(), now())",
+    "DELETE FROM topic_tags WHERE topic_id = 35",
+    "INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) VALUES (35, 9605, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (35, 9603, '2026-10-01 10:00:01', '2026-10-01 10:00:01'), (35, 9601, '2026-10-01 10:00:02', '2026-10-01 10:00:02')"
+  ],
+  "recorded_from": {
+    "case": "070c0e0d774e7f7f0325bd2099dff2a04275b566d5de25dd3b7172a9723c5a05",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

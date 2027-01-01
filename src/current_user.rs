@@ -504,32 +504,15 @@ pub async fn serialize(
     out.insert("watched_category_ids".into(), ids_json(&with_level(3)));
 
     // Tag notification levels, visible tags only.
-    #[derive(sqlx::FromRow)]
-    struct TagLevel {
-        id: i32,
-        name: String,
-        slug: Option<String>,
-        notification_level: i32,
-    }
-    let tag_rows: Vec<TagLevel> = sqlx::query_as(
-        "SELECT DISTINCT tags.id, tags.name, tags.slug, tag_users.notification_level FROM tag_users \
-         LEFT OUTER JOIN tag_group_memberships ON tag_users.tag_id = tag_group_memberships.tag_id \
-         LEFT OUTER JOIN tag_group_permissions ON tag_group_memberships.tag_group_id = tag_group_permissions.tag_group_id \
-         LEFT OUTER JOIN group_users ON group_users.user_id = tag_users.user_id \
-         INNER JOIN tags ON tags.id = tag_users.tag_id \
-         WHERE (tag_group_permissions.group_id IS NULL OR tag_group_permissions.group_id IN (0, group_users.group_id) \
-                OR group_users.group_id = 3) \
-         AND tag_users.user_id = $1 ORDER BY tags.id",
-    )
-    .bind(uid)
-    .fetch_all(&mut *conn)
-    .await?;
+    let full = crate::guardian::Guardian::for_user(&mut *conn, user).await?;
+    let tag_rows =
+        crate::tags::notification_levels_for(&mut *conn, &full, &full, settings, "tags.id").await?;
     let tags_at = |level: i32| -> Value {
         json!(
             tag_rows
                 .iter()
-                .filter(|t| t.notification_level == level)
-                .map(|t| json!({"id": t.id, "name": t.name, "slug": t.slug}))
+                .filter(|(.., l)| *l == level)
+                .map(|(id, name, slug, _)| json!({"id": id, "name": name, "slug": slug}))
                 .collect::<Vec<_>>()
         )
     };
@@ -966,20 +949,10 @@ pub(crate) async fn autosilence_pending(
 /// `DiscourseTagging.visible_tags(guardian)` for a logged-in user; binds
 /// `$1` = user id, `$2` = allowed category ids.
 fn visible_tags_where_for_user() -> String {
-    "(tags.id NOT IN (SELECT tgm.tag_id FROM tag_group_memberships tgm \
-        INNER JOIN tag_groups tg ON tg.id = tgm.tag_group_id \
-        INNER JOIN tag_group_permissions tgp ON tgp.tag_group_id = tg.id) \
-      OR tags.id IN (SELECT tgm.tag_id FROM tag_group_permissions tgp \
-        INNER JOIN tag_groups tg ON tg.id = tgp.tag_group_id \
-        INNER JOIN tag_group_memberships tgm ON tgm.tag_group_id = tg.id \
-        WHERE tgp.group_id IN (SELECT 0 UNION SELECT group_id FROM group_users WHERE user_id = $1))) \
-     AND (tags.id NOT IN (SELECT tag_id FROM category_tags \
-          UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
-          INNER JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id) \
-      OR tags.id IN (SELECT tag_id FROM category_tags WHERE category_id = ANY($2) \
-          UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
-          INNER JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id AND ctg.category_id = ANY($2)))"
-        .to_string()
+    crate::tags::visible_tags_for_groups(
+        "SELECT 0 UNION SELECT group_id FROM group_users WHERE user_id = $1",
+        "SELECT unnest($2::int[])",
+    )
 }
 
 /// `String#parameterize`

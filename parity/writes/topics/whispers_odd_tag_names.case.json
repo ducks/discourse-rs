@@ -1,0 +1,46 @@
+{
+  "user": "admin",
+  "settings": {
+    "create_post_for_category_and_tag_changes": true,
+    "whispers_allowed_groups": "3",
+    "max_tags_per_topic": 10
+  },
+  "setup": [
+    "INSERT INTO tags (id, name, slug, target_tag_id, created_at, updated_at) VALUES (9601, 'hush', 'hush', NULL, now(), now()), (9602, 'hush-alias', 'hush-alias', 9601, now(), now()), (9603, 'vault', 'vault', NULL, now(), now()), (9604, 'vault-alias', 'vault-alias', 9603, now(), now()), (9605, 'plain', 'plain', NULL, now(), now()), (9606, 'plain-alias', 'plain-alias', 9605, now(), now()), (9607, 'open-alias', 'open-alias', 9605, now(), now())",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at, one_per_topic) VALUES (9601, 'Staff only', now(), now(), false)",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9601, 9601, now(), now()), (9606, 9601, now(), now())",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9601, 3, 1, now(), now())",
+    "INSERT INTO category_tags (category_id, tag_id, created_at, updated_at) VALUES (3, 9603, now(), now())",
+    "INSERT INTO tags (id, name, slug, created_at, updated_at) VALUES (9611, '#general', '', now(), now()), (9612, 'first tag', 'first-tag', now(), now()), (9613, 'general', 'general', now(), now()), (9614, '_a', 'a', now(), now()), (9615, '`tick', 'tick', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "PUT",
+      "path": "/t/35.json",
+      "params": {
+        "tags": [
+          {
+            "id": 9611,
+            "name": "#general"
+          },
+          {
+            "id": 9612,
+            "name": "first tag"
+          },
+          {
+            "id": 9613,
+            "name": "general"
+          },
+          {
+            "id": 9614,
+            "name": "_a"
+          },
+          {
+            "id": 9615,
+            "name": "`tick"
+          }
+        ]
+      }
+    }
+  ]
+}

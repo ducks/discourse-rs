@@ -426,23 +426,15 @@ pub async fn prepare(
             options.unwatch_topic = watch.watching_topic && !watch.mailing_list_email;
             options.watching_category = watch.watching_category;
             // topic.visible_tags(guardian) the owner watches, by name.
-            let tags: Vec<crate::tags::Tag> = sqlx::query_as(
-                "SELECT tags.id, tags.name, tags.slug, tags.description, tags.description_cooked, \
-                        tags.public_topic_count, tags.staff_topic_count, tags.pm_topic_count, \
-                        tags.target_tag_id \
-                 FROM tags JOIN topic_tags ON topic_tags.tag_id = tags.id \
-                 WHERE topic_tags.topic_id = $1 AND tags.id = ANY($2)",
-            )
+            let visible = crate::tags::visible_tags_where(&guardian, settings)?;
+            let mut names: Vec<String> = sqlx::query_scalar(&format!(
+                "SELECT tags.name FROM tags JOIN topic_tags ON topic_tags.tag_id = tags.id \
+                 WHERE topic_tags.topic_id = $1 AND tags.id = ANY($2) AND {visible}"
+            ))
             .bind(topic.id)
             .bind(&watch.watched_tag_ids)
             .fetch_all(&mut *conn)
             .await?;
-            let mut names = Vec::new();
-            for tag in tags {
-                if tag.visible_to(&mut *conn, &guardian).await? {
-                    names.push(tag.name);
-                }
-            }
             names.sort();
             options.watched_tag_names = names;
             options.topic = Some(topic);

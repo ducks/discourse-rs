@@ -250,7 +250,7 @@ async fn edit_conflict(
                 ids.extend(found.into_iter().map(|id| json!(id)));
             }
             let mut current: Vec<Value> = if tagged {
-                let hidden = crate::tagging::hidden_tag_names(&mut *conn, guardian).await?;
+                let hidden = crate::tagging::hidden_tag_names(&mut *conn, s, guardian).await?;
                 sqlx::query_scalar::<_, i32>(
                     "SELECT tags.id FROM topic_tags JOIN tags ON tags.id = topic_tags.tag_id \
                      JOIN posts p ON p.topic_id = topic_tags.topic_id \

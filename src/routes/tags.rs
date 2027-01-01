@@ -438,7 +438,7 @@ async fn show_list(
         TagRef::Name(name) => (Tag::find_by_name(&mut conn, name).await?, false),
     };
     if let Some(t) = &tag
-        && !t.visible_to(&mut conn, &guardian).await?
+        && !t.visible_to(&mut conn, &guardian, &settings).await?
     {
         return Ok(not_found());
     }

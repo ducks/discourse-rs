@@ -1302,39 +1302,68 @@ pub async fn update(
         .bind(group.id)
         .fetch_all(&mut *tx)
         .await?;
-        let existing_tags: Vec<(i32, i32)> = sqlx::query_as(
+        let existing_tags: Vec<(i32, i32)> = sqlx::query_as(&format!(
             "SELECT tag_id, notification_level FROM group_tag_notification_defaults \
-             WHERE group_id = $1 ORDER BY id",
-        )
+             WHERE group_id = $1 AND tag_id IN {} ORDER BY id",
+            crate::tags::visible_tag_ids_subquery(&guardian, &req.settings)?
+        ))
         .bind(group.id)
         .fetch_all(&mut *tx)
         .await?;
         let mut cat_left = existing_categories.clone();
         let mut tag_left = existing_tags.clone();
+        let mut selected_categories: Vec<i32> = Vec::new();
+        let mut selected_tags: Vec<i32> = Vec::new();
         for (name, level) in LEVELS {
-            for raw in list(&format!("{name}_category_ids")).unwrap_or_default() {
-                if raw == "-1" {
-                    continue;
-                }
-                let id = crate::ruby::to_i(&raw) as i32;
-                plan(&mut categories, &mut cat_left, id, level);
-            }
+            let ids: Vec<i32> = list(&format!("{name}_category_ids"))
+                .unwrap_or_default()
+                .iter()
+                .filter(|raw| *raw != "-1")
+                .map(|raw| crate::ruby::to_i(raw) as i32)
+                .collect();
+            let category_ids: Vec<i32> =
+                sqlx::query_scalar("SELECT id FROM categories WHERE id = ANY($1) ORDER BY id")
+                    .bind(&ids)
+                    .fetch_all(&mut *tx)
+                    .await?;
             let names: Vec<String> = list(&format!("{name}_tags"))
                 .unwrap_or_default()
                 .into_iter()
                 .filter(|t| t != "-1")
                 .collect();
-            let tag_ids: Vec<i32> =
-                sqlx::query_scalar("SELECT id FROM tags WHERE name = ANY($1) ORDER BY id")
-                    .bind(&names)
-                    .fetch_all(&mut *tx)
-                    .await?;
+            let mut tag_ids =
+                crate::tags::resolve_tag_ids(&mut tx, &guardian, &req.settings, &names).await?;
+            tag_ids.sort_unstable();
+            if category_ids
+                .iter()
+                .any(|id| selected_categories.contains(id))
+                || tag_ids.iter().any(|id| selected_tags.contains(id))
+            {
+                let message = state
+                    .i18n
+                    .t("groups.errors.conflicting_notification_defaults")
+                    .ok_or(Unsupported(
+                        "groups.errors.conflicting_notification_defaults untranslated",
+                    ))?;
+                return Ok(json_error(vec![message.to_string()]));
+            }
+            selected_categories.extend(&category_ids);
+            selected_tags.extend(&tag_ids);
+            for id in category_ids {
+                plan(&mut categories, &mut cat_left, id, level);
+            }
             for id in tag_ids {
                 plan(&mut tags, &mut tag_left, id, level);
             }
         }
+        // What is left is no longer a default, where its level was sent.
+        let sent = |level: i32, kind: &str| {
+            LEVELS
+                .iter()
+                .any(|(name, l)| *l == level && list(&format!("{name}_{kind}")).is_some())
+        };
         for (id, old) in cat_left {
-            if !categories.iter().any(|c| c.id == id) {
+            if sent(old, "category_ids") && !categories.iter().any(|c| c.id == id) {
                 categories.push(DefaultChange {
                     id,
                     delete: true,
@@ -1345,7 +1374,7 @@ pub async fn update(
             }
         }
         for (id, old) in tag_left {
-            if !tags.iter().any(|c| c.id == id) {
+            if sent(old, "tags") && !tags.iter().any(|c| c.id == id) {
                 tags.push(DefaultChange {
                     id,
                     delete: true,
@@ -1441,10 +1470,28 @@ pub async fn update(
     )
     .await?;
     for (level, values) in &category_sets {
-        gw::batch_set(&mut tx, group.id, *level, false, values).await?;
+        gw::batch_set(
+            &mut tx,
+            &req.settings,
+            &guardian,
+            group.id,
+            *level,
+            false,
+            values,
+        )
+        .await?;
     }
     for (level, values) in &tag_sets {
-        gw::batch_set(&mut tx, group.id, *level, true, values).await?;
+        gw::batch_set(
+            &mut tx,
+            &req.settings,
+            &guardian,
+            group.id,
+            *level,
+            true,
+            values,
+        )
+        .await?;
     }
     // GroupActionLogger#log_change_group_settings
     let acting = guardian.user_id().unwrap_or_default();
@@ -1466,10 +1513,28 @@ pub async fn update(
     )
     .await?;
     for (level, values) in &category_sets {
-        gw::batch_set(&mut tx, group.id, *level, false, values).await?;
+        gw::batch_set(
+            &mut tx,
+            &req.settings,
+            &guardian,
+            group.id,
+            *level,
+            false,
+            values,
+        )
+        .await?;
     }
     for (level, values) in &tag_sets {
-        gw::batch_set(&mut tx, group.id, *level, true, values).await?;
+        gw::batch_set(
+            &mut tx,
+            &req.settings,
+            &guardian,
+            group.id,
+            *level,
+            true,
+            values,
+        )
+        .await?;
     }
     if params::string(&req.p, "update_existing_users").as_deref() == Some("true") {
         existing_users(&mut tx, group.id, level_change, &categories, &tags, true).await?;

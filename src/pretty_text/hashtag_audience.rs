@@ -448,7 +448,7 @@ fn id_list(ids: &[i64]) -> String {
 
 /// `Category.readable_by_groups(group_ids)` as a WHERE fragment over
 /// `categories`.
-fn readable_by_groups(group_ids: &[i64]) -> String {
+pub(crate) fn readable_by_groups(group_ids: &[i64]) -> String {
     let mut all = group_ids.to_vec();
     all.extend([auto_groups::EVERYONE, auto_groups::LOGGED_IN_USERS]);
     format!(
@@ -475,7 +475,7 @@ fn post_create_allowed_for_groups(group_ids: &[i64]) -> String {
 /// for a reader in the groups (everyone added): `column` names a tag that
 /// a permitted group may use and that isn't restricted to categories the
 /// reader can't read, nor a synonym of such a tag.
-fn visible_tag_for_groups(column: &str, group_ids: &[i64]) -> String {
+pub(crate) fn visible_tag_for_groups(column: &str, group_ids: &[i64]) -> String {
     let mut groups = group_ids.to_vec();
     if !groups.contains(&auto_groups::EVERYONE) {
         groups.push(auto_groups::EVERYONE);
@@ -484,25 +484,9 @@ fn visible_tag_for_groups(column: &str, group_ids: &[i64]) -> String {
         "SELECT categories.id FROM categories WHERE {}",
         readable_by_groups(group_ids)
     );
-    let allowed = format!(
-        "SELECT t.id FROM tags t WHERE \
-           (t.id NOT IN (SELECT tgm.tag_id FROM tag_group_memberships tgm \
-                         JOIN tag_group_permissions tgp ON tgp.tag_group_id = tgm.tag_group_id) \
-            OR t.id IN (SELECT tgm.tag_id FROM tag_group_permissions tgp \
-                        JOIN tag_group_memberships tgm ON tgm.tag_group_id = tgp.tag_group_id \
-                        WHERE tgp.group_id IN ({groups}))) \
-           AND (t.id NOT IN (SELECT tag_id FROM category_tags \
-                             UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
-                             JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id) \
-                OR t.id IN (SELECT tag_id FROM category_tags WHERE category_id IN ({cats}) \
-                            UNION SELECT tgm.tag_id FROM tag_group_memberships tgm \
-                            JOIN category_tag_groups ctg ON ctg.tag_group_id = tgm.tag_group_id \
-                            AND ctg.category_id IN ({cats})))",
-        groups = id_list(&groups),
-    );
     format!(
-        "({column} IN ({allowed}) AND {column} IN (SELECT id FROM tags WHERE \
-           target_tag_id IS NULL OR target_tag_id IN ({allowed})))"
+        "{column} IN (SELECT tags.id FROM tags WHERE {})",
+        crate::tags::visible_tags_for_groups(&id_list(&groups), &cats)
     )
 }
 

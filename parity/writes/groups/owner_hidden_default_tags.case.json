@@ -1,0 +1,51 @@
+{
+  "user": "user1",
+  "settings": {},
+  "setup": [
+    "INSERT INTO tags (id, name, slug, target_tag_id, created_at, updated_at) VALUES (9601, 'hush', 'hush', NULL, now(), now()), (9602, 'hush-alias', 'hush-alias', 9601, now(), now()), (9603, 'vault', 'vault', NULL, now(), now()), (9604, 'vault-alias', 'vault-alias', 9603, now(), now()), (9605, 'plain', 'plain', NULL, now(), now()), (9606, 'plain-alias', 'plain-alias', 9605, now(), now()), (9607, 'open-alias', 'open-alias', 9605, now(), now())",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at, one_per_topic) VALUES (9601, 'Staff only', now(), now(), false)",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9601, 9601, now(), now()), (9606, 9601, now(), now())",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9601, 3, 1, now(), now())",
+    "INSERT INTO category_tags (category_id, tag_id, created_at, updated_at) VALUES (3, 9603, now(), now())",
+    "INSERT INTO groups (id, name, user_count, created_at, updated_at) VALUES (9001, 'testers', 2, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (id, group_id, user_id, owner, notification_level, created_at, updated_at) VALUES (90001, 9001, 3, TRUE, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (90002, 9001, 2, FALSE, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_tag_notification_defaults (group_id, tag_id, notification_level) VALUES (9001, 9601, 3), (9001, 9603, 3), (9001, 9605, 3), (9001, 9606, 3)",
+    "INSERT INTO tag_users (user_id, tag_id, notification_level, created_at, updated_at) SELECT 2, id, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00' FROM tags WHERE id IN (9601, 9603, 9605, 9606) ORDER BY id"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/groups/testers.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/groups/9001.json",
+      "params": {
+        "group": {
+          "watching_tags": [
+            "plain-alias",
+            "hush-alias",
+            "plain"
+          ],
+          "tracking_tags": [
+            "hush",
+            "vault",
+            "open-alias"
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/groups/9001.json",
+      "params": {
+        "group": {
+          "watching_tags": [
+            ""
+          ]
+        },
+        "update_existing_users": "true"
+      }
+    }
+  ]
+}

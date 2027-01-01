@@ -545,7 +545,7 @@ async fn serialize(
     let can_see_tags = s.get("tagging_enabled")?.truthy()
         && (latest.archetype != "private_message" || guardian.can_tag_pms(s)?);
     if !suppress && prev_tags != cur_tags && can_see_tags {
-        let hidden = crate::tagging::hidden_tag_names(&mut *conn, guardian).await?;
+        let hidden = crate::tagging::hidden_tag_names(&mut *conn, s, guardian).await?;
         let filter = |v: &Value| match v {
             Value::Array(tags) if !tags.is_empty() => Value::Array(
                 tags.iter()

@@ -255,7 +255,7 @@ pub async fn can_see_target(
             return Ok(false);
         }
         return Ok(match crate::tags::Tag::find(conn, id).await? {
-            Some(tag) => tag.visible_to(conn, guardian).await?,
+            Some(tag) => tag.visible_to(conn, guardian, settings).await?,
             None => false,
         });
     }

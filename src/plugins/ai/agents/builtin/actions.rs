@@ -409,7 +409,7 @@ pub async fn validation_error(
             let name = given(parameters, "name").unwrap_or_default();
             // A hidden tag is not found, either.
             let seen = match Tag::find_by_name(&mut *conn, &name).await? {
-                Some(tag) => tag.visible_to(conn, guardian).await?,
+                Some(tag) => tag.visible_to(conn, guardian, settings).await?,
                 None => false,
             };
             if !seen {

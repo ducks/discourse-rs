@@ -18,8 +18,9 @@ use super::text::{EmojiEscape, TitleOptions, clean_title, fancy_title, slug_for}
 use super::validate::{self, Persisted, TopicInput};
 use super::{Ctx, next_draft_sequence};
 use crate::db::Db;
-use crate::guardian::Guardian;
+use crate::guardian::{Guardian, auto_groups};
 use crate::onebox::uri::RubyUri;
+use crate::site_settings::SiteSettings;
 use crate::topic_guardian::TopicCtx;
 use crate::url::Urls;
 use crate::{AppError, Unsupported, modifications};
@@ -302,8 +303,57 @@ async fn tags_changed(
     {
         return Ok(());
     }
-    let added_raw = tag_list_to_raw(&mut *conn, &added).await?;
-    let removed_raw = tag_list_to_raw(&mut *conn, &removed).await?;
+    // Only the tags every whisper's reader may see (fc3cfe409e3).
+    let audiences = small_action_audiences(s)?;
+    let private_message: bool =
+        sqlx::query_scalar("SELECT archetype = 'private_message' FROM topics WHERE id = $1")
+            .bind(topic_id)
+            .fetch_one(&mut *conn)
+            .await?;
+    if private_message {
+        let mut allowed = s.group_ids("pm_tags_allowed_for_groups")?;
+        if s.get("granular_anonymous_and_logged_in_groups_permissions")?
+            .truthy()
+        {
+            allowed.retain(|id| *id != auto_groups::EVERYONE);
+        }
+        let tags_seen = |groups: &Vec<i64>| {
+            groups
+                .iter()
+                .chain([&auto_groups::LOGGED_IN_USERS])
+                .any(|id| allowed.contains(id))
+        };
+        if !audiences.iter().all(tags_seen) {
+            return Ok(());
+        }
+    }
+    let seen: String = audiences
+        .iter()
+        .filter(|groups| !groups.contains(&auto_groups::ADMINS))
+        .map(|groups| {
+            format!(
+                " AND {}",
+                crate::pretty_text::hashtag_audience::visible_tag_for_groups("tags.id", groups)
+            )
+        })
+        .collect();
+    let seen: Vec<String> =
+        sqlx::query_scalar(&format!("SELECT name FROM tags WHERE name = ANY($1){seen}"))
+            .bind(&diff_tags)
+            .fetch_all(&mut *conn)
+            .await?;
+    let (mut added, mut removed) = (added, removed);
+    added.retain(|t| seen.contains(t));
+    removed.retain(|t| seen.contains(t));
+    if added.is_empty() && removed.is_empty() {
+        return Ok(());
+    }
+    let editor = crate::session::current::SessionUser::load(&mut *conn, editor_id)
+        .await?
+        .ok_or(Unsupported("an editor that vanished"))?;
+    let editor = Guardian::for_user(&mut *conn, &editor).await?;
+    let added_raw = tag_list_to_raw(&mut *conn, s, &editor, &added).await?;
+    let removed_raw = tag_list_to_raw(&mut *conn, s, &editor, &removed).await?;
     let raw = match (added.is_empty(), removed.is_empty()) {
         (false, false) => ctx.i18n.t_with(
             "topic_tag_changed.added_and_removed",
@@ -347,39 +397,120 @@ async fn tags_changed(
     Ok(())
 }
 
+/// `PostRevisor.small_action_audiences`: the groups of each kind of
+/// reader of the automatic whispers, the allowed groups and staff (who
+/// get whispers in emails without being allowed them).
+fn small_action_audiences(s: &SiteSettings) -> Result<Vec<Vec<i64>>, AppError> {
+    let mut ids = s.group_ids("whispers_allowed_groups")?;
+    for id in [auto_groups::ADMINS, auto_groups::MODERATORS] {
+        if !ids.contains(&id) {
+            ids.push(id);
+        }
+    }
+    ids.retain(|id| *id != auto_groups::STAFF);
+    let tl0 = auto_groups::TRUST_LEVEL_0;
+    Ok(ids
+        .into_iter()
+        .map(|id| {
+            let mut groups = vec![id, auto_groups::EVERYONE, tl0];
+            if [auto_groups::ADMINS, auto_groups::MODERATORS].contains(&id) {
+                groups.push(auto_groups::STAFF);
+            } else if (tl0..=tl0 + 4).contains(&id) {
+                groups.extend(tl0 + 1..id);
+            }
+            groups
+        })
+        .collect())
+}
+
+/// Of the categories, those every reader of the whispers may see.
+async fn categories_every_audience_sees(
+    conn: &mut PgConnection,
+    s: &SiteSettings,
+    ids: &[i32],
+) -> Result<Vec<i32>, AppError> {
+    let admins_see_all = !s.get("suppress_secured_categories_from_admin")?.truthy();
+    let seen: String = small_action_audiences(s)?
+        .iter()
+        .filter(|groups| !(admins_see_all && groups[0] == auto_groups::ADMINS))
+        .map(|groups| {
+            format!(
+                " AND {}",
+                crate::pretty_text::hashtag_audience::readable_by_groups(groups)
+            )
+        })
+        .collect();
+    Ok(sqlx::query_scalar(&format!(
+        "SELECT id FROM categories WHERE id = ANY($1){seen}"
+    ))
+    .bind(ids)
+    .fetch_all(conn)
+    .await?)
+}
+
 /// `PostRevisor.tag_list_to_raw`: the tags sorted, each as the hashtag the
-/// composer would write (`#name`, or `#name::tag` where a top-level
-/// category has that slug), or the bare name where no hashtag can say it.
-async fn tag_list_to_raw(conn: &mut PgConnection, tags: &[String]) -> Result<String, AppError> {
+/// composer would write (`#name`, or `#name::tag` where a category the
+/// editor sees has that slug); a name no hashtag can say as it is when it
+/// is plain words, else as code.
+async fn tag_list_to_raw(
+    conn: &mut PgConnection,
+    s: &SiteSettings,
+    editor: &Guardian,
+    tags: &[String],
+) -> Result<String, AppError> {
     let mut sorted = tags.to_vec();
     sorted.sort();
-    if sorted.iter().any(|t| t.contains(':')) {
-        return Err(Unsupported("tag hashtags in the parent:child form").into());
-    }
     let lower: Vec<String> = sorted.iter().map(|t| t.to_lowercase()).collect();
-    let conflicting: Vec<String> = sqlx::query_scalar(
+    let conflicting: Vec<String> = sqlx::query_scalar(&format!(
         "SELECT lower(slug) FROM categories WHERE parent_category_id IS NULL \
-           AND lower(slug) = ANY($1)",
-    )
+           AND lower(slug) = ANY($1) AND id IN ({})",
+        editor.allowed_category_ids_sql(s)?
+    ))
     .bind(&lower)
     .fetch_all(&mut *conn)
     .await?;
     Ok(sorted
         .iter()
-        .map(|slug| {
-            let reference = if conflicting.contains(&slug.to_lowercase()) {
-                format!("{slug}::tag")
-            } else {
-                slug.clone()
-            };
-            if usable_ref(&reference) {
-                format!("#{reference}")
-            } else {
-                slug.clone()
+        .map(|name| {
+            if words_joined_by(name, &['-']) && usable_ref(name) {
+                let reference = if conflicting.contains(&name.to_lowercase()) {
+                    format!("{name}::tag")
+                } else {
+                    name.clone()
+                };
+                if usable_ref(&reference) {
+                    return format!("#{reference}");
+                }
+                return name.clone();
             }
+            if words_joined_by(name, &[' ', '-']) {
+                return name.clone();
+            }
+            inline_code(name)
         })
         .collect::<Vec<_>>()
         .join(", "))
+}
+
+/// Letters and numbers, in runs parted by one of `separators`.
+fn words_joined_by(name: &str, separators: &[char]) -> bool {
+    static WORD: std::sync::LazyLock<regex::Regex> =
+        std::sync::LazyLock::new(|| regex::Regex::new(r"\A[\p{L}\p{N}]+\z").unwrap());
+    name.split(separators).all(|word| WORD.is_match(word))
+}
+
+/// The name as inline code, its fence longer than any backticks in it.
+fn inline_code(name: &str) -> String {
+    static SPACES: std::sync::LazyLock<regex::Regex> =
+        std::sync::LazyLock::new(|| regex::Regex::new(r"[ \t\r\n\x0B\f]+").unwrap());
+    let text = SPACES.replace_all(name, " ");
+    let longest = text
+        .split(|c| c != '`')
+        .map(str::len)
+        .max()
+        .unwrap_or_default();
+    let fence = "`".repeat(longest + 1);
+    format!("{fence} {text} {fence}")
 }
 
 /// `HashtagRewriter.usable_ref?`: the ref scans back as one whole hashtag
@@ -772,28 +903,46 @@ pub async fn update_topic(
                     && s.get("create_post_for_category_and_tag_changes")?.truthy()
                     && !s.get("whispers_allowed_groups")?.to_s().is_empty()
                 {
-                    let from = category_slug_ref(&mut *conn, from).await?;
-                    let to = category_slug_ref(&mut *conn, to).await?;
-                    let raw = ctx
-                        .i18n
-                        .t_with(
-                            "topic_category_changed",
-                            &[("from", &format!("#{from}")), ("to", &format!("#{to}"))],
+                    // Only the categories every whisper's reader may see.
+                    let seen = categories_every_audience_sees(&mut *conn, s, &[from, to]).await?;
+                    let mut refs = Vec::new();
+                    for id in [from, to] {
+                        refs.push(if seen.contains(&id) {
+                            Some(format!("#{}", category_slug_ref(&mut *conn, id).await?))
+                        } else {
+                            None
+                        });
+                    }
+                    let raw = match (&refs[0], &refs[1]) {
+                        (Some(from), Some(to)) => Some(
+                            ctx.i18n
+                                .t_with("topic_category_changed", &[("from", from), ("to", to)]),
+                        ),
+                        (Some(from), None) => Some(
+                            ctx.i18n
+                                .t_with("topic_category_changed_from", &[("from", from)]),
+                        ),
+                        (None, Some(to)) => {
+                            Some(ctx.i18n.t_with("topic_category_changed_to", &[("to", to)]))
+                        }
+                        (None, None) => None,
+                    };
+                    if let Some(raw) = raw {
+                        let raw = raw.ok_or(Unsupported("topic_category_changed"))?;
+                        small_action::add_whisper(
+                            &mut *conn,
+                            ctx,
+                            &small_action::SmallAction {
+                                user_id: p.editor_id,
+                                topic_id,
+                                action_code: "category_changed",
+                                bump: false,
+                                who: None,
+                            },
+                            &raw,
                         )
-                        .ok_or(Unsupported("topic_category_changed"))?;
-                    small_action::add_whisper(
-                        &mut *conn,
-                        ctx,
-                        &small_action::SmallAction {
-                            user_id: p.editor_id,
-                            topic_id,
-                            action_code: "category_changed",
-                            bump: false,
-                            who: None,
-                        },
-                        &raw,
-                    )
-                    .await?;
+                        .await?;
+                    }
                 }
             }
         }
@@ -1958,15 +2107,19 @@ pub fn tag_items(v: &Value) -> Result<Vec<Value>, AppError> {
 /// target; blank ones match a topic without tags.
 pub async fn tag_change_noop(
     conn: &mut PgConnection,
+    settings: &SiteSettings,
+    guardian: &Guardian,
     topic_id: i32,
     incoming: &Value,
 ) -> Result<bool, AppError> {
-    let current = current_tag_ids(&mut *conn, topic_id).await?;
+    let current = visible_topic_tag_ids(&mut *conn, settings, guardian, topic_id).await?;
     let items = tag_items(incoming)?;
     if items.is_empty() {
         return Ok(current.is_empty());
     }
-    let ids: Vec<i32> = if items[0].is_string() {
+    let visible = crate::tags::visible_tags_where(guardian, settings)?;
+    let canonical = "SELECT COALESCE(target_tag_id, id) FROM tags WHERE";
+    let (mut found, given): (Vec<i32>, usize) = if items[0].is_string() {
         let mut names: Vec<String> = Vec::new();
         for item in &items {
             let name = item
@@ -1977,44 +2130,56 @@ pub async fn tag_change_noop(
                 names.push(name);
             }
         }
-        let found: Vec<i32> = sqlx::query_scalar("SELECT id FROM tags WHERE lower(name) = ANY($1)")
+        let found = sqlx::query_scalar(&format!("{canonical} lower(name) = ANY($1) AND {visible}"))
             .bind(&names)
             .fetch_all(&mut *conn)
             .await?;
-        if found.len() != names.len() {
-            return Ok(false);
-        }
-        found
+        (found, names.len())
     } else {
-        let mut ids = Vec::new();
+        let mut ids: Vec<i32> = Vec::new();
         for item in &items {
             match item
                 .get("id")
                 .and_then(crate::params::scalar)
                 .filter(|i| !i.is_empty())
             {
-                Some(id) => ids.push(crate::ruby::to_i(&id) as i32),
+                Some(id) => {
+                    let id = crate::ruby::to_i(&id) as i32;
+                    if !ids.contains(&id) {
+                        ids.push(id);
+                    }
+                }
                 None => return Ok(false),
             }
         }
-        ids
+        let found = sqlx::query_scalar(&format!("{canonical} id = ANY($1) AND {visible}"))
+            .bind(&ids)
+            .fetch_all(&mut *conn)
+            .await?;
+        (found, ids.len())
     };
-    if ids.is_empty() {
+    if found.len() != given {
         return Ok(false);
     }
-    let canonical: Vec<i32> = sqlx::query_scalar(
-        "SELECT DISTINCT COALESCE(target_tag_id, id) AS id FROM tags WHERE id = ANY($1) ORDER BY 1",
-    )
-    .bind(&ids)
-    .fetch_all(&mut *conn)
-    .await?;
-    Ok(canonical == current)
+    found.sort_unstable();
+    found.dedup();
+    Ok(found == current)
 }
 
-/// The topic's tag ids, sorted.
-async fn current_tag_ids(conn: &mut PgConnection, topic_id: i32) -> Result<Vec<i32>, sqlx::Error> {
-    sqlx::query_scalar("SELECT tag_id FROM topic_tags WHERE topic_id = $1 ORDER BY tag_id")
-        .bind(topic_id)
-        .fetch_all(conn)
-        .await
+/// The ids of the topic's tags the guardian sees
+/// (`DiscourseTagging.visible_tag_ids`), sorted.
+pub async fn visible_topic_tag_ids(
+    conn: &mut PgConnection,
+    settings: &SiteSettings,
+    guardian: &Guardian,
+    topic_id: i32,
+) -> Result<Vec<i32>, AppError> {
+    let visible = crate::tags::visible_tags_where(guardian, settings)?;
+    Ok(sqlx::query_scalar(&format!(
+        "SELECT id FROM tags WHERE id IN (SELECT tag_id FROM topic_tags WHERE topic_id = $1) \
+           AND {visible} ORDER BY id"
+    ))
+    .bind(topic_id)
+    .fetch_all(conn)
+    .await?)
 }
