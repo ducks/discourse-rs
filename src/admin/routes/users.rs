@@ -1570,28 +1570,20 @@ pub async fn primary_group(
         SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals).await?;
     let mut new_primary = t.primary_group_id;
     match params::string(&p, "primary_group_id").filter(|v| !crate::ruby::is_blank(v)) {
-        None => new_primary = None,
+        None => {
+            if let Some(id) = t.primary_group_id
+                && can_change_primary_group(&mut tx, &settings, &guardian, id).await? == Some(false)
+            {
+                return Ok(crate::routes::search::invalid_access(&state));
+            }
+            new_primary = None;
+        }
         Some(id) => {
             let id = crate::ruby::to_i(&id) as i32;
-            let group: Option<(bool, i32)> =
-                sqlx::query_as("SELECT automatic, visibility_level FROM groups WHERE id = $1")
-                    .bind(id)
-                    .fetch_optional(&mut *tx)
-                    .await?;
-            let Some((automatic, visibility)) = group else {
-                return Ok(crate::routes::topics::not_found_response(&state));
-            };
-            // can_edit_group?: not automatic, and an admin or (with
-            // moderators_manage_groups) a moderator who can see it.
-            if !guardian.is_admin() && visibility == 4 {
-                return Err(crate::Unsupported("moderators and owner-only visible groups").into());
-            }
-            let can_admin = guardian.is_admin()
-                || (settings.get("moderators_manage_groups")?.truthy()
-                    && guardian.is_moderator()
-                    && id != 1);
-            if automatic || !can_admin {
-                return Ok(crate::routes::search::invalid_access(&state));
+            match can_change_primary_group(&mut tx, &settings, &guardian, id).await? {
+                None => return Ok(crate::routes::topics::not_found_response(&state)),
+                Some(false) => return Ok(crate::routes::search::invalid_access(&state)),
+                Some(true) => {}
             }
             let member: bool = sqlx::query_scalar(
                 "SELECT EXISTS (SELECT 1 FROM group_users WHERE group_id = $1 AND user_id = $2)",
@@ -1663,6 +1655,22 @@ pub async fn primary_group(
     }
     tx.commit().await?;
     Ok(StatusCode::OK.into_response())
+}
+
+/// `Guardian#can_change_primary_group?`, or none without such a group.
+async fn can_change_primary_group(
+    conn: &mut sqlx::PgConnection,
+    settings: &SiteSettings,
+    guardian: &crate::guardian::Guardian,
+    group_id: i32,
+) -> Result<Option<bool>, AppError> {
+    let Some(group) = crate::groups::find_basic(&mut *conn, None, Some(group_id)).await? else {
+        return Ok(None);
+    };
+    let membership = crate::groups::membership(&mut *conn, guardian, group_id).await?;
+    Ok(Some(crate::groups::can_edit_group(
+        guardian, settings, &group, membership,
+    )?))
 }
 
 /// The `:user_id` of an admin user route, `.json` and all.

@@ -497,3 +497,71 @@ async fn skip_notifications_skips_the_mention_jobs() {
     processed(&st, id).await;
     assert!(!jobs(&db, "Jobs::Chat::NotifyMentioned").await.is_empty());
 }
+
+/// Chat::Notifier's notices to the sender: they don't name the members of
+/// a group whose members the sender can't see, nor say how big it is.
+#[tokio::test(flavor = "multi_thread")]
+async fn mention_notices_keep_a_hidden_groups_members() {
+    let db = TestDb::new().await;
+    let st = site(&db).await;
+    for sql in [
+        "INSERT INTO groups (id, name, created_at, updated_at, mentionable_level, members_visibility_level, user_count) \
+         VALUES (50, 'squad', now(), now(), 99, 4, 2), (51, 'crew', now(), now(), 99, 0, 1)",
+        "INSERT INTO group_users (group_id, user_id, created_at, updated_at) \
+         VALUES (50, 2, now(), now()), (50, 4, now(), now()), (51, 4, now(), now())",
+        "DELETE FROM user_chat_channel_memberships WHERE user_id IN (2, 4) AND chat_channel_id = 2",
+    ] {
+        sqlx::query(sql).execute(&db.pool).await.unwrap();
+    }
+    let notices = async |raw: &str| -> Vec<String> {
+        let from = st.bus.now().await.unwrap();
+        let id = message(&db, raw).await;
+        processed(&st, id).await;
+        bus_messages(&st, from, &["/chat/2"])
+            .await
+            .into_iter()
+            .filter(|m| m.data["type"] == "notice")
+            .map(|m| {
+                assert_eq!(m.audience, Some(vec![discourse_rs::bus::user_tag(3)]));
+                let text = m.data["text_content"].as_str();
+                text.or(m.data["data"]["text"].as_str())
+                    .unwrap()
+                    .to_string()
+            })
+            .collect()
+    };
+
+    // Not in the channel: only who a visible group names.
+    assert!(notices("hi @squad").await.is_empty());
+    assert_eq!(
+        notices("hi @squad and @crew").await,
+        ["user2 has not joined this channel."]
+    );
+    // Mentioned by name, they are.
+    assert_eq!(
+        notices("hi @squad and @user0").await,
+        ["user0 has not joined this channel."]
+    );
+
+    // Over the limit: a hidden group's size isn't told.
+    set(&st, "max_users_notified_per_group_mention", "1").await;
+    assert!(notices("hi @squad").await.is_empty());
+    set(&st, "max_users_notified_per_group_mention", "100").await;
+
+    // Without access to the channel.
+    for sql in [
+        "INSERT INTO groups (id, name, created_at, updated_at) VALUES (52, 'readers', now(), now())",
+        "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (52, 3, now(), now())",
+        "UPDATE categories SET read_restricted = TRUE WHERE id = (SELECT chatable_id FROM chat_channels WHERE id = 2)",
+        "DELETE FROM category_groups WHERE category_id = (SELECT chatable_id FROM chat_channels WHERE id = 2)",
+        "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) \
+         SELECT chatable_id, 52, 1, now(), now() FROM chat_channels WHERE id = 2",
+    ] {
+        sqlx::query(sql).execute(&db.pool).await.unwrap();
+    }
+    assert!(notices("hi @squad").await.is_empty());
+    assert_eq!(
+        notices("hi @squad and @crew").await,
+        ["user2 can't access this channel and was not notified."]
+    );
+}

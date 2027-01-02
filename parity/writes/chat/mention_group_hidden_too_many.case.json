@@ -1,0 +1,13 @@
+{
+  "user": "user1",
+  "settings": {"max_users_notified_per_group_mention": "1"},
+  "setup": [
+    "INSERT INTO groups (id, name, created_at, updated_at, mentionable_level, visibility_level, members_visibility_level, user_count) VALUES (50, 'squad', now(), now(), 99, 0, 4, 2), (51, 'crew', now(), now(), 99, 0, 0, 2)",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (50, 2, now(), now()), (50, 4, now(), now()), (51, 2, now(), now()), (51, 4, now(), now())"
+  ],
+  "requests": [
+    {"method": "POST", "path": "/chat/2.json", "params": {"message": "hi @squad", "staged_id": "s"}},
+    {"method": "GET", "path": "/chat/api/mentions/groups.json?mentions[]=squad&mentions[]=crew"}
+  ],
+  "run_jobs": ["Jobs::Chat::ProcessMessage", "Jobs::Chat::NotifyMentioned"]
+}

@@ -1,0 +1,13 @@
+{
+  "user": "user1",
+  "setup": [
+    "INSERT INTO groups (id, name, created_at, updated_at, mentionable_level, visibility_level, members_visibility_level, user_count) VALUES (50, 'squad', now(), now(), 99, 0, 4, 2), (52, 'readers', now(), now(), 99, 0, 0, 1)",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (50, 2, now(), now()), (50, 4, now(), now()), (52, 3, now(), now())",
+    "UPDATE categories SET read_restricted = TRUE WHERE id = (SELECT chatable_id FROM chat_channels WHERE id = 2)",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) SELECT chatable_id, 52, 1, now(), now() FROM chat_channels WHERE id = 2"
+  ],
+  "requests": [
+    {"method": "POST", "path": "/chat/2.json", "params": {"message": "hi @squad", "staged_id": "s"}}
+  ],
+  "run_jobs": ["Jobs::Chat::ProcessMessage", "Jobs::Chat::NotifyMentioned"]
+}

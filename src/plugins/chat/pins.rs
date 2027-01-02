@@ -51,16 +51,13 @@ impl Context<'_> {
             .await?)
     }
 
-    /// `can_manage_chat_channel_pins?`: a member who can chat and see the
+    /// `can_manage_chat_channel_pins?`: a member who can join the
     /// channel; in a category channel, of chat_pinning_messages_allowed_groups.
     pub(crate) async fn can_manage_pins(&mut self, channel: &ChannelRow) -> Result<bool, AppError> {
+        if !self.can_join(channel, None).await? {
+            return Ok(false);
+        }
         let g = self.guardian;
-        if !super::can_chat(&mut *self.conn, self.settings, g).await? {
-            return Ok(false);
-        }
-        if !self.can_preview(channel).await? {
-            return Ok(false);
-        }
         Ok(channel.chatable_type == "DirectMessage"
             || g.in_setting_groups(self.settings, "chat_pinning_messages_allowed_groups")?)
     }

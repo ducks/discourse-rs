@@ -559,7 +559,20 @@ pub async fn group_pm_alert(
         "display_username": inviter,
         "group_id": group_id,
     });
+    let staff: bool = sqlx::query_scalar("SELECT admin OR moderator FROM users WHERE id = $1")
+        .bind(user_id)
+        .fetch_one(&mut *conn)
+        .await?;
+    let screener = crate::user_comm_screener::UserCommScreener::new(
+        &mut *conn,
+        crate::user_comm_screener::Actor { id: user_id, staff },
+        &watching,
+    )
+    .await?;
     for member in watching {
+        if screener.ignoring_or_muting_actor(member)? {
+            continue;
+        }
         notify_invited(&mut *conn, ctx, topic_id, member, &data).await?;
     }
     Ok(())
