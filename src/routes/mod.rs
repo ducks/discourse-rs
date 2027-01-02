@@ -92,6 +92,7 @@ mod reactions;
 mod required_fields;
 pub(crate) mod session;
 pub(crate) use session::bad_csrf;
+pub(crate) mod served_uploads;
 mod session_2fa;
 mod session_passkey;
 mod sidebar_sections;
@@ -3467,9 +3468,9 @@ pub fn router(state: &AppState) -> Router<AppState> {
             "/assets/markdown-settings.json",
             get(crate::composer::preview::markdown_settings),
         )
-        // The local store's files (FileStore::Local): what nginx serves in a
-        // Rails deployment. A remote store's urls point elsewhere.
-        .nest_service("/uploads", ServeDir::new(public.join("uploads")));
+        // The local store's files (FileStore::Local). A remote store's urls
+        // point elsewhere.
+        .route("/uploads/{*path}", get(served_uploads::show));
     if let Some(emoji) = config.emoji_dir() {
         router = router.nest_service("/images/emoji", ServeDir::new(emoji));
     }
