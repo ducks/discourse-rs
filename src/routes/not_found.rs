@@ -119,7 +119,7 @@ pub async fn html_errors(
         && under_admin(path)
         && error_page.is_none()
     {
-        return admin_check_xhr(&state, &guardian, &headers, &uri).await;
+        return crate::heap::on_heap(|| admin_check_xhr(&state, &guardian, &headers, &uri)).await;
     }
     if !json_not_found && !not_logged_in && error_page.is_none() {
         return Ok(response);
@@ -143,19 +143,23 @@ pub async fn html_errors(
         guardian: &guardian,
         group: not_in_group.as_ref(),
     };
-    let html =
-        crate::not_found_page::build(&mut conn, &settings, &state.i18n, &urls, &page).await?;
+    let html = crate::heap::on_heap(|| {
+        crate::not_found_page::build(&mut conn, &settings, &state.i18n, &urls, &page)
+    })
+    .await?;
 
     let vs = super::session::viewer_state(&state, &headers, &settings, &guardian)?;
     let mut site = crate::html::Site::from_settings(&settings, &base_path)?;
     site.viewer = vs.viewer.clone();
-    site.load_chrome(
-        &mut conn,
-        &state,
-        &settings,
-        &guardian,
-        crate::sidebar::Active::None,
-    )
+    crate::heap::on_heap(|| {
+        site.load_chrome(
+            &mut conn,
+            &state,
+            &settings,
+            &guardian,
+            crate::sidebar::Active::None,
+        )
+    })
     .await?;
     // error_page_title(status) (71e3de90b67).
     let page_title = if error_page.is_some_and(|e| e.forbidden) {

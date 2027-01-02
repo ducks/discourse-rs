@@ -543,7 +543,11 @@ pub async fn layer(
         // A bot's role past its end goes before the request runs as it.
         let refused_key = match refused_key {
             Err(user) => {
-                match crate::bot_roles::enforce_for_request(&mut conn, &state, user).await? {
+                match crate::heap::on_heap(|| {
+                    crate::bot_roles::enforce_for_request(&mut conn, &state, user)
+                })
+                .await?
+                {
                     Some(user) => Err(user),
                     None => Ok("invalid_access"),
                 }
@@ -566,7 +570,10 @@ pub async fn layer(
                         &state.config.globals,
                     )
                     .await?;
-                    update_last_seen(&mut conn, &state, &settings, &user, &ip).await?;
+                    crate::heap::on_heap(|| {
+                        update_last_seen(&mut conn, &state, &settings, &user, &ip)
+                    })
+                    .await?;
                 }
                 crate::guardian::Guardian::for_user(&mut conn, &user)
                     .await?
@@ -628,7 +635,7 @@ pub async fn layer(
                 let settings =
                     SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals)
                         .await?;
-                clear.run(&state, &mut conn, &settings, user_id).await?
+                crate::heap::on_heap(|| clear.run(&state, &mut conn, &settings, user_id)).await?
             }
             _ => false,
         };
@@ -653,7 +660,9 @@ pub async fn layer(
         let mut conn = state.pool.acquire().await?;
         let settings =
             SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
-        let Some(incoming) = resolve(&mut conn, &state, &settings, &headers, peer).await? else {
+        let Some(incoming) =
+            crate::heap::on_heap(|| resolve(&mut conn, &state, &settings, &headers, peer)).await?
+        else {
             // InvalidAccess with delete_cookie: the 403, the cookie gone.
             if !crate::routes::wants_json(request.uri().query(), &headers)
                 && !path.ends_with(".json")
@@ -690,7 +699,7 @@ pub async fn layer(
     ) {
         (Some(settings), Some(user_id), Some(clear)) if !mode.readonly => {
             let mut conn = state.pool.acquire().await?;
-            clear.run(&state, &mut conn, settings, user_id).await?
+            crate::heap::on_heap(|| clear.run(&state, &mut conn, settings, user_id)).await?
         }
         _ => false,
     };
@@ -703,14 +712,9 @@ pub async fn layer(
         && should_update_last_seen(&headers, &method)
     {
         let mut conn = state.pool.acquire().await?;
-        update_last_seen(
-            &mut conn,
-            &state,
-            settings,
-            &session.user,
-            &crate::remote_ip::remote_ip(&headers, peer)?,
-        )
-        .await?;
+        let ip = crate::remote_ip::remote_ip(&headers, peer)?;
+        crate::heap::on_heap(|| update_last_seen(&mut conn, &state, settings, &session.user, &ip))
+            .await?;
     }
     request.extensions_mut().insert(incoming.clone());
     let mut response = next.run(request).await;

@@ -266,9 +266,11 @@ pub async fn gate(
         let mut conn = state.pool.acquire().await?;
         let redirect = match &incoming {
             Some(incoming) => {
-                enforce_second_factor(
-                    &state, &mut conn, incoming, &fullpath, &host, user_id, staff,
-                )
+                crate::heap::on_heap(|| {
+                    enforce_second_factor(
+                        &state, &mut conn, incoming, &fullpath, &host, user_id, staff,
+                    )
+                })
                 .await?
             }
             None => None,

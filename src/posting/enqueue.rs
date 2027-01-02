@@ -387,7 +387,7 @@ pub(super) async fn enqueue(
     };
     if let Some(reason) = silence {
         // Boxed: silencing posts a system message, through create.
-        Box::pin(auto_silence(pool, ctx, &user, &reason, id)).await?;
+        crate::heap::on_heap(|| auto_silence(pool, ctx, &user, &reason, id)).await?;
     }
 
     Ok(Outcome::Enqueued(Enqueued {
