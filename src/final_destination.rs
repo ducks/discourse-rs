@@ -415,13 +415,9 @@ impl Fetcher<'_> {
 
     /// `Onebox::DomainChecker.is_blocked?`
     pub fn blocked_domain(&self, host: &str) -> Result<bool, AppError> {
-        let host = host.to_lowercase();
         Ok(setting_list(self.settings, "blocked_onebox_domains")?
             .iter()
-            .any(|b| {
-                let b = b.to_lowercase();
-                host == b || host.ends_with(&format!(".{b}"))
-            }))
+            .any(|blocked| crate::hostname::within(host, blocked)))
     }
 
     /// `SSRFDetector.lookup_and_filter_ips`: the host's addresses that

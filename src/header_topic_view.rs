@@ -345,7 +345,7 @@ mod tests {
         assert!(!html.contains("--has-parent"), "{html}");
         // renderTags without the list's overlapping tag filter.
         assert!(html.contains(
-            "<div class=\"topic-header-extra\"><ul class='discourse-tags' aria-label=Tags><li><a href='/tag/topic'  data-tag-name=topic class='discourse-tag simple'>topic</a></li></ul></div>"
+            "<div class=\"topic-header-extra\"><ul class='discourse-tags' aria-label=Tags><li><a href='/tag/topic'  data-tag-name=\"topic\" class='discourse-tag simple'>topic</a></li></ul></div>"
         ), "{html}");
         assert!(!html.contains("topic-header-participants"));
         assert!(!html.contains("private-message-glyph"));

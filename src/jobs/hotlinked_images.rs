@@ -189,7 +189,7 @@ async fn should_download_image(
     if crate::ruby::is_blank(&disabled) {
         return Ok(true);
     }
-    Ok(!disabled.split('|').any(|d| d == host))
+    Ok(!crate::hostname::listed(&host, &disabled))
 }
 
 /// `Upload.secure_uploads_url?(url)`: a path the uploads#show_secure

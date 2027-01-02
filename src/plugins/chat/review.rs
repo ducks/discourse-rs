@@ -351,7 +351,7 @@ pub async fn run(
             Some(AGREE)
         }
         "agree_and_delete" => {
-            trash(&mut *conn, message_id, performer_id).await?;
+            trash(&mut *conn, ctx, message_id, performer_id).await?;
             Some(AGREE)
         }
         "disagree" | "disagree_and_restore" => {
@@ -372,7 +372,7 @@ pub async fn run(
         }
         "ignore" => Some(IGNORE),
         "delete_and_ignore" => {
-            trash(&mut *conn, message_id, performer_id).await?;
+            trash(&mut *conn, ctx, message_id, performer_id).await?;
             Some(IGNORE)
         }
         "unsilence_user" => {
@@ -447,19 +447,25 @@ pub async fn run(
     Ok(Some(i64::from(new_version)))
 }
 
-/// `chat_message.trash!(performed_by)`
+/// `trash_message(performed_by)`
 async fn trash(
     conn: &mut PgConnection,
+    ctx: &Ctx<'_>,
     message_id: Option<i64>,
     by: i32,
-) -> Result<(), sqlx::Error> {
+) -> Result<(), AppError> {
     sqlx::query(
         "UPDATE chat_messages SET deleted_at = clock_timestamp(), deleted_by_id = $2 WHERE id = $1",
     )
     .bind(message_id)
     .bind(by)
-    .execute(conn)
+    .execute(&mut *conn)
     .await?;
+    if let Some(id) = message_id {
+        let notified =
+            super::notify::destroy_watched_thread_notifications(&mut *conn, &[id]).await?;
+        super::notify::refresh_counts(&mut *conn, ctx.bus, ctx.settings, notified).await?;
+    }
     Ok(())
 }
 

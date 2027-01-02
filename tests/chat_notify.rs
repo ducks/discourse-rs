@@ -205,3 +205,49 @@ async fn channel_wide_mentions_where_disallowed_are_noticed() {
         "@here and @all mentions are disabled in this channel."
     );
 }
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_thread_whose_first_message_is_gone_notifies_nobody() {
+    let db = TestDb::new().await;
+    let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    message(&db, "a reply").await;
+    for sql in [
+        "INSERT INTO chat_messages (id, chat_channel_id, user_id, created_at, updated_at, message, cooked, cooked_version, last_editor_id) \
+         VALUES (2, 2, 3, now() - interval '1 hour', now(), 'the secret start', '<p>the secret start</p>', 1, 3)",
+        "UPDATE chat_channels SET threading_enabled = true WHERE id = 2",
+        "INSERT INTO chat_threads (id, channel_id, original_message_id, original_message_user_id, status, replies_count, force, last_message_id, created_at, updated_at) \
+         VALUES (1, 2, 2, 3, 0, 1, false, 1, now(), now())",
+        "UPDATE chat_messages SET thread_id = 1",
+        "INSERT INTO user_chat_thread_memberships (user_id, thread_id, notification_level, created_at, updated_at) VALUES (2, 1, 3, now(), now())",
+    ] {
+        sqlx::query(sql).execute(&db.pool).await.unwrap();
+    }
+    let mut conn = st.pool.acquire().await.unwrap();
+    let settings = SiteSettings::load(&mut conn, &st.site_setting_defs, &st.config.globals)
+        .await
+        .unwrap();
+    for (deleted, told) in [(true, 0), (false, 1)] {
+        sqlx::query(
+            "UPDATE chat_messages SET deleted_at = CASE WHEN $1 THEN now() END WHERE id = 2",
+        )
+        .bind(deleted)
+        .execute(&db.pool)
+        .await
+        .unwrap();
+        discourse_rs::plugins::chat::notify::notify_watching(
+            &st,
+            &mut conn,
+            &settings,
+            &json!({ "chat_message_id": 1, "except_user_ids": [3] }),
+        )
+        .await
+        .unwrap();
+        let count: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM notifications WHERE notification_type = 40 AND user_id = 2",
+        )
+        .fetch_one(&db.pool)
+        .await
+        .unwrap();
+        assert_eq!(count, told, "deleted: {deleted}");
+    }
+}

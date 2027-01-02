@@ -875,6 +875,9 @@ impl Guardian {
         if post.locked_by_id.is_some() && !self.is_staff() {
             return Ok(false);
         }
+        if !self.is_staff() && !self.visible_post_types(settings)?.contains(&post.post_type) {
+            return Ok(false);
+        }
         if self.in_setting_groups(settings, "edit_all_post_groups")? {
             if self.is_staff() || topic_can_see {
                 return Ok(can_create_post);
@@ -901,9 +904,6 @@ impl Guardian {
             return Ok(false);
         }
         if self.is_me_opt(post.user_id) {
-            if !self.is_staff() && !self.visible_post_types(settings)?.contains(&post.post_type) {
-                return Ok(false);
-            }
             if self.is_silenced() {
                 return Ok(false);
             }

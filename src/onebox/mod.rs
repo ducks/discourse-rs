@@ -1064,16 +1064,11 @@ async fn crawled_title(
         ));
     }
     let always = s.get("enable_inline_onebox_on_all_domains")?.truthy();
-    let allowed: Vec<String> = s
-        .get("allowed_inline_onebox_domains")?
-        .to_s()
-        .split('|')
-        .map(str::to_string)
-        .collect();
+    let allowed = s.get("allowed_inline_onebox_domains")?.to_s();
     let Some(uri) = crate::final_destination::Uri::parse(url) else {
         return Ok(None);
     };
-    if !always && !allowed.contains(&uri.host) {
+    if !always && !crate::hostname::listed(&uri.host, &allowed) {
         return Ok(None);
     }
     let fetcher = crate::final_destination::Fetcher {

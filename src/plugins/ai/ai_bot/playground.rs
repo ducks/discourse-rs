@@ -270,13 +270,15 @@ async fn publish_update(
 ) -> Result<(), AppError> {
     let mut conn = state.pool.acquire().await?;
     let users: Vec<i32> = sqlx::query_scalar(
-        "SELECT user_id FROM topic_allowed_users WHERE topic_id = $1 ORDER BY user_id",
+        "SELECT user_id FROM topic_allowed_users WHERE topic_id = $1 \
+           AND EXISTS (SELECT 1 FROM topics WHERE id = $1 AND deleted_at IS NULL) ORDER BY user_id",
     )
     .bind(post.topic_id)
     .fetch_all(&mut *conn)
     .await?;
     let groups: Vec<i32> = sqlx::query_scalar(
-        "SELECT group_id FROM topic_allowed_groups WHERE topic_id = $1 ORDER BY group_id",
+        "SELECT group_id FROM topic_allowed_groups WHERE topic_id = $1 \
+           AND EXISTS (SELECT 1 FROM topics WHERE id = $1 AND deleted_at IS NULL) ORDER BY group_id",
     )
     .bind(post.topic_id)
     .fetch_all(&mut *conn)

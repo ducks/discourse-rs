@@ -327,11 +327,8 @@ pub(super) fn add_rel_attributes(
         match uri_host(&encode_component(&href)) {
             Ok(host) => {
                 let same_domain = host.as_deref().is_none_or(|host| {
-                    host == site_host
-                        || host.ends_with(&format!(".{site_host}"))
-                        || allowlist
-                            .iter()
-                            .any(|u| host == u || host.ends_with(&format!(".{u}")))
+                    crate::hostname::within(host, site_host)
+                        || allowlist.iter().any(|u| crate::hostname::within(host, u))
                 });
                 if add_nofollow && !same_domain {
                     set_attr(&link, "rel", "noopener nofollow ugc");
@@ -547,13 +544,8 @@ pub(super) fn rel_settings(
     config: &Config,
 ) -> Result<(String, Vec<String>), CookError> {
     let urls = Urls { config, settings };
-    let allowlist: Vec<String> = settings
-        .get("exclude_rel_nofollow_domains")?
-        .to_s()
-        .split('|')
-        .filter(|s| !s.is_empty())
-        .map(str::to_string)
-        .collect();
+    let allowlist =
+        crate::hostname::normalize_list(&settings.get("exclude_rel_nofollow_domains")?.to_s());
     let site_host = uri_host(&urls.base_url()?)
         .ok()
         .flatten()

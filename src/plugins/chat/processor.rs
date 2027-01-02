@@ -655,7 +655,7 @@ async fn downloadable(
     };
     // SiteSetting.should_download_images?(src)
     let disabled = settings.get("disabled_image_download_domains")?.to_s();
-    Ok(crate::ruby::is_blank(&disabled) || !disabled.split('|').any(|d| d == host))
+    Ok(crate::ruby::is_blank(&disabled) || !crate::hostname::listed(&host, &disabled))
 }
 
 /// `Jobs::Chat::PullHotlinkedImages#execute`: each image of the

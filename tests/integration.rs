@@ -69,6 +69,7 @@ mod crawler;
 mod demo_smoke;
 mod direct_uploads;
 mod discourse_diff;
+mod edit_grants;
 mod external_auth;
 mod external_bot;
 mod fancy_title;

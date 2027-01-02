@@ -417,7 +417,17 @@ async fn agreeing_keeps_deletes_or_restores_the_message() {
     assert_eq!(agreed, 1);
     exec(&db, "DELETE FROM reviewables").await;
 
-    // agree_and_delete agrees with the flag and deletes the message
+    // agree_and_delete agrees with the flag and deletes the message, and
+    // what those watching the thread it started were told.
+    for sql in [
+        "INSERT INTO chat_threads (id, channel_id, original_message_id, original_message_user_id, status, replies_count, force, last_message_id, created_at, updated_at) \
+         VALUES (1, 2, 1, 2, 0, 1, false, 2, now(), now())",
+        "INSERT INTO user_chat_thread_memberships (user_id, thread_id, notification_level, created_at, updated_at) VALUES (3, 1, 3, now(), now())",
+        "INSERT INTO notifications (notification_type, user_id, data, created_at, updated_at) \
+         VALUES (40, 3, '{\"chat_thread_id\":1}', now(), now()), (40, 3, '{\"chat_thread_id\":2}', now(), now())",
+    ] {
+        exec(&db, sql).await;
+    }
     let id = fabricated(&db).await;
     let (status, body) = perform(&mut moderator, id, "agree_and_delete").await;
     assert_eq!(status, 200, "{body}");
@@ -428,6 +438,13 @@ async fn agreeing_keeps_deletes_or_restores_the_message() {
             .await
             .unwrap();
     assert_eq!(deleted_by, Some(4));
+    let told: Vec<String> = sqlx::query_scalar(
+        "SELECT data::json ->> 'chat_thread_id' FROM notifications WHERE notification_type = 40",
+    )
+    .fetch_all(&db.pool)
+    .await
+    .unwrap();
+    assert_eq!(told, ["2"]);
     exec(&db, "DELETE FROM reviewables").await;
 
     // agree_and_keep_deleted agrees with the flag and keeps the message

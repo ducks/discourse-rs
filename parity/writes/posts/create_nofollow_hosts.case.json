@@ -1,0 +1,14 @@
+{
+  "user": "user1",
+  "settings": { "exclude_rel_nofollow_domains": "Good.Example.|bücher.example" },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/posts.json",
+      "params": {
+        "topic_id": 35,
+        "raw": "Some [one](https://good.example/a), [two](https://www.GOOD.example./b), [three](https://xn--bcher-kva.example/c) and [four](https://notgood.example/d) links"
+      }
+    }
+  ]
+}

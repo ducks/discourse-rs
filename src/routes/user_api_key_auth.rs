@@ -483,8 +483,7 @@ pub async fn new(
     .await
 }
 
-/// `UserApiKey#has_push?`: allowed_user_api_push_urls is matched as a
-/// string (`include?`).
+/// `UserApiKey#has_push?`
 pub(super) fn has_push(
     settings: &SiteSettings,
     scopes: &[String],
@@ -497,7 +496,8 @@ pub(super) fn has_push(
         && settings
             .get("allowed_user_api_push_urls")?
             .to_s()
-            .contains(url))
+            .split('|')
+            .any(|allowed| allowed == url))
 }
 
 /// What creating a key needs from the request.
