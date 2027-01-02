@@ -1,0 +1,9 @@
+{"user": null,
+ "settings": {"chat_maximum_message_length": "100"},
+ "setup": ["INSERT INTO incoming_chat_webhooks (id, name, key, chat_channel_id, created_at, updated_at) VALUES (1, 'hook', 'abcd1234', 2, now(), now())"],
+ "requests": [
+  {"method": "POST", "path": "/chat/hooks/nope/slack.json", "params": {"payload": "not json"}},
+  {"method": "POST", "path": "/chat/hooks/abcd1234/slack.json", "params": {"payload": "not json"}},
+  {"method": "POST", "path": "/chat/hooks/abcd1234/slack.json", "params": {"text": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
+  {"method": "POST", "path": "/chat/hooks/abcd1234/slack.json", "params": {"text": "see <https://a.example|the site> and <https://b.example> and <https://a.example|the site>"}}
+ ]}

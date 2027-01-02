@@ -149,6 +149,15 @@ pub async fn update(
             "Too many present_channels",
         ));
     }
+    if leave
+        .as_ref()
+        .is_some_and(|l| l.len() > MAX_CHANNELS_PER_REQUEST)
+    {
+        return Ok(super::search::invalid_parameters(
+            &state,
+            "Too many leave_channels",
+        ));
+    }
     let mut out = Map::new();
     let mut conn = state.pool.acquire().await?;
     let settings =

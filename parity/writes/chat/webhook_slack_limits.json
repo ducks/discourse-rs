@@ -1,0 +1,237 @@
+{
+  "name": "webhook_slack_limits",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/chat/hooks/nope/slack.json",
+      "params": {
+        "payload": "not json"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat/hooks/abcd1234/slack.json",
+      "params": {
+        "payload": "not json"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat/hooks/abcd1234/slack.json",
+      "params": {
+        "text": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat/hooks/abcd1234/slack.json",
+      "params": {
+        "text": "see <https://a.example|the site> and <https://b.example> and <https://a.example|the site>"
+      }
+    }
+  ],
+  "started_at": "2027-01-02T10:54:17.766692",
+  "transaction_started_at": "2027-01-02T10:54:16.701",
+  "responses": [
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Discourse::InvalidParameters"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: [\"Message is too long (maximum is 100 characters)\"]"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK"
+      }
+    }
+  ],
+  "changes": {
+    "chat_channels": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 2,
+            "name": "General",
+            "slug": "general",
+            "type": "CategoryChannel",
+            "emoji": null,
+            "status": 0,
+            "created_at": "2026-11-03T05:07:24.951301",
+            "deleted_at": null,
+            "updated_at": "2026-12-23T17:20:31.649381",
+            "user_count": 3,
+            "chatable_id": 4,
+            "description": null,
+            "chatable_type": "Category",
+            "deleted_by_id": null,
+            "messages_count": 0,
+            "auto_join_users": true,
+            "last_message_id": null,
+            "user_count_stale": false,
+            "threading_enabled": false,
+            "delete_after_seconds": null,
+            "featured_in_category_id": null,
+            "allow_channel_wide_mentions": true
+          },
+          "after": {
+            "id": 2,
+            "name": "General",
+            "slug": "general",
+            "type": "CategoryChannel",
+            "emoji": null,
+            "status": 0,
+            "created_at": "2026-11-03T05:07:24.951301",
+            "deleted_at": null,
+            "updated_at": "2027-01-02T10:54:19.781069",
+            "user_count": 3,
+            "chatable_id": 4,
+            "description": null,
+            "chatable_type": "Category",
+            "deleted_by_id": null,
+            "messages_count": 0,
+            "auto_join_users": true,
+            "last_message_id": 1,
+            "user_count_stale": true,
+            "threading_enabled": false,
+            "delete_after_seconds": null,
+            "featured_in_category_id": null,
+            "allow_channel_wide_mentions": true
+          }
+        }
+      ]
+    },
+    "chat_message_search_data": {
+      "inserted": [
+        {
+          "locale": "en",
+          "version": 1,
+          "raw_data": "see [the site](https://a.example) and https://b.example and [the site](https://a.example) see https://a.example the site and https://b.example and https://a.example the site",
+          "search_data": "'a.example':4A,12,18 'b':6A,16 'b.example':6A,16 'example':4A,6A,12,16,18 'see':1A,11 'site':3A,14,20",
+          "chat_message_id": 1
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "chat_messages": {
+      "inserted": [
+        {
+          "id": 1,
+          "blocks": null,
+          "cooked": "<p>see <a href=\"https://a.example\" rel=\"noopener nofollow ugc\">the site</a> and <a href=\"https://b.example\" rel=\"noopener nofollow ugc\">https://b.example</a> and <a href=\"https://a.example\" rel=\"noopener nofollow ugc\">the site</a></p>",
+          "excerpt": "see the site and https://b.example and the site",
+          "message": "see [the site](https://a.example) and https://b.example and [the site](https://a.example)",
+          "user_id": -1,
+          "streaming": false,
+          "thread_id": null,
+          "created_at": "2027-01-02T10:54:19.770754",
+          "deleted_at": null,
+          "updated_at": "2027-01-02T10:54:19.770754",
+          "broadcasted": false,
+          "deleted_by_id": null,
+          "cooked_version": 2,
+          "created_by_sdk": false,
+          "in_reply_to_id": null,
+          "last_editor_id": -1,
+          "chat_channel_id": 2
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "chat_webhook_events": {
+      "inserted": [
+        {
+          "id": 1,
+          "created_at": "2027-01-02T10:54:19.778105",
+          "updated_at": "2027-01-02T10:54:19.778105",
+          "chat_message_id": 1,
+          "incoming_chat_webhook_id": 1
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_chat_channel_memberships": {
+      "inserted": [
+        {
+          "id": 5,
+          "muted": false,
+          "starred": false,
+          "user_id": -1,
+          "following": true,
+          "join_mode": 0,
+          "created_at": "2027-01-02T10:54:18.159428",
+          "updated_at": "2027-01-02T10:54:19.783268",
+          "muted_until": null,
+          "last_viewed_at": "2027-01-02T10:54:16.701",
+          "chat_channel_id": 2,
+          "notification_level": 1,
+          "last_viewed_pins_at": null,
+          "last_read_message_id": 1,
+          "mobile_notification_level": 1,
+          "desktop_notification_level": 1,
+          "last_unread_mention_when_emailed_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [
+    [
+      "Jobs::Chat::UpdateChannelUserCount in 3s",
+      {
+        "chat_channel_id": 2
+      }
+    ],
+    [
+      "Jobs::Chat::ProcessMessage",
+      {
+        "chat_message_id": 1,
+        "staged_id": null
+      }
+    ]
+  ],
+  "next_ids": {
+    "chat_messages": 1,
+    "chat_webhook_events": 1,
+    "user_chat_channel_memberships": 5
+  },
+  "settings": {
+    "chat_maximum_message_length": "100"
+  },
+  "setup": [
+    "INSERT INTO incoming_chat_webhooks (id, name, key, chat_channel_id, created_at, updated_at) VALUES (1, 'hook', 'abcd1234', 2, now(), now())"
+  ],
+  "recorded_from": {
+    "case": "a5b2b9ebe461524c6c976e0acbcc31da2e3a8af58c8b053036bf31ed0fa1d6b4",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

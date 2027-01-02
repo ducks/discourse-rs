@@ -138,11 +138,18 @@ pub(super) fn allowed_scopes(settings: &SiteSettings) -> Result<Vec<String>, App
 
 /// Ruby's `split(",")`: trailing empty pieces dropped.
 pub(super) fn split_scopes(scopes: &str) -> Vec<String> {
-    let mut out: Vec<String> = scopes.split(',').map(str::to_string).collect();
-    while out.last().is_some_and(String::is_empty) {
-        out.pop();
-    }
-    out
+    // Ruby's split drops the empty parts at the end.
+    let scopes = scopes.trim_end_matches(',');
+    unique(scopes.split(',').filter(|_| !scopes.is_empty()))
+}
+
+/// `uniq`
+pub(super) fn unique<'a>(scopes: impl Iterator<Item = &'a str>) -> Vec<String> {
+    let mut seen = std::collections::HashSet::new();
+    scopes
+        .filter(|s| seen.insert(*s))
+        .map(str::to_string)
+        .collect()
 }
 
 /// `validate_padding`

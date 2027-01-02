@@ -1,0 +1,77 @@
+{
+  "name": "client_create_repeated_scopes",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/user-api-key-client.json",
+      "params": {
+        "client_id": "registered-app",
+        "application_name": "Registered App",
+        "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqwmoi0ReR8abVU8G09ok\n3v/02ZaCQStHEzr8b4Wx6vTbOutpe7EoVL2O8OEeo49fpUJbTmmRsgJV7rm1rQVP\nVBQNGKHkpYLI+N24IyPyocJjZCsDdif7Fl2uVB8c1ASrI3PLb7PFV4Se1T3sgE7X\nB0ToQHK5gr/+1VCi0yW07GnZhXdmXZFuZNyGasalwxIcxwQtIVmWGriU80qNSsIV\nHI+phkrECrIa7V+qlqAUNb/XfGYQiiJYHSxkWsq29ZrSElF6P7+HwP5fVFBgnTQA\n9CspTQ6y6FmB4XqHeeFw1Nw2S4UGwEVCztVWdw2M0xOAYS//J9QES++Bkp3NDfMA\newIDAQAB\n-----END PUBLIC KEY-----\n",
+        "auth_redirect": "https://app.example.com/auth",
+        "scopes": "read, read,write,read"
+      }
+    }
+  ],
+  "started_at": "2027-01-02T10:54:24.842666",
+  "transaction_started_at": "2027-01-02T10:54:24.180644",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": "OK"
+      }
+    }
+  ],
+  "changes": {
+    "user_api_key_client_scopes": {
+      "inserted": [
+        {
+          "id": 1,
+          "name": "read",
+          "created_at": "2027-01-02T10:54:24.871566",
+          "updated_at": "2027-01-02T10:54:24.871566",
+          "user_api_key_client_id": 1
+        },
+        {
+          "id": 2,
+          "name": "write",
+          "created_at": "2027-01-02T10:54:24.873487",
+          "updated_at": "2027-01-02T10:54:24.873487",
+          "user_api_key_client_id": 1
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_api_key_clients": {
+      "inserted": [
+        {
+          "id": 1,
+          "client_id": "registered-app",
+          "created_at": "2027-01-02T10:54:24.867648",
+          "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqwmoi0ReR8abVU8G09ok\n3v/02ZaCQStHEzr8b4Wx6vTbOutpe7EoVL2O8OEeo49fpUJbTmmRsgJV7rm1rQVP\nVBQNGKHkpYLI+N24IyPyocJjZCsDdif7Fl2uVB8c1ASrI3PLb7PFV4Se1T3sgE7X\nB0ToQHK5gr/+1VCi0yW07GnZhXdmXZFuZNyGasalwxIcxwQtIVmWGriU80qNSsIV\nHI+phkrECrIa7V+qlqAUNb/XfGYQiiJYHSxkWsq29ZrSElF6P7+HwP5fVFBgnTQA\n9CspTQ6y6FmB4XqHeeFw1Nw2S4UGwEVCztVWdw2M0xOAYS//J9QES++Bkp3NDfMA\newIDAQAB\n-----END PUBLIC KEY-----\n",
+          "updated_at": "2027-01-02T10:54:24.867648",
+          "auth_redirect": "https://app.example.com/auth",
+          "application_name": "Registered App"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "user_api_key_client_scopes": 1,
+    "user_api_key_clients": 1
+  },
+  "settings": {
+    "allow_user_api_key_client_scopes": "read|write"
+  },
+  "recorded_from": {
+    "case": "deb5ef0c0e14aee846aaefadd4f780eb71390aac0de1c06c6f1b89050efa2869",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

@@ -204,7 +204,10 @@ pub(crate) async fn publish_new_channel(
 
 /// `ChannelMembershipManager#recalculate_user_count`: marked stale, and
 /// recounted by the job in 3 seconds (once while stale).
-async fn recalculate_user_count(conn: &mut PgConnection, channel_id: i64) -> Result<(), AppError> {
+pub(crate) async fn recalculate_user_count(
+    conn: &mut PgConnection,
+    channel_id: i64,
+) -> Result<(), AppError> {
     let marked = sqlx::query(
         "UPDATE chat_channels SET user_count_stale = TRUE, updated_at = $2 WHERE id = $1 AND NOT user_count_stale",
     )

@@ -162,23 +162,7 @@ impl Context<'_> {
     /// `ChannelMembershipManager#recalculate_user_count`: stale, recounted by
     /// the job in 3 seconds.
     pub(crate) async fn mark_user_count_stale(&mut self, channel_id: i64) -> Result<(), AppError> {
-        let marked = sqlx::query(
-            "UPDATE chat_channels SET user_count_stale = TRUE, updated_at = $2 WHERE id = $1 AND NOT user_count_stale",
-        )
-        .bind(channel_id)
-        .bind(crate::clock::now_naive())
-        .execute(&mut *self.conn)
-        .await?;
-        if marked.rows_affected() == 1 {
-            crate::jobs::enqueue_in(
-                &mut *self.conn,
-                3,
-                super::auto_join::UPDATE_USER_COUNT_JOB,
-                json!({ "chat_channel_id": channel_id }),
-            )
-            .await?;
-        }
-        Ok(())
+        super::auto_join::recalculate_user_count(&mut *self.conn, channel_id).await
     }
 
     /// POST /chat/api/channels/:id/memberships/me: `channel.add(user)`

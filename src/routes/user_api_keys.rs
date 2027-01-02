@@ -218,11 +218,12 @@ pub async fn client_create(
             None => return Ok(param_missing(name)),
         }
     }
-    let scopes: Vec<String> = values[4]
-        .split(',')
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty())
-        .collect();
+    let scopes = super::user_api_key_auth::unique(
+        values[4]
+            .split(',')
+            .map(str::trim)
+            .filter(|s| !s.is_empty()),
+    );
     if scopes.is_empty() {
         return Ok(super::search::invalid_parameters(&state, "scopes"));
     }

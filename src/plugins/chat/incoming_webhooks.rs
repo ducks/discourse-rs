@@ -62,38 +62,25 @@ pub fn process_text(text: &str) -> String {
     static LINK: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
         regex::Regex::new(r"(<[^\n<|>]+>|<[^\n<>]+>)").expect("the mrkdwn link pattern")
     });
-    let mut text = text.replace("<!here>", "@here").replace("<!all>", "@all");
-    let matches: Vec<String> = LINK
-        .find_iter(&text.clone())
-        .map(|m| m.as_str().to_string())
-        .collect();
-    for m in matches {
-        let (link, title) = if m.contains('|') {
-            let mut parts = m.split('|');
-            (
-                parts.next().unwrap_or_default().to_string(),
-                parts.next().map(str::to_string),
-            )
-        } else {
-            (m.clone(), None)
-        };
-        let strip = |s: &str| s.replace(['<', '>'], "");
-        let link = strip(&link);
-        text = match title {
-            Some(title) => text.replace(&m, &format!("[{}]({link})", strip(&title))),
-            None => text.replace(&m, &link),
-        };
-    }
-    text
+    let text = text.replace("<!here>", "@here").replace("<!all>", "@all");
+    LINK.replace_all(&text, |m: &regex::Captures| {
+        // Ruby's split drops the empty parts at the end.
+        let inner = m[0][1..m[0].len() - 1].trim_end_matches('|');
+        let mut parts = inner.split('|');
+        let link = parts.next().unwrap_or_default();
+        match parts.next() {
+            Some(title) => format!("[{title}]({link})"),
+            None => link.to_string(),
+        }
+    })
+    .into_owned()
 }
 
 /// The payload's first legacy attachment's fallback, unescaped
-/// (`process_legacy_attachments`); None where Rails raises NoMethodError.
+/// (`legacy_attachment_text`); None where Rails raises NoMethodError.
 pub fn legacy_attachment_text(attachments: &Value) -> Option<String> {
     let fallback = attachments.get(0)?.get("fallback")?.as_str()?;
-    Some(process_text(&crate::category_writes::cgi_unescape(
-        fallback,
-    )))
+    Some(crate::category_writes::cgi_unescape(fallback))
 }
 
 impl Context<'_> {
@@ -183,6 +170,7 @@ mod tests {
             process_text("see <https://example.com|the site> or <https://other.com>"),
             "see [the site](https://example.com) or https://other.com"
         );
+        assert_eq!(process_text("<a|> <a|b|c> <|t> <|>"), "a [b](a) [t]() ");
     }
 
     #[test]
@@ -190,7 +178,7 @@ mod tests {
         let attachments = json!([{ "fallback": "Alert%20%3Chttps%3A%2F%2Fx.com%7Clink%3E" }]);
         assert_eq!(
             legacy_attachment_text(&attachments).as_deref(),
-            Some("Alert [link](https://x.com)")
+            Some("Alert <https://x.com|link>")
         );
         assert_eq!(legacy_attachment_text(&json!([])), None);
     }

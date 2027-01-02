@@ -1112,7 +1112,7 @@ async fn crawled_title(
         .filter(|t| t.chars().count() >= 2),
     }
     // onebox_for
-    .map(|t| s.emojis().gsub_to_unicode(&t));
+    .map(|t| truncated_title(s.emojis().gsub_to_unicode(&t)));
     let title = match title {
         Some(t) if !t.trim().is_empty() => Some(censored(conn, s, t).await?),
         t => t,
@@ -1124,6 +1124,16 @@ async fn crawled_title(
     };
     crate::owned_schema::cached_setex(conn, &key, ttl, &serde_json::to_string(&title)?).await?;
     Ok(Some(title))
+}
+
+/// `title.truncate(InlineOneboxer::MAX_TITLE_LENGTH)`
+fn truncated_title(title: String) -> String {
+    const MAX_TITLE_LENGTH: usize = 500;
+    if title.chars().count() <= MAX_TITLE_LENGTH {
+        return title;
+    }
+    let kept: String = title.chars().take(MAX_TITLE_LENGTH - 3).collect();
+    format!("{kept}...")
 }
 
 /// `WordWatcher.censor_text`, which onebox_for runs on a title.
@@ -1769,6 +1779,14 @@ fn oneboxed_images(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_crawled_title_is_cut_at_500_characters() {
+        let fits = "\u{e9}".repeat(500);
+        assert_eq!(truncated_title(fits.clone()), fits);
+        let cut = truncated_title(format!("{fits}x"));
+        assert_eq!(cut, format!("{}...", "\u{e9}".repeat(497)));
+    }
 
     /// CookedPostProcessor#post_process_oneboxes' image pass on the
     /// reference, the same sizes in its @size_cache (max 690x500).

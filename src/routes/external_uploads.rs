@@ -38,6 +38,8 @@ pub enum Controller {
 /// `ExternalUploadManager::DOWNLOAD_LIMIT`
 const DOWNLOAD_LIMIT: u64 = 100 * 1024 * 1024;
 /// `ExternalUploadManager::SIZE_MISMATCH_BAN_MINUTES`
+const MAX_PARTS_PER_PRESIGN_BATCH: usize = 100;
+
 const SIZE_MISMATCH_BAN_SECONDS: i64 = 5 * 60;
 const BAN_USER_REDIS_PREFIX: &str = "ban_user_from_external_uploads_";
 
@@ -733,11 +735,16 @@ pub async fn batch_presign_multipart_parts(
     {
         return Ok(r);
     }
-    let raw: Vec<Value> = match part_numbers {
-        Value::Array(a) => a,
-        Value::Object(o) => o.into_values().collect(),
-        other => vec![other],
+    // validate_part_numbers
+    let Value::Array(raw) = part_numbers else {
+        return Ok(super::search::invalid_parameters(state, "part_numbers"));
     };
+    if raw.len() > MAX_PARTS_PER_PRESIGN_BATCH {
+        return Ok(super::search::invalid_parameters(
+            state,
+            &format!("At most {MAX_PARTS_PER_PRESIGN_BATCH} part numbers are allowed"),
+        ));
+    }
     let mut numbers = Vec::new();
     for value in &raw {
         match part_number(value) {
