@@ -136,13 +136,18 @@ test("what is under way is shown, and can be stopped", async ({ page, context })
       { cooked, done },
     );
   const thinking = "<details class='ai-thinking'><summary>Thinking</summary><p>Hm.</p></details>";
-  await say(`${thinking}<p>So</p>`);
-  await expect(reply).toHaveClass(/streaming/);
-  await expect(reply.locator(".cooked .progress-dot")).toHaveCount(1);
-  await expect(reply.locator("button.ai-retry-streaming")).toBeHidden();
+  // The page's first live update draws the reply as it is saved, which
+  // can come after this and take it away: then it is said again.
+  await expect(async () => {
+    await say(`${thinking}<p>So</p>`);
+    await expect(reply).toHaveClass(/streaming/, { timeout: 1000 });
+    await expect(reply.locator(".cooked .progress-dot")).toHaveCount(1, { timeout: 1000 });
+    await expect(reply.locator("button.ai-retry-streaming")).toBeHidden({ timeout: 1000 });
+    await reply.locator("details.ai-details > summary").click({ timeout: 2000 });
+    await expect(reply.locator("details.ai-details")).toHaveAttribute("open", "", { timeout: 1000 });
+  }).toPass({ timeout: 30_000 });
 
   // What the reader opened stays open as more is written.
-  await reply.locator("details.ai-details > summary").click();
   await say(`${thinking}<p>So far</p>`);
   await expect(reply.locator(".cooked > p")).toHaveText("So far");
   await expect(reply.locator("details.ai-details")).toHaveAttribute("open", "");
@@ -244,12 +249,11 @@ test("conversations are grouped by date and starred from their menu", async ({ p
   const older = await start(context, label("A question of last week for you"));
   const oldest = await start(context, label("A question of last year for you"));
   const ids = [older.topic_id, oldest.topic_id].map(String);
-  // Once answered, so no reply bumps them again.
-  await expect
-    .poll(() => sql("SELECT count(*) FROM posts WHERE topic_id IN (:'p1'::int, :'p2'::int) AND post_number = 2 AND raw <> ''", ...ids)[0][0], {
-      timeout: 30_000,
-    })
-    .toBe("2");
+  // Once answered and titled, so no reply bumps them again and no title
+  // replaces the one sent below.
+  for (const id of ids) {
+    await settled(`/t/${id}`);
+  }
   sql("UPDATE topics SET last_posted_at = now() - interval '5 days' WHERE id = :'p1'::int", ids[0]);
   sql("UPDATE topics SET last_posted_at = now() - interval '400 days' WHERE id = :'p1'::int", ids[1]);
 
