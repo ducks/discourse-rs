@@ -1277,7 +1277,7 @@ pub async fn personal_messages(
     if guardian.user_id() != Some(user.id) && !guardian.is_admin() {
         return Ok(not_found(&state));
     }
-    let rows: Vec<(i32, String, i64)> = sqlx::query_as(
+    let rows: Vec<(i32, String, i64)> = sqlx::query_as(&format!(
         "SELECT tags.id, tags.name, COUNT(topics.id) AS count FROM tags \
          JOIN topic_tags ON tags.id = topic_tags.tag_id \
          JOIN topics ON topics.id = topic_tags.topic_id AND topics.deleted_at IS NULL \
@@ -1286,8 +1286,9 @@ pub async fn personal_messages(
            SELECT topic_id FROM topic_allowed_users WHERE user_id = $1 \
            UNION SELECT tg.topic_id FROM topic_allowed_groups tg \
            JOIN group_users gu ON gu.user_id = $1 AND gu.group_id = tg.group_id) \
-         GROUP BY tags.id, tags.name ORDER BY count DESC LIMIT 1000",
-    )
+         AND tags.id IN {} GROUP BY tags.id, tags.name ORDER BY count DESC LIMIT 1000",
+        crate::tags::visible_tag_ids_subquery(&guardian, &s)?
+    ))
     .bind(user.id)
     .fetch_all(&mut *conn)
     .await?;

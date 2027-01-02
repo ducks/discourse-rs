@@ -148,6 +148,22 @@ pub async fn min_score(
     Ok(priority(conn, id).await?.unwrap_or(0.0))
 }
 
+/// [`min_score`] where the site's settings are not at hand: the stored
+/// setting, or its default.
+pub async fn stored_min_score(conn: &mut PgConnection) -> Result<f64, sqlx::Error> {
+    let stored: Option<Option<String>> = sqlx::query_scalar(
+        "SELECT value FROM site_settings WHERE name = 'reviewable_default_visibility'",
+    )
+    .fetch_optional(&mut *conn)
+    .await?;
+    let id = match stored.flatten().as_deref() {
+        Some("high") => 10,
+        Some("medium") => 5,
+        _ => 0,
+    };
+    Ok(priority(conn, id).await?.unwrap_or(0.0))
+}
+
 /// `Reviewable.sensitivity_score(SiteSetting.<setting>, scale:)`
 pub async fn sensitivity_score(
     conn: &mut PgConnection,

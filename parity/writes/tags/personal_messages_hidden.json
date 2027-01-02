@@ -1,0 +1,87 @@
+{
+  "name": "personal_messages_hidden",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/tags/personal_messages/user1.json"
+    }
+  ],
+  "started_at": "2027-01-02T07:17:35.480974",
+  "transaction_started_at": "2027-01-02T07:17:34.762916",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "tags": [
+          {
+            "id": 1,
+            "name": "howto",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "kh/1AeWH/UtHepRINTFqrq+Wr20=",
+            "created_at": "2027-01-02T07:17:35.035537",
+            "rotated_at": "2027-01-02T07:17:35.03505",
+            "updated_at": "2027-01-02T07:17:35.035537",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "kh/1AeWH/UtHepRINTFqrq+Wr20=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-02T07:17:35.493123",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "kh/1AeWH/UtHepRINTFqrq+Wr20=",
+            "created_at": "2027-01-02T07:17:35.035537",
+            "rotated_at": "2027-01-02T07:17:35.03505",
+            "updated_at": "2027-01-02T07:17:35.035537",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "kh/1AeWH/UtHepRINTFqrq+Wr20=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "settings": {
+    "pm_tags_allowed_for_groups": "1|2|12"
+  },
+  "setup": [
+    "INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) SELECT t.id, 1, now(), now() FROM topics t WHERE t.archetype = 'private_message' AND t.deleted_at IS NULL AND t.id IN (SELECT topic_id FROM topic_allowed_users WHERE user_id = 3) ORDER BY t.id LIMIT 1",
+    "UPDATE tags SET pm_topic_count = 1 WHERE id = 1",
+    "INSERT INTO tags (id, name, slug, created_at, updated_at, pm_topic_count) VALUES (9611, 'secret', 'secret', now(), now(), 1)",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at) VALUES (9601, 'Staff only', now(), now())",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9611, 9601, now(), now())",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9601, 3, 1, now(), now())",
+    "INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) SELECT topic_id, 9611, now(), now() FROM topic_tags WHERE tag_id = 1 AND topic_id IN (SELECT topic_id FROM topic_allowed_users WHERE user_id = 3)"
+  ],
+  "recorded_from": {
+    "case": "e4542174d7ff11a97c2ef513f0267c896b324a8fccad6fe28d29f3a029da0d7e",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

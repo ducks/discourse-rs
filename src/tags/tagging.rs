@@ -945,7 +945,21 @@ pub async fn filter_allowed_tags(
                 && (filter_for_non_admin || group_tags.len() as i64 >= opts.limit.unwrap_or(0))
             {
                 wheres.push(format!("id IN ({})", int_list(&group_tags)));
-                required_group = Some(RequiredTagGroup { name, min_count });
+                let shown = match opts.guardian {
+                    Some(g) if filter_for_non_admin => {
+                        sqlx::query_scalar(&format!(
+                            "SELECT EXISTS (SELECT 1 FROM tag_groups WHERE id = $1 AND {})",
+                            crate::tags::visible_tag_groups_where(g, settings)?
+                        ))
+                        .bind(group_id)
+                        .fetch_one(&mut *conn)
+                        .await?
+                    }
+                    _ => true,
+                };
+                if shown {
+                    required_group = Some(RequiredTagGroup { name, min_count });
+                }
                 required_tag_ids = Some(group_tags);
             }
         }

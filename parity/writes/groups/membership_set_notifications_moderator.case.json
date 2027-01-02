@@ -1,0 +1,15 @@
+{
+  "user": "user0",
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 2",
+    "INSERT INTO groups (id, name, user_count, members_visibility_level, created_at, updated_at) VALUES (9001, 'owned', 2, 4, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (9002, 'open', 1, 0, '2026-10-01 10:00:00', '2026-10-01 10:00:00')",
+    "INSERT INTO group_users (id, group_id, user_id, owner, notification_level, created_at, updated_at) VALUES (90001, 9001, 3, FALSE, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (90002, 9001, 2, FALSE, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00'), (90003, 9002, 3, FALSE, 3, '2026-10-01 10:00:00', '2026-10-01 10:00:00')"
+  ],
+  "requests": [
+    {"method": "POST", "path": "/groups/owned/notifications.json", "params": {"notification_level": 1, "user_id": 3}},
+    {"method": "POST", "path": "/groups/owned/notifications.json", "params": {"notification_level": 1, "user_id": 4}},
+    {"method": "POST", "path": "/groups/owned/notifications.json", "params": {"notification_level": 1, "user_id": 2}},
+    {"method": "POST", "path": "/groups/open/notifications.json", "params": {"notification_level": 1, "user_id": 3}},
+    {"method": "POST", "path": "/groups/open/notifications.json", "params": {"notification_level": 1, "user_id": 4}}
+  ]
+}
