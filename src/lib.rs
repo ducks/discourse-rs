@@ -294,6 +294,9 @@ pub fn app(state: AppState) -> Router {
             state.clone(),
             session::current::layer,
         ))
+        .layer(axum::middleware::from_fn(
+            routes::served_uploads::sandbox_svg,
+        ))
         .layer(compression())
         // Outside compression: a hit runs nothing else and is sent as it
         // was stored, compressed for the encoding in its key.

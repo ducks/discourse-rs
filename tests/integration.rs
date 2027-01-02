@@ -137,6 +137,7 @@ mod review_pages;
 mod review_penalties;
 mod schema;
 mod search;
+mod served_uploads;
 mod session_confirmation;
 mod sessions;
 mod sidebar;
