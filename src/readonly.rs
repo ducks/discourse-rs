@@ -326,11 +326,11 @@ pub async fn gate(
     request.extensions_mut().insert(mode);
     // The rescue's response skips the after_actions: no header on it.
     if blocked && !csrf_failed {
-        return refused(&state, &guardian, &headers, &uri, json).await;
+        return crate::heap::on_heap(|| refused(&state, &guardian, &headers, &uri, json)).await;
     }
     let mut response = next.run(request).await;
     if response.extensions().get::<Raised>().is_some() {
-        return refused(&state, &guardian, &headers, &uri, json).await;
+        return crate::heap::on_heap(|| refused(&state, &guardian, &headers, &uri, json)).await;
     }
     if mode.readonly {
         response

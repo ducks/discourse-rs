@@ -254,20 +254,22 @@ async fn create_as(
     };
     let guardian = Guardian::for_user(&mut conn, &sender).await?;
     drop(conn);
-    let outcome = Box::pin(create::create_with(
-        db.reborrow(),
-        ctx,
-        &guardian,
-        NewPost {
-            raw,
-            title: Some(title),
-            pm_recipients: Some(vec![recipient.username.to_lowercase()]),
-            skip_validations: true,
-            subtype: Some("system_message".to_string()),
-            post_alert_options,
-            ..Default::default()
-        },
-    ))
+    let outcome = crate::heap::on_heap(|| {
+        create::create_with(
+            db.reborrow(),
+            ctx,
+            &guardian,
+            NewPost {
+                raw,
+                title: Some(title),
+                pm_recipients: Some(vec![recipient.username.to_lowercase()]),
+                skip_validations: true,
+                subtype: Some("system_message".to_string()),
+                post_alert_options,
+                ..Default::default()
+            },
+        )
+    })
     .await?;
     let post_id = match outcome {
         Outcome::Created { post_id } => post_id,

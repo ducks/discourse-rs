@@ -277,7 +277,7 @@ pub async fn create(
     guardian: &Guardian,
     args: NewPost,
 ) -> Result<Outcome, AppError> {
-    create_with(Db::Pool(pool), ctx, guardian, args).await
+    crate::heap::on_heap(|| create_with(Db::Pool(pool), ctx, guardian, args)).await
 }
 
 /// `create` on `db`: on a caller's connection, PostCreator's transaction
@@ -312,7 +312,8 @@ pub async fn create_with(
     // Without validations (PostCreator's save(validate: false)) none are
     // extracted or written.
     let polls = if !args.skip_validations && crate::plugins::poll::enabled(s)? {
-        let extracted = crate::plugins::poll::extract_raw(ctx, &args.raw).await?;
+        let extracted =
+            crate::heap::on_heap(|| crate::plugins::poll::extract_raw(ctx, &args.raw)).await?;
         match crate::plugins::poll::validate_polls(s, ctx.i18n, extracted)? {
             Ok(polls) => polls,
             Err(errors) => {
@@ -432,19 +433,17 @@ pub async fn create_with(
         // NewPostManager#perform: messages are never queued; anything else
         // post_needs_approval? finds a reason for goes to the queue.
         if !private_message {
-            let approval = validate::post_needs_approval(
-                &mut conn,
-                ctx,
-                guardian,
-                &validate::ApprovalArgs {
-                    raw: &args.raw,
-                    title: args.title.as_deref(),
-                    topic_id: args.topic_id,
-                    category_id,
-                    typing_duration_msecs: args.typing_duration_msecs.unwrap_or(0),
-                    first_post_checks: args.first_post_checks,
-                },
-            )
+            let approval_args = validate::ApprovalArgs {
+                raw: &args.raw,
+                title: args.title.as_deref(),
+                topic_id: args.topic_id,
+                category_id,
+                typing_duration_msecs: args.typing_duration_msecs.unwrap_or(0),
+                first_post_checks: args.first_post_checks,
+            };
+            let approval = crate::heap::on_heap(|| {
+                validate::post_needs_approval(&mut conn, ctx, guardian, &approval_args)
+            })
             .await?;
             if let Some(reason) = approval.reason {
                 // The queued post's payload would carry them.
@@ -464,17 +463,21 @@ pub async fn create_with(
                     id: t.id,
                     category_id: t.category_id,
                 });
-                return super::enqueue::enqueue(
-                    db.pool_or(&ctx.host.pool),
-                    ctx,
-                    guardian,
-                    &args,
-                    &approval,
-                    reason,
-                    category_id,
-                    topic.as_ref(),
-                    !polls.is_empty(),
-                )
+                // Boxed: silencing the author comes back here to post a
+                // system message.
+                return crate::heap::on_heap(|| {
+                    super::enqueue::enqueue(
+                        db.pool_or(&ctx.host.pool),
+                        ctx,
+                        guardian,
+                        &args,
+                        &approval,
+                        reason,
+                        category_id,
+                        topic.as_ref(),
+                        !polls.is_empty(),
+                    )
+                })
                 .await;
             }
         }
@@ -589,14 +592,16 @@ pub async fn create_with(
                 .await?,
             );
             if errors.is_empty()
-                && let Some(selection) = topic_tag_selection(
-                    &mut conn,
-                    ctx,
-                    guardian,
-                    category_id,
-                    private_message,
-                    args.tags.as_ref(),
-                )
+                && let Some(selection) = crate::heap::on_heap(|| {
+                    topic_tag_selection(
+                        &mut conn,
+                        ctx,
+                        guardian,
+                        category_id,
+                        private_message,
+                        args.tags.as_ref(),
+                    )
+                })
                 .await?
             {
                 errors.extend(selection.errors);
@@ -713,23 +718,19 @@ pub async fn create_with(
     let cooked = if oversized {
         String::new()
     } else {
-        pretty_text::cook(
-            ctx.host,
-            &raw,
-            &MarkdownOptions {
-                topic_id: topic_id_for_cook.map(i64::from),
-                post_id: None,
-                user_id: Some(i64::from(user.id)),
-                force_quote_link: false,
-                omit_nofollow,
-                chat: false,
-                // Filtered for the topic once it exists (below).
-                hashtag_destination: Some(
-                    crate::pretty_text::hashtag_audience::HashtagDestination::Skip,
-                ),
-            },
-        )
-        .await?
+        let options = MarkdownOptions {
+            topic_id: topic_id_for_cook.map(i64::from),
+            post_id: None,
+            user_id: Some(i64::from(user.id)),
+            force_quote_link: false,
+            omit_nofollow,
+            chat: false,
+            // Filtered for the topic once it exists (below).
+            hashtag_destination: Some(
+                crate::pretty_text::hashtag_audience::HashtagDestination::Skip,
+            ),
+        };
+        crate::heap::on_heap(|| pretty_text::cook(ctx.host, &raw, &options)).await?
     };
     let base_path = ctx.config.globals.relative_url_root().to_string();
     let analysis = validate::analyze_stripped(
@@ -795,22 +796,19 @@ pub async fn create_with(
             return Ok(Outcome::Invalid(vec![ctx.t("spamming_host")]));
         }
     }
-    let mut errors = validate::validate_post(
-        &mut conn,
-        ctx,
-        guardian,
-        &PostInput {
-            raw: &raw,
-            topic_id: topic_id_for_cook,
-            first_post: false,
-            private_message,
-            new_record: true,
-            post_id: None,
-            user_id: user.id,
-            edit: None,
-        },
-        &analysis,
-    )
+    let input = PostInput {
+        raw: &raw,
+        topic_id: topic_id_for_cook,
+        first_post: false,
+        private_message,
+        new_record: true,
+        post_id: None,
+        user_id: user.id,
+        edit: None,
+    };
+    let mut errors = crate::heap::on_heap(|| {
+        validate::validate_post(&mut conn, ctx, guardian, &input, &analysis)
+    })
     .await?;
     // Post's before_validation reject_oversized_raw: PostValidator's errors,
     // and no other validation callback runs.
@@ -818,21 +816,18 @@ pub async fn create_with(
         return Ok(Outcome::Invalid(errors));
     }
     // discourse-policy's validate_policy, before poll's (load order).
-    if let Some(error) = crate::plugins::policy::lifecycle::validate_post(
-        &mut conn,
-        ctx.host,
-        s,
-        ctx.i18n,
-        &crate::plugins::policy::lifecycle::Saving {
-            old_cooked: None,
-            new_raw: &args.raw,
-            // create_topic makes a post in an all_topics_wiki category a wiki
-            // before the save validates it.
-            wiki: plan.as_ref().is_some_and(|p| p.all_topics_wiki),
-            acting_user_id: Some(user.id),
-            user_id: Some(user.id),
-        },
-    )
+    let saving = crate::plugins::policy::lifecycle::Saving {
+        old_cooked: None,
+        new_raw: &args.raw,
+        // create_topic makes a post in an all_topics_wiki category a wiki
+        // before the save validates it.
+        wiki: plan.as_ref().is_some_and(|p| p.all_topics_wiki),
+        acting_user_id: Some(user.id),
+        user_id: Some(user.id),
+    };
+    if let Some(error) = crate::heap::on_heap(|| {
+        crate::plugins::policy::lifecycle::validate_post(&mut conn, ctx.host, s, ctx.i18n, &saving)
+    })
     .await?
     {
         errors.push(error);
@@ -876,22 +871,19 @@ pub async fn create_with(
     if new_topic {
         // Saving the post validates again with the topic in place, which
         // makes it a first post.
-        let errors = validate::validate_post(
-            &mut conn,
-            ctx,
-            guardian,
-            &PostInput {
-                raw: &raw,
-                topic_id: None,
-                first_post: true,
-                private_message,
-                new_record: true,
-                post_id: None,
-                user_id: user.id,
-                edit: None,
-            },
-            &analysis,
-        )
+        let input = PostInput {
+            raw: &raw,
+            topic_id: None,
+            first_post: true,
+            private_message,
+            new_record: true,
+            post_id: None,
+            user_id: user.id,
+            edit: None,
+        };
+        let errors = crate::heap::on_heap(|| {
+            validate::validate_post(&mut conn, ctx, guardian, &input, &analysis)
+        })
         .await?;
         if !errors.is_empty() && !args.skip_validations {
             return Ok(Outcome::Invalid(errors));
@@ -1109,18 +1101,20 @@ pub async fn create_with(
             false,
         ),
         (None, Some(plan)) => {
-            let id = match create_topic(
-                &mut tx,
-                ctx,
-                guardian,
-                args.creator_guardian.as_ref().unwrap_or(guardian),
-                &poster,
-                plan,
-                args.advance_draft,
-                &mut performed,
-                args.skip_validations,
-                &mut tag_hooks,
-            )
+            let id = match crate::heap::on_heap(|| {
+                create_topic(
+                    &mut tx,
+                    ctx,
+                    guardian,
+                    args.creator_guardian.as_ref().unwrap_or(guardian),
+                    &poster,
+                    plan,
+                    args.advance_draft,
+                    &mut performed,
+                    args.skip_validations,
+                    &mut tag_hooks,
+                )
+            })
             .await?
             {
                 Ok(id) => id,
@@ -1637,7 +1631,7 @@ pub async fn create_with(
     // hooks listening (their jobs come before PostJobsEnqueuer's).
     // Email::Receiver skips them and triggers both after the jobs.
     if args.email.is_none() && !args.import_mode {
-        after_events(&mut tx, ctx, new_topic, topic_id, post_id).await?;
+        crate::heap::on_heap(|| after_events(&mut tx, ctx, new_topic, topic_id, post_id)).await?;
         // ... and to discourse-ai: the AI bot's answer.
         Box::pin(crate::plugins::ai::ai_bot::schedule::post_created(
             &mut tx,
@@ -1691,7 +1685,7 @@ pub async fn create_with(
         }
     }
     if args.email.is_some() {
-        after_events(&mut tx, ctx, new_topic, topic_id, post_id).await?;
+        crate::heap::on_heap(|| after_events(&mut tx, ctx, new_topic, topic_id, post_id)).await?;
     }
     if !args.import_mode {
         crate::badge_granter::queue(

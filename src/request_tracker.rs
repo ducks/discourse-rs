@@ -459,9 +459,11 @@ pub async fn layer(
         return Ok(next.run(request).await);
     }
     if !state.config.track_requests {
-        return match check_limits(&state, &mut request, &path).await? {
+        return match crate::heap::on_heap(|| check_limits(&state, &mut request, &path)).await? {
             Checked::Refused(response) => Ok(response),
-            Checked::Proceed(counted) => run_app(&state, request, next, &path, counted).await,
+            Checked::Proceed(counted) => {
+                crate::heap::on_heap(|| run_app(&state, request, next, &path, counted)).await
+            }
         };
     }
 
@@ -501,44 +503,49 @@ pub async fn layer(
 
     let mut skip = false;
     let mut tracked = tracking::Tracked::default();
-    let mut response = match check_limits(&state, &mut request, &path).await? {
-        Checked::Refused(response) => response,
-        Checked::Proceed(counted) => {
-            if parts.is_beacon() {
-                if same_origin(&state, &headers).await? {
+    let mut response =
+        match crate::heap::on_heap(|| check_limits(&state, &mut request, &path)).await? {
+            Checked::Refused(response) => response,
+            Checked::Proceed(counted) => {
+                if parts.is_beacon() {
+                    if same_origin(&state, &headers).await? {
+                        bare(StatusCode::NO_CONTENT)
+                    } else {
+                        skip = true;
+                        bare(StatusCode::FORBIDDEN)
+                    }
+                } else if parts.is_pageview() {
                     bare(StatusCode::NO_CONTENT)
-                } else {
+                } else if parts.is_engagement() {
                     skip = true;
-                    bare(StatusCode::FORBIDDEN)
-                }
-            } else if parts.is_pageview() {
-                bare(StatusCode::NO_CONTENT)
-            } else if parts.is_engagement() {
-                skip = true;
-                if same_origin(&state, &headers).await? {
-                    tracking::track_session_engagement(&state, &body);
-                    bare(StatusCode::NO_CONTENT)
+                    if same_origin(&state, &headers).await? {
+                        tracking::track_session_engagement(&state, &body);
+                        bare(StatusCode::NO_CONTENT)
+                    } else {
+                        bare(StatusCode::FORBIDDEN)
+                    }
                 } else {
-                    bare(StatusCode::FORBIDDEN)
-                }
-            } else {
-                let (response, marked) =
-                    tracking::scope(run_app(&state, request, next, &path, counted)).await;
-                tracked = marked;
-                let mut response = response?;
-                let runtime = format!("{:.6}", started.elapsed().as_secs_f64());
-                if let Ok(v) = HeaderValue::from_str(&runtime) {
-                    response.headers_mut().insert("X-Runtime", v);
-                }
-                if tracked.bad_token {
+                    let (response, marked) = crate::heap::on_heap(|| {
+                        tracking::scope(crate::heap::on_heap(|| {
+                            run_app(&state, request, next, &path, counted)
+                        }))
+                    })
+                    .await;
+                    tracked = marked;
+                    let mut response = response?;
+                    let runtime = format!("{:.6}", started.elapsed().as_secs_f64());
+                    if let Ok(v) = HeaderValue::from_str(&runtime) {
+                        response.headers_mut().insert("X-Runtime", v);
+                    }
+                    if tracked.bad_token {
+                        response
+                            .headers_mut()
+                            .insert("Discourse-Logged-Out", HeaderValue::from_static("1"));
+                    }
                     response
-                        .headers_mut()
-                        .insert("Discourse-Logged-Out", HeaderValue::from_static("1"));
                 }
-                response
             }
-        }
-    };
+        };
 
     if skip {
         return Ok(response);

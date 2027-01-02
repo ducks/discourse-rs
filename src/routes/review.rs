@@ -131,15 +131,17 @@ pub async fn perform(
             .filter(|id| !id.trim().is_empty())
             .map(|id| crate::ruby::to_i(&id)),
     };
-    let outcome = review::perform(
-        &mut tx,
-        &ctx,
-        &guardian,
-        reviewable_id,
-        &action_id,
-        version,
-        &extra,
-    )
+    let outcome = crate::heap::on_heap(|| {
+        review::perform(
+            &mut tx,
+            &ctx,
+            &guardian,
+            reviewable_id,
+            &action_id,
+            version,
+            &extra,
+        )
+    })
     .await?;
     Ok(match outcome {
         Outcome::Done(result) => {

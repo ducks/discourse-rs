@@ -186,24 +186,28 @@ pub async fn perform(
     .await?;
     match row.kind.as_str() {
         "ReviewableQueuedPost" => {
-            queued(
-                conn,
-                ctx,
-                guardian,
-                &performer,
-                &row,
-                action_id,
-                version,
-                args,
-                mailer,
-                deferred.is_some(),
-            )
+            crate::heap::on_heap(|| {
+                queued(
+                    conn,
+                    ctx,
+                    guardian,
+                    &performer,
+                    &row,
+                    action_id,
+                    version,
+                    args,
+                    mailer,
+                    deferred.is_some(),
+                )
+            })
             .await
         }
         "ReviewablePost" => {
-            reviewed(
-                conn, ctx, guardian, &performer, &row, action_id, version, args, deferred,
-            )
+            crate::heap::on_heap(|| {
+                reviewed(
+                    conn, ctx, guardian, &performer, &row, action_id, version, args, deferred,
+                )
+            })
             .await
         }
         _ => Err(Unsupported("reviewable types other than posts").into()),
@@ -517,7 +521,9 @@ async fn queued(
             let author = author
                 .as_ref()
                 .ok_or(Unsupported("approving a queued post without its author"))?;
-            created = Some(approve(&mut *conn, ctx, performer, row, author).await?);
+            created = Some(
+                crate::heap::on_heap(|| approve(&mut *conn, ctx, performer, row, author)).await?,
+            );
             APPROVED
         }
         "reject_post" => {
@@ -536,7 +542,8 @@ async fn queued(
             let author = author
                 .as_ref()
                 .ok_or(Unsupported("revising a queued post without its author"))?;
-            revise_message(&mut *conn, ctx, row, author, live_topic, args).await?;
+            crate::heap::on_heap(|| revise_message(&mut *conn, ctx, row, author, live_topic, args))
+                .await?;
             log_post_rejected(
                 &mut *conn,
                 ctx,
@@ -560,15 +567,17 @@ async fn queued(
                 .fetch_all(&mut *conn)
                 .await?;
                 remove.extend(created);
-                delete_author(
-                    conn,
-                    ctx,
-                    guardian,
-                    row,
-                    a,
-                    method == "delete_and_block_user",
-                    mailer,
-                )
+                crate::heap::on_heap(|| {
+                    delete_author(
+                        conn,
+                        ctx,
+                        guardian,
+                        row,
+                        a,
+                        method == "delete_and_block_user",
+                        mailer,
+                    )
+                })
                 .await?;
             }
             REJECTED
@@ -660,36 +669,34 @@ async fn approve(
         .await?;
     // PostCreator's own transaction, committed before this perform's,
     // which holds nothing it writes.
-    let outcome = crate::posting::create::create(
-        &ctx.host.pool,
-        ctx,
-        &author_guardian,
-        crate::posting::create::NewPost {
-            raw,
-            topic_id: row.topic_id,
-            title: payload
-                .get("title")
-                .and_then(Value::as_str)
-                .map(str::to_string),
-            category: row.category_id.map(|c| c.to_string()),
-            reply_to_post_number: int("reply_to_post_number").map(|n| n as i32),
-            typing_duration_msecs: int("typing_duration_msecs"),
-            composer_open_duration_msecs: int("composer_open_duration_msecs"),
-            tags: crate::tagging::queued_param(payload.get("tags")),
-            creator_guardian: if performer.admin || performer.moderator {
-                Some(Guardian::for_user(&mut *conn, performer).await?)
-            } else {
-                None
-            },
-            subtype: payload
-                .get("subtype")
-                .and_then(Value::as_str)
-                .map(str::to_string),
-            skip_validations: true,
-            reviewed_queued_post: true,
-            ..Default::default()
+    let post = crate::posting::create::NewPost {
+        raw,
+        topic_id: row.topic_id,
+        title: payload
+            .get("title")
+            .and_then(Value::as_str)
+            .map(str::to_string),
+        category: row.category_id.map(|c| c.to_string()),
+        reply_to_post_number: int("reply_to_post_number").map(|n| n as i32),
+        typing_duration_msecs: int("typing_duration_msecs"),
+        composer_open_duration_msecs: int("composer_open_duration_msecs"),
+        tags: crate::tagging::queued_param(payload.get("tags")),
+        creator_guardian: if performer.admin || performer.moderator {
+            Some(Guardian::for_user(&mut *conn, performer).await?)
+        } else {
+            None
         },
-    )
+        subtype: payload
+            .get("subtype")
+            .and_then(Value::as_str)
+            .map(str::to_string),
+        skip_validations: true,
+        reviewed_queued_post: true,
+        ..Default::default()
+    };
+    let outcome = crate::heap::on_heap(|| {
+        crate::posting::create::create(&ctx.host.pool, ctx, &author_guardian, post)
+    })
     .await?;
     let crate::posting::create::Outcome::Created { post_id } = outcome else {
         return Err(Unsupported("a queued post PostCreator refuses").into());
@@ -713,13 +720,15 @@ async fn approve(
     .await?;
     // A silenced author (a fast typer, say) is unsilenced.
     if author.silenced() {
-        crate::user_penalties::lift_silence_for_reviewable(
-            &mut *conn,
-            ctx,
-            performer.id,
-            author.id,
-            row.id,
-        )
+        crate::heap::on_heap(|| {
+            crate::user_penalties::lift_silence_for_reviewable(
+                &mut *conn,
+                ctx,
+                performer.id,
+                author.id,
+                row.id,
+            )
+        })
         .await?;
     }
     if performer.admin || performer.moderator {
