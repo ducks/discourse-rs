@@ -342,29 +342,19 @@ pub async fn create(
     {
         return Err(crate::readonly::ReadOnly.into());
     }
-    // rate_limit_second_factor!(user), with a token sent: per IP, and per
-    // username when the login found one.
-    if param(&form, "second_factor_token").is_some_and(|t| !t.trim().is_empty()) {
-        let mut limiters = vec![RateLimiter::new(
-            None,
-            &format!("second-factor-min-{ip}"),
-            6,
-            60,
-        )];
-        if let Some(user) = &user {
-            limiters.push(RateLimiter::new(
-                None,
-                &format!("second-factor-min-{}", user.username),
-                6,
-                60,
-            ));
-        }
-        if let Err(refused) =
-            crate::rate_limiter::perform_each(&state.pool, state.config.rate_limits, limiters)
-                .await?
-        {
-            return Ok(refused.into_response(&state.i18n));
-        }
+    // rate_limit_second_factor_by_ip!, with a token sent. The account's own
+    // limit waits for the right password: charged here it would tell which
+    // logins exist, and lock their owners out.
+    let second_factor_sent = params
+        .get("second_factor_token")
+        .and_then(crate::params::scalar)
+        .is_some_and(|t| !t.trim().is_empty());
+    if second_factor_sent
+        && let Err(refused) = RateLimiter::new(None, &format!("second-factor-min-{ip}"), 6, 60)
+            .performed(&state.pool, state.config.rate_limits)
+            .await?
+    {
+        return Ok(refused.into_response(&state.i18n));
     }
     let Some(user) = user else {
         return Ok(invalid_credentials(&state));
@@ -419,6 +409,15 @@ pub async fn create(
     .await?
     {
         return Ok(json_response(json!({"error": error})));
+    }
+    // rate_limit_second_factor_by_account!
+    if second_factor_sent
+        && let Err(refused) =
+            RateLimiter::new(None, &format!("second-factor-min-{}", user.username), 6, 60)
+                .performed(&state.pool, state.config.rate_limits)
+                .await?
+    {
+        return Ok(refused.into_response(&state.i18n));
     }
     // authenticate_second_factor
     let enabled = crate::second_factor::Enabled::load(&mut conn, &settings, user.id).await?;
@@ -894,7 +893,13 @@ pub(super) async fn log_off(
             .headers_mut()
             .append(header::SET_COOKIE, HeaderValue::from_str(&cookie)?);
     }
-    Ok(response)
+    // The next visitor of the browser must not get what it held: a signup
+    // waiting for activation, the server session.
+    let cookie = match crate::session::forum::reset_forum_session(state, headers) {
+        Some(session) => session.set_cookie(state, settings)?,
+        None => None,
+    };
+    super::accounts::with_session_cookie(response, cookie)
 }
 
 /// GET /session/current(.json): anonymous is an empty 404.

@@ -1,0 +1,227 @@
+{
+  "name": "email_login_per_login",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "nobody@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "nobody@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.3"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "nobody@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.3"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.4"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "nobody@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.4"
+      }
+    }
+  ],
+  "started_at": "2027-01-02T02:42:07.937913",
+  "transaction_started_at": "2027-01-02T02:42:04.328003",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": true
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "You’ve performed this action too many times, please try again later."
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "You’ve performed this action too many times, please try again later."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "email_tokens": {
+      "inserted": [
+        {
+          "id": 15,
+          "email": "user1@example.com",
+          "scope": 3,
+          "expired": false,
+          "user_id": 3,
+          "confirmed": false,
+          "created_at": "2027-01-02T02:42:08.270882",
+          "token_hash": "b5d176db1c180d6a3deffa2a08509382ed5e46282dc7e06a5c4df5ba8928004d",
+          "updated_at": "2027-01-02T02:42:08.270882"
+        },
+        {
+          "id": 14,
+          "email": "user1@example.com",
+          "scope": 3,
+          "expired": true,
+          "user_id": 3,
+          "confirmed": false,
+          "created_at": "2027-01-02T02:42:08.144216",
+          "token_hash": "b71b134acc8733b93ed5bd788a8137b5f7ee3235dcdf42fdaee0fe39ba2334f3",
+          "updated_at": "2027-01-02T02:42:08.144216"
+        },
+        {
+          "id": 13,
+          "email": "user1@example.com",
+          "scope": 3,
+          "expired": true,
+          "user_id": 3,
+          "confirmed": false,
+          "created_at": "2027-01-02T02:42:07.974476",
+          "token_hash": "6f32acb14a0ea6d7440403fee1d22161464c6d03dfe7d1b3ebe7d476940a950c",
+          "updated_at": "2027-01-02T02:42:07.974476"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [
+    [
+      "critical_user_email",
+      {
+        "type": "email_login",
+        "user_id": 3,
+        "email_token": "1e07e6e33bb85d1fa88d226e200ce7b0"
+      }
+    ],
+    [
+      "critical_user_email",
+      {
+        "type": "email_login",
+        "user_id": 3,
+        "email_token": "474596fefdfe3d36502682a098a7a829"
+      }
+    ],
+    [
+      "critical_user_email",
+      {
+        "type": "email_login",
+        "user_id": 3,
+        "email_token": "67458da807d0604442f0fd096dc30bc9"
+      }
+    ]
+  ],
+  "next_ids": {
+    "email_tokens": 13
+  },
+  "settings": {
+    "hide_email_address_taken": true
+  },
+  "rate_limits": true,
+  "recorded_from": {
+    "case": "21bc6c24af5a3ff7137d9228786f6b95344058404abec6fb08837320cecee7eb",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "user": "user1",
+  "setup": [
+    "INSERT INTO push_subscriptions (user_id, data, created_at, updated_at) VALUES (3, '{}', now(), now()), (2, '{}', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/u/user1/preferences/revoke-auth-token.json"
+    }
+  ]
+}

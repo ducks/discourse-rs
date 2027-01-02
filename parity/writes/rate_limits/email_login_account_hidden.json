@@ -1,0 +1,160 @@
+{
+  "name": "email_login_account_hidden",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.3"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1-second@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.99"
+      }
+    }
+  ],
+  "started_at": "2027-01-02T02:41:57.282386",
+  "transaction_started_at": "2027-01-02T02:41:53.445665",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": true
+      }
+    }
+  ],
+  "changes": {
+    "email_tokens": {
+      "inserted": [
+        {
+          "id": 15,
+          "email": "user1@example.com",
+          "scope": 3,
+          "expired": false,
+          "user_id": 3,
+          "confirmed": false,
+          "created_at": "2027-01-02T02:41:57.850058",
+          "token_hash": "11f46cde392427f4471f2ca2bf8ec651c70e1dcaeed9b9ca1a150d9bffa956dc",
+          "updated_at": "2027-01-02T02:41:57.850058"
+        },
+        {
+          "id": 14,
+          "email": "user1@example.com",
+          "scope": 3,
+          "expired": true,
+          "user_id": 3,
+          "confirmed": false,
+          "created_at": "2027-01-02T02:41:57.812276",
+          "token_hash": "bc67830a48449d8682b1716c11f50a2d37cb8960ab68fb508683b49aed93daa1",
+          "updated_at": "2027-01-02T02:41:57.812276"
+        },
+        {
+          "id": 13,
+          "email": "user1@example.com",
+          "scope": 3,
+          "expired": true,
+          "user_id": 3,
+          "confirmed": false,
+          "created_at": "2027-01-02T02:41:57.738422",
+          "token_hash": "abc88f2b37d27b342914980205f9020052ed7e28836c8dd0b0f7b19530cbfdeb",
+          "updated_at": "2027-01-02T02:41:57.738422"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [
+    [
+      "critical_user_email",
+      {
+        "type": "email_login",
+        "user_id": 3,
+        "email_token": "5c626a5435b8d22cfb8c6833c6d3b185"
+      }
+    ],
+    [
+      "critical_user_email",
+      {
+        "type": "email_login",
+        "user_id": 3,
+        "email_token": "c3b03f1936e5647722f294877248a565"
+      }
+    ],
+    [
+      "critical_user_email",
+      {
+        "type": "email_login",
+        "user_id": 3,
+        "email_token": "2fc39aa692cc819bbb7a2943790753f8"
+      }
+    ]
+  ],
+  "next_ids": {
+    "email_tokens": 13
+  },
+  "settings": {
+    "hide_email_address_taken": true
+  },
+  "setup": [
+    "INSERT INTO user_emails (user_id, email, normalized_email, \"primary\", created_at, updated_at) VALUES (3, 'user1-second@example.com', 'user1-second@example.com', false, now(), now())"
+  ],
+  "rate_limits": true,
+  "recorded_from": {
+    "case": "8754a3d2dc7cada805521ed85e2517be1c1528c9db3adf22d4650ee48930166c",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

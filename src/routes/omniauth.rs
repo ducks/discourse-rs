@@ -689,6 +689,10 @@ pub async fn discourse_id_revoke(
             .bind(user_id)
             .execute(&mut *tx)
             .await?;
+        sqlx::query("DELETE FROM push_subscriptions WHERE user_id = $1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await?;
     }
     tx.commit().await?;
     Ok(axum::Json(json!({"success": true})).into_response())

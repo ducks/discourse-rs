@@ -1512,6 +1512,10 @@ pub async fn revoke_auth_token(
                 .bind(user.id)
                 .execute(&mut *tx)
                 .await?;
+            sqlx::query("DELETE FROM push_subscriptions WHERE user_id = $1")
+                .bind(user.id)
+                .execute(&mut *tx)
+                .await?;
         }
     }
     tx.commit().await?;
@@ -1521,17 +1525,22 @@ pub async fn revoke_auth_token(
 /// CalendarSubscriptionsController::CLIENT_ID
 const CALENDAR_CLIENT_ID: &str = "calendar-subscriptions";
 
-/// find_calendar_api_key: the user's active key of the calendar client.
-async fn calendar_key(conn: &mut PgConnection, user_id: i32) -> Result<Option<i32>, sqlx::Error> {
+/// CalendarSubscriptionsController::BOOKMARKS_SCOPE
+const CALENDAR_SCOPE: &str = "bookmarks_calendar";
+
+/// calendar_api_keys: the user's active keys with the calendar scope. Not
+/// by client, which a feed request with a User-Api-Client-Id changes.
+async fn calendar_keys(conn: &mut PgConnection, user_id: i32) -> Result<Vec<i32>, sqlx::Error> {
     sqlx::query_scalar(
-        "SELECT k.id FROM user_api_keys k JOIN user_api_key_clients c ON c.id = k.user_api_key_client_id \
-         WHERE k.user_id = $1 AND c.client_id = $2 AND k.revoked_at IS NULL \
+        "SELECT k.id FROM user_api_keys k \
+         WHERE k.user_id = $1 AND k.revoked_at IS NULL \
            AND (k.expires_at IS NULL OR k.expires_at > now()) \
-         ORDER BY k.id LIMIT 1",
+           AND k.id IN (SELECT user_api_key_id FROM user_api_key_scopes WHERE name = $2) \
+         ORDER BY k.id",
     )
     .bind(user_id)
-    .bind(CALENDAR_CLIENT_ID)
-    .fetch_optional(conn)
+    .bind(CALENDAR_SCOPE)
+    .fetch_all(conn)
     .await
 }
 
@@ -1540,18 +1549,16 @@ pub async fn has_calendar_subscription(
     conn: &mut PgConnection,
     user_id: i32,
 ) -> Result<bool, sqlx::Error> {
-    Ok(calendar_key(conn, user_id).await?.is_some())
+    Ok(!calendar_keys(conn, user_id).await?.is_empty())
 }
 
-async fn revoke_calendar_key(conn: &mut PgConnection, user_id: i32) -> Result<(), sqlx::Error> {
-    if let Some(id) = calendar_key(conn, user_id).await? {
-        sqlx::query(
-            "UPDATE user_api_keys SET revoked_at = now(), updated_at = now() WHERE id = $1",
-        )
-        .bind(id)
+/// revoke_existing_key!: every one of them.
+async fn revoke_calendar_keys(conn: &mut PgConnection, user_id: i32) -> Result<(), sqlx::Error> {
+    let ids = calendar_keys(conn, user_id).await?;
+    sqlx::query("UPDATE user_api_keys SET revoked_at = now() WHERE id = ANY($1)")
+        .bind(ids)
         .execute(conn)
         .await?;
-    }
     Ok(())
 }
 
@@ -1586,10 +1593,10 @@ pub async fn calendar_subscriptions(
     let mut tx = state.pool.begin().await?;
     match method {
         axum::http::Method::GET => {
-            let key = calendar_key(&mut tx, user.id).await?;
+            let subscribed = has_calendar_subscription(&mut tx, user.id).await?;
             let generated: Vec<&str> = Vec::new();
             Ok(Json(json!({
-                "has_subscription": key.is_some(),
+                "has_subscription": subscribed,
                 "feeds": ["bookmarks"],
                 "generated_feeds": generated,
             }))
@@ -1621,7 +1628,7 @@ pub async fn calendar_subscriptions(
             {
                 return Ok(super::search::invalid_access(&state));
             }
-            revoke_calendar_key(&mut tx, user.id).await?;
+            revoke_calendar_keys(&mut tx, user.id).await?;
             let client: Option<i64> =
                 sqlx::query_scalar("SELECT id FROM user_api_key_clients WHERE client_id = $1")
                     .bind(CALENDAR_CLIENT_ID)
@@ -1679,7 +1686,7 @@ pub async fn calendar_subscriptions(
             .into_response())
         }
         axum::http::Method::DELETE => {
-            revoke_calendar_key(&mut tx, user.id).await?;
+            revoke_calendar_keys(&mut tx, user.id).await?;
             tx.commit().await?;
             Ok(StatusCode::NO_CONTENT.into_response())
         }

@@ -1,0 +1,164 @@
+{
+  "name": "email_login_account_visible",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.3"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1-second@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.99"
+      }
+    }
+  ],
+  "started_at": "2027-01-02T02:42:03.032248",
+  "transaction_started_at": "2027-01-02T02:41:59.167924",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": false,
+        "user_found": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": false,
+        "user_found": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "success": "OK",
+        "hide_taken": false,
+        "user_found": true
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "errors": [
+          "You’ve performed this action too many times, please try again later."
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "email_tokens": {
+      "inserted": [
+        {
+          "id": 15,
+          "email": "user1@example.com",
+          "scope": 3,
+          "expired": false,
+          "user_id": 3,
+          "confirmed": false,
+          "created_at": "2027-01-02T02:42:03.153303",
+          "token_hash": "085509029755be21bd21913a8b043db66cb9688bcfcf950e177e49c024d1d5db",
+          "updated_at": "2027-01-02T02:42:03.153303"
+        },
+        {
+          "id": 14,
+          "email": "user1@example.com",
+          "scope": 3,
+          "expired": true,
+          "user_id": 3,
+          "confirmed": false,
+          "created_at": "2027-01-02T02:42:03.097426",
+          "token_hash": "39b1dde9226a458f19a4bc7519d06d6c0e8edc53fa98d7f6dfa7ffa5236a8e57",
+          "updated_at": "2027-01-02T02:42:03.097426"
+        },
+        {
+          "id": 13,
+          "email": "user1@example.com",
+          "scope": 3,
+          "expired": true,
+          "user_id": 3,
+          "confirmed": false,
+          "created_at": "2027-01-02T02:42:03.068223",
+          "token_hash": "c0aab8147f5277aad6c3ace2d390856cab9e7392682deb3d14a76eb09f8221fc",
+          "updated_at": "2027-01-02T02:42:03.068223"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [
+    [
+      "critical_user_email",
+      {
+        "type": "email_login",
+        "user_id": 3,
+        "email_token": "cfafb39e295ece5ff96ebfe95dc5a9ab"
+      }
+    ],
+    [
+      "critical_user_email",
+      {
+        "type": "email_login",
+        "user_id": 3,
+        "email_token": "f1bd480d662f7e2feb269e0798ec4735"
+      }
+    ],
+    [
+      "critical_user_email",
+      {
+        "type": "email_login",
+        "user_id": 3,
+        "email_token": "a8fb55bcd2e6dd0be1849a43e9bb44b1"
+      }
+    ]
+  ],
+  "next_ids": {
+    "email_tokens": 13
+  },
+  "settings": {
+    "hide_email_address_taken": false
+  },
+  "setup": [
+    "INSERT INTO user_emails (user_id, email, normalized_email, \"primary\", created_at, updated_at) VALUES (3, 'user1-second@example.com', 'user1-second@example.com', false, now(), now())"
+  ],
+  "rate_limits": true,
+  "recorded_from": {
+    "case": "656efb0e231ebc4cd088010d0ea1cbd6e5e160a8335d6fb8c58938e301d286f9",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

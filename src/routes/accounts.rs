@@ -71,8 +71,8 @@ pub async fn email_login(
     let Some(login) = params::string(&p, "login").filter(|l| !l.trim().is_empty()) else {
         return Ok(param_missing("login"));
     };
-    // Per IP, then per user found; a refusal is rescued as slow_down
-    // (after expires_now).
+    // Per IP and per login given, whether or not it finds anyone; a refusal
+    // is rescued as slow_down (after expires_now).
     let slow_down = || {
         let mut response = crate::rate_limiter::slow_down(&state.i18n);
         response.headers_mut().insert(
@@ -83,12 +83,26 @@ pub async fn email_login(
     };
     let ip = crate::remote_ip::remote_ip(&headers, peer)?;
     let enabled = state.config.rate_limits;
+    let login_key = {
+        use sha2::Digest as _;
+        use unicode_normalization::UnicodeNormalization as _;
+        // User.normalize_username
+        let normalized = login.trim().nfc().collect::<String>().to_lowercase();
+        format!("{:x}", sha2::Sha256::digest(normalized))
+    };
     if crate::rate_limiter::perform_each(
         &state.pool,
         enabled,
         [
             RateLimiter::new(None, &format!("email-login-hour-{ip}"), 6, 3600),
             RateLimiter::new(None, &format!("email-login-min-{ip}"), 3, 60),
+            RateLimiter::new(
+                None,
+                &format!("email-login-param-hour-{login_key}"),
+                6,
+                3600,
+            ),
+            RateLimiter::new(None, &format!("email-login-param-min-{login_key}"), 3, 60),
         ],
     )
     .await?
@@ -97,25 +111,28 @@ pub async fn email_login(
         return Ok(slow_down());
     }
     let user = accounts::find_by_username_or_email(&mut conn, &login).await?;
-    if let Some(user) = &user
-        && crate::rate_limiter::perform_each(
-            &state.pool,
-            enabled,
-            [
-                RateLimiter::new(None, &format!("email-login-hour-{}", user.id), 6, 3600),
-                RateLimiter::new(None, &format!("email-login-min-{}", user.id), 3, 60),
-            ],
-        )
-        .await?
-        .is_err()
-    {
-        return Ok(slow_down());
+    let hide_taken = settings.get("hide_email_address_taken")?.truthy();
+    // Per account: told only where the site says who has one; otherwise the
+    // email is silently not sent.
+    let mut limited = false;
+    if let Some(user) = &user {
+        for limiter in [
+            RateLimiter::new(None, &format!("email-login-hour-{}", user.id), 6, 3600),
+            RateLimiter::new(None, &format!("email-login-min-{}", user.id), 3, 60),
+        ] {
+            if limiter.performed(&state.pool, enabled).await?.is_err() {
+                if !hide_taken {
+                    return Ok(slow_down());
+                }
+                limited = true;
+            }
+        }
     }
     if mode.is_some_and(|m| m.0.staff_writes_only) && user.as_ref().is_some_and(|u| !u.staff) {
         return Err(crate::readonly::ReadOnly.into());
     }
     let user_presence = user.as_ref().is_some_and(|u| !u.staged);
-    if let Some(user) = user.filter(|u| !u.staged) {
+    if let Some(user) = user.filter(|u| !u.staged && !limited) {
         let email = user.email.clone().unwrap_or_default();
         let mut tx = state.pool.begin().await?;
         let token =
@@ -129,7 +146,6 @@ pub async fn email_login(
         .await?;
         tx.commit().await?;
     }
-    let hide_taken = settings.get("hide_email_address_taken")?.truthy();
     let mut out = Map::new();
     out.insert("success".into(), json!("OK"));
     out.insert("hide_taken".into(), json!(hide_taken));
@@ -226,6 +242,12 @@ pub async fn forgot_password(
         [
             RateLimiter::new(None, &format!("forgot-password-hr-{ip}"), 6, 3600),
             RateLimiter::new(None, &format!("forgot-password-min-{ip}"), 3, 60),
+            RateLimiter::new(
+                None,
+                &format!("forgot-password-param-day-{login}"),
+                FORGOT_PASSWORD_EMAIL_LIMIT_PER_DAY,
+                86_400,
+            ),
         ],
     )
     .await?
@@ -248,25 +270,23 @@ pub async fn forgot_password(
     if mode.is_some_and(|m| m.0.staff_writes_only) && user.as_ref().is_some_and(|u| !u.staff) {
         return Err(crate::readonly::ReadOnly.into());
     }
-    // enqueue_password_reset_for_user's limit for a user found, the
-    // login's for one not.
-    let limiter = match &user {
-        Some(user) => RateLimiter::new(
+    // enqueue_password_reset_for_user's own limit: told to staff and where
+    // the site says who has an account; otherwise nothing is sent, silently.
+    let mut limited = false;
+    if let Some(user) = &user {
+        limited = RateLimiter::new(
             None,
             &format!("forgot-password-login-day-{}", user.username),
             FORGOT_PASSWORD_EMAIL_LIMIT_PER_DAY,
             86_400,
-        ),
-        None => RateLimiter::new(
-            None,
-            &format!("forgot-password-login-hour-{login}"),
-            5,
-            3600,
-        ),
-    };
-    if limiter.performed(&state.pool, enabled).await?.is_err() {
-        tx.commit().await?;
-        return Ok(crate::rate_limiter::slow_down(&state.i18n));
+        )
+        .performed(&state.pool, enabled)
+        .await?
+        .is_err();
+        if limited && (!hide_taken || guardian.is_staff()) {
+            tx.commit().await?;
+            return Ok(crate::rate_limiter::slow_down(&state.i18n));
+        }
     }
     // password_reset_via_code?: the upcoming change, for the requester.
     let via_code = guardian
@@ -277,7 +297,7 @@ pub async fn forgot_password(
             .is_none_or(|id| user.as_ref().is_some_and(|u| u.id == id));
     let mut session = crate::session::forum::load_forum_session(&state, &headers);
     let session_id = session.server_session_id();
-    match &user {
+    match user.as_ref().filter(|_| !limited) {
         Some(user) => {
             let email = user.email.clone().unwrap_or_default();
             if via_code {

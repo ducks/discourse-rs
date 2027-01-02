@@ -332,6 +332,47 @@ async fn account_created_draws_its_routes_for_the_sessions_account() {
     assert!(edit.body.contains("\"show_controls\":false"));
 }
 
+/// The session cookie outlives the login, so logging out must empty it: the
+/// next visitor of the browser would read, and could move, the signup.
+#[tokio::test]
+async fn logging_out_forgets_the_sessions_signup() {
+    let (_db, state) = app().await;
+    let (mut client, id) = signed_up(&state, "pagesone").await;
+    let session = |client: &Client| {
+        client
+            .cookies
+            .iter()
+            .find(|(name, _)| name == "_forum_session")
+            .map(|(_, value)| value.clone())
+            .unwrap()
+    };
+    let before = session(&client);
+    let index = client.page("/u/account-created").await;
+    assert!(index.body.contains("pagesone@example.com"));
+
+    let out = client.send(Method::DELETE, "/session/pagesone", &[]).await;
+    assert_eq!(out.status, StatusCode::OK, "{}", out.body);
+    let raw = session(&client);
+    assert_ne!(raw, before);
+    let map = state.keys.codec.decrypt("_forum_session", &raw).unwrap();
+    assert_eq!(map.keys().collect::<Vec<_>>(), ["session_id"]);
+
+    let index = client.page("/u/account-created").await;
+    assert!(!index.body.contains("pagesone"), "{}", index.body);
+    let csrf = client.send(Method::GET, "/session/csrf.json", &[]).await;
+    client.csrf = csrf.json()["csrf"].as_str().map(str::to_string);
+    let moved = client
+        .put(UPDATE, &[("email", "new-owner@example.com")])
+        .await;
+    assert_eq!(moved.status, StatusCode::FORBIDDEN, "{}", moved.body);
+    let email: String = sqlx::query_scalar("SELECT email FROM user_emails WHERE user_id = $1")
+        .bind(id)
+        .fetch_one(&state.pool)
+        .await
+        .unwrap();
+    assert_eq!(email, "pagesone@example.com");
+}
+
 // ---- send_activation_email ------------------------------------------
 
 #[tokio::test]

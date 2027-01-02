@@ -1,0 +1,52 @@
+{
+  "user": null,
+  "rate_limits": true,
+  "settings": {
+    "hide_email_address_taken": true
+  },
+  "setup": [
+    "INSERT INTO user_emails (user_id, email, normalized_email, \"primary\", created_at, updated_at) VALUES (3, 'user1-second@example.com', 'user1-second@example.com', false, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.3"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/u/email-login.json",
+      "params": {
+        "login": "user1-second@example.com"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.99"
+      }
+    }
+  ]
+}

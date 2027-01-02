@@ -1,0 +1,168 @@
+{
+  "name": "calendar_subscriptions_rehomed",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/calendar-subscriptions.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/calendar-subscriptions.json"
+    },
+    {
+      "method": "GET",
+      "path": "/calendar-subscriptions.json"
+    }
+  ],
+  "started_at": "2027-01-02T02:43:10.197911",
+  "transaction_started_at": "2027-01-02T02:43:06.613476",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "has_subscription": true,
+        "feeds": [
+          "bookmarks"
+        ],
+        "generated_feeds": []
+      }
+    },
+    {
+      "status": 204,
+      "body": ""
+    },
+    {
+      "status": 200,
+      "body": {
+        "has_subscription": false,
+        "feeds": [
+          "bookmarks"
+        ],
+        "generated_feeds": []
+      }
+    }
+  ],
+  "changes": {
+    "user_api_keys": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 9111,
+            "user_id": 3,
+            "key_hash": "60ba2ddfbac539abbceff199051304e50e87e5624e7b88e8c06ad46c48a90d2b",
+            "push_url": null,
+            "client_id": null,
+            "created_at": "2026-12-23T02:43:06.613476",
+            "expires_at": null,
+            "revoked_at": null,
+            "updated_at": "2026-12-23T02:43:06.613476",
+            "last_used_at": "2027-01-01T02:43:06.613476",
+            "application_name": null,
+            "user_api_key_client_id": 9101
+          },
+          "after": {
+            "id": 9111,
+            "user_id": 3,
+            "key_hash": "60ba2ddfbac539abbceff199051304e50e87e5624e7b88e8c06ad46c48a90d2b",
+            "push_url": null,
+            "client_id": null,
+            "created_at": "2026-12-23T02:43:06.613476",
+            "expires_at": null,
+            "revoked_at": "2027-01-02T02:43:10.245234",
+            "updated_at": "2026-12-23T02:43:06.613476",
+            "last_used_at": "2027-01-01T02:43:06.613476",
+            "application_name": null,
+            "user_api_key_client_id": 9101
+          }
+        },
+        {
+          "before": {
+            "id": 9112,
+            "user_id": 3,
+            "key_hash": "e77b38f84f0b145065e93c902d68ff61d5fccf1ff122625690b66936a1250873",
+            "push_url": null,
+            "client_id": null,
+            "created_at": "2026-12-23T02:43:06.613476",
+            "expires_at": null,
+            "revoked_at": null,
+            "updated_at": "2026-12-23T02:43:06.613476",
+            "last_used_at": "2027-01-01T02:43:06.613476",
+            "application_name": null,
+            "user_api_key_client_id": 9101
+          },
+          "after": {
+            "id": 9112,
+            "user_id": 3,
+            "key_hash": "e77b38f84f0b145065e93c902d68ff61d5fccf1ff122625690b66936a1250873",
+            "push_url": null,
+            "client_id": null,
+            "created_at": "2026-12-23T02:43:06.613476",
+            "expires_at": null,
+            "revoked_at": "2027-01-02T02:43:10.245234",
+            "updated_at": "2026-12-23T02:43:06.613476",
+            "last_used_at": "2027-01-01T02:43:06.613476",
+            "application_name": null,
+            "user_api_key_client_id": 9101
+          }
+        }
+      ]
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "gNk6vgz64lj8jfnLKLanXqMGjzA=",
+            "created_at": "2027-01-02T02:43:08.12361",
+            "rotated_at": "2027-01-02T02:43:08.121877",
+            "updated_at": "2027-01-02T02:43:08.12361",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "gNk6vgz64lj8jfnLKLanXqMGjzA=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-02T02:43:10.213745",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "gNk6vgz64lj8jfnLKLanXqMGjzA=",
+            "created_at": "2027-01-02T02:43:08.12361",
+            "rotated_at": "2027-01-02T02:43:08.121877",
+            "updated_at": "2027-01-02T02:43:08.12361",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "gNk6vgz64lj8jfnLKLanXqMGjzA=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO user_api_key_clients (id, client_id, application_name, created_at, updated_at) VALUES (9101, 'calendar-reader', 'Reader', now(), now())",
+    "INSERT INTO user_api_keys (id, user_id, key_hash, push_url, created_at, updated_at, last_used_at, user_api_key_client_id, revoked_at, expires_at) VALUES (9111, 3, encode(sha256(convert_to('k9111', 'UTF8')), 'hex'), NULL, now() - interval '10 days', now() - interval '10 days', now() - interval '1 day', 9101, NULL, NULL)",
+    "INSERT INTO user_api_keys (id, user_id, key_hash, push_url, created_at, updated_at, last_used_at, user_api_key_client_id, revoked_at, expires_at) VALUES (9112, 3, encode(sha256(convert_to('k9112', 'UTF8')), 'hex'), NULL, now() - interval '10 days', now() - interval '10 days', now() - interval '1 day', 9101, NULL, NULL)",
+    "INSERT INTO user_api_keys (id, user_id, key_hash, push_url, created_at, updated_at, last_used_at, user_api_key_client_id, revoked_at, expires_at) VALUES (9113, 3, encode(sha256(convert_to('k9113', 'UTF8')), 'hex'), NULL, now() - interval '10 days', now() - interval '10 days', now() - interval '1 day', 9101, NULL, NULL)",
+    "INSERT INTO user_api_key_scopes (user_api_key_id, name, created_at, updated_at) VALUES (9111, 'bookmarks_calendar', now(), now()), (9112, 'bookmarks_calendar', now(), now()), (9113, 'read', now(), now())"
+  ],
+  "recorded_from": {
+    "case": "c1d74ea80f3595da0f254af0fd70ef88fd4d1b281922e9b38332eefba707cf3c",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}
