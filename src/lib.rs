@@ -74,6 +74,7 @@ pub mod hashtags;
 pub mod header_badge;
 pub mod header_topic_view;
 pub mod headless;
+pub mod heap;
 pub mod highlight_js;
 pub mod homepage;
 pub mod hotlinked_media;

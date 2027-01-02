@@ -339,7 +339,7 @@ async fn require_consent(conn: &mut PgConnection, scopes: &[String]) -> Result<(
     };
     let ids: Vec<i64> = sqlx::query_scalar(&format!(
         "SELECT a.id FROM mcp_oauth_authorizations a \
-         WHERE a.status = 'active' AND a.revoked_at IS NULL{filter}"
+         WHERE a.status = 'active' AND a.revoked_at IS NULL{filter} ORDER BY a.id FOR UPDATE"
     ))
     .bind(scopes)
     .fetch_all(&mut *conn)

@@ -8,6 +8,7 @@
 //! for the ones HtmlToMarkdown lists, block).
 
 use std::cell::RefCell;
+use std::collections::HashSet;
 use std::rc::Rc;
 use std::sync::LazyLock;
 
@@ -923,32 +924,89 @@ fn starts_with_attr(node: &Handle, name: &str, prefix: &str) -> bool {
     attr(node, name).is_some_and(|v| v.starts_with(prefix))
 }
 
-/// An XPath union: the nodes in document order, each once.
-fn union(root: &Handle, picked: Vec<Handle>) -> Vec<Handle> {
-    all_elements(root)
-        .into_iter()
-        .filter(|n| picked.iter().any(|p| Rc::ptr_eq(p, n)))
-        .collect()
-}
-
-/// The matches and their following siblings.
-fn with_following(root: &Handle, pred: impl Fn(&Handle) -> bool) -> Vec<Handle> {
+/// `remove_with_following_siblings`: the matches and what follows each
+/// under its parent, with the elements `alone` picks by themselves. A
+/// fragment is searched one top-level node after another, so what follows
+/// one of those comes before what is inside it.
+fn with_following(
+    root: &Handle,
+    marker: impl Fn(&Handle) -> bool,
+    alone: impl Fn(&Handle) -> bool,
+) -> Vec<Handle> {
+    fn inside(
+        node: &Handle,
+        marker: &impl Fn(&Handle) -> bool,
+        alone: &impl Fn(&Handle) -> bool,
+        picked: &mut Vec<Handle>,
+    ) {
+        let mut following = false;
+        for child in children(node).iter().filter(|c| is_element(c)) {
+            following |= marker(child);
+            if following || alone(child) {
+                picked.push(child.clone());
+            }
+            inside(child, marker, alone, picked);
+        }
+    }
     let mut picked = Vec::new();
-    for n in all_elements(root).into_iter().filter(|n| pred(n)) {
-        picked.extend(following_siblings(&n));
-        picked.push(n);
+    let mut following = false;
+    let top: Vec<Handle> = children(root).into_iter().filter(is_element).collect();
+    for (i, node) in top.iter().enumerate() {
+        let first = !following && marker(node);
+        if first || (!following && alone(node)) {
+            picked.push(node.clone());
+        }
+        inside(node, &marker, &alone, &mut picked);
+        if first {
+            following = true;
+            picked.extend(top[i + 1..].iter().cloned());
+        }
     }
     picked
 }
 
-/// `NodeSet#remove` then `NodeSet#to_html`: each unlinked in order, then
-/// serialized.
-fn remove_all(root: &Handle, picked: Vec<Handle>) -> String {
-    let nodes = union(root, picked);
+/// `NodeSet#remove` then `NodeSet#to_html`: all unlinked, then serialized.
+fn remove_all(nodes: Vec<Handle>) -> String {
+    let gone: HashSet<_> = nodes.iter().map(Rc::as_ptr).collect();
+    let mut emptied = HashSet::new();
     for n in &nodes {
-        detach(n);
+        if let Some(p) = parent(n)
+            && emptied.insert(Rc::as_ptr(&p))
+        {
+            p.children
+                .borrow_mut()
+                .retain(|c| !gone.contains(&Rc::as_ptr(c)));
+        }
+        n.parent.set(None);
     }
     nodes.iter().map(outer_html).collect()
+}
+
+/// What follows an AppleMailSignature: the last one under its parent, or
+/// the first at the top level, searched one top-level node after another.
+fn after_apple_signatures(root: &Handle) -> Vec<Handle> {
+    let signature = |n: &Handle| attr(n, "id").as_deref() == Some("AppleMailSignature");
+    fn inside(node: &Handle, signature: &impl Fn(&Handle) -> bool, picked: &mut Vec<Handle>) {
+        let elements: Vec<Handle> = children(node).into_iter().filter(is_element).collect();
+        let last = elements.iter().rposition(signature);
+        for (i, child) in elements.iter().enumerate() {
+            if last.is_some_and(|last| i > last) {
+                picked.push(child.clone());
+            }
+            inside(child, signature, picked);
+        }
+    }
+    let mut picked = Vec::new();
+    let mut found = false;
+    let top: Vec<Handle> = children(root).into_iter().filter(is_element).collect();
+    for (i, node) in top.iter().enumerate() {
+        inside(node, &signature, &mut picked);
+        if !found && signature(node) {
+            found = true;
+            picked.extend(top[i + 1..].iter().cloned());
+        }
+    }
+    picked
 }
 
 /// `Email::Receiver#select_body`'s HTML side when a known client wrote it:
@@ -982,19 +1040,21 @@ pub fn extract(
                     has_class_token(n, "gmail_signature") || has_class_token(n, "gmail_extra")
                 })
                 .collect();
-            let elided = remove_all(&root, picked);
+            let elided = remove_all(picked);
             (doc_html(&dom), elided)
         }
         "outlook" => {
             let id = |n: &Handle, v: &str| attr(n, "id").as_deref() == Some(v);
-            let mut picked = with_following(&root, |n| id(n, "Signature"));
-            picked.extend(all_elements(&root).into_iter().filter(|n| name(n) == "hr"));
-            picked.extend(with_following(&root, |n| id(n, "divRplyFwdMsg")));
-            let elided = remove_all(&root, picked);
+            let picked = with_following(
+                &root,
+                |n| id(n, "Signature") || id(n, "divRplyFwdMsg"),
+                |n| name(n) == "hr",
+            );
+            let elided = remove_all(picked);
             (doc_html(&dom), elided)
         }
         "word" => {
-            let mut picked = Vec::new();
+            let mut picked = HashSet::new();
             for section in all_elements(&root)
                 .into_iter()
                 .filter(|n| has_class_token(n, "WordSection1"))
@@ -1004,11 +1064,15 @@ pub fn extract(
                     .filter(is_element)
                     .find(|c| !matches!(name(c), "p" | "ul" | "ol"));
                 if let Some(first) = first {
-                    picked.extend(following_siblings(&first));
-                    picked.push(first);
+                    picked.extend(following_siblings(&first).iter().map(Rc::as_ptr));
+                    picked.insert(Rc::as_ptr(&first));
                 }
             }
-            let elided = remove_all(&root, picked);
+            let picked = all_elements(&root)
+                .into_iter()
+                .filter(|n| picked.contains(&Rc::as_ptr(n)))
+                .collect();
+            let elided = remove_all(picked);
             // doc.at(".WordSection1").to_html raises when it is gone.
             let section = all_elements(&root)
                 .into_iter()
@@ -1029,7 +1093,7 @@ pub fn extract(
             let body = named("messageBodySection");
             let concat = |nodes: &[Handle]| nodes.iter().map(outer_html).collect::<String>();
             if !reply.is_empty() && !body.is_empty() {
-                let elided = remove_all(&root, reply);
+                let elided = remove_all(reply);
                 (concat(&named("messageBodySection")), elided)
             } else if !reply.is_empty() {
                 (concat(&reply), String::new())
@@ -1040,37 +1104,29 @@ pub fn extract(
             }
         }
         "apple_mail" => {
-            // [@id='AppleMailSignature'][position()=last()]: the last such
-            // child of its parent. DocumentFragment#css also tries each
-            // top-level node with `self::`, where every one is last.
-            let mut picked = Vec::new();
-            for n in all_elements(&root) {
-                if attr(&n, "id").as_deref() != Some("AppleMailSignature") {
-                    continue;
-                }
-                let top_level = parent(&n).is_some_and(|p| Rc::ptr_eq(&p, &root));
-                let later = following_siblings(&n)
-                    .iter()
-                    .any(|s| attr(s, "id").as_deref() == Some("AppleMailSignature"));
-                if top_level || !later {
-                    picked.extend(following_siblings(&n));
-                }
-            }
-            let elided = remove_all(&root, picked);
+            let elided = remove_all(after_apple_signatures(&root));
             (doc_html(&dom), elided)
         }
         "mozilla" => {
-            let picked = with_following(&root, |n| {
-                ["moz-cite", "moz-signature", "moz-forward"]
-                    .iter()
-                    .any(|p| starts_with_attr(n, "class", p))
-            });
-            let elided = remove_all(&root, picked);
+            let picked = with_following(
+                &root,
+                |n| {
+                    ["moz-cite", "moz-signature", "moz-forward"]
+                        .iter()
+                        .any(|p| starts_with_attr(n, "class", p))
+                },
+                |_| false,
+            );
+            let elided = remove_all(picked);
             (doc_html(&dom), elided)
         }
         "protonmail" => {
-            let picked = with_following(&root, |n| starts_with_attr(n, "class", "protonmail_"));
-            let elided = remove_all(&root, picked);
+            let picked = with_following(
+                &root,
+                |n| starts_with_attr(n, "class", "protonmail_"),
+                |_| false,
+            );
+            let elided = remove_all(picked);
             (doc_html(&dom), elided)
         }
         "zimbra" => {
@@ -1078,7 +1134,7 @@ pub fn extract(
                 .into_iter()
                 .filter(|n| attr(n, "data-marker").is_some())
                 .collect();
-            let elided = remove_all(&root, picked);
+            let elided = remove_all(picked);
             (doc_html(&dom), elided)
         }
         "newton" => {
@@ -1086,7 +1142,7 @@ pub fn extract(
                 .into_iter()
                 .filter(|n| starts_with_attr(n, "id", "cm_") || starts_with_attr(n, "class", "cm_"))
                 .collect();
-            let elided = remove_all(&root, picked);
+            let elided = remove_all(picked);
             (doc_html(&dom), elided)
         }
         "front" => {
@@ -1094,7 +1150,7 @@ pub fn extract(
                 .into_iter()
                 .filter(|n| starts_with_attr(n, "class", "front-"))
                 .collect();
-            let elided = remove_all(&root, picked);
+            let elided = remove_all(picked);
             (doc_html(&dom), elided)
         }
         _ => unreachable!("a listed extracter"),

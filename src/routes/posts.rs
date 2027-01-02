@@ -236,7 +236,7 @@ pub async fn create(
     };
     let nested = params::string(&p, "nested_post")
         .is_some_and(|v| v != "false" && !crate::ruby::is_blank(&v));
-    create_with(&state, &settings, &guardian, args, nested).await
+    crate::heap::on_heap(|| create_with(&state, &settings, &guardian, args, nested)).await
 }
 
 /// NewPostManager over the arguments, answered with NewPostResultSerializer:
@@ -267,9 +267,12 @@ pub(super) async fn create_with(
         }
         None => None,
     };
-    match create::create(&state.pool, &ctx, guardian, args).await? {
+    match crate::heap::on_heap(|| create::create(&state.pool, &ctx, guardian, args)).await? {
         Outcome::Created { post_id } => {
-            let mut post = serialize_post(state, settings, guardian, post_id, false, true).await?;
+            let mut post = crate::heap::on_heap(|| {
+                serialize_post(state, settings, guardian, post_id, false, true)
+            })
+            .await?;
             if let (Some(count), Value::Object(p)) = (stale_posts_count, &mut post) {
                 p.insert("posts_count".into(), json!(count));
             }

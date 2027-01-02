@@ -241,3 +241,40 @@ test("a new account from an invite picks its avatar before it exists, saved once
   expect(custom).toBe(uploaded);
   expect(origin).toBe("me.png");
 });
+
+// password-reset.gjs's checkbox: shown to a member with connected apps,
+// ticked until they untick it.
+for (const keep of [false, true]) {
+  test(`resetting a password ${keep ? "keeps" : "signs out of"} the connected apps`, async ({ page }) => {
+    const m = member();
+    const token = m.id.toString(16).padStart(32, "a");
+    sql(
+      `INSERT INTO email_tokens (user_id, email, token_hash, scope, expired, confirmed, created_at, updated_at)
+       VALUES (:'p1', :'p2', encode(sha256(convert_to(:'p3', 'UTF8')), 'hex'), 2, false, false, now(), now())`,
+      m.id,
+      `${m.name}@example.com`,
+      token,
+    );
+    sql(
+      `INSERT INTO user_api_keys (user_id, created_at, updated_at, key_hash) VALUES (:'p1', now(), now(), :'p2')`,
+      m.id,
+      `hash-${m.name}`,
+    );
+    await page.goto(`/u/password-reset/${token}`);
+    const box = page.locator(".change-password-form__revoke-apps-checkbox");
+    await expect(page.locator(".change-password-form__revoke-apps")).toContainText("Also sign out of all connected apps");
+    await expect(box).toBeChecked();
+    if (keep) {
+      await box.uncheck();
+    }
+    await page.locator("#new-account-password").fill("a-brand-new-pass-phrase");
+    await page.locator(".change-password-form button[type=submit]").click();
+    await expect
+      .poll(() => sql("SELECT COUNT(*) FROM user_histories WHERE action = 67 AND target_user_id = :'p1'", m.id)[0][0], {
+        // Passwords are hashed slowly, on a busy runner for over 10 s.
+        timeout: 30_000,
+      })
+      .toBe("1");
+    expect(sql("SELECT COUNT(*) FROM user_api_keys WHERE user_id = :'p1' AND revoked_at IS NULL", m.id)[0][0]).toBe(keep ? "1" : "0");
+  });
+}

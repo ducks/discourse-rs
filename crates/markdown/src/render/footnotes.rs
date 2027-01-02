@@ -183,6 +183,18 @@ struct InlineNoteScanner;
 impl InlineRule for InlineNoteScanner {
     const MARKER: char = '^';
 
+    // Scanning ahead (a link's text, an image's alt) adds no note.
+    fn check(state: &mut InlineState) -> Option<usize> {
+        let start = state.pos;
+        if !enabled(state.md)
+            || start + 2 >= state.pos_max
+            || !state.src[start..state.pos_max].starts_with("^[")
+        {
+            return None;
+        }
+        Some(label_end(state, start + 1)? + 1 - start)
+    }
+
     fn run(state: &mut InlineState) -> Option<(Node, usize)> {
         if !enabled(state.md) {
             return None;
@@ -221,7 +233,7 @@ impl InlineRule for InlineNoteScanner {
         let (old_pos, old_max) = (state.pos, state.pos_max);
         state.pos = label_start;
         state.pos_max = end;
-        state.md.inline.tokenize(state);
+        super::references::apart(state, |state| state.md.inline.tokenize(state));
         state.pos = old_pos;
         state.pos_max = old_max;
         let reference = std::mem::replace(&mut state.node, outer);
@@ -241,24 +253,33 @@ impl InlineRule for InlineNoteScanner {
     }
 }
 
+/// The label of the `[^label]` at the cursor.
+fn reference_label(state: &InlineState) -> Option<String> {
+    if !enabled(state.md) {
+        return None;
+    }
+    let rest = state.src[state.pos..state.pos_max].strip_prefix("[^")?;
+    let end = rest.find([' ', '\n', ']'])?;
+    if !rest[end..].starts_with(']') || end == 0 {
+        return None;
+    }
+    Some(rest[..end].to_string())
+}
+
 struct ReferenceScannerRule;
 impl InlineRule for ReferenceScannerRule {
     const MARKER: char = '[';
 
+    fn check(state: &mut InlineState) -> Option<usize> {
+        let label = reference_label(state)?;
+        let footnotes = state.root_ext.get_mut::<Footnotes>()?;
+        footnotes.refs.get(&label)?;
+        Some(label.len() + 3)
+    }
+
     fn run(state: &mut InlineState) -> Option<(Node, usize)> {
-        if !enabled(state.md) {
-            return None;
-        }
-        let text = &state.src[state.pos..state.pos_max];
-        if text.len() < 3 || !text.starts_with("[^") {
-            return None;
-        }
-        let rest = &text[2..];
-        let end = rest.find([' ', '\n', ']'])?;
-        if !rest[end..].starts_with(']') || end == 0 {
-            return None;
-        }
-        let label = rest[..end].to_string();
+        let label = reference_label(state)?;
+        let length = label.len() + 3;
         let footnotes = state.root_ext.get_mut::<Footnotes>()?;
         let slot = *footnotes.refs.get(&label)?;
         let id = match slot {
@@ -282,7 +303,7 @@ impl InlineRule for ReferenceScannerRule {
                 inline: false,
                 label: footnotes.list[id].label.clone(),
             }),
-            2 + end + 1,
+            length,
         ))
     }
 }
@@ -328,6 +349,10 @@ impl NodeValue for NoteItem {
                 }
                 fmt.text_raw("</p>\n");
             } else {
+                // Nor before any other block there.
+                if i == 0 {
+                    fmt.text_raw(super::table::GLUE);
+                }
                 fmt.contents(std::slice::from_ref(child));
             }
         }

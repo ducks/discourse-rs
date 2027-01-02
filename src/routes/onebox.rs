@@ -92,6 +92,7 @@ pub async fn show(
         author_id: Some(user_id),
         category_id: int(&p, "category_id"),
         topic_id: int(&p, "topic_id"),
+        media_limit: None,
     };
     // invalidate_oneboxes
     if refresh {
@@ -186,6 +187,7 @@ async fn lookup_all(
         author_id: guardian.user_id(),
         category_id: int(p, "category_id"),
         topic_id: int(p, "topic_id"),
+        media_limit: None,
     };
     let mut out = Vec::new();
     for url in urls {

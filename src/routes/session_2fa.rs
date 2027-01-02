@@ -49,6 +49,7 @@ fn wants_json(headers: &HeaderMap, uri: &Uri) -> bool {
 pub async fn show(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
+    initiator: auth::Initiator,
     headers: HeaderMap,
     uri: Uri,
 ) -> Result<Response, AppError> {
@@ -66,14 +67,10 @@ pub async fn show(
         SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
     let mut session = load_forum_session(&state, &headers);
     let session_id = session.server_session_id();
-    let challenge = auth::find(&mut conn, &session_id, &nonce, guardian.user_id()).await?;
+    let challenge = auth::find(&mut conn, &session_id, &nonce, initiator).await?;
     let (body, status) = match challenge {
         Ok(challenge) => {
-            let user_id = challenge
-                .get("target_user_id")
-                .and_then(Value::as_i64)
-                .and_then(|n| i32::try_from(n).ok())
-                .ok_or(Unsupported("a second factor challenge without its user"))?;
+            let user_id = auth::target(&challenge)?;
             let enabled =
                 crate::second_factor::Enabled::load(&mut conn, &settings, user_id).await?;
             let mut json = Map::new();
@@ -236,7 +233,13 @@ async fn page(
     let error = model
         .get("error")
         .and_then(Value::as_str)
-        .map(str::to_string);
+        .map(str::to_string)
+        // The methods may have changed since the challenge was staged.
+        .or_else(|| {
+            available
+                .is_empty()
+                .then(|| t("second_factor_auth.no_available_method"))
+        });
     let data = json!({
         "model": model,
         "nonce": nonce,
@@ -309,7 +312,7 @@ async fn page(
 /// POST /session/2fa(.json)
 pub async fn perform(
     State(state): State<AppState>,
-    AuthGuardian(guardian): AuthGuardian,
+    initiator: auth::Initiator,
     Peer(peer): Peer,
     headers: HeaderMap,
     uri: Uri,
@@ -332,25 +335,20 @@ pub async fn perform(
         let cookie = session.set_cookie(&state, &settings)?;
         super::accounts::with_session_cookie(response, cookie)
     };
-    let mut challenge = match auth::find(&mut conn, &session_id, &nonce, guardian.user_id()).await?
-    {
-        Ok(challenge) => challenge,
-        Err(BadChallenge { key, status }) => {
-            let bad = BadChallenge { key, status };
-            let body = json!({
-                "failed": "FAILED",
-                "ok": false,
-                "error": bad.message(&state.i18n),
-                "reason": "challenge_not_found_or_expired",
-            });
-            return respond(&session, (status, Json(body)).into_response());
-        }
+    let refuse = |bad: BadChallenge| {
+        let body = json!({
+            "failed": "FAILED",
+            "ok": false,
+            "error": bad.message(&state.i18n),
+            "reason": "challenge_not_found_or_expired",
+        });
+        (bad.status, Json(body)).into_response()
     };
-    let user_id = challenge
-        .get("target_user_id")
-        .and_then(Value::as_i64)
-        .and_then(|n| i32::try_from(n).ok())
-        .ok_or(Unsupported("a second factor challenge without its user"))?;
+    let challenge = match auth::find(&mut conn, &session_id, &nonce, initiator).await? {
+        Ok(challenge) => challenge,
+        Err(bad) => return respond(&session, refuse(bad)),
+    };
+    let user_id = auth::target(&challenge)?;
     // User.find
     let username: Option<String> = sqlx::query_scalar("SELECT username FROM users WHERE id = $1")
         .bind(user_id)
@@ -366,10 +364,10 @@ pub async fn perform(
         .get("allowed_methods")
         .and_then(Value::as_array)
         .is_some_and(|a| a.iter().any(|m| m.as_i64() == Some(method)));
-    if !auth::valid_method_for_user(&mut conn, &settings, user_id, method).await? || !allowed {
+    if !allowed || !auth::valid_method_for_user(&mut conn, &settings, user_id, method).await? {
         return respond(&session, super::search::invalid_access(&state));
     }
-    if challenge.get("successful") != Some(&Value::Bool(true)) {
+    if !auth::successful(&challenge) {
         // rate_limit_second_factor!(user)
         if text("second_factor_token").is_some_and(|t| !t.trim().is_empty()) {
             let ip = crate::remote_ip::remote_ip(&headers, peer)?;
@@ -404,14 +402,17 @@ pub async fn perform(
                     (StatusCode::BAD_REQUEST, Json(body)).into_response(),
                 );
             }
+            // An account whose factors are gone passes too, which proves
+            // nothing for a pending action.
+            Ok(used) if used != Some(method) => {
+                return respond(&session, super::search::invalid_access(&state));
+            }
             Ok(_) => {
-                challenge.insert("successful".into(), json!(true));
-                let generated_at = challenge
-                    .get("generated_at")
-                    .and_then(Value::as_i64)
-                    .unwrap_or(0);
-                challenge.insert("generated_at".into(), json!(generated_at + 60));
-                auth::store(&mut conn, &session_id, &challenge).await?;
+                let marked =
+                    auth::mark_successful(&mut conn, &session_id, &challenge, method).await?;
+                if let Err(bad) = marked {
+                    return respond(&session, refuse(bad));
+                }
             }
         }
     }

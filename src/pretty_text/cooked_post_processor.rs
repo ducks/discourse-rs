@@ -976,6 +976,10 @@ pub(crate) async fn post_process(
             base_path: config.globals.relative_url_root(),
             host: None,
         };
+        let media_limit =
+            crate::posting::validate::unvalidated_media_limit(conn, settings, post_id)
+                .await
+                .map_err(CookError::App)?;
         oneboxed = crate::onebox::post_process(
             conn,
             &site,
@@ -985,6 +989,7 @@ pub(crate) async fn post_process(
                 author_id,
                 category_id,
                 topic_id: None,
+                media_limit,
             },
         )
         .await

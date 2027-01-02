@@ -295,6 +295,24 @@ pub enum Posted {
     Failed(String),
 }
 
+/// Why `read_body` gave none.
+pub enum BodyError {
+    TooLarge,
+    Failed(reqwest::Error),
+}
+
+/// A response's body, no more of it than `max` bytes (ResponseTooLarge).
+pub async fn read_body(mut response: reqwest::Response, max: usize) -> Result<Vec<u8>, BodyError> {
+    let mut body = Vec::new();
+    while let Some(chunk) = response.chunk().await.map_err(BodyError::Failed)? {
+        if body.len() + chunk.len() > max {
+            return Err(BodyError::TooLarge);
+        }
+        body.extend_from_slice(&chunk);
+    }
+    Ok(body)
+}
+
 /// What `Fetcher::http_client` made of a URL.
 pub enum HttpClient {
     Ready(reqwest::Client),
@@ -364,7 +382,7 @@ impl Fetcher<'_> {
 
     /// `validate_uri_format`: http on port 80 (or an allowed internal
     /// host serving the S3 endpoint), https on 443, never an IP address.
-    fn valid(&self, uri: &Uri) -> Result<bool, AppError> {
+    pub(crate) fn valid(&self, uri: &Uri) -> Result<bool, AppError> {
         if uri.scheme != "http" && uri.scheme != "https" {
             return Ok(false);
         }
@@ -560,9 +578,12 @@ impl Fetcher<'_> {
                 None => headers.push((name.as_str().to_string(), value)),
             }
         }
-        let body = match response.bytes().await {
+        let body = match read_body(response, MAX_BODY_BYTES).await {
             Ok(b) => String::from_utf8_lossy(&b).into_owned(),
-            Err(e) => return Ok(Posted::Failed(e.to_string())),
+            Err(BodyError::TooLarge) => {
+                return Ok(Posted::Failed("FinalDestination::ResponseTooLarge".into()));
+            }
+            Err(BodyError::Failed(e)) => return Ok(Posted::Failed(e.to_string())),
         };
         Ok(Posted::Response {
             status,
@@ -733,6 +754,8 @@ impl Fetcher<'_> {
     }
 }
 
+/// `FinalDestination::HTTP::MAX_BODY_BYTES`
+pub const MAX_BODY_BYTES: usize = 5 * 1024 * 1024;
 /// `FinalDestination::MAX_REQUEST_SIZE_BYTES`
 const MAX_REQUEST_SIZE_BYTES: usize = 5_242_880;
 /// `FinalDestination::MAX_REQUEST_TIME_SECONDS`

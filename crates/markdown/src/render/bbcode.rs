@@ -6,10 +6,12 @@
 //! A tag that a bundled plugin registers but that is not ported here is
 //! refused rather than left as text, since Rails would have rendered it.
 
-use std::sync::LazyLock;
+use std::collections::HashMap;
+use std::sync::{Arc, LazyLock};
 
+use markdown_it::common::sourcemap::SourcePos;
 use markdown_it::parser::block::{BlockRule, BlockState};
-use markdown_it::parser::extset::InlineRootExtSet;
+use markdown_it::parser::extset::{InlineRootExtSet, RootExt};
 use markdown_it::parser::inline::{InlineRule, InlineState, Text};
 use markdown_it::plugins::cmark::block::fence::{CodeFence, FenceScanner};
 use markdown_it::plugins::cmark::block::paragraph::Paragraph;
@@ -113,6 +115,15 @@ fn trailing_space_only(rest: &str) -> bool {
     true
 }
 
+/// An opening tag's text up to its `]`. The pattern is not anchored: its
+/// first match anywhere is taken, then read as if it started the text.
+fn opening_tag(text: &str) -> Option<&str> {
+    let bbcode = OPENING_TAG.find(text)?.as_str();
+    text.get(bbcode.len()..)
+        .is_some_and(|rest| rest.starts_with(']'))
+        .then_some(bbcode)
+}
+
 /// `parseBBCodeTag(src, start, max, multiline)` on `text = src[start..max]`.
 pub fn parse_tag(text: &str, multiline: bool) -> Option<TagInfo> {
     // A closing tag never has attributes.
@@ -141,12 +152,7 @@ pub fn parse_tag(text: &str, multiline: bool) -> Option<TagInfo> {
             attrs: vec![("_default".to_string(), m[2].to_string())],
         });
     }
-    // The pattern is not anchored: its first match anywhere is taken, then
-    // read as if it started the text.
-    let bbcode = OPENING_TAG.find(text)?.as_str();
-    if text.len() <= bbcode.len() || !text[bbcode.len()..].starts_with(']') {
-        return None;
-    }
+    let bbcode = opening_tag(text)?;
     let mut tag: Option<String> = None;
     let mut attrs: Vec<(String, String)> = Vec::new();
     for m in ATTRIBUTE.captures_iter(bbcode) {
@@ -269,6 +275,7 @@ fn block_tag(tag: &str, settings: &RenderSettings, ctx: &Context) -> Option<Bloc
 }
 
 /// Where a block's closing tag is.
+#[derive(Debug, Clone)]
 struct CloseTag {
     /// The line of a closing tag on its own line.
     line: Option<usize>,
@@ -277,74 +284,123 @@ struct CloseTag {
     length: usize,
 }
 
-/// `findInlineCloseTag`: a closing tag that ends the opening line.
+/// `findInlineCloseTag`: a closing tag that ends the opening line, which
+/// can only start at its last `[`.
 fn find_inline_close(src: &str, tag: &str, start: usize, max: usize) -> Option<CloseTag> {
-    let mut possible = false;
-    let indices: Vec<(usize, char)> = src[start..max].char_indices().collect();
-    // `for (j = max - 1; j > start; j--)`
-    for (offset, c) in indices.into_iter().rev() {
-        if offset == 0 {
-            break;
-        }
-        if !possible {
-            if c == ']' {
-                possible = true;
-                continue;
-            }
-            if !c.is_whitespace() {
-                break;
-            }
-        } else if c == '[' {
-            let at = start + offset;
-            if let Some(info) = parse_tag(&src[at..max], false)
-                && info.closing
-                && info.tag == tag
-            {
-                return Some(CloseTag {
-                    line: None,
-                    start: at,
-                    length: info.length,
-                });
-            }
-        }
+    let text = src[start..max].trim_end();
+    if !text.ends_with(']') {
+        return None;
     }
-    None
+    // `for (j = max - 1; j > start; j--)`
+    let at = start + text.rfind('[').filter(|offset| *offset > 0)?;
+    let info = parse_tag(&src[at..max], false)?;
+    (info.closing && info.tag == tag).then_some(CloseTag {
+        line: None,
+        start: at,
+        length: info.length,
+    })
 }
 
-/// `findBlockCloseTag`: the matching closing tag on a line of its own,
-/// counting nested tags of the same name.
-fn find_block_close(state: &BlockState, tag: &str, start_line: usize) -> Option<CloseTag> {
-    let mut nesting = 0;
-    let mut line = start_line;
-    loop {
-        // An unclosed block is not closed by the end of the document.
-        if line >= state.line_max {
-            return None;
-        }
+/// A block tag that opens on a line of its own.
+#[derive(Debug)]
+struct OpenTag {
+    /// Where the line's text started when it was read: a block quote or a
+    /// list item moves it for what it holds.
+    start: usize,
+    tag: String,
+    close: Option<CloseTag>,
+}
+
+/// `buildBlockCloseTagMatches`: the closing tag of every block tag in a run
+/// of lines, found in one pass.
+#[derive(Debug)]
+struct CloseTags {
+    opens: HashMap<usize, OpenTag>,
+}
+
+/// The matches, by the indent and the last line of the blocks being parsed.
+/// Those are the same lines read the same way, unless a quote or a list
+/// item around them ends on the same line: the opening line then differs.
+#[derive(Debug, Default)]
+struct CloseTagCache(HashMap<(usize, usize), Arc<CloseTags>>);
+impl RootExt for CloseTagCache {}
+
+fn match_close_tags(state: &BlockState, from_line: usize) -> CloseTags {
+    let mut opens: HashMap<usize, OpenTag> = HashMap::new();
+    let mut stacks: HashMap<String, Vec<usize>> = HashMap::new();
+    for line in from_line..state.line_max {
         let offsets = &state.line_offsets[line];
         let (start, max) = (offsets.first_nonspace, offsets.line_end);
         if start < max && state.line_indent(line) < 0 {
-            return None;
+            break;
         }
-        if state.src[start..max].starts_with('[')
-            && state.line_indent(line) < 4
-            && let Some(info) = parse_tag(&state.src[start..max], true)
-            && info.tag == tag
+        if !state.src[start..max].starts_with('[') || state.line_indent(line) >= 4 {
+            continue;
+        }
+        let Some(info) = parse_tag(&state.src[start..max], true) else {
+            continue;
+        };
+        if !info.closing {
+            stacks.entry(info.tag.clone()).or_default().push(line);
+            opens.insert(
+                line,
+                OpenTag {
+                    start,
+                    tag: info.tag,
+                    close: None,
+                },
+            );
+        } else if let Some(open) = stacks.get_mut(&info.tag).and_then(Vec::pop)
+            && let Some(open) = opens.get_mut(&open)
         {
-            if info.closing {
-                if nesting == 0 {
-                    return Some(CloseTag {
-                        line: Some(line),
-                        start,
-                        length: info.length,
-                    });
-                }
-                nesting -= 1;
-            } else {
-                nesting += 1;
-            }
+            open.close = Some(CloseTag {
+                line: Some(line),
+                start,
+                length: info.length,
+            });
         }
-        line += 1;
+    }
+    CloseTags { opens }
+}
+
+/// `findBlockCloseTag`: the matching closing tag on a line of its own,
+/// counting nested tags of the same name. None when the document ends
+/// first.
+fn find_block_close(state: &mut BlockState, tag: &str, open_line: usize) -> Option<CloseTag> {
+    let key = (state.blk_indent, state.line_max);
+    let start = state.line_offsets[open_line].first_nonspace;
+    let known = state
+        .root_ext
+        .get::<CloseTagCache>()
+        .and_then(|cache| cache.0.get(&key))
+        .filter(|tags| tags.opens.get(&open_line).is_some_and(|o| o.start == start))
+        .cloned();
+    let tags = match known {
+        Some(tags) => tags,
+        None => {
+            let tags = Arc::new(match_close_tags(state, open_line));
+            state
+                .root_ext
+                .get_or_insert_default::<CloseTagCache>()
+                .0
+                .insert(key, Arc::clone(&tags));
+            tags
+        }
+    };
+    let open = tags.opens.get(&open_line).filter(|o| o.tag == tag)?;
+    open.close
+        .clone()
+        .filter(|close| close.line.is_some_and(|line| line < state.line_max))
+}
+
+/// The content of a block between its tags is the same lines, read the
+/// same way: the matches found around it still hold.
+fn share_close_tags(state: &mut BlockState, content_end: usize) {
+    let (indent, line_max) = (state.blk_indent, state.line_max);
+    if let Some(cache) = state.root_ext.get_mut::<CloseTagCache>()
+        && let Some(tags) = cache.0.get(&(indent, line_max)).cloned()
+    {
+        cache.0.insert((indent, content_end), tags);
     }
 }
 
@@ -388,7 +444,7 @@ impl BlockRule for BlockBbcode {
                 if !trailing_space_only(&src[start + info.length..max]) {
                     return None;
                 }
-                find_block_close(state, &info.tag, start_line + 1)?
+                find_block_close(state, &info.tag, start_line)?
             }
         };
         // Content after an inline closing tag: the inline rules' case.
@@ -483,6 +539,7 @@ impl BlockRule for BlockBbcode {
         let mut holder = Node::new(Holder);
         if close.line.is_some() {
             let old_node = std::mem::replace(&mut state.node, holder);
+            share_close_tags(state, next_line);
             let old_line_max = state.line_max;
             state.line = start_line + 1;
             state.line_max = next_line;
@@ -494,6 +551,7 @@ impl BlockRule for BlockBbcode {
             let content_start = start + info.length;
             // Untrimmed, as JS hands it to the inline parser.
             let mut paragraph = Node::new(Paragraph);
+            paragraph.srcmap = Some(SourcePos::new(content_start, close.start));
             paragraph.children = untrimmed::inline(
                 src[content_start..close.start].to_string(),
                 vec![(0, content_start)],
@@ -608,6 +666,32 @@ fn inline_wrap(tag: &str, settings: &RenderSettings) -> Option<&'static str> {
     }
 }
 
+/// The first `close` (in lower case) after `from`, whatever its case.
+fn find_raw_close(text: &str, from: usize, close: &str) -> Option<usize> {
+    text[from..]
+        .match_indices("[/")
+        .map(|(at, _)| from + at)
+        .find(|at| {
+            text.as_bytes()
+                .get(*at..at + close.len())
+                .is_some_and(|found| found.eq_ignore_ascii_case(close.as_bytes()))
+        })
+}
+
+/// The name right after the bracket, when there is one: what `parse_tag`
+/// would call an opening tag, without reading its attributes.
+fn opening_name(text: &str) -> Option<String> {
+    let rest = text.strip_prefix('[')?;
+    let end = rest
+        .find(|c: char| !c.is_ascii_alphanumeric() && c != '-' && c != '_')
+        .unwrap_or(rest.len());
+    (end > 0).then(|| rest[..end].to_ascii_lowercase())
+}
+
+fn is_raw_tag(tag: &str) -> bool {
+    matches!(tag, "code" | "url" | "email" | "img" | "wrap")
+}
+
 struct InlineBbcode;
 impl InlineRule for InlineBbcode {
     const MARKER: char = '[';
@@ -617,8 +701,25 @@ impl InlineRule for InlineBbcode {
         if !text.starts_with('[') {
             return None;
         }
-        let info = parse_tag(text, false)?;
         let settings = state.md.ext.get::<RenderSettings>()?;
+        // Each `[` on a line may start a tag as long as the line, so its
+        // attributes are read only for a tag that uses them.
+        if let Some(tag) = opening_name(text) {
+            if inline_wrap(&tag, settings).is_some() {
+                let length = opening_tag(text)?.len() + 1;
+                let raw = text[..length].to_string();
+                let node = Node::new(Delimiter {
+                    tag,
+                    closing: false,
+                    raw,
+                });
+                return Some((node, length));
+            }
+            if !is_raw_tag(&tag) {
+                return None;
+            }
+        }
+        let info = parse_tag(text, false)?;
         let ctx = state.md.ext.get::<Context>()?;
 
         if inline_wrap(&info.tag, settings).is_some() {
@@ -631,7 +732,7 @@ impl InlineRule for InlineBbcode {
                 info.length,
             ));
         }
-        if !matches!(info.tag.as_str(), "code" | "url" | "email" | "img" | "wrap") {
+        if !is_raw_tag(&info.tag) {
             return None;
         }
         // The rules that take their content raw: everything up to the
@@ -640,8 +741,7 @@ impl InlineRule for InlineBbcode {
             return None;
         }
         let close = format!("[/{}]", info.tag);
-        let lower = text.to_ascii_lowercase();
-        let end = lower[info.length..].find(&close)? + info.length;
+        let end = find_raw_close(text, info.length, &close)?;
         let content = &text[info.length..end];
         let length = end + close.len();
         let node = match info.tag.as_str() {

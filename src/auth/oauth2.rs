@@ -431,9 +431,16 @@ impl Http<'_> {
             .and_then(|v| v.to_str().ok())
             .unwrap_or("")
             .to_string();
-        let body = match response.text().await {
-            Ok(b) => b,
-            Err(e) => return Ok(Err(Failure::new("timeout", e.to_string()))),
+        use crate::final_destination::{BodyError, MAX_BODY_BYTES, read_body};
+        let body = match read_body(response, MAX_BODY_BYTES).await {
+            Ok(b) => String::from_utf8_lossy(&b).into_owned(),
+            Err(BodyError::TooLarge) => {
+                return Ok(Err(Failure::new(
+                    "timeout",
+                    "FinalDestination::ResponseTooLarge",
+                )));
+            }
+            Err(BodyError::Failed(e)) => return Ok(Err(Failure::new("timeout", e.to_string()))),
         };
         Ok(Ok(Fetched {
             status,

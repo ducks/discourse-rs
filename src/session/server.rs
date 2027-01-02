@@ -53,3 +53,39 @@ pub async fn delete(
         .await?;
     Ok(())
 }
+
+/// `compare_and_set`: the value read replaced, or with None removed, if it
+/// is still the stored one; its expiry stays. Whether it was.
+pub async fn compare_and_set(
+    conn: &mut PgConnection,
+    session_id: &str,
+    key: &str,
+    expected: &Value,
+    replacement: Option<&Value>,
+) -> Result<bool, sqlx::Error> {
+    let key = format!("{session_id}{key}");
+    let done = match replacement {
+        Some(value) => {
+            sqlx::query(
+                "UPDATE discourse_rs.server_sessions SET value = $3 \
+                 WHERE key = $1 AND value = $2 AND expires_at > clock_timestamp()",
+            )
+            .bind(key)
+            .bind(expected)
+            .bind(value)
+            .execute(conn)
+            .await?
+        }
+        None => {
+            sqlx::query(
+                "DELETE FROM discourse_rs.server_sessions \
+                 WHERE key = $1 AND value = $2 AND expires_at > clock_timestamp()",
+            )
+            .bind(key)
+            .bind(expected)
+            .execute(conn)
+            .await?
+        }
+    };
+    Ok(done.rows_affected() == 1)
+}

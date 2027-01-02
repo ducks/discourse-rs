@@ -101,6 +101,7 @@ fn form_pairs(p: &Map<String, Value>) -> Vec<(String, String)> {
 pub async fn update(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
+    initiator: crate::second_factor_auth::Initiator,
     Path((user_id, role)): Path<(String, String)>,
     headers: HeaderMap,
     uri: Uri,
@@ -158,13 +159,16 @@ pub async fn update(
     // run_second_factor!(GrantBotAdmin)
     let mut session = crate::session::forum::load_forum_session(&state, &headers);
     let session_id = session.server_session_id();
-    let scope = format!("bot:{}:admin", t.bot.id);
+    let action = auth::Action {
+        name: ACTION,
+        scope: json!(format!("bot:{}:admin", t.bot.id)),
+    };
     let mut tx = state.pool.begin().await?;
     let nonce = get("second_factor_nonce").filter(|n| !crate::ruby::is_blank(n));
     let response = if let Some(nonce) = nonce {
         // The challenge is spent whether or not the grant goes through.
         let completed =
-            auth::complete_action(&mut tx, &session_id, &nonce, t.actor, ACTION, &scope).await?;
+            auth::complete(&mut tx, &session_id, &nonce, initiator, action, t.actor).await?;
         tx.commit().await?;
         tx = state.pool.begin().await?;
         match completed {
@@ -247,9 +251,11 @@ pub async fn update(
                 );
                 let mut callback = intent.to_json();
                 callback.insert("confirmation_token".into(), json!(token));
-                let nonce = auth::initiate_action(
+                let nonce = auth::start(
                     &mut tx,
                     &session_id,
+                    initiator,
+                    action,
                     auth::Required {
                         callback_method: "PUT",
                         callback_path: uri.path(),
@@ -261,8 +267,6 @@ pub async fn update(
                         ),
                         redirect_url: Some(intent.redirect_url),
                     },
-                    ACTION,
-                    &scope,
                 )
                 .await?;
                 tx.commit().await?;

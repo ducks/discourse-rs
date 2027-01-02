@@ -481,7 +481,7 @@ pub async fn suspend(
         first.get_or_insert(done);
     }
     let (full_reason, suspended_at) = first.unwrap_or_default();
-    Box::pin(trigger_post_action(db.reborrow(), ctx, guardian, p)).await?;
+    crate::heap::on_heap(|| trigger_post_action(db.reborrow(), ctx, guardian, p)).await?;
     let mut conn = db.acquire().await?;
     Ok(Outcome::Done(json!({
         "suspension": {
@@ -551,7 +551,7 @@ async fn trigger_post_action(
             };
             // reply_ids, read before the post goes.
             let replies = if action == "delete_replies" {
-                Box::pin(reply_ids(&mut conn, post_id, topic_id)).await?
+                crate::heap::on_heap(|| reply_ids(&mut conn, post_id, topic_id)).await?
             } else {
                 Vec::new()
             };
@@ -899,7 +899,7 @@ pub async fn silence(
     }
     let primary = first.flatten();
     let primary_till = users.first().and_then(|u| u.silenced_till);
-    Box::pin(trigger_post_action(db.reborrow(), ctx, guardian, p)).await?;
+    crate::heap::on_heap(|| trigger_post_action(db.reborrow(), ctx, guardian, p)).await?;
     let mut conn = db.acquire().await?;
     let silenced_by = basic_user(&mut conn, ctx, actor.id).await?;
     let body = match primary {
@@ -990,14 +990,16 @@ pub async fn silencer_silence(
     .execute(&mut *tx)
     .await?;
     tx.commit().await?;
-    crate::system_message::create(
-        pool,
-        ctx,
-        user_id,
-        "silenced_by_staff",
-        &[],
-        Some(json!({ "skip_send_email": true })),
-    )
+    crate::heap::on_heap(|| {
+        crate::system_message::create(
+            pool,
+            ctx,
+            user_id,
+            "silenced_by_staff",
+            &[],
+            Some(json!({ "skip_send_email": true })),
+        )
+    })
     .await?;
     Ok(true)
 }

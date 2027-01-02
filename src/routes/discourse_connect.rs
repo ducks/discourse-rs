@@ -1074,6 +1074,7 @@ pub async fn sso_provider(
         &headers,
         &uri,
         &incoming,
+        crate::second_factor_auth::Initiator::of(&incoming),
         None,
         Vec::new(),
         false,
@@ -1091,6 +1092,7 @@ pub(super) async fn provider_after_login(
     headers: &HeaderMap,
     uri: &Uri,
     user_id: i32,
+    token_id: i32,
     payload: &str,
     cookies: Vec<String>,
     confirmed_2fa_during_login: bool,
@@ -1112,6 +1114,10 @@ pub(super) async fn provider_after_login(
         headers,
         uri,
         &incoming,
+        crate::second_factor_auth::Initiator {
+            user_id: Some(user_id),
+            token_id: Some(token_id),
+        },
         Some(payload.to_string()),
         cookies,
         confirmed_2fa_during_login,
@@ -1128,6 +1134,7 @@ async fn provider(
     headers: &HeaderMap,
     uri: &Uri,
     incoming: &Incoming,
+    initiator: crate::second_factor_auth::Initiator,
     payload: Option<String>,
     mut cookies: Vec<String>,
     confirmed_2fa_during_login: bool,
@@ -1161,24 +1168,30 @@ async fn provider(
         }
     };
     let nonce = crate::params::string(&params, "second_factor_nonce").filter(|n| !n.is_empty());
+    let action = crate::second_factor_auth::Action {
+        name: "SecondFactor::Actions::DiscourseConnectProvider",
+        scope: serde_json::Value::Null,
+    };
     if let Some(nonce) = nonce {
-        // verify_second_factor_auth_completed
-        let challenge =
-            match crate::second_factor_auth::find(&mut conn, &session_id, &nonce, user_id).await? {
-                Err(bad) => return Ok(bad.response(&state.i18n)),
-                Ok(c) => c,
-            };
-        if challenge.get("successful") != Some(&serde_json::Value::Bool(true)) {
-            return Ok(crate::second_factor_auth::BadChallenge {
-                key: "second_factor_auth.challenge_not_completed",
-                status: StatusCode::UNAUTHORIZED,
-            }
-            .response(&state.i18n));
-        }
-        crate::second_factor_auth::delete(&mut conn, &session_id).await?;
-        let payload = challenge
-            .get("callback_params")
-            .and_then(|c| c.get("payload"))
+        // complete!: a target of nil matches no challenge.
+        let Some(user_id) = user_id else {
+            return Ok(crate::second_factor_auth::BadChallenge::not_found().response(&state.i18n));
+        };
+        let completed = crate::second_factor_auth::complete(
+            &mut conn,
+            &session_id,
+            &nonce,
+            initiator,
+            action,
+            user_id,
+        )
+        .await?;
+        let callback = match completed {
+            Err(bad) => return Ok(bad.response(&state.i18n)),
+            Ok(c) => c,
+        };
+        let payload = callback
+            .get("payload")
             .and_then(|p| p.as_str())
             .unwrap_or("")
             .to_string();
@@ -1186,7 +1199,6 @@ async fn provider(
             Ok(r) => r,
             Err(e) => return Ok(provider_refusal(state, e)),
         };
-        let user_id = user_id.ok_or(Unsupported("a completed challenge without a user"))?;
         discourse_connect::populate_user_data(
             &mut conn,
             settings,
@@ -1279,13 +1291,7 @@ async fn provider(
         return finish(redirect_response(&url)?, &cookies);
     }
     let user_id = user_id.expect("a user");
-    let mut any = false;
-    for method in crate::second_factor_auth::DEFAULT_ALLOWED_METHODS {
-        any |=
-            crate::second_factor_auth::valid_method_for_user(&mut conn, settings, user_id, method)
-                .await?;
-    }
-    if !any {
+    if !crate::second_factor_auth::any_method(&mut conn, settings, user_id).await? {
         // no_second_factors_enabled!
         discourse_connect::populate_user_data(
             &mut conn,
@@ -1311,37 +1317,20 @@ async fn provider(
     let hostname = crate::wildcard_url::parse(request.sso.get("return_sso_url").unwrap_or(""))
         .and_then(|u| u.host)
         .unwrap_or_default();
-    let nonce = crate::second_factor_auth::new_nonce();
-    let mut challenge = serde_json::Map::new();
-    challenge.insert("nonce".into(), json!(nonce));
-    challenge.insert("callback_method".into(), json!("GET"));
-    challenge.insert(
-        "callback_path".into(),
-        json!(format!("{base_path}/session/sso_provider")),
-    );
-    challenge.insert("callback_params".into(), json!({ "payload": payload_text }));
-    challenge.insert(
-        "allowed_methods".into(),
-        json!(crate::second_factor_auth::DEFAULT_ALLOWED_METHODS),
-    );
-    challenge.insert(
-        "generated_at".into(),
-        json!(crate::clock::now().timestamp()),
-    );
-    challenge.insert("target_user_id".into(), json!(user_id));
-    challenge.insert(
-        "description".into(),
-        json!(
-            state
-                .i18n
-                .t_with(
-                    "second_factor_auth.actions.discourse_connect_provider.description",
-                    &[("hostname", &hostname)],
-                )
-                .unwrap_or_default()
+    let required = crate::second_factor_auth::Required {
+        callback_method: "GET",
+        callback_path: &format!("{base_path}/session/sso_provider"),
+        callback_params: json!({ "payload": payload_text }),
+        target_user_id: user_id,
+        description: state.i18n.t_with(
+            "second_factor_auth.actions.discourse_connect_provider.description",
+            &[("hostname", &hostname)],
         ),
-    );
-    crate::second_factor_auth::store(&mut conn, &session_id, &challenge).await?;
+        redirect_url: None,
+    };
+    let nonce =
+        crate::second_factor_auth::start(&mut conn, &session_id, initiator, action, required)
+            .await?;
     if let Some(cookie) = session.set_cookie(state, settings)? {
         cookies.push(cookie);
     }

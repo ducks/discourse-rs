@@ -362,32 +362,6 @@ impl FileStore {
         }
     }
 
-    /// `S3Store#move_existing_stored_upload`: an object a browser put at
-    /// `existing_key` copied where the upload belongs (with the store's
-    /// headers for its filename), then deleted.
-    pub async fn move_existing_stored_upload(
-        &self,
-        existing_key: &str,
-        upload_id: i32,
-        sha1: &str,
-        extension: &str,
-        original_filename: &str,
-    ) -> Result<Stored, StoreError> {
-        let FileStore::External(s) = self else {
-            return Err(Unsupported("moving an upload within the local store").into());
-        };
-        let path = get_path_for("original", upload_id, sha1, extension);
-        let key = s.s3_path(&s.multisite_path(&path));
-        let opts = s.put_options(original_filename, false);
-        s.backend.ensure_bucket().await?;
-        let etag = s.backend.copy(existing_key, &key, Some(&opts)).await?;
-        s.backend.delete(existing_key).await?;
-        Ok(Stored {
-            url: format!("{}/{key}", s.absolute_base_url),
-            etag: Some(etag),
-        })
-    }
-
     /// `S3Store#delete_file`: an object deleted outright, no tombstone.
     pub async fn delete_file(&self, key: &str) -> Result<(), StoreError> {
         match self {

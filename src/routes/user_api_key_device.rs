@@ -1180,7 +1180,7 @@ pub async fn authorize_device_request(
     if !lock(&mut conn, &device_code).await? {
         return Ok(no_store(super::search::invalid_access(&cx.state)));
     }
-    let outcome = authorize_grant(&cx.state, &cx.settings, &mut conn, &device_code, user.id).await;
+    let outcome = authorize_grant(&cx, &mut conn, &device_code, user.id).await;
     unlock(&mut conn, &device_code).await?;
     match outcome? {
         Err(None) => {
@@ -1268,12 +1268,12 @@ async fn resolve_request(
 /// gone, not pending or another member's; Err(Some) for what
 /// KeyCreator's validation raises.
 async fn authorize_grant(
-    state: &AppState,
-    settings: &SiteSettings,
+    cx: &Ctx,
     conn: &mut PgConnection,
     device_code: &str,
     user_id: i32,
 ) -> Result<Result<(), Option<Refusal>>, AppError> {
+    let (state, settings) = (&cx.state, &cx.settings);
     let Some(mut grant) = load_grant(conn, device_code).await? else {
         return Ok(Err(None));
     };
@@ -1334,6 +1334,16 @@ async fn authorize_grant(
         .ok_or(Unsupported("authorizing a device for a user that vanished"))?;
     let expires_at = grant.expires_at();
     let mut tx = state.pool.begin().await?;
+    if !crate::session::credentials::revalidated(&mut tx, state, settings, &cx.headers, user.id)
+        .await?
+    {
+        return Ok(Err(Some(Refusal::Access)));
+    }
+    // The lock can wait for a password change, during which the grant may
+    // have expired or changed.
+    if load_grant(&mut tx, device_code).await?.map(|g| g.to_json()) != Some(grant.to_json()) {
+        return Ok(Err(Some(Refusal::Access)));
+    }
     let new_key = super::user_api_key_auth::NewKey {
         user_id: user.id,
         client_id: &client_id,

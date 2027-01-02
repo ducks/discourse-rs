@@ -182,23 +182,15 @@ pub(crate) async fn penalize(
     };
     let outcome = match kind {
         PenaltyKind::Suspend => {
-            Box::pin(user_penalties::suspend(
-                Db::Conn(conn),
-                ctx,
-                guardian,
-                user_id,
-                &penalty,
-            ))
+            crate::heap::on_heap(|| {
+                user_penalties::suspend(Db::Conn(conn), ctx, guardian, user_id, &penalty)
+            })
             .await?
         }
         PenaltyKind::Silence => {
-            Box::pin(user_penalties::silence(
-                Db::Conn(conn),
-                ctx,
-                guardian,
-                user_id,
-                &penalty,
-            ))
+            crate::heap::on_heap(|| {
+                user_penalties::silence(Db::Conn(conn), ctx, guardian, user_id, &penalty)
+            })
             .await?
         }
     };
@@ -356,23 +348,28 @@ pub async fn perform(
         return Ok(Outcome::ClaimError(key));
     }
     if reviewable.kind == "ReviewableUser" {
-        return perform_user(conn, ctx, guardian, &reviewable, action_id, version, extra).await;
+        return crate::heap::on_heap(|| {
+            perform_user(conn, ctx, guardian, &reviewable, action_id, version, extra)
+        })
+        .await;
     }
     if matches!(
         reviewable.kind.as_str(),
         "ReviewableQueuedPost" | "ReviewablePost"
     ) {
-        let performed = crate::review_posts::perform(
-            &mut *conn,
-            ctx,
-            guardian,
-            reviewable.id,
-            action_id,
-            Some(version),
-            &extra.posts,
-            Some(extra.mailer),
-            None,
-        )
+        let performed = crate::heap::on_heap(|| {
+            crate::review_posts::perform(
+                &mut *conn,
+                ctx,
+                guardian,
+                reviewable.id,
+                action_id,
+                Some(version),
+                &extra.posts,
+                Some(extra.mailer),
+                None,
+            )
+        })
         .await?;
         let crate::review_posts::Performed::Done {
             version,
@@ -410,26 +407,30 @@ pub async fn perform(
         ));
     }
     if reviewable.kind == reviewables::CHAT_MESSAGE {
-        return crate::plugins::chat::review::perform(
-            conn,
-            ctx,
-            guardian,
-            reviewable.id,
-            action_id,
-            version,
-        )
+        return crate::heap::on_heap(|| {
+            crate::plugins::chat::review::perform(
+                conn,
+                ctx,
+                guardian,
+                reviewable.id,
+                action_id,
+                version,
+            )
+        })
         .await;
     }
     if reviewable.kind == reviewables::AI_TOOL_ACTION {
-        return crate::plugins::ai::ai_bot::tool_approval::perform(
-            conn,
-            ctx,
-            guardian,
-            reviewable.id,
-            action_id,
-            version,
-            extra.post_id,
-        )
+        return crate::heap::on_heap(|| {
+            crate::plugins::ai::ai_bot::tool_approval::perform(
+                conn,
+                ctx,
+                guardian,
+                reviewable.id,
+                action_id,
+                version,
+                extra.post_id,
+            )
+        })
         .await;
     }
     if reviewable.kind != "ReviewableFlaggedPost" {
@@ -510,14 +511,16 @@ pub async fn perform(
         }
     }
     if let Some(kind) = penalty
-        && let Some(failed) = penalize(
-            &mut *conn,
-            ctx,
-            guardian,
-            reviewable.id,
-            kind,
-            &extra.posts.penalty,
-        )
+        && let Some(failed) = crate::heap::on_heap(|| {
+            penalize(
+                &mut *conn,
+                ctx,
+                guardian,
+                reviewable.id,
+                kind,
+                &extra.posts.penalty,
+            )
+        })
         .await?
     {
         return Ok(failed);
@@ -533,17 +536,19 @@ pub async fn perform(
     {
         return Ok(Outcome::InvalidParameters("post_version"));
     }
-    let Some(version) = run(
-        conn,
-        ctx,
-        user.id,
-        &user.username,
-        &reviewable,
-        &post,
-        action,
-        Some(version),
-        false,
-    )
+    let Some(version) = crate::heap::on_heap(|| {
+        run(
+            conn,
+            ctx,
+            user.id,
+            &user.username,
+            &reviewable,
+            &post,
+            action,
+            Some(version),
+            false,
+        )
+    })
     .await?
     else {
         return Ok(Outcome::Conflict);

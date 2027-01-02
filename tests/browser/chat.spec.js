@@ -8,6 +8,24 @@ const { test, expect, login, api, sql, label } = require("./helpers");
 
 const CHANNEL = 2; // the seed's General channel
 
+// The path of a channel only this test writes to, which user0 and user1
+// follow. In General another spec's message arriving between a hover and a
+// click moves that message under the pointer.
+function ownChannel() {
+  const name = label("Own channel");
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const [[id]] = sql(
+    "INSERT INTO chat_channels (chatable_type, chatable_id, type, status, user_count, name, slug, created_at, updated_at) VALUES ('Category', 4, 'CategoryChannel', 0, 2, :'p1', :'p2', now(), now()) RETURNING id",
+    name,
+    slug,
+  );
+  sql(
+    "INSERT INTO user_chat_channel_memberships (user_id, chat_channel_id, following, notification_level, created_at, updated_at) SELECT id, :'p1', true, 2, now(), now() FROM users WHERE username IN ('user0', 'user1')",
+    id,
+  );
+  return `/chat/c/${slug}/${id}`;
+}
+
 async function openDrawer(page) {
   await page.locator(".d-header .chat-header-icon a, .d-header .chat-header-icon button").first().click();
   const drawer = page.locator(".chat-drawer");
@@ -60,10 +78,11 @@ test("a message sent from the drawer arrives live in another member's full-page 
 
 test("a reaction from the message's hover actions", async ({ page, context, session }) => {
   const message = label("message to react to");
+  const channel = ownChannel();
   await login(context, "user1");
   const user0 = await session("user0");
   const other = await user0.newPage();
-  await other.goto(`/chat/c/general/${CHANNEL}`);
+  await other.goto(channel);
   const otherComposer = other.locator(".full-page-chat .chat-composer__input");
   await otherComposer.fill(message);
   await otherComposer.press("Enter");
@@ -74,7 +93,7 @@ test("a reaction from the message's hover actions", async ({ page, context, sess
     .poll(() => sql("SELECT count(*) FROM chat_messages WHERE message = :'p1'", message))
     .toEqual([["1"]]);
 
-  await page.goto(`/chat/c/general/${CHANNEL}`);
+  await page.goto(channel);
   const sent = page.locator(".chat-message-container", { hasText: message });
   await expect(sent).toBeVisible();
   await sent.hover();
@@ -100,7 +119,7 @@ test("a reaction from the message's hover actions", async ({ page, context, sess
 
 test("the last message's actions menu stays above the composer; edit from it", async ({ page, context }) => {
   await login(context, "user1");
-  await page.goto(`/chat/c/general/${CHANNEL}`);
+  await page.goto(ownChannel());
   const composer = page.locator(".full-page-chat .chat-composer__input");
   await expect(composer).toBeVisible();
   const typo = label("message with a tpyo");

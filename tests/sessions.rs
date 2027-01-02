@@ -3859,6 +3859,298 @@ async fn grant_admin_through_the_second_factor_challenge() {
     assert_eq!(reply.status, StatusCode::NOT_FOUND, "{}", reply.body);
 }
 
+/// auth_manager_spec.rb: a challenge belongs to the login that started it,
+/// answers only its own action and scope, gives way to a newer one and is
+/// spent once.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_second_factor_challenge_is_bound_to_its_login_and_action() {
+    use discourse_rs::second_factor_auth::{self as auth, Action, Initiator, Required};
+    let db = TestDb::new().await;
+    let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    let action = |name: &'static str, scope: Value| Action { name, scope };
+    let required = || Required {
+        callback_method: "POST",
+        callback_path: "/abc",
+        callback_params: json!({ "call_me_back": 4314 }),
+        target_user_id: 3,
+        description: None,
+        redirect_url: None,
+    };
+    let me = Initiator {
+        user_id: Some(3),
+        token_id: Some(71),
+    };
+    let mut conn = st.pool.acquire().await.unwrap();
+    let old = auth::start(&mut conn, "s", me, action("A", json!(1)), required())
+        .await
+        .unwrap();
+    let challenge = auth::find(&mut conn, "s", &old, me)
+        .await
+        .unwrap()
+        .ok()
+        .unwrap();
+    for other in [
+        Initiator {
+            user_id: Some(4),
+            ..me
+        },
+        Initiator {
+            token_id: Some(72),
+            ..me
+        },
+        Initiator::default(),
+    ] {
+        let found = auth::find(&mut conn, "s", &old, other).await.unwrap();
+        assert_eq!(found.err().unwrap().status, StatusCode::NOT_FOUND);
+    }
+
+    // A newer challenge takes its place, and the late answer changes nothing.
+    let nonce = auth::start(&mut conn, "s", me, action("A", json!(1)), required())
+        .await
+        .unwrap();
+    let late = auth::mark_successful(&mut conn, "s", &challenge, 1)
+        .await
+        .unwrap();
+    assert_eq!(late.err().unwrap().status, StatusCode::NOT_FOUND);
+    let pending = auth::complete(&mut conn, "s", &nonce, me, action("A", json!(1)), 3)
+        .await
+        .unwrap();
+    assert_eq!(pending.err().unwrap().status, StatusCode::UNAUTHORIZED);
+
+    let challenge = auth::find(&mut conn, "s", &nonce, me)
+        .await
+        .unwrap()
+        .ok()
+        .unwrap();
+    assert!(
+        auth::mark_successful(&mut conn, "s", &challenge, 1)
+            .await
+            .unwrap()
+            .is_ok()
+    );
+    for (name, scope, target) in [("B", json!(1), 3), ("A", json!(2), 3), ("A", json!(1), 4)] {
+        let wrong = auth::complete(&mut conn, "s", &nonce, me, action(name, scope), target)
+            .await
+            .unwrap();
+        assert_eq!(wrong.err().unwrap().status, StatusCode::NOT_FOUND);
+    }
+
+    // Two requests at once: one of them gets it.
+    let spend = || {
+        let (pool, nonce) = (st.pool.clone(), nonce.clone());
+        tokio::spawn(async move {
+            let mut conn = pool.acquire().await.unwrap();
+            let action = Action {
+                name: "A",
+                scope: json!(1),
+            };
+            auth::complete(&mut conn, "s", &nonce, me, action, 3)
+                .await
+                .unwrap()
+                .ok()
+        })
+    };
+    let (a, b) = (spend(), spend());
+    let got: Vec<_> = [a.await.unwrap(), b.await.unwrap()]
+        .into_iter()
+        .flatten()
+        .collect();
+    assert_eq!(got.len(), 1);
+    assert_eq!(got[0]["call_me_back"], 4314);
+}
+
+/// users_email_controller_spec.rb: the second factor given for one email
+/// change doesn't confirm another.
+#[tokio::test]
+async fn a_second_factor_for_one_email_change_does_not_confirm_another() {
+    let db = TestDb::new().await;
+    let mut member = Client::new(state(db.pool.clone(), config(RailsEnv::Test, &[])).await);
+    member.login("user1", "password").await;
+    let secret = "JBSWY3DPEHPK3PXP";
+    sqlx::query(
+        "INSERT INTO user_second_factors (user_id, method, data, enabled, name, created_at, updated_at) \
+         VALUES (3, 1, $1, true, 'test', now(), now())",
+    )
+    .bind(secret)
+    .execute(&db.pool)
+    .await
+    .unwrap();
+    for (id, token) in [(9601, "first-change"), (9602, "second-change")] {
+        sqlx::query(
+            "INSERT INTO email_tokens (id, user_id, email, token_hash, scope, expired, confirmed, created_at, updated_at) \
+             VALUES ($1, 3, $2 || '@example.com', encode(sha256(convert_to($2, 'UTF8')), 'hex'), 4, false, false, now(), now())",
+        )
+        .bind(id)
+        .bind(token)
+        .execute(&db.pool)
+        .await
+        .unwrap();
+        sqlx::query(
+            "INSERT INTO email_change_requests (user_id, old_email, new_email, new_email_token_id, change_state, created_at, updated_at) \
+             VALUES (3, 'user1@example.com', $2 || '@example.com', $1, 2, now(), now())",
+        )
+        .bind(id)
+        .bind(token)
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    }
+    let xhr = [("x-requested-with", "XMLHttpRequest")];
+    let first = "/u/confirm-new-email/first-change.json";
+    let reply = member.send(Method::PUT, first, &xhr, "").await;
+    assert_eq!(reply.status, StatusCode::FORBIDDEN, "{}", reply.body);
+    let nonce = reply.json()["second_factor_challenge_nonce"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let now = chrono::Utc::now().timestamp();
+    let code = discourse_rs::second_factor::code_at(secret, now).unwrap();
+    let form = format!("nonce={nonce}&second_factor_method=1&second_factor_token={code}");
+    let reply = member
+        .send(Method::POST, "/session/2fa.json", &xhr, &form)
+        .await;
+    assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+
+    let replay = format!("second_factor_nonce={nonce}");
+    let second = "/u/confirm-new-email/second-change.json";
+    let reply = member.send(Method::PUT, second, &xhr, &replay).await;
+    assert_eq!(reply.status, StatusCode::NOT_FOUND, "{}", reply.body);
+    let email = || async {
+        sqlx::query_scalar::<_, String>(
+            "SELECT email FROM user_emails WHERE user_id = 3 AND \"primary\"",
+        )
+        .fetch_one(&db.pool)
+        .await
+        .unwrap()
+    };
+    assert_eq!(email().await, "user1@example.com");
+
+    // It still confirms its own.
+    let reply = member.send(Method::PUT, first, &xhr, &replay).await;
+    assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+    assert_eq!(email().await, "first-change@example.com");
+}
+
+/// A DiscourseConnect request answered by the login itself (the
+/// `sso_payload` cookie): the challenge it starts is the new login's, so
+/// the member can go on to complete it. A backup code leaves it to ask.
+#[tokio::test]
+async fn a_challenge_started_by_the_login_itself_can_be_completed() {
+    use discourse_rs::{discourse_connect, second_factor};
+    let db = TestDb::new().await;
+    common::set_setting(&db.pool, "enable_discourse_connect_provider", 5, "t").await;
+    common::set_setting(
+        &db.pool,
+        "discourse_connect_provider_secrets",
+        8,
+        "provider.example.com|prov-secret",
+    )
+    .await;
+    let secret = "JBSWY3DPEHPK3PXP";
+    sqlx::query(
+        "INSERT INTO user_second_factors (user_id, method, data, enabled, name, created_at, updated_at) \
+         VALUES (3, 1, $1, true, 'test', now(), now())",
+    )
+    .bind(secret)
+    .execute(&db.pool)
+    .await
+    .unwrap();
+    let mut conn = db.pool.acquire().await.unwrap();
+    let codes = second_factor::generate_backup_codes(
+        &mut conn,
+        3,
+        second_factor::backup_code_iterations(RailsEnv::Test),
+    )
+    .await
+    .unwrap();
+    drop(conn);
+    let mut member = Client::new(state(db.pool.clone(), config(RailsEnv::Test, &[])).await);
+
+    let fields = form_urlencoded::Serializer::new(String::new())
+        .append_pair("nonce", "provider-nonce")
+        .append_pair("return_sso_url", "https://provider.example.com/sso_return")
+        .append_pair("require_2fa", "true")
+        .finish();
+    let sso = base64::Engine::encode(&base64::engine::general_purpose::STANDARD, fields);
+    let sig = discourse_connect::sign(&sso, "prov-secret");
+    let query = form_urlencoded::Serializer::new(String::new())
+        .append_pair("sso", &sso)
+        .append_pair("sig", &sig)
+        .finish();
+    let reply = member.get(&format!("/session/sso_provider?{query}")).await;
+    assert_eq!(reply.status, StatusCode::FOUND, "{}", reply.body);
+    member.fetch_csrf().await;
+
+    let xhr = [("x-requested-with", "XMLHttpRequest")];
+    let form = format!(
+        "login=user1&password=password&second_factor_method=2&second_factor_token={}",
+        codes[0]
+    );
+    let reply = member
+        .send(Method::POST, "/session.json", &xhr, &form)
+        .await;
+    assert_eq!(reply.status, StatusCode::FORBIDDEN, "{}", reply.body);
+    let nonce = reply.json()["second_factor_challenge_nonce"]
+        .as_str()
+        .unwrap()
+        .to_string();
+
+    let code = second_factor::code_at(secret, chrono::Utc::now().timestamp()).unwrap();
+    let form = format!("nonce={nonce}&second_factor_method=1&second_factor_token={code}");
+    let reply = member
+        .send(Method::POST, "/session/2fa.json", &xhr, &form)
+        .await;
+    assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+    let reply = member
+        .get(&format!(
+            "/session/sso_provider?second_factor_nonce={nonce}"
+        ))
+        .await;
+    assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+    let reply = reply.json();
+    let location = reply["redirect_url"].as_str().unwrap();
+    assert!(
+        location.starts_with("https://provider.example.com/sso_return?sso="),
+        "{location}"
+    );
+}
+
+/// The 2FA page once the member's allowed methods are gone.
+#[tokio::test]
+async fn the_second_factor_page_says_when_no_method_is_left() {
+    let db = TestDb::new().await;
+    let mut admin = Client::new(state(db.pool.clone(), config(RailsEnv::Test, &[])).await);
+    admin.login("admin", "password").await;
+    sqlx::query(
+        "INSERT INTO user_second_factors (user_id, method, data, enabled, name, created_at, updated_at) \
+         VALUES (1, 1, 'JBSWY3DPEHPK3PXP', true, 'test', now(), now())",
+    )
+    .execute(&db.pool)
+    .await
+    .unwrap();
+    let reply = admin
+        .send(
+            Method::PUT,
+            "/admin/users/3/grant_admin.json",
+            &[("x-requested-with", "XMLHttpRequest")],
+            "",
+        )
+        .await;
+    let nonce = reply.json()["second_factor_challenge_nonce"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    sqlx::query("DELETE FROM user_second_factors")
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    let html = admin.get(&format!("/session/2fa?nonce={nonce}")).await.body;
+    assert!(
+        html.contains("None of your current two-factor methods can be used for this request."),
+        "{html}"
+    );
+}
+
 /// The tags a /bus subscriber holds follow MessageBus.group_ids_lookup:
 /// an admin holds every group, a member their own plus logged_in_users
 /// and everyone (only logged_in_users with granular permissions), and an
@@ -4534,4 +4826,64 @@ async fn admin_api_keys_check_source_ip_and_expiry() {
             .await;
         assert_eq!(reply.status == StatusCode::OK, ok, "{key}: {}", reply.body);
     }
+}
+
+/// A password change that commits while a key is being asked for: the key's
+/// request waits for the same lock, then finds its session revoked
+/// (`with_revalidated_credential`).
+#[tokio::test(flavor = "multi_thread")]
+async fn a_key_asked_for_during_a_password_change_is_refused() {
+    let db = TestDb::new().await;
+    let app_state = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    let mut member = Client::new(app_state.clone());
+    let reply = member.login("user1", "password").await;
+    assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+    member.fetch_csrf().await;
+
+    let mut change = db.pool.begin().await.unwrap();
+    let revoked =
+        discourse_rs::session::credentials::revoke_after_password_change(&mut change, 3, true)
+            .await
+            .unwrap();
+    assert_eq!(revoked.details(), None);
+    let asking = tokio::spawn(async move {
+        member
+            .send(Method::POST, "/calendar-subscriptions.json", &[], "")
+            .await
+    });
+    let started = std::time::Instant::now();
+    loop {
+        let waiting: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM pg_stat_activity \
+               WHERE datname = current_database() AND wait_event_type = 'Lock')",
+        )
+        .fetch_one(&db.pool)
+        .await
+        .unwrap();
+        if waiting {
+            break;
+        }
+        assert!(!asking.is_finished(), "the request waits for the change");
+        assert!(started.elapsed().as_secs() < 30, "never waited");
+        tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+    }
+    change.commit().await.unwrap();
+    let reply = asking.await.unwrap();
+    assert_eq!(reply.status, StatusCode::FORBIDDEN, "{}", reply.body);
+    let keys: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM user_api_keys WHERE user_id = 3 AND revoked_at IS NULL",
+    )
+    .fetch_one(&db.pool)
+    .await
+    .unwrap();
+    assert_eq!(keys, 0);
+
+    // A session of its own gets one.
+    let mut member = Client::new(app_state);
+    member.login("user1", "password").await;
+    member.fetch_csrf().await;
+    let reply = member
+        .send(Method::POST, "/calendar-subscriptions.json", &[], "")
+        .await;
+    assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
 }

@@ -178,9 +178,10 @@ pub async fn gate(
             && let Some(slug) = crate::not_found_page::topic_show_slug(&path)
         {
             let anonymous = crate::guardian::Guardian::anonymous();
-            let extras =
+            let extras = crate::heap::on_heap(|| {
                 super::topics::not_found_extras(&state, &anonymous, &slug, true, None, None)
-                    .await?;
+            })
+            .await?;
             let mut response = not_logged_in(&state);
             let body = serde_json::json!({
                 "errors": [state.i18n.t("not_logged_in").unwrap_or("You need to be logged in to do that.")],
@@ -195,12 +196,14 @@ pub async fn gate(
     let headers: HeaderMap = request.extract_parts().await?;
     let uri: Uri = request.uri().clone();
     if path == "/login" {
-        return login_page(&state, &settings, &headers, &uri).await;
+        return crate::heap::on_heap(|| login_page(&state, &settings, &headers, &uri)).await;
     }
-    match redirect_to_login(&state, &settings, &headers, &uri).await? {
+    match crate::heap::on_heap(|| redirect_to_login(&state, &settings, &headers, &uri)).await? {
         Some(response) => Ok(response),
         // The front page renders the login page itself.
-        None => login_required_page(&state, &settings, &headers, &uri).await,
+        None => {
+            crate::heap::on_heap(|| login_required_page(&state, &settings, &headers, &uri)).await
+        }
     }
 }
 
@@ -432,6 +435,7 @@ const STRINGS: &[&str] = &[
     "user.change_password.verify_identity",
     "user.change_password.choose_new",
     "user.change_password.set_password",
+    "user.change_password.revoke_apps",
     "user.second_factor.rate_limit",
     "user.second_factor_backup.use",
     "user.second_factor.use",
@@ -1622,6 +1626,7 @@ pub async fn password_reset_show(
             security_key: flag("security_key_required"),
             backup: flag("backup_enabled"),
             other_method: flag("multiple_second_factor_methods"),
+            connected_apps: flag("has_connected_apps"),
         },
     );
     let mut extra = serde_json::Map::new();

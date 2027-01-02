@@ -28,11 +28,12 @@ const PROXY_CACHE_EVICT_COUNT: usize = 1000;
 /// avatar and of the blank one.
 const LAST_MODIFIED: &str = "Mon, 01 Jan 1990 00:00:00 GMT";
 
-/// `FileHelper.download(follow_redirect: true, read_timeout: 10)`
+/// `FileHelper.download(follow_redirect: true)`, within a web request's
+/// whole time for one (`REQUEST_TIMEOUT`).
 static CLIENT: LazyLock<reqwest::Client> = LazyLock::new(|| {
     reqwest::Client::builder()
         .redirect(reqwest::redirect::Policy::limited(5))
-        .timeout(Duration::from_secs(10))
+        .timeout(Duration::from_secs(5))
         .build()
         .expect("the avatar proxy's HTTP client builds")
 });

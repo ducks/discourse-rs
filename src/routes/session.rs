@@ -669,6 +669,7 @@ pub(super) async fn complete_login(
             headers,
             uri,
             user.id,
+            token.id,
             &payload,
             cookies,
             confirmed_2fa,

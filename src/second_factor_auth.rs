@@ -2,6 +2,11 @@
 //! action that needs the acting user's second factor stages a challenge
 //! in the server session, the browser completes it at /session/2fa, and
 //! the action is replayed with the challenge's nonce.
+//!
+//! A browser has one pending action. Only the login that started it can
+//! verify it, and only the same action, scope and target can spend it,
+//! once. Both steps compare the whole stored challenge, so an older request
+//! can't undo a newer one.
 
 use axum::Json;
 use axum::http::StatusCode;
@@ -10,13 +15,16 @@ use serde_json::{Map, Value, json};
 use sqlx::PgConnection;
 
 use crate::i18n::I18n;
+use crate::session::current::Incoming;
 use crate::site_settings::SiteSettings;
-use crate::{AppError, Unsupported};
+use crate::{AppError, AppState, Unsupported};
 
 /// The server session key the challenge lives under.
-pub const CHALLENGE_KEY: &str = "current_second_factor_auth_challenge";
+const SESSION_KEY: &str = "second_factor_pending_action";
 /// `MAX_CHALLENGE_AGE`
 const MAX_CHALLENGE_AGE_SECONDS: i64 = 5 * 60;
+/// `COMPLETION_GRACE_PERIOD`
+const COMPLETION_GRACE_SECONDS: i64 = 60;
 
 /// `SecondFactor::BadChallenge`: its translation key and status.
 pub struct BadChallenge {
@@ -25,10 +33,24 @@ pub struct BadChallenge {
 }
 
 impl BadChallenge {
-    fn not_found() -> Self {
+    pub fn not_found() -> Self {
         Self {
             key: "second_factor_auth.challenge_not_found",
             status: StatusCode::NOT_FOUND,
+        }
+    }
+
+    fn expired() -> Self {
+        Self {
+            key: "second_factor_auth.challenge_expired",
+            status: StatusCode::UNAUTHORIZED,
+        }
+    }
+
+    fn not_completed() -> Self {
+        Self {
+            key: "second_factor_auth.challenge_not_completed",
+            status: StatusCode::UNAUTHORIZED,
         }
     }
 
@@ -42,66 +64,132 @@ impl BadChallenge {
     }
 }
 
-/// `AuthManager.find_second_factor_challenge(nonce:, server_session:,
-/// target_user:)`
+/// `AuthManager.initiator(request, user)`: who is asking, and the browser
+/// token they are logged in with (none for an API key).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Initiator {
+    pub user_id: Option<i32>,
+    pub token_id: Option<i32>,
+}
+
+impl Initiator {
+    pub fn of(incoming: &Incoming) -> Self {
+        Self {
+            user_id: incoming.guardian.user_id(),
+            token_id: incoming.session.as_ref().map(|s| s.token.id),
+        }
+    }
+
+    fn json(self) -> Value {
+        match self.user_id {
+            Some(user_id) => json!({ "user_id": user_id, "token_id": self.token_id }),
+            None => Value::Null,
+        }
+    }
+}
+
+impl axum::extract::FromRequestParts<AppState> for Initiator {
+    type Rejection = AppError;
+
+    async fn from_request_parts(
+        parts: &mut axum::http::request::Parts,
+        _state: &AppState,
+    ) -> Result<Self, Self::Rejection> {
+        Ok(parts
+            .extensions
+            .get::<Incoming>()
+            .map(Initiator::of)
+            .unwrap_or_default())
+    }
+}
+
+/// The action's class name and its `challenge_scope`.
+pub struct Action<'a> {
+    pub name: &'a str,
+    pub scope: Value,
+}
+
+/// `check_expiry!`
+fn expired(challenge: &Map<String, Value>) -> bool {
+    challenge
+        .get("expires_at")
+        .and_then(Value::as_i64)
+        .is_none_or(|at| crate::clock::now().timestamp() >= at)
+}
+
+/// The user the challenge is for.
+pub fn target(challenge: &Map<String, Value>) -> Result<i32, AppError> {
+    Ok(challenge
+        .get("target_user_id")
+        .and_then(Value::as_i64)
+        .and_then(|n| i32::try_from(n).ok())
+        .ok_or(Unsupported("a second factor challenge without its user"))?)
+}
+
+pub fn successful(challenge: &Map<String, Value>) -> bool {
+    challenge.get("successful") == Some(&Value::Bool(true))
+}
+
+/// `AuthManager.find_second_factor_challenge`
 pub async fn find(
     conn: &mut PgConnection,
     session_id: &str,
     nonce: &str,
-    target_user_id: Option<i32>,
+    initiator: Initiator,
 ) -> Result<Result<Map<String, Value>, BadChallenge>, AppError> {
-    let stored = crate::session::server::get(conn, session_id, CHALLENGE_KEY).await?;
-    // Stored as JSON text, as Rails keeps it.
-    let challenge = match stored {
-        Some(Value::String(text)) if !text.trim().is_empty() => {
-            serde_json::from_str::<Value>(&text)
-                .map_err(|_| Unsupported("an unreadable second factor challenge"))?
-        }
-        _ => return Ok(Err(BadChallenge::not_found())),
-    };
-    let Value::Object(challenge) = challenge else {
-        return Err(Unsupported("an unreadable second factor challenge").into());
-    };
-    if challenge.get("nonce").and_then(Value::as_str) != Some(nonce) {
+    let Some(Value::Object(challenge)) =
+        crate::session::server::get(conn, session_id, SESSION_KEY).await?
+    else {
         return Ok(Err(BadChallenge::not_found()));
-    }
-    if let Some(target) = target_user_id
-        && challenge.get("target_user_id").and_then(Value::as_i64) != Some(i64::from(target))
+    };
+    if challenge.get("nonce").and_then(Value::as_str) != Some(nonce)
+        || challenge.get("initiator") != Some(&initiator.json())
     {
         return Ok(Err(BadChallenge::not_found()));
     }
-    let generated_at = challenge
-        .get("generated_at")
-        .and_then(Value::as_i64)
-        .unwrap_or(0);
-    if generated_at < crate::clock::now().timestamp() - MAX_CHALLENGE_AGE_SECONDS {
-        return Ok(Err(BadChallenge {
-            key: "second_factor_auth.challenge_expired",
-            status: StatusCode::UNAUTHORIZED,
-        }));
+    if let Some(user_id) = initiator.user_id
+        && target(&challenge)? != user_id
+    {
+        return Ok(Err(BadChallenge::not_found()));
+    }
+    if expired(&challenge) {
+        return Ok(Err(BadChallenge::expired()));
     }
     Ok(Ok(challenge))
 }
 
-/// `server_session[CHALLENGE_KEY] = challenge.to_json`
-pub async fn store(
+/// `AuthManager.mark_challenge_successful!`: refused when the challenge has
+/// expired or another has taken its place since it was read.
+pub async fn mark_successful(
     conn: &mut PgConnection,
     session_id: &str,
     challenge: &Map<String, Value>,
-) -> Result<(), sqlx::Error> {
-    let text = Value::Object(challenge.clone()).to_string();
-    crate::session::server::set(
+    method: i64,
+) -> Result<Result<(), BadChallenge>, AppError> {
+    if expired(challenge) {
+        return Ok(Err(BadChallenge::expired()));
+    }
+    let expires_at = challenge.get("expires_at").and_then(Value::as_i64);
+    let mut verified = challenge.clone();
+    verified.insert("successful".into(), json!(true));
+    verified.insert(
+        "expires_at".into(),
+        json!(expires_at.unwrap_or(0) + COMPLETION_GRACE_SECONDS),
+    );
+    verified.insert("used_2fa_method".into(), json!(method));
+    let marked = crate::session::server::compare_and_set(
         conn,
         session_id,
-        CHALLENGE_KEY,
-        &Value::String(text),
-        crate::session::server::EXPIRY_SECONDS,
+        SESSION_KEY,
+        &Value::Object(challenge.clone()),
+        Some(&Value::Object(verified)),
     )
-    .await
-}
-
-pub async fn delete(conn: &mut PgConnection, session_id: &str) -> Result<(), sqlx::Error> {
-    crate::session::server::delete(conn, session_id, CHALLENGE_KEY).await
+    .await?;
+    Ok(if marked {
+        Ok(())
+    } else {
+        Err(BadChallenge::not_found())
+    })
 }
 
 /// `UserSecondFactor.methods` the default AuthManager allows: TOTP,
@@ -124,7 +212,7 @@ pub async fn valid_method_for_user(
     Ok(enabled.valid_method(method))
 }
 
-/// What `second_factor_auth_required!` hands `initiate_second_factor_auth`.
+/// What `second_factor_auth_required!` hands `start!`.
 pub struct Required<'a> {
     pub callback_method: &'a str,
     pub callback_path: &'a str,
@@ -134,88 +222,117 @@ pub struct Required<'a> {
     pub redirect_url: Option<String>,
 }
 
-/// `initiate_second_factor_auth`: the challenge staged with the default
-/// allowed methods; its nonce.
-pub async fn initiate(
+/// `start!`: the challenge staged, taking the place of any other; its nonce.
+pub async fn start(
     conn: &mut PgConnection,
     session_id: &str,
+    initiator: Initiator,
+    action: Action<'_>,
     required: Required<'_>,
+) -> Result<String, sqlx::Error> {
+    stage(
+        conn,
+        session_id,
+        initiator,
+        action,
+        required,
+        &DEFAULT_ALLOWED_METHODS,
+    )
+    .await
+}
+
+async fn stage(
+    conn: &mut PgConnection,
+    session_id: &str,
+    initiator: Initiator,
+    action: Action<'_>,
+    required: Required<'_>,
+    allowed: &[i64],
 ) -> Result<String, sqlx::Error> {
     let nonce = new_nonce();
     let mut challenge = Map::new();
     challenge.insert("nonce".into(), json!(nonce));
+    challenge.insert("action".into(), json!(action.name));
+    challenge.insert("scope".into(), action.scope);
+    challenge.insert("callback_params".into(), required.callback_params);
     challenge.insert("callback_method".into(), json!(required.callback_method));
     challenge.insert("callback_path".into(), json!(required.callback_path));
-    challenge.insert("callback_params".into(), required.callback_params);
-    challenge.insert("allowed_methods".into(), json!(DEFAULT_ALLOWED_METHODS));
+    challenge.insert("allowed_methods".into(), json!(allowed));
     challenge.insert(
-        "generated_at".into(),
-        json!(crate::clock::now().timestamp()),
+        "expires_at".into(),
+        json!(crate::clock::now().timestamp() + MAX_CHALLENGE_AGE_SECONDS),
     );
     challenge.insert("target_user_id".into(), json!(required.target_user_id));
+    challenge.insert("initiator".into(), initiator.json());
     if let Some(description) = required.description {
         challenge.insert("description".into(), json!(description));
     }
-    if let Some(url) = required.redirect_url.filter(|u| !u.is_empty()) {
+    if let Some(url) = required.redirect_url.filter(|u| !u.trim().is_empty()) {
         challenge.insert("redirect_url".into(), json!(url));
     }
-    store(conn, session_id, &challenge).await?;
+    crate::session::server::set(
+        conn,
+        session_id,
+        SESSION_KEY,
+        &Value::Object(challenge),
+        MAX_CHALLENGE_AGE_SECONDS + COMPLETION_GRACE_SECONDS,
+    )
+    .await?;
     Ok(nonce)
 }
 
-/// `start!` for an action with a `challenge_scope`: the challenge staged
-/// with the action's class name and scope, which `complete_action`
-/// checks; its nonce.
-pub async fn initiate_action(
-    conn: &mut PgConnection,
-    session_id: &str,
-    required: Required<'_>,
-    action: &str,
-    scope: &str,
-) -> Result<String, sqlx::Error> {
-    let nonce = initiate(&mut *conn, session_id, required).await?;
-    let stored = crate::session::server::get(&mut *conn, session_id, CHALLENGE_KEY).await?;
-    if let Some(Value::String(text)) = stored
-        && let Ok(Value::Object(mut challenge)) = serde_json::from_str::<Value>(&text)
-    {
-        challenge.insert("action".into(), json!(action));
-        challenge.insert("scope".into(), json!(scope));
-        store(&mut *conn, session_id, &challenge).await?;
-    }
-    Ok(nonce)
-}
-
-/// `run!` with a nonce, through `complete!`: the challenge of this
-/// action and scope for the current user, completed, taken out of the
-/// session; its callback params.
-pub async fn complete_action(
+/// `run!` with a nonce, through `complete!`: the verified challenge of this
+/// action, scope and target, spent; its callback params. Only the request
+/// that takes it out of the session gets them.
+pub async fn complete(
     conn: &mut PgConnection,
     session_id: &str,
     nonce: &str,
-    current_user_id: i32,
-    action: &str,
-    scope: &str,
+    initiator: Initiator,
+    action: Action<'_>,
+    target_user_id: i32,
 ) -> Result<Result<Map<String, Value>, BadChallenge>, AppError> {
-    let challenge = match find(&mut *conn, session_id, nonce, Some(current_user_id)).await? {
+    let challenge = match find(&mut *conn, session_id, nonce, initiator).await? {
         Ok(c) => c,
         Err(bad) => return Ok(Err(bad)),
     };
-    if challenge.get("action").and_then(Value::as_str) != Some(action)
-        || challenge.get("scope").and_then(Value::as_str) != Some(scope)
+    if target(&challenge)? != target_user_id {
+        return Ok(Err(BadChallenge::not_found()));
+    }
+    spend(conn, session_id, challenge, action).await
+}
+
+async fn spend(
+    conn: &mut PgConnection,
+    session_id: &str,
+    challenge: Map<String, Value>,
+    action: Action<'_>,
+) -> Result<Result<Map<String, Value>, BadChallenge>, AppError> {
+    if challenge.get("action").and_then(Value::as_str) != Some(action.name)
+        || challenge.get("scope") != Some(&action.scope)
     {
         return Ok(Err(BadChallenge::not_found()));
     }
-    if challenge.get("successful") != Some(&Value::Bool(true)) {
-        return Ok(Err(BadChallenge {
-            key: "second_factor_auth.challenge_not_completed",
-            status: StatusCode::UNAUTHORIZED,
-        }));
+    if !successful(&challenge) {
+        return Ok(Err(BadChallenge::not_completed()));
     }
-    delete(&mut *conn, session_id).await?;
-    Ok(Ok(match challenge.get("callback_params") {
+    let params = match challenge.get("callback_params") {
         Some(Value::Object(p)) => p.clone(),
         _ => Map::new(),
-    }))
+    };
+    let taken = crate::session::server::compare_and_set(
+        conn,
+        session_id,
+        SESSION_KEY,
+        &Value::Object(challenge),
+        None,
+    )
+    .await?;
+    Ok(if taken {
+        Ok(params)
+    } else {
+        Err(BadChallenge::not_found())
+    })
 }
 
 /// Whether the user has a second factor the default AuthManager allows
@@ -240,36 +357,38 @@ const LOGIN_ACTION: &str = "SecondFactor::Actions::Login";
 /// description:)` for a target who requires a second factor and is the
 /// current user: a Login action's challenge (backup codes allowed, the
 /// flow as its scope) carrying `payload` for the continuation; its nonce.
+#[allow(clippy::too_many_arguments)]
 pub async fn initiate_login(
     conn: &mut PgConnection,
     session_id: &str,
+    initiator: Initiator,
     flow: &str,
     callback_path: &str,
     payload: Value,
     target_user_id: i32,
     description: Option<String>,
 ) -> Result<String, sqlx::Error> {
-    let nonce = new_nonce();
     let mut allowed = DEFAULT_ALLOWED_METHODS.to_vec();
     allowed.push(crate::second_factor::BACKUP_CODES);
-    let mut challenge = Map::new();
-    challenge.insert("nonce".into(), json!(nonce));
-    challenge.insert("action".into(), json!(LOGIN_ACTION));
-    challenge.insert("scope".into(), json!(flow));
-    challenge.insert("callback_method".into(), json!("POST"));
-    challenge.insert("callback_path".into(), json!(callback_path));
-    challenge.insert("callback_params".into(), payload);
-    challenge.insert("allowed_methods".into(), json!(allowed));
-    challenge.insert(
-        "generated_at".into(),
-        json!(crate::clock::now().timestamp()),
-    );
-    challenge.insert("target_user_id".into(), json!(target_user_id));
-    if let Some(description) = description.filter(|d| !d.trim().is_empty()) {
-        challenge.insert("description".into(), json!(description));
-    }
-    store(conn, session_id, &challenge).await?;
-    Ok(nonce)
+    stage(
+        conn,
+        session_id,
+        initiator,
+        Action {
+            name: LOGIN_ACTION,
+            scope: json!(flow),
+        },
+        Required {
+            callback_method: "POST",
+            callback_path,
+            callback_params: payload,
+            target_user_id,
+            description: description.filter(|d| !d.trim().is_empty()),
+            redirect_url: None,
+        },
+        &allowed,
+    )
+    .await
 }
 
 /// `complete_login_second_factor!(flow:)` once the nonce is in hand: the
@@ -280,34 +399,20 @@ pub async fn complete_login(
     session_id: &str,
     nonce: &str,
     flow: &str,
-    current_user_id: Option<i32>,
+    initiator: Initiator,
 ) -> Result<Result<(i32, Map<String, Value>), BadChallenge>, AppError> {
-    let challenge = match find(&mut *conn, session_id, nonce, current_user_id).await? {
+    let challenge = match find(&mut *conn, session_id, nonce, initiator).await? {
         Ok(c) => c,
         Err(bad) => return Ok(Err(bad)),
     };
-    if challenge.get("action").and_then(Value::as_str) != Some(LOGIN_ACTION)
-        || challenge.get("scope").and_then(Value::as_str) != Some(flow)
-    {
-        return Ok(Err(BadChallenge::not_found()));
-    }
-    if challenge.get("successful") != Some(&Value::Bool(true)) {
-        return Ok(Err(BadChallenge {
-            key: "second_factor_auth.challenge_not_completed",
-            status: StatusCode::UNAUTHORIZED,
-        }));
-    }
-    delete(&mut *conn, session_id).await?;
-    let target = challenge
-        .get("target_user_id")
-        .and_then(Value::as_i64)
-        .and_then(|n| i32::try_from(n).ok())
-        .ok_or(Unsupported("a second factor challenge without its user"))?;
-    let payload = match challenge.get("callback_params") {
-        Some(Value::Object(p)) => p.clone(),
-        _ => Map::new(),
+    let user_id = target(&challenge)?;
+    let action = Action {
+        name: LOGIN_ACTION,
+        scope: json!(flow),
     };
-    Ok(Ok((target, payload)))
+    Ok(spend(conn, session_id, challenge, action)
+        .await?
+        .map(|payload| (user_id, payload)))
 }
 
 /// `SecondFactorRequired`'s response: the nonce to an xhr request, else
@@ -332,7 +437,7 @@ pub fn required_response(xhr: bool, base_path: &str, nonce: &str) -> Response {
 }
 
 /// `SecureRandom.alphanumeric(32)`
-pub fn new_nonce() -> String {
+fn new_nonce() -> String {
     use rand::Rng;
     const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     let mut rng = rand::thread_rng();

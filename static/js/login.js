@@ -969,7 +969,7 @@
         inner = otpHtml({ className: "second-factor-token-input", id: "login-second-factor" });
       } else {
         inner =
-          '<input autocapitalize="off" autocorrect="off" autofocus="" class="second-factor-token-input" maxlength="32" pattern="[a-z0-9]{16}" type="text" id="login-second-factor" value="">';
+          '<input autocapitalize="off" autocorrect="off" autofocus="" class="second-factor-token-input" maxlength="32" type="text" id="login-second-factor" value="">';
       }
       var toggle =
         sf.backup && sf.totp && method !== SECURITY_KEY
@@ -2342,6 +2342,7 @@
       token: "",
       credential: null,
       isDeveloper: !!model.is_developer,
+      revokeApps: true,
       errorMessage: null,
       loading: false,
       rejected: {},
@@ -2403,7 +2404,7 @@
           var input =
             method === TOTP
               ? otpHtml({ className: "second-factor-token-input", id: "second-factor" })
-              : '<input autocapitalize="off" autocorrect="off" autofocus="" class="second-factor-token-input" maxlength="32" pattern="[a-z0-9]{16}" type="text" id="second-factor" value="">';
+              : '<input autocapitalize="off" autocorrect="off" autofocus="" class="second-factor-token-input" maxlength="32" type="text" id="second-factor" value="">';
           html +=
             '<div id="second-factor"><h3>' +
             escape(t(method === BACKUP_CODE ? "login.second_factor_backup_title" : "login.second_factor_title")) +
@@ -2465,6 +2466,13 @@
         "</div></div>" +
         maskButton(true) +
         "</div></div>" +
+        (model.has_connected_apps
+          ? '<label class="checkbox-label change-password-form__revoke-apps"><input class="ember-checkbox ember-view change-password-form__revoke-apps-checkbox" type="checkbox"' +
+            (state.revokeApps ? " checked" : "") +
+            "> " +
+            escape(t("user.change_password.revoke_apps")) +
+            "</label>"
+          : "") +
         submitButton(t("user.change_password.set_password"));
       bindPassword(value);
     }
@@ -2547,6 +2555,10 @@
       if (state.loading) {
         return;
       }
+      var revokeApps = form.querySelector(".change-password-form__revoke-apps-checkbox");
+      if (revokeApps) {
+        state.revokeApps = revokeApps.checked;
+      }
       var password = form.querySelector("#new-account-password");
       var accountPassword = password ? password.value : state.password;
       if (password) {
@@ -2562,6 +2574,7 @@
         second_factor_token: state.credential || state.token,
         second_factor_method: state.method,
         timezone: timezone(),
+        revoke_connected_apps: state.revokeApps,
       })
         .then(function (r) {
           state.loading = false;

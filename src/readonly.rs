@@ -326,11 +326,11 @@ pub async fn gate(
     request.extensions_mut().insert(mode);
     // The rescue's response skips the after_actions: no header on it.
     if blocked && !csrf_failed {
-        return refused(&state, &guardian, &headers, &uri, json).await;
+        return crate::heap::on_heap(|| refused(&state, &guardian, &headers, &uri, json)).await;
     }
     let mut response = next.run(request).await;
     if response.extensions().get::<Raised>().is_some() {
-        return refused(&state, &guardian, &headers, &uri, json).await;
+        return crate::heap::on_heap(|| refused(&state, &guardian, &headers, &uri, json)).await;
     }
     // The InvalidParameters rescue: its message, or the not-found page with
     // a 400.
@@ -342,7 +342,10 @@ pub async fn gate(
         response = if json || writes {
             invalid.response(&state)
         } else {
-            let mut page = crate::routes::ember_not_found_page(&state, &guardian, &headers).await?;
+            let mut page = crate::heap::on_heap(|| {
+                crate::routes::ember_not_found_page(&state, &guardian, &headers)
+            })
+            .await?;
             *page.status_mut() = StatusCode::BAD_REQUEST;
             page
         };

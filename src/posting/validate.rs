@@ -587,6 +587,69 @@ fn media_onebox(url: &str, hostname: &str, base_path: &str) -> bool {
     ENGINES.is_match(url)
 }
 
+/// PostAnalyzer's media questions about HTML at hand.
+pub struct MediaCounter<'a> {
+    pub hostname: String,
+    pub base_path: &'a str,
+}
+
+impl MediaCounter<'_> {
+    /// `PostAnalyzer.embedded_media_count`
+    pub fn count(&self, html: &str) -> usize {
+        let dom = parse(html);
+        let mut media = Vec::new();
+        collect_media(&dom.document, None, None, &mut media);
+        media
+            .iter()
+            .filter(|m| m.embedded(&self.hostname, self.base_path))
+            .count()
+    }
+
+    /// `PostAnalyzer.unvalidated_media?`: the onebox is media, which its
+    /// url did not tell the post validator.
+    pub fn unvalidated(&self, onebox: &str, url: &str) -> bool {
+        !onebox.trim().is_empty()
+            && !media_onebox(url, &self.hostname, self.base_path)
+            && self.count(onebox) > 0
+    }
+}
+
+/// `Post#unvalidated_media_limit`: the smallest `embedded_media_limit` of
+/// everyone who wrote the post, None when none of them has one.
+pub async fn unvalidated_media_limit(
+    conn: &mut PgConnection,
+    settings: &crate::site_settings::SiteSettings,
+    post_id: i32,
+) -> Result<Option<i64>, AppError> {
+    let writers: Vec<i32> = sqlx::query_scalar(
+        "SELECT id FROM users WHERE id IN ( \
+           SELECT user_id FROM posts WHERE id = $1 \
+           UNION SELECT last_editor_id FROM posts WHERE id = $1 \
+           UNION SELECT user_id FROM post_revisions WHERE post_id = $1)",
+    )
+    .bind(post_id)
+    .fetch_all(&mut *conn)
+    .await?;
+    let mut limit: Option<i64> = None;
+    for id in writers {
+        let writer = crate::onebox::guardian_for(&mut *conn, Some(id)).await?;
+        if writer.is_staff() {
+            continue;
+        }
+        let own = if !writer.in_setting_groups(settings, "embedded_media_post_allowed_groups")?
+            || !writer.in_setting_groups(settings, "skip_review_media_groups")?
+        {
+            0
+        } else if writer.user().is_some_and(|u| u.trust_level == 0) {
+            settings.get("newuser_max_embedded_media")?.to_i()
+        } else {
+            continue;
+        };
+        limit = Some(limit.map_or(own, |l| l.min(own)));
+    }
+    Ok(limit)
+}
+
 /// `PostAnalyzer.embedded_media` over the cooked post as it is, quotes
 /// included: nothing in a rich onebox's preview or an elided part.
 /// `outer` is the `a.onebox` or `picture` the node is in, whose HTML is

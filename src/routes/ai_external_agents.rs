@@ -494,9 +494,11 @@ pub(super) async fn instructions_copied(
 /// POST .../ai-agents/:id/api-key(.json): a global key for the agent's
 /// bot, shown this once. An admin bot's needs the acting admin's second
 /// factor when they have one.
+#[allow(clippy::too_many_arguments)]
 pub(super) async fn generate_api_key(
     State(state): State<AppState>,
     AuthGuardian(guardian): AuthGuardian,
+    initiator: crate::second_factor_auth::Initiator,
     Path(id): Path<String>,
     method: Method,
     headers: HeaderMap,
@@ -534,6 +536,7 @@ pub(super) async fn generate_api_key(
                 &guardian,
                 &session_id,
                 nonce,
+                initiator,
                 actor,
                 action,
                 browser_required,
@@ -599,6 +602,7 @@ pub(super) async fn generate_api_key(
             &headers,
             &guardian,
             &session_id,
+            initiator,
             required,
             action,
             browser_required,

@@ -464,7 +464,7 @@ pub async fn exists_for_user(
 }
 
 /// `guardian.can_see?(post)`: the post's topic, then the post.
-async fn can_see_post(
+pub(crate) async fn can_see_post(
     conn: &mut PgConnection,
     settings: &SiteSettings,
     guardian: &Guardian,

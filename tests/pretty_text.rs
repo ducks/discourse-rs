@@ -581,6 +581,69 @@ async fn cooking_matches_rails() {
     );
 }
 
+/// What a post's references and BBCode tags may add up to, at the edges
+/// (parity/pretty_text/limits.json, recorded with
+/// `scripts/record-pretty-text <agent> <dir> <raws>`).
+#[tokio::test]
+async fn cooking_within_limits_matches_rails() {
+    let db = TestDb::new().await;
+    let host = host(&db);
+    // Long runs are kept as `{x*15900}`.
+    let run = regex::Regex::new(r"\{(x|&amp;|&)\*(\d+)\}").unwrap();
+    let file = recorded("limits.json").to_string();
+    let file = run.replace_all(&file, |c: &regex::Captures| {
+        c[1].repeat(c[2].parse().unwrap())
+    });
+    let corpus: Value = serde_json::from_str(&file).unwrap();
+    let (missed, details) = cook_corpus(&host, corpus.as_array().unwrap()).await;
+    assert!(missed.is_empty(), "{}", details.join("\n"));
+}
+
+/// pretty_text_spec.rb's inputs that took quadratic time, longer here.
+#[tokio::test]
+async fn cooking_many_tags_takes_linear_time() {
+    let db = TestDb::new().await;
+    let host = host(&db);
+    let opts = MarkdownOptions::default();
+    let mut slow = Vec::new();
+    for (name, raw) in [
+        ("block tags never closed", "[quote]\n".repeat(4000)),
+        (
+            "blocks inside blocks",
+            format!("{}x\n{}", "[quote]\n".repeat(90), "[/quote]\n".repeat(90)),
+        ),
+        (
+            "a quote after each unclosed tag",
+            "[quote]\n> [quote]\n\n".repeat(1600),
+        ),
+        ("inline tags never closed", "[code]a ".repeat(4000)),
+        (
+            "one long line",
+            format!("[excerpt]{}{}]", "[x=".repeat(6000), " a".repeat(6000)),
+        ),
+        (
+            "one long line of a known tag",
+            format!("{}{}]", "[b=".repeat(5000), " a".repeat(5000)),
+        ),
+        ("brackets alone", format!("{}]", "[".repeat(30_000))),
+        (
+            "repeated references",
+            format!(
+                "[a]: /u \"{}\"\n\n{}",
+                "x".repeat(8000),
+                "[a] ".repeat(6000)
+            ),
+        ),
+    ] {
+        let start = std::time::Instant::now();
+        cook(&host, &raw, &opts).await.unwrap();
+        let took = start.elapsed();
+        eprintln!("{name}: {took:?}");
+        slow.extend((took.as_secs() >= 5).then(|| format!("{name}: {took:?}")));
+    }
+    assert!(slow.is_empty(), "{slow:?}");
+}
+
 /// The same over another site's posts, recorded with
 /// `scripts/record-pretty-text <agent> <dir>` from a restored backup and
 /// cooked against that backup's database:

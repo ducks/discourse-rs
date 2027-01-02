@@ -481,6 +481,7 @@ pub async fn confirm_session(
             let nonce = crate::second_factor_auth::initiate_login(
                 &mut conn,
                 &session_id,
+                crate::second_factor_auth::Initiator::of(&incoming),
                 EMAIL_CODE_SECOND_FACTOR_FLOW,
                 &format!("{base}/u/confirm-session/second-factor"),
                 json!({ "origin": origin, "token_id": token_id, "email": email }),
@@ -618,7 +619,7 @@ pub async fn complete_confirm_session_second_factor(
         &session_id,
         &nonce,
         EMAIL_CODE_SECOND_FACTOR_FLOW,
-        Some(current.user_id),
+        crate::second_factor_auth::Initiator::of(&incoming),
     )
     .await?;
     let cookie = session.set_cookie(&state, &settings)?;
@@ -927,7 +928,7 @@ pub async fn second_factor_write(
             }
             let renamed = sqlx::query(
                 "UPDATE user_security_keys SET name = $3, updated_at = CASE WHEN name IS DISTINCT FROM $3 THEN clock_timestamp() ELSE updated_at END \
-                 WHERE id = $1 AND user_id = $2 AND enabled",
+                 WHERE id = $1 AND user_id = $2 AND enabled AND factor_type = 1",
             )
             .bind(id)
             .bind(i64::from(user_id))
@@ -953,7 +954,7 @@ pub async fn second_factor_write(
                 .unwrap_or(0);
             let exists: bool = sqlx::query_scalar(
                 "SELECT EXISTS (SELECT 1 FROM user_security_keys \
-                 WHERE id = $1 AND user_id = $2 AND enabled)",
+                 WHERE id = $1 AND user_id = $2 AND enabled AND factor_type = 0)",
             )
             .bind(id)
             .bind(i64::from(user_id))
@@ -1294,8 +1295,7 @@ async fn update_second_factor(
     Ok(success())
 }
 
-/// #delete_passkey: the user's own key by id (any factor type), unless it
-/// is the last passkey of a user with no password and no associated
+/// #delete_passkey: the user's own passkey by id, unless it is the last passkey of a user with no password and no associated
 /// account.
 async fn delete_passkey(
     state: &AppState,
@@ -1303,14 +1303,15 @@ async fn delete_passkey(
     user_id: i32,
     id: i64,
 ) -> Result<Response, AppError> {
-    let key: Option<i32> = sqlx::query_scalar(
-        "SELECT factor_type FROM user_security_keys WHERE id = $1 AND user_id = $2 AND enabled",
+    let found: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM user_security_keys \
+         WHERE id = $1 AND user_id = $2 AND enabled AND factor_type = 1)",
     )
     .bind(id)
     .bind(i64::from(user_id))
-    .fetch_optional(&mut *conn)
+    .fetch_one(&mut *conn)
     .await?;
-    if key == Some(crate::webauthn::FIRST_FACTOR) {
+    if found {
         let (passkeys, password): (i64, bool) = sqlx::query_as(
             "SELECT (SELECT count(*) FROM user_security_keys WHERE user_id = $1 AND enabled \
                      AND factor_type = 1), \
@@ -1331,7 +1332,7 @@ async fn delete_passkey(
             .into_response());
         }
     }
-    if key.is_some() {
+    if found {
         sqlx::query("DELETE FROM user_security_keys WHERE id = $1")
             .bind(id)
             .execute(&mut *conn)
@@ -1413,6 +1414,24 @@ pub async fn remove_password(
     .await?;
     if !other_login {
         return Ok(super::search::invalid_access(&state));
+    }
+    // Without a password the account's login tokens are bound to no salt,
+    // as they were before it had one: any from then must have expired.
+    let too_soon: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM user_passwords WHERE user_id = $1 \
+            AND created_at > now() - make_interval(secs => $2))",
+    )
+    .bind(user.id)
+    .bind(super::user_api_key_auth::ONE_TIME_PASSWORD_LIFETIME as f64)
+    .fetch_one(&mut *tx)
+    .await?;
+    if too_soon {
+        let minutes = super::user_api_key_auth::ONE_TIME_PASSWORD_LIFETIME / 60;
+        let text = state
+            .i18n
+            .t_count("remove_password_too_soon", minutes, &[])
+            .unwrap_or_default();
+        return Ok(super::search::invalid_access_saying(&text));
     }
     sqlx::query("DELETE FROM user_passwords WHERE user_id = $1")
         .bind(user.id)
@@ -1595,6 +1614,13 @@ pub async fn calendar_subscriptions(
             let settings =
                 SiteSettings::load(&mut tx, &state.site_setting_defs, &state.config.globals)
                     .await?;
+            if !crate::session::credentials::revalidated(
+                &mut tx, &state, &settings, &headers, user.id,
+            )
+            .await?
+            {
+                return Ok(super::search::invalid_access(&state));
+            }
             revoke_calendar_key(&mut tx, user.id).await?;
             let client: Option<i64> =
                 sqlx::query_scalar("SELECT id FROM user_api_key_clients WHERE client_id = $1")

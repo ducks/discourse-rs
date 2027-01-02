@@ -30,6 +30,7 @@ mod newline;
 mod onebox;
 mod poll;
 mod quotes;
+mod references;
 mod smartquotes;
 mod table;
 mod text_join;
@@ -265,6 +266,7 @@ fn engine(settings: &RenderSettings, lookups: Lookups) -> MarkdownIt {
         return chat_engine(md);
     }
     markdown_it::plugins::cmark::add(&mut md);
+    references::add(&mut md);
     markdown_it::plugins::html::add(&mut md);
     html_img::add(&mut md);
     markdown_it::plugins::extra::strikethrough::add(&mut md);
