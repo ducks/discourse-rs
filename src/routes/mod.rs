@@ -856,6 +856,10 @@ pub fn router(state: &AppState) -> Router<AppState> {
             post(chat_admin::create_message_slack),
         )
         .route(
+            "/chat/hooks/{key}/slack.json",
+            post(chat_admin::create_message_slack),
+        )
+        .route(
             "/chat/admin/export/messages",
             post(chat_admin::export_messages),
         )

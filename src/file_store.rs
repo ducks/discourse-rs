@@ -1143,7 +1143,12 @@ pub fn temporary_upload_path(file_name: &str, folder_prefix: &str) -> String {
         parts.push(folder_prefix.trim_matches('/').to_string());
     }
     parts.push(hex());
-    parts.push(format!("{}{}", hex(), extname(file_name)));
+    // TEMPORARY_UPLOAD_EXTENSION_REGEX
+    let extension = extname(file_name);
+    let plain = extension.strip_prefix('.').is_some_and(|e| {
+        (1..=10).contains(&e.len()) && e.bytes().all(|b| b.is_ascii_alphanumeric())
+    });
+    parts.push(format!("{}{}", hex(), if plain { extension } else { "" }));
     parts.join("/")
 }
 
@@ -1391,6 +1396,11 @@ mod tests {
         assert_eq!(extname(".bashrc"), "");
         assert_eq!(extname("noext"), "");
         assert_eq!(extname("dot."), ".");
+        for name in ["a", "a.", "a.p-g", "a.abcdefghijk", "a.\u{e9}"] {
+            let path = temporary_upload_path(name, "");
+            assert!(!path.contains('.'), "{path}");
+        }
+        assert!(temporary_upload_path("b.tar.gz", "").ends_with(".gz"));
         let path = temporary_upload_path("a.png", "uploads/default");
         let parts: Vec<&str> = path.split('/').collect();
         assert_eq!(&parts[..3], ["temp", "uploads", "default"]);

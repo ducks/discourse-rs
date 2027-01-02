@@ -1,0 +1,191 @@
+{
+  "name": "leave_too_many",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/presence/update",
+      "params": {
+        "client_id": "tab-a",
+        "leave_channels": [
+          "/nope/1",
+          "/nope/2",
+          "/nope/3",
+          "/nope/4",
+          "/nope/5",
+          "/nope/6",
+          "/nope/7",
+          "/nope/8",
+          "/nope/9",
+          "/nope/10",
+          "/nope/11",
+          "/nope/12",
+          "/nope/13",
+          "/nope/14",
+          "/nope/15",
+          "/nope/16",
+          "/nope/17",
+          "/nope/18",
+          "/nope/19",
+          "/nope/20",
+          "/nope/21",
+          "/nope/22",
+          "/nope/23",
+          "/nope/24",
+          "/nope/25",
+          "/nope/26",
+          "/nope/27",
+          "/nope/28",
+          "/nope/29",
+          "/nope/30",
+          "/nope/31",
+          "/nope/32",
+          "/nope/33",
+          "/nope/34",
+          "/nope/35",
+          "/nope/36",
+          "/nope/37",
+          "/nope/38",
+          "/nope/39",
+          "/nope/40",
+          "/nope/41",
+          "/nope/42",
+          "/nope/43",
+          "/nope/44",
+          "/nope/45",
+          "/nope/46",
+          "/nope/47",
+          "/nope/48",
+          "/nope/49",
+          "/nope/50",
+          "/nope/51"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/presence/update",
+      "params": {
+        "client_id": "tab-a",
+        "leave_channels": [
+          "/nope/1",
+          "/nope/2",
+          "/nope/3",
+          "/nope/4",
+          "/nope/5",
+          "/nope/6",
+          "/nope/7",
+          "/nope/8",
+          "/nope/9",
+          "/nope/10",
+          "/nope/11",
+          "/nope/12",
+          "/nope/13",
+          "/nope/14",
+          "/nope/15",
+          "/nope/16",
+          "/nope/17",
+          "/nope/18",
+          "/nope/19",
+          "/nope/20",
+          "/nope/21",
+          "/nope/22",
+          "/nope/23",
+          "/nope/24",
+          "/nope/25",
+          "/nope/26",
+          "/nope/27",
+          "/nope/28",
+          "/nope/29",
+          "/nope/30",
+          "/nope/31",
+          "/nope/32",
+          "/nope/33",
+          "/nope/34",
+          "/nope/35",
+          "/nope/36",
+          "/nope/37",
+          "/nope/38",
+          "/nope/39",
+          "/nope/40",
+          "/nope/41",
+          "/nope/42",
+          "/nope/43",
+          "/nope/44",
+          "/nope/45",
+          "/nope/46",
+          "/nope/47",
+          "/nope/48",
+          "/nope/49",
+          "/nope/50"
+        ]
+      }
+    }
+  ],
+  "started_at": "2027-01-02T10:54:21.345077",
+  "transaction_started_at": "2027-01-02T10:54:20.282524",
+  "responses": [
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: Too many leave_channels"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 200,
+      "body": {}
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "mSCy0gw3gP9iDb+/VnCN9kFNtrk=",
+            "created_at": "2027-01-02T10:54:20.65479",
+            "rotated_at": "2027-01-02T10:54:20.651088",
+            "updated_at": "2027-01-02T10:54:20.65479",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "mSCy0gw3gP9iDb+/VnCN9kFNtrk=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-02T10:54:21.360546",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "mSCy0gw3gP9iDb+/VnCN9kFNtrk=",
+            "created_at": "2027-01-02T10:54:20.65479",
+            "rotated_at": "2027-01-02T10:54:20.651088",
+            "updated_at": "2027-01-02T10:54:20.65479",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "mSCy0gw3gP9iDb+/VnCN9kFNtrk=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "recorded_from": {
+    "case": "42f6376ebdc7bee970fd7d236b50dbfc37c883e5720ce9dbce7ce04a47602cfd",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

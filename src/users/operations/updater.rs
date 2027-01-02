@@ -125,6 +125,61 @@ const TAG_NAMES: [&str; 4] = [
     "muted_tags",
 ];
 
+/// `UserUpdater#ensure_list_sizes!`: the first list that is too long, or
+/// not one, before any of them reaches a query.
+pub fn oversized_list(attrs: &Map<String, Value>) -> Option<&'static str> {
+    const MAX_LIST_SIZE: usize = 1_000;
+    const MAX_LIST_BYTES: usize = 256 * 1024;
+    let strings = ["muted_usernames", "allowed_pm_usernames"]
+        .into_iter()
+        .chain(TAG_NAMES);
+    for key in strings {
+        let fits = match attrs.get(key) {
+            None | Some(Value::Null) => true,
+            Some(Value::String(v)) => {
+                v.len() <= MAX_LIST_BYTES && v.matches(',').count() < MAX_LIST_SIZE
+            }
+            Some(_) => false,
+        };
+        if !fits {
+            return Some(key);
+        }
+    }
+    let arrays = [
+        "sidebar_category_ids",
+        "sidebar_tag_names",
+        "theme_ids",
+        "seen_popups",
+        "understood_languages",
+        "hidden_composer_toolbar_buttons",
+    ]
+    .into_iter()
+    .chain(CATEGORY_IDS.map(|(key, _)| key));
+    for key in arrays {
+        let fits = match attrs.get(key) {
+            None | Some(Value::Null) => true,
+            Some(Value::String(v)) => key == "seen_popups" && v.is_empty(),
+            Some(Value::Array(items)) => {
+                items.len() <= MAX_LIST_SIZE
+                    && items
+                        .iter()
+                        .try_fold(0, |bytes, item| match item {
+                            Value::Null => Some(bytes),
+                            Value::String(v) => Some(bytes + v.len()),
+                            Value::Number(n) if !n.is_f64() => Some(bytes + n.to_string().len()),
+                            _ => None,
+                        })
+                        .is_some_and(|bytes| bytes <= MAX_LIST_BYTES)
+            }
+            Some(_) => false,
+        };
+        if !fits {
+            return Some(key);
+        }
+    }
+    None
+}
+
 /// How an option's column takes a param.
 #[derive(Clone, Copy)]
 enum Kind {

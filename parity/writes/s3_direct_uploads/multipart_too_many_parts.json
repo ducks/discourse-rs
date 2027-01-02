@@ -1,0 +1,249 @@
+{
+  "name": "multipart_too_many_parts",
+  "user": "user1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/uploads/create-multipart.json",
+      "params": {
+        "file_name": "photo.png",
+        "file_size": 7340032,
+        "upload_type": "composer"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/uploads/batch-presign-multipart-parts.json",
+      "params": {
+        "part_numbers": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48",
+          "49",
+          "50",
+          "51",
+          "52",
+          "53",
+          "54",
+          "55",
+          "56",
+          "57",
+          "58",
+          "59",
+          "60",
+          "61",
+          "62",
+          "63",
+          "64",
+          "65",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71",
+          "72",
+          "73",
+          "74",
+          "75",
+          "76",
+          "77",
+          "78",
+          "79",
+          "80",
+          "81",
+          "82",
+          "83",
+          "84",
+          "85",
+          "86",
+          "87",
+          "88",
+          "89",
+          "90",
+          "91",
+          "92",
+          "93",
+          "94",
+          "95",
+          "96",
+          "97",
+          "98",
+          "99",
+          "100",
+          "101"
+        ],
+        "unique_identifier": "{{responses.0.body.unique_identifier}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/uploads/batch-presign-multipart-parts.json",
+      "params": {
+        "part_numbers": "1",
+        "unique_identifier": "{{responses.0.body.unique_identifier}}"
+      }
+    }
+  ],
+  "started_at": "2027-01-02T10:54:22.817482",
+  "transaction_started_at": "2027-01-02T10:54:21.593401",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "external_upload_identifier": "YmY1NzcyNTItMjYwOS00MWJiLWI1YmItZGQxNTY3ODBjNDU2LjJmZGE1MzJjLWFlMTctNDE0MS1iODQ1LWUwYjE4ZDU4ODY3MXgxNzk4ODg3MjYyOTM0MTMwNDM1",
+        "key": "temp/uploads/default/11995f14a69bb578cbcfb7575c11f165/47e6cd013f8ef668e0c1ed650d6aa2f3.png",
+        "unique_identifier": "afb5b0fd-9a27-45ef-b13b-86719748580a"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: At most 100 part numbers are allowed"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          "You supplied invalid parameters to the request: part_numbers"
+        ],
+        "error_type": "invalid_parameters"
+      }
+    }
+  ],
+  "changes": {
+    "external_upload_stubs": {
+      "inserted": [
+        {
+          "id": 1,
+          "key": "temp/uploads/default/11995f14a69bb578cbcfb7575c11f165/47e6cd013f8ef668e0c1ed650d6aa2f3.png",
+          "status": 1,
+          "filesize": 7340032,
+          "multipart": true,
+          "created_at": "2027-01-02T10:54:22.943415",
+          "updated_at": "2027-01-02T10:54:22.943415",
+          "upload_type": "composer",
+          "created_by_id": 3,
+          "original_filename": "photo.png",
+          "unique_identifier": "afb5b0fd-9a27-45ef-b13b-86719748580a",
+          "external_upload_identifier": "YmY1NzcyNTItMjYwOS00MWJiLWI1YmItZGQxNTY3ODBjNDU2LjJmZGE1MzJjLWFlMTctNDE0MS1iODQ1LWUwYjE4ZDU4ODY3MXgxNzk4ODg3MjYyOTM0MTMwNDM1"
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "FfJUahCbl/L6PA7QXPFYcuV5PXY=",
+            "created_at": "2027-01-02T10:54:22.106337",
+            "rotated_at": "2027-01-02T10:54:22.105822",
+            "updated_at": "2027-01-02T10:54:22.106337",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "FfJUahCbl/L6PA7QXPFYcuV5PXY=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-02T10:54:22.830525",
+            "user_id": 3,
+            "client_ip": "127.0.0.1",
+            "auth_token": "FfJUahCbl/L6PA7QXPFYcuV5PXY=",
+            "created_at": "2027-01-02T10:54:22.106337",
+            "rotated_at": "2027-01-02T10:54:22.105822",
+            "updated_at": "2027-01-02T10:54:22.106337",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "FfJUahCbl/L6PA7QXPFYcuV5PXY=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "external_upload_stubs": 1
+  },
+  "settings": {
+    "s3_upload_bucket": "s3-direct-multipart",
+    "s3_access_key_id": "discourse-rs-test",
+    "s3_secret_access_key": "discourse-rs-test-secret",
+    "s3_region": "us-east-1",
+    "s3_endpoint": "http://minio.localhost:9122",
+    "enable_s3_uploads": true,
+    "enable_direct_s3_uploads": true
+  },
+  "s3": {
+    "buckets": [
+      "s3-direct-multipart"
+    ]
+  },
+  "s3_objects": [],
+  "recorded_from": {
+    "case": "11b02aee6d469a674a85ec22fd26c6ab51e0d54362b7c0622956b398372d31fb",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

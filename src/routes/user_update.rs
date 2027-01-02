@@ -181,6 +181,9 @@ pub async fn update(
             return Err(crate::Unsupported("user_fields that isn't a hash (NoMethodError)").into());
         }
     };
+    if let Some(key) = user_updater::oversized_list(&attrs) {
+        return Ok(super::search::invalid_parameters(&state, key));
+    }
     // A blank status clears it with destroy!, which leaves the record in
     // user.user_status: the response still serializes it.
     let cleared = match attrs.get("status") {

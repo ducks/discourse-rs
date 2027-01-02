@@ -116,12 +116,27 @@ async fn incoming(
             })
         );
     }
+    // The key and its rate limit first: what follows is work on the payload.
+    let Some(webhook) = hooks::find_by_key(&mut tx, &key).await? else {
+        return Ok(super::topics::not_found_response(&state));
+    };
+    let limiter = crate::rate_limiter::RateLimiter::new(
+        None,
+        &format!("incoming_chat_webhook_{}", webhook.id),
+        hooks::MESSAGES_PER_MINUTE,
+        60,
+    );
+    if let Err(refused) = limiter
+        .performed(&state.pool, state.config.rate_limits)
+        .await?
+    {
+        return Ok(refused.into_response(&state.i18n));
+    }
     let text_param = p.get("text").and_then(params::scalar);
     let text = if slack {
-        if text_param.as_deref().is_some_and(|t| !t.trim().is_empty()) {
-            Some(hooks::process_text(
-                text_param.as_deref().unwrap_or_default(),
-            ))
+        let given = text_param.filter(|t| !t.trim().is_empty());
+        let text = if let Some(text) = given {
+            text
         } else {
             let attachments = match p.get("payload").filter(|v| {
                 !matches!(v, Value::Null) && params::scalar(v).is_none_or(|s| !s.trim().is_empty())
@@ -139,7 +154,7 @@ async fn incoming(
                 None => p.get("attachments").cloned().unwrap_or(Value::Null),
             };
             match hooks::legacy_attachment_text(&attachments) {
-                Some(text) => Some(text),
+                Some(text) => text,
                 None => {
                     return Err(std::io::Error::other(
                         "NoMethodError: undefined method `[]` for nil (a webhook without an attachment)",
@@ -147,28 +162,22 @@ async fn incoming(
                     .into());
                 }
             }
+        };
+        // validate_text_length!
+        let max = settings.get("chat_maximum_message_length")?.to_i();
+        if text.chars().count() as i64 > max {
+            return Ok(super::search::invalid_parameters(
+                &state,
+                &format!("[\"Message is too long (maximum is {max} characters)\"]"),
+            ));
         }
+        Some(hooks::process_text(&text))
     } else {
         text_param
     };
-    let Some(webhook) = hooks::find_by_key(&mut tx, &key).await? else {
-        return Ok(super::topics::not_found_response(&state));
-    };
-    let limiter = crate::rate_limiter::RateLimiter::new(
-        None,
-        &format!("incoming_chat_webhook_{}", webhook.id),
-        hooks::MESSAGES_PER_MINUTE,
-        60,
-    );
-    if let Err(refused) = limiter
-        .performed(&state.pool, state.config.rate_limits)
-        .await?
-    {
-        return Ok(refused.into_response(&state.i18n));
-    }
     // webhook.chat_channel.add(Discourse.system_user)
     let now = crate::clock::now_naive();
-    sqlx::query(
+    let followed = sqlx::query(
         "INSERT INTO user_chat_channel_memberships (user_id, chat_channel_id, following, created_at, updated_at) \
          VALUES (-1, $1, TRUE, $2, $2) \
          ON CONFLICT (user_id, chat_channel_id) DO UPDATE SET following = TRUE, updated_at = $2 \
@@ -177,7 +186,12 @@ async fn incoming(
     .bind(webhook.chat_channel_id)
     .bind(now)
     .execute(&mut *tx)
-    .await?;
+    .await?
+    .rows_affected();
+    if followed == 1 {
+        crate::plugins::chat::auto_join::recalculate_user_count(&mut tx, webhook.chat_channel_id)
+            .await?;
+    }
     let Some(system) = crate::session::current::SessionUser::load(&mut tx, -1).await? else {
         return Err(crate::Unsupported("a site without its system user").into());
     };
