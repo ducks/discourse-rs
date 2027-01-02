@@ -280,6 +280,10 @@ async fn login_redirect_param_sets_the_destination_or_sends_a_member_there() {
         "https%3A%2F%2Fevil.example%2Fx",
         "%2Flogin%3Fx%3D1",
         "%2Ffoo.bar",
+        // Browsers read a path of these as another host's address.
+        "%2F.%2F%2Fevil%252Eexample",
+        "%2F%2F%2F%2Fevil%252Eexample",
+        "%2F.%2F%5Cevil%252Eexample",
     ] {
         let reply = page(&st, &format!("/login?redirect={redirect}"), &[]).await;
         assert!(

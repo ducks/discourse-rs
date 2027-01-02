@@ -529,17 +529,23 @@ impl Restore<'_> {
         }
     }
 
-    /// SystemInterface#flush_redis: every key of the site but the pause.
-    /// As in Rails, the running flag and the read-only key go too (their
-    /// keep-alives only extend a key that is still there).
+    /// SystemInterface#flush_redis: every key of the site but the pause and
+    /// the read-only ones (as in Rails, the running flag goes too: its
+    /// keep-alive only extends a key that is still there), and the bus's
+    /// backlog, whose messages are for the user ids of the old database.
+    /// The read-only notice, for everyone, stays: it was only just sent.
     async fn flush_redis(&mut self) -> Result<(), AppError> {
         let mut tx = self.state.pool.begin().await?;
         sqlx::query("DELETE FROM discourse_rs.cached_values WHERE key <> $1")
             .bind(PAUSED_KEY)
             .execute(&mut *tx)
             .await?;
+        sqlx::query("DELETE FROM discourse_rs.expiring_keys WHERE key <> ALL($1)")
+            .bind(&crate::readonly::READONLY_KEYS[..])
+            .execute(&mut *tx)
+            .await?;
+        crate::bus::expire_all_backlogs(&mut tx, crate::readonly::CHANNEL).await?;
         for table in [
-            "expiring_keys",
             "server_sessions",
             "rate_limits",
             "presence_clients",

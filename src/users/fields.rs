@@ -752,10 +752,9 @@ pub async fn signup_values(
     Ok(Ok(out))
 }
 
-/// InviteRedeemer.create_user_from_invite's `user_custom_fields`: each
-/// field's value as given ("false" as nil), cut to `UserField.max_length`,
-/// the blank ones left out. Nothing is cleaned against the options and no
-/// field is required here.
+/// InviteRedeemer.create_user_from_invite's `user_custom_fields`: the
+/// cleaned value of each field shown on signup, the blank ones left out.
+/// No field is required here.
 pub async fn invite_values(
     conn: &mut PgConnection,
     given: Option<&Value>,
@@ -767,7 +766,8 @@ pub async fn invite_values(
         Some(Value::Object(m)) if m.is_empty() => return Ok(Vec::new()),
         Some(given) => given,
     };
-    let fields = unordered(&mut *conn).await?;
+    let mut fields = unordered(&mut *conn).await?;
+    fields.retain(|f| f.show_on_signup);
     if fields.is_empty() {
         return Ok(Vec::new());
     }
@@ -776,22 +776,15 @@ pub async fn invite_values(
     };
     let mut out = Vec::new();
     for field in fields {
-        let value = match given.get(&field.id.to_string()) {
-            None | Some(Value::Null) => continue,
-            Some(Value::String(s)) if s == "false" || crate::ruby::is_blank(s) => continue,
-            Some(Value::String(s)) => json!(s.chars().take(MAX_LENGTH).collect::<String>()),
-            Some(Value::Array(items)) if items.is_empty() => continue,
-            Some(Value::Array(items)) => {
-                if items.iter().any(|i| !i.is_string()) {
-                    return Err(Unsupported("user field values that aren't strings").into());
-                }
-                Value::Array(items.iter().take(MAX_LENGTH).cloned().collect())
-            }
-            // Parameters#[] with a range is nil: nothing is stored.
-            Some(Value::Object(_)) => continue,
-            Some(_) => return Err(Unsupported("a user field value that isn't a string").into()),
-        };
-        out.push((format!("user_field_{}", field.id), value));
+        let raw = given.get(&field.id.to_string());
+        // Parameters#[] with a range is nil: nothing is stored.
+        if raw.is_some_and(Value::is_object) {
+            continue;
+        }
+        let value = clean_value(&mut *conn, &field, raw).await?;
+        if !blank(&value) {
+            out.push((format!("user_field_{}", field.id), value));
+        }
     }
     Ok(out)
 }

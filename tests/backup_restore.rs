@@ -118,7 +118,21 @@ async fn a_backup_restored_over_a_changed_site_brings_it_back() {
         .unwrap();
     std::fs::remove_file(uploads.join("kept.png")).unwrap();
 
+    // For whoever is user 1 now, not in the restored database.
     let from = st.bus.now().await.unwrap();
+    let tag = discourse_rs::bus::user_tag(1);
+    let mut tx = db.pool.begin().await.unwrap();
+    st.bus
+        .publish(
+            &mut tx,
+            "/private",
+            &serde_json::json!("secret"),
+            Some(&[tag]),
+        )
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(bus_messages(&st, from, &["/private"]).await.len(), 1);
     let outcome = restorer::run(
         &st,
         1,
@@ -316,6 +330,8 @@ async fn a_backup_restored_over_a_changed_site_brings_it_back() {
     .await
     .unwrap();
     assert_eq!(unbaked, 0);
+    assert!(bus_messages(&st, from, &["/private"]).await.is_empty());
+    assert!(st.bus.trimmed_after(from).await.unwrap());
     // Read only on and off again, for everyone.
     let readonly: Vec<serde_json::Value> =
         bus_messages(&st, from, &[discourse_rs::readonly::CHANNEL])
@@ -432,6 +448,27 @@ async fn restores_that_fail_leave_the_site_as_it_was() {
     assert!(!backup_restore::can_rollback(&mut conn).await.unwrap());
     assert!(
         !discourse_rs::readonly::mode(&mut conn)
+            .await
+            .unwrap()
+            .site_readonly()
+    );
+    // A site an admin had made read only is still so after a restore.
+    discourse_rs::readonly::enable(
+        &mut conn,
+        &st.bus,
+        discourse_rs::readonly::USER_READONLY_MODE_KEY,
+    )
+    .await
+    .unwrap();
+    restorer::run(
+        &st,
+        1,
+        options("broken-2026-10-14-000000-v20260925054715.sql.gz"),
+    )
+    .await
+    .unwrap();
+    assert!(
+        discourse_rs::readonly::mode(&mut conn)
             .await
             .unwrap()
             .site_readonly()

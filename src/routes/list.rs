@@ -755,12 +755,13 @@ pub async fn root(
             &mut parts, &state,
         )
         .await?;
+    let named;
     let resolved = {
         let mut conn = state.pool.acquire().await?;
         let settings =
             SiteSettings::load(&mut conn, &state.site_setting_defs, &state.config.globals).await?;
         let configured = settings.get("default_homepage")?.to_s();
-        let named = crate::plugin_api::homepages(&settings)?
+        named = crate::plugin_api::homepages(&settings)?
             .iter()
             .any(|(_, h)| h.id == configured);
         if !named || settings.get("has_login_hint")?.truthy() {
@@ -783,6 +784,15 @@ pub async fn root(
             }
         }
     };
+    // Crawlers get another page than browsers.
+    let uncached = |mut response: Response| {
+        if named {
+            response
+                .extensions_mut()
+                .insert(crate::anonymous_cache::Uncached);
+        }
+        response
+    };
     let Some((owner, path)) = resolved else {
         return front_page(
             State(state),
@@ -790,7 +800,8 @@ pub async fn root(
             parts.headers,
             parts.uri,
         )
-        .await;
+        .await
+        .map(uncached);
     };
     let target = match parts.uri.query() {
         Some(query) => format!("{path}?{query}"),
@@ -814,11 +825,11 @@ pub async fn root(
         crate::plugin_api::HomepageOwner::Plugin(plugin) => plugin.routes(),
     };
     let request = axum::extract::Request::from_parts(parts, body);
-    Ok(
+    Ok(uncached(
         tower::ServiceExt::oneshot(routes.with_state(state), request)
             .await
             .into_response(),
-    )
+    ))
 }
 
 pub async fn front_page(

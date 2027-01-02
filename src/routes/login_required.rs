@@ -1197,6 +1197,8 @@ fn extract_redirect_param(redirect: Option<&str>, base_path: &str) -> String {
         || path.is_empty()
         || path.starts_with(&format!("{base_path}/login"))
         || !path.starts_with('/')
+        // `//host/` is another site's address to a browser.
+        || path.starts_with("//")
         || path.contains(['.', ' ', '\t', '\n'])
     {
         return "/".into();
