@@ -91,6 +91,7 @@ mod live_topic;
 mod live_tracking;
 mod login_pages;
 mod login_required;
+mod media_previews;
 mod messages_pages;
 mod moderator_pages;
 mod multisite;

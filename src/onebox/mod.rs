@@ -306,6 +306,10 @@ pub struct Opts {
     /// The topic being written in (`topic_id:`), which post processing
     /// doesn't pass; the composer's previews do.
     pub topic_id: Option<i32>,
+    /// `Post#unvalidated_media_limit`: how much embedded media the post may
+    /// have before a link that only turns out to be media once resolved
+    /// stays a link. None for no limit.
+    pub media_limit: Option<i64>,
 }
 
 /// The site the oneboxes are made for.
@@ -1519,6 +1523,10 @@ pub async fn post_process(
     }
     let max_width = site.settings.get("max_image_width")?.to_f();
     let max_height = site.settings.get("max_image_height")?.to_f();
+    let media = crate::posting::validate::MediaCounter {
+        hostname: site.urls.current_hostname()?,
+        base_path: site.base_path,
+    };
     // The document with its oneboxes, and the oneboxed images limit_size!
     // has to read the size of (get_size), read after it is let go.
     let (mut out, to_size) = {
@@ -1540,6 +1548,16 @@ pub async fn post_process(
                     },
                 ),
                 Some(Outcome::Onebox(html)) => {
+                    // Post#onebox_allowed?
+                    if let Some(limit) = opts.media_limit {
+                        let url = attr(element, "href").unwrap_or_default();
+                        if media.unvalidated(&html, &url)
+                            && media.count(&crate::pretty_text::cleanup::to_html(&dom)) as i64
+                                >= limit
+                        {
+                            continue;
+                        }
+                    }
                     let fragment = parse(&html);
                     apply(element, &fragment);
                     fragments.push(fragment);
