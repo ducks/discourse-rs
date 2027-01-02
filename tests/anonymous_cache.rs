@@ -173,3 +173,37 @@ async fn the_compressed_response_is_kept_per_encoding() {
     assert_eq!(cached.as_deref(), Some("skip"));
     assert!(body.contains("<html"));
 }
+
+/// Crawlers get the topics where browsers get a plugin's homepage: what one
+/// is sent must not be kept for the other.
+#[tokio::test]
+async fn a_plugins_homepage_is_not_kept_for_crawlers_or_browsers() {
+    let db = TestDb::new().await;
+    common::set_setting(&db.pool, "default_homepage", 7, "chat").await;
+    common::set_setting(&db.pool, "chat_homepage_channel", 7, "2").await;
+    let st = state(db.pool.clone(), config(RailsEnv::Test, &[])).await;
+    let root = async |agent: &str| {
+        let request = Request::get("/")
+            .header(header::HOST, "test.localhost")
+            .header(header::USER_AGENT, agent)
+            .body(Body::empty())
+            .unwrap();
+        let response = discourse_rs::app(st.clone())
+            .oneshot(request)
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        assert!(!response.headers().contains_key("x-discourse-cached"));
+        let body = response.into_body().collect().await.unwrap().to_bytes();
+        String::from_utf8_lossy(&body).contains("topic-list-item")
+    };
+    let browser = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140.0 Safari/537.36";
+    let crawler = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
+    for _ in 0..3 {
+        assert!(!root(browser).await);
+    }
+    for _ in 0..3 {
+        assert!(root(crawler).await);
+    }
+    assert!(!root(browser).await);
+}

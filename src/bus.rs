@@ -41,6 +41,21 @@ pub async fn clear_anon_cache(bus: &pg_bus::Bus, conn: &mut PgConnection) -> Res
     Ok(())
 }
 
+/// `expire_all_backlogs!`: nothing published so far is delivered any more,
+/// but on `keep`. A subscriber that has not read it all is told of the gap.
+pub async fn expire_all_backlogs(conn: &mut PgConnection, keep: &str) -> Result<(), sqlx::Error> {
+    sqlx::query(&format!(
+        "WITH gone AS (DELETE FROM {SCHEMA}.messages WHERE channel <> $1 RETURNING xid, id), \
+         last AS (SELECT g.xid, g.id FROM gone g ORDER BY g.xid DESC, g.id DESC LIMIT 1) \
+         UPDATE {SCHEMA}.state s SET trimmed_xid = last.xid, trimmed_id = last.id FROM last \
+         WHERE (last.xid, last.id) > (s.trimmed_xid, s.trimmed_id)"
+    ))
+    .bind(keep)
+    .execute(conn)
+    .await?;
+    Ok(())
+}
+
 pub fn user_tag(user_id: i32) -> String {
     format!("user:{user_id}")
 }

@@ -30,7 +30,7 @@ pub const PG_FORCE_READONLY_MODE_KEY: &str = "readonly_mode:postgres_force";
 pub const STAFF_WRITES_ONLY_MODE_KEY: &str = "readonly_mode:staff_writes_only";
 
 /// Discourse::READONLY_KEYS: any of them makes the site read only.
-const READONLY_KEYS: [&str; 4] = [
+pub const READONLY_KEYS: [&str; 4] = [
     READONLY_MODE_KEY,
     PG_READONLY_MODE_KEY,
     USER_READONLY_MODE_KEY,

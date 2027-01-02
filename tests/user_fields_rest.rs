@@ -750,7 +750,7 @@ async fn the_bundles_carry_the_shared_validation_helper() {
 }
 
 #[tokio::test]
-async fn redeeming_stores_the_fields_as_given() {
+async fn redeeming_stores_the_signup_fields_cleaned() {
     let (db, st) = invite_app().await;
     invite_fields(&db.pool).await;
     let mut visitor = Client::new(&st).await;
@@ -762,12 +762,13 @@ async fn redeeming_stores_the_fields_as_given() {
             &[
                 ("user_custom_fields[1]", "  blue  "),
                 ("user_custom_fields[2]", "true"),
-                // Not an option: InviteRedeemer cleans nothing.
+                // Not an option: dropped.
                 ("user_custom_fields[3]", "bird"),
                 ("user_custom_fields[4][]", "ruby"),
                 ("user_custom_fields[4][]", "cobol"),
+                ("user_custom_fields[4][]", "rust"),
                 ("user_custom_fields[5]", long.as_str()),
-                // Every UserField, shown on signup or not.
+                // Not shown on signup: ignored.
                 ("user_custom_fields[7]", "inside"),
                 ("user_custom_fields[99]", "no such field"),
             ],
@@ -781,11 +782,9 @@ async fn redeeming_stores_the_fields_as_given() {
     let mut want = rows(&[
         ("user_field_1", "  blue  "),
         ("user_field_2", "true"),
-        ("user_field_3", "bird"),
         ("user_field_4", "ruby"),
-        ("user_field_4", "cobol"),
+        ("user_field_4", "rust"),
         ("user_field_5", cut.as_str()),
-        ("user_field_7", "inside"),
     ]);
     want.sort();
     assert_eq!(got, want);
@@ -796,7 +795,7 @@ async fn redeeming_stores_the_fields_as_given() {
         .filter(|(k, _)| k == "user_field_4")
         .map(|(_, v)| v)
         .collect();
-    assert_eq!(langs, vec![Some("ruby".into()), Some("cobol".into())]);
+    assert_eq!(langs, vec![Some("ruby".into()), Some("rust".into())]);
 }
 
 #[tokio::test]
@@ -902,7 +901,7 @@ async fn watched_words_apply_to_the_public_text_fields() {
             name: "Pet",
             kind: DROPDOWN,
             show_on_profile: true,
-            options: &["cat"],
+            options: &["cat", "forbidden"],
             ..Field::default()
         },
     ] {

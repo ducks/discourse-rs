@@ -13,9 +13,11 @@
 //! it was sent, compressed when the request accepted it, with the encoding
 //! in the key as Rails keys on brotli; a hit compresses nothing. The key
 //! leaves out
-//! the segments for what the port doesn't vary its pages on (the crawler
-//! layout, old browsers, the anonymous locale, translation);
-//! the theme and color scheme cookies stay in it.
+//! the segments for what the port doesn't vary its pages on (old browsers,
+//! the anonymous locale, translation); the theme and color scheme cookies
+//! stay in it. The crawler layout is left out too, as it takes the site's
+//! settings to tell: the one page it changes, the front page of a site
+//! whose homepage is a plugin's, is not cached (`Uncached`).
 
 use std::collections::HashMap;
 use std::sync::Mutex;
@@ -39,9 +41,17 @@ const MAX_BODY: usize = 4 * 1024 * 1024;
 #[derive(Clone, Copy)]
 pub struct CacheFor(pub Duration);
 
+/// Set on a response that depends on something the key leaves out: it is
+/// not cached, whatever its route says.
+#[derive(Clone, Copy)]
+pub struct Uncached;
+
 /// `discourse_expires_in 1.minute`, as a route layer.
 pub async fn expires_in_one_minute(request: Request, next: Next) -> Response {
     let mut response = next.run(request).await;
+    if response.extensions().get::<Uncached>().is_some() {
+        return response;
+    }
     response
         .extensions_mut()
         .insert(CacheFor(Duration::from_secs(60)));
