@@ -364,3 +364,30 @@ async fn counts_the_advanced_filters_in_use() {
         r#"<div class="no-results-suggestion">Can’t find what you’re looking for? Try searching with Google instead:</div>"#
     ));
 }
+
+/// A term over the limits is a 400 wherever it is searched: the message to
+/// a request for JSON, the not-found page to a browser.
+#[tokio::test]
+async fn refuses_a_term_over_the_limits() {
+    let db = TestDb::new().await;
+    let words: Vec<String> = (1..=51).map(|n| format!("word{n}")).collect();
+    let words = words.join("+");
+    for path in ["/search.json?q=", "/latest.json?search="] {
+        let (status, _, body) = get(&db.pool, &format!("{path}{words}")).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{path}");
+        assert!(body.contains("Your search query is too long"), "{body}");
+    }
+    for path in ["/search?q=", "/latest?search="] {
+        let (status, headers, body) = get(&db.pool, &format!("{path}{words}")).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{path}");
+        assert!(
+            headers
+                .iter()
+                .any(|(k, v)| k == "content-type" && v.starts_with("text/html")),
+            "{headers:?}"
+        );
+        assert!(body.contains("<html"), "{path}");
+    }
+    let (status, _, _) = get(&db.pool, "/search.json?q=word1+word2").await;
+    assert_eq!(status, StatusCode::OK);
+}

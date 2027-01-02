@@ -155,7 +155,8 @@ pub async fn post_replies(
     let types = guardian.visible_post_types(reader.settings)?;
     let ids = match mode {
         "reply_ids" => {
-            let replies = reply_levels(&mut *reader.conn, &secured, id, post.topic_id).await?;
+            let replies =
+                reply_levels(&mut *reader.conn, &secured, id, post.topic_id, true).await?;
             let replies: Vec<Value> = replies
                 .iter()
                 .map(|(id, level)| json!({ "id": id, "level": level }))

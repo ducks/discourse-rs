@@ -9,7 +9,7 @@ use sqlx::PgConnection;
 use crate::guardian::Guardian;
 use crate::posting::search_index::{self, BaseUrls};
 use crate::pretty_text::{Host, MarkdownOptions};
-use crate::search::{blurb, ts_config, ts_query_value};
+use crate::search::{blurb, limits, ts_config, ts_query_value};
 use crate::site_settings::SiteSettings;
 use crate::topic_list::{Mode, TopicListSerializer, time_json};
 use crate::topic_query::{TOPIC_COLUMNS, TopicRow};
@@ -51,6 +51,21 @@ fn blank(s: &str) -> bool {
     s.chars().all(char::is_whitespace)
 }
 
+/// `Search.unaccent`, on a site that ignores accents.
+async fn unaccent(
+    conn: &mut PgConnection,
+    unaccents: bool,
+    term: String,
+) -> Result<String, sqlx::Error> {
+    if !unaccents {
+        return Ok(term);
+    }
+    sqlx::query_scalar("SELECT unaccent($1)")
+        .bind(term)
+        .fetch_one(conn)
+        .await
+}
+
 /// `Topic.similar_to(title, raw, user)`
 pub async fn similar_to(
     state: &AppState,
@@ -77,6 +92,11 @@ pub async fn similar_to(
     if blank(&search_data) {
         return Ok(Vec::new());
     }
+    limits::check_length(&search_data)?;
+    let config = ts_config(&locale);
+    let unaccents = settings.get("search_ignore_accents")?.truthy();
+    let search_data = unaccent(&mut *conn, unaccents, search_data).await?;
+    limits::check_operands(&mut *conn, config, &search_data).await?;
     let mut term = ts_query_value(&search_data, "A", true);
     if !blank(raw) {
         let head: String = raw.chars().take(MAX_SIMILAR_BODY_LENGTH).collect();
@@ -85,19 +105,13 @@ pub async fn similar_to(
             crate::pretty_text::cook(&host, head.trim(), &MarkdownOptions::default()).await?;
         let prepared = search_index::prepare_data(&scrub(state, settings, &cooked)?);
         if !blank(&prepared) {
-            term = format!("{term} & {}", ts_query_value(&prepared, "B", true));
+            let prepared = unaccent(&mut *conn, unaccents, limits::bound(&prepared)).await?;
+            term = limits::append(&mut *conn, config, &search_data, &prepared).await?;
         }
     }
-    // Search.to_tsquery(term:, joiner: "|"), the term unaccented when the
-    // site ignores accents.
-    let bound = if settings.get("search_ignore_accents")?.truthy() {
-        "unaccent($1)"
-    } else {
-        "$1"
-    };
+    // joiner: "|"
     let tsquery = format!(
-        "REPLACE(REGEXP_REPLACE(TO_TSQUERY('{}', {bound})::text, '<->|<\\d+>', '&', 'g')::tsquery::text, '&', '|')::tsquery",
-        ts_config(&locale)
+        "REPLACE(REGEXP_REPLACE(TO_TSQUERY('{config}', $1)::text, '<->|<\\d+>', '&', 'g')::tsquery::text, '&', '|')::tsquery"
     );
 
     // Category.secured(guardian) with the ignore priority, and for a

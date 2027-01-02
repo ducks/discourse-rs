@@ -1,0 +1,29 @@
+{
+  "user": "admin",
+  "settings": {},
+  "setup": [
+    "INSERT INTO post_replies (post_id, reply_post_id, created_at, updated_at) VALUES (35, 36, now(), now()), (36, 37, now(), now()), (35, 38, now(), now()), (37, 38, now(), now()), (37, 52, now(), now()), (52, 36, now(), now()), (52, 35, now(), now()), (36, 36, now(), now()) ON CONFLICT DO NOTHING"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/posts/35/reply-ids.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/36/reply-ids.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/37/reply-ids.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/38/reply-ids.json"
+    },
+    {
+      "method": "GET",
+      "path": "/posts/52/reply-ids.json"
+    }
+  ]
+}

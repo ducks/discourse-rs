@@ -806,6 +806,7 @@ impl Search<'_> {
         let min_length = self.settings.get("min_search_term_length")?.to_i().max(0) as usize;
         if word.chars().count() >= min_length {
             let config = ts_config(&self.settings.get("default_locale")?.to_s());
+            super::limits::check(&mut *self.conn, config, &format!("#{word}")).await?;
             q.and(format!(
                 "posts.id IN (SELECT post_id FROM post_search_data pd1 WHERE pd1.search_data @@ {})",
                 ts_query(config, &format!("#{word}"), "", true)

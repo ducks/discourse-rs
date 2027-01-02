@@ -77,7 +77,14 @@ impl std::fmt::Display for TopicListError {
     }
 }
 
-impl std::error::Error for TopicListError {}
+impl std::error::Error for TopicListError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            TopicListError::Db(e) => Some(e),
+            _ => None,
+        }
+    }
+}
 
 impl From<sqlx::Error> for TopicListError {
     fn from(e: sqlx::Error) -> Self {

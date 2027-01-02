@@ -84,6 +84,7 @@ pub mod i18n;
 pub mod images;
 pub mod impersonation;
 pub mod incoming_link;
+pub mod invalid_parameters;
 pub mod invites;
 pub use invites::{bulk as bulk_invite, mailer as invite_mailer, view as invite_page_view};
 pub mod jobs;
@@ -422,6 +423,18 @@ impl AppError {
 }
 
 impl AppError {
+    /// The `Discourse::InvalidParameters` raised, however deep it was.
+    pub fn invalid_parameters(&self) -> Option<invalid_parameters::InvalidParameters> {
+        let mut cause: Option<&(dyn std::error::Error + 'static)> = Some(&*self.0);
+        while let Some(e) = cause {
+            if let Some(refused) = e.downcast_ref() {
+                return Some(*refused);
+            }
+            cause = e.source();
+        }
+        None
+    }
+
     /// Discourse::ReadOnly raised, or Postgres refusing a write in a read
     /// only transaction (the `PG::ReadOnlySqlTransaction` rescue).
     fn read_only(&self) -> bool {
@@ -441,6 +454,11 @@ impl IntoResponse for AppError {
         if self.read_only() {
             let mut response = StatusCode::SERVICE_UNAVAILABLE.into_response();
             response.extensions_mut().insert(readonly::Raised);
+            return response;
+        }
+        if let Some(refused) = self.invalid_parameters() {
+            let mut response = StatusCode::BAD_REQUEST.into_response();
+            response.extensions_mut().insert(refused);
             return response;
         }
         tracing::error!(error = %self.0, "request failed");

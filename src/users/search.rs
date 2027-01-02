@@ -249,13 +249,17 @@ impl<'a> UserSearch<'a> {
         if self.term.is_empty() {
         } else if let Some(weights) = tsvector_weights {
             // tsvector_filtered_users: Search.ts_query(term:, ts_config: "simple")
-            let mut value = crate::search::ts_query_value(&self.term, weights, true);
-            if self.settings.get("search_ignore_accents")?.truthy() {
-                value = sqlx::query_scalar("SELECT unaccent($1)")
-                    .bind(&value)
+            crate::search::limits::check_length(&self.term)?;
+            let term: String = if self.settings.get("search_ignore_accents")?.truthy() {
+                sqlx::query_scalar("SELECT unaccent($1)")
+                    .bind(&self.term)
                     .fetch_one(&mut *self.conn)
-                    .await?;
-            }
+                    .await?
+            } else {
+                self.term.clone()
+            };
+            crate::search::limits::check_operands(&mut *self.conn, "simple", &term).await?;
+            let value = crate::search::ts_query_value(&term, weights, true);
             joins.push_str(
                 " LEFT OUTER JOIN user_search_data ON user_search_data.user_id = users.id",
             );

@@ -1,0 +1,46 @@
+{
+  "user": "user1",
+  "settings": {},
+  "setup": [
+    "INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) VALUES (35, 1, now(), now()), (35, 2, now(), now()), (38, 1, now(), now()) ON CONFLICT DO NOTHING",
+    "INSERT INTO tags (id, name, slug, target_tag_id, created_at, updated_at) VALUES (9001, 'how2', 'how2', 1, now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/search.json?q=tags%3Ahowto%2Bguide"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=tags%3Aguide%2BHOWTO"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=-tags%3Ahowto%2Bguide%20status%3Aopen"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=tags%3Ahowto%2Bnothing"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=-tags%3Ahowto%2Bnothing%20status%3Aopen"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=tags%3Ahow2%2Bguide"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=tags%3Ahow2%2Bhowto"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=tags%3A%2B"
+    },
+    {
+      "method": "GET",
+      "path": "/search.json?q=tags%3Ahowto%2Bhowto"
+    }
+  ]
+}

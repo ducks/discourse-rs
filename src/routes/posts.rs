@@ -1,6 +1,9 @@
 //! Port of app/controllers/posts_controller.rb#create, #update,
 //! #revisions, #latest_revision and #short_link.
 
+use std::collections::btree_map::Entry;
+use std::collections::{BTreeMap, HashMap, HashSet};
+
 use axum::Json;
 use axum::body::Bytes;
 use axum::extract::{Path, State};
@@ -1031,38 +1034,97 @@ pub async fn raw(
     Ok(([(header::CONTENT_TYPE, "text/plain; charset=utf-8")], raw).into_response())
 }
 
-/// `Post#reply_ids(guardian)`: each reply's id and level. `secured` is
-/// `Post.secured` over `p`.
+/// `Post#reply_ids(guardian)`: each reply's id and level, by id. `secured`
+/// is `Post.secured` over `p`. With `to_single_post`, a post that replies
+/// to more than one is left out.
 pub(crate) async fn reply_levels(
     conn: &mut sqlx::PgConnection,
     secured: &str,
     post_id: i32,
     topic_id: i32,
+    to_single_post: bool,
 ) -> Result<Vec<(i32, i32)>, sqlx::Error> {
     /// `Post::MAX_REPLY_LEVEL`
     const MAX_REPLY_LEVEL: i32 = 1000;
-    sqlx::query_as(&format!(
-        "WITH RECURSIVE breadcrumb(id, level) AS ( \
-           SELECT $1::int, 0 \
+    /// `Post::MAX_REPLY_IDS`
+    const MAX_REPLY_IDS: i32 = 10_000;
+    /// `Post::MAX_REPLY_EDGES`
+    const MAX_REPLY_EDGES: i32 = 50_000;
+    // The counts are their own branch, which keeps Postgres off a nested
+    // loop over the aggregate.
+    let counts = if to_single_post {
+        "UNION ALL (SELECT NULL::int, r.reply_post_id, COUNT(*) FROM bounded_reachable AS reached \
+           JOIN post_replies AS r ON r.reply_post_id = reached.id \
+         WHERE r.post_id <> r.reply_post_id GROUP BY r.reply_post_id)"
+    } else {
+        ""
+    };
+    let rows: Vec<(Option<i32>, i32, Option<i64>)> = sqlx::query_as(&format!(
+        "WITH RECURSIVE reachable(id) AS ( \
+           SELECT $1::int \
            UNION \
-           SELECT reply_post_id, level + 1 FROM post_replies AS r \
-             JOIN posts AS p ON p.id = reply_post_id \
-             JOIN breadcrumb AS b ON (r.post_id = b.id) \
-           WHERE r.post_id <> r.reply_post_id AND b.level < $2 AND p.topic_id = $3 \
-         ), breadcrumb_with_count AS ( \
-           SELECT id, level, COUNT(*) AS count FROM post_replies AS r \
-             JOIN breadcrumb AS b ON (r.reply_post_id = b.id) \
-           WHERE r.reply_post_id <> r.post_id GROUP BY id, level \
-         ) \
-         SELECT b.id, MIN(b.level) FROM breadcrumb_with_count b JOIN posts p ON p.id = b.id \
-         WHERE b.level > 0 AND b.count = 1 AND p.deleted_at IS NULL AND {secured} \
-         GROUP BY b.id ORDER BY b.id"
+           SELECT r.reply_post_id FROM reachable AS reached \
+             JOIN post_replies AS r ON r.post_id = reached.id \
+             JOIN posts AS p ON p.id = r.reply_post_id \
+           WHERE r.post_id <> r.reply_post_id AND p.topic_id = $2 \
+         ), bounded_reachable(id) AS MATERIALIZED (SELECT id FROM reachable LIMIT $3) \
+         (SELECT r.post_id, r.reply_post_id, NULL::bigint FROM bounded_reachable AS parent \
+            JOIN post_replies AS r ON r.post_id = parent.id \
+            JOIN bounded_reachable AS child ON child.id = r.reply_post_id \
+          WHERE r.post_id <> r.reply_post_id LIMIT $4) {counts}"
     ))
     .bind(post_id)
-    .bind(MAX_REPLY_LEVEL)
     .bind(topic_id)
+    .bind(MAX_REPLY_IDS + 1)
+    .bind(MAX_REPLY_EDGES)
+    .fetch_all(&mut *conn)
+    .await?;
+    let mut edges: HashMap<i32, Vec<i32>> = HashMap::new();
+    let mut counts: HashMap<i32, i64> = HashMap::new();
+    for (parent, reply, count) in rows {
+        match parent {
+            Some(parent) => edges.entry(parent).or_default().push(reply),
+            None => {
+                counts.insert(reply, count.unwrap_or_default());
+            }
+        }
+    }
+
+    let mut levels: BTreeMap<i32, i32> = BTreeMap::new();
+    let mut frontier = vec![post_id];
+    for level in 1..=MAX_REPLY_LEVEL {
+        let mut discovered = Vec::new();
+        for reply in frontier.iter().filter_map(|id| edges.get(id)).flatten() {
+            if let Entry::Vacant(entry) = levels.entry(*reply) {
+                entry.insert(level);
+                discovered.push(*reply);
+            }
+        }
+        if discovered.is_empty() {
+            break;
+        }
+        frontier = discovered;
+    }
+    if to_single_post {
+        levels.retain(|id, _| counts.get(id) == Some(&1));
+    }
+    if levels.is_empty() {
+        return Ok(Vec::new());
+    }
+
+    let ids: Vec<i32> = levels.keys().copied().collect();
+    let seen: HashSet<i32> = sqlx::query_scalar(&format!(
+        "SELECT p.id FROM posts p WHERE p.id = ANY($1) AND p.deleted_at IS NULL AND {secured}"
+    ))
+    .bind(&ids)
     .fetch_all(conn)
-    .await
+    .await?
+    .into_iter()
+    .collect();
+    Ok(levels
+        .into_iter()
+        .filter(|(id, _)| seen.contains(id))
+        .collect())
 }
 
 /// The first 20 direct replies after a post number, `secured` over `p`.
@@ -1117,7 +1179,7 @@ pub async fn reply_ids(
         .visible_posts_clause(&mut conn, &settings, "p")
         .await?
         .unwrap_or_else(|| "TRUE".to_string());
-    let replies = reply_levels(&mut conn, &secured, post_id, access.topic_id).await?;
+    let replies = reply_levels(&mut conn, &secured, post_id, access.topic_id, true).await?;
     let replies: Vec<Value> = replies
         .into_iter()
         .map(|(id, level)| json!({ "id": id, "level": level }))
