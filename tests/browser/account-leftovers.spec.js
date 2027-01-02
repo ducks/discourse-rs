@@ -270,7 +270,10 @@ for (const keep of [false, true]) {
     await page.locator("#new-account-password").fill("a-brand-new-pass-phrase");
     await page.locator(".change-password-form button[type=submit]").click();
     await expect
-      .poll(() => sql("SELECT COUNT(*) FROM user_histories WHERE action = 67 AND target_user_id = :'p1'", m.id)[0][0])
+      .poll(() => sql("SELECT COUNT(*) FROM user_histories WHERE action = 67 AND target_user_id = :'p1'", m.id)[0][0], {
+        // Passwords are hashed slowly, on a busy runner for over 10 s.
+        timeout: 30_000,
+      })
       .toBe("1");
     expect(sql("SELECT COUNT(*) FROM user_api_keys WHERE user_id = :'p1' AND revoked_at IS NULL", m.id)[0][0]).toBe(keep ? "1" : "0");
   });
