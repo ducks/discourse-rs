@@ -924,8 +924,18 @@ test("staff approve a tool from its card, and the reply goes on", async ({ page,
   await expect(answer(page).locator(".cooked h1")).toBeVisible({ timeout: 30_000 });
   await expect(answer(page, 3)).toHaveCount(0);
   await expect(answer(page).locator(".ai-tool-approval__badge")).toHaveText("Approved");
-  await card.locator("summary").click();
+  // Opened as the reply is drawn anew, it is still open.
+  await card.locator("summary").evaluate((summary) => {
+    summary.click();
+    const cooked = summary.closest(".cooked");
+    const fresh = cooked.cloneNode(true);
+    fresh.querySelector("[data-ai-tool-approval-reviewable-id]").replaceChildren();
+    cooked.replaceWith(fresh);
+    window.Discourse.decorateCooked.apply(fresh);
+  });
   await expect(card.locator(".ai-tool-approval__summary")).toBeVisible();
+  await card.locator("summary").click();
+  await expect(card.locator(".ai-tool-approval__summary")).toBeHidden();
   expect(sql(`SELECT status FROM reviewables WHERE id = :'p1'::int`, id)[0][0]).toBe("1");
 });
 
