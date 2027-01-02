@@ -174,11 +174,9 @@
         summary(reviewable, strings),
       ]);
       details.open = Boolean(state.open);
-      details.addEventListener("toggle", function () {
-        // One taken off the page closes nothing.
-        if (details.isConnected) {
-          state.open = details.open;
-        }
+      // Not on toggle, which comes later: the reply may be drawn anew first.
+      details.firstChild.addEventListener("click", function () {
+        state.open = !details.open;
       });
       card.classList.add("--resolved");
       card.replaceChildren(details);
