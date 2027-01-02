@@ -120,7 +120,9 @@ test("a reply arrives on the open page, by the agent's name", async ({ page, con
 
 test("what is under way is shown, and can be stopped", async ({ page, context }) => {
   await login(context, member().name);
-  // An update of the real reply would redraw what is shown here.
+  // An update of the real reply would redraw what is shown here, so the
+  // page has no live stream: what it would bring is said below.
+  await page.route(/\/live\?/, (route) => route.abort());
   await page.goto(await settled(await ask(context)));
   const reply = answer(page);
   await expect(reply.locator(".cooked h1")).toBeVisible();
@@ -136,18 +138,13 @@ test("what is under way is shown, and can be stopped", async ({ page, context })
       { cooked, done },
     );
   const thinking = "<details class='ai-thinking'><summary>Thinking</summary><p>Hm.</p></details>";
-  // The page's first live update draws the reply as it is saved, which
-  // can come after this and take it away: then it is said again.
-  await expect(async () => {
-    await say(`${thinking}<p>So</p>`);
-    await expect(reply).toHaveClass(/streaming/, { timeout: 1000 });
-    await expect(reply.locator(".cooked .progress-dot")).toHaveCount(1, { timeout: 1000 });
-    await expect(reply.locator("button.ai-retry-streaming")).toBeHidden({ timeout: 1000 });
-    await reply.locator("details.ai-details > summary").click({ timeout: 2000 });
-    await expect(reply.locator("details.ai-details")).toHaveAttribute("open", "", { timeout: 1000 });
-  }).toPass({ timeout: 30_000 });
+  await say(`${thinking}<p>So</p>`);
+  await expect(reply).toHaveClass(/streaming/);
+  await expect(reply.locator(".cooked .progress-dot")).toHaveCount(1);
+  await expect(reply.locator("button.ai-retry-streaming")).toBeHidden();
 
   // What the reader opened stays open as more is written.
+  await reply.locator("details.ai-details > summary").click();
   await say(`${thinking}<p>So far</p>`);
   await expect(reply.locator(".cooked > p")).toHaveText("So far");
   await expect(reply.locator("details.ai-details")).toHaveAttribute("open", "");
