@@ -84,7 +84,10 @@ pub fn get_path_for(kind: &str, id: i32, sha1: &str, extension: &str) -> String 
         0
     };
     let tree: String = sha1.chars().take(depth).map(|c| format!("{c}/")).collect();
-    format!("{kind}/{}X/{tree}{sha1}{extension}", depth + 1)
+    let name = format!("{sha1}{extension}");
+    // File.basename
+    let name = name.trim_end_matches('/').rsplit('/').next().unwrap_or("");
+    format!("{kind}/{}X/{tree}{name}", depth + 1)
 }
 
 /// `BaseStore::UPLOAD_PATH_REGEX` and `OPTIMIZED_IMAGE_PATH_REGEX`: the
@@ -324,11 +327,15 @@ impl FileStore {
     }
 
     /// `path_for(upload)`: where a relative url's file lives on this
-    /// machine (it may not exist), None for any other url.
+    /// machine (it may not exist), None for any other url or one outside
+    /// the store's directories.
     pub fn path_for(&self, url: &str) -> Option<std::path::PathBuf> {
         let local = self.local();
-        (url.starts_with('/') && !url.starts_with("//"))
-            .then(|| local.public_dir.join(url.trim_start_matches('/')))
+        if !url.starts_with('/') || url.starts_with("//") {
+            return None;
+        }
+        let upload_path = format!("/uploads/{}", local.db);
+        local.contained_path(url, &[&upload_path, &local.relative_base_url, "/images"])
     }
 
     /// The stored file of a url: read from this machine for a relative
@@ -514,17 +521,55 @@ impl LocalStore {
         Ok(format!("{}{path}", self.base_path))
     }
 
+    /// `LocalStore#contained_path(url, *dirs)`: the url's file under the
+    /// public directory, None when it is in none of the given ones.
+    fn contained_path(&self, url: &str, dirs: &[&str]) -> Option<PathBuf> {
+        let mut segments: Vec<&str> = Vec::new();
+        for segment in url.split('/') {
+            match segment {
+                "" | "." => {}
+                ".." => {
+                    segments.pop()?;
+                }
+                segment => segments.push(segment),
+            }
+        }
+        let path = segments.join("/");
+        dirs.iter()
+            .any(|dir| {
+                path.strip_prefix(dir.trim_start_matches('/'))
+                    .is_some_and(|rest| rest.starts_with('/'))
+            })
+            .then(|| self.public_dir.join(path))
+    }
+
     /// `LocalStore#remove_file`
     async fn remove_file(&self, url: &str) -> std::io::Result<()> {
         if url.is_empty() || !url.starts_with(&self.relative_base_url) {
             return Ok(());
         }
-        let source = self.public_dir.join(url.trim_start_matches('/'));
-        if !tokio::fs::try_exists(&source).await? {
+        let root = self
+            .public_dir
+            .join(self.relative_base_url.trim_start_matches('/'));
+        let Some(source) = self.contained_path(url, &[&self.relative_base_url]) else {
+            return Ok(());
+        };
+        if !tokio::fs::metadata(&source)
+            .await
+            .is_ok_and(|m| m.is_file())
+        {
             return Ok(());
         }
-        let tombstone = url.replacen("/uploads/", "/uploads/tombstone/", 1);
-        let destination = self.public_dir.join(tombstone.trim_start_matches('/'));
+        let Ok(within_store) = source.strip_prefix(&root) else {
+            return Ok(());
+        };
+        let tombstone = self
+            .relative_base_url
+            .replacen("/uploads/", "/uploads/tombstone/", 1);
+        let destination = self
+            .public_dir
+            .join(tombstone.trim_start_matches('/'))
+            .join(within_store);
         if let Some(dir) = destination.parent() {
             tokio::fs::create_dir_all(dir).await?;
         }
@@ -1387,6 +1432,49 @@ mod tests {
             get_path_for("optimized", 5000, "abcdef", "_2_10x10.gif"),
             "optimized/2X/a/abcdef_2_10x10.gif"
         );
+    }
+
+    #[tokio::test]
+    async fn files_stay_inside_the_store() {
+        assert_eq!(
+            get_path_for("original", 36, "abcdef", "/../../x.gif"),
+            "original/1X/x.gif"
+        );
+        let public =
+            std::env::temp_dir().join(format!("discourse-rs-store-{}", std::process::id()));
+        let dir = public.join("uploads/default/original");
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("a.png"), "a").unwrap();
+        std::fs::write(public.join("robots.txt"), "r").unwrap();
+        let FileStore::Local(mut local) = FileStore::test_local("http://x") else {
+            unreachable!()
+        };
+        local.public_dir = public.clone();
+        let store = FileStore::Local(local);
+
+        let inside = "/uploads/default/original/a.png";
+        assert_eq!(store.path_for(inside), Some(dir.join("a.png")));
+        assert!(store.path_for("/images/logo.png").is_some());
+        for outside in [
+            "/uploads/default/../../robots.txt",
+            "/uploads/default/../../../etc/passwd",
+            "/uploads/defaults/a.png",
+            "/uploads/default",
+            "/robots.txt",
+            "//x/uploads/default/a.png",
+        ] {
+            assert_eq!(store.path_for(outside), None, "{outside}");
+            store.remove_file(outside).await.unwrap();
+        }
+        assert!(public.join("robots.txt").exists());
+        store.remove_file(inside).await.unwrap();
+        assert!(!dir.join("a.png").exists());
+        assert!(
+            public
+                .join("uploads/tombstone/default/original/a.png")
+                .exists()
+        );
+        std::fs::remove_dir_all(&public).unwrap();
     }
 
     #[test]

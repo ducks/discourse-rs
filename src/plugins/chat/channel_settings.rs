@@ -541,6 +541,15 @@ pub async fn channel_delete(state: &AppState, args: &Value) -> Result<(), AppErr
         .bind(crate::clock::now_naive())
         .execute(&mut *tx)
         .await?;
+        let notified =
+            super::notify::destroy_watched_thread_notifications(&mut tx, &message_ids).await?;
+        let settings = crate::site_settings::SiteSettings::load(
+            &mut tx,
+            &state.site_setting_defs,
+            &state.config.globals,
+        )
+        .await?;
+        super::notify::refresh_counts(&mut tx, &state.bus, &settings, notified).await?;
     }
     tx.commit().await?;
     Ok(())

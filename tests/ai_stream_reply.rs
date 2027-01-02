@@ -365,3 +365,28 @@ async fn what_is_missing_is_named() {
     let member = ask(&st, "user1", json!({ "agent_id": 9501, "query": q })).await;
     assert_eq!(member.status(), 404);
 }
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_deleted_conversation_hears_no_more_of_the_reply() {
+    let (_db, st, model) = site().await;
+    for deleted in [false, true] {
+        if deleted {
+            // Gone by the time the bot's post is there to stream.
+            exec(
+                &st,
+                "CREATE FUNCTION spec_delete_topic() RETURNS trigger LANGUAGE plpgsql AS $$
+                   BEGIN UPDATE topics SET deleted_at = now() WHERE id = NEW.topic_id; RETURN NEW; END $$;
+                 CREATE TRIGGER spec_delete_topic AFTER INSERT ON posts
+                   FOR EACH ROW WHEN (NEW.user_id = -9501) EXECUTE FUNCTION spec_delete_topic();",
+            )
+            .await;
+        }
+        model.lock().unwrap().answers = [vec!["All", " of it"], vec!["A title for it"]].into();
+        let from = st.bus.now().await.unwrap();
+        let question = json!({ "agent_id": 9501, "username": "user1", "query": "hello there" });
+        let (told, _) = pieces(ask(&st, "admin", question).await).await;
+        let channel = discourse_rs::plugins::ai::ai_bot::playground::reply_channel(topic_id(&told));
+        let streamed = common::bus_messages(&st, from, &[&channel]).await;
+        assert_eq!(streamed.is_empty(), deleted, "{streamed:?}");
+    }
+}

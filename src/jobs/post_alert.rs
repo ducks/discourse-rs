@@ -1626,7 +1626,7 @@ pub async fn push_notification(
     }
     // push_clients_for: none unless the push scope is allowed and some
     // push urls are; then active keys with the push or notifications
-    // scope and a client, whose push url is inside the allowed urls.
+    // scope and a client, whose push url is one of the allowed.
     let scopes = settings.get("allow_user_api_key_scopes")?.to_s();
     let push_urls = settings.get("allowed_user_api_push_urls")?.to_s();
     let clients_possible = scopes.split('|').any(|s| s == "push") && !push_urls.trim().is_empty();
@@ -1639,11 +1639,11 @@ pub async fn push_notification(
                       AND (k.expires_at IS NULL OR k.expires_at > now()) \
                       AND s.name IN ('push', 'notifications') \
                       AND k.push_url IS NOT NULL AND k.push_url <> '' \
-                      AND position(k.push_url IN $3) > 0))",
+                      AND k.push_url = ANY($3)))",
     )
     .bind(user_id)
     .bind(clients_possible)
-    .bind(&push_urls)
+    .bind(push_urls.split('|').collect::<Vec<_>>())
     .fetch_one(&mut *conn)
     .await?;
     if push {

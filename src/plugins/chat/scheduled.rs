@@ -352,8 +352,9 @@ async fn destroy_batch(
         .bind(ids)
         .execute(&mut *conn)
         .await?;
-    // A mention's notifications go with it (through the join model).
-    let notified: Vec<i32> = sqlx::query_scalar(
+    // A mention's notifications go with it (through the join model), and a
+    // thread's with its first message.
+    let mut notified: Vec<i32> = sqlx::query_scalar(
         "DELETE FROM notifications WHERE id IN ( \
            SELECT cmn.notification_id FROM chat_mention_notifications cmn \
            JOIN chat_mentions cm ON cm.id = cmn.chat_mention_id WHERE cm.chat_message_id = ANY($1)) \
@@ -362,6 +363,7 @@ async fn destroy_batch(
     .bind(ids)
     .fetch_all(&mut *conn)
     .await?;
+    notified.extend(super::notify::destroy_watched_thread_notifications(&mut *conn, ids).await?);
     for statement in [
         "DELETE FROM chat_mention_notifications WHERE chat_mention_id IN \
            (SELECT id FROM chat_mentions WHERE chat_message_id = ANY($1))",
@@ -379,13 +381,8 @@ async fn destroy_batch(
     ] {
         sqlx::query(statement).bind(ids).execute(&mut *conn).await?;
     }
-    let mut users = notified;
-    users.sort();
-    users.dedup();
-    for user_id in users {
-        // after_commit refresh_notification_count
-        crate::bus::publish_notifications_state(bus, &mut *conn, settings, user_id).await?;
-    }
+    // after_commit refresh_notification_count
+    super::notify::refresh_counts(&mut *conn, bus, settings, notified).await?;
     // ResetChannelsLastMessageIds: update_last_message_id! for the channels
     // whose last message went.
     let stale: Vec<i64> = sqlx::query_scalar(

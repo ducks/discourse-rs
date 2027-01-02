@@ -508,6 +508,47 @@ pub const NOTIFY_WATCHING_JOB: &str = "Jobs::Chat::NotifyWatching";
 /// `Notification.types[:chat_watched_thread]`
 const CHAT_WATCHED_THREAD: i32 = 40;
 
+/// `Chat::Action::DestroyWatchedThreadNotifications`: those of the threads
+/// these messages started. Whose they were, for their counts.
+pub(crate) async fn destroy_watched_thread_notifications(
+    conn: &mut PgConnection,
+    original_message_ids: &[i64],
+) -> Result<Vec<i32>, AppError> {
+    let thread_ids: Vec<i64> =
+        sqlx::query_scalar("SELECT id FROM chat_threads WHERE original_message_id = ANY($1)")
+            .bind(original_message_ids)
+            .fetch_all(&mut *conn)
+            .await?;
+    if thread_ids.is_empty() {
+        return Ok(Vec::new());
+    }
+    Ok(sqlx::query_scalar(
+        "DELETE FROM notifications WHERE notification_type = $1 \
+           AND user_id IN (SELECT user_id FROM user_chat_thread_memberships WHERE thread_id = ANY($2)) \
+           AND data::json ->> 'chat_thread_id' = ANY($3) RETURNING user_id",
+    )
+    .bind(CHAT_WATCHED_THREAD)
+    .bind(&thread_ids)
+    .bind(thread_ids.iter().map(i64::to_string).collect::<Vec<_>>())
+    .fetch_all(&mut *conn)
+    .await?)
+}
+
+/// `Notification#refresh_notification_count`, once for each user.
+pub(crate) async fn refresh_counts(
+    conn: &mut PgConnection,
+    bus: &pg_bus::Bus,
+    settings: &SiteSettings,
+    mut user_ids: Vec<i32>,
+) -> Result<(), AppError> {
+    user_ids.sort_unstable();
+    user_ids.dedup();
+    for user_id in user_ids {
+        crate::bus::publish_notifications_state(bus, &mut *conn, settings, user_id).await?;
+    }
+    Ok(())
+}
+
 /// `Chat::UserChatChannelMembership::NOTIFICATION_LEVELS[:always]`
 const NOTIFICATION_ALWAYS: i32 = 2;
 /// `Notification.types[:chat_message]`
@@ -747,18 +788,21 @@ pub async fn notify_watching(
             .bind(super::threads::WATCHING)
             .fetch_optional(&mut *conn)
             .await?;
-            if let Some(last_read_message_id) = watching {
+            // Locked, so that trashing it waits and takes this one along.
+            let original: Option<Option<String>> = if watching.is_some() {
+                sqlx::query_scalar(
+                    "SELECT message FROM chat_messages WHERE id = $1 AND deleted_at IS NULL FOR SHARE",
+                )
+                .bind(original_message_id)
+                .fetch_optional(&mut *conn)
+                .await?
+            } else {
+                None
+            };
+            if let (Some(last_read_message_id), Some(original)) = (watching, original) {
                 let description = match title.as_deref().filter(|t| !t.trim().is_empty()) {
                     Some(title) => Value::String(title.to_string()),
-                    None => json!(
-                        sqlx::query_scalar::<_, Option<String>>(
-                            "SELECT message FROM chat_messages WHERE id = $1"
-                        )
-                        .bind(original_message_id)
-                        .fetch_optional(&mut *conn)
-                        .await?
-                        .flatten()
-                    ),
+                    None => json!(original),
                 };
                 let data = json!({
                     "username": creator,

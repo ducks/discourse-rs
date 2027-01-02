@@ -490,9 +490,10 @@ pub(crate) fn tag_link(cx: &ListContext, tag: &Value) -> String {
                 .filter(|s| !s.is_empty())
                 .map(str::to_string)
                 .unwrap_or_else(|| format!("{id}-tag"));
+            let slug = crate::directory_view::encode_uri_component(&slug);
             format!("/tag/{slug}/{id}")
         }
-        None => format!("/tag/{}", lower.replace('.', "%2E")),
+        None => format!("/tag/{}", name.to_lowercase().replace('.', "%2E")),
     };
     let mut classes = String::from("discourse-tag");
     if !cx.settings.tag_style.is_empty() {
@@ -500,8 +501,8 @@ pub(crate) fn tag_link(cx: &ListContext, tag: &Value) -> String {
         classes.push_str(&cx.settings.tag_style);
     }
     format!(
-        "<a href='{}{path}'  data-tag-name={lower} class='{classes}'>{visible}</a>",
-        cx.base_path
+        "<a href='{}'  data-tag-name=\"{lower}\" class='{classes}'>{visible}</a>",
+        escape(&format!("{}{path}", cx.base_path))
     )
 }
 
@@ -1601,6 +1602,40 @@ mod tests {
                 .contains("<div class=\"num activity last\"><span class=\"age activity\" title=\"")
         );
         assert!(!mobile.contains("posters"));
+    }
+
+    #[test]
+    fn a_tags_name_and_slug_stay_inside_their_attributes() {
+        use serde_json::json;
+        let i18n = crate::i18n::I18n::vendored().unwrap();
+        let categories = HashMap::new();
+        let cx = ListContext {
+            i18n: &i18n,
+            base_path: "",
+            now: Utc::now(),
+            categories: &categories,
+            expand_all_pinned: false,
+            hide_category: false,
+            member_trust_level: None,
+            settings: settings(false),
+        };
+        let by_id = tag_link(
+            &cx,
+            &json!({ "id": 7, "name": "A onmouseover=x", "slug": "a' onmouseover='x" }),
+        );
+        assert!(
+            by_id.starts_with(
+                "<a href='/tag/a&#x27;%20onmouseover%3D&#x27;x/7'  data-tag-name=\"a onmouseover&#x3d;x\" class="
+            ),
+            "{by_id}"
+        );
+        let by_name = tag_link(&cx, &json!("it's.\"A\""));
+        assert!(
+            by_name.starts_with(
+                "<a href='/tag/it&#x27;s%2E&quot;a&quot;'  data-tag-name=\"it&#x27;s.&quot;a&quot;\" class="
+            ),
+            "{by_name}"
+        );
     }
 
     fn emoji_codes(text: &str, inline_emoji: bool) -> Vec<String> {

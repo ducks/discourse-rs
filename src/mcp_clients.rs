@@ -526,7 +526,7 @@ pub async fn refresh(
         timeout: std::time::Duration::from_secs(5),
         total_timeout: std::time::Duration::from_secs(5),
         validate_uri: true,
-        max_redirects: 3,
+        max_redirects: 0,
         https_redirect_ignore_limit: false,
         stop_at_blocked_pages: false,
         headers: Vec::new(),

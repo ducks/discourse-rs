@@ -326,6 +326,13 @@ impl Restore<'_> {
                     String::from_utf8_lossy(&out.stderr).trim_end()
                 )));
             }
+            let extracted = tmp_directory.clone();
+            if !tokio::task::spawn_blocking(move || only_files_and_directories(&extracted))
+                .await
+                .map_err(std::io::Error::other)??
+            {
+                return Err(error("The archive contains unsupported file types."));
+            }
         }
         let mut db_dump_path = if is_archive {
             let old = tmp_directory.join(OLD_DUMP_FILENAME);
@@ -1550,6 +1557,23 @@ fn url_host(url: &str) -> Option<String> {
 
 /// FileStore::LocalStore#copy_from (`rsync -a --safe-links`): the
 /// backup's uploads merged into the site's; links are not followed.
+/// `ensure_only_files_and_directories`: no link or other special file in
+/// what the archive held.
+fn only_files_and_directories(dir: &Path) -> std::io::Result<bool> {
+    for entry in std::fs::read_dir(dir)? {
+        let entry = entry?;
+        let kind = entry.file_type()?;
+        if kind.is_dir() {
+            if !only_files_and_directories(&entry.path())? {
+                return Ok(false);
+            }
+        } else if !kind.is_file() {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
 fn copy_tree(from: &Path, to: &Path) -> std::io::Result<()> {
     std::fs::create_dir_all(to)?;
     for entry in std::fs::read_dir(from)? {
@@ -1568,6 +1592,17 @@ fn copy_tree(from: &Path, to: &Path) -> std::io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_archive_may_only_hold_files_and_directories() {
+        let dir = std::env::temp_dir().join(format!("discourse-rs-archive-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("uploads/default")).unwrap();
+        std::fs::write(dir.join("uploads/default/a.png"), "a").unwrap();
+        assert!(only_files_and_directories(&dir).unwrap());
+        std::os::unix::fs::symlink("/etc", dir.join("uploads/default/etc")).unwrap();
+        assert!(!only_files_and_directories(&dir).unwrap());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 
     fn filtered(dump: &str) -> String {
         let mut filter = DumpFilter::default();

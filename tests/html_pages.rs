@@ -61,7 +61,7 @@ async fn home_and_latest_render_the_topic_list() {
         );
         assert!(html.contains(r#"<span class="badge-category__name">General</span>"#));
         assert!(html.contains(
-            r#"<a href='/tag/howto/1'  data-tag-name=howto class='discourse-tag simple'>howto</a>"#
+            r#"<a href='/tag/howto/1'  data-tag-name="howto" class='discourse-tag simple'>howto</a>"#
         ));
         assert!(html.contains(r#"<table class="topic-list">"#));
         // Dates in the viewer's zone: dates.js in the head with the
@@ -216,7 +216,7 @@ async fn topic_page_shows_subcategory_breadcrumbs_and_likes() {
         r#"href="/c/general/sub-general/34"><span data-category-id="34" data-parent-category-id="4" data-drop-close="true" class="badge-category --has-parent --style-square">"#
     ));
     assert!(html.contains(
-        r#"<li><a href='/tag/howto/1'  data-tag-name=howto class='discourse-tag simple'>howto</a>"#
+        r#"<li><a href='/tag/howto/1'  data-tag-name="howto" class='discourse-tag simple'>howto</a>"#
     ));
 
     // Core's like button, where discourse-reactions doesn't replace it.
@@ -795,7 +795,7 @@ async fn a_members_topic_page_draws_what_the_composers_save_shows() {
     assert!(!visitor.contains("reply-where-topic"));
 }
 
-const TAGGED_REPLY_WHERE: &str = r#"<template class="reply-where-topic" data-topic-id="38" data-offer="true"><div class="topic-title"><div class="topic-title__top-line"><span class="topic-statuses"></span><span class="fancy-title">Parity fixture: tagged in a subcategory</span></div><div class="topic-title__bottom-line"><span class="badge-category__wrapper" style="--category-badge-color: #AB9364;--category-badge-text-color: #FFFFFF;--parent-category-badge-color: #25AAE2;--parent-category-badge-text-color: #FFFFFF;"><span data-category-id="34" data-parent-category-id="4" data-drop-close="true" class="badge-category --has-parent --style-square"><span class="badge-category__name">Sub General</span></span></span><ul class='discourse-tags' aria-label=Tags><li><a href='/tag/howto/1'  data-tag-name=howto class='discourse-tag simple'>howto</a></li></ul></div></div></template>"#;
+const TAGGED_REPLY_WHERE: &str = r#"<template class="reply-where-topic" data-topic-id="38" data-offer="true"><div class="topic-title"><div class="topic-title__top-line"><span class="topic-statuses"></span><span class="fancy-title">Parity fixture: tagged in a subcategory</span></div><div class="topic-title__bottom-line"><span class="badge-category__wrapper" style="--category-badge-color: #AB9364;--category-badge-text-color: #FFFFFF;--parent-category-badge-color: #25AAE2;--parent-category-badge-text-color: #FFFFFF;"><span data-category-id="34" data-parent-category-id="4" data-drop-close="true" class="badge-category --has-parent --style-square"><span class="badge-category__name">Sub General</span></span></span><ul class='discourse-tags' aria-label=Tags><li><a href='/tag/howto/1'  data-tag-name="howto" class='discourse-tag simple'>howto</a></li></ul></div></div></template>"#;
 const CLOSED_REPLY_WHERE: &str = r##"<template class="reply-where-topic" data-topic-id="37" data-offer="true"><div class="topic-title"><div class="topic-title__top-line"><span class="topic-statuses"><span class="topic-status --closed"><svg class="fa d-icon d-icon-lock svg-icon fa-width-auto svg-string" width="1em" height="1em" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><use href="#lock"></use></svg></span><span class="topic-status --pinned"><svg class="fa d-icon d-icon-thumbtack svg-icon fa-width-auto svg-string" width="1em" height="1em" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><use href="#thumbtack"></use></svg></span></span><span class="fancy-title">Parity fixture: pinned and closed</span></div><div class="topic-title__bottom-line"><span class="badge-category__wrapper" style="--category-badge-color: #808281;--category-badge-text-color: #FFFFFF;"><span data-category-id="2" data-drop-close="true" class="badge-category --style-emoji"><img width="20" height="20" src='/images/emoji/twitter/thought_balloon.png?v=16' title='thought_balloon' alt='thought_balloon' class='emoji'><span class="badge-category__name">Site Feedback</span></span></span></div></div></template>"##;
 
 /// /p/:post_id(/:user_id) (posts#short_link): a 302 to the post's URL,
@@ -2361,7 +2361,7 @@ async fn topic_page_carries_the_docked_header_topic_info() {
         "{template}"
     );
     assert!(
-        template.contains("<span class=\"badge-category__name\">General</span></span></a></div><div class=\"topic-header-extra\"><ul class='discourse-tags' aria-label=Tags><li><a href='/tag/guide/2'  data-tag-name=guide class='discourse-tag simple'>guide</a></li></ul></div></div></div></div>"),
+        template.contains("<span class=\"badge-category__name\">General</span></span></a></div><div class=\"topic-header-extra\"><ul class='discourse-tags' aria-label=Tags><li><a href='/tag/guide/2'  data-tag-name=\"guide\" class='discourse-tag simple'>guide</a></li></ul></div></div></div></div>"),
         "{template}"
     );
     assert!(!template.contains("private-message-glyph"));

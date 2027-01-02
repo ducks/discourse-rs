@@ -94,7 +94,7 @@ pub async fn export(
         let (Some(extension), Some(url)) = (extension, url) else {
             return Err(Unsupported("exporting a custom emoji without its upload").into());
         };
-        let filename = format!("{name}.{extension}");
+        let filename = crate::ruby::cgi_escape(&format!("{name}.{extension}"));
         let bytes = store
             .read(url)
             .await?

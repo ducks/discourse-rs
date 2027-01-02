@@ -77,6 +77,7 @@ pub mod headless;
 pub mod heap;
 pub mod highlight_js;
 pub mod homepage;
+pub mod hostname;
 pub mod hotlinked_media;
 pub mod html;
 pub mod html_prettify;

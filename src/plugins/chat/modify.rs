@@ -622,7 +622,7 @@ impl Context<'_> {
             .rows_affected()
             > 0;
         // destroy_notifications, each notified user's count refreshed.
-        let notified: Vec<i32> = sqlx::query_scalar(
+        let mut notified: Vec<i32> = sqlx::query_scalar(
             "DELETE FROM notifications WHERE id IN (SELECT notifications.id FROM chat_mentions \
                INNER JOIN chat_mention_notifications ON chat_mention_notifications.chat_mention_id = chat_mentions.id \
                INNER JOIN notifications ON notifications.id = chat_mention_notifications.notification_id \
@@ -631,6 +631,10 @@ impl Context<'_> {
         .bind(message.id)
         .fetch_all(&mut *self.conn)
         .await?;
+        notified.extend(
+            super::notify::destroy_watched_thread_notifications(&mut *self.conn, &[message.id])
+                .await?,
+        );
         // update_last_message_ids
         self.update_last_message_ids(channel.id, thread_id, now)
             .await?;
@@ -660,14 +664,7 @@ impl Context<'_> {
         self.thread_reply_count_changed(thread_id).await?;
 
         // after_commit refresh_notification_count, then publish_events.
-        let mut refreshed: Vec<i32> = Vec::new();
-        for id in notified {
-            if !refreshed.contains(&id) {
-                crate::bus::publish_notifications_state(bus, &mut *self.conn, self.settings, id)
-                    .await?;
-                refreshed.push(id);
-            }
-        }
+        super::notify::refresh_counts(&mut *self.conn, bus, self.settings, notified).await?;
         // DiscourseEvent :chat_message_trashed: its web hooks.
         self.enqueue_message_hooks("chat_message_trashed", channel.id, message.id)
             .await?;
@@ -1017,7 +1014,7 @@ impl Context<'_> {
         .execute(&mut *self.conn)
         .await?;
         // destroy_notifications
-        let notified: Vec<i32> = sqlx::query_scalar(
+        let mut notified: Vec<i32> = sqlx::query_scalar(
             "DELETE FROM notifications WHERE id IN (SELECT notifications.id FROM chat_mentions \
                INNER JOIN chat_mention_notifications ON chat_mention_notifications.chat_mention_id = chat_mentions.id \
                INNER JOIN notifications ON notifications.id = chat_mention_notifications.notification_id \
@@ -1026,6 +1023,9 @@ impl Context<'_> {
         .bind(&trashed)
         .fetch_all(&mut *self.conn)
         .await?;
+        notified.extend(
+            super::notify::destroy_watched_thread_notifications(&mut *self.conn, &trashed).await?,
+        );
         for (m, thread_id) in messages.iter().zip(&thread_ids) {
             // update_last_message_ids
             self.update_last_message_ids(channel.id, *thread_id, now)
@@ -1057,14 +1057,7 @@ impl Context<'_> {
             self.thread_reply_count_changed(*thread_id).await?;
         }
         // publish_events
-        let mut refreshed: Vec<i32> = Vec::new();
-        for id in notified {
-            if !refreshed.contains(&id) {
-                crate::bus::publish_notifications_state(bus, &mut *self.conn, self.settings, id)
-                    .await?;
-                refreshed.push(id);
-            }
-        }
+        super::notify::refresh_counts(&mut *self.conn, bus, self.settings, notified).await?;
         for m in &messages {
             self.enqueue_message_hooks("chat_message_trashed", channel.id, m.id)
                 .await?;
