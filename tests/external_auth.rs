@@ -1566,6 +1566,13 @@ async fn discourse_id_revoke_ends_the_users_sessions() {
     .execute(&db.pool)
     .await
     .unwrap();
+    sqlx::query(
+        "INSERT INTO push_subscriptions (user_id, data, created_at, updated_at) \
+         VALUES (3, '{}', now(), now()), (2, '{}', now(), now())",
+    )
+    .execute(&db.pool)
+    .await
+    .unwrap();
     let sign = |timestamp: i64| {
         let key = format!("{:x}", sha2::Sha256::digest(b"did-secret"));
         let mut mac = Hmac::<sha2::Sha256>::new_from_slice(key.as_bytes()).unwrap();
@@ -1614,6 +1621,11 @@ async fn discourse_id_revoke_ends_the_users_sessions() {
     assert_eq!(revoked.status, StatusCode::OK, "{}", revoked.body);
     assert_eq!(revoked.body, r#"{"success":true}"#);
     assert_eq!(tokens().await, 0);
+    let pushed: Vec<i32> = sqlx::query_scalar("SELECT user_id FROM push_subscriptions")
+        .fetch_all(&db.pool)
+        .await
+        .unwrap();
+    assert_eq!(pushed, [2]);
 }
 
 #[tokio::test]

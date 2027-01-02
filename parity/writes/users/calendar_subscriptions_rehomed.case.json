@@ -1,0 +1,24 @@
+{
+  "user": "user1",
+  "setup": [
+    "INSERT INTO user_api_key_clients (id, client_id, application_name, created_at, updated_at) VALUES (9101, 'calendar-reader', 'Reader', now(), now())",
+    "INSERT INTO user_api_keys (id, user_id, key_hash, push_url, created_at, updated_at, last_used_at, user_api_key_client_id, revoked_at, expires_at) VALUES (9111, 3, encode(sha256(convert_to('k9111', 'UTF8')), 'hex'), NULL, now() - interval '10 days', now() - interval '10 days', now() - interval '1 day', 9101, NULL, NULL)",
+    "INSERT INTO user_api_keys (id, user_id, key_hash, push_url, created_at, updated_at, last_used_at, user_api_key_client_id, revoked_at, expires_at) VALUES (9112, 3, encode(sha256(convert_to('k9112', 'UTF8')), 'hex'), NULL, now() - interval '10 days', now() - interval '10 days', now() - interval '1 day', 9101, NULL, NULL)",
+    "INSERT INTO user_api_keys (id, user_id, key_hash, push_url, created_at, updated_at, last_used_at, user_api_key_client_id, revoked_at, expires_at) VALUES (9113, 3, encode(sha256(convert_to('k9113', 'UTF8')), 'hex'), NULL, now() - interval '10 days', now() - interval '10 days', now() - interval '1 day', 9101, NULL, NULL)",
+    "INSERT INTO user_api_key_scopes (user_api_key_id, name, created_at, updated_at) VALUES (9111, 'bookmarks_calendar', now(), now()), (9112, 'bookmarks_calendar', now(), now()), (9113, 'read', now(), now())"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/calendar-subscriptions.json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/calendar-subscriptions.json"
+    },
+    {
+      "method": "GET",
+      "path": "/calendar-subscriptions.json"
+    }
+  ]
+}

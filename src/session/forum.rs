@@ -34,6 +34,14 @@ pub(crate) fn load_forum_session(state: &AppState, headers: &HeaderMap) -> Forum
     }
 }
 
+/// `reset_session`: a session holding nothing of the one the request
+/// brought, which the response must replace the cookie with. None when it
+/// brought none.
+pub(crate) fn reset_forum_session(state: &AppState, headers: &HeaderMap) -> Option<ForumSession> {
+    let brought = load_forum_session(state, headers);
+    (!brought.changed).then(|| load_forum_session(state, &HeaderMap::new()))
+}
+
 impl ForumSession {
     pub(crate) fn csrf_token(&mut self) -> String {
         if let Some(Scalar::Str(t)) = self.map.get("_csrf_token") {

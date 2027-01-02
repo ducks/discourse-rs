@@ -1,0 +1,148 @@
+{
+  "name": "login_second_factor_in_query",
+  "user": null,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/session.json?second_factor_token=000000&second_factor_method=1",
+      "params": {
+        "login": "nobody",
+        "password": "wrong"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.9"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/session.json?second_factor_token=000000&second_factor_method=1",
+      "params": {
+        "login": "nobody",
+        "password": "wrong"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.9"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/session.json?second_factor_token=000000&second_factor_method=1",
+      "params": {
+        "login": "nobody",
+        "password": "wrong"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.9"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/session.json?second_factor_token=000000&second_factor_method=1",
+      "params": {
+        "login": "nobody",
+        "password": "wrong"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.9"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/session.json?second_factor_token=000000&second_factor_method=1",
+      "params": {
+        "login": "nobody",
+        "password": "wrong"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.9"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/session.json?second_factor_token=000000&second_factor_method=1",
+      "params": {
+        "login": "nobody",
+        "password": "wrong"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.9"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/session.json?second_factor_token=000000&second_factor_method=1",
+      "params": {
+        "login": "nobody",
+        "password": "wrong"
+      },
+      "headers": {
+        "X-Forwarded-For": "203.0.113.9"
+      }
+    }
+  ],
+  "started_at": "2027-01-02T03:58:54.590634",
+  "transaction_started_at": "2027-01-02T03:58:53.523794",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "error": "Incorrect username, email or password"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "error": "Incorrect username, email or password"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "error": "Incorrect username, email or password"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "error": "Incorrect username, email or password"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "error": "Incorrect username, email or password"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "error": "Incorrect username, email or password"
+      }
+    },
+    {
+      "status": 429,
+      "body": {
+        "errors": [
+          "You’ve performed this action too many times. Please wait 1 minute before trying again."
+        ],
+        "error_type": "rate_limit",
+        "extras": {
+          "wait_seconds": 60,
+          "time_left": "1 minute"
+        }
+      },
+      "headers": {
+        "Retry-After": "60"
+      }
+    }
+  ],
+  "changes": {},
+  "jobs": [],
+  "next_ids": {},
+  "rate_limits": true,
+  "recorded_from": {
+    "case": "48ae13f1c66d17b1979aeafd353cd40190303c3f5a5af0af94a188bb4f313bd2",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

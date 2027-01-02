@@ -276,6 +276,35 @@ async fn logs_in_and_sets_a_rails_compatible_auth_cookie() {
     assert_eq!(reply.status, StatusCode::NOT_FOUND);
 }
 
+/// The account's own second factor limit refuses only whoever has its
+/// password: to anyone else it would tell that the login exists.
+#[tokio::test]
+async fn the_accounts_second_factor_limit_needs_its_password() {
+    let db = TestDb::new().await;
+    let mut cfg = config(RailsEnv::Test, &[]);
+    cfg.rate_limits = true;
+    let mut client = Client::new(state(db.pool.clone(), cfg).await);
+    let limiter =
+        discourse_rs::rate_limiter::RateLimiter::new(None, "second-factor-min-user1", 6, 60);
+    for _ in 0..6 {
+        assert!(limiter.performed(&db.pool, true).await.unwrap().is_ok());
+    }
+    let with_code = |password: &str| format!("{password}&second_factor_token=000000");
+    let reply = client.login("user1", &with_code("wrong")).await;
+    assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+    assert_eq!(
+        reply.json()["error"],
+        "Incorrect username, email or password"
+    );
+    let reply = client.login("user1", &with_code("password")).await;
+    assert_eq!(
+        reply.status,
+        StatusCode::TOO_MANY_REQUESTS,
+        "{}",
+        reply.body
+    );
+}
+
 #[tokio::test]
 async fn login_errors_match_rails() {
     let db = TestDb::new().await;

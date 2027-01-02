@@ -2193,6 +2193,7 @@ async fn replay(case: &Value, run_jobs: &[String], comparison: &Comparison) -> V
             );
         }
         let extra = request["headers"].as_object().cloned().unwrap_or_default();
+        let logout = method == Method::DELETE && path.starts_with("/session/");
         let (mut status, mut body) = client.send_with(method, &path, body, &extra).await;
         // `stylesheet`: the page's link of that data-target (or class)
         // fetched in its place, as the recorder fetches it.
@@ -2222,6 +2223,12 @@ async fn replay(case: &Value, run_jobs: &[String], comparison: &Comparison) -> V
             response["headers"] = Value::Object(client.rate_headers.clone());
         }
         responses.push(response);
+        // Logging out resets the session and its CSRF token with it: a
+        // browser draws the page again. (The recorder checks no token.)
+        if logout {
+            let (_, csrf) = client.send(Method::GET, "/session/csrf.json", None).await;
+            client.csrf = csrf["csrf"].as_str().map(str::to_string);
+        }
     }
     // The mail the requests sent themselves, apart from the jobs'.
     let mail_after_requests = client.state.mailer.sent().len();
