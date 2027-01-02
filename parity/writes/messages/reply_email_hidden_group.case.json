@@ -1,0 +1,12 @@
+{
+  "user": "user1",
+  "setup": [
+    "INSERT INTO groups (id, name, full_name, created_at, updated_at, messageable_level, members_visibility_level, user_count) VALUES (9501, 'zeta', 'Ze [ta]', now(), now(), 99, 4, 30), (9502, 'alpha', NULL, now(), now(), 99, 0, 2)",
+    "INSERT INTO topic_allowed_groups (topic_id, group_id) VALUES (42, 9501), (42, 9502)",
+    "UPDATE user_options SET email_messages_level = 0"
+  ],
+  "requests": [
+    {"method": "POST", "path": "/posts.json", "params": {"topic_id": 42, "raw": "A reply for the people in this message."}}
+  ],
+  "run_jobs": ["post_alert", "user_email"]
+}

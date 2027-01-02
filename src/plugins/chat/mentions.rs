@@ -113,6 +113,8 @@ struct GroupRow {
     name: String,
     user_count: i32,
     mentionable: bool,
+    /// Whether the author may see who is in it.
+    members_visible: bool,
 }
 
 /// What the message's mentions name: its direct mentions' users and the
@@ -157,9 +159,11 @@ impl Resolved {
                 "SELECT groups.id, groups.name, groups.user_count, \
                    (groups.mentionable_level = ANY($2) \
                     OR (groups.mentionable_level = 3 AND groups.id IN (SELECT group_id FROM group_users WHERE user_id = $3)) \
-                    OR (groups.mentionable_level = 4 AND groups.id IN (SELECT group_id FROM group_users WHERE user_id = $3 AND owner IS TRUE))) AS mentionable \
+                    OR (groups.mentionable_level = 4 AND groups.id IN (SELECT group_id FROM group_users WHERE user_id = $3 AND owner IS TRUE))) AS mentionable, \
+                   ({}) AS members_visible \
                  FROM groups WHERE LOWER(groups.name) = ANY($1) AND groups.id > 0 AND groups.id NOT IN (4, 5) AND {} \
                  ORDER BY groups.name ASC",
+                crate::groups::members_visible_groups_where(&author.guardian, "groups"),
                 crate::groups::visible_groups_where(&author.guardian, "groups")
             );
             sqlx::query_as(&sql)
@@ -196,7 +200,9 @@ impl Resolved {
     fn groups_with_too_many_members(&self) -> Vec<&GroupRow> {
         self.visible_groups
             .iter()
-            .filter(|g| g.mentionable && i64::from(g.user_count) > self.max_per_group)
+            .filter(|g| {
+                g.mentionable && g.members_visible && i64::from(g.user_count) > self.max_per_group
+            })
             .collect()
     }
 }
@@ -526,8 +532,31 @@ impl Notifier<'_> {
                     }
                     covered.push(user.id);
                 }
-                inaccessible.welcome_to_join.extend(welcome);
-                inaccessible.unreachable.extend(unreachable);
+                // reject_hidden_group_members: the sender isn't told of
+                // those only in groups whose members they can't see.
+                let hidden = groups.iter().any(|g| !g.members_visible);
+                let shown: Vec<i32> = if hidden {
+                    let visible: Vec<i32> = groups
+                        .iter()
+                        .filter(|g| g.members_visible)
+                        .map(|g| g.id)
+                        .collect();
+                    sqlx::query_scalar(
+                        "SELECT DISTINCT user_id FROM group_users WHERE group_id = ANY($1)",
+                    )
+                    .bind(&visible)
+                    .fetch_all(&mut *conn)
+                    .await?
+                } else {
+                    Vec::new()
+                };
+                let told = |u: &Mentioned| !hidden || shown.contains(&u.id);
+                inaccessible
+                    .welcome_to_join
+                    .extend(welcome.into_iter().filter(&told));
+                inaccessible
+                    .unreachable
+                    .extend(unreachable.into_iter().filter(&told));
             }
             // expand_here_mention, expand_global_mention
             for (key, wanted, recent) in [
@@ -704,37 +733,7 @@ impl Notifier<'_> {
             )
             .await?;
         }
-        // hidden_member_groups: the groups mentioned whose members the
-        // sender can't see.
-        let groups = resolved.groups_to_mention();
-        let mut hidden: Vec<&GroupRow> = Vec::new();
-        for g in &groups {
-            if !self.members_visible(conn, g.id).await? {
-                hidden.push(g);
-            }
-        }
-        let unreachable_ids: Vec<i32> = inaccessible.unreachable.iter().map(|u| u.id).collect();
-        let hidden_ids: Vec<i32> = hidden.iter().map(|g| g.id).collect();
-        let group_warning: bool = !unreachable_ids.is_empty()
-            && !hidden_ids.is_empty()
-            && sqlx::query_scalar(
-                "SELECT EXISTS (SELECT 1 FROM group_users WHERE group_id = ANY($1) AND user_id = ANY($2))",
-            )
-            .bind(&hidden_ids)
-            .bind(&unreachable_ids)
-            .fetch_one(&mut *conn)
-            .await?;
-        if group_warning {
-            let text = self
-                .state
-                .i18n
-                .t_with(
-                    "chat.mention_warning.cannot_see_group",
-                    &[("group_name", hidden[0].name.as_str())],
-                )
-                .unwrap_or_default();
-            self.text_notice(conn, &text).await?;
-        } else if let Some(first) = inaccessible.unreachable.first() {
+        if let Some(first) = inaccessible.unreachable.first() {
             let text = self.warning(
                 "chat.mention_warning.cannot_see",
                 "chat.mention_warning.cannot_see_multiple",
@@ -776,21 +775,6 @@ impl Notifier<'_> {
     }
 
     /// `Group.members_visible_groups(user)` holds the group.
-    async fn members_visible(
-        &self,
-        conn: &mut PgConnection,
-        group_id: i32,
-    ) -> Result<bool, AppError> {
-        let sql = format!(
-            "SELECT EXISTS (SELECT 1 FROM groups WHERE groups.id = $1 AND {})",
-            crate::groups::members_visible_groups_where(&self.author.guardian, "groups")
-        );
-        Ok(sqlx::query_scalar(&sql)
-            .bind(group_id)
-            .fetch_one(&mut *conn)
-            .await?)
-    }
-
     /// `#mention_warning_text`: the single form, else the multiple one
     /// counting the others.
     fn warning(&self, single: &str, multiple: &str, first: &str, count: usize) -> String {

@@ -269,7 +269,8 @@ impl Context<'_> {
 
 /// HintsController#check_group_mentions for `names` as given: the visible
 /// groups among them (matched by their lowercased name) the member can't
-/// mention, those over max_users_notified_per_group_mention, and the
+/// mention, those over max_users_notified_per_group_mention (where the
+/// member may see who is in them), and the
 /// rest of the names.
 pub async fn group_mention_hints(
     conn: &mut sqlx::PgConnection,
@@ -287,11 +288,13 @@ pub async fn group_mention_hints(
     .bind(names)
     .fetch_all(&mut *conn)
     .await?;
-    let mentionable: Vec<(String, i32)> = if visible.is_empty() {
+    let mentionable: Vec<(String, i32, bool)> = if visible.is_empty() {
         Vec::new()
     } else {
         sqlx::query_as(&format!(
-            "SELECT groups.name, groups.user_count FROM groups WHERE groups.name = ANY($1) AND ({})",
+            "SELECT groups.name, groups.user_count, ({}) FROM groups \
+             WHERE groups.name = ANY($1) AND ({}) ORDER BY groups.name",
+            crate::groups::members_visible_groups_where(guardian, "groups"),
             crate::user_search::mentionable_where_with(guardian, user.id, false)
         ))
         .bind(&visible)
@@ -301,12 +304,12 @@ pub async fn group_mention_hints(
     let max = settings.get("max_users_notified_per_group_mention")?.to_i();
     let unreachable: Vec<&String> = visible
         .iter()
-        .filter(|v| !mentionable.iter().any(|(n, _)| n == *v))
+        .filter(|v| !mentionable.iter().any(|(n, ..)| n == *v))
         .collect();
     let over: Vec<&String> = mentionable
         .iter()
-        .filter(|(_, count)| i64::from(*count) > max)
-        .map(|(n, _)| n)
+        .filter(|(_, count, members_visible)| *members_visible && i64::from(*count) > max)
+        .map(|(n, ..)| n)
         .collect();
     let invalid: Vec<&String> = names
         .iter()

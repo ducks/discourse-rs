@@ -432,7 +432,7 @@ impl Context<'_> {
             .await?;
             out.insert("pinned_messages_count".into(), json!(pins));
         }
-        if dm.user_can_access(self.guardian) {
+        if self.can_join(channel, None).await? {
             let last = match channel.last_message_id {
                 Some(id) => self.last_message(id).await?,
                 None => None,

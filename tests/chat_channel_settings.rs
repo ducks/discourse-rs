@@ -245,16 +245,14 @@ async fn staff_close_and_reopen_a_channel() {
         scalar::<i32>(&db, "SELECT status FROM chat_channels WHERE id = 2").await,
         2
     );
-    let (details, previous, new): (String, String, String) = sqlx::query_as(
-        "SELECT details, previous_value, new_value FROM user_histories WHERE custom_type = 'chat_channel_status_change'",
+    let (details, previous, new, category): (String, String, String, i32) = sqlx::query_as(
+        "SELECT details, previous_value, new_value, category_id FROM user_histories WHERE custom_type = 'chat_channel_status_change'",
     )
     .fetch_one(&db.pool)
     .await
     .unwrap();
-    assert_eq!(
-        details,
-        "chat_channel_id: 2\nchat_channel_name: General\ncategory_id: 4"
-    );
+    assert_eq!(details, "chat_channel_id: 2\nchat_channel_name: General");
+    assert_eq!(category, 4);
     assert_eq!((previous.as_str(), new.as_str()), ("open", "closed"));
     let heard = common::heard(&st, from, "/chat/channel-status", 3, 1).await;
     assert_eq!(
@@ -349,15 +347,14 @@ async fn staff_delete_a_channel_and_the_job_clears_it() {
     assert_eq!(deleted_by, Some(1));
     let pattern = regex::Regex::new(r"^\d{8}-\d{4}-general-deleted$").unwrap();
     assert!(pattern.is_match(&slug), "{slug}");
-    let details: String = scalar(
-        &db,
-        "SELECT details FROM user_histories WHERE custom_type = 'chat_channel_delete' AND acting_user_id = 1",
+    let (details, category): (String, i32) = sqlx::query_as(
+        "SELECT details, category_id FROM user_histories WHERE custom_type = 'chat_channel_delete' AND acting_user_id = 1",
     )
-    .await;
-    assert_eq!(
-        details,
-        "chat_channel_id: 2\nchat_channel_name: General\ncategory_id: 4"
-    );
+    .fetch_one(&db.pool)
+    .await
+    .unwrap();
+    assert_eq!(details, "chat_channel_id: 2\nchat_channel_name: General");
+    assert_eq!(category, 4);
     let jobs: Vec<(String, Value)> =
         sqlx::query_as("SELECT name, args FROM discourse_rs.jobs ORDER BY id")
             .fetch_all(&db.pool)

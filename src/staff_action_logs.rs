@@ -47,6 +47,94 @@ pub fn action_id(name: &str) -> Option<i32> {
     ENUMS.actions.get(name).copied()
 }
 
+/// `UserHistorySerializer#redact_user_names`: the details without the full
+/// name their action logs. Names are logged unescaped, so each ends at the
+/// label of the field logged after it.
+fn without_user_name(action: &str, details: &str) -> String {
+    let cut = || -> Option<(usize, usize)> {
+        if action == "delete_user" {
+            let start = if details.starts_with("name: ") {
+                0
+            } else {
+                details.find("\nname: ")? + 1
+            };
+            let end = details[start..].rfind("\ncreated_at: ")?;
+            return Some((start, start + end + 1));
+        }
+        let next = match action {
+            "delete_post" | "post_rejected" => "topic",
+            "delete_topic" | "recover_topic" => "title",
+            "recover_post" => "raw",
+            _ => return None,
+        };
+        // The author is always the third line.
+        let line = details.match_indices('\n').nth(1)?.0 + 1;
+        let username = line + details[line..].strip_prefix("user: ").map(|_| 6)?;
+        let start = username + details[username..].find(|c: char| c.is_ascii_whitespace())?;
+        if start == username || !details[start..].starts_with(" (") {
+            return None;
+        }
+        let end = details[start..].find(&format!(")\n{next}: "))?;
+        Some((start, start + end + 1))
+    };
+    match cut() {
+        Some((start, end)) => format!("{}{}", &details[..start], &details[end..]),
+        None => details.to_string(),
+    }
+}
+
+/// `UserHistory#context_with_ips_masked`: the addresses in a free-form
+/// context replaced, or none when they can't be looked for.
+fn with_ips_masked(context: &str, placeholder: &str) -> Option<String> {
+    static RUN: LazyLock<fancy_regex::Regex> = LazyLock::new(|| {
+        fancy_regex::Regex::new(r"(?<![0-9A-Za-z_])[0-9A-Fa-f:.]+(?![0-9A-Za-z_])")
+            .expect("address run")
+    });
+    static IPV4: LazyLock<fancy_regex::Regex> = LazyLock::new(|| {
+        fancy_regex::Regex::new(r"(?<![0-9.])(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?![0-9])")
+            .expect("IPv4 candidate")
+    });
+    let hex = |c: char| c.is_ascii_hexdigit();
+    // IPv6 first, so an IPv4-mapped address is replaced whole.
+    let masked = RUN
+        .try_replacen(context, 0, |run: &fancy_regex::Captures| {
+            let run = &run[0];
+            let (Some(first), Some(last)) = (run.find(hex), run.rfind(hex)) else {
+                return run.to_string();
+            };
+            if !run.contains(':') {
+                return run.to_string();
+            }
+            // Punctuation around it is the address's only when it is the "::"
+            // compression marker.
+            let starts = [run[..first].ends_with("::").then(|| first - 2), Some(first)];
+            let ends = [
+                run[last + 1..].starts_with("::").then_some(last + 3),
+                Some(last + 1),
+            ];
+            for start in starts.into_iter().flatten() {
+                for end in ends.into_iter().flatten() {
+                    if run[start..end].parse::<std::net::IpAddr>().is_ok() {
+                        return format!("{}{placeholder}{}", &run[..start], &run[end..]);
+                    }
+                }
+            }
+            run.to_string()
+        })
+        .ok()?;
+    let masked = IPV4
+        .try_replacen(
+            &masked,
+            0,
+            |candidate: &fancy_regex::Captures| match candidate[0].parse::<std::net::Ipv4Addr>() {
+                Ok(_) => placeholder.to_string(),
+                Err(_) => candidate[0].to_string(),
+            },
+        )
+        .ok()?;
+    Some(masked.into_owned())
+}
+
 /// `UserHistory::MAX_CONTEXT_LENGTH`
 const MAX_CONTEXT_LENGTH: usize = 50_000;
 
@@ -74,15 +162,22 @@ pub async fn log_custom(
     previous_value: Option<&str>,
     new_value: Option<&str>,
 ) -> Result<(), sqlx::Error> {
+    // One of StaffActionLogger.base_attrs: to its column, which the log's
+    // readers are screened by, instead of the text.
+    let category_id: Option<i32> = details
+        .iter()
+        .find(|(k, _)| *k == "category_id")
+        .and_then(|(_, v)| v.parse().ok());
     let details = details
         .iter()
+        .filter(|(k, _)| *k != "category_id")
         .map(|(k, v)| format!("{k}: {}", truncate(v)))
         .collect::<Vec<_>>()
         .join("\n");
     sqlx::query(
         "INSERT INTO user_histories (action, acting_user_id, custom_type, details, previous_value, \
-                                     new_value, admin_only, created_at, updated_at) \
-         VALUES ($1, $2, $3, $4, $5, $6, TRUE, clock_timestamp(), clock_timestamp())",
+                                     new_value, category_id, admin_only, created_at, updated_at) \
+         VALUES ($1, $2, $3, $4, $5, $6, $7, TRUE, clock_timestamp(), clock_timestamp())",
     )
     .bind(action_id("custom_staff"))
     .bind(acting_user_id)
@@ -90,6 +185,7 @@ pub async fn log_custom(
     .bind(details)
     .bind(previous_value)
     .bind(new_value)
+    .bind(category_id)
     .execute(conn)
     .await?;
     Ok(())
@@ -403,6 +499,7 @@ pub async fn index(
 
     let can_see_ip =
         guardian.is_admin() || (guardian.is_moderator() && s.get("moderators_view_ips")?.truthy());
+    let hide_names = !guardian.is_admin() && !s.get("enable_names")?.truthy();
     let logo = crate::admin::users::logo_small_url(conn, s).await?;
     let json_actions: Vec<i32> = JSON_VALUE_ACTIONS
         .iter()
@@ -445,6 +542,12 @@ pub async fn index(
             "details".into(),
             if redact {
                 json!(redacted)
+            } else if hide_names {
+                json!(
+                    r.details
+                        .as_deref()
+                        .map(|d| without_user_name(action_name(r.action).unwrap_or_default(), d))
+                )
             } else {
                 json!(r.details)
             },
@@ -453,6 +556,13 @@ pub async fn index(
             "context".into(),
             if redact {
                 Value::Null
+            } else if let Some(context) = r
+                .context
+                .as_deref()
+                .filter(|_| !can_see_ip && action_name(r.action) == Some("delete_user"))
+            {
+                // The reason for deleting everyone on an address names it.
+                json!(with_ips_masked(context, redacted).unwrap_or_else(|| redacted.to_string()))
             } else {
                 json!(r.context)
             },
@@ -483,13 +593,14 @@ pub async fn index(
         let audit = (guardian.is_admin() && !redact)
             .then(|| crate::bot_roles::key_audit::read(r.action, r.new_value.as_deref()))
             .flatten();
-        let (previous, new) = if redact {
-            (Value::Null, Value::Null)
-        } else if audit.is_some() {
-            (value(&r.previous_value)?, Value::Null)
-        } else {
-            (value(&r.previous_value)?, value(&r.new_value)?)
-        };
+        let (previous, new) =
+            if redact || (hide_names && action_name(r.action) == Some("change_name")) {
+                (Value::Null, Value::Null)
+            } else if audit.is_some() {
+                (value(&r.previous_value)?, Value::Null)
+            } else {
+                (value(&r.previous_value)?, value(&r.new_value)?)
+            };
         o.insert("previous_value".into(), previous);
         o.insert("new_value".into(), new);
         if let Some(audit) = audit {

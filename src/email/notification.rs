@@ -53,6 +53,19 @@ pub fn escape_markdown_punctuation(s: &str) -> String {
     out
 }
 
+/// `Email::MessageBuilder.escape_markdown`: what would start a link, a tag
+/// or an escape.
+fn escape_markdown(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        if matches!(c, '\\' | '[' | ']' | '<') {
+            out.push('\\');
+        }
+        out.push(c);
+    }
+    out
+}
+
 /// `ERB::Util.html_escape`
 pub fn html_escape(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
@@ -1343,16 +1356,27 @@ async fn pm_participants(
     let s = ctx.settings;
     let max = s.get("max_participant_names")?.to_i();
     // The groups first, largest first: name_full_preferred (user_count).
-    let groups: Vec<(String, Option<String>, i32)> = sqlx::query_as(
-        "SELECT g.name, g.full_name, g.user_count FROM topic_allowed_groups tag \
-         JOIN groups g ON g.id = tag.group_id WHERE tag.topic_id = $1 \
-         ORDER BY g.user_count DESC, tag.id",
-    )
+    // By name when the reader may not see who is in one of them, whose count
+    // is left out.
+    let session = crate::session::current::SessionUser::load(&mut *conn, recipient)
+        .await?
+        .ok_or(Unsupported("an email to a user who cannot be loaded"))?;
+    let reader = crate::guardian::Guardian::for_user(&mut *conn, &session).await?;
+    let groups: Vec<(String, Option<String>, i32, bool)> = sqlx::query_as(&format!(
+        "SELECT name, full_name, user_count, visible FROM ( \
+           SELECT g.name, g.full_name, g.user_count, tag.id AS tag_id, ({0}) AS visible, \
+                  bool_and({0}) OVER () AS all_visible \
+           FROM topic_allowed_groups tag JOIN groups g ON g.id = tag.group_id \
+           WHERE tag.topic_id = $1) allowed \
+         ORDER BY CASE WHEN all_visible THEN user_count END DESC, \
+                  CASE WHEN all_visible THEN NULL ELSE name END, tag_id",
+        crate::groups::members_visible_groups_where(&reader, "g")
+    ))
     .bind(topic_id)
     .fetch_all(&mut *conn)
     .await?;
     let mut list: Vec<String> = Vec::new();
-    for (name, full_name, user_count) in &groups {
+    for (name, full_name, user_count, members_visible) in &groups {
         if !name.is_ascii() {
             return Err(Unsupported(
                 "participants with unicode group names (UrlHelper.encode_component)",
@@ -1363,7 +1387,11 @@ async fn pm_participants(
             .as_deref()
             .filter(|f| !f.is_empty())
             .unwrap_or(name);
-        list.push(format!("[{shown} ({user_count})]({base_url}/g/{name})"));
+        let mut shown = escape_markdown(shown);
+        if *members_visible {
+            shown.push_str(&format!(" ({user_count})"));
+        }
+        list.push(format!("[{shown}]({base_url}/g/{name})"));
         if list.len() as i64 >= max {
             break;
         }
@@ -1402,7 +1430,10 @@ async fn pm_participants(
             )
             .into());
         }
-        list.push(format!("[{display}]({base_url}/u/{username})"));
+        list.push(format!(
+            "[{}]({base_url}/u/{username})",
+            escape_markdown(&display)
+        ));
     }
     let participants = list.join(&t(ctx, "word_connector.comma", &[])?);
     let others = (groups.len() + users.len()) as i64 - list.len() as i64;

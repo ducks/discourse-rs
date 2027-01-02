@@ -1,0 +1,14 @@
+{
+  "user": "user2",
+  "settings": {"moderators_manage_groups": "f"},
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 4",
+    "INSERT INTO groups (id, name, created_at, updated_at) VALUES (9001, 'testers', now(), now())",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (9001, 2, now(), now())",
+    "UPDATE users SET primary_group_id = 9001 WHERE id = 2"
+  ],
+  "requests": [
+    {"method": "PUT", "path": "/admin/users/2/primary_group.json", "params": {"primary_group_id": ""}},
+    {"method": "PUT", "path": "/admin/users/3/primary_group.json", "params": {"primary_group_id": ""}}
+  ]
+}

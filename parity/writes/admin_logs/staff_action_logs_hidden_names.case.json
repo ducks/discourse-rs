@@ -1,0 +1,13 @@
+{
+  "user": "user2",
+  "settings": {"enable_names": "f", "moderators_view_ips": "f"},
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 4",
+    "INSERT INTO user_histories (action, acting_user_id, details, context, admin_only, created_at, updated_at) SELECT a, 1, d, c, FALSE, now(), now() FROM (VALUES (1, E'id: 9\\nusername: gone\\nname: Ann\\nLee (x)\\ncreated_at: then\\ntrust_level: 1', 'Same IP address (203.0.113.7) as other users'), (1, E'name: A\\nid: 9\\ncreated_at: then\\nname: b\\ncreated_at: later', 'from 2001:db8::1, ::1. and ::ffff:10.0.0.1 or 2001:db8:: at 12:30 v1.2.3.4.5 999.1.1.1'), (1, 'name: unfinished', NULL)) v(a, d, c)",
+    "INSERT INTO user_histories (action, acting_user_id, target_user_id, previous_value, new_value, context, admin_only, created_at, updated_at) VALUES (48, 1, 3, 'x', 'y', NULL, FALSE, now(), now())",
+    "INSERT INTO user_histories (action, acting_user_id, details, admin_only, created_at, updated_at) SELECT a, 1, d, FALSE, now(), now() FROM (VALUES (17, E'id: 1\\ncreated_at: then\\nuser: ann (Ann\\nLee) (x)\\ntopic: hi\\npost_number: 2\\nraw: user: bob (Bob)\\ntopic: z'), (64, E'id: 1\\ncreated_at: then\\nuser: ann (Ann)\\ntopic: hi'), (18, E'id: 1\\ncreated_at: then\\nuser: ann (Ann)\\ntitle: hi'), (126, E'id: 1\\ncreated_at: then\\nuser: ann (Ann)\\nraw: hi'), (55, E'id: 1\\ncreated_at: then\\nuser: ann\\ntitle: a (b)\\ntitle: c')) v(a, d)"
+  ],
+  "requests": [
+    {"method": "GET", "path": "/admin/logs/staff_action_logs.json"}
+  ]
+}

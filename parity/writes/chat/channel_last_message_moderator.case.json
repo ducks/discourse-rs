@@ -1,0 +1,18 @@
+{
+  "user": "user2",
+  "settings": {"chat_pinned_messages": "true"},
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 4",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (2, 4, now(), now()), (3, 4, now(), now()) ON CONFLICT DO NOTHING",
+    "UPDATE categories SET read_restricted = TRUE WHERE id = (SELECT chatable_id FROM chat_channels WHERE id = 2)",
+    "DELETE FROM category_groups WHERE category_id = (SELECT chatable_id FROM chat_channels WHERE id = 2)",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) SELECT chatable_id, 3, 3, now(), now() FROM chat_channels WHERE id = 2",
+    "INSERT INTO chat_messages (id, chat_channel_id, user_id, created_at, updated_at, message, cooked, cooked_version, last_editor_id) VALUES (901, 2, 1, now(), now(), 'quiet words', '<p>quiet words</p>', 1, 1)",
+    "UPDATE chat_channels SET last_message_id = 901 WHERE id = 2"
+  ],
+  "requests": [
+    {"method": "GET", "path": "/chat/api/channels/2.json"},
+    {"method": "POST", "path": "/chat/api/channels/2/messages/901/pin.json"},
+    {"method": "PUT", "path": "/chat/api/channels/2/status.json", "params": {"status": "closed"}}
+  ]
+}

@@ -842,9 +842,11 @@ impl Context<'_> {
             .await?;
             out.insert("pinned_messages_count".into(), json!(pins));
         }
-        // include_last_message?: can_preview_chat_channel?, seeing the
-        // category. Without a live one, the NullMessage, dated now.
-        if self.can_see_category(channel.chatable_id).await? {
+        // include_last_message?: to who may join or, anonymous visitors
+        // reading it, anyone. Without a live one, the NullMessage, dated now.
+        if self.can_join(channel, post_allowed_category_ids).await?
+            || self.can_preview_anonymous(channel).await?
+        {
             let last = match channel.last_message_id {
                 Some(id) => self.last_message(id).await?,
                 None => None,
@@ -1028,8 +1030,6 @@ impl Context<'_> {
             "DirectMessage" => Some(self.direct_message(channel.chatable_id).await?.group),
             _ => None,
         };
-        let can_chat = super::can_chat(&mut *self.conn, settings, g).await?;
-        let can_preview = self.can_preview(channel).await?;
         let joinable = self.can_join(channel, post_allowed_category_ids).await?;
         let mut meta = Map::new();
         meta.insert("message_bus_last_ids".into(), Value::Object(ids));
@@ -1074,9 +1074,8 @@ impl Context<'_> {
             "can_remove_members".into(),
             json!(g.is_admin() && dm_group.unwrap_or(true)),
         );
-        // can_manage_chat_channel_pins?: anyone who can see a DM.
-        let pins = can_chat
-            && can_preview
+        // can_manage_chat_channel_pins?: anyone in a DM.
+        let pins = joinable
             && (dm_group.is_some()
                 || g.in_setting_groups(settings, "chat_pinning_messages_allowed_groups")?);
         meta.insert("can_manage_pins".into(), json!(pins));

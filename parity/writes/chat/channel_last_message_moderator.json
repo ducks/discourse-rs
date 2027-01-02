@@ -1,0 +1,266 @@
+{
+  "name": "channel_last_message_moderator",
+  "user": "user2",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/chat/api/channels/2.json"
+    },
+    {
+      "method": "POST",
+      "path": "/chat/api/channels/2/messages/901/pin.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/chat/api/channels/2/status.json",
+      "params": {
+        "status": "closed"
+      }
+    }
+  ],
+  "started_at": "2027-01-02T09:38:44.796059",
+  "transaction_started_at": "2027-01-02T09:38:41.914439",
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "errors": [
+          "You are not permitted to view the requested resource."
+        ],
+        "error_type": "invalid_access"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "channel": {
+          "id": 2,
+          "auto_join_users": true,
+          "allow_channel_wide_mentions": true,
+          "chatable": {
+            "id": 4,
+            "name": "General",
+            "color": "25AAE2",
+            "text_color": "FFFFFF",
+            "style_type": "emoji",
+            "icon": null,
+            "emoji": "blue_book",
+            "slug": "general",
+            "topic_count": 3,
+            "post_count": 7,
+            "position": 3,
+            "description": "<p>Create topics here that don’t fit into any other existing category.</p>",
+            "description_mode": "topic",
+            "description_text": "Create topics here that don’t fit into any other existing category.",
+            "description_excerpt": "Create topics here that don’t fit into any other existing category.",
+            "topic_url": "/t/about-the-general-category/3",
+            "read_restricted": true,
+            "permission": null,
+            "notification_level": null,
+            "topic_template": null,
+            "topic_title_placeholder": null,
+            "has_children": null,
+            "subcategory_count": null,
+            "sort_order": null,
+            "sort_ascending": null,
+            "show_subcategory_list": false,
+            "num_featured_topics": 3,
+            "default_view": null,
+            "subcategory_list_style": "rows_with_featured_topics",
+            "default_top_period": "all",
+            "default_list_filter": "all",
+            "minimum_required_tags": 0,
+            "navigate_to_first_post_after_read": false,
+            "enable_accepted_answers": false,
+            "uploaded_logo": null,
+            "uploaded_logo_dark": null,
+            "uploaded_background": null,
+            "uploaded_background_dark": null
+          },
+          "chatable_id": 4,
+          "chatable_type": "Category",
+          "chatable_url": "/c/general/4",
+          "title": "General",
+          "unicode_title": "General",
+          "slug": "general",
+          "status": "closed",
+          "memberships_count": 3,
+          "meta": {
+            "message_bus_last_ids": {
+              "channel_message_bus_last_id": 0,
+              "new_messages": 0,
+              "new_mentions": 0,
+              "kick": 0
+            },
+            "can_join_chat_channel": false,
+            "can_flag": false,
+            "user_silenced": false,
+            "can_moderate": true,
+            "can_delete_self": true,
+            "can_delete_others": true,
+            "can_remove_members": false,
+            "can_manage_pins": false
+          },
+          "threading_enabled": false,
+          "pinned_messages_count": 0
+        }
+      }
+    }
+  ],
+  "changes": {
+    "chat_channels": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 2,
+            "name": "General",
+            "slug": "general",
+            "type": "CategoryChannel",
+            "emoji": null,
+            "status": 0,
+            "created_at": "2026-11-03T05:07:24.951301",
+            "deleted_at": null,
+            "updated_at": "2026-12-23T17:20:31.649381",
+            "user_count": 3,
+            "chatable_id": 4,
+            "description": null,
+            "chatable_type": "Category",
+            "deleted_by_id": null,
+            "messages_count": 0,
+            "auto_join_users": true,
+            "last_message_id": 901,
+            "user_count_stale": false,
+            "threading_enabled": false,
+            "delete_after_seconds": null,
+            "featured_in_category_id": null,
+            "allow_channel_wide_mentions": true
+          },
+          "after": {
+            "id": 2,
+            "name": "General",
+            "slug": "general",
+            "type": "CategoryChannel",
+            "emoji": null,
+            "status": 2,
+            "created_at": "2026-11-03T05:07:24.951301",
+            "deleted_at": null,
+            "updated_at": "2027-01-02T09:38:44.937861",
+            "user_count": 3,
+            "chatable_id": 4,
+            "description": null,
+            "chatable_type": "Category",
+            "deleted_by_id": null,
+            "messages_count": 0,
+            "auto_join_users": true,
+            "last_message_id": 901,
+            "user_count_stale": false,
+            "threading_enabled": false,
+            "delete_after_seconds": null,
+            "featured_in_category_id": null,
+            "allow_channel_wide_mentions": true
+          }
+        }
+      ]
+    },
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 4,
+            "client_ip": "127.0.0.1",
+            "auth_token": "hXONaQ9mmEg3JLv6xpaJpXfs8f4=",
+            "created_at": "2027-01-02T09:38:43.072053",
+            "rotated_at": "2027-01-02T09:38:43.066092",
+            "updated_at": "2027-01-02T09:38:43.072053",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "hXONaQ9mmEg3JLv6xpaJpXfs8f4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-02T09:38:44.825669",
+            "user_id": 4,
+            "client_ip": "127.0.0.1",
+            "auth_token": "hXONaQ9mmEg3JLv6xpaJpXfs8f4=",
+            "created_at": "2027-01-02T09:38:43.072053",
+            "rotated_at": "2027-01-02T09:38:43.066092",
+            "updated_at": "2027-01-02T09:38:43.072053",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "hXONaQ9mmEg3JLv6xpaJpXfs8f4=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    },
+    "user_histories": {
+      "inserted": [
+        {
+          "id": 66,
+          "email": null,
+          "action": 23,
+          "context": null,
+          "details": "chat_channel_id: 2\nchat_channel_name: General",
+          "post_id": null,
+          "subject": null,
+          "topic_id": null,
+          "new_value": "closed",
+          "admin_only": true,
+          "created_at": "2027-01-02T09:38:44.948368",
+          "expires_at": null,
+          "ip_address": null,
+          "updated_at": "2027-01-02T09:38:44.948368",
+          "category_id": 4,
+          "custom_type": "chat_channel_status_change",
+          "reviewable_id": null,
+          "acting_user_id": 4,
+          "previous_value": "open",
+          "target_user_id": null
+        }
+      ],
+      "deleted": [],
+      "updated": []
+    }
+  },
+  "jobs": [],
+  "next_ids": {
+    "user_histories": 66
+  },
+  "settings": {
+    "chat_pinned_messages": "true"
+  },
+  "setup": [
+    "UPDATE users SET moderator = TRUE WHERE id = 4",
+    "INSERT INTO group_users (group_id, user_id, created_at, updated_at) VALUES (2, 4, now(), now()), (3, 4, now(), now()) ON CONFLICT DO NOTHING",
+    "UPDATE categories SET read_restricted = TRUE WHERE id = (SELECT chatable_id FROM chat_channels WHERE id = 2)",
+    "DELETE FROM category_groups WHERE category_id = (SELECT chatable_id FROM chat_channels WHERE id = 2)",
+    "INSERT INTO category_groups (category_id, group_id, permission_type, created_at, updated_at) SELECT chatable_id, 3, 3, now(), now() FROM chat_channels WHERE id = 2",
+    "INSERT INTO chat_messages (id, chat_channel_id, user_id, created_at, updated_at, message, cooked, cooked_version, last_editor_id) VALUES (901, 2, 1, now(), now(), 'quiet words', '<p>quiet words</p>', 1, 1)",
+    "UPDATE chat_channels SET last_message_id = 901 WHERE id = 2"
+  ],
+  "recorded_from": {
+    "case": "846a224aa3d46d934c1672d7d2a6592e1063787acaa416b71658b9da8e9e0cfe",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}
