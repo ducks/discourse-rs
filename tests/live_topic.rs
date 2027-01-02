@@ -191,7 +191,7 @@ async fn whispers_and_messages_go_to_who_may_read_them() {
         .collect();
     assert_eq!(messages[0].audience, Some(expected));
 
-    // A message: human staff and the participants.
+    // A message: admins and the participants.
     let (pm_post, pm_topic): (i32, i32) = sqlx::query_as(
         "SELECT p.id, t.id FROM posts p JOIN topics t ON t.id = p.topic_id \
          WHERE t.archetype = 'private_message' AND t.deleted_at IS NULL \
@@ -212,11 +212,59 @@ async fn whispers_and_messages_go_to_who_may_read_them() {
     let messages = sent(&st, from, pm_topic).await;
     assert_eq!(messages.len(), 1);
     let audience = messages[0].audience.clone().unwrap();
-    for id in staff.iter().chain(&participants) {
+    let admins: Vec<i32> = sqlx::query_scalar("SELECT id FROM users WHERE id > 0 AND admin")
+        .fetch_all(&db.pool)
+        .await
+        .unwrap();
+    for id in admins.iter().chain(&participants) {
         assert!(
             audience.contains(&discourse_rs::bus::user_tag(*id)),
             "{id} missing from {audience:?}"
         );
     }
     assert_eq!(messages[0].data["type"], json!("revised"));
+
+    // A moderator who isn't in it only once it is theirs to look at: not
+    // its posts, nor its whispers.
+    let moderator: i32 = sqlx::query_scalar(
+        "UPDATE users SET moderator = TRUE WHERE id = (SELECT id FROM users \
+           WHERE id > 0 AND NOT admin AND id <> ALL($1) ORDER BY id LIMIT 1) RETURNING id",
+    )
+    .bind(&participants)
+    .fetch_one(&db.pool)
+    .await
+    .unwrap();
+    let flag = format!(
+        "INSERT INTO reviewables (type, status, created_by_id, topic_id, score, created_at, updated_at) \
+         VALUES ('ReviewableFlaggedPost', 0, 1, {pm_topic}, 10, now(), now())"
+    );
+    for (change, hears) in [
+        ("SELECT 1".to_string(), false),
+        (flag, true),
+        ("UPDATE reviewables SET status = 1".to_string(), false),
+        (
+            format!("UPDATE topics SET subtype = 'moderator_warning' WHERE id = {pm_topic}"),
+            true,
+        ),
+    ] {
+        sqlx::query(&change).execute(&db.pool).await.unwrap();
+        for post_type in [1, 4] {
+            sqlx::query("UPDATE posts SET post_type = $2 WHERE id = $1")
+                .bind(pm_post)
+                .bind(post_type)
+                .execute(&db.pool)
+                .await
+                .unwrap();
+            let from = st.bus.now().await.unwrap();
+            publish(&st, pm_post, "revised", false).await;
+            let messages = sent(&st, from, pm_topic).await;
+            let audience = messages[0].audience.clone().unwrap();
+            assert_eq!(
+                audience.contains(&discourse_rs::bus::user_tag(moderator)),
+                hears,
+                "type {post_type} after {change}: {audience:?}"
+            );
+            assert!(audience.contains(&discourse_rs::bus::user_tag(admins[0])));
+        }
+    }
 }

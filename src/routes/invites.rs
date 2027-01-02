@@ -862,6 +862,9 @@ pub async fn resend_invite(
     let Some(email) = string(&p, "email").filter(|e| !e.is_empty()) else {
         return Ok(super::accounts::param_missing("email"));
     };
+    if !guardian.can_invite_to_forum(&s)? {
+        return Ok(super::search::invalid_access(&state));
+    }
     let limiter = RateLimiter::new(
         Some(crate::rate_limiter::LimitUser {
             id: user_id,
@@ -1034,6 +1037,9 @@ pub(crate) async fn invited_doc(
     let Some(inviter) = user else {
         return Ok(Err(super::topics::not_found_response(state)));
     };
+    if !inviter.visible_to(&s, guardian)? {
+        return Ok(Err(super::topics::not_found_response(state)));
+    }
     let details = guardian.is_staff() || guardian.is_me(inviter.id);
     let show_emails = details;
     let offset = string(&p, "offset")

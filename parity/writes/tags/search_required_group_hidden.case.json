@@ -1,0 +1,13 @@
+{
+  "user": "user1",
+  "setup": [
+    "INSERT INTO tags (id, name, slug, created_at, updated_at) VALUES (9611, 'red', 'red', now(), now())",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at) VALUES (9601, 'Staff only', now(), now())",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9611, 9601, now(), now())",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9601, 3, 1, now(), now())",
+    "INSERT INTO category_required_tag_groups (category_id, tag_group_id, min_count, \"order\", created_at, updated_at) VALUES (4, 9601, 1, 1, now(), now())"
+  ],
+  "requests": [
+    {"method": "GET", "path": "/tags/filter/search.json?q=&limit=5&categoryId=4&filterForInput=true"}
+  ]
+}

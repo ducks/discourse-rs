@@ -206,14 +206,22 @@ async fn topic_audience(
         return Ok(None);
     };
     if archetype == "private_message" {
+        // Topic#all_allowed_users: moderators only of a flagged message or
+        // an official warning.
+        let min_score = crate::reviewables::stored_min_score(&mut *conn).await?;
         let users: Vec<i32> = sqlx::query_scalar(
-            "SELECT id FROM users WHERE id > 0 AND (admin OR moderator) \
+            "SELECT id FROM users WHERE id > 0 AND admin \
+             UNION SELECT u.id FROM users u JOIN topics t ON t.id = $1 WHERE u.moderator \
+               AND (t.subtype = 'moderator_warning' OR EXISTS (SELECT 1 FROM reviewables r \
+                 WHERE r.topic_id = t.id AND r.type = 'ReviewableFlaggedPost' \
+                   AND r.status = 0 AND r.score >= $2)) \
              UNION SELECT user_id FROM topic_allowed_users WHERE topic_id = $1 \
              UNION SELECT gu.user_id FROM topic_allowed_groups tg \
                JOIN group_users gu ON gu.group_id = tg.group_id WHERE tg.topic_id = $1 \
              ORDER BY 1",
         )
         .bind(topic_id)
+        .bind(min_score)
         .fetch_all(&mut *conn)
         .await?;
         return Ok(audience(users.into_iter().map(user_tag).collect()));
@@ -272,7 +280,7 @@ fn audience(tags: Vec<String>) -> Option<Option<Vec<String>>> {
 /// Who hears a post's messages (`Post#publish_message!`): the topic's
 /// audience for the types everyone sees (Topic.visible_post_types:
 /// regular, moderator_action, small_action), else human staff and the
-/// author.
+/// author, in a private message those of them it is for.
 async fn post_audience(
     conn: &mut PgConnection,
     topic_id: i32,
@@ -288,7 +296,19 @@ async fn post_audience(
     .bind(user_id)
     .fetch_all(&mut *conn)
     .await?;
-    Ok(audience(users.into_iter().map(user_tag).collect()))
+    let mut tags: Vec<String> = users.into_iter().map(user_tag).collect();
+    let private: bool =
+        sqlx::query_scalar("SELECT archetype = 'private_message' FROM topics WHERE id = $1")
+            .bind(topic_id)
+            .fetch_one(&mut *conn)
+            .await?;
+    if private {
+        let Some(Some(heard)) = topic_audience(conn, topic_id).await? else {
+            return Ok(None);
+        };
+        tags.retain(|tag| heard.contains(tag));
+    }
+    Ok(audience(tags))
 }
 
 /// `Post#publish_message!(channel, message)`, skipped for a post without

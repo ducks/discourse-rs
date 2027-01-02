@@ -1,0 +1,93 @@
+{
+  "name": "invited_hidden_profile",
+  "user": "user2",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/u/user1/invited/redeemed.json"
+    },
+    {
+      "method": "GET",
+      "path": "/u/user1/invited/pending.json"
+    }
+  ],
+  "started_at": "2027-01-02T07:17:33.524783",
+  "transaction_started_at": "2027-01-02T07:17:32.768377",
+  "responses": [
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          "The requested URL or resource could not be found."
+        ],
+        "error_type": "not_found"
+      }
+    }
+  ],
+  "changes": {
+    "user_auth_tokens": {
+      "inserted": [],
+      "deleted": [],
+      "updated": [
+        {
+          "before": {
+            "id": 6,
+            "seen_at": null,
+            "user_id": 4,
+            "client_ip": "127.0.0.1",
+            "auth_token": "YAquEkkkjxVykwE5IWeJJtZLNIU=",
+            "created_at": "2027-01-02T07:17:33.05876",
+            "rotated_at": "2027-01-02T07:17:33.058086",
+            "updated_at": "2027-01-02T07:17:33.05876",
+            "user_agent": null,
+            "auth_token_seen": false,
+            "prev_auth_token": "YAquEkkkjxVykwE5IWeJJtZLNIU=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          },
+          "after": {
+            "id": 6,
+            "seen_at": "2027-01-02T07:17:33.530921",
+            "user_id": 4,
+            "client_ip": "127.0.0.1",
+            "auth_token": "YAquEkkkjxVykwE5IWeJJtZLNIU=",
+            "created_at": "2027-01-02T07:17:33.05876",
+            "rotated_at": "2027-01-02T07:17:33.058086",
+            "updated_at": "2027-01-02T07:17:33.05876",
+            "user_agent": null,
+            "auth_token_seen": true,
+            "prev_auth_token": "YAquEkkkjxVykwE5IWeJJtZLNIU=",
+            "impersonated_user_id": null,
+            "authenticated_with_oauth": false,
+            "impersonation_expires_at": null
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [],
+  "next_ids": {},
+  "setup": [
+    "INSERT INTO groups (id, name, created_at, updated_at) VALUES (9001, 'testers', now() - interval '20 days', now() - interval '20 days')",
+    "INSERT INTO invites (id, invite_key, email, invited_by_id, created_at, updated_at, emailed_status, max_redemptions_allowed, redemption_count, expires_at, email_token, description, custom_message) VALUES (900, 'Fixture900', NULL, 3, now() - interval '3 days', now() - interval '3 days', 0, 5, 0, now() + interval '30 days', NULL, 'for the book club', NULL), (901, 'Fixture901', 'friend@example.com', 3, now() - interval '2 days', now() - interval '2 days', 4, 1, 0, now() + interval '60 days', '0123456789abcdef0123456789abcdef', NULL, 'Come along'), (902, 'Fixture902', NULL, 3, now() - interval '10 days', now() - interval '5 days', 0, 1, 1, now() + interval '80 days', NULL, NULL, NULL), (903, 'Fixture903', 'old@example.com', 3, now() - interval '100 days', now() - interval '100 days', 4, 1, 0, now() - interval '10 days', 'fedcba9876543210fedcba9876543210', NULL, NULL)",
+    "INSERT INTO invited_users (id, user_id, invite_id, redeemed_at, created_at, updated_at) VALUES (900, 2, 902, now() - interval '5 days', now() - interval '5 days', now() - interval '5 days')",
+    "INSERT INTO topic_invites (id, topic_id, invite_id, created_at, updated_at) VALUES (900, 35, 900, now() - interval '3 days', now() - interval '3 days')",
+    "INSERT INTO invited_groups (id, group_id, invite_id, created_at, updated_at) VALUES (900, 9001, 900, now() - interval '3 days', now() - interval '3 days')",
+    "UPDATE user_options SET hide_profile = TRUE WHERE user_id = 3"
+  ],
+  "recorded_from": {
+    "case": "ea5e292c2215f372a53c2898e3ab8a603ab4e7c5a47a165d7eaf5db3a0de7a19",
+    "seed": "5868c9b231d275225c4ffa5411be2977baf3efa548effbf7676b1d61194b4b28",
+    "discourse": "9b0e0572db01760f1929cc182140237cfb26fedd"
+  }
+}

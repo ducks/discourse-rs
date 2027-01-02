@@ -1145,6 +1145,9 @@ pub async fn serialize(
             .await?;
             let membership: Option<bool> =
                 crate::groups::membership(&mut *conn, guardian, group_id).await?;
+            if !crate::groups::can_see_level(guardian, group.visibility_level, membership) {
+                continue;
+            }
             let mut json = group.json(i18n, guardian, s, membership.map(|o| (true, o)))?;
             // Serialized without owner_group_ids: bio_raw is staff's only.
             if !guardian.is_staff()

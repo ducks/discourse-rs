@@ -457,7 +457,7 @@ pub async fn set_notifications(
         return Ok(super::login_required::not_logged_in(&state));
     };
     let mut tx = state.pool.begin().await?;
-    let Some((group, _)) =
+    let Some((group, membership)) =
         super::groups::find_visible(&mut tx, &guardian, Some(&name), None).await?
     else {
         return Ok(super::topics::not_found_response(&state));
@@ -470,6 +470,13 @@ pub async fn set_notifications(
         && let Some(given) = params::string(&req.p, "user_id").filter(|v| !v.is_empty())
     {
         user_id = crate::ruby::to_i(&given) as i32;
+        // Whether someone is in the group is answered only to those who
+        // may see its members.
+        if user_id != current
+            && !crate::groups::can_see_level(&guardian, group.members_visibility_level, membership)
+        {
+            return Ok(super::search::invalid_access(&state));
+        }
     }
     let level = crate::ruby::to_i(&level) as i32;
     let updated = sqlx::query(

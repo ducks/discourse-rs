@@ -1,0 +1,21 @@
+{
+  "user": "user1",
+  "settings": {
+    "pm_tags_allowed_for_groups": "1|2|12"
+  },
+  "setup": [
+    "INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) SELECT t.id, 1, now(), now() FROM topics t WHERE t.archetype = 'private_message' AND t.deleted_at IS NULL AND t.id IN (SELECT topic_id FROM topic_allowed_users WHERE user_id = 3) ORDER BY t.id LIMIT 1",
+    "UPDATE tags SET pm_topic_count = 1 WHERE id = 1",
+    "INSERT INTO tags (id, name, slug, created_at, updated_at, pm_topic_count) VALUES (9611, 'secret', 'secret', now(), now(), 1)",
+    "INSERT INTO tag_groups (id, name, created_at, updated_at) VALUES (9601, 'Staff only', now(), now())",
+    "INSERT INTO tag_group_memberships (tag_id, tag_group_id, created_at, updated_at) VALUES (9611, 9601, now(), now())",
+    "INSERT INTO tag_group_permissions (tag_group_id, group_id, permission_type, created_at, updated_at) VALUES (9601, 3, 1, now(), now())",
+    "INSERT INTO topic_tags (topic_id, tag_id, created_at, updated_at) SELECT topic_id, 9611, now(), now() FROM topic_tags WHERE tag_id = 1 AND topic_id IN (SELECT topic_id FROM topic_allowed_users WHERE user_id = 3)"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/tags/personal_messages/user1.json"
+    }
+  ]
+}
